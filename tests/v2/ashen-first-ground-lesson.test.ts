@@ -40,7 +40,7 @@ function drive(name:Name){
   for(let i=0;i<=125;i++){
    if(i===21)key(i,'KeyW',false);if(i===50)key(i,'KeyD',false);
    if(i===34&&name!=='no-light')key(i,'KeyJ',true);
-   if(i===choose&&(name==='chase'||name==='stop')){key(i,'KeyJ',false);if(name==='chase')tap(i,'Space');}
+   if(i===choose&&(name==='chase'||name==='stop')){key(i,'KeyJ',false);if(name==='chase')tap(i,'KeyK');}
    if(i===follow&&name==='chase')tap(i,'KeyJ');
    sim.update(1/60,io.sample());const f=sim.snapshot;
    const e=sim.drainEvents();events.push(...e.map(v=>[i,v] as [number,CombatEvent]));runtime.handleCombat(e,1/60,0,f);
@@ -72,7 +72,7 @@ describe('第一战现场读到真实挑空与出手，而非通用教程',()=>{
   expect(parts(a,81).touch).toBe(!before);
   if(!before){
    expect(parts(a,81)).toMatchObject({sameStep:true,lesson:'chase',touch:true,regularJump:false});
-   expect(parts(a,81).hud).toContain('空格追，再接 J');
+   expect(parts(a,81).hud).toContain('K 追，再接 J');
    expect(parts(a,94)).toMatchObject({sameStep:true,touch:false,regularJump:true});
    const miss=Object.values(a.parts).find(v=>(v as {lesson?:string}).lesson==='miss') as {hud:string;sameStep:boolean;touch:boolean};
    expect(miss).toBeDefined();expect(miss.hud).toContain('空挥 · 先对齐再轻击');expect(miss.sameStep).toBe(true);expect(miss.touch).toBe(false);

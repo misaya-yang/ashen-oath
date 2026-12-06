@@ -13,7 +13,7 @@ import {Soundscape} from '../audio/Soundscape';
 import {CollisionDebug} from '../debug/CollisionDebug';
 import {content,type RoomDefinition} from '../../data/content';
 import type {Campaign} from '../../domain/Campaign';
-import type {CombatEvent,CombatSnapshot,EnemySpawn} from '../../shared/types';
+import type {CombatEvent,CombatSnapshot,EnemySpawn,VisualSettings} from '../../shared/types';
 
 const textStyle={fontFamily:'"Noto Sans SC", "Microsoft YaHei", sans-serif',fontSize:'15px',color:'#f0dfb9',stroke:'#111820',strokeThickness:4};
 const practiceSpawns=():EnemySpawn[]=>runtime.practiceLightChain?lightChainSpawns():runtime.practiceDrill?[
@@ -49,7 +49,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
  protected back!:Backdrop;protected effects!:CombatEffects;protected audio!:Soundscape;
  protected mode:'town'|'dungeon'|'training';protected room:RoomDefinition|null=null;protected roomKey='';protected runId='';protected townId='';
  protected marks:Mark[]=[];protected accumulator=0;protected sinceSave=0;protected age=0;protected changed=false;protected escort?:Phaser.GameObjects.Image;protected escortLabel?:Phaser.GameObjects.Text;
- private musicSettings='';private settlementAge=0;
+ private appliedSettings:VisualSettings|null=null;private settlementAge=0;
  private scrollBase=0;private impactOffset={x:0,y:0,zoom:1};
  private lightTrace?:LightChainPractice;private lightTracePlate?:Phaser.GameObjects.Text;
  private debug!:CollisionDebug;
@@ -72,7 +72,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
   this.sim=new CombatSystem({player:c.getLoadout(training),enemies,width,difficulty:c.state.difficulty,spawn:town?c.state.townPosition:{x:176,y:445},training,waves:this.room?.waves,seed:c.state.runCounter+17});
   if(this.mode==='dungeon'&&c.checkpoint())this.sim.restore(c.checkpoint()!);
   this.back=new Backdrop(this,town?c.currentTown().art:training?'sanctuary':d?.region||'ashwood',width,town?c.state.town:undefined,this.room?.sceneId);
-  this.effects=new CombatEffects(this,c.state.settings);this.audio=new Soundscape(this);this.audio.setRegion(town?c.state.town:training?'sanctuary':d?.region||'ashwood',!!this.room?.chief);
+  this.effects=new CombatEffects(this,c.state.settings,c.state.classId==='mage');this.audio=new Soundscape(this);this.audio.setRegion(town?c.state.town:training?'sanctuary':d?.region||'ashwood',!!this.room?.chief);
   this.debug=new CollisionDebug(this);
   this.scrollBase=Math.max(0,Math.min(width-1280,this.sim.player.x-420));
   this.impactOffset={x:0,y:0,zoom:1};this.cameras.main.setBounds(0,0,width,720).setScroll(this.scrollBase,0).setZoom(1);
@@ -164,7 +164,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
    const fighting=this.mode!=='town'&&!visual.player.dead&&!visual.complete&&visual.enemies.some(a=>!a.dead);
    this.registry.set('ash:inCombat',fighting);this.back.setCombat(fighting,1/60,!!visual.awakening&&visual.awakening.age<.5);
    this.syncActors(1/60,this.settlementAge,visual,events);this.effects.consume(events);this.debug.consume(events);this.audio.consume(events,this.campaign.state.settings,visual.player);runtime.handleCombat(events,1/60,intendedTravel,visual);
-   for(const event of events)if(event.type==='message'&&event.text)runtime.toast(event.text);
+   for(const event of events)if(event.type==='message'&&event.text&&event.kind!=='poise-break')runtime.toast(event.text);
    if(this.mode==='dungeon'&&!runtime.transitioning){const p=visual.player;this.campaign.advanceEscort(1/60,p.x,p.y,visual.enemies.some(e=>!e.dead&&Math.abs(e.x-p.x)<380));}
    this.effects.sync(visual,1/60);
    this.impactOffset=this.effects.impactCamera.step(1/60,visual.hitstop,this.campaign.state.settings.reducedShake);this.debug.sync(visual);this.audio.update(1/60,false);
@@ -177,7 +177,9 @@ abstract class ExpeditionScene extends Phaser.Scene{
   if(this.escort&&this.room?.escort){this.escort.x=this.campaign.state.run?.escortX??this.room.escort.start;this.escortLabel?.setX(this.escort.x);this.escort.setTint(this.campaign.state.run?.events.escorted?0xc6e5d3:0xffffff);}
   this.updateMarks(Math.min(delta/1000,.05));
   if(this.sinceSave>4){this.checkpoint();this.sinceSave=0;}
-  const settings=JSON.stringify(this.campaign.state.settings);if(settings!==this.musicSettings){this.effects.configure(this.campaign.state.settings);this.audio.configure(this.campaign.state.settings);this.musicSettings=settings;}
+  // Campaign.setSettings replaces this object. A reference check avoids a
+  // JSON serialization on every rendered frame without missing a real change.
+  const settings=this.campaign.state.settings;if(settings!==this.appliedSettings){this.effects.configure(settings);this.audio.configure(settings);this.appliedSettings=settings;}
   runtime.publishFrame(performance.now());runtime.metric(this.game.loop.rawDelta,performance.now()-begun,this.children.length);
  }
  protected syncActors(dt:number,presentationAge=0,visual:CombatSnapshot=this.sim.snapshot,events?:readonly CombatEvent[]){const {player,enemies,zones}=visual,states=[player,...enemies],pull=hookPullProgress(player,zones);const ids=new Set(states.map(a=>a.uid));for(const a of states){if(a.dead&&a.poseTime+presentationAge>1.8){this.actors.get(a.uid)?.destroy();this.actors.delete(a.uid);continue;}let view=this.actors.get(a.uid);if(!view){view=new ActorView(this,a);this.actors.set(a.uid,view);}view.sync(a,dt,player,presentationAge,a===player?pull:undefined,events);}this.actors.get(player.uid)?.revealHero(enemies.some(a=>this.actors.get(a.uid)?.obscuresHero===true));for(const [id,view] of this.actors)if(!ids.has(id)){view.destroy();this.actors.delete(id);}}

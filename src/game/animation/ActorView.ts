@@ -15,8 +15,10 @@ import {skyBreakAirBody} from './skyBreakBody';
 import {SwordSkyBreakLandingLink} from './skyBreakLandingLink';
 import { frostStepLanding, IceMirrorBody, mageClip, MAGE_HEIGHT, samplePaintedMage, sparkChainLinked, type FrostStepLanding } from './mageRig';
 import { sampleTownSword } from './townSword';
+import {WAVE_ENTER_SECONDS} from '../combat/encounterFlow';
 
 const clamp = (v:number, min=0, max=1) => Math.max(min,Math.min(max,v));
+const outlineOffsets=[[1,0],[-1,0],[0,1],[0,-1]] as const;
 export function heroClip(a: ActorViewState): string {return a.classId === 'mage' ? mageClip(a) : swordClip(a);}
 type XY={x:number;y:number};
 export interface ActorGeometry{
@@ -190,7 +192,8 @@ export class ActorView{
       else this.foregroundAlpha+=(goal-this.foregroundAlpha)*(1-Math.exp(-Math.max(0,dt)/.043));
       if(Math.abs(this.foregroundAlpha-goal)<.004)this.foregroundAlpha=goal;
     }else this.foregroundAlpha=1;
-    this.sprite.setAlpha(a.dead?Math.max(a.tier==='grunt'?0:.12,1-a.poseTime*(a.tier==='grunt'?1.38:.76)):this.foregroundAlpha);
+    const entry=a.dead?1:clamp(1-(a.statuses.entering||0)/WAVE_ENTER_SECONDS),entryAlpha=.35+.65*entry;
+    this.sprite.setAlpha((a.dead?Math.max(a.tier==='grunt'?0:.12,1-a.poseTime*(a.tier==='grunt'?1.38:.76)):this.foregroundAlpha)*entryAlpha);
     const weak=this.scene.registry.get('ash:reducedFlash')===true;
     let sx=1,sy=1,turn=0,jiggle=0;
     if(!a.dead&&a.team==='player'&&a.classId==='swordsman'&&a.action&&/^ground_[1-6]$/.test(a.action.id)){
@@ -219,7 +222,7 @@ export class ActorView{
         sx=.92;sy=1.06;turn=impact.dir*(impactAge===0?.15:.108);
       }
     }
-    this.sprite.setPosition(x+jiggle,y).setScale(k*sx,k*sy);
+    this.sprite.setPosition(x+jiggle,y-(1-entry)*12).setScale(k*sx*(.95+.05*entry),k*sy*(.90+.10*entry));
     const visualTurn=rotation+turn;
     if(this.spriteRotation!==visualTurn){this.sprite.setRotation(visualTurn);this.spriteRotation=visualTurn;}
     const shouldFlash=!!impact&&impactAge<impact.feel.flashFrames/60&&impact.feel.flashMode==='target'&&!a.dead;
@@ -232,10 +235,10 @@ export class ActorView{
     const fighting=this.scene.registry.get('ash:inCombat')===true;
     this.combatOutline(!a.dead&&fighting,armour);
     this.sampleGhosts(a,dt);
-    this.shadow.setPosition(x,a.y+2).setDepth(depth-.8).setScale((a.boss?2.3:1)*clamp(1-a.z/470,.30,1),a.boss?1.7:1).setAlpha(a.dead?.16:.43);
+    this.shadow.setPosition(x,a.y+2).setDepth(depth-.8).setScale((a.boss?2.3:1)*clamp(1-a.z/470,.30,1),a.boss?1.7:1).setAlpha((a.dead?.16:.43)*entry);
     if(this.health){
       const bar=this.health.clear().setDepth(depth+.2);
-      if(!a.dead&&(a.hp<a.maxHp||a.elite)){
+      if(!a.dead&&!(a.statuses.entering>0)&&(a.hp<a.maxHp||a.elite)){
         const width=a.elite?52:35,by=y-m.layout[4]*k-4;
         bar.fillStyle(0x130f13,.88).fillRoundedRect(x-width/2,by,width,4,2);
         bar.fillStyle(a.elite?0xe3b669:0xc77766,.96).fillRect(x-width/2+1,by+1,(width-2)*clamp(a.hp/a.maxHp),2);
@@ -244,7 +247,10 @@ export class ActorView{
   }
   private matchSprite(copy:Phaser.GameObjects.Sprite,dx=0,dy=0){
     const s=this.sprite;
-    copy.setTexture(s.texture.key,s.frame.name).setOrigin(s.originX,s.originY).setFlipX(s.flipX)
+    // Four combat-edge sprites share the body's atlas for most frames. Avoid
+    // repeating Phaser's texture/frame lookup unless the authored frame changed.
+    if(copy.texture.key!==s.texture.key||String(copy.frame.name)!==String(s.frame.name))copy.setTexture(s.texture.key,s.frame.name);
+    copy.setOrigin(s.originX,s.originY).setFlipX(s.flipX)
       .setScale(s.scaleX,s.scaleY).setRotation(s.rotation).setPosition(s.x+dx,s.y+dy);
   }
   private sampleGhosts(a:ActorViewState,dt:number){
@@ -280,8 +286,8 @@ export class ActorView{
     for(const [i,edge] of (this.fightEdge??[]).entries()){
       edge.setVisible(visible);
       if(!visible)continue;
-      const d=gold?2:1,offs=[[d,0],[-d,0],[0,d],[0,-d]][i];
-      this.matchSprite(edge,offs[0],offs[1]);
+      const d=gold?2:1,offs=outlineOffsets[i];
+      this.matchSprite(edge,offs[0]*d,offs[1]*d);
       edge.setTint(gold?0x98723a:0x201b20).setAlpha(gold?.84:.74*this.sprite.alpha).setDepth(this.sprite.depth-.13);
     }
   }
@@ -292,7 +298,7 @@ export class ActorView{
     }
     this.outline?.forEach((s,i)=>{
       s.setVisible(visible);
-      if(visible){const d=[[2,0],[-2,0],[0,2],[0,-2]][i];this.matchSprite(s,d[0],d[1]);s.setDepth(this.sprite.depth-.15);}
+      if(visible){const d=outlineOffsets[i];this.matchSprite(s,d[0]*2,d[1]*2);s.setDepth(this.sprite.depth-.15);}
     });
   }
   revealHero(visible:boolean){

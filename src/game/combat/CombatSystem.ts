@@ -16,7 +16,7 @@ const fullCut=[{start:0,end:1}];
 const dashCuts=[{start:.005/.245-.00001,end:.24},{start:.095/.245-.00001,end:.65},{start:.20/.245-.00001,end:1}];
 interface FrostState {layers:Map<number,number>;skillMark:number}
 interface Command {kind:Intent;x:number;y:number;slot:number|null;left:number;padEpoch?:number;released?:boolean;pressed?:boolean;afterMirrorCatch?:Action;afterRearGuard?:ActorViewState}
-const temporaryTimers=['opening','cleanStep','burn','down','stand','guard','guardCatch','riposte','dodgeDraw','launchGuard','wardTime','staminaDelay','manaDelay','chase','turn','land','armor','breakGuard','guardRecoil','heavyRecoil','parryImprint','frontalBreak','skyLift','foregroundRead','bossCollapse'];
+const temporaryTimers=['opening','cleanStep','burn','down','stand','guard','guardCatch','riposte','dodgeDraw','launchGuard','wardTime','staminaDelay','manaDelay','chase','turn','land','armor','breakGuard','guardRecoil','heavyRecoil','parryImprint','frontalBreak','skyLift','foregroundRead','bossCollapse','entering'];
 function makeArt(id:string,name:string,effect:string,element:string,details:Partial<SkillDefinition>):SkillDefinition{
   return {id,name,effect,element,classId:'mage',kind:'active',description:'',branch:'基础',level:1,cost:0,maxRank:1,...details};
 }
@@ -61,7 +61,10 @@ export class CombatSystem implements CombatPort,Arena {
     const terminalEnemyRings=this.player.dead||this.complete?undefined:this.fx.terminalEnemyRings;
     const mirrorCounter=this.presentMirrorCounter(),groundLesson=this.presentGroundLesson();
     const awakening=this.awakening;
+    const encounter=this.foes.encounter,active=this.current,infused=active?this.reservedMarks.get(active):undefined;
     return {time:this.time,width:this.width,player:this.player,enemies:this.enemies,projectiles,zones,combo:this.combo,comboDamage:this.comboDamage,
+      ...(encounter?{encounter}:{}),
+      ...(this.book.classId==='mage'?{mageMarks:[...this.marks],...(active&&infused?{mageInfusion:{moveId:active.motion.id,name:active.motion.name,marks:[...infused]}}:{})}:{}),
       ...(awakening?{awakening:{id:awakening.action.motion.id,name:awakening.action.motion.name,age:awakening.tick*STEP}}:{}),
       ...(terminalEnemyRings?{terminalEnemyRings}:{}),...(mirrorCounter?{mirrorCounter}:{}),
       ...(groundLesson?{groundLesson}:{}),
@@ -483,9 +486,10 @@ export class CombatSystem implements CombatPort,Arena {
       if(this.current?.motion.family==='charge')return;
       const vulnerable=p.z<1&&this.enemies.find(e=>e.boss&&!e.dead&&e.statuses.bossCollapse>.22&&Math.hypot(e.x-p.x,(e.y-p.y)*1.6)<=144);
       if(vulnerable){
-        const move=castMotion('boss_execute','破誓处决',.17,.13,.42);move.family='heavy';
-        const action=this.begin(move,direction(vulnerable.x-p.x,p.dir));
-        action.targetUid=vulnerable.uid;
+        const move=castMotion('boss_execute',mage?'星锁破誓':'破誓处决',mage?.13:.17,mage?.16:.13,mage?.36:.42);move.family='heavy';
+        const spell=mage?makeArt('boss_execute','星锁破誓','beam','lightning',{range:144,width:48}):undefined;
+        const action=this.begin(move,direction(vulnerable.x-p.x,p.dir),spell);
+        action.targetUid=vulnerable.uid;action.target=foot(vulnerable);
         vulnerable.stagger=Math.max(vulnerable.stagger,.7);p.invulnerable=Math.max(p.invulnerable,.57);
         return;
       }
@@ -818,7 +822,7 @@ export class CombatSystem implements CombatPort,Arena {
           if(foe){
             foe.statuses.bossCollapse=0;foe.poise=foe.maxPoise;
             this.hit(foe,{attacker:p,move:m.id,amount:Math.max(this.book.stats.attack*3.9,foe.maxHp*.14),poise:0,
-              dir:a.direction,element:this.book.classId==='mage'?'arcane':'sword',heavy:true,piercesGuard:true,sourceAction:a});
+              dir:a.direction,element:a.spell?.element??(this.book.classId==='mage'?'arcane':'sword'),heavy:true,piercesGuard:true,sourceAction:a});
           }
         }else if(m.id==='mage_blink'){
           const n=Math.hypot(a.chargeX,a.chargeY)||1;
@@ -1094,7 +1098,7 @@ export class CombatSystem implements CombatPort,Arena {
           const imprint=this.parryImprintSource;
           if(imprint&&(!imprint.action||imprint.action!==this.current))this.parryImprintSource=undefined;
           this.foes.interrupt(target);p.statuses.riposte=target.stagger;this.riposteTarget=target;this.riposteRecoil=undefined;this.riposteFromMageWard=false;this.riposteRearCatch=false;this.riposteFromIceCharge=false;
-          this.emit('message',{...point,targetId:target.uid,text:'架势崩解'});}
+          this.emit('message',{...point,targetId:target.uid,kind:'poise-break',text:'架势崩解'});}
         const phase=target.action?.phase;
         const armoured=swordBody&&(target.tier==='elite'||target.elite)&&(phase==='startup'||phase==='active')&&!broken&&
           (!this.config.waves||!h.heavy&&h.move.startsWith('ground_')&&h.dir===-target.dir);
@@ -1220,7 +1224,7 @@ export class CombatSystem implements CombatPort,Arena {
       Object.assign(e,{hp:clamp(s.hp,0,e.maxHp),x:clamp(s.x,38,this.width-38),y:clamp(s.y,332,566),phase:s.phase===2?2:1,
         dead:!!s.dead||s.hp<=0,z:this.foes.defs.get(e.uid)?.altitude||0,vx:0,vy:0,vz:0,action:null,stagger:0,poseTime:0,
         poise:e.maxPoise,cooldowns:{},statuses:{pack:e.statuses.pack||0},invulnerable:0,hitFlash:0});e.previous=foot(e);pose(e,e.dead?'dead':'idle');}
-    this.foes.nextWave();
+    this.foes.nextWave(this.time);
     this.complete=this.config.enemies.length>0&&!this.foes.pendingWaves&&this.enemies.every(e=>e.dead||!!e.statuses.temporary);
   }
   dispose(){this.stopped=true;this.fx.clear();this.foes.reset();this.enemies.length=0;this.current=null;this.riposteRecoil=undefined;this.parryImprintSource=undefined;this.pending=[];this.burns.clear();this.events=[];}

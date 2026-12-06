@@ -1,6 +1,7 @@
 import {BELL_SCYTHE_ID,bellScytheBeat} from '../ai/bellChain';
 import {committedReap,isReapingDouble,reapBeat,REAP_SWEEP} from '../ai/reapingBeat';
-import type {ActorPose,ActorViewState,CombatConfig,Direction,EnemyAttackSpec,EnemyDefinition,EnemySpawn,Vec3,ZoneViewState} from '../../shared/types';
+import type {ActorPose,ActorViewState,CombatConfig,CombatSnapshot,Direction,EnemyAttackSpec,EnemyDefinition,EnemySpawn,Vec3,ZoneViewState} from '../../shared/types';
+import {WAVE_ENTER_SECONDS,WAVE_REST_SECONDS} from './encounterFlow';
 import {content,type BossDefinition} from '../../data/content';
 import {EnemyDirector} from '../ai/EnemyDirector';
 import {attackForBeat,BossGraphBrain,nextGraphBeat,type BeatRead,type GraphBeat,type GraphMove} from '../ai/BossMoveGraph';
@@ -45,21 +46,39 @@ export class Foes {
   readonly defs=new Map<string,BossDefinition>();private attacks=new Map<string,Attack>();
   private director:EnemyDirector;private serial=0;private nextFootstep=0;private time=0;
   private waiting:EnemySpawn[]=[];
+  private currentWave=-1;private totalWaves=0;private nextWaveAt:number|undefined;
   private graphFights=new Map<string,GraphFight>();
   private footsteps:Array<{x:number;y:number}>=[];
   private fallenCensers=new Set<ActorViewState>();
   constructor(private arena:Arena,private fx:Effects,private config:CombatConfig){
     this.director=new EnemyDirector(config.seed??1);
-    if(config.waves){this.waiting=[...config.enemies].sort((a,b)=>a.pack-b.pack);this.nextWave();}
-    else for(const spawn of config.enemies)this.spawn(spawn);
+    if(config.waves){
+      this.waiting=[...config.enemies].sort((a,b)=>a.pack-b.pack);
+      this.totalWaves=new Set(this.waiting.map(s=>s.pack)).size;this.nextWave(0);
+    }else for(const spawn of config.enemies)this.spawn(spawn);
   }
-  nextWave():number|undefined{
+  nextWave(time=this.time):number|undefined{
     const pack=this.waiting[0]?.pack;
-    if(pack===undefined||this.arena.enemies.some(e=>!e.dead&&!e.statuses.temporary))return;
+    if(pack===undefined)return;
+    if(this.arena.enemies.some(e=>!e.dead&&!e.statuses.temporary)){this.nextWaveAt=undefined;return;}
+    if(this.currentWave>=0){
+      this.nextWaveAt??=time+WAVE_REST_SECONDS;
+      if(time+1e-6<this.nextWaveAt)return;
+    }
+    this.nextWaveAt=undefined;this.currentWave=pack;
     while(this.waiting[0]?.pack===pack)this.spawn(this.waiting.shift()!);
     return pack;
   }
   get pendingWaves(){return this.waiting.length>0;}
+  get encounter():CombatSnapshot['encounter']{
+    if(!this.config.waves)return undefined;
+    const nextIn=this.nextWaveAt===undefined?null:Math.max(0,this.nextWaveAt-this.time),pack=this.waiting[0]?.pack;
+    const arrivals=nextIn!==null&&pack!==undefined?this.waiting.filter(s=>s.pack===pack).map(s=>({
+      id:s.id,x:s.x,y:s.y,tier:s.definition.tier,elite:!!s.definition.elite,
+    })):[];
+    return {wave:Math.max(0,this.currentWave)+1,total:this.totalWaves,
+      remaining:this.arena.enemies.filter(e=>!e.dead&&!e.statuses.temporary).length,nextIn,arrivals};
+  }
   private spawn(s:EnemySpawn,temp=false){
     const a=actorBase(s.id,s.x,s.y),source=s.definition;
     const adapt=this.config.waves&&!s.authoredMoves;
@@ -70,6 +89,10 @@ export class Foes {
     Object.assign(a,{name:d.name,definitionId:d.id,visualId:d.visualId,hp:d.hp,maxHp:d.hp,poise:d.poise,maxPoise:d.poise,
       boss:!!d.boss,elite:!!d.elite||!!s.chief,tier:d.tier,color:d.color,scale:d.scale||1,dir:-1,z:d.altitude||0});
     a.previous=foot(a);a.statuses.pack=s.pack;if(temp)a.statuses.temporary=1;
+    if(this.config.waves&&s.pack>0&&!temp){
+      a.statuses.entering=WAVE_ENTER_SECONDS;
+      this.arena.emit('action',{...foot(a),actorId:a.uid,moveId:'encounter',kind:'reinforcement',phase:'enter',duration:WAVE_ENTER_SECONDS});
+    }
     this.defs.set(a.uid,d);this.arena.enemies.push(a);
     if(source.boss&&(source as BossDefinition).graph)this.createGraph(a.uid,(source as BossDefinition).graph!);
     return a;
@@ -94,7 +117,7 @@ export class Foes {
     a.statuses.rootBound=0;a.action=null;
   }
   forget(uid:string){this.graphFights.delete(uid);this.defs.delete(uid);this.attacks.delete(uid);this.director.forget(uid);}
-  reset(){for(const a of this.attacks.values())a.active=false;this.attacks.clear();this.director.reset();this.footsteps=[];this.nextFootstep=0;this.fallenCensers.clear();this.graphFights.clear();
+  reset(){for(const a of this.attacks.values())a.active=false;this.attacks.clear();this.director.reset();this.footsteps=[];this.nextFootstep=0;this.nextWaveAt=undefined;this.fallenCensers.clear();this.graphFights.clear();
     for(const [id,d] of this.defs)if(d.graph)this.createGraph(id,d.graph); }
   noteGroundThrustKill(a:ActorViewState){
     if(!this.config.training&&a.definitionId==='censer'&&a.uid.startsWith('choir/'))
@@ -134,6 +157,7 @@ export class Foes {
     for(const a of this.arena.enemies.slice()){
       if(a.dead||a.statuses.anchor)continue;
       const def=this.defs.get(a.uid);if(!def)continue;
+      if(a.statuses.entering>0){a.aiState='入场';a.vx=0;a.vy=0;pose(a,a.stagger>0?'hurt':'idle');continue;}
       const graph=this.graphFights.get(a.uid);
       const observation={time,dt,self:a,player:this.arena.player,allies:this.arena.enemies,width:this.arena.width,
         difficulty:this.config.difficulty,threats};

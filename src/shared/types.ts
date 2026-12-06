@@ -114,8 +114,21 @@ export interface CombatEvent extends Partial<Vec3> {
  bladeSweep?: BladeContactSweep;
  data?: Record<string, number | string | boolean>;
 }
+export interface EncounterArrival {
+ id: string; x: number; y: number; tier?: EnemyTier; elite: boolean;
+}
+export interface EncounterSnapshot {
+ wave: number; total: number; remaining: number;
+ /** Null while the current wave is alive or the encounter is finished. */
+ nextIn: number | null;
+ arrivals: readonly EncounterArrival[];
+}
 export interface CombatSnapshot {
  time: number; width: number; player: ActorViewState; enemies: ActorViewState[];
+ encounter?: EncounterSnapshot;
+ /** Actual basic-magic elements and the paid cast that consumed a full set. */
+ mageMarks?: readonly Element[];
+ mageInfusion?:{moveId:string;name:string;marks:readonly Element[]};
  awakening?:{id:string;name:string;age:number};
  projectiles: ProjectileViewState[]; zones: ZoneViewState[]; combo: number; comboDamage: number;
  /** Read-only offer from the live, paid Frost Mirror cast, not a second action. */

@@ -32,7 +32,7 @@ function SkillSlot({label,index,skill,readout,laneHint,fastTouch}:{label:string;
  return <button type="button" className={'hot-slot '+(skill?'':'empty')} data-skill-state={readout?.state}
    onPointerDown={fastTouch?down:undefined} onClick={click}
    title={text??skill?.description??'学习传承后自由装配'} aria-description={text} aria-label={label+' '+(skill?.name||'空技能槽')}>
-   <kbd>{label}</kbd>{laneHint&&<span className="slot-lane-mark" aria-hidden="true">{laneHint.mark}</span>}{skill?<Icon id={skill.id}/>:<span className="empty-glyph">◇</span>}{readout&&<span className="slot-readout" aria-hidden="true">{readout.label}</span>}<span className="slot-title">{skill?.name||'空槽'}</span>
+   <kbd>{label}</kbd>{laneHint&&<span className="slot-lane-mark" aria-hidden="true">{laneHint.mark}</span>}{skill?<Icon id={skill.id}/>:<span className="empty-glyph">◇</span>}{readout&&<span className="slot-readout" aria-hidden="true">{readout.label}</span>}<span className="slot-title"><b>{skill?.name||'空槽'}</b>{skill&&<small data-skill-role={skill.role||undefined}>{skill.ultimate?'觉醒':skill.role||skill.branch}</small>}</span>
  </button>;
 }
 

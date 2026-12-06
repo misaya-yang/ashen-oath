@@ -81,7 +81,8 @@ function fromListener(e:Readonly<Partial<Vec3>>,listener?:ListenerFoot):readonly
 }
 export class Soundscape{
   private samples?:ImpactSamples;
-  private ctx:AudioContext|undefined;private bus:GainNode|undefined;private noise:AudioBuffer|undefined;
+  private ctx:AudioContext|undefined;private bus:GainNode|undefined;private musicBus:GainNode|undefined;
+  private limiter:DynamicsCompressorNode|undefined;private musicVoice=false;private duckUntil=0;private noise:AudioBuffer|undefined;
   private region='sanctuary';private boss=false;private step=0;private remaining=.2;private muted=false;private paused=false;
   private last=new Map<string,number>();
   private voices=new Set<AudioScheduledSourceNode>();
@@ -95,7 +96,13 @@ export class Soundscape{
     const ctx=manager?.context as AudioContext|undefined;
     if(!ctx||ctx.state!=='running')return false;
     this.ctx=ctx;this.bus=ctx.createGain();this.bus.gain.value=this.muted||this.paused?0:.34;
-    this.bus.connect(manager.destination||ctx.destination);
+    const output=manager.destination||ctx.destination;
+    if(typeof ctx.createDynamicsCompressor==='function'){
+      this.limiter=ctx.createDynamicsCompressor();this.limiter.threshold.value=-16;this.limiter.knee.value=12;
+      this.limiter.ratio.value=4;this.limiter.attack.value=.003;this.limiter.release.value=.18;
+      this.bus.connect(this.limiter);this.limiter.connect(output);
+    }else this.bus.connect(output);
+    this.musicBus=ctx.createGain();this.musicBus.gain.value=.74;this.musicBus.connect(this.bus);
     this.samples=new ImpactSamples(ctx,this.bus);
     this.noise=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.40),ctx.sampleRate);
     const out=this.noise.getChannelData(0);let seed=12345;
@@ -107,7 +114,7 @@ export class Soundscape{
     const at=ctx.currentTime+delay,osc=ctx.createOscillator(),amp=ctx.createGain();
     osc.type=wave;osc.frequency.setValueAtTime(freq,at);osc.frequency.exponentialRampToValueAtTime(Math.max(18,to),at+seconds);
     amp.gain.setValueAtTime(.0001,at);amp.gain.exponentialRampToValueAtTime(gain,at+Math.min(.017,seconds*.12));
-    amp.gain.exponentialRampToValueAtTime(.0001,at+seconds);osc.connect(amp);amp.connect(this.bus);
+    amp.gain.exponentialRampToValueAtTime(.0001,at+seconds);osc.connect(amp);amp.connect(this.musicVoice&&this.musicBus?this.musicBus:this.bus);
     this.voices.add(osc);osc.start(at);osc.stop(at+seconds+.012);osc.onended=()=>{this.voices.delete(osc);osc.disconnect();amp.disconnect();};
   }
   ringBell(tone:BellTone):void{
@@ -117,6 +124,16 @@ export class Soundscape{
     }else{
       this.note(421,413,.21,.11,'triangle');this.note(1136,1106,.115,.046,'sine');
     }
+  }
+  private musicNote(freq:number,to:number,seconds:number,gain:number,wave:OscillatorType='triangle',delay=0):void{
+    if(!this.musicBus){this.note(freq,to,seconds,gain,wave,delay);return;}
+    this.musicVoice=true;try{this.note(freq,to,seconds,gain,wave,delay);}finally{this.musicVoice=false;}
+  }
+  private duckMusic(depth:number,hold:number):void{
+    const ctx=this.ctx,gain=this.musicBus?.gain;if(!ctx||!gain)return;
+    const now=ctx.currentTime,until=now+hold;if(until<this.duckUntil)return;
+    this.duckUntil=until;gain.cancelScheduledValues?.(now);
+    gain.setTargetAtTime(depth,now,.012);gain.setTargetAtTime(.74,until,.09);
   }
   private rustle(freq:number,to:number,length:number,volume:number,quality=.68,pan=0):void{
     const ctx=this.ctx;if(!ctx||!this.bus||!this.noise)return;
@@ -160,6 +177,9 @@ export class Soundscape{
   private fade():void{if(this.ctx&&this.bus)this.bus.gain.setTargetAtTime(this.muted||this.paused?0:.34,this.ctx.currentTime,.025);}
   consume(events:readonly CombatEvent[],settings:VisualSettings,listener?:ListenerFoot):void{
     this.configure(settings);if(this.muted||!this.ready()){this.skyAirborne=false;this.ashFoot=undefined;return;}
+    const crest=events.find(e=>e.type==='parry'||e.type==='action'&&e.kind==='awakening'&&['formation','finisher'].includes(e.phase||'')||
+      e.type==='hit'&&['break','finisher','ultimate'].includes(String(e.data?.feel??'')));
+    if(crest)this.duckMusic(crest.type==='hit'?.43:.36,crest.type==='action'&&crest.phase==='formation'?.34:.16);
     // One mixed-contact sound per player/element is intentional, but the
     // order of enemy simulation must not hide a genuine guard break.
     const sameHit=(e:CombatEvent)=>e.time+':'+(e.phase||'')+':'+(e.element||'');
@@ -511,6 +531,9 @@ export class Soundscape{
         this.note(147,68,.28,.056,'sine',.046);
       }
       else if(e.type==='heal'){[392,494,588].forEach((f,i)=>this.note(f,f*1.01,.23,.044,'sine',i*.063));}
+      else if(e.type==='action'&&e.actorId==='player'&&e.moveId==='boss_execute'&&e.phase==='strike'&&e.kind==='beam'){
+        this.rustle(2350,680,.17,.15,1.32);this.note(620,1180,.18,.072,'triangle');
+      }
       else if(e.phase==='finisher'||e.type==='phase'){this.note(96,28,.38,.20,'sine');this.rustle(2600,260,.28,.28);}
       else if(committedSwallow(e)&&(e.phase==='release'||e.phase==='return')){
         if(e.phase==='release')this.rustle(1850,3180,.057,.052,1.25);
@@ -610,14 +633,15 @@ export class Soundscape{
     this.remaining-=dt;if(this.remaining>0)return;
     const [root,beat,scale]=themes[this.region]||themes.sanctuary;
     this.remaining=beat*(this.boss?.75:1);const i=this.step++,f=root*Math.pow(2,scale[i%scale.length]/12);
-    if(i%4===0){this.note(root*.5,root*.5,beat*2.4,.058,'sine');this.note(root*.75,root*.75,beat*2,.019,'sine');}
-    this.note(f*2,f*1.997,beat*.84,.037,'sine');
-    if(this.boss&&i%2===0)this.note(74,32,.15,.095,'sine');
+    if(i%4===0){this.musicNote(root*.5,root*.5,beat*2.4,.058,'sine');this.musicNote(root*.75,root*.75,beat*2,.019,'sine');}
+    this.musicNote(f*2,f*1.997,beat*.84,.037,'sine');
+    if(this.boss&&i%2===0)this.musicNote(74,32,.15,.095,'sine');
   }
   get activeVoices():number{return this.voices.size;}
   destroy():void{
     for(const voice of this.voices){try{voice.stop();}catch{/* It may have ended in the same audio quantum. */}voice.disconnect();}
     this.samples?.destroy();this.samples=undefined;
-    this.voices.clear();this.bus?.disconnect();this.bus=undefined;this.noise=undefined;this.ctx=undefined;this.last.clear();this.skyAirborne=false;this.ashFoot=undefined;
+    this.voices.clear();this.musicBus?.disconnect();this.bus?.disconnect();this.limiter?.disconnect();this.musicBus=undefined;this.limiter=undefined;
+    this.bus=undefined;this.noise=undefined;this.ctx=undefined;this.duckUntil=0;this.last.clear();this.skyAirborne=false;this.ashFoot=undefined;
   }
 }

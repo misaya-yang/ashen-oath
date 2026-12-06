@@ -135,7 +135,10 @@ function fightRoom(c:Campaign,seed:number,style:PlayStyle='adaptive',priority:st
     strikes:new Map(),hits:new Map(),windups:new Map(),dodges:0};
   for(let tick=0;tick<60*110;tick++){
     advance(c,sim,controller.input(sim.snapshot,book,rec),rec);
-    if(c.state.result||sim.snapshot.complete||!sim.snapshot.enemies.some(e=>!e.dead)){rec.outcome=c.state.result?.reason||'clear';break;}
+    const s=sim.snapshot,awaitingWave=!!s.encounter&&s.encounter.wave<s.encounter.total;
+    // A real reinforcement rest is not a clear room; keep using ordinary input
+    // until the next authored pack arrives. All progression assertions stay unchanged.
+    if(c.state.result||s.complete||!awaitingWave&&!s.enemies.some(e=>!e.dead)){rec.outcome=c.state.result?.reason||'clear';break;}
   }
   if(rec.outcome==='clear'){
     for(const item of (room.objects||[]).filter(o=>!c.state.run?.events[o.id])){walk(c,sim,rec,item);expect(c.inspectObject(item.id,sim.snapshot.player)).toBe(true);}

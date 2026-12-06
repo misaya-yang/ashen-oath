@@ -53,9 +53,18 @@ with sync_playwright() as pw:
         for event in page.evaluate('window.__ASHEN__.events()'):
             if event['type'] in ('phase','clear','kill','player-death') or (event.get('actorId')=='chief/chief' and event.get('phase') in ('windup','opening')) or event.get('moveId')=='boss_execute':
                 events[event['id']]=event
-        frame='phase-transition' if boss['statuses'].get('bossTransition',0)>1 else act.get('id') if phase=='startup' and boss['phase'] in (1,2) else None
+            if event.get('moveId')=='boss_execute' and event['type']=='hit' and 'execution' not in frames:
+                frames.add('execution');page.screenshot(path=str(args.output/'execution.jpg'),type='jpeg',quality=90)
+        if phase=='startup' and act.get('name'):
+            assert act['name'] in page.locator('.boss-hud').text_content(),(act,page.locator('.boss-hud').text_content())
+        frame='collapse' if boss['statuses'].get('bossCollapse',0)>.22 else 'phase-transition' if boss['statuses'].get('bossTransition',0)>1 else act.get('id') if phase=='startup' and boss['phase'] in (1,2) else None
         if frame and frame not in frames and len(frames)<24:
+            if frame in ('collapse','phase-transition'):page.clock.run_for(100)
             frames.add(frame);page.screenshot(path=str(args.output/(frame.replace(':','_')+'.jpg')),type='jpeg',quality=88)
+            if frame=='collapse':
+                assert '处决' in page.locator('.boss-hud').text_content()
+                assert '架势崩解' not in ''.join(page.locator('.toast').all_text_contents())
+            if frame=='phase-transition':assert '誓相更迭' in page.locator('.boss-hud').text_content()
             if args.verify_art:
                 actor=page.evaluate("window.__ASHEN__.art().find(a=>a.uid==='chief/chief')")
                 art_receipts[frame]=actor['geometry']['texture'] if actor else None
@@ -90,6 +99,7 @@ with sync_playwright() as pw:
     assert not errors,errors
     assert disposition and disposition['reason']=='victory',(disposition,trace[-5:])
     assert any(row[4]==2 for row in trace)
+    assert {'collapse','execution','phase-transition'}<=frames,(frames,trace[-5:])
     if args.verify_art:
         shown={k.split(':')[0] for k,v in art_receipts.items() if v and v.startswith('actor:v3_rootwarden:')}
         assert len(shown)>=3,(shown,art_receipts)

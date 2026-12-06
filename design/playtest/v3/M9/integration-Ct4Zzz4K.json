@@ -1,0 +1,272 @@
+{
+  "base": "67f4925d85694f5bf7534496df021e7a66fdb652",
+  "build": "Ct4Zzz4K",
+  "campaign": {
+    "waves": [
+      0,
+      1
+    ],
+    "preview": true,
+    "kills": [
+      "path/mob0",
+      "path/mob1",
+      "path/mob2",
+      "path/mob3",
+      "path/mob4",
+      "path/mob5"
+    ],
+    "earned": {
+      "xp": 70,
+      "runes": 70,
+      "sp": 0,
+      "drops": {
+        "soot_token": 1
+      }
+    },
+    "hp": 202,
+    "scriptedFrames": 160
+  },
+  "mageMarks": {
+    "samples": [
+      {
+        "move": "mage_spark",
+        "marks": [
+          "fire"
+        ],
+        "infusion": null
+      },
+      {
+        "move": "mage_twin",
+        "marks": [
+          "fire",
+          "frost"
+        ],
+        "infusion": null
+      },
+      {
+        "move": "mage_orb",
+        "marks": [
+          "fire",
+          "frost",
+          "lightning"
+        ],
+        "infusion": null
+      }
+    ],
+    "infusion": {
+      "moveId": "hearth_pillar",
+      "name": "引炉柱",
+      "marks": [
+        "fire",
+        "frost",
+        "lightning"
+      ]
+    },
+    "errors": [],
+    "bad": [],
+    "audio": {
+      "state": "running",
+      "sampleRate": 48000,
+      "currentTime": 3.472
+    }
+  },
+  "mageExecution": {
+    "start": {
+      "x": 555.0385088978176,
+      "y": 381.57194912030513,
+      "z": 0,
+      "actorId": "player",
+      "moveId": "boss_execute",
+      "kind": "heavy",
+      "phase": "start",
+      "dir": 1,
+      "text": "星锁破誓",
+      "duration": 0.65,
+      "targetX": 666.245108384722,
+      "targetY": 372.4615602585558,
+      "element": "lightning",
+      "data": {
+        "startup": 0.13,
+        "active": 0.16,
+        "recovery": 0.36
+      },
+      "type": "action",
+      "id": 632,
+      "time": 33.64999999999937
+    },
+    "strike": {
+      "x": 555.0385088978176,
+      "y": 381.57194912030513,
+      "z": 0,
+      "actorId": "player",
+      "moveId": "boss_execute",
+      "phase": "strike",
+      "kind": "beam",
+      "dir": 1,
+      "targetX": 666.245108384722,
+      "targetY": 372.4615602585558,
+      "element": "lightning",
+      "heavy": true,
+      "type": "action",
+      "id": 633,
+      "time": 33.7833333333327
+    },
+    "hit": {
+      "x": 666.245108384722,
+      "y": 372.4615602585558,
+      "z": 57,
+      "actorId": "player",
+      "targetId": "chief/chief",
+      "moveId": "boss_execute",
+      "element": "lightning",
+      "amount": 254,
+      "dir": 1,
+      "heavy": true,
+      "targetX": 666.245108384722,
+      "targetY": 372.4615602585558,
+      "data": {
+        "secondary": false,
+        "targetVisual": "rootwarden",
+        "opening": true,
+        "blocked": false,
+        "impact": "heavy",
+        "feel": "break",
+        "material": "wood"
+      },
+      "type": "hit",
+      "id": 634,
+      "time": 33.7833333333327
+    },
+    "frames": [
+      "collapse",
+      "execution"
+    ],
+    "errors": []
+  },
+  "herl": {
+    "result": {
+      "xp": 401,
+      "runes": 1492,
+      "sp": 4,
+      "drops": {
+        "soot_token": 3,
+        "camp_clasp": 1,
+        "rootseal": 1
+      },
+      "runId": "run-1",
+      "dungeon": "rootcourt",
+      "town": "sanctuary",
+      "reason": "victory",
+      "grade": "S",
+      "first": true,
+      "bonusXP": 98,
+      "bonusRunes": 64,
+      "entryLevel": 1,
+      "level": 3,
+      "visited": 3,
+      "totalRooms": 4,
+      "maxCombo": 17,
+      "damageTaken": 77,
+      "seconds": 27.933333333333028,
+      "mission": "q1"
+    },
+    "frames": [
+      "armor_charge",
+      "chop_triple",
+      "chop_triple:lift",
+      "chop_triple:return",
+      "collapse",
+      "execution",
+      "grab",
+      "phase-transition",
+      "root_lunge",
+      "thorn_crown"
+    ],
+    "errors": []
+  },
+  "performance": {
+    "scenario": "wave-mage",
+    "renderer": {
+      "phaser": "4.2.1",
+      "type": 2,
+      "webgl": true,
+      "maxTextureSize": 16384,
+      "maxTextures": 4,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+    },
+    "raf": {
+      "count": 476,
+      "seconds": 7.933,
+      "meanMs": 16.665966386554622,
+      "fps": 60.00252111433253,
+      "p50Ms": 16.69999999999891,
+      "p95Ms": 16.700000000000728,
+      "p99Ms": 16.80000000000109,
+      "maxMs": 16.80000000000109,
+      "over20Ms": 0,
+      "over34Ms": 0,
+      "over50Ms": 0,
+      "worst": [
+        {
+          "t": 8315.2,
+          "dt": 16.80000000000109
+        },
+        {
+          "t": 8365.2,
+          "dt": 16.80000000000109
+        },
+        {
+          "t": 10065.1,
+          "dt": 16.80000000000109
+        },
+        {
+          "t": 12281.7,
+          "dt": 16.80000000000109
+        },
+        {
+          "t": 12531.7,
+          "dt": 16.80000000000109
+        },
+        {
+          "t": 12831.7,
+          "dt": 16.80000000000109
+        },
+        {
+          "t": 6848.6,
+          "dt": 16.800000000000182
+        },
+        {
+          "t": 6948.6,
+          "dt": 16.800000000000182
+        }
+      ]
+    },
+    "game": {
+      "frameP50": 16.7,
+      "frameP95": 16.8,
+      "updateP50": 0.4,
+      "updateP95": 1,
+      "objects": 61,
+      "peakObjects": 85,
+      "transitions": 1,
+      "samples": 817
+    },
+    "longTasks": [],
+    "shaderStalls": [
+      {
+        "duration": 3.4000000953674316,
+        "name": "STANDARD__TexCoordOut_4TexCount_GetTexture4_Tint__VERTEX"
+      },
+      {
+        "duration": 2.0999999046325684,
+        "name": "FLAT___VERTEX"
+      }
+    ],
+    "audio": {
+      "state": "running",
+      "sampleRate": 48000,
+      "currentTime": 14.512
+    },
+    "errors": []
+  }
+}

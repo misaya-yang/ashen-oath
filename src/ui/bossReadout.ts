@@ -1,10 +1,12 @@
 import type {ActorViewState,ZoneViewState} from '../shared/types';
 import {awaitingBellTail,currentBellDanger} from '../game/vfx/bellWarning';
 
-export function bossReadout(boss:Pick<ActorViewState,'phase'|'stagger'|'statuses'>,phaseTwo?:string):string{
+export function bossReadout(boss:Pick<ActorViewState,'phase'|'stagger'|'statuses'>&Partial<Pick<ActorViewState,'action'>>,phaseTwo?:string):string{
+ if(boss.statuses.bossTransition>0)return '誓相更迭 · '+(phaseTwo||'第二誓相');
  if(boss.statuses.opening>0)return '露出破绽 · 现在反击';
  // Brief phase pauses and recoil do not, by themselves, mean the stance broke.
  if(boss.statuses.breakGuard>0&&boss.stagger>0)return '架势崩解 · 抓住反击窗口';
+ if(boss.action?.phase==='startup')return boss.action.name+' · 起势';
  return boss.phase===2?(phaseTwo||'第二誓相'):'第一誓相';
 }
 

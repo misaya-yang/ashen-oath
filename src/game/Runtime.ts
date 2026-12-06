@@ -39,7 +39,7 @@ class Runtime {
  private crossingRoom=false;
  private navigation:((key:string)=>void)|null=null;
  private listeners=new Set<()=>void>();
- private serial=0;private panelSerial=0;private publishTime=0;private toastTimer:ReturnType<typeof setTimeout>|null=null;
+ private serial=0;private panelSerial=0;private publishTime=0;private timingCursor=0;private toastTimer:ReturnType<typeof setTimeout>|null=null;
  private view:UiState={revision:0,screen:'loading',campaign:null,combat:null,panels:[],interaction:null,training:false,imprintCue:null,wardAbsorbUntil:0,loading:0,focused:true,message:null,toast:null,scene:'Boot',hasSave:false};
  readonly timings:{frame:number[];update:number[];objects:number;peakObjects:number;transitions:number}={frame:[],update:[],objects:0,peakObjects:0,transitions:0};
  readonly combatLog:CombatEvent[]=[];
@@ -227,6 +227,10 @@ class Runtime {
   let mirrorChanged=this.view.combat?.mirrorCounter!==battle.mirrorCounter||
    this.view.combat?.mirrorFenceChoice!==battle.mirrorFenceChoice;
   const groundLesson=this.firstGroundLesson()?battle.groundLesson:undefined;
+  const bossBeat=events.some(e=>{
+   const actor=e.actorId?enemies.find(a=>a.uid===e.actorId):undefined;
+   return actor?.boss&&(e.type==='phase'||e.type==='action'&&(e.phase==='windup'||e.kind==='boss-collapse'));
+  });
   if(c.state.classId==='mage'&&!player.dead){
    const absorb=events.find(e=>e.actorId===player.uid&&e.type==='action'&&e.phase==='ward-absorb'&&e.kind==='ward'&&e.moveId==='ward'&&(e.amount??0)>0);
    // This is a view receipt, not a parry or an action. Keep the same live
@@ -238,7 +242,7 @@ class Runtime {
     this.view.mirrorSpentBranch=spent.data?.mirrorBranch==='fence'?'fence':'needle';mirrorChanged=true;
    }
   }
-  if(this.training){if(mirrorChanged)this.publish();return;}
+  if(this.training){if(mirrorChanged||bossBeat)this.publish();return;}
   // Moving casts keep their cast pose. Count intended travel, not a pose name,
   // a key held against a wall, or an involuntary knockback.
   if(!player.dead&&player.stagger<=0&&!player.statuses.down&&!player.statuses.stand&&intendedTravel>.01)c.markTutorial('move');
@@ -266,10 +270,15 @@ class Runtime {
    if(event.type==='player-death')c.finishRun('death');
   }
   if(c.state.level>before){sim.applyLoadout(c.getLoadout());this.toast('誓阶 '+before+' → '+c.state.level+' · 获得 '+(c.state.level-before)+' 悟点，按 N 学习新传承');}
-  if(mirrorChanged||this.view.groundLesson!==groundLesson)this.publish(); // Read branches on their real beat, not the 90ms HUD throttle.
+  if(mirrorChanged||bossBeat||this.view.groundLesson!==groundLesson)this.publish(); // Read branches and boss commitments on their real beat, not the 90ms HUD throttle.
   // The Scene keeps the final hit and authored fall visible before changing view.
  }
- metric(frame:number,cost:number,objects:number){for(const [key,value] of [['frame',frame],['update',cost]] as const){this.timings[key].push(value);if(this.timings[key].length>3600)this.timings[key].shift();}this.timings.objects=objects;this.timings.peakObjects=Math.max(this.timings.peakObjects,objects);}
+ metric(frame:number,cost:number,objects:number){
+  // Quantiles do not depend on insertion order. Overwrite the oldest slot
+  // instead of shifting two 3,600-item arrays on every frame after a minute.
+  const at=this.timingCursor;this.timings.frame[at]=frame;this.timings.update[at]=cost;
+  this.timingCursor=(at+1)%3600;this.timings.objects=objects;this.timings.peakObjects=Math.max(this.timings.peakObjects,objects);
+ }
  private command=(command:UiCommand)=>{
   if(this.view.screen==='loading'||this.view.screen==='title')return;
   if(command==='pause'){

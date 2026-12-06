@@ -120,7 +120,7 @@ function clearRoom(c:Campaign,expectedWaves:number){
       const targets=sim.enemies.filter(e=>!e.dead);
       expect([...new Set(targets.map(e=>e.statuses.pack))]).toEqual([wave]);seen.add(wave);
       for(const t of targets)sim.hit(t,{amount:1e4,poise:90,attacker:sim.player,move:'test-hit',dir:1,element:'physical',piercesGuard:true});
-      for(let i=0;i<24;i++){
+      for(let i=0;i<90;i++){
         sim.update(1/60,EMPTY_INPUT);
         for(const e of sim.drainEvents()){
           if(e.type==='kill')expect(c.recordKill(e.targetId!,String(e.data?.definitionId))).toBe(true);

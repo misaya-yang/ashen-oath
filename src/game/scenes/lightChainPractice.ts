@@ -21,7 +21,7 @@ export class LightChainPractice{
   return this.beats.map((b,i)=>names[i]+' '+mark[b]).join('　')+'　实伤 '+this.damage;
  }
  text(){
-  return ['六段轻击 · 走近缠根骑士，连按或长按轻击 · T 复位',this.line(),
+  return ['六段轻击 · 走近缠根骑士，连按轻击；按住则蓄力 · T 复位',this.line(),
     ...(this.previous?['上轮　'+this.previous]:[])].join('\n');
  }
  consume(events:readonly CombatEvent[]):boolean{

@@ -1,0 +1,1105 @@
+{
+  "frames": {
+    "BhIA0E6N": [
+      {
+        "art": {
+          "uid": "player",
+          "pose": "attack",
+          "action": {
+            "id": "ground_3",
+            "name": "\u8d2f\u6b65",
+            "kind": "light",
+            "phase": "startup",
+            "elapsed": 0,
+            "duration": 0.355,
+            "startup": 0.096,
+            "active": 0.094,
+            "recovery": 0.165,
+            "dir": 1,
+            "hit": false,
+            "progress": 0
+          },
+          "geometry": {
+            "texture": "actor:v3_hero_sword:ground_3",
+            "frame": 0,
+            "gpuTexture": "actor:v3_hero_sword:ground_3",
+            "gpuFrame": "0",
+            "gpuSourceIndex": 0,
+            "clip": "v3_ground_3",
+            "footX": 206.00000000000006,
+            "footY": 445,
+            "originX": 167,
+            "originY": 405,
+            "scale": 0.3681592039800995,
+            "dir": 1,
+            "hand": {
+              "x": 211.15422885572144,
+              "y": 385.35820895522386
+            },
+            "tip": {
+              "x": 260.11940298507466,
+              "y": 424.0149253731343
+            },
+            "emit": {
+              "x": 260.11940298507466,
+              "y": 424.0149253731343
+            },
+            "source": {
+              "hand": [
+                181,
+                243
+              ],
+              "tip": [
+                314,
+                348
+              ],
+              "emit": [
+                314,
+                348
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "actor:v3_hero_sword:ground_3",
+            "frame": 0,
+            "x": 206.00000000000006,
+            "y": 445,
+            "originX": 0.2889273356401384,
+            "originY": 0.8980044345898004,
+            "scaleX": 0.3681592039800995,
+            "scaleY": 0.3681592039800995,
+            "flipX": false,
+            "visible": true
+          }
+        },
+        "time": 0.733333333333334,
+        "y": 445,
+        "x": 206.00000000000006,
+        "action": {
+          "id": "ground_3",
+          "name": "\u8d2f\u6b65",
+          "kind": "light",
+          "phase": "startup",
+          "elapsed": 0,
+          "duration": 0.355,
+          "startup": 0.096,
+          "active": 0.094,
+          "recovery": 0.165,
+          "dir": 1,
+          "hit": false,
+          "progress": 0
+        }
+      },
+      {
+        "art": {
+          "uid": "player",
+          "pose": "attack",
+          "action": {
+            "id": "ground_3",
+            "name": "\u8d2f\u6b65",
+            "kind": "light",
+            "phase": "active",
+            "elapsed": 0.09999999999999999,
+            "duration": 0.355,
+            "startup": 0.096,
+            "active": 0.094,
+            "recovery": 0.165,
+            "dir": 1,
+            "hit": false,
+            "progress": 0.28169014084507044
+          },
+          "geometry": {
+            "texture": "actor:v3_hero_sword:ground_3",
+            "frame": 2,
+            "gpuTexture": "actor:v3_hero_sword:ground_3",
+            "gpuFrame": "2",
+            "gpuSourceIndex": 0,
+            "clip": "v3_ground_3",
+            "footX": 241.90470801267543,
+            "footY": 445,
+            "originX": 167,
+            "originY": 405,
+            "scale": 0.3681592039800995,
+            "dir": 1,
+            "hand": {
+              "x": 335.78530502760077,
+              "y": 364.0049751243781
+            },
+            "tip": {
+              "x": 385.48679756491424,
+              "y": 363.636815920398
+            },
+            "emit": {
+              "x": 385.48679756491424,
+              "y": 363.636815920398
+            },
+            "source": {
+              "hand": [
+                422,
+                185
+              ],
+              "tip": [
+                557,
+                184
+              ],
+              "emit": [
+                557,
+                184
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "actor:v3_hero_sword:ground_3",
+            "frame": 2,
+            "x": 241.90470801267543,
+            "y": 445,
+            "originX": 0.2889273356401384,
+            "originY": 0.8980044345898004,
+            "scaleX": 0.3902487562189055,
+            "scaleY": 0.3460696517412935,
+            "flipX": false,
+            "visible": true
+          }
+        },
+        "time": 0.8333333333333343,
+        "y": 445,
+        "x": 241.90470801267543,
+        "action": {
+          "id": "ground_3",
+          "name": "\u8d2f\u6b65",
+          "kind": "light",
+          "phase": "active",
+          "elapsed": 0.09999999999999999,
+          "duration": 0.355,
+          "startup": 0.096,
+          "active": 0.094,
+          "recovery": 0.165,
+          "dir": 1,
+          "hit": false,
+          "progress": 0.28169014084507044
+        }
+      },
+      {
+        "art": {
+          "uid": "player",
+          "pose": "attack",
+          "action": {
+            "id": "ground_3",
+            "name": "\u8d2f\u6b65",
+            "kind": "light",
+            "phase": "recovery",
+            "elapsed": 0.19999999999999998,
+            "duration": 0.355,
+            "startup": 0.096,
+            "active": 0.094,
+            "recovery": 0.165,
+            "dir": 1,
+            "hit": false,
+            "progress": 0.5633802816901409
+          },
+          "geometry": {
+            "texture": "actor:v3_hero_sword:ground_3",
+            "frame": 4,
+            "gpuTexture": "actor:v3_hero_sword:ground_3",
+            "gpuFrame": "4",
+            "gpuSourceIndex": 0,
+            "clip": "v3_ground_3",
+            "footX": 248.99999999999997,
+            "footY": 445,
+            "originX": 167,
+            "originY": 405,
+            "scale": 0.3681592039800995,
+            "dir": 1,
+            "hand": {
+              "x": 287.6567164179104,
+              "y": 380.2039800995025
+            },
+            "tip": {
+              "x": 349.5074626865671,
+              "y": 389.40796019900495
+            },
+            "emit": {
+              "x": 349.5074626865671,
+              "y": 389.40796019900495
+            },
+            "source": {
+              "hand": [
+                272,
+                229
+              ],
+              "tip": [
+                440,
+                254
+              ],
+              "emit": [
+                440,
+                254
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "actor:v3_hero_sword:ground_3",
+            "frame": 4,
+            "x": 248.99999999999997,
+            "y": 445,
+            "originX": 0.2889273356401384,
+            "originY": 0.8980044345898004,
+            "scaleX": 0.3681592039800995,
+            "scaleY": 0.3681592039800995,
+            "flipX": false,
+            "visible": true
+          }
+        },
+        "time": 0.9333333333333346,
+        "y": 445,
+        "x": 248.99999999999997,
+        "action": {
+          "id": "ground_3",
+          "name": "\u8d2f\u6b65",
+          "kind": "light",
+          "phase": "recovery",
+          "elapsed": 0.19999999999999998,
+          "duration": 0.355,
+          "startup": 0.096,
+          "active": 0.094,
+          "recovery": 0.165,
+          "dir": 1,
+          "hit": false,
+          "progress": 0.5633802816901409
+        }
+      },
+      {
+        "art": {
+          "uid": "player",
+          "pose": "attack",
+          "action": {
+            "id": "ground_6",
+            "name": "\u65ad\u8a93",
+            "kind": "light",
+            "phase": "startup",
+            "elapsed": 0,
+            "duration": 0.523,
+            "startup": 0.157,
+            "active": 0.116,
+            "recovery": 0.25,
+            "dir": 1,
+            "hit": false,
+            "progress": 0
+          },
+          "geometry": {
+            "texture": "actor:v3_hero_sword:ground_6",
+            "frame": 0,
+            "gpuTexture": "actor:v3_hero_sword:ground_6",
+            "gpuFrame": "0",
+            "gpuSourceIndex": 0,
+            "clip": "v3_ground_6",
+            "footX": 288.0000000000001,
+            "footY": 445,
+            "originX": 247,
+            "originY": 393,
+            "scale": 0.37948717948717947,
+            "dir": 1,
+            "hand": {
+              "x": 295.21025641025653,
+              "y": 402.87692307692305
+            },
+            "tip": {
+              "x": 237.14871794871806,
+              "y": 422.98974358974357
+            },
+            "emit": {
+              "x": 237.14871794871806,
+              "y": 422.98974358974357
+            },
+            "source": {
+              "hand": [
+                266,
+                282
+              ],
+              "tip": [
+                113,
+                335
+              ],
+              "emit": [
+                113,
+                335
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "actor:v3_hero_sword:ground_6",
+            "frame": 0,
+            "x": 288.0000000000001,
+            "y": 445,
+            "originX": 0.39206349206349206,
+            "originY": 0.9515738498789347,
+            "scaleX": 0.37948717948717947,
+            "scaleY": 0.37948717948717947,
+            "flipX": false,
+            "visible": true
+          }
+        },
+        "time": 1.7999999999999985,
+        "y": 445,
+        "x": 288.0000000000001,
+        "action": {
+          "id": "ground_6",
+          "name": "\u65ad\u8a93",
+          "kind": "light",
+          "phase": "startup",
+          "elapsed": 0,
+          "duration": 0.523,
+          "startup": 0.157,
+          "active": 0.116,
+          "recovery": 0.25,
+          "dir": 1,
+          "hit": false,
+          "progress": 0
+        }
+      },
+      {
+        "art": {
+          "uid": "player",
+          "pose": "attack",
+          "action": {
+            "id": "ground_6",
+            "name": "\u65ad\u8a93",
+            "kind": "light",
+            "phase": "active",
+            "elapsed": 0.16666666666666666,
+            "duration": 0.523,
+            "startup": 0.157,
+            "active": 0.116,
+            "recovery": 0.25,
+            "dir": 1,
+            "hit": false,
+            "progress": 0.318674314850223
+          },
+          "geometry": {
+            "texture": "actor:v3_hero_sword:ground_6",
+            "frame": 3,
+            "gpuTexture": "actor:v3_hero_sword:ground_6",
+            "gpuFrame": "3",
+            "gpuSourceIndex": 0,
+            "clip": "v3_ground_6",
+            "footX": 300.48041666666677,
+            "footY": 445,
+            "originX": 247,
+            "originY": 393,
+            "scale": 0.37948717948717947,
+            "dir": 1,
+            "hand": {
+              "x": 388.9009294871796,
+              "y": 414.26153846153846
+            },
+            "tip": {
+              "x": 433.3009294871796,
+              "y": 444.24102564102566
+            },
+            "emit": {
+              "x": 433.3009294871796,
+              "y": 444.24102564102566
+            },
+            "source": {
+              "hand": [
+                480,
+                312
+              ],
+              "tip": [
+                597,
+                391
+              ],
+              "emit": [
+                597,
+                391
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "actor:v3_hero_sword:ground_6",
+            "frame": 3,
+            "x": 300.48041666666677,
+            "y": 445,
+            "originX": 0.39206349206349206,
+            "originY": 0.9515738498789347,
+            "scaleX": 0.40225641025641024,
+            "scaleY": 0.3567179487179487,
+            "flipX": false,
+            "visible": true
+          }
+        },
+        "time": 1.9666666666666646,
+        "y": 445,
+        "x": 300.48041666666677,
+        "action": {
+          "id": "ground_6",
+          "name": "\u65ad\u8a93",
+          "kind": "light",
+          "phase": "active",
+          "elapsed": 0.16666666666666666,
+          "duration": 0.523,
+          "startup": 0.157,
+          "active": 0.116,
+          "recovery": 0.25,
+          "dir": 1,
+          "hit": false,
+          "progress": 0.318674314850223
+        }
+      },
+      {
+        "art": {
+          "uid": "player",
+          "pose": "attack",
+          "action": {
+            "id": "ground_6",
+            "name": "\u65ad\u8a93",
+            "kind": "light",
+            "phase": "recovery",
+            "elapsed": 0.2833333333333333,
+            "duration": 0.523,
+            "startup": 0.157,
+            "active": 0.116,
+            "recovery": 0.25,
+            "dir": 1,
+            "hit": true,
+            "progress": 0.5417463352453792
+          },
+          "geometry": {
+            "texture": "actor:v3_hero_sword:ground_6",
+            "frame": 5,
+            "gpuTexture": "actor:v3_hero_sword:ground_6",
+            "gpuFrame": "5",
+            "gpuSourceIndex": 0,
+            "clip": "v3_ground_6",
+            "footX": 321.0000000000001,
+            "footY": 445,
+            "originX": 247,
+            "originY": 393,
+            "scale": 0.37948717948717947,
+            "dir": 1,
+            "hand": {
+              "x": 386.271794871795,
+              "y": 385.42051282051284
+            },
+            "tip": {
+              "x": 432.94871794871807,
+              "y": 415.4
+            },
+            "emit": {
+              "x": 432.94871794871807,
+              "y": 415.4
+            },
+            "source": {
+              "hand": [
+                419,
+                236
+              ],
+              "tip": [
+                542,
+                315
+              ],
+              "emit": [
+                542,
+                315
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "actor:v3_hero_sword:ground_6",
+            "frame": 5,
+            "x": 321.0000000000001,
+            "y": 445,
+            "originX": 0.39206349206349206,
+            "originY": 0.9515738498789347,
+            "scaleX": 0.37948717948717947,
+            "scaleY": 0.37948717948717947,
+            "flipX": false,
+            "visible": true
+          }
+        },
+        "time": 2.083333333333331,
+        "y": 445,
+        "x": 321.0000000000001,
+        "action": {
+          "id": "ground_6",
+          "name": "\u65ad\u8a93",
+          "kind": "light",
+          "phase": "recovery",
+          "elapsed": 0.2833333333333333,
+          "duration": 0.523,
+          "startup": 0.157,
+          "active": 0.116,
+          "recovery": 0.25,
+          "dir": 1,
+          "hit": true,
+          "progress": 0.5417463352453792
+        }
+      }
+    ],
+    "BDL9R5D5": [
+      {
+        "art": {
+          "uid": "player",
+          "pose": "attack",
+          "action": {
+            "id": "ground_3",
+            "name": "\u8d2f\u6b65",
+            "kind": "light",
+            "phase": "startup",
+            "elapsed": 0,
+            "duration": 0.355,
+            "startup": 0.096,
+            "active": 0.094,
+            "recovery": 0.165,
+            "dir": 1,
+            "hit": false,
+            "progress": 0
+          },
+          "geometry": {
+            "texture": "actor:v3_hero_sword:ground_3",
+            "frame": 0,
+            "gpuTexture": "actor:v3_hero_sword:ground_3",
+            "gpuFrame": "0",
+            "gpuSourceIndex": 0,
+            "clip": "v3_ground_3",
+            "footX": 206.00000000000006,
+            "footY": 445,
+            "originX": 167,
+            "originY": 405,
+            "scale": 0.3681592039800995,
+            "dir": 1,
+            "hand": {
+              "x": 211.15422885572144,
+              "y": 385.35820895522386
+            },
+            "tip": {
+              "x": 260.11940298507466,
+              "y": 424.0149253731343
+            },
+            "emit": {
+              "x": 260.11940298507466,
+              "y": 424.0149253731343
+            },
+            "source": {
+              "hand": [
+                181,
+                243
+              ],
+              "tip": [
+                314,
+                348
+              ],
+              "emit": [
+                314,
+                348
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "actor:v3_hero_sword:ground_3",
+            "frame": 0,
+            "x": 206.00000000000006,
+            "y": 445,
+            "originX": 0.2889273356401384,
+            "originY": 0.8980044345898004,
+            "scaleX": 0.3681592039800995,
+            "scaleY": 0.3681592039800995,
+            "flipX": false,
+            "visible": true
+          }
+        },
+        "time": 0.7833333333333341,
+        "y": 445,
+        "x": 206.00000000000006,
+        "action": {
+          "id": "ground_3",
+          "name": "\u8d2f\u6b65",
+          "kind": "light",
+          "phase": "startup",
+          "elapsed": 0,
+          "duration": 0.355,
+          "startup": 0.096,
+          "active": 0.094,
+          "recovery": 0.165,
+          "dir": 1,
+          "hit": false,
+          "progress": 0
+        }
+      },
+      {
+        "art": {
+          "uid": "player",
+          "pose": "attack",
+          "action": {
+            "id": "ground_3",
+            "name": "\u8d2f\u6b65",
+            "kind": "light",
+            "phase": "active",
+            "elapsed": 0.11666666666666665,
+            "duration": 0.355,
+            "startup": 0.096,
+            "active": 0.094,
+            "recovery": 0.165,
+            "dir": 1,
+            "hit": false,
+            "progress": 0.32863849765258213
+          },
+          "geometry": {
+            "texture": "actor:v3_hero_sword:ground_3",
+            "frame": 2,
+            "gpuTexture": "actor:v3_hero_sword:ground_3",
+            "gpuFrame": "2",
+            "gpuSourceIndex": 0,
+            "clip": "v3_ground_3",
+            "footX": 244.28927116342237,
+            "footY": 445,
+            "originX": 167,
+            "originY": 405,
+            "scale": 0.3681592039800995,
+            "dir": 1,
+            "hand": {
+              "x": 338.16986817834777,
+              "y": 364.0049751243781
+            },
+            "tip": {
+              "x": 387.8713607156612,
+              "y": 363.636815920398
+            },
+            "emit": {
+              "x": 387.8713607156612,
+              "y": 363.636815920398
+            },
+            "source": {
+              "hand": [
+                422,
+                185
+              ],
+              "tip": [
+                557,
+                184
+              ],
+              "emit": [
+                557,
+                184
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "actor:v3_hero_sword:ground_3",
+            "frame": 2,
+            "x": 244.28927116342237,
+            "y": 445,
+            "originX": 0.2889273356401384,
+            "originY": 0.8980044345898004,
+            "scaleX": 0.3902487562189055,
+            "scaleY": 0.3460696517412935,
+            "flipX": false,
+            "visible": true
+          }
+        },
+        "time": 0.9000000000000011,
+        "y": 445,
+        "x": 244.28927116342237,
+        "action": {
+          "id": "ground_3",
+          "name": "\u8d2f\u6b65",
+          "kind": "light",
+          "phase": "active",
+          "elapsed": 0.11666666666666665,
+          "duration": 0.355,
+          "startup": 0.096,
+          "active": 0.094,
+          "recovery": 0.165,
+          "dir": 1,
+          "hit": false,
+          "progress": 0.32863849765258213
+        }
+      },
+      {
+        "art": {
+          "uid": "player",
+          "pose": "attack",
+          "action": {
+            "id": "ground_3",
+            "name": "\u8d2f\u6b65",
+            "kind": "light",
+            "phase": "recovery",
+            "elapsed": 0.19999999999999998,
+            "duration": 0.355,
+            "startup": 0.096,
+            "active": 0.094,
+            "recovery": 0.165,
+            "dir": 1,
+            "hit": false,
+            "progress": 0.5633802816901409
+          },
+          "geometry": {
+            "texture": "actor:v3_hero_sword:ground_3",
+            "frame": 4,
+            "gpuTexture": "actor:v3_hero_sword:ground_3",
+            "gpuFrame": "4",
+            "gpuSourceIndex": 0,
+            "clip": "v3_ground_3",
+            "footX": 248.99999999999997,
+            "footY": 445,
+            "originX": 167,
+            "originY": 405,
+            "scale": 0.3681592039800995,
+            "dir": 1,
+            "hand": {
+              "x": 287.6567164179104,
+              "y": 380.2039800995025
+            },
+            "tip": {
+              "x": 349.5074626865671,
+              "y": 389.40796019900495
+            },
+            "emit": {
+              "x": 349.5074626865671,
+              "y": 389.40796019900495
+            },
+            "source": {
+              "hand": [
+                272,
+                229
+              ],
+              "tip": [
+                440,
+                254
+              ],
+              "emit": [
+                440,
+                254
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "actor:v3_hero_sword:ground_3",
+            "frame": 4,
+            "x": 248.99999999999997,
+            "y": 445,
+            "originX": 0.2889273356401384,
+            "originY": 0.8980044345898004,
+            "scaleX": 0.3681592039800995,
+            "scaleY": 0.3681592039800995,
+            "flipX": false,
+            "visible": true
+          }
+        },
+        "time": 0.9833333333333347,
+        "y": 445,
+        "x": 248.99999999999997,
+        "action": {
+          "id": "ground_3",
+          "name": "\u8d2f\u6b65",
+          "kind": "light",
+          "phase": "recovery",
+          "elapsed": 0.19999999999999998,
+          "duration": 0.355,
+          "startup": 0.096,
+          "active": 0.094,
+          "recovery": 0.165,
+          "dir": 1,
+          "hit": false,
+          "progress": 0.5633802816901409
+        }
+      },
+      {
+        "art": {
+          "uid": "player",
+          "pose": "attack",
+          "action": {
+            "id": "ground_6",
+            "name": "\u65ad\u8a93",
+            "kind": "light",
+            "phase": "startup",
+            "elapsed": 0,
+            "duration": 0.523,
+            "startup": 0.157,
+            "active": 0.116,
+            "recovery": 0.25,
+            "dir": 1,
+            "hit": false,
+            "progress": 0
+          },
+          "geometry": {
+            "texture": "actor:v3_hero_sword:ground_6",
+            "frame": 0,
+            "gpuTexture": "actor:v3_hero_sword:ground_6",
+            "gpuFrame": "0",
+            "gpuSourceIndex": 0,
+            "clip": "v3_ground_6",
+            "footX": 288.0000000000001,
+            "footY": 445,
+            "originX": 247,
+            "originY": 393,
+            "scale": 0.37948717948717947,
+            "dir": 1,
+            "hand": {
+              "x": 295.21025641025653,
+              "y": 402.87692307692305
+            },
+            "tip": {
+              "x": 237.14871794871806,
+              "y": 422.98974358974357
+            },
+            "emit": {
+              "x": 237.14871794871806,
+              "y": 422.98974358974357
+            },
+            "source": {
+              "hand": [
+                266,
+                282
+              ],
+              "tip": [
+                113,
+                335
+              ],
+              "emit": [
+                113,
+                335
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "actor:v3_hero_sword:ground_6",
+            "frame": 0,
+            "x": 288.0000000000001,
+            "y": 445,
+            "originX": 0.39206349206349206,
+            "originY": 0.9515738498789347,
+            "scaleX": 0.37948717948717947,
+            "scaleY": 0.37948717948717947,
+            "flipX": false,
+            "visible": true
+          }
+        },
+        "time": 1.866666666666665,
+        "y": 445,
+        "x": 288.0000000000001,
+        "action": {
+          "id": "ground_6",
+          "name": "\u65ad\u8a93",
+          "kind": "light",
+          "phase": "startup",
+          "elapsed": 0,
+          "duration": 0.523,
+          "startup": 0.157,
+          "active": 0.116,
+          "recovery": 0.25,
+          "dir": 1,
+          "hit": false,
+          "progress": 0
+        }
+      },
+      {
+        "art": {
+          "uid": "player",
+          "pose": "attack",
+          "action": {
+            "id": "ground_6",
+            "name": "\u65ad\u8a93",
+            "kind": "light",
+            "phase": "active",
+            "elapsed": 0.16666666666666666,
+            "duration": 0.523,
+            "startup": 0.157,
+            "active": 0.116,
+            "recovery": 0.25,
+            "dir": 1,
+            "hit": false,
+            "progress": 0.318674314850223
+          },
+          "geometry": {
+            "texture": "actor:v3_hero_sword:ground_6",
+            "frame": 3,
+            "gpuTexture": "actor:v3_hero_sword:ground_6",
+            "gpuFrame": "3",
+            "gpuSourceIndex": 0,
+            "clip": "v3_ground_6",
+            "footX": 300.48041666666677,
+            "footY": 445,
+            "originX": 247,
+            "originY": 393,
+            "scale": 0.37948717948717947,
+            "dir": 1,
+            "hand": {
+              "x": 388.9009294871796,
+              "y": 414.26153846153846
+            },
+            "tip": {
+              "x": 433.3009294871796,
+              "y": 444.24102564102566
+            },
+            "emit": {
+              "x": 433.3009294871796,
+              "y": 444.24102564102566
+            },
+            "source": {
+              "hand": [
+                480,
+                312
+              ],
+              "tip": [
+                597,
+                391
+              ],
+              "emit": [
+                597,
+                391
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "actor:v3_hero_sword:ground_6",
+            "frame": 3,
+            "x": 300.48041666666677,
+            "y": 445,
+            "originX": 0.39206349206349206,
+            "originY": 0.9515738498789347,
+            "scaleX": 0.40225641025641024,
+            "scaleY": 0.3567179487179487,
+            "flipX": false,
+            "visible": true
+          }
+        },
+        "time": 2.033333333333331,
+        "y": 445,
+        "x": 300.48041666666677,
+        "action": {
+          "id": "ground_6",
+          "name": "\u65ad\u8a93",
+          "kind": "light",
+          "phase": "active",
+          "elapsed": 0.16666666666666666,
+          "duration": 0.523,
+          "startup": 0.157,
+          "active": 0.116,
+          "recovery": 0.25,
+          "dir": 1,
+          "hit": false,
+          "progress": 0.318674314850223
+        }
+      },
+      {
+        "art": {
+          "uid": "player",
+          "pose": "attack",
+          "action": {
+            "id": "ground_6",
+            "name": "\u65ad\u8a93",
+            "kind": "light",
+            "phase": "recovery",
+            "elapsed": 0.2833333333333333,
+            "duration": 0.523,
+            "startup": 0.157,
+            "active": 0.116,
+            "recovery": 0.25,
+            "dir": 1,
+            "hit": true,
+            "progress": 0.5417463352453792
+          },
+          "geometry": {
+            "texture": "actor:v3_hero_sword:ground_6",
+            "frame": 5,
+            "gpuTexture": "actor:v3_hero_sword:ground_6",
+            "gpuFrame": "5",
+            "gpuSourceIndex": 0,
+            "clip": "v3_ground_6",
+            "footX": 321.0000000000001,
+            "footY": 445,
+            "originX": 247,
+            "originY": 393,
+            "scale": 0.37948717948717947,
+            "dir": 1,
+            "hand": {
+              "x": 386.271794871795,
+              "y": 385.42051282051284
+            },
+            "tip": {
+              "x": 432.94871794871807,
+              "y": 415.4
+            },
+            "emit": {
+              "x": 432.94871794871807,
+              "y": 415.4
+            },
+            "source": {
+              "hand": [
+                419,
+                236
+              ],
+              "tip": [
+                542,
+                315
+              ],
+              "emit": [
+                542,
+                315
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "actor:v3_hero_sword:ground_6",
+            "frame": 5,
+            "x": 321.0000000000001,
+            "y": 445,
+            "originX": 0.39206349206349206,
+            "originY": 0.9515738498789347,
+            "scaleX": 0.37948717948717947,
+            "scaleY": 0.37948717948717947,
+            "flipX": false,
+            "visible": true
+          }
+        },
+        "time": 2.1499999999999972,
+        "y": 445,
+        "x": 321.0000000000001,
+        "action": {
+          "id": "ground_6",
+          "name": "\u65ad\u8a93",
+          "kind": "light",
+          "phase": "recovery",
+          "elapsed": 0.2833333333333333,
+          "duration": 0.523,
+          "startup": 0.157,
+          "active": 0.116,
+          "recovery": 0.25,
+          "dir": 1,
+          "hit": true,
+          "progress": 0.5417463352453792
+        }
+      }
+    ]
+  },
+  "hits": [
+    [
+      "ground_6",
+      "drill-center",
+      38
+    ],
+    [
+      "ground_1",
+      "drill-center",
+      23
+    ]
+  ],
+  "assets": [
+    "http://127.0.0.1:52709/assets/sprites_v3/packed/hero_sword/air_1.webp",
+    "http://127.0.0.1:52709/assets/sprites_v3/packed/hero_sword/air_2.webp",
+    "http://127.0.0.1:52709/assets/sprites_v3/packed/hero_sword/air_3.webp",
+    "http://127.0.0.1:52709/assets/sprites_v3/packed/hero_sword/ground_1.webp",
+    "http://127.0.0.1:52709/assets/sprites_v3/packed/hero_sword/ground_2.webp",
+    "http://127.0.0.1:52709/assets/sprites_v3/packed/hero_sword/ground_3.webp",
+    "http://127.0.0.1:52709/assets/sprites_v3/packed/hero_sword/ground_4.webp",
+    "http://127.0.0.1:52709/assets/sprites_v3/packed/hero_sword/ground_5.webp",
+    "http://127.0.0.1:52709/assets/sprites_v3/packed/hero_sword/ground_6.webp",
+    "http://127.0.0.1:52709/assets/sprites_v3/packed/hero_sword/hurt_high.webp",
+    "http://127.0.0.1:52709/assets/sprites_v3/packed/hero_sword/hurt_low.webp",
+    "http://127.0.0.1:52709/assets/sprites_v3/packed/hero_sword/knockdown.webp",
+    "http://127.0.0.1:52709/assets/sprites_v3/packed/hero_sword/sword_charge.webp",
+    "http://127.0.0.1:52709/assets/sprites_v3/packed/hero_sword/sword_heavy.webp",
+    "http://127.0.0.1:52709/assets/sprites_v3/packed/hero_sword/sword_lunge.webp"
+  ]
+}

@@ -49,6 +49,11 @@
 }
 
 .stored-power{font-size:9px;color:#9bd4c5;margin-top:6px;letter-spacing:2px}
+.mage-marks{display:flex;align-items:center;gap:5px;letter-spacing:0;min-height:18px}
+.mage-marks>i{display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid #62717a55;border-radius:50%;color:#61727b;background:#0b16218c;font-size:9px}
+.mage-marks>i[data-active]{color:#fff0cf;border-color:currentColor;box-shadow:0 0 7px #d8c28c33}
+.mage-marks>i[data-element=fire][data-active]{color:#ffb073}.mage-marks>i[data-element=frost][data-active]{color:#b9e5ef}.mage-marks>i[data-element=lightning][data-active]{color:#d2bcff}
+.mage-marks>small{margin-left:auto;font-size:8px;color:#b8cbc9;white-space:nowrap}.mage-marks[data-infused]>small{color:#ffe0a0}
 
 /* Keep completion and learning feedback above the reward and equipment content. */
 .toast.toast-menu{top:20px}
@@ -147,6 +152,23 @@
 .charge-progress [data-prism-gate]{position:absolute;top:-1px;bottom:-1px;width:2px;background:#e7dec6;box-shadow:0 0 0 1px #25302c;pointer-events:none}
 .charge-readout:is([data-stage=full],[data-stage=capped]){border-color:#94c9c6}
 .charge-readout:is([data-stage=full],[data-stage=capped]) .charge-progress i{background:#a0d7cc}
+
+/* Encounter cadence stays visible without covering bodies or hostile tells. */
+.encounter-hud{position:absolute;top:24px;left:50%;transform:translateX(-50%);min-width:184px;padding:9px 16px 10px;text-align:center;background:linear-gradient(180deg,#091420e8,#091420a8);border:1px solid #b9a47455;border-radius:3px;box-shadow:0 8px 24px #02070b55;pointer-events:none}
+.encounter-hud>div:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:18px}
+.encounter-hud strong{font:15px Ashen,serif;letter-spacing:.08em;color:#f0dfb9}
+.encounter-hud span{font-size:10px;color:#b9d7cd;font-variant-numeric:tabular-nums;white-space:nowrap}
+.encounter-pips{display:flex;justify-content:center;gap:5px;margin-top:7px;height:3px}
+.encounter-pips i{display:block;width:29px;background:#34454a}
+.encounter-pips i[data-complete]{background:#87b9a5}
+.encounter-pips i[data-current]{background:#e0c488;box-shadow:0 0 7px #d8b86c66}
+.hotbar{padding-bottom:40px}
+.hotbar .slot-title{display:flex;flex-direction:column;gap:2px;line-height:1.1}
+.slot-title b{font-size:9px;font-weight:500;color:#e3dfcf}
+.slot-title small{display:block;font-size:8px;color:#91aaa7;white-space:nowrap}
+.hot-slot[data-skill-state=confirm]{border-color:#d8bb79;box-shadow:0 0 12px #c7a55c33}
+@media(max-width:650px) and (max-height:420px){.encounter-hud{top:14px;min-width:210px;padding:10px 14px}.encounter-hud strong{font-size:18px}.encounter-hud span{font-size:12px}}
+.touch-hotbar{padding-bottom:3px}
 
 /* Short, current-note text must still be readable in the scaled playfield. */
 .boss-hud small[data-bell-direction]{font-size:13px;white-space:nowrap;align-self:center}

@@ -1,0 +1,315 @@
+{
+  "executed": {
+    "x": 525.3971294433138,
+    "y": 436.8626149897874,
+    "z": 57,
+    "actorId": "player",
+    "targetId": "chief/chief",
+    "moveId": "boss_execute",
+    "element": "lightning",
+    "amount": 254,
+    "dir": 1,
+    "heavy": true,
+    "targetX": 525.3971294433138,
+    "targetY": 436.8626149897874,
+    "data": {
+      "secondary": false,
+      "targetVisual": "rootwarden",
+      "opening": true,
+      "blocked": false,
+      "impact": "heavy",
+      "feel": "break",
+      "material": "wood"
+    },
+    "type": "hit",
+    "id": 168,
+    "time": 10.550000000000104
+  },
+  "start": {
+    "x": 437.7205341003035,
+    "y": 426.7676550458422,
+    "z": 0,
+    "actorId": "player",
+    "moveId": "boss_execute",
+    "kind": "heavy",
+    "phase": "start",
+    "dir": 1,
+    "text": "星锁破誓",
+    "duration": 0.65,
+    "targetX": 525.3971294433138,
+    "targetY": 436.8626149897874,
+    "element": "lightning",
+    "data": {
+      "startup": 0.13,
+      "active": 0.16,
+      "recovery": 0.36
+    },
+    "type": "action",
+    "id": 166,
+    "time": 10.416666666666764
+  },
+  "strike": {
+    "x": 432.1098674336368,
+    "y": 426.7676550458422,
+    "z": 0,
+    "actorId": "player",
+    "moveId": "boss_execute",
+    "phase": "strike",
+    "kind": "beam",
+    "dir": 1,
+    "targetX": 525.3971294433138,
+    "targetY": 436.8626149897874,
+    "element": "lightning",
+    "heavy": true,
+    "type": "action",
+    "id": 167,
+    "time": 10.550000000000104
+  },
+  "frames": [
+    "collapse",
+    "execution"
+  ],
+  "trace": [
+    [
+      0.017,
+      244,
+      1450,
+      240,
+      null,
+      null
+    ],
+    [
+      0.383,
+      244,
+      1450,
+      240,
+      "spike_eruption",
+      "startup"
+    ],
+    [
+      0.733,
+      244,
+      1450,
+      240,
+      "spike_eruption",
+      "startup"
+    ],
+    [
+      1.1,
+      244,
+      1450,
+      240,
+      "spike_eruption",
+      "active"
+    ],
+    [
+      1.45,
+      244,
+      1450,
+      240,
+      "spike_eruption",
+      "recovery"
+    ],
+    [
+      1.817,
+      244,
+      1450,
+      240,
+      "spike_eruption",
+      "recovery"
+    ],
+    [
+      2.167,
+      244,
+      1450,
+      240,
+      "spike_eruption",
+      "recovery"
+    ],
+    [
+      2.533,
+      244,
+      1450,
+      240,
+      "root_lunge",
+      "startup"
+    ],
+    [
+      2.9,
+      244,
+      1450,
+      240,
+      "root_lunge",
+      "startup"
+    ],
+    [
+      3.267,
+      244,
+      1450,
+      240,
+      "root_lunge",
+      "active"
+    ],
+    [
+      3.617,
+      244,
+      1450,
+      240,
+      "root_lunge",
+      "recovery"
+    ],
+    [
+      3.983,
+      244,
+      1450,
+      240,
+      null,
+      null
+    ],
+    [
+      4.333,
+      244,
+      1450,
+      240,
+      "chop_triple",
+      "startup"
+    ],
+    [
+      4.7,
+      244,
+      1450,
+      240,
+      "chop_triple",
+      "active"
+    ],
+    [
+      5.05,
+      244,
+      1450,
+      240,
+      "chop_triple:return",
+      "startup"
+    ],
+    [
+      5.417,
+      244,
+      1450,
+      240,
+      "chop_triple:return",
+      "active"
+    ],
+    [
+      5.767,
+      244,
+      1450,
+      240,
+      "chop_triple:hold_short",
+      "startup"
+    ],
+    [
+      6.133,
+      244,
+      1450,
+      240,
+      "chop_triple:hold_short",
+      "active"
+    ],
+    [
+      6.5,
+      244,
+      1450,
+      240,
+      "chop_triple:hold_short",
+      "recovery"
+    ],
+    [
+      6.867,
+      244,
+      1450,
+      240,
+      "chop_triple:hold_short",
+      "recovery"
+    ],
+    [
+      7.217,
+      244,
+      1450,
+      240,
+      null,
+      null
+    ],
+    [
+      7.583,
+      244,
+      1450,
+      240,
+      "rootwarden-rite",
+      "startup"
+    ],
+    [
+      7.933,
+      244,
+      1450,
+      240,
+      "rootwarden-rite",
+      "startup"
+    ],
+    [
+      8.3,
+      244,
+      1450,
+      240,
+      "rootwarden-rite",
+      "startup"
+    ],
+    [
+      8.65,
+      244,
+      1450,
+      240,
+      "rootwarden-rite",
+      "active"
+    ],
+    [
+      9.017,
+      244,
+      1450,
+      240,
+      "rootwarden-rite",
+      "active"
+    ],
+    [
+      9.3,
+      244,
+      1450,
+      240,
+      "rootwarden-rite",
+      "active"
+    ],
+    [
+      9.6,
+      244,
+      1450,
+      240,
+      "rootwarden-rite",
+      "active"
+    ],
+    [
+      9.967,
+      244,
+      1450,
+      240,
+      "rootwarden-rite",
+      "active"
+    ],
+    [
+      10.267,
+      244,
+      1450,
+      0,
+      null,
+      null
+    ]
+  ],
+  "errors": []
+}

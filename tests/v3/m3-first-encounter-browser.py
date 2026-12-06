@@ -94,7 +94,7 @@ def play(page, address, output):
     assert s['campaign']['run']['chapterOneWaves'] is True
     assert [e['uid'] for e in s['combat']['enemies']] == [f'path/mob{i}' for i in range(3)]
     page.screenshot(path=str(output/'wave1.jpg'),type='jpeg',quality=90)
-    shown={0}; trail=[]
+    shown={0}; trail=[]; previewed=False
     for step in range(430):
         battle=snap(page)['combat']
         if battle['complete']:
@@ -103,6 +103,12 @@ def play(page, address, output):
         assert not p['dead'],(step,p['hp'],trail[-1])
         enemies=[e for e in battle['enemies'] if not e['dead']]
         trail.append({'step':step,'time':battle['time'],'hp':p['hp'],'alive':[e['uid'] for e in enemies]})
+        encounter=battle.get('encounter')
+        if encounter and encounter.get('nextIn') is not None and not previewed:
+            page.screenshot(path=str(output/'wave-preview.jpg'),type='jpeg',quality=92)
+            assert '援军将入' in page.locator('.location-hud p').text_content()
+            assert '下一波 2 / 2 波' in page.locator('.encounter-hud').text_content()
+            previewed=True
         if not enemies:
             advance(page,70)
             continue
@@ -131,13 +137,13 @@ def play(page, address, output):
     set_keys(set())
     s=snap(page)
     (output/'trace.json').write_text(json.dumps(trail,indent=2))
-    assert s['combat']['complete'] and shown=={0,1},(shown,trail[-1])
+    assert s['combat']['complete'] and shown=={0,1} and previewed,(shown,previewed,trail[-1])
     run=s['campaign']['run']
     assert sorted(run['slain']['path'])==[f'path/mob{i}' for i in range(6)]
     assert run['earned']['xp']==70 and run['earned']['runes']==70 and run['earned']['drops']=={'soot_token':1}
     page.screenshot(path=str(output/'clear.jpg'),type='jpeg',quality=90)
     assert not failures and not missing,(failures,missing)
-    return {'waves':sorted(shown),'kills':run['slain']['path'],'earned':run['earned'],'hp':s['combat']['player']['hp'],'scriptedFrames':len(trail)}
+    return {'waves':sorted(shown),'preview':previewed,'kills':run['slain']['path'],'earned':run['earned'],'hp':s['combat']['player']['hp'],'scriptedFrames':len(trail)}
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=args.chromium, headless=True,
