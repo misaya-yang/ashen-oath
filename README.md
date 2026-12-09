@@ -1,4 +1,22 @@
-# 烬誓：无王之环
+# Ashen Oath · 烬誓：无王之环
+
+Choose a sword fighter or an elemental mage in this Chinese-language, side-scrolling action RPG. Fight through a six-act campaign, or enter the training arena from the title screen to try either class. The game runs locally in a browser and saves your journey on that browser origin.
+
+![Three frames of the mage awakening skill in the training arena](design/playtest/v3/M7/mage-awakening-BQM5RmY0.webp)
+
+## Play from source
+
+From the repository root with Node.js 24 and Python 3.10 or later:
+
+```sh
+npm ci
+npm run build
+python3 start.py
+```
+
+Open the address printed by the launcher. Use the same browser profile and `http://localhost:8080/` to return to your save. Choose **进入演武场** to practice, or **开始新的旅程** to start the campaign. See the [development guide](DEVELOPMENT.md) for the full setup.
+
+## 中文玩法与开发文档
 
 当前开发线为 **v3 战斗升级**，沿用 2.1 的本地启动器与存档协议。沿用 Phaser 4.2.1 + TypeScript + Vite + React，正式接入粉发女剑士、星契法师与首章敌人动作。人物原画、刀锋碰撞、技能、音效和场景资源生命周期共同使用正式动作协议。旧 `js/` 与 2.0 烘焙英雄仅保留为历史资料，不被当前人物入口加载。
 
