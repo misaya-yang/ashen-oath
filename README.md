@@ -18,7 +18,7 @@ Open the address printed by the launcher. Use the same browser profile and `http
 
 ## 中文玩法与开发文档
 
-当前开发线为 **v3 战斗升级**，沿用 2.1 的本地启动器与存档协议。沿用 Phaser 4.2.1 + TypeScript + Vite + React，正式接入粉发女剑士、星契法师与首章敌人动作。人物原画、刀锋碰撞、技能、音效和场景资源生命周期共同使用正式动作协议。旧 `js/` 与 2.0 烘焙英雄仅保留为历史资料，不被当前人物入口加载。
+当前开发线为 **v3 战斗升级**，沿用 2.1 的本地启动器与存档协议。沿用 Phaser 4.2.1 + TypeScript + Vite + React，正式接入粉发女剑士、星契法师与首章敌人动作。人物原画、刀锋碰撞、技能、音效和场景资源生命周期共同使用正式动作协议。旧 `js/` 入口与 2.0 烘焙英雄不再由当前人物入口加载。
 
 ## 固定开发目录
 
@@ -124,7 +124,7 @@ v3 生图原稿位于 `assets/sprites_v3/raw`：同名 JSON 标注网格、每�
 - `src/ui/`：React 标题、HUD、世界地图、传承、行囊、交易、剧情与结算。
 - `animation-preview.html`：同一 Phaser 渲染器内的逐帧动画检查页。
 - `tests/v2/`：新架构行为验证。新版实玩不可由自动测试替代。
-- `VALIDATION.md`、`design/playtest/v21/`：本轮真实范围、同招前后录像、新档输入日志、修复与最终读回证据。
+- [v3 实玩记录](design/playtest/v3/)：按里程碑收录战斗、剧情衔接与性能的实测报告；[六幕衔接记录](design/playtest/v3/chapter-handoffs/REPORT.md)附操作与对比截图。
 - `assets/manifest-v2.json`：版本字段保持兼容，`release` 为 2.1；列出实际运行图集、尺寸、帧数和 SHA-256。
 
 图像与音乐来源、生产方法及开源许可见 `design/ART_AND_AUDIO.md`、`docs/v2/` 与 `LICENSES/`。研究参考只用于理解动作和游戏循环，没有导入 DNF、龙之皇冠或怒之铁拳的角色、音频或画面素材。
