@@ -21,6 +21,8 @@ export interface GraphMove {
 }
 export interface BossGraph {
   transition:number; executeTime:number; moves:readonly GraphMove[];
+  phaseTwo?:{damage:number;speed:number};
+  liveness?:{approach:number;maxBeats:number;afterInterrupt:number;afterBeat:number};
 }
 export interface BeatRead {distance:number; landed?:boolean; dodged?:boolean; healed?:boolean}
 export function nextGraphBeat(move:GraphMove,beat:GraphBeat,read:BeatRead):GraphBeat|undefined {
@@ -44,8 +46,8 @@ export class BossGraphBrain {
   read(time:number,distance:number,landed=false):BeatRead{
     return {distance,landed,dodged:this.dodges.filter(t=>time-t<=1.5).length>=2,healed:time-this.heal<=2};
   }
-  choose(time:number,phase:number,distance:number):{move:GraphMove;beat:GraphBeat;read:BeatRead}|undefined {
-    const range=this.graph.moves.filter(m=>time>=(m.earliest??0)&&m.phases.some(p=>p===phase)&&distance>=m.window[0]&&distance<=m.window[1]);
+  choose(time:number,phase:number,distance:number,available?:(move:GraphMove)=>boolean):{move:GraphMove;beat:GraphBeat;read:BeatRead}|undefined {
+    const range=this.graph.moves.filter(m=>time>=(m.earliest??0)&&m.phases.some(p=>p===phase)&&distance>=m.window[0]&&distance<=m.window[1]&&(!available||available(m)));
     const read=this.read(time,distance);
     const ready=range.filter(m=>(this.cooling.get(m.id)??0)<=time);
     const heal=read.healed&&distance<=400?range.find(m=>m.reacts==='heal-near'):undefined,

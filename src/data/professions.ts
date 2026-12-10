@@ -1,0 +1,244 @@
+import type {ClassId, CommandDirection, PlayerLoadout, ProfessionId, SkillDefinition} from '../shared/types';
+import type {BladeShape, Motion} from '../game/combat/motions';
+
+export type {CommandDirection, ProfessionId} from '../shared/types';
+type CommandSequence=readonly [CommandDirection,CommandDirection];
+type SkillOptions=Partial<Omit<SkillDefinition,'id'|'name'|'classId'|'kind'|'effect'>>;
+type SkillRow=readonly [slug:string,name:string,description:string,effect:string,options:SkillOptions];
+type StrikeRow=readonly [name:string,blade:BladeShape,startup:number,reach:number,power:number,options?:Partial<Motion>];
+
+export const PROFESSION_RULES={
+  commandWindowMs:440,commandTapMs:155,manualDamage:1.10,
+  normal:{active:.08,recovery:.145,lane:45,travel:17,poise:17,knock:30,chainWindow:.70,cleanStepDamage:1.22},
+  reaction:{duration:3.5,steamRadius:114,steamDamage:.33,shatterPoise:48,arcRange:225,arcDamage:.48,arcPoise:.40,arcDepth:.55,height:100},
+  stance:{range:145,pulse:.75,duration:5.25,damage:1.23,wardPulse:.03},
+  shadow:{dashRange:230,stealth:2.55,backstab:1.28,ambush:1.42,dodgeStealth:1.05,targetDepth:68,behindOffset:70,emptyStride:.55,echoSpeed:355,echoAcquire:330,echoReach:122,echoDepth:62,echoStopFraction:.42,echoStagger:.22},
+  fury:{maxDamage:.31,maxSpeed:.16,lifesteal:.055,comboScaling:.024,stanceDamage:1.25,stanceLifesteal:1.65,lifeCost:.14,vulnerability:1.32,lowHpFloor:.18,quakeAdvance:122,quakeHeight:45},
+  guardian:{parryWindow:.26,returnDamage:.82,returningShieldRadius:22,airborneTargetDepth:70,shieldCruiseZ:52,unarmedDamage:.68,unarmedPoise:.44,unarmedReach:.72,unarmedTravel:.78,withoutShieldGuard:.095,awakeningWardFraction:.32,awakeningWardTime:4.2},
+  paladin:{finisher:1.14,parryHeal:.03,crossDelay:.13,crossDamage:[.56,.44],crossAngle:34},
+  elementalist:{aimDepth:74,torsoRatio:.51,minimumAimZ:21,awakeningElements:['fire','frost','lightning','fire','arcane']},
+  contact:{
+    shield:{hand:.22,tip:.94,height:54,endHeight:78,padding:15},
+    hammer:{hand:.48,tip:1,height:123,endHeight:20,padding:11},
+  },
+  awakening:{
+    paladin:{choreography:'verdict',radius:418,advance:[95,147,198,248,174],depth:[-58,53,-34,46,0],lane:82,pull:0,finalLaunch:0,finalKnock:108},
+    assassin:{choreography:'ambush',radius:414,advance:[145,213,-37,275,148],depth:[45,-62,24,-40,0],lane:106,pull:0,finalLaunch:0,finalKnock:63},
+    guardian:{choreography:'bulwark',radius:420,advance:[84,144,208,278,159],depth:[0,0,0,0,0],lane:116,pull:0,finalLaunch:0,finalKnock:205},
+    priest:{choreography:'quake',radius:387,advance:[76,105,133,162,116],depth:[0,0,0,0,0],lane:125,pull:0,finalLaunch:365,finalKnock:180},
+    elementalist:{choreography:'convergence',radius:406,advance:[155,172,195,210,193],depth:[-30,31,0,-21,0],lane:104,pull:33,finalLaunch:0,finalKnock:100},
+    falloff:[.86,.91,.96,1,1.16],finalLane:158,terrainKnock:19,preFinalDamage:.145,finalDamage:.42,
+    preFinalPoise:.14,finalPoise:.42,maxAltitude:270,coordRadius:1.65,
+  },
+  hitPresentationHeight:42,
+} as const;
+
+type SkillTiming=readonly [startup:number,active:number,recovery:number];
+const skillTimings:Readonly<Record<ProfessionId,readonly SkillTiming[]>>={
+  paladin:[
+    [.10,.10,.17],[.13,.09,.19],[.15,.10,.20],[.075,.245,.14],
+    [.17,.10,.24],[.23,.11,.18],[.18,.08,.16],[.10,1.10,.20],
+  ],
+  assassin:[
+    [.082,.085,.12],[.065,.075,.115],[.094,.11,.14],[.12,.08,.13],
+    [.052,.225,.12],[.093,.085,.14],[.135,.19,.17],[.10,1.10,.20],
+  ],
+  guardian:[
+    [.127,.105,.19],[.095,.09,.16],[.097,.28,.18],[.16,.10,.20],
+    [.056,.67,.16],[.16,.092,.17],[.21,.12,.23],[.10,1.10,.20],
+  ],
+  priest:[
+    [.215,.105,.24],[.117,.105,.18],[.095,.245,.17],[.141,.09,.17],
+    [.23,.11,.22],[.185,.10,.16],[.092,.601,.16],[.10,1.10,.20],
+  ],
+  elementalist:[
+    [.155,.088,.17],[.186,.12,.18],[.124,.12,.16],[.21,.10,.19],
+    [.22,.105,.24],[.146,.11,.175],[.048,.067,.115],[.10,1.10,.20],
+  ],
+};
+const skillPhases=new Map<string,SkillTiming>();
+export const professionSkillTiming=(moveId:string)=>skillPhases.get(moveId);
+
+const sequences:readonly CommandSequence[]=[
+  ['up','up'],['right','right'],['down','right'],['down','down'],
+  ['left','left'],['right','down'],['left','up'],['up','down']
+];
+
+interface Profession {
+  id:ProfessionId;
+  name:string;
+  description:string;
+  baseClass:ClassId;
+  color:string;
+  skills:readonly SkillDefinition[];
+  commands:Readonly<Record<string,CommandSequence>>;
+  chain:readonly Motion[];
+  normalArts?:readonly SkillDefinition[];
+  stats:{health:number;attack:number;speed:number;reduction:number};
+}
+
+function define(
+  id:ProfessionId,name:string,description:string,baseClass:ClassId,color:string,stats:Profession['stats'],
+  strikes:readonly StrikeRow[],rows:readonly [SkillRow,SkillRow,SkillRow,SkillRow,SkillRow,SkillRow,SkillRow,SkillRow],
+  normalRows:readonly (SkillOptions&{effect:string})[]=[]
+):Profession {
+  const contact=id==='guardian'?'shield':id==='priest'?'hammer':undefined;
+  const skills=rows.map(([slug,label,description,effect,options],index):SkillDefinition=>({
+    id:id+'_'+slug,name:label,classId:baseClass,description,effect,color,kind:'active',branch:name,
+    level:1,cost:0,maxRank:1,stamina:baseClass==='mage'?0:11,mana:baseClass==='mage'?10:0,
+    cooldown:index===7?30:5,ultimate:index===7,icon:'vault/'+id+'-'+(index+1),...options
+  }));
+  skills.forEach((skill,index)=>skillPhases.set(skill.id,skillTimings[id][index]));
+  const chain=strikes.map(([name,blade,startup,reach,power,options],i):Motion=>({
+    id:id+'_normal_'+(i+1),name,blade:normalRows.length?undefined:blade,family:'light',startup,reach,power,
+    active:PROFESSION_RULES.normal.active,recovery:PROFESSION_RULES.normal.recovery,
+    lane:PROFESSION_RULES.normal.lane,contact,travel:normalRows.length?0:PROFESSION_RULES.normal.travel,
+    poise:PROFESSION_RULES.normal.poise,knock:PROFESSION_RULES.normal.knock,...options
+  }));
+  const normalArts=normalRows.length?normalRows.map((options,index):SkillDefinition=>({
+    id:chain[index].id,name:chain[index].name,classId:baseClass,description:'',kind:'active',
+    branch:name,level:1,cost:0,maxRank:1,power:chain[index].power,...options
+  })):undefined;
+  return {id,name,description,baseClass,color,stats,skills,commands:Object.fromEntries(skills.map((s,index)=>[s.id,sequences[index]])),chain,normalArts};
+}
+
+export const professionChargedArts={
+  paladin:{name:'圣烬断潮',effect:'wave',element:'fire',range:635,speed:755,pierce:8,power:2.39,poiseDamage:60,burn:2.60},
+  assassin:{name:'无烛散锋',effect:'fan',element:'arcane',range:460,speed:850,pierce:2,power:2.08,poiseDamage:44,hits:4,spread:.085},
+  guardian:{name:'城门正断',effect:'launch',element:'physical',range:166,launch:215,power:2.43,poiseDamage:85},
+  priest:{name:'坠钟地裂',effect:'profession-quake',element:'fire',range:175,radius:186,power:2.76,poiseDamage:77},
+} satisfies Record<Exclude<ProfessionId,'elementalist'>,Partial<SkillDefinition>>;
+
+export const PROFESSIONS={
+  paladin:define('paladin','惩戒圣骑','六段圣刃衔接，靠招架与终结技打出爆发。','swordsman','#ffc977',
+    {health:1.08,attack:1.01,speed:1.00,reduction:.05},
+    [
+      ['燃锋','cut',.065,118,.94],['回戒','back',.060,126,1.03],['贯印','thrust',.084,143,1.12,{travel:37}],
+      ['引烬','rise',.10,122,1.06,{launch:375}],['裁环','wheel',.082,146,1.20],
+      ['断禁','heavy',.14,154,1.48,{travel:32,poise:45,knock:182,slam:true,heavyContact:true}]
+    ],[
+      ['rise','举誓裂刃','近身挑起敌人，打开追击窗口。','launch',{power:1.54,launch:420,range:142}],
+      ['flame','燃誓裂波','斩出贯穿前方的圣火。','wave',{power:1.36,element:'fire',range:519,speed:760,pierce:8,burn:2.1,cooldown:4}],
+      ['vortex','裁罪轮','旋起圣焰，将附近杂兵拉向中心。','vortex',{power:2.30,radius:178,pull:168,hits:4,interval:.18,duration:.83,cooldown:7}],
+      ['charge','破令冲锋','向前突入，以三次斩击切开阵型。','dash',{power:1.46,range:123,distance:206,poiseDamage:38,cooldown:5}],
+      ['fall','天刑坠刃','由空中落下，震裂脚下地面。','plunge',{power:2.15,radius:168,airBonus:.40,poiseDamage:54,cooldown:7}],
+      ['cross','交焰裁线','两束灼热斩线压过战场。','profession-cross',{power:2.04,element:'fire',range:485,width:60,poiseDamage:38,cooldown:6}],
+      ['blessing','持烬圣祝','立下圣焰誓旗，为近处战斗提供护持和增伤。','profession-stance',{power:1.23,duration:6,cooldown:8}],
+      ['awakening','天罚 · 昼烬审断','召来五道裁决圣刃。','ultimate',{power:5.7,poiseDamage:156,element:'fire',stamina:22}]
+    ]),
+  assassin:define('assassin','幽影刺客','五段快刃，闪避隐身，穿背后维持潜行，遗影会追击。','swordsman','#c99cff',
+    {health:.86,attack:.98,speed:1.16,reduction:0},
+    [
+      ['隐牙','cut',.049,99,.75,{recovery:.10}],['贴刃','thrust',.052,111,.82,{travel:25,recovery:.10}],
+      ['反刺','back',.060,110,.92],['残月','wheel',.057,125,1.09],
+      ['影尾','back',.068,134,1.24,{travel:26,poise:21,knock:73}]
+    ],[
+      ['rise','影牙挑空','双刃挑起近前敌人。','launch',{power:1.28,range:123,launch:410,cooldown:4}],
+      ['backstab','无烛背袭','潜行越过目标，从背后出刃，潜行持续到时限或受击。','profession-shadow',{power:1.85,range:230,poiseDamage:28,cooldown:6}],
+      ['lotus','暗刃重莲','暗刃成环，吸拢周围敌人。','vortex',{power:2.28,radius:149,pull:148,hits:6,interval:.105,duration:.70,cooldown:6}],
+      ['decoy','遗影连斩','派出遗影追逐敌人，协同攻击，至多连击四次。','profession-echo',{power:1.93,element:'arcane',style:'shadow-echo',radius:130,range:320,hits:4,delay:.21,interval:.42,duration:2.1,cooldown:7}],
+      ['flurry','幻潮连步','沿地面疾驰，分三次切过目标。','dash',{power:1.65,range:98,distance:205,cooldown:5}],
+      ['fan','冷影飞锋','散射五柄锋刃压制前方。','fan',{power:1.57,range:393,speed:800,pierce:2,hits:5,spread:.091,cooldown:5}],
+      ['cross','绝影交裁','近身交叉剖斩，击穿正面防御。','thrust',{power:2.42,range:147,width:54,poiseDamage:55,cooldown:8}],
+      ['awakening','幽影 · 无烛回廊','将整条战线拖入影刃杀阵。','ultimate',{power:6.1,poiseDamage:123,element:'arcane',stamina:22}]
+    ]),
+  guardian:define('guardian','铁壁守卫','四段重盾，格挡反击并投出独立飞盾。','swordsman','#ffe4a9',
+    {health:1.27,attack:.93,speed:.87,reduction:.23},
+    [
+      ['抵垒','thrust',.075,102,.96,{poise:31,travel:16}],['门盾','back',.085,124,1.12,{poise:34}],
+      ['撞钟','rise',.101,117,1.19,{launch:300,travel:32,poise:32}],
+      ['撞城','heavy',.155,150,1.61,{travel:27,poise:64,knock:185,slam:true,heavyContact:true}]
+    ],[
+      ['crush','壁门震击','以硬盾挑空并打出高架势伤害。','launch',{power:1.50,range:134,launch:326,poiseDamage:55,cooldown:4}],
+      ['wall','刻光壁垒','以圣纹护体，吸收一段伤害。','ward',{wardFraction:.28,duration:4,cooldown:7}],
+      ['ram','铁壁攻城','顶盾连续冲撞，施展期间获得霸体。','dash',{power:1.66,superArmor:.68,distance:220,range:115,poiseDamage:46}],
+      ['fault','盾根脉冲','盾根引发地裂，将近敌聚拢。','vortex',{power:2.13,radius:154,pull:120,hits:3,interval:.17,duration:.60,poiseDamage:48,cooldown:6}],
+      ['reflect','逆击圣壁','摆开攻架，格挡时打出反伤。','counter',{power:1.70,duration:.67,cooldown:6}],
+      ['boomerang','轮壁飞盾','脱手盾飞出后盾击变弱。回程可再次穿击，接盾恢复。','profession-shield',{power:2.30,range:480,speed:731,pierce:12,poiseDamage:54,cooldown:7}],
+      ['drop','天垒落印','落下一枚重盾，击退攻击点周围敌人。','meteor',{power:2.58,radius:176,range:364,hits:1,poiseDamage:60,cooldown:8}],
+      ['awakening','圣盾 · 永固山门','展开护域，以五重盾墙压碎战线。','ultimate',{power:5.1,poiseDamage:195,stamina:21}]
+    ]),
+  priest:define('priest','狂怒祭司','四段链锤，大范围拉拽，低血量提高爆发。','swordsman','#fb785d',
+    {health:1.19,attack:1.08,speed:.91,reduction:.08},
+    [
+      ['甩环','wheel',.086,142,.96,{poise:20,recovery:.17}],['倒链','back',.092,158,1.08,{travel:14,poise:23}],
+      ['锤上','rise',.102,139,1.18,{launch:305,poise:26}],
+      ['落砧','heavy',.183,174,1.61,{travel:20,poise:52,knock:192,slam:true,heavyContact:true}]
+    ],[
+      ['quake','裂殿之锤','重锤落在前方，正面地裂能击倒敌人。','profession-quake',{power:1.85,radius:139,poiseDamage:48,cooldown:5}],
+      ['hook','狱链回拽','射出炽热铁链，把远敌拉入锤距。','projectile',{style:'hook',element:'fire',power:1.60,range:396,pull:176,speed:810,cooldown:5}],
+      ['shoulder','狂怒肩撞','裹挟怒火冲撞敌阵。','dash',{power:1.52,range:103,distance:163,superArmor:.64,poiseDamage:48,cooldown:5}],
+      ['banner','焚铭战旗','插下战旗，站在附近获得增伤与护盾。','profession-stance',{power:1.23,duration:6,cooldown:8}],
+      ['meteor','陨锤跳劈','砸向落点，短暂震开围攻者。','meteor',{power:2.25,range:390,radius:163,poiseDamage:57,cooldown:7}],
+      ['rage','血誓狂化','支付生命进入狂化，攻击和嗜血更强，期间也承受更多伤害。','profession-fury',{power:1.25,duration:5.25,cooldown:8}],
+      ['spin','血辙连环','旋挥链锤，边移动边清扫身边敌人。','spin',{power:2.34,hits:5,interval:.125,duration:.69,radius:169,poiseDamage:39,cooldown:7}],
+      ['awakening','炽怒 · 狱钟倾覆','让巨锤的五重震荡覆盖战场。','ultimate',{power:6.2,poiseDamage:178,element:'fire',stamina:26}]
+    ]),
+  elementalist:define('elementalist','元素魔导士','四段交错咏唱，以火、冰、雷触发反应。','mage','#a8c2ff',
+    {health:.92,attack:1.00,speed:1.03,reduction:.04},
+    [
+      ['焰种','cut',.065,410,.73],['霜弦','back',.074,470,.65],
+      ['引雷','thrust',.079,500,.92],['星引','wheel',.091,460,1.10]
+    ],[
+      ['orb','熔辉陨球','火球撞击后爆开。','orb',{power:1.52,element:'fire',range:620,speed:515,splash:100,burn:2.2,cooldown:4}],
+      ['spike','冰墓棱阵','地面生出三轮冰刺，减缓敌人。','pillar',{power:2.0,element:'frost',range:425,radius:146,slow:.31,hits:3,interval:.16,duration:.78,cooldown:6}],
+      ['thunder','连锁霆狱','闪电在接近的敌人间跳跃。','chain',{power:2.10,element:'lightning',range:568,radius:155,hits:5,interval:.115,cooldown:6}],
+      ['well','坠星引井','引力井拉拢敌人并持续灼蚀。','vortex',{power:2.05,element:'arcane',range:420,radius:171,pull:177,hits:5,interval:.17,duration:.92,cooldown:7}],
+      ['meteor','赤昼落星','大范围拖曳火雨，造成三次落点灼击。','meteor',{power:2.80,element:'fire',range:511,radius:182,hits:3,burn:2.3,poiseDamage:46,interval:.16,duration:.83,cooldown:8}],
+      ['lance','贯潮冰矛','发出一线可穿透的霜矛，减速沿线敌人。','bolt',{power:2.02,element:'frost',range:580,speed:930,pierce:8,slow:.26,poiseDamage:52,cooldown:6}],
+      ['blink','闪雷迁步','闪现到前方，并以落点雷环拒敌。','blink',{power:1.47,element:'lightning',distance:185,radius:113,invulnerable:.22,cooldown:5}],
+      ['awakening','元素 · 晦星聚变','合并冷热与雷光，形成五重战场爆发。','ultimate',{power:5.75,poiseDamage:136,element:'lightning',mana:28,range:485}]
+    ],[
+      {effect:'bolt',element:'fire',range:475,speed:805,burn:1.4},
+      {effect:'fan',element:'frost',range:515,speed:770,hits:2,spread:.072,slow:.18},
+      {effect:'bolt',element:'lightning',range:545,speed:945,pierce:3},
+      {effect:'orb',element:'arcane',range:520,speed:525,splash:85}
+    ])
+} satisfies Record<ProfessionId,Profession>;
+
+export function professionLoadout(base:PlayerLoadout,id:ProfessionId,equipped?:readonly (string|null)[]):PlayerLoadout {
+  const profession=PROFESSIONS[id],active=profession.skills.slice(0,4),ultimate=profession.skills[7];
+  const known=Object.fromEntries(profession.skills.map(s=>[s.id,1]));
+  const slots=equipped?.map((key,index)=>{
+    const art=profession.skills.find(s=>s.id===key);
+    return art&&!!art.ultimate===(index===4)?art.id:null;
+  });
+  return {...base,classId:profession.baseClass,profession:id,skillDefinitions:[...base.skillDefinitions.filter(s=>s.kind==='passive'),...profession.skills],
+    equipped:slots?.length===5?slots:[...active.map(a=>a.id),ultimate.id],skills:{...base.skills,...known},
+    stats:{...base.stats,maxHp:Math.round(base.stats.maxHp*profession.stats.health),attack:base.stats.attack*profession.stats.attack,
+      speed:base.stats.speed*profession.stats.speed,defense:1-(1-base.stats.defense)*(1-profession.stats.reduction)}};
+}
+
+export function manualProfessionSkill(profession:ProfessionId,directions:readonly CommandDirection[]):string|undefined {
+  const last=directions.at(-1),previous=directions.at(-2);
+  if(!last||!previous)return;
+  return Object.entries(PROFESSIONS[profession].commands).find(([,sequence])=>sequence[0]===previous&&sequence[1]===last)?.[0];
+}
+
+const normalPose:Record<BladeShape,string>={
+  cut:'ground_1',back:'ground_2',thrust:'ground_3',rise:'ground_4',wheel:'ground_5',heavy:'ground_6',fall:'air_3'
+};
+const elementalistNormals=['mage_spark','mage_twin','storm_lance','mage_orb'];
+const elementalistPose:Record<string,string>={
+  orb:'ember_orb',pillar:'ice_spire',chain:'spark_chain',vortex:'winter_well',
+  meteor:'falling_sun',bolt:'rime_bolt',blink:'storm_step',ultimate:'falling_sun'
+};
+const skillPose:Record<string,string>={
+  launch:'sky_break',wave:'reed_wave',vortex:'frost_storm',dash:'ashen_step',
+  plunge:'grave_dive',beam:'ember_lance','profession-cross':'ember_lance','profession-stance':'sword_altar',
+  'profession-shadow':'sword_draw','profession-echo':'star_cage','profession-quake':'grave_dive',storm:'star_cage',fan:'needle_rain',thrust:'moon_thrust',
+  ward:'orbit_ward',counter:'bell_counter','profession-shield':'returning_wave',meteor:'sun_fall',
+  'profession-fury':'sword_altar',spin:'silent_wheel',projectile:'ember_hook',ultimate:'oath_wake'
+};
+
+const visualMoves=new Map<string,string>();
+for(const profession of Object.values(PROFESSIONS)){
+  profession.chain.forEach((motion,i)=>visualMoves.set(motion.id,profession.baseClass==='mage'?elementalistNormals[i]:normalPose[motion.blade!]));
+  profession.skills.forEach(skill=>visualMoves.set(skill.id,profession.baseClass==='mage'?elementalistPose[skill.effect]:skillPose[skill.effect]));
+}
+for(const job of Object.keys(professionChargedArts) as (keyof typeof professionChargedArts)[])
+  visualMoves.set(job+'_charged',skillPose[professionChargedArts[job].effect]);
+/** Current rig animation and its collision sockets use the same authored track. */
+export function professionVisualMove(moveId:string):string {
+  return visualMoves.get(moveId)??moveId;
+}

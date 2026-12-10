@@ -1,4 +1,6 @@
 import type {ActorViewState,PlayerLoadout,SkillDefinition,Vec3,ZoneViewState} from '../../shared/types';
+import {professionSkillTiming, PROFESSION_RULES} from '../../data/professions';
+import {releaseProfessionArt} from './ProfessionCombat';
 import {shotVelocity,type Effects} from './Effects';
 import {mageReleaseSocket} from '../animation/mageRig';
 import {bladeSample,releaseSocket} from '../animation/weaponGeometry';
@@ -16,9 +18,10 @@ export function passive(book:PlayerLoadout,effect:string):number{
 // The opening dash locks one real lane on its paid edge, not a target lock.
 export const ashStepLane=(id:string,z:number,x:number,y:number)=>id==='ashen_step'&&z===0&&!x?Math.sign(y):0;
 export function skillMotion(s:SkillDefinition,book:PlayerLoadout,air:boolean,cutLane=0):Motion{
-  if(s.ultimate)return castMotion(s.id,s.name,.10,1.1,.20);
+  const authored=book.profession?professionSkillTiming(s.id):undefined;
+  if(s.ultimate)return castMotion(s.id,s.name,...(authored??[.10,1.1,.20] as const));
   const effect=s.effect,id=s.id,haste=1-clamp(passive(book,'castHaste'),0,.40);
-  const heavy=['meteor','beam','ultimate','plunge'].includes(effect)||s.style==='meteor';
+  const heavy=['meteor','beam','profession-cross','ultimate','plunge'].includes(effect)||s.style==='meteor';
   const m=castMotion(id,s.name,effect==='blink'?.046:effect==='ward'?.07:heavy?.20:.102,.086,heavy?.25:.17);
   m.reach=s.range??170;m.lane=s.width??35;m.poise=s.poiseDamage??34;m.power=s.power??1;
   if(effect==='slash'||effect==='launch'||effect==='thrust'){
@@ -27,6 +30,7 @@ export function skillMotion(s:SkillDefinition,book:PlayerLoadout,air:boolean,cut
     m.launch=s.launch;m.knock=58;
   }
   if(effect==='dash'){
+    if(book.profession)m.blade='cut';
     m.startup=.06;m.active=.245;m.recovery=.13;m.travel=s.distance??252;
     if(cutLane&&id==='ashen_step'){m.travel=Math.min(m.travel,192);m.name='斜掠步';}
   }
@@ -37,7 +41,10 @@ export function skillMotion(s:SkillDefinition,book:PlayerLoadout,air:boolean,cut
   // before paying for chain lightning is a separate, slightly slower accent.
   if(id==='rime_bolt'){m.startup=.075;m.active=.075;m.recovery=.16;}
   if(id==='spark_chain'){m.startup=.145;m.active=.105;m.recovery=.145;}
-  if(s.style==='dive'||effect==='plunge')m.landing=air;
+  if(book.profession==='guardian'&&m.blade)m.contact='shield';
+  if(book.profession==='priest'&&m.blade)m.contact='hammer';
+  if(s.style==='dive'||effect==='plunge'||effect==='profession-quake')m.landing=air;
+  if(authored)[m.startup,m.active,m.recovery]=authored;
   m.startup*=haste;m.recovery*=haste;
   return m;
 }
@@ -47,8 +54,11 @@ export function skillHit(arena:Arena,a:Action,book:PlayerLoadout):Hit{
   const element=s?.element??(book.classId==='mage'?'arcane':'sword');
   const wave=s?.effect==='wave'||id==='sword_crescent';
   const p=arena.player,bonus=element==='fire'?passive(book,'elementPower'):0;
-  return {attacker:p,sourceAction:a,move:id,element,amount:book.stats.attack*power*(1+bonus)*(wave?1+passive(book,'wavePower'):1)*a.power,
-    dir:a.direction,poise:(s?.poiseDamage??a.motion.poise??28)*(1+.12*rank)*book.stats.poise,
+  const unarmed=a.motion.unarmed;
+  const damageScale=unarmed?PROFESSION_RULES.guardian.unarmedDamage:1;
+  const poiseScale=unarmed?PROFESSION_RULES.guardian.unarmedPoise:1;
+  return {attacker:p,sourceAction:a,move:id,element,amount:book.stats.attack*power*(1+bonus)*(wave?1+passive(book,'wavePower'):1)*a.power*damageScale,
+    dir:a.direction,poise:(s?.poiseDamage??a.motion.poise??28)*(1+.12*rank)*book.stats.poise*poiseScale,
     knock:a.motion.knock||36,launch:s?.launch??a.motion.launch,slam:a.motion.slam,
     heavy:a.motion.family==='heavy'||a.motion.heavyContact||s?.effect==='ultimate'||s?.effect==='meteor'||s?.style==='rupture'||s?.style==='meteor',burn:s?.burn,slow:s?.slow,
     piercesGuard:id===forms.heavy.id||s?.effect==='thrust'||s?.style==='rupture',onHit:()=>{a.hit=true;}};
@@ -56,6 +66,7 @@ export function skillHit(arena:Arena,a:Action,book:PlayerLoadout):Hit{
 export function showWardShell(fx:Effects,p:ActorViewState,s:SkillDefinition,dir=p.dir){
   const element=s.element??(s.classId==='mage'?'arcane':'sword');
   const zone=fx.zone({owner:p,dir,element,color:s.color||palettes[element],move:s.id,kind:'ward',x:p.x,y:p.y,radius:61,depth:34,delay:0,
+    painting:p.profession==='guardian'?'guardian-shell':undefined,
     duration:p.statuses.wardTime,every:()=>{zone.x=p.x;zone.y=p.y;},cancel:()=>!(p.statuses.ward>0)});
 }
 export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):void{
@@ -65,6 +76,7 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
   const pos=foot(p),x=a.target.x,y=a.target.y,stamp={owner:p,dir,element,color,move:s.id};
   const toWorld=(p:{x:number;z:number})=>({x:pos.x+dir*p.x,y:pos.y,z:pos.z+p.z});
   const emitter=()=>toWorld(releaseSocket(s.id));
+  if(book.profession&&releaseProfessionArt(arena,fx,a,s,hit,emitter))return;
   if(s.id==='mage_riposte'){
     // A real parry opening binds the retaliation to its attacker. A forward
     // beam from the extended hand could skip a body already inside that hand.
@@ -201,9 +213,16 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
     return;
   }
   if(['projectile','wave','bolt','fan','orb'].includes(effect)){
-    const aimed=effect==='orb'||s.id==='cinder_bolt'||s.id.startsWith('mage_');
+    const aimed=effect==='orb'||s.id==='cinder_bolt'||s.id.startsWith('mage_')||book.profession==='elementalist';
     let target=aimed?fx.nearest(p,range,74):undefined,origin=emitter(),projectileRange=range;
     const speed=s.speed??760,radius=effect==='orb'?20:effect==='wave'?17:10;
+    const staff=book.profession==='elementalist';
+    if(staff){
+      target=fx.nearest(p,range,PROFESSION_RULES.elementalist.aimDepth,p,dir,e=>
+        (e.x-p.x)*dir>=0&&(e.x-origin.x)*dir+shotGroundExtents(e,radius).x>=0);
+    }
+    const focus=staff&&target?{x:target.x,y:target.y,z:target.z+Math.max(PROFESSION_RULES.elementalist.minimumAimZ,
+      body(target).height*PROFESSION_RULES.elementalist.torsoRatio)}:undefined;
     if(s.id==='reed_wave'&&a.chargeY&&!a.chargeX){
       // A deliberate depth chord bends this one cut toward the next lane,
       // not toward a selected enemy. The long straight art keeps pierce,
@@ -343,8 +362,8 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
         link.tetherEnd=end;
       };
       fx.shoot({kind:s.style==='hook'?'hook':s.id==='ember_lance'?'lance':effect,origin,face:dir,speed,range:projectileRange,
-        radius,pierce:Number(s.pierce??1),target,
-        cruiseZ:target?undefined:pos.z+(effect==='wave'?50:60),spread:Math.tan(col*(s.spread??.15))*speed,
+        radius,pierce:Number(s.pierce??1),target,...(focus?{aim:focus,pitchToAim:true as const}:{}),
+        cruiseZ:focus?focus.z:target?undefined:pos.z+(effect==='wave'?50:60),spread:Math.tan(col*(s.spread??.15))*speed,
         splash:s.splash,returning:s.returning,color,hit:shotHit,alreadyHit:edgeContact});
     }return;
   }
@@ -524,7 +543,7 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
   const fuel=s.id==='ash_carpet'?{left:n,spent:false}:undefined;
   const duration=Math.max(delay+.14,s.duration??delay+.20),interval=s.interval??(n>1?(duration-delay-.075)/(n-1):duration);
   const areaKind=s.style==='dive'?'plunge':s.style==='rupture'?'rupture':meteor?'meteor':effect;
-  const zone=fx.zone({...stamp,kind:areaKind,x:center.x,y:center.y,radius:r,depth:r*.60,delay,duration,count:n,interval,
+  const zone=fx.zone({...stamp,kind:areaKind,painting:s.style==='shadow-echo'?'assassin-echo':undefined,x:center.x,y:center.y,radius:r,depth:r*.60,delay,duration,count:n,interval,
     cancel:spin?()=>p.action?.id!==s.id:fuel?()=>fuel.spent:undefined,
     every:dt=>{
       if(spin){zone.x=p.x;zone.y=p.y;}

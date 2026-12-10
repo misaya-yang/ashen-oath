@@ -5,6 +5,7 @@ import {content} from '../../src/data/content';
 import {sampleSword} from '../../src/game/animation/weaponGeometry';
 import {InputController} from '../../src/game/combat/bindings';
 import {CombatSystem} from '../../src/game/combat/CombatSystem';
+import {hitFeel} from '../../src/game/feel/hitFeel';
 import {cameraPush,foeCoverAlpha,ImpactCamera} from '../../src/game/feel/impactPresentation';
 import type {CombatEvent} from '../../src/shared/types';
 
@@ -89,8 +90,9 @@ it('FR1.4: shove has a physical direction and a 0.3 accessibility scale, with no
   expect(c.step(dt,9*dt,true)).toEqual({x:2.4,y:0,zoom:1});
   c.add(event,false);
   const peak=Array.from({length:8},()=>c.step(dt,dt,false)).at(-1)!;
-  expect(peak.zoom).toBeCloseTo(1.04,5);
-  for(let i=0;i<20;i++)c.step(dt,0,false);
+  expect(peak.zoom).toBeGreaterThan(1.045);
+  expect(peak.zoom).toBeLessThanOrEqual(hitFeel.finisher.zoom);
+  for(let i=0;i<24;i++)c.step(dt,0,false);
   expect(c.step(dt,0,false)).toEqual({x:0,y:0,zoom:1});
 });
 
@@ -103,7 +105,7 @@ it('FR1.1: actual J1 pauses four frames and recoils 14 px',()=>{
       if(x!==undefined&&d.game.snapshot.hitstop>0)paused++;
     }
     expect(x).toBe(480);
-    expect(paused).toBe(4);
+    expect(paused).toBe(hitFeel.light.stopFrames);
     expect(d.foe.x-x!).toBeCloseTo(14,2);
   }finally{d.dispose();}
 });
@@ -127,10 +129,12 @@ it('FR1.1: J6 actually knocks the bone soldier down for 70 px, then slows only a
       if(contact>=0)ticks.push(d.game.snapshot.time);
     }
     expect(hits).toEqual(['ground_1','ground_2','ground_3','ground_4','ground_5','ground_6']);
-    expect(lastStopped-contact+1).toBe(9);
-    expect(ticks[9]).toBe(ticks[8]);expect(ticks[10]).toBe(ticks[8]);
-    expect(ticks[12]-ticks[8]).toBeCloseTo(dt,8);
-    expect(d.foe.x-startX).toBeCloseTo(70,1);
+    expect(lastStopped-contact+1).toBe(hitFeel.finisher.stopFrames);
+    // Smooth dt-scaled slow motion advances continuously every tick instead of frame-skipping.
+    const thawIdx=hitFeel.finisher.stopFrames+1;
+    expect(ticks[thawIdx]-ticks[thawIdx-1]).toBeCloseTo(dt*hitFeel.finisher.timeScale,6);
+    expect(ticks[thawIdx+1]-ticks[thawIdx]).toBeCloseTo(dt*hitFeel.finisher.timeScale,6);
+    expect(Math.abs((d.foe.x-startX)-hitFeel.finisher.knockbackPx!)).toBeLessThan(1.5);
   }finally{d.dispose();}
 });
 

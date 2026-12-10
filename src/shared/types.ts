@@ -1,4 +1,7 @@
 /** Engine-independent contracts. Simulation owns live values; React and Phaser views only read. */
+export type ProfessionId='paladin'|'assassin'|'guardian'|'priest'|'elementalist';
+export type CommandDirection='up'|'down'|'left'|'right';
+
 export type ClassId = 'swordsman' | 'mage';
 export type Difficulty = 'explore' | 'standard' | 'challenge';
 export type Direction = -1 | 1;
@@ -24,7 +27,7 @@ export interface PlayerStats {
  speed: number; staminaRegen: number; manaRegen: number; poise: number;
 }
 export interface PlayerLoadout {
- classId: ClassId; level: number; stats: PlayerStats; skills: Record<string, number>;
+ classId: ClassId; profession?: ProfessionId; level: number; stats: PlayerStats; skills: Record<string, number>;
  equipped: Array<string | null>; skillDefinitions: SkillDefinition[]; maxFlasks: number;
  weaponName: string; passives: Record<string, number>;
 }
@@ -34,24 +37,38 @@ export interface EnemyAttackSpec {
  range: number; depth: number; radius?: number; speed?: number; hits?: number; interval?: number;
  projectiles?: number; spread?: number; summon?: string; count?: number; minPhase?: number;
  targeted?: boolean; mechanic?: string; color?: string; unparryable?:true;
+ detonation?:{height:number};
+ missRecovery?:number;
+ laneRush?:true;
 }
 export type EnemyTier = 'grunt' | 'ranged' | 'elite';
 export type EnemyMaterial = 'flesh' | 'bone' | 'wood' | 'metal' | 'spirit';
 export type EnemyRole = 'melee' | 'shield' | 'ranged' | 'caster' | 'charger' | 'flier' | 'boss';
+export type EnemyAffix = 'plated' | 'rabid' | 'swift' | 'echo';
 export interface EnemyDefinition {
+ affixes?:readonly [EnemyAffix,EnemyAffix];
+ turnDelay?:number;
+ guard?:{frontalArc:number;quickPoiseMultiplier:number};
+ reinforcement?:{definition:EnemyDefinition;limit:number;fieldLimit:number;lifetime:number};
+ tactics?:{standOff:number;withdrawInside?:number;laneOffset?:number;summonPriority?:number};
  id: string; name: string; kind: EnemyRole; visualId: string; hp: number; damage: number; speed: number;
  range: number; poise: number; xp: number; reward: number; scale: number; color: string;
  material?: EnemyMaterial; tier?:EnemyTier; elite?: boolean; boss?: boolean; block?: number; altitude?: number; description?: string;
- phaseAt?: number; phaseName?: string; intro?: string; defeat?: string; lore?: string;
+ phaseAt?: number; phaseGate?:true; phaseName?: string; intro?: string; defeat?: string; lore?: string;
  moves: EnemyAttackSpec[]; signature?: string;
 }
 export interface EnemySpawn { id: string; definition: EnemyDefinition; x: number; y: number; pack: number; chief?: boolean; wave?: true; authoredMoves?: true }
 export interface ActionView {
+ /** Cinematic timeline in fixed ticks, independent of the slowed action clock. */
+ awakeningTick?: number;
  id: string; name: string; kind: string; phase: ActionPhase; landsFromAir?: true; unparryable?:true; variant?:'compact'|'ember-trap'|'cinder-confirm'|'cinder-side-settle'|'ash-step-depth'|'rime-fence'|'storm-lance-down'|'lamp-pursuit'|'lamp-pursuit-turn'; elapsed: number; duration: number;
  startup: number; active: number; recovery: number; dir: Direction; hit: boolean; progress: number; graphPose?:string; repeatInterval?:number;
 }
 export interface ActorViewState extends Vec3 {
- uid: string; definitionId: string; visualId: string; team: 'player' | 'enemy'; classId?: ClassId;
+ enemyRole?:EnemyRole;
+ affixes?:EnemyDefinition['affixes'];
+ phaseName?:string;
+ uid: string; definitionId: string; visualId: string; team: 'player' | 'enemy'; classId?: ClassId; profession?: ProfessionId;
  name: string; previous: Vec3; dir: Direction; pose: ActorPose; poseTime: number; action: ActionView | null;
  hp: number; maxHp: number; poise: number; maxPoise: number; stamina: number; maxStamina: number;
  mana: number; maxMana: number; flasks: number; vx: number; vy: number; vz: number;
@@ -76,11 +93,12 @@ export interface ProjectileViewState extends Vec3 {
  /** Outbound safe; this specific blade can strike only while returning. */
  committedReturn?: true;
 }
+export type ProfessionZonePaint='paladin-banner'|'priest-banner'|'assassin-echo'|'guardian-shell';
 export interface ZoneViewState {
  id: number; owner: string; team: 'player' | 'enemy'; kind: string; element: Element;
  x: number; y: number; radius: number; width: number; depth: number; dir: Direction;
  life: number; duration: number; delay: number; progress: number; active: boolean; color: string;
- safe?: boolean; targetX?: number; targetY?: number;
+ safe?: boolean; targetX?: number; targetY?: number; painting?:ProfessionZonePaint;
  /** Contact on the moving target of an actual hook pull, in world coordinates. */
  tetherEnd?: Vec3;
  /** Presentation order of one Tidal Widow rite; combat geometry and due times stay authoritative. */
@@ -103,6 +121,7 @@ export interface ZoneViewState {
  beamRear?: number;
   /** Fixed world height of a released beam; shared by collision and presentation. */
   originZ?: number;
+ detonation?:true;
 }
 export interface BladeSegment {hand:Vec3;tip:Vec3}
 export interface BladeContactSweep {from:BladeSegment;contact:BladeSegment;to:BladeSegment}
@@ -130,6 +149,7 @@ export interface CombatSnapshot {
  mageMarks?: readonly Element[];
  mageInfusion?:{moveId:string;name:string;marks:readonly Element[]};
  awakening?:{id:string;name:string;age:number};
+ bloodMoon?:{remaining:number;finisherReady:boolean};
  projectiles: ProjectileViewState[]; zones: ZoneViewState[]; combo: number; comboDamage: number;
  /** Read-only offer from the live, paid Frost Mirror cast, not a second action. */
  mirrorCounter?: 'prepare'|'ready';
@@ -143,11 +163,12 @@ export interface CombatSnapshot {
 }
 export type CombatInputKind = 'light'|'heavy'|'heavy-release'|'heavy-cancel'|'jump'|'dodge'|'parry'|'heal'|'skill';
 /** Per-device edges retain arrival order and the chord at keydown, separate from held state. */
-export interface CombatInputEdge {kind:CombatInputKind; x:number; y:number; slot:number|null; padEpoch?:number}
+export interface CombatInputEdge {kind:CombatInputKind; x:number; y:number; slot:number|null; padEpoch?:number; manualDirections?:readonly CommandDirection[]}
 /** A retired pad loses only its own buffered edges; held Heavy can have another source. */
 export interface PadInputLoss {epoch:number; heavy:'none'|'continued'|'lost'}
 export interface InputFrame {
  events?: readonly CombatInputEdge[];
+ manualSkill?: string;
  padLost?: readonly PadInputLoss[];
  x: number; y: number; running?:boolean; lightCancelled?:boolean; light: boolean; lightPressed: boolean; heavy: boolean; heavyPressed: boolean;
  heavyReleased: boolean; jump: boolean; dodge: boolean; parry: boolean; heal: boolean; skill: number | null;
@@ -160,6 +181,7 @@ export interface CombatCheckpoint {
  time: number; player: {x: number; y: number; hp: number; stamina: number; mana: number; flasks: number; cooldowns: Record<string, number>};
  /** Already released personal shell; only its remaining pool/time follow this expedition. */
  ward?: {amount: number; remaining: number};
+ bloodMoon?: {remaining: number; cooldown: number; finisherUsed: boolean};
  enemies: Array<{uid: string; hp: number; x: number; y: number; phase: number; dead: boolean}>;
 }
 export interface CombatPort {
@@ -174,6 +196,7 @@ export interface CombatPort {
  dispose(): void;
 }
 export interface AIObservation {
+ canSummon?:boolean;
  time: number; dt: number; self: ActorViewState; player: ActorViewState; allies: readonly ActorViewState[];
  width: number; difficulty: Difficulty; threats: readonly ZoneViewState[];
 }

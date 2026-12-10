@@ -7,6 +7,13 @@ type Destination={title:string;detail:string};
 export interface ResultRoutes{town:Destination;retry:Destination;retryAllowed:boolean;difficulty:string;firstTaken:boolean}
 
 export function resultRoutes(c:Campaign,r:RunResult):ResultRoutes{
+ if(r.delve){
+  const run=c.state.run;
+  return {town:{title:'回城整备',detail:'打开行囊中的地窟遗物，穿戴套装或强化装备。'},
+   retry:{title:'再次挑战',detail:r.delve.mode==='daily'?'重试同一天的房间和词缀。':'保留全部收获，从入口重新开始。'},
+   retryAllowed:run?.id===r.runId&&run.dungeon===r.dungeon&&c.canEnter(r.dungeon),
+   difficulty:content.difficulties[run?.difficulty??c.state.difficulty].name,firstTaken:false};
+ }
  const status=c.missionStatus(r.mission),q=content.quests[r.mission],host=content.npcs[q.host].name;
  const ready=status==='ready',won=r.reason==='victory',run=c.state.run;
  const retryAllowed=run?.id===r.runId&&run.dungeon===r.dungeon&&c.canEnter(r.dungeon);

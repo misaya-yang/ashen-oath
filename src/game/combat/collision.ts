@@ -1,3 +1,4 @@
+import {PROFESSION_RULES} from '../../data/professions';
 import {guardReaction} from '../animation/guardReaction';
 import type {ActorViewState,BladeContactSweep,Vec3,Direction} from '../../shared/types';
 import {bladeKeys,bladeSample} from '../animation/weaponGeometry';
@@ -24,9 +25,10 @@ function entry(from:number[],to:number[],lo:number[],hi:number[]):number{
 }
 export function body(e:ActorViewState){
   if(e.boss)return {x:48,y:25,height:173};
-  if(e.visualId==='charger')return {x:29,y:15,height:76};
-  if(e.visualId==='flier')return {x:24,y:14,height:74};
-  if(e.visualId==='shield'){
+  const role=e.enemyRole??e.visualId;
+  if(role==='charger')return {x:29,y:15,height:76};
+  if(role==='flier')return {x:24,y:14,height:74};
+  if(role==='shield'){
     const guard=guardReaction(e.statuses.frontalBreak||0);
     return {x:guard?.phase==='floor'?35:26,y:18,height:guard?.height??113};
   }
@@ -87,6 +89,17 @@ export function meleeContact(m:Motion,face:Direction,e:ActorViewState,from:Vec3,
   if(!m.blade&&m.id!=='ashen_step')return null;
   const lane=m.lane+(e.boss?12:0);
   if(e.y<Math.min(from.y,to.y)-lane||e.y>Math.max(from.y,to.y)+lane)return null;
+  if(m.contact){
+    const profile=PROFESSION_RULES.contact[m.contact];
+    const point=(root:Vec3,p:number)=>{
+      const extension=profile.hand+(profile.tip-profile.hand)*p;
+      const height=profile.height+(profile.endHeight-profile.height)*p;
+      return {x:root.x+face*m.reach*extension,y:root.y,z:root.z+height};
+    };
+    const a=point(from,start),b=point(to,end);
+    const fraction=shotEntry(a,b,e,profile.padding);
+    return Number.isFinite(fraction)?between(a,b,fraction):null;
+  }
   const downstroke=downstrokeCommit(m.id);
   let t=start,previous=bladeSample(m.id,start),root=from;
   const rootAt=(v:number)=>end>start?between(from,to,(v-start)/(end-start)):to;

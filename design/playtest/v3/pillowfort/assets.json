@@ -1,0 +1,775 @@
+{
+  "generatedBy": "OpenAI built-in Image Gen",
+  "beforeCount": 270,
+  "afterCount": 346,
+  "addedBytes": 3723038,
+  "changedExisting": [],
+  "newFiles": [
+    {
+      "key": "reliquary:boots",
+      "path": "assets/reliquary/boots.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 14996,
+      "sha256": "5bd7031ee05f28fd3322f184bbdd8d54c344fb2767746f1803e90184c7347873",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "key": "reliquary:charm",
+      "path": "assets/reliquary/charm.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 13680,
+      "sha256": "d46a1c6d5cef9ed14d09c56c105b15c1092dd0f8d17fb82fc392ccbb4c083e0f",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "key": "reliquary:coat",
+      "path": "assets/reliquary/coat.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 16504,
+      "sha256": "53daae0645217ef56a5f2d523f758364a7266aab5c4c91cef5427c8eef0bd1cd",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "key": "reliquary:crystal",
+      "path": "assets/reliquary/crystal.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 15160,
+      "sha256": "3da3b2216ad8ff9a6a760e8c0b4fdd6b19e9b16825ccf82bbf4c39babcb2873a",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "key": "reliquary:greaves",
+      "path": "assets/reliquary/greaves.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 12508,
+      "sha256": "83ebf2b015288fc16e112a5ea37c413ccb8230a062140cf0fb7513afcea89c84",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "key": "reliquary:weapon",
+      "path": "assets/reliquary/weapon.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 9172,
+      "sha256": "38fe01ba77f1d67ac2a0ea14692dc4a2db24aa356999e729cd2ea504ff782572",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "key": "vault:actors",
+      "path": "assets/vault/actors.webp",
+      "consumer": "phaser",
+      "kind": "spritesheet",
+      "bytes": 748196,
+      "sha256": "b1f228f52313d28b2eae60544cae6dfe3a602ba45a91355a64b5f538d09782c7",
+      "width": 2048,
+      "height": 1536,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 44
+    },
+    {
+      "key": "vault:arch",
+      "path": "assets/vault/arch.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 83044,
+      "sha256": "501d63abea908007242c39011af3a63446dbd27bee915286d140841bf8946492",
+      "width": 567,
+      "height": 650
+    },
+    {
+      "key": "vault:assassin-echo",
+      "path": "assets/vault/skills/assassin-echo.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 63440,
+      "sha256": "d020da9dc183f56be27234f8b9b6c717c87a0aeb3a430f1f322b3804153e0ff7",
+      "width": 241,
+      "height": 256
+    },
+    {
+      "key": "vault:brush",
+      "path": "assets/vault/brush.webp",
+      "consumer": "phaser",
+      "kind": "spritesheet",
+      "bytes": 148198,
+      "sha256": "496d656fc1b72477e0fb9af519d522dc9743becfc031e2061d6d4dd58d12e0b3",
+      "width": 1024,
+      "height": 1024,
+      "frameWidth": 512,
+      "frameHeight": 512,
+      "frames": 4
+    },
+    {
+      "key": "vault:bust:assassin",
+      "path": "assets/vault/busts/assassin.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 36486,
+      "sha256": "55d05a741a5ad8cd50b6e7a3152a87a4309699802f4e00735f478c2fa2ff4bec",
+      "width": 448,
+      "height": 448
+    },
+    {
+      "key": "vault:bust:elementalist",
+      "path": "assets/vault/busts/elementalist.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 49044,
+      "sha256": "f2c10bbbc8088adc8f88baf0cd7164452a35c28df2b2d8959e19263200aa7715",
+      "width": 448,
+      "height": 448
+    },
+    {
+      "key": "vault:bust:guardian",
+      "path": "assets/vault/busts/guardian.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 46744,
+      "sha256": "d2e6b89b3e9cefa4bd945f2b39a29440f68dafc9b989bee2038f208011301968",
+      "width": 448,
+      "height": 448
+    },
+    {
+      "key": "vault:bust:mage",
+      "path": "assets/vault/busts/mage.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 67108,
+      "sha256": "b5c70cef66aba1fe14e63d1a6955b0f441aa9a05f4a9d1b4941ffdcda0eb7256",
+      "width": 448,
+      "height": 448
+    },
+    {
+      "key": "vault:bust:paladin",
+      "path": "assets/vault/busts/paladin.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 53286,
+      "sha256": "f8eda67d13e3651ece0854daeea8d455b51838fa0b239c26b935432d45c9961d",
+      "width": 448,
+      "height": 448
+    },
+    {
+      "key": "vault:bust:priest",
+      "path": "assets/vault/busts/priest.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 43130,
+      "sha256": "4954d06099c8f38740736217fec0aa146aea6ffd42eb427fcd74645e28dfde8b",
+      "width": 448,
+      "height": 448
+    },
+    {
+      "key": "vault:bust:swordsman",
+      "path": "assets/vault/busts/swordsman.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 57130,
+      "sha256": "2ace1b1927f3188d5b63ebb29695484a19057b8161a1881ea8a447efd4ad8267",
+      "width": 448,
+      "height": 448
+    },
+    {
+      "key": "vault:cover",
+      "path": "assets/vault/ui/eclipse.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 342486,
+      "sha256": "f99b9ce0665ea9985e875504d985b2cb6fbe277ed8e179e60ce3d10d48987e65",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "vault:flying-shield",
+      "path": "assets/vault/flying-shield.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 23418,
+      "sha256": "0fc50fd9910d2f720a78b853ed5493a901cba521310138312df14eefa8634eef",
+      "width": 96,
+      "height": 192
+    },
+    {
+      "key": "vault:gargoyle",
+      "path": "assets/vault/gargoyle.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 49630,
+      "sha256": "4ac91a5772afa7530a4bfaf2877822dbb19bff9258b4b7cbdb70b73b9ea397bf",
+      "width": 356,
+      "height": 650
+    },
+    {
+      "key": "vault:guardian-shell",
+      "path": "assets/vault/skills/guardian-shell.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 53656,
+      "sha256": "cbda52e94d8987d5eb961b11bbe1afacf21a236a8fc43f5f8758c492463ba07f",
+      "width": 256,
+      "height": 183
+    },
+    {
+      "key": "vault:nave",
+      "path": "assets/vault/nave.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 151732,
+      "sha256": "7c0c8b9c7ec4a64a2d0ad00103783fc50151d247e455746722a65c036dfd795f",
+      "width": 2172,
+      "height": 555
+    },
+    {
+      "key": "vault:paladin-banner",
+      "path": "assets/vault/skills/paladin-banner.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 35912,
+      "sha256": "1a7f1d3e003515acba7660f9d87da1e3bee81f480381ad2d2c673292051bb78b",
+      "width": 132,
+      "height": 256
+    },
+    {
+      "key": "vault:paving",
+      "path": "assets/vault/paving.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 101096,
+      "sha256": "4414dc7d888f4bf3040cdd5365cdced3e430be66f29c0c5d29c20b09201dae4b",
+      "width": 2048,
+      "height": 512
+    },
+    {
+      "key": "vault:pier",
+      "path": "assets/vault/pier.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 42942,
+      "sha256": "459930af46e42664ce1985c3141cef8e5ba52fa9bee35d2492e9da96e76c7508",
+      "width": 253,
+      "height": 650
+    },
+    {
+      "key": "vault:portrait:assassin",
+      "path": "assets/vault/portraits/assassin.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 48124,
+      "sha256": "a3c39c51f694d2c08d05bb8cdf2987a1db8982d9e92dc1a9eb41e82775d80d5b",
+      "width": 360,
+      "height": 540
+    },
+    {
+      "key": "vault:portrait:elementalist",
+      "path": "assets/vault/portraits/elementalist.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 52906,
+      "sha256": "472165f51baddda0e79e23db4e41547b4cc61ff0e45d44d0d3862a98299fdac4",
+      "width": 360,
+      "height": 540
+    },
+    {
+      "key": "vault:portrait:guardian",
+      "path": "assets/vault/portraits/guardian.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 59354,
+      "sha256": "af2114789426e14cace82c89b0d95ea2b7281616596cf33fa95f6f4b836dbdbd",
+      "width": 360,
+      "height": 540
+    },
+    {
+      "key": "vault:portrait:paladin",
+      "path": "assets/vault/portraits/paladin.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 57782,
+      "sha256": "e82cc5b4dc143a1b60015071099254b6e20ed88602bc086769a5a7295562af2c",
+      "width": 360,
+      "height": 540
+    },
+    {
+      "key": "vault:portrait:priest",
+      "path": "assets/vault/portraits/priest.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 58466,
+      "sha256": "9383957a6fce4fb7a0e5a1235e4ccb7d9c875827b1ac3219f1a7c9fa65bca2b6",
+      "width": 360,
+      "height": 540
+    },
+    {
+      "key": "vault:priest-banner",
+      "path": "assets/vault/skills/priest-banner.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 35680,
+      "sha256": "172ae8073c8ec14106bd489c3d2e004979399f5de1fb8f6973acdffbfcec9a65",
+      "width": 196,
+      "height": 256
+    },
+    {
+      "key": "vault:reliquary",
+      "path": "assets/vault/reliquary.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 74488,
+      "sha256": "687d5acb9cea14066702ece6c5bbafa1e618f5253ba03791f66a1de06f1b5e72",
+      "width": 744,
+      "height": 427
+    },
+    {
+      "key": "vault:route:daily",
+      "path": "assets/vault/ui/daily.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 198716,
+      "sha256": "af11193cfaa70a9d47304e6f094aae747843bbae5cc279558f5026fdf009556e",
+      "width": 1254,
+      "height": 408
+    },
+    {
+      "key": "vault:route:dungeon",
+      "path": "assets/vault/ui/dungeon.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 188586,
+      "sha256": "97e32f10806fd1598bd86469c0e6f8ecb1ef3f7bfd81d2bc0f9e17c683373f2d",
+      "width": 1254,
+      "height": 408
+    },
+    {
+      "key": "vault:route:endless",
+      "path": "assets/vault/ui/endless.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 204770,
+      "sha256": "cfb7abe58f54bec3e898e969ed2ae61a06e56d0472d9cfab8679aecb28cfb4d9",
+      "width": 1254,
+      "height": 408
+    },
+    {
+      "key": "vault:skill:assassin:1",
+      "path": "assets/skills/vault/assassin-1.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 8258,
+      "sha256": "d1004fdb60d71074728435559f1440a42f1c8f5af0e286c06475ac6886b48c62",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:assassin:2",
+      "path": "assets/skills/vault/assassin-2.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 7932,
+      "sha256": "fbf78bc2879eb732dc07af8e124ad74f4344b3736d7ded521868ea901f9efbf4",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:assassin:3",
+      "path": "assets/skills/vault/assassin-3.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 9294,
+      "sha256": "16173b28a00e86054698b1e17a56ba1335692f237487a9ceda5010ab41ce2a02",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:assassin:4",
+      "path": "assets/skills/vault/assassin-4.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 8990,
+      "sha256": "b37a55528b5583de96de474fde613dfcbe441211b830bf9de8cdf58f6e6234a0",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:assassin:5",
+      "path": "assets/skills/vault/assassin-5.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 7512,
+      "sha256": "50564fbdf363f8e34c4a56fea203ee77fb5040ea2fb44ca891165be7f5f12362",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:assassin:6",
+      "path": "assets/skills/vault/assassin-6.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 8000,
+      "sha256": "64aaa911eedf01e52883c5f145eac25df1948989c5e15b347b0065d95804f918",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:assassin:7",
+      "path": "assets/skills/vault/assassin-7.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 9290,
+      "sha256": "a3723410ea84486e6caaa12340e125d8ad5d2e526f5ab49a9233c53d1fa6e5fc",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:assassin:8",
+      "path": "assets/skills/vault/assassin-8.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 10120,
+      "sha256": "00fc1f7d67ed76bf13003888685fc26fadbd0705d47f098281b74845d47c4aeb",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:elementalist:1",
+      "path": "assets/skills/vault/elementalist-1.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 8868,
+      "sha256": "11e22475a40d515ec72bb60057a761dcec3ef1b583f895790ff174f5948d4750",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:elementalist:2",
+      "path": "assets/skills/vault/elementalist-2.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 11032,
+      "sha256": "a821c3884934a5768e66b20cfe028c90cadfddc31bbff6e2b0b797acbc29bf2c",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:elementalist:3",
+      "path": "assets/skills/vault/elementalist-3.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 9812,
+      "sha256": "322274bc85cc92a1b4023bbda2008b619c6b043634343161ee98fcb8b5da0344",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:elementalist:4",
+      "path": "assets/skills/vault/elementalist-4.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 10462,
+      "sha256": "69c27ab940a740c2b43a68a2e53500e7302bda573b2ddafcaf73f8aaf5267c17",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:elementalist:5",
+      "path": "assets/skills/vault/elementalist-5.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 11196,
+      "sha256": "05f0b90b06686a77d6e4ce9f739f2730dd2917b7307bca846314ee737cb32556",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:elementalist:6",
+      "path": "assets/skills/vault/elementalist-6.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 10364,
+      "sha256": "fe2b3eb884d4b24dbeb762f0afbed344a0ac80e59b2b0218651e0db66c0a16b1",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:elementalist:7",
+      "path": "assets/skills/vault/elementalist-7.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 11390,
+      "sha256": "3875ba1edc7deccdaf45b3d0f71d90b7ddb43e03c5ec5cf2163bf6bdfd22c4f8",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:elementalist:8",
+      "path": "assets/skills/vault/elementalist-8.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 10314,
+      "sha256": "0d66b306f772cabd529f73de390c6a4e09b58b06b456bb7279e656383b12c1c7",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:guardian:1",
+      "path": "assets/skills/vault/guardian-1.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 10420,
+      "sha256": "c3fff15fdb9fb7894d7e8910b2d3b61caefea7f39e4d3ebbf05b07f15555c30c",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:guardian:2",
+      "path": "assets/skills/vault/guardian-2.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 10516,
+      "sha256": "b47a01a4076a2874521b7a8b56f2d26001dc9c6be13c9b0fd5a8430148ebca66",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:guardian:3",
+      "path": "assets/skills/vault/guardian-3.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 9862,
+      "sha256": "54329b9e63563b3f4480212d8d44fad7afd924f01106ee8cad1c9f7f4e90d3c2",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:guardian:4",
+      "path": "assets/skills/vault/guardian-4.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 10378,
+      "sha256": "af885b1c5a6390f09da0a68c6b05fe856c92ed56c978faebee5a5f90344b634c",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:guardian:5",
+      "path": "assets/skills/vault/guardian-5.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 10188,
+      "sha256": "5674e94b981eb83672ca750160a8ccf5af111c86ca8ed0528a8dc0f47772b39b",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:guardian:6",
+      "path": "assets/skills/vault/guardian-6.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 10012,
+      "sha256": "3f5286e6ef2b85f978f919310d9091a52d77aab5941c84761b90520eff6a3014",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:guardian:7",
+      "path": "assets/skills/vault/guardian-7.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 9902,
+      "sha256": "e8327dda05910b844e1196c883589b27730e31055ae1ba3fa43fb3b17b2f4d94",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:guardian:8",
+      "path": "assets/skills/vault/guardian-8.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 10492,
+      "sha256": "cb679478894bdade52ecfd36197aa390545ca45b0912f4f888680234821a5d9a",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:paladin:1",
+      "path": "assets/skills/vault/paladin-1.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 10130,
+      "sha256": "3f9a88edb79cd8569e07ad2a2d149370fcb100253bf5d9e850eecc2c0e25f545",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:paladin:2",
+      "path": "assets/skills/vault/paladin-2.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 10086,
+      "sha256": "14c3db7d9c31cd0e00da4635e99a9d9f9299cef6ca259785c7a054d7fb7ba1f9",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:paladin:3",
+      "path": "assets/skills/vault/paladin-3.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 11696,
+      "sha256": "692b7f40e215dfe39d63a2afb80493ff04745e2cebf4d28c4f6ae501a588111d",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:paladin:4",
+      "path": "assets/skills/vault/paladin-4.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 10288,
+      "sha256": "eb5eb0dd3ad9f85406622c42a5c22fcd3c291e290fcf927b04d3aa3d68997d7c",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:paladin:5",
+      "path": "assets/skills/vault/paladin-5.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 10278,
+      "sha256": "de154a4943b6f16fb68b307c8cf8ce066aa121fba65fbb4249123a04d81fc98c",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:paladin:6",
+      "path": "assets/skills/vault/paladin-6.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 9732,
+      "sha256": "77e1bb1c5b9b4dd75c4504755f4be0039e6b38f60fbc22394301f07b18ad7b59",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:paladin:7",
+      "path": "assets/skills/vault/paladin-7.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 10300,
+      "sha256": "9043f0ec34585ebd56b09938d5bfcc2d121c68524b7837409b78a22bfbb22185",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:paladin:8",
+      "path": "assets/skills/vault/paladin-8.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 9796,
+      "sha256": "13adb48aee5a05979705c0a0328686c2dd8aeaeb4ab007e9e2af152cd3d1c6c3",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:priest:1",
+      "path": "assets/skills/vault/priest-1.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 10972,
+      "sha256": "5b55d79582a51e1b0834608472e7f60838e38ec1d580ea61383920edbe274bdc",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:priest:2",
+      "path": "assets/skills/vault/priest-2.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 9540,
+      "sha256": "9da3e9eaefa337f3f8f1b4c01bb595d53d283be4bb86bc56e269ee027d51a805",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:priest:3",
+      "path": "assets/skills/vault/priest-3.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 10278,
+      "sha256": "991f699b9e5eabddda059d1470e72fd505fcb136de8a8a67db76971260a1b31c",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:priest:4",
+      "path": "assets/skills/vault/priest-4.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 9714,
+      "sha256": "d49d08ff7f96e7d5ab8c437876b8f04a8597d6822334f9b2f072833c4792317a",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:priest:5",
+      "path": "assets/skills/vault/priest-5.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 9802,
+      "sha256": "441b24c00a09593e172a35072770f4918b077d8ca9f272af2b7245f1a9cd52c7",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:priest:6",
+      "path": "assets/skills/vault/priest-6.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 10656,
+      "sha256": "36c1a59178789f3cbe65649be382df997ac72058b3311a381e5bcd21596c641c",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:priest:7",
+      "path": "assets/skills/vault/priest-7.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 11052,
+      "sha256": "841dc11921a951c941bbe03a1da108d8f3c9a32ab51e336823eddf4c00b40d76",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "vault:skill:priest:8",
+      "path": "assets/skills/vault/priest-8.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 11756,
+      "sha256": "9cec534f630f5c1cf4e9129a8b541fa828d4fb03097d6f435ff20a0baf96061f",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "key": "workshop:forge",
+      "path": "assets/ui/reliquary-forge.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 64788,
+      "sha256": "e58cf24fed66991364523491ec879f29d0a37bb729aa1657f07e28a7ee826192",
+      "width": 1320,
+      "height": 440
+    }
+  ]
+}

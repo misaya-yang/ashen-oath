@@ -7,12 +7,18 @@ import {flightPoint,lanceArrowContact,type FlightSlice} from './lanceClash';
 
 export interface ShotOptions {
   kind:string; origin:Vec3; face:Direction; speed:number; range:number; radius:number; pierce?:number;
-  target?:ActorViewState; aim?:Vec3; cruiseZ?:number; spread?:number; homing?:boolean; returning?:boolean; recallOnly?:boolean; returnOnly?:boolean;
-  splash?:number; color?:string; manualLane?:true; hit:Hit; alreadyHit?:string;
+  target?:ActorViewState; aim?:Vec3; cruiseZ?:number; pitchToAim?:true; spread?:number; homing?:boolean; returning?:boolean; recallOnly?:boolean; returnOnly?:boolean;
+  splash?:number; returnDamage?:number; color?:string; manualLane?:true; hit:Hit; alreadyHit?:string;
+  end?:()=>void;
   cover?:{targets:()=>ActorViewState[]; entry:(e:ActorViewState,from:Vec3,to:Vec3,r:number)=>number; contact:(e:ActorViewState,point:Vec3)=>void};
 }
 export function shotVelocity(s:ShotOptions){
   const focus=s.aim??(s.target?{x:s.target.x,y:s.target.y,z:s.target.z+52}:undefined);
+  if(focus&&s.pitchToAim){
+    const dx=s.face*Math.max(0,(focus.x-s.origin.x)*s.face),dy=focus.y-s.origin.y,dz=focus.z-s.origin.z;
+    const scale=s.speed/(Math.hypot(dx,dy,dz)||1);
+    return {x:dx===0&&dy===0&&dz===0?s.face*s.speed:dx*scale,y:dy*scale+(s.spread||0),z:dz*scale};
+  }
   const flight=Math.max(.09,Math.abs((focus?.x??s.origin.x+s.range*s.face)-s.origin.x)/s.speed);
   return {x:s.face*s.speed,y:(focus?clamp((focus.y-s.origin.y)/flight,-355,355):0)+(s.spread||0),
     z:focus?clamp((focus.z-s.origin.z)/flight,-425,425):s.cruiseZ!==undefined?(s.cruiseZ-s.origin.z)*s.speed/98:0};
@@ -20,8 +26,9 @@ export function shotVelocity(s:ShotOptions){
 interface Shot {view:ProjectileViewState; spec:ShotOptions; vz:number; seen:Set<string>; left:number; back:boolean; cutArrow?:true}
 interface FieldOptions {
   kind:string; owner:ActorViewState; x:number; y:number; radius:number; depth:number; element:string; dir:Direction;
-  delay:number; duration:number; count?:number; interval?:number; color?:string; safe?:boolean;
+  delay:number; duration:number; count?:number; interval?:number; color?:string; safe?:boolean; painting?:ZoneViewState['painting'];
   width?:number; originZ?:number; endX?:number; endY?:number; move:string; boltFootprint?:ZoneViewState['boltFootprint']; beamRear?:number;
+  detonation?:true;
   pulse?:(beat:number)=>void; every?:(dt:number,progress:number)=>void; cancel?:()=>boolean;
 }
 interface Field {view:ZoneViewState; spec:FieldOptions; age:number; next:number; beat:number}
@@ -81,7 +88,7 @@ export class Effects {
   zone(s:FieldOptions){
     const view:ZoneViewState={id:++this.serial,owner:s.owner.uid,team:s.owner.team,kind:s.kind,element:s.element,x:s.x,y:s.y,
       radius:s.radius,width:s.width??s.radius*2,depth:s.depth,originZ:s.originZ,dir:s.dir,life:s.duration,duration:s.duration,delay:s.delay,
-      progress:0,active:s.delay<=0,safe:s.safe,...(s.boltFootprint?{boltFootprint:s.boltFootprint}:{}),...(s.beamRear!==undefined?{beamRear:s.beamRear}:{}),color:s.color||palettes[s.element]||palettes.physical,targetX:s.endX,targetY:s.endY};
+      progress:0,active:s.delay<=0,safe:s.safe,...(s.detonation?{detonation:true as const}:{}),...(s.painting?{painting:s.painting}:{}),...(s.boltFootprint?{boltFootprint:s.boltFootprint}:{}),...(s.beamRear!==undefined?{beamRear:s.beamRear}:{}),color:s.color||palettes[s.element]||palettes.physical,targetX:s.endX,targetY:s.endY};
     this.fields.push({view,spec:s,age:0,next:s.delay,beat:0});
     this.arena.emit('zone',{x:s.x,y:s.y,z:s.originZ,moveId:s.move,actorId:s.owner.uid,kind:s.kind,phase:'mark',radius:s.radius,
       targetX:s.endX??s.x,targetY:s.endY??s.y,color:view.color,element:s.element,duration:s.duration});
@@ -156,7 +163,10 @@ export class Effects {
         if(shot.back&&dist<=s.speed*dt+4)b.life=Math.min(b.life,dist/s.speed);
       }
       const flight=Math.max(0,Math.min(dt,b.life));b.x+=b.vx*flight;b.y+=b.vy*flight;b.z+=shot.vz*flight;b.life-=dt;
-      if(!target&&!shot.back&&s.cruiseZ!==undefined&&(s.cruiseZ-from.z)*(s.cruiseZ-b.z)<=0){b.z=s.cruiseZ;shot.vz=0;}
+      if(!target&&!shot.back&&s.cruiseZ!==undefined&&(s.cruiseZ-from.z)*(s.cruiseZ-b.z)<=0){
+        b.z=s.cruiseZ;shot.vz=0;
+        if(s.pitchToAim)b.vx=b.dir*Math.sqrt(Math.max(0,s.speed*s.speed-b.vy*b.vy));
+      }
       b.rotation=Math.atan2(b.vy-(flight>0?(b.z-from.z)/flight:0),b.vx);
       if(b.starterReedWave&&!shot.back)for(const e of this.arena.enemies){
         if(e.dead||e.boss||e.tier==='elite'||e.elite||e.z>86)continue;
@@ -174,7 +184,7 @@ export class Effects {
           // contact order still decides whether the fighter or the cover is hit first.
           if(s.cover&&e.team===s.hit.attacker.team){s.cover.contact(e,point);Object.assign(b,point);b.life=0;break;}
           const enemyBolt=b.team==='enemy'&&b.kind==='enemy-bolt'?b.id:undefined;
-          const landed=this.arena.hit(e,{...s.hit,point,dir:b.dir,amount:s.hit.amount*(shot.back?.78:1),
+          const landed=this.arena.hit(e,{...s.hit,point,dir:b.dir,amount:s.hit.amount*(shot.back?(s.returnDamage??.78):1),
             ...(enemyBolt===undefined?{}:{enemyBolt})});
           if(!landed)continue;
           shot.seen.add(e.uid);
@@ -189,7 +199,10 @@ export class Effects {
           ...(s.returnOnly?{data:{committedReturn:true}}:{})});
       }
     }
-    this.shots=this.shots.filter(s=>s.view.life>0);
+    this.shots=this.shots.filter(shot=>{
+      if(shot.view.life>0)return true;
+      shot.spec.end?.();return false;
+    });
     for(const f of this.fields){
       const v=f.view,s=f.spec;if(s.cancel?.()){v.life=0;continue;}
       f.age+=dt;v.life=Math.max(0,s.duration-f.age);v.delay=Math.max(0,s.delay-f.age);
@@ -215,5 +228,13 @@ export class Effects {
     this.fields=this.fields.filter(f=>f.view.life>0&&!(f.view.team==='enemy'&&
       f.view.kind.startsWith('tell-')&&f.view.delay>0&&f.spec.cancel?.()));
   }
-  clear(){this.shots=[];this.fields=[];this.terminalRings=undefined;}
+  clearOwner(uid:string){
+    this.shots=this.shots.filter(shot=>{
+      if(shot.view.owner!==uid)return true;
+      shot.spec.end?.();return false;
+    });
+    this.fields=this.fields.filter(field=>field.view.owner!==uid);
+    this.terminalRings=this.terminalRings?.filter(ring=>ring.owner!==uid);
+  }
+  clear(){for(const shot of this.shots)shot.spec.end?.();this.shots=[];this.fields=[];this.terminalRings=undefined;}
 }

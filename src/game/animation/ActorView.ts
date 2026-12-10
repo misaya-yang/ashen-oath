@@ -15,12 +15,16 @@ import {skyBreakAirBody} from './skyBreakBody';
 import {SwordSkyBreakLandingLink} from './skyBreakLandingLink';
 import { frostStepLanding, IceMirrorBody, mageClip, MAGE_HEIGHT, samplePaintedMage, sparkChainLinked, type FrostStepLanding } from './mageRig';
 import { sampleTownSword } from './townSword';
+import {EMPTY_GUARDIAN,VAULT_ACTORS,VAULT_BOSS_POSES,VAULT_ENEMY_ROLES,VAULT_MOVEMENT,emptyGuardianFrame,professionPoseMotion,vaultFrame,vaultRunSupport} from './vaultArt';
+import {skillVaultFrame} from './skillVaultArt';
 import {WAVE_ENTER_SECONDS} from '../combat/encounterFlow';
 
 const clamp = (v:number, min=0, max=1) => Math.max(min,Math.min(max,v));
 const outlineOffsets=[[1,0],[-1,0],[0,1],[0,-1]] as const;
+const lightOutlineOffsets=[[1,1],[-1,-1]] as const;
 export function heroClip(a: ActorViewState): string {return a.classId === 'mage' ? mageClip(a) : swordClip(a);}
 type XY={x:number;y:number};
+export interface RenderCoords {x:number;y:number;z:number}
 export interface ActorGeometry{
   /** Logical rig identity, not a claim about the GPU texture. */
   texture:string;frame:number;gpuTexture:string;gpuFrame:string;gpuSourceIndex:number;clip:string;footX:number;footY:number;originX:number;originY:number;scale:number;dir:Direction;
@@ -57,20 +61,60 @@ function terminalPose(source:ActorViewState,age:number):ActorViewState{
   return {...source,poseTime:source.poseTime+age,action:{...act,elapsed,phase,progress:elapsed/act.duration}};
 }
 
+// Interleaving Phaser Shape and Sprite pipelines once per actor forces two
+// batch flushes per body. Keep floor contact and meters on the quad path.
+const contactTexture='floor:actor-contact';
+function contactShadow(scene:Phaser.Scene,x:number,y:number){
+  const textures=scene.textures;
+  if(textures?.createCanvas&&scene.add.image){
+    if(!textures.exists(contactTexture)){
+      const plate=textures.createCanvas(contactTexture,64,16);
+      if(plate){
+        const pen=plate.getContext();
+        pen.save();pen.translate(32,8);pen.scale(32,8);
+        const shade=pen.createRadialGradient(0,0,0,0,0,1);
+        shade.addColorStop(0,'#05090e');shade.addColorStop(.56,'#080a10cb');shade.addColorStop(1,'#080a1000');
+        pen.fillStyle=shade;pen.fillRect(-1,-1,2,2);pen.restore();plate.refresh();
+      }
+    }
+    if(textures.exists(contactTexture))return scene.add.image(x,y,contactTexture);
+  }
+  return scene.add.ellipse(x,y,49,12,0x080d12,.44);
+}
+type Meter=Phaser.GameObjects.Image|Phaser.GameObjects.Rectangle;
+function meter(scene:Phaser.Scene,w:number,h:number,tint:number,alpha=1):Meter{
+  if(scene.add.image&&scene.textures?.exists?.('__WHITE')){
+    return scene.add.image(0,0,'__WHITE').setDisplaySize(w,h).setTint(tint).setAlpha(alpha).setVisible(false);
+  }
+  return scene.add.rectangle(0,0,w,h,tint,alpha).setVisible(false);
+}
+
 /** A scene owns one visible body per actor. The fixed simulation selects the texture and frame directly. */
 export class ActorView{
   readonly sprite:Phaser.GameObjects.Sprite;
   private fightEdge?:Phaser.GameObjects.Sprite[];
   readonly hand={x:0,y:0,tipX:0,tipY:0};
-  private readonly shadow:Phaser.GameObjects.Ellipse;
+  private readonly shadow:Phaser.GameObjects.Ellipse|Phaser.GameObjects.Image;
   private readonly health?:Phaser.GameObjects.Graphics;
+  private readonly hpBg?:Meter;
+  private readonly hpFill?:Meter;
+  private readonly poiseFill?:Meter;
   private readonly body:BodySample={atlas:'',frame:0,layout:[],originX:0,originY:0,scale:1,x:0,y:0,dir:1};
   private readonly uid:string;
   private stride=0;
+  private runPhase=0;
+  private runDirectionX=0;
+  private runDirectionY=0;
+  private plantedOffsetX=0;
+  private plantedOffsetY=0;
+  private paintedTilt=0;
+  private paintedFlex=1;
   private previousX:number;
   private previousY:number;
   private foregroundAlpha=1;
   private hit?:{age:number;dir:number;feel:HitFeel};
+  private playerRecoil=0;
+  private visualClock=0;
   private silhouette?:Phaser.GameObjects.Sprite;
   private outline?:Phaser.GameObjects.Sprite[];
   private dashGhosts: {sprite:Phaser.GameObjects.Sprite;age:number}[]=[];
@@ -86,34 +130,105 @@ export class ActorView{
   private readonly cinderCommitment=new SwordCinderCommitment();
   private readonly skyLandingLink=new SwordSkyBreakLandingLink();
   private spriteRotation=0;
+  private affixLabel?:Phaser.GameObjects.Text;
 
   constructor(private readonly scene:Phaser.Scene,state:ActorViewState){
     this.uid=state.uid;this.previousX=state.x;this.previousY=state.y;
     const role=state.team==='player'?(state.classId==='mage'?'mage':'hero_sword'):nativeFoe(state);
-    const key=role?rigSheets[role].idle.key:'motion:'+monsterId(state);
-    const frame=resolveDisplayFrame(scene,key,0);
+    const illustrated=this.illustratedFrame(state,0);
+    const key=illustrated?.key??(role?rigSheets[role].idle.key:'motion:'+monsterId(state));
+    const frame=resolveDisplayFrame(scene,key,illustrated?.frame??0);
     this.sprite=scene.add.sprite(state.x,state.y-state.z,frame.key,frame.frame).setName('actor:'+state.uid);
-    this.shadow=scene.add.ellipse(state.x,state.y,49,12,0x080d12,.44).setName('shadow:'+state.uid);
-    if(state.team==='enemy'&&!state.boss)this.health=scene.add.graphics();
+    this.shadow=contactShadow(scene,state.x,state.y).setName('shadow:'+state.uid);
+    if(state.team==='enemy'&&!state.boss){
+      if(typeof scene.add?.rectangle==='function'){
+        const w=state.elite?60:44;
+        this.hpBg=meter(scene,w+2,7,0x090b12,.88);
+        this.hpFill=meter(scene,w,5,state.elite?0xf43f5e:0xe11d48).setOrigin(0,.5);
+        if(state.affixes?.length){
+          const affixes=state.name.split(' · ').at(-1)??'';
+          this.affixLabel=scene.add.text(state.x,state.y-133,affixes,{
+            fontFamily:'AshenSerif, serif',fontSize:'12px',color:'#facc86',stroke:'#181414',strokeThickness:4
+          }).setOrigin(.5,1).setVisible(false);
+        }
+        if(state.elite||state.maxPoise>=45){
+          this.poiseFill=meter(scene,w,3,0xf59e0b).setOrigin(0,.5);
+        }
+      }else{
+        this.health=scene.add.graphics();
+      }
+    }
     if(!poses.has(scene))poses.set(scene,new Map());
     this.sync(state,0);
   }
-  sync(source:ActorViewState,dt:number,player?:ActorViewState,presentationAge=0,hookProgress?:number,events?:readonly CombatEvent[]):void {
+  private illustratedFrame(actor:ActorViewState,phase:number):FrameModel|undefined{
+    const textures=this.scene.textures;
+    const skill=skillVaultFrame(actor);
+    if(skill&&textures?.exists(skill.key))return skill;
+    const empty=emptyGuardianFrame(actor,phase);
+    if(empty){
+      if(textures?.exists(empty.key))return empty;
+      // The exact no-shield idle cel is shared by both shield-away packs.
+      if(textures?.exists(EMPTY_GUARDIAN))return emptyGuardianFrame({...actor,pose:'idle',action:null},phase);
+    }
+    if(textures?.exists(VAULT_ACTORS)){
+      return vaultFrame(actor,phase,textures.exists(VAULT_MOVEMENT),textures.exists(VAULT_ENEMY_ROLES),actor.boss&&textures.exists(VAULT_BOSS_POSES));
+    }
+  }
+  sync(source:ActorViewState,dt:number,player?:ActorViewState,presentationAge=0,hookProgress?:number,events?:readonly CombatEvent[],interp?:RenderCoords):void {
     const a=terminalPose(source,presentationAge);
+    const safeDt=Math.max(0,Math.min(.05,dt));
+    this.visualClock+=safeDt;
     for(const e of events??[]){
-      if(e.type!=='hit'||e.targetId!==a.uid||e.data?.secondary===true)continue;
-      const feel=feelOf(e);if(feel)this.hit={age:0,dir:e.dir??1,feel};
+      if(e.type!=='hit'||e.data?.secondary===true)continue;
+      if(e.targetId===a.uid){
+        const feel=feelOf(e);if(feel)this.hit={age:0,dir:e.dir??1,feel};
+      }
+      if(a.team==='player'&&e.actorId===a.uid){
+        // Subtle player contact recoil squash for crisp melee weight.
+        this.playerRecoil=0.082;
+      }
     }
     const impact=this.hit,impactAge=impact?.age??Infinity;
-    const contact=!!impact&&impactAge<2/60;
-    if(impact)impact.age+=Math.max(0,dt);
-    if(impact&&impact.age>.14)this.hit=undefined;
-    const x=a.x,y=a.y-a.z,depth=1000+a.y;
-    const step=Math.hypot(x-this.previousX,(a.y-this.previousY)*1.5);
+    const contact=!!impact&&impactAge<3/60;
+    if(impact)impact.age+=safeDt;
+    if(impact&&impact.age>.18)this.hit=undefined;
+    if(this.playerRecoil>0)this.playerRecoil=Math.max(0,this.playerRecoil-safeDt);
+
+    const rx=interp?interp.x:a.x;
+    const ry=interp?interp.y:a.y;
+    const rz=interp?interp.z:a.z;
+    const dx=a.x-this.previousX,dy=a.y-this.previousY;
+    const step=Math.hypot(dx,dy*1.5);
+    const depth=1000+ry;
+    const motion=a.profession?professionPoseMotion[a.profession]:undefined;
+    const hasMovement=this.scene.textures?.exists(VAULT_MOVEMENT)??false;
+    if(motion&&hasMovement&&a.pose==='run'&&!a.action&&step<=180){
+      if(dt>0&&step>.01){
+        this.runPhase=(this.runPhase+step/motion.cyclePx)%1;
+        this.runDirectionX=dx/step;
+        this.runDirectionY=dy/step;
+      }
+      const support=vaultRunSupport(this.runPhase,motion.cyclePx);
+      this.plantedOffsetX=support*this.runDirectionX;
+      this.plantedOffsetY=support*this.runDirectionY;
+    }else{
+      // Release a planted visual sole through touch-down/turn/idle without
+      // transferring the correction onto collision or the camera.
+      const ease=Math.exp(-safeDt/.047);
+      this.plantedOffsetX*=ease;
+      this.plantedOffsetY*=ease;
+      if(step>180)this.runPhase=0;
+    }
+    const x=rx+this.plantedOffsetX,y=ry-rz+this.plantedOffsetY;
     if(dt>0&&step<=180)this.stride+=step/(a.boss?110:a.team==='player'?102:86);
-    this.previousX=x;this.previousY=a.y;
+    this.previousX=a.x;this.previousY=a.y;
     let m:FrameModel,bladeLock:FrameModel|undefined,pitch=0;
-    if(a.team==='player'){
+    const illustrated=this.illustratedFrame(a,hasMovement?this.runPhase:this.stride);
+    if(illustrated){
+      m=illustrated;
+      this.clip='vault:'+a.pose;
+    }else if(a.team==='player'){
       // This is the actual live town scene, never the battle, practice or
       // preview. No body shift is inferred from pressing into a room edge.
       const town=this.scene.sys?.settings?.key==='Town'?sampleTownSword(a,this.stride,step>.10&&step<=180):undefined;
@@ -189,106 +304,214 @@ export class ActorView{
       const goal=foeCoverAlpha(covered,a);
       this.obscuresHero=covered&&goal===1;
       if(goal===1)this.foregroundAlpha=1;
-      else this.foregroundAlpha+=(goal-this.foregroundAlpha)*(1-Math.exp(-Math.max(0,dt)/.043));
+      else this.foregroundAlpha+=(goal-this.foregroundAlpha)*(1-Math.exp(-safeDt/.043));
       if(Math.abs(this.foregroundAlpha-goal)<.004)this.foregroundAlpha=goal;
     }else this.foregroundAlpha=1;
     const entry=a.dead?1:clamp(1-(a.statuses.entering||0)/WAVE_ENTER_SECONDS),entryAlpha=.35+.65*entry;
     this.sprite.setAlpha((a.dead?Math.max(a.tier==='grunt'?0:.12,1-a.poseTime*(a.tier==='grunt'?1.38:.76)):this.foregroundAlpha)*entryAlpha);
+    if(illustrated&&a.statuses.stealth>0&&!a.dead)this.sprite.setAlpha(this.sprite.alpha*.52);
     const weak=this.scene.registry.get('ash:reducedFlash')===true;
-    let sx=1,sy=1,turn=0,jiggle=0;
+    let sx=1,sy=1,turn=0,jiggle=0,jiggleY=0;
     if(!a.dead&&a.team==='player'&&a.classId==='swordsman'&&a.action&&/^ground_[1-6]$/.test(a.action.id)){
-      if(a.action.phase==='startup')turn=-.105*a.action.dir;
-      if(a.action.phase==='active'){sx=1.06;sy=.94;turn=.052*a.action.dir;}
+      if(a.action.phase==='startup')turn=-.11*a.action.dir;
+      if(a.action.phase==='active'){sx=1.07;sy=.93;turn=.062*a.action.dir;}
       if(a.action.phase==='recovery'){
         const t=clamp((a.action.elapsed-a.action.startup-a.action.active)/.12);
-        turn=-.047*(1-t)*a.action.dir;
+        turn=-.048*(1-t)*a.action.dir;
       }
+    }
+    if(illustrated){
+      if(a.dead){
+        turn=dir*Math.min(1,a.poseTime/.27)*(motion?.28:1.31);
+        sy=.79;
+      }else if(!motion&&(a.statuses.bossCollapse>0||a.pose==='knockdown')){
+        turn=(a.boss?.07:.33)*dir;sy=a.boss?1:.72;sx=1.08;
+      }else if(a.action?.phase==='startup'){
+        const draw=clamp(a.action.elapsed/Math.max(a.action.startup,.01));
+        turn=-dir*(.023+draw*(motion?.draw??.12));
+        sy=motion?1.012:1.035;
+      }else if(a.action?.phase==='active'){
+        turn=(motion?.strike??.15)*dir;
+        sy=motion?.height??.94;sx=1+(1-sy)*.68;
+      }else if(a.pose==='run'){
+        const footfall=Math.sin((motion?this.runPhase:this.stride)*Math.PI*2);
+        turn=(.07+footfall*.022)*dir;
+        if(!motion){jiggleY=-2.8*Math.abs(footfall);sy=1-Math.abs(footfall)*.032;}
+      }else if(motion&&a.pose==='hurt'){
+        turn=-.035*dir;
+      }else if(motion&&a.pose==='dodge'){
+        turn=.035*dir;
+      }else if(motion&&(a.pose==='jump'||a.pose==='air')){
+        turn=clamp(a.vz/450,-1,1)*-.075*dir;
+      }else if(!a.action){
+        sy=1+Math.sin(this.visualClock*3.8)*.015;
+      }
+    }
+    if(motion&&illustrated){
+      const response=1-Math.exp(-safeDt/.041);
+      this.paintedTilt+=(turn-this.paintedTilt)*response;
+      this.paintedFlex+=(sy-this.paintedFlex)*response;
+      turn=this.paintedTilt;
+      sy=this.paintedFlex;
+      sx=1+(1-sy)*.5;
+    }
+    if(a.team==='player'&&!a.dead){
+      if(this.playerRecoil>0){
+        const r=clamp(this.playerRecoil/0.082);
+        sx*=1+r*(motion?.032:.075);
+        sy*=1-r*(motion?.028:.065);
+      }
+      if(!motion&&(a.action?.id==='dodge'||a.action?.id==='ashen_step'||a.action?.id==='sword_lunge')){
+        turn+=.14*dir;
+      }
+    }
+    if(!illustrated&&a.team==='enemy'&&!a.dead&&!a.boss&&!a.action?.graphPose){
+      if(a.statuses.bossCollapse>0||a.statuses.breakGuard>0)turn=.16*dir;
+      else if(a.pose==='hurt')turn=-.12*dir;
+      else if(a.action?.phase==='startup')turn=-.10*dir;
+      else if(a.action?.phase==='active')turn=.12*dir;
     }
     if(!a.dead&&a.action?.graphPose&&!this.clip.startsWith('v3_')){
-    const view=a.action,shape=view.graphPose??'';
-    const hold=view.phase==='startup'?Math.min(1,(view.elapsed/view.startup)*1.8):view.phase==='active'?-1:.20;
-    const bias:Record<string,[number,number]>={sweep:[-.08,1],return:[.13,.97],lift:[.22,.98],overhead:[-.28,1.04],
-      lunge:[.13,.87],brace:[-.13,.82],'root-cast':[-.02,1.03],snare:[.20,.95],crown:[-.015,1.07]};
-    const [offset,height]=bias[shape]??[0,1];
-    turn=offset*hold*view.dir;sy=1+(height-1)*Math.abs(hold);sx=1+(1-sy)*.48;
-  }else if(a.statuses.bossTransition>0){
-    const wave=Math.sin(a.poseTime*13)*.015;
-    sx=1+wave;sy=1-wave+.035;
-  }
-  if(impact&&!a.dead){
+      const view=a.action,shape=view.graphPose??'';
+      const hold=view.phase==='startup'?Math.min(1,(view.elapsed/view.startup)*1.8):view.phase==='active'?-1:.20;
+      const bias:Record<string,[number,number]>={sweep:[-.08,1],return:[.13,.97],lift:[.22,.98],overhead:[-.28,1.04],
+        lunge:[.13,.87],brace:[-.13,.82],'root-cast':[-.02,1.03],snare:[.20,.95],crown:[-.015,1.07]};
+      const [offset,height]=bias[shape]??[0,1];
+      turn=offset*hold*view.dir;sy=1+(height-1)*Math.abs(hold);sx=1+(1-sy)*.48;
+    }else if(a.statuses.bossTransition>0){
+      const wave=Math.sin(a.poseTime*13)*.015;
+      sx=1+wave;sy=1-wave+.035;
+    }
+    if(impact&&!a.dead){
       const amount=impact.feel.targetShakePx*(a.boss?hitFeelRules.bossTargetShakeScale:1);
-      jiggle=amount*impact.dir*Math.cos(impactAge*155)*Math.max(0,1-impactAge/.085);
-      if(contact&&a.team==='enemy'&&!a.elite&&!a.boss&&a.pose==='hurt'){
-        sx=.92;sy=1.06;turn=impact.dir*(impactAge===0?.15:.108);
+      const decay=Math.max(0,1-impactAge/.145);
+      // High-frequency crisp vibration even during hitstop freeze frames!
+      jiggle=amount*impact.dir*Math.sin(this.visualClock*165)*decay;
+      if(amount>=8)jiggleY=Math.cos(this.visualClock*195)*2.4*decay;
+      const squash=Math.max(0,1-impactAge/.075);
+      if(squash>0&&a.team==='enemy'&&!a.boss){
+        sx*=1+squash*(contact?.10:.07);
+        sy*=1-squash*(contact?.10:.07);
+        if(!a.elite&&a.pose==='hurt')turn=impact.dir*(.16*squash);
       }
     }
-    this.sprite.setPosition(x+jiggle,y-(1-entry)*12).setScale(k*sx*(.95+.05*entry),k*sy*(.90+.10*entry));
+    this.sprite.setPosition(x+jiggle,y+jiggleY-(1-entry)*12).setScale(k*sx*(.95+.05*entry),k*sy*(.90+.10*entry));
     const visualTurn=rotation+turn;
     if(this.spriteRotation!==visualTurn){this.sprite.setRotation(visualTurn);this.spriteRotation=visualTurn;}
-    const shouldFlash=!!impact&&impactAge<impact.feel.flashFrames/60&&impact.feel.flashMode==='target'&&!a.dead;
-    if(shouldFlash&&!weak)this.sprite.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
-    else if(!impact&&!a.dead&&a.hitFlash>0&&!events)this.sprite.setTint(0xf9dec6).setTintMode(Phaser.TintModes.FILL);
-    else this.sprite.clearTint();
-    this.whiteOutline(shouldFlash&&weak);
+    const flashDur=impact?impact.feel.flashFrames/60:0;
+    const shouldFlash=!!impact&&impactAge<flashDur&&impact.feel.flashMode==='target'&&!a.dead;
+    const afterGlint=!!impact&&!shouldFlash&&impactAge<flashDur+.035&&impact.feel.flashMode==='target'&&!a.dead;
     const armour=a.team==='enemy'&&a.tier==='elite'&&!a.boss&&a.stagger<=0&&!(a.statuses.breakGuard>0)
       &&(a.action?.phase==='startup'||a.action?.phase==='active');
+    const windupTell=a.team==='enemy'&&!a.dead&&!armour&&a.stagger<=0&&a.action?.phase==='startup';
+    const parryFlash=a.team==='player'&&!a.dead&&a.statuses.guardCatch>0;
+    if(shouldFlash&&!weak){
+      this.sprite.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
+    }else if(afterGlint&&!weak){
+      this.sprite.setTint(0xbae6fd).setTintMode(Phaser.TintModes.MULTIPLY);
+    }else if(!impact&&!a.dead&&a.hitFlash>0&&!events){
+      this.sprite.setTint(0xf9dec6).setTintMode(Phaser.TintModes.FILL);
+    }else if(armour){
+      this.sprite.setTint(0xfdba74).setTintMode(Phaser.TintModes.MULTIPLY);
+    }else if(windupTell){
+      const committed=a.action?.unparryable&&a.action.startup-a.action.elapsed<=.15;
+      this.sprite.setTint(committed?0xfca5a5:0xe7d5b4).setTintMode(Phaser.TintModes.MULTIPLY);
+    }else if(illustrated&&a.boss&&a.phase>1&&!a.dead){
+      this.sprite.setTint(0xffac92).setTintMode(Phaser.TintModes.MULTIPLY);
+    }else if(parryFlash){
+      this.sprite.setTint(0xfef08a).setTintMode(Phaser.TintModes.MULTIPLY);
+    }else{
+      this.sprite.clearTint().setTintMode?.(Phaser.TintModes.MULTIPLY);
+    }
+    this.whiteOutline(shouldFlash&&weak);
     const fighting=this.scene.registry.get('ash:inCombat')===true;
     this.combatOutline(!a.dead&&fighting,armour);
-    this.sampleGhosts(a,dt);
-    this.shadow.setPosition(x,a.y+2).setDepth(depth-.8).setScale((a.boss?2.3:1)*clamp(1-a.z/470,.30,1),a.boss?1.7:1).setAlpha((a.dead?.16:.43)*entry);
-    if(this.health){
+    this.sampleGhosts(a,safeDt,rx,ry,rz);
+    this.shadow.setPosition(rx,ry+2).setDepth(986).setScale((a.boss?2.3:1)*clamp(1-rz/470,.30,1),a.boss?1.7:1).setAlpha((a.dead?.16:.48)*entry);
+    if(this.hpBg&&this.hpFill){
+      const show=!a.dead&&!(a.statuses.entering>0)&&(a.hp<a.maxHp||a.elite);
+      if(show){
+        const barW=a.elite?60:44,by=y-m.layout[4]*k-8;
+        this.affixLabel?.setPosition(rx,by-6).setDepth(depth+.25).setVisible(true);
+        this.hpBg.setPosition(rx,by).setDepth(depth+.2).setVisible(true);
+        this.hpFill.setPosition(rx-barW/2,by).setDepth(depth+.21).setVisible(true);
+        this.hpFill.displayWidth=Math.max(0,barW*clamp(a.hp/Math.max(1,a.maxHp)));
+        if(this.poiseFill){
+          const showPoise=a.maxPoise>0&&!(a.statuses.breakGuard>0);
+          if(showPoise){
+            this.poiseFill.setPosition(rx-barW/2,by+5).setDepth(depth+.21).setVisible(true);
+            this.poiseFill.displayWidth=Math.max(0,barW*clamp(a.poise/Math.max(1,a.maxPoise)));
+          }else this.poiseFill.setVisible(false);
+        }
+      }else{
+        this.affixLabel?.setVisible(false);
+        this.hpBg.setVisible(false);
+        this.hpFill.setVisible(false);
+        this.poiseFill?.setVisible(false);
+      }
+    }else if(this.health){
       const bar=this.health.clear().setDepth(depth+.2);
       if(!a.dead&&!(a.statuses.entering>0)&&(a.hp<a.maxHp||a.elite)){
         const width=a.elite?52:35,by=y-m.layout[4]*k-4;
-        bar.fillStyle(0x130f13,.88).fillRoundedRect(x-width/2,by,width,4,2);
-        bar.fillStyle(a.elite?0xe3b669:0xc77766,.96).fillRect(x-width/2+1,by+1,(width-2)*clamp(a.hp/a.maxHp),2);
+        bar.fillStyle(0x130f13,.88).fillRoundedRect(rx-width/2,by,width,4,2);
+        bar.fillStyle(a.elite?0xe3b669:0xc77766,.96).fillRect(rx-width/2+1,by+1,(width-2)*clamp(a.hp/a.maxHp),2);
       }
     }
   }
   private matchSprite(copy:Phaser.GameObjects.Sprite,dx=0,dy=0){
     const s=this.sprite;
-    // Four combat-edge sprites share the body's atlas for most frames. Avoid
-    // repeating Phaser's texture/frame lookup unless the authored frame changed.
     if(copy.texture.key!==s.texture.key||String(copy.frame.name)!==String(s.frame.name))copy.setTexture(s.texture.key,s.frame.name);
     copy.setOrigin(s.originX,s.originY).setFlipX(s.flipX)
       .setScale(s.scaleX,s.scaleY).setRotation(s.rotation).setPosition(s.x+dx,s.y+dy);
   }
-  private sampleGhosts(a:ActorViewState,dt:number){
-    if(a.team!=='player'||a.classId!=='swordsman')return;
+  private sampleGhosts(a:ActorViewState,dt:number,rx:number,ry:number,rz:number){
+    if(a.team!=='player')return;
     const allowed=this.scene.registry.get('ash:combatEffects')!==false;
     for(const item of this.dashGhosts){
-      item.age+=dt;item.sprite.setVisible(allowed&&item.age<.16);
-      if(item.age<.16)item.sprite.setAlpha(.33*(1-item.age/.16));
+      item.age+=dt;item.sprite.setVisible(allowed&&item.age<.22);
+      if(item.age<.22)item.sprite.setAlpha(.46*(1-item.age/.22));
     }
     const move=a.action;
-    if(!allowed||a.dead||!move||!['dodge','ashen_step','sword_lunge'].includes(move.id)){this.dashMotion=undefined;return;}
+    const ghostMoves=['dodge','ashen_step','sword_lunge','sky_break','moon_thrust','grave_dive','sword_comet','rime_step','storm_step','mage_blink'];
+    if(!allowed||a.dead||!move||!ghostMoves.includes(move.id)){this.dashMotion=undefined;return;}
     let trace=this.dashMotion;
     if(!trace||trace.id!==move.id||move.elapsed<trace.elapsed)
-      trace=this.dashMotion={id:move.id,elapsed:move.elapsed,lastX:a.x,lastY:a.y,emitted:0};
+      trace=this.dashMotion={id:move.id,elapsed:move.elapsed,lastX:rx,lastY:ry,emitted:0};
     trace.elapsed=move.elapsed;
-    if(trace.emitted>=3||Math.hypot(a.x-trace.lastX,a.y-trace.lastY)<9)return;
-    trace.lastX=a.x;trace.lastY=a.y;trace.emitted++;
-    let slot=this.dashGhosts.find(v=>v.age>=.16);
+    if(trace.emitted>=5||Math.hypot(rx-trace.lastX,ry-trace.lastY)<14)return;
+    trace.lastX=rx;trace.lastY=ry;trace.emitted++;
+    const ghostColor=move.id==='ashen_step'||move.id==='grave_dive'?0xf43f5e:move.id==='storm_step'?0xc084fc:0x38bdf8;
+    let slot=this.dashGhosts.find(v=>v.age>=.22);
     if(!slot){
-      if(this.dashGhosts.length>=3)slot=this.dashGhosts.reduce((p,q)=>p.age>q.age?p:q);
+      if(this.dashGhosts.length>=6)slot=this.dashGhosts.reduce((p,q)=>p.age>q.age?p:q);
       else{
         slot={sprite:this.scene.add.sprite(0,0,this.sprite.texture.key,this.sprite.frame.name)
-          .setTint(0x85c4c0).setTintMode(Phaser.TintModes.FILL).setName('impact:afterimage'),age:0};
+          .setTint(ghostColor).setTintMode(Phaser.TintModes.FILL).setName('impact:afterimage'),age:0};
         this.dashGhosts.push(slot);
       }
     }
     slot.age=0;this.matchSprite(slot.sprite);
-    slot.sprite.setDepth(this.sprite.depth-.3).setVisible(true).setAlpha(.33);
+    slot.sprite.setTint(ghostColor).setPosition(rx,ry-rz).setDepth(this.sprite.depth-.3).setVisible(true).setAlpha(.46);
   }
   private combatOutline(visible:boolean,gold:boolean){
-    if(visible&&!this.fightEdge)this.fightEdge=Array.from({length:4},()=>this.scene.add.sprite(0,0,this.sprite.texture.key,this.sprite.frame.name)
-      .setTintMode(Phaser.TintModes.FILL).setName('actor:combat-edge'));
+    // Use 4-way outline for elite super-armor clarity, 2-way crisp keyline for ordinary units to cut sprite fill-rate in half.
+    const count=gold?4:2;
+    if(visible&&(!this.fightEdge||this.fightEdge.length<count)){
+      const current=this.fightEdge??[];
+      while(current.length<count){
+        current.push(this.scene.add.sprite(0,0,this.sprite.texture.key,this.sprite.frame.name)
+          .setTintMode(Phaser.TintModes.FILL).setName('actor:combat-edge'));
+      }
+      this.fightEdge=current;
+    }
+    const offsets=gold?outlineOffsets:lightOutlineOffsets;
     for(const [i,edge] of (this.fightEdge??[]).entries()){
-      edge.setVisible(visible);
-      if(!visible)continue;
-      const d=gold?2:1,offs=outlineOffsets[i];
+      const active=visible&&i<count;
+      edge.setVisible?.(active);
+      if(!active)continue;
+      const d=gold?2:1.2,offs=offsets[i];
       this.matchSprite(edge,offs[0]*d,offs[1]*d);
-      edge.setTint(gold?0x98723a:0x201b20).setAlpha(gold?.84:.74*this.sprite.alpha).setDepth(this.sprite.depth-.13);
+      edge.setTint(gold?0xf59e0b:0x141118).setAlpha(gold?.88:.68*this.sprite.alpha).setDepth(this.sprite.depth-.13);
     }
   }
   private whiteOutline(visible:boolean){
@@ -317,6 +540,7 @@ export class ActorView{
   destroy():void{
     if(playerBodies.get(this.scene)===this.body)playerBodies.delete(this.scene);
     poses.get(this.scene)?.delete(this.uid);
-    this.sprite.destroy();this.shadow.destroy();this.health?.destroy();this.silhouette?.destroy();for(const s of this.outline??[])s.destroy();for(const s of this.fightEdge??[])s.destroy();for(const item of this.dashGhosts)item.sprite.destroy();
+    this.sprite.destroy();this.shadow.destroy();this.health?.destroy();this.affixLabel?.destroy();this.hpBg?.destroy();this.hpFill?.destroy();this.poiseFill?.destroy();
+    this.silhouette?.destroy();for(const s of this.outline??[])s.destroy();for(const s of this.fightEdge??[])s.destroy();for(const item of this.dashGhosts)item.sprite.destroy();
   }
 }

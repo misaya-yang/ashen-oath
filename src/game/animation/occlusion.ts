@@ -3,7 +3,7 @@ import coverage from './visibility-data.json';
 
 const {columns,rows}=coverage,bytesPerRow=columns/8,frameBytes=rows*bytesPerRow;
 const original:Record<string,string>=coverage.sheets;
-const decoded=new Map<string,Uint8Array>();
+const decoded=new Map<string,Uint8Array[]>();
 // Frames belong to their TextureManager. Evicting a room's sheets also releases its alpha cache.
 const paintedMasks=new WeakMap<Phaser.Textures.Frame,Uint8Array>();
 let reader:CanvasRenderingContext2D|null;
@@ -14,8 +14,12 @@ export interface BodySample {
 function mask(body:BodySample):Uint8Array{
   if(original[body.atlas]){
     let all=decoded.get(body.atlas);
-    if(!all){all=Uint8Array.from(atob(original[body.atlas]),c=>c.charCodeAt(0));decoded.set(body.atlas,all);}
-    return all.subarray(body.frame*frameBytes,(body.frame+1)*frameBytes);
+    if(!all){
+      const bits=Uint8Array.from(atob(original[body.atlas]),c=>c.charCodeAt(0));
+      all=Array.from({length:bits.length/frameBytes},(_,i)=>bits.subarray(i*frameBytes,(i+1)*frameBytes));
+      decoded.set(body.atlas,all);
+    }
+    return all[body.frame];
   }
   const frame=body.textureFrame!;
   let bits=paintedMasks.get(frame);if(bits)return bits;

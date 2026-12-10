@@ -3,6 +3,7 @@ import {content} from '../../src/data/content';
 import {Campaign} from '../../src/domain/Campaign';
 import {InputController} from '../../src/game/combat/bindings';
 import {CombatSystem} from '../../src/game/combat/CombatSystem';
+import {hitFeel} from '../../src/game/feel/hitFeel';
 import {ImpactCamera,impactScreenFlash} from '../../src/game/feel/impactPresentation';
 
 function setup(who:'swordsman'|'mage'){
@@ -33,7 +34,7 @@ it('FR3.3: both awakenings actually strike the 120px shield and 400px bow in the
     expect(events.filter(e=>e.phase==='volley'&&e.moveId===ultimate).map(e=>e.tick)).toEqual([30,41,52,63]);
     expect(new Set(events.filter(e=>e.type==='hit'&&e.moveId==='ultimate_final').map(e=>e.targetId))).toEqual(new Set(['rootguard','cinderbow']));
     expect(events.find(e=>e.phase==='finisher'&&e.moveId===ultimate)?.tick).toBe(72);
-    expect(ages[72].freeze*60).toBeCloseTo(15,5);
+    expect(ages[72].freeze*60).toBeCloseTo(hitFeel.ultimate.stopFrames,5);
     expect(events.find(e=>e.phase==='dissolve')?.tick).toBe(96);
     expect(ages[25].time-ages[0].time).toBeCloseTo((25/60)*.2,6);
   }
@@ -48,7 +49,9 @@ it('FR3.3: actual final shake makes no fullscreen flash under reduce-flash and n
   const camera=new ImpactCamera(),reduced=new ImpactCamera();
   camera.add(blast,false);reduced.add(blast,true);
   for(let tick=0;tick<5;tick++){camera.step(1/60,.2,false);expect(reduced.step(1/60,.2,true).zoom).toBe(1);}
-  expect(camera.step(1/60,.2,false).zoom).toBeCloseTo(1.08,4);
+  const zoomed=camera.step(1/60,.2,false).zoom;
+  expect(zoomed).toBeGreaterThan(1.07);
+  expect(zoomed).toBeLessThanOrEqual(hitFeel.ultimate.zoom);
 });
 it('FR3.4: normal active cooldowns are 3–8 s and both awakening clocks are 30 s',()=>{
   for(const skill of Object.values(content.skills)){

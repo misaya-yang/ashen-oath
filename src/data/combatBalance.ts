@@ -1,0 +1,47 @@
+export const combatBalance = {
+  inputBufferSeconds: 0.15,
+  inputBufferCapacity: 12,
+  comboTimeoutSeconds: 1.4,
+  comboGrades: {A:10,S:20,SS:28},
+  awakening:{beats:[30,41,52,63,72],durationFrames:96},
+  damage:{
+    incoming:{explore:.68,standard:.88,challenge:1.13},
+    defenseCap:.70,
+    poiseOnGuard:{phase:.25,heavy:1.20,normal:.67},
+    opening:{health:1.25,poise:1.48},
+    recovery:{health:1.14,poise:1.21},
+  },
+  killXP:{explore:1,standard:1,challenge:1.12},
+  defense:{
+    parryWindow:.24,parryOpening:.58,parryImmunity:.21,
+    parryStagger:{grunt:.42,elite:.48,boss:.55},dodgeImmunity:.215,perfectDodgeWindow:.17,
+    counter:{startup:.065,active:.085,recovery:.16,power:1.45,poise:29},
+    execution:{range:144,laneScale:1.6,minimumWindow:.22,eliteWindow:1.08,bossWindow:1.35},
+  },
+  bloodMoon: {
+    comboThreshold: 35,
+    duration: 10,
+    cooldownAfterSurge: 18,
+    activationInvulnerability: 0.75,
+    healFraction: 0.15,
+    restoredMana: 30,
+    damageMultiplier: 1.35,
+    actionSpeedMultiplier: 1.22,
+    moveSpeedMultiplier: 1.18,
+    damageReduction: 0.15,
+    lifeSteal: 0.06,
+    finisherAttackMultiplier: 5,
+    finisherPoiseDamage: 165,
+    finisherLaunchSpeed: 320,
+    finisherInvulnerability: 1.15,
+    finisherRecoverySeconds: 0.34,
+    finisherComboBonusPerHit: 0.01,
+    finisherComboBonusCap: 0.45,
+  },
+} as const;
+
+export const bloodMoonMove = {
+  id: 'blood_moon_finisher',
+  name: '血月 · 苍穹断灭',
+  color: '#f43f5e',
+} as const;

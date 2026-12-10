@@ -85,6 +85,8 @@ export class Soundscape{
   private limiter:DynamicsCompressorNode|undefined;private musicVoice=false;private duckUntil=0;private noise:AudioBuffer|undefined;
   private region='sanctuary';private boss=false;private step=0;private remaining=.2;private muted=false;private paused=false;
   private last=new Map<string,number>();
+  private lastPunchTime=-9;
+  private lastPunchRank=0;
   private voices=new Set<AudioScheduledSourceNode>();
   private skyAirborne=false;
   private ashFoot?:{x:number;y:number;lastX:number;lastY:number;driven:boolean};
@@ -95,7 +97,7 @@ export class Soundscape{
     const manager=this.scene.sound as Phaser.Sound.WebAudioSoundManager;
     const ctx=manager?.context as AudioContext|undefined;
     if(!ctx||ctx.state!=='running')return false;
-    this.ctx=ctx;this.bus=ctx.createGain();this.bus.gain.value=this.muted||this.paused?0:.34;
+    this.ctx=ctx;this.bus=ctx.createGain();this.bus.gain.value=this.muted||this.paused?0:.52;
     const output=manager.destination||ctx.destination;
     if(typeof ctx.createDynamicsCompressor==='function'){
       this.limiter=ctx.createDynamicsCompressor();this.limiter.threshold.value=-16;this.limiter.knee.value=12;
@@ -174,10 +176,63 @@ export class Soundscape{
     if(this.muted){this.skyAirborne=false;this.ashFoot=undefined;}
     this.fade();
   }
-  private fade():void{if(this.ctx&&this.bus)this.bus.gain.setTargetAtTime(this.muted||this.paused?0:.34,this.ctx.currentTime,.025);}
+  private fade():void{if(this.ctx&&this.bus)this.bus.gain.setTargetAtTime(this.muted||this.paused?0:.52,this.ctx.currentTime,.025);}
+  /** Shadow-Blade-grade escalating swing whoosh + metallic harmonic edge. */
+  private playSwingWhoosh(moveId:string):void{
+    if(!this.ctx||!this.bus)return;
+    const pitches:Record<string,[number,'light'|'heavy'|'aerial'|'dash']>={
+      ground_1:[1.08,'light'],ground_2:[1.16,'light'],ground_3:[.96,'light'],
+      ground_4:[1.04,'aerial'],ground_5:[1.22,'light'],ground_6:[.78,'heavy'],
+      air_1:[1.18,'aerial'],air_2:[1.28,'aerial'],air_3:[.82,'heavy'],
+      sword_heavy:[.76,'heavy'],cinder_slash:[.74,'heavy'],grave_dive:[.72,'heavy'],
+      sun_fall:[.70,'heavy'],root_shatter:[.74,'heavy'],sword_charge:[.72,'heavy'],
+      sky_break:[1.12,'aerial'],sword_rise:[1.15,'aerial'],
+      ashen_step:[1.24,'dash'],moon_thrust:[1.20,'dash'],sword_lunge:[1.18,'dash'],
+    };
+    const [pitch,kind]=pitches[moveId]??[1.0,'light'];
+    const heavy=kind==='heavy',aerial=kind==='aerial';
+    this.rustle((heavy?560:aerial?1420:1080)*pitch,(heavy?175:aerial?460:340)*pitch,heavy?.21:.13,heavy?.22:.14,heavy?1.6:aerial?3.0:2.3);
+    this.note((aerial?1720:1420)*pitch,(aerial?780:590)*pitch,.105,heavy?.045:.032,aerial?'sine':'triangle');
+  }
+  /** Shadow-Blade-grade layered impact punch: sub-bass thump + flesh-slice transient + blade snap + break shatter. */
+  private playImpactPunch(feel:string,blocked:boolean,isCrit:boolean,isBreak:boolean):void{
+    const ctx=this.ctx;if(!ctx||!this.bus)return;
+    const now=ctx.currentTime;
+    const isFinisher=feel==='finisher'||feel==='ultimate'||isBreak;
+    const isHeavy=isFinisher||feel==='heavy'||feel==='slam'||feel==='launch';
+    const rank=isFinisher?3:isHeavy?2:1;
+    // Consolidate simultaneous multi-hit SFX within 30ms without swallowing a heavier impact.
+    if(now-this.lastPunchTime<0.030&&rank<=this.lastPunchRank)return;
+    this.lastPunchTime=now;this.lastPunchRank=rank;
+
+    if(blocked){
+      this.note(940,810,.15,.085,'square');
+      this.note(1520,1340,.14,.065,'triangle');
+      this.rustle(2350,1500,.08,.18,2.2);
+      return;
+    }
+    // 1. Punchy low-end sub-bass chest thump
+    this.note(isFinisher?168:isHeavy?195:225,34,isFinisher?.23:isHeavy?.15:.09,isFinisher?.36:isHeavy?.28:.18,'sine');
+    // 2. Crisp flesh-slice / air-tear transient noise burst (makes hits feel razor-sharp)
+    this.rustle(isHeavy?1150:1780,isHeavy?320:620,isHeavy?.115:.065,isHeavy?.24:.15,1.35);
+    // 3. Crisp transient blade-cut snap on exact contact frame
+    if(isHeavy||isCrit){
+      this.note(isFinisher?1850:1480,240,.038,isFinisher?.13:.095,'triangle');
+    }
+    // 4. Poise break glass/armor shatter + heavy resonance
+    if(isBreak){
+      this.note(142,34,.32,.30,'sine');
+      this.note(1080,660,.24,.065,'sawtooth',.012);
+      this.note(1680,1040,.22,.055,'sawtooth',.024);
+      this.note(2420,1480,.20,.042,'sawtooth',.036);
+    }else if(isCrit){
+      this.note(1720,2140,.085,.055,'triangle');
+    }
+  }
   consume(events:readonly CombatEvent[],settings:VisualSettings,listener?:ListenerFoot):void{
     this.configure(settings);if(this.muted||!this.ready()){this.skyAirborne=false;this.ashFoot=undefined;return;}
-    const crest=events.find(e=>e.type==='parry'||e.type==='action'&&e.kind==='awakening'&&['formation','finisher'].includes(e.phase||'')||
+    const crest=events.find(e=>e.type==='parry'||e.type==='action'&&(e.kind==='blood-moon'||e.kind==='awakening'&&['formation','finisher'].includes(e.phase||''))||
+      e.type==='kill'&&e.data?.roomClear===true||
       e.type==='hit'&&['break','finisher','ultimate'].includes(String(e.data?.feel??'')));
     if(crest)this.duckMusic(crest.type==='hit'?.43:.36,crest.type==='action'&&crest.phase==='formation'?.34:.16);
     // One mixed-contact sound per player/element is intentional, but the
@@ -244,14 +299,58 @@ export class Soundscape{
         &&event.actorId==='player'&&event.moveId==='swallow_blades'&&event.kind==='blades')continue;
       const e=event.type==='hit'&&event.actorId==='player'?(playerBreaks?.get(sameHit(event))??event):event;
       const wireArrow=wireArrowContact(e);
-      const key=e.type+':'+(e.phase||'')+':'+(e.element||'')+':'+(e.actorId||'')+(wireArrow?':arrow-wire':'');
+      const lastKill=e.type==='kill'&&e.data?.roomClear===true;
+      const kind=wireArrow?'arrow-wire':lastKill?'clearance':e.kind==='blood-moon'?'blood-moon':'';
+      const key=e.type+':'+(e.phase||'')+':'+(e.element||'')+':'+(e.actorId||'')+':'+kind;
       if(e.time-(this.last.get(key)??-9)<.033)continue;
       this.last.set(key,e.time);
       const authoredSword=e.actorId==='player'&&!!e.moveId&&(/^ground_[1-6]$/.test(e.moveId)||e.moveId==='sword_heavy');
-      if(authoredSword&&e.type==='action'&&e.phase==='strike'){
-        if(this.samples?.play('swing',.43,0))continue;
+      if(e.actorId==='player'&&e.type==='action'&&e.phase==='strike'&&e.moveId){
+        if(authoredSword||/^air_[1-3]$/.test(e.moveId)||['cinder_slash','sky_break','ashen_step','moon_thrust','grave_dive','root_shatter','sun_fall','sword_lunge','sword_charge'].includes(e.moveId)){
+          this.playSwingWhoosh(e.moveId);
+        }
+        if(authoredSword&&this.samples?.play('swing',.43,0))continue;
+      }
+      if(e.actorId==='player'&&e.type==='action'&&e.phase==='start'&&e.moveId==='dodge'){
+        this.rustle(760,1920,.12,.14,1.6);
+      }
+      if(e.actorId==='player'&&e.type==='action'&&e.kind==='blood-moon'){
+        if(e.phase==='surge'){
+          this.note(47,30,.44,.29,'sine');
+          this.note(195,293,.40,.10,'triangle',.035);
+          this.note(311,466,.35,.075,'triangle',.079);
+          this.rustle(480,1860,.31,.11,1.1);
+        }else if(e.phase==='finisher'){
+          const broke=events.some(hit=>hit.type==='hit'&&hit.moveId===e.moveId&&hit.data?.impact==='break');
+          this.playImpactPunch('ultimate',false,true,broke);
+          this.rustle(2860,180,.34,.31,1.2);
+          this.note(81,25,.48,.28,'sine',.025);
+        }
+        continue;
+      }
+      // One dedicated finisher cue serves the entire simultaneous strike.
+      if(e.type==='hit'&&e.data?.sharedImpact===true)continue;
+      if(e.actorId==='player'&&e.type==='action'&&e.kind==='awakening'){
+        if(e.phase==='formation'){
+          this.note(125,32,.62,.36,'sine');
+          this.note(440,440,.55,.06,'triangle',.02);
+          this.note(659,659,.55,.055,'triangle',.04);
+          this.note(880,880,.55,.05,'triangle',.06);
+        }else if(e.phase==='volley'){
+          this.note(1650,360,.10,.11,'sawtooth');
+        }else if(e.phase==='finisher'){
+          this.note(175,28,.68,.42,'sine');
+          this.rustle(2600,280,.50,.28,1.1);
+        }
       }
       if(e.type==='hit'){
+        if(e.actorId==='player'&&e.data?.secondary!==true){
+          const feel=String(e.data?.feel??(e.heavy?'heavy':'light'));
+          const blocked=e.data?.blocked===true;
+          const isBreak=e.data?.impact==='break'||e.data?.earnedBreak===true||feel==='break';
+          const isCrit=isBreak||e.data?.opening===true||feel==='finisher'||feel==='ultimate';
+          this.playImpactPunch(feel,blocked,isCrit,isBreak);
+        }
         if(authoredSword&&e.data?.secondary!==true){
           const [pan,level]=fromListener(e,listener);
           const material=e.data?.blocked?'metal':String(e.data?.material??'flesh');
@@ -291,7 +390,7 @@ export class Soundscape{
         }
         if(e.element==='frost'||e.element==='ice')this.note(1800,1420,.12,.036,'sine');
         else if(e.element==='lightning')this.note(910,204,.08,.046,'sawtooth');
-      }else if(e.type==='parry'){this.note(995,976,.40,.15,'sine');this.note(1550,1535,.31,.07,'sine',.018);this.rustle(4900,1900,.085,.23);}
+      }else if(e.type==='parry'){this.note(1320,1385,.38,.14,'sine');this.note(1980,2060,.34,.085,'sine',.012);this.note(2640,2750,.28,.05,'sine',.024);this.rustle(4900,1900,.085,.23);}
       else if(e.type==='action'&&e.actorId==='player'&&e.phase==='ward-absorb'&&e.kind==='ward'&&e.moveId==='ward'
         &&e.targetId&&e.targetId!=='player'&&typeof e.amount==='number'&&Number.isFinite(e.amount)&&e.amount>0){
         const {enemyBolt,contactX:x,contactY:y,contactZ:z}=e.data??{};
@@ -310,7 +409,10 @@ export class Soundscape{
       }
       else if(e.type==='kill'||e.type==='player-death'){
         if(e.type==='player-death')this.skyAirborne=false;
-        this.note(e.type==='kill'?130:212,31,e.type==='kill'?.20:.7,.08);
+        if(lastKill){
+          this.note(94,31,.29,.18,'sine');
+          this.rustle(1536,340,.12,.10);
+        }else this.note(e.type==='kill'?130:212,31,e.type==='kill'?.20:.7,.08);
       }
       else if(e.type==='action'&&e.phase==='intercept'&&e.kind==='bolt-cover'){
         // The arrow has actually hit a cleaver: short wooden snap followed by steel.
@@ -574,6 +676,11 @@ export class Soundscape{
         // lightning touched anything. A real first arc needs no extra swish.
         if(!events.some(a=>a.time===e.time&&a.id>e.id&&realSparkArc(a)))this.rustle(940,355,.057,.067,1.19);
       }
+      else if(e.type==='zone'&&e.kind==='detonation'&&e.phase==='burst'){
+        const [pan,level]=fromListener(e,listener);
+        this.rustle(1240,165,.19,.24*level,.92,pan);
+        this.note(120,32,.22,.17*level,'sine');
+      }
       else if(e.type==='projectile'||e.type==='zone'&&e.phase==='pulse'){
         if(e.kind==='chain'||e.element==='lightning'){this.rustle(5200,1600,.095,.22);this.note(640,149,.14,.05,'sawtooth');}
         else if(e.element==='frost'||e.element==='ice'){this.note(1340,1110,.19,.09,'sine');this.note(2370,1750,.12,.04,'sine',.025);}
@@ -605,8 +712,9 @@ export class Soundscape{
         this.rustle(finish?1900:3400,finish?440:1110,finish?.19:.10,finish?.15:.10);
       }else if(e.type==='sound'&&e.kind==='enemy-danger'){
         const [,level]=fromListener(e,listener);
-        this.note(204,103,.14,.11*level,'sawtooth',0);
-        this.note(806,481,.075,.056*level,'triangle',.028);
+        this.note(246,117,.13,.135*level,'sawtooth');
+        this.note(669,451,.12,.093*level,'square',.043);
+        this.rustle(1540,650,.15,.09*level,1.6);
       }else if(e.type==='action'&&e.phase==='windup'&&e.actorId&&e.actorId!=='player'&&e.moveId){
         // Authored voiceprints above take precedence. For the remainder, derive a
         // stable pitch/noise pair from the move, not the owner or frame number.

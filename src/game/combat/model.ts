@@ -5,6 +5,8 @@ export interface Hit {
   attacker:ActorViewState; move:string; amount:number; poise:number; dir:Direction; element:Element;
   sourceAction?:Action; point?:Vec3; enemyBolt?:number; bladeSweep?:BladeContactSweep; knock?:number; launch?:number; slam?:boolean; piercesGuard?:boolean; heavy?:boolean;
   burn?:number; slow?:number; secondary?:boolean; parryable?:boolean; onHit?:(target:ActorViewState,point:Vec3)=>void;
+  /** Contacts still react, but a simultaneous finisher supplies its own pause and camera pulse. */
+  sharedImpact?:boolean;
 }
 export interface Arena {
   readonly player:ActorViewState; readonly enemies:ActorViewState[]; readonly width:number;

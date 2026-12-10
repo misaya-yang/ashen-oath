@@ -98,7 +98,8 @@ def main():
     # assets which were previously computed from canvas during combat.
     legacy=rebuild_legacy() if args.refresh_legacy else {k:v for k,v in old['sheets'].items() if k.startswith(('hero:','motion:'))}
     manifest=json.loads((root/'assets/manifest-v2.json').read_text())
-    entries=[e for e in manifest['files'] if e['consumer']=='phaser' and (e['key'].startswith('actor:') or e['key'] in prop_keys)]
+    entries=[e for e in manifest['files'] if e['consumer']=='phaser' and
+             (e['key'].startswith('actor:') or e['key'] in ('vault:actors','vault:movement','vault:boss-poses','vault:enemy-roles','vault:guardian-empty','vault:guardian-empty-movement') or e['key'] in prop_keys)]
     baked=actor_masks(entries,args.chromium)
     for e in entries:
         assert len(base64.b64decode(baked[e['key']]))==columns*rows//8*e.get('frames',1),e['key']

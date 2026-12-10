@@ -8,6 +8,7 @@ import {Results} from './Results';
 import {Panels} from './Panels';
 import {TouchControls} from './TouchControls';
 import './styles.css';
+import './vault.css';
 export function App(){const view=useSyncExternalStore(runtime.subscribe,runtime.getSnapshot),stage=useRef<HTMLDivElement>(null),[scale,setScale]=useState(1),[coarse,setCoarse]=useState(()=>window.matchMedia('(pointer:coarse)').matches);
  useEffect(()=>{const media=window.matchMedia('(pointer:coarse)');const refresh=()=>setCoarse(media.matches);
   refresh();media.addEventListener('change',refresh);return ()=>media.removeEventListener('change',refresh);},[]);

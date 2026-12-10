@@ -1,4 +1,7 @@
 import type { ClassId, Difficulty, CombatCheckpoint, VisualSettings } from '../shared/types';
+import type {DelveRecords,DelveRun} from '../data/delves';
+import type {ProfessionId} from '../data/professions';
+import type { GearState } from './gear';
 
 export type MissionStatus = 'locked' | 'available' | 'active' | 'ready' | 'complete';
 export type CampaignRoute = 'town' | 'dungeon' | 'results';
@@ -20,6 +23,7 @@ export interface SkillBook {
 }
 export interface Earnings { xp: number; runes: number; sp: number; drops: Record<string, number> }
 export interface Expedition {
+  delve?:DelveRun;
   chapterOneWaves?:true;
   chapterWaves?:true;
   id: string;
@@ -41,6 +45,8 @@ export interface Expedition {
   seconds: number;
 }
 export interface RunResult extends Earnings {
+  delve?:DelveRun;
+  delveScore?:number;
   runId: string;
   dungeon: string;
   town: string;
@@ -59,6 +65,9 @@ export interface RunResult extends Earnings {
   mission: string;
 }
 export interface CampaignState {
+  delveRecords?:DelveRecords;
+  profession?:ProfessionId;
+  professionBars?:Partial<Record<ProfessionId,string[]>>;
   version: 2;
   revision: number;
   classId: ClassId;
@@ -71,6 +80,7 @@ export interface CampaignState {
   books: Record<ClassId, SkillBook>;
   inventory: Record<string, number>;
   equipment: {armor: string; charm: string | null};
+  gear?: GearState;
   town: string;
   townPosition: {x: number; y: number};
   route: CampaignRoute;

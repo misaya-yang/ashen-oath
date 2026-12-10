@@ -7,7 +7,7 @@ export interface Motion {
   id: string; name: string; family: MotionFamily;
   startup: number; active: number; recovery: number;
   reach: number; lane: number; travel: number; power: number; poise: number; knock: number;
-  blade?: BladeShape; launch?: number; slam?: boolean; landing?: boolean; heavyContact?: boolean;
+  blade?: BladeShape; contact?:'shield'|'hammer'; unarmed?:true; launch?: number; slam?: boolean; landing?: boolean; heavyContact?: boolean;
 }
 const authored = (id: string, name: string, blade: BladeShape, startup: number, active: number,
   recovery: number, reach: number, lane: number, travel: number, power: number, poise: number, knock: number,

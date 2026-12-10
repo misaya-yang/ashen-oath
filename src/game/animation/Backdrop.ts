@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import {roomPaintings} from './roomPaintings';
+import {VAULT_NAVE,VAULT_ROOM} from './vaultArt';
 
 export const backgrounds: Record<string,string> = Object.fromEntries(
   ['sanctuary','ashwood','bellcrypt','drowned','frostpeak','sunforge','throne'].map(id=>[id,`assets/bg-${id}-hd.webp`])
@@ -45,6 +46,8 @@ export class Backdrop{
   private items:Phaser.GameObjects.GameObject[]=[];
   private floor:Phaser.GameObjects.TileSprite | undefined;
   private artOffset=0;
+  private skyBaseY=0;
+  private floorBaseY=318;
   private plates:string[]=[];
   private combatVeil?:Phaser.GameObjects.Rectangle;
   constructor(private readonly scene:Phaser.Scene,regionId:string,private readonly width:number,townId?:string,roomSceneId?:string){
@@ -59,21 +62,52 @@ export class Backdrop{
         .setOrigin(0).setDisplaySize(Math.max(width,1280),720).setDepth(-1000);
       this.items.push(this.sky);return;
     }
-    this.sky=scene.add.image(0,0,title?'bg:title':'bg:'+key).setOrigin(0).setScrollFactor(0).setDepth(-1000);
+    scene.registry.set('ash:paintedRoom',roomSceneId??'');
+    if(roomSceneId===VAULT_ROOM&&scene.textures.exists(VAULT_NAVE)){
+      this.sky=scene.add.image(0,0,VAULT_NAVE).setName('vault:far-nave')
+        .setOrigin(0).setDisplaySize(1890,436).setScrollFactor(0).setDepth(-1000);
+      this.skyBaseY=-26;
+      this.floorBaseY=306;
+      this.floor=scene.add.tileSprite(-24,this.floorBaseY,1328,446,'vault:paving')
+        .setOrigin(0).setDepth(-740).setScrollFactor(0);
+      this.items.push(this.sky,this.floor);
+      const strata=[
+        {key:'arch',first:400,y:407,height:370,travel:.59,depth:-763,tint:0x8499a1},
+        {key:'reliquary',first:740,y:402,height:141,travel:.78,depth:-727,tint:0xa8aab0},
+        {key:'gargoyle',first:39,y:408,height:408,travel:.93,depth:-716,tint:0xa9acb6},
+        {key:'pier',first:1177,y:415,height:432,travel:1,depth:-714,tint:0x89939f},
+      ];
+      for(const {key,first,y,height,travel,depth,tint} of strata){
+        for(let x=first;x<width+205;x+=1180){
+          const prop=scene.add.image(x,y,'vault:'+key).setName('vault:scenery:'+key)
+            .setOrigin(.5,1).setScrollFactor(travel,1).setDepth(depth).setTint(tint);
+          prop.setScale(height/prop.height);
+          this.items.push(prop);
+        }
+      }
+      return;
+    }
+    const bgTexKey=title?'bg:title':'bg:'+key;
+    const bgTex=scene.textures?.get?.(bgTexKey);
+    if(bgTex?.source?.[0])bgTex.setFilter?.(Phaser.Textures.FilterMode.LINEAR);
+    this.sky=scene.add.image(0,0,bgTexKey).setOrigin(0).setScrollFactor(0).setDepth(-1000);
     if(title){this.sky.setDisplaySize(1280,720);this.items.push(this.sky);return;}
-    if(city)this.sky.setDisplaySize(1402,720);
-    else this.sky.setDisplaySize(1410,755).setY(-218);
+    if(city){this.skyBaseY=-12;this.sky.setDisplaySize(1474,744).setX(-24).setY(this.skyBaseY);}
+    else{this.skyBaseY=-218;this.sky.setDisplaySize(1482,768).setX(-24).setY(this.skyBaseY);}
     this.items.push(this.sky);
     if(city)return;
     const biome=floorRegions.includes(key)?key:'sanctuary', stage=biome==='ashwood'?rootStage(roomSceneId):undefined;
     // Reposition the feather of the existing paving as well; a literal cliff
     // painted in the source foreground must not look like a blocked route.
     const floorY=stage==='kiln'?kilnFloorFeatherTop:318;
-    this.floor=scene.add.tileSprite(0,floorY,1280,stage==='kiln'?720-floorY:450,'floor:'+biome).setOrigin(0).setDepth(-700).setScrollFactor(0);
+    this.floorBaseY=floorY;
+    const floorTex=scene.textures?.get?.('floor:'+biome);
+    if(floorTex?.source?.[0])floorTex.setFilter?.(Phaser.Textures.FilterMode.LINEAR);
+    this.floor=scene.add.tileSprite(-24,floorY,1328,(stage==='kiln'?720-floorY:450)+32,'floor:'+biome).setOrigin(0).setDepth(-700).setScrollFactor(0);
     this.items.push(this.floor);
     if(biome==='bellcrypt'&&width===1280&&roomSceneId==='d_belltower_script'&&this.addCloisterRearPaving())return;
     if(stage){
-      if(stage==='kiln'){this.artOffset=90;this.sky.setX(-this.artOffset).setY(-218-kilnBackplaneOffset).setTint(0xd7dce1);this.floor.setTint(0xe3e6ea);}
+      if(stage==='kiln'){this.artOffset=90;this.skyBaseY=-218-kilnBackplaneOffset;this.sky.setX(-this.artOffset).setY(this.skyBaseY).setTint(0xd7dce1);this.floor.setTint(0xe3e6ea);}
       const work=works[stage],painted=scene.textures.exists(work.key);
       const vergeY=work.y-(stage==='kiln'?kilnBackplaneOffset:0);
       // The source cutouts have different transparent foot margins. Seat each opaque
@@ -90,9 +124,14 @@ export class Backdrop{
       if(veil)this.items.push(scene.add.image(0,0,veil).setName('rootcourt:air').setOrigin(0).setDisplaySize(1280,720).setScrollFactor(0).setDepth(-695));
       return;
     }
+    // Set distant props onto the back edge of the paving. The contact
+    // texture is painted once and shared by every prop in this backdrop.
+    const footing=this.plate('verge',128,32,contact,'backdrop:');
     for(let index=0;index<=Math.ceil(width/390);index++){
       const hash=Math.sin((index+13)*17.3)*13.7;
-      const px=index*385+65+55*Math.cos(hash),py=358+9*Math.sin(hash),height=48+23*Math.cos(hash*.48);
+      const px=index*385+65+55*Math.cos(hash),py=384+5*Math.sin(hash),height=62+19*Math.cos(hash*.48);
+      if(footing)this.items.push(scene.add.image(px,py-2,footing).setDisplaySize(height*.94,11)
+        .setDepth(-731).setScrollFactor(.50,1));
       const prop=scene.add.image(px,py,'prop:'+props[biome][index%2]).setOrigin(.5,1).setDepth(-730).setScrollFactor(.50,1).setAlpha(.80);
       prop.setScale(height/prop.height).setFlipX(index%2===1);this.items.push(prop);
     }
@@ -138,11 +177,18 @@ export class Backdrop{
     const goal=intro?.65:fighting?.22:0,alpha=intro?goal:veil.alpha+(goal-veil.alpha)*(1-Math.exp(-Math.max(0,dt)*11));
     veil.setAlpha(Math.abs(alpha-goal)<.003?goal:alpha);
   }
-  sync(cameraX:number):void{
+  sync(cameraX:number,offsetX=0,offsetY=0):void{
     if(this.sky.scrollFactorX===1)return; // Attached to world coordinates, not the screen.
     const travel=Math.min(1,Math.max(0,cameraX/Math.max(1,this.width-1280)));
-    this.sky.x=-this.artOffset-(this.sky.displayWidth-1280-this.artOffset)*travel;
-    if(this.floor)this.floor.tilePositionX=cameraX*.80;
+    const overscan=24;
+    const parallaxSpan=Math.max(0,this.sky.displayWidth-1280-overscan*2-this.artOffset);
+    this.sky.x=-overscan-this.artOffset-parallaxSpan*travel-offsetX*.45;
+    this.sky.y=this.skyBaseY-offsetY*.45;
+    if(this.floor){
+      // Lock ground paving 1:1 to world camera scroll + hit-kick so feet never moonwalk or desync during shakes.
+      this.floor.tilePositionX=cameraX+offsetX;
+      this.floor.y=this.floorBaseY-offsetY;
+    }
   }
   destroy():void{
     for(const item of this.items)item.destroy();this.items=[];

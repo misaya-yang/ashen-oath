@@ -1,12 +1,15 @@
 import type {BellTone} from '../data/bellScore';
 import {migrateSkillSlots} from '../domain/skillSlots';
 import { Campaign } from '../domain/Campaign';
+import {PROFESSIONS,type ProfessionId} from '../data/professions';
+import type {DelveMode} from '../data/delves';
+import {gearName} from '../domain/gear';
 import { content } from '../data/content';
 import type { CampaignState } from '../domain/types';
 import type { ClassId, CombatEvent, CombatPort, CombatSnapshot, Difficulty } from '../shared/types';
 import { InputController, type UiCommand, BINDINGS } from './combat/bindings';
 
-export type PanelKind = 'pause'|'skills'|'inventory'|'dialogue'|'journal'|'shop'|'help'|'lore'|'ending'|'route'|'classes'|'confirm-new';
+export type PanelKind = 'pause'|'skills'|'inventory'|'gear'|'dialogue'|'journal'|'shop'|'help'|'lore'|'ending'|'route'|'classes'|'confirm-new';
 export interface Panel {id:number;kind:PanelKind;subject?:string}
 export interface Interaction {kind:'npc'|'board'|'inn'|'gate'|'object'|'door'|'back';id:string;name:string;x:number;y:number;open?:boolean;entryRequiresUse?:true}
 export type ImprintCue={id:'pursuit'|'counter';until:number};
@@ -88,7 +91,12 @@ class Runtime {
   this.view={...this.view,interaction:value?{...value}:null};this.publish();
  }
  private useCampaign(campaign:Campaign){this.unsubscribeCampaign?.();this.campaign=campaign;this.unsubscribeCampaign=campaign.subscribe(()=>{this.combat?.applyLoadout(campaign.getLoadout(this.training));this.publish();});this.publish();}
- start(classId:ClassId,difficulty:Difficulty){this.training=false;this.returnCampaign=null;this.useCampaign(Campaign.newGame(classId,difficulty));this.clearPanels();this.view.screen='play';this.navigate('Town');}
+ start(classId:ClassId,difficulty:Difficulty,profession?:ProfessionId){
+  this.training=false;this.returnCampaign=null;
+  const campaign=Campaign.newGame(classId,difficulty);
+  if(profession)campaign.switchProfession(profession);
+  this.useCampaign(campaign);this.clearPanels();this.view.screen='play';this.navigate('Town');
+ }
  continue(){const saved=Campaign.load();if(!saved){this.toast('没有可继续的旅程。');return;}this.training=false;this.useCampaign(saved);this.clearPanels();this.route();}
  route(){if(!this.campaign)return;const route=this.campaign.state.route;this.view.screen=route==='results'?'results':'play';this.navigate(route==='town'?'Town':route==='results'?'Results':'Dungeon');}
  navigate(key:string,throughDoor=false){
@@ -104,7 +112,7 @@ class Runtime {
   if(this.transitioning)return;
   if(this.training){this.toast('演武场没有远征门。');return;}
   if(this.campaign?.state.route==='town'){
-   if(dungeon&&!this.campaign.canEnter(dungeon))return;
+   if(dungeon&&(!content.dungeons[dungeon]||!this.campaign.canEnter(dungeon)))return;
    // The quest card picks this map view only. A run still needs embark and
    // closing the map leaves the tracked mission untouched.
    this.view.mapFocus=dungeon;this.view.screen='map';this.navigate('WorldMap');
@@ -114,6 +122,10 @@ class Runtime {
  private canLeaveWorldMap(){return !this.transitioning&&this.sceneName==='WorldMap'&&this.view.screen==='map';}
  closeMap(){if(!this.canLeaveWorldMap())return;this.view.screen='play';this.navigate('Town');}
  enterDungeon(id:string,difficulty:Difficulty){if(!this.canLeaveWorldMap())return;if(this.campaign?.enterDungeon(id,difficulty)){this.view.screen='play';this.navigate('Dungeon');}else this.toast('请先向委托人接取这项任务。');}
+ enterDelve(mode:DelveMode,difficulty:Difficulty){
+  if(!this.canLeaveWorldMap()||!this.campaign?.enterDelve(mode,difficulty))return;
+  this.view.screen='play';this.navigate('Dungeon');
+ }
  travel(id:string){if(this.canLeaveWorldMap()&&this.campaign?.travelTown(id)){this.view.screen='play';this.navigate('Town');}}
  followChapter(questId:string){
   const c=this.campaign,panel=this.view.panels.at(-1);
@@ -154,10 +166,15 @@ class Runtime {
  act(operation:()=>boolean|void,success?:string){const result=operation();if(result===false){this.toast('条件尚未满足，请查看所需等级、物品或任务。');return false;}this.combat?.applyLoadout(this.campaign!.getLoadout(this.training));this.sceneBridge?.refresh?.();if(success)this.toast(success);this.publish();return true;}
  cast(slot:number){if(slot>=0&&slot<5)this.input?.trigger(('slot'+slot) as 'slot0');}
  heal(){this.input?.trigger('heal');}
- startTraining(classId:ClassId,lightChain=false){
+ startTraining(classId:ClassId,lightChain=false,profession?:ProfessionId){
   this.sceneBridge?.checkpoint();this.returnCampaign=this.view.screen==='title'?null:this.campaign;
   const from=this.returnCampaign?.state.route==='town'&&this.returnCampaign.state.classId===classId?this.returnCampaign.currentBook():null;
   const practice=Campaign.newGame(classId,'standard',null),book=practice.currentBook();
+  const job=profession??(from?this.returnCampaign?.state.profession:undefined);
+  if(job){
+   practice.switchProfession(job);
+   if(from)practice.state.professionBars=structuredClone(this.returnCampaign?.state.professionBars);
+  }
   // Practice is a real rehearsal of the current presentation, not a forced
   // graphics/audio reset. The scalar copy remains independent of the save.
   if(this.returnCampaign)practice.state.settings={...this.returnCampaign.state.settings};
@@ -261,15 +278,22 @@ class Runtime {
    if(event.type==='parry'||event.type==='action'&&(
     event.phase==='start'&&['dodge','mage_blink'].includes(move)||
     event.phase==='blink'&&['rime_step','storm_step'].includes(move)))c.markTutorial('evade');
-   if(event.type==='action'&&event.phase==='start'&&content.skills[move]?.kind==='active')c.markTutorial('skill');
+   if(event.type==='action'&&event.phase==='start'&&(content.skills[move]?.kind==='active'||
+     c.state.profession&&PROFESSIONS[c.state.profession].skills.some(s=>s.id===move)))c.markTutorial('skill');
   }
   const before=c.state.level,taken=events.reduce((sum,event)=>sum+(event.type==='hit'&&event.targetId===sim.snapshot.player.uid?event.amount||0:0),0);
   c.updateMetrics(dt,combo,taken);
   for(const event of events){
-   if(event.type==='kill'&&event.targetId){const actor=enemies.find(e=>e.uid===event.targetId);c.recordKill(event.targetId,actor?.definitionId);}
+   if(event.type==='kill'&&event.targetId){
+    const actor=enemies.find(e=>e.uid===event.targetId),count=c.state.gear?.items.length??0;
+    if(c.recordKill(event.targetId,actor?.definitionId)){
+     const item=c.state.gear?.items[count];
+     if(item)this.toast('拾获 '+gearName(item)+' · 行囊中查看');
+    }
+   }
    if(event.type==='player-death')c.finishRun('death');
   }
-  if(c.state.level>before){sim.applyLoadout(c.getLoadout());this.toast('誓阶 '+before+' → '+c.state.level+' · 获得 '+(c.state.level-before)+' 悟点，按 N 学习新传承');}
+  if(c.state.level>before){sim.applyLoadout(c.getLoadout());this.toast('誓阶 '+before+' → '+c.state.level+' · 获得 '+(c.state.level-before)+(c.state.profession?' 悟点，按 N 查看招式':' 悟点，按 N 学习新传承'));}
   if(mirrorChanged||bossBeat||this.view.groundLesson!==groundLesson)this.publish(); // Read branches and boss commitments on their real beat, not the 90ms HUD throttle.
   // The Scene keeps the final hit and authored fall visible before changing view.
  }

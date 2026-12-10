@@ -1,0 +1,317 @@
+"""Play the entire seven-room Vault from a fresh campaign using only public controls."""
+import argparse
+import json
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--url', default='http://localhost:8080/')
+parser.add_argument('--chromium', required=True)
+parser.add_argument('--output', type=Path, required=True)
+parser.add_argument('--frames-per-decision', type=int, default=5)
+parser.add_argument('--profession', default='elementalist')
+parser.add_argument('--require-vault-art', action='store_true')
+parser.add_argument('--expected-build')
+parser.add_argument('--enemy-stress', action='store_true')
+parser.add_argument('--require-specialist-art', action='store_true')
+parser.add_argument('--restart-before-entry', type=int, choices=(0,1,2), default=0,
+                    help='Use ordinary retreat and retry controls to advance the authored boss rotation.')
+args = parser.parse_args()
+if args.require_specialist_art:
+    args.enemy_stress=True
+args.output.mkdir(parents=True, exist_ok=True)
+
+READ = """() => {
+  const s=window.__ASHEN__.snapshot(), c=s.combat, campaign=s.campaign, run=campaign?.run;
+  return {scene:s.scene,paused:s.paused,interaction:s.interaction,
+    room:run?.room,route:campaign?.route,runId:run?.id,events:run?.events,slain:run?.slain,
+    profession:campaign?.profession,slots:campaign?.professionBars?.[campaign?.profession],
+    hp:c?.player.hp,maxHp:c?.player.maxHp,p:c?.player,complete:c?.complete,wave:c?.encounter?.wave,
+    bloodMoon:c?.bloodMoon,enemies:c?.enemies.filter(a=>!a.dead).map(e=>({id:e.uid,kind:e.definitionId,
+      boss:e.boss,elite:e.elite,affixes:e.affixes,phase:e.phase,hp:e.hp,x:e.x,y:e.y,
+      collapse:e.statuses.bossCollapse,action:e.action})),
+    result:campaign?.result,gear:campaign?.gear?.items.length};
+}"""
+SKILLS = ('KeyU', 'KeyI', 'KeyO', 'KeyP', 'Space')
+OBJECTS = {'vault-3': 'vault-3-chest', 'vault-5': 'vault-5-altar'}
+EXPECTED_WAVES = {'vault-1': (3, 7), 'vault-2': (3, 7), 'vault-4': (4, 8), 'vault-6': (3, 7)}
+DEFAULT_SLOTS = {
+    'elementalist': ['elementalist_orb', 'elementalist_spike', 'elementalist_thunder', 'elementalist_well', 'elementalist_awakening'],
+}
+READ_BOSS_EVENTS = """() => window.__ASHEN__.events().filter(e=>
+  e.actorId==='vault-7/chief'&&e.type==='phase'||
+  e.targetId==='vault-7/chief'&&(e.type==='kill'||e.moveId==='boss_execute'&&e.type==='hit')
+)"""
+READ_ENEMY_STRESS = """room => window.__ASHEN__.events().filter(e=>
+  e.actorId?.startsWith(room+'/')&&(
+    e.kind==='summon'&&e.phase==='arrive'||e.kind==='detonation'&&e.phase==='burst'
+  )
+)"""
+
+
+def run(browser, receipt):
+    context = browser.new_context(viewport={'width': 1280, 'height': 720})
+    page = context.new_page()
+    page_errors, missing, console_warnings, encountered = [], [], [], set()
+    receipt.update(pageErrors=page_errors, failedResponses=missing, consoleWarnings=console_warnings)
+    page.on('pageerror', lambda error: page_errors.append(str(error)))
+    page.on('response', lambda response: missing.append([response.status, response.url]) if response.status >= 400 else None)
+    page.on('console', lambda message: console_warnings.append({'type': message.type, 'text': message.text, 'location': message.location})
+            if message.type in ('error', 'warning') else None)
+    page.goto(args.url, wait_until='networkidle')
+    receipt['build'] = page.locator('[data-running-build]').get_attribute('data-running-build')
+    if args.expected_build:
+        assert receipt['build']==args.expected_build,receipt['build']
+    receipt['url'] = page.url
+    receipt['title'] = page.title()
+    page.locator('#newGame').click()
+    page.locator('[data-class="'+args.profession+'"]').click()
+    page.locator('[data-difficulty=explore]').click()
+    page.locator('#beginJourney').click()
+    page.wait_for_function("window.__ASHEN__.snapshot().scene==='Town'")
+    page.keyboard.press('Tab')
+    page.locator('#showDelves').click()
+    page.locator('[data-mode=dungeon]').click()
+    page.locator('#enterDelve').click()
+    page.wait_for_function("window.__ASHEN__.snapshot().scene==='Dungeon'")
+    for _ in range(args.restart_before_entry):
+        page.keyboard.press('Escape')
+        page.get_by_role('button',name='结束远征 · 保留已获物品').click()
+        page.wait_for_function("window.__ASHEN__.snapshot().scene==='Results'")
+        page.locator('#retryDungeon').click()
+        page.wait_for_function("window.__ASHEN__.snapshot().scene==='Dungeon'")
+    receipt['renderer']=page.evaluate("window.__ASHEN__.renderer()")
+    page.clock.install()
+    page.clock.pause_at(page.evaluate('Date.now()')+180)
+    held = set()
+    rooms = []
+    receipt['rooms'] = rooms
+    shots = []
+    receipt['screenshots'] = shots
+    advance_ms=round(args.frames_per_decision*1000/60)
+    previous, latest, target_id = None, None, None
+    stressed = set()
+    recorded_tells = set()
+    last_skill, last_light, last_dodge = -30, -30, -30
+
+    def screenshot(name):
+        path = name+'.jpg'
+        page.screenshot(path=args.output/path,type='jpeg',quality=88)
+        shots.append(path)
+
+    def keys(wanted):
+        for key in sorted(held-wanted):
+            page.keyboard.up(key)
+        for key in sorted(wanted-held):
+            page.keyboard.down(key)
+        held.clear()
+        held.update(wanted)
+
+    def toward(dx, dy, horizontal, vertical):
+        wanted=set()
+        if abs(dx)>horizontal:
+            wanted.add('KeyD' if dx>0 else 'KeyA')
+        if abs(dy)>vertical:
+            wanted.add('KeyS' if dy>0 else 'KeyW')
+        return wanted
+
+    frames=0
+    for i in range(3800):
+        s=page.evaluate(READ)
+        if s['room']=='vault-7' and s['scene'] in ('Dungeon','Results'):
+            frame=page.evaluate(READ_BOSS_EVENTS)
+            if frame:
+                receipt['bossEvents']=list({e['id']:e for e in receipt.get('bossEvents',[])+frame}.values())
+        receipt['last']={k:s[k] for k in ('scene','route','room','hp','wave','complete','events','slain','enemies','interaction')}
+        receipt['last']['playerPosition']=[s['p']['x'],s['p']['y']] if s.get('p') else None
+        if s['scene']=='Results':
+            receipt['result']=s['result']
+            receipt['gearItems']=s.get('gear',0)
+            receipt['campaignRunId']=s['runId']
+            receipt['simulatedMs']=frames*advance_ms
+            screenshot('result')
+            break
+        if s['route']=='results':
+            keys(set())
+            if s['result']['reason']!='victory':
+                receipt['result']=s['result']
+                screenshot('defeat')
+                raise AssertionError('Player fell in '+str(s['room']))
+            if 'defeated' not in encountered:
+                screenshot('vault-7-defeated')
+                encountered.add('defeated')
+            page.clock.run_for(advance_ms)
+            continue
+        if s['scene']!='Dungeon' or not s.get('p'):
+            keys(set())
+            page.clock.run_for(advance_ms)
+            continue
+        p=s['p']
+        room=s['room']
+        enemies=s.get('enemies',[])
+        if room!=previous:
+            latest={'room':room,'entryHp':round(s['hp']),'waves':[],'elites':[]}
+            rooms.append(latest)
+            previous=room
+            target_id=None
+            latest['actors']=page.evaluate("""window.__ASHEN__.art().flatMap(e=>e.sprite?[
+                {id:e.uid,texture:e.sprite.texture,frame:e.sprite.frame}]:[])""")
+            print(room,'HP',round(s['hp']),flush=True)
+            screenshot(room+'-arrival')
+        if args.enemy_stress:
+            for event in page.evaluate(READ_ENEMY_STRESS,room):
+                tag=(room,event['kind'])
+                if tag not in stressed:
+                    stressed.add(tag)
+                    receipt.setdefault('advancedEnemyEvents',[]).append(event)
+                    screenshot(room+'-'+event['kind'])
+        if s.get('wave') and s['wave'] not in latest['waves']:
+            latest['waves'].append(s['wave'])
+        for enemy in enemies:
+            if enemy['elite'] and enemy.get('affixes') and enemy['id'] not in encountered:
+                latest['elites'].append({'uid':enemy['id'],'affixes':enemy['affixes']})
+                encountered.add(enemy['id'])
+        boss=next((enemy for enemy in enemies if enemy['boss']),None)
+        if boss:
+            latest['boss']=boss['kind']
+            shot='phase-'+str(boss['phase'])
+            if shot not in encountered:
+                screenshot(room+'-'+shot)
+                encountered.add(shot)
+            if (boss.get('collapse') or 0)>0 and 'execution' not in encountered:
+                screenshot(room+'-collapse')
+                encountered.add('execution')
+        if enemies:
+            advanced=next((enemy for enemy in enemies if args.enemy_stress and (
+                enemy['kind'] in ('vault-summoner','vault-choirmaster') and (room,'summon') not in stressed
+                or enemy['kind']=='vault-bombardier' and (room,'detonation') not in stressed)),None)
+            if advanced:
+                dx,dy=advanced['x']-p['x'],advanced['y']-p['y']
+                blast=advanced['kind']=='vault-bombardier'
+                tell=(room,advanced['kind'])
+                action=advanced.get('action')
+                if action and action['phase']=='startup' and (blast or action['kind']=='summon') and tell not in recorded_tells:
+                    recorded_tells.add(tell)
+                    sprite=page.evaluate("""uid => window.__ASHEN__.art().find(a=>a.uid===uid)?.sprite""",advanced['id'])
+                    receipt.setdefault('advancedEnemyTells',[]).append({'room':room,'role':advanced['kind'],
+                        'action':action['id'],'texture':sprite['texture'] if sprite else None})
+                    screenshot(room+'-'+('bombardier-tell' if blast else 'summoner-tell'))
+                if blast and advanced['action'] and advanced['action']['phase']=='startup':
+                    keys({'KeyA' if dx>=0 else 'KeyD'})
+                else:
+                    keys(toward(dx,dy,86 if blast else 328,14))
+                if s['hp']<s['maxHp']*.58 and p['flasks'] and not p['cooldowns'].get('heal') and not p['action']:
+                    page.keyboard.press('KeyQ')
+                page.clock.run_for(advance_ms)
+                frames+=1
+                continue
+            # Retain a live target while its lane remains viable. In a distant
+            # pack the closest line can still be entered by ordinary walking.
+            target=next((e for e in enemies if e['id']==target_id and abs(e['x']-p['x'])<450),None)
+            if not target:
+                target=min(enemies,key=lambda e:abs(e['x']-p['x'])+1.7*abs(e['y']-p['y']))
+            target_id=target['id']
+            dx,dy=target['x']-p['x'],target['y']-p['y']
+            caster=args.profession=='elementalist'
+            danger=next((e for e in enemies if e['action'] and e['action']['phase']=='startup'
+                and 0<e['action']['startup']-e['action']['elapsed']<.11
+                and abs(e['x']-p['x'])<(445 if e['action']['kind'] in ('charge','slam','bolt') else 260)
+                and abs(e['y']-p['y'])<85),None)
+            execute=(target.get('collapse') or 0)>.3
+            distance=(72 if execute else 255) if caster else 75
+            wanted=toward(dx,dy,distance,13)
+            if abs(dx)>18 and dx*p['dir']<0:
+                wanted.add('KeyD' if dx>0 else 'KeyA')
+            if caster and not execute and danger and abs(dx)<150:
+                wanted|=toward(-dx,80 if p['y']<471 else -80,0,0)
+                wanted.discard('KeyD' if dx>0 else 'KeyA')
+            keys(wanted)
+            ready=not p['stagger'] and not p['statuses'].get('down') and not p['statuses'].get('stand')
+            if s['hp']<s['maxHp']*.62 and p['flasks'] and not p['cooldowns'].get('heal') and not p['action'] and ready:
+                page.keyboard.press('KeyQ')
+            elif danger and ready and i-last_dodge>9 and not execute:
+                page.keyboard.press('KeyL')
+                last_dodge=i
+            elif abs(dx)<(490 if caster else 195) and abs(dy)<51:
+                if execute and abs(dx)<119 and abs(dy)<28:
+                    page.keyboard.press('KeyJ')
+                elif (s.get('bloodMoon') or {}).get('finisherReady'):
+                    page.keyboard.press('Space')
+                    last_skill=i
+                elif i-last_skill>=5:
+                    loadout=s.get('slots') or DEFAULT_SLOTS.get(args.profession,[])
+                    if i%2 and not p['action'] and len(loadout)>4 and not p['cooldowns'].get(loadout[4]) and (boss or len(enemies)>=3):
+                        page.keyboard.press('Space')
+                        last_skill=i
+                    else:
+                        available=next((key for key,name in zip(SKILLS[:4],loadout)
+                            if name and not p['cooldowns'].get(name)),None)
+                        if available:
+                            page.keyboard.press(available)
+                            last_skill=i
+                if i-last_skill>=3 and i-last_light>=3:
+                    page.keyboard.press('KeyJ')
+                    last_light=i
+        else:
+            target_id=None
+            wave_ends=EXPECTED_WAVES.get(room)
+            seen=len(s['slain'].get(room,[]))
+            if wave_ends and seen<wave_ends[-1]:
+                keys(set())
+            else:
+                obj=OBJECTS.get(room)
+                pending=obj and not s['events'].get(obj)
+                x=910 if pending else 1471
+                keys(toward(x-p['x'],448-p['y'],18,15))
+                mark=s.get('interaction')
+                if mark and (pending and mark['id']==obj or not pending and mark['kind']=='door' and mark.get('open')):
+                    keys(set())
+                    page.keyboard.press('KeyE')
+                    if pending:
+                        page.clock.run_for(advance_ms)
+                        screenshot(room+'-interact')
+                        latest['interaction']=obj
+        page.clock.run_for(advance_ms)
+        frames+=1
+    else:
+        screenshot('timeout')
+        raise AssertionError('Seven-room run did not finish')
+    keys(set())
+    assert [r['room'] for r in rooms]==['vault-'+str(i) for i in range(1,8)],rooms
+    assert receipt['result']['reason']=='victory' and receipt['result']['visited']==7,receipt['result']
+    assert receipt['result']['first'] and receipt['gearItems']>0,receipt
+    assert any(e['type']=='phase' and e.get('phase')=='2' for e in receipt.get('bossEvents',[])),receipt
+    assert any(e['type']=='kill' for e in receipt.get('bossEvents',[])),receipt
+    if args.enemy_stress:
+        assert {'summon','detonation'}<={event['kind'] for event in receipt.get('advancedEnemyEvents',[])},receipt
+    if args.require_specialist_art:
+        painted={tell['role'] for tell in receipt.get('advancedEnemyTells',[]) if tell['texture']=='vault:enemy-roles'}
+        assert {'vault-summoner','vault-bombardier'}<=painted,receipt.get('advancedEnemyTells')
+    if args.require_vault_art:
+        assert any(a['id']=='player' and a['texture']=='vault:actors' for a in rooms[0]['actors']),rooms[0]
+        assert any(a['id']=='vault-7/chief' and a['texture']=='vault:actors' for a in rooms[-1]['actors']),rooms[-1]
+        assert not [warning for warning in console_warnings if '__MISSING' in warning['text']],console_warnings[:8]
+    page.clock.resume()
+    page.reload(wait_until='networkidle')
+    page.locator('#continueGame').click()
+    page.wait_for_function("window.__ASHEN__.snapshot().scene==='Results'")
+    loaded=page.evaluate(READ)
+    assert loaded['result']==receipt['result'] and loaded['gear']==receipt['gearItems'],loaded
+    receipt['persistedResult']=True
+    assert not page_errors and not missing,(page_errors,missing)
+    assert not [m for m in console_warnings if m['type']=='error'
+        and not m['location']['url'].endswith('/favicon.ico')],console_warnings
+    context.close()
+
+
+receipt={'viewport':[1280,720],'input':'public React controls and native keyboard, no save fixture'}
+try:
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=args.chromium,args=['--enable-unsafe-swiftshader'])
+        run(browser,receipt)
+        browser.close()
+except BaseException as error:
+    receipt['failure']=str(error)
+    raise
+finally:
+    (args.output/'receipt.json').write_text(json.dumps(receipt,indent=2,ensure_ascii=False)+'\n')

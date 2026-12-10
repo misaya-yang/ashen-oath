@@ -1,0 +1,350 @@
+{
+  "waves": [
+    [
+      "wave-1",
+      202,
+      5
+    ],
+    [
+      "wave-2",
+      202,
+      6
+    ],
+    [
+      "wave-3",
+      224,
+      7
+    ],
+    [
+      "wave-4",
+      247,
+      8
+    ],
+    [
+      "wave-5",
+      247,
+      1
+    ],
+    [
+      "wave-6",
+      247,
+      10
+    ],
+    [
+      "wave-7",
+      269,
+      11
+    ],
+    [
+      "wave-8",
+      291,
+      11
+    ],
+    [
+      "wave-9",
+      291,
+      11
+    ]
+  ],
+  "errors": [],
+  "browser": "158.0.8127.108",
+  "build": "Op9n0PWO",
+  "renderer": {
+    "phaser": "4.2.1",
+    "type": 2,
+    "webgl": true,
+    "maxTextureSize": 16384,
+    "maxTextures": 4,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+  },
+  "events": [
+    {
+      "x": 519.9861284982345,
+      "y": 443.5479952833641,
+      "z": 0,
+      "actorId": "wave-9/mob0",
+      "targetId": "wave-9/mob0-summon-1",
+      "moveId": "vault-summoner-strike",
+      "kind": "summon",
+      "phase": "arrive",
+      "duration": 7.5,
+      "type": "action",
+      "id": 5,
+      "time": 1.5166666666666662
+    },
+    {
+      "x": 401.74166666666713,
+      "y": 445,
+      "z": 0,
+      "actorId": "player",
+      "moveId": "elementalist_thunder",
+      "kind": "cast",
+      "phase": "start",
+      "dir": 1,
+      "text": "连锁霆狱",
+      "duration": 0.404,
+      "targetX": 423.1970013788646,
+      "targetY": 513.4273166227741,
+      "element": "lightning",
+      "data": {
+        "startup": 0.124,
+        "active": 0.12,
+        "recovery": 0.16
+      },
+      "type": "action",
+      "id": 10,
+      "time": 2.3999999999999964
+    },
+    {
+      "x": 374.04662122784583,
+      "y": 445,
+      "z": 0,
+      "actorId": "player",
+      "moveId": "elementalist_spike",
+      "kind": "cast",
+      "phase": "start",
+      "dir": 1,
+      "text": "冰墓棱阵",
+      "duration": 0.486,
+      "targetX": 378.7051565499665,
+      "targetY": 506.5888890963986,
+      "element": "frost",
+      "data": {
+        "startup": 0.186,
+        "active": 0.12,
+        "recovery": 0.18
+      },
+      "type": "action",
+      "id": 16,
+      "time": 2.6999999999999953
+    },
+    {
+      "x": 367.0259304271683,
+      "y": 445,
+      "z": 0,
+      "actorId": "player",
+      "moveId": "elementalist_orb",
+      "kind": "cast",
+      "phase": "start",
+      "dir": 1,
+      "text": "熔辉陨球",
+      "duration": 0.41300000000000003,
+      "targetX": 462.6560537289659,
+      "targetY": 387.3287853820204,
+      "element": "fire",
+      "data": {
+        "startup": 0.155,
+        "active": 0.088,
+        "recovery": 0.17
+      },
+      "type": "action",
+      "id": 20,
+      "time": 2.933333333333328
+    },
+    {
+      "x": 366.4010296666616,
+      "y": 445,
+      "z": 0,
+      "actorId": "player",
+      "moveId": "elementalist_awakening",
+      "kind": "cast",
+      "phase": "start",
+      "dir": 1,
+      "text": "元素 · 晦星聚变",
+      "duration": 1.4000000000000001,
+      "targetX": 453.52349318418504,
+      "targetY": 384.6624556497078,
+      "element": "lightning",
+      "data": {
+        "startup": 0.1,
+        "active": 1.1,
+        "recovery": 0.2
+      },
+      "type": "action",
+      "id": 22,
+      "time": 3.016666666666661
+    },
+    {
+      "x": 387.15864525630434,
+      "y": 435,
+      "z": 44,
+      "actorId": "player",
+      "targetId": "wave-9/mob5",
+      "moveId": "elementalist_spike",
+      "kind": "grunt",
+      "dir": 1,
+      "element": "frost",
+      "data": {
+        "definitionId": "vault-hound",
+        "xp": 14,
+        "runes": 13,
+        "boss": false,
+        "elite": false
+      },
+      "type": "kill",
+      "id": 116,
+      "time": 3.4166666666666594
+    },
+    {
+      "x": 452.4710222348483,
+      "y": 476.2165855812639,
+      "z": 44,
+      "actorId": "player",
+      "targetId": "wave-9/mob6",
+      "moveId": "elementalist_spike",
+      "kind": "grunt",
+      "dir": 1,
+      "element": "frost",
+      "data": {
+        "definitionId": "vault-hound",
+        "xp": 14,
+        "runes": 13,
+        "boss": false,
+        "elite": false
+      },
+      "type": "kill",
+      "id": 119,
+      "time": 3.4166666666666594
+    },
+    {
+      "x": 363.3507028151042,
+      "y": 476,
+      "z": 44,
+      "actorId": "player",
+      "targetId": "wave-9/mob10",
+      "moveId": "elementalist_spike",
+      "kind": "grunt",
+      "dir": -1,
+      "element": "frost",
+      "data": {
+        "definitionId": "vault-hound",
+        "xp": 14,
+        "runes": 13,
+        "boss": false,
+        "elite": false
+      },
+      "type": "kill",
+      "id": 122,
+      "time": 3.4166666666666594
+    },
+    {
+      "x": 560.642078361092,
+      "y": 426.16714519212,
+      "z": 57,
+      "actorId": "player",
+      "targetId": "wave-9/mob0",
+      "moveId": "elementalist_awakening",
+      "kind": "ranged",
+      "dir": 1,
+      "element": "fire",
+      "data": {
+        "definitionId": "vault-summoner",
+        "xp": 16,
+        "runes": 15,
+        "boss": false,
+        "elite": false
+      },
+      "type": "kill",
+      "id": 139,
+      "time": 3.5833333333333255
+    },
+    {
+      "x": 453.52349318418504,
+      "y": 436.5007361445545,
+      "z": 57,
+      "actorId": "player",
+      "targetId": "wave-9/mob1",
+      "moveId": "elementalist_awakening",
+      "kind": "grunt",
+      "dir": 1,
+      "element": "fire",
+      "data": {
+        "definitionId": "vault-sentinel",
+        "xp": 14,
+        "runes": 14,
+        "boss": false,
+        "elite": false
+      },
+      "type": "kill",
+      "id": 141,
+      "time": 3.5833333333333255
+    },
+    {
+      "x": 555.0489559428489,
+      "y": 421.09058462449036,
+      "z": 42,
+      "actorId": "player",
+      "targetId": "wave-9/mob7",
+      "moveId": "elementalist_awakening",
+      "kind": "grunt",
+      "dir": 1,
+      "element": "lightning",
+      "data": {
+        "definitionId": "vault-marauder",
+        "xp": 12,
+        "runes": 12,
+        "boss": false,
+        "elite": false
+      },
+      "type": "kill",
+      "id": 150,
+      "time": 3.5833333333333255
+    },
+    {
+      "x": 502.31005944613133,
+      "y": 432.49784038653326,
+      "z": 57,
+      "actorId": "player",
+      "targetId": "wave-9/mob2",
+      "moveId": "ultimate_final",
+      "kind": "grunt",
+      "dir": 1,
+      "element": "arcane",
+      "data": {
+        "definitionId": "vault-sentinel",
+        "xp": 14,
+        "runes": 14,
+        "boss": false,
+        "elite": false
+      },
+      "type": "kill",
+      "id": 157,
+      "time": 3.733333333333325
+    },
+    {
+      "x": 538.517628025426,
+      "y": 457.53696584531264,
+      "z": 57,
+      "actorId": "player",
+      "targetId": "wave-9/mob3",
+      "moveId": "ultimate_final",
+      "kind": "elite",
+      "dir": 1,
+      "element": "arcane",
+      "data": {
+        "definitionId": "vault-marauder",
+        "xp": 24,
+        "runes": 24,
+        "boss": false,
+        "elite": true
+      },
+      "type": "kill",
+      "id": 160,
+      "time": 3.733333333333325
+    }
+  ],
+  "play": {
+    "frames": 246,
+    "fps": 60.0,
+    "max": 16.8,
+    "p99": 16.8,
+    "over20": 0
+  },
+  "twelve": {
+    "frames": 134,
+    "fps": 60.0,
+    "max": 16.8,
+    "p99": 16.8,
+    "over20": 0
+  }
+}

@@ -25,7 +25,7 @@ export function planLaneRush(from:Point,aim:Point,width:number,face:Direction,sp
   const roomY=uy>1e-8?(566-from.y)*LANE_Y/uy:uy< -1e-8?(332-from.y)*LANE_Y/uy:Infinity;
   const span=Math.max(0,Math.min(wanted,roomX,roomY));
   return {from:{x:from.x,y:from.y},to:{x:from.x+ux*span,y:from.y+uy*span/LANE_Y},
-    ux,uy,span,duration:Math.max(.22,span/speed),halfWidth:(herl?38:dive?spec.depth:30)*LANE_Y,lead:herl?48:38};
+    ux,uy,span,duration:Math.max(.22,span/speed),halfWidth:(herl?38:dive||spec.laneRush?spec.depth:30)*LANE_Y,lead:herl?48:38};
 }
 
 const project=(rush:LaneRush,p:Point)=>{

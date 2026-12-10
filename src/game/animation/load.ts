@@ -1,9 +1,10 @@
 import Phaser from 'phaser';
-import type { ClassId, EnemyDefinition } from '../../shared/types';
+import type { ClassId, EnemyDefinition, ProfessionId } from '../../shared/types';
 import { content } from '../../data/content';
 import { firstExpedition, rigSheets } from './rigSheets';
 import motionData from './motion-data.json';
 import {resolveDisplayFrame,isSwordTrimPage,isOriginalSwordSheet,rememberSwordTrimFailure,swordTrimComplete,swordTrimPages,usesSwordTrim,type SwordTrimFailure} from './swordTrim';
+import {VAULT_ACTORS} from './vaultArt';
 import {roomPaintings} from './roomPaintings';
 import {prepareSwordTrimRaster} from './swordTrimRaster';
 
@@ -105,13 +106,16 @@ function dropActorTexture(scene:Phaser.Scene,key:string):void{
 export function releaseActorTextures(scene:Phaser.Scene,keep:ReadonlySet<string>=new Set()):void{
   for(const key of scene.textures.getTextureKeys())if(isActor(key)&&!keep.has(key))dropActorTexture(scene,key);
 }
-export function preloadCombatActors(scene:Phaser.Scene,job:ClassId,enemies:readonly EnemyDefinition[],roomSceneId?:string):void{
+export function preloadCombatActors(scene:Phaser.Scene,job:ClassId,enemies:readonly EnemyDefinition[],roomSceneId?:string,profession?:ProfessionId):void{
   const painting=roomSceneId?roomPaintings[roomSceneId]:undefined;
   const roomKeep=new Set(painting?[painting.texture,...painting.props??[]]:[]);
   releaseRoomPaintings(scene,roomKeep);
   const keep=new Set<string>(),visited=new Set<string>();
-  addRig(scene,keep,job==='swordsman'?'hero_sword':'mage');
-  if(job==='swordsman')addCurated(keep,'hero_sword');
+  if(profession)keep.add('actor:discipline:'+profession);
+  if(!profession||!scene.textures.exists(VAULT_ACTORS)){
+    addRig(scene,keep,job==='swordsman'?'hero_sword':'mage');
+    if(job==='swordsman')addCurated(keep,'hero_sword');
+  }
   const visit=(d:EnemyDefinition)=>{
     if(visited.has(d.id))return;
     visited.add(d.id);

@@ -1,3 +1,4 @@
+import {PROFESSION_RULES, type CommandDirection} from '../../data/professions';
 import {dialogTabStops} from '../../shared/dialogFocus';
 import { EMPTY_INPUT, type InputFrame, type CombatInputEdge, type PadInputLoss } from '../../shared/types';
 
@@ -19,11 +20,15 @@ const keyboardCode=(code:string)=>/^(Key[A-Z]|Digit[0-9]|ShiftLeft|ShiftRight|Sp
 type BindingOverride=Partial<Record<KeyboardControl,string>>;
 export const keyLabel=(code:string)=>code.startsWith('Key')?code.slice(3):code.startsWith('Digit')?code.slice(5):
   ({Space:'空格',ShiftLeft:'左 Shift',ShiftRight:'右 Shift',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→'} as Record<string,string>)[code]??code;
+const isCommandDirection=(control:Control):control is CommandDirection=>
+  control==='up'||control==='down'||control==='left'||control==='right';
 const ui=new Set<Control>(['interact','inventory','skills','map','pause','reset']);
 
 export class InputController {
   private readonly held=new Set<string>();
   private override:BindingOverride={};
+  private readonly directionPressed=new Map<string,number>();
+  private directionTaps:Array<{direction:CommandDirection;at:number;code:string}>=[];
   private readonly reverse=new Map<string,Control>();
   private horizontal:{code:string;at:number}|undefined;
   private keyboardRun:string|undefined;
@@ -168,14 +173,32 @@ export class InputController {
     const x=Number(this.active('right'))-Number(this.active('left'));
     const y=kind==='light'||kind==='heavy'||kind==='skill'?0:Number(this.active('down'))-Number(this.active('up'));
     const padEpoch=code.startsWith('Pad')?this.padIdentity?.epoch:undefined;
+    let manualDirections:CommandDirection[]|undefined;
+    if(kind==='light'&&this.directionTaps.length){
+      const now=this.now();
+      const taps=this.directionTaps.filter(tap=>now-tap.at<=PROFESSION_RULES.commandWindowMs);
+      if(taps.length>=2)manualDirections=taps.map(tap=>tap.direction);
+      this.directionTaps=[];
+    }
     this.remember(kind,slot);
-    if(this.events.length<64)this.events.push({kind,x,y,slot,...(padEpoch===undefined?{}:{padEpoch})});
+    if(this.events.length<64)this.events.push({kind,x,y,slot,...(padEpoch===undefined?{}:{padEpoch}),...(manualDirections?{manualDirections}:{})});
   }
   setKey(code:string,pressed:boolean){
     const control=this.reverse.get(code);if(!control)return;
     if(!pressed){
       if(this.keyboardRun===code)this.keyboardRun=undefined;
-      if(this.held.delete(code)&&control==='heavy'&&!this.active('heavy'))this.record('heavy-release',code);
+      const downAt=this.directionPressed.get(code);
+      this.directionPressed.delete(code);
+      if(this.held.delete(code)){
+        if(control==='heavy'&&!this.active('heavy'))this.record('heavy-release',code);
+        if(isCommandDirection(control)&&downAt!==undefined){
+          const now=this.now();
+          if(now-downAt<=PROFESSION_RULES.commandTapMs){
+            this.directionTaps.push({direction:control,at:now,code});
+            if(this.directionTaps.length>2)this.directionTaps.shift();
+          }else this.directionTaps=[];
+        }
+      }
       return;
     }
     if(this.held.has(code))return;
@@ -187,6 +210,7 @@ export class InputController {
     }
     const wasActive=this.active(control),fromPad=code.startsWith('Pad');
     this.held.add(code);
+    if(isCommandDirection(control)&&!wasActive)this.directionPressed.set(code,this.now());
     if(ui.has(control)){if(!wasActive)this.onCommand?.(control as UiCommand);return;}
     if(control==='left'||control==='right'){this.tapX=control==='right'?1:-1;if(!fromPad)this.nonPadTapX=this.tapX;}
     if(control==='up'||control==='down'){this.tapY=control==='down'?1:-1;if(!fromPad)this.nonPadTapY=this.tapY;}
@@ -216,6 +240,8 @@ export class InputController {
     const heldHeavy=this.held.has('PadHeavy'),heldLight=this.held.has('PadLight');
     for(const code of this.held)if(code.startsWith('Pad'))this.held.delete(code);
     this.padLost.push({epoch:old.epoch,heavy:!heldHeavy?'none':this.active('heavy')?'continued':'lost'});
+    for(const code of this.directionPressed.keys())if(code.startsWith('Pad'))this.directionPressed.delete(code);
+    this.directionTaps=this.directionTaps.filter(tap=>!tap.code.startsWith('Pad'));
     this.padButtons.clear();this.padRunAt=undefined;this.waitPadRelease=this.padSwapPending=true;
     this.tapX=this.nonPadTapX;this.tapY=this.nonPadTapY;
     // Keep an observed release, never manufacture one by deleting ownership.
@@ -280,6 +306,7 @@ export class InputController {
       this.padButtons.clear();this.waitPadRelease=true;
     }
     this.horizontal=undefined;
+    this.directionPressed.clear();this.directionTaps=[];
     this.edges={...EMPTY_INPUT};this.events=[];this.padLost=[];
     this.tapX=this.tapY=this.nonPadTapX=this.nonPadTapY=0;
     this.onClear?.();

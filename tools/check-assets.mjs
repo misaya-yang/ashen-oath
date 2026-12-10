@@ -181,6 +181,37 @@ function inventory(){
     const entry=add('phaser','motion:'+name,'assets/motion/'+name+'.webp','spritesheet');
     inspectAtlas(entry,data,49);
   }
+  for(const [key,file,cols,rows,size,frames] of [
+    ['invocations','invocations',3,2,384,6],['boss-poses','boss-poses',3,2,384,6],
+    ['actors','actors',8,6,256,44], ['movement','movement',5,8,256,40], ['brush','brush',2,2,512,4], ['guardian-empty','guardian-empty',2,1,256,2],
+    ['projectiles','projectiles',4,2,256,8], ['cast-and-quake','cast-and-quake',3,1,256,3],
+    ['enemy-roles','enemy-roles',2,2,384,4], ['guardian-empty-movement','guardian-empty-movement',3,2,256,6],
+  ]){
+    const sheet=add('phaser','vault:'+key,'assets/vault/'+file+'.webp','spritesheet');
+    assert.deepEqual([sheet.width,sheet.height],[cols*size,rows*size],'vault '+key+' sheet bounds');
+    Object.assign(sheet,{frameWidth:size,frameHeight:size,frames});
+  }
+  const registration='src/game/animation/discipline-frames.json',cells=json(registration);
+  manifest.animationSources.push({path:registration,sha256:sha(file(registration))});
+  for(const job of ['paladin','assassin','guardian','priest','elementalist']){
+    const sheet=add('phaser','actor:discipline:'+job,'assets/vault/actions/'+job+'.webp','spritesheet');
+    assert.deepEqual([sheet.width,sheet.height,cells[job].length],[1152,1152,16],job+' 职业动作帧布局');
+    for(const frame of cells[job]){
+      assert(frame.length===8&&frame.every(n=>Number.isInteger(n)&&n>0&&n<288),job+' 职业动作锚点越界');
+    }
+    Object.assign(sheet,{frameWidth:288,frameHeight:288,frames:16});
+  }
+  for(const key of ['nave','gargoyle','arch','reliquary','pier','paving','flying-shield'])add('phaser','vault:'+key,'assets/vault/'+key+'.webp');
+  for(const key of ['chest','chest-open','altar','portal-open','portal-locked','notice-board','votive','relic'])
+    add('phaser','prop:vault-'+key,'assets/vault/props/'+key+'.webp');
+  for(const key of ['paladin-banner','priest-banner','assassin-echo','guardian-shell'])
+    add('phaser','vault:'+key,'assets/vault/skills/'+key+'.webp');
+  for(const key of ['paladin','assassin','guardian','priest','elementalist'])
+    add('ui','vault:portrait:'+key,'assets/vault/portraits/'+key+'.webp');
+  for(const key of ['swordsman','mage','paladin','assassin','guardian','priest','elementalist']){
+    const bust=add('ui','vault:bust:'+key,'assets/vault/busts/'+key+'.webp');
+    assert.deepEqual([bust.width,bust.height],[448,448],key+' 职业半身像尺寸错误');
+  }
   const spell=add('phaser','spell:ink','assets/spells/materials.webp','spritesheet');
   assert.equal(spell.width,1024);assert.equal(spell.height,1024);
   Object.assign(spell,{frameWidth:256,frameHeight:256,frames:16});
@@ -191,6 +222,23 @@ function inventory(){
   for(const key of Object.keys(catalog.classes))add('ui','select:'+key,key==='swordsman'?'assets/sprites_v2/hero_sword/ui/select.webp':'assets/characters/'+key+'-select.webp');
   for(const id of Object.keys(catalog.skills))add('ui','skill:'+id,'assets/skills/'+id+'.webp');
   add('ui','flask','assets/icon-flask.webp');
+  add('ui','vault:cover','assets/vault/ui/eclipse.webp');
+  for(const mode of ['dungeon','endless','daily']){
+    const track=add('ui','vault:route:'+mode,'assets/vault/ui/'+mode+'.webp');
+    assert.deepEqual([track.width,track.height],[1254,408],mode+' 远征横幅尺寸错误');
+  }
+  for(const job of ['paladin','assassin','guardian','priest','elementalist']){
+    for(let slot=1;slot<=8;slot++){
+      const art=add('ui','vault:skill:'+job+':'+slot,'assets/skills/vault/'+job+'-'+slot+'.webp');
+      assert.deepEqual([art.width,art.height],[128,128],job+' 职业招式图标尺寸错误');
+    }
+  }
+  for(const slot of ['weapon','coat','greaves','boots','charm','crystal']){
+    const icon=add('ui','reliquary:'+slot,'assets/reliquary/'+slot+'.webp');
+    assert.deepEqual([icon.width,icon.height],[192,192],slot+' 铭装图标尺寸错误');
+  }
+  const forge=add('ui','workshop:forge','assets/ui/reliquary-forge.webp');
+  assert.deepEqual([forge.width,forge.height],[1320,440],'锻炉横幅尺寸错误');
   add('ui','font:ashen','assets/ashen-serif.woff','font');
   const impacts=json('src/game/audio/impact-samples.json');
   for(const [group,clips] of Object.entries(impacts)){
@@ -217,7 +265,7 @@ try {
     assert.deepEqual(saved,built,'资源清单条目或动画锚点已变更');
     const masks=json('src/game/animation/visibility-data.json');
     const foreground=new Set(['prop:cage','prop:lead-seal-desk','prop:lead-seal-desk-open','npc:wanderer']);
-    const authored=built.files.filter(f=>f.consumer==='phaser'&&(f.key.startsWith('actor:')||foreground.has(f.key)));
+    const authored=built.files.filter(f=>f.consumer==='phaser'&&(f.key.startsWith('actor:')||['vault:actors','vault:movement','vault:boss-poses','vault:enemy-roles','vault:guardian-empty','vault:guardian-empty-movement'].includes(f.key)||foreground.has(f.key)));
     assert.deepEqual([masks.columns,masks.rows],[24,24],'实战遮挡采样尺寸漂移');
     assert.deepEqual(Object.keys(masks.bakedFrom??{}).sort(),authored.map(f=>f.key).sort(),'实战遮挡预烘索引过期；请运行 tools/bake_visibility.py');
     for(const f of authored){

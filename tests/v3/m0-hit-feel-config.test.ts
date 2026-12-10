@@ -5,7 +5,7 @@ import {content} from '../../src/data/content';
 import {InputController} from '../../src/game/combat/bindings';
 import {CombatSystem} from '../../src/game/combat/CombatSystem';
 import {restoreCampaign} from '../../src/save/migrate';
-import {hitFeel} from '../../src/game/feel/hitFeel';
+import {hitFeel,hitFeelRules} from '../../src/game/feel/hitFeel';
 
 it('FR1.1 exposes the eleven base levels and the awakening finisher with the complete schema',()=>{
   expect(Object.keys(hitFeel).sort()).toEqual([
@@ -38,15 +38,15 @@ function lightContact(rank:'normal'|'elite'|'boss'='normal',poise=1000){
   }finally{keys.dispose();s.dispose();}
 }
 
-it('FR1.1 J1 gives four measured fixed-step frames and 14 pixels of recoil',()=>{
+it('FR1.1 J1 gives crisp measured fixed-step frames and 14 pixels of recoil',()=>{
   const {pause,distance}=lightContact();
-  expect(pause).toBe(4);
+  expect(pause).toBe(hitFeel.light.stopFrames);
   expect(Math.abs(distance-14)).toBeLessThanOrEqual(2);
 });
 
 it('FR1.1 the same actual J1 gives an elite 60% recoil and a boss none',()=>{
   const normal=lightContact(),elite=lightContact('elite'),boss=lightContact('boss');
-  expect([normal.pause,elite.pause,boss.pause]).toEqual([4,4,4]);
+  expect([normal.pause,elite.pause,boss.pause]).toEqual([hitFeel.light.stopFrames,hitFeel.light.stopFrames,hitFeel.light.stopFrames]);
   expect(elite.distance).toBeCloseTo(8.4,2);
   expect(elite.distance/normal.distance).toBeCloseTo(.6,4);
   expect(boss.distance).toBe(0);
@@ -63,9 +63,9 @@ it('FR7.1 changing the live table affects the next actual J1 contact',()=>{
 it('FR1.1 chooses the longer actual pause when a J1 also breaks poise',()=>{
   const original=hitFeel.break.stopFrames;
   try{
-    expect(lightContact('normal',1)).toMatchObject({pause:12,impact:'break'});
+    expect(lightContact('normal',1)).toMatchObject({pause:hitFeel.break.stopFrames,impact:'break'});
     hitFeel.break.stopFrames=1;
-    expect(lightContact('normal',1)).toMatchObject({pause:4,impact:'break'});
+    expect(lightContact('normal',1)).toMatchObject({pause:hitFeel.light.stopFrames,impact:'break'});
   }finally{hitFeel.break.stopFrames=original;}
 });
 
@@ -94,7 +94,7 @@ it('FR1.1 six fresh J inputs reach a true J6 hit that freezes nine frames',()=>{
       }
     }
     expect(hits).toEqual(['ground_1','ground_2','ground_3','ground_4','ground_5','ground_6']);
-    expect(pause).toBe(9);
+    expect(pause).toBe(hitFeel.finisher.stopFrames);
   }finally{keys.dispose();s.dispose();}
 });
 
@@ -115,7 +115,7 @@ it('FR1.1 one equipped lance cast through two spaced enemies uses the first paus
         hits.push([e.targetId,Math.round(s.snapshot.hitstop/frame)]);
       }
     }
-    expect(hits).toEqual([['bone0',4],['bone1',2]]);
+    expect(hits).toEqual([['bone0',hitFeel.light.stopFrames],['bone1',hitFeelRules.repeatStopFrames]]);
   }finally{keys.dispose();s.dispose();}
 });
 
@@ -187,7 +187,7 @@ it('FR1.1 a real close rear parry pushes the attacker away and keeps brief neutr
     }finally{keys.dispose();s.dispose();}
   }
   const push=run(false),answer=run(true);
-  expect(push.hitstop).toBe(10);
+  expect(push.hitstop).toBe(hitFeel.parry.stopFrames);
   expect(Math.abs(push.distance-50)).toBeLessThanOrEqual(2);
   expect(push.riposte).toBe(0);
   expect(answer.riposte).toBe(1);

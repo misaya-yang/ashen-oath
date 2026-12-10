@@ -1,8 +1,13 @@
 import {migrateSkillSlots} from '../domain/skillSlots';
+import {isProfession,validBar} from '../domain/professionBars';
+import {PROFESSIONS} from '../data/professions';
+import {normalizeGear} from '../domain/gear';
+import {combatBalance} from '../data/combatBalance';
 import {content} from '../data/content';
 import {freshState,initialBook,classIds,creditXP} from '../domain/progression';
 import type {CampaignState,Earnings,Expedition,MissionStatus,RunResult} from '../domain/types';
 import type {ClassId,CombatCheckpoint,Difficulty} from '../shared/types';
+import {VAULT_ID,delveDifficulty,delveDungeon,readDelve,readDelveRecords,scoreDelve} from '../data/delves';
 
 type Fields=Record<string,unknown>;
 const obj=(v:unknown):Fields=>v&&typeof v==='object'&&!Array.isArray(v)?v as Fields:{};
@@ -41,13 +46,21 @@ function checkpoint(raw:unknown,room:string,legacy:boolean):CombatCheckpoint|nul
   const foes=legacy?Object.entries(obj(o.foes)).map(([uid,rawEnemy])=>({...obj(rawEnemy),uid:room+'/'+uid})):list(o.enemies);
   const savedWard=legacy?{}:obj(o.ward),amount=num(savedWard.amount),remaining=num(savedWard.remaining);
   const ward=amount>0&&remaining>0?{ward:{amount,remaining}}:{};
-  return {...ward,time:num(o.time),player:{x:num(p.x,177),y:bounded(p.y,332,566,445),hp:Math.max(0,num(p.hp)),stamina:num(p.stamina),mana:num(p.mana),flasks:integer(p.flasks),cooldowns:Object.fromEntries(Object.entries(obj(p.cooldowns)).filter((entry):entry is [string,number]=>typeof entry[1]==='number'&&Number.isFinite(entry[1])&&entry[1]>0))},
+  const moon=obj(o.bloodMoon),rule=combatBalance.bloodMoon;
+  const moonRemaining=bounded(moon.remaining,0,rule.duration,0);
+  const cooldown=bounded(moon.cooldown,moonRemaining,rule.duration+rule.cooldownAfterSurge,moonRemaining);
+  const surge=cooldown>0?{bloodMoon:{remaining:moonRemaining,cooldown,finisherUsed:moon.finisherUsed===true}}:{};
+  return {...ward,...surge,time:num(o.time),player:{x:num(p.x,177),y:bounded(p.y,332,566,445),hp:Math.max(0,num(p.hp)),stamina:num(p.stamina),mana:num(p.mana),flasks:integer(p.flasks),cooldowns:Object.fromEntries(Object.entries(obj(p.cooldowns)).filter((entry):entry is [string,number]=>typeof entry[1]==='number'&&Number.isFinite(entry[1])&&entry[1]>0))},
     enemies:checkpointEnemies(foes)};
 }
 function readRun(st:CampaignState,data:Fields,legacy:boolean):Expedition|null{
-  const d=content.dungeons[str(data.dungeon)],room=d?.rooms.find(r=>r.key===data.room);if(!d||!room)return null;
+  const delve=!legacy&&data.dungeon===VAULT_ID?readDelve(data.delve):null;
+  const origin=str(data.origin);
+  const d=delve?delveDungeon(delve,Object.hasOwn(content.towns,origin)?origin:st.town):content.dungeons[str(data.dungeon)];
+  const room=delve?.mode==='endless'?d?.rooms[0]:d?.rooms.find(r=>r.key===data.room);if(!d||!room||room.key!==data.room)return null;
   const keep=(v:unknown)=>strings(v).filter(key=>d.rooms.some(r=>r.key===key));
-  const path=list(data.path).map(v=>str(v)).filter(key=>d.rooms.some(r=>r.key===key));if(path.at(-1)!==room.key)path.push(room.key);
+  const path=delve?.mode==='endless'?[room.key]:list(data.path).map(v=>str(v)).filter(key=>d.rooms.some(r=>r.key===key));
+  if(path.at(-1)!==room.key)path.push(room.key);
   const kills:Record<string,string[]>={};
   for(const [key,value] of Object.entries(obj(data.slain)))if(d.rooms.some(r=>r.key===key))kills[key]=strings(value).map(slot=>legacy?key+'/'+slot:slot);
   const roomEnemies:Expedition['roomEnemies']={};
@@ -55,16 +68,19 @@ function readRun(st:CampaignState,data:Fields,legacy:boolean):Expedition|null{
     if(d.rooms.some(r=>r.key===key))roomEnemies[key]=checkpointEnemies(values).filter(e=>e.uid.startsWith(key+'/'));
   }
   const oldEarnings=earned(data.earned);if(legacy)oldEarnings.drops=totals(data.drops);
-  return {...(data.chapterWaves===true?{chapterWaves:true as const}:{}),...(data.chapterOneWaves===true?{chapterOneWaves:true as const}:{}),id:legacy?'legacy-'+integer(data.serial,1):str(data.id,'run-'+st.runCounter),dungeon:d.id,room:room.key,origin:d.town,difficulty:difficulty(data.difficulty),
-    entryLevel:integer(data.entryLevel??data.level,st.level),path,visited:[...new Set([...keep(data.visited),room.key])],slain:kills,roomEnemies,events:truths(data.events),
+  return {...(delve?{delve}:{}),...(data.chapterWaves===true?{chapterWaves:true as const}:{}),...(data.chapterOneWaves===true?{chapterOneWaves:true as const}:{}),id:legacy?'legacy-'+integer(data.serial,1):str(data.id,'run-'+st.runCounter),dungeon:d.id,room:room.key,origin:d.town,difficulty:delve?delveDifficulty(delve.mode,difficulty(data.difficulty)):difficulty(data.difficulty),
+    entryLevel:integer(data.entryLevel??data.level,st.level),path,visited:delve?.mode==='endless'?[room.key]:[...new Set([...keep(data.visited),room.key])],slain:kills,roomEnemies,events:truths(data.events),
     escortX:typeof data.escortX==='number'?data.escortX:null,checkpoint:checkpoint(data.checkpoint,room.key,legacy),earned:oldEarnings,
     maxCombo:integer(data.maxCombo),damageTaken:num(data.damageTaken),seconds:num(data.seconds)};
 }
 function readResult(st:CampaignState,data:Fields,legacy:boolean,death=false):RunResult{
-  const r=st.run!,d=content.dungeons[r.dungeon],reason=death?'death':data.reason==='death'||data.reason==='retreat'?data.reason:'victory';
-  return {...r.earned,drops:{...r.earned.drops},runId:r.id,dungeon:d.id,town:r.origin,reason,grade:str(data.grade,reason==='victory'?'A':'败退'),
+  const r=st.run!,d=r.delve?delveDungeon(r.delve,r.origin):content.dungeons[r.dungeon],
+    reason=death?'death':data.reason==='death'||data.reason==='retreat'?data.reason:r.delve?.mode==='endless'?'retreat':'victory';
+  const endless=r.delve?.mode==='endless'?r.delve.wave:undefined;
+  const delveScore=r.delve?.mode==='daily'&&reason==='victory'?scoreDelve({...r,kills:Object.values(r.slain).reduce((total,room)=>total+room.length,0)}):undefined;
+  return {...r.earned,drops:{...r.earned.drops},...(r.delve?{delve:r.delve,delveScore}:{}),runId:r.id,dungeon:d.id,town:r.origin,reason,grade:str(data.grade,reason==='victory'?'A':'败退'),
     first:data.first===true,bonusXP:integer(data.bonusXP),bonusRunes:integer(data.bonusRunes),entryLevel:r.entryLevel,level:integer(data.level,st.level),
-    visited:r.visited.length,totalRooms:d.rooms.length,maxCombo:r.maxCombo,damageTaken:r.damageTaken,seconds:r.seconds,mission:d.mission};
+    visited:endless??r.visited.length,totalRooms:endless??d.rooms.length,maxCombo:r.maxCombo,damageTaken:r.damageTaken,seconds:r.seconds,mission:d.mission};
 }
 export function restoreCampaign(raw2:unknown,raw1:unknown):CampaignState|null{
   const two=obj(raw2),one=obj(raw1),v2=two.version===2&&Object.keys(obj(two.books)).length>0,
@@ -72,6 +88,13 @@ export function restoreCampaign(raw2:unknown,raw1:unknown):CampaignState|null{
   if(!v2&&!legacy)return null;
   const o=v2?two:one,id=classId(o.classId),st=freshState(id,difficulty(o.difficulty)),j=obj(o.journey),hasJourney=Object.keys(j).length>0;
   st.revision=integer(o.revision);st.level=bounded(integer(o.level,1),1,40,1);st.runes=integer(o.runes);
+  if(v2){
+    if(isProfession(o.profession)&&PROFESSIONS[o.profession].baseClass===id)st.profession=o.profession;
+    for(const [job,layout] of Object.entries(obj(o.professionBars))){
+      if(isProfession(job)&&validBar(job,layout))(st.professionBars??={})[job]=[...layout];
+    }
+    const gear=normalizeGear(o.gear);if(gear)st.gear=gear;
+  }
   if(legacy)st.runes+=integer(obj(o.bloodstain).runes);
   st.maxFlasks=bounded(integer(o.maxFlasks,3),1,7,3);
   const forge=obj(o.forge);
@@ -116,6 +139,8 @@ export function restoreCampaign(raw2:unknown,raw1:unknown):CampaignState|null{
   if(typeof settings.dangerAssist==='boolean')st.settings.dangerAssist=settings.dangerAssist;
   if(typeof settings.damageNumbers==='boolean')st.settings.damageNumbers=settings.damageNumbers;
   const rawRun=obj(legacy?j.run:o.run);st.run=readRun(st,rawRun,legacy);
+  const delveRecords=!legacy?readDelveRecords(o.delveRecords):undefined;
+  if(delveRecords)st.delveRecords=delveRecords;
   if(st.run){
     st.route='dungeon';const result=obj(legacy?rawRun.settlement:o.result);
     if(Object.keys(result).length||rawRun.retry===true||st.run.checkpoint?.player.hp===0){

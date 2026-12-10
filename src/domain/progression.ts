@@ -1,4 +1,6 @@
 import {migrateSkillSlots} from './skillSlots';
+import {professionLoadout} from '../data/professions';
+import {applyGear} from './gear';
 import {content} from '../data/content';
 import type {ClassId,Difficulty,PlayerLoadout} from '../shared/types';
 import type {CampaignState,SkillBook,Earnings,RootImprintId,RootImprintOption} from './types';
@@ -32,7 +34,7 @@ export function freshState(classId:ClassId='swordsman',difficulty:Difficulty='st
     books:{swordsman:initialBook('swordsman'),mage:initialBook('mage')},inventory:{pilgrim_sword:1,pilgrim_staff:1,pilgrim_coat:1},
     equipment:{armor:'pilgrim_coat',charm:null},town:'sanctuary',townPosition:{...content.towns.sanctuary.spawn},route:'town',run:null,result:null,
     runCounter:0,quests:{},trackedQuest:'q1',clears:{},defeated:[],visitedTowns:['sanctuary'],flags:{},claims:{},ending:null,tutorial:[],lore:[],
-    deaths:0,kills:0,playtime:0,settings:{reducedShake:false,reducedFlash:true,effects:true,muted:false}};
+    deaths:0,kills:0,playtime:0,settings:{reducedShake:false,reducedFlash:false,effects:true,muted:false}};
 }
 export function creditSP(state:CampaignState,amount:number,earned?:Earnings){
   for(const id of classIds)state.books[id].points+=amount;
@@ -71,9 +73,11 @@ export function currentLoadout(st:CampaignState,training=false):PlayerLoadout{
   }
   const weapon=content.items[book.weapon],armor=content.items[st.equipment.armor],charm=content.items[st.equipment.charm||''];
   const hp=220+24*(st.level-1)+8*st.forge.armor+(armor.hp||0)+(charm?.hp||0)+(passives.vitality||0);
-  return {classId:id,level:st.level,skills,equipped:[...book.equipped],skillDefinitions:tree,maxFlasks:st.maxFlasks,weaponName:weapon.name,passives,
+  const base:PlayerLoadout={classId:id,level:st.level,skills,equipped:[...book.equipped],skillDefinitions:tree,maxFlasks:st.maxFlasks,weaponName:weapon.name,passives,
     stats:{maxHp:hp,maxStamina:110+2*(st.level-1)+(charm?.stamina||0)+(passives.stamina||0),
       maxMana:id==='mage'?100+(st.level-1)*2+(passives.mana||0):0,attack:25+3.5*(st.level-1)+5*st.forge.weapon+(weapon.attack||0),
-      defense:Math.min(.55,(2*st.forge.armor+(armor.defense||0))/100),speed:263,staminaRegen:32*(1+((skills.long_breath||0)*.07)),
+      defense:Math.min(.55,(2*st.forge.armor+(armor.defense||0))/100),speed:263,staminaRegen:34*(1+((skills.long_breath||0)*.07)),
       manaRegen:id==='mage'?6.4:0,poise:1+(passives.poise||0)+(weapon.poiseBonus||0)}};
+  const job=st.profession;
+  return applyGear(job?professionLoadout(base,job,st.professionBars?.[job]):base,st.gear);
 }

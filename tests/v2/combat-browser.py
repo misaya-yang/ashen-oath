@@ -23,6 +23,8 @@ parser.add_argument('--chromium', required=True)
 parser.add_argument('--output', required=True, type=Path)
 parser.add_argument('--build', type=Path, default=ROOT / 'build')
 parser.add_argument('--job', choices=['swordsman', 'mage', 'both'], default='both')
+parser.add_argument('--awakening-frames', action='store_true',
+                    help='Record the 4+1 awakening from the public title screen, one rendered frame at a time.')
 parser.add_argument('--capture-audio', action='store_true', help='Record the actual WebAudio output alongside the browser video.')
 parser.add_argument('--comparison-pickups', action='store_true',
                     help='Record uninterrupted Q/E casts and their recovery in a fresh public training session.')
@@ -231,6 +233,45 @@ def chain_setup(page):
         change_keys(page, held, set())
 
 
+def awakening_frames(browser, job):
+    """Observe the same Space input on two production builds, without editing combat state."""
+    out = args.output / job
+    out.mkdir(parents=True, exist_ok=True)
+    page = browser.new_page(viewport={'width': 1280, 'height': 720})
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.on('response', lambda r: errors.append([r.status, r.url]) if r.status >= 400 else None)
+    page.clock.install()
+    page.goto('http://127.0.0.1:' + str(server.server_port), wait_until='networkidle')
+    page.get_by_role('button', name='进入演武场', exact=False).click()
+    page.locator(f'[data-practice-class="{job}"]').click()
+    page.wait_for_function("window.__ASHEN__?.snapshot().scene==='Training'")
+    page.clock.pause_at(page.evaluate('Date.now()') + 150)
+    spell = 'oath_wake' if job == 'swordsman' else 'falling_sun'
+    before = page.evaluate(read)
+    assert len(before['slot']) == 5 and before['slot'][4] == spell
+    page.keyboard.press('Space')
+    frames = []
+    for i in range(108):
+        page.clock.run_for(16)
+        state = page.evaluate('''() => {
+          const s = window.__ASHEN__.snapshot().combat;
+          return {time:s.time,age:s.awakening?.age,stop:s.hitstop,combo:s.combo,hp:s.enemies.map(e=>e.hp)};
+        }''')
+        if i in (0, 14, 26, 33, 46, 59, 93, 104) or 72 <= i < 80:
+            page.screenshot(path=str(out / f'frame-{i:03d}.jpg'), type='jpeg', quality=91)
+            frames.append({'index': i, **state})
+    events = page.evaluate('window.__ASHEN__.events()')
+    phases = [e.get('phase') for e in events if e.get('moveId') == spell and e.get('kind') == 'awakening']
+    assert phases == ['formation', 'volley', 'volley', 'volley', 'volley', 'finisher', 'dissolve'], phases
+    assert sum(frames[-1]['hp']) < sum(e['hp'] for e in before['enemies']), frames
+    assert not errors, errors
+    entry = next((args.build / 'app').glob('game-*.js'))
+    (out / 'frames.json').write_text(json.dumps({'entry':entry.name,'sha256':hashlib.sha256(entry.read_bytes()).hexdigest(),
+        'browser':browser.version,'spell':spell,'phases':phases,'errors':errors,'frames':frames}, indent=2))
+    page.close()
+
+
 def session(browser, job):
     out = args.output / job
     out.mkdir(parents=True, exist_ok=True)
@@ -385,7 +426,10 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=args.chromium, headless=True, args=['--no-sandbox', '--disable-dev-shm-usage'])
     try:
         for job in (['swordsman', 'mage'] if args.job == 'both' else [args.job]):
-            session(browser, job)
+            if args.awakening_frames:
+                awakening_frames(browser, job)
+            else:
+                session(browser, job)
     finally:
         browser.close()
         server.shutdown()

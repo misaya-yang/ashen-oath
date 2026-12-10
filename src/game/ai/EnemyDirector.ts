@@ -59,7 +59,7 @@ export class EnemyDirector {
     const {self,allies,width}=o,p=t.watched;
     if(d.boss||d.kind==='shield'||backline(d)){t.side=sign(self.x-p.x);return;}
     const side=sign(self.x-p.x);
-    const front=allies.find(e=>e!==self&&!e.dead&&!e.statuses?.anchor&&e.visualId!=='ranged'&&e.visualId!=='caster'&&
+    const front=allies.find(e=>e!==self&&!e.dead&&!e.statuses?.anchor&&(e.enemyRole??e.visualId)!=='ranged'&&(e.enemyRole??e.visualId)!=='caster'&&
       sign(e.x-p.x)===side&&distance(e,p)+36<distance(self,p)&&Math.abs(e.x-p.x)<232);
     const space=side>0?p.x-40:width-40-p.x;
     if(!t.flank&&front&&space>132&&Math.abs(self.x-p.x)<390){
@@ -95,7 +95,7 @@ export class EnemyDirector {
       if(t.turning!==face){
         // A shield has to move its weight before following an enemy to its back.
         // The old facing is authoritative during this visible planted beat.
-        t.turning=face;t.turnAt=time+(d.id==='rootguard'?.34:.13);
+        t.turning=face;t.turnAt=time+(d.turnDelay??(d.id==='rootguard'?.34:.13));
       }
       if(time>=t.turnAt){t.direction=face;t.turning=undefined;}
     }else t.turning=undefined;
@@ -159,7 +159,10 @@ export class EnemyDirector {
       if((m.kind==='beam'||m.kind==='bolt')&&screened)return false;
       if(m.kind==='beam'&&!self.boss&&ay>m.depth+14)return false;
       if(m.kind==='ritual')return self.boss&&t.attacks>=2&&time>=t.nextRite;
-      if(m.kind==='summon')return allies.filter(a=>a!==self&&!a.dead&&!a.statuses?.anchor).length<2;
+      if(m.kind==='summon')return d.reinforcement
+        ?o.canSummon===true&&dist<m.range
+        :allies.filter(a=>a!==self&&!a.dead&&!a.statuses?.anchor).length<2;
+      if(m.detonation)return dist<m.range;
       if(m.kind==='melee'||m.kind==='combo')return ax<m.range+12&&ay<m.depth+9;
       if(m.kind==='ring')return dist<(m.radius||m.range)+48;
       return dist<m.range+(m.kind==='slam'?32:10);
@@ -174,7 +177,7 @@ export class EnemyDirector {
         const m={...raw,windup:bounds?bound(baseWindup,bounds[0],bounds[1]):Math.max(.43,baseWindup),recovery:raw.recovery*tempo.recovery};
         if(m.kind==='ritual'&&m.mechanic==='root'){m.active=3.56;m.recovery=.94*tempo.recovery;}
         const speed=m.speed??520;
-        const rush=m.kind==='charge'&&isLaneRush(m.id)?planLaneRush(self,t.watched,o.width,face,m):undefined;
+        const rush=m.kind==='charge'&&(m.laneRush||isLaneRush(m.id))?planLaneRush(self,t.watched,o.width,face,m):undefined;
         if(m.kind==='charge')m.active=rush?.duration??bound((Math.min(dist+51,m.range+48))/speed,.22,1.12);
         const impact=time+m.windup+(m.kind==='bolt'?ax/(m.speed??410):rush?laneRushETA(rush,t.watched):
           m.kind==='charge'?Math.min(m.active,Math.max(0,dist-55)/speed):0);
@@ -184,7 +187,7 @@ export class EnemyDirector {
         if(m.kind==='slam')w=t.stillTime>.85?4:ay>30?2.5:1.3;
         if(m.kind==='melee'||m.kind==='combo')w=ax<145?3.8:.8;
         if(m.kind==='ring')w=ax<215?2.8:.7;
-        if(m.kind==='summon')w=self.phase===2?1.55:.6;
+        if(m.kind==='summon')w=d.tactics?.summonPriority??(self.phase===2?1.55:.6);
         if(t.posture==='casting'&&(m.kind==='charge'||m.kind==='bolt'))w*=1.32;
         if(t.posture==='guarding'&&m.kind==='slam')w*=1.35;
         if(t.posture==='air'&&(m.kind==='ring'||m.kind==='slam'))w*=.66;
@@ -212,7 +215,8 @@ export class EnemyDirector {
         // read: it keeps the same tell, impact budget, and cooldown as a normal rush.
         const firstHerlRush=d.id==='rootwarden'&&!t.rushShownThisPhase&&ax>=12&&ay<80
           ?weighted.find(v=>v.m.id==='rootwarden-2'&&v.rush&&v.rush.span>=Math.hypot(ax,1.45*ay)-.01):undefined;
-        const chosen=firstHerlRush||weighted.find(v=>v.m.kind==='ritual')||(contract&&t.attacks>=2?weighted.find(v=>v.m.id===follow):undefined)
+        const firstSummon=d.reinforcement&&!t.attacks?weighted.find(v=>v.m.kind==='summon'):undefined;
+        const chosen=firstHerlRush||firstSummon||weighted.find(v=>v.m.kind==='ritual')||(contract&&t.attacks>=2?weighted.find(v=>v.m.id===follow):undefined)
           ||lessonRush||pressure||weighted.find(v=>(pick-=v.w)<=0)||weighted[0];
         const m=chosen.m,end=time+m.windup+m.active;
         const tail=vestry&&isReapingDouble(m.id)?chosen.impact+(m.interval??.29):undefined;
@@ -229,7 +233,7 @@ export class EnemyDirector {
       }
     }
 
-    if(d.id==='rootguard'&&t.turning)return {x:0,y:0,face:t.direction,state:'转盾'};
+    if((d.id==='rootguard'||d.turnDelay!==undefined)&&t.turning)return {x:0,y:0,face:t.direction,state:'转盾'};
     // After passing a close target on the opening path, plant the paws
     // before turning to bite instead of drifting out of the lane. Only the
     // existing turn lock holds the stance; it adds no new attack timer.
@@ -239,12 +243,12 @@ export class EnemyDirector {
     const crossing=t.flank&&sign(self.x-t.watched.x)!==t.side;
     const retreat=time<t.retreatUntil&&!self.boss;
     let state=ranged?'换射位':waiting?'侧翼换位':'接近';
-    const preferred=ranged?Math.min(306,d.range*.69):d.kind==='charger'?137:self.boss?107:d.kind==='shield'?73:68;
+    const preferred=d.tactics?.standOff??(ranged?Math.min(306,d.range*.69):d.kind==='charger'?137:self.boss?107:d.kind==='shield'?73:68);
     let aimX=bound(t.watched.x+t.side*preferred,51,o.width-51);
     const hound=d.id==='thornhound';
-    let offset=crossing?68:waiting&&!self.boss?(hound?56:43):screened?54:ranged?20:0;
+    let offset=crossing?68:waiting&&!self.boss?(hound?56:43):screened?54:ranged?(d.tactics?.laneOffset??20):0;
     if(crossing){state='绕向侧翼';if(ay<39&&ax<159)aimX=bound(t.watched.x+sign(self.x-t.watched.x)*117,51,o.width-51);}
-    if((ranged&&ax<138)||retreat){
+    if((ranged&&ax<(d.tactics?.withdrawInside??138))||retreat){
       state=hound?'回侧道':'撤步';aimX=bound(self.x-face*(ranged?84:hound?50:28),51,o.width-51);
       offset=ranged?43:hound?48:24;
     }

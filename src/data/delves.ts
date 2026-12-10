@@ -1,0 +1,202 @@
+import type {Difficulty, EnemySpawn} from '../shared/types';
+import type {DungeonDefinition, RoomDefinition} from './content';
+import {VAULT_AFFIX_PAIRS,VAULT_BOSSES,VAULT_CORE_ROLES,vaultBoss,vaultEnemy,type EnemyScale,type VaultRole} from './vaultEnemies';
+
+export const VAULT_ID='gloam-vault';
+
+export const DELVE_MODES={
+  dungeon:{name:'暮灯地窟',description:'七间房组成一场远征。清除杂兵、双词缀精英和守墓首领。'},
+  endless:{name:'无尽地窟',description:'每三波出现精英，每五波出现首领。深入或撤离，已获取战利品保留。'},
+  daily:{name:'每日挑战',description:'同一天采用相同的首领、房间顺序和双重词缀。以标准难度刷新本地纪录。'},
+} as const;
+
+export type DelveMode=keyof typeof DELVE_MODES;
+export type DelveRun=
+  ({mode:'dungeon';seed:number;wave:1}
+  | {mode:'endless';seed:number;wave:number}
+  | {mode:'daily';seed:number;wave:1;date:string})&{roster?:2};
+
+export interface DelveRecords {
+  endlessBest:number;
+  daily?:{date:string;score:number;seconds:number};
+}
+
+type RoomKind='combat'|'elite'|'treasure'|'event'|'boss';
+type VaultRoom=RoomDefinition & {vaultKind:RoomKind};
+export type VaultDungeon=Omit<DungeonDefinition,'rooms'> & {rooms:VaultRoom[]};
+
+const ROOM_NAMES:Record<RoomKind,string>={
+  combat:'闭灯回廊',elite:'披铁守庭',treasure:'遗灯宝室',event:'封烛祭坛',boss:'终烛祭殿',
+};
+
+export const DELVE_BALANCE={
+  layout:['combat','elite','treasure','combat','event','elite','boss'] as readonly RoomKind[],
+  dailyRoomPool:['combat','elite','treasure','event','elite'] as readonly RoomKind[],
+  roomWidth:1574,foeStart:670,foeStride:137,lanes:[406,492,447,516,381],
+  openingWaveCounts:[3,4],combatWaveCounts:[4,4],eliteWaveCounts:[3,4],eliteIndex:3,
+  advancedRoles:{combat:'bombardier',elite:'summoner',firstEndlessWave:2,combatSlot:2,eliteSlot:0},
+  bossX:990,bossY:448,bossXP:78,firstXP:150,replayXP:90,dailyXP:125,
+  chestRunes:47,altarRunes:22,
+  gradeSDamageRatio:.35,
+  roomObject:{x:910,y:447},
+  dailyScore:{kills:80,combo:15,secondPenalty:2,damagePenalty:1},
+  endless:{hpPerWave:.16,damagePerWave:.09,eliteEvery:3,bossEvery:5,baseEnemies:5,maxEnemies:11,betweenWaveHeal:24},
+} as const;
+
+export const DAILY_DELVE_AFFIXES=[
+  {id:'rust',name:'锈棺',description:'敌方生命 +25%',hp:1.25,damage:1,speed:1},
+  {id:'red-salt',name:'红盐',description:'敌方伤害 +24%',hp:1,damage:1.24,speed:1},
+  {id:'vigil',name:'急祷',description:'敌方移速 +21%',hp:1,damage:1,speed:1.21},
+  {id:'undertow',name:'底潮',description:'敌方生命 +12%，移速 +10%',hp:1.12,damage:1,speed:1.10},
+  {id:'toll',name:'加铸',description:'敌方伤害 +13%，移速 +8%',hp:1,damage:1.13,speed:1.08},
+] as const;
+
+function hash(input:string):number{
+  let n=2166136261;
+  for(let i=0;i<input.length;i++)n=Math.imul(n^input.charCodeAt(i),16777619);
+  return n>>>0;
+}
+
+function draw(seed:number){
+  let n=seed;
+  return (count:number)=>{
+    n=(Math.imul(n,1664525)+1013904223)>>>0;
+    return Math.floor(n/4294967296*count);
+  };
+}
+
+export function dayKey(now=new Date()):string{
+  return [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+}
+
+export function validDayKey(value:unknown):value is string{
+  if(typeof value!=='string'||!/^\d{4}-\d\d-\d\d$/.test(value))return false;
+  const date=new Date(value+'T12:00:00Z');
+  return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===value;
+}
+
+export function isDelveMode(value:unknown):value is DelveMode{
+  return typeof value==='string'&&Object.hasOwn(DELVE_MODES,value);
+}
+
+export function getDailyDelve(dateKey=dayKey()){
+  const seed=hash('gloam-vault:'+dateKey),next=draw(seed);
+  const layout:RoomKind[]=['combat'];
+  for(let i=1;i<DELVE_BALANCE.layout.length-1;i++)layout.push(DELVE_BALANCE.dailyRoomPool[next(DELVE_BALANCE.dailyRoomPool.length)]);
+  layout.push('boss');
+  const i=next(DAILY_DELVE_AFFIXES.length),offset=1+next(DAILY_DELVE_AFFIXES.length-1);
+  const affixes=[DAILY_DELVE_AFFIXES[i],DAILY_DELVE_AFFIXES[(i+offset)%DAILY_DELVE_AFFIXES.length]] as const;
+  return {date:dateKey,seed,layout,affixes,boss:VAULT_BOSSES[next(VAULT_BOSSES.length)]};
+}
+
+export function newDelve(mode:DelveMode,serial:number,date?:string):DelveRun{
+  if(mode==='daily'){
+    const {date:today,seed}=getDailyDelve(date);
+    return {mode,seed,wave:1,date:today,roster:2};
+  }
+  const seed=hash(VAULT_ID+':'+serial);
+  return {mode,seed,wave:1,roster:2};
+}
+
+export function readDelve(raw:unknown):DelveRun|null{
+  if(!raw||typeof raw!=='object'||!('mode' in raw)||!isDelveMode(raw.mode))return null;
+  const roster='roster' in raw&&raw.roster===2?{roster:2 as const}:{};
+  if(raw.mode==='daily'){
+    if(!('date' in raw)||!validDayKey(raw.date))return null;
+    const daily=getDailyDelve(raw.date);
+    return {mode:'daily',seed:daily.seed,date:daily.date,wave:1,...roster};
+  }
+  if(!('seed' in raw)||typeof raw.seed!=='number'||!Number.isSafeInteger(raw.seed)||raw.seed<0||raw.seed>0xffffffff)return null;
+  if(raw.mode==='dungeon')return {mode:'dungeon',seed:raw.seed,wave:1,...roster};
+  if(!('wave' in raw)||typeof raw.wave!=='number'||!Number.isSafeInteger(raw.wave)||raw.wave<1)return null;
+  return {mode:'endless',seed:raw.seed,wave:raw.wave,...roster};
+}
+
+export function readDelveRecords(raw:unknown):DelveRecords|undefined{
+  if(!raw||typeof raw!=='object')return;
+  const number=(n:unknown)=>typeof n==='number'&&Number.isFinite(n)&&n>=0?n:0;
+  const endlessBest='endlessBest' in raw?Math.floor(number(raw.endlessBest)):0;
+  const daily='daily' in raw?raw.daily:null;
+  if(daily&&typeof daily==='object'&&'date' in daily&&validDayKey(daily.date)&&'score' in daily&&'seconds' in daily){
+    return {endlessBest,daily:{date:daily.date,score:Math.floor(number(daily.score)),seconds:number(daily.seconds)}};
+  }
+  return {endlessBest};
+}
+
+export function delveDifficulty(mode:DelveMode,requested:Difficulty):Difficulty{
+  return mode==='daily'?'standard':requested;
+}
+
+export function delveSceneSeed(run:DelveRun,room:string):number{
+  return (run.seed^hash(room))>>>0;
+}
+
+export function scoreDelve(progress:{kills:number;maxCombo:number;seconds:number;damageTaken:number}):number{
+  const score=DELVE_BALANCE.dailyScore;
+  return Math.max(0,Math.round(
+    progress.kills*score.kills+progress.maxCombo*score.combo
+    -progress.seconds*score.secondPenalty-progress.damageTaken*score.damagePenalty
+  ));
+}
+
+function vaultRoom(kind:RoomKind,key:string,next:string|undefined,wave?:number):VaultRoom{
+  const object=kind==='treasure'?{id:key+'-chest',name:'封存烛匣',prop:'vault-chest',message:'烛匣已开，留下的余火归你。'}
+    :kind==='event'?{id:key+'-altar',name:'点燃封烛',prop:'vault-altar',message:'封烛复明。石门后的锁链松开了。'}:undefined;
+  return {key,vaultKind:kind,sceneId:VAULT_ID,name:wave===undefined?ROOM_NAMES[kind]:'第 '+wave+' 波 · '+ROOM_NAMES[kind],
+    width:DELVE_BALANCE.roomWidth,foes:[],exits:next?[next]:[],waves:kind==='combat'||kind==='elite',chief:kind==='boss',
+    objects:object?[{...object,...DELVE_BALANCE.roomObject}]:undefined};
+}
+
+function endlessRoom(wave:number):VaultRoom{
+  const cfg=DELVE_BALANCE.endless;
+  const kind=wave%cfg.bossEvery===0?'boss':wave%cfg.eliteEvery===0?'elite':'combat';
+  return vaultRoom(kind,'wave-'+wave,'wave-'+(wave+1),wave);
+}
+
+export function delveDungeon(run:DelveRun,origin:string):VaultDungeon{
+  const daily=run.mode==='daily'?getDailyDelve(run.date):undefined;
+  const layout=daily?.layout??DELVE_BALANCE.layout;
+  const rooms=run.mode==='endless'?[endlessRoom(run.wave),endlessRoom(run.wave+1)]
+    :layout.map((kind,i)=>vaultRoom(kind,'vault-'+(i+1),i<layout.length-1?'vault-'+(i+2):undefined));
+  const boss=daily?.boss??VAULT_BOSSES[draw(delveSceneSeed(run,String(run.mode==='endless'?Math.floor(run.wave/DELVE_BALANCE.endless.bossEvery):0)))(VAULT_BOSSES.length)];
+  return {id:VAULT_ID,name:DELVE_MODES[run.mode].name,region:'ashwood',town:origin,mission:'',level:1,chapter:0,side:true,boss,
+    hook:DELVE_MODES[run.mode].description,rooms,bossXP:DELVE_BALANCE.bossXP,firstXP:DELVE_BALANCE.firstXP,firstItem:'',salvage:''};
+}
+
+export function delveSpawns(run:DelveRun,dungeon:VaultDungeon,room:RoomDefinition):EnemySpawn[]{
+  const kind=dungeon.rooms.find(r=>r.key===room.key)?.vaultKind;
+  if(!kind||kind==='treasure'||kind==='event')return [];
+  const cfg=DELVE_BALANCE,roll=draw(delveSceneSeed(run,room.key));
+  const scale:EnemyScale={hp:1,damage:1,speed:1};
+  if(run.mode==='daily'){
+    for(const affix of getDailyDelve(run.date).affixes){
+      scale.hp*=affix.hp;scale.damage*=affix.damage;scale.speed*=affix.speed;
+    }
+  }else if(run.mode==='endless'){
+    scale.hp+=cfg.endless.hpPerWave*(run.wave-1);
+    scale.damage+=cfg.endless.damagePerWave*(run.wave-1);
+  }
+  if(kind==='boss'){
+    const id=VAULT_BOSSES.find(key=>key===dungeon.boss);
+    if(!id)return [];
+    return [{id:room.key+'/chief',definition:vaultBoss(id,scale),x:cfg.bossX,y:cfg.bossY,pack:0,chief:true,authoredMoves:true}];
+  }
+  const counts=run.mode==='endless'?[Math.min(cfg.endless.maxEnemies,cfg.endless.baseEnemies+run.wave-1)]
+    :kind==='elite'?cfg.eliteWaveCounts:room.key==='vault-1'?cfg.openingWaveCounts:cfg.combatWaveCounts;
+  let index=0;
+  return counts.flatMap((count,pack)=>Array.from({length:count},(_,slot)=>{
+    const elite=kind==='elite'&&pack===counts.length-1&&slot===Math.min(cfg.eliteIndex,count-1);
+    // Spread roles around each formation, retaining a different lane layout per seed.
+    const offset=(run.mode==='endless'||room.key!=='vault-1')?roll(VAULT_CORE_ROLES.length):0;
+    const advanced=cfg.advancedRoles;
+    const canDeployAdvanced=run.roster===2&&pack===counts.length-1&&
+      (run.mode==='endless'?run.wave>=advanced.firstEndlessWave:room.key!=='vault-1');
+    let role:VaultRole=VAULT_CORE_ROLES[(index+offset)%VAULT_CORE_ROLES.length];
+    if(canDeployAdvanced&&kind==='elite'&&slot===advanced.eliteSlot)role=advanced.elite;
+    if(canDeployAdvanced&&kind==='combat'&&slot===advanced.combatSlot)role=advanced.combat;
+    const affixes=elite?VAULT_AFFIX_PAIRS[roll(VAULT_AFFIX_PAIRS.length)]:undefined;
+    const x=cfg.foeStart+(slot%5)*cfg.foeStride+(slot>=5?cfg.foeStride/2:0);
+    const y=cfg.lanes[(slot+pack+(slot>=5?2:0))%cfg.lanes.length];
+    return {id:room.key+'/mob'+index++,definition:vaultEnemy(role,scale,affixes),x,y,pack,wave:true,authoredMoves:true};
+  }));
+}

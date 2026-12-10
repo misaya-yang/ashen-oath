@@ -11,6 +11,12 @@ import threading
 import webbrowser
 
 
+class GameAssetServer(ThreadingHTTPServer):
+    # A scene transition can queue both Phaser textures and React images
+    # before the previous screen's sockets have closed.
+    request_queue_size = 64
+
+
 class GameRequestHandler(SimpleHTTPRequestHandler):
     def translate_path(self, path):
         root = Path(self.directory).resolve()
@@ -50,7 +56,7 @@ def main():
 
     handler = partial(GameRequestHandler, directory=str(project_dir))
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", args.port), handler)
+        server = GameAssetServer(("127.0.0.1", args.port), handler)
     except OSError as error:
         if error.errno == errno.EADDRINUSE or getattr(error, "winerror", None) == 10048:
             print("端口{}已被占用。请关闭旧服务，或运行：".format(args.port), file=sys.stderr)

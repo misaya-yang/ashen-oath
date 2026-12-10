@@ -1,3 +1,4 @@
+import {professionVisualMove} from '../../data/professions';
 import { localSocket, poseOrigin, rigSheets, type RigPose } from './rigSheets';
 import { CHARGED_RATIO } from '../combat/motions';
 import type { ActionView, ActorViewState, CombatEvent } from '../../shared/types';
@@ -23,7 +24,7 @@ export function mageClip(a:ActorViewState):string{
   if(a.action?.id==='ice_mirror')return 'mirror-shell';
   if(a.action?.id==='storm_lance')return 'storm-lance';
   if(a.action?.id==='ember_orb')return a.action.variant==='ember-trap'?'ember-bank':'ember-lob';
-  if(a.action)return mageMoveClips[a.action.id]??poseClips[a.pose]??'bolt';
+  if(a.action)return mageMoveClips[professionVisualMove(a.action.id)]??poseClips[a.pose]??'bolt';
   if(a.statuses.guardCatch>0&&(a.pose==='idle'||a.pose==='guard'))return 'guard';
   return a.z>3&&a.pose!=='jump'?'air':poseClips[a.pose]??'idle';
 }

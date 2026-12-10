@@ -16,36 +16,83 @@ export function cameraPush(direction:string,side:number,toward:number,amount:num
 
 const cap=(v:number)=>Math.min(1,Math.max(0,v));
 export class ImpactCamera{
-  private impulse?:{x:number;y:number;ms:number;age:number};
+  private kickX=0;
+  private kickY=0;
+  private shakeTimer=0;
+  private shakeDuration=0.14;
+  private shakeIntensity=0;
+  private shakePhase=0;
   private lens?:{amount:number;rise:number;release:number;thaw:boolean};
+  private currentZoom=1;
+
   add(e:CombatEvent,reduced:boolean){
     const feel=feelOf(e),amount=e.amount??0;
     const axis=cameraPush(feel?.cameraDirection??'hit',e.dir??1,Number(e.data?.cameraToward??-(e.dir??1)),amount,false);
     const size=Math.hypot(axis.x,axis.y);
-    if(size&&(!this.impulse||size>=Math.hypot(this.impulse.x,this.impulse.y)*.72))
-      this.impulse={...axis,ms:Math.max(16,1000*(e.duration??.12)),age:0};
-    if(!reduced&&feel&&feel.zoom>1&&(!this.lens||feel.zoom>=this.lens.amount)){
-      this.lens={amount:feel.zoom,rise:0,release:0,thaw:false};
+    if(size>0){
+      const currentSize=Math.hypot(this.kickX,this.kickY);
+      if(size>=currentSize*0.65){
+        this.kickX=axis.x;
+        this.kickY=axis.y;
+      }
+      if(size>this.shakeIntensity*0.7){
+        this.shakeIntensity=Math.min(13,size);
+        this.shakeDuration=Math.max(0.11,Math.min(0.22,e.duration??0.14));
+        this.shakeTimer=this.shakeDuration;
+      }
+    }
+    const zoom=Math.max(feel?.zoom??1,e.data?.roomClear===true?hitFeel.room_clear.zoom:1,
+      e.data?.execution===true?hitFeel.ultimate.zoom:1);
+    if(!reduced&&zoom>1&&(!this.lens||zoom>=this.lens.amount)){
+      this.lens={amount:zoom,rise:0,release:0,thaw:false};
     }
   }
+
   step(dt:number,hitstop:number,reduced:boolean){
-    let x=0,y=0,zoom=1;
-    const imp=this.impulse,lens=this.lens;
-    if(imp){
-      const u=cap(imp.age/imp.ms), damping=(1+6*u)*Math.exp(-6*u)*(1-u)*(1-u);
-      const scale=damping*(reduced?hitFeelRules.reducedCameraScale:1);
-      x=imp.x*scale;y=imp.y*scale;imp.age+=dt*1000;
-      if(imp.age>=imp.ms)this.impulse=undefined;
+    const safeDt=Math.max(0,Math.min(0.05,dt));
+    const scale=reduced?hitFeelRules.reducedCameraScale:1;
+    let x=this.kickX*scale;
+    let y=this.kickY*scale;
+
+    // Snappy directional kick decay (exponential, frame-rate independent)
+    const kickDecay=Math.exp(-17*safeDt);
+    this.kickX*=kickDecay;
+    this.kickY*=kickDecay;
+    if(Math.abs(this.kickX)<0.05)this.kickX=0;
+    if(Math.abs(this.kickY)<0.05)this.kickY=0;
+
+    // Tactile micro-rumble during impact recovery (deterministic high-freq wave for clean crispness)
+    if(this.shakeTimer>0){
+      this.shakePhase+=safeDt*145;
+      const decay=this.shakeTimer/Math.max(0.01,this.shakeDuration);
+      const amp=this.shakeIntensity*decay*decay*0.42*scale;
+      // Only add micro-rumble on medium+ impacts so light hits stay laser-clean directional kicks
+      if(this.shakeIntensity>=5&&!reduced){
+        x+=Math.sin(this.shakePhase)*amp;
+        y+=Math.cos(this.shakePhase*1.31)*amp*0.65;
+      }
+      this.shakeTimer=Math.max(0,this.shakeTimer-safeDt);
+      if(this.shakeTimer<=0)this.shakeIntensity=0;
     }
-    if(reduced)this.lens=undefined;
-    else if(lens){
-      lens.rise=Math.min(hitFeelRules.zoomInMs,lens.rise+dt*1000);
+
+    let zoom=1;
+    if(reduced){
+      this.lens=undefined;
+      this.currentZoom=1;
+    }else if(this.lens){
+      const lens=this.lens;
+      lens.rise=Math.min(hitFeelRules.zoomInMs,lens.rise+safeDt*1000);
       if(hitstop<=0&&lens.rise>=hitFeelRules.zoomInMs)lens.thaw=true;
       const u=cap(lens.rise/Math.max(1,hitFeelRules.zoomInMs));
       const v=cap(lens.release/Math.max(1,hitFeelRules.zoomOutMs));
-      zoom=1+(lens.amount-1)*(1-(1-u)**2)*(1-v*v*(3-2*v));
-      if(lens.thaw)lens.release+=dt*1000;
-      if(v>=1)this.lens=undefined;
+      const targetZoom=1+(lens.amount-1)*(1-(1-u)**2)*(1-v*v*(3-2*v));
+      const rate=targetZoom>this.currentZoom?30:18;
+      this.currentZoom+=(targetZoom-this.currentZoom)*(1-Math.exp(-rate*safeDt));
+      zoom=Math.abs(this.currentZoom-1)<0.0012&&v>=1?1:this.currentZoom;
+      if(lens.thaw)lens.release+=safeDt*1000;
+      if(v>=1&&zoom===1){this.lens=undefined;this.currentZoom=1;}
+    }else{
+      this.currentZoom=1;
     }
     return {x,y,zoom};
   }

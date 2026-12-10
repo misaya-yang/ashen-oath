@@ -134,3 +134,69 @@ Canvas 粒子覆盖剑弧、火星、冲击环、弹反星芒、治疗微光、�
 使用本项目已有女剑士与赫尔侧身待机第一帧作为两张固定参考，以 OpenAI 图像生成分别制作动作姿势表；未使用外部游戏角色或资源。透明底、轮廓/武器跨格、坐标及脚底对齐均逐动作检查。仅合格姿势进入 `assets/sprites_v3/raw`，另见 `LICENSES/Ashen-Oath-V3-art-provenance.txt`。重烘资源：`python3 tools/pack-v3-sprites.py`（仅开发需 Pillow），再按 README 刷新清单与浏览器遮挡表。两份不透明的赫尔换相原稿未采用，现有换相姿势保留。
 
 赫尔的二阶段换相使用三张独立新姿势，分别为抱胸压低、仰头咆哮、垂锯立稳。连枷前两拍增加预备、横抡、回扫三个姿势，沿用原本的命中时间。以上由 ImageGen 以仓库中赫尔的原创姿势为参考生成，按轮廓分割、清除透明底噪并对齐双脚及手、锯尖锚点。来源见 LICENSES/Ashen-Oath-V3-art-provenance.txt。
+
+### 轮壁飞盾
+
+铁壁守卫的轮壁飞盾使用内置 Image Gen 制作的原创哥特式铜盾透明 WebP。盾体显示在实际投射物的位置，出手与回收共用精灵，回程以浅金尾迹区分。关闭友方特效时盾体仍然可见。生成提示词与许可记录见 [轮壁飞盾素材许可](../LICENSES/vault-flying-shield.md)。
+
+### 五职业半身像
+
+`assets/vault/busts/` 内的五张 448 × 448 半身像，以项目所用全身像为造型参考，分别为惩戒圣骑、幽影刺客、铁壁守卫、狂怒祭司与元素魔导士。统一面部尺度并保留头部周围暗色空间，以适配选角、传承、HUD 圆形徽章和觉醒特写。详见 [五职业半身像素材许可](../LICENSES/vault-profession-busts.md)。
+
+### 行囊与遗物锻炉插画
+
+行囊与地窟遗物共用 Image Gen 生成的哥特锻炉插画，画面以焦黑石壁、锻铁、旧铜和炉火呈现。左侧留白承载职业、誓阶、烬魂或强化材料。交付图为 `assets/ui/reliquary-forge.webp`，提示词与使用说明见 [锻炉插画来源](../LICENSES/reliquary-forge.md)。
+
+## 幽暮地窟 · 手绘资源
+
+五个职业各有一张待机、两张跑步、一起手和一出招原画。五类地窟敌人各有待机和出招画面，三位首领各有待机、蓄势和压低重心的打击姿势，压低重心的画面也服务于破势。姿势的切换来自战斗动作阶段和位移距离。角色图集使用同一 256 像素网格和统一的脚底锚点。走路循环使用两张画面，方向、冲刺、起跳、受击与倒地由模拟状态和变换补足。
+
+- 人物、普通敌人、首领与选角身像放在 `assets/vault/actors.webp` 和 `assets/vault/portraits/`。
+- 地窟远景 `assets/vault/nave.webp` 配合分层的拱门、石棺、石像柱与近侧支柱，在同一房间按各自速度移动。地面使用 `assets/vault/paving.webp`，在世界坐标中锁定。场景战斗亮度遵循现有暗层设置。
+- `assets/vault/brush.webp` 包含金属刀光、冰系笔触、血月笔触和接触火花。命中特效从实际战斗事件定位，使用定长池。弱闪设置降低笔触亮度，敌方预警仍在更高层。
+- 装备、强化材料、技能图标等资源见 [铭装来源](../LICENSES/reliquary.md)。职业身像与飞盾来源各见 `LICENSES/vault-profession-busts.md` 和 `LICENSES/vault-flying-shield.md`。
+
+角色、地窟背景和笔触均由内置 Image Gen 生成。各批提示词、生成文件和使用说明见 [幽暮地窟美术来源](../LICENSES/vault-expedition-art.md)。
+
+### 职业持续技能
+
+内置 Image Gen 制作了圣骑誓旗、祭司战旗、刺客留影和守卫护壁四个透明绘画组件。Phaser 从真实法阵读取位置和生命周期并复用贴图对象。关闭友方特效时收起这些画面组件，护壁沿用低特效提示。更多信息见 [职业持续技能素材许可](../LICENSES/vault-profession-effects.md)。
+
+### 暮灯地窟界面与交互图
+
+标题、七职业选角和战斗头像、技能书、快捷栏、地窟地图与结算统一使用炭黑底、铜金边饰和职业色。顶栏的肖像、生命、气力与星辉使用实时战斗数据。底栏保留 4+1 及映射后的键位。三张路线画和七张头像全部为本项目新绘，旧档继续使用原职业和技能书。
+
+| 内容 | 资源路径 | 来源与生成提示词 |
+|---|---|---|
+| 标题日蚀、地窟三联画、原职业头像、40 项技能、奔跑落地帧 | `assets/vault/ui/`、`assets/vault/busts/`、`assets/skills/vault/`、`assets/vault/actors.webp` | [界面来源](../LICENSES/vault-interface.md) |
+| 五名新职业头像 | `assets/vault/busts/` | [半身像](../LICENSES/vault-profession-busts.md) |
+| 行囊与遗物的铸造台、五个部位和晶石 | `assets/ui/reliquary-forge.webp`、`assets/reliquary/` | [锻炉](../LICENSES/reliquary-forge.md) · [遗物](../LICENSES/reliquary.md) |
+| 角色、背景、地砖和特效笔触 | `assets/vault/` | [远征图集](../LICENSES/vault-expedition-art.md) |
+| 回旋飞盾与四个持续技能 | `assets/vault/flying-shield.webp`、`assets/vault/skills/` | [飞盾](../LICENSES/vault-flying-shield.md) · [技能](../LICENSES/vault-profession-effects.md) |
+
+本轮仅新增图像文件。击杀和血月音效沿用原有的音频采样和 WebAudio 合成链。
+
+### 地窟场景道具与投射物
+
+内置 Image Gen 生成拱门开合、宝箱开合、祭坛、委托板、壁灯和遗物剪影，分别贴到原有交互坐标。开门使用暖光，闭门使用铜栅门，拾取烛匣后保留打开的宝箱。遗物提示跟随实际入袋事件，并复用既有限量场景特效池。玩家投射物使用透明笔触帧表，按实际弹体位置与朝向绘制，首发引导弹体的专用定位标记沿用原有实现。敌方危险提示走独立绘制层。生成提示词见 [道具与投射物来源](../LICENSES/vault-props-and-projectiles.md)。
+
+### 飞盾离手姿势
+
+守卫投出轮壁飞盾后显示无盾待机与护拳姿势，接盾后换回持盾动作。贴图通过 OpenAI 内置 Image Gen 制作。详见 [卸盾动作素材许可](../LICENSES/vault-guardian-empty.md)。
+
+### 地窟动作与敌人第二轮
+
+五职业各新增跳跃、落脚、闪避、防御、跑步承重、跑步跨步、受击后仰和倒地支撑八张绘画。四姿势跑步循环按实际位移采样，两张承重帧在脚底做短距离补偿，物理坐标和镜头沿用模拟值。剑士和星契法师的原生轨道分别在同一组按键下复核。
+
+- `assets/vault/movement.webp` 供五职业移动和受击使用。各帧按身体比例和脚底位置配准，蹲低或屈膝的姿势保留自然高度差。
+- `assets/vault/guardian-empty-movement.webp` 供守卫投盾后移动、防御、闪避与起身使用。飞盾返还后切回有盾动作，徒手普攻取 `assets/vault/guardian-empty.webp` 的出拳帧。
+- `assets/vault/enemy-roles.webp` 提供唤灯者与抱坛爆兵各自的常态和动作剪影。前者的灯杖和后者的炽红陶罐用于区分战术职责。
+- 命中与防御闪光沿用战斗事件。移除身体前方的常驻防御圆，敌方普通起手保留暖白色，只有不可招架动作临近危险帧时转红。
+
+确切提示词和来源见 [动作与敌人美术来源](../LICENSES/vault-motion-and-enemies.md)。
+
+熔辉陨球使用独立火球图帧，和实际投射物共享位置与方向。裂殿之锤将裂纹与扬尘锚定在实际震地中心。职业施法直接使用各自的特效，去除固定起手闪光与施法者脚边的通用光圈。
+
+### 职业动作、首领破势与血月
+
+五张 `assets/vault/actions/` 图集共 80 格，分别对应惩戒圣骑、幽影刺客、铁壁守卫、狂怒祭司和元素魔导士。游戏按角色加载当前职业的一张，出手位置与朝向共用人物配准表。首领破势和进攻分开使用 `assets/vault/boss-poses.webp` 中的两行。觉醒、血月和血月快捷栏图标共用 `assets/vault/invocations.webp`。所有图集均由 OpenAI 内置 Image Gen 生成，[生成文件、提示词与使用条款](../LICENSES/vault-discipline-art.md) 可供核对。招架、危招和爆炸沿用原有采样与合成音轨，本轮没有引入音频文件。
