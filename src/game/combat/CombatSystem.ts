@@ -1,4 +1,5 @@
 import {hitFeel,hitFeelRules,impactLevel,knockbackVelocity,type HitFeel} from '../feel/hitFeel';
+import {ClassFollows,type FollowChoice} from './ClassFollows';
 import {ArtWeaveRhythm} from './ArtWeave';
 import {bloodMoonMove,combatBalance} from '../../data/combatBalance';
 import {auxiliaryArts,auxiliaryStart,closeFollowArt} from '../../data/auxiliaryArts';
@@ -23,7 +24,7 @@ const BLOOD_MOON=combatBalance.bloodMoon,DAMAGE=combatBalance.damage,DEFENSE=com
 const fullCut=[{start:0,end:1}];
 const dashCuts=[{start:.005/.245-.00001,end:.24},{start:.095/.245-.00001,end:.65},{start:.20/.245-.00001,end:1}];
 interface FrostState {layers:Map<number,number>;skillMark:number}
-interface Command {kind:Intent;x:number;y:number;slot:number|null;manualSkill?:string;manualBloodMoon?:true;left:number;padEpoch?:number;released?:boolean;pressed?:boolean;lightPress?:number; sprint?:true;afterMirrorCatch?:Action;afterRearGuard?:ActorViewState}
+interface Command {follow?:FollowChoice;kind:Intent;x:number;y:number;slot:number|null;manualSkill?:string;manualBloodMoon?:true;left:number;padEpoch?:number;released?:boolean;pressed?:boolean;lightPress?:number; sprint?:true;afterMirrorCatch?:Action;afterRearGuard?:ActorViewState}
 const temporaryTimers=['opening','cleanStep','burn','down','stand','guard','guardCatch','riposte','dodgeDraw','launchGuard','wardTime','staminaDelay','manaDelay','chase','turn','land','armor','breakGuard','guardRecoil','heavyRecoil','parryImprint','frontalBreak','skyLift','foregroundRead','bossCollapse','entering','stealth','professionFury','professionBlessing','reactionMarkTime','shadowVeil'];
 function makeArt(id:string,name:string,effect:string,element:string,details:Partial<SkillDefinition>):SkillDefinition{
   return {id,name,effect,element,classId:'mage',kind:'active',description:'',branch:'基础',level:1,cost:0,maxRank:1,...details};
@@ -37,6 +38,7 @@ export class CombatSystem implements CombatPort,Arena {
   readonly player:ActorViewState;readonly enemies:ActorViewState[]=[];readonly width:number;
   private book:PlayerLoadout;private library=new Map<string,SkillDefinition>();private fx:Effects;private foes:Foes;
   private readonly weaveRhythm=new ArtWeaveRhythm();
+  private readonly classFollows=new ClassFollows();
   private additionalArts:readonly SkillDefinition[]=[];
   get auxiliaryArts(){return this.additionalArts;}
   private events:CombatEvent[]=[];private serial=0;private time=0;private accumulator=0;private stopped=false;
@@ -176,6 +178,7 @@ export class CombatSystem implements CombatPort,Arena {
     for(const skill of this.additionalArts)this.library.set(skill.id,skill);
     const p=this.player,stats=book.stats;
     if(identityChanged){
+      this.classFollows.clear();
       this.awakening=undefined;
       this.end('interrupted');
       this.clearInput();
@@ -360,6 +363,7 @@ export class CombatSystem implements CombatPort,Arena {
           const c:Command={kind,x:e.x,y:kind==='light'||kind==='heavy'||kind==='skill'?0:e.y,slot,manualSkill,
             manualBloodMoon:manualBloodMoon?true:undefined,left:BUFFER,pressed:true,
             ...(sprintLight?{sprint:true}:{})};
+          if(kind==='skill'||kind==='dodge')c.follow=this.classFollows.choose(this.time,p,kind==='dodge'?'dodge':validSkill?.id,e.x,e.heldY??e.y);
           if(e.padEpoch!==undefined)c.padEpoch=e.padEpoch;
           if(c.kind==='light'){
             if(e===lastLight)c.lightPress=this.lightPress;
@@ -401,6 +405,7 @@ export class CombatSystem implements CombatPort,Arena {
       const next=edges.map(kind=>({kind,x:f.x,y:kind==='light'||kind==='heavy'||kind==='skill'?0:f.y,slot:f.skill,manualSkill:kind==='skill'?f.manualSkill:undefined,left:BUFFER,released:f.heavyReleased,pressed:true,
         ...(kind==='light'?{lightPress:this.lightPress}:{}),
         ...(kind==='light'&&rearGuard?{afterRearGuard:rearGuard}:{}),
+        ...(kind==='skill'||kind==='dodge'?{follow:this.classFollows.choose(this.time,p,kind==='dodge'?'dodge':requestedSkill?.id,f.x,f.y)}:{}),
         ...(kind==='skill'&&catchRead?{afterMirrorCatch:catchRead}:{})}));
       // An ordinary light tap cannot erase a buffered skill or escape.
       this.pending=[...heldEscape,...next.filter(c=>c.kind!=='light'),...rest.filter(c=>!heldEscape.includes(c)),...next.filter(c=>c.kind==='light')].slice(0,2);
@@ -839,6 +844,7 @@ export class CombatSystem implements CombatPort,Arena {
         this.awakening={action:a,tick:0,beat:0};p.invulnerable=Math.max(p.invulnerable,STEP*2);
         this.emit('action',{...foot(p),actorId:p.uid,moveId:s.id,kind:'awakening',phase:'formation',dir:face,duration:combatBalance.awakening.durationFrames*STEP});
       }
+      this.classFollows.apply(this,this.time,a,c.follow);
       a.chargeX=c.x;a.chargeY=c.y;if(cutLane)a.variant='ash-step-depth';
       if(confirm){
         a.motion={...m,heavyContact:true,travel:m.travel+12,knock:146};
@@ -880,6 +886,7 @@ export class CombatSystem implements CombatPort,Arena {
       this.boons?.dodge(this,this.fx,this.book);
       const m=castMotion(mage?'mage_blink':'dodge',mage?'折光步':'侧步翻滚',.016,.19,.135);m.family='defense';
       const a=this.begin(m,face);a.chargeX=c.x||(!c.y?face:0);a.chargeY=c.y;
+      this.classFollows.apply(this,this.time,a,c.follow);
       if(p.profession==='assassin'&&!(p.statuses.shadowVeil>0)){
         p.statuses.veilSpent=0;p.statuses.stealth=PROFESSION_RULES.shadow.dodgeStealth;
       }
@@ -1008,7 +1015,9 @@ export class CombatSystem implements CombatPort,Arena {
       if(m.id==='dodge'){
         const dx=a.chargeX,dy=a.chargeY,n=Math.hypot(dx,dy)||1;
         const portion=Math.max(0,Math.min(a.age,.255)-Math.min(before,.255));
-        p.x+=dx/n*650*portion;p.y+=dy/n*405*portion;
+        if(a.follow?.kind==='shadow-return'){
+          p.x+=(a.follow.point.x-a.start.x)*portion/.255;p.y+=(a.follow.point.y-a.start.y)*portion/.255;
+        }else{p.x+=dx/n*650*portion;p.y+=dy/n*405*portion;}
       }
       if(m.family==='charge'){
         if(this.book.classId==='mage'&&mx&&!a.releaseRequested)
@@ -1058,7 +1067,10 @@ export class CombatSystem implements CombatPort,Arena {
           const n=Math.hypot(a.chargeX,a.chargeY)||1;
           p.x=clamp(p.x+a.chargeX/n*167,38,this.width-38);p.y=clamp(p.y+a.chargeY/n*108,332,566);
           this.emit('action',{...a.start,actorId:p.uid,moveId:m.id,phase:'blink',targetX:p.x,targetY:p.y});
-        }else if(a.spell&&!a.spell.ultimate)releaseArt(this,this.fx,a,this.book);
+        }else if(a.spell&&!a.spell.ultimate){
+          releaseArt(this,this.fx,a,this.book);
+          if(a.spell.id==='guardian_wall')this.classFollows.openWard(this.time,a.spell.duration??4);
+        }
       }
       if(a.released&&(m.blade||a.spell?.effect==='dash')&&a.previousSweep<1){
         const progress=clamp((a.age-m.startup)/Math.max(.001,m.active),0,1);
@@ -1088,6 +1100,7 @@ export class CombatSystem implements CombatPort,Arena {
             a.hitIds.add(key);
             // Existing rise (and a fatal hit's cosmetic corpse drift) are not a new launch.
             if(m.launch&&!e.dead&&(e.statuses.juggles||0)>liftsBefore){
+              if(p.profession==='paladin')this.classFollows.lift(this.time,a,e);
               // Open a new chase only at this ground action's first real lift.
               // Later contacts by this same attack still choose the nearer body;
               // aerial re-lifts keep their existing follow-through choice.
@@ -1260,6 +1273,7 @@ export class CombatSystem implements CombatPort,Arena {
       const ward=target.statuses.ward||0;
       if(ward){
         const n=Math.min(ward,damage);target.statuses.ward-=n;damage-=n;
+        if(!h.secondary)this.classFollows.ward(this.time,p,h.attacker,n);
         if(damage<=0){
           const a=this.current;
           if(a?.motion.id==='ice_mirror'&&a.released&&p.statuses.ward>0)this.caughtMirrorCasts.add(a);
@@ -1388,6 +1402,9 @@ export class CombatSystem implements CombatPort,Arena {
         }
       }
       if(p.profession==='elementalist'&&!blocked&&h.attacker===p&&!h.secondary)reactToElement(this,this.fx,target,h);
+      if(h.sourceAction?.follow?.kind==='ward-drive'&&!h.secondary&&(!blocked||brokePoise)&&!target.dead&&!target.boss&&!target.statuses.anchor&&target.stagger>0)
+        target.vx=h.dir*Math.max(h.dir*target.vx,425);
+      if((p.profession||p.classId==='mage')&&!h.secondary)this.classFollows.contact(this.time,p,target,h,!blocked||brokePoise);
       if(p.profession!=='elementalist'&&!blocked&&h.element==='lightning'&&target.statuses.slow>0&&(!basicMagic||target.statuses.skillFrost)&&!h.secondary){
         this.frost.delete(target);target.statuses.slow=0;target.statuses.skillFrost=0;target.statuses.skillFrostTime=0;
         if(target.statuses.fanWingFrost>0)target.statuses.fanWingFrost=0;
@@ -1480,6 +1497,7 @@ export class CombatSystem implements CombatPort,Arena {
     this.weaveRhythm.clear();
     if(!c?.player||!Array.isArray(c.enemies))return;
     this.boons?.reset();
+    this.classFollows.clear();
     this.awakening=undefined;this.foes.reset();this.fx.clear();this.burns.clear();this.end();this.clearInput();this.events=[];this.freezeFrames=0;this.slowMs=0;this.slowScale=1;this.accumulator=0;
     this.combo=0;this.comboDamage=0;this.comboTime=0;this.chain=0;this.aerial=0;this.chainTime=0;
     const bloodMoon=c.bloodMoon;

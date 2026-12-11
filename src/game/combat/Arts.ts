@@ -57,12 +57,12 @@ export function skillHit(arena:Arena,a:Action,book:PlayerLoadout):Hit{
   const element=s?.element??(book.classId==='mage'?'arcane':'sword');
   const wave=s?.effect==='wave'||id==='sword_crescent';
   const p=arena.player,bonus=element==='fire'?passive(book,'elementPower'):0;
-  const unarmed=a.motion.unarmed;
+  const unarmed=a.motion.unarmed,drive=a.follow?.kind==='ward-drive';
   const damageScale=unarmed?PROFESSION_RULES.guardian.unarmedDamage:1;
   const poiseScale=unarmed?PROFESSION_RULES.guardian.unarmedPoise:1;
   return {attacker:p,sourceAction:a,move:id,element,amount:book.stats.attack*power*(1+bonus)*(wave?1+passive(book,'wavePower'):1)*a.power*damageScale,
-    dir:a.direction,poise:(s?.poiseDamage??a.motion.poise??28)*(1+.12*rank)*book.stats.poise*poiseScale,
-    knock:a.motion.knock||36,launch:s?.launch??a.motion.launch,slam:a.motion.slam,
+    dir:a.direction,poise:(s?.poiseDamage??a.motion.poise??28)*(1+.12*rank)*book.stats.poise*poiseScale*(drive?1.65:1),
+    knock:a.motion.knock||36,launch:drive?undefined:s?.launch??a.motion.launch,slam:a.motion.slam,
     heavy:a.motion.family==='heavy'||a.motion.heavyContact||s?.effect==='ultimate'||s?.effect==='meteor'||s?.style==='rupture'||s?.style==='meteor',burn:s?.burn,slow:s?.slow,
     piercesGuard:id===forms.heavy.id||s?.effect==='thrust'||s?.style==='rupture',onHit:()=>{a.hit=true;}};
 }
@@ -433,6 +433,8 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
       });
     };
     let previous:ActorViewState|undefined,chargedRelay=false,finished=false,rayFacing=dir;
+    const locked=a.follow?.kind==='ice-conductor'?a.follow.target:undefined;
+    const beats=locked?n-1:n;
     const groundWire=isSpark&&a.start.z===0&&pos.z===0;
     let wire:{from:Vec3;to:Vec3}|undefined;
     const spendWire=()=>{
@@ -449,7 +451,7 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
         phase:'intercept',kind:'frost-relay-arrow',element,color,dir,data:{arrow:arrow.id}});
     };
     const visited=new Set<string>(),interval=s.interval??.14;
-    fx.zone({...stamp,kind:'chain',x,y,radius:r,depth:r*.55,delay:.016,duration:interval*n+.04,count:n,interval,
+    fx.zone({...stamp,kind:'chain',x,y,radius:r,depth:r*.55,delay:.016,duration:interval*beats+.04,count:beats,interval,
       every:groundWire?spendWire:undefined,pulse:beat=>{
       if(finished)return;
       wire=undefined; // No hidden field after the next real beat.
@@ -471,7 +473,8 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
       // walking during windup cannot turn a chosen side into the other one.
       const depth=beat===1&&groundWire&&!a.chargeX?Math.sign(a.chargeY):0;
       const side=depth?nodes.find(n=>n.e.invulnerable<=0&&(n.e.y-a.start.y)*depth>body(p).y+8):undefined;
-      const node=side??nodes[0];if(!node){finished=isSpark;return;}
+      const lens=beat===1&&locked&&!locked.dead&&locked.invulnerable<=0&&locked.statuses.reactionMark===2?nodes.find(n=>n.e===locked):undefined;
+      const node=lens??side??nodes[0];if(!node){finished=isSpark;return;}
       const {e,primed,reacting}=node,intercept=!primed&&reacting?e.action?.id:undefined;
       const point={x:e.x,y:e.y,z:e.z+54};
       arena.emit('projectile',{...origin,targetX:point.x,targetY:point.y,actorId:p.uid,targetId:e.uid,moveId:s.id,phase:'arc',kind:'chain',element,color,
@@ -486,7 +489,7 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
       // fresh targets and hit more lightly, so a duel gains no repeat damage.
       const share=isSpark?(beat===1?spark.firstDamage:wideRelay?spark.wideRelayDamage:spark.coreRelayDamage)
         :n===1?1:beat===1?.55:.45/(n-1);
-      const landed=arena.hit(e,{...hit,point,dir:incoming,amount:hit.amount*share,knock:12});
+      const landed=arena.hit(e,{...hit,point,dir:incoming,amount:hit.amount*share,poise:hit.poise*(lens?1.7:1),knock:12});
       if(intercept&&landed&&e.action?.id!==intercept){
         // Older fields have already updated this tick. Remove just this
         // canceled draw's still-pending tell before the impact frame freezes.
@@ -549,7 +552,7 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
   // A loose opponent in the spell's reach can still flank the retreat;
   // only leave the well when it can collect the whole local pack.
   let leaveWell=false;
-  if(s.id==='winter_well'&&a.start.z===0&&pos.z===0&&
+  if(s.id==='winter_well'&&a.follow?.kind!=='well-lead'&&a.start.z===0&&pos.z===0&&
     Math.abs(pos.y-a.start.y)>=8&&Math.abs(pos.y-y)-Math.abs(a.start.y-y)>=8){
     const side=Math.sign(pos.y-a.start.y),edge=r+12; // same live pull boundary
     let close=0,local=0,empty=true,clear=true;

@@ -171,7 +171,7 @@ export interface CombatSnapshot {
 }
 export type CombatInputKind = 'light'|'heavy'|'heavy-release'|'heavy-cancel'|'jump'|'dodge'|'parry'|'heal'|'skill';
 /** Per-device edges retain arrival order and the chord at keydown, separate from held state. */
-export interface CombatInputEdge {kind:CombatInputKind; x:number; y:number; slot:number|null; padEpoch?:number; running?:boolean; manualDirections?:readonly CommandDirection[]}
+export interface CombatInputEdge {kind:CombatInputKind; x:number; y:number; /** Tactical depth physically held when a skill edge was pressed; ordinary attack aim remains level. */ heldY?:number; slot:number|null; padEpoch?:number; running?:boolean; manualDirections?:readonly CommandDirection[]}
 /** A retired pad loses only its own buffered edges; held Heavy can have another source. */
 export interface PadInputLoss {epoch:number; heavy:'none'|'continued'|'lost'}
 export interface InputFrame {

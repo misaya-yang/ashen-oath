@@ -221,7 +221,8 @@ export class InputController {
   }
   private record(kind:CombatInputEdge['kind'],code:string,slot:number|null=null){
     const x=Number(this.active('right'))-Number(this.active('left'));
-    const y=kind==='light'||kind==='heavy'||kind==='skill'?0:Number(this.active('down'))-Number(this.active('up'));
+    const depth=Number(this.active('down'))-Number(this.active('up'));
+    const y=kind==='light'||kind==='heavy'||kind==='skill'?0:depth;
     const padEpoch=code.startsWith('Pad')?this.padIdentity?.epoch:undefined;
     let manualDirections:CommandDirection[]|undefined;
     if(kind==='light'&&this.directionTaps.length){
@@ -232,7 +233,7 @@ export class InputController {
     }
     this.remember(kind,slot);
     const running=kind==='light'&&x!==0?!!this.keyboardRun||this.padRunAt!==undefined&&this.now()-this.padRunAt>=300:undefined;
-    if(this.events.length<64)this.events.push({kind,x,y,slot,...(padEpoch===undefined?{}:{padEpoch}),
+    if(this.events.length<64)this.events.push({kind,x,y,slot,...(kind==='skill'&&depth?{heldY:depth}:{}),...(padEpoch===undefined?{}:{padEpoch}),
       ...(running===undefined?{}:{running}),...(manualDirections?{manualDirections}:{})});
   }
   setKey(code:string,pressed:boolean){

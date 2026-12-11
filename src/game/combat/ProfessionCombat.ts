@@ -100,7 +100,7 @@ export function releaseProfessionArt(arena:Arena,fx:Effects,action:Action,skill:
     fx.zone({...stamp,...point,kind,radius,depth:radius/arts.depthScale,delay,duration:delay+arts.zoneTail,
       detonation:true,pulse:()=>fx.radial(point.x,point.y,radius,height,damage)});
   };
-  if(skill.style==='launch-wake'){
+  if(skill.style==='launch-wake'&&action.follow?.kind!=='ward-drive'){
     area(ground(arts.launchWake.advance),'pillar',skill.radius!,arts.launchWake.delay,arts.launchWake.height,
       arts.launchWake.ratio,{launch:undefined,knock:arts.launchWake.knock,secondary:true});
   }else if(skill.style==='charge-wake'){
@@ -132,6 +132,14 @@ export function releaseProfessionArt(arena:Arena,fx:Effects,action:Action,skill:
             arts.wardRupture.ratio,{heavy:true,piercesGuard:true});
         }else if(available>baseline)baseline=available;
       }});
+  }
+  if(action.follow?.kind==='lift-wave'&&skill.id==='paladin_flame'){
+    const t=action.follow.target,from=emitter(),lock=t.dead?action.follow.point:foot(t);
+    // The same paid piercing fire wave leaves the hand once, along the
+    // actual lifted foe's line. It never homes and gives up its ground sweep.
+    const aim={x:lock.x,y:lock.y,z:lock.z+body(t).height*.52+clamp(t.vz*.055,0,23)};
+    fx.shoot({kind:'wave',origin:from,face:dir,speed:skill.speed!,range:skill.range!,radius:13,pierce:Number(skill.pierce??1),aim,pitchToAim:true,manualLane:true,color,hit});
+    return true;
   }
   switch(skill.effect){
     case 'profession-collapse': {
@@ -237,6 +245,12 @@ export function releaseProfessionArt(arena:Arena,fx:Effects,action:Action,skill:
       return true;
     }
     case 'profession-quake': {
+      if(action.follow?.kind==='chain-anvil'){
+        const at=action.follow.point,radius=112;
+        arena.emit('zone',{...at,actorId:p.uid,moveId:skill.id,phase:'burst',kind:'rupture',radius,color,element,dir});
+        fx.radial(at.x,at.y,radius,rules.fury.quakeHeight,{...hit,amount:hit.amount*1.18,poise:hit.poise*1.65,heavy:true,slam:true});
+        return true;
+      }
       const range=skill.range??rules.fury.quakeAdvance,x=clamp(origin.x+dir*range,38,arena.width-38),radius=skill.radius!;
       arena.emit('zone',{x,y:origin.y,z:0,actorId:p.uid,moveId:skill.id,phase:'burst',
         kind:'rupture',radius,color,element,dir});
