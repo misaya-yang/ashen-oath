@@ -1,3 +1,4 @@
+import {MidroomPressure} from './MidroomPressure';
 import {hitFeel,hitFeelRules,impactLevel,knockbackVelocity,type HitFeel} from '../feel/hitFeel';
 import {ClassFollows,type FollowChoice} from './ClassFollows';
 import {ArtWeaveRhythm} from './ArtWeave';
@@ -69,6 +70,7 @@ export class CombatSystem implements CombatPort,Arena {
   private frost=new WeakMap<ActorViewState,FrostState>();
   private burns=new Map<string,{hit:Hit;next:number}>();
   private readonly boons?:VaultBoons;
+  private readonly roomPressure?:MidroomPressure;
   constructor(private config:CombatConfig){
     if(config.boons?.length)this.boons=new VaultBoons(config.boons);
     if(config.waves===undefined&&config.enemies.some(member=>member.wave))this.config=config={...config,waves:true};
@@ -78,15 +80,16 @@ export class CombatSystem implements CombatPort,Arena {
       visualId:this.book.classId,definitionId:this.book.classId,color:'#cbb383'});
     this.applyLoadout(this.book);const p=this.player;p.hp=p.maxHp;p.stamina=p.maxStamina;p.mana=p.maxMana;p.flasks=this.book.maxFlasks;
     this.fx=new Effects(this);this.foes=new Foes(this,this.fx,config);
+    if(config.roomTactic)this.roomPressure=new MidroomPressure(config.roomTactic,this);
   }
   get snapshot():CombatSnapshot{
     const projectiles=this.fx.projectiles,zones=this.fx.zones;
     const terminalEnemyRings=this.player.dead||this.complete?undefined:this.fx.terminalEnemyRings;
     const mirrorCounter=this.presentMirrorCounter(),groundLesson=this.presentGroundLesson();
-    const awakening=this.awakening;
+    const awakening=this.awakening,roomPressure=this.roomPressure?.view;
     const encounter=this.foes.encounter,active=this.current,infused=active?this.reservedMarks.get(active):undefined;
     return {time:this.time,width:this.width,player:this.player,enemies:this.enemies,projectiles,zones,combo:this.combo,comboDamage:this.comboDamage,
-      ...(encounter?{encounter}:{}),
+      ...(encounter?{encounter}:{}),...(roomPressure?{roomPressure}:{}),
       ...(this.book.classId==='mage'?{mageMarks:[...this.marks],...(active&&infused?{mageInfusion:{moveId:active.motion.id,name:active.motion.name,marks:[...infused]}}:{})}:{}),
       ...(awakening?{awakening:{id:awakening.action.motion.id,name:awakening.action.motion.name,age:awakening.tick*STEP}}:{}),
       ...(this.bloodMoonActive()?{bloodMoon:{remaining:this.bloodMoonRemaining,finisherReady:this.bloodMoonFinisherReady()}}:{}),
@@ -480,7 +483,7 @@ export class CombatSystem implements CombatPort,Arena {
       for(const queued of this.pending)queued.left-=dt;
       this.pending=this.pending.filter(queued=>queued.left>=-.00001);
     }else this.advanceHeldLight();
-    this.playerStep(dt);this.foes.update(dt,this.time);this.fx.update(dt);
+    this.playerStep(dt);this.foes.update(dt,this.time);this.fx.update(dt);this.roomPressure?.tick(dt);
     for(const a of this.enemies){
       if(a.dead)continue;
       const burning=this.burns.get(a.uid);
@@ -492,7 +495,7 @@ export class CombatSystem implements CombatPort,Arena {
     const incoming=this.foes.nextWave();
     if(incoming!==undefined)this.emit('message',{actorId:p.uid,kind:'encounter-wave',amount:incoming+1,text:'第 '+(incoming+1)+' 波'});
     if(!this.complete&&this.config.enemies.length&&!this.foes.pendingWaves&&this.enemies.every(e=>e.dead||!!e.statuses.temporary)){
-      this.complete=true;for(const e of this.enemies)if(e.statuses.temporary){e.dead=true;e.hp=0;pose(e,'dead');}
+      this.complete=true;this.roomPressure?.stop();for(const e of this.enemies)if(e.statuses.temporary){e.dead=true;e.hp=0;pose(e,'dead');}
       this.fx.clear();this.emit('clear',{actorId:p.uid,kind:'room_clear'});
     }
   }
@@ -1301,9 +1304,12 @@ export class CombatSystem implements CombatPort,Arena {
     // still perform its committed phase change if a burst would end phase one.
     const floor=def?.graph&&target.phase===1?
       (def.phaseGate?Math.max(1,Math.ceil(target.maxHp*(def.phaseAt??.5))-1):1):0;
+    const ropeWard=enemy&&h.attacker===p?this.roomPressure?.protection(target)??0:0;
+    if(ropeWard)damage*=1-ropeWard;
     const actual=Math.min(target.hp-floor,Math.max(1,Math.round(damage)));
     if(actual<=0)return false;
     target.hp-=actual;
+    if(enemy&&h.attacker===p&&!h.secondary)this.roomPressure?.struck(target);
     const roomClear=enemy&&target.hp===0&&!target.statuses.temporary&&!this.foes.pendingWaves&&
       !this.complete&&this.enemies.every(foe=>foe===target||foe.dead||!!foe.statuses.temporary);
     const physicalImpact=h.slam?'slam':h.launch&&enemy&&!target.boss&&!(target.statuses.launchGuard>0)?'launch':h.heavy?'heavy':'tap';
@@ -1321,6 +1327,7 @@ export class CombatSystem implements CombatPort,Arena {
     const kick=h.dir*knockbackVelocity(finisherDown?(hitFeel.finisher.knockbackPx??0):(feel.knockbackPx??0),STEP,!!target.elite);
     const point=h.point??{x:target.x,y:target.y,z:target.z+57};
     const contact:NonNullable<CombatEvent['data']>={secondary:!!h.secondary,targetVisual:target.visualId,opening,blocked,impact,feel:feelKey,material:def?.material??'flesh'};
+    if(ropeWard)contact.snowCord=true;
     if(h.sharedImpact)contact.sharedImpact=true;
     this.emit('hit',{...point,actorId:h.attacker.uid,targetId:target.uid,moveId:h.move,element:h.element,amount:actual,dir:h.dir,heavy:h.heavy,
       targetX:target.x,targetY:target.y,...(h.bladeSweep?{bladeSweep:h.bladeSweep}:{}),data:contact});
@@ -1495,13 +1502,14 @@ export class CombatSystem implements CombatPort,Arena {
     const ward=amount>0&&remaining>0?{ward:{amount,remaining}}:{};
     const bloodMoon=this.bloodMoonCooldown>0?{remaining:this.bloodMoonRemaining,cooldown:this.bloodMoonCooldown,
       finisherUsed:this.bloodMoonFinisherUsed}:undefined;
-    return {...ward,...(bloodMoon?{bloodMoon}:{}),time:this.time,player:{x:p.x,y:p.y,hp:p.hp,stamina:p.stamina,mana:p.mana,flasks:p.flasks,cooldowns:{...p.cooldowns}},
+    const roomPressure=this.roomPressure?.save();
+    return {...(roomPressure?{roomPressure}:{}),...ward,...(bloodMoon?{bloodMoon}:{}),time:this.time,player:{x:p.x,y:p.y,hp:p.hp,stamina:p.stamina,mana:p.mana,flasks:p.flasks,cooldowns:{...p.cooldowns}},
       enemies:this.enemies.filter(e=>!e.statuses.temporary).map(e=>({uid:e.uid,hp:e.hp,x:e.x,y:e.y,phase:e.phase,dead:e.dead}))};
   }
   restore(c:CombatCheckpoint){
     this.weaveRhythm.clear();
     if(!c?.player||!Array.isArray(c.enemies))return;
-    this.boons?.reset();
+    this.boons?.reset();this.roomPressure?.restore(c.roomPressure);
     this.classFollows.clear();
     this.awakening=undefined;this.foes.reset();this.fx.clear();this.burns.clear();this.end();this.clearInput();this.events=[];this.freezeFrames=0;this.slowMs=0;this.slowScale=1;this.accumulator=0;
     this.combo=0;this.comboDamage=0;this.comboTime=0;this.chain=0;this.aerial=0;this.chainTime=0;

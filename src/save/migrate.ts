@@ -51,7 +51,10 @@ function checkpoint(raw:unknown,room:string,legacy:boolean):CombatCheckpoint|nul
   const moonRemaining=bounded(moon.remaining,0,rule.duration,0);
   const cooldown=bounded(moon.cooldown,moonRemaining,rule.duration+rule.cooldownAfterSurge,moonRemaining);
   const surge=cooldown>0?{bloodMoon:{remaining:moonRemaining,cooldown,finisherUsed:moon.finisherUsed===true}}:{};
-  return {...ward,...surge,time:num(o.time),player:{x:num(p.x,177),y:bounded(p.y,332,566,445),hp:Math.max(0,num(p.hp)),stamina:num(p.stamina),mana:num(p.mana),flasks:integer(p.flasks),cooldowns:Object.fromEntries(Object.entries(obj(p.cooldowns)).filter((entry):entry is [string,number]=>typeof entry[1]==='number'&&Number.isFinite(entry[1])&&entry[1]>0))},
+  const m=obj(o.roomPressure),roomPressure:CombatCheckpoint['roomPressure']=m.kind==='snow-cord'&&room==='trench'?
+    {kind:'snow-cord',silence:bounded(m.silence,0,3.1,0)}:m.kind==='salt-sluice'&&room==='sluice'&&typeof m.far==='boolean'&&
+    (m.phase==='tell'||m.phase==='surge'||m.phase==='ebb')?{kind:'salt-sluice',far:m.far,phase:m.phase,left:bounded(m.left,0,3.7,0)}:undefined;
+  return {...(roomPressure?{roomPressure}:{}),...ward,...surge,time:num(o.time),player:{x:num(p.x,177),y:bounded(p.y,332,566,445),hp:Math.max(0,num(p.hp)),stamina:num(p.stamina),mana:num(p.mana),flasks:integer(p.flasks),cooldowns:Object.fromEntries(Object.entries(obj(p.cooldowns)).filter((entry):entry is [string,number]=>typeof entry[1]==='number'&&Number.isFinite(entry[1])&&entry[1]>0))},
     enemies:checkpointEnemies(foes)};
 }
 function readRun(st:CampaignState,data:Fields,legacy:boolean):Expedition|null{

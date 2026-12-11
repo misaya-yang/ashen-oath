@@ -151,6 +151,7 @@ export interface EncounterSnapshot {
  arrivals: readonly EncounterArrival[];
 }
 export interface CombatSnapshot {
+ roomPressure?:import('../data/midroomTactics').MidroomView;
  time: number; width: number; player: ActorViewState; enemies: ActorViewState[];
  encounter?: EncounterSnapshot;
  /** Actual basic-magic elements and the paid cast that consumed a full set. */
@@ -182,11 +183,13 @@ export interface InputFrame {
  heavyReleased: boolean; jump: boolean; dodge: boolean; parry: boolean; heal: boolean; skill: number | null;
 }
 export interface CombatConfig {
+ roomTactic?:import('../data/midroomTactics').MidroomTactic;
  boons?:readonly import('../data/vaultBoons').VaultBoon[];
  player: PlayerLoadout; enemies: EnemySpawn[]; width: number; difficulty: Difficulty;
  spawn?: {x: number; y: number}; training?: boolean; seed?: number; waves?:boolean;
 }
 export interface CombatCheckpoint {
+ roomPressure?:import('../data/midroomTactics').MidroomSave;
  time: number; player: {x: number; y: number; hp: number; stamina: number; mana: number; flasks: number; cooldowns: Record<string, number>};
  /** Already released personal shell; only its remaining pool/time follow this expedition. */
  ward?: {amount: number; remaining: number};

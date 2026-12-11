@@ -1,3 +1,4 @@
+import {MIDROOM_CHART,chartedTactic} from '../data/midroomTactics';
 import {districtFoes,withDistrictRoster,REGIONAL_CHART,SLING,SOUNDING,CARE,FIELD_MED,ROPE_COPY,type DistrictService} from '../data/districtRoster';
 import {districtStation} from '../data/districtDesks';
 import {CLOTH_CHART,CLOTH_WORD,CLOTH_WALKED,whiteClothBrief,whiteClothDelivered,whiteClothEligible,whiteClothEpilogue,withWhiteClothStair} from '../data/whiteClothPassage';
@@ -121,6 +122,7 @@ export class Campaign {
   seventhLampRescuedInRun():boolean{
     const r=this.state.run;return r?.dungeon===lampDungeon&&!!r.events[lampObject]&&!!r.events.escorted;
   }
+  currentRoomTactic(){const r=this.state.run;return r?chartedTactic(r.dungeon,r.room,r.events):undefined;}
   currentRoom(){
     const d=this.currentDungeon(),r=d?.rooms.find(room=>room.key===this.state.run?.room);
     if(!r)return null;
@@ -309,6 +311,7 @@ export class Campaign {
       ...(delve?{delve}:d.chapter===1?{chapterOneWaves:true as const}:{chapterWaves:true as const}),entryLevel:st.level,path:[room],visited:[room],slain:{},roomEnemies:{},events:{},escortX:null,checkpoint:null,earned:{xp:0,runes:0,sp:0,drops:{}},maxCombo:0,damageTaken:0,seconds:0};
     if(!delve){
       st.run.events[REGIONAL_CHART]=true;
+      if(d.id==='tidalwell'||d.id==='bonepass')st.run.events[MIDROOM_CHART]=true;
       if(d.id==='waxarchive'&&st.flags[SLING]===true)st.run.events[SLING]=true;
       if(d.id==='lastferry'&&st.flags[SOUNDING]===true)st.run.events[SOUNDING]=true;
       if(d.id==='bonepass'&&st.flags[CARE]===true&&!st.claims['district:medicine'])st.run.events[CARE]=true;
