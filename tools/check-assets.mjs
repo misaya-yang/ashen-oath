@@ -70,6 +70,7 @@ function inventory(){
   const regions=['sanctuary','ashwood','bellcrypt','drowned','frostpeak','sunforge','throne'];
   const world=json('src/data/world-content.json'),catalog=json('src/data/combat-content.json');
   scalar('bg:title','title-hd.webp');
+  scalar('bg:herl-rootcourt','world/herl-rootcourt-stage.webp');
   scalar('bg:bell-vault','world/bell-vault-stage.webp');
   scalar('bg:bell-vestry','world/bell-vestry-stage.webp');
   for(const region of regions){

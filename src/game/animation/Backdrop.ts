@@ -58,6 +58,8 @@ export class Backdrop{
   constructor(private readonly scene:Phaser.Scene,regionId:string,private readonly width:number,townId?:string,roomSceneId?:string,panorama?:RoomDefinition['panorama']){
     const key=townId&&backgrounds[townId]?townId:backgrounds[regionId]?regionId:'sanctuary';
     const title=scene.sys.settings.key==='Title',city=['greyharbor','moonquay','frostwatch'].includes(key);
+    // Paint is room-local; the previous Vault marker must never leak through this early return.
+    scene.registry.set('ash:paintedRoom',roomSceneId??'');
     const painting=roomSceneId&&!title&&!city?roomPaintings[roomSceneId]:undefined;
     if(painting&&painting.region===key&&scene.textures.exists(painting.texture)){
       // The painted back wall and floor share one projection. Anchor it to world
@@ -65,9 +67,10 @@ export class Backdrop{
       // Nothing coded into the art indicates a safe or dangerous spot: boss beats move.
       this.sky=scene.add.image(0,0,painting.texture).setName(painting.name)
         .setOrigin(0).setDisplaySize(Math.max(width,1280),720).setDepth(-1000);
-      this.items.push(this.sky);return;
+      this.items.push(this.sky);
+      if(painting.foreground)this.foreground(key,roomSceneId!);
+      return;
     }
-    scene.registry.set('ash:paintedRoom',roomSceneId??'');
     if(roomSceneId===VAULT_ROOM&&scene.textures.exists(VAULT_NAVE)){
       // A full-width texture used to cross 562 px while the camera travelled
       // just 294 px. Keep the distant layer slower than the .59 arch layer.

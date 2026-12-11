@@ -1,5 +1,6 @@
-interface RoomPainting{region:string;texture:string;name:string;props?:readonly string[]}
+interface RoomPainting{region:string;texture:string;name:string;props?:readonly string[];foreground?:boolean}
 export const roomPaintings:Readonly<Record<string,RoomPainting>>={
+  d_rootcourt_chief:{region:'ashwood',texture:'bg:herl-rootcourt',name:'rootcourt:oath-chapel',foreground:true},
   d_belltower_chief:{region:'bellcrypt',texture:'bg:bell-vault',name:'bell-vault:interior'},
   d_belltower_vestry:{region:'bellcrypt',texture:'bg:bell-vestry',name:'bell-vestry:interior',props:['prop:lead-seal-desk','prop:lead-seal-desk-open']},
 };

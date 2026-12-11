@@ -2225,6 +2225,16 @@
       "height": 790
     },
     {
+      "key": "bg:herl-rootcourt",
+      "path": "assets/world/herl-rootcourt-stage.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 124720,
+      "sha256": "1080c6d166e307f1cf28e1e94d4aa3efd6dffd3dd2a8105abe934545b0459022",
+      "width": 1420,
+      "height": 720
+    },
+    {
       "key": "bg:moonquay",
       "path": "assets/world/town-moonquay-stage.webp",
       "consumer": "phaser",
