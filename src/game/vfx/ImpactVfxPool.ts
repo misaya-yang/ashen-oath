@@ -22,32 +22,9 @@ export interface BladeTrailSpec {
 }
 
 const SWORD_TRAILS: Record<string, BladeTrailSpec> = {
-  ground_1: {
-    startAngleDeg: -135, endAngleDeg: 35, radiusX: 122, radiusY: 50, offsetX: 28, offsetY: -62,
-    thickness: 26, primaryColor: 0x38bdf8, coreColor: 0xe0f2fe, glowColor: 0x6366f1, duration: 0.19,
-  },
-  ground_2: {
-    startAngleDeg: 118, endAngleDeg: -68, radiusX: 128, radiusY: 82, offsetX: 28, offsetY: -66,
-    thickness: 28, primaryColor: 0x22d3ee, coreColor: 0xf0f9ff, glowColor: 0x818cf8, duration: 0.20,
-  },
-  ground_3: {
-    startAngleDeg: -16, endAngleDeg: 18, radiusX: 174, radiusY: 42, offsetX: 40, offsetY: -64,
-    thickness: 32, primaryColor: 0x38e8ff, coreColor: 0xffffff, glowColor: 0x6366f1, duration: 0.21,
-    isThrust: true,
-  },
-  ground_4: {
-    startAngleDeg: 132, endAngleDeg: -102, radiusX: 146, radiusY: 118, offsetX: 32, offsetY: -76,
-    thickness: 34, primaryColor: 0x38e8ff, coreColor: 0xffffff, glowColor: 0xa855f7, duration: 0.24,
-  },
-  ground_5: {
-    startAngleDeg: -175, endAngleDeg: 112, radiusX: 150, radiusY: 62, offsetX: 20, offsetY: -64,
-    thickness: 34, primaryColor: 0x818cf8, coreColor: 0xf5f3ff, glowColor: 0x22d3ee, duration: 0.24,
-  },
-  ground_6: {
-    startAngleDeg: -148, endAngleDeg: 80, radiusX: 186, radiusY: 122, offsetX: 38, offsetY: -74,
-    thickness: 48, primaryColor: 0xa855f7, coreColor: 0xffffff, glowColor: 0x38e8ff, duration: 0.30,
-    isSlam: true,
-  },
+  // Ground J uses the rendered hand and tip, below. A pre-baked crescent
+  // leaves its release point when the player moves, and the sixth one used
+  // to plant a crater even when nothing was struck.
   air_1: {
     startAngleDeg: -130, endAngleDeg: 55, radiusX: 128, radiusY: 68, offsetX: 24, offsetY: -56,
     thickness: 26, primaryColor: 0x38e8ff, coreColor: 0xffffff, glowColor: 0x6366f1, duration: 0.19,
@@ -101,10 +78,6 @@ const SWORD_TRAILS: Record<string, BladeTrailSpec> = {
     startAngleDeg: -12, endAngleDeg: 12, radiusX: 235, radiusY: 40, offsetX: 60, offsetY: -64,
     thickness: 40, primaryColor: 0x818cf8, coreColor: 0xffffff, glowColor: 0x6366f1, duration: 0.28,
     isThrust: true,
-  },
-  reed_wave: {
-    startAngleDeg: -140, endAngleDeg: 62, radiusX: 176, radiusY: 92, offsetX: 36, offsetY: -66,
-    thickness: 40, primaryColor: 0x2dd4bf, coreColor: 0xffffff, glowColor: 0x38bdf8, duration: 0.27,
   },
   returning_wave: {
     startAngleDeg: 138, endAngleDeg: -72, radiusX: 184, radiusY: 96, offsetX: 38, offsetY: -68,
@@ -471,7 +444,7 @@ export class ImpactVfxPool {
           this.spawnRing(x + dir * 56, y, 175, spec.primaryColor, 0.36, true);
           this.spawnFracture(x + dir * 56, y, 145, spec.primaryColor);
         }
-      } else if (!paintProfessionCast && e.element && ['fire', 'frost', 'ice', 'lightning', 'arcane'].includes(e.element)) {
+      } else if (!paintProfessionCast && e.moveId!=='hearth_pillar' && e.element && ['fire', 'frost', 'ice', 'lightning', 'arcane'].includes(e.element)) {
         // Mage spell cast muzzle flare, elemental ring, and sparks
         const isFire = e.element === 'fire';
         const isFrost = e.element === 'frost' || e.element === 'ice';

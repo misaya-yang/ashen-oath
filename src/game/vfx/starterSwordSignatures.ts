@@ -151,31 +151,73 @@ function rush(air:G,floor:G,e:CombatEvent,u:number,a:number,h?:StarterSwordHand)
 function wave(air:G,_floor:G,e:CombatEvent,u:number,a:number){
   const {x,y,d}=base(e),yaw=Number.isFinite(e.targetY)&&Number.isFinite(e.targetX)
     ? Math.max(-.43,Math.min(.43,((e.targetY??e.y!)-e.y!)/Math.max(35,Math.abs((e.targetX??e.x!)-e.x!)))):0;
-  const v=ease(u),w=e.data?.manualLane===true?54:68;
+  const v=ease(u),w=e.data?.manualLane===true?11:17;
   const along=(dx:number,dy:number)=>pt(x+d*dx,y+dy+yaw*dx);
   for(const sign of [-1,1]){
-    const top=samples(14,q=>along(12+128*q+12*v, sign*(7+w*Math.sin(pi*q*.86))*v*.32+sign*11*q));
-    const edge=samples(14,q=>along(8+127*q+12*v, sign*(4+w*Math.sin(pi*q*.86))*v*.25+sign*8*q));
+    const top=samples(10,q=>along(-34*q-18*v*q,sign*w*q*(1+.4*v)));
+    const edge=samples(10,q=>along(-34*q-18*v*q,sign*(w*q-5*Math.sin(pi*q))));
     strip(air,top,edge,0x358e95,a*.78);ink(air,top,1.9,0xd6fcf5,a*.92);
   }
-  diamond(air,x+d*(5+14*v),y+11*yaw,17+10*v,4+3*v,2*d,0xb6fff2,a*.7);
+  diamond(air,x-d*2,y,8+3*v,2.5,2*d,0xb6fff2,a*.7);
 }
 
 /** Optional F body: caller supplies the actual associated live projectile
  * and a measured display tangent if available. No orphan wave on impact. */
 export function drawLiveStarterWave(air:G,shot:ProjectileViewState,reducedFlash:boolean,tangent?:Pt):void{
   if(shot.team!=='player'||shot.kind!=='wave'||shot.life<=0||shot.returning)return;
-  const dir=shot.dir,cx=shot.x,cy=shot.y-shot.z,a=reducedFlash?.72:.90;
-  const y=tangent?Math.max(-.6,Math.min(.6,tangent.y/Math.max(1,Math.abs(tangent.x)))):shot.vy/Math.max(1,Math.abs(shot.vx));
-  const width=shot.manualLane?36:51;
-  const at=(s:number,k:number)=>{
-    const bow=(Math.sin(s*pi)-.55)*width+(s-.5)*8;
-    return pt(cx+dir*(bow+k),cy+(s-.5)*width*1.54+y*bow);
+  const angle=tangent?Math.atan2(tangent.y,tangent.x):shot.rotation??Math.atan2(shot.vy,shot.vx);
+  const ux=Math.cos(angle),uy=Math.sin(angle),nx=-uy*shot.dir,ny=ux*shot.dir;
+  const age=Math.max(0,shot.duration-shot.life),travel=age*Math.hypot(shot.vx,shot.vy);
+  const tail=Math.min(travel,shot.manualLane?119:193),grow=.35+.65*ease(age/.16);
+  const fade=.28+.72*unit(shot.life/.12),a=(reducedFlash?.73:.94)*fade;
+  const height=(shot.manualLane?40:78)*grow,back=Math.min(tail,height*.94);
+  const at=(along:number,across:number)=>pt(shot.x+ux*along+nx*across,shot.y-shot.z+uy*along+ny*across);
+  const edge=(s:number,ridge:number)=>{
+    const crest=Math.sin(pi*s),curl=back*(s-.57)**2*3;
+    return at(shot.radius*.55*crest-curl-ridge*crest,(s-.54)*height*1.8);
   };
-  const o=samples(20,s=>at(s,19*Math.sin(s*pi))),i=samples(20,s=>at(s,-7*Math.sin(s*pi)));
-  strip(air,o,i,0x2c727d,a*.42);
-  strip(air,samples(20,s=>at(s,9*Math.sin(s*pi))),i,0x82e4da,a*.65);
-  ink(air,samples(20,s=>at(s,9*Math.sin(s*pi))),2.1,0xeafff4,a);
+  const rim=samples(18,s=>edge(s,0)),inner=samples(18,s=>edge(s,height*.44));
+  strip(air,rim,inner,0x194b58,a);
+  strip(air,rim,samples(18,s=>edge(s,height*.25)),0x459eaa,a*.91);
+  ink(air,rim,2.9,0xe0fff0,a);
+  ink(air,samples(12,s=>edge(.19+.66*s,height*.13)),1.5,0x98f0e6,a*.91);
+  // The crest throws a ribbon, not a second autonomous creature. Carve a
+  // serpentine back and a white jaw into the same water; curl and taper follow
+  // travel distance. Do not lay a full prepainted dragon over the actors.
+  if(tail>1){
+    const wave=(u:number)=>{
+      const belly=Math.sin(pi*u),curl=Math.sin(u*7.35-age*7.8);
+      return height*(.05+.51*belly*curl-.33*u*u);
+    };
+    const flank=(u:number,v:number)=>at(-tail*u,wave(u)+v*height*(1-u)**.69*(.25+.13*Math.sin(pi*u)));
+    const top=samples(17,u=>flank(u,-1)),bottom=samples(17,u=>flank(u,1));
+    strip(air,top,bottom,0x1c526b,a*.91);
+    strip(air,top,samples(17,u=>flank(u,.12-.28*Math.cos(u*6.9-age*5))),0x429bb0,a*.93);
+    ink(air,top,2.4,0xa0f3e5,a*.98);
+    ink(air,samples(13,u=>flank(.11+.84*u,.53)),1.55,0x71cdd3,a*.87);
+    if(!shot.manualLane){
+      const q=(x:number,y:number)=>at(Math.max(-tail,x*height),y*height);
+      const tooth=.038+.035*Math.sin(age*17);
+      // Eyebrow, a projecting snout and a split jaw, all behind the
+      // collision nose; the antlers and whiskers point back into the wake.
+      const face=[q(-.91,-.13),q(-.61,-.35),q(-.43,-.30),q(-.32,-.49),
+        q(-.19,-.29),q(-.08,-.25),q(-.02,-.12),q(.13,-.075),q(.11,.018),
+        q(-.14,.016),q(-.31,.099),q(.055,.092+tooth),q(-.12,.22+tooth),q(-.48,.29),q(-.67,.17)];
+      color(air,face,0x367b91,a);ink(air,face.slice(2,10),2.1,0xe2fff1,a);
+      color(air,[q(-.55,-.23),q(-.13,-.19),q(.08,-.064),q(-.24,-.075),q(-.38,.015)],0x8ddbcf,a*.98);
+      const eye=q(-.26,-.146);
+      diamond(air,eye.x,eye.y,3.1*grow,1.85*grow,0,0xfff2c6,a);
+      for(let k=0;k<3;k++){
+        const u=.18+k*.166,dorsal=flank(u,-.64),tip=flank(u+.125,-2.02+.22*k),root=flank(u+.156,-.82);
+        const fin=[dorsal,tip,root];
+        color(air,fin,0x42879d,a*.91);ink(air,fin.slice(0,2),1.45,0xb2eee1,a*.94);
+      }
+      for(const side of [-1,1]){
+        const lip=samples(10,u=>q(.025-u*.82,-.02+side*(.12+u**1.4*.48)+Math.sin(u*5.4-age*9)*u*.114));
+        ink(air,lip,side<0?1.85:1.3,0xd3f4df,a*.96);
+      }
+    }
+  }
 }
 
 /** Only the confirmed relay heats the painted steel before release. No

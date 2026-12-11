@@ -28,7 +28,7 @@ interface FieldOptions {
   kind:string; owner:ActorViewState; x:number; y:number; radius:number; depth:number; element:string; dir:Direction;
   delay:number; duration:number; count?:number; interval?:number; color?:string; safe?:boolean; painting?:ZoneViewState['painting'];
   width?:number; originZ?:number; endX?:number; endY?:number; move:string; boltFootprint?:ZoneViewState['boltFootprint']; beamRear?:number;
-  detonation?:true;
+  detonation?:true; ignitionFrom?:Vec3;
   pulse?:(beat:number)=>void; every?:(dt:number,progress:number)=>void; cancel?:()=>boolean;
 }
 interface Field {view:ZoneViewState; spec:FieldOptions; age:number; next:number; beat:number}
@@ -86,9 +86,9 @@ export class Effects {
       targetX:s.aim?.x??target?.x??point.x+s.face*s.range,targetY:s.aim?.y??target?.y??point.y,color:view.color,...(data?{data}:{})});
   }
   zone(s:FieldOptions){
-    const view:ZoneViewState={id:++this.serial,owner:s.owner.uid,team:s.owner.team,kind:s.kind,element:s.element,x:s.x,y:s.y,
+    const view:ZoneViewState={id:++this.serial,owner:s.owner.uid,team:s.owner.team,kind:s.kind,sourceMove:s.move,element:s.element,x:s.x,y:s.y,
       radius:s.radius,width:s.width??s.radius*2,depth:s.depth,originZ:s.originZ,dir:s.dir,life:s.duration,duration:s.duration,delay:s.delay,
-      progress:0,active:s.delay<=0,safe:s.safe,...(s.detonation?{detonation:true as const}:{}),...(s.painting?{painting:s.painting}:{}),...(s.boltFootprint?{boltFootprint:s.boltFootprint}:{}),...(s.beamRear!==undefined?{beamRear:s.beamRear}:{}),color:s.color||palettes[s.element]||palettes.physical,targetX:s.endX,targetY:s.endY};
+      progress:0,active:s.delay<=0,safe:s.safe,...(s.ignitionFrom?{ignitionFrom:s.ignitionFrom}:{}),...(s.detonation?{detonation:true as const}:{}),...(s.painting?{painting:s.painting}:{}),...(s.boltFootprint?{boltFootprint:s.boltFootprint}:{}),...(s.beamRear!==undefined?{beamRear:s.beamRear}:{}),color:s.color||palettes[s.element]||palettes.physical,targetX:s.endX,targetY:s.endY};
     this.fields.push({view,spec:s,age:0,next:s.delay,beat:0});
     this.arena.emit('zone',{x:s.x,y:s.y,z:s.originZ,moveId:s.move,actorId:s.owner.uid,kind:s.kind,phase:'mark',dir:s.dir,radius:s.radius,
       targetX:s.endX??s.x,targetY:s.endY??s.y,color:view.color,element:s.element,duration:s.duration});

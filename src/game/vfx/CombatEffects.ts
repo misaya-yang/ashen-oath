@@ -14,6 +14,7 @@ import {drawSwordWardGlints} from './swordWardGlints';
 import {drawReturningWaveInk,isLiveReturningWave} from './returningWaveInk';
 import {firstGuardCatchEdge,firstGuardReceipt,type FirstGuardReceipt} from './firstGuardCatch';
 import {drawLiveStarterWave} from './starterSwordSignatures';
+import {drawCastSource,drawHearthField,drawnCarrierEvent} from './castDrawing';
 import {StarterSwordPass} from './starterSwordPass';
 import {DepthDashTail,starterSwordContact,starterSwordContactStrokes,type StarterSwordContact} from './starterSwordContact';
 import {StarterMageSignatures} from './starterMageSignatures';
@@ -21,7 +22,7 @@ import {drawStarterMageBolt} from './starterMageProjectiles';
 import {drawStarterRimeNeedle} from './starterRimeNeedle';
 import {enemyGroundCue,enemyBodyTell} from './enemyTellPresentation';
 import {frostCampGrip} from './frostCampGrip';
-import {cleanNormalContact,contactRays,normalBladeStrip,type SteelContact} from './normalBladeStyle';
+import {cleanNormalContact,contactRays,normalBladeStrip,normalBladeStyle,steelInbetweens,type SteelContact} from './normalBladeStyle';
 import {mirrorCrossEdges,mirrorCrossInk,quietFrostEdges,quietFrostReceipt,type MirrorCrossInk,type QuietFrostStep} from './quietFrostStep';
 import {cinderSettleDust,footworkStrokes,frostSolePrint,SwordBrakePrint,type GroundPrint} from './skillFootwork';
 import { actorGeometry,actorHand } from '../animation/ActorView';
@@ -220,7 +221,7 @@ export class CombatEffects{
     for(const e of events){
       const x=e.x??0,y=e.y??0,z=e.z??0,py=y-z,dir=e.dir??1,h=e.heavy===true,tag=e.element||'physical',col=colorOf(e.color,tag);
       this.vfxPool?.consume(e,this.settings.effects,this.settings.reducedFlash,this.settings.damageNumbers!==false,authoredCast);
-      const painted=this.skillSpectacle?.consume(e,this.latest?.width??1280,this.settings)===true||
+      const painted=drawnCarrierEvent(e)||this.skillSpectacle?.consume(e,this.latest?.width??1280,this.settings)===true||
         this.paintedEffects?.consume(e,this.latest,this.settings)===true;
       if(e.type==='phase'&&this.settings.effects){
         const soft=this.settings.reducedFlash?.58:1;
@@ -259,7 +260,6 @@ export class CombatEffects{
           else if(e.moveId==='cinder_slash')add(8,x+dir*88,py-63,239,112,-dir*.27,dir*31,-9);
           else if(e.moveId==='sky_break')add(6,x+dir*67,py-99,111,245,dir*.13,dir*5,-37);
           else if(e.moveId==='ashen_step')add(12,x+dir*124,py-51,299,75,0,dir*50,0);
-          else if(e.moveId==='reed_wave')add(13,x+dir*104,py-48,224,164,dir*.12,dir*63,0);
         }
       }
       if(e.type==='kill'&&e.kind==='grunt'&&this.settings.effects){
@@ -418,6 +418,9 @@ export class CombatEffects{
           this.stamp(14,cx,cy-61,58,104,.27,1150,{growth:.16});
         }
       }else if(e.type==='zone'&&e.phase==='pulse'){
+        // Its active field already opens the jets. A second detached stock
+        // flare used to mask both the target's launch and the spent coals.
+        if(drawnCarrierEvent(e))continue;
         const r=e.radius??72,kind=e.kind||'';
         if(kind==='shatter'){
           this.stamp(5,x,y-29,94,86,.25,1670,{growth:.42,dy:-8});
@@ -869,6 +872,7 @@ export class CombatEffects{
   }
   private drawField(z:ZoneViewState,frame:CombatSnapshot,live:Set<number>):void{
     live.add(z.id);if(z.team==='enemy'){this.warningZone(z);return;}
+    if(z.sourceMove==='hearth_pillar'&&z.kind==='pillar'){drawHearthField(this.ground,z,this.settings);return;}
     const g=this.ground,x=z.x,y=z.y,r=Math.max(9,z.radius),t=frame.time,c=colorOf(z.color,z.element),kind=z.kind;
     if(isIceMirrorShell(z,frame.player)){
       drawIceMirrorShell(g,z,frame.player,t,this.mirrorCaughtAt,this.settings);return;
@@ -1046,17 +1050,27 @@ export class CombatEffects{
     }
   }
   private drawBlade(a:ActorViewState):void{
-    const act=a.action,motion=act&&bladeForMove(act.id),hand=actorHand(this.scene,a.uid);
-    if(!act||act.id==='heel_break'||act.phase!=='active'||!motion?.blade||!hand){this.bladeHistory=undefined;return;}
+    const act=a.action,motion=act&&bladeForMove(act.id);
+    const normal=act&&normalBladeStyle(act.id);
+    if(!act||act.id==='heel_break'||!motion?.blade||(act.phase!=='active'&&!(normal&&act.phase==='startup'))){this.bladeHistory=undefined;return;}
+    const drawn=normal&&actorGeometry(this.scene,a.uid)?.inkSockets;
+    const hand=drawn?{x:drawn.hand.x,y:drawn.hand.y,tipX:drawn.tip.x,tipY:drawn.tip.y}:actorHand(this.scene,a.uid);
+    if(!hand){this.bladeHistory=undefined;return;}
+    const p={x:hand.tipX,y:hand.tipY,hx:hand.x,hy:hand.y};
+    if(act.phase==='startup'){
+      // Last preparation only: no blade trail for a cancelled windup.
+      this.bladeHistory={move:act.id,elapsed:act.elapsed,points:[p]};return;
+    }
     if(!this.bladeHistory||this.bladeHistory.move!==act.id||act.elapsed<this.bladeHistory.elapsed){
       this.bladeHistory={move:act.id,elapsed:-1,points:[]};
     }
     const history=this.bladeHistory;
     if(act.elapsed>history.elapsed+1e-6){
-      // These are the actual image sockets from each simulation tick, including
-      // root motion. Rebuilding an old curve at today's root makes dashes detach.
-      history.points.push({x:hand.tipX,y:hand.tipY,hx:hand.x,hy:hand.y});
-      if(history.points.length>5)history.points.shift();history.elapsed=act.elapsed;
+      const old=history.points.at(-1);
+      if(old&&normal)history.points.push(...steelInbetweens(act.id,old,p));
+      history.points.push(p);
+      if(history.points.length>5)history.points.splice(0,history.points.length-5);
+      history.elapsed=act.elapsed;
     }
     const regular=normalBladeStrip(act.id,history.points);
     if(regular){
@@ -1093,9 +1107,12 @@ export class CombatEffects{
     shotIds.clear();fieldIds.clear();
     this.flightWake?.begin();
     for(const b of frame.projectiles){
+      if(b.starterReedWave&&b.life>0){
+        drawLiveStarterWave(this.ink,b,this.settings.reducedFlash||!this.settings.effects);
+        continue;
+      }
       this.flightWake?.draw(b,dt,this.settings);
       this.drawShot(b,shotIds,dt);
-      if(b.starterReedWave&&b.life>0)drawLiveStarterWave(this.ink,b,this.settings.reducedFlash||!this.settings.effects);
     }
     this.flightWake?.end();
     for(const [id,item] of this.shots)if(!shotIds.has(id)){this.release(item.im);this.shots.delete(id);}
@@ -1234,6 +1251,10 @@ export class CombatEffects{
       else for(const mark of traces)light(this.ground,mark.points,mark.width,mark.color,mark.alpha);
     }
     this.starterSword?.draw(this.ink,this.ground,frame.time,this.settings,runner);
+    if(runner.action?.phase==='startup'&&(runner.action.id==='reed_wave'||runner.action.id==='hearth_pillar')){
+      const geometry=actorGeometry(this.scene,runner.uid);
+      drawCastSource(this.ink,runner,geometry?.inkSockets??geometry,this.settings);
+    }
     this.starterMage?.draw(this.ink,frame,this.settings);
     const starter=this.starterContacts;
     if(starter)for(let i=starter.length-1;i>=0;i--){

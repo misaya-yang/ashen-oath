@@ -325,6 +325,21 @@ export class Soundscape{
       const key=e.type+':'+(e.phase||'')+':'+(e.element||'')+':'+(e.actorId||'')+':'+kind;
       if(e.time-(this.last.get(key)??-9)<.033)continue;
       this.last.set(key,e.time);
+      if(e.actorId==='player'&&e.moveId==='reed_wave'){
+        if(e.type==='action'&&e.phase==='strike')continue;
+        if(e.type==='projectile'&&e.phase==='release'&&e.data?.manualLane!==true){
+          this.rustle(830,3280,.095,.117,1.46);this.note(682,448,.104,.037,'sine');continue;
+        }
+      }
+      if(e.actorId==='player'&&e.moveId==='hearth_pillar'){
+        if(e.type==='action'&&e.phase==='start'){this.rustle(428,1255,.092,.072,.83);continue;}
+        if(e.type==='action'&&e.phase==='strike')continue;
+        if(e.type==='zone'&&e.kind==='pillar'){
+          if(e.phase==='mark')this.rustle(290,650,.117,.061,1.18);
+          if(e.phase==='pulse')this.rustle(630,2160,.171,.149,.78);
+          continue;
+        }
+      }
       const authoredSword=e.actorId==='player'&&!!e.moveId&&(/^ground_[1-6]$/.test(e.moveId)||e.moveId==='sword_heavy');
       if(e.actorId==='player'&&e.type==='action'&&e.phase==='strike'&&e.moveId){
         if(e.kind==='profession-collapse'&&Object.hasOwn(collapseCasts,e.moveId)){
@@ -353,10 +368,11 @@ export class Soundscape{
           this.note(311,466,.35,.075,'triangle',.079);
           this.rustle(480,1860,.31,.11,1.1);
         }else if(e.phase==='finisher'){
-          const broke=events.some(hit=>hit.type==='hit'&&hit.moveId===e.moveId&&hit.data?.impact==='break');
-          this.playImpactPunch('ultimate',false,true,broke);
+          const contacts=events.filter(hit=>hit.type==='hit'&&hit.actorId===e.actorId&&hit.moveId===e.moveId
+            &&hit.time===e.time&&hit.targetId&&(hit.amount??0)>0&&hit.data?.sharedImpact===true);
+          if(contacts.length)this.playImpactPunch('ultimate',false,true,contacts.some(hit=>hit.data?.impact==='break'));
           this.rustle(2860,180,.34,.31,1.2);
-          this.note(81,25,.48,.28,'sine',.025);
+          if(contacts.length)this.note(81,25,.48,.28,'sine',.025);
         }
         continue;
       }

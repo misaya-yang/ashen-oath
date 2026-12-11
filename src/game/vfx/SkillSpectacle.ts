@@ -19,7 +19,7 @@ type Cue=readonly [Cel, Choreography, number];
 // Cast accents establish the weapon or element at its source. Ground spells
 // get their main image from the later zone receipt, at the actual effect center.
 const strikes:Readonly<Record<string,Cue>>={
-  ground_6:['tide','cut',175],air_3:['rupture','cut',149],sword_heavy:['arc','cut',185],
+  air_3:['rupture','cut',149],sword_heavy:['arc','cut',185],
   ashen_step:['tide','rush',166],grave_dive:['rupture','cut',191],root_shatter:['rupture','cut',184],
   silent_wheel:['tide','cut',186],sun_fall:['verdict','rise',214],sword_comet:['arc','cut',170],
   aux_heel_quake:['rupture','cut',192],paladin_normal_6:['arc','cut',182],paladin_charge:['phoenix','rush',176],
@@ -123,15 +123,8 @@ export class SkillSpectacle {
         this.add(lead,x+dir*78,y-105,306*s,185*s,.39,.90,dir,behindActors,-dir*.22,dir*154,-16,.30,0,dir*.17);
         break;
       case 'crest':
-        // The sword's water dragon is already a signature. Ink its forward
-        // crest rather than erasing the creature to make room for new art.
-        if(id==='reed_wave'&&typeof lead!=='string'){
-          this.add(c,x+dir*105,y-120,358,293,.48,.91,dir,behindActors,.15*dir,dir*146,-30,.21,0,-dir*.28);
-          this.add(lead,x+dir*137,y-65,322,192,.41,.92,dir,aboveActors,-dir*.17,dir*91,-8,.22,.016,dir*.20);
-        }else{
-          this.add(lead,x+dir*105,y-120,358,293,.48,.94,dir,behindActors,.15*dir,dir*146,-30,.21,0,-dir*.28);
-          this.add('tide',x+dir*146,y-35,413,113,.41,.76,dir,aboveActors,-dir*.07,dir*88,-6,.20,.034);
-        }
+        this.add(lead,x+dir*105,y-120,358,293,.48,.94,dir,behindActors,.15*dir,dir*146,-30,.21,0,-dir*.28);
+        this.add('tide',x+dir*146,y-35,413,113,.41,.76,dir,aboveActors,-dir*.07,dir*88,-6,.20,.034);
         break;
       case 'spiral':
         for(let i=0;i<2;i++){

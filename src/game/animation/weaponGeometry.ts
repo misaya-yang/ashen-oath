@@ -75,6 +75,11 @@ function motion(id:string):Timeline {
 // Each entry is an authored sequence, not a playback-speed variant of J.
 // Contacts remain the painted blade frames: renderer and collision query the same track.
 const specials: Partial<Record<string,Timeline>>={
+  reed_wave:{
+    startup:[{t:0,art:pose('charge',2)},{t:.48,art:pose('skill_wave',1)}],
+    active:motion('skill_wave').active,
+    recovery:[{t:0,art:pose('skill_wave',3)},{t:.42,art:pose('recover',1)},{t:.77,art:pose('recover',3)}],
+  },
   ground_3:{
     startup:[{t:0,art:pose('step_thrust_03_v22',0)},{t:.40,art:pose('step_thrust_03_v22',1)}],
     active:[{t:0,art:pose('step_thrust_03_v22',1)},{t:.20,art:pose('step_thrust_03_v22',2)}],

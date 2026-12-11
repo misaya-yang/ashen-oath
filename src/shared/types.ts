@@ -101,6 +101,9 @@ export interface ProjectileViewState extends Vec3 {
 export type ProfessionZonePaint='paladin-banner'|'priest-banner'|'assassin-echo'|'guardian-shell';
 export interface ZoneViewState {
  id: number; owner: string; team: 'player' | 'enemy'; kind: string; element: Element;
+ sourceMove?: string;
+ /** Fixed spell source, measured at the committed release (not the caster's later location). */
+ ignitionFrom?: Vec3;
  x: number; y: number; radius: number; width: number; depth: number; dir: Direction;
  life: number; duration: number; delay: number; progress: number; active: boolean; color: string;
  safe?: boolean; targetX?: number; targetY?: number; painting?:ProfessionZonePaint;

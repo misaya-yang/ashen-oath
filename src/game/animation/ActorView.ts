@@ -22,6 +22,11 @@ import {WAVE_ENTER_SECONDS} from '../combat/encounterFlow';
 
 const clamp = (v:number, min=0, max=1) => Math.max(min,Math.min(max,v));
 const outlineOffsets=[[1,0],[-1,0],[0,1],[0,-1]] as const;
+// Lean, follow-through and compression of the six authored ground strokes.
+const groundBody:Record<string, readonly [number,number,number]>={
+  ground_1:[-.075,.055,.047],ground_2:[.082,-.067,.045],ground_3:[-.052,.044,.081],
+  ground_4:[.094,-.093,.058],ground_5:[-.093,.083,.052],ground_6:[-.134,.102,.085],
+};
 const lightOutlineOffsets=[[1,1],[-1,-1]] as const;
 export function heroClip(a: ActorViewState): string {return a.classId === 'mage' ? mageClip(a) : swordClip(a);}
 type XY={x:number;y:number};
@@ -29,6 +34,8 @@ export interface RenderCoords {x:number;y:number;z:number}
 export interface ActorGeometry{
   /** Logical rig identity, not a claim about the GPU texture. */
   texture:string;frame:number;gpuTexture:string;gpuFrame:string;gpuSourceIndex:number;clip:string;footX:number;footY:number;originX:number;originY:number;scale:number;dir:Direction;
+  /** Optional final pixel-space contacts for drawing only. Never used to resolve damage. */
+  inkSockets?:{hand:XY;tip:XY;emit:XY};
   hand:XY;tip:XY;emit:XY;source:{hand:Point;tip:Point;emit:Point};
 }
 const playerBodies=new WeakMap<Phaser.Scene,BodySample>();
@@ -337,12 +344,19 @@ export class ActorView{
     if(illustrated&&a.statuses.stealth>0&&!a.dead)this.sprite.setAlpha(this.sprite.alpha*.52);
     const weak=this.scene.registry.get('ash:reducedFlash')===true;
     let sx=1,sy=1,turn=0,jiggle=0,jiggleY=0;
-    if(!a.dead&&a.team==='player'&&a.classId==='swordsman'&&a.action&&/^ground_[1-6]$/.test(a.action.id)){
-      if(a.action.phase==='startup')turn=-.11*a.action.dir;
-      if(a.action.phase==='active'){sx=1.06;sy=.94;turn=.062*a.action.dir;}
-      if(a.action.phase==='recovery'){
-        const t=clamp((a.action.elapsed-a.action.startup-a.action.active)/.12);
-        turn=-.048*(1-t)*a.action.dir;
+    const stroke=a.action&&a.team==='player'&&!a.dead?groundBody[a.action.id]:undefined;
+    if(stroke&&a.action){
+      const act=a.action,[lean,cut,weight]=stroke;
+      if(act.phase==='startup'){
+        const draw=clamp(act.elapsed/Math.max(.001,act.startup));
+        turn=lean*(.28+.72*Math.sin(draw*Math.PI/2))*act.dir;
+      }else if(act.phase==='active'){
+        const t=clamp((act.elapsed-act.startup)/Math.max(.001,act.active));
+        const press=1-.45*t;
+        sx=1+weight*press;sy=1-weight*press;turn=cut*act.dir*press;
+      }else{
+        const t=clamp((act.elapsed-act.startup-act.active)/Math.max(.001,act.recovery));
+        turn=cut*act.dir*(1-t)*(.55-.66*Math.sin(Math.PI*t));
       }
     }
     if(illustrated){
@@ -429,6 +443,16 @@ export class ActorView{
     this.sprite.setPosition(x+jiggle,y+jiggleY-(1-entry)*12).setScale(k*sx*(.95+.05*entry),k*sy*(.90+.10*entry));
     const visualTurn=rotation+turn;
     if(this.spriteRotation!==visualTurn){this.sprite.setRotation(visualTurn);this.spriteRotation=visualTurn;}
+    // Ink follows the final sprite (including mirrored lean and impact squash).
+    // Keep authored sockets above immutable for physics, aim and diagnostics.
+    if(stroke||a.action?.id==='reed_wave'||a.action?.id==='hearth_pillar'){
+      const g=poses.get(this.scene)!.get(this.uid)!,cs=Math.cos(visualTurn),sn=Math.sin(visualTurn);
+      const display=(point:Point):XY=>{
+        const lx=sign*(point[0]-ax)*this.sprite.scaleX,ly=(point[1]-ay)*this.sprite.scaleY;
+        return {x:this.sprite.x+lx*cs-ly*sn,y:this.sprite.y+lx*sn+ly*cs};
+      };
+      g.inkSockets={hand:display(m.hand),tip:display(m.tip),emit:display(m.emit)};
+    }
     const flashDur=impact?impact.feel.flashFrames/60:0;
     const shouldFlash=!!impact&&impactAge<flashDur&&impact.feel.flashMode==='target'&&!a.dead;
     const afterGlint=!!impact&&!shouldFlash&&impactAge<flashDur+.035&&impact.feel.flashMode==='target'&&!a.dead;

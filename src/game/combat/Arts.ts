@@ -583,7 +583,7 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
   const fuel=s.id==='ash_carpet'?{left:n,spent:false}:undefined;
   const duration=Math.max(delay+.14,s.duration??delay+.20),interval=s.interval??(n>1?(duration-delay-.075)/(n-1):duration);
   const areaKind=s.style==='dive'?'plunge':s.style==='rupture'?'rupture':meteor?'meteor':effect;
-  const zone=fx.zone({...stamp,kind:areaKind,painting:s.style==='shadow-echo'?'assassin-echo':undefined,x:center.x,y:center.y,radius:r,depth:r*.60,delay,duration,count:n,interval,
+  const zone=fx.zone({...stamp,kind:areaKind,...(s.id==='hearth_pillar'?{ignitionFrom:emitter()}:{}),painting:s.style==='shadow-echo'?'assassin-echo':undefined,x:center.x,y:center.y,radius:r,depth:r*.60,delay,duration,count:n,interval,
     cancel:spin?()=>p.action?.id!==s.id:fuel?()=>fuel.spent:undefined,
     every:dt=>{
       if(spin){zone.x=p.x;zone.y=p.y;}

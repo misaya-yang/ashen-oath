@@ -15,6 +15,24 @@ type Style=(typeof normal)[NormalMove];
 export const normalBladeStyle=(id:string|undefined):Style|undefined=>
  id&&Object.hasOwn(normal,id)?normal[id as NormalMove]:undefined;
 
+// Fill just the interval between two actually rendered cels. The hand
+// translates with the root. A jab keeps a straight edge; cuts rotate around
+// the hand instead of drawing a chord through the wielder's body.
+export function steelInbetweens(id:string,before:BladeInkSample,after:BladeInkSample):BladeInkSample[]{
+ const q=normalBladeStyle(id);if(!q)return [];
+ const x0=before.x-before.hx,y0=before.y-before.hy,x1=after.x-after.hx,y1=after.y-after.hy;
+ const a0=Math.atan2(y0,x0),turn=Math.atan2(x0*y1-y0*x1,x0*x1+y0*y1);
+ const radius0=Math.hypot(x0,y0),radius1=Math.hypot(x1,y1);
+ const paint=Math.min(4,Math.ceil(Math.abs(turn)/.43));
+ if(paint<2||Math.hypot(after.hx-before.hx,after.hy-before.hy)>180)return [];
+ return Array.from({length:paint-1},(_,i)=>{
+   const t=(i+1)/paint,hx=before.hx+(after.hx-before.hx)*t,hy=before.hy+(after.hy-before.hy)*t;
+   if(q.kind==='thrust')return {hx,hy,x:before.x+(after.x-before.x)*t,y:before.y+(after.y-before.y)*t};
+   const r=radius0+(radius1-radius0)*t,angle=a0+turn*t;
+   return {hx,hy,x:hx+r*Math.cos(angle),y:hy+r*Math.sin(angle)};
+ });
+}
+
 export function normalBladeStrip(id:string,samples:readonly BladeInkSample[]){
  const q=normalBladeStyle(id);if(!q||!samples.length)return undefined;
  const raw=samples.slice(-q.tail),fresh=raw.at(-1)!;

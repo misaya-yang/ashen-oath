@@ -315,6 +315,13 @@ const normalMageSettles:Readonly<Partial<Record<string,RigPose>>>={
   mage_orb:{sheet:mageSheet('field'),index:0,physicalZ:false},
 };
 export function samplePaintedMage(a:ActorViewState,clip:string,stride:number,landing?:FrostStepLanding,sparkLinked=false,mirrorBeat?:MirrorBeat):RigPose{
+  const action=a.action;
+  if(action?.id==='hearth_pillar'&&clip==='pillar'){
+    const u=phaseUnit(action);
+    if(action.phase==='startup')return {sheet:mageSheet(u<.42?'charge':'pillar'),index:u<.42?1:0,physicalZ:false};
+    if(action.phase==='active')return {sheet:mageSheet('pillar'),index:u<.40?1:2,physicalZ:false};
+    return {sheet:mageSheet(u<.38?'pillar':'field'),index:u<.38?2:u<.72?1:0,physicalZ:false};
+  }
   if(clip==='mirror-shell'&&a.action?.id==='ice_mirror'&&mirrorBeat)return iceMirrorPose(a.action,mirrorBeat);
   if(clip==='storm-lance'&&a.action?.id==='storm_lance')return stormLancePose(a.action);
   if((clip==='ember-lob'||clip==='ember-bank')&&a.action?.id==='ember_orb')return emberBeadPose(a.action,a.z);
@@ -354,6 +361,7 @@ export function samplePaintedMage(a:ActorViewState,clip:string,stride:number,lan
   return {sheet:s,index:i,physicalZ:clip==='jump'||clip==='air'||clip==='land'};
 }
 export function mageReleaseSocket(moveId:string,variant?:ActionView['variant']):{x:number;z:number}{
+  if(moveId==='hearth_pillar')return localSocket({sheet:mageSheet('pillar'),index:1,physicalZ:false},'emit',MAGE_HEIGHT);
   if(moveId==='cinder_bolt')return localSocket(cinderContact,'emit',MAGE_HEIGHT);
   if(moveId==='spark_chain')return localSocket(sparkStaffContact,'emit',MAGE_HEIGHT);
   if(moveId==='storm_lance')return localSocket(lanceCast,'emit',MAGE_HEIGHT);
