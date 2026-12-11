@@ -23,7 +23,10 @@ with sync_playwright() as w, w.chromium.launch(executable_path=a.chrome,args=['-
             ctx.add_init_script(f"localStorage.setItem('ashen_oath_v2',{json.dumps(fixture)});")
             pg=ctx.new_page(); errors=[]
             pg.on('pageerror',lambda e:errors.append(str(e)))
-            pg.goto(a.url,wait_until='networkidle');pg.locator('#continueGame').click()
+            pg.on('response',lambda r:errors.append(r.url) if r.status>=400 else None)
+            pg.goto(a.url,wait_until='networkidle')
+            build=pg.locator('[data-running-build]').get_attribute('data-running-build')
+            pg.locator('#continueGame').click()
             pg.wait_for_function("window.__ASHEN__?.snapshot().scene==='Town'")
             pg.keyboard.press('Tab')
             pg.get_by_role('region',name='世界地图').wait_for()
@@ -33,7 +36,7 @@ with sync_playwright() as w, w.chromium.launch(executable_path=a.chrome,args=['-
             expect(pg.locator('#enterDungeon')).to_be_enabled()
             hint.scroll_into_view_if_needed();expect(hint).to_be_in_viewport()
             pg.screenshot(path=a.out/f'{dungeon}.jpg',type='jpeg',quality=82)
-            data[dungeon]={'source':source,'brief':hint.inner_text(),'build':pg.locator('[data-running-build]').get_attribute('data-running-build'),'errors':errors}
+            data[dungeon]={'source':source,'brief':hint.inner_text(),'build':build,'errors':errors}
             pg.locator('[data-dungeon=rootcourt]').click()
             expect(pg.locator('[data-field-intel]')).to_have_count(0)
             assert not errors,errors
