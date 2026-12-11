@@ -60,8 +60,18 @@ def replay(browser,url,out,legacy=False):
             p.clock.run_for(1400)
             awake_cd_after_jumps=p.evaluate("id=>window.__ASHEN__.snapshot().combat.player.cooldowns[id]??0",move)
             assert awake_cd_after_jumps==0,awake_cd_after_jumps
+            # Retreat instead of using two forward dodges straight into the
+            # starting pack. Hitstun legitimately rejects inputs; use one G at
+            # an observed actionable frame, never retry it or change game state.
+            p.keyboard.down('KeyA')
             edge('ShiftLeft',730,'dodge',(move,));edge('ShiftRight',730,'dodge',(move,))
-            edge('KeyK',800,'parry',(move,));edge('KeyG',1750,move)
+            p.keyboard.up('KeyA');edge('KeyK',450,'parry',(move,))
+            ready="() => {const c=window.__ASHEN__.snapshot().combat,p=c.player;return !p.dead&&!p.action&&!c.hitstop&&p.stagger<=0&&p.z===0;}"
+            for _ in range(90):
+                if p.evaluate(ready):break
+                p.clock.run_for(17)
+            assert p.evaluate(ready),'No actionable grounded frame after guard'
+            edge('KeyG',1750,move)
             assert (move,'formation') in actions[-1]['new']
             p.screenshot(path=str(out/'vault-controls.jpg'),type='jpeg',quality=83)
         p.locator('.field-links').get_by_role('button',name='查看战斗手札').click()
