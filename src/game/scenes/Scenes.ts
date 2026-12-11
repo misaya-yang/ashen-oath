@@ -326,7 +326,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
     }
     if(!visible&&mark.image?.texture.key==='prop:vault-chest'){
      mark.image.setTexture('prop:vault-chest-open').setDisplaySize(94,94);
-     mark.label.setText('烛匣已取');
+     mark.label.setText(i.id==='field-dressing'?'伤药已取':'烛匣已取');
     }
    }
    const goal=visible||openedDesk?1:.45;
@@ -336,9 +336,10 @@ abstract class ExpeditionScene extends Phaser.Scene{
     else mark.image.setAlpha(openedChest?1:goal);
    }
    mark.label.setAlpha(visible?1:.38);
-   const dist=Math.hypot(p.x-i.x,(p.y-i.y)*1.32);
+   // Use the same ellipse for an object prompt and its Campaign interaction.
+   const dist=Math.hypot(p.x-i.x,(p.y-i.y)*(i.kind==='object'?1.5:1.32));
    if(mark.firstThreshold)i.entryRequiresUse=mark.firstThreshold.sample(!!i.open,dist<43)||undefined;
-   if(visible&&dist<distance){nearest=i;distance=dist;}
+   if(visible&&dist<distance&&(i.kind!=='object'||dist<=115)){nearest=i;distance=dist;}
    if(mark.doorArt&&mark.image){
     const paint=i.open?'prop:vault-portal-open':'prop:vault-portal-locked';
     if(mark.image.texture.key!==paint)mark.image.setTexture(paint).setDisplaySize(90,98);
