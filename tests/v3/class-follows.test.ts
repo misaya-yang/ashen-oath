@@ -66,9 +66,10 @@ describe('six paid profession follow-throughs',()=>{
   expect(Math.abs(back.retreatY-back.originY)).toBeLessThan(Math.abs(out.retreatY-out.originY)-12);
  });
  it('guardian trades actual remaining ward and the launch/wake for a grounded, higher-poise push',()=>{
-  function trial(catchHit:boolean,forward:boolean){
+  function trial(catchHit:boolean,forward:boolean,priorShell=false){
    const r=refs('guardian',[[357,447]]);
    try{
+    if(priorShell){r.p.statuses.ward=r.p.maxHp*.45;r.p.statuses.wardTime=4;}
     r.tap('KeyI');r.wait(()=>r.p.statuses.ward>0,'no paid shell');r.step(28);
     if(catchHit)r.sim.hit(r.p,{attacker:r.enemy,move:'test-physical',element:'physical',dir:-1,amount:12,poise:1});
     const prior=r.p.statuses.ward,poise=r.enemy.poise;
@@ -79,7 +80,7 @@ describe('six paid profession follow-throughs',()=>{
   const drive=trial(true,true),normal=trial(true,false),untouched=trial(false,true);
   expect(drive.prior).toBeGreaterThan(0);expect(drive.ward).toBe(0);expect(drive.link?.kind).toBe('ward-drive');
   expect(drive.poise).toBeGreaterThan(normal.poise*1.3);expect(drive.v).toBeGreaterThan(250);expect(drive.z).toBe(0);
-  expect(normal.z).toBeGreaterThan(0);expect(normal.ward).toBeGreaterThan(0);expect(untouched.link).toBeUndefined();
+  expect(normal.z).toBeGreaterThan(0);expect(normal.ward).toBeGreaterThan(0);expect(untouched.link).toBeUndefined();expect(trial(true,true,true).link).toBeUndefined();
  });
  it('priest plants the hammer in the hook landing pocket, giving up its advancing outer fronts',()=>{
   function trial(planted:boolean){

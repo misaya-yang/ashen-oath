@@ -15,7 +15,8 @@ export class ClassFollows{
  private credited=new WeakSet<Action>();
  private wardUntil=0;
  clear(){this.last=undefined;this.wardUntil=0;this.credited=new WeakSet();}
- openWard(now:number,duration:number){this.wardUntil=now+duration;}
+ retireWard(){this.wardUntil=0;if(this.last?.kind==='ward-drive')this.last=undefined;}
+ openWard(now:number,duration:number){this.retireWard();this.wardUntil=now+duration;}
  ward(now:number,p:ActorViewState,attacker:ActorViewState,absorbed:number){
    if(p.profession==='guardian'&&now<this.wardUntil&&absorbed>0&&p.statuses.ward>0){
      this.last={kind:'ward-drive',target:attacker,ground:foot(attacker),from:foot(p),until:Math.min(now+1.6,this.wardUntil)};

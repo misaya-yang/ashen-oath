@@ -841,6 +841,7 @@ export class CombatSystem implements CombatPort,Arena {
       }
       const a=this.begin(m,face,s,!!c.x),rank=a.rank;
       if(s.ultimate){
+        if(s.id==='guardian_awakening')this.classFollows.retireWard();
         this.awakening={action:a,tick:0,beat:0};p.invulnerable=Math.max(p.invulnerable,STEP*2);
         this.emit('action',{...foot(p),actorId:p.uid,moveId:s.id,kind:'awakening',phase:'formation',dir:face,duration:combatBalance.awakening.durationFrames*STEP});
       }
@@ -1068,8 +1069,11 @@ export class CombatSystem implements CombatPort,Arena {
           p.x=clamp(p.x+a.chargeX/n*167,38,this.width-38);p.y=clamp(p.y+a.chargeY/n*108,332,566);
           this.emit('action',{...a.start,actorId:p.uid,moveId:m.id,phase:'blink',targetX:p.x,targetY:p.y});
         }else if(a.spell&&!a.spell.ultimate){
+          const wall=a.spell.id==='guardian_wall',priorWard=wall?(p.statuses.ward||0):0;
           releaseArt(this,this.fx,a,this.book);
-          if(a.spell.id==='guardian_wall')this.classFollows.openWard(this.time,a.spell.duration??4);
+          // Adding the wall underneath a stronger existing shell is not a
+          // new source of absorption for the shield-drive trade.
+          if(wall){if(p.statuses.ward>priorWard)this.classFollows.openWard(this.time,a.spell.duration??4);else this.classFollows.retireWard();}
         }
       }
       if(a.released&&(m.blade||a.spell?.effect==='dash')&&a.previousSweep<1){
