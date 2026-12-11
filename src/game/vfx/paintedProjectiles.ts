@@ -43,7 +43,7 @@ const artFamilies=new Map<string, keyof typeof flightPaint>([
   ['rime_bolt','winter'],['cinder_bolt','ember'],['guardian_boomerang','shield'],['elementalist_lance','frost'],
   ['elementalist_orb','fire'],['ember_orb','fire'],['paladin_flame','holy'],
   ['reed_wave','tide'],['returning_wave','tide'],['shore_break','tide'],
-  ['assassin_fan','blade'],['swallow_blades','blade'],['needle_rain','blade'],['sword_recall','blade'],['aux_wandering_edges','blade'],
+  ['assassin_fan','blade'],['swallow_blades','blade'],['needle_rain','blade'],['sword_recall','blade'],
   ['ember_lance','steel'],['storm_lance','thunder'],['arc_gate','thunder'],
   ['glacier_fan','winter'],['glass_orbit','winter'],['kiln_fan','ember'],['aux_brazier_fan','ember'],['ember_hook','steel'],['aux_coal_hook','steel'],
 ]);

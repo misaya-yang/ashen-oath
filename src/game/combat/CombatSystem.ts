@@ -1,7 +1,7 @@
 import {hitFeel,hitFeelRules,impactLevel,knockbackVelocity,type HitFeel} from '../feel/hitFeel';
 import {ArtWeaveRhythm} from './ArtWeave';
 import {bloodMoonMove,combatBalance} from '../../data/combatBalance';
-import {auxiliaryArts,auxiliaryStart} from '../../data/auxiliaryArts';
+import {auxiliaryArts,auxiliaryStart,closeFollowArt} from '../../data/auxiliaryArts';
 import {manualProfessionSkill, professionChargedArts, PROFESSIONS, PROFESSION_RULES} from '../../data/professions';
 import {canPayProfessionArt, professionAwakeningStrike, professionDamage, professionIncoming, professionLeech, reactToElement} from './ProfessionCombat';
 import {GUARD_REACTION} from '../animation/guardReaction';
@@ -56,6 +56,7 @@ export class CombatSystem implements CombatPort,Arena {
   private readonly finisherLoad=new WeakMap<Action,number>();
   private readonly lampSteps=new WeakMap<Action,{dx:number;dy:number;target:string}>();
   private readonly groundedConfirmActions=new WeakSet<Action>();
+  private readonly closeFollowContacts=new WeakSet<Action>();
   // The source action survives delayed projectiles. A later cast with the
   // same move ID, or a second body in the sweep, is not another paid contact.
   private readonly relicOathContacts=new WeakSet<Action>();
@@ -592,6 +593,12 @@ export class CombatSystem implements CombatPort,Arena {
     }
     if((k==='jump'&&p.z>0)||(k==='dodge'&&p.cooldowns.dodge>0)||(k==='parry'&&p.cooldowns.parry>0))return false;
     if(m&&p.statuses.cleanStep>0&&['dodge','mage_blink'].includes(m.motion.id)&&m.age>=.15&&(k==='light'||k==='skill'))return true;
+    if(m?.motion.id===closeFollowArt&&(k==='light'||k==='heavy'||k==='skill')){
+      // Spend the remainder of this slash on a miss or an intact guard.
+      // A confirmed cut earns only the quick J continuation, not a free spell cancel.
+      return m.age+1e-6>=lengthOf(m.motion)||
+        k==='light'&&this.closeFollowContacts.has(m)&&canCancel(m.motion,m.age,true,k,false);
+    }
     if(k==='light'&&m){
       if(m.motion.family==='charge')return false;
       // A fresh tap can follow a whiff when its last contact frame has run.
@@ -1403,6 +1410,8 @@ export class CombatSystem implements CombatPort,Arena {
         const action=this.current;
         // Guard contact keeps its chip, tempo and sword Qi. Only a real hit
         // or a newly broken guard earns this action's special Q follow-up.
+        if(action&&h.sourceAction===action&&h.attacker===p&&h.move===closeFollowArt&&(!blocked||brokePoise)&&actual>0)
+          this.closeFollowContacts.add(action);
         if(action&&h.attacker===p&&action.motion.id===h.move&&h.move.startsWith('ground_')&&(!blocked||brokePoise))
           this.groundedConfirmActions.add(action);
         if(action&&action.motion.id===h.move&&action.motion.blade&&this.book.classId==='swordsman'&&action.hitIds.size===0)p.statuses.swordQi=Math.min(3,(p.statuses.swordQi||0)+1);

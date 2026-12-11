@@ -3,6 +3,7 @@ import type {ClassId, PlayerLoadout, SkillDefinition} from '../shared/types';
 
 export const auxiliaryControls=['slot5','slot6','slot7'] as const;
 export const auxiliaryStart=5;
+export const closeFollowArt='aux_wandering_edges';
 
 export const starterArtFootprints={
   cinderSlash:{sectorSlope:.78,nearDepth:25,rearAllowance:12,height:88,damage:.62,poise:.65,knock:104},
@@ -16,7 +17,7 @@ const auxiliaryPractice:Record<ClassId,readonly SkillDefinition[]>={
   swordsman:[
     practice('aux_coal_hook','拾烬索','ember_hook','把直线上的第一名敌兵拉到挥剑距离，便于挑月浮空。',{power:.85,range:474,width:19,stamina:12,cooldown:4.5,poiseDamage:42}),
     practice('aux_heel_quake','踏烬震','root_shatter','向四周掀起地裂，击退并短暂浮空近处敌人。',{power:1.55,range:214,radius:214,stamina:18,cooldown:6,poiseDamage:47}),
-    practice('aux_wandering_edges','三才飞剑','swallow_blades','从剑锋依次放出三柄飞剑，分别追击前方敌人。',{hits:3,power:1.43,range:505,stamina:14,cooldown:5.5,poiseDamage:27}),
+    practice(closeFollowArt,'贴锋斩','swallow_blades','贴身回斩，不放飞剑。砍中或破盾后可提前用 J 接普攻；挥空或被挡要先收刀。',{effect:'slash',hits:1,interval:undefined,speed:undefined,power:1.82,range:114,width:40,distance:17,stamina:14,cooldown:5.5,poiseDamage:35,role:'贴身接斩'}),
   ],
   mage:[
     practice('aux_brazier_fan','烛火扇','kiln_fan','张开五道火舌扫过前方多条纵深，目标越分散越容易覆盖。',{hits:5,power:1.55,range:440,width:18,spread:.115,mana:13,cooldown:4.5,poiseDamage:24}),
@@ -32,7 +33,7 @@ function practice(id:string,name:string,template:string,description:string,optio
 
 export const auxiliaryPracticeArts=auxiliaryPractice;
 const practiceClips=new Map(Object.values(auxiliaryPractice).flat().map(skill=>[skill.id,skill.artKey!]));
-export const auxiliaryVisualMove=(id:string)=>practiceClips.get(id)??id;
+export const auxiliaryVisualMove=(id:string)=>id===closeFollowArt?'ground_2':practiceClips.get(id)??id;
 
 export function auxiliaryArts(book:PlayerLoadout):readonly SkillDefinition[]{
   const ready=book.skillDefinitions.filter(skill=>skill.kind==='active'&&!skill.ultimate&&

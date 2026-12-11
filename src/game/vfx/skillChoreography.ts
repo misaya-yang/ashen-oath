@@ -49,7 +49,6 @@ const profiles:Readonly<Record<string,Signature>>={
   ashen_step:{opening:'pounce',figure:'tide'},
   reed_wave:{figure:'tide'},
   aux_heel_quake:{figure:'rupture',arrival:'volcano'},
-  aux_wandering_edges:{opening:'shards',figure:'arc'},
   aux_coal_hook:{opening:'sweep',figure:'phoenix',scale:.82},
   cinder_bolt:{opening:'flight',figure:'phoenix',arrival:'ember',scale:.77},
   rime_bolt:{opening:'shards',figure:'ice'},

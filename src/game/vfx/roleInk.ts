@@ -13,7 +13,7 @@ const sword=cells('swordsman'), mage=cells('mage'), oath=cells('paladin'), shade
 // the real skill generates it later at the target.
 export const castInk:Readonly<Partial<Record<string,RoleInk>>>={
   cinder_slash:sword[0],sky_break:sword[1],ashen_step:sword[2],reed_wave:sword[3],
-  returning_wave:sword[3],swallow_blades:sword[4],aux_wandering_edges:sword[4],moon_thrust:sword[2],
+  returning_wave:sword[3],swallow_blades:sword[4],moon_thrust:sword[2],
   cinder_bolt:mage[1],ice_mirror:mage[2],aux_frost_shell:mage[2],arc_gate:mage[0],storm_lance:mage[3],
   paladin_rise:oath[0],paladin_flame:oath[1],paladin_blessing:oath[5],
   assassin_rise:shade[3],assassin_flurry:shade[1],assassin_fan:shade[4],assassin_cross:shade[5],

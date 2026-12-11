@@ -115,10 +115,12 @@ it('The auxiliary quake clears both sides and reaches the deep lane',()=>{
   expect(contacts(events,'aux_heel_quake').sort()).toEqual(['deep','front','rear']);
 });
 
-it('Three auxiliary blades seek three opponents across the far lanes',()=>{
-  const {events}=practice('swordsman','Digit3',[['high',716,364],['mid',754,451],['low',786,527]]);
-  expect(contacts(events,'aux_wandering_edges').sort()).toEqual(['high','low','mid']);
-  expect(events.filter(e=>e.moveId==='aux_wandering_edges'&&e.type==='projectile'&&e.phase==='release')).toHaveLength(3);
+it('the former homing slot only deals damage at the blade, without creating projectiles',()=>{
+  const far=practice('swordsman','Digit3',[['high',716,364],['mid',754,451],['low',786,527]]);
+  const near=practice('swordsman','Digit3',[['steel',435,445],['far',755,445],['other-lane',440,528]]);
+  expect(contacts(far.events,'aux_wandering_edges')).toEqual([]);
+  expect(contacts(near.events,'aux_wandering_edges')).toEqual(['steel']);
+  expect([...far.events,...near.events].filter(e=>e.moveId==='aux_wandering_edges'&&['projectile','zone'].includes(e.type))).toHaveLength(0);
 });
 
 it('The auxiliary fire fan releases five bolts and lands on three spread lanes',()=>{
