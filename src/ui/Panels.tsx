@@ -22,6 +22,7 @@ import {RootImprintChoice} from './RootImprintChoice';
 import {EndingChoice} from './EndingChoice';
 import {runningBuild} from './buildBadge';
 import {keyboardLabel,skillControls,type KeyboardControl} from '../game/combat/bindings';
+import {combatRouteGuide,routeGuideKeys} from './combatRouteGuide';
 import {boundSkillKey,equipmentImpact,equippedImprintTip} from './progressionGuide';
 
 const statusName={locked:'尚无消息',available:'可接取',active:'进行中',ready:'可交付',complete:'已完成'};
@@ -173,9 +174,12 @@ function IceChargeHelp({view}:{view:UiState}){
 
 function Help({view}:{view:UiState}){
  const key=(c:KeyboardControl)=>keyboardLabel(c,runtime.input),light=key('light'),jump=key('jump');
- const state=view.campaign,done=state?.tutorial||[],hero=state?.classId;
- const book=state?.books.mage,needle=hero==='mage'&&book?boundSkillKey(book,'rime_bolt',runtime.input):null;
- const spark=hero==='mage'&&book?boundSkillKey(book,'spark_chain',runtime.input):null;
+ const state=view.campaign,done=state?.tutorial||[],hero=state?.classId,job=state?.profession;
+ const route=job?combatRouteGuide[job]:hero==='mage'?combatRouteGuide.mage:null;
+ const loadout=route&&runtime.campaign?.getLoadout(view.training);
+ const routeKeys=route&&loadout?routeGuideKeys(route,loadout,runtime.input):[];
+ const book=state?.books.mage,needle=!job&&hero==='mage'&&book?boundSkillKey(book,'rime_bolt',runtime.input):null;
+ const spark=!job&&hero==='mage'&&book?boundSkillKey(book,'spark_chain',runtime.input):null;
  const swordKeys=[
   [light,'点按立即出刀；续按蓄力，松开出重斩或剑潮。第四刀可挑空'],
   ['双击 '+key('left')+' / '+key('right')+'，再按 '+light,'奔跑中的踏云穿'],
@@ -187,10 +191,10 @@ function Help({view}:{view:UiState}){
  ];
  const keys=[
   [[key('up'),key('left'),key('down'),key('right')].join(' '),'走位 · 上下只用于纵深'],
-  ...(hero==='swordsman'?swordKeys:hero==='mage'?mageKeys:[]),
+  ...(job?[[light,'点按发动职业普攻，方向控制站位']]:hero==='swordsman'?swordKeys:hero==='mage'?mageKeys:[]),
   ['鼠标右键','直接蓄力，不先出轻击'],
   [jump+' / '+key('dodge'),'跳跃 / 闪避'],
-  [key('parry'),'剑士招架 / 法师折镜'],
+  [key('parry'),job?'防御 / 抢反击窗口':'剑士招架 / 法师折镜'],
   [skillControls.slice(0,4).map(key).join(' ')+' / '+key('slot4'),'普通技能 / 觉醒'],
   [skillControls.slice(5).map(key).join(' '),'副栏招式，可直接按键或点击图标施放'],
   [key('heal')+' / '+key('interact'),'饮用圣露 / 交互'],
@@ -203,8 +207,12 @@ function Help({view}:{view:UiState}){
   </div>
   <div className="combat-advice">
    <h3>先打赢一拍</h3>
-   {hero==='swordsman'&&<p>先走到够得着的距离并对齐脚下纵深，{light} 命中再接招。第四刀实际挑起后按 {jump} 追跳，点按 {light} 空连；按住 {light} 结束空连并下劈。</p>}
-   {hero==='mage'&&needle&&spark&&<p>{needle} 凝霜针先留霜标，再接 {spark} 叩星电可跨更远一跳。普攻冰弹只减速，不能替代这个霜标。</p>}
+   {route&&<div data-route-guide={job??'mage'}>
+    <p><strong>{route.title}：</strong>{route.summary}</p>
+    {routeKeys.map(({key,label},i)=><p key={label+i} data-route-action={label}>{key?<kbd>{key}</kbd>:<span>未装配</span>} · {label}</p>)}
+   </div>}
+   {!job&&hero==='swordsman'&&<p>先走到够得着的距离并对齐脚下纵深，{light} 命中再接招。第四刀实际挑起后按 {jump} 追跳，点按 {light} 空连；按住 {light} 结束空连并下劈。</p>}
+   {!job&&hero==='mage'&&needle&&spark&&<p>{needle} 凝霜针先留霜标，再接 {spark} 叩星电可跨更远一跳。普攻冰弹只减速，不能替代这个霜标。</p>}
    <p>弓手已经放箭，就向上或向下换道，再上前。不要用同一套招式硬顶敌人的起手；首领仪式另有具体提示。</p>
   </div>
   <section className="journey-lessons">

@@ -6,6 +6,7 @@ import {BINDINGS,keyLabel,skillControls} from '../game/combat/bindings';
 import {runtime} from '../game/Runtime';
 import {bust,type PathId} from './ProfessionSelect';
 import {Icon} from './components';
+import {combatRouteGuide} from './combatRouteGuide';
 
 // Two actionable opening decisions per discipline. The names/icons/keys are
 // looked up in the actual starting bar, never inferred from class flavour.
@@ -43,6 +44,7 @@ export function JourneyPaths({selected,practice,native,first,onSelect}:{
  const [preview,show]=useState<PathId>('swordsman');
  const chosen=practice?preview:selected,p=pathInfo(chosen);
  const equipped=p.job?[...p.job.skills.slice(0,4),p.job.skills.find(s=>s.ultimate)]:p.base.initialHotbar.map(id=>id?content.skills[id]:null);
+ const route=chosen==='swordsman'?null:combatRouteGuide[chosen];
  const practiceStyle=p.job?.description??(chosen==='mage'?'轻击法弹可以回星辉。再用不同法术试试射程。':'先对齐脚下的线练轻击，再试按住、松手。招式都可在传承里换。');
  return <div className="journey-loadout">
   <div className="muster-list" role="group" aria-label="七种战斗流派">
@@ -62,7 +64,7 @@ export function JourneyPaths({selected,practice,native,first,onSelect}:{
    <img className="muster-portrait" src={bust(chosen)} alt=""/>
    <div className="muster-caption">
     <small>{practice?'演武手札':'出战手札'} <i aria-hidden="true">/</i> {p.style}</small>
-    <h3>{p.name}</h3><p>{practice?practiceStyle:p.lesson}</p>
+    <h3>{p.name}</h3><p>{route?route.summary:practice?practiceStyle:p.lesson}</p>
     {!practice&&<p className="muster-equipped-count">主栏 {equipped.slice(0,4).filter(Boolean).length} 招 <i>·</i> {equipped[4]?'已装觉醒':'觉醒待习'} <i>/</i> 先试这两招</p>}
     {!practice&&<div className="muster-skills" aria-label="开局已装招式">{startingMoves(p).map(({skill,use,key})=>
      <div key={skill.id} data-starting-art={skill.id}><Icon id={skill.icon??skill.id}/>
