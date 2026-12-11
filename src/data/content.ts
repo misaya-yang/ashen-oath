@@ -1,3 +1,4 @@
+import {districtFoes} from './districtRoster';
 import {chapterBossGraph} from './chapterBossMoves';
 import worldData from './world-content.json';
 import combatData from './combat-content.json';
@@ -17,7 +18,7 @@ type FoePlacement=Spot & {type:string;pack:number};
 export interface RoomDefinition {
   panorama?:'belfry'|'lagoon'|'apse';
   key:string; sceneId:string; name:string; exits:string[]; exitLabels?:Record<string,string>; foes:FoePlacement[];
-  waves?:boolean; legacyFoes?:FoePlacement[]; reinforcements?:FoePlacement[]; rewardScale?:{xp:number;runes:number};
+  waves?:boolean; rewardBasis?:readonly FoePlacement[]; legacyFoes?:FoePlacement[]; reinforcements?:FoePlacement[]; rewardScale?:{xp:number;runes:number};
   feature?:string; forkHint?:string; optional?:boolean; chief?:boolean; width?:number; objects?:RoomObject[];
   escort?:{name:string;body:string;start:number;end:number;y:number};
 }
@@ -91,7 +92,7 @@ const classes=combatData.classes as Record<ClassId,{id:ClassId;name:string;resou
 export const content={
   towns:worldData.towns as Record<string,TownDefinition>, regions:worldData.regions as Record<string,(typeof worldData.regions)['ashwood']>,
   dungeons:worldData.dungeons as Record<string,DungeonDefinition>, quests:worldData.quests as Record<string,QuestDefinition>,
-  skills:combatData.skills as Record<string,SkillDefinition>, enemies:indexById([...foes,...chiefs]),bosses:indexById(chiefs),classes,
+  skills:combatData.skills as Record<string,SkillDefinition>, enemies:indexById<BossDefinition>([...foes,...chiefs,...Object.values(districtFoes)]),bosses:indexById(chiefs),classes,
   difficulties:combatData.difficulties as Record<Difficulty,(typeof combatData.difficulties)['standard']>,
   items:storyData.items as Record<string,ItemDefinition>,npcs:storyData.npcs as unknown as Record<string,NpcDefinition>,
   chronicleAftermath:storyData.chronicleAftermath as Record<string,Record<string,string>>,contractAftermath:storyData.contractAftermath as Record<string,string>,

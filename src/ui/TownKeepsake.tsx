@@ -1,11 +1,12 @@
 import {useState} from 'react';
+import {districtDesk} from '../data/districtDesks';
 import {content} from '../data/content';
 import {keepsakeDesk,keepsakeReturn} from '../domain/townKeepsakes';
 import type {CampaignState,RunResult} from '../domain/types';
 import {runtime} from '../game/Runtime';
 import './town-keepsake.css';
 
-const names=(id:string)=>content.npcs[id]?.name||id;
+const names=(id:string)=>districtDesk(runtime.campaign?.state.town??'',id)?.name??content.npcs[id]?.name??id;
 const shortName=(id:string)=>names(id).split('·').at(-1);
 const item=(id:string)=>content.items[id].name;
 const useFor:Readonly<Record<string,string>>={ember_vial:'清房后使用，恢复 45% 最大生命',stamina_leaf:'清房后使用，回满气力',rune_shard:'使用后获 500 烬魂',forge_shard:'可用于署名装备锻造'};

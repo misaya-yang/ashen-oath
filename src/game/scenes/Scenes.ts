@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import {displayTickBudget} from '../rendering/framePacing';
 import {chosenBoons} from '../../data/vaultBoons';
 import {delveSceneSeed} from '../../data/delves';
+import {districtDesk,districtHostArt} from '../../data/districtDesks';
 import {IVRA_ART,type LampStop} from '../../domain/lamplighter';
 import {chalkRoute} from './chalkRoute';
 import {townNameplate} from './townLabels';
@@ -68,6 +69,10 @@ abstract class ExpeditionScene extends Phaser.Scene{
  preload(){
   const campaign=runtime.campaign;if(!campaign)return;
   if(this.mode==='town'&&campaign.state.town==='sanctuary'&&!this.textures.exists('npc:ivra'))this.load.image('npc:ivra',IVRA_ART);
+  if(this.mode==='town')for(const id of campaign.currentTown().people){
+   const desk=districtDesk(campaign.state.town,id),lead=districtHostArt(id),texture=desk?.texture??lead?.texture,path=desk?.portrait??lead?.path;
+   if(texture&&path&&!this.textures.exists(texture))this.load.image(texture,path);
+  }
   this.actorClass=campaign.state.profession??campaign.state.classId;
   const enemies=this.mode==='training'?practiceSpawns():this.mode==='dungeon'?campaign.spawns():[];
   preloadCombatActors(this,campaign.state.classId,enemies.map(spawn=>spawn.definition),
@@ -126,9 +131,10 @@ abstract class ExpeditionScene extends Phaser.Scene{
    }
   }
   const bodies:Record<string,string>={scribe:'keeper',pilot:'wanderer',standard:'knight'};
-  for(const id of town.people){const pos=town.peoplePositions[id],npc=content.npcs[id],body=bodies[id]||id;
-   const image=this.add.image(pos.x,pos.y,'npc:'+body).setOrigin(.5,1);image.setScale(126/image.height).setDepth(1000+pos.y);
-   const label=this.add.text(pos.x,pos.y-134,npc.name,{...textStyle,fontSize:'14px'}).setName('npc-label:'+id).setOrigin(.5,0).setDepth(2000);
+  for(const id of town.people){const pos=town.peoplePositions[id],npc=content.npcs[id],desk=districtDesk(town.id,id),host=districtHostArt(id),body=bodies[id]||id;
+   const key=desk?.texture??host?.texture??'npc:'+body,name=desk?.name??npc.name,height=desk?.height??126;
+   const image=this.add.image(pos.x,pos.y,key).setOrigin(.5,1);image.setScale(height/image.height).setDepth(1000+pos.y);
+   const label=this.add.text(pos.x,pos.y-height-8,name,{...textStyle,fontSize:'14px'}).setName('npc-label:'+id).setOrigin(.5,0).setDepth(2000);
    const ring=this.add.ellipse(pos.x,pos.y+2,46,11,0xd3bd81,.12).setDepth(900+pos.y);
    // The flame belongs to the two amber windowpanes of this particular prop,
    // not a screen glow. Dark feet stay planted and the rest of the cast is untouched.
@@ -136,7 +142,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
     .setPosition(pos.x-image.displayWidth*.35,pos.y-image.displayHeight*.37)
     .fillStyle(0xfdb54d,.15).fillCircle(0,0,8).fillStyle(0xffbc50,.22).fillCircle(0,0,5)
     .fillStyle(0xffe29c,.7).fillEllipse(0,0,3,5).setDepth(image.depth+1):undefined;
-   this.marks.push({interaction:{kind:'npc',id,name:npc.name,...pos},image,label,ring,lantern});
+   this.marks.push({interaction:{kind:'npc',id,name,...pos},image,label,ring,lantern});
   }
   for(const [kind,id,pos,name] of [['board','board',town.board,town.guild],['inn','inn',town.innSpot,town.inn],['gate','gate',town.gateSpot,town.gate]] as const){
    const prop=kind==='gate'?'prop:vault-portal-open':kind==='board'?'prop:vault-notice-board':'prop:grace';

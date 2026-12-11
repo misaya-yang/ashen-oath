@@ -1,3 +1,5 @@
+import {districtFoes,withDistrictRoster,REGIONAL_CHART,SLING,SOUNDING,CARE,FIELD_MED,ROPE_COPY,type DistrictService} from '../data/districtRoster';
+import {districtStation} from '../data/districtDesks';
 import {CLOTH_CHART,CLOTH_WORD,CLOTH_WALKED,whiteClothBrief,whiteClothDelivered,whiteClothEligible,whiteClothEpilogue,withWhiteClothStair} from '../data/whiteClothPassage';
 import {giveKeepsake} from './townKeepsakes';
 import {acceptsSkill,migrateSkillSlots} from './skillSlots';
@@ -97,7 +99,15 @@ export class Campaign {
   currentDungeon(){
     const run=this.state.run;if(!run)return null;
     const base=content.dungeons[run.dungeon];
-    return this.currentVault()?.dungeon??(base?withWhiteClothStair(storyRoute(base,run.returnHuntEdition),run.events[CLOTH_CHART]===true&&whiteClothDelivered(this.state)):null);
+    return this.currentVault()?.dungeon??(base?withDistrictRoster(withWhiteClothStair(storyRoute(base,run.returnHuntEdition),run.events[CLOTH_CHART]===true&&whiteClothDelivered(this.state)),run.events):null);
+  }
+  districtService(action:DistrictService,enabled=true):boolean{
+    const st=this.state,desk=districtStation(st.town,action),pos=desk&&this.currentTown().peoplePositions[desk],p=st.townPosition;
+    if(!pos||st.route!=='town'||Math.hypot(p.x-pos.x,(p.y-pos.y)*1.35)>=122)return false;
+    const key=action==='rope'?SLING:action==='sounding'?SOUNDING:CARE;
+    if(action==='care'&&st.claims['district:medicine'])return false;
+    if((st.flags[key]===true)===enabled)return false;
+    st.flags[key]=enabled;this.commit();return true;
   }
   canDeliverClothWord():boolean{
     return whiteClothEligible(this.state)&&!whiteClothDelivered(this.state)&&this.atQuestDesk(content.quests.q2,true,'scribe');
@@ -131,8 +141,8 @@ export class Campaign {
     if(r.reinforcements&&this.state.run?.chapterWaves){
       const foes=[...r.foes.map(foe=>({...foe,pack:0})),...r.reinforcements];
       const scale=(stat:'xp'|'reward')=>{
-        const sum=(members:typeof foes)=>members.reduce((n,member)=>n+content.enemies[member.type][stat],0);
-        return sum(r.foes)/Math.max(1,sum(foes));
+        const sum=(members:readonly (typeof foes[number])[])=>members.reduce((n,member)=>n+content.enemies[member.type][stat],0);
+        return sum(r.rewardBasis??r.foes)/Math.max(1,sum(foes));
       };
       return {...r,foes,waves:true,rewardScale:{xp:scale('xp'),runes:scale('reward')}};
     }
@@ -297,6 +307,12 @@ export class Campaign {
     st.difficulty=difficulty;st.runCounter++;st.result=null;st.route='dungeon';st.run={id:'run-'+st.runCounter,dungeon:d.id,room,origin:d.town,difficulty,
       ...(!delve&&unlockedHunt(d.id,st)?{returnHuntEdition:HUNT_EDITION}:{}),
       ...(delve?{delve}:d.chapter===1?{chapterOneWaves:true as const}:{chapterWaves:true as const}),entryLevel:st.level,path:[room],visited:[room],slain:{},roomEnemies:{},events:{},escortX:null,checkpoint:null,earned:{xp:0,runes:0,sp:0,drops:{}},maxCombo:0,damageTaken:0,seconds:0};
+    if(!delve){
+      st.run.events[REGIONAL_CHART]=true;
+      if(d.id==='waxarchive'&&st.flags[SLING]===true)st.run.events[SLING]=true;
+      if(d.id==='lastferry'&&st.flags[SOUNDING]===true)st.run.events[SOUNDING]=true;
+      if(d.id==='bonepass'&&st.flags[CARE]===true&&!st.claims['district:medicine'])st.run.events[CARE]=true;
+    }
     if(!delve&&d.id===bellDungeon&&whiteClothDelivered(st))st.run.events[CLOTH_CHART]=true;
     this.mark('map');this.commit();return true;
   }
@@ -310,7 +326,7 @@ export class Campaign {
       vault.rooms.set(r.key,spawns);
       return spawns;
     }
-    const list:EnemySpawn[]=r.foes.map((foe,i)=>({id:r.key+'/mob'+i,definition:content.enemies[foe.type],x:foe.x,y:foe.y,pack:foe.pack,...(r.waves?{wave:true as const}:{}),...(r.reinforcements&&r.waves&&foe.pack===0?{authoredMoves:true as const}:{})}));
+    const list:EnemySpawn[]=r.foes.map((foe,i)=>({id:r.key+'/mob'+i,definition:content.enemies[foe.type],x:foe.x,y:foe.y,pack:foe.pack,...(r.waves?{wave:true as const}:{}),...((r.reinforcements&&r.waves&&foe.pack===0||Object.hasOwn(districtFoes,foe.type))?{authoredMoves:true as const}:{})}));
     if(r.chief){
       const source=content.enemies[d.boss||d.elite||''];
       // A saved expedition keeps its original encounter contract until the next departure.
@@ -394,6 +410,7 @@ export class Campaign {
     const d=this.currentDungeon(),r=this.currentRoom(),run=this.state.run;
     return !!(d&&r&&run&&this.state.route==='dungeon'&&r.exits.includes(key)&&this.roomClear()&&
       (key!=='chief'||((d.requirements||[]).every(k=>run.events[k])&&
+        (d.id!=='waxarchive'||r.key!=='press'||run.events.deposition===true)&&
         (d.id!==tideDungeon||r.key!==tideRoom||run.events[tideLamp]===true)&&
         (d.id!==bellDungeon||r.key!==bellRoom||this.bellRollRecovered()))));
   }
@@ -440,6 +457,16 @@ export class Campaign {
       this.state.claims[bellClaim]=true;
       creditItem(this.state,bellProof,1,run.earned);
       creditItem(this.state,'bell_chip',2,run.earned);
+    }
+    if(id===ROPE_COPY){
+      if(!run.events[SLING]||run.dungeon!=='waxarchive'||run.room!=='press'||!run.events.stamp||
+        !position||!Number.isFinite(position.x+position.y))return false;
+      run.events.deposition=true;
+    }
+    if(id===FIELD_MED){
+      if(!run.events[CARE]||run.dungeon!=='bonepass'||run.room!=='trench'||this.state.claims['district:medicine']||
+        !position||!Number.isFinite(position.x+position.y)||!creditItem(this.state,'ember_vial',1,run.earned))return false;
+      this.state.claims['district:medicine']=true;
     }
     if(id===HUNT_CACHE){
       if(run.returnHuntEdition!==HUNT_EDITION||run.room!==HUNT_ROOM||!unlockedHunt(run.dungeon,this.state)||
