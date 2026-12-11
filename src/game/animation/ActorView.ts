@@ -1,5 +1,5 @@
 import {paintFootShade} from './stageDepth';
-import {feelOf,foeCoverAlpha} from '../feel/impactPresentation';
+import {actorBodyOpacity,feelOf} from '../feel/impactPresentation';
 import {hitFeelRules,type HitFeel} from '../feel/hitFeel';
 import Phaser from 'phaser';
 import {setChangedDepth} from '../rendering/actorDepth';
@@ -115,7 +115,6 @@ export class ActorView{
   private paintedFlex=1;
   private previousX:number;
   private previousY:number;
-  private foregroundAlpha=1;
   private hit?:{age:number;dir:number;feel:HitFeel};
   private playerRecoil=0;
   private visualClock=0;
@@ -327,16 +326,13 @@ export class ActorView{
     if(a.team==='player')playerBodies.set(this.scene,this.body);
     else if(player&&!player.dead&&!a.dead){
       const hero=playerBodies.get(this.scene),covered=!!hero&&depth>=(hero.depth??1000+player.y)&&coversPlayer(hero,this.body);
-      const goal=foeCoverAlpha(covered,a);
-      this.obscuresHero=covered&&goal===1;
+      // A live opponent must keep its material during recovery and pursuit as well.
+      // When it actually conceals us, draw the hero's existing silhouette, not a ghost enemy.
+      this.obscuresHero=covered;
       this.deeplyObscuresHero=covered&&a.boss&&coversPlayer(hero!,this.body,.28);
-      if(goal===1)this.foregroundAlpha=1;
-      else this.foregroundAlpha+=(goal-this.foregroundAlpha)*(1-Math.exp(-safeDt/.043));
-      if(Math.abs(this.foregroundAlpha-goal)<.004)this.foregroundAlpha=goal;
-    }else this.foregroundAlpha=1;
-    const entry=a.dead?1:clamp(1-(a.statuses.entering||0)/WAVE_ENTER_SECONDS),entryAlpha=.35+.65*entry;
-    this.sprite.setAlpha((a.dead?Math.max(a.tier==='grunt'?0:.12,1-a.poseTime*(a.tier==='grunt'?1.38:.76)):this.foregroundAlpha)*entryAlpha);
-    if(illustrated&&a.statuses.stealth>0&&!a.dead)this.sprite.setAlpha(this.sprite.alpha*.52);
+    }
+    const entry=a.dead?1:clamp(1-(a.statuses.entering||0)/WAVE_ENTER_SECONDS);
+    this.sprite.setAlpha(actorBodyOpacity(a,entry,!!illustrated&&a.statuses.stealth>0));
     const weak=this.scene.registry.get('ash:reducedFlash')===true;
     let sx=1,sy=1,turn=0,jiggle=0,jiggleY=0;
     const stroke=a.action&&a.team==='player'&&!a.dead?groundBody[a.action.id]:undefined;

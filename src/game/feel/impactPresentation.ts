@@ -98,9 +98,11 @@ export class ImpactCamera{
   }
 }
 
-export function foeCoverAlpha(covered:boolean,actor:{boss:boolean;statuses:{foregroundRead?:number};action:{phase:string}|null}){
-  return !covered||actor.boss||(actor.statuses.foregroundRead??0)>0||
-    actor.action?.phase==='startup'||actor.action?.phase==='active'?1:.47;
+/** Spawn, a deliberate stealth art, and a defeated body each have a distinct visual
+ * lifecycle. Enemy proximity/overlap is deliberately not an input to material opacity. */
+export function actorBodyOpacity(actor:{dead:boolean;tier?:string;poseTime:number},entry:number,stealth:boolean){
+  if(actor.dead)return Math.max(actor.tier==='grunt'?0:.12,1-actor.poseTime*(actor.tier==='grunt'?1.38:.76));
+  return (.35+.65*cap(entry))*(stealth?.52:1);
 }
 
 /** Accessibility is evaluated before creating any fullscreen flash. */

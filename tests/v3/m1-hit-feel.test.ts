@@ -5,7 +5,7 @@ import {content} from '../../src/data/content';
 import {sampleSword} from '../../src/game/animation/weaponGeometry';
 import {InputController} from '../../src/game/combat/bindings';
 import {CombatSystem} from '../../src/game/combat/CombatSystem';
-import {cameraPush,foeCoverAlpha,ImpactCamera} from '../../src/game/feel/impactPresentation';
+import {actorBodyOpacity,cameraPush,ImpactCamera} from '../../src/game/feel/impactPresentation';
 import type {CombatEvent} from '../../src/shared/types';
 
 const dt=1/60;
@@ -72,12 +72,15 @@ it('FR1.2: J interrupts an actual ashbone windup but rootguard stays in its comm
   }
 });
 
-it('FR1.3: only an unprotected overlapping enemy may fade',()=>{
-  expect(foeCoverAlpha(true,{boss:false,statuses:{},action:null})).toBe(.47);
-  for(const args of [{boss:true,statuses:{},action:null},{boss:false,statuses:{foregroundRead:.399},action:null},
-    {boss:false,statuses:{},action:{phase:'startup'}},{boss:false,statuses:{},action:{phase:'active'}}])
-    expect(foeCoverAlpha(true,args)).toBe(1);
-  expect(foeCoverAlpha(false,{boss:false,statuses:{},action:null})).toBe(1);
+it('FR1.3: a present living body stays solid; spawn, an explicit stealth art and death are distinct',()=>{
+  const regular={dead:false,tier:'grunt',poseTime:4};
+  expect(actorBodyOpacity(regular,1,false)).toBe(1);
+  expect(actorBodyOpacity({...regular,tier:'boss'},1,false)).toBe(1);
+  expect(actorBodyOpacity(regular,0,false)).toBe(.35);
+  expect(actorBodyOpacity(regular,.5,false)).toBeCloseTo(.675);
+  expect(actorBodyOpacity(regular,1,true)).toBe(.52);
+  expect(actorBodyOpacity({...regular,dead:true},1,false)).toBe(0);
+  expect(actorBodyOpacity({...regular,dead:true,tier:'boss'},1,false)).toBe(.12);
 });
 
 it('FR1.4: shove has a physical direction and a 0.3 accessibility scale, with no reduced zoom',()=>{
