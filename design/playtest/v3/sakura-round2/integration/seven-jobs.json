@@ -1,6 +1,6 @@
 {
   "swordsman": {
-    "build": "CBYpPTHZ",
+    "build": "CmzL0s7g",
     "normal": "ground_1",
     "slots": [
       "reed_wave",
@@ -21,7 +21,7 @@
     "errors": []
   },
   "mage": {
-    "build": "CBYpPTHZ",
+    "build": "CmzL0s7g",
     "normal": "mage_spark",
     "slots": [
       "hearth_pillar",
@@ -42,7 +42,7 @@
     "errors": []
   },
   "paladin": {
-    "build": "CBYpPTHZ",
+    "build": "CmzL0s7g",
     "normal": "paladin_normal_1",
     "slots": [
       "paladin_rise",
@@ -63,7 +63,7 @@
     "errors": []
   },
   "assassin": {
-    "build": "CBYpPTHZ",
+    "build": "CmzL0s7g",
     "normal": "assassin_normal_1",
     "slots": [
       "assassin_rise",
@@ -84,7 +84,7 @@
     "errors": []
   },
   "guardian": {
-    "build": "CBYpPTHZ",
+    "build": "CmzL0s7g",
     "normal": "guardian_normal_1",
     "slots": [
       "guardian_crush",
@@ -105,7 +105,7 @@
     "errors": []
   },
   "priest": {
-    "build": "CBYpPTHZ",
+    "build": "CmzL0s7g",
     "normal": "priest_normal_1",
     "slots": [
       "priest_quake",
@@ -126,7 +126,7 @@
     "errors": []
   },
   "elementalist": {
-    "build": "CBYpPTHZ",
+    "build": "CmzL0s7g",
     "normal": "elementalist_normal_1",
     "slots": [
       "elementalist_orb",

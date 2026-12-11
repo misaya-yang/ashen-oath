@@ -1,5 +1,5 @@
 {
-  "build": "CBYpPTHZ",
+  "build": "CmzL0s7g",
   "freshMage": true,
   "difficulty": "standard",
   "initialNearest": "keeper",
@@ -23,9 +23,9 @@
   "defeated": [
     "rootwarden"
   ],
-  "sampledHitEvents": 82,
+  "sampledHitEvents": 77,
   "bowCrossSamples": 0,
-  "firstBossMinVisibleHp": 3,
+  "firstBossMinVisibleHp": 2,
   "pageErrors": [],
   "missingResources": []
 }

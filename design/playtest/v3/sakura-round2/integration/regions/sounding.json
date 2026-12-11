@@ -1,0 +1,31 @@
+{
+  "sourceSave": "native-first-moonquay-mage-natural",
+  "sha256": "843ca6971d2cb56c363e2f563edf43c091fb923987e8484052af0f66ff7cf3da",
+  "town": "moonquay",
+  "resident": "竹湾",
+  "mission": "lastferry",
+  "room": "pier",
+  "firstWave": [
+    "harpooner",
+    "moon_fork"
+  ],
+  "enemyIds": [
+    "brineknight",
+    "drownedglider",
+    "harpooner",
+    "moon_fork"
+  ],
+  "sampledHits": 49,
+  "firstTelegraphCount": 2,
+  "simultaneousForkVelocities": [
+    [
+      -254,
+      -71.07
+    ],
+    [
+      -254,
+      40.69
+    ]
+  ],
+  "pageErrors": []
+}
