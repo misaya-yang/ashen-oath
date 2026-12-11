@@ -1,0 +1,369 @@
+{
+  "before": {
+    "desktop": {
+      "priest": {
+        "advertisedAndEquipped": [],
+        "screens": true,
+        "errors": []
+      }
+    },
+    "320x568": {
+      "reboundToSlot0": null,
+      "minPathHeight": 14.5,
+      "minPathWidth": 51.69921875,
+      "slots": [
+        {
+          "id": "guardian_crush",
+          "text": null
+        },
+        {
+          "id": "guardian_wall",
+          "text": null
+        },
+        {
+          "id": "guardian_ram",
+          "text": null
+        },
+        {
+          "id": "guardian_fault",
+          "text": null
+        },
+        {
+          "id": "guardian_awakening",
+          "text": null
+        },
+        {
+          "id": "guardian_reflect",
+          "text": null
+        },
+        {
+          "id": "guardian_boomerang",
+          "text": null
+        },
+        {
+          "id": "guardian_drop",
+          "text": null
+        }
+      ],
+      "errors": []
+    },
+    "568x320": {
+      "reboundToSlot0": null,
+      "minPathHeight": 25.737503051757812,
+      "minPathWidth": 91.76609802246094,
+      "slots": [
+        {
+          "id": "guardian_crush",
+          "text": null
+        },
+        {
+          "id": "guardian_wall",
+          "text": null
+        },
+        {
+          "id": "guardian_ram",
+          "text": null
+        },
+        {
+          "id": "guardian_fault",
+          "text": null
+        },
+        {
+          "id": "guardian_awakening",
+          "text": null
+        },
+        {
+          "id": "guardian_reflect",
+          "text": null
+        },
+        {
+          "id": "guardian_boomerang",
+          "text": null
+        },
+        {
+          "id": "guardian_drop",
+          "text": null
+        }
+      ],
+      "errors": []
+    }
+  },
+  "after": {
+    "desktop": {
+      "swordsman": {
+        "advertisedAndEquipped": [
+          [
+            "reed_wave",
+            "P"
+          ],
+          [
+            "cinder_slash",
+            "U"
+          ]
+        ],
+        "screens": false,
+        "errors": []
+      },
+      "mage": {
+        "advertisedAndEquipped": [
+          [
+            "rime_bolt",
+            "I"
+          ],
+          [
+            "spark_chain",
+            "O"
+          ]
+        ],
+        "screens": false,
+        "errors": []
+      },
+      "paladin": {
+        "advertisedAndEquipped": [
+          [
+            "paladin_rise",
+            "U"
+          ],
+          [
+            "paladin_flame",
+            "I"
+          ]
+        ],
+        "screens": false,
+        "errors": []
+      },
+      "assassin": {
+        "advertisedAndEquipped": [
+          [
+            "assassin_backstab",
+            "I"
+          ],
+          [
+            "assassin_decoy",
+            "P"
+          ]
+        ],
+        "screens": false,
+        "errors": []
+      },
+      "guardian": {
+        "advertisedAndEquipped": [
+          [
+            "guardian_wall",
+            "I"
+          ],
+          [
+            "guardian_ram",
+            "O"
+          ]
+        ],
+        "screens": false,
+        "errors": []
+      },
+      "priest": {
+        "advertisedAndEquipped": [
+          [
+            "priest_hook",
+            "I"
+          ],
+          [
+            "priest_quake",
+            "U"
+          ]
+        ],
+        "screens": true,
+        "errors": []
+      },
+      "elementalist": {
+        "advertisedAndEquipped": [
+          [
+            "elementalist_well",
+            "P"
+          ],
+          [
+            "elementalist_thunder",
+            "O"
+          ]
+        ],
+        "screens": false,
+        "errors": []
+      }
+    },
+    "320x568": {
+      "reboundToSlot0": "guardian_boomerang",
+      "minPathHeight": 49,
+      "minPathWidth": 144.5,
+      "slots": [
+        {
+          "id": "guardian_crush",
+          "text": "壁门震击"
+        },
+        {
+          "id": "guardian_wall",
+          "text": "刻光壁垒"
+        },
+        {
+          "id": "guardian_ram",
+          "text": "铁壁攻城"
+        },
+        {
+          "id": "guardian_fault",
+          "text": "盾根脉冲"
+        },
+        {
+          "id": "guardian_awakening",
+          "text": "觉醒"
+        },
+        {
+          "id": "guardian_reflect",
+          "text": "逆击圣壁"
+        },
+        {
+          "id": "guardian_boomerang",
+          "text": "轮壁飞盾"
+        },
+        {
+          "id": "guardian_drop",
+          "text": "天垒落印"
+        }
+      ],
+      "errors": []
+    },
+    "568x320": {
+      "reboundToSlot0": "guardian_boomerang",
+      "minPathHeight": 49,
+      "minPathWidth": 143.671875,
+      "slots": [
+        {
+          "id": "guardian_crush",
+          "text": "壁门震击"
+        },
+        {
+          "id": "guardian_wall",
+          "text": "刻光壁垒"
+        },
+        {
+          "id": "guardian_ram",
+          "text": "铁壁攻城"
+        },
+        {
+          "id": "guardian_fault",
+          "text": "盾根脉冲"
+        },
+        {
+          "id": "guardian_awakening",
+          "text": "觉醒"
+        },
+        {
+          "id": "guardian_reflect",
+          "text": "逆击圣壁"
+        },
+        {
+          "id": "guardian_boomerang",
+          "text": "轮壁飞盾"
+        },
+        {
+          "id": "guardian_drop",
+          "text": "天垒落印"
+        }
+      ],
+      "errors": []
+    },
+    "keyboard": {
+      "dodge": "V",
+      "slot0": "H",
+      "fired": "reed_wave",
+      "returnFocus": [
+        "newGame",
+        "practiceGame"
+      ],
+      "errors": []
+    },
+    "saveScope": {
+      "campaignAfterQuickVault": "星契法师",
+      "isolatedQuickVault": "狂怒祭司",
+      "stickyActions": 3,
+      "errors": []
+    },
+    "bossRegression": [
+      {
+        "viewport": [
+          1280,
+          720
+        ],
+        "touch": false,
+        "slot": {
+          "x": 371,
+          "y": 601,
+          "width": 65,
+          "height": 65
+        },
+        "visibleCooldown": "冷却 3.6 秒",
+        "errors": []
+      },
+      {
+        "viewport": [
+          1280,
+          720
+        ],
+        "touch": false,
+        "action": "spike_eruption",
+        "phase": "startup",
+        "time": 0.31666666666666665,
+        "text": "根刺破土 · 危招 · L 闪避"
+      },
+      {
+        "viewport": [
+          568,
+          320
+        ],
+        "touch": true,
+        "slot": {
+          "x": 118.5,
+          "y": 265,
+          "width": 44,
+          "height": 44
+        },
+        "visibleCooldown": "冷却 3.6 秒",
+        "errors": []
+      },
+      {
+        "viewport": [
+          568,
+          320
+        ],
+        "touch": true,
+        "action": "spike_eruption",
+        "phase": "startup",
+        "time": 0.31666666666666665,
+        "text": "根刺破土 · 危招 · 点闪避"
+      },
+      {
+        "viewport": [
+          320,
+          568
+        ],
+        "touch": true,
+        "slot": {
+          "x": 70.5,
+          "y": 513,
+          "width": 44,
+          "height": 44
+        },
+        "visibleCooldown": "冷却 3.6 秒",
+        "errors": []
+      },
+      {
+        "viewport": [
+          320,
+          568
+        ],
+        "touch": true,
+        "action": "spike_eruption",
+        "phase": "startup",
+        "time": 0.3333333333333333,
+        "text": "根刺破土 · 危招 · 点闪避"
+      }
+    ]
+  }
+}
