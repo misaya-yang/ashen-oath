@@ -33,7 +33,7 @@ it('a correctly timed public parry earns one brief counter, without an execution
   try{
     const hp=d.game.player.hp;
     d.windup(.11);
-    d.tap('ShiftLeft');
+    d.tap('KeyK');
     for(let i=0;i<20&&!d.events.some(e=>e.type==='parry');i++)d.run();
     expect(d.game.player.hp).toBe(hp);
     expect(d.events.filter(e=>e.type==='parry')).toHaveLength(1);
@@ -47,7 +47,7 @@ it('a correctly timed public parry earns one brief counter, without an execution
 });
 
 it('red dangerous preparation is a short body cue with an audio receipt, no default floor marker, and can be dodged but not parried',()=>{
-  for(const defense of ['ShiftLeft','KeyL']){
+  for(const defense of ['KeyK','ShiftLeft']){
     const d=duel('grunt',true);
     try{
       const hp=d.game.player.hp;
@@ -60,7 +60,7 @@ it('red dangerous preparation is a short body cue with an audio receipt, no defa
       d.tap(defense);d.run(14);
       expect(d.events.some(e=>e.type==='sound'&&e.kind==='enemy-danger')).toBe(true);
       expect(d.events.some(e=>e.type==='parry')).toBe(false);
-      if(defense==='KeyL'){
+      if(defense==='ShiftLeft'){
         expect(d.game.player.hp).toBe(hp);
         expect(d.events.some(e=>e.phase==='evade')).toBe(true);
       }else expect(d.game.player.hp).toBeLessThan(hp);

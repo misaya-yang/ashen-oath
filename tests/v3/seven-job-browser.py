@@ -59,14 +59,14 @@ def rehearse(browser, build, job):
             page.clock.run_for(wait)
             event = [e for e in page.evaluate(EVENTS) if e['id'] > earlier]
             assert any(e.get('phase') == 'start' and e.get('moveId') == move for e in event), (job,key,move,event[-8:])
-            assert any(e.get('phase') == ('formation' if key == 'Space' else 'strike') and e.get('moveId') == move for e in event), (job,key,move,event[-8:])
+            assert any(e.get('phase') == ('formation' if key == 'KeyG' else 'strike') and e.get('moveId') == move for e in event), (job,key,move,event[-8:])
             return event
 
         cast('KeyJ', normal, 900)
         for key, move in zip(('KeyU','KeyI','KeyO','KeyP'), slots):
             cast(key, move, 1600)
         page.clock.run_for(3500)
-        events = cast('Space', awakening, 2250)
+        events = cast('KeyG', awakening, 2250)
         beats = [e.get('phase') for e in events if e.get('kind') == 'awakening' and e.get('moveId') == awakening]
         assert beats == ['formation','volley','volley','volley','volley','finisher','dissolve'], (job,beats)
         assert not errors, (job, errors)

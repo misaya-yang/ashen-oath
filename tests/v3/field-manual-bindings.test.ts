@@ -7,7 +7,7 @@ const changed={keyboardFor:(control:KeyboardControl)=>({slot1:'KeyH',slot2:'Digi
 describe('出战手札、技能书和 HUD 的活键位',()=>{
  it('读实际装配与玩家设置，未重绑的槽保留原快捷键',()=>{
   const c=Campaign.newGame('mage','standard',null),book=c.currentBook();
-  expect(boundSkillKeys(changed)).toEqual(['U','H','9','P','空格']);
+  expect(boundSkillKeys(changed)).toEqual(['U','H','9','P','G']);
   expect(mageRelayBindings(book,changed).map(s=>s.key)).toEqual(['H','9']);
   expect(c.equipSkill('rime_bolt',3)).toBe(true);
   expect(boundSkillKey(book,'rime_bolt',changed)).toBe('P');

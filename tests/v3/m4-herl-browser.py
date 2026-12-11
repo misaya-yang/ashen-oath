@@ -71,7 +71,7 @@ with sync_playwright() as pw:
         cooldown=player['cooldowns']; can_chase=not player['stagger'] and not player['statuses'].get('down')
         danger=phase=='startup' and (distance<225 or act.get('kind') in ('charge','ring','slam')) and remaining<=.13
         if danger and not cooldown.get('dodge') and can_chase:
-            keys({'KeyW' if player['y']>430 else 'KeyS'});page.keyboard.press('KeyL')
+            keys({'KeyW' if player['y']>430 else 'KeyS'});page.keyboard.press('ShiftLeft')
         else:
             wanted=set()
             if abs(dx)>80 or dx*player['dir']<0:wanted.add('KeyD' if dx>0 else 'KeyA')

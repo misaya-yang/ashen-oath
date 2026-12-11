@@ -57,13 +57,13 @@ describe('physical touchscreen has independent buttons from the keyboard',()=>{
   it('touch interaction and recovery still respond, do not repeat and clear with blur',()=>{
     const ui:string[]=[];
     const i=new InputController(new EventTarget() as Window,v=>ui.push(v));
-    i.setKey('TouchInteract',true);i.setKey('KeyG',true);
+    i.setKey('TouchInteract',true);i.setKey(i.keyboardFor('interact'),true);
     i.setKey('TouchJump',true);
     i.setKey('TouchDodge',true);
     i.setKey('TouchParry',true);
     expect(ui).toEqual(['interact']);
-    i.setKey('TouchInteract',false);i.setKey('KeyG',false);
-    i.setKey('KeyG',true);i.setKey('TouchInteract',true);
+    i.setKey('TouchInteract',false);i.setKey(i.keyboardFor('interact'),false);
+    i.setKey(i.keyboardFor('interact'),true);i.setKey('TouchInteract',true);
     expect(ui).toEqual(['interact','interact']);
     expect(i.sample().events?.map(e=>e.kind)).toEqual(['jump','dodge','parry']);
     expect(i.sample().events).toBeUndefined();

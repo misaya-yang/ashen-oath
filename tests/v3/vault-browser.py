@@ -34,7 +34,7 @@ READ = """() => {
       collapse:e.statuses.bossCollapse,action:e.action})),
     result:campaign?.result,gear:campaign?.gear?.items.length};
 }"""
-SKILLS = ('KeyU', 'KeyI', 'KeyO', 'KeyP', 'Space')
+SKILLS = ('KeyU', 'KeyI', 'KeyO', 'KeyP', 'KeyG')
 OBJECTS = {'vault-3': 'vault-3-chest', 'vault-5': 'vault-5-altar'}
 EXPECTED_WAVES = {'vault-1': (8, 17), 'vault-2': (8, 18), 'vault-4': (9, 19), 'vault-6': (8, 18)}
 DEFAULT_SLOTS = {
@@ -275,18 +275,18 @@ def run(browser, receipt):
             if s['hp']<s['maxHp']*.62 and p['flasks'] and not p['cooldowns'].get('heal') and not p['action'] and ready:
                 page.keyboard.press('KeyQ')
             elif danger and ready and i-last_dodge>9 and not execute:
-                page.keyboard.press('KeyL')
+                page.keyboard.press('ShiftLeft')
                 last_dodge=i
             elif abs(dx)<(490 if caster else 195) and abs(dy)<51:
                 if execute and abs(dx)<119 and abs(dy)<28:
                     page.keyboard.press('KeyJ')
                 elif (s.get('bloodMoon') or {}).get('finisherReady'):
-                    page.keyboard.press('Space')
+                    page.keyboard.press('KeyG')
                     last_skill=i
                 elif i-last_skill>=5:
                     loadout=s.get('slots') or DEFAULT_SLOTS.get(args.profession,[])
                     if i%2 and not p['action'] and len(loadout)>4 and not p['cooldowns'].get(loadout[4]) and (boss or len(enemies)>=3):
-                        page.keyboard.press('Space')
+                        page.keyboard.press('KeyG')
                         last_skill=i
                     else:
                         available=next((key for key,name in zip(SKILLS[:4],loadout)

@@ -50,7 +50,7 @@ def drill(page,seconds,who):
  keys=["KeyU","KeyI","KeyO","KeyP"]
  for i in range(int(seconds*10)):
   if i%2==0:tap(page,keys[(i//2)%4])
-  if i%45==20:tap(page,"Space")
+  if i%45==20:tap(page,"KeyG")
   if i%3==0:tap(page,"KeyJ")
   page.wait_for_timeout(76)
 def fight(page,seconds,who):
@@ -67,7 +67,7 @@ def fight(page,seconds,who):
   dx=target["x"]-p["x"];dy=target["y"]-p["y"];distance=(dx*dx+(dy*1.5)**2)**.5
   danger=next((e for e in alive if (e.get("action") or {}).get("phase")=="startup" and abs(e["x"]-p["x"])<240 and (e["action"]["startup"]-e["action"]["elapsed"])<.14),None)
   if danger and not p["cooldowns"].get("dodge"):
-   wanted={"KeyW" if p["y"]>430 else "KeyS"};tap(page,"KeyL")
+   wanted={"KeyW" if p["y"]>430 else "KeyS"};tap(page,"ShiftLeft")
   else:
    wanted=set();reach=115 if who=="swordsman" else 270
    if abs(dx)>reach or dx*p["dir"]<0:wanted.add("KeyD" if dx>0 else "KeyA")
@@ -76,7 +76,7 @@ def fight(page,seconds,who):
    if i%2==0:
     slots=s["campaign"]["books"][who]["equipped"];key=next((k for j,k in enumerate(["KeyU","KeyI","KeyO","KeyP"]) if slots[j] and slots[j]!="ashen_step" and not p["cooldowns"].get(slots[j])),None)
     tap(page,key or "KeyJ")
-   if i%70==30:tap(page,"Space")
+   if i%70==30:tap(page,"KeyG")
   for key in held-wanted:page.keyboard.up(key)
   for key in wanted-held:page.keyboard.down(key)
   held=wanted;i+=1;page.wait_for_timeout(72)

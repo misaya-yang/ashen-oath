@@ -71,7 +71,7 @@ describe('无尽精英夺契',()=>{
       const sim=new CombatSystem({player:c.getLoadout(),boons:chosenBoons(c.state.run),width:1574,spawn:{x:176,y:445},difficulty:'explore',enemies:c.spawns()});
       const input=new InputController(new EventTarget() as Window),events:CombatEvent[]=[];
       try{
-        input.setKey('KeyL',true);input.setKey('KeyL',false);
+        input.setKey('ShiftLeft',true);input.setKey('ShiftLeft',false);
         for(let i=0;i<12;i++){sim.update(1/60,input.sample());events.push(...sim.drainEvents());}
         expect(events.some(e=>e.type==='action'&&e.phase==='start'&&e.kind==='defense')).toBe(true);
         return events.filter(e=>e.type==='zone'&&e.moveId==='boon-rime').length;
@@ -91,7 +91,7 @@ describe('无尽精英夺契',()=>{
       spawn:{x:near.x-80,y:near.y},difficulty:'explore',enemies:targets});
     const input=new InputController(new EventTarget() as Window),events:CombatEvent[]=[];
     try{
-      input.setKey('Space',true);input.setKey('Space',false);
+      input.setKey('KeyG',true);input.setKey('KeyG',false);
       for(let i=0;i<162;i++){sim.update(1/60,input.sample());events.push(...sim.drainEvents());}
       expect(events.some(e=>e.type==='zone'&&e.moveId==='boon-star')).toBe(true);
       expect(events.some(e=>e.type==='hit'&&e.moveId==='boon-star'&&(e.amount??0)>0)).toBe(true);

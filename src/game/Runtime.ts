@@ -10,7 +10,7 @@ import {gearName} from '../domain/gear';
 import { content } from '../data/content';
 import type { CampaignState } from '../domain/types';
 import type { ClassId, CombatEvent, CombatPort, CombatSnapshot, Difficulty } from '../shared/types';
-import { InputController, type UiCommand, BINDINGS, skillControls } from './combat/bindings';
+import { InputController, type UiCommand, BINDINGS, skillControls, keyboardLabel } from './combat/bindings';
 
 export type PanelKind = 'pause'|'skills'|'inventory'|'gear'|'dialogue'|'journal'|'shop'|'help'|'lore'|'ending'|'route'|'classes'|'confirm-new';
 export interface Panel {id:number;kind:PanelKind;subject?:string}
@@ -218,7 +218,8 @@ class Runtime {
   if(!moves.every(id=>content.skills[id]?.classId===c.state.classId&&book.skills[id]>0))return false;
   this.practiceDrill=true;this.practiceLightChain=false;book.equipped=migrateSkillSlots(moves,book.skills);this.combat?.applyLoadout(c.getLoadout(true));
   this.sceneBridge?.reset?.();this.closePanel();
-  this.toast(c.state.classId==='swordsman'?'练习：J 命中接 U；第四刀挑飞后用 K 追跳，空中按住 J 下劈。':'练习：I 凝霜针控制，O 引雷；对准怪群所在的纵深。');
+  const k=(control:Parameters<typeof keyboardLabel>[0])=>keyboardLabel(control,this.input);
+  this.toast(c.state.classId==='swordsman'?`练习：${k('light')} 命中接 ${k('slot0')}；第四刀挑飞后用 ${k('jump')} 追跳，空中按住 ${k('light')} 下劈。`:`练习：${k('slot1')} 凝霜针控制，${k('slot2')} 引雷；对准怪群所在的纵深。`);
   return true;
  }
  private practiceOrigin(skillId:string):Campaign|null{

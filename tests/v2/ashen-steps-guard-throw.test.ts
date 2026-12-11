@@ -21,7 +21,10 @@ function play(tape:Edge[]){
   const s=new CombatSystem({player:c.getLoadout(),enemies:c.spawns(),width:c.currentRoom()?.width||1280,
     difficulty:c.state.difficulty,seed:c.state.runCounter+17,spawn:{x:176,y:445}});
   const cp=c.checkpoint();if(cp)s.restore(cp);
-  const k=new InputController(new EventTarget() as Window),p=s.player,g=s.enemies.find(x=>x.uid===guard)!,h=s.enemies.find(x=>x.uid===spear)!;
+  // This immutable v2 input tape records KeyK as a dodge. Replay with its
+  // historical user binding, not the current live default (K now guards).
+  const tapeWindow=Object.assign(new EventTarget(),{localStorage:{getItem:()=>JSON.stringify({dodge:'KeyK',parry:'KeyL'})}}) as unknown as Window;
+  const k=new InputController(tapeWindow),p=s.player,g=s.enemies.find(x=>x.uid===guard)!,h=s.enemies.find(x=>x.uid===spear)!;
   expect([p.hp,g.hp,h.hp]).toEqual([364,270,170]);
   const journal:(CombatEvent&{tick:number})[]=[];
   const frames=Array.from({length:356},(_,tick)=>{

@@ -19,6 +19,7 @@ import {BellLesson} from './BellLesson';
 import {RootImprintChoice} from './RootImprintChoice';
 import {EndingChoice} from './EndingChoice';
 import {runningBuild} from './buildBadge';
+import {keyboardLabel,skillControls,type KeyboardControl} from '../game/combat/bindings';
 import {boundSkillKey,equipmentImpact,equippedImprintTip} from './progressionGuide';
 
 const statusName={locked:'尚无消息',available:'可接取',active:'进行中',ready:'可交付',complete:'已完成'};
@@ -57,7 +58,7 @@ function Pause({view}:{view:UiState}){
 function Inventory({view}:{view:UiState}){
  const c=runtime.campaign!,s=view.campaign!,b=c.currentBook(),load=c.getLoadout(view.training);
  const [filter,setFilter]=useState('all');
- const imprint=!view.training&&earnedRootImprint(s),activeImprint=imprint?equippedImprintTip(s):null;
+ const imprint=!view.training&&earnedRootImprint(s),activeImprint=imprint?equippedImprintTip(s,runtime.input):null;
  const equipment=[b.weapon,s.equipment.armor,s.equipment.charm];
  const rows=Object.entries(s.inventory).filter(([id,n])=>n>0&&(filter==='all'||content.items[id]?.kind===filter));
  return <div className="inventory-workshop workshop-panel">
@@ -163,33 +164,34 @@ function IceChargeHelp({view}:{view:UiState}){
  if(!preparing&&!facingBoar)return null;
  return <section className="journey-lessons" data-encounter-help="ice-charge-riposte" aria-label="裂冰奔兽：剑士反击">
   <h3>裂冰奔兽 · 招架反击 <small>剑士应对</small></h3>
-  <p>面对裂冰奔兽，用左 Shift 架住冲锋。先站到能碰到它的位置，招架成功后及时按 J 反击。</p>
+  <p>面对裂冰奔兽，用 {keyboardLabel('parry',runtime.input)} 架住冲锋。先站到能碰到它的位置，招架成功后及时按 {keyboardLabel('light',runtime.input)} 反击。</p>
  </section>;
 }
 
 function Help({view}:{view:UiState}){
+ const key=(c:KeyboardControl)=>keyboardLabel(c,runtime.input),light=key('light'),jump=key('jump');
  const state=view.campaign,done=state?.tutorial||[],hero=state?.classId;
- const book=state?.books.mage,needle=hero==='mage'&&book?boundSkillKey(book,'rime_bolt'):null;
- const spark=hero==='mage'&&book?boundSkillKey(book,'spark_chain'):null;
+ const book=state?.books.mage,needle=hero==='mage'&&book?boundSkillKey(book,'rime_bolt',runtime.input):null;
+ const spark=hero==='mage'&&book?boundSkillKey(book,'spark_chain',runtime.input):null;
  const swordKeys=[
-  ['J','点按立即出刀；续按蓄力，松开出重斩或剑潮。第四刀可挑空'],
-  ['双击 A / D，再按 J','奔跑中的踏云穿'],
-  ['空中按住 J','坠星下劈'],
+  [light,'点按立即出刀；续按蓄力，松开出重斩或剑潮。第四刀可挑空'],
+  ['双击 '+key('left')+' / '+key('right')+'，再按 '+light,'奔跑中的踏云穿'],
+  ['空中按住 '+light,'坠星下劈'],
  ];
  const mageKeys=[
-  ['J','点按火、冰、雷三连法弹；继续按住蓄光束，松手发射'],
+  [light,'点按火、冰、雷三连法弹；继续按住蓄光束，松手发射'],
   ...(needle?[[needle,'凝霜针 · 按实际纵深发射，命中留霜标']]:[]),
  ];
  const keys=[
-  ['W A S D','走位 · W/S 只用于纵深'],
+  [[key('up'),key('left'),key('down'),key('right')].join(' '),'走位 · 上下只用于纵深'],
   ...(hero==='swordsman'?swordKeys:hero==='mage'?mageKeys:[]),
   ['鼠标右键','直接蓄力，不先出轻击'],
-  ['K / L','跳跃 / 闪避'],
-  ['左 Shift','剑士招架 / 法师折镜'],
-  ['U I O P / 空格','普通技能 / 觉醒'],
-  ['1 2 3','副栏招式，可直接按键或点击图标施放'],
-  ['Q / E','饮用圣露 / 交互'],
-  ['Tab / B / N / Esc','地图 / 行囊 / 传承 / 暂停'],
+  [jump+' / '+key('dodge'),'跳跃 / 闪避'],
+  [key('parry'),'剑士招架 / 法师折镜'],
+  [skillControls.slice(0,4).map(key).join(' ')+' / '+key('slot4'),'普通技能 / 觉醒'],
+  [skillControls.slice(5).map(key).join(' '),'副栏招式，可直接按键或点击图标施放'],
+  [key('heal')+' / '+key('interact'),'饮用圣露 / 交互'],
+  ['Tab / '+key('inventory')+' / '+key('skills')+' / Esc','地图 / 行囊 / 传承 / 暂停'],
  ];
  return <div className="help-content">
   <IceChargeHelp view={view}/>
@@ -198,7 +200,7 @@ function Help({view}:{view:UiState}){
   </div>
   <div className="combat-advice">
    <h3>先打赢一拍</h3>
-   {hero==='swordsman'&&<p>先走到够得着的距离并对齐脚下纵深，J 命中再接招。第四刀实际挑起后按 K 追跳，点按 J 空连；按住 J 结束空连并下劈。</p>}
+   {hero==='swordsman'&&<p>先走到够得着的距离并对齐脚下纵深，{light} 命中再接招。第四刀实际挑起后按 {jump} 追跳，点按 {light} 空连；按住 {light} 结束空连并下劈。</p>}
    {hero==='mage'&&needle&&spark&&<p>{needle} 凝霜针先留霜标，再接 {spark} 叩星电可跨更远一跳。普攻冰弹只减速，不能替代这个霜标。</p>}
    <p>弓手已经放箭，就向上或向下换道，再上前。不要用同一套招式硬顶敌人的起手；首领仪式另有具体提示。</p>
   </div>

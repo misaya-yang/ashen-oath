@@ -168,7 +168,7 @@ it('FR1.1 a real close rear parry pushes the attacker away and keeps brief neutr
     try{
       for(let t=0;t<190;t++){
         const strike=s.enemies[0].action;
-        if(!guarded&&strike?.phase==='startup'&&strike.startup-strike.elapsed<.10){tapKey('ShiftLeft');guarded=true;}
+        if(!guarded&&strike?.phase==='startup'&&strike.startup-strike.elapsed<.10){tapKey('KeyK');guarded=true;}
         if(reply&&!answered&&contact!==undefined&&s.snapshot.time-contact>.28){tapKey('KeyJ');answered=true;}
         s.update(frame,keys.sample());
         for(const e of s.drainEvents()){

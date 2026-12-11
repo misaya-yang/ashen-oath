@@ -48,7 +48,7 @@ def adventure(page,out):
             if abs(dy)>14:want.add('KeyS' if dy>0 else 'KeyW')
             keys(want)
             if abs(dx)<420 and abs(dy)<55:
-                if not turn%7:page.keyboard.press('Space')
+                if not turn%7:page.keyboard.press('KeyG')
                 elif not turn%3:page.keyboard.press(['KeyU','KeyI','KeyO','KeyP'][(turn//3)%4])
                 else:page.keyboard.press('KeyJ')
         else:keys(set())

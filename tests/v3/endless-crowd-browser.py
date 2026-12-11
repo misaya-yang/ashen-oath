@@ -87,14 +87,14 @@ def qualify(browser):
             if p['hp']<p['maxHp']*.62 and p['flasks'] and not p['cooldowns'].get('heal') and not p['action'] and ready:
                 page.keyboard.press('KeyQ')
             elif danger and ready and i-dodge>9 and not execute:
-                page.keyboard.press('KeyL');dodge=i
+                page.keyboard.press('ShiftLeft');dodge=i
             elif abs(dx)<490 and abs(dy)<51:
                 if execute and abs(dx)<119 and abs(dy)<28:page.keyboard.press('KeyJ')
                 elif s.get('moon'):
-                    page.keyboard.press('Space');skill=i
+                    page.keyboard.press('KeyG');skill=i
                 elif i-skill>=5:
                     key=next((k for k,name in slots.items() if not p['cooldowns'].get(name)),None)
-                    if not p['action'] and not p['cooldowns'].get('elementalist_awakening') and len(es)>=3:key='Space'
+                    if not p['action'] and not p['cooldowns'].get('elementalist_awakening') and len(es)>=3:key='KeyG'
                     if key:page.keyboard.press(key);skill=i
                     elif i-light>=2:page.keyboard.press('KeyJ');light=i
                 elif i-light>=2:page.keyboard.press('KeyJ');light=i
@@ -145,7 +145,7 @@ def measure(browser,earned):
         .map(a=>[a.uid,a.sprite.texture,Math.round(a.sprite.x),Math.round(a.sprite.y)])""")
     assert len(log['sprites'])>=12 and all(0<=x<=1280 and 0<=y<=720 for _,_,x,y in log['sprites'])
     p.wait_for_function("()=>{let p=window.__ASHEN__.snapshot().combat.player;return p.stagger<=0&&!p.action}",timeout=2000)
-    p.keyboard.press('Space',delay=22)
+    p.keyboard.press('KeyG',delay=22)
     p.wait_for_function("window.__ASHEN__.snapshot().combat.awakening?.age>1.46",timeout=3200)
     p.wait_for_timeout(210)
     for k in ('KeyP','KeyO','KeyI','KeyU','KeyJ','KeyJ'):

@@ -68,12 +68,12 @@ function fight(boons:VaultBoon[],job:ProfessionId,positions:number[],attack=fals
 it('cold dodge erupts at takeoff, slows the enemy left behind and respects cooldown',()=>{
   const f=fight(['rime'],'guardian',[461,810]);
   try{
-    f.tap('KeyL');f.step(9);
+    f.tap('ShiftLeft');f.step(9);
     expect(f.sim.player.x).toBeGreaterThan(420);
     expect(f.bursts('rime').map(e=>[e.x,e.y])).toEqual([[400,445]]);
     expect(f.sim.enemies[0].statuses.slow).toBeGreaterThan(0);
     expect(f.sim.enemies[1].hp).toBe(3400);
-    f.step(40);f.tap('KeyL');f.step(10);
+    f.step(40);f.tap('ShiftLeft');f.step(10);
     expect(f.events.filter(e=>e.phase==='start'&&e.kind==='defense')).toHaveLength(2);
     expect(f.bursts('rime')).toHaveLength(1);
   }finally{f.done();}
@@ -95,7 +95,7 @@ it('skill pulls a neighboring enemy, a kill can explode once, and neither can ch
 it('six primary contacts call lightning, a committed heavy calls the meteor, passive hits do not trigger a second storm',()=>{
   const f=fight(['storm','star'],'elementalist',[500,510,520,530,540,550]);
   try{
-    f.tap('Space');f.step(145);
+    f.tap('KeyG');f.step(145);
     const hits=f.events.filter(e=>e.type==='hit'&&!e.data?.secondary);
     expect(hits.length).toBeGreaterThanOrEqual(6);
     expect(f.bursts('storm')).toHaveLength(1);
@@ -114,7 +114,7 @@ it('a missed guard gets no boon, a parry actually returns resources and launches
       if(a?.phase==='startup'&&a.startup-a.elapsed<.12)break;
       f.step();
     }
-    expect(f.bursts('ward')).toHaveLength(0);f.tap('ShiftLeft');
+    expect(f.bursts('ward')).toHaveLength(0);f.tap('KeyK');
     for(let n=0;n<25&&!f.bursts('ward').length;n++)f.step();
     expect(f.events.filter(e=>e.type==='parry')).toHaveLength(1);
     expect(f.bursts('ward')).toHaveLength(1);expect(f.contacts('ward')).toHaveLength(1);

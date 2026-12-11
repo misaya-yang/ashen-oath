@@ -41,15 +41,15 @@ it('FR4.1 new keyboard edges dispatch five slots, defense, movement and the new 
  const input=new InputController(new EventTarget() as Window,c=>commands.push(c));
  const tap=(code:string)=>{input.setKey(code,true);input.setKey(code,false);};
  try{
-  for(const [i,k] of ['KeyU','KeyI','KeyO','KeyP','Space'].entries()){
+  for(const [i,k] of ['KeyU','KeyI','KeyO','KeyP','KeyG'].entries()){
     tap(k);expect(input.sample().events).toEqual([{kind:'skill',x:0,y:0,slot:i}]);
   }
-  for(const [key,kind] of [['KeyJ','light'],['KeyK','jump'],['KeyL','dodge'],['ShiftLeft','parry'],['KeyQ','heal'],['MouseHeavy','heavy']] as const){
+  for(const [key,kind] of [['KeyJ','light'],['Space','jump'],['ShiftLeft','dodge'],['KeyK','parry'],['KeyQ','heal'],['MouseHeavy','heavy']] as const){
     input.setKey(key,true);expect(input.sample().events?.[0].kind).toBe(kind);input.setKey(key,false);input.sample();
   }
   for(const key of ['KeyE','Tab','KeyB','KeyN','Escape','KeyT'])tap(key);
   expect(commands).toEqual(['interact','map','inventory','skills','pause','reset']);
-  for(const key of ['KeyH','KeyC','KeyV','KeyG','KeyR','KeyF','ShiftRight'])tap(key);
+  for(const key of ['KeyH','KeyC','KeyV','KeyL','KeyR','KeyF','KeyY'])tap(key);
   expect(input.sample().events).toBeUndefined();
   input.setKey('KeyW',true);tap('KeyJ');const f=input.sample();
   expect(f.y).toBe(-1);expect(f.events?.[0]).toEqual({kind:'light',slot:null,x:0,y:0});
@@ -198,7 +198,7 @@ it('FR2.5 J hit cancels to U, I cancels only once a skill starts attacking, and 
     for(let tick=0;tick<115;tick++){
      if(tick===0)tap('KeyJ');
      if(hit>=0&&tick===hit+1)tap('KeyU');
-     if(firstSkill>=0&&tick===firstSkill+1&&mode!=='follow')tap(mode==='awake'?'Space':'KeyI');
+     if(firstSkill>=0&&tick===firstSkill+1&&mode!=='follow')tap(mode==='awake'?'KeyG':'KeyI');
      if(firstActive>=0&&tick===firstActive+1&&mode==='follow')tap('KeyI');
      const before=g.player.stamina;
      g.update(1/60,input.sample());
@@ -268,7 +268,7 @@ it('FR2.4: sword aerial hold plunges; interrupted and blurred holds never releas
     const names:string[]=[];
     try{
       for(let tick=0;tick<108;tick++){
-        if(tick===0&&scenario==='aerial'){input.setKey('KeyK',true);input.setKey('KeyK',false);}
+        if(tick===0&&scenario==='aerial'){input.setKey('Space',true);input.setKey('Space',false);}
         if(tick===(scenario==='aerial'?3:0))input.setKey(scenario==='mouse-loss'?'MouseLight':'KeyJ',true);
         if(tick===59&&scenario==='blur'){target.dispatchEvent(new Event('blur'));input.setKey('KeyJ',false);}
         if(tick===59&&scenario==='mouse-loss')input.cancelPointerKey('MouseLight');

@@ -1,4 +1,4 @@
-"""Observe WebAudio master and actual native Space casts in disposable game profiles."""
+"""Observe WebAudio master and actual native G casts in disposable game profiles."""
 import argparse, base64, functools, json, re, threading
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
@@ -58,7 +58,7 @@ with sync_playwright() as pw:
             page.keyboard.press('Escape');page.get_by_role('checkbox',name='静音',exact=True).check()
             page.keyboard.press('Escape');page.wait_for_function("window.__ASHEN__.snapshot().paused===false")
             page.wait_for_timeout(450)
-        page.evaluate('window.__beginAudio()');page.keyboard.down('Space');page.wait_for_timeout(55);page.keyboard.up('Space')
+        page.evaluate('window.__beginAudio()');page.keyboard.down('KeyG');page.wait_for_timeout(55);page.keyboard.up('KeyG')
         move={'swordsman':'oath_wake','mage':'falling_sun'}.get(who,who+'_awakening')
         page.wait_for_function("(m)=>window.__ASHEN__.events().some(e=>e.moveId===m&&e.kind==='awakening'&&e.phase==='dissolve')",arg=move,timeout=12000)
         page.wait_for_timeout(260)

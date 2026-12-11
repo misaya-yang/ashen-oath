@@ -99,13 +99,13 @@ def run(browser):
             keys(want)
             ready=not p['stagger'] and not p['statuses'].get('down') and not p['statuses'].get('stand')
             if p['hp']<p['maxHp']*.62 and p['flasks'] and not p['cooldowns'].get('heal') and not p['action'] and ready:page.keyboard.press('KeyQ')
-            elif danger and ready and i-dodge>9 and not execute:page.keyboard.press('KeyL');dodge=i
+            elif danger and ready and i-dodge>9 and not execute:page.keyboard.press('ShiftLeft');dodge=i
             elif abs(dx)<490 and abs(dy)<51 and (not deliberate or abs(dx)<120 and abs(dy)<32 and dx*p['dir']>0 and (p['x']-carrier['x'])*toward>-10):
                 if execute and abs(dx)<119 and abs(dy)<28:page.keyboard.press('KeyJ')
                 elif i-skill>=5:
                     key=next((k for k,name in slots if not p['cooldowns'].get(name)),None)
                     if where=='wave-3' and rivals and len(rivals)<=5:key=None
-                    if not p['action'] and not p['cooldowns'].get('elementalist_awakening') and len(enemies)>=3 and (where!='wave-3' or len(rivals)>5):key='Space'
+                    if not p['action'] and not p['cooldowns'].get('elementalist_awakening') and len(enemies)>=3 and (where!='wave-3' or len(rivals)>5):key='KeyG'
                     if key:page.keyboard.press(key);skill=i
                     elif i-light>=2:page.keyboard.press('KeyJ');light=i
                 elif i-light>=2:page.keyboard.press('KeyJ');light=i

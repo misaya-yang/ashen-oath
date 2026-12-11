@@ -62,7 +62,7 @@ it('the awakening key at zero mana and with an empty slot sweeps the room once w
     expect(f.s.player.mana).toBe(0);
     f.tap('KeyJ');
     f.step();
-    f.tap('Space');
+    f.tap('KeyG');
     const events:CombatEvent[]=[];
     for(let i=0;i<20;i++)events.push(...f.step());
     expect(events.filter(e=>e.type==='action'&&e.kind==='blood-moon'&&e.phase==='finisher')).toHaveLength(1);
@@ -78,7 +78,7 @@ it('the awakening key at zero mana and with an empty slot sweeps the room once w
     const cp=f.s.checkpoint();
     f.s.restore(cp);
     expect(f.s.snapshot.bloodMoon?.finisherReady).toBe(false);
-    f.tap('Space');
+    f.tap('KeyG');
     for(let i=0;i<15;i++)expect(f.step().some(e=>e.moveId===finisher)).toBe(false);
     for(let i=0;i<610;i++)f.step();
     expect(f.s.snapshot.bloodMoon).toBeUndefined();
@@ -102,7 +102,7 @@ it('W → S → J spends the same blood moon charge with 10% additional damage e
       }
       return {damage:applied?.amount??0,manual:cast?.data?.manualCommand};
     };
-    const direct=damageFor(['Space']),manual=damageFor(['KeyW','KeyS','KeyJ']);
+    const direct=damageFor(['KeyG']),manual=damageFor(['KeyW','KeyS','KeyJ']);
     expect(direct.damage).toBeGreaterThan(100);
     expect(direct.manual).toBe(false);
     expect(manual.manual).toBe(true);

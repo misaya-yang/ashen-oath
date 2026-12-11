@@ -3,13 +3,12 @@ import {useState} from 'react';
 import {PROFESSIONS,PROFESSION_RULES,type ProfessionId} from '../data/professions';
 import {professionBar} from '../domain/professionBars';
 import {runtime} from '../game/Runtime';
-import {keyLabel,type KeyboardControl} from '../game/combat/bindings';
+import {keyLabel,keyboardLabel,skillControls} from '../game/combat/bindings';
 import {Icon} from './components';
 import {portrait} from './ProfessionSelect';
 
 const glyph={up:'↑',left:'←',right:'→',down:'↓'};
-const defaults=['KeyU','KeyI','KeyO','KeyP','Space'];
-const bound=(index:number)=>keyLabel(runtime.input?.keyboardFor(('slot'+index) as KeyboardControl)??defaults[index]);
+const bound=(index:number)=>keyboardLabel(skillControls[index],runtime.input);
 export function ProfessionBook({id}:{id:ProfessionId}){
   const c=runtime.campaign!,job=PROFESSIONS[id],keys=professionBar(c.state,id);
   const [picked,setPicked]=useState(job.skills[0].id);

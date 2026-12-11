@@ -87,7 +87,7 @@ def main():
             capture=data['capture']
         else:
             pg.keyboard.down('KeyD');pg.wait_for_timeout(1180);pg.keyboard.up('KeyD')
-            for key in ['KeyI','KeyJ','KeyJ','KeyU','KeyO','KeyP','Space','KeyJ','KeyJ','KeyJ','KeyJ','KeyJ','KeyL','KeyJ','KeyU']:
+            for key in ['KeyI','KeyJ','KeyJ','KeyU','KeyO','KeyP','KeyG','KeyJ','KeyJ','KeyJ','KeyJ','KeyJ','ShiftLeft','KeyJ','KeyU']:
                 pg.keyboard.press(key,delay=23);pg.wait_for_timeout(245)
             pg.wait_for_timeout(800)
             capture=pg.evaluate('finishMaskCapture()')

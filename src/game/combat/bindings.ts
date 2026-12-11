@@ -6,10 +6,10 @@ import { EMPTY_INPUT, type InputFrame, type CombatInputEdge, type PadInputLoss }
 export type UiCommand='interact'|'inventory'|'skills'|'map'|'pause'|'reset';
 export const BINDINGS={
   left:['KeyA','PadLeft','TouchLeft'],right:['KeyD','PadRight','TouchRight'],up:['KeyW','PadUp','TouchUp'],down:['KeyS','PadDown','TouchDown'],
-  light:['KeyJ','MouseLight','PadLight','TouchLight'],heavy:['MouseHeavy'],jump:['KeyK','PadJump','TouchJump'],
-  dodge:['KeyL','PadDodge','TouchDodge'],parry:['ShiftLeft','PadParry','TouchParry'],heal:['KeyQ','PadHeal','TouchHeal'],
+  light:['KeyJ','MouseLight','PadLight','TouchLight'],heavy:['MouseHeavy'],jump:['Space','PadJump','TouchJump'],
+  dodge:['ShiftLeft','PadDodge','TouchDodge'],parry:['KeyK','PadParry','TouchParry'],heal:['KeyQ','PadHeal','TouchHeal'],
   slot0:['KeyU','PadSlot0','TouchSlot0'],slot1:['KeyI','PadSlot1','TouchSlot1'],slot2:['KeyO','PadSlot2','TouchSlot2'],
-  slot3:['KeyP','PadSlot3','TouchSlot3'],slot4:['Space','PadSlot4','TouchSlot4'],
+  slot3:['KeyP','PadSlot3','TouchSlot3'],slot4:['KeyG','PadSlot4','TouchSlot4'],
   slot5:['Digit1','PadSlot5','TouchSlot5'],slot6:['Digit2','PadSlot6','TouchSlot6'],slot7:['Digit3','PadSlot7','TouchSlot7'],
   interact:['KeyE','PadInteract','TouchInteract'],inventory:['KeyB'],skills:['KeyN'],map:['Tab','PadMap'],
   pause:['Escape','PadPause'],reset:['KeyT']
@@ -26,14 +26,19 @@ export const keyLabel=(code:string)=>code.startsWith('Key')?code.slice(3):code.s
 const isCommandDirection=(control:Control):control is CommandDirection=>
   control==='up'||control==='down'||control==='left'||control==='right';
 const ui=new Set<Control>(['interact','inventory','skills','map','pause','reset']);
-const addedSlotControls=new Set<Control>(auxiliaryControls);
+// These defaults move only when an existing player's explicit choice occupies
+// them. Awakening is never silently relocated to Space.
+const displaced:Partial<Record<KeyboardControl,readonly string[]>>={
+ jump:['KeyK','KeyL'],dodge:['ShiftRight','KeyL'],parry:['KeyL','KeyF'],slot4:['KeyY','KeyH','KeyR'],
+};
 const alternateKeys=['Digit4','Digit5','Digit6','Digit7','Digit8','Digit9','Digit0',
   ...[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(letter=>'Key'+letter)];
 
 export class InputController {
   private readonly held=new Set<string>();
   private override:BindingOverride={};
-  private additionalDefaults:BindingOverride={};
+  private keys:BindingOverride={};
+  private pairedShift=false;
   private readonly directionPressed=new Map<string,number>();
   private directionTaps:Array<{direction:CommandDirection;at:number;code:string}>=[];
   private readonly reverse=new Map<string,Control>();
@@ -53,17 +58,9 @@ export class InputController {
   private waitPadRelease=false;
   private padSwapPending=false;
   constructor(private target:Window,private onCommand?:(command:UiCommand)=>void,private onClear?:()=>void,_legacyStance?:()=>boolean){
-    this.rebind();
-    try{
-      const saved=JSON.parse(this.target.localStorage?.getItem(storageKey)||'{}');
-      this.useFreeAdditionalDefaults(saved);
-      const pending=new Set(remappable.filter(c=>typeof saved?.[c]==='string'));
-      for(let i=0;i<remappable.length&&pending.size;i++){
-        const before=pending.size;
-        for(const c of pending)if(this.setKeyboard(c,saved[c],false))pending.delete(c);
-        if(before===pending.size)break;
-      }
-    }catch{}
+    let saved:unknown={};
+    try{saved=JSON.parse(this.target.localStorage?.getItem(storageKey)||'{}');}catch{}
+    this.restoreKeyboard(saved);
     target.addEventListener('keydown',this.down);target.addEventListener('keyup',this.up);
     target.addEventListener('pointerdown',this.pointerDown);target.addEventListener('pointerup',this.pointerUp);
     target.addEventListener('pointermove',this.pointerMove);
@@ -71,8 +68,15 @@ export class InputController {
     target.addEventListener('blur',this.clear);target.addEventListener('gamepaddisconnected',this.disconnected);
   }
   private down=(event:KeyboardEvent)=>{
-    const control=this.reverse.get(event.code);if(!control||event.metaKey||event.altKey||event.ctrlKey)return;
     const node=event.target as HTMLElement|null;
+    const control=this.reverse.get(event.code);
+    if(!control){
+      // Once Space is unbound, a focused live awakening button must not turn
+      // it into a cast through the browser's default button activation.
+      if(event.code==='Space'&&node?.closest?.('.hotbar'))event.preventDefault();
+      return;
+    }
+    if(event.metaKey||event.altKey||event.ctrlKey)return;
     // Tab enters the map from play; after mounting, the map is a native
     // keyboard surface, not a full-screen hotkey that closes on the next Tab.
     if(this.target.document?.querySelector('.world-screen')){
@@ -143,29 +147,36 @@ export class InputController {
   };
   private contextMenu=(e:MouseEvent)=>{if(this.onCanvas(e.target))e.preventDefault();};
   private codes(c:Control):readonly string[]{
-    const k=this.override[c as KeyboardControl]??this.additionalDefaults[c as KeyboardControl];
-    return k?[k,...BINDINGS[c].slice(1)]:BINDINGS[c];
+    if(!remappable.includes(c as KeyboardControl))return BINDINGS[c];
+    const primary=this.keys[c as KeyboardControl]??BINDINGS[c][0];
+    return c==='dodge'&&this.pairedShift?[primary,'ShiftRight',...BINDINGS[c].slice(1)]:[primary,...BINDINGS[c].slice(1)];
   }
-  private useFreeAdditionalDefaults(saved:BindingOverride){
-    // A number the player already mapped before this hotbar existed remains
-    // owned by that legacy action. Find an available default for the new slot.
-    const used=new Set<string>();
-    const custom=new Set<string>();
-    for(const c of Object.keys(BINDINGS) as Control[]){
-      if(!addedSlotControls.has(c))used.add(BINDINGS[c][0]);
-      const key=saved?.[c as KeyboardControl];
-      if(typeof key==='string'&&keyboardCode(key)){
-        custom.add(key);
-        if(!addedSlotControls.has(c))used.add(key);
-      }
+  private restoreKeyboard(saved:unknown){
+    const raw=saved&&typeof saved==='object'&&!Array.isArray(saved)?saved as Record<string,unknown>:{};
+    const locked:BindingOverride={},keys:BindingOverride={},used=new Set<string>();
+    // A v3 save contains overrides only. Reserve all valid explicit choices
+    // at once, including swaps and cycles; no action wins a key by load order.
+    for(const c of remappable){
+      const key=raw[c];
+      if(typeof key!=='string'||!keyboardCode(key)||key==='Enter'||key==='Backspace'||used.has(key))continue;
+      locked[c]=keys[c]=key;used.add(key);
     }
-    for(const c of auxiliaryControls){
-      if(!used.has(BINDINGS[c][0]))continue;
-      const key=alternateKeys.find(code=>!used.has(code)&&!custom.has(code));
-      if(key){this.additionalDefaults[c]=key;used.add(key);}
+    // Retain every still-available default before allocating fallbacks: a
+    // displaced key cannot steal a later action's normal keyboard binding.
+    for(const c of remappable){
+      const key=BINDINGS[c][0];
+      if(!keys[c]&&!used.has(key)){keys[c]=key;used.add(key);}
     }
+    for(const c of remappable){
+      if(keys[c])continue;
+      const key=[...(displaced[c]??[]),...alternateKeys].find(k=>!used.has(k))!;
+      keys[c]=key;used.add(key);
+    }
+    this.override=locked;this.keys=keys;
+    this.pairedShift=keys.dodge==='ShiftLeft'&&!used.has('ShiftRight');
     this.rebind();
   }
+  sharesDodgeShifts(){return this.pairedShift;}
   private rebind(){
     this.reverse.clear();
     for(const c of Object.keys(BINDINGS) as Control[])for(const code of this.codes(c))this.reverse.set(code,c);
@@ -173,15 +184,20 @@ export class InputController {
   keyboardFor(c:KeyboardControl){return this.codes(c)[0];}
   setKeyboard(c:KeyboardControl,code:string,persist=true):boolean{
     if(!remappable.includes(c)||!keyboardCode(code)||/^(Enter|Backspace)$/.test(code))return false;
-    const used=this.reverse.get(code);if(used&&used!==c)return false;
+    const used=this.reverse.get(code);
+    // Right Shift is a convenience alias, not an exclusive reservation. A
+    // player may bind it separately without losing their left-side dodge.
+    if(used&&used!==c&&!(code==='ShiftRight'&&this.pairedShift&&used==='dodge'))return false;
     if(persist)this.clear();
-    if(code===(this.additionalDefaults[c]??BINDINGS[c][0]))delete this.override[c];else this.override[c]=code;
-    this.rebind();
+    const next={...this.override};
+    // Keep explicitly chosen defaults, too. Otherwise a later migration
+    // could silently change a player's deliberate choice.
+    next[c]=code;this.restoreKeyboard(next);
     if(persist)try{this.target.localStorage?.setItem(storageKey,JSON.stringify(this.override));}catch{}
     return true;
   }
   resetKeyboard(){
-    this.clear();this.override={};this.additionalDefaults={};this.rebind();
+    this.clear();this.restoreKeyboard({});
     try{this.target.localStorage?.removeItem(storageKey);}catch{}
   }
   trigger(control:Control){
@@ -346,4 +362,10 @@ export class InputController {
   dispose(){this.clear();this.target.removeEventListener('keydown',this.down);this.target.removeEventListener('keyup',this.up);this.target.removeEventListener('blur',this.clear);this.target.removeEventListener('gamepaddisconnected',this.disconnected);
     this.target.removeEventListener('pointerdown',this.pointerDown);this.target.removeEventListener('pointerup',this.pointerUp);
     this.target.removeEventListener('pointermove',this.pointerMove);this.target.removeEventListener('pointercancel',this.pointerUp);this.target.removeEventListener('contextmenu',this.contextMenu);}
+}
+
+/** Player-facing key, including the optional physical right-Shift alias. */
+export function keyboardLabel(control:KeyboardControl,input?:Pick<InputController,'keyboardFor'|'sharesDodgeShifts'>|null){
+  if(control==='dodge'&&(input?.sharesDodgeShifts()??true))return 'Shift';
+  return keyLabel(input?.keyboardFor(control)??BINDINGS[control][0]);
 }

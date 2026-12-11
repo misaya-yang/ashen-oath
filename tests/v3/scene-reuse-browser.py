@@ -40,7 +40,7 @@ with sync_playwright() as pw:
         page.wait_for_timeout(225)
         start=collect()
         assert start['scene']=='Training'
-        page.keyboard.press('Space',delay=22)
+        page.keyboard.press('KeyG',delay=22)
         page.wait_for_function("window.__ASHEN__.snapshot().combat.awakening?.age > 1.2",timeout=2900)
         page.wait_for_function("!window.__ASHEN__.snapshot().combat.awakening",timeout=1500)
         marks=page.evaluate("""()=>window.__ASHEN__.events().filter(e=>e.kind==='awakening').slice(-7).map(e=>e.phase)""")

@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {remappable,keyLabel,type KeyboardControl} from '../game/combat/bindings';
+import {remappable,keyboardLabel,type KeyboardControl} from '../game/combat/bindings';
 import {runtime} from '../game/Runtime';
 
 const labels:Record<KeyboardControl,string>={
@@ -14,6 +14,7 @@ export function KeyboardSettings(){
  const controller=runtime.input;
  if(!controller)return null;
  return <details className="keyboard-settings"><summary>键盘改键</summary>
+  <p className="muted">{keyboardLabel('dodge',controller)} 闪避 · {keyboardLabel('jump',controller)} 跳跃 · {keyboardLabel('parry',controller)} 防御 · {keyboardLabel('slot4',controller)} 觉醒。点击动作即可换键。</p>
   <div className="menu-grid">
   {remappable.map(c=><button key={c} type="button" onClick={()=>{select(c);setNotice('');}}
    onBlur={()=>{if(selection===c)select(null);}}
@@ -21,9 +22,9 @@ export function KeyboardSettings(){
     if(selection!==c||e.code==='Tab')return;
     e.preventDefault();e.stopPropagation();
     if(e.code==='Escape'){select(null);return;}
-    if(controller.setKeyboard(c,e.code)){setNotice(labels[c]+'：'+keyLabel(e.code));select(null);}
+    if(controller.setKeyboard(c,e.code)){setNotice(labels[c]+'：'+keyboardLabel(c,controller));select(null);}
     else setNotice('这个键已占用或保留，请换一个。');
-   }}>{labels[c]} <kbd>{selection===c?'按一个键':keyLabel(controller.keyboardFor(c))}</kbd></button>)}
+   }}>{labels[c]} <kbd>{selection===c?'按一个键':keyboardLabel(c,controller)}</kbd></button>)}
   </div>
   <button type="button" onClick={()=>{controller.resetKeyboard();select(null);setNotice('已恢复默认键位');}}>恢复默认键位</button>
   <p className="muted" aria-live="polite">{notice}</p>

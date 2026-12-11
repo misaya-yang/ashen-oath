@@ -19,7 +19,7 @@ function finish({waves=false,poise=2000,ultimate=false}={}){
     ]});
   const i=new InputController(new EventTarget() as Window);
   try{
-    const key=ultimate?'Space':'KeyJ';
+    const key=ultimate?'KeyG':'KeyJ';
     i.setKey(key,true);i.setKey(key,false);
     for(let tick=0;tick<120;tick++){
       s.update(1/60,i.sample());

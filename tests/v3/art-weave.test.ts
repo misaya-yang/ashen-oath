@@ -18,7 +18,7 @@ function arena(book:PlayerLoadout){
     {id:'far',definition:{...content.enemies.ashbone,moves:[],speed:0,hp:12000},x:2180,y:515,pack:0}]});
   const input=new InputController(new EventTarget() as Window),events:CombatEvent[]=[];
   const tick=(frames=1)=>{for(let i=0;i<frames;i++){sim.update(1/60,input.sample());events.push(...sim.drainEvents());}};
-  const cast=(n:number)=>{const k=['KeyU','KeyI','KeyO','KeyP','Space'][n];input.setKey(k,true);input.setKey(k,false);tick();};
+  const cast=(n:number)=>{const k=['KeyU','KeyI','KeyO','KeyP','KeyG'][n];input.setKey(k,true);input.setKey(k,false);tick();};
   return {sim,tick,cast,events,finish:()=>events.filter(e=>e.kind==='art-weave'),dispose:()=>{input.dispose();sim.dispose();}};
 }
 const sword:ArtWeave={lead:'cinder_slash',finish:'sky_break',style:'breath'};

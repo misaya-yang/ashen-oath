@@ -131,7 +131,7 @@ with sync_playwright() as pw:
             if args.cast=='hotbar' and not args.legacy_comparison:
                 p.get_by_role('button',name='苍穹断灭',exact=False).click(timeout=2000)
             else:
-                p.keyboard.press('Space',delay=16)
+                p.keyboard.press('KeyG',delay=16)
             condition = "window.__ASHEN__.snapshot().combat.awakening?.age>=1.2" if args.legacy_comparison else (
                 "window.__ASHEN__.snapshot().combat.bloodMoon?.finisherReady===false"
             )

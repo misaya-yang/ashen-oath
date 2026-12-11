@@ -33,7 +33,7 @@ with sync_playwright() as pw:
  function tick(t){if(last)stats.samples.push(t-last);last=t;if(stats.active)requestAnimationFrame(tick)}
  requestAnimationFrame(tick);return stats}""")
  page.keyboard.down('KeyD');page.wait_for_timeout(920);page.keyboard.up('KeyD')
- for key in ['KeyI','KeyJ','KeyJ','KeyJ','KeyU','KeyO','KeyP','Space','KeyJ','KeyJ','KeyJ','KeyJ','KeyJ','KeyL','KeyJ','KeyU']:
+ for key in ['KeyI','KeyJ','KeyJ','KeyJ','KeyU','KeyO','KeyP','KeyG','KeyJ','KeyJ','KeyJ','KeyJ','KeyJ','ShiftLeft','KeyJ','KeyU']:
   page.keyboard.press(key,delay=24);page.wait_for_timeout(255)
  page.wait_for_timeout(650)
  frames=data.evaluate("s=>{s.active=false;return s.samples}")

@@ -64,7 +64,7 @@ def desktop(browser,url,out,before):
             observe(p,"window.__ASHEN__.events().some(e=>e.actorId==='player'&&e.phase==='start'&&e.moveId==="+json.dumps(arts[0][0])+")")
             if job=='priest':
                 p.wait_for_timeout(950)
-                p.keyboard.press('l')
+                p.keyboard.press('ShiftLeft')
                 observe(p,"window.__ASHEN__.events().some(e=>e.moveId==='dodge'&&e.phase==='start')")
                 screenshot(p,out,'after-combat')
         else:

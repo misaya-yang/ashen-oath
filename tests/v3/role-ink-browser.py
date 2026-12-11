@@ -115,7 +115,7 @@ def run(browser,srv,side,job,reference=None):
         poses.append(shot('normal'+str(idx),frame,elapsed))
     # Clear this cast on both traces before the native awakening.
     page.clock.run_for(1400-elapsed)
-    page.keyboard.press('Space')
+    page.keyboard.press('KeyG')
     wakes=[];elapsed=0
     for idx,t in enumerate((790,925,1095)):
         page.clock.run_for(t-elapsed);elapsed=t

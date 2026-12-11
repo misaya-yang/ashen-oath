@@ -89,7 +89,7 @@ it('a recorded wall target does not crash when the real move is parried before i
   // Player stands on the approach ray and taps forward-facing guard just before body contact.
   const {events}=replay({x:340,y:445},{x:155,y:445},(age,input)=>{
     input.setKey('KeyD',age>=.15&&age<.20);
-    input.setKey('ShiftLeft',age>=.675&&age<.74);
+    input.setKey('KeyK',age>=.675&&age<.74);
   });
   expect(events.some(e=>e.moveId==='armor_charge'&&e.type==='parry')).toBe(true);
   expect(contact(events)).toHaveLength(0);expect(openings(events)).toHaveLength(0);

@@ -77,7 +77,7 @@ def capture(page, url, close):
     page.clock.install()
     boot(page, url)
     if args.verify_samples and page.evaluate('typeof window.__sampleProof !== "undefined"'):
-        page.keyboard.press('Space')
+        page.keyboard.press('KeyG')
         page.wait_for_function('window.__sampleProof.loaded>=24',timeout=12000)
     page.clock.pause_at(page.evaluate('Date.now()') + 200)
     page.keyboard.press('KeyT')

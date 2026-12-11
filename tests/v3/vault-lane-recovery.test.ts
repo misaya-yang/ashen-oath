@@ -35,7 +35,7 @@ it('沃铎走进玩家所在的纵深再出近身连招，武器在前摇持续�
         const due=action.startup-action.elapsed;
         if(due>.20&&enemyBodyTell(boss,undefined)?.color===0xffdcab)early=true;
         if(due<.09&&!parry){
-          input.setKey('ShiftLeft',true);input.setKey('ShiftLeft',false);parry=true;
+          input.setKey('KeyK',true);input.setKey('KeyK',false);parry=true;
         }
       }
       step();
@@ -95,7 +95,7 @@ it('多段觉醒击中已跪下的首领不刷新崩解，首领会在原窗口�
   const input=new InputController(new EventTarget() as Window);
   const boss=fight.enemies[0],events:CombatEvent[]=[];
   try{
-    input.setKey('Space',true);input.setKey('Space',false);
+    input.setKey('KeyG',true);input.setKey('KeyG',false);
     for(let i=0;i<360;i++){
       fight.update(1/60,input.sample());
       events.push(...fight.drainEvents());

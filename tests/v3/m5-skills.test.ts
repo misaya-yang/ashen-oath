@@ -18,8 +18,8 @@ function play(who:'swordsman'|'mage'){
   const immunity=[],ages=[];
   try{
     for(let tick=0;tick<=103;tick++){
-      if(tick===0)input.setKey('Space',true);
-      if(tick===1)input.setKey('Space',false);
+      if(tick===0)input.setKey('KeyG',true);
+      if(tick===1)input.setKey('KeyG',false);
       sim.update(1/60,input.sample());
       events.push(...sim.drainEvents().map(e=>({...e,tick})));
       ages.push({time:sim.snapshot.time,age:sim.snapshot.awakening?.age,freeze:sim.snapshot.hitstop});

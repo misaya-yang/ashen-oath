@@ -70,9 +70,9 @@ it('real alternating ultimate hits keep one running number per target and move w
  ]});
  const values:DamageNumberValue[]=[];let sourceTotal=0,sourceHits=0;
  try{
-  input.setKey('Space',true);
+  input.setKey('KeyG',true);
   for(let tick=0;tick<104;tick++){
-   if(tick===1)input.setKey('Space',false);
+   if(tick===1)input.setKey('KeyG',false);
    sim.update(STEP,input.sample());
    for(const value of values)value.age+=STEP;
    for(const event of sim.drainEvents()){

@@ -29,7 +29,7 @@ const isBossWindup=(e:{actorId?:string;phase?:string})=>e.actorId==='chief/chief
 it('FR5.4: same seed and replay produce identical brain decisions and real beat times',()=>{
   const run=()=>{
     const sim=fight(123);
-    try{return drive(sim,1820,{20:['KeyW','KeyL'],61:['KeyS','KeyL'],180:['KeyJ'],250:['KeyU'],401:['KeyA','KeyL']})
+    try{return drive(sim,1820,{20:['KeyW','ShiftLeft'],61:['KeyS','ShiftLeft'],180:['KeyJ'],250:['KeyU'],401:['KeyA','ShiftLeft']})
       .filter(isBossWindup).map(e=>[e.moveId,e.duration,e.time,e.targetX,e.targetY]);}
     finally{sim.dispose();}
   };
@@ -60,7 +60,7 @@ it('FR5.4: two actual dodges lead to the delayed cleave, not the short branch',(
   const sim=fight();
   try{
     sim.enemies[0].stagger=1.06;
-    const events=drive(sim,280,{1:['KeyW','KeyL'],39:['KeyS','KeyL']});
+    const events=drive(sim,280,{1:['KeyW','ShiftLeft'],39:['KeyS','ShiftLeft']});
     expect(events.filter(e=>e.actorId==='player'&&e.moveId==='dodge'&&e.phase==='start')).toHaveLength(2);
     const boss=events.filter(isBossWindup);
     expect(boss.slice(0,3).map(e=>e.moveId)).toEqual(['chop_triple','chop_triple:return','chop_triple:hold_long']);
@@ -86,7 +86,7 @@ it('FR5.5 applies the same no-floor default during the new graph’s actual clos
   const sim=fight();
   try{
     sim.enemies[0].stagger=1.06;
-    drive(sim,74,{1:['KeyW','KeyL'],39:['KeyS','KeyL']});
+    drive(sim,74,{1:['KeyW','ShiftLeft'],39:['KeyS','ShiftLeft']});
     const foe=sim.enemies[0],zone=sim.snapshot.zones.find(z=>z.owner===foe.uid&&z.kind==='tell-melee');
     expect(foe.action?.id).toBe('chop_triple');expect(zone).toBeDefined();
     expect(showEnemyFloorTell(zone!,foe)).toBe(false);

@@ -39,7 +39,7 @@ function instrument(){
 it('all seven real awakenings have distinct onsets and ends; empty casts have no impact and do not double-play a generic sting',()=>{
   const starts=new Set(),ends=new Set();
   for(const job of jobs){
-    const p=instrument(),events=run(job,'Space',1600),casts=events.filter(e=>e.kind==='awakening');
+    const p=instrument(),events=run(job,'KeyG',1600),casts=events.filter(e=>e.kind==='awakening');
     expect(casts.map(e=>e.phase)).toEqual(['formation','volley','volley','volley','volley','finisher','dissolve']);
     expect(events.some(e=>e.type==='hit')).toBe(false);
     for(const e of casts){
@@ -56,7 +56,7 @@ it('all seven real awakenings have distinct onsets and ends; empty casts have no
 });
 it('uses the emitted element for convergence; legitimate adjacent beats survive a shared simulation time while a duplicate stays silent',()=>{
   const p=instrument();
-  const [fire,frost,lightning,secondFire]=run('elementalist','Space',1600).filter(e=>e.kind==='awakening'&&e.phase==='volley');
+  const [fire,frost,lightning,secondFire]=run('elementalist','KeyG',1600).filter(e=>e.kind==='awakening'&&e.phase==='volley');
   expect([fire,frost,lightning,secondFire].map(e=>e.element)).toEqual(['fire','frost','lightning','fire']);
   const one=p.receipt(fire),two=p.receipt({...frost,time:fire.time}),three=p.receipt({...lightning,time:fire.time});
   expect(new Set([one,two,three].map(a=>JSON.stringify(a))).size).toBe(3);

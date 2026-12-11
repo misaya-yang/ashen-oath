@@ -1,7 +1,7 @@
 import {content} from '../data/content';
 import {currentLoadout,ROOT_IMPRINTS,selectedRootImprint} from '../domain/progression';
 import type {CampaignState,RootImprintId,SkillBook} from '../domain/types';
-import {BINDINGS,keyLabel,skillControls,type InputController} from '../game/combat/bindings';
+import {BINDINGS,keyLabel,keyboardLabel,skillControls,type InputController} from '../game/combat/bindings';
 import type {ClassId,PlayerLoadout,SkillDefinition} from '../shared/types';
 
 type Bindings=Pick<InputController,'keyboardFor'>|null;
@@ -23,14 +23,15 @@ export function liveSkillCooldown(skill:SkillDefinition,rank:number,passives:Pla
  return Math.max(.4,(skill.cooldown??4)*(1-(skill.rankCooldown??.06)*Math.max(0,rank-1))*blink);
 }
 
-export function rootImprintTactic(id:RootImprintId,classId:ClassId):string{
- if(id==='counter')return '面向敌人按左 Shift 招架，成功后立刻按 J。反击命中时，只波及紧邻目标的一名敌人。';
- const gesture=classId==='mage'?'折光步（L）':'翻滚（L）';
- return '用'+gesture+'闪过攻击，立刻按 J。攻击者仍在附近且有距离时才追一步；空闪不触发。';
+export function rootImprintTactic(id:RootImprintId,classId:ClassId,input?:InputController|null):string{
+ const light=keyboardLabel('light',input);
+ if(id==='counter')return '面向敌人按 '+keyboardLabel('parry',input)+' 招架，成功后立刻按 '+light+'。反击命中时，只波及紧邻目标的一名敌人。';
+ const gesture=(classId==='mage'?'折光步':'翻滚')+'（'+keyboardLabel('dodge',input)+'）';
+ return '用'+gesture+'闪过攻击，立刻按 '+light+'。攻击者仍在附近且有距离时才追一步；空闪不触发。';
 }
-export function equippedImprintTip(state:CampaignState){
+export function equippedImprintTip(state:CampaignState,input?:InputController|null){
  const option=ROOT_IMPRINTS.find(o=>o.id===selectedRootImprint(state));if(!option)return null;
- return {name:option.name,description:rootImprintTactic(option.id,state.classId)};
+ return {name:option.name,description:rootImprintTactic(option.id,state.classId,input)};
 }
 
 type Stat=keyof PlayerLoadout['stats'];

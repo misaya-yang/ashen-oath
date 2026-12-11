@@ -70,7 +70,7 @@ describe('profession combat',()=>{
   it('grants Assassin stealth on dodge and spends it on the first landed attack',()=>{
     const run=session('assassin',500);
     try{
-      run.tap('KeyL');run.step(19);
+      run.tap('ShiftLeft');run.step(19);
       expect(run.sim.snapshot.player.statuses.stealth).toBeGreaterThan(0);
       run.tap('KeyJ');run.step(15);
       expect(run.events.some(e=>e.type==='hit'&&e.moveId?.startsWith('assassin_normal'))).toBe(true);
@@ -248,7 +248,7 @@ describe('profession specialties',()=>{
     '%s awakening lands an authored tactical pattern with a different presentation receipt',(job,kind)=>{
       const run=session(job,495);
       try{
-        run.tap('Space');run.step(100);
+        run.tap('KeyG');run.step(100);
         const strikes=run.events.filter(e=>e.kind==='awakening'&&e.data?.choreography===kind);
         expect(strikes.map(e=>e.phase)).toEqual(['volley','volley','volley','volley','finisher']);
         expect(new Set(strikes.map(e=>e.x)).size).toBe(kind==='convergence'?1:5);

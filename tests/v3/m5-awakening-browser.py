@@ -30,7 +30,7 @@ with sync_playwright() as pw:
         page.locator(f'[data-practice-class="{who}"]').click()
         page.wait_for_function("window.__ASHEN__?.snapshot().scene==='Training'")
         page.clock.pause_at(page.evaluate('Date.now()')+120)
-        page.keyboard.press('Space')
+        page.keyboard.press('KeyG')
         page.clock.run_for(260)
         box=page.locator(f'[data-awakening="{id}"]')
         assert box.is_visible()

@@ -66,7 +66,7 @@ with sync_playwright() as pw:
     page.wait_for_function("window.__ASHEN__.snapshot().scene==='Dungeon'")
     page.wait_for_timeout(350);instrument('Dungeon')
     page.keyboard.down('KeyD');page.wait_for_timeout(920);page.keyboard.up('KeyD')
-    for key in ['KeyI','KeyJ','KeyJ','KeyJ','KeyU','KeyO','KeyP','Space','KeyJ','KeyJ','KeyJ','KeyJ','KeyJ','KeyL','KeyJ','KeyU']:
+    for key in ['KeyI','KeyJ','KeyJ','KeyJ','KeyU','KeyO','KeyP','KeyG','KeyJ','KeyJ','KeyJ','KeyJ','KeyJ','ShiftLeft','KeyJ','KeyU']:
         page.keyboard.press(key,delay=24);page.wait_for_timeout(255)
     page.wait_for_timeout(650)
     fight=page.evaluate('window.__stopDepthCount()')
