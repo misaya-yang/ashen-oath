@@ -1,6 +1,7 @@
 """Measure real rAF intervals during native input in the opening endless encounter."""
 import argparse,json,statistics
 from pathlib import Path
+from preset_keys import preset_keys
 from playwright.sync_api import sync_playwright
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--chromium', required=True)
@@ -29,11 +30,12 @@ with sync_playwright() as pw:
  page.wait_for_timeout(350)
  initial=page.evaluate("window.__ASHEN__.snapshot().combat.enemies.filter(e=>!e.dead).length")
  assert initial>=5
+ physical=preset_keys(page)
  data=page.evaluate_handle("""() => {let last=0;const stats={active:true,samples:[]};
  function tick(t){if(last)stats.samples.push(t-last);last=t;if(stats.active)requestAnimationFrame(tick)}
  requestAnimationFrame(tick);return stats}""")
  page.keyboard.down('KeyD');page.wait_for_timeout(920);page.keyboard.up('KeyD')
- for key in ['KeyI','KeyJ','KeyJ','KeyJ','KeyU','KeyO','KeyP','KeyG','KeyJ','KeyJ','KeyJ','KeyJ','KeyJ','ShiftLeft','KeyJ','KeyU']:
+ for key in ['KeyI','KeyJ','KeyJ','KeyJ','KeyU','KeyO','KeyP',physical.awakening,'KeyJ','KeyJ','KeyJ','KeyJ','KeyJ',physical.dodge,'KeyJ','KeyU']:
   page.keyboard.press(key,delay=24);page.wait_for_timeout(255)
  page.wait_for_timeout(650)
  frames=data.evaluate("s=>{s.active=false;return s.samples}")

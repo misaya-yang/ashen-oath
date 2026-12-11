@@ -9,6 +9,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from PIL import Image, ImageDraw
+from preset_keys import preset_keys
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -77,7 +78,7 @@ def capture(page, url, close):
     page.clock.install()
     boot(page, url)
     if args.verify_samples and page.evaluate('typeof window.__sampleProof !== "undefined"'):
-        page.keyboard.press('KeyG')
+        page.keyboard.press(preset_keys(page).awakening)
         page.wait_for_function('window.__sampleProof.loaded>=24',timeout=12000)
     page.clock.pause_at(page.evaluate('Date.now()') + 200)
     page.keyboard.press('KeyT')

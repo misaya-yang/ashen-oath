@@ -4,6 +4,7 @@ This modifies neither game objects nor the simulation; timings are CPU kernel ti
 """
 import argparse, gzip, json, statistics, hashlib
 from pathlib import Path
+from preset_keys import preset_keys
 from playwright.sync_api import sync_playwright
 
 def game_object_id(cdp):
@@ -75,6 +76,7 @@ def main():
         pg.wait_for_function("window.__ASHEN__.snapshot().scene==='Town'")
         pg.keyboard.press('Tab');pg.locator('#showDelves').click();pg.locator('[data-mode=endless]').click();pg.locator('#enterDelve').click()
         pg.wait_for_function("window.__ASHEN__.snapshot().scene==='Dungeon'")
+        physical=preset_keys(pg)
         for path in (args.before_js,args.after_js):pg.add_script_tag(path=path)
         initial=pg.evaluate("window.__ASHEN__.snapshot().combat.enemies.filter(x=>!x.dead).length")
         cd=cx.new_cdp_session(pg);ref=game_object_id(cd)
@@ -87,7 +89,7 @@ def main():
             capture=data['capture']
         else:
             pg.keyboard.down('KeyD');pg.wait_for_timeout(1180);pg.keyboard.up('KeyD')
-            for key in ['KeyI','KeyJ','KeyJ','KeyU','KeyO','KeyP','KeyG','KeyJ','KeyJ','KeyJ','KeyJ','KeyJ','ShiftLeft','KeyJ','KeyU']:
+            for key in ['KeyI','KeyJ','KeyJ','KeyU','KeyO','KeyP',physical.awakening,'KeyJ','KeyJ','KeyJ','KeyJ','KeyJ',physical.dodge,'KeyJ','KeyU']:
                 pg.keyboard.press(key,delay=23);pg.wait_for_timeout(245)
             pg.wait_for_timeout(800)
             capture=pg.evaluate('finishMaskCapture()')

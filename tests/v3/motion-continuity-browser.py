@@ -5,6 +5,7 @@ from pathlib import Path
 from statistics import mean
 from urllib.parse import urlparse
 
+from preset_keys import preset_keys
 from playwright.sync_api import sync_playwright
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -49,6 +50,7 @@ def record(browser, profession):
     page.get_by_role('button', name='进入演武场', exact=False).click()
     page.locator(f'[data-practice-class="{profession}"]').click()
     page.wait_for_function("window.__ASHEN__.snapshot().scene==='Training'")
+    physical=preset_keys(page)
     page.clock.pause_at(page.evaluate('Date.now()') + 100)
     out = args.output / profession
     out.mkdir(exist_ok=True)
@@ -91,11 +93,11 @@ def record(browser, profession):
     advance('run-right', 33, ['KeyD'], capture_run)
     advance('reverse', 26, ['KeyA'], lambda state, i: shot('turn', state) if state['pose']=='turn' else None)
     advance('stop', 14)
-    page.keyboard.press('Space')
+    page.keyboard.press(physical.jump)
     advance('jump', 55, capture=lambda state, i: shot(state['pose'], state)
             if state['pose'] in ('jump', 'air', 'land') else None)
     restart()
-    page.keyboard.press('ShiftLeft')
+    page.keyboard.press(physical.dodge)
     advance('dodge', 34, capture=lambda state, i: shot(f'dodge-{i}', state) if i in (2, 9, 16) else None)
     restart()
     advance('charge', 82, ['KeyJ'], lambda state, i: shot('charge', state) if (state.get('charge') or 0) >= .95 else None)
@@ -106,7 +108,7 @@ def record(browser, profession):
     advance('normal-skill', 52, capture=lambda state, i: shot('skill-'+state['phase'], state)
             if state.get('phase') else None)
     restart()
-    page.keyboard.press('Space')
+    page.keyboard.press(physical.jump)
     page.clock.run_for(153)
     page.keyboard.press('KeyJ')
     advance('air-attack', 27, capture=lambda state, i: shot('air-attack', state)

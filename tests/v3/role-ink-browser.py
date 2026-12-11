@@ -8,6 +8,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from threading import Thread
 from urllib.parse import urlparse
+from preset_keys import preset_keys
 from playwright.sync_api import sync_playwright
 from PIL import Image, ImageDraw, ImageFont
 
@@ -85,6 +86,7 @@ def run(browser,srv,side,job,reference=None):
     page.get_by_role('button',name='进入演武场',exact=False).click()
     page.locator('[data-practice-class="'+job+'"]').click()
     page.wait_for_function("window.__ASHEN__?.snapshot().scene==='Training'&&!!window.__ASHEN__.snapshot().combat")
+    keys=preset_keys(page)
     page.clock.pause_at(page.evaluate('Date.now()')+120)
     assert page.evaluate('window.__ASHEN__.renderer().webgl')
     cdp=ctx.new_cdp_session(page);game=get_game(cdp)
@@ -115,7 +117,7 @@ def run(browser,srv,side,job,reference=None):
         poses.append(shot('normal'+str(idx),frame,elapsed))
     # Clear this cast on both traces before the native awakening.
     page.clock.run_for(1400-elapsed)
-    page.keyboard.press('KeyG')
+    page.keyboard.press(keys.awakening)
     wakes=[];elapsed=0
     for idx,t in enumerate((790,925,1095)):
         page.clock.run_for(t-elapsed);elapsed=t

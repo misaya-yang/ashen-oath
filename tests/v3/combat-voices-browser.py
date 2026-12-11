@@ -1,7 +1,8 @@
-"""Observe WebAudio master and actual native G casts in disposable game profiles."""
+"""Observe WebAudio master and native awakening casts from each release's displayed key in disposable game profiles."""
 import argparse, base64, functools, json, re, threading
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
+from preset_keys import preset_keys
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[2]
 p=argparse.ArgumentParser(description=__doc__);p.add_argument('--chromium',required=True)
@@ -58,7 +59,8 @@ with sync_playwright() as pw:
             page.keyboard.press('Escape');page.get_by_role('checkbox',name='静音',exact=True).check()
             page.keyboard.press('Escape');page.wait_for_function("window.__ASHEN__.snapshot().paused===false")
             page.wait_for_timeout(450)
-        page.evaluate('window.__beginAudio()');page.keyboard.down('KeyG');page.wait_for_timeout(55);page.keyboard.up('KeyG')
+        awake=preset_keys(page).awakening
+        page.evaluate('window.__beginAudio()');page.keyboard.down(awake);page.wait_for_timeout(55);page.keyboard.up(awake)
         move={'swordsman':'oath_wake','mage':'falling_sun'}.get(who,who+'_awakening')
         page.wait_for_function("(m)=>window.__ASHEN__.events().some(e=>e.moveId===m&&e.kind==='awakening'&&e.phase==='dissolve')",arg=move,timeout=12000)
         page.wait_for_timeout(260)

@@ -2,6 +2,7 @@
 import argparse,functools,json,threading,statistics,re
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
+from preset_keys import preset_keys
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[2]
 p=argparse.ArgumentParser();p.add_argument("--chromium",required=True);p.add_argument("--build",type=Path,required=True);p.add_argument("--scenario",choices=["drill-swordsman","drill-mage","wave-swordsman","wave-mage","boss"],required=True);p.add_argument("--seconds",type=float,default=18);p.add_argument("--output",type=Path,required=True);a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
@@ -43,17 +44,17 @@ def nodes(profile):
    f=n["callFrame"];k=(f.get("functionName") or "(anonymous)",f["url"]+":"+str(f.get("lineNumber",0)+1));out[k]=out.get(k,0)+n["hitCount"]
  return [{"function":k[0],"location":k[1],"selfSamples":v} for k,v in sorted(out.items(),key=lambda x:-x[1])[:40]]
 def tap(page,key):page.keyboard.press(key,delay=24)
-def drill(page,seconds,who):
+def drill(page,seconds,who,physical):
  # Walk past the stationary drill bodies and face away: all casts and fields
  # still run, without resetting a dead target or fabricating combat state.
  page.keyboard.down("KeyD");page.wait_for_timeout(4200);page.keyboard.up("KeyD")
  keys=["KeyU","KeyI","KeyO","KeyP"]
  for i in range(int(seconds*10)):
   if i%2==0:tap(page,keys[(i//2)%4])
-  if i%45==20:tap(page,"KeyG")
+  if i%45==20:tap(page,physical.awakening)
   if i%3==0:tap(page,"KeyJ")
   page.wait_for_timeout(76)
-def fight(page,seconds,who):
+def fight(page,seconds,who,physical):
  end=page.evaluate("performance.now()")+seconds*1000;i=0;held=set()
  while page.evaluate("performance.now()")<end:
   s=page.evaluate("window.__ASHEN__.snapshot()");f=s.get("combat")
@@ -67,7 +68,7 @@ def fight(page,seconds,who):
   dx=target["x"]-p["x"];dy=target["y"]-p["y"];distance=(dx*dx+(dy*1.5)**2)**.5
   danger=next((e for e in alive if (e.get("action") or {}).get("phase")=="startup" and abs(e["x"]-p["x"])<240 and (e["action"]["startup"]-e["action"]["elapsed"])<.14),None)
   if danger and not p["cooldowns"].get("dodge"):
-   wanted={"KeyW" if p["y"]>430 else "KeyS"};tap(page,"ShiftLeft")
+   wanted={"KeyW" if p["y"]>430 else "KeyS"};tap(page,physical.dodge)
   else:
    wanted=set();reach=115 if who=="swordsman" else 270
    if abs(dx)>reach or dx*p["dir"]<0:wanted.add("KeyD" if dx>0 else "KeyA")
@@ -76,7 +77,7 @@ def fight(page,seconds,who):
    if i%2==0:
     slots=s["campaign"]["books"][who]["equipped"];key=next((k for j,k in enumerate(["KeyU","KeyI","KeyO","KeyP"]) if slots[j] and slots[j]!="ashen_step" and not p["cooldowns"].get(slots[j])),None)
     tap(page,key or "KeyJ")
-   if i%70==30:tap(page,"KeyG")
+   if i%70==30:tap(page,physical.awakening)
   for key in held-wanted:page.keyboard.up(key)
   for key in wanted-held:page.keyboard.down(key)
   held=wanted;i+=1;page.wait_for_timeout(72)
@@ -99,14 +100,15 @@ with sync_playwright() as pw:
  else:
   page.locator("#continueGame").click();page.wait_for_function("window.__ASHEN__?.snapshot().scene==='Dungeon'")
  page.wait_for_timeout(1800)
+ physical=preset_keys(page)
  cdp=context.new_cdp_session(page);cdp.send("Performance.enable");cdp.send("Profiler.enable");cdp.send("Profiler.start");cdp.send("HeapProfiler.enable");cdp.send("HeapProfiler.startSampling",{"samplingInterval":16384});page.wait_for_timeout(700)
  # Warm actual shader paths before the steady-state sample. Cold-start costs
  # remain available in the earlier focused probes, not hidden or relabelled.
- if a.scenario.startswith("drill"):drill(page,3,who)
- else:fight(page,3,who)
+ if a.scenario.startswith("drill"):drill(page,3,who,physical)
+ else:fight(page,3,who,physical)
  page.evaluate("window.__resetPerf()");before=cdp.send("Performance.getMetrics")
- if a.scenario.startswith("drill"):drill(page,a.seconds,who)
- else:fight(page,a.seconds,who)
+ if a.scenario.startswith("drill"):drill(page,a.seconds,who,physical)
+ else:fight(page,a.seconds,who,physical)
  after=cdp.send("Performance.getMetrics");allocation=cdp.send("HeapProfiler.stopSampling")["profile"];profile=cdp.send("Profiler.stop")["profile"]
  result=page.evaluate("""() => ({entries:window.__perfFrames,longTasks:window.__longTasks,shaderStalls:window.__shaderStalls,game:window.__ASHEN__.performance(),renderer:window.__ASHEN__.renderer(),scenes:window.__ASHEN__.scenes(),audio:window.__ASHEN__.audio(),combat:window.__ASHEN__.snapshot().combat,heap:performance.memory?{used:performance.memory.usedJSHeapSize,total:performance.memory.totalJSHeapSize}:null})""")
  result["raf"]=summary(result["entries"]);result["profileTop"]=nodes(profile);result["allocationTop"]=allocations(allocation);result["scenario"]=a.scenario;result["errors"]=errors

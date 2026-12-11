@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from statistics import mean
 
+from preset_keys import preset_keys
 from playwright.sync_api import sync_playwright
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -114,6 +115,7 @@ with sync_playwright() as pw:
                 page.locator('#retryDungeon').click()
             page.wait_for_function("window.__ASHEN__.snapshot().scene==='Dungeon'")
             page.wait_for_timeout(470)
+            physical=preset_keys(page)
             before=page.evaluate(STATE)
             assert before['alive']>=5,before
             first=page.evaluate('window.__ASHEN__.events().length')
@@ -122,9 +124,9 @@ with sync_playwright() as pw:
             page.wait_for_function('window.__ASHEN__.snapshot().combat.player.x >= 595',timeout=5000)
             page.keyboard.up('KeyD')
             page.wait_for_function('()=>{let p=window.__ASHEN__.snapshot().combat.player;return p.stagger<=0&&!p.action}',timeout=2500)
-            page.keyboard.press('KeyG',delay=26)
+            page.keyboard.press(physical.awakening,delay=26)
             page.wait_for_timeout(2010)
-            for key in ['KeyI','KeyJ','KeyJ','KeyU','KeyO','KeyP','KeyJ','ShiftLeft','KeyJ']:
+            for key in ['KeyI','KeyJ','KeyJ','KeyU','KeyO','KeyP','KeyJ',physical.dodge,'KeyJ']:
                 page.keyboard.press(key,delay=23)
                 page.wait_for_timeout(208)
             rows=finish('encounter-'+str(i))

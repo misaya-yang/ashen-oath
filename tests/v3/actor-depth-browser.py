@@ -4,6 +4,7 @@ No game clock override, game-state edit, custom scene, or changed asset is used.
 """
 import argparse,json
 from pathlib import Path
+from preset_keys import preset_keys
 from playwright.sync_api import sync_playwright
 
 parser=argparse.ArgumentParser(description=__doc__)
@@ -64,9 +65,10 @@ with sync_playwright() as pw:
     town=page.evaluate('window.__stopDepthCount()')
     page.keyboard.press('Tab');page.locator('#showDelves').click();page.locator('[data-mode=endless]').click();page.locator('#enterDelve').click()
     page.wait_for_function("window.__ASHEN__.snapshot().scene==='Dungeon'")
+    physical=preset_keys(page)
     page.wait_for_timeout(350);instrument('Dungeon')
     page.keyboard.down('KeyD');page.wait_for_timeout(920);page.keyboard.up('KeyD')
-    for key in ['KeyI','KeyJ','KeyJ','KeyJ','KeyU','KeyO','KeyP','KeyG','KeyJ','KeyJ','KeyJ','KeyJ','KeyJ','ShiftLeft','KeyJ','KeyU']:
+    for key in ['KeyI','KeyJ','KeyJ','KeyJ','KeyU','KeyO','KeyP',physical.awakening,'KeyJ','KeyJ','KeyJ','KeyJ','KeyJ',physical.dodge,'KeyJ','KeyU']:
         page.keyboard.press(key,delay=24);page.wait_for_timeout(255)
     page.wait_for_timeout(650)
     fight=page.evaluate('window.__stopDepthCount()')
