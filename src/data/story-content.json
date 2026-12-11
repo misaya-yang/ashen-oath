@@ -745,6 +745,19 @@
         "topics": []
       },
       "branches": []
+    },
+    "ivra": {
+      "id": "ivra",
+      "name": "伊芙拉",
+      "role": "guide",
+      "title": "引灯人",
+      "body": "ivra",
+      "portrait": "assets/world/ivra-lamplighter.webp",
+      "dialogue": {
+        "greeting": "先别急着跑。来，把靴扣系好。这条路，我陪你认。",
+        "topics": []
+      },
+      "branches": []
     }
   },
   "chronicles": [

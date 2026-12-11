@@ -1,0 +1,15 @@
+.ivra-desk{display:grid;grid-template-columns:minmax(110px,31%) minmax(0,1fr);gap:clamp(14px,3vw,38px);align-items:stretch;padding:4px 2px;font-family:inherit;}
+.ivra-portrait{position:relative;isolation:isolate;margin:0;min-height:230px;overflow:hidden;border:1px solid #786040;border-radius:40% 40% 3px 3px;background:radial-gradient(ellipse at 56% 67%,#6b452f 0,#36323a 40%,#141c26 76%);}
+.ivra-portrait::before{content:"";position:absolute;inset:9px;border:1px solid #ba95623d;border-radius:inherit;z-index:-1;}
+.ivra-portrait img{position:absolute;width:100%;height:calc(100% - 26px);inset:0;object-fit:contain;object-position:bottom center;padding:5px 2px 0;box-sizing:border-box;}
+.ivra-portrait figcaption{position:absolute;bottom:0;left:0;right:0;text-align:center;border-top:1px solid #ad8b5a70;background:#191c20;color:#e4c69e;font-size:.76rem;letter-spacing:.12em;padding:4px 2px;}
+.ivra-letter{align-self:center;padding:8px 0;min-width:0;}
+.ivra-letter h2{font-size:clamp(1.25rem,3.4vw,2rem);margin:7px 0;}
+.ivra-stamp{font-size:.76rem;letter-spacing:.12em;color:#e0b574;}
+.ivra-letter .spoken{max-width:31em;font-size:1.05rem;padding:4px 0;line-height:1.7;}
+.ivra-direction,.ivra-lesson p{line-height:1.55;color:#dbcab5;}
+.ivra-options{display:flex;flex-wrap:wrap;gap:7px;}
+.ivra-lesson{margin-top:11px;border-left:2px solid #bc9658;padding:3px 0 3px 12px;}
+.ivra-lesson p{margin:.4em 0;}
+.ivra-lesson kbd{font:inherit;display:inline-block;border:1px solid #8d805e;border-radius:3px;padding:0 4px;color:#ffe2af;}
+@media(max-width:600px){.ivra-desk{grid-template-columns:76px 1fr;gap:12px;}.ivra-portrait{min-height:150px;max-height:205px;}.ivra-portrait figcaption{font-size:.62rem;letter-spacing:0;}.ivra-desk button{width:100%;}}

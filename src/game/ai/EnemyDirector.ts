@@ -8,6 +8,9 @@ interface Tactics {
   seed:number; watched:Point; posture:'free'|'casting'|'guarding'|'air'; lookedAt:number; nextLook:number; stillTime:number; decideAt:number;
   ready:Record<string,number>; recent:string[]; side:Direction; lane:Direction; flank:boolean;
   phase:number; rushShownThisPhase:boolean; nextRite:number; attacks:number; retreatUntil:number; direction:Direction; turnAt:number; turning?:Direction; vestryDiveShown?:true; saltScreen?:number;
+  // One attempt to cross the lane after an actual bow shot. Never track the
+  // player's new y mid-step or keep stepping just because they stand close.
+  bowLoose?:{until:number;face:Direction};bowCross?:{until:number;y:number;face:Direction};
 }
 interface Commitment {impact:number;until:number;tail?:number}
 const bound=(v:number,a:number,b:number)=>Math.max(a,Math.min(b,v));
@@ -31,7 +34,7 @@ export class EnemyDirector {
   interrupt(uid:string){
     this.committed.delete(uid);
     const t=this.memory.get(uid);
-    if(t){t.decideAt=0;t.retreatUntil=0;}
+    if(t){t.decideAt=0;t.retreatUntil=0;t.bowLoose=undefined;t.bowCross=undefined;}
   }
   /** Perception advances during a commitment, but cannot retarget an announced move. */
   observe(o:AIObservation):Tactics{
@@ -99,6 +102,25 @@ export class EnemyDirector {
       }
       if(time>=t.turnAt){t.direction=face;t.turning=undefined;}
     }else t.turning=undefined;
+    if(d.id==='cinderbow'){
+      // A rush through the old shooting line and past the bow hand is
+      // different from walking into the front of a bow. In front, the
+      // hunter keeps its telegraphed wood sweep; behind, it cannot turn
+      // its spent draw into an immediate attack. Read and cut off the foot.
+      if(!t.bowCross&&t.bowLoose&&time<t.bowLoose.until&&dx*t.bowLoose.face < -9&&ax<=102&&ay<=40){
+        let side=ay>=7?sign(-dy):t.lane;
+        if(self.y+side*47<335||self.y+side*47>563)side=sign(-side);
+        t.bowCross={until:time+.72,y:bound(self.y+side*46,335,563),face:t.bowLoose.face};
+        t.bowLoose=undefined;
+      }
+      if(t.bowCross){
+        const step=t.bowCross;
+        if(time<step.until&&Math.abs(step.y-self.y)>3){
+          return {x:0,y:sign(step.y-self.y),face:step.face,state:'松弦侧步'};
+        }
+        t.bowCross=undefined;
+      }
+    }
     const tempo=content.difficulties[o.difficulty];
     const active=[...this.committed.values()];
     // In the opening pair, a rear bite shouldn't make its first visible cue
@@ -232,6 +254,7 @@ export class EnemyDirector {
           this.committed.set(self.uid,{impact:chosen.impact,until:Math.max(end,chosen.impact+.13),tail});
           this.lastAttack=time;
         }
+        if(m.id==='cinderbow-0')t.bowLoose={until:end+m.recovery+2.0,face};
         if(vestry&&m.id==='moth-0')t.vestryDiveShown=true;
         t.direction=face;t.ready[m.id]=time+m.cooldown;
         t.decideAt=end+m.recovery+.11+random(t)*.20;t.retreatUntil=end+m.recovery+(ranged?.46:.18);

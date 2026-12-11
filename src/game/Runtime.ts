@@ -1,3 +1,4 @@
+import type {LampStop} from '../domain/lamplighter';
 import {newWeaveMilestones} from '../data/artWeaveRules';
 import type {BellTone} from '../data/bellScore';
 import {migrateSkillSlots} from '../domain/skillSlots';
@@ -21,6 +22,7 @@ export interface UiState {
  imprintCue:ImprintCue|null;wardAbsorbUntil:number;mirrorSpentUntil?:number;mirrorSpentBranch?:'needle'|'fence';groundLesson?:CombatSnapshot['groundLesson'];loading:number;focused:boolean;message:string|null;toast:string|null;scene:string;hasSave:boolean;
 }
 export interface SceneBridge {interact():void;checkpoint():void;reset?():void;refresh?():void;
+ lightGuideRoute?(stop:LampStop):boolean;
  bellLesson?():{ring(tone:BellTone):void;stop():void}
 }
 export class PauseReasons {

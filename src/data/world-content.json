@@ -17,7 +17,8 @@
         "merchant",
         "smith",
         "mentor",
-        "wanderer"
+        "wanderer",
+        "ivra"
       ],
       "width": 1880,
       "board": {
@@ -53,6 +54,10 @@
         "wanderer": {
           "x": 1440,
           "y": 490
+        },
+        "ivra": {
+          "x": 209,
+          "y": 509
         }
       },
       "spawn": {

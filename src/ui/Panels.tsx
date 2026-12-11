@@ -14,6 +14,7 @@ import {Modal,num} from './components';
 import {KeyboardSettings} from './KeyboardSettings';
 import {Skills} from './Skills';
 import {SkillEffectsSettings} from './SkillEffectsSettings';
+import {Lamplighter} from './Lamplighter';
 import {BellLesson} from './BellLesson';
 import {RootImprintChoice} from './RootImprintChoice';
 import {EndingChoice} from './EndingChoice';
@@ -115,6 +116,7 @@ function QuestCard({id,host,view}:{id:string;host?:string;view:UiState}){
 function Dialogue({id,view}:{id:string;view:UiState}){
  const c=runtime.campaign!,s=view.campaign!,n=content.npcs[id];const [topic,setTopic]=useState<{index:number;greeting:string}|null>(null);
  const qs=Object.values(content.quests).filter(q=>q.town===s.town&&(id==='board'?q.side:q.host===id)&&c.missionStatus(q.id)!=='locked');
+ if(id==='ivra')return <Lamplighter/>;
  if(id==='inn')return <div className="inn-panel"><span className="eyebrow">{c.currentTown().inn}</span><h2>让盔甲先坐一会儿。</h2><p>{c.townNews()}</p><p>在余火旁歇息，补满生命、气力、星辉与圣露。</p><button className="primary" onClick={()=>{runtime.route();runtime.toast('余火温热，圣露已补满。');}}>歇息后起身</button><button onClick={()=>runtime.openPanel('lore')}>听一听城里的故事</button></div>;
  if(id==='board')return <div className="quest-list"><p className="muted">{c.currentTown().guild} · 失物、归途与未了的承诺。</p>{qs.map(q=><QuestCard key={q.id} id={q.id} host="board" view={view}/>)}{!qs.length&&<p>暂时没有新的委托。先听听驻地负责人的消息。</p>}</div>;
  if(!n)return null;

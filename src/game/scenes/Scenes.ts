@@ -2,6 +2,8 @@ import Phaser from 'phaser';
 import {displayTickBudget} from '../rendering/framePacing';
 import {chosenBoons} from '../../data/vaultBoons';
 import {delveSceneSeed} from '../../data/delves';
+import {IVRA_ART,type LampStop} from '../../domain/lamplighter';
+import {chalkRoute} from './chalkRoute';
 import {townNameplate} from './townLabels';
 import {FirstRoomThreshold} from './firstRoomThreshold';
 import {LightChainPractice,lightChainSpawns} from './lightChainPractice';
@@ -47,7 +49,7 @@ export class Results extends Phaser.Scene{
  constructor(){super('Results');}
  create(){releaseActorTextures(this);this.cameras.main.setBackgroundColor('#09111b');runtime.bindCombat(null);runtime.attachScene('Results',key=>this.scene.start(key));runtime.setScreen('results');}
 }
-interface Mark {interaction:Interaction;image?:Phaser.GameObjects.Image;ring?:Phaser.GameObjects.Ellipse;label:Phaser.GameObjects.Text;foreground?:boolean;doorArt?:boolean;firstThreshold?:FirstRoomThreshold}
+interface Mark {interaction:Interaction;image?:Phaser.GameObjects.Image;ring?:Phaser.GameObjects.Ellipse;lantern?:Phaser.GameObjects.Graphics;label:Phaser.GameObjects.Text;foreground?:boolean;doorArt?:boolean;firstThreshold?:FirstRoomThreshold}
 abstract class ExpeditionScene extends Phaser.Scene{
  protected campaign!:Campaign;protected sim!:CombatSystem;protected actors=new Map<string,ActorView>();
  protected back!:Backdrop;protected effects!:CombatEffects;protected audio!:Soundscape;
@@ -58,12 +60,14 @@ abstract class ExpeditionScene extends Phaser.Scene{
  private prevPos=new Map<string,RenderCoords>();
  private readonly visibleActors=new Set<string>();
  private readonly interpolated:RenderCoords={x:0,y:0,z:0};
+ private lampRoute?:{stop:LampStop;trail:Phaser.GameObjects.Graphics};
  private lightTrace?:LightChainPractice;private lightTracePlate?:Phaser.GameObjects.Text;
  private debug!:CollisionDebug;
  private actorClass='';
  constructor(key:string,mode:'town'|'dungeon'|'training'){super(key);this.mode=mode;}
  preload(){
   const campaign=runtime.campaign;if(!campaign)return;
+  if(this.mode==='town'&&campaign.state.town==='sanctuary'&&!this.textures.exists('npc:ivra'))this.load.image('npc:ivra',IVRA_ART);
   this.actorClass=campaign.state.profession??campaign.state.classId;
   const enemies=this.mode==='training'?practiceSpawns():this.mode==='dungeon'?campaign.spawns():[];
   preloadCombatActors(this,campaign.state.classId,enemies.map(spawn=>spawn.definition),
@@ -93,6 +97,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
     .setOrigin(.5,0).setName('training:light-chain');
   }else this.add.text(760,285,'演武场 · Esc 装配连段练习 · T 复位',{...textStyle,fontSize:'18px'}).setOrigin(.5);
   runtime.bindCombat(this.sim);runtime.attachScene(this.sys.settings.key,key=>this.scene.start(key),{interact:()=>this.interact(),checkpoint:()=>this.checkpoint(),reset:()=>this.reset(),refresh:()=>this.refresh(),
+   lightGuideRoute:stop=>this.lightGuideRoute(stop),
    bellLesson:()=>{
     const instrument=new Soundscape(this);
     return {ring:tone=>{instrument.configure(c.state.settings);instrument.ringBell(tone);},stop:()=>instrument.destroy()};
@@ -125,7 +130,13 @@ abstract class ExpeditionScene extends Phaser.Scene{
    const image=this.add.image(pos.x,pos.y,'npc:'+body).setOrigin(.5,1);image.setScale(126/image.height).setDepth(1000+pos.y);
    const label=this.add.text(pos.x,pos.y-134,npc.name,{...textStyle,fontSize:'14px'}).setName('npc-label:'+id).setOrigin(.5,0).setDepth(2000);
    const ring=this.add.ellipse(pos.x,pos.y+2,46,11,0xd3bd81,.12).setDepth(900+pos.y);
-   this.marks.push({interaction:{kind:'npc',id,name:npc.name,...pos},image,label,ring});
+   // The flame belongs to the two amber windowpanes of this particular prop,
+   // not a screen glow. Dark feet stay planted and the rest of the cast is untouched.
+   const lantern=id==='ivra'?this.add.graphics().setName('ivra:lantern-flame')
+    .setPosition(pos.x-image.displayWidth*.35,pos.y-image.displayHeight*.37)
+    .fillStyle(0xfdb54d,.15).fillCircle(0,0,8).fillStyle(0xffbc50,.22).fillCircle(0,0,5)
+    .fillStyle(0xffe29c,.7).fillEllipse(0,0,3,5).setDepth(image.depth+1):undefined;
+   this.marks.push({interaction:{kind:'npc',id,name:npc.name,...pos},image,label,ring,lantern});
   }
   for(const [kind,id,pos,name] of [['board','board',town.board,town.guild],['inn','inn',town.innSpot,town.inn],['gate','gate',town.gateSpot,town.gate]] as const){
    const prop=kind==='gate'?'prop:vault-portal-open':kind==='board'?'prop:vault-notice-board':'prop:grace';
@@ -133,6 +144,14 @@ abstract class ExpeditionScene extends Phaser.Scene{
    image.setScale((kind==='gate'?127:95)/image.height).setDepth(900+pos.y);
    const label=this.add.text(pos.x,pos.y-image.displayHeight-8,name,textStyle).setName('npc-label:'+id).setOrigin(.5,0).setDepth(2100);this.marks.push({interaction:{kind,id,name,...pos},image,label});
   }
+ }
+ private lightGuideRoute(stop:LampStop){
+  const town=this.campaign.currentTown(),origin=town.peoplePositions.ivra;
+  if(this.mode!=='town'||town.id!=='sanctuary'||!origin)return false;
+  const end=stop==='gate'?town.gateSpot:town.peoplePositions.keeper;
+  this.lampRoute?.trail.destroy();
+  this.lampRoute={stop,trail:chalkRoute(this,origin,end,stop)};
+  return true;
  }
  protected roomMarks(){
   const room=this.room!,run=this.campaign.state.run!,d=this.campaign.currentDungeon()!,width=this.sim.width;
@@ -320,6 +339,10 @@ abstract class ExpeditionScene extends Phaser.Scene{
     if(mark.image.texture.key!==paint)mark.image.setTexture(paint).setDisplaySize(90,98);
    }
    if(mark.ring)mark.ring.setAlpha(dist<110?.8:.2);
+   if(mark.lantern){
+    const settings=this.campaign.state.settings,warm=Math.max(0,1-dist/155);
+    mark.lantern.setAlpha(!settings.effects?0:(.40+warm*.35)*(settings.reducedFlash?1:.92+.08*Math.sin(this.age*2.4)));
+   }
    if(i.kind==='npc'){
     const q=Object.values(content.quests).find(q=>q.host===i.id&&q.town===this.townId&&['available','ready'].includes(this.campaign.missionStatus(q.id)));
     const title=(q?(this.campaign.missionStatus(q.id)==='ready'?'✓ ':'! '):'')+i.name;
@@ -336,6 +359,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
  protected enterDoor(i:Interaction){if(this.changed||runtime.transitioning)return;const cp=this.sim.checkpoint();if(this.campaign.enterRoom(i.id,cp,i.kind==='back')){this.changed=true;runtime.navigate('Dungeon',true);}}
  interact(){
   if(runtime.paused)return;const i=runtime.getSnapshot().interaction;if(!i)return;
+  if(this.lampRoute?.stop===i.id){this.lampRoute.trail.destroy();this.lampRoute=undefined;}
   if(i.kind==='npc'||i.kind==='board'||i.kind==='inn')runtime.openPanel('dialogue',i.id);
   else if(i.kind==='gate')runtime.openMap();
   else if(i.kind==='door'||i.kind==='back'){if(i.open)this.enterDoor(i);else runtime.toast('先清理敌人并完成房间目标，门才会亮起。');}
@@ -351,7 +375,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
   if(this.actorClass!==(this.campaign.state.profession??this.campaign.state.classId)){runtime.navigate(this.sys.settings.key);return;}
   this.effects?.configure(this.campaign.state.settings);this.audio?.configure(this.campaign.state.settings);this.updateMarks();
  }
- protected release(){this.checkpoint();for(const a of this.actors.values())a.destroy();this.actors.clear();this.visibleActors.clear();this.prevPos.clear();this.effects?.destroy();this.debug?.destroy();this.audio?.destroy();this.back?.destroy();releaseRoomPaintings(this);this.sim?.dispose();if(runtime.combat===this.sim)runtime.bindCombat(null);this.marks=[];this.escort=undefined;this.escortLabel=undefined;this.lightTrace=undefined;this.lightTracePlate=undefined;}
+ protected release(){this.checkpoint();for(const a of this.actors.values())a.destroy();this.actors.clear();this.visibleActors.clear();this.prevPos.clear();this.effects?.destroy();this.debug?.destroy();this.audio?.destroy();this.back?.destroy();releaseRoomPaintings(this);this.sim?.dispose();if(runtime.combat===this.sim)runtime.bindCombat(null);this.lampRoute?.trail.destroy();this.lampRoute=undefined;this.marks=[];this.escort=undefined;this.escortLabel=undefined;this.lightTrace=undefined;this.lightTracePlate=undefined;}
 }
 export class Town extends ExpeditionScene{constructor(){super('Town','town');}}
 export class Dungeon extends ExpeditionScene{constructor(){super('Dungeon','dungeon');}}
