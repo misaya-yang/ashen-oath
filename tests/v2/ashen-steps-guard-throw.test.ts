@@ -50,7 +50,9 @@ it('真井阶第二支叉已锁，侧闪穿盾反身 J 才能趁敌方分工打�
   expect(f.p.x-f.g.x).toBeGreaterThan(f.g.half+20);
   expect(f.p.dir).toBe(-1);expect(f.h).toMatchObject({phase:'startup',id:move});
   expect([f.g.x,f.g.y]).toEqual([start.x,start.y]);
-  expect(r.shots.map(x=>[x.tick,x.targetX,x.targetY])).toEqual([[81,346.9499999999997,445],[333,688.8499999999991,445]]);
+  // The intervening light hit holds the world for two rather than four ticks.
+  // Identical launch sim ticks and aim ensure the harpoon did not get faster.
+  expect(r.shots.map(x=>[x.tick,Math.round(x.time*60),x.targetX,x.targetY])).toEqual([[81,82,346.9499999999997,445],[331,330,688.8499999999991,445]]);
 });
 it('同一首段不穿盾，真正面仍挡；护叉不取消浮灵的实伤或后方投掷',()=>{
   const r=play(front),f=r.frames[320];
@@ -58,7 +60,8 @@ it('同一首段不穿盾，真正面仍挡；护叉不取消浮灵的实伤或�
   expect(f.p.x-f.g.x).toBeLessThan(-f.g.half);
   expect(f.g).toMatchObject({dir:-1,opening:0});expect(f.p.dir).toBe(1);
   expect(r.hurt.map(e=>[e.tick,e.moveId,e.amount])).toEqual([[299,'drownedglider-0',25]]);
-  expect(r.shots.map(e=>e.tick)).toEqual([81,337]);
+  // One less global guard tick; the projectile still releases at sim tick 330.
+  expect(r.shots.map(e=>[e.tick,Math.round(e.time*60)])).toEqual([[81,82],[336,330]]);
 });
 it('第一支叉没有前卫就不凭空站定，第二支离手后停止护叉并再次面对对手',()=>{
   const r=play(flank);

@@ -1473,10 +1473,11 @@ export class CombatSystem implements CombatPort,Arena {
         else repeats=first!==this.time;
       }
       // A grunt exhausting poise still gets the full local break spark, recoil, sound
-      // and opening. Only a genuine elite/boss collapse may slow every actor for 250 ms.
-      // Otherwise several cheap targets on one travelling skill can almost stop the game.
-      const majorBreak=broke&&canCollapse;
-      const timeline=broke&&!canCollapse?hitFeel[base]:feel;
+      // and opening. Keep the stronger beat on an elite/boss collapse or a real direct
+      // punish within the enemy’s authored opening; a travelling skill cannot claim
+      // that accent again as it brushes the rest of the group.
+      const majorBreak=broke&&(canCollapse||opening&&!h.secondary&&!repeats);
+      const timeline=broke&&!majorBreak?hitFeel[base]:feel;
       const contactStop=repeats?Math.max(hitFeelRules.repeatStopFrames,majorBreak?hitFeel.break.stopFrames:0):timeline.stopFrames;
       const clearanceStop=roomClear?hitFeel.room_clear.stopFrames:0;
       const roomClimax=clearanceStop>contactStop;
