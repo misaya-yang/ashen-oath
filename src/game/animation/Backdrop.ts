@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import {apronPieces,cityDeck,livingScenery,paintFootShade,paintLivingPatch,paintStageLight,stageFamily} from './stageDepth';
 import type {RoomDefinition} from '../../data/content';
 import {roomPaintings} from './roomPaintings';
 import {VAULT_NAVE,VAULT_ROOM} from './vaultArt';
@@ -49,6 +50,8 @@ export class Backdrop{
   private artOffset=0;
   private farTravel?:number;
   private skyBaseY=0;
+  private footInk?:string;
+  private breathing?:{image:Phaser.GameObjects.Image;p:typeof livingScenery[string];sourceW:number;sourceH:number;last:number};
   private floorBaseY=318;
   private plates:string[]=[];
   private combatVeil?:Phaser.GameObjects.Rectangle;
@@ -99,12 +102,20 @@ export class Backdrop{
     const bgTexKey=title?'bg:title':'bg:'+key;
     const bgTex=scene.textures?.get?.(bgTexKey);
     if(bgTex?.source?.[0])bgTex.setFilter?.(Phaser.Textures.FilterMode.LINEAR);
-    this.sky=scene.add.image(0,0,bgTexKey).setOrigin(0).setScrollFactor(0).setDepth(-1000);
+    this.sky=scene.add.image(0,0,bgTexKey).setName('stage:far-paint').setOrigin(0).setScrollFactor(0).setDepth(-1000);
     if(title){this.sky.setDisplaySize(1280,720);this.items.push(this.sky);return;}
     if(city){this.skyBaseY=-12;this.sky.setDisplaySize(1474,744).setX(-24).setY(this.skyBaseY);}
     else{this.skyBaseY=-218;this.sky.setDisplaySize(1482,768).setX(-24).setY(this.skyBaseY);}
     this.items.push(this.sky);
-    if(city)return;
+    this.addLivingDetail(key,bgTex);
+    if(city){
+      const src=bgTex?.getSourceImage();
+      if(src&&(src instanceof HTMLImageElement||src instanceof HTMLCanvasElement)){
+        const height=370,deck=this.plate('deck:'+key,src.width,height,c=>cityDeck(c,src,src.width,src.height,height),'stage-depth:');
+        if(deck)this.items.push(scene.add.image(0,this.skyBaseY+744-height,deck).setName('stage:city-pavement').setOrigin(0).setDisplaySize(width,height).setDepth(-711));
+      }
+      this.foreground(key,townId??key);return;
+    }
     const biome=floorRegions.includes(key)?key:'sanctuary', stage=biome==='ashwood'?rootStage(roomSceneId):undefined;
     // Reposition the feather of the existing paving as well; a literal cliff
     // painted in the source foreground must not look like a blocked route.
@@ -114,6 +125,7 @@ export class Backdrop{
     if(floorTex?.source?.[0])floorTex.setFilter?.(Phaser.Textures.FilterMode.LINEAR);
     this.floor=scene.add.tileSprite(-24,floorY,1328,(stage==='kiln'?720-floorY:450)+32,'floor:'+biome).setOrigin(0).setDepth(-700).setScrollFactor(0);
     this.items.push(this.floor);
+    this.foreground(biome,roomSceneId??townId??biome);
     if(biome==='bellcrypt'&&width===1280&&roomSceneId==='d_belltower_script'&&this.addCloisterRearPaving())return;
     if(stage){
       if(stage==='kiln'){this.artOffset=90;this.skyBaseY=-218-kilnBackplaneOffset;this.sky.setX(-this.artOffset).setY(this.skyBaseY).setTint(0xd7dce1);this.floor.setTint(0xe3e6ea);}
@@ -144,6 +156,42 @@ export class Backdrop{
       const prop=scene.add.image(px,py,'prop:'+props[biome][index%2]).setOrigin(.5,1).setDepth(-730).setScrollFactor(.50,1).setAlpha(.80);
       prop.setScale(height/prop.height).setFlipX(index%2===1);this.items.push(prop);
     }
+  }
+  private addLivingDetail(region:string,texture:Phaser.Textures.Texture){
+    const p=livingScenery[region];if(!p||!texture?.source?.[0]?.image)return;
+    const source=texture.getSourceImage();
+    if(!(source instanceof HTMLImageElement||source instanceof HTMLCanvasElement)||source.width!==768||source.height!==512)return;
+    const key=this.plate('breath:'+region,p.w*4,p.h*Math.ceil(p.frames/4),c=>paintLivingPatch(c,source,p),'stage-depth:');if(!key)return;
+    const tex=this.scene.textures.get(key);
+    for(let i=0;i<p.frames;i++)if(!tex.has('phase'+i))tex.add('phase'+i,0,(i%4)*p.w,Math.floor(i/4)*p.h,p.w,p.h);
+    const image=this.scene.add.image(0,0,key,'phase0').setOrigin(0).setScrollFactor(0).setDepth(-999).setName('stage:living-'+p.kind);
+    image.setScale(this.sky.displayWidth/source.width,this.sky.displayHeight/source.height);
+    this.breathing={image,p,sourceW:source.width,sourceH:source.height,last:0};this.items.push(image);
+  }
+  private foreground(region:string,name:string){
+    const manager=this.scene.textures,probe=manager.get?.('prop:root');
+    // Some texture packs may not contain decor; keep the loaded playfield intact.
+    if(!probe?.source?.[0]?.image||!manager.createCanvas)return;
+    const family=stageFamily(region);let seed=7;for(let i=0;i<name.length;i++)seed=(Math.imul(seed,31)+name.charCodeAt(i))>>>0;
+    const plane=this.plate('light:'+name,840,212,c=>paintStageLight(c,family,seed),'stage-depth:');
+    if(plane)this.items.push(this.scene.add.image(0,348,plane).setName('stage:receiving-light').setOrigin(0).setDisplaySize(this.width,343).setDepth(-690));
+    this.footInk=this.plate('foot',120,36,paintFootShade,'stage-depth:');
+    for(const piece of apronPieces(family,this.width)){
+      const key='prop:'+piece.prop;if(!manager.exists(key))continue;
+      const fringe=this.scene.add.image(piece.x,piece.y,key).setName('stage:near-'+piece.prop).setOrigin(.5,1)
+        .setDepth(-687).setScrollFactor(piece.travel,1).setTint(piece.tint).setFlipX(!!piece.flip);
+      fringe.setScale(piece.width/fringe.width);this.items.push(fringe);
+      if(this.footInk)this.items.push(this.scene.add.image(piece.x,piece.y-5,this.footInk).setOrigin(88/120,12/36).setDisplaySize(piece.width*1.35,48)
+        .setScrollFactor(piece.travel,1).setDepth(-689).setAlpha(.95));
+    }
+  }
+  /** The desk, standing characters and fixtures receive the same local light as the hero.
+   * The anchor sits on the actual floor; the interactive ring/outline stays independent. */
+  groundResident(x:number,y:number,w:number){
+    if(!this.footInk)return;
+    const width=Math.max(72,Math.min(129,w*.97));
+    this.items.push(this.scene.add.image(x,y+1,this.footInk).setName('stage:resident-footing').setOrigin(88/120,12/36)
+      .setDisplaySize(width,Math.max(24,width*.27)).setAlpha(.78).setDepth(984));
   }
   private addCloisterRearPaving():boolean{
     // The painted graveyard and generic columns imply a wall inside the
@@ -186,17 +234,28 @@ export class Backdrop{
     const goal=intro?.65:fighting?.22:0,alpha=intro?goal:veil.alpha+(goal-veil.alpha)*(1-Math.exp(-Math.max(0,dt)*11));
     veil.setAlpha(Math.abs(alpha-goal)<.003?goal:alpha);
   }
-  sync(cameraX:number,offsetX=0,offsetY=0):void{
+  sync(cameraX:number,offsetX=0,offsetY=0,cameraY=0):void{
     if(this.sky.scrollFactorX===1)return; // Attached to world coordinates, not the screen.
-    const travel=Math.min(1,Math.max(0,cameraX/Math.max(1,this.width-1280)));
     const overscan=24;
     const parallaxSpan=Math.max(0,this.sky.displayWidth-1280-overscan*2-this.artOffset);
-    this.sky.x=-overscan-this.artOffset-(this.farTravel!==undefined?cameraX*this.farTravel:parallaxSpan*travel)-offsetX*.45;
-    this.sky.y=this.skyBaseY-offsetY*.45;
+    // At close framing even a 1280-wide room scrolls. Dividing by (roomWidth-1280)
+    // here would jump an entire panorama in a single step as the lens crossed centre.
+    const rate=this.farTravel??Math.min(.43,parallaxSpan/Math.max(410,this.width-1280));
+    const shift=Math.max(-overscan,Math.min(parallaxSpan+overscan,rate*cameraX));
+    this.sky.x=-overscan-this.artOffset-shift-offsetX*.45;
+    this.sky.y=this.skyBaseY-(cameraY+offsetY)*.45;
+    const b=this.breathing;
+    if(b){
+      const {image,p}=b,scaleX=this.sky.displayWidth/b.sourceW,scaleY=this.sky.displayHeight/b.sourceH;
+      image.setPosition(this.sky.x+p.x*scaleX,this.sky.y+p.y*scaleY);
+      if(image.tintTopLeft!==this.sky.tintTopLeft)image.setTint(this.sky.tintTopLeft);
+      const phase=Math.floor(this.scene.time.now/p.period*p.frames)%p.frames;
+      if(phase!==b.last){image.setFrame('phase'+phase);b.last=phase;}
+    }
     if(this.floor){
       // Lock ground paving 1:1 to world camera scroll + hit-kick so feet never moonwalk or desync during shakes.
       this.floor.tilePositionX=cameraX+offsetX;
-      this.floor.y=this.floorBaseY-offsetY;
+      this.floor.y=this.floorBaseY-(cameraY+offsetY);
     }
   }
   destroy():void{

@@ -42,6 +42,12 @@ export const PhaserHost=memo(function PhaserHost(){const host=useRef<HTMLDivElem
  const quantile=(v:number[],q:number)=>{if(!v.length)return 0;const sorted=[...v].sort((a,b)=>a-b);return Math.round(sorted[Math.floor((sorted.length-1)*q)]*100)/100;};
  // Read-only copies for reproducing observed failures; this surface has no game commands.
  const diagnostic={snapshot:()=>structuredClone({screen:runtime.getSnapshot().screen,scene:runtime.sceneName,panels:runtime.getSnapshot().panels,paused:runtime.paused,pauseReasons:runtime.pause.keys,training:runtime.training,campaign:runtime.campaign?.state,combat:runtime.combat?.snapshot,interaction:runtime.getSnapshot().interaction}),
+  framing:()=>game.scene.getScenes(true).map(scene=>{const c=scene.cameras.main;
+    const planes=scene.children.list.filter(n=>n.name?.startsWith('stage:')&&!n.name.endsWith('footing')).map(n=>{
+      const i=n as Phaser.GameObjects.Image;
+      return {name:i.name,frame:i.frame.name,x:i.x,y:i.y,width:i.displayWidth,height:i.displayHeight,
+        screenX:640+(i.x-c.scrollX*i.scrollFactorX-640)*c.zoom,screenY:360+(i.y-c.scrollY*i.scrollFactorY-360)*c.zoom,travel:i.scrollFactorX};});
+    return {scene:scene.sys.settings.key,zoom:c.zoom,left:c.worldView.x,top:c.worldView.y,width:c.worldView.width,height:c.worldView.height,planes};}),
   renderer:()=>{const renderer=game.renderer as Phaser.Renderer.WebGL.WebGLRenderer,gl=renderer?.gl,ext=gl?.getExtension('WEBGL_debug_renderer_info');return {phaser:Phaser.VERSION,type:game.config.renderType,webgl:!!gl,maxTextureSize:renderer?.getMaxTextureSize?.()??null,maxTextures:renderer?.maxTextures??null,renderer:gl&&ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):null};},
   performance:()=>({frameP50:quantile(runtime.timings.frame,.5),frameP95:quantile(runtime.timings.frame,.95),updateP50:quantile(runtime.timings.update,.5),updateP95:quantile(runtime.timings.update,.95),objects:runtime.timings.objects,peakObjects:runtime.timings.peakObjects,transitions:runtime.timings.transitions,samples:runtime.timings.frame.length}),
   art:()=>game.scene.getScenes(true).flatMap(scene=>{

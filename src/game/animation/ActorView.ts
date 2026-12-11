@@ -1,3 +1,4 @@
+import {paintFootShade} from './stageDepth';
 import {feelOf,foeCoverAlpha} from '../feel/impactPresentation';
 import {hitFeelRules,type HitFeel} from '../feel/hitFeel';
 import Phaser from 'phaser';
@@ -76,16 +77,10 @@ function contactShadow(scene:Phaser.Scene,x:number,y:number){
   const textures=scene.textures;
   if(textures?.createCanvas&&scene.add.image){
     if(!textures.exists(contactTexture)){
-      const plate=textures.createCanvas(contactTexture,64,16);
-      if(plate){
-        const pen=plate.getContext();
-        pen.save();pen.translate(32,8);pen.scale(32,8);
-        const shade=pen.createRadialGradient(0,0,0,0,0,1);
-        shade.addColorStop(0,'#05090e');shade.addColorStop(.56,'#080a10cb');shade.addColorStop(1,'#080a1000');
-        pen.fillStyle=shade;pen.fillRect(-1,-1,2,2);pen.restore();plate.refresh();
-      }
+      const plate=textures.createCanvas(contactTexture,120,36);
+      if(plate){paintFootShade(plate.getContext());plate.refresh();}
     }
-    if(textures.exists(contactTexture))return scene.add.image(x,y,contactTexture);
+    if(textures.exists(contactTexture))return scene.add.image(x,y,contactTexture).setOrigin(88/120,12/36);
   }
   return scene.add.ellipse(x,y,49,12,0x080d12,.44);
 }

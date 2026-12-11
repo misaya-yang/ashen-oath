@@ -1,3 +1,4 @@
+import {ExpeditionLens} from '../rendering/expeditionLens';
 import Phaser from 'phaser';
 import {displayTickBudget} from '../rendering/framePacing';
 import {chosenBoons} from '../../data/vaultBoons';
@@ -57,7 +58,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
  protected mode:'town'|'dungeon'|'training';protected room:RoomDefinition|null=null;protected roomKey='';protected runId='';protected townId='';
  protected marks:Mark[]=[];protected tickDebt=0;protected sinceSave=0;protected age=0;protected changed=false;protected escort?:Phaser.GameObjects.Image;protected escortLabel?:Phaser.GameObjects.Text;
  private appliedSettings:VisualSettings|null=null;private settlementAge=0;
- private scrollBase=0;private cameraLookAhead=150;private impactOffset={x:0,y:0,zoom:1};
+ private framing=new ExpeditionLens();private impactOffset={x:0,y:0,zoom:1};
  private prevPos=new Map<string,RenderCoords>();
  private readonly visibleActors=new Set<string>();
  private readonly interpolated:RenderCoords={x:0,y:0,z:0};
@@ -82,7 +83,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
   this.campaign=runtime.campaign!;if(!this.campaign){this.scene.start('Title');return;}
   registerClips(this);
   const c=this.campaign,run=c.state.run;this.townId=c.state.town;this.runId=run?.id||'';this.roomKey=run?.room||'';this.room=this.mode==='dungeon'?c.currentRoom():null;
-  this.tickDebt=0;this.sinceSave=0;this.age=0;this.changed=false;this.settlementAge=0;this.cameraLookAhead=150;this.marks=[];this.actors=new Map();this.prevPos.clear();
+  this.tickDebt=0;this.sinceSave=0;this.age=0;this.changed=false;this.settlementAge=0;this.framing=new ExpeditionLens();this.marks=[];this.actors=new Map();this.prevPos.clear();
   this.lightTrace=undefined;this.lightTracePlate=undefined;
   const town=this.mode==='town',training=this.mode==='training',d=c.currentDungeon(),width=town?c.currentTown().width:training?1520:this.room?.width||1280;
   const enemies:EnemySpawn[]=training?practiceSpawns():town?[]:c.spawns();
@@ -93,9 +94,10 @@ abstract class ExpeditionScene extends Phaser.Scene{
   this.back=new Backdrop(this,town?c.currentTown().art:training?'sanctuary':d?.region||'ashwood',width,town?c.state.town:undefined,this.room?.sceneId,this.room?.panorama);
   this.effects=new CombatEffects(this,c.state.settings,c.state.classId==='mage');this.audio=new Soundscape(this);this.audio.setRegion(town?c.state.town:training?'sanctuary':d?.region||'ashwood',!!this.room?.chief);
   this.debug=new CollisionDebug(this);
-  this.scrollBase=Math.max(0,Math.min(width-1280,this.sim.player.x-420));
-  this.impactOffset={x:0,y:0,zoom:1};this.cameras.main.setBounds(0,0,width,720).setScroll(this.scrollBase,0).setZoom(1);
-  if(town)this.townMarks();else if(!training)this.roomMarks();
+  const shot=this.framing.sample(width,this.sim.player,this.sim.enemies,0);
+  this.impactOffset={x:0,y:0,zoom:1};this.cameras.main.setBounds(0,0,width,720).setZoom(shot.zoom).setScroll(shot.x,shot.y);
+  this.back.sync(shot.x,0,0,shot.y);
+  if(town){this.townMarks();for(const mark of this.marks)if(mark.image)this.back.groundResident(mark.image.x,mark.image.y,mark.image.displayWidth);}else if(!training)this.roomMarks();
   else if(runtime.practiceLightChain){
    this.lightTrace=new LightChainPractice();
    this.lightTracePlate=this.add.text(760,205,this.lightTrace.text(),{...textStyle,fontSize:'18px',align:'center',lineSpacing:5})
@@ -258,12 +260,9 @@ abstract class ExpeditionScene extends Phaser.Scene{
   const player=this.sim.player,camera=this.cameras.main;
   const pp=this.prevPos.get(player.uid);
   const interpX=pp&&Math.abs(player.x-pp.x)<140?pp.x+(player.x-pp.x)*alpha:player.x;
-  const desiredAhead=(player.dir>=0?135:-115);
-  this.cameraLookAhead+=(desiredAhead-this.cameraLookAhead)*(1-Math.exp(-frameDt*5.2));
-  const target=Math.max(0,Math.min(this.sim.width-1280,interpX-640+this.cameraLookAhead));
-  this.scrollBase+=(target-this.scrollBase)*(1-Math.exp(-frameDt*10.5));
-  camera.setZoom(this.impactOffset.zoom).setScroll(this.scrollBase+this.impactOffset.x,this.impactOffset.y);
-  this.back.sync(this.scrollBase,this.impactOffset.x,this.impactOffset.y);
+  const shot=this.framing.sample(this.sim.width,player,visual.enemies,frameDt,interpX);
+  camera.setZoom(shot.zoom*this.impactOffset.zoom).setScroll(shot.x+this.impactOffset.x,shot.y+this.impactOffset.y);
+  this.back.sync(shot.x,this.impactOffset.x,this.impactOffset.y,shot.y);
   if(this.escort&&this.room?.escort){this.escort.x=this.campaign.state.run?.escortX??this.room.escort.start;this.escortLabel?.setX(this.escort.x);this.escort.setTint(this.campaign.state.run?.events.escorted?0xc6e5d3:0xffffff);}
   this.updateMarks(Math.min(delta/1000,.05));
   if(this.sinceSave>4){this.checkpoint();this.sinceSave=0;}
