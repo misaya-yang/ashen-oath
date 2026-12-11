@@ -1,0 +1,414 @@
+{
+  "water/control": {
+    "save": "mi7-mage-post-q3",
+    "sha256": "dcd2772636657bb6ac6175f235d4e197448f96cc40823ee267fc3385c3008915",
+    "control": true,
+    "cleared": [
+      [
+        "steps",
+        7,
+        434
+      ],
+      [
+        "sluice",
+        7,
+        409
+      ]
+    ],
+    "earned": {
+      "xp": 490,
+      "runes": 490,
+      "sp": 1,
+      "drops": {
+        "salt_bead": 2
+      }
+    },
+    "read": {
+      "time": 1.433,
+      "player": [
+        357.03,
+        445
+      ],
+      "q": null,
+      "enemies": 3
+    },
+    "avoided": null,
+    "events": [],
+    "errors": []
+  },
+  "water/new": {
+    "save": "mi7-mage-post-q3",
+    "sha256": "dcd2772636657bb6ac6175f235d4e197448f96cc40823ee267fc3385c3008915",
+    "control": false,
+    "cleared": [
+      [
+        "steps",
+        7,
+        434
+      ],
+      [
+        "sluice",
+        7,
+        435
+      ]
+    ],
+    "earned": {
+      "xp": 490,
+      "runes": 490,
+      "sp": 1,
+      "drops": {
+        "salt_bead": 2
+      }
+    },
+    "read": {
+      "time": 1.433,
+      "player": [
+        357.03,
+        445
+      ],
+      "q": {
+        "kind": "salt-sluice",
+        "stage": "tell",
+        "far": true,
+        "left": 284,
+        "right": 1145,
+        "top": 332,
+        "bottom": 455,
+        "progress": 0.8333333333333336,
+        "outcome": null
+      },
+      "enemies": 3
+    },
+    "avoided": {
+      "time": 1.683,
+      "x": 357.03,
+      "y": 503.96,
+      "q": {
+        "kind": "salt-sluice",
+        "stage": "surge",
+        "far": true,
+        "left": 284,
+        "right": 1145,
+        "top": 332,
+        "bottom": 455,
+        "progress": 0.04166666666666663,
+        "outcome": "dry"
+      }
+    },
+    "events": [
+      {
+        "i": 7,
+        "t": 1.6666666666666656,
+        "move": "salt-sluice",
+        "phase": "dry",
+        "why": null,
+        "hp": null,
+        "ward": null
+      },
+      {
+        "i": 188,
+        "t": 7.09999999999998,
+        "move": "salt-sluice",
+        "phase": "dry",
+        "why": null,
+        "hp": null,
+        "ward": null
+      }
+    ],
+    "errors": []
+  },
+  "snow/control": {
+    "save": "ctq-swordsman-post-q4",
+    "sha256": "d14a34b62ead7e88b415285cdf04c5d277d2b2686486c016f9ee4fc44b5c2395",
+    "control": true,
+    "cleared": [
+      [
+        "trench",
+        8,
+        508
+      ]
+    ],
+    "earned": {
+      "xp": 305,
+      "runes": 305,
+      "sp": 0,
+      "drops": {
+        "bone_pin": 1
+      }
+    },
+    "read": {
+      "time": 0.883,
+      "player": [
+        176,
+        445
+      ],
+      "q": null,
+      "enemies": 3
+    },
+    "avoided": null,
+    "events": [],
+    "errors": []
+  },
+  "snow/new": {
+    "save": "ctq-swordsman-post-q4",
+    "sha256": "d14a34b62ead7e88b415285cdf04c5d277d2b2686486c016f9ee4fc44b5c2395",
+    "control": false,
+    "cleared": [
+      [
+        "trench",
+        8,
+        508
+      ]
+    ],
+    "earned": {
+      "xp": 305,
+      "runes": 305,
+      "sp": 0,
+      "drops": {
+        "bone_pin": 1
+      }
+    },
+    "read": {
+      "time": 0.867,
+      "player": [
+        176,
+        445
+      ],
+      "q": {
+        "kind": "snow-cord",
+        "stage": "bound",
+        "from": "trench/mob2",
+        "to": "trench/mob1",
+        "progress": 1
+      },
+      "enemies": 3
+    },
+    "avoided": null,
+    "events": [
+      {
+        "i": 3,
+        "t": 0.55,
+        "move": "snow-cord",
+        "phase": "tied",
+        "why": null,
+        "hp": null,
+        "ward": null
+      },
+      {
+        "i": 13,
+        "t": 2.6499999999999955,
+        "move": "snow-cord",
+        "phase": "severed",
+        "why": "distance",
+        "hp": null,
+        "ward": null
+      }
+    ],
+    "errors": []
+  },
+  "sixRoutes": [
+    {
+      "move": "mage_twin",
+      "target": "trench/mob1",
+      "simulationTime": 2.2166666666666637,
+      "withCord": 17,
+      "withoutCord": 29
+    },
+    {
+      "wetOutcome": "swept",
+      "xAtPulse": 285.58333333333314,
+      "xAfter18IdleFrames": 236.34938658530086,
+      "retreat": 49.23394674803228,
+      "staminaAtPulse": 118,
+      "maximum": 128
+    },
+    {
+      "role": "guardian",
+      "room": "trench",
+      "hp": 624,
+      "clear": true,
+      "actions": [
+        "guardian_normal_1",
+        "guardian_normal_2",
+        "guardian_normal_3",
+        "guardian_normal_4",
+        "guardian_crush",
+        "air_1",
+        "air_2",
+        "guardian_ram",
+        "air_3"
+      ],
+      "probes": {
+        "distance": 1
+      },
+      "order": [
+        [
+          "tied",
+          null
+        ],
+        [
+          "severed",
+          "distance"
+        ]
+      ],
+      "foesDefeated": 8
+    },
+    {
+      "role": "guardian",
+      "room": "sluice",
+      "hp": 534,
+      "clear": true,
+      "actions": [
+        "guardian_crush",
+        "air_1",
+        "air_2",
+        "guardian_ram",
+        "guardian_normal_1",
+        "guardian_normal_2",
+        "guardian_normal_3",
+        "guardian_normal_4",
+        "guardian_fault",
+        "boss_execute"
+      ],
+      "probes": {
+        "braced": 1,
+        "firstTideHeight": 0,
+        "firstTideGuard": 1
+      },
+      "order": [
+        [
+          "braced",
+          null
+        ],
+        [
+          "dry",
+          null
+        ]
+      ],
+      "foesDefeated": 7
+    },
+    {
+      "role": "mage",
+      "room": "trench",
+      "hp": 508,
+      "clear": true,
+      "actions": [
+        "mage_spark",
+        "mage_twin",
+        "mage_orb",
+        "rime_bolt",
+        "spark_chain"
+      ],
+      "probes": {
+        "wardedHits": 4,
+        "distance": 1
+      },
+      "order": [
+        [
+          "tied",
+          null
+        ],
+        [
+          "severed",
+          "distance"
+        ]
+      ],
+      "foesDefeated": 8
+    },
+    {
+      "role": "mage",
+      "room": "sluice",
+      "hp": 418.74,
+      "clear": true,
+      "actions": [
+        "spark_chain",
+        "rime_bolt",
+        "mage_spark",
+        "mage_twin",
+        "mage_orb"
+      ],
+      "probes": {
+        "dry": 1,
+        "firstTideHeight": 0,
+        "firstTideGuard": 0
+      },
+      "order": [
+        [
+          "dry",
+          null
+        ],
+        [
+          "dry",
+          null
+        ]
+      ],
+      "foesDefeated": 7
+    },
+    {
+      "role": "swordsman",
+      "room": "trench",
+      "hp": 508,
+      "clear": true,
+      "actions": [
+        "reed_wave",
+        "ground_3",
+        "cinder_slash",
+        "ground_1",
+        "ground_2",
+        "ground_5",
+        "ground_6",
+        "sword_pivot",
+        "sky_break"
+      ],
+      "probes": {
+        "struck": 1
+      },
+      "order": [
+        [
+          "tied",
+          null
+        ],
+        [
+          "severed",
+          "struck"
+        ]
+      ],
+      "foesDefeated": 8
+    },
+    {
+      "role": "swordsman",
+      "room": "sluice",
+      "hp": 358,
+      "clear": true,
+      "actions": [
+        "air_1",
+        "ground_1",
+        "ground_2",
+        "ground_3",
+        "ground_4",
+        "ground_5",
+        "reed_wave",
+        "cinder_slash",
+        "sky_break",
+        "ground_6",
+        "boss_execute"
+      ],
+      "probes": {
+        "air": 1,
+        "firstTideHeight": 88.6,
+        "firstTideGuard": 0
+      },
+      "order": [
+        [
+          "air",
+          null
+        ],
+        [
+          "dry",
+          null
+        ]
+      ],
+      "foesDefeated": 7
+    }
+  ]
+}
