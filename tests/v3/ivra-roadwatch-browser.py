@@ -8,8 +8,11 @@ args=p.parse_args();args.out.mkdir(exist_ok=True,parents=True)
 def write(name,obj): (args.out/name).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n')
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=args.chrome,args=['--use-angle=metal','--mute-audio'])
- ctx=b.new_context(viewport={'width':1280,'height':720});page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+ ctx=b.new_context(viewport={'width':1280,'height':720});page=ctx.new_page();errors=[];missing=[]
+ page.on('pageerror',lambda e:errors.append(str(e)))
+ page.on('response',lambda r:missing.append(r.url) if r.status>=400 else None)
  page.set_default_timeout(14000);page.clock.install();page.goto(args.url,wait_until='networkidle')
+ build=page.locator('[data-running-build]').get_attribute('data-running-build')
  page.locator('#newGame').click();page.locator('[data-class=mage]').click();page.locator('#beginJourney').click()
  page.wait_for_function("window.__ASHEN__?.snapshot().scene==='Town'&&!!window.__ASHEN__.snapshot().combat?.player")
  page.clock.pause_at(page.evaluate('Date.now()')+110)
@@ -88,6 +91,12 @@ with sync_playwright() as pw:
  move(set());result=see();assert result['scene']=='Results' and 'rootwarden' in result['defeated'],(result,rooms,boss_min)
  page.locator('#returnTown').click();waitscene('Town');desk('ivra',209,509)
  final=page.locator('[data-ivra-greeting]').inner_text();assert '赫尔' in final and final!=active;expect(page.locator('[data-ivra-guide=keeper]')).to_have_text('照路去交根誓印 ↗')
- shot('03-boss-return.jpg');assert see()['q1']=='ready';assert not errors,errors
- write('native.json',{'freshMage':True,'difficulty':'standard','initialNearest':'keeper','tutorialKeys':['W','S','J'],'trainingInventoryPreserved':True,'narrowPortrait390':True,'initialLine':first,'questActiveLine':active,'afterFirstBoss':final,'q1After':'ready','rooms':rooms,'defeated':result['defeated'],'sampledHitEvents':top_hits,'bowCrossSamples':counts.get('bow-cross',0),'firstBossMinVisibleHp':boss_min,'pageErrors':errors})
+ shot('03-boss-return.jpg');assert see()['q1']=='ready'
+ page.clock.resume()
+ page.reload(wait_until='networkidle')
+ page.locator('#continueGame').click()
+ page.wait_for_function("window.__ASHEN__?.snapshot().scene==='Town' && !!window.__ASHEN__.snapshot().combat?.player")
+ assert see()['q1']=='ready',see()
+ assert not errors and not missing,(errors,missing)
+ write('native.json',{'build':build,'freshMage':True,'difficulty':'standard','initialNearest':'keeper','tutorialKeys':['W','S','J'],'trainingInventoryPreserved':True,'narrowPortrait390':True,'initialLine':first,'questActiveLine':active,'afterFirstBoss':final,'q1After':'ready','q1AfterReload':'ready','rooms':rooms,'defeated':result['defeated'],'sampledHitEvents':top_hits,'bowCrossSamples':counts.get('bow-cross',0),'firstBossMinVisibleHp':boss_min,'pageErrors':errors,'missingResources':missing})
  b.close()
