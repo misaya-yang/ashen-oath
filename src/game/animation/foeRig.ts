@@ -1,3 +1,4 @@
+import {vaultFrame} from './vaultArt';
 import {BELL_SCYTHE_ID,bellScytheFrame} from '../ai/bellChain';
 import {isReapingDouble,REAP_SWEEP} from '../ai/reapingBeat';
 import {guardReaction} from './guardReaction';
@@ -142,6 +143,9 @@ export function foeReleaseSocket(actor:ActorViewState,moveId=actor.action?.id??'
   const state={...actor,dead:false,stagger:0,hitFlash:0,pose:'attack' as const,action:{
     id:moveId,kind,name:'',phase:'active' as const,elapsed:0,duration:1,startup:0,active:1,recovery:0,dir:actor.dir,hit:false,progress:0
   }};
-  const clip=foeClip(state,nativeFoe(state)??monsterId(state)),model=foeModel(state,clip,0);
+  // Firing positions share the same dedicated Vault cel as ActorView; otherwise
+  // its raised crossbow borrows the unrelated fallback archer’s tip.
+  const crossbow=kind==='bolt'&&actor.enemyRole==='ranged'?vaultFrame(state):undefined;
+  const model=crossbow??foeModel(state,foeClip(state,nativeFoe(state)??monsterId(state)),0);
   return {x:(model.emit[0]-model.origin[0])*model.scale*model.facing,z:(model.origin[1]-model.emit[1])*model.scale};
 }

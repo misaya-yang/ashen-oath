@@ -360,7 +360,9 @@ export class ActorView{
         const draw=clamp(a.action.elapsed/Math.max(a.action.startup,.01));
         turn=-dir*draw*(motion?motion.draw*.42:.143);
         sy=motion?1.006:1.035;
-      }else if(!authoredAction&&a.action?.phase==='active'){
+      }else if(!authoredAction&&a.action?.phase==='active'&&!(a.team==='enemy'&&a.enemyRole==='ranged'&&a.action.kind==='bolt')){
+        // A drawn crossbow shows its firing cel already. Don't rotate/squash
+        // that cel like a melee swing after its physical projectile detaches.
         const act=a.action,t=clamp((act.elapsed-act.startup)/Math.max(.01,act.active));
         turn=(motion?motion.strike*.48*(1-.45*t):.15)*dir;
         sy=motion?1+(motion.height-1)*.5:.94;sx=1+(1-sy)*.68;
