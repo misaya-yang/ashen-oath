@@ -7,7 +7,7 @@ import type {Difficulty} from '../shared/types';
 import {asset} from './components';
 
 const fieldIntel={
- tidalwell:{room:'盐闸夹道',cue:'闸响先看脚下的潮线。没必要硬吃：换到干道、跃过水线，或面向潮来方向架住。'},
+ tidalwell:{room:'盐闸夹道',cue:'闸响先看脚下的潮线。没必要硬吃：换到干道、跃过水线，或架住这股推力。'},
  bonepass:{room:'埋旗雪沟',cue:'霜祭者牵着前锋的庇护。先打断祭者，或让前锋离开牵线，再回身打。'},
 };
 
