@@ -1,4 +1,5 @@
 import {PROFESSION_RULES, type CommandDirection} from '../../data/professions';
+import {auxiliaryControls} from '../../data/auxiliaryArts';
 import {dialogTabStops} from '../../shared/dialogFocus';
 import { EMPTY_INPUT, type InputFrame, type CombatInputEdge, type PadInputLoss } from '../../shared/types';
 
@@ -9,11 +10,13 @@ export const BINDINGS={
   dodge:['KeyL','PadDodge','TouchDodge'],parry:['ShiftLeft','PadParry','TouchParry'],heal:['KeyQ','PadHeal','TouchHeal'],
   slot0:['KeyU','PadSlot0','TouchSlot0'],slot1:['KeyI','PadSlot1','TouchSlot1'],slot2:['KeyO','PadSlot2','TouchSlot2'],
   slot3:['KeyP','PadSlot3','TouchSlot3'],slot4:['Space','PadSlot4','TouchSlot4'],
+  slot5:['Digit1','PadSlot5','TouchSlot5'],slot6:['Digit2','PadSlot6','TouchSlot6'],slot7:['Digit3','PadSlot7','TouchSlot7'],
   interact:['KeyE','PadInteract','TouchInteract'],inventory:['KeyB'],skills:['KeyN'],map:['Tab','PadMap'],
   pause:['Escape','PadPause'],reset:['KeyT']
 } as const;
 export type Control=keyof typeof BINDINGS;
-export const remappable=['left','right','up','down','light','jump','dodge','parry','heal','slot0','slot1','slot2','slot3','slot4','interact','inventory','skills','reset'] as const;
+export const skillControls=['slot0','slot1','slot2','slot3','slot4',...auxiliaryControls] as const;
+export const remappable=['left','right','up','down','light','jump','dodge','parry','heal',...skillControls,'interact','inventory','skills','reset'] as const;
 export type KeyboardControl=typeof remappable[number];
 const storageKey='ashen_oath_controls_v3';
 const keyboardCode=(code:string)=>/^(Key[A-Z]|Digit[0-9]|ShiftLeft|ShiftRight|Space|Arrow(Up|Down|Left|Right)|Enter|Backspace)$/.test(code);
@@ -23,10 +26,14 @@ export const keyLabel=(code:string)=>code.startsWith('Key')?code.slice(3):code.s
 const isCommandDirection=(control:Control):control is CommandDirection=>
   control==='up'||control==='down'||control==='left'||control==='right';
 const ui=new Set<Control>(['interact','inventory','skills','map','pause','reset']);
+const addedSlotControls=new Set<Control>(auxiliaryControls);
+const alternateKeys=['Digit4','Digit5','Digit6','Digit7','Digit8','Digit9','Digit0',
+  ...[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(letter=>'Key'+letter)];
 
 export class InputController {
   private readonly held=new Set<string>();
   private override:BindingOverride={};
+  private additionalDefaults:BindingOverride={};
   private readonly directionPressed=new Map<string,number>();
   private directionTaps:Array<{direction:CommandDirection;at:number;code:string}>=[];
   private readonly reverse=new Map<string,Control>();
@@ -49,6 +56,7 @@ export class InputController {
     this.rebind();
     try{
       const saved=JSON.parse(this.target.localStorage?.getItem(storageKey)||'{}');
+      this.useFreeAdditionalDefaults(saved);
       const pending=new Set(remappable.filter(c=>typeof saved?.[c]==='string'));
       for(let i=0;i<remappable.length&&pending.size;i++){
         const before=pending.size;
@@ -135,8 +143,28 @@ export class InputController {
   };
   private contextMenu=(e:MouseEvent)=>{if(this.onCanvas(e.target))e.preventDefault();};
   private codes(c:Control):readonly string[]{
-    const k=this.override[c as KeyboardControl];
+    const k=this.override[c as KeyboardControl]??this.additionalDefaults[c as KeyboardControl];
     return k?[k,...BINDINGS[c].slice(1)]:BINDINGS[c];
+  }
+  private useFreeAdditionalDefaults(saved:BindingOverride){
+    // A number the player already mapped before this hotbar existed remains
+    // owned by that legacy action. Find an available default for the new slot.
+    const used=new Set<string>();
+    const custom=new Set<string>();
+    for(const c of Object.keys(BINDINGS) as Control[]){
+      if(!addedSlotControls.has(c))used.add(BINDINGS[c][0]);
+      const key=saved?.[c as KeyboardControl];
+      if(typeof key==='string'&&keyboardCode(key)){
+        custom.add(key);
+        if(!addedSlotControls.has(c))used.add(key);
+      }
+    }
+    for(const c of auxiliaryControls){
+      if(!used.has(BINDINGS[c][0]))continue;
+      const key=alternateKeys.find(code=>!used.has(code)&&!custom.has(code));
+      if(key){this.additionalDefaults[c]=key;used.add(key);}
+    }
+    this.rebind();
   }
   private rebind(){
     this.reverse.clear();
@@ -147,13 +175,13 @@ export class InputController {
     if(!remappable.includes(c)||!keyboardCode(code)||/^(Enter|Backspace)$/.test(code))return false;
     const used=this.reverse.get(code);if(used&&used!==c)return false;
     if(persist)this.clear();
-    if(code===BINDINGS[c][0])delete this.override[c];else this.override[c]=code;
+    if(code===(this.additionalDefaults[c]??BINDINGS[c][0]))delete this.override[c];else this.override[c]=code;
     this.rebind();
     if(persist)try{this.target.localStorage?.setItem(storageKey,JSON.stringify(this.override));}catch{}
     return true;
   }
   resetKeyboard(){
-    this.clear();this.override={};this.rebind();
+    this.clear();this.override={};this.additionalDefaults={};this.rebind();
     try{this.target.localStorage?.removeItem(storageKey);}catch{}
   }
   trigger(control:Control){
@@ -277,7 +305,7 @@ export class InputController {
     if(Math.abs(x)>=.93)this.padRunAt??=this.now();else this.padRunAt=undefined;
     for(const [code,v] of [['PadLeft',x<-.26],['PadRight',x>.26],['PadUp',y<-.26],['PadDown',y>.26]] as const)this.setKey(code,v);
     const codes:Record<number,string>={0:'PadJump',1:'PadDodge',2:'PadLight',3:'PadSlot0',4:'PadParry',
-      5:'PadSlot1',6:'PadSlot3',7:'PadSlot2',8:'PadMap',9:'PadPause',11:'PadSlot4',12:'PadInteract',13:'PadHeal'};
+      5:'PadSlot1',6:'PadSlot3',7:'PadSlot2',8:'PadMap',9:'PadPause',10:'PadSlot7',11:'PadSlot4',12:'PadInteract',13:'PadHeal',14:'PadSlot5',15:'PadSlot6'};
     for(const [key,code] of Object.entries(codes)){
       const i=Number(key),last=this.padButtons.get(i);
       if(pressed(i)&&!last){this.padButtons.set(i,code);this.setKey(code,true);if(this.waitPadRelease)return;}

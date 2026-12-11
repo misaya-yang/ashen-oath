@@ -1,0 +1,86 @@
+{
+  "attempts": [
+    {
+      "build": "BkPkNetP",
+      "status": "failed",
+      "errors": [
+        [
+          "Failed to load resource: net::ERR_CONNECTION_RESET",
+          "http://localhost:8080/assets/world/town-moonquay-stage.webp"
+        ],
+        [
+          "Failed to load resource: net::ERR_SOCKET_NOT_CONNECTED",
+          "http://localhost:8080/assets/bg-sunforge-hd.webp"
+        ],
+        [
+          "Failed to load resource: net::ERR_CONNECTION_RESET",
+          "http://localhost:8080/assets/bg-throne-hd.webp"
+        ],
+        [
+          "Failed to load resource: net::ERR_CONNECTION_RESET",
+          "http://localhost:8080/assets/title-hd.webp"
+        ],
+        [
+          "Failed to load resource: net::ERR_SOCKET_NOT_CONNECTED",
+          "http://localhost:8080/assets/world/floor-ashwood.webp"
+        ],
+        [
+          "Failed to load resource: net::ERR_CONNECTION_RESET",
+          "http://localhost:8080/assets/world/floor-bellcrypt.webp"
+        ]
+      ]
+    },
+    {
+      "build": "BkPkNetP",
+      "status": "failed",
+      "errors": [
+        [
+          "Failed to load resource: net::ERR_CONNECTION_RESET",
+          "http://localhost:8080/assets/bg-bellcrypt-hd.webp"
+        ],
+        [
+          "Failed to load resource: net::ERR_CONNECTION_RESET",
+          "http://localhost:8080/assets/bg-frostpeak-hd.webp"
+        ],
+        [
+          "Failed to load resource: net::ERR_CONNECTION_RESET",
+          "http://localhost:8080/assets/world/town-greyharbor-stage.webp"
+        ],
+        [
+          "Failed to load resource: net::ERR_CONNECTION_RESET",
+          "http://localhost:8080/assets/bg-sunforge-hd.webp"
+        ],
+        [
+          "Failed to load resource: net::ERR_CONNECTION_RESET",
+          "http://localhost:8080/assets/world/town-moonquay-stage.webp"
+        ],
+        [
+          "Failed to load resource: net::ERR_CONNECTION_RESET",
+          "http://localhost:8080/assets/bg-sanctuary-hd.webp"
+        ]
+      ]
+    },
+    {
+      "build": "BkPkNetP",
+      "status": "victory",
+      "errors": []
+    }
+  ],
+  "after": [
+    {
+      "build": "PhFrKLmB",
+      "status": "victory",
+      "errors": []
+    },
+    {
+      "build": "PhFrKLmB",
+      "status": "victory",
+      "errors": []
+    },
+    {
+      "build": "PhFrKLmB",
+      "status": "victory",
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "build": "PhFrKLmB",
+  "frames": {
+    "exit": 1,
+    "output": "  File \".home/.cache/uv/archive-v0/eMPNMmUhQDruTad7/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \".home/.cache/uv/archive-v0/eMPNMmUhQDruTad7/lib/python3.12/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".home/.cache/uv/archive-v0/eMPNMmUhQDruTad7/lib/python3.12/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"进入演武场\")\n    - locator resolved to <button>进入演武场</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div role=\"alert\" class=\"fatal-message\">…</div> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div role=\"alert\" class=\"fatal-message\">…</div> intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    56 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <div role=\"alert\" class=\"fatal-message\">…</div> intercepts pointer events\n     - retrying click action\n       - waiting 500ms"
+  },
+  "story": {
+    "exit": 1,
+    "output": "Traceback (most recent call last):\n  File \"$ROOT/tests/v3/m3-first-encounter-browser.py\", line 161, in <module>\n    data = play(context.new_page(), f'http://127.0.0.1:{server.server_port}/', out)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"$ROOT/tests/v3/m3-first-encounter-browser.py\", line 93, in play\n    assert s['scene'] == 'Dungeon' and not s['training'] and s['campaign']['run']['room'] == 'path', s['scene']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: WorldMap"
+  },
+  "frames-retry": {
+    "exit": 0,
+    "output": ""
+  },
+  "story-retry": {
+    "exit": 0,
+    "output": "build {'waves': [0, 1], 'preview': True, 'kills': ['path/mob0', 'path/mob1', 'path/mob2', 'path/mob3', 'path/mob4', 'path/mob5'], 'earned': {'xp': 70, 'runes': 70, 'sp': 0, 'drops': {'soot_token': 1}}, 'hp': 220, 'scriptedFrames': 122}"
+  }
+}

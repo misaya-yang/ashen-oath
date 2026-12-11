@@ -1,0 +1,43 @@
+import {content} from './content';
+import type {ClassId, PlayerLoadout, SkillDefinition} from '../shared/types';
+
+export const auxiliaryControls=['slot5','slot6','slot7'] as const;
+export const auxiliaryStart=5;
+
+export const starterArtFootprints={
+  cinderSlash:{sectorSlope:.78,nearDepth:25,rearAllowance:12,height:88,damage:.62,poise:.65,knock:104},
+  rimeStep:{wakeRadius:114,height:108,damage:.55,poise:.55},
+  sparkChain:{coreArcs:3,firstDamage:.55,coreRelayDamage:.225,wideRelayDamage:.13},
+} as const;
+
+// Level-one techniques borrow the corresponding weapon and spell drawings.
+// These ranks are available in combat without learning the advanced arts.
+const auxiliaryPractice:Record<ClassId,readonly SkillDefinition[]>={
+  swordsman:[
+    practice('aux_coal_hook','拾烬索','ember_hook','把直线上的第一名敌兵拉到挥剑距离，便于挑月浮空。',{power:.85,range:474,width:19,stamina:12,cooldown:4.5,poiseDamage:42}),
+    practice('aux_heel_quake','踏烬震','root_shatter','向四周掀起地裂，击退并短暂浮空近处敌人。',{power:1.55,range:214,radius:214,stamina:18,cooldown:6,poiseDamage:47}),
+    practice('aux_wandering_edges','三才飞剑','swallow_blades','从剑锋依次放出三柄飞剑，分别追击前方敌人。',{hits:3,power:1.43,range:505,stamina:14,cooldown:5.5,poiseDamage:27}),
+  ],
+  mage:[
+    practice('aux_brazier_fan','烛火扇','kiln_fan','张开五道火舌扫过前方多条纵深，目标越分散越容易覆盖。',{hits:5,power:1.55,range:440,width:18,spread:.115,mana:13,cooldown:4.5,poiseDamage:24}),
+    practice('aux_frost_shell','薄霜护幕','ice_mirror','凝出三秒护幕，吸收相当于生命上限 18% 的伤害。',{style:'wide-ward',radius:89,duration:3,wardFraction:.18,mana:14,cooldown:7}),
+    practice('aux_frost_sink','凝霜涡','winter_well','把前方散开的杂兵卷向冰涡，在三次冻击中聚拢目标。',{power:1.36,range:425,radius:204,duration:1.6,hits:3,pull:248,mana:16,cooldown:6.5,poiseDamage:27}),
+  ],
+};
+
+function practice(id:string,name:string,template:string,description:string,options:Partial<SkillDefinition>):SkillDefinition{
+  return {...content.skills[template],...options,id,name,description,icon:template,artKey:template,
+    level:1,cost:0,maxRank:1,requiresBoss:null,prerequisites:[],ultimate:false};
+}
+
+export const auxiliaryPracticeArts=auxiliaryPractice;
+const practiceClips=new Map(Object.values(auxiliaryPractice).flat().map(skill=>[skill.id,skill.artKey!]));
+export const auxiliaryVisualMove=(id:string)=>practiceClips.get(id)??id;
+
+export function auxiliaryArts(book:PlayerLoadout):readonly SkillDefinition[]{
+  const ready=book.skillDefinitions.filter(skill=>skill.kind==='active'&&!skill.ultimate&&
+    skill.classId===book.classId&&(book.skills[skill.id]??0)>0&&!book.equipped.includes(skill.id));
+  const candidates=book.profession?ready:[...ready,
+    ...auxiliaryPractice[book.classId].filter(skill=>!(book.skills[skill.artKey!] > 0))];
+  return candidates.slice(0,auxiliaryControls.length);
+}

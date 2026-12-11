@@ -10,6 +10,8 @@ parser.add_argument('--chromium', required=True)
 parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--frames-per-decision', type=int, default=5)
 parser.add_argument('--profession', default='elementalist')
+parser.add_argument('--direct',action='store_true',help='Exercise the isolated title shortcut, choose three real blessings and reload the result.')
+parser.add_argument('--difficulty',choices=['explore','standard','challenge'],default='explore')
 parser.add_argument('--require-vault-art', action='store_true')
 parser.add_argument('--expected-build')
 parser.add_argument('--enemy-stress', action='store_true')
@@ -26,7 +28,7 @@ READ = """() => {
   return {scene:s.scene,paused:s.paused,interaction:s.interaction,
     room:run?.room,route:campaign?.route,runId:run?.id,events:run?.events,slain:run?.slain,
     profession:campaign?.profession,slots:campaign?.professionBars?.[campaign?.profession],
-    hp:c?.player.hp,maxHp:c?.player.maxHp,p:c?.player,complete:c?.complete,wave:c?.encounter?.wave,
+    hp:c?.player.hp,maxHp:c?.player.maxHp,p:c?.player,complete:c?.complete,wave:c?.encounter?.wave,nextIn:c?.encounter?.nextIn,
     bloodMoon:c?.bloodMoon,enemies:c?.enemies.filter(a=>!a.dead).map(e=>({id:e.uid,kind:e.definitionId,
       boss:e.boss,elite:e.elite,affixes:e.affixes,phase:e.phase,hp:e.hp,x:e.x,y:e.y,
       collapse:e.statuses.bossCollapse,action:e.action})),
@@ -34,7 +36,7 @@ READ = """() => {
 }"""
 SKILLS = ('KeyU', 'KeyI', 'KeyO', 'KeyP', 'Space')
 OBJECTS = {'vault-3': 'vault-3-chest', 'vault-5': 'vault-5-altar'}
-EXPECTED_WAVES = {'vault-1': (3, 7), 'vault-2': (3, 7), 'vault-4': (4, 8), 'vault-6': (3, 7)}
+EXPECTED_WAVES = {'vault-1': (8, 17), 'vault-2': (8, 18), 'vault-4': (9, 19), 'vault-6': (8, 18)}
 DEFAULT_SLOTS = {
     'elementalist': ['elementalist_orb', 'elementalist_spike', 'elementalist_thunder', 'elementalist_well', 'elementalist_awakening'],
 }
@@ -64,15 +66,31 @@ def run(browser, receipt):
         assert receipt['build']==args.expected_build,receipt['build']
     receipt['url'] = page.url
     receipt['title'] = page.title()
-    page.locator('#newGame').click()
+    if args.direct:
+        page.screenshot(path=args.output/'title.jpg',type='jpeg',quality=91)
+        page.locator('#newGame').click()
+        page.locator('[data-class=swordsman]').click()
+        page.locator('#beginJourney').click()
+        page.wait_for_function("window.__ASHEN__.snapshot().scene==='Town'")
+        page.reload(wait_until='networkidle')
+        story=page.evaluate("localStorage.getItem('ashen_oath_v2')")
+        assert story
+        page.locator('#quickVault').click()
+    else:
+        page.locator('#newGame').click()
     page.locator('[data-class="'+args.profession+'"]').click()
-    page.locator('[data-difficulty=explore]').click()
-    page.locator('#beginJourney').click()
-    page.wait_for_function("window.__ASHEN__.snapshot().scene==='Town'")
-    page.keyboard.press('Tab')
-    page.locator('#showDelves').click()
-    page.locator('[data-mode=dungeon]').click()
-    page.locator('#enterDelve').click()
+    page.locator('[data-difficulty="'+args.difficulty+'"]').click()
+    receipt['difficulty']=args.difficulty
+    if args.direct:
+        page.screenshot(path=args.output/'choices.jpg',type='jpeg',quality=90)
+        page.locator('#beginVault').click()
+    else:
+        page.locator('#beginJourney').click()
+        page.wait_for_function("window.__ASHEN__.snapshot().scene==='Town'")
+        page.keyboard.press('Tab')
+        page.locator('#showDelves').click()
+        page.locator('[data-mode=dungeon]').click()
+        page.locator('#enterDelve').click()
     page.wait_for_function("window.__ASHEN__.snapshot().scene==='Dungeon'")
     for _ in range(args.restart_before_entry):
         page.keyboard.press('Escape')
@@ -83,6 +101,8 @@ def run(browser, receipt):
     receipt['renderer']=page.evaluate("window.__ASHEN__.renderer()")
     page.clock.install()
     page.clock.pause_at(page.evaluate('Date.now()')+180)
+    taken={}
+    effects={}
     held = set()
     rooms = []
     receipt['rooms'] = rooms
@@ -158,6 +178,31 @@ def run(browser, receipt):
                 {id:e.uid,texture:e.sprite.texture,frame:e.sprite.frame}]:[])""")
             print(room,'HP',round(s['hp']),flush=True)
             screenshot(room+'-arrival')
+        if args.direct:
+            if s.get('wave') and enemies:
+                latest.setdefault('waveCounts',{}).setdefault(str(s['wave']),len(enemies))
+            if room=='vault-1' and 0<(s.get('nextIn') or 0)<.25 and 'reinforcements' not in encountered:
+                screenshot('reinforcements')
+                encountered.add('reinforcements')
+            offered=page.locator('[data-boon]').evaluate_all("els=>els.map(e=>e.dataset.boon)")
+            if offered and room not in taken:
+                assert len(set(offered))==3 and not set(taken.values()).intersection(offered),offered
+                screenshot(room+'-draft')
+                choice=next(id for id in ('storm','tide','cinder','rime','star','ward') if id in offered)
+                ix=offered.index(choice)
+                if room=='vault-3':
+                    page.locator('[data-boon="'+choice+'"]').click()
+                else:
+                    page.keyboard.press(['KeyZ','KeyX','KeyC'][ix])
+                page.clock.run_for(100)
+                assert page.locator('[data-boon]').count()==0 and page.locator('.vault-boons span').count()==len(taken)+1
+                taken[room]=choice
+                receipt['chosen']=taken
+            for effect in page.evaluate("window.__ASHEN__.events().filter(e=>e.type==='zone'&&e.kind?.startsWith('boon-')).slice(-8)"):
+                if effect['kind'] not in effects:
+                    effects[effect['kind']]=effect
+                    screenshot(room+'-'+effect['kind'])
+                    receipt['effects']=effects
         if args.enemy_stress:
             for event in page.evaluate(READ_ENEMY_STRESS,room):
                 tag=(room,event['kind'])
@@ -293,7 +338,18 @@ def run(browser, receipt):
         assert not [warning for warning in console_warnings if '__MISSING' in warning['text']],console_warnings[:8]
     page.clock.resume()
     page.reload(wait_until='networkidle')
-    page.locator('#continueGame').click()
+    if args.direct:
+        assert len(taken)==3 and len(effects)>=1,(taken,effects)
+        for row in rooms:
+            if row['room'] in EXPECTED_WAVES:
+                a,b=EXPECTED_WAVES[row['room']]
+                assert row['waveCounts']=={'1':a,'2':b-a},row
+        assert page.evaluate("localStorage.getItem('ashen_oath_v2')")==story
+        receipt['storyUnchanged']=True
+        page.locator('#quickVault').click()
+        page.locator('#resumeVault').click()
+    else:
+        page.locator('#continueGame').click()
     page.wait_for_function("window.__ASHEN__.snapshot().scene==='Results'")
     loaded=page.evaluate(READ)
     assert loaded['result']==receipt['result'] and loaded['gear']==receipt['gearItems'],loaded

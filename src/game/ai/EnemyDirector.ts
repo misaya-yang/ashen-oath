@@ -118,6 +118,13 @@ export class EnemyDirector {
       (e.action?.phase==='startup'||e.action?.phase==='active')).length:0;
     const atTierCap=tier==='grunt'?sameTier>=2:tier==='elite'?sameTier>=1:false;
     const waiting=behindCleaver||atTierCap||active.length>=tempo.attackLimit||time-this.lastAttack<tempo.spacing;
+    // A summon prepares a new body and never deals immediate damage. In a
+    // dense room the front line can otherwise fill every attack slot before
+    // the summoner acts. Allow one visible ritual, with the field cap still
+    // owned by the encounter and shared by all summoners.
+    const supportCaster=d.kind==='caster'&&!!d.reinforcement;
+    const otherRitual=supportCaster&&allies.some(a=>a!==self&&!a.dead&&a.action?.kind==='summon'&&
+      (a.action.phase==='startup'||a.action.phase==='active'));
     const follow=d.moves[1]?.id,contract=contractElites.has(d.id),ranged=backline(d);
     const screened=ranged&&allies.some(a=>a!==self&&!a.dead&&!a.statuses?.anchor&&(a.x-self.x)*face>8&&
       (a.x-self.x)*face<Math.min(ax,165)&&Math.abs(a.y-(self.y+dy*(a.x-self.x)/(dx||1)))<21);
@@ -148,7 +155,8 @@ export class EnemyDirector {
       Math.hypot(self.x-z.x,(self.y-z.y)*1.65)<=z.radius&&
       allies.some(a=>a.uid===z.owner&&!a.dead&&a.definitionId==='censer'));
     if(brace)return {x:0,y:0,face:t.direction,state:'告解板稳势'};
-    const choices=d.moves.filter(m=>{
+    const choices=waiting&&!supportCaster?[]:d.moves.filter(m=>{
+      if(supportCaster&&m.kind==='summon'?otherRitual:waiting)return false;
       // A real two-pellet wing hold blocks a new dive, not its ground claw.
       // Already committed actions are stepped before this decision point.
       if(m.id==='moth-0'&&self.statuses.fanWingFrost>0)return false;
@@ -169,7 +177,7 @@ export class EnemyDirector {
     });
     // Keep a gap between actual arrivals. A bow released far away may land on
     // the same beat as a much later sword tell.
-    if(choices.length&&!waiting&&!t.turning&&time>=t.decideAt&&(!self.boss||!active.length)){
+    if(choices.length&&!t.turning&&time>=t.decideAt&&(!self.boss||!active.length)){
       const gap=o.difficulty==='challenge'?.22:.37;
       const vestry=self.uid.startsWith('vestry/')&&(d.id==='moth'||d.id==='bellsentinel');
       const weighted=choices.map(raw=>{
@@ -194,11 +202,11 @@ export class EnemyDirector {
         if(m.minPhase===2&&self.phase===2)w*=1.5;
         if(t.recent.includes(m.id))w*=t.recent.at(-1)===m.id?.10:.54;
         return {m,w,impact,rush};
-      }).filter(v=>(!v.rush||v.rush.span>=36)&&active.every(c=>Math.abs(c.impact-v.impact)>gap&&
+      }).filter(v=>(!v.rush||v.rush.span>=36)&&(supportCaster&&v.m.kind==='summon'||active.every(c=>Math.abs(c.impact-v.impact)>gap&&
         // Keep the first, teachable moth dive intact. Only repeat support
         // dives wait for the full live tail of an already committed cleaver.
         (!vestry||!t.vestryDiveShown||v.m.id!=='moth-0'||c.tail===undefined||
-          v.impact<c.tail-gap||v.impact>c.tail+REAP_SWEEP+gap)));
+          v.impact<c.tail-gap||v.impact>c.tail+REAP_SWEEP+gap))));
       if(weighted.length){
         let pick=random(t)*weighted.reduce((n,v)=>n+v.w,0);
         const pressure=self.definitionId==='rootwarden'&&t.stillTime>1.05&&ax>204
@@ -220,9 +228,12 @@ export class EnemyDirector {
           ||lessonRush||pressure||weighted.find(v=>(pick-=v.w)<=0)||weighted[0];
         const m=chosen.m,end=time+m.windup+m.active;
         const tail=vestry&&isReapingDouble(m.id)?chosen.impact+(m.interval??.29):undefined;
-        this.committed.set(self.uid,{impact:chosen.impact,until:Math.max(end,chosen.impact+.13),tail});
+        if(!(supportCaster&&m.kind==='summon')){
+          this.committed.set(self.uid,{impact:chosen.impact,until:Math.max(end,chosen.impact+.13),tail});
+          this.lastAttack=time;
+        }
         if(vestry&&m.id==='moth-0')t.vestryDiveShown=true;
-        this.lastAttack=time;t.direction=face;t.ready[m.id]=time+m.cooldown;
+        t.direction=face;t.ready[m.id]=time+m.cooldown;
         t.decideAt=end+m.recovery+.11+random(t)*.20;t.retreatUntil=end+m.recovery+(ranged?.46:.18);
         if(m.id==='rootwarden-2')t.rushShownThisPhase=true;
         t.recent=[...t.recent.slice(-2),m.id];

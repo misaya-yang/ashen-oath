@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import {chosenBoons} from '../../data/vaultBoons';
 import {delveSceneSeed} from '../../data/delves';
 import {townNameplate} from './townLabels';
 import {FirstRoomThreshold} from './firstRoomThreshold';
@@ -77,9 +78,9 @@ abstract class ExpeditionScene extends Phaser.Scene{
   const enemies:EnemySpawn[]=training?practiceSpawns():town?[]:c.spawns();
   const delve=this.mode==='dungeon'?run?.delve:undefined;
   const seed=delve?delveSceneSeed(delve,run!.room):c.state.runCounter+17;
-  this.sim=new CombatSystem({player:c.getLoadout(training),enemies,width,difficulty:this.mode==='dungeon'?(run?.difficulty??c.state.difficulty):c.state.difficulty,spawn:town?c.state.townPosition:{x:176,y:445},training,waves:this.room?.waves,seed});
+  this.sim=new CombatSystem({player:c.getLoadout(training),boons:chosenBoons(run),enemies,width,difficulty:this.mode==='dungeon'?(run?.difficulty??c.state.difficulty):c.state.difficulty,spawn:town?c.state.townPosition:{x:176,y:445},training,waves:this.room?.waves,seed});
   if(this.mode==='dungeon'&&c.checkpoint())this.sim.restore(c.checkpoint()!);
-  this.back=new Backdrop(this,town?c.currentTown().art:training?'sanctuary':d?.region||'ashwood',width,town?c.state.town:undefined,this.room?.sceneId);
+  this.back=new Backdrop(this,town?c.currentTown().art:training?'sanctuary':d?.region||'ashwood',width,town?c.state.town:undefined,this.room?.sceneId,this.room?.panorama);
   this.effects=new CombatEffects(this,c.state.settings,c.state.classId==='mage');this.audio=new Soundscape(this);this.audio.setRegion(town?c.state.town:training?'sanctuary':d?.region||'ashwood',!!this.room?.chief);
   this.debug=new CollisionDebug(this);
   this.scrollBase=Math.max(0,Math.min(width-1280,this.sim.player.x-420));
@@ -201,7 +202,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
     this.audio.consume(events,this.campaign.state.settings,visual.player);
     for(let i=0;i<events.length;i++){
      const event=events[i];
-     if(event.type==='message'&&event.text&&event.kind!=='poise-break')runtime.toast(event.text);
+     if(event.type==='message'&&event.text&&event.kind!=='poise-break'&&event.kind!=='stagger')runtime.toast(event.text);
     }
    }
    const relicCount=this.campaign.state.gear?.items.length??0;
@@ -249,7 +250,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
   const {player,enemies,zones}=visual,pull=hookPullProgress(player,zones);
   const ids=this.visibleActors;
   ids.clear();
-  let covered=false;
+  let covered=false,coveredByBoss=false;
   // Player first. A sync only borrows the interpolated coordinates while
   // updating the sprite, so even the event pass can use the same storage.
   for(let i=-1;i<enemies.length;i++){
@@ -268,8 +269,9 @@ abstract class ExpeditionScene extends Phaser.Scene{
    }
    view.sync(a,dt,player,presentationAge,i<0?pull:undefined,events,interp);
    if(i>=0&&view.obscuresHero)covered=true;
+   if(i>=0&&view.deeplyObscuresHero)coveredByBoss=true;
   }
-  this.actors.get(player.uid)?.revealHero(covered);
+  this.actors.get(player.uid)?.revealHero(covered,coveredByBoss);
   for(const [id,view] of this.actors)if(!ids.has(id)){
    view.destroy();this.actors.delete(id);this.prevPos.delete(id);
   }

@@ -13,7 +13,7 @@ export interface SkillDefinition {
  id: string; name: string; classId: ClassId; kind: 'active' | 'passive'; effect: string;
  description: string; level: number; maxRank: number; cost: number; branch: string;
  power?: number; stamina?: number; mana?: number; cooldown?: number; range?: number;
- radius?: number; width?: number; duration?: number; delay?: number; interval?: number;
+ radius?: number; width?: number; waveHeight?: number; duration?: number; delay?: number; interval?: number;
  launch?: number; distance?: number; speed?: number; hits?: number; pierce?: number | boolean;
  returning?: boolean; pull?: number; spread?: number; burn?: number; slow?: number; splash?: number;
  poiseDamage?: number; bonus?: number; regen?: number; invulnerable?: number; superArmor?: number;
@@ -46,6 +46,7 @@ export type EnemyMaterial = 'flesh' | 'bone' | 'wood' | 'metal' | 'spirit';
 export type EnemyRole = 'melee' | 'shield' | 'ranged' | 'caster' | 'charger' | 'flier' | 'boss';
 export type EnemyAffix = 'plated' | 'rabid' | 'swift' | 'echo';
 export interface EnemyDefinition {
+ windupCue?:'powder'|'lantern'|'shield'|'rush'|'boss';
  affixes?:readonly [EnemyAffix,EnemyAffix];
  turnDelay?:number;
  guard?:{frontalArc:number;quickPoiseMultiplier:number};
@@ -66,6 +67,7 @@ export interface ActionView {
 }
 export interface ActorViewState extends Vec3 {
  enemyRole?:EnemyRole;
+ windupCue?:EnemyDefinition['windupCue'];
  affixes?:EnemyDefinition['affixes'];
  phaseName?:string;
  uid: string; definitionId: string; visualId: string; team: 'player' | 'enemy'; classId?: ClassId; profession?: ProfessionId;
@@ -78,6 +80,7 @@ export interface ActorViewState extends Vec3 {
 }
 export interface ProjectileViewState extends Vec3 {
  id: number; owner: string; team: 'player' | 'enemy'; kind: string; element: Element;
+ sourceMove?: string;
  vx: number; vy: number; radius: number; life: number; duration: number; dir: Direction; color: string;
  targetId?: string; returning?: boolean; width?: number; rotation?: number;
  /** Explicit depth branch encoded only for the actual live shot. */
@@ -174,6 +177,7 @@ export interface InputFrame {
  heavyReleased: boolean; jump: boolean; dodge: boolean; parry: boolean; heal: boolean; skill: number | null;
 }
 export interface CombatConfig {
+ boons?:readonly import('../data/vaultBoons').VaultBoon[];
  player: PlayerLoadout; enemies: EnemySpawn[]; width: number; difficulty: Difficulty;
  spawn?: {x: number; y: number}; training?: boolean; seed?: number; waves?:boolean;
 }
@@ -186,6 +190,7 @@ export interface CombatCheckpoint {
 }
 export interface CombatPort {
  readonly snapshot: CombatSnapshot;
+ readonly auxiliaryArts?: readonly SkillDefinition[];
  clearInput?(): void;
  useConsumable?(effect: string, power: number): boolean;
  update(dt: number, input: InputFrame): void;

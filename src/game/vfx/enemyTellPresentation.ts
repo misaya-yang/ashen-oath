@@ -31,24 +31,37 @@ export function enemyGroundCue(z:ZoneViewState,owner:ActorViewState|undefined,as
 }
 export function showEnemyFloorTell(z:ZoneViewState,owner:ActorViewState|undefined,
                                    _painted?:PaintedEnemyWeapon,_view?:EnemyTellViewport,assist=false):boolean{
-  return enemyGroundCue(z,owner,assist)!=='none';
+  const cue=enemyGroundCue(z,owner,assist);
+  return cue==='outline'||cue==='world'&&!z.detonation;
 }
 export function showEnemyAimReticle(_a:ActorViewState):boolean {return false;}
 export interface EnemyBodyTell {points:Point[];color:number;alpha:number;width:number;burst?:Point}
+// Held glints help pick a threat from overlapping silhouettes in the Vault.
+// The last two frames of the 150 ms cue retain their brighter timing accent.
+const vaultPrepare={
+  powder:{color:0xfeb066,width:3.1},
+  lantern:{color:0xa8e6cb,width:2.5},
+  shield:{color:0xffd89f,width:2.7},
+  rush:{color:0xf4dac8,width:2.3},
+  boss:{color:0xffdcab,width:2.65},
+} as const;
 /** A restrained contact-edge accent for a readable ordinary action, not a
- * projected damage strip. Only existing painted sockets seed the mark. */
+ * projected damage strip. Painted sockets locate the accent when they are visible. */
 export function enemyBodyTell(a:ActorViewState,painted:PaintedEnemyWeapon|undefined,reducedFlash=false,
                               view?:EnemyTellViewport):EnemyBodyTell|undefined{
   const act=a.action;
-  if(a.team!=='enemy'||a.dead||!act||act.kind==='summon'||act.kind==='ritual')return;
+  if(a.team!=='enemy'||a.dead||!act||act.kind==='ritual')return;
+  const preparation=a.windupCue?vaultPrepare[act.kind==='summon'?'lantern':a.windupCue]:undefined;
+  if(act.kind==='summon'&&!preparation)return;
   const due=act.startup-act.elapsed;
   const close=act.unparryable||!routine(a,act.kind)||(act.kind==='melee'||act.kind==='combo'||act.kind==='charge');
-  const burst=act.phase==='startup'&&due<=.15+1e-6&&due>.15-2/60+1e-6;
-  if(close&&!burst)return;
+  const burst=act.kind!=='summon'&&act.phase==='startup'&&due<=.15+1e-6&&due>.15-2/60+1e-6;
+  const build=preparation&&act.phase==='startup'&&act.elapsed>=act.startup*.26?preparation:undefined;
+  if(close&&!burst&&!build)return;
   const active=act.phase==='active';
   if(act.phase!=='startup'&&(!active||act.kind==='bolt'))return;
   const fallback={x:a.x+act.dir*12,y:a.y-a.z-64,tipX:a.x+act.dir*42,tipY:a.y-a.z-79};
-  const weapon=usable(painted,view)?painted:burst&&usable(fallback,view)?fallback:undefined;
+  const weapon=usable(painted,view)?painted:(burst||build)&&usable(fallback,view)?fallback:undefined;
   if(!weapon)return;
   const {x,y,tipX,tipY}=weapon,dx=tipX-x,dy=tipY-y,d=Math.hypot(dx,dy);
   const charge=unit(act.elapsed/Math.max(.001,act.startup));
@@ -63,8 +76,8 @@ export function enemyBodyTell(a:ActorViewState,painted:PaintedEnemyWeapon|undefi
   return {
     points:[{x:x+dx*from,y:y+dy*from},{x:x+dx*reach,y:y+dy*reach}],
     ...(burst?{burst:{x:x+dx*reach,y:y+dy*reach}}:{}),
-    color:burst?(act.unparryable?0xff4839:0xffe3ad):drag?0xe4ba85:act.kind==='bolt'?0xdcb981:feather?0xd2ba91:0xe3c397,
-    alpha:burst?(reducedFlash?.72:1):(active?.78-.24*follow:.36+.40*charge)*(reducedFlash?.84:1),
-    width:drag?1.95:act.kind==='bolt'?1.35:1.65,
+    color:burst?(act.unparryable?0xff4839:0xffe3ad):build?.color??(drag?0xe4ba85:act.kind==='bolt'?0xdcb981:feather?0xd2ba91:0xe3c397),
+    alpha:burst?(reducedFlash?.72:1):(build ? .38+.52*charge : active ? .78-.24*follow : .36+.40*charge)*(reducedFlash?.84:1),
+    width:build?.width??(drag?1.95:act.kind==='bolt'?1.35:1.65),
   };
 }

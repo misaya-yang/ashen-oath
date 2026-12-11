@@ -1,0 +1,909 @@
+{
+  "swordsman": {
+    "frames": 630,
+    "build": "BeH25hMU",
+    "errors": [],
+    "shots": {
+      "idle": [
+        null,
+        "actor:hero_sword:idle",
+        1,
+        1
+      ],
+      "run-0": [
+        null,
+        "actor:hero_sword:run",
+        0,
+        1
+      ],
+      "run-1": [
+        null,
+        "actor:hero_sword:run",
+        1,
+        1
+      ],
+      "run-2": [
+        null,
+        "actor:hero_sword:run",
+        2,
+        1
+      ],
+      "run-3": [
+        null,
+        "actor:hero_sword:run",
+        3,
+        1
+      ],
+      "run-4": [
+        null,
+        "actor:hero_sword:run",
+        4,
+        1
+      ],
+      "run-5": [
+        null,
+        "actor:hero_sword:run",
+        5,
+        1
+      ],
+      "run-6": [
+        null,
+        "actor:hero_sword:run",
+        6,
+        1
+      ],
+      "run-7": [
+        null,
+        "actor:hero_sword:run",
+        7,
+        1
+      ],
+      "turn": [
+        null,
+        "actor:hero_sword:turn",
+        0,
+        1
+      ],
+      "jump": [
+        null,
+        "actor:hero_sword:jump",
+        1,
+        1
+      ],
+      "air": [
+        null,
+        "actor:hero_sword:jump",
+        2,
+        1
+      ],
+      "land": [
+        null,
+        "actor:hero_sword:jump",
+        3,
+        1
+      ],
+      "dodge-2": [
+        "dodge",
+        "actor:hero_sword:dash",
+        1,
+        1
+      ],
+      "dodge-9": [
+        "dodge",
+        "actor:hero_sword:dash",
+        3,
+        1
+      ],
+      "dodge-16": [
+        "dodge",
+        "actor:hero_sword:dash",
+        3,
+        1
+      ],
+      "charge": [
+        "sword_charge",
+        "actor:v3_hero_sword:sword_charge",
+        3,
+        1
+      ],
+      "charge-release": [
+        "sword_charge",
+        "actor:v3_hero_sword:sword_charge",
+        3,
+        1
+      ],
+      "skill-startup": [
+        "reed_wave",
+        "actor:hero_sword:skill_wave",
+        0,
+        1
+      ],
+      "skill-active": [
+        "reed_wave",
+        "actor:hero_sword:skill_wave",
+        2,
+        1
+      ],
+      "skill-recovery": [
+        "reed_wave",
+        "actor:hero_sword:skill_wave",
+        3,
+        1
+      ],
+      "air-attack": [
+        "air_1",
+        "actor:v3_hero_sword:air_1",
+        3,
+        1
+      ],
+      "run-attack": [
+        "sword_lunge",
+        "actor:v3_hero_sword:sword_lunge",
+        2,
+        1
+      ],
+      "hurt": [
+        null,
+        "actor:v3_hero_sword:hurt_low",
+        0,
+        1
+      ]
+    }
+  },
+  "mage": {
+    "frames": 630,
+    "build": "BeH25hMU",
+    "errors": [],
+    "shots": {
+      "idle": [
+        null,
+        "actor:mage:idle",
+        1,
+        1
+      ],
+      "run-0": [
+        null,
+        "actor:mage:run",
+        0,
+        1
+      ],
+      "run-1": [
+        null,
+        "actor:mage:run",
+        1,
+        1
+      ],
+      "run-2": [
+        null,
+        "actor:mage:run",
+        2,
+        1
+      ],
+      "turn": [
+        null,
+        "actor:mage:turn",
+        0,
+        1
+      ],
+      "jump": [
+        null,
+        "actor:mage:jump",
+        1,
+        1
+      ],
+      "air": [
+        null,
+        "actor:mage:jump",
+        1,
+        1
+      ],
+      "land": [
+        null,
+        "actor:mage:land",
+        0,
+        1
+      ],
+      "dodge-2": [
+        "mage_blink",
+        "actor:mage:dodge",
+        1,
+        1
+      ],
+      "dodge-9": [
+        "mage_blink",
+        "actor:mage:dodge",
+        2,
+        1
+      ],
+      "dodge-16": [
+        "mage_blink",
+        "actor:mage:dodge",
+        2,
+        1
+      ],
+      "charge": [
+        "mage_charge",
+        "actor:mage:charge",
+        2,
+        1
+      ],
+      "charge-release": [
+        "mage_charge",
+        "actor:mage:charge",
+        2,
+        1
+      ],
+      "skill-startup": [
+        "hearth_pillar",
+        "actor:mage:pillar",
+        0,
+        1
+      ],
+      "skill-active": [
+        "hearth_pillar",
+        "actor:mage:pillar",
+        1,
+        1
+      ],
+      "skill-recovery": [
+        "hearth_pillar",
+        "actor:mage:pillar",
+        2,
+        1
+      ],
+      "air-attack": [
+        "mage_spark",
+        "actor:mage:firebolt",
+        1,
+        1
+      ],
+      "run-attack": [
+        "mage_spark",
+        "actor:mage:firebolt",
+        1,
+        1
+      ],
+      "hurt": [
+        null,
+        "actor:mage:hurt",
+        0,
+        1
+      ]
+    }
+  },
+  "guardian": {
+    "frames": 630,
+    "build": "BeH25hMU",
+    "errors": [],
+    "shots": {
+      "idle": [
+        null,
+        "vault:actors",
+        2,
+        1.0037
+      ],
+      "run-0": [
+        null,
+        "vault:movement",
+        27,
+        1.0027
+      ],
+      "run-1": [
+        null,
+        "vault:movement",
+        22,
+        1.0002
+      ],
+      "run-2": [
+        null,
+        "vault:actors",
+        20,
+        1
+      ],
+      "run-3": [
+        null,
+        "vault:actors",
+        25,
+        1
+      ],
+      "turn": [
+        null,
+        "vault:movement",
+        22,
+        1
+      ],
+      "jump": [
+        null,
+        "vault:movement",
+        2,
+        0.9969
+      ],
+      "air": [
+        null,
+        "vault:movement",
+        2,
+        1
+      ],
+      "land": [
+        null,
+        "vault:movement",
+        7,
+        1
+      ],
+      "dodge-2": [
+        "dodge",
+        "vault:movement",
+        12,
+        0.9941
+      ],
+      "dodge-9": [
+        "dodge",
+        "vault:movement",
+        12,
+        0.9868
+      ],
+      "dodge-16": [
+        "dodge",
+        "vault:movement",
+        7,
+        0.9981
+      ],
+      "charge": [
+        "sword_charge",
+        "actor:discipline:guardian",
+        5,
+        1
+      ],
+      "charge-release": [
+        "sword_charge",
+        "actor:discipline:guardian",
+        5,
+        1
+      ],
+      "skill-startup": [
+        "guardian_crush",
+        "actor:discipline:guardian",
+        5,
+        1
+      ],
+      "skill-active": [
+        "guardian_crush",
+        "actor:discipline:guardian",
+        8,
+        1
+      ],
+      "skill-recovery": [
+        "guardian_crush",
+        "actor:discipline:guardian",
+        8,
+        1
+      ],
+      "air-attack": [
+        "air_1",
+        "actor:discipline:guardian",
+        1,
+        1
+      ],
+      "run-attack": [
+        "sword_lunge",
+        "actor:discipline:guardian",
+        10,
+        1
+      ],
+      "hurt": [
+        null,
+        "vault:movement",
+        32,
+        0.9993
+      ]
+    }
+  },
+  "priest": {
+    "frames": 630,
+    "build": "BeH25hMU",
+    "errors": [],
+    "shots": {
+      "idle": [
+        null,
+        "vault:actors",
+        3,
+        1.0041
+      ],
+      "run-0": [
+        null,
+        "vault:movement",
+        28,
+        1.0028
+      ],
+      "run-1": [
+        null,
+        "vault:movement",
+        23,
+        1.0002
+      ],
+      "run-2": [
+        null,
+        "vault:actors",
+        21,
+        1
+      ],
+      "run-3": [
+        null,
+        "vault:actors",
+        26,
+        1
+      ],
+      "turn": [
+        null,
+        "vault:movement",
+        23,
+        1
+      ],
+      "jump": [
+        null,
+        "vault:movement",
+        3,
+        0.9971
+      ],
+      "air": [
+        null,
+        "vault:movement",
+        3,
+        1
+      ],
+      "land": [
+        null,
+        "vault:movement",
+        8,
+        1
+      ],
+      "dodge-2": [
+        "dodge",
+        "vault:movement",
+        13,
+        0.9929
+      ],
+      "dodge-9": [
+        "dodge",
+        "vault:movement",
+        13,
+        0.9846
+      ],
+      "dodge-16": [
+        "dodge",
+        "vault:movement",
+        8,
+        0.9978
+      ],
+      "charge": [
+        "sword_charge",
+        "actor:discipline:priest",
+        6,
+        1
+      ],
+      "charge-release": [
+        "sword_charge",
+        "actor:discipline:priest",
+        6,
+        1
+      ],
+      "skill-startup": [
+        "priest_quake",
+        "actor:discipline:priest",
+        6,
+        1
+      ],
+      "skill-active": [
+        "priest_quake",
+        "actor:discipline:priest",
+        8,
+        1
+      ],
+      "skill-recovery": [
+        "priest_quake",
+        "actor:discipline:priest",
+        8,
+        1
+      ],
+      "air-attack": [
+        "air_1",
+        "actor:discipline:priest",
+        2,
+        1
+      ],
+      "run-attack": [
+        "sword_lunge",
+        "actor:discipline:priest",
+        10,
+        1
+      ],
+      "hurt": [
+        null,
+        "vault:movement",
+        33,
+        1.0002
+      ]
+    }
+  },
+  "paladin": {
+    "frames": 630,
+    "build": "BeH25hMU",
+    "errors": [],
+    "shots": {
+      "idle": [
+        null,
+        "vault:actors",
+        0,
+        1.0047
+      ],
+      "run-0": [
+        null,
+        "vault:movement",
+        25,
+        1.0032
+      ],
+      "run-1": [
+        null,
+        "vault:movement",
+        20,
+        1.0003
+      ],
+      "run-2": [
+        null,
+        "vault:actors",
+        18,
+        1
+      ],
+      "run-3": [
+        null,
+        "vault:actors",
+        23,
+        1
+      ],
+      "turn": [
+        null,
+        "vault:movement",
+        20,
+        1
+      ],
+      "jump": [
+        null,
+        "vault:movement",
+        0,
+        0.9976
+      ],
+      "air": [
+        null,
+        "vault:movement",
+        0,
+        1
+      ],
+      "land": [
+        null,
+        "vault:movement",
+        5,
+        1
+      ],
+      "dodge-2": [
+        "dodge",
+        "vault:movement",
+        10,
+        0.9964
+      ],
+      "dodge-9": [
+        "dodge",
+        "vault:movement",
+        10,
+        0.9909
+      ],
+      "dodge-16": [
+        "dodge",
+        "vault:movement",
+        5,
+        0.9987
+      ],
+      "charge": [
+        "sword_charge",
+        "actor:discipline:paladin",
+        6,
+        1
+      ],
+      "charge-release": [
+        "sword_charge",
+        "actor:discipline:paladin",
+        6,
+        1
+      ],
+      "skill-startup": [
+        "paladin_rise",
+        "actor:discipline:paladin",
+        9,
+        1
+      ],
+      "skill-active": [
+        "paladin_rise",
+        "actor:discipline:paladin",
+        8,
+        1
+      ],
+      "skill-recovery": [
+        "paladin_rise",
+        "actor:discipline:paladin",
+        8,
+        1
+      ],
+      "air-attack": [
+        "air_1",
+        "actor:discipline:paladin",
+        4,
+        1
+      ],
+      "run-attack": [
+        "sword_lunge",
+        "actor:discipline:paladin",
+        2,
+        1
+      ],
+      "hurt": [
+        null,
+        "vault:movement",
+        30,
+        1.0036
+      ]
+    }
+  },
+  "assassin": {
+    "frames": 630,
+    "build": "BeH25hMU",
+    "errors": [],
+    "shots": {
+      "idle": [
+        null,
+        "vault:actors",
+        1,
+        1.0032
+      ],
+      "run-0": [
+        null,
+        "vault:movement",
+        26,
+        1.0022
+      ],
+      "run-1": [
+        null,
+        "vault:movement",
+        21,
+        1.0003
+      ],
+      "run-2": [
+        null,
+        "vault:actors",
+        19,
+        1.0001
+      ],
+      "run-3": [
+        null,
+        "vault:actors",
+        24,
+        1
+      ],
+      "turn": [
+        null,
+        "vault:movement",
+        21,
+        1
+      ],
+      "jump": [
+        null,
+        "vault:movement",
+        1,
+        0.9967
+      ],
+      "air": [
+        null,
+        "vault:movement",
+        1,
+        1
+      ],
+      "land": [
+        null,
+        "vault:movement",
+        6,
+        1
+      ],
+      "dodge-2": [
+        "dodge",
+        "vault:movement",
+        11,
+        0.9953
+      ],
+      "dodge-9": [
+        "dodge",
+        "vault:movement",
+        11,
+        0.9889
+      ],
+      "dodge-16": [
+        "dodge",
+        "vault:movement",
+        6,
+        0.9984
+      ],
+      "charge": [
+        "sword_charge",
+        "actor:discipline:assassin",
+        6,
+        1
+      ],
+      "charge-release": [
+        "sword_charge",
+        "actor:discipline:assassin",
+        6,
+        1
+      ],
+      "skill-startup": [
+        "assassin_rise",
+        "actor:discipline:assassin",
+        6,
+        1
+      ],
+      "skill-active": [
+        "assassin_rise",
+        "actor:discipline:assassin",
+        8,
+        1
+      ],
+      "skill-recovery": [
+        "assassin_rise",
+        "actor:discipline:assassin",
+        8,
+        1
+      ],
+      "air-attack": [
+        "air_1",
+        "actor:discipline:assassin",
+        0,
+        1
+      ],
+      "run-attack": [
+        "sword_lunge",
+        "actor:discipline:assassin",
+        2,
+        1
+      ],
+      "hurt": [
+        null,
+        "vault:movement",
+        31,
+        1.0036
+      ]
+    }
+  },
+  "elementalist": {
+    "frames": 630,
+    "build": "BeH25hMU",
+    "errors": [],
+    "shots": {
+      "idle": [
+        null,
+        "vault:actors",
+        4,
+        1.004
+      ],
+      "run-0": [
+        null,
+        "vault:movement",
+        29,
+        1.0028
+      ],
+      "run-1": [
+        null,
+        "vault:movement",
+        24,
+        1.0003
+      ],
+      "run-2": [
+        null,
+        "vault:actors",
+        22,
+        1
+      ],
+      "run-3": [
+        null,
+        "vault:actors",
+        27,
+        1
+      ],
+      "turn": [
+        null,
+        "vault:movement",
+        24,
+        1
+      ],
+      "jump": [
+        null,
+        "vault:movement",
+        4,
+        0.9971
+      ],
+      "air": [
+        null,
+        "vault:movement",
+        4,
+        1
+      ],
+      "land": [
+        null,
+        "vault:movement",
+        9,
+        1
+      ],
+      "dodge-2": [
+        "mage_blink",
+        "vault:movement",
+        14,
+        0.9955
+      ],
+      "dodge-9": [
+        "mage_blink",
+        "vault:movement",
+        14,
+        0.9922
+      ],
+      "dodge-16": [
+        "mage_blink",
+        "vault:movement",
+        9,
+        0.9992
+      ],
+      "charge": [
+        "mage_charge",
+        "actor:discipline:elementalist",
+        6,
+        1
+      ],
+      "charge-release": [
+        "mage_charge",
+        "actor:discipline:elementalist",
+        6,
+        1
+      ],
+      "skill-startup": [
+        "elementalist_orb",
+        "actor:discipline:elementalist",
+        6,
+        1
+      ],
+      "skill-active": [
+        "elementalist_orb",
+        "actor:discipline:elementalist",
+        8,
+        1
+      ],
+      "skill-recovery": [
+        "elementalist_orb",
+        "actor:discipline:elementalist",
+        8,
+        1
+      ],
+      "air-attack": [
+        "elementalist_normal_1",
+        "actor:discipline:elementalist",
+        1,
+        1
+      ],
+      "run-attack": [
+        "elementalist_normal_1",
+        "actor:discipline:elementalist",
+        1,
+        1
+      ],
+      "hurt": [
+        null,
+        "vault:movement",
+        34,
+        1.004
+      ]
+    }
+  }
+}

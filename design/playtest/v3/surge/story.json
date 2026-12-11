@@ -1,0 +1,25 @@
+{
+  "waves": [
+    0,
+    1
+  ],
+  "preview": true,
+  "kills": [
+    "path/mob0",
+    "path/mob1",
+    "path/mob2",
+    "path/mob3",
+    "path/mob4",
+    "path/mob5"
+  ],
+  "earned": {
+    "xp": 70,
+    "runes": 70,
+    "sp": 0,
+    "drops": {
+      "soot_token": 1
+    }
+  },
+  "hp": 220,
+  "scriptedFrames": 122
+}

@@ -131,13 +131,10 @@ const movementFrame=(row:number,hero:number)=>movementFrames[row*5+hero];
 
 export const vaultRunCell=(phase:number)=>Math.floor((phase%1)*4);
 export function vaultRunSupport(phase:number,cyclePx:number):number {
-  const cell=vaultRunCell(phase);
-  if(cell!==0&&cell!==2)return 0;
-  const local=phase*4-Math.floor(phase*4);
-  // During support, the projected sole moves less than the body root. The
-  // correction fades to zero at the two cel boundaries, preserving smooth
-  // camera-relative movement and leaving collisions on the simulation root.
-  return Math.sin(local*Math.PI*2)*cyclePx*.044;
+  // Each reaching boot lands ahead of the pelvis. As that knee loads, draw
+  // the pelvis back relative to the moving root. The following swing
+  // restores the offset continuously for the next contact.
+  return Math.sin((.375-phase)*Math.PI*4)*cyclePx*.079;
 }
 
 const specialistFrames:readonly {content:number;display:number;hand:Point;tip:Point}[]=[
@@ -170,7 +167,8 @@ export function emptyGuardianFrame(actor:ActorViewState,phase:number):FrameModel
   if(actor.profession!=='guardian'||!(actor.statuses.shieldAway>0))return;
   if(actor.dead||actor.pose==='hurt'||actor.pose==='rise'||actor.pose==='knockdown'||actor.pose==='land')
     return emptyGuardianMoves[5];
-  if(actor.pose==='run')return emptyGuardianMoves[vaultRunCell(phase)%2];
+  if(actor.pose==='run')return emptyGuardianMoves[1-vaultRunCell(phase)%2];
+  if(actor.pose==='turn')return emptyGuardianMoves[0];
   if(actor.pose==='jump'||actor.pose==='air')return emptyGuardianMoves[2];
   if(actor.pose==='dodge')return emptyGuardianMoves[3];
   if(actor.pose==='guard'||actor.pose==='charge'||actor.action?.phase==='startup')return emptyGuardianMoves[4];
@@ -208,17 +206,18 @@ export function vaultFrame(actor:ActorViewState, phase=0, movementResident=true,
     if(actor.dead||actor.pose==='knockdown')return movementFrame(rows.down,frame);
     if(actor.pose==='rise')return movementFrame(actor.poseTime<.11?rows.down:rows.land,frame);
     if(actor.pose==='hurt'||actor.stagger>0)return movementFrame(rows.hurt,frame);
-    if(actor.pose==='dodge')return movementFrame(actor.poseTime<.22?rows.dodge:rows.land,frame);
-    if(actor.pose==='guard'&&!action?.hit)return movementFrame(rows.guard,frame);
+    if(actor.pose==='dodge')return movementFrame((action?.elapsed??actor.poseTime)<.245?rows.dodge:rows.land,frame);
+    if(actor.pose==='guard'||!action&&actor.statuses.guardCatch>0)return movementFrame(rows.guard,frame);
     if(actor.pose==='charge'&&(actor.charge??0)<.45)return movementFrame(rows.guard,frame);
     if(!action){
       if(actor.pose==='jump'||actor.pose==='air')return movementFrame(rows.jump,frame);
-      if(actor.pose==='land')return movementFrame(rows.land,frame);
+      if(actor.pose==='land')return movementFrame(actor.poseTime<.075?rows.land:rows.support,frame);
+      if(actor.pose==='turn')return movementFrame(rows.support,frame);
       if(actor.pose==='run'){
         switch(vaultRunCell(phase)){
-          case 0:return movementFrame(rows.support,frame);
-          case 1:return paintedFrames[poses.heroRunFlight+frame];
-          case 2:return movementFrame(rows.reach,frame);
+          case 0:return movementFrame(rows.reach,frame);
+          case 1:return movementFrame(rows.support,frame);
+          case 2:return paintedFrames[poses.heroRunFlight+frame];
           default:return paintedFrames[poses.heroRunPlant+frame];
         }
       }

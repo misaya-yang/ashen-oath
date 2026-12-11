@@ -1,0 +1,555 @@
+{
+  "entry": "game-PhFrKLmB.js",
+  "errors": [],
+  "frames": {
+    "windup": {
+      "time": 2.833333333333328,
+      "attack": {
+        "id": "chop_triple",
+        "name": "断木三连",
+        "kind": "melee",
+        "phase": "startup",
+        "elapsed": 0.4333333333333333,
+        "duration": 0.8,
+        "startup": 0.55,
+        "active": 0.15,
+        "graphPose": "sweep",
+        "recovery": 0.1,
+        "dir": -1,
+        "hit": false,
+        "progress": 0.5416666666666666
+      },
+      "art": {
+        "uid": "chief/chief",
+        "pose": "windup",
+        "action": {
+          "id": "chop_triple",
+          "name": "断木三连",
+          "kind": "melee",
+          "phase": "startup",
+          "elapsed": 0.4333333333333333,
+          "duration": 0.8,
+          "startup": 0.55,
+          "active": 0.15,
+          "graphPose": "sweep",
+          "recovery": 0.1,
+          "dir": -1,
+          "hit": false,
+          "progress": 0.5416666666666666
+        },
+        "geometry": {
+          "texture": "actor:v3_rootwarden:chop_triple",
+          "frame": 0,
+          "gpuTexture": "actor:v3_rootwarden:chop_triple",
+          "gpuFrame": "0",
+          "gpuSourceIndex": 0,
+          "clip": "v3_chop_triple",
+          "footX": 914.8653597781965,
+          "footY": 447.1620538754482,
+          "originX": 421,
+          "originY": 397,
+          "scale": 0.7439593908629442,
+          "dir": -1,
+          "hand": {
+            "x": 867.9959181538311,
+            "y": 352.67921123585427
+          },
+          "tip": {
+            "x": 714.7402836360645,
+            "y": 392.1090589515903
+          },
+          "emit": {
+            "x": 714.7402836360645,
+            "y": 392.1090589515903
+          },
+          "source": {
+            "hand": [
+              484,
+              270
+            ],
+            "tip": [
+              690,
+              323
+            ],
+            "emit": [
+              690,
+              323
+            ]
+          }
+        },
+        "sprite": {
+          "texture": "actor:v3_rootwarden:chop_triple",
+          "frame": 0,
+          "x": 914.8653597781965,
+          "y": 447.1620538754482,
+          "originX": 0.45253576072821844,
+          "originY": 0.8744493392070485,
+          "scaleX": 0.7439593908629442,
+          "scaleY": 0.7439593908629442,
+          "flipX": true,
+          "visible": true
+        }
+      }
+    },
+    "parry": {
+      "x": 829.1166666666655,
+      "y": 445,
+      "z": 0,
+      "actorId": "player",
+      "targetId": "chief/chief",
+      "moveId": "chop_triple",
+      "dir": 1,
+      "data": {
+        "feel": "parry"
+      },
+      "type": "parry",
+      "id": 16,
+      "time": 2.9499999999999944
+    },
+    "collapse": {
+      "x": 897.0932996593026,
+      "y": 447.1620538754482,
+      "z": 71.71604938271605,
+      "actorId": "chief/chief",
+      "kind": "boss-collapse",
+      "phase": "start",
+      "duration": 1.18,
+      "type": "action",
+      "id": 64,
+      "time": 4.2833333333333234
+    },
+    "execution": {
+      "x": 900.3726061550082,
+      "y": 447.1620538754482,
+      "z": 57,
+      "actorId": "player",
+      "targetId": "chief/chief",
+      "moveId": "boss_execute",
+      "element": "sword",
+      "amount": 254,
+      "dir": 1,
+      "heavy": true,
+      "targetX": 900.3726061550082,
+      "targetY": 447.1620538754482,
+      "data": {
+        "secondary": false,
+        "targetVisual": "rootwarden",
+        "opening": true,
+        "blocked": false,
+        "impact": "heavy",
+        "feel": "break",
+        "material": "wood"
+      },
+      "type": "hit",
+      "id": 70,
+      "time": 4.51666666666666
+    },
+    "danger": {
+      "time": 7.66333333333332,
+      "attack": {
+        "id": "thorn_crown",
+        "name": "万棘加冕",
+        "kind": "ring",
+        "phase": "startup",
+        "elapsed": 0.6816666666666671,
+        "duration": 2.27,
+        "startup": 0.82,
+        "active": 0.65,
+        "unparryable": true,
+        "graphPose": "crown",
+        "recovery": 0.8,
+        "dir": -1,
+        "hit": false,
+        "progress": 0.300293685756241
+      },
+      "hp": 244
+    },
+    "grab-tell": {
+      "time": 9.880000000000079,
+      "attack": {
+        "id": "grab",
+        "name": "擒抱",
+        "kind": "melee",
+        "phase": "startup",
+        "elapsed": 0.4833333333333333,
+        "duration": 1.48,
+        "startup": 0.63,
+        "active": 0.15,
+        "unparryable": true,
+        "graphPose": "snare",
+        "recovery": 0.7,
+        "dir": -1,
+        "hit": false,
+        "progress": 0.32657657657657657
+      },
+      "hp": 215
+    },
+    "dodge": {
+      "x": 913.5996945628098,
+      "y": 447.1620538754482,
+      "z": 0,
+      "actorId": "player",
+      "targetId": "chief/chief",
+      "moveId": "dodge",
+      "phase": "evade",
+      "dir": 1,
+      "type": "action",
+      "id": 185,
+      "time": 10.030000000000086
+    }
+  },
+  "events": [
+    {
+      "x": 914.8653597781965,
+      "y": 447.1620538754482,
+      "z": 0,
+      "actorId": "chief/chief",
+      "moveId": "spike_eruption",
+      "kind": "enemy-danger",
+      "phase": "prepare",
+      "type": "sound",
+      "id": 5,
+      "time": 0.9333333333333346
+    },
+    {
+      "x": 829.1166666666655,
+      "y": 445,
+      "z": 0,
+      "actorId": "player",
+      "targetId": "chief/chief",
+      "moveId": "chop_triple",
+      "dir": 1,
+      "data": {
+        "feel": "parry"
+      },
+      "type": "parry",
+      "id": 16,
+      "time": 2.9499999999999944
+    },
+    {
+      "x": 859.8653597781965,
+      "y": 447.1620538754482,
+      "z": 0,
+      "actorId": "player",
+      "targetId": "chief/chief",
+      "moveId": "root_lunge",
+      "dir": 1,
+      "data": {
+        "feel": "parry"
+      },
+      "type": "parry",
+      "id": 54,
+      "time": 4.033333333333324
+    },
+    {
+      "x": 897.0932996593026,
+      "y": 447.1620538754482,
+      "z": 71.71604938271605,
+      "actorId": "chief/chief",
+      "kind": "boss-collapse",
+      "phase": "start",
+      "duration": 1.18,
+      "type": "action",
+      "id": 64,
+      "time": 4.2833333333333234
+    },
+    {
+      "x": 857.8093490420187,
+      "y": 447.1620538754482,
+      "z": 0,
+      "actorId": "player",
+      "moveId": "boss_execute",
+      "kind": "heavy",
+      "phase": "start",
+      "dir": 1,
+      "text": "破誓处决",
+      "duration": 0.72,
+      "targetX": 857.8093490420187,
+      "targetY": 447.1620538754482,
+      "element": "sword",
+      "data": {
+        "startup": 0.17,
+        "active": 0.13,
+        "recovery": 0.42
+      },
+      "type": "action",
+      "id": 68,
+      "time": 4.333333333333326
+    },
+    {
+      "x": 857.8093490420187,
+      "y": 447.1620538754482,
+      "z": 0,
+      "actorId": "player",
+      "moveId": "boss_execute",
+      "phase": "strike",
+      "kind": "heavy",
+      "dir": 1,
+      "targetX": 900.3726061550082,
+      "targetY": 447.1620538754482,
+      "element": "sword",
+      "heavy": true,
+      "type": "action",
+      "id": 69,
+      "time": 4.51666666666666
+    },
+    {
+      "x": 900.3726061550082,
+      "y": 447.1620538754482,
+      "z": 57,
+      "actorId": "player",
+      "targetId": "chief/chief",
+      "moveId": "boss_execute",
+      "element": "sword",
+      "amount": 254,
+      "dir": 1,
+      "heavy": true,
+      "targetX": 900.3726061550082,
+      "targetY": 447.1620538754482,
+      "data": {
+        "secondary": false,
+        "targetVisual": "rootwarden",
+        "opening": true,
+        "blocked": false,
+        "impact": "heavy",
+        "feel": "break",
+        "material": "wood"
+      },
+      "type": "hit",
+      "id": 70,
+      "time": 4.51666666666666
+    },
+    {
+      "actorId": "player",
+      "moveId": "boss_execute",
+      "phase": "cancel",
+      "kind": "ground_3",
+      "type": "action",
+      "id": 72,
+      "time": 4.716666666666664
+    },
+    {
+      "x": 900.3726061550082,
+      "y": 447.1620538754482,
+      "z": 0,
+      "actorId": "chief/chief",
+      "phase": "2",
+      "kind": "boss-transition",
+      "duration": 1.5,
+      "text": "寄生王冠",
+      "type": "phase",
+      "id": 92,
+      "time": 5.4666666666666615
+    },
+    {
+      "x": 900.3726061550082,
+      "y": 447.1620538754482,
+      "z": 0,
+      "actorId": "chief/chief",
+      "moveId": "thorn_crown",
+      "kind": "enemy-danger",
+      "phase": "prepare",
+      "type": "sound",
+      "id": 138,
+      "time": 7.66333333333332
+    },
+    {
+      "x": 900.3726061550082,
+      "y": 447.1620538754482,
+      "z": 0,
+      "actorId": "chief/chief",
+      "moveId": "grab",
+      "kind": "enemy-danger",
+      "phase": "prepare",
+      "type": "sound",
+      "id": 181,
+      "time": 9.880000000000079
+    },
+    {
+      "x": 913.5996945628098,
+      "y": 447.1620538754482,
+      "z": 0,
+      "actorId": "player",
+      "targetId": "chief/chief",
+      "moveId": "dodge",
+      "phase": "evade",
+      "dir": 1,
+      "type": "action",
+      "id": 185,
+      "time": 10.030000000000086
+    }
+  ],
+  "trace": [
+    [
+      0.35,
+      244,
+      1450,
+      240,
+      "spike_eruption",
+      "startup",
+      0.7333333333333334,
+      742.1084405913688
+    ],
+    [
+      1.0833333333333344,
+      244,
+      1450,
+      240,
+      "spike_eruption",
+      "active",
+      -7.771561172376096e-16,
+      549.2417739247024
+    ],
+    [
+      1.8333333333333317,
+      244,
+      1450,
+      240,
+      "spike_eruption",
+      "recovery",
+      -0.7499999999999993,
+      351.9917739247028
+    ],
+    [
+      2.583333333333329,
+      244,
+      1450,
+      240,
+      "chop_triple",
+      "startup",
+      0.3666666666666667,
+      154.74177392470315
+    ],
+    [
+      3.21666666666666,
+      244,
+      1375,
+      168.96,
+      null,
+      null,
+      0,
+      63.918464407456355
+    ],
+    [
+      3.849999999999991,
+      244,
+      1216,
+      64.64000000000001,
+      "root_lunge",
+      "startup",
+      0.16666666666666669,
+      55.0
+    ],
+    [
+      4.324999999999992,
+      244,
+      1127,
+      0,
+      null,
+      null,
+      0,
+      42.563257112989504
+    ],
+    [
+      4.816666666666664,
+      244,
+      831,
+      240,
+      null,
+      null,
+      0,
+      8.0
+    ],
+    [
+      5.4666666666666615,
+      244,
+      705,
+      240,
+      null,
+      null,
+      0,
+      31.335892789603122
+    ],
+    [
+      6.114999999999992,
+      244,
+      705,
+      240,
+      null,
+      null,
+      0,
+      8.0
+    ],
+    [
+      6.8649999999999896,
+      244,
+      705,
+      240,
+      null,
+      null,
+      0,
+      28.394546406455788
+    ],
+    [
+      7.429999999999987,
+      244,
+      642,
+      170.75,
+      "thorn_crown",
+      "startup",
+      0.3716666666666667,
+      31.335892789603122
+    ],
+    [
+      8.07999999999999,
+      244,
+      618,
+      156.5,
+      "thorn_crown",
+      "active",
+      -0.27833333333333454,
+      171.2470072340481
+    ],
+    [
+      8.780000000000024,
+      215,
+      618,
+      156.5,
+      "thorn_crown",
+      "recovery",
+      -0.9783333333333321,
+      112.62186289528222
+    ],
+    [
+      9.430000000000057,
+      215,
+      520,
+      101.41000000000001,
+      "grab",
+      "startup",
+      0.5966666666666667,
+      8.00041270369843
+    ],
+    [
+      9.630000000000067,
+      215,
+      513,
+      95.66000000000001,
+      "grab",
+      "startup",
+      0.3966666666666667,
+      8.00108241439068
+    ],
+    [
+      9.880000000000079,
+      215,
+      513,
+      95.66000000000001,
+      "grab",
+      "startup",
+      0.14666666666666672,
+      8.001228903249057
+    ]
+  ],
+  "result": null
+}

@@ -90,7 +90,82 @@ export function professionLeech(player:ActorViewState):number{
 export function releaseProfessionArt(arena:Arena,fx:Effects,action:Action,skill:SkillDefinition,hit:Hit,emitter:()=>Vec3):boolean{
   const p=arena.player,dir=action.direction,element=hit.element,origin=foot(p),color=skill.color;
   const stamp={owner:p,dir,element,color,move:skill.id};
+  const arts=rules.activeArts;
+  const ground=(advance:number,y=origin.y)=>({x:clamp(origin.x+dir*advance,38,arena.width-38),y,z:0});
+  const focused=()=>({
+    x:clamp(action.target.x,38,arena.width-38),y:clamp(action.target.y,332,566),z:0
+  });
+  const area=(point:Vec3,kind:string,radius:number,delay:number,height:number,share:number,extra:Partial<Hit>={})=>{
+    const damage={...hit,amount:hit.amount*share,poise:hit.poise*share,...extra};
+    fx.zone({...stamp,...point,kind,radius,depth:radius/arts.depthScale,delay,duration:delay+arts.zoneTail,
+      detonation:true,pulse:()=>fx.radial(point.x,point.y,radius,height,damage)});
+  };
+  if(skill.style==='launch-wake'){
+    area(ground(arts.launchWake.advance),'pillar',skill.radius!,arts.launchWake.delay,arts.launchWake.height,
+      arts.launchWake.ratio,{launch:undefined,knock:arts.launchWake.knock,secondary:true});
+  }else if(skill.style==='charge-wake'){
+    area(ground((skill.distance??action.motion.travel)*arts.chargeWake.advance),'rupture',skill.radius!,
+      arts.chargeWake.delay,arts.standardHeight,arts.chargeWake.ratio,{secondary:true});
+  }else if(skill.style==='impact-wake'||skill.style==='relay-impact'){
+    const original=hit.onHit;
+    let armed=false;
+    hit.onHit=(target,point)=>{
+      original?.(target,point);
+      if(armed)return;
+      armed=true;
+      const relay=skill.style==='relay-impact';
+      area({...point,z:0},'burst',skill.radius!,relay?arts.relay.delay:arts.follow.delay,
+        relay?arts.relay.height:arts.follow.height,relay?arts.relay.share:arts.follow.share,
+        {onHit:undefined,secondary:true,knock:arts.follow.knock});
+    };
+  }else if(skill.style==='ward-rupture'){
+    let spent=false,baseline:number|undefined;
+    fx.zone({...stamp,...origin,kind:'ward-receipt',radius:skill.radius!,depth:skill.radius!/arts.depthScale,
+      delay:0,count:0,duration:skill.duration!,
+      cancel:()=>p.dead||spent,every:()=>{
+        const available=p.statuses.ward||0;
+        if(baseline===undefined){baseline=available;return;}
+        const absorbed=baseline-available;
+        if(absorbed>=p.maxHp*arts.wardRupture.absorbThreshold&&p.statuses.wardTime>0){
+          spent=true;
+          area(foot(p),'burst',skill.radius!,arts.wardRupture.delay,arts.standardHeight,
+            arts.wardRupture.ratio,{heavy:true,piercesGuard:true});
+        }else if(available>baseline)baseline=available;
+      }});
+  }
   switch(skill.effect){
+    case 'profession-collapse': {
+      const center=skill.style==='near-center'?ground(Math.min(skill.radius!*arts.collapse.leadFraction,arts.reachFallback)):focused();
+      const radius=skill.radius!,n=skill.hits!,interval=skill.interval!;
+      const final=(n-1)*interval,cfg=arts.collapse;
+      fx.zone({...stamp,...center,kind:'vortex',radius,depth:radius/arts.depthScale,delay:0,
+        duration:final,count:n-1,interval,every:dt=>{
+          for(const foe of arena.enemies){
+            if(foe.dead||foe.boss||foe.statuses.anchor||foe.z>cfg.height)continue;
+            const distance=laneDistance(center,foe);
+            if(distance>radius||distance<=1)continue;
+            const step=Math.min(distance,(skill.pull??0)*dt,cfg.maxDisplacement)/distance;
+            foe.x+=(center.x-foe.x)*step;foe.y+=(center.y-foe.y)*step;
+          }
+        },pulse:()=>{
+          const share=(1-cfg.share)/(n-1);
+          fx.radial(center.x,center.y,radius,cfg.height,{...hit,amount:hit.amount*share,
+            poise:hit.poise*share,knock:cfg.lightKnock});
+        }});
+      area(center,'burst',radius,final,cfg.height,cfg.share,{heavy:true,knock:cfg.extraKnock});
+      return true;
+    }
+    case 'profession-fronts': {
+      const count=skill.hits!,span=skill.range!,radius=skill.radius!,interval=skill.interval!;
+      for(let i=0;i<count;i++){
+        const along=span*(i+1)/count;
+        const x=clamp(origin.x+dir*along,38,arena.width-38);
+        const y=skill.style==='frost-fronts'?origin.y+(action.target.y-origin.y)*(i+1)/count:origin.y;
+        area({x,y,z:0},skill.style==='frost-fronts'?'pillar':'rupture',radius,i*interval,
+          arts.standardHeight,1/count,{heavy:i===count-1,knock:i===count-1?arts.collapse.extraKnock:arts.collapse.lightKnock});
+      }
+      return true;
+    }
     case 'profession-cross': {
       const offset=rules.paladin.crossAngle;
       for(const [i,fraction] of rules.paladin.crossDamage.entries()){
@@ -128,14 +203,14 @@ export function releaseProfessionArt(arena:Arena,fx:Effects,action:Action,skill:
       return true;
     }
     case 'profession-echo': {
-      const shadow=rules.shadow,at=emitter();
+      const shadow=rules.shadow,at=emitter(),reach=skill.radius??shadow.echoReach,acquire=skill.range??shadow.echoAcquire;
       const duration=skill.duration!,count=skill.hits!;
       let pursued:ActorViewState|undefined;
       const echo=fx.zone({...stamp,kind:'echo',painting:'assassin-echo',x:at.x,y:origin.y,
-        radius:shadow.echoReach,depth:shadow.echoDepth,delay:skill.delay!,duration,count,interval:skill.interval!,
+        radius:reach,depth:shadow.echoDepth,delay:skill.delay!,duration,count,interval:skill.interval!,
         cancel:()=>p.dead,every:dt=>{
-          if(!pursued||pursued.dead||laneDistance(pursued,echo)>shadow.echoAcquire){
-            let best:number=shadow.echoAcquire;pursued=undefined;
+          if(!pursued||pursued.dead||laneDistance(pursued,echo)>acquire){
+            let best=acquire;pursued=undefined;
             for(const target of arena.enemies){
               const distance=laneDistance(target,echo);
               if(!target.dead&&!target.statuses.anchor&&distance<best){pursued=target;best=distance;}
@@ -145,11 +220,11 @@ export function releaseProfessionArt(arena:Arena,fx:Effects,action:Action,skill:
           const dx=pursued.x-echo.x,dy=pursued.y-echo.y;
           const distance=Math.hypot(dx,dy)||1;
           echo.dir=direction(dx,echo.dir);
-          const step=Math.min(shadow.echoSpeed*dt,Math.max(0,distance-shadow.echoReach*shadow.echoStopFraction))*1/distance;
+          const step=Math.min(shadow.echoSpeed*dt,Math.max(0,distance-reach*shadow.echoStopFraction))*1/distance;
           echo.x+=dx*step;echo.y+=dy*step;
         },
         pulse:()=>{
-          if(!pursued||pursued.dead||laneDistance(pursued,echo)>shadow.echoReach)return;
+          if(!pursued||pursued.dead||laneDistance(pursued,echo)>reach)return;
           const target=pursued;
           const point={x:target.x,y:target.y,z:target.z+rules.hitPresentationHeight};
           if(arena.hit(target,{...hit,point,dir:echo.dir,amount:hit.amount/count,poise:hit.poise/count,
@@ -165,7 +240,13 @@ export function releaseProfessionArt(arena:Arena,fx:Effects,action:Action,skill:
       const range=skill.range??rules.fury.quakeAdvance,x=clamp(origin.x+dir*range,38,arena.width-38),radius=skill.radius!;
       arena.emit('zone',{x,y:origin.y,z:0,actorId:p.uid,moveId:skill.id,phase:'burst',
         kind:'rupture',radius,color,element,dir});
-      fx.radial(x,origin.y,radius,rules.fury.quakeHeight,{...hit,heavy:true,slam:true});
+      const advance=skill.style==='quake-fronts',profile=arts.quake;
+      const share=advance?profile.shares[0]:1;
+      fx.radial(x,origin.y,radius,rules.fury.quakeHeight,{...hit,amount:hit.amount*share,heavy:true,slam:true});
+      if(advance)for(let i=1;i<profile.shares.length;i++){
+        area(ground(range+profile.step*i),'rupture',radius*profile.falloff[i],i*profile.interval,
+          rules.fury.quakeHeight,profile.shares[i],{heavy:true,slam:true,knock:profile.tailKnock});
+      }
       return true;
     }
     case 'profession-fury':
@@ -177,7 +258,10 @@ export function releaseProfessionArt(arena:Arena,fx:Effects,action:Action,skill:
         duration:p.statuses.professionFury,element:'fire',color});
       return true;
     case 'profession-stance': {
-      const duration=skill.duration??rules.stance.duration,radius=rules.stance.range,interval=rules.stance.pulse;
+      const duration=skill.duration??rules.stance.duration,radius=skill.radius??rules.stance.range,interval=rules.stance.pulse;
+      if(skill.style==='banner-impact'){
+        area(origin,'ring',radius,arts.follow.delay,arts.launchWake.height,arts.launchWake.ratio,{knock:arts.collapse.extraKnock});
+      }
       fx.zone({...stamp,kind:'ward',painting:p.profession==='priest'?'priest-banner':'paladin-banner',x:origin.x,y:origin.y,radius,depth:radius/1.65,delay:0,duration,
         count:Math.floor(duration/interval),interval,cancel:()=>p.dead,
         pulse:()=>{

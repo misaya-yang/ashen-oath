@@ -1,0 +1,730 @@
+{
+  "paladin": {
+    "build": "BkPkNetP",
+    "chain": [
+      {
+        "move": "paladin_normal_1",
+        "frame": 0,
+        "texture": "actor:discipline:paladin",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          184.08076191444772,
+          445
+        ]
+      },
+      {
+        "move": "paladin_normal_2",
+        "frame": 1,
+        "texture": "actor:discipline:paladin",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          203.66816111111112,
+          445
+        ]
+      },
+      {
+        "move": "paladin_normal_3",
+        "frame": 2,
+        "texture": "actor:discipline:paladin",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          240.66596110657596,
+          445
+        ]
+      },
+      {
+        "move": "paladin_normal_4",
+        "frame": 3,
+        "texture": "actor:discipline:paladin",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          258.45906249999996,
+          445
+        ]
+      },
+      {
+        "move": "paladin_normal_5",
+        "frame": 4,
+        "texture": "actor:discipline:paladin",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          270.6604339643069,
+          445
+        ]
+      },
+      {
+        "move": "paladin_normal_6",
+        "frame": 5,
+        "texture": "actor:discipline:paladin",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          289.7379050859794,
+          445
+        ]
+      }
+    ],
+    "releases": [
+      {
+        "move": "paladin_rise",
+        "frame": 8,
+        "texture": "actor:discipline:paladin",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          188.519,
+          438.3985181802276
+        ]
+      },
+      {
+        "move": "paladin_flame",
+        "frame": 9,
+        "texture": "actor:discipline:paladin",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          186.9826601374456,
+          445
+        ]
+      },
+      {
+        "move": "paladin_vortex",
+        "frame": 10,
+        "texture": "actor:discipline:paladin",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          180.33425190965818,
+          448.3313333333333
+        ]
+      },
+      {
+        "move": "paladin_charge",
+        "frame": 11,
+        "texture": "actor:discipline:paladin",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          280.2796838930281,
+          451.53483904610243
+        ]
+      },
+      {
+        "move": "paladin_fall",
+        "frame": 12,
+        "texture": "actor:discipline:paladin",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          164.954,
+          445
+        ]
+      },
+      {
+        "move": "paladin_cross",
+        "frame": 13,
+        "texture": "actor:discipline:paladin",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          180.38333333333333,
+          448.3268479349554
+        ]
+      },
+      {
+        "move": "paladin_blessing",
+        "frame": 14,
+        "texture": "actor:discipline:paladin",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          171.61666666666667,
+          441.6686666666667
+        ]
+      },
+      {
+        "move": "paladin_awakening",
+        "frame": 15,
+        "texture": "actor:discipline:paladin",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          176,
+          445.00001135620164
+        ]
+      }
+    ]
+  },
+  "assassin": {
+    "build": "BkPkNetP",
+    "chain": [
+      {
+        "move": "assassin_normal_1",
+        "frame": 0,
+        "texture": "actor:discipline:assassin",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          183.6286172343584,
+          445
+        ]
+      },
+      {
+        "move": "assassin_normal_2",
+        "frame": 2,
+        "texture": "actor:discipline:assassin",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          211.9534023668639,
+          445
+        ]
+      },
+      {
+        "move": "assassin_normal_3",
+        "frame": 1,
+        "texture": "actor:discipline:assassin",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          226.6746277777778,
+          445
+        ]
+      },
+      {
+        "move": "assassin_normal_4",
+        "frame": 3,
+        "texture": "actor:discipline:assassin",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          245.85816284791474,
+          445
+        ]
+      },
+      {
+        "move": "assassin_normal_5",
+        "frame": 4,
+        "texture": "actor:discipline:assassin",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          267.7181418258362,
+          445
+        ]
+      }
+    ],
+    "releases": [
+      {
+        "move": "assassin_rise",
+        "frame": 8,
+        "texture": "actor:discipline:assassin",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          183.65558675051304,
+          437.38842927527054
+        ]
+      },
+      {
+        "move": "assassin_backstab",
+        "frame": 9,
+        "texture": "actor:discipline:assassin",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          239.27652783631342,
+          445
+        ]
+      },
+      {
+        "move": "assassin_lotus",
+        "frame": 10,
+        "texture": "actor:discipline:assassin",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          180.97901068062788,
+          448.8643466666667
+        ]
+      },
+      {
+        "move": "assassin_decoy",
+        "frame": 11,
+        "texture": "actor:discipline:assassin",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          176,
+          452.6961389912346
+        ]
+      },
+      {
+        "move": "assassin_flurry",
+        "frame": 12,
+        "texture": "actor:discipline:assassin",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          47.764420014201164,
+          445
+        ]
+      },
+      {
+        "move": "assassin_fan",
+        "frame": 13,
+        "texture": "actor:discipline:assassin",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          181.08466666666666,
+          448.793110819287
+        ]
+      },
+      {
+        "move": "assassin_cross",
+        "frame": 14,
+        "texture": "actor:discipline:assassin",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          149.92123179908475,
+          441.1356533333333
+        ]
+      },
+      {
+        "move": "assassin_awakening",
+        "frame": 15,
+        "texture": "actor:discipline:assassin",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          176,
+          445.0000100885041
+        ]
+      }
+    ]
+  },
+  "guardian": {
+    "build": "BkPkNetP",
+    "chain": [
+      {
+        "move": "guardian_normal_1",
+        "frame": 0,
+        "texture": "actor:discipline:guardian",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          187.96113827160494,
+          445
+        ]
+      },
+      {
+        "move": "guardian_normal_2",
+        "frame": 1,
+        "texture": "actor:discipline:guardian",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          203.72461233660124,
+          445
+        ]
+      },
+      {
+        "move": "guardian_normal_3",
+        "frame": 2,
+        "texture": "actor:discipline:guardian",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          228.01257819534024,
+          445
+        ]
+      },
+      {
+        "move": "guardian_normal_4",
+        "frame": 3,
+        "texture": "actor:discipline:guardian",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          249.5224082162018,
+          445
+        ]
+      }
+    ],
+    "releases": [
+      {
+        "move": "guardian_crush",
+        "frame": 8,
+        "texture": "actor:discipline:guardian",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          184.86050317278847,
+          439.26766411296626
+        ]
+      },
+      {
+        "move": "guardian_wall",
+        "frame": 9,
+        "texture": "actor:discipline:guardian",
+        "pose": "guard",
+        "phase": "active",
+        "feet": [
+          185.45657112548494,
+          445
+        ]
+      },
+      {
+        "move": "guardian_ram",
+        "frame": 10,
+        "texture": "actor:discipline:guardian",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          283.7269044256401,
+          447.89826
+        ]
+      },
+      {
+        "move": "guardian_fault",
+        "frame": 11,
+        "texture": "actor:discipline:guardian",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          176,
+          450.7677385727403
+        ]
+      },
+      {
+        "move": "guardian_reflect",
+        "frame": 12,
+        "texture": "actor:discipline:guardian",
+        "pose": "guard",
+        "phase": "active",
+        "feet": [
+          166.38998,
+          445
+        ]
+      },
+      {
+        "move": "guardian_boomerang",
+        "frame": 13,
+        "texture": "actor:discipline:guardian",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          179.8135,
+          447.8685234712829
+        ]
+      },
+      {
+        "move": "guardian_drop",
+        "frame": 14,
+        "texture": "actor:discipline:guardian",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          172.1865,
+          442.10174
+        ]
+      },
+      {
+        "move": "guardian_awakening",
+        "frame": 15,
+        "texture": "actor:discipline:guardian",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          176,
+          445.0000124910851
+        ]
+      }
+    ]
+  },
+  "priest": {
+    "build": "BkPkNetP",
+    "chain": [
+      {
+        "move": "priest_normal_1",
+        "frame": 0,
+        "texture": "actor:discipline:priest",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          186.52623260552252,
+          445
+        ]
+      },
+      {
+        "move": "priest_normal_2",
+        "frame": 1,
+        "texture": "actor:discipline:priest",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          201.7222006637261,
+          445
+        ]
+      },
+      {
+        "move": "priest_normal_3",
+        "frame": 2,
+        "texture": "actor:discipline:priest",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          216.80843128104573,
+          445
+        ]
+      },
+      {
+        "move": "priest_normal_4",
+        "frame": 3,
+        "texture": "actor:discipline:priest",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          228.2373071520972,
+          445
+        ]
+      }
+    ],
+    "releases": [
+      {
+        "move": "priest_quake",
+        "frame": 8,
+        "texture": "actor:discipline:priest",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          176,
+          438.9508276233708
+        ]
+      },
+      {
+        "move": "priest_hook",
+        "frame": 9,
+        "texture": "actor:discipline:priest",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          185.97582630348163,
+          445
+        ]
+      },
+      {
+        "move": "priest_shoulder",
+        "frame": 10,
+        "texture": "actor:discipline:priest",
+        "pose": "attack",
+        "phase": "active",
+        "feet": [
+          259.44632196392564,
+          448.03151333333335
+        ]
+      },
+      {
+        "move": "priest_banner",
+        "frame": 11,
+        "texture": "actor:discipline:priest",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          176,
+          451.02475828569635
+        ]
+      },
+      {
+        "move": "priest_meteor",
+        "frame": 12,
+        "texture": "actor:discipline:priest",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          165.94814,
+          445
+        ]
+      },
+      {
+        "move": "priest_rage",
+        "frame": 13,
+        "texture": "actor:discipline:priest",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          179.98883333333333,
+          448.0176763485828
+        ]
+      },
+      {
+        "move": "priest_spin",
+        "frame": 14,
+        "texture": "actor:discipline:priest",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          172.01116666666667,
+          441.96848666666665
+        ]
+      },
+      {
+        "move": "priest_awakening",
+        "frame": 15,
+        "texture": "actor:discipline:priest",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          176,
+          445.0000121687113
+        ]
+      }
+    ]
+  },
+  "elementalist": {
+    "build": "BkPkNetP",
+    "chain": [
+      {
+        "move": "elementalist_normal_1",
+        "frame": 1,
+        "texture": "actor:discipline:elementalist",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          176,
+          445
+        ]
+      },
+      {
+        "move": "elementalist_normal_2",
+        "frame": 2,
+        "texture": "actor:discipline:elementalist",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          176,
+          445
+        ]
+      },
+      {
+        "move": "elementalist_normal_3",
+        "frame": 3,
+        "texture": "actor:discipline:elementalist",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          176,
+          445
+        ]
+      },
+      {
+        "move": "elementalist_normal_4",
+        "frame": 7,
+        "texture": "actor:discipline:elementalist",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          176,
+          445
+        ]
+      }
+    ],
+    "releases": [
+      {
+        "move": "elementalist_orb",
+        "frame": 8,
+        "texture": "actor:discipline:elementalist",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          176,
+          438.1864453005988
+        ]
+      },
+      {
+        "move": "elementalist_spike",
+        "frame": 9,
+        "texture": "actor:discipline:elementalist",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          187.35434850269584,
+          445
+        ]
+      },
+      {
+        "move": "elementalist_thunder",
+        "frame": 10,
+        "texture": "actor:discipline:elementalist",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          180.4116343949529,
+          448.4312733333333
+        ]
+      },
+      {
+        "move": "elementalist_well",
+        "frame": 11,
+        "texture": "actor:discipline:elementalist",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          176,
+          451.85061045071996
+        ]
+      },
+      {
+        "move": "elementalist_meteor",
+        "frame": 12,
+        "texture": "actor:discipline:elementalist",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          164.62261999999998,
+          445
+        ]
+      },
+      {
+        "move": "elementalist_lance",
+        "frame": 13,
+        "texture": "actor:discipline:elementalist",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          180.51483333333334,
+          448.3979335432096
+        ]
+      },
+      {
+        "move": "elementalist_blink",
+        "frame": 14,
+        "texture": "actor:discipline:elementalist",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          119.6910999999999,
+          441.5687266666667
+        ]
+      },
+      {
+        "move": "elementalist_awakening",
+        "frame": 15,
+        "texture": "actor:discipline:elementalist",
+        "pose": "cast",
+        "phase": "active",
+        "feet": [
+          176,
+          445.0000115709422
+        ]
+      }
+    ]
+  }
+}

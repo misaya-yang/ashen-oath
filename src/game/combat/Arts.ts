@@ -1,5 +1,6 @@
 import type {ActorViewState,PlayerLoadout,SkillDefinition,Vec3,ZoneViewState} from '../../shared/types';
 import {professionSkillTiming, PROFESSION_RULES} from '../../data/professions';
+import {starterArtFootprints} from '../../data/auxiliaryArts';
 import {releaseProfessionArt} from './ProfessionCombat';
 import {shotVelocity,type Effects} from './Effects';
 import {mageReleaseSocket} from '../animation/mageRig';
@@ -7,6 +8,7 @@ import {bladeSample,releaseSocket} from '../animation/weaponGeometry';
 import {between,body,laneDistance,shotEntry,shotGroundExtents} from './collision';
 import {activeEnd,castMotion,clamp,forms,rootAt,type Motion} from './motions';
 import {direction,foot,palettes,type Action,type Arena,type Hit} from './model';
+import {GROUND_DEPTH_SCALE,radialContactRadius} from './groundGeometry';
 
 const ashFuel=new WeakMap<ZoneViewState,{left:number;spent:boolean}>();
 
@@ -26,7 +28,8 @@ export function skillMotion(s:SkillDefinition,book:PlayerLoadout,air:boolean,cut
   m.reach=s.range??170;m.lane=s.width??35;m.poise=s.poiseDamage??34;m.power=s.power??1;
   if(effect==='slash'||effect==='launch'||effect==='thrust'){
     m.blade=effect==='launch'?'rise':effect==='thrust'?'thrust':'cut';m.travel=s.distance??(effect==='launch'?18:26);
-    if(effect==='thrust'){m.reach=122;m.active=.25;}
+    m.waveHeight=s.waveHeight;
+    if(effect==='thrust'){m.reach=s.waveHeight?m.reach:122;m.active=.25;}
     m.launch=s.launch;m.knock=58;
   }
   if(effect==='dash'){
@@ -65,7 +68,8 @@ export function skillHit(arena:Arena,a:Action,book:PlayerLoadout):Hit{
 }
 export function showWardShell(fx:Effects,p:ActorViewState,s:SkillDefinition,dir=p.dir){
   const element=s.element??(s.classId==='mage'?'arcane':'sword');
-  const zone=fx.zone({owner:p,dir,element,color:s.color||palettes[element],move:s.id,kind:'ward',x:p.x,y:p.y,radius:61,depth:34,delay:0,
+  const radius=s.style==='wide-ward'?s.radius??61:61;
+  const zone=fx.zone({owner:p,dir,element,color:s.color||palettes[element],move:s.id,kind:'ward',x:p.x,y:p.y,radius,depth:radius*.56,delay:0,
     painting:p.profession==='guardian'?'guardian-shell':undefined,
     duration:p.statuses.wardTime,every:()=>{zone.x=p.x;zone.y=p.y;},cancel:()=>!(p.statuses.ward>0)});
 }
@@ -103,6 +107,23 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
     arena.hit(foe,{...hit,point,knock:42,dir:direction(foe.x-pos.x,dir)});
     return;
   }
+  if(s.style==='sector-wake'){
+    const wake=starterArtFootprints.cinderSlash,kind='slash-wake';
+    // The painted blade owns the close, full-strength hit. Its detached
+    // wake reaches the edges of the fan after the blade's active window.
+    const delay=a.motion.active+1/60;
+    fx.zone({...stamp,kind,x:pos.x,y:pos.y,originZ:pos.z,radius:r,depth:r*wake.sectorSlope/GROUND_DEPTH_SCALE,
+      delay,duration:delay+.14,pulse:()=>{
+        arena.emit('zone',{...pos,actorId:p.uid,moveId:s.id,kind,phase:'burst',radius:r,dir,element,color});
+        for(const e of arena.enemies){
+          if(e.dead||a.hitIds.has(e.uid)||Math.abs(e.z-pos.z)>wake.height)continue;
+          const dx=(e.x-pos.x)*dir,depth=Math.abs(e.y-pos.y)*GROUND_DEPTH_SCALE;
+          if(dx < -wake.rearAllowance||laneDistance(e,pos)>r||depth>Math.max(wake.nearDepth,dx*wake.sectorSlope))continue;
+          if(arena.hit(e,{...hit,point:{x:e.x,y:e.y,z:e.z+42},amount:hit.amount*wake.damage,
+            poise:hit.poise*wake.poise,knock:wake.knock}))a.hitIds.add(e.uid);
+        }
+      }});
+  }
   if(a.motion.blade)return; // A launcher moves the player only after actual blade contact.
   if(effect==='dash')return;
   if(effect==='heal'){const amount=p.maxHp*((s.healFraction??.28)+(a.rank-1)*.04);p.hp=Math.min(p.maxHp,p.hp+amount);p.invulnerable=Math.max(p.invulnerable,.17);
@@ -138,6 +159,16 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
         if(!e.dead)e.stagger=Math.max(e.stagger,stillOwed);
         arena.emit('action',{...point,actorId:p.uid,targetId:e.uid,moveId:s.id,phase:'mirror-cross',kind:'frost-step',dir,element});
         return;
+      }
+    }
+    if(s.style==='frost-wake'&&pos.z===0){
+      const wake=starterArtFootprints.rimeStep;
+      arena.emit('zone',{...pos,actorId:p.uid,moveId:s.id,kind:'frost-step-wake',phase:'burst',radius:wake.wakeRadius,dir,element,color});
+      for(const e of arena.enemies){
+        if(e.dead||e.z>wake.height||laneDistance(e,pos)>radialContactRadius(wake.wakeRadius,e.boss)||
+          laneDistance(e,p)<=radialContactRadius(r,e.boss))continue;
+        arena.hit(e,{...hit,amount:hit.amount*wake.damage,poise:hit.poise*wake.poise,knock:0,
+          dir:direction(e.x-pos.x,dir),point:{x:e.x,y:e.y,z:e.z+38}});
       }
     }
     fx.radial(p.x,p.y,r,145,hit);return;
@@ -197,7 +228,8 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
     // the same bolt and staff socket, with no target to steer the shot.
     const origin=emitter(),dropX=98,cruiseZ=pos.z+60;
     const aim={x:origin.x+dir*dropX,y:origin.y+Math.sign(a.chargeY)*dropX*.28,z:cruiseZ};
-    fx.shoot({kind:effect,origin,face:dir,speed:s.speed??760,range,radius:10,pierce:Number(s.pierce??1),aim,cruiseZ,color,manualLane:true,hit});
+    fx.shoot({kind:effect,origin,face:dir,speed:s.speed??760,range,radius:s.width??10,pierce:Number(s.pierce??1),splash:s.splash,
+      aim,cruiseZ,color,manualLane:true,hit});
     return;
   }
   if(s.id==='storm_lance'&&a.chargeY>0&&!a.chargeX&&a.start.z>=36&&pos.z>=36){
@@ -215,7 +247,8 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
   if(['projectile','wave','bolt','fan','orb'].includes(effect)){
     const aimed=effect==='orb'||s.id==='cinder_bolt'||s.id.startsWith('mage_')||book.profession==='elementalist';
     let target=aimed?fx.nearest(p,range,74):undefined,origin=emitter(),projectileRange=range;
-    const speed=s.speed??760,radius=effect==='orb'?20:effect==='wave'?17:10;
+    const speed=s.speed??760;
+    const radius=s.width??(effect==='orb'?20:effect==='wave'?17:10);
     const staff=book.profession==='elementalist';
     if(staff){
       target=fx.nearest(p,range,PROFESSION_RULES.elementalist.aimDepth,p,dir,e=>
@@ -384,6 +417,7 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
   if(effect==='chain'){
     const source=emitter();
     const isSpark=s.id==='spark_chain';
+    const spark=starterArtFootprints.sparkChain;
     const isPrimed=(e:ActorViewState)=>isSpark&&e.statuses.slow>0&&e.statuses.skillFrost>0;
     const aimedAtCaster=(e:ActorViewState)=>{
       const draw=e.action;
@@ -425,7 +459,9 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
       // arc, a deliberate horizontal chord chooses the interruption. Neutral R
       // still spends the frost first. No aim or priority change on relay arcs.
       const bowFirst=beat===1&&isSpark&&a.chargeX===dir&&!a.chargeY;
-      const nodes=arena.enemies.filter(e=>!e.dead&&e!==previous&&(previous||(e.x-pos.x)*dir>=-14)&&laneDistance(origin,e)<=limit)
+      const wideRelay=isSpark&&beat>spark.coreArcs;
+      const nodes=arena.enemies.filter(e=>!e.dead&&e!==previous&&(!wideRelay||!visited.has(e.uid))&&
+        (previous||(e.x-pos.x)*dir>=-14)&&laneDistance(origin,e)<=limit)
         .map(e=>({e,primed:isPrimed(e),reacting:beat===1&&aimedAtCaster(e),dist:laneDistance(origin,e)}))
         .sort((a,b)=>Number(visited.has(a.e.uid))-Number(visited.has(b.e.uid))
           ||Number(bowFirst&&b.reacting&&!b.primed)-Number(bowFirst&&a.reacting&&!a.primed)
@@ -446,7 +482,11 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
       const dx=point.x-origin.x;
       if(isSpark&&Math.abs(dx)>1)rayFacing=direction(dx,rayFacing);
       const incoming=isSpark&&previous?rayFacing:hit.dir;
-      const landed=arena.hit(e,{...hit,point,dir:incoming,amount:hit.amount*(n===1?1:beat===1?.55:.45/(n-1)),knock:12});
+      // Preserve the first three arcs' strength. Added arcs can only take
+      // fresh targets and hit more lightly, so a duel gains no repeat damage.
+      const share=isSpark?(beat===1?spark.firstDamage:wideRelay?spark.wideRelayDamage:spark.coreRelayDamage)
+        :n===1?1:beat===1?.55:.45/(n-1);
+      const landed=arena.hit(e,{...hit,point,dir:incoming,amount:hit.amount*share,knock:12});
       if(intercept&&landed&&e.action?.id!==intercept){
         // Older fields have already updated this tick. Remove just this
         // canceled draw's still-pending tell before the impact frame freezes.

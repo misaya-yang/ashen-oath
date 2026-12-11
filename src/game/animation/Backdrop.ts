@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import type {RoomDefinition} from '../../data/content';
 import {roomPaintings} from './roomPaintings';
 import {VAULT_NAVE,VAULT_ROOM} from './vaultArt';
 
@@ -46,11 +47,12 @@ export class Backdrop{
   private items:Phaser.GameObjects.GameObject[]=[];
   private floor:Phaser.GameObjects.TileSprite | undefined;
   private artOffset=0;
+  private farTravel?:number;
   private skyBaseY=0;
   private floorBaseY=318;
   private plates:string[]=[];
   private combatVeil?:Phaser.GameObjects.Rectangle;
-  constructor(private readonly scene:Phaser.Scene,regionId:string,private readonly width:number,townId?:string,roomSceneId?:string){
+  constructor(private readonly scene:Phaser.Scene,regionId:string,private readonly width:number,townId?:string,roomSceneId?:string,panorama?:RoomDefinition['panorama']){
     const key=townId&&backgrounds[townId]?townId:backgrounds[regionId]?regionId:'sanctuary';
     const title=scene.sys.settings.key==='Title',city=['greyharbor','moonquay','frostwatch'].includes(key);
     const painting=roomSceneId&&!title&&!city?roomPaintings[roomSceneId]:undefined;
@@ -64,9 +66,15 @@ export class Backdrop{
     }
     scene.registry.set('ash:paintedRoom',roomSceneId??'');
     if(roomSceneId===VAULT_ROOM&&scene.textures.exists(VAULT_NAVE)){
-      this.sky=scene.add.image(0,0,VAULT_NAVE).setName('vault:far-nave')
+      // A full-width texture used to cross 562 px while the camera travelled
+      // just 294 px. Keep the distant layer slower than the .59 arch layer.
+      this.farTravel=.34;
+      const far=panorama?'vault:'+panorama:VAULT_NAVE;
+      this.sky=scene.add.image(0,0,far).setName('vault:far-nave')
         .setOrigin(0).setDisplaySize(1890,436).setScrollFactor(0).setDepth(-1000);
-      this.skyBaseY=-26;
+      this.skyBaseY=-22;
+      this.artOffset=(this.sky.displayWidth-1280-48-(width-1280)*this.farTravel)/2;
+      if(panorama)this.sky.setTint(0xb8b7bd);
       this.floorBaseY=306;
       this.floor=scene.add.tileSprite(-24,this.floorBaseY,1328,446,'vault:paving')
         .setOrigin(0).setDepth(-740).setScrollFactor(0);
@@ -78,6 +86,7 @@ export class Backdrop{
         {key:'pier',first:1177,y:415,height:432,travel:1,depth:-714,tint:0x89939f},
       ];
       for(const {key,first,y,height,travel,depth,tint} of strata){
+        if(panorama&&(key==='reliquary'||key==='arch'))continue;
         for(let x=first;x<width+205;x+=1180){
           const prop=scene.add.image(x,y,'vault:'+key).setName('vault:scenery:'+key)
             .setOrigin(.5,1).setScrollFactor(travel,1).setDepth(depth).setTint(tint);
@@ -182,7 +191,7 @@ export class Backdrop{
     const travel=Math.min(1,Math.max(0,cameraX/Math.max(1,this.width-1280)));
     const overscan=24;
     const parallaxSpan=Math.max(0,this.sky.displayWidth-1280-overscan*2-this.artOffset);
-    this.sky.x=-overscan-this.artOffset-parallaxSpan*travel-offsetX*.45;
+    this.sky.x=-overscan-this.artOffset-(this.farTravel!==undefined?cameraX*this.farTravel:parallaxSpan*travel)-offsetX*.45;
     this.sky.y=this.skyBaseY-offsetY*.45;
     if(this.floor){
       // Lock ground paving 1:1 to world camera scroll + hit-kick so feet never moonwalk or desync during shakes.

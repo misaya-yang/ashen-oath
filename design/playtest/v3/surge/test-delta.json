@@ -1,0 +1,38 @@
+{
+  "before": {
+    "passed": 526,
+    "failed": 750,
+    "skipped": 5
+  },
+  "after": {
+    "passed": 549,
+    "failed": 750,
+    "skipped": 5
+  },
+  "changed": [],
+  "added": {
+    "v3/auxiliary-arts.test.ts | paladin directly casts the three non-equipped arts and pays their cooldown #1": "passed",
+    "v3/auxiliary-arts.test.ts | assassin directly casts the three non-equipped arts and pays their cooldown #1": "passed",
+    "v3/auxiliary-arts.test.ts | guardian directly casts the three non-equipped arts and pays their cooldown #1": "passed",
+    "v3/auxiliary-arts.test.ts | priest directly casts the three non-equipped arts and pays their cooldown #1": "passed",
+    "v3/auxiliary-arts.test.ts | elementalist directly casts the three non-equipped arts and pays their cooldown #1": "passed",
+    "v3/auxiliary-arts.test.ts | swordsman starts with different extra techniques alongside the 4+1 saved equipment #1": "passed",
+    "v3/auxiliary-arts.test.ts | mage starts with different extra techniques alongside the 4+1 saved equipment #1": "passed",
+    "v3/auxiliary-arts.test.ts | replaces the short hook with the learned hook and avoids duplicate shortcuts on the main bar #1": "passed",
+    "v3/auxiliary-arts.test.ts | casts a displaced profession art after equipping a different main slot #1": "passed",
+    "v3/auxiliary-arts.test.ts | preserves existing numeric remaps and routes touch triggers by their new slots #1": "passed",
+    "v3/auxiliary-arts.test.ts | maps gamepad D-pad left and right and L3 to the same auxiliary slots #1": "passed",
+    "v3/surge-roster.test.ts | new Vault squads are in reach at entry, have separated silhouettes, and retain each old reward-bearing enemy #1": "passed",
+    "v3/surge-roster.test.ts | old unmarked and roster-2 saves still reopen the original opening formation #1": "passed",
+    "v3/surge-roster.test.ts | daily squads match on the same day and endless starts crowded while keeping the third-wave elite and fifth-wave boss #1": "passed",
+    "v3/surge-roster.test.ts | reserve kills survive restore and still gate the next wave, while level and loot payouts match the old squad #1": "passed",
+    "v3/vault-boons.test.ts | each room pays once per beat, offers one choice only when clear and preserves both journeys independently #1": "passed",
+    "v3/vault-boons.test.ts | cold dodge erupts at takeoff, slows the enemy left behind and respects cooldown #1": "passed",
+    "v3/vault-boons.test.ts | skill pulls a neighboring enemy, a kill can explode once, and neither can chain itself #1": "passed",
+    "v3/vault-boons.test.ts | six primary contacts call lightning, a committed heavy calls the meteor, passive hits do not trigger a second storm #1": "passed",
+    "v3/vault-boons.test.ts | a missed guard gets no boon, a parry actually returns resources and launches the attacker #1": "passed",
+    "v3/vault-lane-recovery.test.ts | 沃铎走进玩家所在的纵深再出近身连招，武器在前摇持续示警，仍可用瞬反打断 #1": "passed",
+    "v3/vault-lane-recovery.test.ts | 满载前排仍给两个招魂师轮流起手，各自召出的援兵真实入场 #1": "passed",
+    "v3/vault-lane-recovery.test.ts | 多段觉醒击中已跪下的首领不刷新崩解，首领会在原窗口结束后重新起手 #1": "passed"
+  }
+}

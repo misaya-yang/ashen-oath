@@ -1,0 +1,424 @@
+import type Phaser from 'phaser';
+import {apparitions,apparitionsKey,finalFigures,skillProfile,type Apparition,type Signature} from './skillChoreography';
+import type {CombatEvent, Direction, VisualSettings} from '../../shared/types';
+
+export const SKILL_SPECTACLE='vault:crescendo';
+const PAINT={arc:0,phoenix:1,shadowCut:2,ice:3,lightning:4,stars:5,shield:6,
+  rupture:7,verdict:8,tide:9,wraith:10,meteor:11} as const;
+type Cel=keyof typeof PAINT | Apparition;
+const isApparition=(cel:Cel):cel is Apparition=>Object.hasOwn(apparitions,cel);
+const backup:Record<Apparition,keyof typeof PAINT>={
+  wings:'verdict',raven:'wraith',glacier:'ice',citadel:'shield',volcano:'rupture',dragon:'tide',
+};
+type Choreography='rise'|'cut'|'rush'|'muzzle';
+type Cue=readonly [Cel, Choreography, number];
+
+// Cast accents establish the weapon or element at its source. Ground spells
+// get their main image from the later zone receipt, at the actual effect center.
+const strikes:Readonly<Record<string,Cue>>={
+  ground_6:['tide','cut',175],air_3:['rupture','cut',149],sword_heavy:['arc','cut',185],
+  ashen_step:['tide','rush',166],grave_dive:['rupture','cut',191],root_shatter:['rupture','cut',184],
+  silent_wheel:['tide','cut',186],sun_fall:['verdict','rise',214],sword_comet:['arc','cut',170],
+  aux_heel_quake:['rupture','cut',192],paladin_normal_6:['arc','cut',182],paladin_charge:['phoenix','rush',176],
+  assassin_normal_5:['shadowCut','cut',152],assassin_flurry:['shadowCut','rush',147],
+  guardian_normal_4:['shield','cut',161],guardian_ram:['shield','rush',159],
+  priest_normal_4:['rupture','cut',174],priest_shoulder:['phoenix','rush',150],
+  elementalist_normal_4:['stars','muzzle',132],
+};
+const fields:Readonly<Record<string,Cel>>={
+  paladin_blessing:'verdict',priest_banner:'verdict',priest_rage:'rupture',sword_altar:'verdict',
+  ash_carpet:'phoenix',furnace_bloom:'meteor',stillwinter:'ice',meridian:'lightning',sun_needle:'verdict',
+};
+const heavyQuakes=new Set(['sword_crescent','sword_heavy']);
+const blinkProfiles:Readonly<Record<string,readonly [Cel,Cel]>>={
+  rime_step:['ice','glacier'],assassin_backstab:['raven','shadowCut'],elementalist_blink:['lightning','lightning'],
+  storm_step:['lightning','lightning'],
+};
+const elementalAwakening:Readonly<Record<string,Cel>>={fire:'meteor',frost:'ice',lightning:'lightning',arcane:'stars'};
+const boons:Readonly<Record<string,Cel>>={
+  'boon-tide':'tide','boon-storm':'lightning','boon-cinder':'phoenix',
+  'boon-rime':'ice','boon-star':'meteor','boon-ward':'shield',
+};
+const chainArts=new Set(['elementalist_thunder','spark_chain','ninefold_sky']);
+const awakenings:Readonly<Record<string,readonly [Cel,Cel,Cel,Readonly<Record<string,Cel>>?]>>={
+  oath_wake:['tide','arc','verdict'],falling_sun:['meteor','phoenix','rupture'],
+  paladin_awakening:['verdict','arc','phoenix'],assassin_awakening:['wraith','shadowCut','wraith'],
+  guardian_awakening:['shield','verdict','rupture'],priest_awakening:['rupture','meteor','phoenix'],
+  elementalist_awakening:['stars','lightning','meteor',elementalAwakening],
+};
+const vertical:ReadonlySet<Cel>=new Set(['ice','lightning','shield','verdict','meteor']);
+const behindActors=1330,aboveActors=1760;
+const WORLD_MIN=38;
+const clamp=(v:number,min:number,max:number)=>Math.max(min,Math.min(max,v));
+
+interface Layer {
+  readonly image:Phaser.GameObjects.Image;
+  age:number;life:number;x:number;y:number;width:number;height:number;opacity:number;
+  dx:number;dy:number;angle:number;turn:number;growth:number;wake:boolean;taper:boolean;
+}
+
+/** Paint from committed combat receipts. A fixed pool shares two atlases.
+ * Passing frames, pulse timing and projectile trajectories belong to combat. */
+export class SkillSpectacle {
+  private readonly pool:Layer[]=[];
+  private cursor=0;
+  private readonly illustrated:boolean;
+  private openingArc:string|undefined;
+
+  constructor(scene:Phaser.Scene){
+    this.illustrated=scene.textures.exists(apparitionsKey);
+    for(let i=0;i<40;i++){
+      const image=scene.add.image(0,0,SKILL_SPECTACLE,0).setName('skill:painted-beat').setVisible(false);
+      this.pool.push({image,age:0,life:0,x:0,y:0,width:0,height:0,opacity:0,dx:0,dy:0,angle:0,turn:0,growth:0,wake:false,taper:false});
+    }
+  }
+
+  private add(cel:Cel,x:number,y:number,width:number,height:number,life:number,opacity:number,
+    dir:Direction,depth=behindActors,angle=0,dx=0,dy=0,growth=.20,delay=0,turn=0,wake=false):void{
+    const layer=this.pool[this.cursor];this.cursor=(this.cursor+1)%this.pool.length;
+    layer.age=-delay;layer.life=life;layer.x=x;layer.y=y;layer.width=width;layer.height=height;
+    layer.opacity=opacity;layer.dx=dx;layer.dy=dy;layer.angle=angle;
+    layer.turn=turn;layer.growth=growth;layer.wake=wake;
+    if(isApparition(cel)){
+      if(this.illustrated)layer.image.setTexture(apparitionsKey,apparitions[cel]);
+      else layer.image.setTexture(SKILL_SPECTACLE,PAINT[backup[cel]]);
+    }else layer.image.setTexture(SKILL_SPECTACLE,PAINT[cel]);
+    layer.image.setDepth(depth).setFlipX(dir<0).setVisible(false);
+    layer.taper=cel==='lightning'&&height>width;
+  }
+
+  /** World-scale silhouettes sit just behind combatants. Thin moving edges
+   * and contact flecks can cross in front without hiding the next windup. */
+  private opening(profile:Signature,x:number,y:number,dir:Direction):void{
+    const c=profile.figure,s=profile.scale??1;
+    switch(profile.opening){
+      case 'ascent':
+        this.add(c,x+dir*112,y-124,279*s,350*s,.37,.97,dir,behindActors,-dir*.48,45*dir,-60,.23,0,dir*.55);
+        this.add(c,x+dir*150,y-128,183,342,.28,.58,dir,aboveActors,dir*.21,32*dir,-119,.10,.05,-dir*.25);
+        break;
+      case 'sweep':
+        this.add(c,x+dir*112,y-77,355*s,183*s,.33,.96,dir,behindActors,-dir*.35,dir*54,-26,.30,0,dir*.57);
+        this.add(c,x+dir*113,y-59,314*s,75*s,.25,.82,dir,aboveActors,-dir*.08,dir*89,7,.34,.038);
+        break;
+      case 'gate':
+        this.add(c,x,y-153*s,420*s,366*s,.76,.94,dir,behindActors,0,0,-35,.15);
+        this.add('verdict',x,y-79,320*s,180*s,.44,.61,dir,aboveActors,0,0,-18,.27,.062);
+        break;
+      case 'flight':
+        this.add(c,x+dir*78,y-105,306*s,185*s,.39,.90,dir,behindActors,-dir*.22,dir*154,-16,.30,0,dir*.17);
+        break;
+      case 'crest':
+        this.add(c,x+dir*105,y-120,358,293,.48,.94,dir,behindActors,.15*dir,dir*146,-30,.21,0,-dir*.28);
+        this.add('tide',x+dir*146,y-35,413,113,.41,.76,dir,aboveActors,-dir*.07,dir*88,-6,.20,.034);
+        break;
+      case 'spiral':
+        for(let i=0;i<2;i++){
+          this.add(c,x+dir*57,y-84,261,258,.34,.83,dir,behindActors,i*Math.PI,dir*62,0,.24,i*.047,dir*1.33);
+        }
+        break;
+      case 'pounce':
+        this.add(c,x+dir*54,y-65,313,143,.29,.88,dir,behindActors,-dir*.23,dir*159,1,.38,0,dir*.25);
+        break;
+      case 'twin':
+        this.scissor(c,x+dir*105,y,dir,178);
+        break;
+      case 'conjure':
+        this.add(c,x+dir*52,y-113,211,240,.33,.78,dir,behindActors,-dir*.34,dir*53,-44,.23,0,dir*.25);
+        break;
+      case 'mantle':
+        this.add(c,x+dir*32,y-93,251,259,.55,.83,dir,behindActors,.13*dir,dir*20,-13,.27);
+        this.add(c,x+dir*48,y-78,124,213,.38,.45,dir,aboveActors,.06*dir,dir*17,0,.16,.08);
+        break;
+      case 'shards':
+        for(let i=-1;i<=1;i++){
+          this.add(c,x+dir*66,y-79+i*28,206,80,.26,.77,dir,behindActors,dir*(i*.32-.08),dir*84,i*41,.25,(i+1)*.029);
+        }
+        break;
+      case 'inferno':
+        this.add('volcano',x,y-105,390,257,.60,.95,dir,behindActors,0,0,-21,.15);
+        this.add(c,x,y-159,397,316,.67,.82,dir,behindActors,-dir*.33,0,-100,.32,.09,dir*.31);
+        break;
+    }
+  }
+
+  private scissor(c:Cel,x:number,y:number,dir:Direction,r:number):void{
+    this.add(c,x-dir*20,y-95,r*2.16,r*.68,.33,.99,dir,aboveActors,-.63*dir,dir*37,-21,.16);
+    this.add(c,x+dir*13,y-111,r*2.28,r*.77,.37,.92,dir,behindActors,.61*dir,-dir*27,26,.18,.048);
+  }
+
+  private terrain(event:CombatEvent,profile:Signature,x:number,y:number,dir:Direction):boolean{
+    const c=profile.figure,k=event.kind,r=clamp(event.radius??160,109,k==='beam'?540:255),beat=Number(event.data?.beat??1);
+    const flood=event.phase==='burst',side:Direction=beat%2===0?(dir>0?-1:1):dir;
+    switch(profile.arrival){
+      case 'glacier':{
+        // Grow from the floor. Fronts are scheduled by combat, not by a
+        // second timer in the renderer. A cancelled front leaves no image.
+        const height=r*1.91;
+        this.add('glacier',x,y-59,r*1.92,height,.55,.97,dir,behindActors,.085*dir,dir*16,65-height*.43,.13);
+        this.add('ice',x-dir*17,y-29,2.15*r,109,.34,.71,dir,aboveActors,.035*dir,dir*23,-18,.16,.021);
+        return true;
+      }
+      case 'fault':
+        this.add('rupture',x,y-48,2.18*r,r*.94,.43,.96,dir,behindActors,.05*dir,dir*27,-27,.18);
+        this.add('shield',x,y-82,r*1.36,r*1.45,.34,.72,dir,behindActors,dir*.23,dir*28,-73,.16,.032);
+        return true;
+      case 'volcano':
+        this.add('volcano',x,y-75,r*2.09,r*1.59,.48,.97,dir,behindActors,dir*.08,dir*9,-46,.21);
+        this.add('rupture',x,y-17,r*2.25,r*.59,.35,.78,dir,aboveActors,0,dir*19,-4,.19,.035);
+        return true;
+      case 'sunwheel':
+      case 'talons':
+      case 'maelstrom':
+      case 'tide':
+      case 'wildfire':{
+        const final=k==='burst',dark=profile.arrival==='maelstrom',claw=profile.arrival==='talons';
+        if(final&&claw){
+          this.scissor(c,x,y,dir,r*1.14);
+          this.add('raven',x-dir*22,y-118,r*1.8,r*1.5,.43,.91,dir,behindActors,-.26*dir,dir*72,-82,.14);
+        }else if(final&&dark){
+          this.add('stars',x,y-114,r*2.33,r*1.77,.52,.98,dir,behindActors,0,0,-52,.18,0,1.1);
+          this.add('lightning',x,y-163,r*1.12,403,.37,.89,dir,aboveActors,0,0,-9,.23,.028);
+        }else if(final){
+          this.add('wings',x,y-147,r*2.02,r*1.64,.54,.94,dir,behindActors,0,0,-51,.2);
+        }else{
+          const wide=r*(dark?2.27:2.02),height=r*(dark?1.26:.75);
+          this.add(c,x,y-height*.39,wide,height,dark?.41:.31,.85,side,behindActors,
+            dark?beat*.86:side*.22,0,-15,dark?-.37:.09,0,dark?.98:side*.56);
+          this.add(dark?'stars':c,x+side*r*.47,y-65,r*1.18,r*.53,.29,.66,side,aboveActors,
+            side*-.28,-side*r*.42,18,-.19,.025,side*.68);
+        }
+        return true;
+      }
+      case 'fall':
+        this.add(c,x,y-142,r*1.82,r*1.76,.40,.92,side,behindActors,-side*.17,side*21,66,.17);
+        this.add('rupture',x,y-23,r*2.28,r*.87,.34,.78,side,aboveActors,0,0,-6,.22,.05);
+        return true;
+      case 'thunderhead':
+        if(k==='chain')return false;
+        for(let i=-1;i<=1;i++){
+          this.add('lightning',x+i*r*.55,y-193,i===0?252:164,i===0?464:378,.39,i===0?.99:.71,dir,behindActors,
+            i*.16,0,-12,.1,Math.abs(i)*.04);
+        }
+        return true;
+      case 'column':
+        this.add('wings',x,y-128,r*2.11,r*1.97,.49,.95,dir,behindActors,0,0,-46,.16);
+        this.add('verdict',x,y-140,r*1.7,366,.33,.79,dir,aboveActors,dir*.08,0,-42,.14,.037);
+        return true;
+      case 'aegis':
+        if(k==='ward')return false;
+        this.add('citadel',x,y-103,r*1.99,r*1.61,.51,.93,dir,behindActors,0,0,-50,.18);
+        this.add('shield',x,y-67,r*1.7,r*.83,.29,.67,dir,aboveActors,0,dir*23,5,.31);
+        return true;
+      case 'ember':
+        if(k==='slash-wake'){
+          if(flood)this.add('phoenix',x+dir*r*.52,y-93,r*1.41,r*.98,.47,.92,dir,behindActors,-dir*.19,dir*55,-56,.28);
+          return true;
+        }
+        if(flood)this.fireballBurst(x,y,r*(profile.scale??1),dir);
+        else this.add('volcano',x,y-r*.47,r*2.17,r*1.49,.49,.96,dir,behindActors,0,0,-47,.16);
+        return true;
+      case 'raven':
+        this.add('raven',x,y-101,335,305,.44,.99,dir,behindActors,-dir*.57,dir*69,-92,.27,0,dir*.36);
+        this.add('shadowCut',x,y-88,221,276,.29,.78,dir,aboveActors,-dir*.47,dir*37,-46,.2);
+        return true;
+      case 'twin':
+        this.add('arc',x+dir*r*.48,y-80,r*1.09,131,.35,.93,dir,aboveActors,dir*.09,dir*25,0,.11);
+        this.add('verdict',x+dir*r*.63,y-113,248,312,.32,.84,dir,behindActors,dir*.14,0,-27,.15);
+        return true;
+      case 'banner':
+        if(k!=='ring')return false;
+        this.add('phoenix',x,y-96,r*2.19,r*1.51,.61,.87,dir,behindActors,-dir*.19,0,-76,.21);
+        return true;
+      case 'frost':
+        if(k!=='frost-step-wake')return false;
+        this.add('ice',x,y-84,r*1.98,r*1.69,.44,.89,dir,behindActors,0,0,-16,.17);
+        return true;
+      default:return false;
+    }
+  }
+
+  private melee(cue:Cue,x:number,y:number,dir:Direction):void{
+    const [cel,mode,r]=cue;
+    if(mode==='rise'){
+      this.add(cel,x+dir*r*.54,y-82,r*1.28,r*1.52,.22,.94,dir,aboveActors,-.12*dir,dir*14,-25,.09);
+      this.add(cel,x+dir*r*.58,y-105,r*.75,r*1.30,.27,.29,dir,behindActors,-.18*dir,dir*16,-43,.27,.040);
+    }else if(mode==='rush'){
+      this.add(cel,x+dir*r*.51,y-53,r*1.53,r*.57,.22,.76,dir,aboveActors,-.06*dir,dir*r*.46,0,.16);
+      this.add(cel,x-dir*r*.29,y-42,r*1.08,r*.43,.28,.39,dir,behindActors,0,-dir*19,7,.23,.025);
+    }else if(mode==='muzzle'){
+      this.add(cel,x+dir*44,y-57,r*.77,r*.57,.23,.72,dir,aboveActors,-.31*dir,dir*27,-10,.17);
+    }else{
+      this.add(cel,x+dir*r*.51,y-58,r*1.30,r*.74,.24,.87,dir,aboveActors,-.27*dir,dir*28,-9,.12);
+      this.add(cel,x+dir*r*.63,y-34,r*1.46,r*.51,.31,.44,dir,behindActors,.16*dir,dir*35,0,.19,.056);
+    }
+  }
+
+  private field(event:CombatEvent,cel:Cel,x:number,y:number,dir:Direction):void{
+    // Limit radius for extremely long beams. Their existing directional
+    // renderer owns the line, with this smaller element flare at its source.
+    const r=clamp(event.radius??97,46,event.kind==='beam'?96:188);
+    const beat=Number(event.data?.beat??1),side:Direction=beat%2?dir:dir===1?-1:1;
+    const tall=vertical.has(cel),isWell=cel==='stars',h=tall?r*1.27:r*(isWell?1.09:.59);
+    const skipAfterimage=beat>1&&beat%2===0;
+    this.add(cel,x,y-h*(tall?.45:isWell?.16:.36),r*(tall?1.36:1.94),h,tall?.35:.30,.86,side,
+      behindActors,tall?side*.07:side*.14,0,tall?-16:0,isWell?-.15:.27,0,isWell?.39:0);
+    if(!skipAfterimage)this.add(cel,x+side*r*.27,y-r*.52,r*.88,r*(tall?.78:.44),.26,.47,dir,
+      aboveActors,tall?side*.1:side*.28,side*r*.22,-24,.24,.075);
+  }
+
+  private fireballBurst(x:number,y:number,r:number,dir:Direction):void{
+    // The flash anchors the impact. One uncut silhouette unfurls higher
+    // and leaves the actors and their attack cues in front of the flame.
+    const w=r*3.46,h=r*2.32;
+    this.add('meteor',x,y-14,r*1.28,r,.25,.71,dir,behindActors,-.17*dir,0,5,.34);
+    this.add('phoenix',x+dir*r*.10,y-h*.29,w,h,.44,.91,dir,behindActors,-.25*dir,dir*37,-55,.26,.022,-dir*.12);
+  }
+
+  private quakeBurst(x:number,y:number,r:number,dir:Direction):void{
+    this.add('rupture',x,y-r*.54,r*1.93,r*1.42,.39,.91,dir,behindActors,0,0,-11,.12);
+    for(const face of [-1,1] as const){
+      this.add('rupture',x+face*r*.70,y-r*.24,r*1.42,r*.81,.38,.73,face,behindActors,face*.095,
+        face*r*.17,-8,.27,.028);
+    }
+    this.add('rupture',x,y-r*.09,r*2.14,r*.27,.31,.38,dir,aboveActors,0,0,3,.31,.056);
+  }
+
+  private awakening(event:CombatEvent,x:number,y:number,dir:Direction,width:number):boolean{
+    const colors=awakenings[event.moveId??''];
+    if(!colors)return false;
+    const [primary,secondary,last,elements]=colors;
+    const f=event.phase;
+    if(f==='formation'){
+      this.add(primary,x,y-88,170,215,.55,.63,dir,behindActors,-.14,0,-47,.19,0,.17,true);
+      this.add(secondary,x,y-96,257,115,.44,.52,dir,behindActors,.28,0,-18,.36,.125,-.30,true);
+      return true;
+    }
+    if(f!=='volley'&&f!=='finisher')return false;
+    const final=f==='finisher',beat=Number(event.data?.beat??0),r=clamp(event.radius??380,160,495);
+    const volleyCel=elements?.[event.element??'']??(beat%2===0?primary:secondary);
+    const at=(nx:number)=>clamp(nx,WORLD_MIN,width-WORLD_MIN);
+    if(!final){
+      const side:Direction=beat%2===0?dir:dir===1?-1:1;
+      const tall=vertical.has(volleyCel);
+      const nx=at(x+(tall?side*r*.31:0));
+      const w=r*(tall?1.08:1.74),h=tall?389:Math.max(239,w/2.22);
+      this.add(volleyCel,nx,y-h*.45,w,h,.27,.73,side,
+        behindActors,tall?-.12*side:.17*side,tall?0:side*33,-13,tall?.08:.20,0,.10,true);
+      this.add(secondary,at(x+side*r*.48),y-76,r*.55,114,.23,.44,dir,aboveActors,.31*side,0,-26,.22,.044,0,true);
+      return true;
+    }
+    const image=finalFigures[event.moveId??''];
+    if(image){
+      const size=clamp(r*1.84,566,835);
+      this.add(image,x,y-174,size,435,.69,.93,dir,behindActors,0,0,-45,.16,.027,0,true);
+    }
+    const tall=vertical.has(last);
+    const w=r*(tall?1.14:1.81),h=tall?394:Math.max(238,w/2.45);
+    this.add(last,x,y-h*.39,w,h,.49,.92,dir,behindActors,-.12*dir,0,-12,.14,0,.10,true);
+    for(let side=-1;side<=1;side+=2){
+      const cel=side<0?primary:secondary,to=at(x+side*r*.52),rise=vertical.has(cel);
+      this.add(cel,to,y-(rise?135:91),r*(rise?.83:1.16),rise?310:150,.39,.80,dir,behindActors,side*.18,
+        side*26,-24,.22,.035+(.025*side),0,true);
+    }
+    this.add(secondary,x,y-121,r*1.28,Math.max(161,r*.48),.27,.51,dir,aboveActors,-.27*dir,dir*25,9,.28,.045,-.12,true);
+    return true;
+  }
+
+  consume(event:CombatEvent,arenaWidth:number,settings:VisualSettings):boolean{
+    if(!settings.effects||event.actorId!=='player'||event.x===undefined||event.y===undefined)return false;
+    const x=event.x, ground=event.y, y=ground-(event.z??0),dir=event.dir??1,id=event.moveId??'';
+    const profile=skillProfile(id);
+    if(event.type==='action'){
+      if(event.kind==='awakening')return this.awakening(event,x,y,dir,arenaWidth);
+      if(event.phase==='strike'){
+        if(chainArts.has(id))this.openingArc=id;
+        if(profile?.opening){this.opening(profile,x,y,dir);return true;}
+        const cue=strikes[id];
+        if(cue){this.melee(cue,x,y,dir);return true;}
+      }
+      if(event.phase==='volley'&&event.kind==='dash'){
+        const cue=strikes[id];
+        if(cue){this.melee(cue,x,y,dir);return true;}
+      }
+      if(event.phase==='volley'&&event.kind==='shadow-echo'){
+        this.scissor('shadowCut',x+dir*62,y,dir,122);return true;
+      }
+      const blink=event.phase==='blink'?blinkProfiles[id]:undefined;
+      if(blink){
+        const [start,end]=blink,shadow=start==='raven',to=event.targetX??x,dy=event.targetY??ground;
+        const face=event.dir??(Math.abs(to-x)<1?dir:to>x?1:-1);
+        this.add(start,x,y-90,224,247,.37,.83,face,behindActors,0,0,-27,.21);
+        const span=Math.hypot(to-x,dy-ground);
+        if(span>32)this.add(shadow?'shadowCut':start,(x+to)*.5,(ground+dy)*.5-53,span*1.25,98,.30,.72,face,
+          behindActors,Math.atan2((dy-ground)*face,Math.abs(to-x)),0,-16,.13);
+        this.add(end,to,dy-110,shadow?324:266,shadow?160:305,.42,.95,face,
+          behindActors,-.13*face,face*12,-21,.18,.018);
+        return true;
+      }
+    }
+    if(event.type==='zone'&&(event.phase==='pulse'||event.phase==='burst')){
+      const reaction=event.kind==='shatter'||event.kind==='steam';
+      if(profile?.arrival&&!reaction&&this.terrain(event,profile,x,event.kind==='burst'?y:ground,dir))return true;
+      if(event.kind==='rupture'&&heavyQuakes.has(id)){
+        this.quakeBurst(x,ground,clamp(event.radius??139,94,186),dir);return true;
+      }
+      const cel=event.kind==='shatter'?'ice':event.kind==='steam'?'stars':boons[event.kind??'']??fields[id];
+      if(cel){this.field(event,cel,x,event.kind==='burst'?y:ground,dir);return true;}
+    }
+    if(event.type==='projectile'&&event.phase==='release'){
+      const kind=event.kind;
+      if(profile?.opening)return true;
+      const cel:Cel|undefined=kind==='shield'?'shield':kind==='hook'?'phoenix':
+        kind==='wave'?(event.element==='fire'?'phoenix':'tide'):
+          kind==='lance'?'ice':kind==='orb'?(event.element==='fire'?'phoenix':'stars'):undefined;
+      if(cel){
+        // Each shot still uses its actual position and contact body. A large
+        // release adds a swept accent behind the muzzle for only a few frames.
+        this.add(cel,x-dir*17,y,kind==='wave'?154:98,kind==='wave'?131:84,
+          .19,.82,dir,behindActors,-.16*dir,-dir*23,4,.24);
+        return true;
+      }
+    }
+    if(event.type==='projectile'&&event.phase==='arc'&&chainArts.has(id)&&event.targetX!==undefined){
+      const toY=(event.targetY??ground)-Number(event.data?.targetZ??64),dx=event.targetX-x,dy=toY-y;
+      const length=Math.hypot(dx,dy);
+      if(this.openingArc===id){
+        this.openingArc=undefined;
+        const feet=event.targetY??ground,h=clamp(feet-30,320,490);
+        this.add('lightning',event.targetX,feet-h*.47,267,h,.43,.98,dir,behindActors,0,0,0,.07);
+      }
+      if(length<8)return false;
+      this.add('lightning',(x+event.targetX)*.5,(y+toY)*.5,clamp(length*.46,67,147),length*1.15,.28,.99,1,
+        aboveActors,Math.atan2(dy,dx)+Math.PI/2,0,0,.035);
+      this.add('lightning',event.targetX,toY-52,153,231,.31,.75,dir,behindActors,.16*dir,0,-15,.13,.045);
+      return true;
+    }
+    return false;
+  }
+
+  update(dt:number,settings:VisualSettings):void{
+    const soft=settings.reducedFlash?.42:1;
+    for(const layer of this.pool){
+      if(layer.life===0)continue;
+      layer.age+=dt;
+      if(layer.age<0)continue;
+      if(layer.age>=layer.life){layer.life=0;layer.image.setVisible(false);continue;}
+      const t=layer.age/layer.life,advance=1-(1-t)*(1-t),fade=(1-t*t);
+      // A gentle ramp sustains the drawn lead-in, avoiding an extra bright
+      // wide shot when reduced flash is selected. No per-frame allocations.
+      const veil=settings.reducedFlash?Math.min(1,t*6+.38):Math.min(1,t*12+.80);
+      const spread=(!settings.reducedFlash||!layer.wake?1:.92)+advance*layer.growth;
+      const alpha=layer.opacity*soft*fade*veil;
+      layer.image.setVisible(settings.effects).setPosition(layer.x+layer.dx*advance,layer.y+layer.dy*advance)
+        .setDisplaySize(layer.width*spread,layer.height*spread).setRotation(layer.angle+layer.turn*advance);
+      if(layer.taper)layer.image.setAlpha(alpha*.10,alpha*.10,alpha,alpha);
+      else layer.image.setAlpha(alpha);
+    }
+  }
+
+  clear():void{
+    this.openingArc=undefined;
+    for(const layer of this.pool){layer.life=0;layer.image.setVisible(false);}
+  }
+  destroy():void{for(const layer of this.pool)layer.image.destroy();}
+}

@@ -9,7 +9,8 @@ import {combatBalance} from '../data/combatBalance';
 import {PROFESSIONS,type ProfessionId} from '../data/professions';
 import {bindProfessionSkill,isProfession} from './professionBars';
 import {enhanceGear,equipGear,grantGearLoot,salvageGear,unequipGear,type GearSlot,type GearState} from './gear';
-import {DELVE_BALANCE,VAULT_ID,delveDifficulty,delveDungeon,delveSpawns,isDelveMode,newDelve,scoreDelve,type DelveMode,type DelveRun,type VaultDungeon} from '../data/delves';
+import {acceptBoon,type VaultBoon} from '../data/vaultBoons';
+import {DELVE_BALANCE,VAULT_ID,isDelveReserveId,delveDifficulty,delveDungeon,deployDelve,isDelveMode,newDelve,scoreDelve,type DelveMode,type DelveRun,type VaultDungeon} from '../data/delves';
 
 const lampQuest='q1',lampDungeon='rootcourt',lampRoom='hollow';
 const rootTrialRoom='path',rootTrialMark='root_imprint_trial_closed',rootTrialUse='root_imprint_trial_used';
@@ -280,7 +281,7 @@ export class Campaign {
     if(vault){
       const existing=vault.rooms.get(r.key);
       if(existing)return existing;
-      const spawns=delveSpawns(vault.run,vault.dungeon,r);
+      const spawns=deployDelve(vault.run,vault.dungeon,r);
       vault.rooms.set(r.key,spawns);
       return spawns;
     }
@@ -298,13 +299,25 @@ export class Campaign {
     const slain=run.slain[run.room]||[];return this.allSpawns().filter(s=>!slain.includes(s.id));
   }
   recordKill(uid:string,definitionId?:string):boolean{
+    return this.recordKills([{uid,definitionId}])===1;
+  }
+  // Multi-target attacks resolve in order, but no UI can observe or save
+  // half of a single combat beat. Each foe still passes the same ledger checks.
+  recordKills(kills:readonly {uid:string;definitionId?:string}[]):number{
+    let credited=0;
+    for(const {uid,definitionId} of kills)if(this.creditKill(uid,definitionId))credited++;
+    if(credited)this.commit();
+    return credited;
+  }
+  private creditKill(uid:string,definitionId?:string):boolean{
     const st=this.state,run=st.run,d=this.currentDungeon(),r=this.currentRoom();
     if(!run||!d||!r||st.route!=='dungeon')return false;
     const spawns=this.allSpawns(),spawn=spawns.find(s=>s.id===uid);if(!spawn||definitionId&&spawn.definition.id!==definitionId)return false;
     const slain=run.slain[r.key]||(run.slain[r.key]=[]);if(slain.includes(uid))return false;
     if(r.waves&&spawns.some(s=>s.pack<spawn.pack&&!slain.includes(s.id)))return false;
     slain.push(uid);st.kills++;const e=spawn.definition,bounty=e.boss?d.bossXP:e.xp;
-    if(run.delve){
+    const reserve=!!run.delve&&isDelveReserveId(uid);
+    if(run.delve&&!reserve){
       const loot=grantGearLoot(st.gear,{runId:run.id,enemyId:uid,difficulty:run.difficulty,
         source:e.boss?'boss':e.elite?'elite':'ordinary'});
       st.gear=loot.gear;
@@ -317,15 +330,15 @@ export class Campaign {
       let prior=0;for(const member of spawns){if(member===spawn)break;prior+=member.definition[kind];}
       return Math.round((prior+e[kind])*factor)-Math.round(prior*factor);
     };
-    creditXP(st,r.rewardScale?cumulative('xp',r.rewardScale.xp*difficulty):Math.max(1,Math.floor(bounty*difficulty)),run.earned);
-    creditRunes(st,r.rewardScale?cumulative('reward',r.rewardScale.runes):e.reward,run.earned);
+    if(!reserve)creditXP(st,r.rewardScale?cumulative('xp',r.rewardScale.xp*difficulty):Math.max(1,Math.floor(bounty*difficulty)),run.earned);
+    if(!reserve)creditRunes(st,r.rewardScale?cumulative('reward',r.rewardScale.runes):e.reward,run.earned);
     const eliteDrop=e.elite||spawn.chief,secondDrop=slain.length===2;
     if(r.rewardScale&&!r.reinforcements){
       if(slain.length===Math.min(2,spawns.length))creditItem(st,d.salvage,1,run.earned);
-      this.commit();return true;
+      return true;
     }
     const reinforcement=r.waves&&r.reinforcements&&spawn.pack>0;
-    if(!reinforcement&&(eliteDrop||secondDrop)){
+    if(!run.delve&&!reinforcement&&(eliteDrop||secondDrop)){
       // The vestment room and rescued Echo have a distinct elite and room
       // drop. Keep both if that elite happens to be the second kill.
       const splitsLoot=(d.id===bellDungeon&&r.key===bellRoom)||(d.id===lampDungeon&&r.key===lampRoom&&this.seventhLampHome());
@@ -338,6 +351,11 @@ export class Campaign {
         st.delveRecords={...records,endlessBest:Math.max(records.endlessBest,run.delve.wave)};
       }else if(r.chief)this.settle('victory');
     }
+    return true;
+  }
+  chooseBoon(id:VaultBoon):boolean{
+    const {run,route}=this.state;
+    if(route!=='dungeon'||!run?.delve||!this.roomClear()||!acceptBoon(run,id))return false;
     this.commit();return true;
   }
   roomClear():boolean{
@@ -475,7 +493,7 @@ export class Campaign {
     const first=victory&&delve.mode==='dungeon'&&!st.claims['first:'+d.id];
     const bonusXP=victory?(delve.mode==='daily'?DELVE_BALANCE.dailyXP:first?DELVE_BALANCE.firstXP:DELVE_BALANCE.replayXP):0;
     const daily=delve.mode==='daily'&&victory?delve:undefined;
-    const delveScore=daily?scoreDelve({...r,kills:Object.values(r.slain).reduce((total,room)=>total+room.length,0)}):undefined;
+    const delveScore=daily?scoreDelve({...r,kills:Object.values(r.slain).reduce((total,room)=>total+room.filter(uid=>!isDelveReserveId(uid)).length,0)}):undefined;
     if(victory){
       if(first)st.claims['first:'+d.id]=true;
       st.clears[d.id]=(st.clears[d.id]||0)+1;

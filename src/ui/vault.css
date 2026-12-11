@@ -133,10 +133,10 @@
 .hud .hotbar .hot-slot::before,.hud .hotbar .hot-slot::after{content:'';pointer-events:none;position:absolute;inset:-5px;z-index:1;background:linear-gradient(135deg,#f4d8a5,#775733 18%,#f8e1bb);clip-path:polygon(0 0,20% 5%,9% 9%,5% 20%,0 0,100% 0,80% 5%,91% 9%,95% 20%,100% 0)}
 .hud .hotbar .hot-slot::after{transform:scaleY(-1)}
 .hud .hotbar .skill-icon{border:1px solid #171311;border-radius:1px}
-.hud .hotbar .hot-slot:last-of-type,.hud .hotbar .flask-slot{border-radius:50%}
-.hud .hotbar .hot-slot:last-of-type{width:85px;height:85px;margin:0 0 6px 6px}
-.hud .hotbar .hot-slot:last-of-type .skill-icon{border-radius:50%}
-.hud .hotbar .hot-slot:last-of-type::before,.hud .hotbar .hot-slot:last-of-type::after{clip-path:polygon(42% 8%,48% 4%,50% 0,52% 4%,58% 8%,50% 6%);inset:-7px}
+.hud .hotbar > [data-combat-slot="4"],.hud .hotbar .flask-slot{border-radius:50%}
+.hud .hotbar > [data-combat-slot="4"]{width:85px;height:85px;margin:0 0 6px 6px}
+.hud .hotbar > [data-combat-slot="4"] .skill-icon{border-radius:50%}
+.hud .hotbar > [data-combat-slot="4"]::before,.hud .hotbar > [data-combat-slot="4"]::after{clip-path:polygon(42% 8%,48% 4%,50% 0,52% 4%,58% 8%,50% 6%);inset:-7px}
 .hud .hotbar .flask-slot{width:58px;height:58px;background:radial-gradient(#422d1a,#0f0a07 63%,#9d8457);margin-right:6px}
 .hud .hotbar .flask-slot img{width:44px;height:44px}
 .hud .hotbar .flask-slot b{position:absolute;top:calc(100% + 15px);width:100%;left:0;color:#e7d5b1;font-size:12px}
@@ -144,7 +144,7 @@
 .hud .slot-title{top:calc(100% + 16px);white-space:nowrap;text-shadow:0 1px 3px #000}
 .hud .slot-title b{font:12px Ashen,serif;color:#f2e4c6}
 .hud .slot-title small{display:none}
-.hud .hot-slot:last-of-type .slot-title{left:-27px;right:-27px}
+.hud .hotbar > [data-combat-slot="4"] .slot-title{left:-27px;right:-27px}
 .hud .slot-readout{font-size:15px;right:3px;bottom:9px}
 .hud .hotbar .hot-slot.empty{background:linear-gradient(135deg,#171918,#272621);border-color:#937d58}
 .hud .boss-hud{background:radial-gradient(ellipse at top,#060506ad,transparent);padding:0 10px;text-shadow:0 2px 4px #000}

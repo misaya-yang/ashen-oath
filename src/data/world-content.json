@@ -506,38 +506,38 @@
           "foes": [
             {
               "type": "ashbone",
-              "x": 465,
-              "y": 440,
+              "x": 351,
+              "y": 439,
               "pack": 0
             },
             {
               "type": "ashbone",
-              "x": 531,
-              "y": 474,
-              "pack": 0
-            },
-            {
-              "type": "thornhound",
-              "x": 592,
-              "y": 432,
+              "x": 431,
+              "y": 392,
               "pack": 0
             },
             {
               "type": "thornhound",
-              "x": 835,
-              "y": 478,
+              "x": 453,
+              "y": 488,
+              "pack": 0
+            },
+            {
+              "type": "thornhound",
+              "x": 556,
+              "y": 477,
               "pack": 1
             },
             {
               "type": "ashbone",
-              "x": 903,
-              "y": 467,
+              "x": 564,
+              "y": 406,
               "pack": 1
             },
             {
               "type": "ashbone",
-              "x": 974,
-              "y": 497,
+              "x": 640,
+              "y": 451,
               "pack": 1
             }
           ],
@@ -579,56 +579,56 @@
           "foes": [
             {
               "type": "ashbone",
-              "x": 520,
-              "y": 468,
+              "x": 365,
+              "y": 454,
               "pack": 0
             },
             {
               "type": "cinderbow",
-              "x": 725,
-              "y": 393,
+              "x": 626,
+              "y": 391,
               "pack": 0
             },
             {
               "type": "thornhound",
-              "x": 577,
-              "y": 434,
+              "x": 478,
+              "y": 508,
               "pack": 0
             },
             {
               "type": "ashbone",
-              "x": 672,
-              "y": 468,
+              "x": 561,
+              "y": 448,
               "pack": 1
             },
             {
               "type": "thornhound",
-              "x": 731,
-              "y": 490,
+              "x": 588,
+              "y": 391,
               "pack": 1
             },
             {
               "type": "ashbone",
-              "x": 790,
-              "y": 440,
+              "x": 671,
+              "y": 505,
               "pack": 1
             },
             {
               "type": "ashbone",
-              "x": 983,
-              "y": 462,
+              "x": 662,
+              "y": 460,
               "pack": 2
             },
             {
               "type": "thornhound",
-              "x": 1041,
-              "y": 495,
+              "x": 735,
+              "y": 517,
               "pack": 2
             },
             {
               "type": "cinderbow",
-              "x": 1120,
-              "y": 408,
+              "x": 838,
+              "y": 409,
               "pack": 2
             }
           ],
@@ -658,32 +658,32 @@
           "foes": [
             {
               "type": "ashbone",
-              "x": 548,
-              "y": 420,
+              "x": 402,
+              "y": 413,
               "pack": 0
             },
             {
               "type": "thornhound",
-              "x": 608,
-              "y": 472,
+              "x": 493,
+              "y": 479,
               "pack": 0
             },
             {
               "type": "rootguard",
-              "x": 645,
-              "y": 439,
+              "x": 613,
+              "y": 437,
               "pack": 1
             },
             {
               "type": "ashbone",
-              "x": 752,
-              "y": 492,
+              "x": 692,
+              "y": 505,
               "pack": 1
             },
             {
               "type": "ashbone",
-              "x": 703,
-              "y": 458,
+              "x": 722,
+              "y": 389,
               "pack": 1
             }
           ],
@@ -763,55 +763,55 @@
           "foes": [
             {
               "type": "thornhound",
-              "x": 530,
-              "y": 505,
+              "x": 434,
+              "y": 501,
               "pack": 0
             },
             {
               "type": "cinderbow",
-              "x": 770,
-              "y": 384,
+              "x": 631,
+              "y": 390,
               "pack": 0
             },
             {
               "type": "ashbone",
-              "x": 581,
-              "y": 455,
+              "x": 370,
+              "y": 443,
               "pack": 0
             },
             {
               "type": "ashbone",
-              "x": 646,
+              "x": 547,
               "y": 454,
               "pack": 1
             },
             {
               "type": "thornhound",
-              "x": 701,
-              "y": 475,
+              "x": 592,
+              "y": 501,
               "pack": 1
             },
             {
               "type": "ashbone",
-              "x": 764,
-              "y": 432,
+              "x": 655,
+              "y": 405,
               "pack": 1
             },
             {
               "type": "cinderbow",
-              "x": 1100,
+              "x": 902,
               "y": 393,
               "pack": 2
             },
             {
               "type": "ashbone",
-              "x": 920,
-              "y": 460,
+              "x": 711,
+              "y": 462,
               "pack": 2
             },
             {
               "type": "thornhound",
-              "x": 976,
+              "x": 786,
               "y": 505,
               "pack": 2
             }
@@ -841,32 +841,32 @@
           "foes": [
             {
               "type": "ashbone",
-              "x": 605,
-              "y": 425,
+              "x": 423,
+              "y": 423,
               "pack": 0
             },
             {
               "type": "thornhound",
-              "x": 650,
+              "x": 487,
+              "y": 477,
+              "pack": 0
+            },
+            {
+              "type": "ashbone",
+              "x": 623,
               "y": 455,
-              "pack": 0
-            },
-            {
-              "type": "ashbone",
-              "x": 730,
-              "y": 483,
               "pack": 1
             },
             {
               "type": "ashbone",
-              "x": 789,
-              "y": 459,
+              "x": 677,
+              "y": 398,
               "pack": 1
             },
             {
               "type": "thornhound",
-              "x": 860,
-              "y": 493,
+              "x": 710,
+              "y": 505,
               "pack": 1
             }
           ],

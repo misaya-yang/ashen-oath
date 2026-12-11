@@ -1,5 +1,6 @@
 import type {BellTone} from '../data/bellScore';
 import {migrateSkillSlots} from '../domain/skillSlots';
+import {vaultStorage} from '../save/storage';
 import { Campaign } from '../domain/Campaign';
 import {PROFESSIONS,type ProfessionId} from '../data/professions';
 import type {DelveMode} from '../data/delves';
@@ -7,7 +8,7 @@ import {gearName} from '../domain/gear';
 import { content } from '../data/content';
 import type { CampaignState } from '../domain/types';
 import type { ClassId, CombatEvent, CombatPort, CombatSnapshot, Difficulty } from '../shared/types';
-import { InputController, type UiCommand, BINDINGS } from './combat/bindings';
+import { InputController, type UiCommand, BINDINGS, skillControls } from './combat/bindings';
 
 export type PanelKind = 'pause'|'skills'|'inventory'|'gear'|'dialogue'|'journal'|'shop'|'help'|'lore'|'ending'|'route'|'classes'|'confirm-new';
 export interface Panel {id:number;kind:PanelKind;subject?:string}
@@ -97,7 +98,14 @@ class Runtime {
   if(profession)campaign.switchProfession(profession);
   this.useCampaign(campaign);this.clearPanels();this.view.screen='play';this.navigate('Town');
  }
- continue(){const saved=Campaign.load();if(!saved){this.toast('没有可继续的旅程。');return;}this.training=false;this.useCampaign(saved);this.clearPanels();this.route();}
+ startVault(classId:ClassId,difficulty:Difficulty,profession?:ProfessionId){
+  if(this.transitioning||this.view.screen!=='title')return;
+  const fresh=Campaign.newGame(classId,difficulty,vaultStorage());
+  if(profession)fresh.switchProfession(profession);
+  if(!fresh.enterDelve('dungeon',difficulty))return;
+  this.training=false;this.returnCampaign=null;this.useCampaign(fresh);this.clearPanels();this.route();
+ }
+ continue(vault=false){const saved=vault?Campaign.load(vaultStorage()):Campaign.load();if(!saved){this.toast('没有可继续的旅程。');return;}this.training=false;this.useCampaign(saved);this.clearPanels();this.route();}
  route(){if(!this.campaign)return;const route=this.campaign.state.route;this.view.screen=route==='results'?'results':'play';this.navigate(route==='town'?'Town':route==='results'?'Results':'Dungeon');}
  navigate(key:string,throughDoor=false){
   if(this.transitioning)return;
@@ -164,7 +172,7 @@ class Runtime {
   if(throughDoor)this.input?.clearRoomActions();else this.input?.clear();
  }
  act(operation:()=>boolean|void,success?:string){const result=operation();if(result===false){this.toast('条件尚未满足，请查看所需等级、物品或任务。');return false;}this.combat?.applyLoadout(this.campaign!.getLoadout(this.training));this.sceneBridge?.refresh?.();if(success)this.toast(success);this.publish();return true;}
- cast(slot:number){if(slot>=0&&slot<5)this.input?.trigger(('slot'+slot) as 'slot0');}
+ cast(slot:number){const control=skillControls[slot];if(control)this.input?.trigger(control);}
  heal(){this.input?.trigger('heal');}
  startTraining(classId:ClassId,lightChain=false,profession?:ProfessionId){
   this.sceneBridge?.checkpoint();this.returnCampaign=this.view.screen==='title'?null:this.campaign;
@@ -238,7 +246,8 @@ class Runtime {
   return true;
  }
  handleCombat(events:CombatEvent[],dt:number,intendedTravel:number,frame?:CombatSnapshot){
-  this.combatLog.push(...events.map(e=>({...e})));if(this.combatLog.length>512)this.combatLog.splice(0,this.combatLog.length-512);
+  for(const e of events)this.combatLog.push({...e});
+  if(this.combatLog.length>512)this.combatLog.splice(0,this.combatLog.length-512);
   const c=this.campaign,sim=this.combat;if(!c||!sim)return;
   const battle=frame??sim.snapshot,{player,enemies,combo}=battle;
   let mirrorChanged=this.view.combat?.mirrorCounter!==battle.mirrorCounter||
@@ -278,20 +287,27 @@ class Runtime {
    if(event.type==='parry'||event.type==='action'&&(
     event.phase==='start'&&['dodge','mage_blink'].includes(move)||
     event.phase==='blink'&&['rime_step','storm_step'].includes(move)))c.markTutorial('evade');
-   if(event.type==='action'&&event.phase==='start'&&(content.skills[move]?.kind==='active'||
+   if(event.type==='action'&&event.phase==='start'&&(content.skills[move]?.kind==='active'||sim.auxiliaryArts?.some(skill=>skill.id===move)||
      c.state.profession&&PROFESSIONS[c.state.profession].skills.some(s=>s.id===move)))c.markTutorial('skill');
   }
-  const before=c.state.level,taken=events.reduce((sum,event)=>sum+(event.type==='hit'&&event.targetId===sim.snapshot.player.uid?event.amount||0:0),0);
+  const before=c.state.level,taken=events.reduce((sum,event)=>sum+(event.type==='hit'&&event.targetId===player.uid?event.amount||0:0),0);
   c.updateMetrics(dt,combo,taken);
+  let kills:{uid:string;definitionId?:string}[]|undefined;
   for(const event of events){
-   if(event.type==='kill'&&event.targetId){
-    const actor=enemies.find(e=>e.uid===event.targetId),count=c.state.gear?.items.length??0;
-    if(c.recordKill(event.targetId,actor?.definitionId)){
-     const item=c.state.gear?.items[count];
-     if(item)this.toast('拾获 '+gearName(item)+' · 行囊中查看');
-    }
+   if(event.type==='player-death'){
+    if(kills){c.recordKills(kills);kills=undefined;}
+    c.finishRun('death');break;
    }
-   if(event.type==='player-death')c.finishRun('death');
+   if(event.type==='kill'&&event.targetId){
+    const actor=enemies.find(e=>e.uid===event.targetId);
+    (kills??=[]).push({uid:event.targetId,definitionId:actor?.definitionId});
+   }
+  }
+  if(kills){
+   const prior=c.state.gear?.items.length??0;
+   c.recordKills(kills);
+   const items=c.state.gear?.items;
+   if(items&&items.length>prior)this.toast('拾获 '+(items.length>prior+1?(items.length-prior)+' 件遗物':gearName(items[prior]))+' · 行囊中查看');
   }
   if(c.state.level>before){sim.applyLoadout(c.getLoadout());this.toast('誓阶 '+before+' → '+c.state.level+' · 获得 '+(c.state.level-before)+(c.state.profession?' 悟点，按 N 查看招式':' 悟点，按 N 学习新传承'));}
   if(mirrorChanged||bossBeat||this.view.groundLesson!==groundLesson)this.publish(); // Read branches and boss commitments on their real beat, not the 90ms HUD throttle.

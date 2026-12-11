@@ -34,7 +34,7 @@ export function tideDirectionReadout(boss:Pick<ActorViewState,'definitionId'|'ui
     (boss.statuses.breakGuard>0&&boss.stagger>0))return null;
  const own=zones.filter(z=>z.owner===boss.uid&&z.life>0);
  const lead=own.find(z=>z.tideCue==='lead');
- if(lead)return lead.delay>0&&lead.delay<=1.65?'潮印 · 先离开红圈':null;
+ if(lead)return lead.delay>0&&lead.delay<=1.65?'潮印 · 先离开浪区':null;
  const eye=own.find(z=>z.tideCue==='eye');
  return eye&&eye.delay>0&&eye.delay<=1.65?'回到青眼中心 · 争取反击':null;
 }

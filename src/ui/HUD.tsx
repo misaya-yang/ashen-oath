@@ -1,3 +1,4 @@
+import {VaultDraft} from './VaultDraft';
 import {BloodMoon} from './BloodMoon';
 import {executionOpening,executionTarget} from '../game/combat/execution';
 import {comboGrade} from '../data/balance';
@@ -44,7 +45,7 @@ export function HUD({view,nativeCombat=false}:{view:UiState;nativeCombat?:boolea
  const firstStance=s.classId==='swordsman'&&firstClothLead&&remaining>0&&view.scene==='Dungeon'&&
    !view.training&&view.focused&&!view.panels.length&&!p.dead&&!charge&&!view.combat?.hitstop&&
    (view.combat?.time??99)<12;
- const learnedJ=s.profession?null:view.groundLesson==='chase'?(nativeCombat?'第四刀挑空 · 跳追后接轻击':'第四刀挑空 · 松方向按 '+label('jump','KeyK')+' 追，再接 '+label('light','KeyJ'))
+ const learnedJ=s.profession||!remaining||awaiting?null:view.groundLesson==='chase'?(nativeCombat?'第四刀挑空 · 跳追后接轻击':'第四刀挑空 · 松方向按 '+label('jump','KeyK')+' 追，再接 '+label('light','KeyJ'))
   :view.groundLesson==='link'?(nativeCombat?'命中 · 再按轻击或接技能':'命中 · 再按 '+label('light','KeyJ')+' 连段'+(boundSkillKey(book,'cinder_slash')?'，或 '+boundSkillKey(book,'cinder_slash')+' 接余烬斩':' / 接技能'))
   :view.groundLesson==='miss'?'空挥 · 先对齐再轻击':null;
  const firstRead=firstClothLead&&remaining>0&&view.scene==='Dungeon'&&!view.training&&view.focused&&
@@ -84,6 +85,7 @@ export function HUD({view,nativeCombat=false}:{view:UiState;nativeCombat?:boolea
  const nextLesson=!view.training&&!s.run?.delve?content.tutorial.find(t=>!s.tutorial.includes(t.id)):null;
  const lessonTitle=nextLesson?.id==='move'&&r?'移动并调整站位':nextLesson?.id==='result'&&r?(r.chief?'击败首领，带回誓印':'清场后进入下一间'):nextLesson?.title;
  return <div className="hud">
+  <VaultDraft view={view} native={nativeCombat}/>
   <BloodMoon combat={view.combat} keyLabel={nativeCombat?'觉醒':label('slot4','Space')}
     manualKeys={nativeCombat?['↑','↓','轻击']:[label('up','KeyW'),label('down','KeyS'),label('light','KeyJ')]}/>
   <section className={'player-hud '+s.classId}><div className="level-medallion">

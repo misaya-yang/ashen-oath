@@ -1,0 +1,32 @@
+.hud .vault-draft{position:absolute;top:129px;left:50%;width:842px;transform:translateX(-50%);pointer-events:auto;text-shadow:0 1px 5px #000}
+.draft-heading{display:flex;align-items:center;justify-content:center;gap:14px;color:#f4dcac;margin:0 auto 7px;background:linear-gradient(90deg,transparent,#0c111cd9 33%,#0c111cd9 67%,transparent);height:34px}
+.draft-heading b{font:19px Ashen,serif;letter-spacing:4px}
+.draft-heading span{font-size:13px;color:#ccc0aa}
+.draft-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.draft-choices button{position:relative;display:flex;gap:6px;align-items:center;min-height:100px;text-align:left;padding:10px 14px 10px 2px;color:var(--hue);border:1px solid #a98b5e;border-radius:1px;background:radial-gradient(ellipse at left,color-mix(in srgb,var(--hue) 15%,transparent),transparent 68%),linear-gradient(115deg,#161822fa,#090e17fa);box-shadow:0 7px 17px #06061280,inset 0 0 0 3px #0b0c0e,inset 0 0 0 4px #8d73454a}
+.draft-choices button:is(:hover,:focus-visible){transform:translateY(-3px);border-color:var(--hue);box-shadow:0 0 16px color-mix(in srgb,var(--hue) 35%,transparent),inset 0 0 24px #89685238}
+.draft-choices i,.vault-boons i{display:block;flex:none;background:url('/assets/vault/crescendo.webp') no-repeat;background-size:400% 300%;width:77px;height:77px}
+.draft-choices span{display:block;flex:1;line-height:1.15}
+.draft-choices b{font:21px Ashen,serif;letter-spacing:3px}
+.draft-choices em{font:12px Ashen,serif;color:#d3be99;margin-left:9px}
+.draft-choices small{display:block;margin-top:5px;font-size:13px;line-height:1.55;color:#e5dfd2}
+.draft-choices kbd{float:right;color:#efdbac}
+.hud .vault-boons{position:absolute;right:21px;top:124px;display:flex;gap:8px;pointer-events:auto}
+.vault-boons span{display:flex;align-items:center;gap:3px;font:13px Ashen,serif;color:#ffeaca;text-shadow:0 1px 4px #000;background:linear-gradient(90deg,#080b10a6,transparent);padding-right:4px}
+.vault-boons i{width:29px;height:29px}
+.ui-root .title-screen .title-copy{top:65px}
+.title-screen .title-actions #quickVault{height:63px;flex-direction:column;align-items:center;display:flex;gap:3px;position:relative}
+.title-actions #quickVault b{font:600 21px Ashen,serif;letter-spacing:4px}
+.title-actions #quickVault small{font:12px Ashen,serif;letter-spacing:2px}
+.title-screen .title-actions #quickVault::after,.title-screen .title-actions #quickVault::before{top:27px}
+.title-screen .title-copy .title-story{margin-bottom:22px}
+.title-screen .title-copy .title-footer{margin-top:20px}
+.path-select .quick-vault-actions{display:flex;justify-content:flex-end;gap:12px}
+.title-screen .title-actions #quickVault small{color:#493014;max-width:none;white-space:nowrap}
+.ui-root .hud:has(.vault-draft) .combo-counter{top:315px}
+.ui-root .hud:has(.vault-draft) .blood-moon-hud{top:17px}
+.ui-root .hud:has(.vault-draft) .encounter-hud{display:none}
+.ui-root:has(.vault-draft) .toast{top:auto;bottom:144px;padding:5px 17px;font:14px Ashen,serif}
+.hud .vault-draft{top:151px;z-index:6;width:824px}
+.vault-draft .draft-choices button{border-color:color-mix(in srgb,var(--hue) 65%,#897765)}
+.ui-root:has(.vault-draft) .vault-boons{top:117px}

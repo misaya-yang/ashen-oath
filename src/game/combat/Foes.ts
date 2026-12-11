@@ -91,7 +91,7 @@ export class Foes {
         {...m,kind:'combo' as const,hits:2,interval:.39,active:.55,recovery:.79}:m)}:source;
     Object.assign(a,{name:d.name,definitionId:d.id,visualId:d.visualId,hp:d.hp,maxHp:d.hp,poise:d.poise,maxPoise:d.poise,
       boss:!!d.boss,elite:!!d.elite||!!s.chief,tier:d.tier,enemyRole:d.kind,affixes:d.affixes,phaseName:d.phaseName,
-      color:d.color,scale:d.scale||1,dir:-1,z:d.altitude||0});
+      windupCue:d.windupCue,color:d.color,scale:d.scale||1,dir:-1,z:d.altitude||0});
     a.previous=foot(a);a.statuses.pack=s.pack;if(temp)a.statuses.temporary=1;
     if(this.config.waves&&s.pack>0&&!temp){
       a.statuses.entering=WAVE_ENTER_SECONDS;
@@ -221,22 +221,44 @@ export class Foes {
         this.searchForHiddenPlayer(a,def,dt,time);
         continue;
       }
-      const player=this.arena.player,distance=Math.hypot(player.x-a.x,(player.y-a.y)*1.6);
-      const plan=graph&&time>=graph.readyAt?(graph.queued??graph.brain.choose(time,a.phase,distance,
-        def.reinforcement?move=>observation.canSummon===true||!move.beats.some(beat=>beat.attack==='summon'):undefined)):undefined;
-      if(graph){
+      const player=this.arena.player;
+      if(graph&&def.graph){
+        const dx=player.x-a.x,dy=player.y-a.y,distance=Math.hypot(dx,dy*1.6);
+        const laneAware=!!def.graph.liveness;
+        let needsAlignment=false;
+        const ready=time>=graph.readyAt;
+        const plan=ready?(graph.queued??graph.brain.choose(time,a.phase,distance,move=>{
+          const lead=move.beats.find(beat=>beat.id===move.starts);
+          if(!lead||lead.attack==='summon'&&def.reinforcement&&observation.canSummon!==true)return false;
+          // A free-standing player can be within radial range but above
+          // or below every pixel of the opening swing. The boss walks the
+          // lane in that case. Already queued beats still commit as authored.
+          if(laneAware&&(lead.attack==='melee'||lead.attack==='combo')&&Math.abs(dy)>lead.depth){
+            needsAlignment=true;
+            return false;
+          }
+          return true;
+        })):undefined;
         if(plan){
           graph.queued=undefined;this.startGraphBeat(a,plan,dt);continue;
         }
-        // Approach when there is no viable node; the graph owns every commitment.
-        const dx=player.x-a.x,dy=player.y-a.y;
+        // Close longitudinal distance or step into the fight's depth lane.
+        // During the latter, hold x rather than following the player on top
+        // of their silhouette while waiting for the next ready move.
         a.dir=direction(dx,a.dir);
-        const moving=distance>(def.graph?.liveness?.approach??114)&&time>=graph.readyAt;
+        const approach=def.graph.liveness?.approach??114;
+        const align=needsAlignment&&Math.abs(dx)<approach;
+        const moving=ready&&(align||distance>approach);
         if(moving){
-          const speed=def.speed*(a.phase===2?(def.graph?.phaseTwo?.speed??1):1);
-          a.x=clamp(a.x+dx/(distance||1)*speed*dt,38,this.arena.width-38);
-          a.y=clamp(a.y+dy/(distance||1)*speed*dt,332,566);
+          const step=def.speed*(a.phase===2?(def.graph.phaseTwo?.speed??1):1)*dt;
+          if(align){
+            a.y+=Math.sign(dy)*Math.min(Math.abs(dy),step);
+          }else{
+            a.x=clamp(a.x+dx/(distance||1)*step,38,this.arena.width-38);
+            a.y=clamp(a.y+dy/(distance||1)*step,332,566);
+          }
         }
+        a.aiState=moving?(align?'调整攻击线路':'逼近'):'observe';
         pose(a,moving?'run':'idle');continue;
       }
       const choice=this.director.decide(observation,def);

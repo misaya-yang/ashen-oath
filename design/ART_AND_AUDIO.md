@@ -200,3 +200,18 @@ Canvas 粒子覆盖剑弧、火星、冲击环、弹反星芒、治疗微光、�
 ### 职业动作、首领破势与血月
 
 五张 `assets/vault/actions/` 图集共 80 格，分别对应惩戒圣骑、幽影刺客、铁壁守卫、狂怒祭司和元素魔导士。游戏按角色加载当前职业的一张，出手位置与朝向共用人物配准表。首领破势和进攻分开使用 `assets/vault/boss-poses.webp` 中的两行。觉醒、血月和血月快捷栏图标共用 `assets/vault/invocations.webp`。所有图集均由 OpenAI 内置 Image Gen 生成，[生成文件、提示词与使用条款](../LICENSES/vault-discipline-art.md) 可供核对。招架、危招和爆炸沿用原有采样与合成音轨，本轮没有引入音频文件。
+
+### 暮灯地窟 · 2026-12-10 实机复查
+
+- `assets/vault/crescendo.webp` 提供十二幅技能绘画，Phaser 复用 30 个精灵分时绘制。赐福面板从同一图集读取六幅图标，技能来源、起手、命中与终结的位置由战斗事件给出。
+- `assets/vault/omens.webp` 提供三种入场裂隙、陷阱铜灯、弧形笔触和潮水白沫。入场可复用十二张精灵。安全区的边线仍与判定重合。
+- `assets/vault/lagoon.webp`、`belfry.webp`、`apse.webp` 和原有中殿交替出现。地窟远景按镜头位移的 34% 移动，铺地与角色脚底保持世界坐标一致。
+- 原版剑士、法师的六项副栏招式沿用各自对应的旧动作与图标。七职业继续使用已有声轨。此轮未引入音频或运行时依赖。
+
+### 连段与大型技能演出
+
+内置 Image Gen 生成的 [职业幻象图集](../assets/vault/apparitions.webp) 含 6 幅 512 × 512 的透明画格。圣翼、影鸦、冰峰、狮城、熔岩和水龙用于招式开场、真实命中脉冲和终结瞬间。[完整提示词、来源与使用条款](../LICENSES/vault-apparitions.md) 已登记。地裂复用现有 `cast-and-quake.webp` 的手绘裂缝，弹道尾迹采样实际飞行位置。角色的姿势重排使用原职业图集及注册挂点。
+
+技能配色、轮廓与动作分组在 `src/game/vfx/skillChoreography.ts`。技能绘制复用 40 个图层，弹道尾迹复用 22 条轨迹。降低闪光和精简特效设置仍可使用。九种职业技能释放音由 `src/game/audio/Soundscape.ts` 按发招类型合成，命中仍使用真实接触事件。
+
+来源、分格和使用许可见 [地窟新增素材](../LICENSES/vault-surge.md)。

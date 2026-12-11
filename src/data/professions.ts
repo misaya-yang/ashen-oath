@@ -17,6 +17,16 @@ export const PROFESSION_RULES={
   guardian:{parryWindow:.26,returnDamage:.82,returningShieldRadius:22,airborneTargetDepth:70,shieldCruiseZ:52,unarmedDamage:.68,unarmedPoise:.44,unarmedReach:.72,unarmedTravel:.78,withoutShieldGuard:.095,awakeningWardFraction:.32,awakeningWardTime:4.2},
   paladin:{finisher:1.14,parryHeal:.03,crossDelay:.13,crossDamage:[.56,.44],crossAngle:34},
   elementalist:{aimDepth:74,torsoRatio:.51,minimumAimZ:21,awakeningElements:['fire','frost','lightning','fire','arcane']},
+  activeArts:{
+    reachFallback:235,zoneTail:.25,depthScale:1.65,standardHeight:155,
+    follow:{delay:.19,height:150,share:.43,knock:50},
+    launchWake:{advance:146,ratio:.43,delay:.14,height:125,knock:38},
+    chargeWake:{advance:.87,delay:.19,ratio:.31},
+    wardRupture:{ratio:.57,absorbThreshold:.07,delay:.09},
+    quake:{step:108,falloff:[1,.76,.54],shares:[.78,.33,.25],interval:.16,tailKnock:91},
+    collapse:{leadFraction:.62,share:.43,height:130,extraKnock:104,lightKnock:5,maxDisplacement:14},
+    relay:{share:.30,delay:.23,height:165},
+  },
   contact:{
     shield:{hand:.22,tip:.94,height:54,endHeight:78,padding:15},
     hammer:{hand:.48,tip:1,height:123,endHeight:20,padding:11},
@@ -117,10 +127,10 @@ export const PROFESSIONS={
       ['引烬','rise',.10,122,1.06,{launch:375}],['裁环','wheel',.082,146,1.20],
       ['断禁','heavy',.14,154,1.48,{travel:32,poise:45,knock:182,slam:true,heavyContact:true}]
     ],[
-      ['rise','举誓裂刃','近身挑起敌人，打开追击窗口。','launch',{power:1.54,launch:420,range:142}],
-      ['flame','燃誓裂波','斩出贯穿前方的圣火。','wave',{power:1.36,element:'fire',range:519,speed:760,pierce:8,burn:2.1,cooldown:4}],
-      ['vortex','裁罪轮','旋起圣焰，将附近杂兵拉向中心。','vortex',{power:2.30,radius:178,pull:168,hits:4,interval:.18,duration:.83,cooldown:7}],
-      ['charge','破令冲锋','向前突入，以三次斩击切开阵型。','dash',{power:1.46,range:123,distance:206,poiseDamage:38,cooldown:5}],
+      ['rise','举誓裂刃','圣刃挑空，刃势随后扫到更前方。','launch',{style:'launch-wake',power:1.54,launch:420,range:142,radius:178}],
+      ['flame','燃誓裂波','斩出贯穿圣火，首个受击点延迟爆燃。','wave',{style:'impact-wake',power:1.36,element:'fire',range:559,speed:760,pierce:8,burn:2.1,radius:157,cooldown:4}],
+      ['vortex','裁罪轮','先聚拢杂兵，随后以收束爆发推开敌人。','profession-collapse',{style:'near-center',element:'fire',power:2.30,radius:220,pull:275,hits:4,interval:.19,duration:.90,cooldown:7}],
+      ['charge','破令冲锋','以连斩突入，身后留下迟发圣焰。','dash',{style:'charge-wake',element:'fire',power:1.46,range:154,distance:230,radius:150,poiseDamage:38,cooldown:5}],
       ['fall','天刑坠刃','由空中落下，震裂脚下地面。','plunge',{power:2.15,radius:168,airBonus:.40,poiseDamage:54,cooldown:7}],
       ['cross','交焰裁线','两束灼热斩线压过战场。','profession-cross',{power:2.04,element:'fire',range:485,width:60,poiseDamage:38,cooldown:6}],
       ['blessing','持烬圣祝','立下圣焰誓旗，为近处战斗提供护持和增伤。','profession-stance',{power:1.23,duration:6,cooldown:8}],
@@ -133,13 +143,13 @@ export const PROFESSIONS={
       ['反刺','back',.060,110,.92],['残月','wheel',.057,125,1.09],
       ['影尾','back',.068,134,1.24,{travel:26,poise:21,knock:73}]
     ],[
-      ['rise','影牙挑空','双刃挑起近前敌人。','launch',{power:1.28,range:123,launch:410,cooldown:4}],
-      ['backstab','无烛背袭','潜行越过目标，从背后出刃，潜行持续到时限或受击。','profession-shadow',{power:1.85,range:230,poiseDamage:28,cooldown:6}],
-      ['lotus','暗刃重莲','暗刃成环，吸拢周围敌人。','vortex',{power:2.28,radius:149,pull:148,hits:6,interval:.105,duration:.70,cooldown:6}],
-      ['decoy','遗影连斩','派出遗影追逐敌人，协同攻击，至多连击四次。','profession-echo',{power:1.93,element:'arcane',style:'shadow-echo',radius:130,range:320,hits:4,delay:.21,interval:.42,duration:2.1,cooldown:7}],
+      ['rise','影牙挑空','挑空近敌，延迟影刃会切入后排。','launch',{style:'launch-wake',element:'arcane',power:1.28,range:132,radius:151,launch:410,cooldown:4}],
+      ['backstab','无烛背袭','潜行越过目标，从背后出刃，留下一道延迟回切。潜行持续到时限或受击。','profession-shadow',{style:'impact-wake',power:1.85,range:292,radius:131,poiseDamage:28,cooldown:6}],
+      ['lotus','暗刃重莲','暗刃连绞将目标卷入中心，末段交叉斩击。','profession-collapse',{style:'near-center',element:'arcane',power:2.28,radius:190,pull:320,hits:6,interval:.105,duration:.78,cooldown:6}],
+      ['decoy','遗影连斩','派出遗影追逐敌人，协同攻击，至多连击四次。','profession-echo',{power:1.93,element:'arcane',style:'shadow-echo',radius:153,range:390,hits:4,delay:.21,interval:.42,duration:2.1,cooldown:7}],
       ['flurry','幻潮连步','沿地面疾驰，分三次切过目标。','dash',{power:1.65,range:98,distance:205,cooldown:5}],
       ['fan','冷影飞锋','散射五柄锋刃压制前方。','fan',{power:1.57,range:393,speed:800,pierce:2,hits:5,spread:.091,cooldown:5}],
-      ['cross','绝影交裁','近身交叉剖斩，击穿正面防御。','thrust',{power:2.42,range:147,width:54,poiseDamage:55,cooldown:8}],
+      ['cross','绝影交裁','两道交叉刃波贯穿前排，击穿正面防御。','thrust',{power:2.42,range:210,width:54,waveHeight:138,poiseDamage:55,cooldown:8}],
       ['awakening','幽影 · 无烛回廊','将整条战线拖入影刃杀阵。','ultimate',{power:6.1,poiseDamage:123,element:'arcane',stamina:22}]
     ]),
   guardian:define('guardian','铁壁守卫','四段重盾，格挡反击并投出独立飞盾。','swordsman','#ffe4a9',
@@ -149,10 +159,10 @@ export const PROFESSIONS={
       ['撞钟','rise',.101,117,1.19,{launch:300,travel:32,poise:32}],
       ['撞城','heavy',.155,150,1.61,{travel:27,poise:64,knock:185,slam:true,heavyContact:true}]
     ],[
-      ['crush','壁门震击','以硬盾挑空并打出高架势伤害。','launch',{power:1.50,range:134,launch:326,poiseDamage:55,cooldown:4}],
-      ['wall','刻光壁垒','以圣纹护体，吸收一段伤害。','ward',{wardFraction:.28,duration:4,cooldown:7}],
-      ['ram','铁壁攻城','顶盾连续冲撞，施展期间获得霸体。','dash',{power:1.66,superArmor:.68,distance:220,range:115,poiseDamage:46}],
-      ['fault','盾根脉冲','盾根引发地裂，将近敌聚拢。','vortex',{power:2.13,radius:154,pull:120,hits:3,interval:.17,duration:.60,poiseDamage:48,cooldown:6}],
+      ['crush','壁门震击','盾撞挑空，紧接着一阵前方冲击。','launch',{style:'launch-wake',element:'physical',power:1.50,range:141,radius:190,launch:326,poiseDamage:55,cooldown:4}],
+      ['wall','刻光壁垒','护盾吸收重击后反震周围敌人，每次施法至多反震一次。','ward',{style:'ward-rupture',radius:204,power:1.30,poiseDamage:44,wardFraction:.28,duration:4,cooldown:7}],
+      ['ram','铁壁攻城','顶盾压过敌阵，霸体冲锋后再爆开一层冲击。','dash',{style:'charge-wake',element:'physical',power:1.66,superArmor:.68,distance:250,range:145,radius:180,poiseDamage:46}],
+      ['fault','盾根脉冲','三道地裂依次向前推进，后续冲击把敌人压出近身空间。','profession-fronts',{element:'physical',power:2.13,range:342,radius:172,hits:3,interval:.16,duration:.72,poiseDamage:48,cooldown:6}],
       ['reflect','逆击圣壁','摆开攻架，格挡时打出反伤。','counter',{power:1.70,duration:.67,cooldown:6}],
       ['boomerang','轮壁飞盾','脱手盾飞出后盾击变弱。回程可再次穿击，接盾恢复。','profession-shield',{power:2.30,range:480,speed:731,pierce:12,poiseDamage:54,cooldown:7}],
       ['drop','天垒落印','落下一枚重盾，击退攻击点周围敌人。','meteor',{power:2.58,radius:176,range:364,hits:1,poiseDamage:60,cooldown:8}],
@@ -165,10 +175,10 @@ export const PROFESSIONS={
       ['锤上','rise',.102,139,1.18,{launch:305,poise:26}],
       ['落砧','heavy',.183,174,1.61,{travel:20,poise:52,knock:192,slam:true,heavyContact:true}]
     ],[
-      ['quake','裂殿之锤','重锤落在前方，正面地裂能击倒敌人。','profession-quake',{power:1.85,radius:139,poiseDamage:48,cooldown:5}],
-      ['hook','狱链回拽','射出炽热铁链，把远敌拉入锤距。','projectile',{style:'hook',element:'fire',power:1.60,range:396,pull:176,speed:810,cooldown:5}],
-      ['shoulder','狂怒肩撞','裹挟怒火冲撞敌阵。','dash',{power:1.52,range:103,distance:163,superArmor:.64,poiseDamage:48,cooldown:5}],
-      ['banner','焚铭战旗','插下战旗，站在附近获得增伤与护盾。','profession-stance',{power:1.23,duration:6,cooldown:8}],
+      ['quake','裂殿之锤','重锤击倒近敌，地裂继续向前分两段推进。','profession-quake',{style:'quake-fronts',element:'physical',power:1.85,radius:172,poiseDamage:48,cooldown:5}],
+      ['hook','狱链回拽','射出炽热铁链，贯穿并把同线远敌拖入锤距。','projectile',{style:'hook',element:'fire',power:1.45,range:498,pierce:3,pull:176,speed:855,cooldown:5}],
+      ['shoulder','狂怒肩撞','霸体撞开近敌，落步在前方引发第二道冲击。','dash',{style:'charge-wake',element:'fire',power:1.52,range:131,distance:188,radius:155,superArmor:.64,poiseDamage:48,cooldown:5}],
+      ['banner','焚铭战旗','战旗先震退周围敌人，站在附近持续获得增伤与护盾。','profession-stance',{style:'banner-impact',radius:197,power:1.23,duration:6,cooldown:8}],
       ['meteor','陨锤跳劈','砸向落点，短暂震开围攻者。','meteor',{power:2.25,range:390,radius:163,poiseDamage:57,cooldown:7}],
       ['rage','血誓狂化','支付生命进入狂化，攻击和嗜血更强，期间也承受更多伤害。','profession-fury',{power:1.25,duration:5.25,cooldown:8}],
       ['spin','血辙连环','旋挥链锤，边移动边清扫身边敌人。','spin',{power:2.34,hits:5,interval:.125,duration:.69,radius:169,poiseDamage:39,cooldown:7}],
@@ -180,10 +190,10 @@ export const PROFESSIONS={
       ['焰种','cut',.065,410,.73],['霜弦','back',.074,470,.65],
       ['引雷','thrust',.079,500,.92],['星引','wheel',.091,460,1.10]
     ],[
-      ['orb','熔辉陨球','火球撞击后爆开。','orb',{power:1.52,element:'fire',range:620,speed:515,splash:100,burn:2.2,cooldown:4}],
-      ['spike','冰墓棱阵','地面生出三轮冰刺，减缓敌人。','pillar',{power:2.0,element:'frost',range:425,radius:146,slow:.31,hits:3,interval:.16,duration:.78,cooldown:6}],
-      ['thunder','连锁霆狱','闪电在接近的敌人间跳跃。','chain',{power:2.10,element:'lightning',range:568,radius:155,hits:5,interval:.115,cooldown:6}],
-      ['well','坠星引井','引力井拉拢敌人并持续灼蚀。','vortex',{power:2.05,element:'arcane',range:420,radius:171,pull:177,hits:5,interval:.17,duration:.92,cooldown:7}],
+      ['orb','熔辉陨球','火球撞击飞溅，原爆点再延迟爆燃。','orb',{style:'impact-wake',power:1.42,element:'fire',range:650,speed:515,splash:145,radius:196,burn:2.2,cooldown:4}],
+      ['spike','冰墓棱阵','三道冰棱沿锁定方向推进，命中减速。','profession-fronts',{style:'frost-fronts',power:2.0,element:'frost',range:440,radius:163,slow:.36,hits:3,interval:.16,duration:.78,cooldown:6}],
+      ['thunder','连锁霆狱','跳雷跨越多个敌人，先中目标的位置还会迟发一次雷爆。','chain',{style:'relay-impact',power:2.10,element:'lightning',range:588,radius:220,hits:5,interval:.115,cooldown:6}],
+      ['well','坠星引井','引力井先拉拢远处敌群，闭合时集中爆破。','profession-collapse',{power:2.05,element:'arcane',range:470,radius:249,pull:310,hits:5,interval:.18,duration:.96,cooldown:7}],
       ['meteor','赤昼落星','大范围拖曳火雨，造成三次落点灼击。','meteor',{power:2.80,element:'fire',range:511,radius:182,hits:3,burn:2.3,poiseDamage:46,interval:.16,duration:.83,cooldown:8}],
       ['lance','贯潮冰矛','发出一线可穿透的霜矛，减速沿线敌人。','bolt',{power:2.02,element:'frost',range:580,speed:930,pierce:8,slow:.26,poiseDamage:52,cooldown:6}],
       ['blink','闪雷迁步','闪现到前方，并以落点雷环拒敌。','blink',{power:1.47,element:'lightning',distance:185,radius:113,invulnerable:.22,cooldown:5}],
@@ -220,11 +230,11 @@ const normalPose:Record<BladeShape,string>={
 };
 const elementalistNormals=['mage_spark','mage_twin','storm_lance','mage_orb'];
 const elementalistPose:Record<string,string>={
-  orb:'ember_orb',pillar:'ice_spire',chain:'spark_chain',vortex:'winter_well',
+  orb:'ember_orb',pillar:'ice_spire','profession-fronts':'ice_spire',chain:'spark_chain','profession-collapse':'winter_well',vortex:'winter_well',
   meteor:'falling_sun',bolt:'rime_bolt',blink:'storm_step',ultimate:'falling_sun'
 };
 const skillPose:Record<string,string>={
-  launch:'sky_break',wave:'reed_wave',vortex:'frost_storm',dash:'ashen_step',
+  launch:'sky_break',wave:'reed_wave',vortex:'frost_storm','profession-collapse':'frost_storm','profession-fronts':'root_shatter',dash:'ashen_step',
   plunge:'grave_dive',beam:'ember_lance','profession-cross':'ember_lance','profession-stance':'sword_altar',
   'profession-shadow':'sword_draw','profession-echo':'star_cage','profession-quake':'grave_dive',storm:'star_cage',fan:'needle_rain',thrust:'moon_thrust',
   ward:'orbit_ward',counter:'bell_counter','profession-shield':'returning_wave',meteor:'sun_fall',

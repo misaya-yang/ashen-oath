@@ -26,6 +26,9 @@ const ROLE_ATTACKS:Record<keyof typeof ROLES,MovePreset>={
 };
 
 export type VaultRole=keyof typeof ROLES;
+const WINDUP_CUES:Partial<Record<VaultRole,EnemyDefinition['windupCue']>>={
+  sentinel:'shield',acolyte:'lantern',hound:'rush',summoner:'lantern',bombardier:'powder',
+};
 export const VAULT_ROLES=Object.keys(ROLES) as VaultRole[];
 export const VAULT_CORE_ROLES:readonly VaultRole[]=['marauder','sentinel','marksman','acolyte','hound'];
 
@@ -82,7 +85,7 @@ export function vaultEnemy(role:VaultRole, scale:EnemyScale, affixes?:readonly [
   }
   const reinforcement=role==='summoner'?vaultReinforcement('marauder',scale):undefined;
   return {...base,id,visualId:id,name:affixes?base.name+' · '+affixes.map(a=>VAULT_AFFIXES[a].name).join(' / '):base.name,
-    affixes,tier:elite?'elite':base.kind==='caster'||base.kind==='ranged'?'ranged':'grunt',elite:!!elite,
+    affixes,windupCue:WINDUP_CUES[role],tier:elite?'elite':base.kind==='caster'||base.kind==='ranged'?'ranged':'grunt',elite:!!elite,
     hp:Math.round(base.hp*scale.hp*mult('hp')*(elite?.hp??1)),
     speed:base.speed*scale.speed*mult('speed'),
     poise:Math.round(base.poise*mult('poise')*(elite?.poise??1)),damage,
@@ -177,7 +180,7 @@ function vaultBossGraph(id:VaultBoss,damage:number):BossGraph{
 
 export function vaultBoss(id:VaultBoss,scale:EnemyScale):BossDefinition{
   const p=BOSSES[id],damage=Math.round(p.damage*scale.damage);
-  return {id,visualId:id,name:p.name,kind:'boss',boss:true,phaseGate:true,phaseAt:VAULT_BOSS_TIMING.phaseAt,phaseName:p.phaseName,tell:p.tell,
+  return {id,visualId:id,name:p.name,kind:'boss',boss:true,windupCue:'boss',phaseGate:true,phaseAt:VAULT_BOSS_TIMING.phaseAt,phaseName:p.phaseName,tell:p.tell,
     hp:Math.round(p.hp*scale.hp),damage,speed:p.speed*scale.speed,range:p.range,poise:p.poise,xp:p.xp,reward:p.reward,
     scale:p.scale,color:p.color,material:p.material,moves:[],graph:vaultBossGraph(id,damage),
     reinforcement:'reinforcement' in p?vaultReinforcement(p.reinforcement,scale):undefined};

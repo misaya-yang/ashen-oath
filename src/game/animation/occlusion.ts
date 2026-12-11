@@ -9,7 +9,7 @@ const paintedMasks=new WeakMap<Phaser.Textures.Frame,Uint8Array>();
 let reader:CanvasRenderingContext2D|null;
 export interface BodySample {
   atlas:string;frame:number;layout:number[];originX:number;originY:number;
-  scale:number;x:number;y:number;dir:number;textureFrame?:Phaser.Textures.Frame;
+  scale:number;x:number;y:number;dir:number;depth?:number;textureFrame?:Phaser.Textures.Frame;
 }
 function mask(body:BodySample):Uint8Array{
   if(original[body.atlas]){

@@ -1,0 +1,6151 @@
+[
+  {
+    "build": "BeH25hMU",
+    "profession": "paladin",
+    "case": "walk-fast",
+    "spacingMs": 67,
+    "tapsSent": 18,
+    "moves": [
+      "paladin_normal_1",
+      "paladin_normal_2",
+      "paladin_normal_3",
+      "paladin_normal_4",
+      "paladin_normal_5",
+      "paladin_normal_6"
+    ],
+    "actionSamples": [
+      17,
+      37,
+      47,
+      61,
+      73,
+      87
+    ],
+    "distinctMoves": [
+      "paladin_normal_1",
+      "paladin_normal_2",
+      "paladin_normal_3",
+      "paladin_normal_4",
+      "paladin_normal_5",
+      "paladin_normal_6"
+    ],
+    "artByMoveAndPhase": {
+      "paladin_normal_1": {
+        "startup": [
+          "actor:discipline:paladin/7"
+        ],
+        "active": [
+          "actor:discipline:paladin/0",
+          "actor:discipline:paladin/9"
+        ]
+      },
+      "paladin_normal_2": {
+        "startup": [
+          "actor:discipline:paladin/0"
+        ],
+        "active": [
+          "actor:discipline:paladin/1",
+          "actor:discipline:paladin/13"
+        ]
+      },
+      "paladin_normal_3": {
+        "startup": [
+          "actor:discipline:paladin/7"
+        ],
+        "active": [
+          "actor:discipline:paladin/10",
+          "actor:discipline:paladin/2"
+        ],
+        "recovery": [
+          "actor:discipline:paladin/10"
+        ]
+      },
+      "paladin_normal_4": {
+        "startup": [
+          "actor:discipline:paladin/9"
+        ],
+        "active": [
+          "actor:discipline:paladin/14",
+          "actor:discipline:paladin/3"
+        ],
+        "recovery": [
+          "actor:discipline:paladin/14"
+        ]
+      },
+      "paladin_normal_5": {
+        "startup": [
+          "actor:discipline:paladin/1"
+        ],
+        "active": [
+          "actor:discipline:paladin/10",
+          "actor:discipline:paladin/4"
+        ],
+        "recovery": [
+          "actor:discipline:paladin/10"
+        ]
+      },
+      "paladin_normal_6": {
+        "startup": [
+          "actor:discipline:paladin/14",
+          "actor:discipline:paladin/6"
+        ],
+        "active": [
+          "actor:discipline:paladin/5",
+          "actor:discipline:paladin/9"
+        ],
+        "recovery": [
+          "actor:discipline:paladin/7",
+          "actor:discipline:paladin/9"
+        ]
+      }
+    },
+    "outgoingHits": [
+      {
+        "x": 316.8145601533467,
+        "y": 447.4390442681777,
+        "z": 80.43780282097948,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "paladin_normal_1",
+        "element": "sword",
+        "amount": 24,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 5,
+        "time": 0.35,
+        "sample": 20
+      },
+      {
+        "x": 352.3365500112469,
+        "y": 447.2812321897985,
+        "z": 47.233923407317704,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "paladin_normal_2",
+        "element": "sword",
+        "amount": 26,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 374.3365500112469,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 11,
+        "time": 0.5000000000000002,
+        "sample": 41
+      },
+      {
+        "x": 387.16684774086684,
+        "y": 447.2812321897985,
+        "z": 68.9753086419753,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "paladin_normal_3",
+        "element": "sword",
+        "amount": 17,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 385.1068454596774,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 16,
+        "time": 0.6833333333333341,
+        "sample": 54
+      },
+      {
+        "x": 446.91428583889535,
+        "y": 415.2812321897985,
+        "z": 51.38971805217896,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "paladin_normal_5",
+        "element": "sword",
+        "amount": 5,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 475.91428583889535,
+        "targetY": 399.2457856857148,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 27,
+        "time": 1.0500000000000016,
+        "sample": 78
+      },
+      {
+        "x": 428.80335896913556,
+        "y": 415.2812321897985,
+        "z": 49.33333333333333,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-1",
+        "moveId": "paladin_normal_5",
+        "element": "sword",
+        "amount": 30,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 397.2596212572149,
+        "targetY": 373.9926734499565,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-hound",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 29,
+        "time": 1.116666666666668,
+        "sample": 84
+      },
+      {
+        "x": 457.8876669538431,
+        "y": 399.2812321897985,
+        "z": 70.70654320987654,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "paladin_normal_6",
+        "element": "sword",
+        "amount": 7,
+        "dir": 1,
+        "heavy": true,
+        "targetX": 476.37900781452055,
+        "targetY": 384.09840622721987,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": false,
+          "impact": "slam",
+          "feel": "slam",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 34,
+        "time": 1.3000000000000007,
+        "sample": 95
+      }
+    ],
+    "incomingHits": [],
+    "interruptionSamples": []
+  },
+  {
+    "build": "BeH25hMU",
+    "profession": "paladin",
+    "case": "walk-paced",
+    "spacingMs": 300,
+    "tapsSent": 8,
+    "moves": [
+      "paladin_normal_1",
+      "paladin_normal_2",
+      "paladin_normal_3",
+      "paladin_normal_4",
+      "paladin_normal_5",
+      "paladin_normal_6",
+      "paladin_normal_1",
+      "paladin_normal_2"
+    ],
+    "actionSamples": [
+      17,
+      37,
+      53,
+      71,
+      89,
+      107,
+      127,
+      147
+    ],
+    "distinctMoves": [
+      "paladin_normal_1",
+      "paladin_normal_2",
+      "paladin_normal_3",
+      "paladin_normal_4",
+      "paladin_normal_5",
+      "paladin_normal_6"
+    ],
+    "artByMoveAndPhase": {
+      "paladin_normal_1": {
+        "startup": [
+          "actor:discipline:paladin/7"
+        ],
+        "active": [
+          "actor:discipline:paladin/0",
+          "actor:discipline:paladin/9"
+        ]
+      },
+      "paladin_normal_2": {
+        "startup": [
+          "actor:discipline:paladin/0"
+        ],
+        "active": [
+          "actor:discipline:paladin/1",
+          "actor:discipline:paladin/13"
+        ],
+        "recovery": [
+          "actor:discipline:paladin/13",
+          "actor:discipline:paladin/6"
+        ]
+      },
+      "paladin_normal_3": {
+        "startup": [
+          "actor:discipline:paladin/7"
+        ],
+        "active": [
+          "actor:discipline:paladin/10",
+          "actor:discipline:paladin/2"
+        ],
+        "recovery": [
+          "actor:discipline:paladin/0",
+          "actor:discipline:paladin/10"
+        ]
+      },
+      "paladin_normal_4": {
+        "startup": [
+          "actor:discipline:paladin/3",
+          "actor:discipline:paladin/9"
+        ],
+        "active": [
+          "actor:discipline:paladin/14",
+          "actor:discipline:paladin/3"
+        ],
+        "recovery": [
+          "actor:discipline:paladin/14",
+          "actor:discipline:paladin/7"
+        ]
+      },
+      "paladin_normal_5": {
+        "startup": [
+          "actor:discipline:paladin/1"
+        ],
+        "active": [
+          "actor:discipline:paladin/10",
+          "actor:discipline:paladin/4"
+        ],
+        "recovery": [
+          "actor:discipline:paladin/0",
+          "actor:discipline:paladin/10"
+        ]
+      },
+      "paladin_normal_6": {
+        "startup": [
+          "actor:discipline:paladin/14",
+          "actor:discipline:paladin/6"
+        ],
+        "active": [
+          "actor:discipline:paladin/5",
+          "actor:discipline:paladin/9"
+        ],
+        "recovery": [
+          "actor:discipline:paladin/9"
+        ]
+      }
+    },
+    "outgoingHits": [
+      {
+        "x": 316.8145601533467,
+        "y": 447.4390442681777,
+        "z": 80.43780282097948,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "paladin_normal_1",
+        "element": "sword",
+        "amount": 24,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 5,
+        "time": 0.35,
+        "sample": 20
+      },
+      {
+        "x": 352.3365500112469,
+        "y": 447.2812321897985,
+        "z": 47.233923407317704,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "paladin_normal_2",
+        "element": "sword",
+        "amount": 26,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 374.3365500112469,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 11,
+        "time": 0.5000000000000002,
+        "sample": 41
+      },
+      {
+        "x": 397.5172644075334,
+        "y": 447.2812321897985,
+        "z": 68.9753086419753,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "paladin_normal_3",
+        "element": "sword",
+        "amount": 17,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 386.6783644050536,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 16,
+        "time": 0.7666666666666677,
+        "sample": 59
+      },
+      {
+        "x": 462.27638079332127,
+        "y": 415.2812321897985,
+        "z": 69.4320987654321,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "paladin_normal_5",
+        "element": "sword",
+        "amount": 5,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 467.4119670102941,
+        "targetY": 392.3278452093196,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 27,
+        "time": 1.3166666666666673,
+        "sample": 93
+      },
+      {
+        "x": 501.200750287176,
+        "y": 399.2812321897985,
+        "z": 70.70654320987654,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "paladin_normal_6",
+        "element": "sword",
+        "amount": 7,
+        "dir": 1,
+        "heavy": true,
+        "targetX": 495.7846565593518,
+        "targetY": 379.09823323098476,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": false,
+          "impact": "slam",
+          "feel": "slam",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 36,
+        "time": 1.6499999999999995,
+        "sample": 115
+      },
+      {
+        "x": 523.5394287815739,
+        "y": 383.2812321897985,
+        "z": 79.93827160493827,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "paladin_normal_1",
+        "element": "sword",
+        "amount": 24,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 495.7846565593518,
+        "targetY": 379.09823323098476,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 42,
+        "time": 1.8333333333333321,
+        "sample": 131
+      },
+      {
+        "x": 536.4326908571913,
+        "y": 379.09823323098476,
+        "z": 71.71604938271605,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "paladin_normal_2",
+        "element": "sword",
+        "amount": 26,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 531.306646417252,
+        "targetY": 379.09823323098476,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 48,
+        "time": 1.9833333333333316,
+        "sample": 151
+      }
+    ],
+    "incomingHits": [],
+    "interruptionSamples": []
+  },
+  {
+    "build": "BeH25hMU",
+    "profession": "paladin",
+    "case": "sprint-fast",
+    "spacingMs": 67,
+    "tapsSent": 18,
+    "moves": [
+      "sword_lunge",
+      "paladin_normal_1",
+      "paladin_normal_2",
+      "paladin_normal_3",
+      "paladin_normal_4",
+      "paladin_normal_5"
+    ],
+    "actionSamples": [
+      16,
+      36,
+      49,
+      60,
+      73,
+      87
+    ],
+    "distinctMoves": [
+      "sword_lunge",
+      "paladin_normal_1",
+      "paladin_normal_2",
+      "paladin_normal_3",
+      "paladin_normal_4",
+      "paladin_normal_5"
+    ],
+    "artByMoveAndPhase": {
+      "sword_lunge": {
+        "startup": [
+          "actor:discipline:paladin/7"
+        ],
+        "active": [
+          "actor:discipline:paladin/2"
+        ]
+      },
+      "paladin_normal_1": {
+        "startup": [
+          "actor:discipline:paladin/7"
+        ],
+        "active": [
+          "actor:discipline:paladin/0",
+          "actor:discipline:paladin/9"
+        ],
+        "recovery": [
+          "actor:discipline:paladin/9"
+        ]
+      },
+      "paladin_normal_2": {
+        "startup": [
+          "actor:discipline:paladin/0"
+        ],
+        "active": [
+          "actor:discipline:paladin/1",
+          "actor:discipline:paladin/13"
+        ]
+      },
+      "paladin_normal_3": {
+        "startup": [
+          "actor:discipline:paladin/7"
+        ],
+        "active": [
+          "actor:discipline:paladin/10",
+          "actor:discipline:paladin/2"
+        ],
+        "recovery": [
+          "actor:discipline:paladin/10"
+        ]
+      },
+      "paladin_normal_4": {
+        "startup": [
+          "actor:discipline:paladin/3",
+          "actor:discipline:paladin/9"
+        ],
+        "active": [
+          "actor:discipline:paladin/14",
+          "actor:discipline:paladin/3"
+        ],
+        "recovery": [
+          "actor:discipline:paladin/14"
+        ]
+      },
+      "paladin_normal_5": {
+        "startup": [
+          "actor:discipline:paladin/1"
+        ],
+        "active": [
+          "actor:discipline:paladin/10",
+          "actor:discipline:paladin/4"
+        ],
+        "recovery": [
+          "actor:discipline:paladin/0",
+          "actor:discipline:paladin/10"
+        ]
+      }
+    },
+    "outgoingHits": [
+      {
+        "x": 316.8145601533467,
+        "y": 445,
+        "z": 69.09584133876163,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "sword_lunge",
+        "element": "sword",
+        "amount": 32,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 5,
+        "time": 0.3833333333333333,
+        "sample": 22
+      },
+      {
+        "x": 400.81216178276316,
+        "y": 447.2812321897985,
+        "z": 77.71957671957671,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "paladin_normal_1",
+        "element": "sword",
+        "amount": 24,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 379.50003009495936,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 11,
+        "time": 0.5833333333333338,
+        "sample": 45
+      },
+      {
+        "x": 409.04662844444465,
+        "y": 447.2812321897985,
+        "z": 71.71604938271605,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "paladin_normal_2",
+        "element": "sword",
+        "amount": 11,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 387.2094245973183,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 16,
+        "time": 0.6833333333333341,
+        "sample": 53
+      },
+      {
+        "x": 476.00292366802773,
+        "y": 431.2812321897985,
+        "z": 68.9753086419753,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "paladin_normal_3",
+        "element": "sword",
+        "amount": 5,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 491.34630407555017,
+        "targetY": 405.0667383123719,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 22,
+        "time": 0.866666666666668,
+        "sample": 66
+      },
+      {
+        "x": 489.33774370370446,
+        "y": 415.2812321897985,
+        "z": 112.37037037037037,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "paladin_normal_4",
+        "element": "sword",
+        "amount": 4,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 500.2488720453859,
+        "targetY": 398.73349410083665,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 29,
+        "time": 1.0500000000000016,
+        "sample": 79
+      },
+      {
+        "x": 529.2853512538168,
+        "y": 399.2812321897985,
+        "z": 69.4320987654321,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "paladin_normal_5",
+        "element": "sword",
+        "amount": 5,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 518.7332864953161,
+        "targetY": 388.95776286177426,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 34,
+        "time": 1.2333333333333343,
+        "sample": 92
+      }
+    ],
+    "incomingHits": [],
+    "interruptionSamples": []
+  },
+  {
+    "build": "BeH25hMU",
+    "profession": "assassin",
+    "case": "walk-fast",
+    "spacingMs": 67,
+    "tapsSent": 18,
+    "moves": [
+      "assassin_normal_1",
+      "assassin_normal_2",
+      "assassin_normal_3",
+      "assassin_normal_4",
+      "assassin_normal_5",
+      "assassin_normal_1"
+    ],
+    "actionSamples": [
+      16,
+      35,
+      45,
+      57,
+      67,
+      88
+    ],
+    "distinctMoves": [
+      "assassin_normal_1",
+      "assassin_normal_2",
+      "assassin_normal_3",
+      "assassin_normal_4",
+      "assassin_normal_5"
+    ],
+    "artByMoveAndPhase": {
+      "assassin_normal_1": {
+        "startup": [
+          "actor:discipline:assassin/6"
+        ],
+        "active": [
+          "actor:discipline:assassin/0",
+          "actor:discipline:assassin/7"
+        ],
+        "recovery": [
+          "actor:discipline:assassin/5",
+          "actor:discipline:assassin/7"
+        ]
+      },
+      "assassin_normal_2": {
+        "startup": [
+          "actor:discipline:assassin/5"
+        ],
+        "active": [
+          "actor:discipline:assassin/2",
+          "actor:discipline:assassin/9"
+        ],
+        "recovery": [
+          "actor:discipline:assassin/9"
+        ]
+      },
+      "assassin_normal_3": {
+        "startup": [
+          "actor:discipline:assassin/6"
+        ],
+        "active": [
+          "actor:discipline:assassin/0",
+          "actor:discipline:assassin/1"
+        ]
+      },
+      "assassin_normal_4": {
+        "startup": [
+          "actor:discipline:assassin/7"
+        ],
+        "active": [
+          "actor:discipline:assassin/0",
+          "actor:discipline:assassin/4"
+        ]
+      },
+      "assassin_normal_5": {
+        "startup": [
+          "actor:discipline:assassin/5"
+        ],
+        "active": [
+          "actor:discipline:assassin/3",
+          "actor:discipline:assassin/7"
+        ]
+      }
+    },
+    "outgoingHits": [
+      {
+        "x": 316.8145601533467,
+        "y": 447.7876944150396,
+        "z": 80.4050590479058,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "assassin_normal_1",
+        "element": "sword",
+        "amount": 18,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 3,
+        "time": 0.3,
+        "sample": 18
+      },
+      {
+        "x": 352.3365500112469,
+        "y": 447.2812321897985,
+        "z": 68.9762031001432,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "assassin_normal_2",
+        "element": "sword",
+        "amount": 20,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 374.3365500112469,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 11,
+        "time": 0.45000000000000023,
+        "sample": 39
+      },
+      {
+        "x": 362.1198310444761,
+        "y": 447.2812321897985,
+        "z": 70.01111746125099,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "assassin_normal_3",
+        "element": "sword",
+        "amount": 23,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 384.1198310444761,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 16,
+        "time": 0.6000000000000005,
+        "sample": 50
+      },
+      {
+        "x": 390.0043712578348,
+        "y": 447.2812321897985,
+        "z": 69.4320987654321,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "assassin_normal_4",
+        "element": "sword",
+        "amount": 6,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 393.90311207770526,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 21,
+        "time": 0.750000000000001,
+        "sample": 61
+      },
+      {
+        "x": 419.2068786738064,
+        "y": 431.2812321897985,
+        "z": 70.18392232119625,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-1",
+        "moveId": "assassin_normal_5",
+        "element": "sword",
+        "amount": 30,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 451.2068786738064,
+        "targetY": 422.9628253075683,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-hound",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 29,
+        "time": 0.9166666666666682,
+        "sample": 72
+      },
+      {
+        "x": 476.94975213341337,
+        "y": 431.2812321897985,
+        "z": 32.17067999542561,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "assassin_normal_5",
+        "element": "sword",
+        "amount": 5,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 505.94975213341337,
+        "targetY": 395.51346570835045,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 34,
+        "time": 0.9583333333333347,
+        "sample": 84
+      },
+      {
+        "x": 476.6819535327063,
+        "y": 422.9628253075683,
+        "z": 81.00877670166403,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "assassin_normal_1",
+        "element": "sword",
+        "amount": 3,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 505.6819535327063,
+        "targetY": 393.3074710697812,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 39,
+        "time": 1.0333333333333345,
+        "sample": 91
+      },
+      {
+        "x": 459.6038081555799,
+        "y": 422.9628253075683,
+        "z": 78.8289241622575,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-1",
+        "moveId": "assassin_normal_1",
+        "element": "sword",
+        "amount": 18,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 490.22667507442765,
+        "targetY": 423.18751873281974,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-hound",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 41,
+        "time": 1.100000000000001,
+        "sample": 98
+      }
+    ],
+    "incomingHits": [],
+    "interruptionSamples": []
+  },
+  {
+    "build": "BeH25hMU",
+    "profession": "assassin",
+    "case": "walk-paced",
+    "spacingMs": 300,
+    "tapsSent": 8,
+    "moves": [
+      "assassin_normal_1",
+      "assassin_normal_2",
+      "assassin_normal_3",
+      "assassin_normal_4",
+      "assassin_normal_5",
+      "assassin_normal_1",
+      "assassin_normal_2",
+      "assassin_normal_3"
+    ],
+    "actionSamples": [
+      14,
+      33,
+      50,
+      68,
+      86,
+      105,
+      122,
+      140
+    ],
+    "distinctMoves": [
+      "assassin_normal_1",
+      "assassin_normal_2",
+      "assassin_normal_3",
+      "assassin_normal_4",
+      "assassin_normal_5"
+    ],
+    "artByMoveAndPhase": {
+      "assassin_normal_1": {
+        "startup": [
+          "actor:discipline:assassin/6"
+        ],
+        "active": [
+          "actor:discipline:assassin/0",
+          "actor:discipline:assassin/7"
+        ],
+        "recovery": [
+          "actor:discipline:assassin/5",
+          "actor:discipline:assassin/7"
+        ]
+      },
+      "assassin_normal_2": {
+        "startup": [
+          "actor:discipline:assassin/5"
+        ],
+        "active": [
+          "actor:discipline:assassin/2",
+          "actor:discipline:assassin/9"
+        ],
+        "recovery": [
+          "actor:discipline:assassin/6",
+          "actor:discipline:assassin/9"
+        ]
+      },
+      "assassin_normal_3": {
+        "startup": [
+          "actor:discipline:assassin/6"
+        ],
+        "active": [
+          "actor:discipline:assassin/0",
+          "actor:discipline:assassin/1"
+        ],
+        "recovery": [
+          "actor:discipline:assassin/0",
+          "actor:discipline:assassin/7"
+        ]
+      },
+      "assassin_normal_4": {
+        "startup": [
+          "actor:discipline:assassin/7"
+        ],
+        "active": [
+          "actor:discipline:assassin/0",
+          "actor:discipline:assassin/4"
+        ],
+        "recovery": [
+          "actor:discipline:assassin/0",
+          "actor:discipline:assassin/5"
+        ]
+      },
+      "assassin_normal_5": {
+        "startup": [
+          "actor:discipline:assassin/5"
+        ],
+        "active": [
+          "actor:discipline:assassin/3",
+          "actor:discipline:assassin/7"
+        ]
+      }
+    },
+    "outgoingHits": [
+      {
+        "x": 316.8145601533467,
+        "y": 447.7876944150396,
+        "z": 80.4050590479058,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "assassin_normal_1",
+        "element": "sword",
+        "amount": 18,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 3,
+        "time": 0.3,
+        "sample": 17
+      },
+      {
+        "x": 352.3365500112469,
+        "y": 447.2812321897985,
+        "z": 68.9762031001432,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "assassin_normal_2",
+        "element": "sword",
+        "amount": 20,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 374.3365500112469,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 11,
+        "time": 0.45000000000000023,
+        "sample": 37
+      },
+      {
+        "x": 374.420511506173,
+        "y": 447.2812321897985,
+        "z": 71.71604938271605,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "assassin_normal_3",
+        "element": "sword",
+        "amount": 23,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 386.4418560459343,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 16,
+        "time": 0.7000000000000008,
+        "sample": 54
+      },
+      {
+        "x": 415.27068928772644,
+        "y": 447.2812321897985,
+        "z": 69.4320987654321,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "assassin_normal_4",
+        "element": "sword",
+        "amount": 6,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 396.5071301352093,
+        "targetY": 449.0166794354438,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 25,
+        "time": 0.9666666666666683,
+        "sample": 73
+      },
+      {
+        "x": 415.27068928772644,
+        "y": 447.2812321897985,
+        "z": 69.4320987654321,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-1",
+        "moveId": "assassin_normal_4",
+        "element": "sword",
+        "amount": 27,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 421.4517066607157,
+        "targetY": 426.720796682763,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-hound",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 28,
+        "time": 0.9666666666666683,
+        "sample": 73
+      },
+      {
+        "x": 455.2001612688408,
+        "y": 431.2812321897985,
+        "z": 71.71604938271605,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-1",
+        "moveId": "assassin_normal_5",
+        "element": "sword",
+        "amount": 25,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 444.4934829671275,
+        "targetY": 416.4304691917245,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-hound",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 33,
+        "time": 1.2500000000000009,
+        "sample": 91
+      },
+      {
+        "x": 460.29157112738744,
+        "y": 431.2812321897985,
+        "z": 67.4568892125857,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "assassin_normal_5",
+        "element": "sword",
+        "amount": 5,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 489.29157112738744,
+        "targetY": 397.7792364354179,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 36,
+        "time": 1.2500000000000009,
+        "sample": 91
+      },
+      {
+        "x": 485.5075089523282,
+        "y": 415.2812321897985,
+        "z": 79.93827160493827,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "assassin_normal_1",
+        "element": "sword",
+        "amount": 3,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 495.0248186615551,
+        "targetY": 394.8983147288332,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 41,
+        "time": 1.3666666666666671,
+        "sample": 109
+      },
+      {
+        "x": 573.9015938967013,
+        "y": 383.2812321897985,
+        "z": 71.10699588477367,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "assassin_normal_3",
+        "element": "sword",
+        "amount": 23,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 546.935414287807,
+        "targetY": 370.80073355887714,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 54,
+        "time": 1.9833333333333316,
+        "sample": 148
+      }
+    ],
+    "incomingHits": [],
+    "interruptionSamples": []
+  },
+  {
+    "build": "BeH25hMU",
+    "profession": "assassin",
+    "case": "sprint-fast",
+    "spacingMs": 67,
+    "tapsSent": 18,
+    "moves": [
+      "sword_lunge",
+      "assassin_normal_1",
+      "assassin_normal_2",
+      "assassin_normal_3",
+      "assassin_normal_4",
+      "assassin_normal_5",
+      "assassin_normal_1"
+    ],
+    "actionSamples": [
+      15,
+      35,
+      47,
+      58,
+      69,
+      80,
+      92
+    ],
+    "distinctMoves": [
+      "sword_lunge",
+      "assassin_normal_1",
+      "assassin_normal_2",
+      "assassin_normal_3",
+      "assassin_normal_4",
+      "assassin_normal_5"
+    ],
+    "artByMoveAndPhase": {
+      "sword_lunge": {
+        "startup": [
+          "actor:discipline:assassin/12"
+        ],
+        "active": [
+          "actor:discipline:assassin/2"
+        ]
+      },
+      "assassin_normal_1": {
+        "startup": [
+          "actor:discipline:assassin/6"
+        ],
+        "active": [
+          "actor:discipline:assassin/0",
+          "actor:discipline:assassin/7"
+        ],
+        "recovery": [
+          "actor:discipline:assassin/5",
+          "actor:discipline:assassin/7"
+        ]
+      },
+      "assassin_normal_2": {
+        "startup": [
+          "actor:discipline:assassin/5"
+        ],
+        "active": [
+          "actor:discipline:assassin/2",
+          "actor:discipline:assassin/9"
+        ],
+        "recovery": [
+          "actor:discipline:assassin/9"
+        ]
+      },
+      "assassin_normal_3": {
+        "startup": [
+          "actor:discipline:assassin/6"
+        ],
+        "active": [
+          "actor:discipline:assassin/0",
+          "actor:discipline:assassin/1"
+        ]
+      },
+      "assassin_normal_4": {
+        "startup": [
+          "actor:discipline:assassin/7"
+        ],
+        "active": [
+          "actor:discipline:assassin/0",
+          "actor:discipline:assassin/4"
+        ]
+      },
+      "assassin_normal_5": {
+        "startup": [
+          "actor:discipline:assassin/5"
+        ],
+        "active": [
+          "actor:discipline:assassin/3",
+          "actor:discipline:assassin/7"
+        ],
+        "recovery": [
+          "actor:discipline:assassin/7"
+        ]
+      }
+    },
+    "outgoingHits": [
+      {
+        "x": 316.8145601533467,
+        "y": 445,
+        "z": 69.0935359890109,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "sword_lunge",
+        "element": "sword",
+        "amount": 31,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 5,
+        "time": 0.35,
+        "sample": 21
+      },
+      {
+        "x": 399.76249098225315,
+        "y": 447.2812321897985,
+        "z": 76.61022927689594,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "assassin_normal_1",
+        "element": "sword",
+        "amount": 18,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 378.00260355342334,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 11,
+        "time": 0.5333333333333337,
+        "sample": 43
+      },
+      {
+        "x": 484.69486579401405,
+        "y": 447.2812321897985,
+        "z": 69.74419097693492,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "assassin_normal_2",
+        "element": "sword",
+        "amount": 3,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 513.694865794014,
+        "targetY": 405.9899603584167,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 16,
+        "time": 0.633333333333334,
+        "sample": 52
+      },
+      {
+        "x": 479.8750461550471,
+        "y": 431.2812321897985,
+        "z": 56.313992073013075,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "assassin_normal_3",
+        "element": "sword",
+        "amount": 4,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 508.8750461550471,
+        "targetY": 402.9012848369508,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 21,
+        "time": 0.7833333333333344,
+        "sample": 62
+      },
+      {
+        "x": 495.8168710796614,
+        "y": 415.2812321897985,
+        "z": 69.4320987654321,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "assassin_normal_4",
+        "element": "sword",
+        "amount": 4,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 509.7636428432878,
+        "targetY": 395.9701489032646,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 26,
+        "time": 0.9333333333333349,
+        "sample": 74
+      },
+      {
+        "x": 528.0407168281608,
+        "y": 399.2812321897985,
+        "z": 71.71604938271605,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "assassin_normal_5",
+        "element": "sword",
+        "amount": 5,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 521.7581693596485,
+        "targetY": 386.27206372507305,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 33,
+        "time": 1.1000000000000014,
+        "sample": 85
+      },
+      {
+        "x": 559.2199659726072,
+        "y": 383.2812321897985,
+        "z": 79.93827160493827,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "assassin_normal_1",
+        "element": "sword",
+        "amount": 3,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 541.7002933399907,
+        "targetY": 377.5953578199211,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 38,
+        "time": 1.2333333333333343,
+        "sample": 95
+      }
+    ],
+    "incomingHits": [],
+    "interruptionSamples": []
+  },
+  {
+    "build": "BeH25hMU",
+    "profession": "guardian",
+    "case": "walk-fast",
+    "spacingMs": 67,
+    "tapsSent": 18,
+    "moves": [
+      "guardian_normal_1",
+      "guardian_normal_2",
+      "guardian_normal_3",
+      "guardian_normal_4",
+      "guardian_normal_1",
+      "guardian_normal_2"
+    ],
+    "actionSamples": [
+      18,
+      37,
+      51,
+      66,
+      82,
+      93
+    ],
+    "distinctMoves": [
+      "guardian_normal_1",
+      "guardian_normal_2",
+      "guardian_normal_3",
+      "guardian_normal_4"
+    ],
+    "artByMoveAndPhase": {
+      "guardian_normal_1": {
+        "startup": [
+          "actor:discipline:guardian/0"
+        ],
+        "active": [
+          "actor:discipline:guardian/1",
+          "actor:discipline:guardian/7"
+        ],
+        "recovery": [
+          "actor:discipline:guardian/7"
+        ]
+      },
+      "guardian_normal_2": {
+        "startup": [
+          "actor:discipline:guardian/4"
+        ],
+        "active": [
+          "actor:discipline:guardian/12",
+          "actor:discipline:guardian/6"
+        ],
+        "recovery": [
+          "actor:discipline:guardian/6",
+          "actor:discipline:guardian/7"
+        ]
+      },
+      "guardian_normal_3": {
+        "startup": [
+          "actor:discipline:guardian/5"
+        ],
+        "active": [
+          "actor:discipline:guardian/14",
+          "actor:discipline:guardian/2"
+        ],
+        "recovery": [
+          "actor:discipline:guardian/14"
+        ]
+      },
+      "guardian_normal_4": {
+        "startup": [
+          "actor:discipline:guardian/14",
+          "actor:discipline:guardian/8"
+        ],
+        "active": [
+          "actor:discipline:guardian/11",
+          "actor:discipline:guardian/3"
+        ],
+        "recovery": [
+          "actor:discipline:guardian/11"
+        ]
+      }
+    },
+    "outgoingHits": [
+      {
+        "x": 304.8145601533467,
+        "y": 447.2812321897985,
+        "z": 61.171377485475055,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "guardian_normal_1",
+        "element": "sword",
+        "amount": 22,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 5,
+        "time": 0.39999999999999997,
+        "sample": 24
+      },
+      {
+        "x": 344.00260355342334,
+        "y": 447.2812321897985,
+        "z": 62.92433468911836,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "guardian_normal_2",
+        "element": "sword",
+        "amount": 26,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 378.00260355342334,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 11,
+        "time": 0.5833333333333338,
+        "sample": 46
+      },
+      {
+        "x": 354.31224361980316,
+        "y": 447.2812321897985,
+        "z": 57.569159309660066,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "guardian_normal_3",
+        "element": "sword",
+        "amount": 19,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 388.31224361980316,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "launch",
+          "feel": "launch",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 16,
+        "time": 0.750000000000001,
+        "sample": 58
+      },
+      {
+        "x": 436.179248368872,
+        "y": 415.2812321897985,
+        "z": 54,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "guardian_normal_2",
+        "element": "sword",
+        "amount": 4,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 460.7803860429421,
+        "targetY": 399.15394526587784,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 30,
+        "time": 1.3833333333333337,
+        "sample": 99
+      }
+    ],
+    "incomingHits": [],
+    "interruptionSamples": []
+  },
+  {
+    "build": "BeH25hMU",
+    "profession": "guardian",
+    "case": "walk-paced",
+    "spacingMs": 300,
+    "tapsSent": 8,
+    "moves": [
+      "guardian_normal_1",
+      "guardian_normal_2",
+      "guardian_normal_3",
+      "guardian_normal_4",
+      "guardian_normal_1",
+      "guardian_normal_2",
+      "guardian_normal_3",
+      "guardian_normal_4"
+    ],
+    "actionSamples": [
+      18,
+      37,
+      54,
+      72,
+      90,
+      108,
+      126,
+      144
+    ],
+    "distinctMoves": [
+      "guardian_normal_1",
+      "guardian_normal_2",
+      "guardian_normal_3",
+      "guardian_normal_4"
+    ],
+    "artByMoveAndPhase": {
+      "guardian_normal_1": {
+        "startup": [
+          "actor:discipline:guardian/0"
+        ],
+        "active": [
+          "actor:discipline:guardian/1",
+          "actor:discipline:guardian/7"
+        ],
+        "recovery": [
+          "actor:discipline:guardian/5",
+          "actor:discipline:guardian/7"
+        ]
+      },
+      "guardian_normal_2": {
+        "startup": [
+          "actor:discipline:guardian/4"
+        ],
+        "active": [
+          "actor:discipline:guardian/12",
+          "actor:discipline:guardian/6"
+        ],
+        "recovery": [
+          "actor:discipline:guardian/6",
+          "actor:discipline:guardian/7"
+        ]
+      },
+      "guardian_normal_3": {
+        "startup": [
+          "actor:discipline:guardian/5"
+        ],
+        "active": [
+          "actor:discipline:guardian/14",
+          "actor:discipline:guardian/2"
+        ],
+        "recovery": [
+          "actor:discipline:guardian/0",
+          "actor:discipline:guardian/14"
+        ]
+      },
+      "guardian_normal_4": {
+        "startup": [
+          "actor:discipline:guardian/14",
+          "actor:discipline:guardian/8"
+        ],
+        "active": [
+          "actor:discipline:guardian/11",
+          "actor:discipline:guardian/3"
+        ],
+        "recovery": [
+          "actor:discipline:guardian/11",
+          "actor:discipline:guardian/5"
+        ]
+      }
+    },
+    "outgoingHits": [
+      {
+        "x": 304.8145601533467,
+        "y": 447.2812321897985,
+        "z": 61.171377485475055,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "guardian_normal_1",
+        "element": "sword",
+        "amount": 22,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 5,
+        "time": 0.39999999999999997,
+        "sample": 24
+      },
+      {
+        "x": 344.00260355342334,
+        "y": 447.2812321897985,
+        "z": 62.92433468911836,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "guardian_normal_2",
+        "element": "sword",
+        "amount": 26,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 378.00260355342334,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 11,
+        "time": 0.5833333333333338,
+        "sample": 46
+      },
+      {
+        "x": 355.52888131283095,
+        "y": 447.2812321897985,
+        "z": 56.66916145124491,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "guardian_normal_3",
+        "element": "sword",
+        "amount": 19,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 389.52888131283095,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "launch",
+          "feel": "launch",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 16,
+        "time": 0.8000000000000012,
+        "sample": 61
+      },
+      {
+        "x": 463.11400670220553,
+        "y": 415.2812321897985,
+        "z": 54,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "guardian_normal_2",
+        "element": "sword",
+        "amount": 4,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 472.3694589491365,
+        "targetY": 396.0605249038624,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 34,
+        "time": 1.6333333333333329,
+        "sample": 114
+      },
+      {
+        "x": 505.3648162116743,
+        "y": 401.26488636909494,
+        "z": 54,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "guardian_normal_3",
+        "element": "sword",
+        "amount": 4,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 510.86946207290487,
+        "targetY": 403.8972316159811,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 40,
+        "time": 1.9166666666666652,
+        "sample": 133
+      },
+      {
+        "x": 550.0792400882331,
+        "y": 394.69113165034673,
+        "z": 54,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "guardian_normal_4",
+        "element": "sword",
+        "amount": 6,
+        "dir": 1,
+        "heavy": true,
+        "targetX": 548.2519888253349,
+        "targetY": 388.0678064077906,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": false,
+          "impact": "slam",
+          "feel": "slam",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 49,
+        "time": 2.2333333333333307,
+        "sample": 154
+      }
+    ],
+    "incomingHits": [],
+    "interruptionSamples": []
+  },
+  {
+    "build": "BeH25hMU",
+    "profession": "guardian",
+    "case": "sprint-fast",
+    "spacingMs": 67,
+    "tapsSent": 18,
+    "moves": [
+      "sword_lunge",
+      "guardian_normal_1",
+      "guardian_normal_2",
+      "guardian_normal_3",
+      "guardian_normal_4",
+      "guardian_normal_1"
+    ],
+    "actionSamples": [
+      17,
+      37,
+      50,
+      63,
+      75,
+      96
+    ],
+    "distinctMoves": [
+      "sword_lunge",
+      "guardian_normal_1",
+      "guardian_normal_2",
+      "guardian_normal_3",
+      "guardian_normal_4"
+    ],
+    "artByMoveAndPhase": {
+      "sword_lunge": {
+        "startup": [
+          "actor:discipline:guardian/7"
+        ],
+        "active": [
+          "actor:discipline:guardian/10"
+        ]
+      },
+      "guardian_normal_1": {
+        "startup": [
+          "actor:discipline:guardian/0"
+        ],
+        "active": [
+          "actor:discipline:guardian/1",
+          "actor:discipline:guardian/7"
+        ]
+      },
+      "guardian_normal_2": {
+        "startup": [
+          "actor:discipline:guardian/4"
+        ],
+        "active": [
+          "actor:discipline:guardian/12",
+          "actor:discipline:guardian/6"
+        ],
+        "recovery": [
+          "actor:discipline:guardian/6"
+        ]
+      },
+      "guardian_normal_3": {
+        "startup": [
+          "actor:discipline:guardian/5"
+        ],
+        "active": [
+          "actor:discipline:guardian/14",
+          "actor:discipline:guardian/2"
+        ],
+        "recovery": [
+          "actor:discipline:guardian/14"
+        ]
+      },
+      "guardian_normal_4": {
+        "startup": [
+          "actor:discipline:guardian/14",
+          "actor:discipline:guardian/8"
+        ],
+        "active": [
+          "actor:discipline:guardian/11",
+          "actor:discipline:guardian/3"
+        ],
+        "recovery": [
+          "actor:discipline:guardian/11"
+        ]
+      }
+    },
+    "outgoingHits": [
+      {
+        "x": 313.7823858566268,
+        "y": 445,
+        "z": 54,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "sword_lunge",
+        "element": "sword",
+        "amount": 30,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 5,
+        "time": 0.3833333333333333,
+        "sample": 23
+      },
+      {
+        "x": 384.5858634370369,
+        "y": 447.2812321897985,
+        "z": 54,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "guardian_normal_1",
+        "element": "sword",
+        "amount": 22,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 374.3365500112469,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 11,
+        "time": 0.5333333333333337,
+        "sample": 43
+      },
+      {
+        "x": 405.06121984049366,
+        "y": 447.2812321897985,
+        "z": 54,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "guardian_normal_2",
+        "element": "sword",
+        "amount": 15,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 385.1068454596774,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 16,
+        "time": 0.7166666666666676,
+        "sample": 56
+      },
+      {
+        "x": 488.853969312746,
+        "y": 415.2812321897985,
+        "z": 54,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "guardian_normal_4",
+        "element": "sword",
+        "amount": 6,
+        "dir": 1,
+        "heavy": true,
+        "targetX": 494.39423188430635,
+        "targetY": 392.8107087519368,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": false,
+          "impact": "slam",
+          "feel": "slam",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 27,
+        "time": 1.1666666666666679,
+        "sample": 85
+      },
+      {
+        "x": 515.7732641608496,
+        "y": 399.2812321897985,
+        "z": 54,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "guardian_normal_1",
+        "element": "sword",
+        "amount": 22,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 494.39423188430635,
+        "targetY": 392.8107087519368,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 32,
+        "time": 1.3666666666666671,
+        "sample": 101
+      }
+    ],
+    "incomingHits": [],
+    "interruptionSamples": []
+  },
+  {
+    "build": "BeH25hMU",
+    "profession": "priest",
+    "case": "walk-fast",
+    "spacingMs": 67,
+    "tapsSent": 18,
+    "moves": [
+      "priest_normal_1",
+      "priest_normal_2",
+      "priest_normal_3",
+      "priest_normal_4",
+      "priest_normal_1",
+      "priest_normal_2"
+    ],
+    "actionSamples": [
+      17,
+      37,
+      51,
+      66,
+      83,
+      94
+    ],
+    "distinctMoves": [
+      "priest_normal_1",
+      "priest_normal_2",
+      "priest_normal_3",
+      "priest_normal_4"
+    ],
+    "artByMoveAndPhase": {
+      "priest_normal_1": {
+        "startup": [
+          "actor:discipline:priest/4"
+        ],
+        "active": [
+          "actor:discipline:priest/0",
+          "actor:discipline:priest/14"
+        ],
+        "recovery": [
+          "actor:discipline:priest/0"
+        ]
+      },
+      "priest_normal_2": {
+        "startup": [
+          "actor:discipline:priest/7"
+        ],
+        "active": [
+          "actor:discipline:priest/0",
+          "actor:discipline:priest/1"
+        ]
+      },
+      "priest_normal_3": {
+        "startup": [
+          "actor:discipline:priest/0"
+        ],
+        "active": [
+          "actor:discipline:priest/11",
+          "actor:discipline:priest/2"
+        ],
+        "recovery": [
+          "actor:discipline:priest/11"
+        ]
+      },
+      "priest_normal_4": {
+        "startup": [
+          "actor:discipline:priest/15",
+          "actor:discipline:priest/6"
+        ],
+        "active": [
+          "actor:discipline:priest/3",
+          "actor:discipline:priest/8"
+        ],
+        "recovery": [
+          "actor:discipline:priest/8"
+        ]
+      }
+    },
+    "outgoingHits": [
+      {
+        "x": 333.89398587473187,
+        "y": 447.2812321897985,
+        "z": 110,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "priest_normal_1",
+        "element": "sword",
+        "amount": 26,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 5,
+        "time": 0.39999999999999997,
+        "sample": 23
+      },
+      {
+        "x": 365.4272930144822,
+        "y": 447.2812321897985,
+        "z": 110,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "priest_normal_2",
+        "element": "sword",
+        "amount": 29,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 378.00260355342334,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 11,
+        "time": 0.5833333333333338,
+        "sample": 45
+      },
+      {
+        "x": 379.82407468692344,
+        "y": 447.2812321897985,
+        "z": 110,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "priest_normal_3",
+        "element": "sword",
+        "amount": 12,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 388.77289900185383,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "launch",
+          "feel": "launch",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 16,
+        "time": 0.7666666666666677,
+        "sample": 58
+      },
+      {
+        "x": 463.09339270127634,
+        "y": 415.2812321897985,
+        "z": 123,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "priest_normal_2",
+        "element": "sword",
+        "amount": 5,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 449.7248094121432,
+        "targetY": 398.57538662140934,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 30,
+        "time": 1.416666666666667,
+        "sample": 100
+      }
+    ],
+    "incomingHits": [
+      {
+        "x": 398.52223770833376,
+        "y": 415.2812321897985,
+        "z": 57,
+        "actorId": "vault-1/reserve0-1",
+        "targetId": "player",
+        "moveId": "vault-hound-strike",
+        "element": "physical",
+        "amount": 9,
+        "dir": -1,
+        "heavy": false,
+        "targetX": 398.52223770833376,
+        "targetY": 415.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "swordsman",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "player_hurt",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 33,
+        "time": 1.5,
+        "sample": 107
+      }
+    ],
+    "interruptionSamples": [
+      107
+    ]
+  },
+  {
+    "build": "BeH25hMU",
+    "profession": "priest",
+    "case": "walk-paced",
+    "spacingMs": 300,
+    "tapsSent": 8,
+    "moves": [
+      "priest_normal_1",
+      "priest_normal_2",
+      "priest_normal_3",
+      "priest_normal_4",
+      "priest_normal_1",
+      "priest_normal_2",
+      "priest_normal_1",
+      "priest_normal_2"
+    ],
+    "actionSamples": [
+      17,
+      37,
+      53,
+      71,
+      89,
+      107,
+      125,
+      143
+    ],
+    "distinctMoves": [
+      "priest_normal_1",
+      "priest_normal_2",
+      "priest_normal_3",
+      "priest_normal_4"
+    ],
+    "artByMoveAndPhase": {
+      "priest_normal_1": {
+        "startup": [
+          "actor:discipline:priest/4"
+        ],
+        "active": [
+          "actor:discipline:priest/0",
+          "actor:discipline:priest/14"
+        ],
+        "recovery": [
+          "actor:discipline:priest/0",
+          "actor:discipline:priest/7"
+        ]
+      },
+      "priest_normal_2": {
+        "startup": [
+          "actor:discipline:priest/7"
+        ],
+        "active": [
+          "actor:discipline:priest/0",
+          "actor:discipline:priest/1"
+        ],
+        "recovery": [
+          "actor:discipline:priest/1",
+          "actor:discipline:priest/4"
+        ]
+      },
+      "priest_normal_3": {
+        "startup": [
+          "actor:discipline:priest/0"
+        ],
+        "active": [
+          "actor:discipline:priest/11",
+          "actor:discipline:priest/2"
+        ],
+        "recovery": [
+          "actor:discipline:priest/11",
+          "actor:discipline:priest/7"
+        ]
+      },
+      "priest_normal_4": {
+        "startup": [
+          "actor:discipline:priest/15",
+          "actor:discipline:priest/6"
+        ],
+        "active": [
+          "actor:discipline:priest/3",
+          "actor:discipline:priest/8"
+        ],
+        "recovery": [
+          "actor:discipline:priest/8"
+        ]
+      }
+    },
+    "outgoingHits": [
+      {
+        "x": 337.88281920806526,
+        "y": 447.2812321897985,
+        "z": 110,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "priest_normal_1",
+        "element": "sword",
+        "amount": 26,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 5,
+        "time": 0.39999999999999997,
+        "sample": 23
+      },
+      {
+        "x": 369.4161263478156,
+        "y": 447.2812321897985,
+        "z": 110,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "priest_normal_2",
+        "element": "sword",
+        "amount": 29,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 378.00260355342334,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 11,
+        "time": 0.5833333333333338,
+        "sample": 45
+      },
+      {
+        "x": 385.71379302025684,
+        "y": 447.2812321897985,
+        "z": 110,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "priest_normal_3",
+        "element": "sword",
+        "amount": 12,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 389.17605230149815,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "launch",
+          "feel": "launch",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 16,
+        "time": 0.7833333333333344,
+        "sample": 59
+      },
+      {
+        "x": 464.8621780998369,
+        "y": 400.465251741867,
+        "z": 123,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "priest_normal_1",
+        "element": "sword",
+        "amount": 4,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 480.3284955551543,
+        "targetY": 403.49185424567617,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 38,
+        "time": 1.8666666666666654,
+        "sample": 130
+      },
+      {
+        "x": 506.38757285157124,
+        "y": 396.7871939689197,
+        "z": 123,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "priest_normal_2",
+        "element": "sword",
+        "amount": 5,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 489.7382217281213,
+        "targetY": 389.9877913150677,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 45,
+        "time": 2.1499999999999977,
+        "sample": 150
+      }
+    ],
+    "incomingHits": [
+      {
+        "x": 403.4554410416671,
+        "y": 415.2812321897985,
+        "z": 57,
+        "actorId": "vault-1/reserve0-1",
+        "targetId": "player",
+        "moveId": "vault-hound-strike",
+        "element": "physical",
+        "amount": 9,
+        "dir": -1,
+        "heavy": false,
+        "targetX": 403.4554410416671,
+        "targetY": 415.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "swordsman",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "player_hurt",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 31,
+        "time": 1.5333333333333332,
+        "sample": 107
+      }
+    ],
+    "interruptionSamples": [
+      107
+    ]
+  },
+  {
+    "build": "BeH25hMU",
+    "profession": "priest",
+    "case": "sprint-fast",
+    "spacingMs": 67,
+    "tapsSent": 18,
+    "moves": [
+      "sword_lunge",
+      "priest_normal_1",
+      "priest_normal_2",
+      "priest_normal_3",
+      "priest_normal_4",
+      "priest_normal_1"
+    ],
+    "actionSamples": [
+      16,
+      31,
+      42,
+      55,
+      69,
+      92
+    ],
+    "distinctMoves": [
+      "sword_lunge",
+      "priest_normal_1",
+      "priest_normal_2",
+      "priest_normal_3",
+      "priest_normal_4"
+    ],
+    "artByMoveAndPhase": {
+      "sword_lunge": {
+        "startup": [
+          "actor:discipline:priest/7"
+        ],
+        "active": [
+          "actor:discipline:priest/10"
+        ],
+        "recovery": [
+          "actor:discipline:priest/10"
+        ]
+      },
+      "priest_normal_1": {
+        "startup": [
+          "actor:discipline:priest/4"
+        ],
+        "active": [
+          "actor:discipline:priest/0",
+          "actor:discipline:priest/14"
+        ],
+        "recovery": [
+          "actor:discipline:priest/0",
+          "actor:discipline:priest/7"
+        ]
+      },
+      "priest_normal_2": {
+        "startup": [
+          "actor:discipline:priest/7"
+        ],
+        "active": [
+          "actor:discipline:priest/0",
+          "actor:discipline:priest/1"
+        ]
+      },
+      "priest_normal_3": {
+        "startup": [
+          "actor:discipline:priest/0"
+        ],
+        "active": [
+          "actor:discipline:priest/11",
+          "actor:discipline:priest/2"
+        ],
+        "recovery": [
+          "actor:discipline:priest/11"
+        ]
+      },
+      "priest_normal_4": {
+        "startup": [
+          "actor:discipline:priest/15",
+          "actor:discipline:priest/6"
+        ],
+        "active": [
+          "actor:discipline:priest/3",
+          "actor:discipline:priest/8"
+        ],
+        "recovery": [
+          "actor:discipline:priest/0",
+          "actor:discipline:priest/8"
+        ]
+      }
+    },
+    "outgoingHits": [
+      {
+        "x": 481.39960142761015,
+        "y": 413,
+        "z": 123,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "priest_normal_2",
+        "element": "sword",
+        "amount": 5,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 503.1720168735156,
+        "targetY": 395.0572929203274,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 11,
+        "time": 0.8000000000000008,
+        "sample": 48
+      },
+      {
+        "x": 501.4236085557135,
+        "y": 397,
+        "z": 123,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "priest_normal_3",
+        "element": "sword",
+        "amount": 5,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 502.45872054041763,
+        "targetY": 383.62091249686745,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 21,
+        "time": 1.0000000000000013,
+        "sample": 62
+      },
+      {
+        "x": 551.8280404976463,
+        "y": 381,
+        "z": 123,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "priest_normal_4",
+        "element": "sword",
+        "amount": 7,
+        "dir": 1,
+        "heavy": true,
+        "targetX": 517.9676523080659,
+        "targetY": 369.62428846134674,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": false,
+          "impact": "slam",
+          "feel": "slam",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 26,
+        "time": 1.266666666666667,
+        "sample": 80
+      }
+    ],
+    "incomingHits": [],
+    "interruptionSamples": []
+  },
+  {
+    "build": "BeH25hMU",
+    "profession": "elementalist",
+    "case": "walk-fast",
+    "spacingMs": 67,
+    "tapsSent": 18,
+    "moves": [
+      "elementalist_normal_1",
+      "elementalist_normal_2",
+      "elementalist_normal_3",
+      "elementalist_normal_4",
+      "elementalist_normal_1"
+    ],
+    "actionSamples": [
+      16,
+      35,
+      52,
+      67,
+      88
+    ],
+    "distinctMoves": [
+      "elementalist_normal_1",
+      "elementalist_normal_2",
+      "elementalist_normal_3",
+      "elementalist_normal_4"
+    ],
+    "artByMoveAndPhase": {
+      "elementalist_normal_1": {
+        "startup": [
+          "actor:discipline:elementalist/6"
+        ],
+        "active": [
+          "actor:discipline:elementalist/1",
+          "actor:discipline:elementalist/7"
+        ],
+        "recovery": [
+          "actor:discipline:elementalist/0",
+          "actor:discipline:elementalist/7"
+        ]
+      },
+      "elementalist_normal_2": {
+        "startup": [
+          "actor:discipline:elementalist/0"
+        ],
+        "active": [
+          "actor:discipline:elementalist/0",
+          "actor:discipline:elementalist/2"
+        ],
+        "recovery": [
+          "actor:discipline:elementalist/0",
+          "actor:discipline:elementalist/4"
+        ]
+      },
+      "elementalist_normal_3": {
+        "startup": [
+          "actor:discipline:elementalist/4"
+        ],
+        "active": [
+          "actor:discipline:elementalist/2",
+          "actor:discipline:elementalist/3"
+        ],
+        "recovery": [
+          "actor:discipline:elementalist/0",
+          "actor:discipline:elementalist/2"
+        ]
+      },
+      "elementalist_normal_4": {
+        "startup": [
+          "actor:discipline:elementalist/6"
+        ],
+        "active": [
+          "actor:discipline:elementalist/5",
+          "actor:discipline:elementalist/7"
+        ],
+        "recovery": [
+          "actor:discipline:elementalist/0",
+          "actor:discipline:elementalist/5"
+        ]
+      }
+    },
+    "outgoingHits": [
+      {
+        "x": 309.8145601533467,
+        "y": 445.70110024957836,
+        "z": 77.7687538090974,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "elementalist_normal_1",
+        "element": "fire",
+        "amount": 18,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 6,
+        "time": 0.35,
+        "sample": 21
+      },
+      {
+        "x": 353.77337039678537,
+        "y": 444.9052898319599,
+        "z": 90.22893065391322,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "elementalist_normal_2",
+        "element": "frost",
+        "amount": 8,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 382.77337039678537,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 14,
+        "time": 0.5833333333333335,
+        "sample": 41
+      },
+      {
+        "x": 382.77337039678537,
+        "y": 447.2812321897985,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "elementalist_normal_2",
+        "element": "arcane",
+        "amount": 3,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 382.77337039678537,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": true,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 16,
+        "time": 0.5833333333333335,
+        "sample": 41
+      },
+      {
+        "x": 328.2093279804722,
+        "y": 512.2155506302229,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-0",
+        "moveId": "elementalist_normal_2",
+        "element": "arcane",
+        "amount": 3,
+        "dir": -1,
+        "heavy": false,
+        "targetX": 328.2093279804722,
+        "targetY": 512.2155506302229,
+        "data": {
+          "secondary": true,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 17,
+        "time": 0.5833333333333335,
+        "sample": 41
+      },
+      {
+        "x": 384.52523075872716,
+        "y": 376.84064176875984,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-3",
+        "moveId": "elementalist_normal_2",
+        "element": "arcane",
+        "amount": 3,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 384.52523075872716,
+        "targetY": 376.84064176875984,
+        "data": {
+          "secondary": true,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 18,
+        "time": 0.5833333333333335,
+        "sample": 41
+      },
+      {
+        "x": 438.9652445608849,
+        "y": 394.91337422366075,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-1",
+        "moveId": "elementalist_normal_2",
+        "element": "arcane",
+        "amount": 3,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 438.9652445608849,
+        "targetY": 394.91337422366075,
+        "data": {
+          "secondary": true,
+          "targetVisual": "vault-hound",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 19,
+        "time": 0.5833333333333335,
+        "sample": 41
+      },
+      {
+        "x": 353.77337039678537,
+        "y": 446.5601701181568,
+        "z": 90.22893065391322,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "elementalist_normal_2",
+        "element": "frost",
+        "amount": 8,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 382.77337039678537,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 21,
+        "time": 0.5833333333333335,
+        "sample": 41
+      },
+      {
+        "x": 379.8903433114054,
+        "y": 445.2255492139088,
+        "z": 109,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "elementalist_normal_3",
+        "element": "lightning",
+        "amount": 23,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 394.299648156193,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 27,
+        "time": 0.8000000000000008,
+        "sample": 56
+      },
+      {
+        "x": 394.299648156193,
+        "y": 447.2812321897985,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "elementalist_normal_3",
+        "element": "frost",
+        "amount": 7,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 394.299648156193,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": true,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 29,
+        "time": 0.8000000000000008,
+        "sample": 56
+      },
+      {
+        "x": 410.86574861005363,
+        "y": 381.7397484644329,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-1",
+        "moveId": "elementalist_normal_3",
+        "element": "frost",
+        "amount": 8,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 410.86574861005363,
+        "targetY": 381.7397484644329,
+        "data": {
+          "secondary": true,
+          "targetVisual": "vault-hound",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 31,
+        "time": 0.8000000000000008,
+        "sample": 56
+      },
+      {
+        "x": 423.11192553240124,
+        "y": 512.784184112668,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-4",
+        "moveId": "elementalist_normal_3",
+        "element": "frost",
+        "amount": 8,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 423.11192553240124,
+        "targetY": 512.784184112668,
+        "data": {
+          "secondary": true,
+          "targetVisual": "vault-hound",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 33,
+        "time": 0.8000000000000008,
+        "sample": 56
+      },
+      {
+        "x": 421.3378880291978,
+        "y": 407.7397484644329,
+        "z": 51.47365790615147,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-1",
+        "moveId": "elementalist_normal_4",
+        "element": "arcane",
+        "amount": 28,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 410.86574861005363,
+        "targetY": 381.7397484644329,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-hound",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 42,
+        "time": 1.1166666666666676,
+        "sample": 78
+      },
+      {
+        "x": 324.4941621903028,
+        "y": 387.70117769869324,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-3",
+        "moveId": "elementalist_normal_4",
+        "element": "arcane",
+        "amount": 18,
+        "dir": -1,
+        "heavy": false,
+        "targetX": 324.4941621903028,
+        "targetY": 387.70117769869324,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 45,
+        "time": 1.1166666666666676,
+        "sample": 78
+      },
+      {
+        "x": 470.08439676929146,
+        "y": 403.32182949739797,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "elementalist_normal_4",
+        "element": "arcane",
+        "amount": 3,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 470.08439676929146,
+        "targetY": 403.32182949739797,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 48,
+        "time": 1.1166666666666676,
+        "sample": 78
+      },
+      {
+        "x": 458.758965596108,
+        "y": 426.865553500516,
+        "z": 75.2202091976076,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "elementalist_normal_1",
+        "element": "fire",
+        "amount": 18,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 477.2149664618103,
+        "targetY": 403.365553500516,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 54,
+        "time": 1.2833333333333337,
+        "sample": 93
+      }
+    ],
+    "incomingHits": [],
+    "interruptionSamples": []
+  },
+  {
+    "build": "BeH25hMU",
+    "profession": "elementalist",
+    "case": "walk-paced",
+    "spacingMs": 300,
+    "tapsSent": 8,
+    "moves": [
+      "elementalist_normal_1",
+      "elementalist_normal_2",
+      "elementalist_normal_3",
+      "elementalist_normal_4",
+      "elementalist_normal_1",
+      "elementalist_normal_2",
+      "elementalist_normal_3",
+      "elementalist_normal_4"
+    ],
+    "actionSamples": [
+      16,
+      35,
+      52,
+      70,
+      88,
+      106,
+      127,
+      149
+    ],
+    "distinctMoves": [
+      "elementalist_normal_1",
+      "elementalist_normal_2",
+      "elementalist_normal_3",
+      "elementalist_normal_4"
+    ],
+    "artByMoveAndPhase": {
+      "elementalist_normal_1": {
+        "startup": [
+          "actor:discipline:elementalist/6"
+        ],
+        "active": [
+          "actor:discipline:elementalist/1",
+          "actor:discipline:elementalist/7"
+        ],
+        "recovery": [
+          "actor:discipline:elementalist/0",
+          "actor:discipline:elementalist/7"
+        ]
+      },
+      "elementalist_normal_2": {
+        "startup": [
+          "actor:discipline:elementalist/0"
+        ],
+        "active": [
+          "actor:discipline:elementalist/0",
+          "actor:discipline:elementalist/2"
+        ],
+        "recovery": [
+          "actor:discipline:elementalist/0",
+          "actor:discipline:elementalist/4"
+        ]
+      },
+      "elementalist_normal_3": {
+        "startup": [
+          "actor:discipline:elementalist/4"
+        ],
+        "active": [
+          "actor:discipline:elementalist/2",
+          "actor:discipline:elementalist/3"
+        ],
+        "recovery": [
+          "actor:discipline:elementalist/0",
+          "actor:discipline:elementalist/2"
+        ]
+      },
+      "elementalist_normal_4": {
+        "startup": [
+          "actor:discipline:elementalist/6"
+        ],
+        "active": [
+          "actor:discipline:elementalist/5",
+          "actor:discipline:elementalist/7"
+        ],
+        "recovery": [
+          "actor:discipline:elementalist/0",
+          "actor:discipline:elementalist/5"
+        ]
+      }
+    },
+    "outgoingHits": [
+      {
+        "x": 309.8145601533467,
+        "y": 445.70110024957836,
+        "z": 77.7687538090974,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "elementalist_normal_1",
+        "element": "fire",
+        "amount": 18,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 6,
+        "time": 0.35,
+        "sample": 21
+      },
+      {
+        "x": 353.77337039678537,
+        "y": 444.9052898319599,
+        "z": 90.22893065391322,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "elementalist_normal_2",
+        "element": "frost",
+        "amount": 8,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 382.77337039678537,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 14,
+        "time": 0.5833333333333335,
+        "sample": 41
+      },
+      {
+        "x": 382.77337039678537,
+        "y": 447.2812321897985,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "elementalist_normal_2",
+        "element": "arcane",
+        "amount": 3,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 382.77337039678537,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": true,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 16,
+        "time": 0.5833333333333335,
+        "sample": 41
+      },
+      {
+        "x": 328.2093279804722,
+        "y": 512.2155506302229,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-0",
+        "moveId": "elementalist_normal_2",
+        "element": "arcane",
+        "amount": 3,
+        "dir": -1,
+        "heavy": false,
+        "targetX": 328.2093279804722,
+        "targetY": 512.2155506302229,
+        "data": {
+          "secondary": true,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 17,
+        "time": 0.5833333333333335,
+        "sample": 41
+      },
+      {
+        "x": 384.52523075872716,
+        "y": 376.84064176875984,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-3",
+        "moveId": "elementalist_normal_2",
+        "element": "arcane",
+        "amount": 3,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 384.52523075872716,
+        "targetY": 376.84064176875984,
+        "data": {
+          "secondary": true,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 18,
+        "time": 0.5833333333333335,
+        "sample": 41
+      },
+      {
+        "x": 438.9652445608849,
+        "y": 394.91337422366075,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-1",
+        "moveId": "elementalist_normal_2",
+        "element": "arcane",
+        "amount": 3,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 438.9652445608849,
+        "targetY": 394.91337422366075,
+        "data": {
+          "secondary": true,
+          "targetVisual": "vault-hound",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 19,
+        "time": 0.5833333333333335,
+        "sample": 41
+      },
+      {
+        "x": 353.77337039678537,
+        "y": 446.5601701181568,
+        "z": 90.22893065391322,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "elementalist_normal_2",
+        "element": "frost",
+        "amount": 8,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 382.77337039678537,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 21,
+        "time": 0.5833333333333335,
+        "sample": 41
+      },
+      {
+        "x": 379.8903433114054,
+        "y": 445.2255492139088,
+        "z": 109,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "elementalist_normal_3",
+        "element": "lightning",
+        "amount": 23,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 394.299648156193,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 27,
+        "time": 0.8000000000000008,
+        "sample": 56
+      },
+      {
+        "x": 394.299648156193,
+        "y": 447.2812321897985,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "elementalist_normal_3",
+        "element": "frost",
+        "amount": 7,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 394.299648156193,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": true,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 29,
+        "time": 0.8000000000000008,
+        "sample": 56
+      },
+      {
+        "x": 410.86574861005363,
+        "y": 381.7397484644329,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-1",
+        "moveId": "elementalist_normal_3",
+        "element": "frost",
+        "amount": 8,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 410.86574861005363,
+        "targetY": 381.7397484644329,
+        "data": {
+          "secondary": true,
+          "targetVisual": "vault-hound",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 31,
+        "time": 0.8000000000000008,
+        "sample": 56
+      },
+      {
+        "x": 423.11192553240124,
+        "y": 512.784184112668,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-4",
+        "moveId": "elementalist_normal_3",
+        "element": "frost",
+        "amount": 8,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 423.11192553240124,
+        "targetY": 512.784184112668,
+        "data": {
+          "secondary": true,
+          "targetVisual": "vault-hound",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 33,
+        "time": 0.8000000000000008,
+        "sample": 56
+      },
+      {
+        "x": 430.00636802919786,
+        "y": 432.32182949739797,
+        "z": 63.49397209362884,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "elementalist_normal_4",
+        "element": "arcane",
+        "amount": 4,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 470.08439676929146,
+        "targetY": 403.32182949739797,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 42,
+        "time": 1.1166666666666676,
+        "sample": 78
+      },
+      {
+        "x": 410.86574861005363,
+        "y": 381.7397484644329,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-1",
+        "moveId": "elementalist_normal_4",
+        "element": "arcane",
+        "amount": 18,
+        "dir": -1,
+        "heavy": false,
+        "targetX": 410.86574861005363,
+        "targetY": 381.7397484644329,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-hound",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 45,
+        "time": 1.1166666666666676,
+        "sample": 78
+      },
+      {
+        "x": 474.02850089617755,
+        "y": 426.15056545025016,
+        "z": 75.49719872610306,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "elementalist_normal_1",
+        "element": "fire",
+        "amount": 18,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 480.1624893137256,
+        "targetY": 402.65056545025016,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 51,
+        "time": 1.35,
+        "sample": 93
+      },
+      {
+        "x": 522.6317562530426,
+        "y": 429.2337367446164,
+        "z": 89.87391871625609,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "elementalist_normal_2",
+        "element": "frost",
+        "amount": 8,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 506.33877227328014,
+        "targetY": 405.7337367446164,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 63,
+        "time": 1.6333333333333324,
+        "sample": 112
+      },
+      {
+        "x": 397.0901596287267,
+        "y": 381.7397484644329,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-1",
+        "moveId": "elementalist_normal_2",
+        "element": "arcane",
+        "amount": 3,
+        "dir": -1,
+        "heavy": false,
+        "targetX": 397.0901596287267,
+        "targetY": 381.7397484644329,
+        "data": {
+          "secondary": true,
+          "targetVisual": "vault-hound",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 66,
+        "time": 1.6333333333333324,
+        "sample": 112
+      },
+      {
+        "x": 506.33877227328014,
+        "y": 405.7337367446164,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "elementalist_normal_2",
+        "element": "arcane",
+        "amount": 3,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 506.33877227328014,
+        "targetY": 405.7337367446164,
+        "data": {
+          "secondary": true,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 67,
+        "time": 1.6333333333333324,
+        "sample": 112
+      },
+      {
+        "x": 522.6317562530426,
+        "y": 429.2337367446164,
+        "z": 87.48503407029581,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "elementalist_normal_2",
+        "element": "frost",
+        "amount": 8,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 512.8297596830469,
+        "targetY": 405.7337367446164,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 69,
+        "time": 1.649999999999999,
+        "sample": 119
+      },
+      {
+        "x": 567.812147068568,
+        "y": 460.22664534083776,
+        "z": 86.94987955768377,
+        "actorId": "player",
+        "targetId": "vault-1/mob2",
+        "moveId": "elementalist_normal_3",
+        "element": "lightning",
+        "amount": 26,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 577.3718268308008,
+        "targetY": 479.72664534083776,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marksman",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 75,
+        "time": 1.8833333333333315,
+        "sample": 134
+      },
+      {
+        "x": 524.6648239793573,
+        "y": 405.7337367446164,
+        "z": 57,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "elementalist_normal_1",
+        "element": "fire",
+        "amount": 3,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 524.6648239793573,
+        "targetY": 405.7337367446164,
+        "data": {
+          "secondary": true,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 78,
+        "time": 1.8833333333333315,
+        "sample": 134
+      },
+      {
+        "x": 629.7196964460418,
+        "y": 507.897415487251,
+        "z": 50.49,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-2",
+        "moveId": "elementalist_normal_3",
+        "element": "lightning",
+        "amount": 23,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 658.7196964460418,
+        "targetY": 492.2231704046659,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-acolyte",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "spirit"
+        },
+        "type": "hit",
+        "id": 79,
+        "time": 1.9833333333333312,
+        "sample": 147
+      },
+      {
+        "x": 608.0836787365088,
+        "y": 454.72664534083776,
+        "z": 64.31470900115387,
+        "actorId": "player",
+        "targetId": "vault-1/mob2",
+        "moveId": "elementalist_normal_4",
+        "element": "arcane",
+        "amount": 28,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 621.3306370742396,
+        "targetY": 479.72664534083776,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marksman",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 86,
+        "time": 2.116666666666664,
+        "sample": 155
+      },
+      {
+        "x": 692.8236995290403,
+        "y": 492.2231704046659,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-2",
+        "moveId": "elementalist_normal_4",
+        "element": "arcane",
+        "amount": 18,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 692.8236995290403,
+        "targetY": 492.2231704046659,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-acolyte",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "spirit"
+        },
+        "type": "hit",
+        "id": 89,
+        "time": 2.116666666666664,
+        "sample": 155
+      }
+    ],
+    "incomingHits": [],
+    "interruptionSamples": []
+  },
+  {
+    "build": "BeH25hMU",
+    "profession": "elementalist",
+    "case": "sprint-fast",
+    "spacingMs": 67,
+    "tapsSent": 18,
+    "moves": [
+      "elementalist_normal_1",
+      "elementalist_normal_2",
+      "elementalist_normal_3",
+      "elementalist_normal_4",
+      "elementalist_normal_1"
+    ],
+    "actionSamples": [
+      16,
+      35,
+      51,
+      66,
+      84
+    ],
+    "distinctMoves": [
+      "elementalist_normal_1",
+      "elementalist_normal_2",
+      "elementalist_normal_3",
+      "elementalist_normal_4"
+    ],
+    "artByMoveAndPhase": {
+      "elementalist_normal_1": {
+        "startup": [
+          "actor:discipline:elementalist/6"
+        ],
+        "active": [
+          "actor:discipline:elementalist/1",
+          "actor:discipline:elementalist/7"
+        ],
+        "recovery": [
+          "actor:discipline:elementalist/0",
+          "actor:discipline:elementalist/7"
+        ]
+      },
+      "elementalist_normal_2": {
+        "startup": [
+          "actor:discipline:elementalist/0"
+        ],
+        "active": [
+          "actor:discipline:elementalist/0",
+          "actor:discipline:elementalist/2"
+        ],
+        "recovery": [
+          "actor:discipline:elementalist/0",
+          "actor:discipline:elementalist/4"
+        ]
+      },
+      "elementalist_normal_3": {
+        "startup": [
+          "actor:discipline:elementalist/4"
+        ],
+        "active": [
+          "actor:discipline:elementalist/2",
+          "actor:discipline:elementalist/3"
+        ],
+        "recovery": [
+          "actor:discipline:elementalist/0",
+          "actor:discipline:elementalist/2"
+        ]
+      },
+      "elementalist_normal_4": {
+        "startup": [
+          "actor:discipline:elementalist/6"
+        ],
+        "active": [
+          "actor:discipline:elementalist/5",
+          "actor:discipline:elementalist/7"
+        ],
+        "recovery": [
+          "actor:discipline:elementalist/0",
+          "actor:discipline:elementalist/5"
+        ]
+      }
+    },
+    "outgoingHits": [
+      {
+        "x": 312.0449415961072,
+        "y": 445,
+        "z": 89.87226277372262,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "elementalist_normal_1",
+        "element": "fire",
+        "amount": 18,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 6,
+        "time": 0.3333333333333333,
+        "sample": 19
+      },
+      {
+        "x": 376.7301829493176,
+        "y": 445.0000897549908,
+        "z": 109,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "elementalist_normal_2",
+        "element": "frost",
+        "amount": 8,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 382.77337039678537,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 14,
+        "time": 0.5666666666666668,
+        "sample": 40
+      },
+      {
+        "x": 382.77337039678537,
+        "y": 447.2812321897985,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "elementalist_normal_2",
+        "element": "arcane",
+        "amount": 3,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 382.77337039678537,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": true,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 16,
+        "time": 0.5666666666666668,
+        "sample": 40
+      },
+      {
+        "x": 330.2579654003323,
+        "y": 512.1609970022353,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-0",
+        "moveId": "elementalist_normal_2",
+        "element": "arcane",
+        "amount": 3,
+        "dir": -1,
+        "heavy": false,
+        "targetX": 330.2579654003323,
+        "targetY": 512.1609970022353,
+        "data": {
+          "secondary": true,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 17,
+        "time": 0.5666666666666668,
+        "sample": 40
+      },
+      {
+        "x": 386.57088329887864,
+        "y": 376.938051468079,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-3",
+        "moveId": "elementalist_normal_2",
+        "element": "arcane",
+        "amount": 3,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 386.57088329887864,
+        "targetY": 376.938051468079,
+        "data": {
+          "secondary": true,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 18,
+        "time": 0.5666666666666668,
+        "sample": 40
+      },
+      {
+        "x": 441.034228517091,
+        "y": 396.21728102741974,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-1",
+        "moveId": "elementalist_normal_2",
+        "element": "arcane",
+        "amount": 3,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 441.034228517091,
+        "targetY": 396.21728102741974,
+        "data": {
+          "secondary": true,
+          "targetVisual": "vault-hound",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 19,
+        "time": 0.5666666666666668,
+        "sample": 40
+      },
+      {
+        "x": 376.7301829493176,
+        "y": 445.00247011315844,
+        "z": 109,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "elementalist_normal_2",
+        "element": "frost",
+        "amount": 8,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 382.77337039678537,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 21,
+        "time": 0.5666666666666668,
+        "sample": 40
+      },
+      {
+        "x": 435.47798224233657,
+        "y": 399.64182943259476,
+        "z": 59.859726926787104,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-1",
+        "moveId": "elementalist_normal_3",
+        "element": "lightning",
+        "amount": 23,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 404.30587493918244,
+        "targetY": 379.14182943259476,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-hound",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 27,
+        "time": 0.8666666666666677,
+        "sample": 60
+      },
+      {
+        "x": 395.5033190507336,
+        "y": 447.2812321897985,
+        "z": 57,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "elementalist_normal_1",
+        "element": "fire",
+        "amount": 3,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 395.5033190507336,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": true,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 29,
+        "time": 0.8666666666666677,
+        "sample": 60
+      },
+      {
+        "x": 501.0445616291982,
+        "y": 431.81163298094765,
+        "z": 65.91433687848102,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "elementalist_normal_4",
+        "element": "arcane",
+        "amount": 28,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 493.17773815271266,
+        "targetY": 402.81163298094765,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 36,
+        "time": 1.0666666666666678,
+        "sample": 74
+      },
+      {
+        "x": 596.0832767603396,
+        "y": 468.81940172270714,
+        "z": 65.59950894224988,
+        "actorId": "player",
+        "targetId": "vault-1/mob2",
+        "moveId": "elementalist_normal_1",
+        "element": "fire",
+        "amount": 18,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 625.0832767603396,
+        "targetY": 484.9504840089084,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marksman",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 43,
+        "time": 1.3166666666666669,
+        "sample": 90
+      },
+      {
+        "x": 398.42363240250825,
+        "y": 447.145073129531,
+        "z": 57,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "elementalist_normal_1",
+        "element": "fire",
+        "amount": 3,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 398.42363240250825,
+        "targetY": 447.145073129531,
+        "data": {
+          "secondary": true,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 46,
+        "time": 1.3833333333333333,
+        "sample": 101
+      }
+    ],
+    "incomingHits": [],
+    "interruptionSamples": []
+  },
+  {
+    "build": "BeH25hMU",
+    "profession": "swordsman",
+    "case": "walk-fast",
+    "spacingMs": 67,
+    "tapsSent": 18,
+    "moves": [
+      "ground_1",
+      "ground_2",
+      "ground_3",
+      "ground_4",
+      "ground_5",
+      "ground_6"
+    ],
+    "actionSamples": [
+      16,
+      27,
+      42,
+      58,
+      73,
+      84
+    ],
+    "distinctMoves": [
+      "ground_1",
+      "ground_2",
+      "ground_3",
+      "ground_4",
+      "ground_5",
+      "ground_6"
+    ],
+    "artByMoveAndPhase": {
+      "ground_1": {
+        "startup": [
+          "actor:v3_hero_sword:ground_1/0",
+          "actor:v3_hero_sword:ground_1/1"
+        ],
+        "active": [
+          "actor:v3_hero_sword:ground_1/2",
+          "actor:v3_hero_sword:ground_1/3"
+        ]
+      },
+      "ground_2": {
+        "startup": [
+          "actor:v3_hero_sword:ground_2/0",
+          "actor:v3_hero_sword:ground_2/2"
+        ],
+        "active": [
+          "actor:v3_hero_sword:ground_2/4",
+          "actor:v3_hero_sword:ground_2/5"
+        ]
+      },
+      "ground_3": {
+        "startup": [
+          "actor:v3_hero_sword:ground_3/0",
+          "actor:v3_hero_sword:ground_3/1"
+        ],
+        "active": [
+          "actor:v3_hero_sword:ground_3/2",
+          "actor:v3_hero_sword:ground_3/3"
+        ]
+      },
+      "ground_4": {
+        "startup": [
+          "actor:v3_hero_sword:ground_4/0",
+          "actor:v3_hero_sword:ground_4/1"
+        ],
+        "active": [
+          "actor:v3_hero_sword:ground_4/2",
+          "actor:v3_hero_sword:ground_4/3"
+        ],
+        "recovery": [
+          "actor:v3_hero_sword:ground_4/4"
+        ]
+      },
+      "ground_5": {
+        "startup": [
+          "actor:v3_hero_sword:ground_5/0",
+          "actor:v3_hero_sword:ground_5/2"
+        ],
+        "active": [
+          "actor:v3_hero_sword:ground_5/3",
+          "actor:v3_hero_sword:ground_5/4"
+        ]
+      },
+      "ground_6": {
+        "startup": [
+          "actor:v3_hero_sword:ground_6/0",
+          "actor:v3_hero_sword:ground_6/1",
+          "actor:v3_hero_sword:ground_6/2"
+        ],
+        "active": [
+          "actor:v3_hero_sword:ground_6/3",
+          "actor:v3_hero_sword:ground_6/4"
+        ]
+      }
+    },
+    "outgoingHits": [
+      {
+        "x": 316.8145601533467,
+        "y": 447.4390442681777,
+        "z": 80.48780376310228,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "ground_1",
+        "element": "sword",
+        "amount": 23,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 5,
+        "time": 0.35,
+        "sample": 20
+      },
+      {
+        "x": 325.9964071372309,
+        "y": 447.2812321897985,
+        "z": 65.66746292561797,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "ground_2",
+        "element": "sword",
+        "amount": 26,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 347.9964071372309,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 10,
+        "time": 0.4833333333333333,
+        "sample": 31
+      },
+      {
+        "x": 383.86270146141,
+        "y": 447.2812321897985,
+        "z": 68.9753086419753,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "ground_3",
+        "element": "sword",
+        "amount": 18,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 383.5183969951311,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light_mid",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 16,
+        "time": 0.6333333333333333,
+        "sample": 51
+      },
+      {
+        "x": 446.91484790078414,
+        "y": 415.2812321897985,
+        "z": 52.87658146767279,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "ground_5",
+        "element": "sword",
+        "amount": 5,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 475.91484790078414,
+        "targetY": 399.2481086613079,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 27,
+        "time": 1.050000000000001,
+        "sample": 78
+      },
+      {
+        "x": 460.28786660910345,
+        "y": 399.2812321897985,
+        "z": 70.70654320987654,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "ground_6",
+        "element": "sword",
+        "amount": 6,
+        "dir": 1,
+        "heavy": true,
+        "targetX": 478.2951104707073,
+        "targetY": 383.6474974840584,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": false,
+          "impact": "slam",
+          "feel": "finisher",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 32,
+        "time": 1.3,
+        "sample": 94
+      }
+    ],
+    "incomingHits": [],
+    "interruptionSamples": []
+  },
+  {
+    "build": "BeH25hMU",
+    "profession": "swordsman",
+    "case": "walk-paced",
+    "spacingMs": 300,
+    "tapsSent": 8,
+    "moves": [
+      "ground_1",
+      "ground_2",
+      "ground_3",
+      "ground_4",
+      "ground_5",
+      "ground_6",
+      "ground_1",
+      "ground_2"
+    ],
+    "actionSamples": [
+      17,
+      35,
+      53,
+      71,
+      89,
+      108,
+      133,
+      143
+    ],
+    "distinctMoves": [
+      "ground_1",
+      "ground_2",
+      "ground_3",
+      "ground_4",
+      "ground_5",
+      "ground_6"
+    ],
+    "artByMoveAndPhase": {
+      "ground_1": {
+        "startup": [
+          "actor:v3_hero_sword:ground_1/0",
+          "actor:v3_hero_sword:ground_1/1"
+        ],
+        "active": [
+          "actor:v3_hero_sword:ground_1/2",
+          "actor:v3_hero_sword:ground_1/3"
+        ],
+        "recovery": [
+          "actor:v3_hero_sword:ground_1/4",
+          "actor:v3_hero_sword:ground_1/5",
+          "actor:v3_hero_sword:ground_1/6",
+          "actor:v3_hero_sword:ground_1/7"
+        ]
+      },
+      "ground_2": {
+        "startup": [
+          "actor:v3_hero_sword:ground_2/0",
+          "actor:v3_hero_sword:ground_2/2"
+        ],
+        "active": [
+          "actor:v3_hero_sword:ground_2/4",
+          "actor:v3_hero_sword:ground_2/5"
+        ],
+        "recovery": [
+          "actor:v3_hero_sword:ground_2/5",
+          "actor:v3_hero_sword:ground_2/6",
+          "actor:v3_hero_sword:ground_2/7"
+        ]
+      },
+      "ground_3": {
+        "startup": [
+          "actor:v3_hero_sword:ground_3/0",
+          "actor:v3_hero_sword:ground_3/1"
+        ],
+        "active": [
+          "actor:v3_hero_sword:ground_3/2",
+          "actor:v3_hero_sword:ground_3/3"
+        ],
+        "recovery": [
+          "actor:v3_hero_sword:ground_3/4",
+          "actor:v3_hero_sword:ground_3/5"
+        ]
+      },
+      "ground_4": {
+        "startup": [
+          "actor:v3_hero_sword:ground_4/0",
+          "actor:v3_hero_sword:ground_4/1"
+        ],
+        "active": [
+          "actor:v3_hero_sword:ground_4/2",
+          "actor:v3_hero_sword:ground_4/3"
+        ],
+        "recovery": [
+          "actor:v3_hero_sword:ground_4/4",
+          "actor:v3_hero_sword:ground_4/5",
+          "actor:v3_hero_sword:ground_4/6"
+        ]
+      },
+      "ground_5": {
+        "startup": [
+          "actor:v3_hero_sword:ground_5/0",
+          "actor:v3_hero_sword:ground_5/2"
+        ],
+        "active": [
+          "actor:v3_hero_sword:ground_5/3",
+          "actor:v3_hero_sword:ground_5/4"
+        ]
+      },
+      "ground_6": {
+        "startup": [
+          "actor:v3_hero_sword:ground_6/0",
+          "actor:v3_hero_sword:ground_6/1",
+          "actor:v3_hero_sword:ground_6/2"
+        ],
+        "active": [
+          "actor:v3_hero_sword:ground_6/3",
+          "actor:v3_hero_sword:ground_6/4"
+        ]
+      }
+    },
+    "outgoingHits": [
+      {
+        "x": 316.8145601533467,
+        "y": 447.4390442681777,
+        "z": 80.48780376310228,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "ground_1",
+        "element": "sword",
+        "amount": 23,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 5,
+        "time": 0.35,
+        "sample": 21
+      },
+      {
+        "x": 334.52259981045995,
+        "y": 452.8280590683186,
+        "z": 71.71604938271605,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "ground_2",
+        "element": "sword",
+        "amount": 26,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 348.15347928781637,
+        "targetY": 458.4151442492271,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 10,
+        "time": 0.6166666666666669,
+        "sample": 39
+      },
+      {
+        "x": 401.0022772678476,
+        "y": 468.8280590683186,
+        "z": 68.9753086419753,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "ground_3",
+        "element": "sword",
+        "amount": 18,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 385.6305169831333,
+        "targetY": 458.4151442492271,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light_mid",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 16,
+        "time": 0.7833333333333335,
+        "sample": 60
+      },
+      {
+        "x": 462.31890726935785,
+        "y": 468.8280590683186,
+        "z": 69.4320987654321,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "ground_5",
+        "element": "sword",
+        "amount": 30,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 469.59477339243375,
+        "targetY": 427.4000930159914,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 27,
+        "time": 1.3166666666666664,
+        "sample": 94
+      },
+      {
+        "x": 490.6106969754855,
+        "y": 452.8280590683186,
+        "z": 70.70654320987654,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "ground_6",
+        "element": "sword",
+        "amount": 38,
+        "dir": 1,
+        "heavy": true,
+        "targetX": 512.7376725132073,
+        "targetY": 427.4000930159914,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": false,
+          "impact": "slam",
+          "feel": "finisher",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 35,
+        "time": 1.549999999999999,
+        "sample": 119
+      },
+      {
+        "x": 542.7858647905093,
+        "y": 436.8280590683186,
+        "z": 80.27082415884674,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "ground_1",
+        "element": "sword",
+        "amount": 17,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 571.7858647905093,
+        "targetY": 427.4000930159914,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 42,
+        "time": 1.7316666666666647,
+        "sample": 137
+      }
+    ],
+    "incomingHits": [],
+    "interruptionSamples": []
+  },
+  {
+    "build": "BeH25hMU",
+    "profession": "swordsman",
+    "case": "sprint-fast",
+    "spacingMs": 67,
+    "tapsSent": 18,
+    "moves": [
+      "sword_lunge",
+      "ground_1",
+      "ground_2",
+      "ground_3",
+      "ground_4",
+      "ground_5"
+    ],
+    "actionSamples": [
+      16,
+      36,
+      47,
+      57,
+      71,
+      86
+    ],
+    "distinctMoves": [
+      "sword_lunge",
+      "ground_1",
+      "ground_2",
+      "ground_3",
+      "ground_4",
+      "ground_5"
+    ],
+    "artByMoveAndPhase": {
+      "sword_lunge": {
+        "startup": [
+          "actor:v3_hero_sword:sword_lunge/0",
+          "actor:v3_hero_sword:sword_lunge/1"
+        ],
+        "active": [
+          "actor:v3_hero_sword:sword_lunge/2"
+        ]
+      },
+      "ground_1": {
+        "startup": [
+          "actor:v3_hero_sword:ground_1/0",
+          "actor:v3_hero_sword:ground_1/1"
+        ],
+        "active": [
+          "actor:v3_hero_sword:ground_1/2",
+          "actor:v3_hero_sword:ground_1/3"
+        ]
+      },
+      "ground_2": {
+        "startup": [
+          "actor:v3_hero_sword:ground_2/0",
+          "actor:v3_hero_sword:ground_2/2"
+        ],
+        "active": [
+          "actor:v3_hero_sword:ground_2/4",
+          "actor:v3_hero_sword:ground_2/5"
+        ]
+      },
+      "ground_3": {
+        "startup": [
+          "actor:v3_hero_sword:ground_3/0",
+          "actor:v3_hero_sword:ground_3/1"
+        ],
+        "active": [
+          "actor:v3_hero_sword:ground_3/2",
+          "actor:v3_hero_sword:ground_3/3"
+        ]
+      },
+      "ground_4": {
+        "startup": [
+          "actor:v3_hero_sword:ground_4/0",
+          "actor:v3_hero_sword:ground_4/1"
+        ],
+        "active": [
+          "actor:v3_hero_sword:ground_4/2",
+          "actor:v3_hero_sword:ground_4/3"
+        ]
+      },
+      "ground_5": {
+        "startup": [
+          "actor:v3_hero_sword:ground_5/0",
+          "actor:v3_hero_sword:ground_5/2"
+        ],
+        "active": [
+          "actor:v3_hero_sword:ground_5/3",
+          "actor:v3_hero_sword:ground_5/4"
+        ],
+        "recovery": [
+          "actor:v3_hero_sword:ground_5/5",
+          "actor:v3_hero_sword:ground_5/6",
+          "actor:v3_hero_sword:ground_5/7"
+        ]
+      }
+    },
+    "outgoingHits": [
+      {
+        "x": 316.8145601533467,
+        "y": 445,
+        "z": 69.17207322281959,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "sword_lunge",
+        "element": "sword",
+        "amount": 32,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 5,
+        "time": 0.36666666666666664,
+        "sample": 22
+      },
+      {
+        "x": 397.8492227160494,
+        "y": 447.2812321897985,
+        "z": 79.93827160493827,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "ground_1",
+        "element": "sword",
+        "amount": 23,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 376.2915978486636,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 11,
+        "time": 0.5333333333333337,
+        "sample": 43
+      },
+      {
+        "x": 399.7342543111113,
+        "y": 447.2812321897985,
+        "z": 71.71604938271605,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "ground_2",
+        "element": "sword",
+        "amount": 12,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 384.00099235102255,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 16,
+        "time": 0.633333333333334,
+        "sample": 52
+      },
+      {
+        "x": 469.8972491120102,
+        "y": 431.2812321897985,
+        "z": 69.00702894606198,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "ground_3",
+        "element": "sword",
+        "amount": 5,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 498.8972491120102,
+        "targetY": 402.78847205936336,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 22,
+        "time": 0.8000000000000012,
+        "sample": 63
+      },
+      {
+        "x": 483.10332302287844,
+        "y": 415.2812321897985,
+        "z": 112.37037037037037,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "ground_4",
+        "element": "sword",
+        "amount": 4,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 501.2883570282638,
+        "targetY": 391.4560627594546,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 29,
+        "time": 1.0166666666666684,
+        "sample": 78
+      },
+      {
+        "x": 523.239315096715,
+        "y": 399.2812321897985,
+        "z": 69.4320987654321,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "ground_5",
+        "element": "sword",
+        "amount": 5,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 518.3139325719652,
+        "targetY": 383.1867240489412,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 34,
+        "time": 1.200000000000001,
+        "sample": 91
+      }
+    ],
+    "incomingHits": [],
+    "interruptionSamples": []
+  },
+  {
+    "build": "BeH25hMU",
+    "profession": "mage",
+    "case": "walk-fast",
+    "spacingMs": 67,
+    "tapsSent": 18,
+    "moves": [
+      "mage_spark",
+      "mage_twin",
+      "mage_orb",
+      "mage_spark",
+      "mage_twin"
+    ],
+    "actionSamples": [
+      17,
+      33,
+      55,
+      77,
+      87
+    ],
+    "distinctMoves": [
+      "mage_spark",
+      "mage_twin",
+      "mage_orb"
+    ],
+    "artByMoveAndPhase": {
+      "mage_spark": {
+        "startup": [
+          "actor:mage:firebolt/0"
+        ],
+        "active": [
+          "actor:mage:firebolt/1",
+          "actor:mage:firebolt/2"
+        ],
+        "recovery": [
+          "actor:mage:firebolt/2",
+          "actor:mage:guard/0"
+        ]
+      },
+      "mage_twin": {
+        "startup": [
+          "actor:mage:frost/0"
+        ],
+        "active": [
+          "actor:mage:frost/1",
+          "actor:mage:frost/2"
+        ],
+        "recovery": [
+          "actor:mage:charge/0",
+          "actor:mage:frost/2"
+        ]
+      },
+      "mage_orb": {
+        "startup": [
+          "actor:mage:pillar/0",
+          "actor:mage:pillar/1"
+        ],
+        "active": [
+          "actor:mage:pillar/1",
+          "actor:mage:pillar/2"
+        ],
+        "recovery": [
+          "actor:mage:field/0",
+          "actor:mage:pillar/2"
+        ]
+      }
+    },
+    "outgoingHits": [
+      {
+        "x": 346.66885366739274,
+        "y": 445.74953562319735,
+        "z": 109,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "mage_spark",
+        "element": "fire",
+        "amount": 19,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 6,
+        "time": 0.3833333333333333,
+        "sample": 23
+      },
+      {
+        "x": 354.7687283950619,
+        "y": 445,
+        "z": 81.36435185185186,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "mage_twin",
+        "element": "frost",
+        "amount": 11,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 13,
+        "time": 0.6166666666666669,
+        "sample": 39
+      },
+      {
+        "x": 354.7687283950619,
+        "y": 445,
+        "z": 81.36435185185186,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "mage_twin",
+        "element": "frost",
+        "amount": 11,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 15,
+        "time": 0.6166666666666669,
+        "sample": 39
+      },
+      {
+        "x": 377.75829012345724,
+        "y": 445,
+        "z": 111.1162962962963,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "mage_orb",
+        "element": "lightning",
+        "amount": 26,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 384.6555850446288,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 22,
+        "time": 0.8833333333333344,
+        "sample": 61
+      }
+    ],
+    "incomingHits": [],
+    "interruptionSamples": []
+  },
+  {
+    "build": "BeH25hMU",
+    "profession": "mage",
+    "case": "walk-paced",
+    "spacingMs": 300,
+    "tapsSent": 8,
+    "moves": [
+      "mage_spark",
+      "mage_twin",
+      "mage_orb",
+      "mage_spark",
+      "mage_twin",
+      "mage_orb",
+      "mage_spark",
+      "mage_twin"
+    ],
+    "actionSamples": [
+      16,
+      34,
+      56,
+      78,
+      88,
+      106,
+      124,
+      142
+    ],
+    "distinctMoves": [
+      "mage_spark",
+      "mage_twin",
+      "mage_orb"
+    ],
+    "artByMoveAndPhase": {
+      "mage_spark": {
+        "startup": [
+          "actor:mage:firebolt/0"
+        ],
+        "active": [
+          "actor:mage:firebolt/1",
+          "actor:mage:firebolt/2"
+        ],
+        "recovery": [
+          "actor:mage:firebolt/2",
+          "actor:mage:guard/0"
+        ]
+      },
+      "mage_twin": {
+        "startup": [
+          "actor:mage:frost/0"
+        ],
+        "active": [
+          "actor:mage:frost/1",
+          "actor:mage:frost/2"
+        ],
+        "recovery": [
+          "actor:mage:charge/0",
+          "actor:mage:frost/2"
+        ]
+      },
+      "mage_orb": {
+        "startup": [
+          "actor:mage:pillar/0",
+          "actor:mage:pillar/1"
+        ],
+        "active": [
+          "actor:mage:pillar/1",
+          "actor:mage:pillar/2"
+        ],
+        "recovery": [
+          "actor:mage:field/0",
+          "actor:mage:pillar/2"
+        ]
+      }
+    },
+    "outgoingHits": [
+      {
+        "x": 346.66885366739274,
+        "y": 445.74953562319735,
+        "z": 109,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "mage_spark",
+        "element": "fire",
+        "amount": 19,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 6,
+        "time": 0.3833333333333333,
+        "sample": 22
+      },
+      {
+        "x": 357.57406172839524,
+        "y": 445,
+        "z": 81.36435185185186,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "mage_twin",
+        "element": "frost",
+        "amount": 11,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 13,
+        "time": 0.6333333333333336,
+        "sample": 39
+      },
+      {
+        "x": 357.57406172839524,
+        "y": 445,
+        "z": 81.36435185185186,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "mage_twin",
+        "element": "frost",
+        "amount": 11,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 15,
+        "time": 0.6333333333333336,
+        "sample": 39
+      },
+      {
+        "x": 380.5636234567906,
+        "y": 445,
+        "z": 111.1162962962963,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "mage_orb",
+        "element": "lightning",
+        "amount": 26,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 384.6555850446288,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 22,
+        "time": 0.9000000000000011,
+        "sample": 61
+      },
+      {
+        "x": 651.0156100831954,
+        "y": 469.7994942197876,
+        "z": 91.87811898743921,
+        "actorId": "player",
+        "targetId": "vault-1/mob2",
+        "moveId": "mage_spark",
+        "element": "fire",
+        "amount": 19,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 647.9505267951512,
+        "targetY": 489.2994942197876,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marksman",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 50,
+        "time": 2.0499999999999976,
+        "sample": 133
+      },
+      {
+        "x": 685.0593478224474,
+        "y": 469.8595716118096,
+        "z": 60.00338027204258,
+        "actorId": "player",
+        "targetId": "vault-1/mob2",
+        "moveId": "mage_twin",
+        "element": "frost",
+        "amount": 11,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 659.1979461932422,
+        "targetY": 489.3595716118096,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marksman",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 61,
+        "time": 2.33333333333333,
+        "sample": 152
+      },
+      {
+        "x": 709.4002734564846,
+        "y": 477.20262456500586,
+        "z": 49.553738390205865,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-2",
+        "moveId": "mage_twin",
+        "element": "frost",
+        "amount": 11,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 738.4002734564846,
+        "targetY": 489.0141277729149,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-acolyte",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "spirit"
+        },
+        "type": "hit",
+        "id": 63,
+        "time": 2.366666666666663,
+        "sample": 156
+      }
+    ],
+    "incomingHits": [],
+    "interruptionSamples": []
+  },
+  {
+    "build": "BeH25hMU",
+    "profession": "mage",
+    "case": "sprint-fast",
+    "spacingMs": 67,
+    "tapsSent": 18,
+    "moves": [
+      "mage_spark",
+      "mage_twin",
+      "mage_orb",
+      "mage_spark",
+      "mage_twin",
+      "mage_orb"
+    ],
+    "actionSamples": [
+      16,
+      33,
+      43,
+      67,
+      78,
+      88
+    ],
+    "distinctMoves": [
+      "mage_spark",
+      "mage_twin",
+      "mage_orb"
+    ],
+    "artByMoveAndPhase": {
+      "mage_spark": {
+        "startup": [
+          "actor:mage:firebolt/0"
+        ],
+        "active": [
+          "actor:mage:firebolt/1",
+          "actor:mage:firebolt/2"
+        ],
+        "recovery": [
+          "actor:mage:firebolt/2",
+          "actor:mage:guard/0"
+        ]
+      },
+      "mage_twin": {
+        "startup": [
+          "actor:mage:frost/0"
+        ],
+        "active": [
+          "actor:mage:frost/1",
+          "actor:mage:frost/2"
+        ],
+        "recovery": [
+          "actor:mage:frost/2"
+        ]
+      },
+      "mage_orb": {
+        "startup": [
+          "actor:mage:pillar/0",
+          "actor:mage:pillar/1"
+        ],
+        "active": [
+          "actor:mage:pillar/1",
+          "actor:mage:pillar/2"
+        ],
+        "recovery": [
+          "actor:mage:field/0",
+          "actor:mage:pillar/2"
+        ]
+      }
+    },
+    "outgoingHits": [
+      {
+        "x": 360.68149366739294,
+        "y": 445.74953562319735,
+        "z": 109,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "mage_spark",
+        "element": "fire",
+        "amount": 19,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 338.8145601533467,
+        "targetY": 447.2812321897985,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marauder",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "bone"
+        },
+        "type": "hit",
+        "id": 6,
+        "time": 0.36666666666666664,
+        "sample": 22
+      },
+      {
+        "x": 447.14859598921436,
+        "y": 422.6518796353125,
+        "z": 84.36150431040296,
+        "actorId": "player",
+        "targetId": "vault-1/mob1",
+        "moveId": "mage_orb",
+        "element": "lightning",
+        "amount": 5,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 493.14859598921436,
+        "targetY": 403.68289062557704,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-sentinel",
+          "opening": false,
+          "blocked": true,
+          "impact": "guard",
+          "feel": "guard",
+          "material": "metal"
+        },
+        "type": "hit",
+        "id": 19,
+        "time": 0.8333333333333343,
+        "sample": 53
+      },
+      {
+        "x": 584.8663312618173,
+        "y": 457.79077634458434,
+        "z": -2.007810107684125,
+        "actorId": "player",
+        "targetId": "vault-1/mob2",
+        "moveId": "mage_twin",
+        "element": "frost",
+        "amount": 11,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 591.9495909998074,
+        "targetY": 477.29077634458434,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marksman",
+          "opening": false,
+          "blocked": false,
+          "impact": "tap",
+          "feel": "light",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 22,
+        "time": 0.850000000000001,
+        "sample": 56
+      },
+      {
+        "x": 611.7871734436643,
+        "y": 460.1133652906799,
+        "z": 93.02283080745424,
+        "actorId": "player",
+        "targetId": "vault-1/mob2",
+        "moveId": "mage_orb",
+        "element": "lightning",
+        "amount": 28,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 636.444624888323,
+        "targetY": 485.1133652906799,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-marksman",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "flesh"
+        },
+        "type": "hit",
+        "id": 41,
+        "time": 1.4999999999999996,
+        "sample": 96
+      },
+      {
+        "x": 692.7686996016308,
+        "y": 492.41577828501187,
+        "z": 44,
+        "actorId": "player",
+        "targetId": "vault-1/reserve0-2",
+        "moveId": "mage_orb",
+        "element": "lightning",
+        "amount": 19,
+        "dir": 1,
+        "heavy": false,
+        "targetX": 692.7686996016308,
+        "targetY": 492.41577828501187,
+        "data": {
+          "secondary": false,
+          "targetVisual": "vault-acolyte",
+          "opening": false,
+          "blocked": false,
+          "impact": "break",
+          "feel": "break",
+          "material": "spirit"
+        },
+        "type": "hit",
+        "id": 45,
+        "time": 1.4999999999999996,
+        "sample": 96
+      }
+    ],
+    "incomingHits": [],
+    "interruptionSamples": []
+  }
+]

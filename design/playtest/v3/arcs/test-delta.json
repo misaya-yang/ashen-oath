@@ -1,0 +1,243 @@
+{
+  "before": {
+    "passed": 549,
+    "failed": 750,
+    "skipped": 5
+  },
+  "after": {
+    "passed": 606,
+    "failed": 750,
+    "skipped": 5
+  },
+  "changed": [],
+  "added": [
+    [
+      "v3/normal-art.test.ts / swordsman plays a complete sequence of painted normal attacks #1",
+      "passed"
+    ],
+    [
+      "v3/normal-art.test.ts / mage plays a complete sequence of painted normal attacks #1",
+      "passed"
+    ],
+    [
+      "v3/normal-art.test.ts / paladin plays a complete sequence of painted normal attacks #1",
+      "passed"
+    ],
+    [
+      "v3/normal-art.test.ts / assassin plays a complete sequence of painted normal attacks #1",
+      "passed"
+    ],
+    [
+      "v3/normal-art.test.ts / guardian plays a complete sequence of painted normal attacks #1",
+      "passed"
+    ],
+    [
+      "v3/normal-art.test.ts / priest plays a complete sequence of painted normal attacks #1",
+      "passed"
+    ],
+    [
+      "v3/normal-art.test.ts / elementalist plays a complete sequence of painted normal attacks #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / swordsman walks and reverses through its chain, then restarts after a pause #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / mage walks and reverses through its chain, then restarts after a pause #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / paladin walks and reverses through its chain, then restarts after a pause #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / assassin walks and reverses through its chain, then restarts after a pause #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / guardian walks and reverses through its chain, then restarts after a pause #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / priest walks and reverses through its chain, then restarts after a pause #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / elementalist walks and reverses through its chain, then restarts after a pause #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / swordsman accepts rapid release edges through whiff recovery and completes its real strikes #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / mage accepts rapid release edges through whiff recovery and completes its real strikes #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / paladin accepts rapid release edges through whiff recovery and completes its real strikes #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / assassin accepts rapid release edges through whiff recovery and completes its real strikes #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / guardian accepts rapid release edges through whiff recovery and completes its real strikes #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / priest accepts rapid release edges through whiff recovery and completes its real strikes #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / elementalist accepts rapid release edges through whiff recovery and completes its real strikes #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / swordsman uses one sprint opener per run and follows with its own normals #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / mage uses one sprint opener per run and follows with its own normals #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / paladin uses one sprint opener per run and follows with its own normals #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / assassin uses one sprint opener per run and follows with its own normals #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / guardian uses one sprint opener per run and follows with its own normals #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / priest uses one sprint opener per run and follows with its own normals #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / elementalist uses one sprint opener per run and follows with its own normals #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / swordsman charges only a held light and resolves its release even if J is repressed in the same sample #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / mage charges only a held light and resolves its release even if J is repressed in the same sample #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / paladin charges only a held light and resolves its release even if J is repressed in the same sample #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / assassin charges only a held light and resolves its release even if J is repressed in the same sample #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / guardian charges only a held light and resolves its release even if J is repressed in the same sample #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / priest charges only a held light and resolves its release even if J is repressed in the same sample #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / elementalist charges only a held light and resolves its release even if J is repressed in the same sample #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / a held follow-up takes over a released tap buffered in the same startup #1",
+      "passed"
+    ],
+    [
+      "v3/normal-input-chain.test.ts / the buffer survives a real hitstop and an independent reverse opener still works #1",
+      "passed"
+    ],
+    [
+      "v3/profession-active-arts.test.ts / feeds a late, larger Paladin fire wake only from a real projectile contact #1",
+      "passed"
+    ],
+    [
+      "v3/profession-active-arts.test.ts / anchors the Assassin backstrike follow-up at the real contact so it clips an enemy on a second lane #1",
+      "passed"
+    ],
+    [
+      "v3/profession-active-arts.test.ts / advances three Guardian fissures downrange and hits a target well past shield contact #1",
+      "passed"
+    ],
+    [
+      "v3/profession-active-arts.test.ts / continues beyond the Priest impact with two timed ground settlements #1",
+      "passed"
+    ],
+    [
+      "v3/profession-active-arts.test.ts / draws separated enemies toward the Elementalist well before its single stronger collapse #1",
+      "passed"
+    ],
+    [
+      "v3/starter-art-footprints.test.ts / Cinder Slash reaches a fan outside the sword, with one hit per foe and no reach behind the caster #1",
+      "passed"
+    ],
+    [
+      "v3/starter-art-footprints.test.ts / Sky Break lifts an adjacent lane and gives the swordsman a real aerial chase #1",
+      "passed"
+    ],
+    [
+      "v3/starter-art-footprints.test.ts / the rising wave reaches the second rank after the front without catching enemies behind or beyond it #1",
+      "passed"
+    ],
+    [
+      "v3/starter-art-footprints.test.ts / Ashen Step advances through the formation and cuts a second lane #1",
+      "passed"
+    ],
+    [
+      "v3/starter-art-footprints.test.ts / Reed Wave cuts multiple aligned opponents, gathering a nearby side lane before it passes #1",
+      "passed"
+    ],
+    [
+      "v3/starter-art-footprints.test.ts / Cinder Bolt bursts on contact, scorching the enemy beside its first target #1",
+      "passed"
+    ],
+    [
+      "v3/starter-art-footprints.test.ts / Rime Bolt marks all three bodies it pierces, including a target along the wide edge #1",
+      "passed"
+    ],
+    [
+      "v3/starter-art-footprints.test.ts / Spark Chain reaches five fresh bodies in a pack and still hits a duel just once #1",
+      "passed"
+    ],
+    [
+      "v3/starter-art-footprints.test.ts / Frost Step freezes both the escape point and the landing without hitting the same overlapping body twice #1",
+      "passed"
+    ],
+    [
+      "v3/starter-art-footprints.test.ts / The auxiliary hook pulls the distant lead enemy into reach without moving the swordsman #1",
+      "passed"
+    ],
+    [
+      "v3/starter-art-footprints.test.ts / The auxiliary quake clears both sides and reaches the deep lane #1",
+      "passed"
+    ],
+    [
+      "v3/starter-art-footprints.test.ts / Three auxiliary blades seek three opponents across the far lanes #1",
+      "passed"
+    ],
+    [
+      "v3/starter-art-footprints.test.ts / The auxiliary fire fan releases five bolts and lands on three spread lanes #1",
+      "passed"
+    ],
+    [
+      "v3/starter-art-footprints.test.ts / The auxiliary shell produces a live personal ward and leaves nearby opponents untouched #1",
+      "passed"
+    ],
+    [
+      "v3/starter-art-footprints.test.ts / The auxiliary ice vortex pulls both flanks into range of the follow-up attack #1",
+      "passed"
+    ]
+  ]
+}

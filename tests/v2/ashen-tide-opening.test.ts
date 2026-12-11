@@ -105,8 +105,8 @@ it('reads only its own visible pending phases and never claims an opening early'
  const boss={definitionId:'tidalwidow',uid:'chief/chief',dead:false,stagger:0,statuses:{}} as ActorViewState;
  const make=(tideCue:ZoneViewState['tideCue'],delay:number)=>({owner:boss.uid,life:2,tideCue,delay}) as ZoneViewState;
  const eye=make('eye',1.1);
- expect(tideDirectionReadout(boss,[make('lead',.3),eye])).toBe('潮印 · 先离开红圈');
- expect(tideDirectionReadout(boss,[make('lead',0),eye])).toBeNull(); // actual red splash still drawn
+ expect(tideDirectionReadout(boss,[make('lead',.3),eye])).toBe('潮印 · 先离开浪区');
+ expect(tideDirectionReadout(boss,[make('lead',0),eye])).toBeNull(); // the opening splash is still visible
  expect(tideDirectionReadout(boss,[eye])).toBe('回到青眼中心 · 争取反击');
  expect(tideDirectionReadout(boss,[{...eye,owner:'summon'}])).toBeNull();
  expect(tideDirectionReadout(boss,[make('eye',0)])).toBeNull();

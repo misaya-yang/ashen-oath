@@ -110,19 +110,31 @@ export function curatedProgressPose(role:'hero_sword'|'rootwarden',id:string,pro
   const index=sheet.frames.findIndex(f=>(t-=(f.ms??50))<0);
   return {sheet,index:index<0?sheet.frames.length-1:index,physicalZ};
 }
+// The backhand lands on the angled cel. Its earlier, horizontal cel reads
+// as the same level cut as the first J when it is frozen on contact.
+const swordPoseTracks:Readonly<Partial<Record<string,PhaseClip>>>={
+  ground_2:{active:[4,5],recovery:[5,6,7]},
+};
 export function curatedPose(role:'hero_sword'|'rootwarden',action:ActionView,physicalZ=false):RigPose|undefined{
   const [id,beat]=action.id.split(':'),sheet=rigSheets['v3_'+role]?.[id];
   if(!sheet)return;
   const frames=sheet.frames.map((frame,index)=>({frame,index}));
   const marked=frames.some(({frame})=>frame.beat);
-  const tracks=sheet.tracks?.[beat??'entry']?.[action.phase];
+  const overrides=role==='hero_sword'?swordPoseTracks[id]:undefined;
+  const tracks=overrides?.[action.phase]??sheet.tracks?.[beat??'entry']?.[action.phase];
   if(sheet.tracks&&!tracks)return;
   const phase=tracks?tracks.map(i=>frames[i]).filter(Boolean):
     frames.filter(({frame})=>frame.phase===action.phase&&(!marked||frame.beat===(beat??'entry')));
   if(!phase.length)return;
-  const t=action.phase==='startup'?action.elapsed/action.startup:
+  let t=action.phase==='startup'?action.elapsed/action.startup:
     action.phase==='active'?(action.elapsed-action.startup)/action.active:
       (action.elapsed-action.startup-action.active)/action.recovery;
+  if(role==='hero_sword'&&action.kind==='light'&&!physicalZ&&action.phase==='startup'&&phase.length>1){
+    const leadIn=action.startup-3/60;
+    if(action.elapsed>=leadIn)return {sheet,index:phase.at(-1)!.index,physicalZ};
+    // A long windup can still pass through the earlier preparation cels.
+    t=action.elapsed/leadIn;
+  }
   let elapsed=Math.max(0,Math.min(.99999,t))*phase.reduce((sum,{frame})=>sum+(frame.ms??50),0);
   const pick=phase.find(({frame})=>(elapsed-=(frame.ms??50))<0)??phase.at(-1)!;
   return {sheet,index:pick.index,physicalZ};

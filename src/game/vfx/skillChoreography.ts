@@ -1,0 +1,81 @@
+// A cast owns the silhouette at its source. Terrain and target accents are
+// anchored later, to the actual strike, landing, or combat field pulse.
+export const apparitions={wings:0,raven:1,glacier:2,citadel:3,volcano:4,dragon:5} as const;
+export type Apparition=keyof typeof apparitions;
+export const apparitionsKey='vault:apparitions';
+
+type Entrance='ascent'|'sweep'|'gate'|'flight'|'spiral'|'pounce'|'twin'|'crest'|'conjure'|'mantle'|'shards'|'inferno';
+type Arrival='glacier'|'fault'|'volcano'|'maelstrom'|'talons'|'sunwheel'|'fall'|'thunderhead'|'column'|'ember'|'raven'|'twin'|'banner'|'aegis'|'tide'|'frost'|'wildfire';
+export type Figure='dragon'|'wings'|'glacier'|'volcano'|'raven'|'citadel'|'stars'|'lightning'|'phoenix'|'tide'|'shadowCut'|'arc'|'shield'|'meteor'|'ice'|'verdict'|'wraith'|'rupture';
+export interface Signature {opening?:Entrance;figure:Figure;arrival?:Arrival;scale?:number}
+const profiles:Readonly<Record<string,Signature>>={
+  paladin_rise:{opening:'ascent',figure:'arc',arrival:'column'},
+  paladin_flame:{opening:'flight',figure:'phoenix',arrival:'ember'},
+  paladin_vortex:{figure:'arc',arrival:'sunwheel'},
+  paladin_charge:{opening:'pounce',figure:'phoenix',arrival:'column'},
+  paladin_fall:{opening:'conjure',figure:'wings',arrival:'fall'},
+  paladin_cross:{figure:'verdict',arrival:'twin'},
+  paladin_blessing:{opening:'gate',figure:'wings'},
+  assassin_rise:{opening:'ascent',figure:'shadowCut',arrival:'raven'},
+  assassin_backstab:{figure:'raven',arrival:'talons'},
+  assassin_lotus:{figure:'shadowCut',arrival:'talons'},
+  assassin_decoy:{opening:'flight',figure:'raven'},
+  assassin_flurry:{opening:'pounce',figure:'shadowCut'},
+  assassin_fan:{opening:'shards',figure:'shadowCut'},
+  assassin_cross:{opening:'twin',figure:'shadowCut'},
+  guardian_crush:{opening:'ascent',figure:'shield',arrival:'aegis'},
+  guardian_wall:{opening:'gate',figure:'citadel',arrival:'aegis'},
+  guardian_ram:{opening:'pounce',figure:'shield',arrival:'fault'},
+  guardian_fault:{figure:'shield',arrival:'fault'},
+  guardian_reflect:{opening:'mantle',figure:'shield'},
+  guardian_boomerang:{opening:'spiral',figure:'arc'},
+  guardian_drop:{opening:'conjure',figure:'citadel',arrival:'fall'},
+  priest_quake:{figure:'volcano',arrival:'volcano'},
+  priest_hook:{opening:'sweep',figure:'phoenix',scale:.86},
+  priest_shoulder:{opening:'pounce',figure:'phoenix',arrival:'volcano'},
+  priest_banner:{figure:'phoenix',arrival:'banner'},
+  priest_meteor:{opening:'conjure',figure:'meteor',arrival:'fall'},
+  priest_rage:{opening:'inferno',figure:'phoenix'},
+  priest_spin:{figure:'phoenix',arrival:'wildfire'},
+  elementalist_orb:{opening:'conjure',figure:'meteor',arrival:'ember'},
+  elementalist_spike:{figure:'ice',arrival:'glacier'},
+  elementalist_thunder:{figure:'lightning',arrival:'thunderhead'},
+  elementalist_well:{figure:'stars',arrival:'maelstrom'},
+  elementalist_meteor:{opening:'conjure',figure:'meteor',arrival:'fall'},
+  elementalist_lance:{opening:'crest',figure:'dragon'},
+  elementalist_blink:{figure:'lightning'},
+  cinder_slash:{opening:'sweep',figure:'arc',arrival:'ember'},
+  sky_break:{opening:'ascent',figure:'dragon',scale:1.1},
+  ashen_step:{opening:'pounce',figure:'tide'},
+  reed_wave:{opening:'crest',figure:'dragon'},
+  aux_heel_quake:{figure:'rupture',arrival:'volcano'},
+  aux_wandering_edges:{opening:'shards',figure:'arc'},
+  aux_coal_hook:{opening:'sweep',figure:'phoenix',scale:.82},
+  cinder_bolt:{opening:'flight',figure:'phoenix',arrival:'ember',scale:.77},
+  rime_bolt:{opening:'shards',figure:'ice'},
+  spark_chain:{figure:'lightning'},
+  rime_step:{figure:'ice',arrival:'frost'},
+  aux_brazier_fan:{opening:'shards',figure:'phoenix'},
+  aux_frost_shell:{opening:'mantle',figure:'glacier'},
+  aux_frost_sink:{figure:'ice',arrival:'tide'},
+  ice_mirror:{opening:'mantle',figure:'ice'},orbit_ward:{opening:'spiral',figure:'arc'},
+  root_shatter:{figure:'rupture',arrival:'volcano'},grave_dive:{figure:'meteor',arrival:'volcano'},
+  sword_comet:{figure:'arc',arrival:'fall'},sun_fall:{figure:'verdict',arrival:'fall'},
+  frost_storm:{figure:'ice',arrival:'glacier'},winter_well:{figure:'ice',arrival:'tide'},
+  ice_spire:{figure:'ice',arrival:'glacier'},glacier_fan:{opening:'shards',figure:'ice'},
+  hearth_pillar:{figure:'phoenix',arrival:'volcano'},sky_pin:{figure:'lightning',arrival:'thunderhead'},
+  thunder_ring:{figure:'lightning',arrival:'thunderhead'},ember_orb:{opening:'conjure',figure:'meteor',arrival:'ember'},
+  shore_break:{opening:'crest',figure:'dragon'},returning_wave:{opening:'spiral',figure:'tide'},
+  star_cage:{figure:'stars',arrival:'maelstrom'},silent_wheel:{figure:'tide',arrival:'wildfire'},
+  moon_tide:{opening:'gate',figure:'wings',scale:.67},bell_counter:{opening:'mantle',figure:'verdict'},
+  moon_thrust:{opening:'pounce',figure:'arc'},needle_rain:{opening:'shards',figure:'ice'},
+  swallow_blades:{opening:'shards',figure:'arc'},sword_recall:{opening:'spiral',figure:'arc'},
+  kiln_fan:{opening:'shards',figure:'phoenix'},storm_lance:{opening:'sweep',figure:'lightning'},
+  arc_gate:{opening:'conjure',figure:'stars'},glass_orbit:{opening:'spiral',figure:'ice'},
+  ember_lance:{opening:'sweep',figure:'arc'},ember_hook:{opening:'sweep',figure:'phoenix'},
+};
+export const skillProfile=(move:string):Signature|undefined=>profiles[move];
+export const finalFigures:Readonly<Record<string,Figure>>={
+  paladin_awakening:'wings',assassin_awakening:'raven',guardian_awakening:'citadel',priest_awakening:'volcano',
+  elementalist_awakening:'glacier',oath_wake:'dragon',falling_sun:'phoenix',
+};

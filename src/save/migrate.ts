@@ -7,7 +7,7 @@ import {content} from '../data/content';
 import {freshState,initialBook,classIds,creditXP} from '../domain/progression';
 import type {CampaignState,Earnings,Expedition,MissionStatus,RunResult} from '../domain/types';
 import type {ClassId,CombatCheckpoint,Difficulty} from '../shared/types';
-import {VAULT_ID,delveDifficulty,delveDungeon,readDelve,readDelveRecords,scoreDelve} from '../data/delves';
+import {VAULT_ID,isDelveReserveId,delveDifficulty,delveDungeon,readDelve,readDelveRecords,scoreDelve} from '../data/delves';
 
 type Fields=Record<string,unknown>;
 const obj=(v:unknown):Fields=>v&&typeof v==='object'&&!Array.isArray(v)?v as Fields:{};
@@ -77,7 +77,7 @@ function readResult(st:CampaignState,data:Fields,legacy:boolean,death=false):Run
   const r=st.run!,d=r.delve?delveDungeon(r.delve,r.origin):content.dungeons[r.dungeon],
     reason=death?'death':data.reason==='death'||data.reason==='retreat'?data.reason:r.delve?.mode==='endless'?'retreat':'victory';
   const endless=r.delve?.mode==='endless'?r.delve.wave:undefined;
-  const delveScore=r.delve?.mode==='daily'&&reason==='victory'?scoreDelve({...r,kills:Object.values(r.slain).reduce((total,room)=>total+room.length,0)}):undefined;
+  const delveScore=r.delve?.mode==='daily'&&reason==='victory'?scoreDelve({...r,kills:Object.values(r.slain).reduce((total,room)=>total+room.filter(uid=>!isDelveReserveId(uid)).length,0)}):undefined;
   return {...r.earned,drops:{...r.earned.drops},...(r.delve?{delve:r.delve,delveScore}:{}),runId:r.id,dungeon:d.id,town:r.origin,reason,grade:str(data.grade,reason==='victory'?'A':'败退'),
     first:data.first===true,bonusXP:integer(data.bonusXP),bonusRunes:integer(data.bonusRunes),entryLevel:r.entryLevel,level:integer(data.level,st.level),
     visited:endless??r.visited.length,totalRooms:endless??d.rooms.length,maxCombo:r.maxCombo,damageTaken:r.damageTaken,seconds:r.seconds,mission:d.mission};

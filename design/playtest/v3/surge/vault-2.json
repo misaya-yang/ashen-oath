@@ -1,0 +1,640 @@
+{
+  "viewport": [
+    1280,
+    720
+  ],
+  "input": "public React controls and native keyboard, no save fixture",
+  "pageErrors": [],
+  "failedResponses": [],
+  "consoleWarnings": [],
+  "build": "PhFrKLmB",
+  "url": "http://localhost:8080/",
+  "title": "烬誓：无王之环",
+  "difficulty": "standard",
+  "renderer": {
+    "phaser": "4.2.1",
+    "type": 2,
+    "webgl": true,
+    "maxTextureSize": 16384,
+    "maxTextures": 4,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+  },
+  "rooms": [
+    {
+      "room": "vault-1",
+      "entryHp": 202,
+      "waves": [
+        1,
+        2
+      ],
+      "elites": [],
+      "actors": [
+        {
+          "id": "player",
+          "texture": "vault:actors",
+          "frame": 4
+        },
+        {
+          "id": "vault-1/mob0",
+          "texture": "vault:actors",
+          "frame": 10
+        },
+        {
+          "id": "vault-1/reserve0-0",
+          "texture": "vault:actors",
+          "frame": 10
+        },
+        {
+          "id": "vault-1/reserve0-3",
+          "texture": "vault:actors",
+          "frame": 10
+        },
+        {
+          "id": "vault-1/reserve0-1",
+          "texture": "vault:actors",
+          "frame": 14
+        },
+        {
+          "id": "vault-1/reserve0-4",
+          "texture": "vault:actors",
+          "frame": 14
+        },
+        {
+          "id": "vault-1/mob1",
+          "texture": "vault:actors",
+          "frame": 11
+        },
+        {
+          "id": "vault-1/mob2",
+          "texture": "vault:actors",
+          "frame": 12
+        },
+        {
+          "id": "vault-1/reserve0-2",
+          "texture": "vault:actors",
+          "frame": 13
+        }
+      ],
+      "waveCounts": {
+        "1": 8,
+        "2": 9
+      }
+    },
+    {
+      "room": "vault-2",
+      "entryHp": 202,
+      "waves": [
+        1,
+        2
+      ],
+      "elites": [
+        {
+          "uid": "vault-2/mob6",
+          "affixes": [
+            "swift",
+            "echo"
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "player",
+          "texture": "vault:actors",
+          "frame": 4
+        },
+        {
+          "id": "vault-2/mob1",
+          "texture": "vault:actors",
+          "frame": 10
+        },
+        {
+          "id": "vault-2/mob2",
+          "texture": "vault:actors",
+          "frame": 10
+        },
+        {
+          "id": "vault-2/reserve0-2",
+          "texture": "vault:actors",
+          "frame": 10
+        },
+        {
+          "id": "vault-2/reserve0-4",
+          "texture": "vault:enemy-roles",
+          "frame": 1
+        },
+        {
+          "id": "vault-2/reserve0-3",
+          "texture": "vault:actors",
+          "frame": 14
+        },
+        {
+          "id": "vault-2/mob0",
+          "texture": "vault:actors",
+          "frame": 11
+        },
+        {
+          "id": "vault-2/reserve0-0",
+          "texture": "vault:actors",
+          "frame": 11
+        },
+        {
+          "id": "vault-2/reserve0-1",
+          "texture": "vault:actors",
+          "frame": 12
+        }
+      ],
+      "waveCounts": {
+        "1": 8,
+        "2": 10
+      }
+    },
+    {
+      "room": "vault-3",
+      "entryHp": 213,
+      "waves": [],
+      "elites": [],
+      "actors": [
+        {
+          "id": "player",
+          "texture": "vault:actors",
+          "frame": 4
+        }
+      ],
+      "interaction": "vault-3-chest"
+    },
+    {
+      "room": "vault-4",
+      "entryHp": 213,
+      "waves": [
+        1,
+        2
+      ],
+      "elites": [],
+      "actors": [
+        {
+          "id": "player",
+          "texture": "vault:actors",
+          "frame": 4
+        },
+        {
+          "id": "vault-4/mob1",
+          "texture": "vault:actors",
+          "frame": 10
+        },
+        {
+          "id": "vault-4/reserve0-4",
+          "texture": "vault:actors",
+          "frame": 10
+        },
+        {
+          "id": "vault-4/reserve0-1",
+          "texture": "vault:actors",
+          "frame": 14
+        },
+        {
+          "id": "vault-4/reserve0-3",
+          "texture": "vault:actors",
+          "frame": 14
+        },
+        {
+          "id": "vault-4/mob0",
+          "texture": "vault:actors",
+          "frame": 11
+        },
+        {
+          "id": "vault-4/reserve0-0",
+          "texture": "vault:actors",
+          "frame": 11
+        },
+        {
+          "id": "vault-4/mob3",
+          "texture": "vault:actors",
+          "frame": 12
+        },
+        {
+          "id": "vault-4/mob2",
+          "texture": "vault:actors",
+          "frame": 13
+        },
+        {
+          "id": "vault-4/reserve0-2",
+          "texture": "vault:actors",
+          "frame": 13
+        }
+      ],
+      "waveCounts": {
+        "1": 9,
+        "2": 10
+      }
+    },
+    {
+      "room": "vault-5",
+      "entryHp": 247,
+      "waves": [],
+      "elites": [],
+      "actors": [
+        {
+          "id": "player",
+          "texture": "vault:actors",
+          "frame": 4
+        }
+      ],
+      "interaction": "vault-5-altar"
+    },
+    {
+      "room": "vault-6",
+      "entryHp": 247,
+      "waves": [
+        1,
+        2
+      ],
+      "elites": [
+        {
+          "uid": "vault-6/mob6",
+          "affixes": [
+            "plated",
+            "echo"
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "player",
+          "texture": "vault:actors",
+          "frame": 4
+        },
+        {
+          "id": "vault-6/reserve0-0",
+          "texture": "vault:enemy-roles",
+          "frame": 1
+        },
+        {
+          "id": "vault-6/reserve0-1",
+          "texture": "vault:actors",
+          "frame": 10
+        },
+        {
+          "id": "vault-6/reserve0-2",
+          "texture": "vault:actors",
+          "frame": 14
+        },
+        {
+          "id": "vault-6/mob1",
+          "texture": "vault:actors",
+          "frame": 11
+        },
+        {
+          "id": "vault-6/reserve0-3",
+          "texture": "vault:actors",
+          "frame": 11
+        },
+        {
+          "id": "vault-6/reserve0-4",
+          "texture": "vault:actors",
+          "frame": 12
+        },
+        {
+          "id": "vault-6/mob0",
+          "texture": "vault:actors",
+          "frame": 13
+        },
+        {
+          "id": "vault-6/mob2",
+          "texture": "vault:actors",
+          "frame": 13
+        }
+      ],
+      "waveCounts": {
+        "1": 8,
+        "2": 10
+      }
+    },
+    {
+      "room": "vault-7",
+      "entryHp": 247,
+      "waves": [],
+      "elites": [],
+      "actors": [
+        {
+          "id": "player",
+          "texture": "vault:actors",
+          "frame": 4
+        },
+        {
+          "id": "vault-7/chief",
+          "texture": "vault:actors",
+          "frame": 17
+        }
+      ],
+      "boss": "vault-beast"
+    }
+  ],
+  "screenshots": [
+    "vault-1-arrival.jpg",
+    "reinforcements.jpg",
+    "vault-1-draft.jpg",
+    "vault-2-arrival.jpg",
+    "vault-2-boon-storm.jpg",
+    "vault-3-arrival.jpg",
+    "vault-3-interact.jpg",
+    "vault-3-draft.jpg",
+    "vault-4-arrival.jpg",
+    "vault-4-boon-cinder.jpg",
+    "vault-5-arrival.jpg",
+    "vault-5-interact.jpg",
+    "vault-5-draft.jpg",
+    "vault-6-arrival.jpg",
+    "vault-6-boon-tide.jpg",
+    "vault-7-arrival.jpg",
+    "vault-7-phase-1.jpg",
+    "vault-7-collapse.jpg",
+    "vault-7-phase-2.jpg",
+    "vault-7-defeated.jpg",
+    "result.jpg"
+  ],
+  "last": {
+    "scene": "Results",
+    "route": "results",
+    "room": "vault-7",
+    "hp": null,
+    "wave": null,
+    "complete": null,
+    "events": {
+      "vault.boon.1.storm": true,
+      "vault-3-chest": true,
+      "vault.boon.3.cinder": true,
+      "vault-5-altar": true,
+      "vault.boon.5.tide": true
+    },
+    "slain": {
+      "vault-1": [
+        "vault-1/mob0",
+        "vault-1/reserve0-0",
+        "vault-1/reserve0-3",
+        "vault-1/reserve0-4",
+        "vault-1/reserve0-1",
+        "vault-1/mob1",
+        "vault-1/mob2",
+        "vault-1/reserve0-2",
+        "vault-1/mob5",
+        "vault-1/reserve1-3",
+        "vault-1/reserve1-4",
+        "vault-1/mob4",
+        "vault-1/reserve1-0",
+        "vault-1/reserve1-2",
+        "vault-1/mob6",
+        "vault-1/mob3",
+        "vault-1/reserve1-1"
+      ],
+      "vault-2": [
+        "vault-2/mob1",
+        "vault-2/reserve0-3",
+        "vault-2/mob2",
+        "vault-2/reserve0-2",
+        "vault-2/reserve0-4",
+        "vault-2/reserve0-1",
+        "vault-2/reserve0-0",
+        "vault-2/mob0",
+        "vault-2/mob4",
+        "vault-2/reserve1-0",
+        "vault-2/reserve1-3",
+        "vault-2/reserve1-2",
+        "vault-2/reserve1-1",
+        "vault-2/mob5",
+        "vault-2/reserve1-5",
+        "vault-2/mob6",
+        "vault-2/reserve1-4",
+        "vault-2/mob3"
+      ],
+      "vault-4": [
+        "vault-4/mob1",
+        "vault-4/reserve0-4",
+        "vault-4/reserve0-1",
+        "vault-4/reserve0-3",
+        "vault-4/mob3",
+        "vault-4/mob2",
+        "vault-4/mob0",
+        "vault-4/reserve0-0",
+        "vault-4/reserve0-2",
+        "vault-4/mob6",
+        "vault-4/reserve1-0",
+        "vault-4/reserve1-3",
+        "vault-4/reserve1-5",
+        "vault-4/reserve1-1",
+        "vault-4/mob5",
+        "vault-4/reserve1-2",
+        "vault-4/mob4",
+        "vault-4/mob7",
+        "vault-4/reserve1-4"
+      ],
+      "vault-6": [
+        "vault-6/reserve0-0",
+        "vault-6/reserve0-1",
+        "vault-6/reserve0-2",
+        "vault-6/mob1",
+        "vault-6/reserve0-3",
+        "vault-6/reserve0-4",
+        "vault-6/mob0",
+        "vault-6/mob2",
+        "vault-6/reserve1-0",
+        "vault-6/reserve1-4",
+        "vault-6/mob6",
+        "vault-6/reserve1-1",
+        "vault-6/reserve1-5",
+        "vault-6/reserve1-3",
+        "vault-6/mob4",
+        "vault-6/mob5",
+        "vault-6/reserve1-2",
+        "vault-6/mob3"
+      ],
+      "vault-7": [
+        "vault-7/chief"
+      ]
+    },
+    "enemies": null,
+    "interaction": null,
+    "playerPosition": null
+  },
+  "chosen": {
+    "vault-1": "storm",
+    "vault-3": "cinder",
+    "vault-5": "tide"
+  },
+  "effects": {
+    "boon-storm": {
+      "actorId": "player",
+      "moveId": "boon-storm",
+      "kind": "boon-storm",
+      "phase": "burst",
+      "x": 426.1151618930719,
+      "y": 517.6012864300949,
+      "z": 0,
+      "radius": 118,
+      "dir": 1,
+      "element": "lightning",
+      "color": "#d9b0ff",
+      "text": "响雷",
+      "type": "zone",
+      "id": 32,
+      "time": 0.8000000000000008
+    },
+    "boon-cinder": {
+      "actorId": "player",
+      "moveId": "boon-cinder",
+      "kind": "boon-cinder",
+      "phase": "burst",
+      "x": 380.0141162781258,
+      "y": 445,
+      "z": 0,
+      "radius": 168,
+      "dir": 1,
+      "element": "fire",
+      "color": "#f8ad66",
+      "text": "焚羽",
+      "type": "zone",
+      "id": 34,
+      "time": 0.8333333333333343
+    },
+    "boon-tide": {
+      "actorId": "player",
+      "moveId": "boon-tide",
+      "kind": "boon-tide",
+      "phase": "burst",
+      "x": 326.95378029081417,
+      "y": 444.8578062669885,
+      "z": 0,
+      "radius": 202,
+      "dir": -1,
+      "element": "arcane",
+      "color": "#82e4de",
+      "text": "回潮",
+      "type": "zone",
+      "id": 87,
+      "time": 2.0166666666666644
+    }
+  },
+  "bossEvents": [
+    {
+      "x": 861.9534219318202,
+      "y": 447.41704770572323,
+      "z": 57,
+      "actorId": "player",
+      "targetId": "vault-7/chief",
+      "moveId": "boss_execute",
+      "element": "lightning",
+      "amount": 100,
+      "dir": 1,
+      "heavy": true,
+      "targetX": 861.9534219318202,
+      "targetY": 447.41704770572323,
+      "data": {
+        "secondary": false,
+        "targetVisual": "vault-beast",
+        "opening": true,
+        "blocked": false,
+        "impact": "heavy",
+        "feel": "break",
+        "material": "flesh"
+      },
+      "type": "hit",
+      "id": 55,
+      "time": 2.28333333333333
+    },
+    {
+      "x": 861.9534219318202,
+      "y": 447.41704770572323,
+      "z": 0,
+      "actorId": "vault-7/chief",
+      "phase": "2",
+      "kind": "boss-transition",
+      "duration": 1.5,
+      "text": "铁棺开裂",
+      "type": "phase",
+      "id": 58,
+      "time": 2.28333333333333
+    },
+    {
+      "x": 861.9534219318202,
+      "y": 447.41704770572323,
+      "z": 57,
+      "actorId": "player",
+      "targetId": "vault-7/chief",
+      "moveId": "boss_execute",
+      "element": "lightning",
+      "amount": 156,
+      "dir": 1,
+      "heavy": true,
+      "targetX": 861.9534219318202,
+      "targetY": 447.41704770572323,
+      "data": {
+        "secondary": false,
+        "targetVisual": "vault-beast",
+        "opening": true,
+        "blocked": false,
+        "impact": "heavy",
+        "feel": "break",
+        "material": "flesh"
+      },
+      "type": "hit",
+      "id": 117,
+      "time": 4.4499999999999895
+    },
+    {
+      "x": 835.5511695863772,
+      "y": 445,
+      "z": 109.03284671532846,
+      "actorId": "player",
+      "targetId": "vault-7/chief",
+      "moveId": "elementalist_normal_2",
+      "kind": null,
+      "dir": 1,
+      "element": "frost",
+      "data": {
+        "definitionId": "vault-beast",
+        "xp": 80,
+        "runes": 94,
+        "boss": true,
+        "elite": true,
+        "roomClear": true
+      },
+      "type": "kill",
+      "id": 135,
+      "time": 4.966666666666654
+    }
+  ],
+  "result": {
+    "xp": 653,
+    "runes": 566,
+    "sp": 3,
+    "drops": {},
+    "delve": {
+      "mode": "dungeon",
+      "seed": 3274612551,
+      "wave": 1,
+      "roster": 3
+    },
+    "delveScore": null,
+    "runId": "run-3",
+    "dungeon": "gloam-vault",
+    "town": "sanctuary",
+    "reason": "victory",
+    "grade": "S",
+    "first": true,
+    "bonusXP": 150,
+    "bonusRunes": 0,
+    "entryLevel": 1,
+    "level": 4,
+    "visited": 7,
+    "totalRooms": 7,
+    "maxCombo": 93,
+    "damageTaken": 23,
+    "seconds": 60.99999999999782,
+    "mission": ""
+  },
+  "gearItems": 5,
+  "campaignRunId": "run-3",
+  "simulatedMs": 60507,
+  "storyUnchanged": true,
+  "persistedResult": true,
+  "localScreenshotRoot": "work/surge/live/route2/"
+}

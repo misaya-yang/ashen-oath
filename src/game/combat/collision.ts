@@ -89,6 +89,17 @@ export function meleeContact(m:Motion,face:Direction,e:ActorViewState,from:Vec3,
   if(!m.blade&&m.id!=='ashen_step')return null;
   const lane=m.lane+(e.boss?12:0);
   if(e.y<Math.min(from.y,to.y)-lane||e.y>Math.max(from.y,to.y)+lane)return null;
+  if(m.waveHeight){
+    // The rising front travels with the active frames. A fighter can still
+    // step off its lane before it arrives. Keep one contact per action.
+    const hull=body(e);
+    const a=from.x+face*m.reach*start,b=to.x+face*m.reach*end;
+    const t=entry([a,from.y,from.z],[b,to.y,to.z],
+      [e.x-hull.x,e.y-lane,e.z-m.waveHeight],[e.x+hull.x,e.y+lane,e.z+hull.height]);
+    if(!Number.isFinite(t))return null;
+    const base=from.z+(to.z-from.z)*t;
+    return {x:a+(b-a)*t,y:e.y,z:Math.max(base,Math.min(e.z+hull.height*.52,base+m.waveHeight))};
+  }
   if(m.contact){
     const profile=PROFESSION_RULES.contact[m.contact];
     const point=(root:Vec3,p:number)=>{

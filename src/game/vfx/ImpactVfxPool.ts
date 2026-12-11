@@ -224,6 +224,7 @@ const SLICE_ANGLES: Record<string, number> = {
 };
 
 interface PooledTrail {
+  paint?:Phaser.GameObjects.Image;
   active: boolean;
   x: number;
   y: number;
@@ -288,6 +289,7 @@ interface PooledRing {
 }
 
 interface PooledFracture {
+  paint?: Phaser.GameObjects.Image;
   active: boolean;
   x: number;
   y: number;
@@ -381,7 +383,9 @@ export class ImpactVfxPool {
       this.rings.push({ plume, active: false, x: 0, y: 0, radius: 16, maxRadius: 150, color: 0x38e8ff, age: 0, life: 0.34, doubleRing: false });
     }
     for (let i = 0; i < MAX_FRACTURES; i++) {
-      this.fractures.push({ active: false, x: 0, y: 0, radius: 145, color: 0xf43f5e, age: 0, life: 0.85, seed: i * 1.73 });
+      const paint=hasDust?scene.add.image(0,0,CAST_AND_QUAKE_PAINT,castAndQuakeFrames.fissure)
+        .setDepth(936).setName('impact:fissure').setVisible(false):undefined;
+      this.fractures.push({ paint, active: false, x: 0, y: 0, radius: 145, color: 0xf43f5e, age: 0, life: 0.85, seed: i * 1.73 });
     }
 
     if (this.canCreateText) {
@@ -422,12 +426,12 @@ export class ImpactVfxPool {
   }
 
   public clearAll(): void {
-    for (let i = 0; i < MAX_TRAILS; i++) this.trails[i].active = false;
+    for(const trail of this.trails){trail.active=false;trail.paint?.setVisible(false);}
     for (let i = 0; i < MAX_SLICES; i++) this.slices[i].active = false;
     for (let i = 0; i < MAX_FLARES; i++) this.flares[i].active = false;
     for (let i = 0; i < MAX_SPARKS; i++) this.sparks[i].active = false;
     for (const wave of this.rings){wave.active=false;wave.plume?.setVisible(false);}
-    for (let i = 0; i < MAX_FRACTURES; i++) this.fractures[i].active = false;
+    for(const fracture of this.fractures){fracture.active=false;fracture.paint?.setVisible(false);}
   }
 
   public hideTexts(): void {
@@ -456,7 +460,8 @@ export class ImpactVfxPool {
 
     // 2. Tapered Crescent Blade Trails & Mage Elemental Cast Bursts on strike/release!
     if (effectsOn && e.actorId === 'player' && e.type === 'action' && (e.phase === 'strike' || e.phase === 'release') && e.moveId) {
-      const spec = SWORD_TRAILS[e.moveId];
+      // A caster's ranged execution already has a beam and a target flare.
+      const spec = e.kind==='beam'?undefined:SWORD_TRAILS[e.moveId];
       if (spec) {
         this.spawnTrail(x, y, z, dir, spec);
         if (spec.isFlame) {
@@ -611,6 +616,9 @@ export class ImpactVfxPool {
     slot.z = z;
     slot.dir = dir;
     slot.spec = spec;
+    if(!slot.paint&&this.scene.textures?.exists?.('vault:omens')){
+      slot.paint=this.scene.add.image(0,0,'vault:omens',4).setName('sweep:ink').setDepth(1786).setVisible(false);
+    }
     slot.age = 0;
     slot.duration = spec.duration;
   }
@@ -756,23 +764,12 @@ export class ImpactVfxPool {
       return;
     }
 
-    let adjustedY = y;
-    const jitterX = x + (Math.random() * 26 - 13);
-    for (let i = 0; i < this.activeDamageList.length; i++) {
-      const ex = this.activeDamageList[i];
-      if (ex.age < 0.18 && Math.abs(ex.x - jitterX) < 56 && Math.abs(ex.y - adjustedY) < 24) {
-        adjustedY -= 24;
-      }
-    }
-
     let slot = this.damageTexts[0];
     for (let i = 0; i < this.damageTexts.length; i++) {
       if (!this.damageTexts[i].active) { slot = this.damageTexts[i]; break; }
       if (this.damageTexts[i].age > slot.age) slot = this.damageTexts[i];
     }
     slot.active = true;
-    slot.x = jitterX;
-    slot.y = adjustedY;
     slot.vy = isCrit || broken ? -115 : -92;
     slot.dir = dir;
     slot.age = 0;
@@ -787,6 +784,26 @@ export class ImpactVfxPool {
     slot.label.setText?.(content);
     slot.label.setColor?.(color);
     slot.label.setFontSize?.(fontSize);
+    // Inspect a bounded fan once at spawn. Repeated hits stay attached to
+    // their original label, even when several targets occupy the same lane.
+    const halfWidth = (slot.label.width || 46) * .63;
+    let best = Infinity;
+    for (let i = 0; i < 15; i++) {
+      const row = Math.floor(i / 3), side = i % 3;
+      const cx = x + (side === 0 ? 0 : (side === 1 ? dir : -dir) * (halfWidth + 37));
+      const cy = y - row * 43;
+      if (row && cy < 130) break;
+      let cost = row * 3 + side * 2;
+      for (let j = 0; j < this.activeDamageList.length; j++) {
+        const other = this.activeDamageList[j];
+        if (other === slot || other.age > other.life * .82) continue;
+        const overlap = halfWidth + (other.label.width || 46) * .61 + 4 - Math.abs(other.x - cx);
+        const height = (fontSize + (other.label.height || 34)) * .57 + 5 - Math.abs(other.y - cy);
+        if (overlap > 0 && height > 0) cost += 30 + overlap * height;
+      }
+      if (cost < best) { best = cost; slot.x = cx; slot.y = cy; }
+      if (best < (row + 1) * 3 && side === 2 || best === 0) break;
+    }
     slot.label.setPosition?.(slot.x, slot.y);
     slot.label.setAlpha?.(1);
     slot.label.setScale?.(isCrit || broken ? 1.36 : 1.24);
@@ -846,29 +863,11 @@ export class ImpactVfxPool {
       const f = this.fractures[i];
       if (!f.active) continue;
       f.age += dt;
-      if (f.age >= f.life || !effectsOn) { f.active = false; continue; }
-      const alpha = Math.pow(1 - f.age / f.life, 1.35) * soft;
-      for (let b = 0; b < 7; b++) {
-        const hash = Math.sin(f.seed * 12.7 + b * 4.31);
-        const ang = f.seed + (b * Math.PI * 2) / 7 + hash * 0.24;
-        const reach = f.radius * (0.62 + Math.abs(hash) * 0.42);
-        const r1 = reach * 0.34;
-        const r2 = reach * 0.70;
-        const j1x = Math.cos(ang + 0.18 * (b % 2 === 0 ? 1 : -1)) * r1;
-        const j1y = Math.sin(ang + 0.18 * (b % 2 === 0 ? 1 : -1)) * r1 * 0.36;
-        const j2x = Math.cos(ang - 0.14 * (b % 2 === 0 ? 1 : -1)) * r2;
-        const j2y = Math.sin(ang - 0.14 * (b % 2 === 0 ? 1 : -1)) * r2 * 0.36;
-        const ex = Math.cos(ang + hash * 0.12) * reach;
-        const ey = Math.sin(ang + hash * 0.12) * reach * 0.36;
-        groundGfx.lineStyle(4.5, f.color, alpha * 0.48);
-        groundGfx.lineBetween(f.x, f.y, f.x + j1x, f.y + j1y);
-        groundGfx.lineBetween(f.x + j1x, f.y + j1y, f.x + j2x, f.y + j2y);
-        groundGfx.lineBetween(f.x + j2x, f.y + j2y, f.x + ex, f.y + ey);
-        groundGfx.lineStyle(1.6, 0xffffff, alpha * 0.86);
-        groundGfx.lineBetween(f.x, f.y, f.x + j1x, f.y + j1y);
-        groundGfx.lineBetween(f.x + j1x, f.y + j1y, f.x + j2x, f.y + j2y);
-        groundGfx.lineBetween(f.x + j2x, f.y + j2y, f.x + ex, f.y + ey);
-      }
+      if(f.age>=f.life||!effectsOn){f.active=false;f.paint?.setVisible(false);continue;}
+      const t=f.age/f.life,extent=f.radius*(1.25+.85*Math.min(1,t*7));
+      f.paint?.setVisible(true).setPosition(f.x,f.y-3).setFlipX(f.seed%2===0)
+        .setRotation((f.seed%3-1)*.14).setDisplaySize(extent,extent*.48)
+        .setAlpha((1-t)*(1-t)*soft*.89);
     }
 
     // 2. Recycled ground dust follows the expanding contact wave.
@@ -893,7 +892,7 @@ export class ImpactVfxPool {
       const tr = this.trails[i];
       if (!tr.active || !tr.spec) continue;
       tr.age += dt;
-      if (tr.age >= tr.duration || !effectsOn) { tr.active = false; continue; }
+      if (tr.age >= tr.duration || !effectsOn) { tr.active = false;tr.paint?.setVisible(false);continue; }
       this.drawBladeTrail(vfxGfx, tr, soft);
     }
 
@@ -1041,6 +1040,18 @@ export class ImpactVfxPool {
     const cx = tr.x + tr.dir * spec.offsetX;
     const cy = tr.y - tr.z + spec.offsetY;
 
+    if(tr.paint){
+      const reach=spec.radiusX,reverse=spec.endAngleDeg<spec.startAngleDeg;
+      const sweep=1-Math.pow(1-Math.min(1,t*1.6),3);
+      const angle=spec.isThrust?0:tr.dir*((spec.startAngleDeg+spec.endAngleDeg)*.5*DEG2RAD+
+        (reverse?-1:1)*(sweep-.52)*1.12);
+      const height=spec.isThrust?spec.thickness*1.45:spec.radiusY*1.98;
+      tr.paint.setVisible(true).setFlip(tr.dir<0,!spec.isThrust&&reverse)
+        .setPosition(cx+tr.dir*reach*(spec.isThrust?.36+.18*sweep:.21),cy+(reverse?-1:1)*height*(sweep-.50)*.19)
+        .setDisplaySize(reach*(spec.isThrust?1.34:1.83)*(.83+.23*sweep),height).setRotation(angle)
+        .setTint(spec.isFlame?0xff9955:spec.coreColor).setAlpha(Math.min(1,alpha*1.25));
+      return;
+    }
     if (spec.isThrust) {
       const len = spec.radiusX * (0.65 + Math.min(1, t * 3.2) * 0.45);
       const x0 = cx - tr.dir * 48;
@@ -1134,6 +1145,8 @@ export class ImpactVfxPool {
     this.callouts.length = 0;
     this.activeDamageList.length = 0;
     this.clearAll();
+    for(const fracture of this.fractures)fracture.paint?.destroy();
     for(const wave of this.rings)wave.plume?.destroy();
+    for(const trail of this.trails)trail.paint?.destroy();
   }
 }

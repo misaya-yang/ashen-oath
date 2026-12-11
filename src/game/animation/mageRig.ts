@@ -1,4 +1,5 @@
 import {professionVisualMove} from '../../data/professions';
+import {auxiliaryVisualMove} from '../../data/auxiliaryArts';
 import { localSocket, poseOrigin, rigSheets, type RigPose } from './rigSheets';
 import { CHARGED_RATIO } from '../combat/motions';
 import type { ActionView, ActorViewState, CombatEvent } from '../../shared/types';
@@ -7,9 +8,9 @@ export const MAGE_HEIGHT = 143;
 export const mageMoveClips: Readonly<Record<string,string>> = {
   mage_charge:'charge',mage_prism:'beam',mage_spark:'firebolt',mage_twin:'frost',mage_orb:'pillar',
   mage_fallstar:'fallstar',mage_riposte:'chain',mage_ward:'guard',mage_blink:'dodge',
-  cinder_bolt:'cinder-cast',kiln_fan:'firebolt',ember_orb:'nova',hearth_pillar:'pillar',ash_carpet:'field',
+  cinder_bolt:'cinder-cast',kiln_fan:'fire-fan',ember_orb:'nova',hearth_pillar:'pillar',ash_carpet:'field',
   furnace_bloom:'pillar',sun_needle:'beam',falling_sun:'meteor',rime_bolt:'beam',rime_step:'frost-step',
-  ice_mirror:'ward',glacier_fan:'frost',winter_well:'field',ice_spire:'iceburst',glass_orbit:'ward',
+  ice_mirror:'ward',glacier_fan:'frost-fan',winter_well:'field',ice_spire:'iceburst',glass_orbit:'ward',
   stillwinter:'field',spark_chain:'chain',storm_lance:'chain',arc_gate:'field',thunder_ring:'nova',
   storm_step:'dodge',sky_pin:'iceburst',meridian:'beam',ninefold_sky:'meteor'
 };
@@ -24,7 +25,7 @@ export function mageClip(a:ActorViewState):string{
   if(a.action?.id==='ice_mirror')return 'mirror-shell';
   if(a.action?.id==='storm_lance')return 'storm-lance';
   if(a.action?.id==='ember_orb')return a.action.variant==='ember-trap'?'ember-bank':'ember-lob';
-  if(a.action)return mageMoveClips[professionVisualMove(a.action.id)]??poseClips[a.pose]??'bolt';
+  if(a.action)return mageMoveClips[auxiliaryVisualMove(professionVisualMove(a.action.id))]??poseClips[a.pose]??'bolt';
   if(a.statuses.guardCatch>0&&(a.pose==='idle'||a.pose==='guard'))return 'guard';
   return a.z>3&&a.pose!=='jump'?'air':poseClips[a.pose]??'idle';
 }
@@ -53,7 +54,7 @@ export function poseUnit(clip:string,a:ActorViewState,stride:number):number {
   }
   return direct(a.poseTime/({jump:.17,land:.15,hurt:.22,getup:.32,turn:.15,dodge:.32,guard:.12,down:.25,drink:.46}[clip]??.3));
 }
-const mageAliases:Readonly<Record<string,string>>={air:'jump',fallstar:'meteor',bolt:'firebolt',nova:'pillar','frost-step':'land','cinder-cast':'firebolt','rime-fence':'beam','mirror-shell':'ward','storm-lance':'chain','ember-lob':'pillar','ember-bank':'field'};
+const mageAliases:Readonly<Record<string,string>>={air:'jump',fallstar:'meteor',bolt:'firebolt',nova:'pillar','frost-step':'land','cinder-cast':'firebolt','rime-fence':'beam','mirror-shell':'ward','storm-lance':'chain','ember-lob':'pillar','ember-bank':'field','fire-fan':'chain','frost-fan':'iceburst'};
 function mageSheet(id:string){
   const role=rigSheets.mage, sheet=role[id]??role[mageAliases[id]];
   if(!sheet)throw new Error('缺少星契法师动作图集：'+id);
@@ -299,6 +300,20 @@ function emberBeadPose(a:ActionView,z:number):RigPose{
   if(a.phase==='active'&&t<.48)return emberLob;
   return {sheet:emberPalm,index:a.phase==='active'||t<.45?1:2,physicalZ:false};
 }
+
+// The paid fans open the whole shoulder and carry the staff on a different
+// axis from the basic palm and finger shots. Register their extended hands
+// to the original muzzle in world space so the fan keeps its existing reach.
+const fireFan=soleSheet('chain',{0:[235,448],1:[235,445],2:[235,448]});
+fireFan.frames[1]={...fireFan.frames[1],emit:[371.05,169.56]};
+const frostFan=soleSheet('iceburst',{1:[252,445.5]});
+frostFan.frames[1]={...frostFan.frames[1],emit:[364.66,261.15]};
+const fanCasts:Readonly<Partial<Record<string,typeof fireFan>>>={'fire-fan':fireFan,'frost-fan':frostFan};
+const normalMageSettles:Readonly<Partial<Record<string,RigPose>>>={
+  mage_spark:{sheet:mageSheet('guard'),index:0,physicalZ:false},
+  mage_twin:{sheet:mageSheet('charge'),index:0,physicalZ:false},
+  mage_orb:{sheet:mageSheet('field'),index:0,physicalZ:false},
+};
 export function samplePaintedMage(a:ActorViewState,clip:string,stride:number,landing?:FrostStepLanding,sparkLinked=false,mirrorBeat?:MirrorBeat):RigPose{
   if(clip==='mirror-shell'&&a.action?.id==='ice_mirror'&&mirrorBeat)return iceMirrorPose(a.action,mirrorBeat);
   if(clip==='storm-lance'&&a.action?.id==='storm_lance')return stormLancePose(a.action);
@@ -319,6 +334,10 @@ export function samplePaintedMage(a:ActorViewState,clip:string,stride:number,lan
   if(clip==='frost-step'&&a.action)
     return frostStepPose(a,landing);
   const s=mageSheet(clip);
+  const fan=fanCasts[clip];
+  if(fan&&a.action)return {sheet:fan,index:a.action.phase==='startup'?0:a.action.phase==='active'?1:2,physicalZ:false};
+  const settle=ordinary&&normalMageSettles[ordinary.id];
+  if(settle&&ordinary.phase==='recovery'&&phaseUnit(ordinary)>=.38)return settle;
   let i:number;
   if(clip==='guard'&&!a.action&&a.statuses.guardCatch>0)i=phasedIndex(s,'active',0);
   else if(clip==='air')i=Math.min(s.frames.length-1,1);
@@ -340,6 +359,6 @@ export function mageReleaseSocket(moveId:string,variant?:ActionView['variant']):
   if(moveId==='storm_lance')return localSocket(lanceCast,'emit',MAGE_HEIGHT);
   if(moveId==='ember_orb')return localSocket(emberLob,'emit',MAGE_HEIGHT);
   if((moveId==='mage_spark'||moveId==='mage_riposte')&&variant==='compact')return localSocket(lowPalmContact(),'emit',MAGE_HEIGHT);
-  const sheet=mageSheet(mageMoveClips[moveId]);
+  const clip=mageMoveClips[moveId],sheet=fanCasts[clip]??mageSheet(clip);
   return localSocket({sheet,index:phasedIndex(sheet,'active',0),physicalZ:false},'emit',MAGE_HEIGHT);
 }

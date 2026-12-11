@@ -1,5 +1,6 @@
 import {professionSocket} from './skillVaultArt';
 import {professionVisualMove} from '../../data/professions';
+import {auxiliaryVisualMove} from '../../data/auxiliaryArts';
 import type { ActionView, ActorViewState, ZoneViewState } from '../../shared/types';
 import { localSocket, rigSheets, type RigPose } from './rigSheets';
 import { mageReleaseSocket, mageMoveClips, reactionUnit } from './mageRig';
@@ -134,7 +135,7 @@ const specials: Partial<Record<string,Timeline>>={
 const groundStage=(move:string)=>/^ground_[1-6]$/.test(move);
 const groundTimelines=new Map<string,Timeline>();
 const moveTimeline=(id:string)=>{
-  const move=professionVisualMove(id);
+  const move=auxiliaryVisualMove(professionVisualMove(id));
   const clip=swordMoveClips[move]??'cast',original=specials[move]??motion(clip);
   if(!groundStage(move))return original;
   const cached=groundTimelines.get(move);if(cached)return cached;
@@ -156,7 +157,7 @@ export function swordClip(a:ActorViewState):string {
   if(a.dead||a.pose==='knockdown')return 'down';
   if(a.pose==='hurt')return 'hurt';
   if(a.pose==='rise')return 'getup';
-  if(a.action)return swordMoveClips[professionVisualMove(a.action.id)]??'cast';
+  if(a.action)return swordMoveClips[auxiliaryVisualMove(professionVisualMove(a.action.id))]??'cast';
   if(a.statuses.guardCatch>0&&(a.pose==='idle'||a.pose==='guard'))return 'guard';
   if(a.z>0.5)return a.vz>230?'jump':'air';
   return ({idle:'idle',run:'run',turn:'turn',jump:'jump',air:'air',land:'land',guard:'guard',dodge:'dash',charge:'charge'} as Record<string,string>)[a.pose]??'idle';
@@ -245,7 +246,7 @@ export function bladeKeys(moveId:string):readonly number[]{
 export function releaseSocket(moveId:string):{x:number;z:number}{
   const authored=professionSocket(moveId);
   if(authored)return authored;
-  const alias=professionVisualMove(moveId);
+  const alias=auxiliaryVisualMove(professionVisualMove(moveId));
   if(alias in mageMoveClips)return mageReleaseSocket(alias);
   const f=section(moveTimeline(moveId).active,0);
   return localSocket(f,'emit',SWORD_HEIGHT);

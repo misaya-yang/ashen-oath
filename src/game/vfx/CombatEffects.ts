@@ -1,4 +1,5 @@
 import {PaintedEffects} from './PaintedEffects';
+import {SKILL_SPECTACLE,SkillSpectacle} from './SkillSpectacle';
 import {VAULT_BRUSH} from '../animation/vaultArt';
 import {ImpactCamera,impactScreenFlash} from '../feel/impactPresentation';
 import {professionZoneArt} from './professionZoneArt';
@@ -32,9 +33,11 @@ import {boltGroundClip,boltGroundPolygon,clipBoltCenter,clipBoltPolygon} from '.
 import {trenchIceCharge} from './iceChargeWarning';
 import {isRinglessEcho,ringlessEchoArc,ringlessEchoInk} from './ringlessEchoInk';
 import {arrivalProgress} from '../combat/encounterFlow';
-import {CAST_AND_QUAKE_PAINT,PROJECTILE_PAINT,castAndQuakeFrames,projectileFrames,projectilePaint} from './paintedProjectiles';
+import {CAST_AND_QUAKE_PAINT,PROJECTILE_PAINT,activeFlightPaint,castAndQuakeFrames,projectileFrames,projectilePaint} from './paintedProjectiles';
+import {PaintedFlightWake} from './PaintedFlightWake';
 
 
+const OMENS='vault:omens';
 const crownCells=Array<number>(32).fill(0);
 const tau=Math.PI*2,cap=(n:number,a=0,b=1)=>Math.max(a,Math.min(b,n));
 type Pt={x:number;y:number};
@@ -96,6 +99,8 @@ export class CombatEffects{
   readonly impactCamera=new ImpactCamera();
   private readonly vfxPool?:ImpactVfxPool;
   private readonly paintedEffects?:PaintedEffects;
+  private readonly skillSpectacle?:SkillSpectacle;
+  private readonly flightWake?:PaintedFlightWake;
   private screenImpact?:{age:number;life:number;opacity:number;edge:boolean};
   private impactOverlay?:Phaser.GameObjects.Graphics;
   private steelContacts?:SteelContact[];
@@ -120,6 +125,7 @@ export class CombatEffects{
   private shaderTime=0;private hot=0;private ion=0;
   private quad:Phaser.Renderer.WebGL.RenderNodes.ShaderQuad|undefined;
   private sampleTime:number|undefined;
+  private readonly arrivals:Phaser.GameObjects.Image[]=[];
   private liveShots?:Set<number>;
   private liveFields?:Set<number>;
   private shots=new Map<number,{im:Phaser.GameObjects.Image;history:Pt[]}>();
@@ -140,7 +146,13 @@ export class CombatEffects{
     this.ink=scene.add.graphics().setDepth(1830);
     this.warning=scene.add.graphics().setDepth(3900);
     this.vfxPool=new ImpactVfxPool(scene);
+    if(scene.textures?.exists?.(OMENS)){
+      for(let i=0;i<12;i++)this.arrivals.push(scene.add.image(0,0,OMENS,0)
+        .setName('wave:apparition').setOrigin(.5,.89).setDepth(1240).setVisible(false));
+    }
     if(scene.textures?.exists(VAULT_BRUSH))this.paintedEffects=new PaintedEffects(scene);
+    if(scene.textures?.exists(SKILL_SPECTACLE))this.skillSpectacle=new SkillSpectacle(scene);
+    if(scene.textures?.exists(PROJECTILE_PAINT))this.flightWake=new PaintedFlightWake(scene);
     this.emit=scene.add.particles(0,0,'spell:ink',{frame:15,lifespan:{min:105,max:260},emitting:false,
       speed:{min:35,max:125},gravityY:120,scale:{start:.047,end:0},alpha:{start:.82,end:0},
       rotate:{min:0,max:360},angle:{min:0,max:360},blendMode:Phaser.BlendModes.ADD,maxAliveParticles:80});
@@ -176,6 +188,8 @@ export class CombatEffects{
       this.stamps=[];this.fields.clear();this.arcs=[];this.dashContacts=[];this.bladeHistory=undefined;
       this.vfxPool?.clearAll();
       this.paintedEffects?.clear();
+      this.skillSpectacle?.clear();
+      this.flightWake?.clear();
       this.emit.killAll();this.beam?.setVisible(false);
     }
     if(settings.damageNumbers===false)this.vfxPool?.hideTexts();
@@ -206,7 +220,8 @@ export class CombatEffects{
     for(const e of events){
       const x=e.x??0,y=e.y??0,z=e.z??0,py=y-z,dir=e.dir??1,h=e.heavy===true,tag=e.element||'physical',col=colorOf(e.color,tag);
       this.vfxPool?.consume(e,this.settings.effects,this.settings.reducedFlash,this.settings.damageNumbers!==false,authoredCast);
-      const painted=this.paintedEffects?.consume(e,this.latest,this.settings)===true;
+      const painted=this.skillSpectacle?.consume(e,this.latest?.width??1280,this.settings)===true||
+        this.paintedEffects?.consume(e,this.latest,this.settings)===true;
       if(e.type==='phase'&&this.settings.effects){
         const soft=this.settings.reducedFlash?.58:1;
         this.stamp(15,x,y-7,240,84,.48,1700,{growth:1.05,alpha:.74*soft});
@@ -230,7 +245,7 @@ export class CombatEffects{
             if(final)this.stamp(15,x,py-8,r*1.92,92,.38,1700,{alpha:softness*.78,growth:.32});
           }
         }
-        if(e.phase==='strike'){
+        if(e.phase==='strike'&&!painted){
           const add=(i:number,x0:number,y0:number,w:number,h:number,a=0,dx=0,dy=0)=>
             this.stamp(i,x0,y0,w,h,.23,1737,{growth:.20,angle:a,dx,dy,alpha:softness*.81});
           if(e.moveId==='boss_execute'){
@@ -329,6 +344,7 @@ export class CombatEffects{
         this.stamp(frame,x,py,h?68:42,h?56:37,h?.23:.16,1831,{dx:dir*9,dy:-4,alpha:this.settings.reducedFlash?.48:.88,angle:tag==='fire'?-.68:0});
         this.emit.explode(this.settings.reducedFlash?2:h?7:4,x,py);
       }else if(e.type==='projectile'&&e.phase==='arc'){
+        if(painted)continue;
         // The starter chain already draws precisely these actual endpoints.
         // Use the old renderer as a fallback for older/incomplete events.
         if(this.starterMage&&e.actorId==='player'&&e.moveId==='spark_chain'&&e.targetId&&
@@ -343,6 +359,7 @@ export class CombatEffects{
         this.arcs.push({from:{x,y:py},to:{x:toX,y:toY},seed:e.id,color:col,age:0,life:.20});
         if(this.arcs.length>14)this.arcs.shift();
       }else if(e.type==='projectile'&&e.phase==='release'){
+        if(painted)continue;
         // The paid fire and frost starters already ink their real muzzle.
         // Leave the old thumb-sized puff to a light spark and other spells.
         const signedMuzzle=this.starterMage&&e.actorId==='player'&&(e.moveId==='cinder_bolt'||e.moveId==='rime_bolt')&&
@@ -359,6 +376,7 @@ export class CombatEffects{
         if(e.actorId==='player'&&e.moveId==='returning_wave'&&e.kind==='wave')continue;
         this.stamp(3,x,py,39,36,.20,1801,{angle:-.32,turn:.28,alpha:.62});
       }else if(e.type==='zone'&&e.phase==='burst'){
+        if(painted)continue;
         if(e.kind==='rupture'&&e.actorId==='player'&&this.scene?.textures?.exists?.(CAST_AND_QUAKE_PAINT)){
           const radius=e.radius??84,soft=this.settings.reducedFlash?.54:.86;
           this.stamp(castAndQuakeFrames.fissure,x,y+1,radius*1.80,94,.35,920,
@@ -459,6 +477,7 @@ export class CombatEffects{
     light(g,core.map(local),1.35,wave?0xe2f0e9:0xffe5af,alpha);
   }
   private drawShot(b:ProjectileViewState,live:Set<number>,dt:number):void{
+    const flight=this.settings.effects?activeFlightPaint(b):undefined;
     if(b.committedReturn&&b.team==='player'){
       const a=b.rotation??Math.atan2(b.vy,b.vx),c=Math.cos(a),s=Math.sin(a),g=this.ink;
       const at=(x:number,y:number)=>({x:b.x+x*c-y*s,y:b.y-b.z+x*s+y*c});
@@ -485,9 +504,9 @@ export class CombatEffects{
         this.shots.set(b.id,item);
       }
       const x=b.x,y=b.y-b.z,spin=(this.latest?.time??0)*12+b.id;
-      item.im.setPosition(x,y).setDisplaySize(b.radius*1.65,b.radius*3.15)
+      item.im.setPosition(x,y).setDisplaySize(flight?.bodyWidth??b.radius*1.65,flight?.bodyHeight??b.radius*3.15)
         .setRotation(spin).setDepth(1000+b.y+.3).setVisible(true);
-      if(this.settings.effects){
+      if(this.settings.effects&&!flight){
         const point={x,y};
         if(dt>0&&(!item.history.length||Math.hypot(x-item.history.at(-1)!.x,y-item.history.at(-1)!.y)>6)){
           item.history.push(point);
@@ -563,10 +582,11 @@ export class CombatEffects{
       return;
     }
     if(drawStarterRimeNeedle(this.ink,b,this.settings))return;
-    if(drawStarterMageBolt(this.ink,b,this.settings))return;
-    // Compatibility locator for an untagged physical fire bolt. No flight
-    // history or prediction, and never classify its art by its palette.
-    if(!this.settings.effects&&b.team==='player'&&b.kind==='bolt'&&b.element==='fire'){
+    const paintedFire=b.kind==='bolt'&&b.element==='fire'&&b.team==='player'&&
+      this.scene?.textures?.exists?.(PROJECTILE_PAINT)&&b.starterFire!=='cinder';
+    if(!paintedFire&&drawStarterMageBolt(this.ink,b,this.settings))return;
+    if(!paintedFire&&!this.settings.effects&&b.team==='player'&&b.kind==='bolt'&&b.element==='fire'){
+      // The small physical fire core stays visible without decorative ink or a loaded atlas.
       const x=b.x,y=b.y-b.z,r=b.radius*.60;
       this.ink.fillStyle(0x231b1b,.93).fillCircle(x,y,r);
       this.ink.fillStyle(0xe8b981,this.settings.reducedFlash?.81:.92).fillCircle(x,y,r*.65);
@@ -581,9 +601,11 @@ export class CombatEffects{
       const paint=projectilePaint(b),quiet=!this.settings.effects||this.settings.reducedFlash;
       const scale=this.settings.effects?1:.81;
       const fireball=orb&&b.element==='fire'&&this.scene?.textures?.exists?.(CAST_AND_QUAKE_PAINT);
-      const texture=fireball?CAST_AND_QUAKE_PAINT:PROJECTILE_PAINT,frame=fireball?castAndQuakeFrames.fireball:paint.frame;
+      const texture=fireball?CAST_AND_QUAKE_PAINT:PROJECTILE_PAINT;
+      const frame=fireball?castAndQuakeFrames.fireball:wave&&flight&&b.element==='fire'?projectileFrames.fire:paint.frame;
       if(item.im.texture.key!==texture||String(item.im.frame.name)!==String(frame))item.im.setTexture(texture,frame);
-      item.im.setOrigin(fireball?.61:paint.anchor,.5).setPosition(x,y).setDisplaySize(paint.width*scale,paint.height*scale)
+      item.im.setOrigin(flight?.anchor??(fireball?.61:paint.anchor),.5).setPosition(x,y)
+        .setDisplaySize((flight?.bodyWidth??paint.width)*scale,(flight?.bodyHeight??paint.height)*scale)
         .setRotation(angle).setDepth(1000+b.y+.3).setVisible(true).setAlpha(quiet?.85:.97);
     }else item.im.setPosition(x,y).setDisplaySize(size,wave?size*1.30:blade?size*.53:orb?size:size*.71)
       .setRotation(angle+(mat===4?-.76:wave?-.10:0)).setDepth(1000+b.y+.3).setVisible(enemy||this.settings.effects).setAlpha(1);
@@ -601,7 +623,7 @@ export class CombatEffects{
         light(this.ink,path,1.40,0xf3d29c,this.settings.reducedFlash?.79:.91);
       }
     }
-    if(!this.settings.effects)return;
+    if(!this.settings.effects||flight)return;
     const point={x,y};if(dt>0&&(!item.history.length||Math.hypot(x-item.history.at(-1)!.x,y-item.history.at(-1)!.y)>5)){
       item.history.push(point);if(item.history.length>7)item.history.shift();
     }
@@ -671,6 +693,20 @@ export class CombatEffects{
           const pts=[{x:x+nx,y:y+ny},{x:ex+nx,y:ey+ny},{x:ex-nx,y:ey-ny},{x:x-nx,y:y-ny}];
           light(g,[...pts,pts[0]],1.4,c,.63);
         }else g.strokeEllipse(x,y,z.radius*2,z.depth*2);
+        return;
+      }
+      if(z.detonation){
+        // Sparks belong to the bomb carrier and rise with the fuse.
+        const age=owner?.action?.elapsed??0,due=cap(1-z.delay/Math.max(.1,z.duration));
+        const hand=owner&&actorHand(this.scene,owner.uid);
+        const ox=hand?.x??x,oy=hand?.y??(y-(owner?.z??0)-57),soft=this.settings.reducedFlash?.73:1;
+        for(let i=0;i<8;i++){
+          const t=(age*(1.10+due*.65)+i*.173)%1,side=(i%2?1:-1);
+          const px=ox+side*(6+t*(15+i*3)),py=oy-t*(25+i*5)+3*Math.sin(age*11+i);
+          const fade=(.51+.42*due)*(1-t*.78)*soft;
+          g.lineStyle(4,0x5b3529,fade).lineBetween(px,py,px+side*2,py-4);
+          g.lineStyle(1.6,0xffce85,fade).lineBetween(px,py,px+side*2,py-4);
+        }
         return;
       }
       // Remote impact is read as the material about to break, not a HUD circle.
@@ -761,8 +797,14 @@ export class CombatEffects{
       }
     }else if(kind==='ritual-safe'){
       const r=Math.max(3,z.radius),h=Math.max(3,z.depth);
-      if(z.tideCue==='eye')g.fillEllipse(x,y,r*2,h*2).strokeEllipse(x,y,r*2,h*2);
-      else g.fillRect(x-r,y-h,r*2,h*2).strokeRect(x-r,y-h,r*2,h*2);
+      // The safe edge must match the damage test, including the eye's missing corners.
+      if(z.tideCue==='eye')g.strokeEllipse(x,y,r*2,h*2);
+      else g.fillStyle(0x498a85,.09).fillRect(x-r,y-h,r*2,h*2).strokeRect(x-r,y-h,r*2,h*2);
+      if(this.scene?.textures?.exists?.(OMENS)){
+        const [foam]=this.motifs(z,[0]);
+        if(foam.texture.key!==OMENS)foam.setTexture(OMENS,5);
+        foam.setOrigin(.5,.6).setPosition(x,y).setDisplaySize(r*1.94,Math.max(34,h*2.2)).setDepth(920).setAlpha(.84*alpha);
+      }
       g.lineStyle(1.5,0xcbf8da,alpha*.8).lineBetween(x-7,y,x-2,y+3).lineBetween(x-2,y+3,x+8,y-5);
     }else if(z.tideCue==='lead'||z.tideCue==='surge'){
       // The tide rite uses an authored body of water. Keep its exact shoreline
@@ -859,16 +901,12 @@ export class CombatEffects{
     }
     // A committed ground trap is tactical information, not optional particles.
     if(kind==='ember-trap'){
-      const armed=z.active,oc=this.settings.reducedFlash?.38:.65;
-      g.fillStyle(0x8e582d,armed?.22:.11).fillEllipse(x,y,25,11);
-      g.lineStyle(1.4,armed?0xffc48e:0xbd895c,oc).strokeEllipse(x,y,31,12);
-      if(this.settings.effects&&this.scene?.textures?.exists?.(PROJECTILE_PAINT)){
-        const [wick]=this.motifs(z,[4]);
-        if(wick.texture.key!==PROJECTILE_PAINT)wick.setTexture(PROJECTILE_PAINT,projectileFrames.fire);
-        wick.setPosition(x,y-7).setDepth(995+y).setDisplaySize(armed?32:23,19)
-          .setRotation(-Math.PI/2).setAlpha(oc);
-      }else g.fillStyle(armed?0xf9bb7d:0x997b66,oc).fillTriangle(x-3,y-1,x+4,y-2,x,y-14);
-      if(armed)g.lineStyle(1.2,0xffb98c,oc*.50).strokeEllipse(x,y,z.radius*2,z.depth*2);
+      const armed=z.active,oc=this.settings.reducedFlash?.72:.95;
+      const [lamp]=this.motifs(z,[0]);
+      if(lamp.texture.key!==OMENS)lamp.setTexture(OMENS,3).setOrigin(.5,.82);
+      lamp.setPosition(x,y).setDepth(995+y).setDisplaySize(armed?60:50,armed?53:42)
+        .setAlpha(oc).setTint(armed?0xffffff:0xb59882);
+      if(armed)this.hazardFractures(x,y,z.radius,z.depth,0xffc282,oc*.65,10);
       return;
     }
     if(kind==='tether'){
@@ -973,22 +1011,17 @@ export class CombatEffects{
   }
   private drawArrivals(frame:CombatSnapshot):void{
     const encounter=frame.encounter,nextIn=encounter?.nextIn;
-    if(!encounter||nextIn===null||nextIn===undefined||!encounter.arrivals.length)return;
-    const progress=arrivalProgress(nextIn),reveal=.18+.82*progress,soft=this.settings.reducedFlash?.78:1,g=this.ground;
-    for(const arrival of encounter.arrivals){
-      const color=arrival.elite?0xe8c77f:arrival.tier==='ranged'?0xc8b6ef:0x9bdcc8;
-      const alpha=(.48+.45*progress)*soft,r=43-11*progress;
-      g.lineStyle(3.4,0x14231f,alpha*.72).strokeEllipse(arrival.x,arrival.y,r*2,r*.62);
-      g.lineStyle(1.9,color,alpha).strokeEllipse(arrival.x,arrival.y,r*2,r*.62);
-      for(let i=0;i<4;i++){
-        const angle=i*tau/4+progress*.32,x=arrival.x+Math.cos(angle)*r,y=arrival.y+Math.sin(angle)*r*.31;
-        light(g,[{x:x-Math.cos(angle)*10,y:y-Math.sin(angle)*4},{x,y},
-          {x:x+Math.sin(angle)*4,y:y-Math.cos(angle)*2}],1.45,color,alpha*.84);
-      }
-      g.fillStyle(color,alpha*.13).fillEllipse(arrival.x,arrival.y,18+10*reveal,7+4*reveal);
-      const height=52*reveal;
-      light(g,[{x:arrival.x-8,y:arrival.y},{x:arrival.x-4,y:arrival.y-height*.55},{x:arrival.x,y:arrival.y-height}],2.1,color,alpha*.55);
-      light(g,[{x:arrival.x+8,y:arrival.y},{x:arrival.x+4,y:arrival.y-height*.55},{x:arrival.x,y:arrival.y-height}],1.1,0xf2e4bd,alpha*.55);
+    const marks=encounter?.arrivals;
+    const count=marks&&nextIn!=null?Math.min(marks.length,this.arrivals?.length??0):0;
+    const t=nextIn==null?0:arrivalProgress(nextIn);
+    const alpha=(.54+.41*t)*(this.settings.reducedFlash?.7:1);
+    for(let i=0;i<(this.arrivals?.length??0);i++){
+      const im=this.arrivals[i];
+      if(i>=count){if(im.visible)im.setVisible(false);continue;}
+      const arrival=marks![i],cell=arrival.elite?2:arrival.tier==='ranged'?1:0;
+      const size=arrival.elite?114:85;
+      if(!im.visible)im.setFrame(cell).setFlipX(i%2===0).setVisible(true);
+      im.setPosition(arrival.x,arrival.y).setDisplaySize(size,size*(.42+.6*t)).setAlpha(alpha);
     }
   }
   private drawTrapBursts(dt:number):void{
@@ -1034,25 +1067,37 @@ export class CombatEffects{
       light(g,mark,Math.max(1,q.width-.35),q.edge,.68*soft);
       return;
     }
-    const outer=history.points,inner=outer.map((p,i)=>{
-      const k=.12*Math.sin(Math.PI*(i+.5)/(outer.length+.5));
-      return {x:p.x+(p.hx-p.x)*k,y:p.y+(p.hy-p.y)*k};
-    });
-    this.ink.fillStyle(motion.heavy?0xe2aa6c:0xa9d8d9,.24);polygon(this.ink,[...outer,...inner.reverse()]);
-    light(this.ink,outer,1.3,0xffecc6,.80);
+    const shield=a.profession==='guardian',hammer=a.profession==='priest';
+    if(shield&&a.statuses.shieldAway)return;
+    const outer=history.points;
+    const ink=shield?0x6daed7:hammer?0xc05436:motion.heavy?0xe2aa6c:0xa9d8d9;
+    const edge=shield?0xbce3f8:hammer?0xffc67f:0xffecc6;
+    if(shield||hammer)light(this.ink,outer,shield?14:8,ink,this.settings.reducedFlash?.18:.31);
+    else{
+      const inner=outer.map((p,i)=>{
+        const k=.12*Math.sin(Math.PI*(i+.5)/(outer.length+.5));
+        return {x:p.x+(p.hx-p.x)*k,y:p.y+(p.hy-p.y)*k};
+      });
+      this.ink.fillStyle(ink,.24);polygon(this.ink,[...outer,...inner.reverse()]);
+    }
+    light(this.ink,outer,shield?3.3:hammer?2.4:1.3,edge,this.settings.reducedFlash?.51:.80);
   }
   sync(frame:CombatSnapshot,dt:number):void{
     const visualDt=Math.min(.10,dt);
     dt=this.sampleTime===undefined?dt:cap(frame.time-this.sampleTime,0,Math.min(.1,dt));
     this.sampleTime=frame.time;this.latest=frame;this.ground.clear();this.ink.clear();this.trail.clear();this.warning.clear();this.beam?.setVisible(false);
     this.paintedEffects?.update(frame,visualDt,this.settings);
+    this.skillSpectacle?.update(visualDt,this.settings);
     this.drawArrivals(frame);
     const shotIds=this.liveShots??=new Set<number>(),fieldIds=this.liveFields??=new Set<number>();
     shotIds.clear();fieldIds.clear();
+    this.flightWake?.begin();
     for(const b of frame.projectiles){
+      this.flightWake?.draw(b,dt,this.settings);
       this.drawShot(b,shotIds,dt);
       if(b.starterReedWave&&b.life>0)drawLiveStarterWave(this.ink,b,this.settings.reducedFlash||!this.settings.effects);
     }
+    this.flightWake?.end();
     for(const [id,item] of this.shots)if(!shotIds.has(id)){this.release(item.im);this.shots.delete(id);}
     if(this.returnBodies)for(const [id,{edge,grain}] of this.returnBodies)if(!shotIds.has(id)){edge.destroy();this.release(grain);this.returnBodies.delete(id);}
     const bell=frame.enemies.find(v=>v.definitionId==='bellsaint'&&!v.dead),note=bell&&currentBellDanger(frame.zones,bell.uid);
@@ -1094,8 +1139,7 @@ export class CombatEffects{
         }
       }else if(role==='next'){
         const due=cap(1-z.delay/.91);
-        g.lineStyle(4.15,0x221c29,.88).strokeEllipse(z.x,z.y,z.radius*2,z.depth*2);
-        g.lineStyle(1.85+.30*due,0xf4a590,.67+.24*due).strokeEllipse(z.x,z.y,z.radius*2,z.depth*2);
+        this.hazardFractures(z.x,z.y,z.radius,z.depth,0xe8c699,.67+.24*due,17);
         for(let i=0;i<coincident;i++){
           const i0=.262+i*.035,notch=ringlessEchoArc(z,i0,i0+.023,3,7);
           light(g,notch,3.6,0x302331,.86);
@@ -1105,7 +1149,7 @@ export class CombatEffects{
         // The ground contact actually fired; this very short spent edge
         // retires before the next one flashes. No stacked animated filling.
         const a=(1-z.progress/.26)*(this.settings.reducedFlash?.68:.90);
-        g.lineStyle(1.7,0xe9baab,a).strokeEllipse(z.x,z.y,z.radius*2,z.depth*2);
+        this.hazardFractures(z.x,z.y,z.radius,z.depth,0xe9d6ae,a,14);
       }
     }
     for(const z of frame.zones)if(z.safe)this.drawField(z,frame,fieldIds);
@@ -1326,6 +1370,7 @@ export class CombatEffects{
   destroy():void{
     for(const {edge,grain} of this.returnBodies?.values()??[]){edge.destroy();grain.destroy();}this.returnBodies?.clear();
     this.starterSword?.clear();this.starterMage?.clear();this.depthDash?.clear();this.swordBrake?.clear();this.swordSole=undefined;this.frostSole=undefined;this.steelContacts=undefined;this.starterContacts=undefined;this.mirrorCaughtAt=undefined;this.firstGuard=undefined;this.herlPulse=undefined;this.quietStep=undefined;this.crossInk=undefined;
+    for(const im of this.arrivals)im.destroy();
     for(const item of this.shots.values())item.im.destroy();for(const items of this.fields.values())for(const im of items)im.destroy();
     for(const s of this.stamps)s.image.destroy();for(const im of this.free)im.destroy();
     this.shots.clear();this.fields.clear();this.trapBursts.length=0;this.iceBreaks=undefined;this.cleanEvade=undefined;this.arrowClash=undefined;this.bladeHistory=undefined;this.free=[];this.stamps=[];this.arcs=[];this.latest=undefined;
@@ -1341,7 +1386,7 @@ export class CombatEffects{
       if(renderer.glBufferWrappers.includes(vertex))renderer.deleteBuffer(vertex);
       this.quad=undefined;
     }
-    this.vfxPool?.destroy();this.paintedEffects?.destroy();this.impactOverlay?.destroy();
+    this.vfxPool?.destroy();this.paintedEffects?.destroy();this.skillSpectacle?.destroy();this.flightWake?.destroy();this.impactOverlay?.destroy();
     this.ground.destroy();this.ink.destroy();this.warning.destroy();this.trail.destroy();this.emit.destroy();this.beam?.destroy();
   }
 }

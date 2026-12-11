@@ -1,0 +1,33 @@
+.auxiliary-hotbar{position:relative;display:flex;align-items:center;gap:8px}
+.hud .hotbar.has-auxiliary::before,.hud .hotbar.has-auxiliary::after{width:46px}
+.hud .hotbar .auxiliary-hotbar{padding:4px 7px;border-left:1px solid #8f754a99;margin-left:4px}
+.auxiliary-hotbar-label{
+ position:absolute;bottom:100%;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.16em;
+ color:#d7bd95;text-shadow:0 1px 2px #0b0704;pointer-events:none
+}
+.hud .hotbar .auxiliary-hotbar .hot-slot{
+ width:52px;height:52px;padding:3px;margin:0;border:1px solid #ba9b68;border-radius:3px;
+ background:linear-gradient(145deg,#aa946a,#473b2b 47%,#8e7853)
+}
+.hud .hotbar .auxiliary-hotbar .hot-slot::before,.hud .hotbar .auxiliary-hotbar .hot-slot::after{display:none}
+.hud .hotbar .auxiliary-hotbar .hot-slot .skill-icon{border-radius:1px}
+.hud .hotbar .auxiliary-hotbar .slot-title{left:-7px;right:-7px}
+.hud .hotbar .auxiliary-hotbar .slot-title b{
+ display:block;overflow:hidden;text-overflow:ellipsis;font-size:11px
+}
+.touch-hotbar .auxiliary-hotbar{
+ padding-left:4px;border-left:1px solid #ac8c5799;gap:3px;pointer-events:none
+}
+.touch-hotbar.hotbar .slot-title{display:none}
+.touch-hotbar.has-auxiliary .hotbar-lane-note{bottom:calc(100% + 2px)}
+.touch-hotbar .auxiliary-hotbar button{pointer-events:auto}
+@media(pointer:coarse) and (max-width:459px){
+ .touch-hotbar .auxiliary-hotbar{
+  position:absolute;bottom:calc(var(--touch-bottom) + var(--touch-target)*2 + 12px);
+  left:50%;transform:translateX(-50%);padding:3px;background:#111318dc;
+  border:1px solid #ac8c5799;border-radius:7px;gap:4px
+ }
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:380px){
+ .touch-hotbar.has-auxiliary .hotbar-lane-note{bottom:calc(100dvh - 78px - max(7px,env(safe-area-inset-bottom,0px)))}
+}

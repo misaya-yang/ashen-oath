@@ -1,5 +1,6 @@
 import {hitFeel,hitFeelRules,impactLevel,knockbackVelocity,type HitFeel} from '../feel/hitFeel';
 import {bloodMoonMove,combatBalance} from '../../data/combatBalance';
+import {auxiliaryArts,auxiliaryStart} from '../../data/auxiliaryArts';
 import {manualProfessionSkill, professionChargedArts, PROFESSIONS, PROFESSION_RULES} from '../../data/professions';
 import {canPayProfessionArt, professionAwakeningStrike, professionDamage, professionIncoming, professionLeech, reactToElement} from './ProfessionCombat';
 import {GUARD_REACTION} from '../animation/guardReaction';
@@ -11,6 +12,7 @@ import {actorBase,direction,foot,pose,type Action,type Arena,type Hit} from './m
 import {between,body,meleeContact,downstrokeCommit} from './collision';
 import {Effects} from './Effects';
 import {Foes} from './Foes';
+import {VaultBoons} from './VaultBoons';
 import {executionTarget} from './execution';
 import {skillCost} from './skillCost';
 import {ashStepLane,passive,releaseArt,showWardShell,skillHit,skillMotion} from './Arts';
@@ -20,7 +22,7 @@ const BLOOD_MOON=combatBalance.bloodMoon,DAMAGE=combatBalance.damage,DEFENSE=com
 const fullCut=[{start:0,end:1}];
 const dashCuts=[{start:.005/.245-.00001,end:.24},{start:.095/.245-.00001,end:.65},{start:.20/.245-.00001,end:1}];
 interface FrostState {layers:Map<number,number>;skillMark:number}
-interface Command {kind:Intent;x:number;y:number;slot:number|null;manualSkill?:string;manualBloodMoon?:true;left:number;padEpoch?:number;released?:boolean;pressed?:boolean;afterMirrorCatch?:Action;afterRearGuard?:ActorViewState}
+interface Command {kind:Intent;x:number;y:number;slot:number|null;manualSkill?:string;manualBloodMoon?:true;left:number;padEpoch?:number;released?:boolean;pressed?:boolean;lightPress?:number;afterMirrorCatch?:Action;afterRearGuard?:ActorViewState}
 const temporaryTimers=['opening','cleanStep','burn','down','stand','guard','guardCatch','riposte','dodgeDraw','launchGuard','wardTime','staminaDelay','manaDelay','chase','turn','land','armor','breakGuard','guardRecoil','heavyRecoil','parryImprint','frontalBreak','skyLift','foregroundRead','bossCollapse','entering','stealth','professionFury','professionBlessing','reactionMarkTime','shadowVeil'];
 function makeArt(id:string,name:string,effect:string,element:string,details:Partial<SkillDefinition>):SkillDefinition{
   return {id,name,effect,element,classId:'mage',kind:'active',description:'',branch:'基础',level:1,cost:0,maxRank:1,...details};
@@ -33,11 +35,16 @@ const mageNormals=[
 export class CombatSystem implements CombatPort,Arena {
   readonly player:ActorViewState;readonly enemies:ActorViewState[]=[];readonly width:number;
   private book:PlayerLoadout;private library=new Map<string,SkillDefinition>();private fx:Effects;private foes:Foes;
+  private additionalArts:readonly SkillDefinition[]=[];
+  get auxiliaryArts(){return this.additionalArts;}
   private events:CombatEvent[]=[];private serial=0;private time=0;private accumulator=0;private stopped=false;
   private current:Action|null=null;private pending:Command[]=[];private intent:InputFrame={...EMPTY_INPUT};
   private turn:Direction|0=0;private turnAge=0;private lastInputX=0;private facingBefore:Direction=1;
   private chain=0;private aerial=0;private chainTime=0;private combo=0;private comboDamage=0;private comboTime=0;
   private bloodMoonRemaining=0;private bloodMoonCooldown=0;private bloodMoonFinisherUsed=false;
+  private normalAction?:Action;
+  private runAttackUsed=false;
+  private lightPress=0;
   private lightHold?:{air:boolean;eligible?:number};
   private heldCharge?:Action;
   private awakening?:{action:Action;tick:number;beat:number};
@@ -53,7 +60,9 @@ export class CombatSystem implements CombatPort,Arena {
   private marks=new Set<string>();private reservedMarks=new WeakMap<Action,string[]>();
   private frost=new WeakMap<ActorViewState,FrostState>();
   private burns=new Map<string,{hit:Hit;next:number}>();
+  private readonly boons?:VaultBoons;
   constructor(private config:CombatConfig){
+    if(config.boons?.length)this.boons=new VaultBoons(config.boons);
     if(config.waves===undefined&&config.enemies.some(member=>member.wave))this.config=config={...config,waves:true};
     this.width=Math.max(160,config.width);this.book=config.player;
     this.player=actorBase('player',config.spawn?.x??125,config.spawn?.y??453);
@@ -81,6 +90,7 @@ export class CombatSystem implements CombatPort,Arena {
   drainEvents(){const result=this.events;this.events=[];return result;}
   clearInput(){
     this.intent={...EMPTY_INPUT};this.pending=[];this.lightHold=undefined;this.heldCharge=undefined;this.turn=0;this.turnAge=0;this.lastInputX=0;this.facingBefore=this.player.dir;
+    this.runAttackUsed=false;
     if(this.current?.motion.family==='charge')this.end('interrupted');
   }
   private bloodMoonActive():boolean{
@@ -154,6 +164,8 @@ export class CombatSystem implements CombatPort,Arena {
     const identityChanged=former.classId!==book.classId||former.profession!==book.profession;
     const leveled=book.level>former.level&&!identityChanged;
     this.book=book;this.library=new Map(book.skillDefinitions.map(s=>[s.id,s]));
+    this.additionalArts=auxiliaryArts(book);
+    for(const skill of this.additionalArts)this.library.set(skill.id,skill);
     const p=this.player,stats=book.stats;
     if(identityChanged){
       this.awakening=undefined;
@@ -180,8 +192,10 @@ export class CombatSystem implements CombatPort,Arena {
     this.accumulator+=Math.min(dt,.20);
     while(this.accumulator+.0000001>=STEP){
       this.accumulator-=STEP;
+      const firstEvent=this.events.length;
       if(this.awakening){
         const intro=this.advanceAwakening();
+        if(this.events.length!==firstEvent)this.boons?.resolve(this,this.fx,this.book,this.events,firstEvent);
         if(intro&&this.awakening&&this.awakening.tick%5!==0)continue;
       }
       if(this.hitstopCooldown>0)this.hitstopCooldown=Math.max(0,this.hitstopCooldown-STEP);
@@ -192,7 +206,8 @@ export class CombatSystem implements CombatPort,Arena {
         this.slowMs=Math.max(0,this.slowMs-STEP*1000);
         stepDt=STEP*this.slowScale;
       }
-      this.step(stepDt);
+      const start=this.events.length;
+      this.step(stepDt,start);
     }
   }
   private advanceAwakening():boolean{
@@ -239,6 +254,8 @@ export class CombatSystem implements CombatPort,Arena {
     this.slowScale=Math.max(.25,feel.timeScale);
   }
   private slottedSkill(slot:number|null):SkillDefinition|undefined{
+    // Explicitly equipped skills take precedence over a supplemental binding.
+    if(slot!==null&&slot>=auxiliaryStart&&!this.book.equipped[slot])return this.additionalArts[slot-auxiliaryStart];
     const id=slot===null?null:this.book.equipped[slot],s=id?this.library.get(id):undefined;
     return s?.kind==='active'&&s.classId===this.book.classId&&this.book.skills[s.id]>0?s:undefined;
   }
@@ -252,7 +269,12 @@ export class CombatSystem implements CombatPort,Arena {
     return (slot===4||skill?.ultimate===true)&&this.bloodMoonFinisherReady();
   }
   private capture(f:InputFrame){
-    if(!f.light){
+    const lastLight=f.events?.filter(e=>e.kind==='light').at(-1);
+    const freshLight=lastLight!==undefined||!f.events&&f.lightPressed;
+    if(freshLight)this.lightPress++;
+    // A fresh aggregate press proves the previous hold ended, even if both
+    // transitions happened between samples.
+    if(!f.light||freshLight||f.lightCancelled){
       this.lightHold=undefined;
       if(this.heldCharge===this.current&&this.heldCharge){
         if(f.lightCancelled)this.end('interrupted');
@@ -273,6 +295,7 @@ export class CombatSystem implements CombatPort,Arena {
       });
       if(loss.heavy==='lost'&&this.current?.motion.family==='charge'&&!this.current.releaseRequested)this.end('interrupted');
     }
+    if(!f.running||f.x!==this.lastInputX)this.runAttackUsed=false;
     if(f.x&&f.x!==this.lastInputX){this.facingBefore=p.dir;this.turn=direction(f.x);this.turnAge=.43;}
     this.lastInputX=f.x;
     if(f.events){
@@ -310,11 +333,17 @@ export class CombatSystem implements CombatPort,Arena {
           // Defensive intent explicitly interrupts stale offensive buffer.
           this.pending=[];
         }
-        if(bloodMoonCut||this.pending.length<combatBalance.inputBufferCapacity){
+        // A held press takes the next light slot from a released tap. It
+        // cannot charge the earlier tap or move ahead of a different command.
+        const replacesLight=kind==='light'&&e===lastLight&&f.light&&this.pending.at(-1)?.kind==='light';
+        if(bloodMoonCut||replacesLight||this.pending.length<combatBalance.inputBufferCapacity){
           const c:Command={kind,x:e.x,y:kind==='light'||kind==='heavy'||kind==='skill'?0:e.y,slot,manualSkill,
             manualBloodMoon:manualBloodMoon?true:undefined,left:BUFFER,pressed:true};
           if(e.padEpoch!==undefined)c.padEpoch=e.padEpoch;
-          if(c.kind==='light'&&rearGuard)c.afterRearGuard=rearGuard;
+          if(c.kind==='light'){
+            if(e===lastLight)c.lightPress=this.lightPress;
+            if(rearGuard)c.afterRearGuard=rearGuard;
+          }
           const a=this.current;
           // Recall the catch at the key edge, not an enemy hit we have not
           // seen yet. A buffered early Needle must never sell the shell.
@@ -325,7 +354,8 @@ export class CombatSystem implements CombatPort,Arena {
             const nextAttack=this.pending.findIndex(command=>command.kind!=='dodge'&&command.kind!=='parry');
             this.pending.splice(nextAttack<0?this.pending.length:nextAttack,0,c);
             if(this.pending.length>combatBalance.inputBufferCapacity)this.pending.pop();
-          }else this.pending.push(c);
+          }else if(replacesLight)this.pending[this.pending.length-1]=c;
+          else this.pending.push(c);
         }
       }
       return;
@@ -348,6 +378,7 @@ export class CombatSystem implements CombatPort,Arena {
       const heldEscape=rest.filter(c=>c.kind==='dodge'||c.kind==='parry');
       const a=this.current,catchRead=this.mirrorDirection(f.x,0)&&a&&this.caughtMirrorCasts.has(a)?a:undefined;
       const next=edges.map(kind=>({kind,x:f.x,y:kind==='light'||kind==='heavy'||kind==='skill'?0:f.y,slot:f.skill,manualSkill:kind==='skill'?f.manualSkill:undefined,left:BUFFER,released:f.heavyReleased,pressed:true,
+        ...(kind==='light'?{lightPress:this.lightPress}:{}),
         ...(kind==='light'&&rearGuard?{afterRearGuard:rearGuard}:{}),
         ...(kind==='skill'&&catchRead?{afterMirrorCatch:catchRead}:{})}));
       // An ordinary light tap cannot erase a buffered skill or escape.
@@ -361,7 +392,7 @@ export class CombatSystem implements CombatPort,Arena {
       const heavy=this.pending.find(c=>c.kind==='heavy');if(heavy)heavy.released=true;
     }
   }
-  private step(dt:number){
+  private step(dt:number,start:number){
     this.time+=dt;const p=this.player;
     this.bloodMoonRemaining=Math.max(0,this.bloodMoonRemaining-dt);
     this.bloodMoonCooldown=Math.max(0,this.bloodMoonCooldown-dt);
@@ -431,6 +462,7 @@ export class CombatSystem implements CombatPort,Arena {
       else if(burning&&this.time>=burning.next){burning.next+=.52;this.hit(a,burning.hit);}
     }
     for(let i=this.enemies.length-1;i>=0;i--){const e=this.enemies[i];if(e.dead&&e.statuses.temporary&&e.poseTime>.72){this.foes.forget(e.uid);this.enemies.splice(i,1);}}
+    if(this.events.length!==start)this.boons?.resolve(this,this.fx,this.book,this.events,start);
     const incoming=this.foes.nextWave();
     if(incoming!==undefined)this.emit('message',{actorId:p.uid,kind:'encounter-wave',amount:incoming+1,text:'第 '+(incoming+1)+' 波'});
     if(!this.complete&&this.config.enemies.length&&!this.foes.pendingWaves&&this.enemies.every(e=>e.dead||!!e.statuses.temporary)){
@@ -501,11 +533,14 @@ export class CombatSystem implements CombatPort,Arena {
     if(a.released&&!a.hit&&a.age>=activeEnd(a.motion)&&!this.allowed('light'))return 'miss';
     return undefined;
   }
+  private boundSkill(id:string):SkillDefinition|undefined{
+    return this.slottedSkill(this.book.equipped.indexOf(id))??this.additionalArts.find(skill=>skill.id===id);
+  }
   private presentMirrorCounter():CombatSnapshot['mirrorCounter']{
     const a=this.current,p=this.player;
     if(a?.motion.id!=='ice_mirror'||p.dead||this.complete||p.stagger>0||p.statuses.down>0||p.statuses.stand>0||
       canCancel(a.motion,a.age,a.hit,'skill',false))return undefined;
-    const needle=this.slottedSkill(this.book.equipped.indexOf('rime_bolt'));
+    const needle=this.boundSkill('rime_bolt');
     if(!needle||p.cooldowns[needle.id]>STEP||p.mana<skillCost(needle).amount)return undefined;
     // From the actual paid windup, teach the choice before the short contact.
     // Only a true bound, fully absorbed hit may turn that advice into "ready".
@@ -537,6 +572,12 @@ export class CombatSystem implements CombatPort,Arena {
     }
     if((k==='jump'&&p.z>0)||(k==='dodge'&&p.cooldowns.dodge>0)||(k==='parry'&&p.cooldowns.parry>0))return false;
     if(m&&p.statuses.cleanStep>0&&['dodge','mage_blink'].includes(m.motion.id)&&m.age>=.15&&(k==='light'||k==='skill'))return true;
+    if(k==='light'&&m){
+      if(m.motion.family==='charge')return false;
+      // A fresh tap can follow a whiff when its last contact frame has run.
+      // Holding for charge still uses the normal commitment window.
+      if(m===this.normalAction&&cmd?.pressed&&m.released&&!m.hit&&m.age+1e-6>=activeEnd(m.motion))return true;
+    }
     if(k==='light'&&m&&this.book.classId==='mage'&&m.motion.family==='light'){
       const recover=m.motion.id==='mage_orb'?.215:m.motion.id==='mage_twin'?.165:.133;
       if(m.age<m.motion.startup+recover)return false;
@@ -600,6 +641,13 @@ export class CombatSystem implements CombatPort,Arena {
       targetX:a.target.x,targetY:a.target.y,element:spell?.element??'sword',data:{startup:m.startup,active:m.active,recovery:m.recovery}});
     return a;
   }
+  private beginNormal(m:Motion,dir:Direction,nextStage:number,art?:SkillDefinition){
+    const action=this.begin(m,dir,art);
+    this.normalAction=action;
+    this.chain=nextStage;
+    this.chainTime=PROFESSION_RULES.normal.chainWindow;
+    return action;
+  }
   private command(c:Command){
     const p=this.player,mage=this.book.classId==='mage';let face=direction(c.x||this.turn||p.dir,p.dir);
     if(c.kind==='light'){
@@ -613,7 +661,7 @@ export class CombatSystem implements CombatPort,Arena {
         vulnerable.stagger=Math.max(vulnerable.stagger,.7);p.invulnerable=Math.max(p.invulnerable,.57);
         return;
       }
-      this.lightHold=this.intent.light?{air:p.z>1}:undefined;
+      this.lightHold=this.intent.light&&c.lightPress===this.lightPress?{air:p.z>1}:undefined;
 
       const evade=this.evadeTarget;
       let lamp:{dx:number;dy:number;target:string}|undefined;
@@ -683,20 +731,20 @@ export class CombatSystem implements CombatPort,Arena {
           if(mage){a.motion={...m,blade:undefined,travel:0};a.targetUid=target.uid;a.target=foot(target);a.spell=makeArt('mage_riposte','镜光反击','beam','lightning',{range:reach,width:39,power:DEFENSE.counter.power,poiseDamage:DEFENSE.counter.poise});}return;}
       }
       const profession=p.profession?PROFESSIONS[p.profession]:undefined;
-      if(profession&&(mage||p.z<=1&&!this.intent.running)){
+      const runAttack=!mage&&p.z<=1&&this.intent.running&&c.x&&c.x===this.intent.x&&!this.runAttackUsed;
+      if(profession&&(mage||p.z<=1&&!runAttack)){
         const index=this.chain%profession.chain.length;
-        const a=this.begin(profession.chain[index],face,profession.normalArts?.[index]);
+        const a=this.beginNormal(profession.chain[index],face,index+1,profession.normalArts?.[index]);
         if(p.statuses.cleanStep>0){a.power=PROFESSION_RULES.normal.cleanStepDamage;p.statuses.cleanStep=0;}
-        this.chain=index+1;this.chainTime=PROFESSION_RULES.normal.chainWindow;
         return;
       }
       if(mage){
         const i=this.chain%3,s=mageNormals[i],m=castMotion(s.id,s.name,[.067,.084,.10][i],.076,[.135,.15,.17][i]);m.family='light';
-        const a=this.begin(m,face,s);
+        const a=this.beginNormal(m,face,i+1,s);
         if(p.statuses.cleanStep>0){a.power=1.22;p.statuses.cleanStep=0;}
-        this.chain=i+1;this.chainTime=.70;return;
+        return;
       }
-      const air=p.z>1;let m:Motion;
+      const air=p.z>1;let m:Motion,normal=false;
       if(air){
         const chased=this.chaseTarget;
         if(this.aerial===0&&c.pressed&&chased&&!chased.dead&&p.statuses.chase>0&&(
@@ -709,10 +757,10 @@ export class CombatSystem implements CombatPort,Arena {
         m=airChain[Math.min(2,this.aerial++)];
       }
       else if(p.statuses.dodgeDraw>0){m=forms.draw;p.statuses.dodgeDraw=0;}
-      else if(!mage&&this.intent.running&&c.x){m=forms.lunge;this.chain=0;}
-      else if(c.x&&this.turnAge>0&&c.x!==this.facingBefore){m=forms.pivot;this.turnAge=0;}
-      else {m=groundChain[this.chain%groundChain.length];this.chain=(this.chain+1)%groundChain.length;}
-      const a=this.begin(m,face);this.chainTime=.70;
+      else if(runAttack){m=forms.lunge;this.runAttackUsed=true;this.chain=this.chainTime=0;}
+      else if(!this.chainTime&&c.x&&this.turnAge>0&&c.x!==this.facingBefore){m=forms.pivot;this.turnAge=0;}
+      else {m=groundChain[this.chain];normal=true;}
+      const a=normal?this.beginNormal(m,face,(this.chain+1)%groundChain.length):this.begin(m,face);
       if(m===groundChain[5]&&c.pressed&&!c.x&&!c.y){
         // A deliberate neutral sixth tap loads the rear heel. Repeating J
         // or asking for a direction keeps the original pressure step.
@@ -758,7 +806,7 @@ export class CombatSystem implements CombatPort,Arena {
         // the same stroke, but gives up the old cross-through distance.
         m.travel=106;m.name='驻月刺';
       }
-      const a=this.begin(m,face,s,!!c.x),rank=this.book.skills[s.id];
+      const a=this.begin(m,face,s,!!c.x),rank=a.rank;
       if(s.ultimate){
         this.awakening={action:a,tick:0,beat:0};p.invulnerable=Math.max(p.invulnerable,STEP*2);
         this.emit('action',{...foot(p),actorId:p.uid,moveId:s.id,kind:'awakening',phase:'formation',dir:face,duration:combatBalance.awakening.durationFrames*STEP});
@@ -779,7 +827,7 @@ export class CombatSystem implements CombatPort,Arena {
       if(s.superArmor)p.statuses.armor=s.superArmor;
       if(m.landing){a.power*=1+(s.airBonus??.40);this.dive();}
       p.cooldowns[s.id]=s.ultimate?30:Math.max(3,(s.cooldown??4)*(1-(s.rankCooldown??.06)*(rank-1))*(s.effect==='blink'?1-clamp(passive(this.book,'blinkHaste'),0,.48):1));
-      this.chain=0;return;
+      this.chain=this.chainTime=0;return;
     }
     if(c.kind==='jump'){
       const target=this.chaseTarget,a=this.current;
@@ -789,7 +837,7 @@ export class CombatSystem implements CombatPort,Arena {
       const retreat=canFollow&&!mage&&a&&(a.motion.id==='ground_4'||a.motion.id==='sword_rise')&&this.groundedChaseActions.has(a)&&
         !!c.x&&(target.x-p.x)*c.x<0;
       const follow=canFollow&&!retreat;
-      this.end('jump');p.vz=follow?502:534;p.z=1;this.aerial=0;this.chain=0;p.statuses.chase=follow?.28:0;
+      this.end('jump');p.vz=follow?502:534;p.z=1;this.aerial=0;this.chain=this.chainTime=0;p.statuses.chase=follow?.28:0;
       if(follow)p.dir=direction(target.x-p.x,face);
       else if(retreat)p.dir=face;
       pose(p,'jump');this.emit('action',{...foot(p),actorId:p.uid,moveId:'jump',phase:follow?'chase':'start',dir:p.dir});return;
@@ -797,6 +845,7 @@ export class CombatSystem implements CombatPort,Arena {
     if(c.kind==='dodge'){
       if(!this.pay('stamina',17))return;
       this.foes.notePlayer('dodge',this.time);
+      this.boons?.dodge(this,this.fx,this.book);
       const m=castMotion(mage?'mage_blink':'dodge',mage?'折光步':'侧步翻滚',.016,.19,.135);m.family='defense';
       const a=this.begin(m,face);a.chargeX=c.x||(!c.y?face:0);a.chargeY=c.y;
       if(p.profession==='assassin'&&!(p.statuses.shadowVeil>0)){
@@ -1207,7 +1256,7 @@ export class CombatSystem implements CombatPort,Arena {
     const roomClear=enemy&&target.hp===0&&!target.statuses.temporary&&!this.foes.pendingWaves&&
       !this.complete&&this.enemies.every(foe=>foe===target||foe.dead||!!foe.statuses.temporary);
     const physicalImpact=h.slam?'slam':h.launch&&enemy&&!target.boss&&!(target.statuses.launchGuard>0)?'launch':h.heavy?'heavy':'tap';
-    const exhausted=enemy&&poiseDamage>0&&poiseDamage>=target.poise&&!target.statuses.breakGuard;
+    const exhausted=enemy&&target.poise>0&&poiseDamage>0&&poiseDamage>=target.poise&&!target.statuses.breakGuard;
     const canCollapse=enemy&&(target.boss||target.elite||target.tier==='elite');
     const impact=blocked?'guard':exhausted?'break':physicalImpact;
     target.hitFlash=blocked?.018:h.heavy?.080:.048;
@@ -1248,8 +1297,11 @@ export class CombatSystem implements CombatPort,Arena {
           data:{definitionId:target.definitionId,xp:def?.xp??0,runes:def?.reward??0,boss:target.boss,elite:target.elite,
             ...(roomClear&&!h.sharedImpact?{roomClear:true}:{})}});
       }else{
-        if(!(target.statuses.breakGuard>0))target.poise-=poiseDamage;
-        const broken=target.poise<=0;
+        // A collapsed target keeps a zero bar. Further hits during its break
+        // guard deal damage without restarting the kneel or its immunity.
+        const canDamagePoise=target.poise>0&&!(target.statuses.breakGuard>0);
+        if(canDamagePoise)target.poise-=poiseDamage;
+        const broken=canDamagePoise&&target.poise<=0;
         if(broken){
           brokePoise=true;const execute=this.foes.executeWindow(target);
           target.poise=execute>0?0:target.maxPoise;target.stagger=execute|| (target.boss?1.53:1.02);
@@ -1269,7 +1321,7 @@ export class CombatSystem implements CombatPort,Arena {
         const phase=target.action?.phase;
         const armoured=swordBody&&(target.tier==='elite'||target.elite)&&(phase==='startup'||phase==='active')&&!broken&&
           (!this.config.waves||!h.heavy&&h.move.startsWith('ground_')&&h.dir===-target.dir);
-        if(!target.boss&&!h.secondary&&!target.statuses.anchor&&!armoured&&(!blocked||broken)&&
+        if(!target.boss&&(!h.secondary||h.crowdControl)&&!target.statuses.anchor&&!armoured&&(!blocked||broken)&&
           (!(target.statuses.stand>0&&!h.heavy)||(swordBody&&!target.elite))){
           const wind=phase==='startup';
           if(broken||!wind||swordBody&&!target.elite||poiseDamage>=(target.elite?52:25)){
@@ -1298,7 +1350,7 @@ export class CombatSystem implements CombatPort,Arena {
           this.burns.set(target.uid,{next:old?.next??this.time+.52,
             hit:{attacker,move,dir,element,piercesGuard,amount:this.book.stats.attack*.12,poise:0,knock:0,secondary:true,heavy:false}});
         }
-        if(h.slow&&!h.secondary){
+        if(h.slow&&(!h.secondary||h.crowdControl)){
           this.applyFrost(target,Math.min(target.boss?.15:.62,h.slow),!basicMagic);
         }
       }
@@ -1326,7 +1378,7 @@ export class CombatSystem implements CombatPort,Arena {
       }
     }else{
       p.statuses.stealth=p.statuses.shadowVeil=p.statuses.veilSpent=0;
-      p.invulnerable=this.config.difficulty==='explore'?.58:.43;this.chain=0;this.pending=[];
+      p.invulnerable=this.config.difficulty==='explore'?.58:.43;this.chain=this.chainTime=0;this.pending=[];
       if(!(p.statuses.armor>0)||h.heavy||p.hp<=0){
         this.end('interrupted');p.vx=kick;p.stagger=h.heavy?.25:.18;
         if(h.heavy){p.statuses.down=.21;p.statuses.stand=.34;pose(p,'knockdown');}else pose(p,'hurt');
@@ -1385,6 +1437,7 @@ export class CombatSystem implements CombatPort,Arena {
   }
   restore(c:CombatCheckpoint){
     if(!c?.player||!Array.isArray(c.enemies))return;
+    this.boons?.reset();
     this.awakening=undefined;this.foes.reset();this.fx.clear();this.burns.clear();this.end();this.clearInput();this.events=[];this.freezeFrames=0;this.hitstopCooldown=0;this.slowMs=0;this.slowScale=1;this.accumulator=0;
     this.combo=0;this.comboDamage=0;this.comboTime=0;this.chain=0;this.aerial=0;this.chainTime=0;
     const bloodMoon=c.bloodMoon;

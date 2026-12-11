@@ -67,7 +67,7 @@ export class Effects {
   shoot(s:ShotOptions){
     const point=s.origin,travel=s.range/s.speed,target=s.target,v=shotVelocity(s);
     const view:ProjectileViewState={...point,id:++this.serial,owner:s.hit.attacker.uid,team:s.hit.attacker.team,
-      kind:s.kind,element:s.hit.element,vx:v.x,vy:v.y,radius:s.radius,life:travel,duration:travel,dir:s.face,
+      kind:s.kind,sourceMove:s.hit.move,element:s.hit.element,vx:v.x,vy:v.y,radius:s.radius,life:travel,duration:travel,dir:s.face,
       color:s.color||palettes[s.hit.element]||palettes.arcane,targetId:target?.uid,returning:false,
       ...(s.manualLane?{manualLane:true}:{}),
       ...(s.returnOnly?{committedReturn:true}:{}),
@@ -90,7 +90,7 @@ export class Effects {
       radius:s.radius,width:s.width??s.radius*2,depth:s.depth,originZ:s.originZ,dir:s.dir,life:s.duration,duration:s.duration,delay:s.delay,
       progress:0,active:s.delay<=0,safe:s.safe,...(s.detonation?{detonation:true as const}:{}),...(s.painting?{painting:s.painting}:{}),...(s.boltFootprint?{boltFootprint:s.boltFootprint}:{}),...(s.beamRear!==undefined?{beamRear:s.beamRear}:{}),color:s.color||palettes[s.element]||palettes.physical,targetX:s.endX,targetY:s.endY};
     this.fields.push({view,spec:s,age:0,next:s.delay,beat:0});
-    this.arena.emit('zone',{x:s.x,y:s.y,z:s.originZ,moveId:s.move,actorId:s.owner.uid,kind:s.kind,phase:'mark',radius:s.radius,
+    this.arena.emit('zone',{x:s.x,y:s.y,z:s.originZ,moveId:s.move,actorId:s.owner.uid,kind:s.kind,phase:'mark',dir:s.dir,radius:s.radius,
       targetX:s.endX??s.x,targetY:s.endY??s.y,color:view.color,element:s.element,duration:s.duration});
     return view;
   }
@@ -188,7 +188,7 @@ export class Effects {
             ...(enemyBolt===undefined?{}:{enemyBolt})});
           if(!landed)continue;
           shot.seen.add(e.uid);
-          if(s.splash){this.arena.emit('zone',{...point,moveId:s.hit.move,actorId:b.owner,phase:'burst',element:s.hit.element,radius:s.splash,kind:'burst'});this.radial(e.x,e.y,s.splash,e.z+125,{...s.hit,amount:s.hit.amount*.67},e);}
+          if(s.splash){this.arena.emit('zone',{...point,moveId:s.hit.move,actorId:b.owner,phase:'burst',dir:b.dir,element:s.hit.element,radius:s.splash,kind:'burst'});this.radial(e.x,e.y,s.splash,e.z+125,{...s.hit,amount:s.hit.amount*.67},e);}
           if(--shot.left<=0){Object.assign(b,point);b.life=0;break;}
         }
       }
@@ -211,7 +211,7 @@ export class Effects {
       while(f.beat<(s.count??1)&&f.age+.000001>=f.next){
         f.beat++;f.next+=s.interval??s.duration;
         this.arena.emit('zone',{x:v.x,y:v.y,z:v.originZ,moveId:s.move,actorId:v.owner,phase:'pulse',kind:s.kind,
-          radius:s.radius,element:s.element,color:v.color,data:{beat:f.beat}});
+          dir:v.dir,radius:s.radius,element:s.element,color:v.color,data:{beat:f.beat}});
         s.pulse?.(f.beat);
         if(s.move==='bellsaint-rite'&&['ritual-ring','ritual-circle'].includes(s.kind)&&f.beat===(s.count??1))
           v.bellSounded=true;

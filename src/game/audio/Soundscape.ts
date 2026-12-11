@@ -8,6 +8,19 @@ const themes:Record<string,[number,number,number[]]>={
  frostwatch:[110,.64,[0,5,7,10,7,2]],ashwood:[110,.58,[0,3,7,5,10,3]],bellcrypt:[138.59,.70,[0,1,7,8,5,1]],
  drowned:[146.83,.65,[0,2,5,9,7,2]],frostpeak:[123.47,.74,[0,2,7,9,14,7]],sunforge:[82.41,.45,[0,1,7,6,3,1]],throne:[92.5,.65,[0,1,7,8,13,7]]
 };
+// Cast sounds are paid once on release. The impact mix below follows the
+// actual recipients, so a fan of shots does not multiply the cast volume.
+const castVoices:Readonly<Record<string,readonly [number,number,number,number,number]>>={
+  'profession-fronts':[620,2840,.18,355,118],
+  'profession-collapse':[1250,150,.33,213,46],
+  'profession-cross':[1740,4680,.15,392,1180],
+  'profession-echo':[2460,525,.24,680,205],
+  'profession-shadow':[3140,510,.14,462,113],
+  'profession-shield':[610,2270,.16,286,474],
+  'profession-quake':[825,105,.23,136,38],
+  'profession-fury':[1270,240,.34,107,51],
+  'profession-stance':[520,1930,.28,246,493],
+};
 // Cut, back, thrust, lift, wheel and finish share one blade, not six volume
 // steps. Each entry is air alone; it still plays on a real miss.
 const groundCuts:Record<string,readonly [number,number,number,number,number?]>={
@@ -306,6 +319,14 @@ export class Soundscape{
       this.last.set(key,e.time);
       const authoredSword=e.actorId==='player'&&!!e.moveId&&(/^ground_[1-6]$/.test(e.moveId)||e.moveId==='sword_heavy');
       if(e.actorId==='player'&&e.type==='action'&&e.phase==='strike'&&e.moveId){
+        const voice=castVoices[e.kind??''];
+        if(voice){
+          const [from,to,duration,attack,tail]=voice;
+          const pitch=e.element==='frost'?2:e.element==='physical'?.72:1;
+          this.rustle(from*pitch,to*pitch,duration,.15,1.17);
+          this.note(attack*pitch,tail*pitch,duration,.073,'sine',.012);
+          continue;
+        }
         if(authoredSword||/^air_[1-3]$/.test(e.moveId)||['cinder_slash','sky_break','ashen_step','moon_thrust','grave_dive','root_shatter','sun_fall','sword_lunge','sword_charge'].includes(e.moveId)){
           this.playSwingWhoosh(e.moveId);
         }

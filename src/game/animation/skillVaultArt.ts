@@ -1,5 +1,5 @@
 import {PROFESSIONS} from '../../data/professions';
-import {combatBalance} from '../../data/combatBalance';
+import {bloodMoonMove, combatBalance} from '../../data/combatBalance';
 import type {ActorViewState, ProfessionId} from '../../shared/types';
 import type {FrameModel} from './frameModel';
 import registration from './discipline-frames.json';
@@ -7,39 +7,45 @@ import registration from './discipline-frames.json';
 // Each track is sampled on the action clock. Hit-stop holds the current cel.
 // The first active cel owns the release socket, even for a multi-beat cast.
 type Track = readonly [draw:number, release:number | readonly number[], settle:number];
+type ChainTrack = readonly [draw:number, contact:number, follow:number, settle:number, load?:number];
 interface Score {
-  chain: readonly Track[];
+  chain: readonly ChainTrack[];
   arts: readonly Track[];
   charge: Track;
   channel: readonly [number,number];
 }
 const scores: Record<ProfessionId,Score> = {
   paladin:{
-    chain:[[7,0,7],[0,1,6],[7,2,0],[9,3,7],[1,4,0],[6,5,9]],
-    arts:[[9,8,3],[6,9,0],[1,[10,4],7],[7,[11,2,11],5],[8,12,5],[6,13,0],[7,14,7],
+    // Short cut, cross-body reverse, low thrust, rising cut, wheel, downstroke.
+    chain:[[7,0,9,7],[0,1,13,6],[7,2,10,0],[9,3,14,7],[1,4,10,0],[14,5,9,7,6]],
+    arts:[[9,8,3],[6,9,0],[1,[10,4],7],[7,[11,2,11],5],[8,12,5],[6,[13,15],0],[7,14,7],
       [14,[15,15,3,1,4,13,3,15,5,12],7]],
     charge:[6,9,5],channel:[7,6],
   },
   assassin:{
-    chain:[[6,0,5],[5,2,7],[6,1,5],[7,3,6],[5,4,0]],
+    // Low slash, double jab, rising reverse, split sweep, knee-up finish.
+    chain:[[6,0,7,5],[5,2,9,6],[6,1,0,7],[7,4,0,5],[5,3,7,0]],
     arts:[[6,8,3],[12,9,6],[5,[10,4],6],[5,11,5],[6,[12,2,12],9],[7,13,0],[5,[14,4],6],
       [5,[15,8,12,9,14,4,10,8,15,9],6]],
     charge:[7,13,6],channel:[5,6],
   },
   guardian:{
-    chain:[[5,0,7],[7,1,0],[5,2,7],[8,3,11]],
-    arts:[[5,8,2],[4,9,5],[7,[10,1,10],3],[2,11,5],[7,[12,12,4,12],7],[6,13,13],[5,14,3],
+    // Shield straight ahead, across the body, up into the target, down to the floor.
+    chain:[[0,1,7,5],[4,12,6,7],[5,2,14,0],[14,3,11,5,8]],
+    arts:[[5,8,2],[4,9,5],[7,[10,1,10],3],[2,11,5],[7,[4,12,4],7],[6,13,13],[5,14,3],
       [4,[15,15,14,2,8,1,15,14,3,11],5]],
-    charge:[5,1,3],channel:[4,5],
+    charge:[5,14,3],channel:[4,5],
   },
   priest:{
-    chain:[[5,0,7],[4,1,5],[0,2,7],[6,3,8]],
+    // Circle the censer, pull it back low, lift from the knees, then drive down.
+    chain:[[4,14,0,7],[7,0,1,4],[0,2,11,7],[15,3,8,0,6]],
     arts:[[6,8,3],[7,9,1],[5,[10,10,4],7],[4,11,7],[6,12,8],[4,13,7],
-      [5,[14,1,5,14,1,5,14,1,5,14],4],[6,[15,15,12,3,6,8,15,12,3,8],7]],
+      [7,[5,14,1,5,14,1,5,14,1,5],4],[6,[15,15,12,3,6,8,15,12,3,8],7]],
     charge:[6,8,3],channel:[7,6],
   },
   elementalist:{
-    chain:[[6,1,0],[0,2,4],[6,3,7],[4,7,0]],
+    // Palm spark, two-finger frost, high lightning release, open-hand star.
+    chain:[[6,1,7,0],[0,2,0,4],[4,3,2,0],[6,7,5,0]],
     arts:[[6,8,1],[4,9,0],[2,10,7],[6,11,7],[0,12,4],[4,13,1],[5,14,0],
       [6,[15,15,8,9,10,11,12,15,11,7],6]],
     charge:[6,13,1],channel:[0,6],
@@ -50,8 +56,34 @@ interface Clip {
   active:readonly FrameModel[];
   settle:FrameModel;
   detached:boolean;
+  normal?:true;
+  load?:FrameModel;
 }
+// Shared combat actions still wield the selected profession's gear.
+// Keep the raised shield and overhead hammer through their own windups.
+const commonTracks:Record<ProfessionId,Readonly<Record<string,Track>>>={
+  paladin:{
+    sword_lunge:[7,2,11],air_1:[7,4,0],air_2:[0,1,7],air_3:[8,12,5],
+    riposte:[9,13,7],boss_execute:[6,5,14],[bloodMoonMove.id]:[14,[15,5],7],
+  },
+  assassin:{
+    sword_lunge:[12,2,9],air_1:[6,0,3],air_2:[5,1,7],air_3:[8,9,6],
+    riposte:[5,2,6],boss_execute:[12,9,4],[bloodMoonMove.id]:[5,[15,14],6],
+  },
+  guardian:{
+    sword_lunge:[7,10,1],air_1:[5,1,0],air_2:[7,2,5],air_3:[2,11,3],
+    riposte:[4,8,5],boss_execute:[14,11,3],[bloodMoonMove.id]:[4,[15,11],5],
+  },
+  priest:{
+    sword_lunge:[7,10,1],air_1:[7,2,0],air_2:[4,14,5],air_3:[12,8,3],
+    riposte:[6,3,7],boss_execute:[12,8,3],[bloodMoonMove.id]:[15,[12,8],7],
+  },
+  elementalist:{
+    mage_riposte:[6,13,7],boss_execute:[9,10,1],[bloodMoonMove.id]:[10,[15,12],6],
+  },
+};
 const cast=new Map<string,Clip>();
+const commonCasts=new Map<string,Clip>();
 const cells={} as Record<ProfessionId,FrameModel[]>;
 const heavy={} as Record<ProfessionId,Clip>;
 for(const job of Object.values(PROFESSIONS)){
@@ -66,8 +98,12 @@ for(const job of Object.values(PROFESSIONS)){
   const clip=([lead,beats,end]:Track,detached=false):Clip=>({
     draw:frames[lead],active:(typeof beats==='number'?[beats]:beats).map(n=>frames[n]),settle:frames[end],detached,
   });
-  job.chain.forEach((move,i)=>cast.set(move.id,clip(score.chain[i])));
+  job.chain.forEach((move,i)=>{
+    const [draw,contact,follow,settle,load]=score.chain[i];
+    cast.set(move.id,{...clip([draw,[contact,follow],settle]),normal:true,load:load===undefined?undefined:frames[load]});
+  });
   job.skills.forEach((move,i)=>cast.set(move.id,clip(score.arts[i],move.effect==='profession-shield')));
+  for(const [move,track] of Object.entries(commonTracks[id]))commonCasts.set(id+'/'+move,clip(track));
   heavy[id]=clip(score.charge);
   cast.set(id+'_charged',heavy[id]);
 }
@@ -84,7 +120,7 @@ export function skillVaultFrame(actor:ActorViewState):FrameModel|undefined {
   if(actor.pose==='charge'&&!actor.statuses.shieldAway){
     return cells[job][scores[job].channel[(actor.charge??0)<.35?0:1]];
   }
-  const track=cast.get(action.id)??(actor.pose==='heavy'||action.kind==='beam'?heavy[job]:undefined);
+  const track=cast.get(action.id)??commonCasts.get(job+'/'+action.id)??(actor.pose==='heavy'||action.kind==='beam'?heavy[job]:undefined);
   if(!track||actor.statuses.shieldAway>0&&!track.detached)return;
   if(action.awakeningTick!==undefined){
     const tick=action.awakeningTick,{beats,durationFrames}=combatBalance.awakening;
@@ -96,6 +132,18 @@ export function skillVaultFrame(actor:ActorViewState):FrameModel|undefined {
     while(i+1<beats.length&&tick>=beats[i+1])i++;
     const until=beats[i+1]??durationFrames;
     return track.active[i*2+(tick-beats[i]>=(until-beats[i])*.5?1:0)];
+  }
+  if(track.normal){
+    const sinceContact=action.elapsed-action.startup;
+    if(action.phase==='startup'&&sinceContact<-.000001){
+      // Give the loaded windup the last three simulation frames. Longer
+      // finishers have enough time to show the preceding lift as well.
+      return track.load&&sinceContact>=-3/60?track.load:track.draw;
+    }
+    // The first active frame is the authored contact (and cast emitter).
+    // The outgoing cel is visible before a light-to-light link can open.
+    if(action.phase!=='recovery')return sinceContact<Math.min(.043,action.active*.6)?track.active[0]:track.active[1];
+    return sinceContact-action.active<.034?track.active[1]:track.settle;
   }
   if(action.phase==='startup')return track.draw;
   const elapsed=action.elapsed-action.startup;

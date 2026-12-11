@@ -18,6 +18,11 @@ class GameAssetServer(ThreadingHTTPServer):
 
 
 class GameRequestHandler(SimpleHTTPRequestHandler):
+    # The browser can reuse its six connections across the texture queue.
+    # Close idle keep-alives so old tabs cannot hold worker threads forever.
+    protocol_version = 'HTTP/1.1'
+    timeout = 12
+
     def translate_path(self, path):
         root = Path(self.directory).resolve()
         name = unquote(urlsplit(path).path).lstrip('/')

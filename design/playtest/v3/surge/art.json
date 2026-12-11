@@ -1,0 +1,58 @@
+[
+  {
+    "key": "vault:apse",
+    "path": "assets/vault/apse.webp",
+    "consumer": "phaser",
+    "kind": "image",
+    "bytes": 154728,
+    "sha256": "429486a46370f7467d0dd710791c6c785944955dd8190ba2597898677bbd730f",
+    "width": 1536,
+    "height": 342
+  },
+  {
+    "key": "vault:belfry",
+    "path": "assets/vault/belfry.webp",
+    "consumer": "phaser",
+    "kind": "image",
+    "bytes": 192366,
+    "sha256": "55df23de70ebaaad184c3283079ec4d092745bd706cbcfb2489c3ba9ce2fd3df",
+    "width": 1536,
+    "height": 338
+  },
+  {
+    "key": "vault:crescendo",
+    "path": "assets/vault/crescendo.webp",
+    "consumer": "phaser",
+    "kind": "spritesheet",
+    "bytes": 973718,
+    "sha256": "4ea0afff5c2a97289f0e5a8cca137ffd589f47d66c684a1573c5a852187fc5bc",
+    "width": 1536,
+    "height": 1152,
+    "frameWidth": 384,
+    "frameHeight": 384,
+    "frames": 12
+  },
+  {
+    "key": "vault:lagoon",
+    "path": "assets/vault/lagoon.webp",
+    "consumer": "phaser",
+    "kind": "image",
+    "bytes": 174904,
+    "sha256": "b9f339abe988560202177fdabcc7b979599aa0da806c556d40966495b9672b06",
+    "width": 1536,
+    "height": 336
+  },
+  {
+    "key": "vault:omens",
+    "path": "assets/vault/omens.webp",
+    "consumer": "phaser",
+    "kind": "spritesheet",
+    "bytes": 348476,
+    "sha256": "4da9dfce0b6dbc599ecd8fa6e16d2d74216db93982dc9d866b8cdf460d7a8ead",
+    "width": 1152,
+    "height": 768,
+    "frameWidth": 384,
+    "frameHeight": 384,
+    "frames": 6
+  }
+]

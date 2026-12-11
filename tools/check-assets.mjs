@@ -183,6 +183,8 @@ function inventory(){
   }
   for(const [key,file,cols,rows,size,frames] of [
     ['invocations','invocations',3,2,384,6],['boss-poses','boss-poses',3,2,384,6],
+    ['crescendo','crescendo',4,3,384,12], ['omens','omens',3,2,384,6],
+    ['apparitions','apparitions',3,2,512,6],
     ['actors','actors',8,6,256,44], ['movement','movement',5,8,256,40], ['brush','brush',2,2,512,4], ['guardian-empty','guardian-empty',2,1,256,2],
     ['projectiles','projectiles',4,2,256,8], ['cast-and-quake','cast-and-quake',3,1,256,3],
     ['enemy-roles','enemy-roles',2,2,384,4], ['guardian-empty-movement','guardian-empty-movement',3,2,256,6],
@@ -201,7 +203,7 @@ function inventory(){
     }
     Object.assign(sheet,{frameWidth:288,frameHeight:288,frames:16});
   }
-  for(const key of ['nave','gargoyle','arch','reliquary','pier','paving','flying-shield'])add('phaser','vault:'+key,'assets/vault/'+key+'.webp');
+  for(const key of ['nave','belfry','lagoon','apse','gargoyle','arch','reliquary','pier','paving','flying-shield'])add('phaser','vault:'+key,'assets/vault/'+key+'.webp');
   for(const key of ['chest','chest-open','altar','portal-open','portal-locked','notice-board','votive','relic'])
     add('phaser','prop:vault-'+key,'assets/vault/props/'+key+'.webp');
   for(const key of ['paladin-banner','priest-banner','assassin-echo','guardian-shell'])

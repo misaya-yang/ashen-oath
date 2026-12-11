@@ -11,3 +11,13 @@ export function writeSave(state:CampaignState,storage:SaveStorage|null):boolean{
 export function readRaw(storage:SaveStorage|null,key:string):unknown{
   try{const raw=storage?.getItem(key);return raw?JSON.parse(raw):null;}catch{return null;}
 }
+
+// The direct dungeon route owns a second slot. Both slots use the exact same
+// campaign codec. No read, repair or write may fall through to the story save.
+export function vaultStorage(storage:SaveStorage|null=browserStorage()):SaveStorage|null{
+  if(!storage)return null;
+  return {
+    getItem:key=>storage.getItem(key+'_vault'),
+    setItem:(key,value)=>storage.setItem(key+'_vault',value),
+  };
+}
