@@ -1,0 +1,14 @@
+{
+  "tidalwell": {
+    "source": "mi7-mage-post-q3",
+    "brief": "斥候短报\n盐闸夹道\n\n闸响先看脚下的潮线。没必要硬吃：换到干道、跃过水线，或架住这股推力。",
+    "build": "Bf5Nygll",
+    "errors": []
+  },
+  "bonepass": {
+    "source": "ctq-swordsman-post-q4",
+    "brief": "斥候短报\n埋旗雪沟\n\n霜祭者牵着前锋的庇护。先打断祭者，或让前锋离开牵线，再回身打。",
+    "build": "Bf5Nygll",
+    "errors": []
+  }
+}
