@@ -1,17 +1,20 @@
 import {content} from '../data/content';
 import {currentLoadout,ROOT_IMPRINTS,selectedRootImprint} from '../domain/progression';
 import type {CampaignState,RootImprintId,SkillBook} from '../domain/types';
-import {BINDINGS,keyLabel} from '../game/combat/bindings';
+import {BINDINGS,keyLabel,skillControls,type InputController} from '../game/combat/bindings';
 import type {ClassId,PlayerLoadout,SkillDefinition} from '../shared/types';
 
-export const SKILL_KEYS=[BINDINGS.slot0[0],BINDINGS.slot1[0],BINDINGS.slot2[0],BINDINGS.slot3[0],BINDINGS.slot4[0]].map(keyLabel);
-
-export function boundSkillKey(book:Pick<SkillBook,'equipped'|'skills'>,id:string):string|null{
- return book.skills[id]>0?SKILL_KEYS[book.equipped.indexOf(id)]??null:null;
+type Bindings=Pick<InputController,'keyboardFor'>|null;
+export function boundSkillKeys(input?:Bindings){
+ return skillControls.slice(0,5).map(c=>keyLabel(input?.keyboardFor(c)??BINDINGS[c][0]));
 }
-
-export function mageRelayBindings(book:Pick<SkillBook,'equipped'|'skills'>){
- return (['rime_bolt','spark_chain'] as const).map(id=>({id,name:content.skills[id].name,key:boundSkillKey(book,id),learned:book.skills[id]>0}));
+export const SKILL_KEYS=boundSkillKeys();
+export function boundSkillKey(book:Pick<SkillBook,'equipped'|'skills'>,id:string,input?:Bindings):string|null{
+ const slot=book.equipped.indexOf(id),c=skillControls[slot];
+ return book.skills[id]>0&&slot<5&&c?keyLabel(input?.keyboardFor(c)??BINDINGS[c][0]):null;
+}
+export function mageRelayBindings(book:Pick<SkillBook,'equipped'|'skills'>,input?:Bindings){
+ return (['rime_bolt','spark_chain'] as const).map(id=>({id,name:content.skills[id].name,key:boundSkillKey(book,id,input),learned:book.skills[id]>0}));
 }
 
 export function liveSkillCooldown(skill:SkillDefinition,rank:number,passives:PlayerLoadout['passives']):number|null{

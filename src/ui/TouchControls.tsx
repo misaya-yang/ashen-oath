@@ -1,7 +1,7 @@
 import {useEffect,useRef,type PointerEvent} from 'react';
 import {runtime,type UiState} from '../game/Runtime';
 import {CombatHotbar} from './CombatHotbar';
-function Key({code,label,className=''}:{code:string;label:string;className?:string}){
+function Key({code,label,className='',recovering=false}:{code:string;label:string;className?:string;recovering?:boolean}){
  const contacts=useRef(new Set<number>());
  useEffect(()=>{
    const active=contacts.current;
@@ -18,7 +18,7 @@ function Key({code,label,className=''}:{code:string;label:string;className?:stri
    if(first)runtime.input?.setKey(code,true);
  };
  const up=(e:PointerEvent<HTMLButtonElement>)=>{e.preventDefault();done(e.pointerId);};
- return <button type="button" className={className} aria-label={label} onPointerDown={down} onPointerUp={up}
+ return <button type="button" className={className} data-recovering={recovering||undefined} aria-label={label} aria-description={recovering?'闪避回转中':undefined} onPointerDown={down} onPointerUp={up}
    onPointerCancel={e=>{e.preventDefault();done(e.pointerId,true);}} onLostPointerCapture={e=>done(e.pointerId,true)}>{label}</button>;
 }
 function TouchForks({view}:{view:UiState}){
@@ -32,4 +32,4 @@ function TouchForks({view}:{view:UiState}){
    return <span key={id}><b>{i===0?'上路':'下路'}</b>{next.optional?'支路 · ':''}{next.name}</span>;
  })}</aside>;
 }
-export function TouchControls({view}:{view:UiState}){return <div className="touch-controls"><p className="touch-portrait-hint">横屏视野更宽，招式更容易看清。</p><div className="touch-pad"><Key code="TouchUp" label="↑" className="up"/><Key code="TouchLeft" label="←"/><Key code="TouchDown" label="↓"/><Key code="TouchRight" label="→"/></div><div className="touch-actions"><Key code="TouchInteract" label="交互"/><Key code="TouchJump" label={view.groundLesson==='chase'?'跳追':'跳跃'} className={view.groundLesson==='chase'?'touch-chase-ready':undefined}/><Key code="TouchDodge" label="闪避"/><Key code="TouchParry" label="招架"/><Key code="TouchLight" label="轻击 / 按住蓄力" className="touch-main"/></div><TouchForks view={view}/><CombatHotbar view={view} touch/></div>;}
+export function TouchControls({view}:{view:UiState}){return <div className="touch-controls"><p className="touch-portrait-hint">横屏视野更宽，招式更容易看清。</p><div className="touch-pad"><button type="button" className="touch-book" aria-label="打开招式手册" onClick={()=>runtime.openPanel('skills')}>招式</button><Key code="TouchUp" label="↑" className="up"/><Key code="TouchLeft" label="←"/><Key code="TouchDown" label="↓"/><Key code="TouchRight" label="→"/></div><div className="touch-actions"><Key code="TouchInteract" label="交互"/><Key code="TouchJump" label={view.groundLesson==='chase'?'跳追':'跳跃'} className={view.groundLesson==='chase'?'touch-chase-ready':undefined}/><Key code="TouchDodge" label="闪避" className="touch-evade" recovering={(view.combat?.player.cooldowns.dodge??0)>0}/><Key code="TouchParry" label="招架"/><Key code="TouchLight" label="轻击 / 按住蓄力" className="touch-main"/></div><TouchForks view={view}/><CombatHotbar view={view} touch/></div>;}

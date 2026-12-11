@@ -13,23 +13,24 @@ import './auxiliary-hotbar.css';
 
 type SlotProps={
  label:string;index:number;skill:SkillDefinition|null;state?:NonNullable<ReturnType<typeof skillReadout>>['state'];
- readoutLabel?:string;description?:string;laneMark?:string;fastTouch:boolean;bloodMoon?:boolean;
+ readoutLabel?:string;description?:string;laneMark?:string;touch:boolean;fastTouch:boolean;bloodMoon?:boolean;
 };
 
 // The input shell owns touch de-duplication. The icon, glass, timer and
 // captions reconcile only on a visible change; the simulation may publish
 // many snapshots in between.
-const SkillFace=memo(function SkillFace({label,skill,state,readoutLabel,laneMark,bloodMoon}:Pick<SlotProps,
- 'label'|'skill'|'state'|'readoutLabel'|'laneMark'|'bloodMoon'>){
+const SkillFace=memo(function SkillFace({label,skill,state,readoutLabel,laneMark,bloodMoon,touch}:Pick<SlotProps,
+ 'label'|'skill'|'state'|'readoutLabel'|'laneMark'|'bloodMoon'|'touch'>){
  const name=bloodMoon?bloodMoonMove.name:skill?.name;
- return <>   <kbd>{label}</kbd>{laneMark&&!bloodMoon&&<span className="slot-lane-mark" aria-hidden="true">{laneMark}</span>}
+ return <>   {!touch&&<kbd>{label}</kbd>}{laneMark&&!bloodMoon&&<span className="slot-lane-mark" aria-hidden="true">{laneMark}</span>}
    {bloodMoon?<span className="blood-moon-icon" aria-hidden="true"/>:skill?<Icon id={skill.icon||skill.id}/>:<span className="empty-glyph">◇</span>}
    {readoutLabel&&!bloodMoon&&<span className="slot-readout" aria-hidden="true"><b>{readoutLabel}</b>{state==='cooldown'&&<small>秒</small>}</span>}
+   {touch&&<span className="touch-art-label" aria-hidden="true">{bloodMoon?'绝斩':skill?.ultimate?'觉醒':name??'空槽'}</span>}
    <span className="slot-title"><b>{name||'空槽'}</b>{skill&&!bloodMoon&&<small data-skill-role={skill.role||undefined}>{skill.ultimate?'觉醒':skill.role||skill.branch}</small>}</span>
  </>;
 });
 
-function SkillSlot({label,index,skill,state,readoutLabel,description,laneMark,fastTouch,bloodMoon}:SlotProps){
+function SkillSlot({label,index,skill,state,readoutLabel,description,laneMark,touch,fastTouch,bloodMoon}:SlotProps){
  const touchStarted=useRef(false);
  const down=(e:PointerEvent<HTMLButtonElement>)=>{
   touchStarted.current=e.pointerType==='touch';
@@ -54,8 +55,8 @@ function SkillSlot({label,index,skill,state,readoutLabel,description,laneMark,fa
  return <button type="button" className={'hot-slot '+(skill||bloodMoon?'':'empty')} data-skill-state={bloodMoon?'blood-moon':state}
    data-combat-slot={index} data-combat-skill={skill?.id}
    onPointerDown={fastTouch?down:undefined} onClick={click}
-   title={text??skill?.description??'学习传承后自由装配'} aria-description={text} aria-label={label+' '+(name||'空技能槽')}>
-   <SkillFace label={label} skill={skill} state={state} readoutLabel={readoutLabel} laneMark={laneMark} bloodMoon={bloodMoon}/>
+   title={text??skill?.description??'学习传承后自由装配'} aria-description={text} aria-label={(touch?'':label+' ')+(name||'空技能槽')}>
+   <SkillFace label={label} touch={touch} skill={skill} state={state} readoutLabel={readoutLabel} laneMark={laneMark} bloodMoon={bloodMoon}/>
  </button>;
 }
 
@@ -78,7 +79,7 @@ export function CombatHotbar({view,touch=false}:{view:UiState;touch?:boolean}){
    const description=hint?[readout?.description,hint.description].filter(Boolean).join('；'):readout?.description;
    return <SkillSlot key={index} label={key} index={index} skill={skill} state={readout?.state}
      readoutLabel={readout?.label} description={description} laneMark={hint?.mark}
-     fastTouch={combatTouch&&!!(skill||bloodMoon)} bloodMoon={bloodMoon}/>;
+     touch={touch} fastTouch={combatTouch&&!!(skill||bloodMoon)} bloodMoon={bloodMoon}/>;
  };
  return <div className={'hotbar'+(touch?' touch-hotbar':'')+(secondaryBar.length?' has-auxiliary':'')}>
   <button className="flask-slot" onClick={()=>runtime.heal()} aria-label="使用圣露瓶"><kbd>{keyLabel(runtime.input?.keyboardFor('heal')??'KeyQ')}</kbd><img src="assets/icon-flask.webp" alt=""/><b>{p.flasks} / {s.maxFlasks}</b></button><span className="hotbar-divider"/>

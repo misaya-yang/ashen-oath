@@ -5,10 +5,11 @@ import {content} from '../data/content';
 import {runtime} from '../game/Runtime';
 import {Icon,Notice} from './components';
 import {BookResetFooter} from './BookResetFooter';
-import {boundSkillKey,liveSkillCooldown,mageRelayBindings,SKILL_KEYS} from './progressionGuide';
+import {boundSkillKey,liveSkillCooldown,mageRelayBindings,boundSkillKeys} from './progressionGuide';
 
 export function Skills({retryPrep=false}:{retryPrep?:boolean}={}){
  const c=runtime.campaign!,s=c.state,b=c.currentBook(),mage=s.classId==='mage';
+ const keys=boundSkillKeys(runtime.input);
  const all=Object.values(content.skills).filter(v=>v.classId===s.classId);
  const [filter,setFilter]=useState('全部'),[selected,setSelected]=useState(()=>{
   const panel=runtime.getSnapshot().panels.at(-1),asked=panel?.kind==='skills'&&panel.subject?content.skills[panel.subject]:null;
@@ -17,18 +18,18 @@ export function Skills({retryPrep=false}:{retryPrep?:boolean}={}){
  const [slotIntent,setSlotIntent]=useState<number|null>(null),confirmSlot=useRef<HTMLButtonElement>(null);
  const slotButtons=useRef<Array<HTMLButtonElement|null>>([]),returnFocus=useRef<number|null>(null);
  const skill=content.skills[selected]?.classId===s.classId?content.skills[selected]:all[0];
- const rank=b.skills[skill.id]||0,bound=boundSkillKey(b,skill.id),cooldown=liveSkillCooldown(skill,rank,c.getLoadout(runtime.training).passives);
+ const rank=b.skills[skill.id]||0,bound=boundSkillKey(b,skill.id,runtime.input),cooldown=liveSkillCooldown(skill,rank,c.getLoadout(runtime.training).passives);
  const list=all.filter(v=>filter==='全部'||filter==='已习得'&&b.skills[v.id]||filter==='可领悟'&&c.canLearn(v.id)||filter==='被动'&&v.kind==='passive'||v.branch===filter);
  const filters=['全部',...content.classes[s.classId].branches,'被动','已习得','可领悟'];
- const relay=mage?mageRelayBindings(b):null;
- const intendedKey=slotIntent===null?null:SKILL_KEYS[slotIntent];
+ const relay=mage?mageRelayBindings(b,runtime.input):null;
+ const intendedKey=slotIntent===null?null:keys[slotIntent];
  const newActive=rank===0&&skill.kind==='active',learnSlot=newActive?slotIntent:null;
  const firstEmpty=b.equipped.findIndex((id,i)=>id===null&&acceptsSkill(i,skill.id));
  const target=newActive?learnSlot??(firstEmpty>=0?firstEmpty:null):null;
- const targetKey=target===null?null:SKILL_KEYS[target],targetTaken=learnSlot!==null&&b.equipped[learnSlot]!==null;
+ const targetKey=target===null?null:keys[target],targetTaken=learnSlot!==null&&b.equipped[learnSlot]!==null;
  const eligible=!runtime.training&&c.canLearn(skill.id),canConfirm=eligible&&!targetTaken&&(learnSlot===null||acceptsSkill(learnSlot,skill.id));
  const formal=runtime.practiceFormalSkill(skill.id);
- const formalNote=formal&&(formal.rank>0?'正式档已习得 · '+(skill.kind==='passive'?'被动生效':formal.slot>=0?SKILL_KEYS[formal.slot]+' 槽':'尚未装槽')
+ const formalNote=formal&&(formal.rank>0?'正式档已习得 · '+(skill.kind==='passive'?'被动生效':formal.slot>=0?keys[formal.slot]+' 槽':'尚未装槽')
   :formal.learnable?'正式档可领悟 · '+skill.cost+' 悟点':'正式档尚缺：'+(formal.missing.join('、')||'当前不可领悟'));
  useEffect(()=>{
   // After spending a point the same button becomes a rank-up. Return focus
@@ -41,7 +42,7 @@ export function Skills({retryPrep=false}:{retryPrep?:boolean}={}){
   // An explicit open slot complements, rather than replaces, a chosen new art.
   // As before, only the lower confirmation is allowed to change the book.
   const suitable=acceptsSkill(i,skill.id)&&(rank>0||eligible)?skill
-   :list.find(v=>acceptsSkill(i,v.id)&&b.skills[v.id]>0&&!boundSkillKey(b,v.id))
+   :list.find(v=>acceptsSkill(i,v.id)&&b.skills[v.id]>0&&!boundSkillKey(b,v.id,runtime.input))
     ||list.find(v=>acceptsSkill(i,v.id)&&b.skills[v.id]>0);
   if(suitable)setSelected(suitable.id);
   if(i===slotIntent)confirmSlot.current?.focus();else setSlotIntent(i);
@@ -60,7 +61,7 @@ export function Skills({retryPrep=false}:{retryPrep?:boolean}={}){
  return <div className="skillbook" data-retry-prep={retryPrep||undefined}>
   <div className="book-top">
    <div><b>巡烬者的传承</b><span>悟点 {b.points} · 习得 {all.filter(v=>b.skills[v.id]).length} / {all.length}</span></div>
-   <div className="book-loadout">{SKILL_KEYS.map((key,i)=>{
+   <div className="book-loadout">{keys.map((key,i)=>{
     const id=b.equipped[i],name=id?content.skills[id].name:'空槽';
     return <button key={key} ref={el=>{slotButtons.current[i]=el;}} className={slotIntent===i?'selected':undefined} onClick={()=>openSlot(i,id)} title={id?name:'选择装入 '+key+' 槽'} aria-label={key+' 槽 · '+name+(id?'':'，选择装入')} aria-pressed={id?undefined:slotIntent===i}><kbd>{key}</kbd>{id?<Icon id={id}/>:<span>＋</span>}</button>;
    })}</div>
@@ -93,7 +94,7 @@ export function Skills({retryPrep=false}:{retryPrep?:boolean}={}){
         (rank?'升至 '+(rank+1)+' 阶':targetKey?'领悟并装入 '+targetKey:newActive?'领悟（暂不装槽）':'领悟')+' · '+skill.cost+' 悟点'}</button>}
     {rank>0&&skill.kind==='active'?<div className="equip-keys" role="group" aria-label="装配技能至指定槽">
      <small role={intendedKey?'status':undefined}>{intendedKey?intendedKey+' 槽待装：选好招式，再点 '+intendedKey+' 确认。':bound?bound+' 槽已装 · 有招则互换':'未装槽 · 有招则卸下原招'}</small>
-     <div>{SKILL_KEYS.map((key,i)=>{
+     <div>{keys.map((key,i)=>{
       const occupant=b.equipped[i],same=occupant===skill.id,name=occupant?content.skills[occupant].name:null;
       const consequence=same?'已装 '+skill.name
        :name?bound?'与 '+name+' 互换，原招移到 '+bound+' 槽':'装入 '+skill.name+'，卸下 '+name
