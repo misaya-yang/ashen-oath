@@ -108,7 +108,11 @@ export function meleeContact(m:Motion,face:Direction,e:ActorViewState,from:Vec3,
       return {x:root.x+face*m.reach*extension,y:root.y,z:root.z+height};
     };
     const a=point(from,start),b=point(to,end);
-    const fraction=shotEntry(a,b,e,profile.padding);
+    // Shield and hammer are melee sweeps. A projectile's narrow depth
+    // hull must not silently override the authored melee lane.
+    const h=body(e),r=profile.padding;
+    const fraction=entry([a.x,a.y,a.z],[b.x,b.y,b.z],
+      [e.x-h.x-r,e.y-lane,e.z-r],[e.x+h.x+r,e.y+lane,e.z+h.height+r]);
     return Number.isFinite(fraction)?between(a,b,fraction):null;
   }
   const downstroke=downstrokeCommit(m.id);

@@ -1,3 +1,4 @@
+import {newWeaveMilestones} from '../data/artWeaveRules';
 import type {BellTone} from '../data/bellScore';
 import {migrateSkillSlots} from '../domain/skillSlots';
 import {vaultStorage} from '../save/storage';
@@ -254,8 +255,11 @@ class Runtime {
    this.view.combat?.mirrorFenceChoice!==battle.mirrorFenceChoice;
   const groundLesson=this.firstGroundLesson()?battle.groundLesson:undefined;
   const bossBeat=events.some(e=>{
-   const actor=e.actorId?enemies.find(a=>a.uid===e.actorId):undefined;
-   return actor?.boss&&(e.type==='phase'||e.type==='action'&&(e.phase==='windup'||e.kind==='boss-collapse'));
+   // Match the few real commitment beats before looking up actors. A wall
+   // opening should appear with the contact, not one throttled HUD tick later.
+   const cue=e.type==='phase'||e.type==='land'&&e.kind==='wall-impact'||
+    e.type==='action'&&(e.phase==='windup'||e.kind==='boss-collapse');
+   return cue&&enemies.some(a=>a.boss&&a.uid===e.actorId);
   });
   if(c.state.classId==='mage'&&!player.dead){
    const absorb=events.find(e=>e.actorId===player.uid&&e.type==='action'&&e.phase==='ward-absorb'&&e.kind==='ward'&&e.moveId==='ward'&&(e.amount??0)>0);
@@ -309,7 +313,12 @@ class Runtime {
    const items=c.state.gear?.items;
    if(items&&items.length>prior)this.toast('拾获 '+(items.length>prior+1?(items.length-prior)+' 件遗物':gearName(items[prior]))+' · 行囊中查看');
   }
-  if(c.state.level>before){sim.applyLoadout(c.getLoadout());this.toast('誓阶 '+before+' → '+c.state.level+' · 获得 '+(c.state.level-before)+(c.state.profession?' 悟点，按 N 查看招式':' 悟点，按 N 学习新传承'));}
+  if(c.state.level>before){
+   sim.applyLoadout(c.getLoadout());
+   const newArts=newWeaveMilestones(before,c.state.level);
+   const next=newArts.length?' · '+newArts.join('、')+'（回城打开招式书）':c.state.profession?'，按 N 查看招式':'，按 N 学习新传承';
+   this.toast('誓阶 '+before+' → '+c.state.level+' · 获得 '+(c.state.level-before)+' 悟点'+next);
+  }
   if(mirrorChanged||bossBeat||this.view.groundLesson!==groundLesson)this.publish(); // Read branches and boss commitments on their real beat, not the 90ms HUD throttle.
   // The Scene keeps the final hit and authored fall visible before changing view.
  }

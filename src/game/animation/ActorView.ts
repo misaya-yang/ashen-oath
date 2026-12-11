@@ -1,6 +1,7 @@
 import {feelOf,foeCoverAlpha} from '../feel/impactPresentation';
 import {hitFeelRules,type HitFeel} from '../feel/hitFeel';
 import Phaser from 'phaser';
+import {setChangedDepth} from '../rendering/actorDepth';
 import type { ActionView, ActorViewState, CombatEvent, Direction } from '../../shared/types';
 import { coversPlayer, type BodySample } from './occlusion';
 import { curatedPose,curatedProgressPose,rigSheets,type Point } from './rigSheets';
@@ -142,7 +143,7 @@ export class ActorView{
     const key=illustrated?.key??(role?rigSheets[role].idle.key:'motion:'+monsterId(state));
     const frame=resolveDisplayFrame(scene,key,illustrated?.frame??0);
     this.sprite=scene.add.sprite(state.x,state.y-state.z,frame.key,frame.frame).setName('actor:'+state.uid);
-    this.shadow=contactShadow(scene,state.x,state.y).setName('shadow:'+state.uid);
+    this.shadow=contactShadow(scene,state.x,state.y).setName('shadow:'+state.uid).setDepth(986);
     if(state.team==='enemy'&&!state.boss){
       if(typeof scene.add?.rectangle==='function'){
         const w=state.elite?60:44;
@@ -282,6 +283,10 @@ export class ActorView{
       const v3=a.visualId!=='rootwarden'||a.dead?undefined:
         a.statuses.bossTransition>0?curatedProgressPose('rootwarden','phase_roar',1-a.statuses.bossTransition/1.5):
         a.statuses.bossCollapse>0?curatedProgressPose('rootwarden','break',a.poseTime/.45):
+        // The painted charge recovery is a one-knee impact. Reserve it for a
+        // real wall; after a free run Herl pulls back through the stride cels.
+        a.action?.id==='armor_charge'&&a.action.phase==='recovery'&&a.pose==='recover'?
+          curatedProgressPose('rootwarden','armor_charge',.68*(1-Math.min(1,a.poseTime/.32))):
         a.pose==='hurt'?curatedProgressPose('rootwarden','hurt',a.poseTime/.28):
         a.action&&a.stagger<=0?curatedPose('rootwarden',a.action):undefined;
       const original=foePresentationModel(a,this.clip,this.stride);
@@ -295,12 +300,11 @@ export class ActorView{
     if(this.sprite.texture.key!==display.key)this.sprite.setTexture(display.key,display.frame);
     else if(String(this.sprite.frame.name)!==String(display.frame))this.sprite.setFrame(display.frame);
     if(a.team==='player'&&a.classId==='swordsman')bindSwordTrimRaster(this.sprite,isSwordTrimPage(display.key));
-    this.sprite.setOrigin(mirror?1-ax/w:ax/w,ay/h).setScale(k).setFlipX(mirror).setPosition(x,y).setDepth(depth);
+    this.sprite.setOrigin(mirror?1-ax/w:ax/w,ay/h).setFlipX(mirror);
+    setChangedDepth(this.sprite,depth);
+    // Compose the final pose before assigning scale, position or rotation.
+    // The socket projection below uses the authored transform, not the sprite.
     const rotation=pitch?pitch*sign:0;
-    if(rotation!==this.spriteRotation){
-      this.sprite.setRotation(rotation);
-      this.spriteRotation=rotation;
-    }
     const cs=rotation?Math.cos(rotation):1,sn=rotation?Math.sin(rotation):0;
     const map=(p:Point):XY=>{
       const lx=sign*(p[0]-ax)*k,ly=(p[1]-ay)*k;
@@ -454,19 +458,19 @@ export class ActorView{
     const fighting=this.scene.registry.get('ash:inCombat')===true;
     this.combatOutline(!a.dead&&fighting,armour);
     this.sampleGhosts(a,safeDt,rx,ry,rz);
-    this.shadow.setPosition(rx,ry+2).setDepth(986).setScale((a.boss?2.3:1)*clamp(1-rz/470,.30,1),a.boss?1.7:1).setAlpha((a.dead?.16:.48)*entry);
+    this.shadow.setPosition(rx,ry+2).setScale((a.boss?2.3:1)*clamp(1-rz/470,.30,1),a.boss?1.7:1).setAlpha((a.dead?.16:.48)*entry);
     if(this.hpBg&&this.hpFill){
       const show=!a.dead&&!(a.statuses.entering>0)&&(a.hp<a.maxHp||a.elite);
       if(show){
         const barW=a.elite?60:44,by=y-m.layout[4]*k-8;
-        this.affixLabel?.setPosition(rx,by-6).setDepth(depth+.25).setVisible(true);
-        this.hpBg.setPosition(rx,by).setDepth(depth+.2).setVisible(true);
-        this.hpFill.setPosition(rx-barW/2,by).setDepth(depth+.21).setVisible(true);
+        if(this.affixLabel)setChangedDepth(this.affixLabel,depth+.25).setPosition(rx,by-6).setVisible(true);
+        setChangedDepth(this.hpBg,depth+.2).setPosition(rx,by).setVisible(true);
+        setChangedDepth(this.hpFill,depth+.21).setPosition(rx-barW/2,by).setVisible(true);
         this.hpFill.displayWidth=Math.max(0,barW*clamp(a.hp/Math.max(1,a.maxHp)));
         if(this.poiseFill){
           const showPoise=a.maxPoise>0&&!(a.statuses.breakGuard>0);
           if(showPoise){
-            this.poiseFill.setPosition(rx-barW/2,by+5).setDepth(depth+.21).setVisible(true);
+            setChangedDepth(this.poiseFill,depth+.21).setPosition(rx-barW/2,by+5).setVisible(true);
             this.poiseFill.displayWidth=Math.max(0,barW*clamp(a.poise/Math.max(1,a.maxPoise)));
           }else this.poiseFill.setVisible(false);
         }
@@ -477,7 +481,7 @@ export class ActorView{
         this.poiseFill?.setVisible(false);
       }
     }else if(this.health){
-      const bar=this.health.clear().setDepth(depth+.2);
+      const bar=setChangedDepth(this.health,depth+.2).clear();
       if(!a.dead&&!(a.statuses.entering>0)&&(a.hp<a.maxHp||a.elite)){
         const width=a.elite?52:35,by=y-m.layout[4]*k-4;
         bar.fillStyle(0x130f13,.88).fillRoundedRect(rx-width/2,by,width,4,2);
@@ -538,7 +542,7 @@ export class ActorView{
       if(!active)continue;
       const d=gold?2:1.2,offs=offsets[i];
       this.matchSprite(edge,offs[0]*d,offs[1]*d);
-      edge.setTint(gold?0xf59e0b:0x141118).setAlpha(gold?.88:.68*this.sprite.alpha).setDepth(this.sprite.depth-.13);
+      setChangedDepth(edge,this.sprite.depth-.13).setTint(gold?0xf59e0b:0x141118).setAlpha(gold?.88:.68*this.sprite.alpha);
     }
   }
   private whiteOutline(visible:boolean){
@@ -548,7 +552,7 @@ export class ActorView{
     }
     this.outline?.forEach((s,i)=>{
       s.setVisible(visible);
-      if(visible){const d=outlineOffsets[i];this.matchSprite(s,d[0]*2,d[1]*2);s.setDepth(this.sprite.depth-.15);}
+      if(visible){const d=outlineOffsets[i];this.matchSprite(s,d[0]*2,d[1]*2);setChangedDepth(s,this.sprite.depth-.15);}
     });
   }
   revealHero(visible:boolean,behindBoss=false){

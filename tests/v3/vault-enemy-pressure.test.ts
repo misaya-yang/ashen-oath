@@ -144,7 +144,7 @@ describe('暮灯地窟首领调度',()=>{
         let fired=false;
         const events=step(sim,1250,i=>{
           const dx=boss.x-sim.player.x,dy=boss.y-sim.player.y;
-          if(!fired&&Math.abs(dx)<300&&!sim.player.action){fired=true;return slots;}
+          if(!fired&&Math.abs(dx)<300&&!sim.player.action&&!sim.player.stagger&&!sim.player.statuses.down&&!sim.player.statuses.stand){fired=true;return slots;}
           if(Math.abs(dx)>255||Math.abs(dy)>22)return {x:Math.abs(dx)>255?Math.sign(dx):0,y:Math.abs(dy)>22?Math.sign(dy):0};
           return i<260&&i%25===0?slash:{};
         });

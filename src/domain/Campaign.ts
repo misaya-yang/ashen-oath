@@ -1,4 +1,8 @@
+import {CLOTH_CHART,CLOTH_WORD,CLOTH_WALKED,whiteClothBrief,whiteClothDelivered,whiteClothEligible,whiteClothEpilogue,withWhiteClothStair} from '../data/whiteClothPassage';
+import {giveKeepsake} from './townKeepsakes';
 import {acceptsSkill,migrateSkillSlots} from './skillSlots';
+import {setArtWeave} from './artWeave';
+import type {ArtWeave} from '../shared/types';
 import {content,type ChapterLine,type DungeonDefinition,type QuestDefinition} from '../data/content';
 import type {ClassId,Difficulty,CombatCheckpoint,EnemySpawn,VisualSettings} from '../shared/types';
 import type {CampaignState,Expedition,ForgeKind,MissionStatus,ResultReason,RootImprintId,RootImprintOption,RunResult} from './types';
@@ -6,10 +10,13 @@ import {classIds,creditItem,creditRunes,creditSP,creditXP,currentLoadout,earnedR
 import {browserStorage,readRaw,writeSave,SAVE_KEY,LEGACY_KEY,type SaveStorage} from '../save/storage';
 import {restoreCampaign} from '../save/migrate';
 import {combatBalance} from '../data/combatBalance';
+import {gradeRouteCovered,HUNT_CACHE,HUNT_EDITION,HUNT_ROOM,huntClaim,storyRoute,unlockedHunt} from '../data/returnHunts';
 import {PROFESSIONS,type ProfessionId} from '../data/professions';
 import {bindProfessionSkill,isProfession} from './professionBars';
-import {enhanceGear,equipGear,grantGearLoot,salvageGear,unequipGear,type GearSlot,type GearState} from './gear';
+import {enhanceGear,equipGear,grantGearLoot,inscribeGear,salvageGear,unequipGear,type GearSlot,type GearState} from './gear';
+import type {RelicOath} from '../data/gearConfig';
 import {acceptBoon,type VaultBoon} from '../data/vaultBoons';
+import {crossEdictGate,isEdictWave,recordEdictBeat} from '../data/delveEdicts';
 import {DELVE_BALANCE,VAULT_ID,isDelveReserveId,delveDifficulty,delveDungeon,deployDelve,isDelveMode,newDelve,scoreDelve,type DelveMode,type DelveRun,type VaultDungeon} from '../data/delves';
 
 const lampQuest='q1',lampDungeon='rootcourt',lampRoom='hollow';
@@ -87,7 +94,18 @@ export class Campaign {
     }
     return this.vaultCache;
   }
-  currentDungeon(){const run=this.state.run;return run?(this.currentVault()?.dungeon??content.dungeons[run.dungeon]):null;}
+  currentDungeon(){
+    const run=this.state.run;if(!run)return null;
+    const base=content.dungeons[run.dungeon];
+    return this.currentVault()?.dungeon??(base?withWhiteClothStair(storyRoute(base,run.returnHuntEdition),run.events[CLOTH_CHART]===true&&whiteClothDelivered(this.state)):null);
+  }
+  canDeliverClothWord():boolean{
+    return whiteClothEligible(this.state)&&!whiteClothDelivered(this.state)&&this.atQuestDesk(content.quests.q2,true,'scribe');
+  }
+  deliverClothWord():boolean{
+    if(!this.canDeliverClothWord())return false;
+    this.state.claims[CLOTH_WORD]=true;this.commit();return true;
+  }
   bellRollRecovered():boolean{return this.state.claims[bellClaim]===true;}
   seventhLampHome():boolean{return this.state.flags[lampHomeFlag]===true;}
   seventhLampRescuedInRun():boolean{
@@ -140,6 +158,9 @@ export class Campaign {
           :recovered?'封港链已解。第十三响原页也已找回，东岸二十九人的名字留在你的行囊里。':q.report;
         return reason+consequence;
       }
+      if(status==='active'&&whiteClothDelivered(this.state))return recovered
+        ?'原页已经收好。铅封衣室清场后，下门白布搬钟梯直达第十三钟室；上门也仍能走。带回声誓印，再找弦生交付。'
+        :'小禾的口信送到了。墓市走下门，进铅封衣室取回原页；清场后可走下门白布侧梯直上钟室，也可照旧走唱席。';
       if(status==='active'&&recovered)return '第十三响的原页已经找回。穿过无字唱席，把声誓印从伊瑟尔手中取回。';
     }
     if(id==='lantern_book'){
@@ -178,6 +199,8 @@ export class Campaign {
         ?{title:'还可找回小禾',detail:'再到废弃炭窑时选下门。清场后打开囚笼、护送小禾，并击败赫尔，她才能回家。'}
         :{title:'炭窑下门 · 可选救援',detail:'上门直达赫尔。下门进藏灯树洞，清场后打开囚笼，护送小禾一程。'};
     }
+    if(whiteClothDelivered(this.state)&&(!this.state.run||this.state.run.dungeon!==bellDungeon||this.state.run.events[CLOTH_CHART]))
+      return this.bellRollRecovered()?{title:'白布搬钟梯 · 原页已收好',detail:'原页不必再取。墓市下门进入铅封衣室，清场后下门白布梯直达钟室；上门照旧经过唱席。'}:whiteClothBrief;
     if(this.bellRollRecovered())return {
       title:this.state.flags.bellRollFiled===true?'证词已由弦生抄录':'第十三响原页已找回',
       detail:'匣子已经开启。墓市上门回廊清场得 1 枚碎钟片；下门铅封衣室有精英，清场得 2 枚。两路都通无字唱席。'
@@ -272,7 +295,9 @@ export class Campaign {
   private startExpedition(d:DungeonDefinition,difficulty:Difficulty,delve?:DelveRun):boolean{
     const st=this.state,room=d.rooms[0].key;
     st.difficulty=difficulty;st.runCounter++;st.result=null;st.route='dungeon';st.run={id:'run-'+st.runCounter,dungeon:d.id,room,origin:d.town,difficulty,
+      ...(!delve&&unlockedHunt(d.id,st)?{returnHuntEdition:HUNT_EDITION}:{}),
       ...(delve?{delve}:d.chapter===1?{chapterOneWaves:true as const}:{chapterWaves:true as const}),entryLevel:st.level,path:[room],visited:[room],slain:{},roomEnemies:{},events:{},escortX:null,checkpoint:null,earned:{xp:0,runes:0,sp:0,drops:{}},maxCombo:0,damageTaken:0,seconds:0};
+    if(!delve&&d.id===bellDungeon&&whiteClothDelivered(st))st.run.events[CLOTH_CHART]=true;
     this.mark('map');this.commit();return true;
   }
   private allSpawns():EnemySpawn[]{
@@ -306,7 +331,11 @@ export class Campaign {
   recordKills(kills:readonly {uid:string;definitionId?:string}[]):number{
     let credited=0;
     for(const {uid,definitionId} of kills)if(this.creditKill(uid,definitionId))credited++;
-    if(credited)this.commit();
+    if(credited){
+      const run=this.state.run;
+      if(run&&isEdictWave(run.delve))recordEdictBeat(run,this.allSpawns(),credited);
+      this.commit();
+    }
     return credited;
   }
   private creditKill(uid:string,definitionId?:string):boolean{
@@ -365,7 +394,8 @@ export class Campaign {
     const d=this.currentDungeon(),r=this.currentRoom(),run=this.state.run;
     return !!(d&&r&&run&&this.state.route==='dungeon'&&r.exits.includes(key)&&this.roomClear()&&
       (key!=='chief'||((d.requirements||[]).every(k=>run.events[k])&&
-        (d.id!==tideDungeon||r.key!==tideRoom||run.events[tideLamp]===true))));
+        (d.id!==tideDungeon||r.key!==tideRoom||run.events[tideLamp]===true)&&
+        (d.id!==bellDungeon||r.key!==bellRoom||this.bellRollRecovered()))));
   }
   enterRoom(key:string,checkpoint?:CombatCheckpoint,back=false):boolean{
     const run=this.state.run,d=this.currentDungeon(),st=this.state;if(!run||!d||st.route!=='dungeon')return false;
@@ -373,6 +403,7 @@ export class Campaign {
       if(back||!this.doorOpen(key))return false;
       const prior=checkpoint||run.checkpoint;
       const maxHp=this.getLoadout().stats.maxHp;
+      crossEdictGate(run);
       run.delve={...run.delve,wave:run.delve.wave+1};
       run.room=key;run.path=[key];run.visited=[key];run.roomEnemies={};run.slain={};
       run.checkpoint=prior?{...prior,time:0,player:{
@@ -384,6 +415,7 @@ export class Campaign {
     }
     if(back){if(run.path.length<2||run.path.at(-2)!==key)return false;run.path.pop();}
     else {if(!this.doorOpen(key))return false;run.path.push(key);}
+    if(!back&&run.dungeon===bellDungeon&&run.room===bellRoom&&key==='chief'&&run.events[CLOTH_CHART])st.flags[CLOTH_WALKED]=true;
     if(!run.visited.includes(key))run.visited.push(key);
     const prior=checkpoint||run.checkpoint;
     if(prior)run.roomEnemies[run.room]=structuredClone(prior.enemies);
@@ -408,6 +440,13 @@ export class Campaign {
       this.state.claims[bellClaim]=true;
       creditItem(this.state,bellProof,1,run.earned);
       creditItem(this.state,'bell_chip',2,run.earned);
+    }
+    if(id===HUNT_CACHE){
+      if(run.returnHuntEdition!==HUNT_EDITION||run.room!==HUNT_ROOM||!unlockedHunt(run.dungeon,this.state)||
+        !position||!Number.isFinite(position.x)||!Number.isFinite(position.y))return false;
+      const key=huntClaim(run.dungeon);
+      creditItem(this.state,content.dungeons[run.dungeon].salvage,this.state.claims[key]?1:2,run.earned);
+      this.state.claims[key]=true;
     }
     const vaultRoom=this.currentVault()?.dungeon.rooms.find(room=>room.key===run.room);
     if(vaultRoom?.vaultKind==='treasure')creditRunes(this.state,DELVE_BALANCE.chestRunes,run.earned);
@@ -482,7 +521,7 @@ export class Campaign {
       }
       this.mark('result');
     }else if(reason==='death')st.deaths++;
-    const grade=!victory?(reason==='death'?'败退':'撤离'):r.damageTaken<=this.getLoadout().stats.maxHp*.35&&r.visited.length>=d.rooms.length-1?'S':r.damageTaken<this.getLoadout().stats.maxHp?'A':'B';
+    const grade=!victory?(reason==='death'?'败退':'撤离'):r.damageTaken<=this.getLoadout().stats.maxHp*.35&&gradeRouteCovered(d,r.path,r.visited)?'S':r.damageTaken<this.getLoadout().stats.maxHp?'A':'B';
     st.result={...r.earned,drops:{...r.earned.drops},runId:r.id,dungeon:d.id,town:r.origin,reason,grade,first,bonusXP,bonusRunes,
       entryLevel:r.entryLevel,level:st.level,visited:r.visited.length,totalRooms:d.rooms.length,maxCombo:r.maxCombo,damageTaken:r.damageTaken,seconds:r.seconds,mission:d.mission};
     st.route='results';r.checkpoint=null;return st.result;
@@ -534,6 +573,10 @@ export class Campaign {
       return this.startExpedition(delveDungeon(next,run.origin),run.difficulty,next);
     }
     return this.startExpedition(content.dungeons[run.dungeon],run.difficulty);
+  }
+  configureArtWeave(weave:ArtWeave|null):boolean{
+    if(!setArtWeave(this.state,weave))return false;
+    this.commit();return true;
   }
   canLearn(id:string):boolean{
     const s=content.skills[id],st=this.state,b=this.currentBook(),rank=b.skills[id]||0;
@@ -596,6 +639,7 @@ export class Campaign {
     this.state.gear=next;this.commit();return true;
   }
   equipRelic(id:string){return this.replaceGear(equipGear(this.state.gear,id));}
+  inscribeRelic(id:string,kind:RelicOath|null){return this.replaceGear(inscribeGear(this.state.gear,id,kind));}
   removeRelic(slot:GearSlot){return this.replaceGear(unequipGear(this.state.gear,slot));}
   salvageRelic(id:string){return this.replaceGear(salvageGear(this.state.gear,id));}
   enhanceRelic(id:string):boolean|null{
@@ -636,6 +680,10 @@ export class Campaign {
     if(!c||c.requiresBoss&&!st.defeated.includes(c.requiresBoss)||st.flags[key]||!c.choices.some(v=>v.id===choice))return false;
     st.flags[key]=choice;this.commit();return true;
   }
+  claimTownKeepsake(npc:string):boolean{
+    if(!giveKeepsake(this.state,npc))return false;
+    this.commit();return true;
+  }
   replyToNPC(id:string,choice:string):boolean{
     const n=content.npcs[id],st=this.state,b=n?.branches?.find(v=>v.id===choice);if(st.route!=='town'||!this.currentTown().people.includes(id)||!b||st.flags['choice_'+id]||b.requiresBoss&&!st.defeated.includes(b.requiresBoss))return false;
     st.flags['choice_'+id]=choice;st.flags[b.flag]=true;this.commit();return true;
@@ -647,6 +695,7 @@ export class Campaign {
   epilogue():string[]{
     const st=this.state,ending=content.endings[st.ending||''];if(!ending)return [];
     const lines=[...ending.text];
+    const cloth=whiteClothEpilogue(st);if(cloth)lines.push(cloth);
     for(const c of content.chronicles){const choice=st.flags['chronicle_'+c.id];if(typeof choice==='string'&&content.chronicleAftermath[c.id]?.[choice])lines.push(content.chronicleAftermath[c.id][choice]);}
     for(const [id,line] of Object.entries(content.contractAftermath))if(this.missionStatus(id)==='complete')lines.push(line);
     return lines;

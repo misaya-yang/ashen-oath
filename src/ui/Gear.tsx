@@ -2,10 +2,10 @@ import { useState, type CSSProperties, type ReactNode } from 'react';
 import {
   GEAR_ENHANCEMENT, GEAR_MATERIAL_LABELS, GEAR_MATERIALS, GEAR_RARITY_CONFIG, GEAR_RULES,
   GEAR_SET_IDS, GEAR_SETS, GEAR_SLOT_CONFIG, GEAR_SLOTS, GEAR_STAT_KEYS, GEAR_STAT_LABELS,
-  type GearMaterials, type GearSlot, type GearStats,
+  RELIC_OATH_IDS, RELIC_OATH_LEVELS, RELIC_OATHS, type RelicOath, type GearMaterials, type GearSlot, type GearStats,
 } from '../data/gearConfig';
 import {
-  canEnhanceGear, equipGear, gearBonuses, gearName, itemGearStats, salvageValue, type GearItem, type GearState,
+  canEnhanceGear, equipGear, gearBonuses, gearName, itemGearStats, oathRelic, oathTier, salvageValue, type GearItem, type GearState,
 } from '../domain/gear';
 import { asset } from './components';
 import { DELVE_MODES } from '../data/delves';
@@ -18,6 +18,7 @@ interface GearProps {
   onUnequip:(slot:GearSlot)=>void;
   onSalvage:(id:string)=>void;
   onEnhance:(id:string)=>void;
+  onInscribe:(id:string,kind:RelicOath|null)=>void;
 }
 
 const gearArt=(slot:GearSlot|'crystal')=>asset('reliquary/'+slot+'.webp');
@@ -40,7 +41,26 @@ function readStats(stats:Partial<GearStats>):string {
   }).join(' · ');
 }
 
-function ItemDetail({item,gear,editable,onEquip,onUnequip,onEnhance,onSalvage}:Omit<GearProps,'gear'>&{gear:GearState;item:GearItem}){
+function RelicOaths({gear,item,editable,onInscribe}:Pick<GearProps,'editable'|'onInscribe'>&{gear:GearState;item:GearItem}){
+  const tier=oathTier(item.level),index=Math.max(0,tier-1),bound=oathRelic(gear),same=bound?.id===item.id;
+  const equipped=gear.equipped[item.slot]===item.id;
+  return <section className="reliquary-oaths" aria-label="遗物契铭">
+    <header><h4>契铭</h4><small>一枚印，只系一件遗物</small></header>
+    <p>{!tier?'把这件遗物强化至 +1，再装备，即可刻铭。':!equipped?'装备这件遗物后，可在城里刻铭。':bound&&!same?'在此刻铭会解开「'+gearName(bound)+'」的旧铭。':'在城里可免费改刻或抹去；卸下遗物后，收益与代价一并休眠。'}</p>
+    <div className="oath-choices">{RELIC_OATH_IDS.map(kind=>{
+      const rule=RELIC_OATHS[kind],chosen=same&&gear.oath?.kind===kind;
+      return <button type="button" key={kind} data-relic-oath={kind} aria-pressed={chosen}
+        disabled={!editable||!tier||!equipped||chosen} onClick={()=>onInscribe(item.id,kind)}>
+        <strong>{rule.name}{chosen?(equipped?' · 已生效':' · 休眠'):''}</strong>
+        <span>{kind==='siphon'?'生命上限 −'+rule.costPct+'%。每招首次打出未被格挡的直接伤害，按实伤 '+rule.yield[index]+'% 回血。':'气力上限 −'+rule.costPct+'%。命中未被挡下，收招前接技能、重击或防御，返 '+rule.yield[index]+' 气力（间隔 0.65 秒）。'}</span>
+      </button>;
+    })}</div>
+    <footer><small>{tier<RELIC_OATH_LEVELS.length?'下一档 +'+RELIC_OATH_LEVELS[tier]+'：饮烬 '+RELIC_OATHS.siphon.yield[tier]+'% / 回梭 '+RELIC_OATHS.weave.yield[tier]+' 气力':'契铭已达最高档'}{!tier?' · 首次强化必成':''}</small>
+      {same?<button type="button" data-clear-oath disabled={!editable} onClick={()=>onInscribe(item.id,null)}>抹去契铭</button>:null}</footer>
+  </section>;
+}
+
+function ItemDetail({item,gear,editable,onEquip,onUnequip,onEnhance,onSalvage,onInscribe}:Omit<GearProps,'gear'>&{gear:GearState;item:GearItem}){
   const {label,color}=GEAR_RARITY_CONFIG[item.rarity];
   const equipped=gear.equipped[item.slot]===item.id;
   const step=GEAR_ENHANCEMENT[item.level];
@@ -60,7 +80,8 @@ function ItemDetail({item,gear,editable,onEquip,onUnequip,onEnhance,onSalvage}:O
     </header>
     <p>{readStats(itemGearStats(item))}</p>
     {compare?<p className="reliquary-contrast">
-      {replaced?'替换 '+gearName(replaced):'佩戴后'} · {readStats(deltas)||'属性保持不变'}
+      {replaced?'替换 '+gearName(replaced):'佩戴后'} · 装备与套装：{readStats(deltas)||'属性保持不变'}
+      {gear.oath&&replaced?.id===gear.oath.id?'；原契铭将休眠':''}{gear.oath?.id===item.id?'；本件契铭将生效':''}
     </p>:null}
     {item.setId?<dl className="reliquary-set">
       <div><dt>2 件</dt><dd data-active={active.counts[item.setId]>=2}>{readStats(GEAR_SETS[item.setId].bonus2)}</dd></div>
@@ -79,6 +100,7 @@ function ItemDetail({item,gear,editable,onEquip,onUnequip,onEnhance,onSalvage}:O
       {spend(step.cost)} · 成功率 {Math.round(step.chance*100)}%<br />
       失败消耗材料，保留装备与当前强化等级。
     </p>:null}
+    <RelicOaths gear={gear} item={item} editable={editable} onInscribe={onInscribe}/>
   </article>;
 }
 
@@ -86,7 +108,7 @@ export function Gear(props:GearProps){
   const {gear,editable}=props;
   const [selectedId,select]=useState<string|null>(null);
   const selected=gear?.items.find(item=>item.id===selectedId)??gear?.items[0];
-  const sets=gearBonuses(gear).counts;
+  const sets=gearBonuses(gear).counts,bound=oathRelic(gear);
   return <section className="reliquary workshop-panel" aria-label="遗物装备">
     <WorkshopBanner>
       <h3>装备与强化</h3>
@@ -94,6 +116,7 @@ export function Gear(props:GearProps){
         <img src={gearArt('crystal')} alt="" width={36} height={36} />
         <dl>{GEAR_MATERIALS.map(key=><div key={key}><dt>{GEAR_MATERIAL_LABELS[key]}</dt><dd>{gear?.materials[key]??0}</dd></div>)}</dl>
       </div>
+      {bound&&gear?.oath?<small className="oath-status" role="status">契铭：{RELIC_OATHS[gear.oath.kind].name} · {gearName(bound)} · {gear.equipped[bound.slot]===bound.id?'已生效':'休眠'}</small>:null}
       {editable?null:<small>返回城镇后可更换、强化或分解遗物。</small>}
     </WorkshopBanner>
     <div className="reliquary-equipped" aria-label="装备槽">
@@ -123,6 +146,6 @@ export function Gear(props:GearProps){
         </li>)}</ul>
       </section>
       <ItemDetail {...props} gear={gear} item={selected} />
-    </div>:<p className="reliquary-empty">尚未获得遗物。前往{DELVE_MODES.dungeon.name}搜集装备和强化材料。</p>}
+    </div>:<p className="reliquary-empty">尚未获得遗物。前往{DELVE_MODES.dungeon.name}搜集装备和强化材料。第一件遗物强化至 +1 就能刻铭，带回主线也生效。</p>}
   </section>;
 }

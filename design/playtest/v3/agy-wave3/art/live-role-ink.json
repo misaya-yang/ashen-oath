@@ -1,0 +1,2400 @@
+{
+  "before": {
+    "swordsman": {
+      "build": "C3vcnv4D",
+      "role": "swordsman",
+      "ordinaryMove": "reed_wave",
+      "key": "KeyU",
+      "awakening": "oath_wake",
+      "phases": [
+        "formation",
+        "volley",
+        "volley",
+        "volley",
+        "volley",
+        "finisher",
+        "dissolve"
+      ],
+      "ordinary": [
+        {
+          "msAfterInput": 153,
+          "ink": [
+            {
+              "k": "vault:apparitions",
+              "f": 5,
+              "a": 0.936,
+              "sx": 300,
+              "sy": 321
+            }
+          ]
+        },
+        {
+          "msAfterInput": 204,
+          "ink": [
+            {
+              "k": "vault:apparitions",
+              "f": 5,
+              "a": 0.914,
+              "sx": 326,
+              "sy": 316
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 9,
+              "a": 0.75,
+              "sx": 341,
+              "sy": 409
+            }
+          ]
+        },
+        {
+          "msAfterInput": 272,
+          "ink": [
+            {
+              "k": "vault:apparitions",
+              "f": 5,
+              "a": 0.836,
+              "sx": 362,
+              "sy": 308
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 9,
+              "a": 0.688,
+              "sx": 368,
+              "sy": 407
+            }
+          ]
+        }
+      ],
+      "wake": [
+        {
+          "msAfterInput": 790,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.604,
+              "sx": 286,
+              "sy": 290
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.402,
+              "sx": 109,
+              "sy": 356
+            }
+          ]
+        },
+        {
+          "msAfterInput": 925,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 9,
+              "a": 0.689,
+              "sx": 322,
+              "sy": 294
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.153,
+              "sx": 275,
+              "sy": 286
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.437,
+              "sx": 507,
+              "sy": 365
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.12,
+              "sx": 109,
+              "sy": 344
+            }
+          ]
+        },
+        {
+          "msAfterInput": 1095,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.707,
+              "sx": 297,
+              "sy": 295
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 9,
+              "a": 0.153,
+              "sx": 341,
+              "sy": 286
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.44,
+              "sx": 109,
+              "sy": 368
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.12,
+              "sx": 507,
+              "sy": 344
+            }
+          ]
+        }
+      ],
+      "assets": [],
+      "pool": 40,
+      "requests": [],
+      "errors": []
+    },
+    "mage": {
+      "build": "C3vcnv4D",
+      "role": "mage",
+      "ordinaryMove": "hearth_pillar",
+      "key": "KeyU",
+      "awakening": "falling_sun",
+      "phases": [
+        "formation",
+        "volley",
+        "volley",
+        "volley",
+        "volley",
+        "finisher",
+        "dissolve"
+      ],
+      "ordinary": [
+        {
+          "msAfterInput": 442,
+          "ink": [
+            {
+              "k": "vault:apparitions",
+              "f": 4,
+              "a": 0.969,
+              "sx": 417,
+              "sy": 367
+            }
+          ]
+        },
+        {
+          "msAfterInput": 493,
+          "ink": [
+            {
+              "k": "vault:apparitions",
+              "f": 4,
+              "a": 0.953,
+              "sx": 418,
+              "sy": 359
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 7,
+              "a": 0.775,
+              "sx": 419,
+              "sy": 427
+            }
+          ]
+        },
+        {
+          "msAfterInput": 561,
+          "ink": [
+            {
+              "k": "vault:apparitions",
+              "f": 4,
+              "a": 0.901,
+              "sx": 420,
+              "sy": 349
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 7,
+              "a": 0.725,
+              "sx": 425,
+              "sy": 426
+            }
+          ]
+        }
+      ],
+      "wake": [
+        {
+          "msAfterInput": 790,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 1,
+              "a": 0.638,
+              "sx": 289,
+              "sy": 291
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 1,
+              "a": 0.418,
+              "sx": 109,
+              "sy": 359
+            }
+          ]
+        },
+        {
+          "msAfterInput": 925,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 11,
+              "a": 0.707,
+              "sx": 436,
+              "sy": 266
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 1,
+              "a": 0.228,
+              "sx": 276,
+              "sy": 286
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 1,
+              "a": 0.44,
+              "sx": 507,
+              "sy": 368
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 1,
+              "a": 0.171,
+              "sx": 109,
+              "sy": 344
+            }
+          ]
+        },
+        {
+          "msAfterInput": 1095,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 1,
+              "a": 0.72,
+              "sx": 301,
+              "sy": 296
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 11,
+              "a": 0.228,
+              "sx": 436,
+              "sy": 257
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 1,
+              "a": 0.171,
+              "sx": 507,
+              "sy": 344
+            }
+          ]
+        }
+      ],
+      "assets": [],
+      "pool": 40,
+      "requests": [],
+      "errors": []
+    },
+    "paladin": {
+      "build": "C3vcnv4D",
+      "role": "paladin",
+      "ordinaryMove": "paladin_rise",
+      "key": "KeyU",
+      "awakening": "paladin_awakening",
+      "phases": [
+        "formation",
+        "volley",
+        "volley",
+        "volley",
+        "volley",
+        "finisher",
+        "dissolve"
+      ],
+      "ordinary": [
+        {
+          "msAfterInput": 119,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.968,
+              "sx": 302,
+              "sy": 316
+            }
+          ]
+        },
+        {
+          "msAfterInput": 170,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.941,
+              "sx": 313,
+              "sy": 302
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.579,
+              "sx": 340,
+              "sy": 305
+            }
+          ]
+        },
+        {
+          "msAfterInput": 238,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.854,
+              "sx": 324,
+              "sy": 287
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.535,
+              "sx": 352,
+              "sy": 260
+            }
+          ]
+        }
+      ],
+      "wake": [
+        {
+          "msAfterInput": 790,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.638,
+              "sx": 322,
+              "sy": 356
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.418,
+              "sx": 158,
+              "sy": 412
+            }
+          ]
+        },
+        {
+          "msAfterInput": 925,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 8,
+              "a": 0.689,
+              "sx": 516,
+              "sy": 231
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.153,
+              "sx": 308,
+              "sy": 351
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.437,
+              "sx": 585,
+              "sy": 331
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.12,
+              "sx": 158,
+              "sy": 397
+            }
+          ]
+        },
+        {
+          "msAfterInput": 1095,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.72,
+              "sx": 435,
+              "sy": 341
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 8,
+              "a": 0.228,
+              "sx": 516,
+              "sy": 223
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.171,
+              "sx": 585,
+              "sy": 310
+            }
+          ]
+        }
+      ],
+      "assets": [],
+      "pool": 40,
+      "requests": [],
+      "errors": []
+    },
+    "assassin": {
+      "build": "C3vcnv4D",
+      "role": "assassin",
+      "ordinaryMove": "assassin_rise",
+      "key": "KeyU",
+      "awakening": "assassin_awakening",
+      "phases": [
+        "formation",
+        "volley",
+        "volley",
+        "volley",
+        "volley",
+        "finisher",
+        "dissolve"
+      ],
+      "ordinary": [
+        {
+          "msAfterInput": 102,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 2,
+              "a": 0.968,
+              "sx": 302,
+              "sy": 316
+            }
+          ]
+        },
+        {
+          "msAfterInput": 153,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 2,
+              "a": 0.941,
+              "sx": 313,
+              "sy": 302
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 2,
+              "a": 0.579,
+              "sx": 340,
+              "sy": 305
+            }
+          ]
+        },
+        {
+          "msAfterInput": 221,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 2,
+              "a": 0.854,
+              "sx": 324,
+              "sy": 287
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 2,
+              "a": 0.535,
+              "sx": 352,
+              "sy": 260
+            }
+          ]
+        }
+      ],
+      "wake": [
+        {
+          "msAfterInput": 790,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 2,
+              "a": 0.638,
+              "sx": 426,
+              "sy": 243
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 2,
+              "a": 0.418,
+              "sx": 588,
+              "sy": 297
+            }
+          ]
+        },
+        {
+          "msAfterInput": 925,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 10,
+              "a": 0.707,
+              "sx": 168,
+              "sy": 325
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 2,
+              "a": 0.153,
+              "sx": 440,
+              "sy": 237
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 2,
+              "a": 0.44,
+              "sx": 348,
+              "sy": 392
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 2,
+              "a": 0.12,
+              "sx": 588,
+              "sy": 282
+            }
+          ]
+        },
+        {
+          "msAfterInput": 1095,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 2,
+              "a": 0.72,
+              "sx": 476,
+              "sy": 256
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 10,
+              "a": 0.297,
+              "sx": 188,
+              "sy": 317
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 2,
+              "a": 0.216,
+              "sx": 348,
+              "sy": 369
+            }
+          ]
+        }
+      ],
+      "assets": [],
+      "pool": 40,
+      "requests": [],
+      "errors": []
+    },
+    "guardian": {
+      "build": "C3vcnv4D",
+      "role": "guardian",
+      "ordinaryMove": "guardian_wall",
+      "key": "KeyI",
+      "awakening": "guardian_awakening",
+      "phases": [
+        "formation",
+        "volley",
+        "volley",
+        "volley",
+        "volley",
+        "finisher",
+        "dissolve"
+      ],
+      "ordinary": [
+        {
+          "msAfterInput": 119,
+          "ink": [
+            {
+              "k": "vault:apparitions",
+              "f": 3,
+              "a": 0.94,
+              "sx": 176,
+              "sy": 291
+            }
+          ]
+        },
+        {
+          "msAfterInput": 170,
+          "ink": [
+            {
+              "k": "vault:apparitions",
+              "f": 3,
+              "a": 0.933,
+              "sx": 176,
+              "sy": 286
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 8,
+              "a": 0.521,
+              "sx": 176,
+              "sy": 366
+            }
+          ]
+        },
+        {
+          "msAfterInput": 238,
+          "ink": [
+            {
+              "k": "vault:apparitions",
+              "f": 3,
+              "a": 0.913,
+              "sx": 176,
+              "sy": 281
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 8,
+              "a": 0.596,
+              "sx": 176,
+              "sy": 361
+            }
+          ]
+        }
+      ],
+      "wake": [
+        {
+          "msAfterInput": 790,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 8,
+              "a": 0.638,
+              "sx": 202,
+              "sy": 262
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 8,
+              "a": 0.418,
+              "sx": 137,
+              "sy": 359
+            }
+          ]
+        },
+        {
+          "msAfterInput": 925,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 6,
+              "a": 0.689,
+              "sx": 509,
+              "sy": 265
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 8,
+              "a": 0.153,
+              "sx": 202,
+              "sy": 257
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 8,
+              "a": 0.437,
+              "sx": 578,
+              "sy": 365
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 8,
+              "a": 0.12,
+              "sx": 137,
+              "sy": 344
+            }
+          ]
+        },
+        {
+          "msAfterInput": 1095,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 8,
+              "a": 0.72,
+              "sx": 324,
+              "sy": 267
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 6,
+              "a": 0.228,
+              "sx": 509,
+              "sy": 257
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 8,
+              "a": 0.171,
+              "sx": 578,
+              "sy": 344
+            }
+          ]
+        }
+      ],
+      "assets": [],
+      "pool": 40,
+      "requests": [],
+      "errors": []
+    },
+    "priest": {
+      "build": "C3vcnv4D",
+      "role": "priest",
+      "ordinaryMove": "priest_hook",
+      "key": "KeyI",
+      "awakening": "priest_awakening",
+      "phases": [
+        "formation",
+        "volley",
+        "volley",
+        "volley",
+        "volley",
+        "finisher",
+        "dissolve"
+      ],
+      "ordinary": [
+        {
+          "msAfterInput": 153,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 1,
+              "a": 0.958,
+              "sx": 293,
+              "sy": 366
+            }
+          ]
+        },
+        {
+          "msAfterInput": 204,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 1,
+              "a": 0.924,
+              "sx": 307,
+              "sy": 359
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 1,
+              "a": 0.811,
+              "sx": 307,
+              "sy": 387
+            }
+          ]
+        },
+        {
+          "msAfterInput": 272,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 1,
+              "a": 0.816,
+              "sx": 322,
+              "sy": 352
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 1,
+              "a": 0.714,
+              "sx": 342,
+              "sy": 390
+            }
+          ]
+        }
+      ],
+      "wake": [
+        {
+          "msAfterInput": 790,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 11,
+              "a": 0.604,
+              "sx": 172,
+              "sy": 261
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 11,
+              "a": 0.402,
+              "sx": 112,
+              "sy": 356
+            }
+          ]
+        },
+        {
+          "msAfterInput": 925,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 7,
+              "a": 0.707,
+              "sx": 320,
+              "sy": 310
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 11,
+              "a": 0.153,
+              "sx": 172,
+              "sy": 257
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 11,
+              "a": 0.44,
+              "sx": 487,
+              "sy": 368
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 11,
+              "a": 0.12,
+              "sx": 112,
+              "sy": 344
+            }
+          ]
+        },
+        {
+          "msAfterInput": 1095,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 11,
+              "a": 0.707,
+              "sx": 218,
+              "sy": 266
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 7,
+              "a": 0.228,
+              "sx": 341,
+              "sy": 301
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 11,
+              "a": 0.44,
+              "sx": 152,
+              "sy": 368
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 11,
+              "a": 0.171,
+              "sx": 487,
+              "sy": 344
+            }
+          ]
+        }
+      ],
+      "assets": [],
+      "pool": 40,
+      "requests": [],
+      "errors": []
+    },
+    "elementalist": {
+      "build": "C3vcnv4D",
+      "role": "elementalist",
+      "ordinaryMove": "elementalist_spike",
+      "key": "KeyI",
+      "awakening": "elementalist_awakening",
+      "phases": [
+        "formation",
+        "volley",
+        "volley",
+        "volley",
+        "volley",
+        "finisher",
+        "dissolve"
+      ],
+      "ordinary": [
+        {
+          "msAfterInput": 204,
+          "ink": []
+        },
+        {
+          "msAfterInput": 255,
+          "ink": [
+            {
+              "k": "vault:apparitions",
+              "f": 2,
+              "a": 0.963,
+              "sx": 325,
+              "sy": 375
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 3,
+              "a": 0.706,
+              "sx": 309,
+              "sy": 413
+            }
+          ]
+        },
+        {
+          "msAfterInput": 323,
+          "ink": [
+            {
+              "k": "vault:apparitions",
+              "f": 2,
+              "a": 0.917,
+              "sx": 329,
+              "sy": 358
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 3,
+              "a": 0.64,
+              "sx": 318,
+              "sy": 407
+            }
+          ]
+        }
+      ],
+      "wake": [
+        {
+          "msAfterInput": 790,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 3,
+              "a": 0.604,
+              "sx": 369,
+              "sy": 292
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 5,
+              "a": 0.067,
+              "sx": 483,
+              "sy": 405
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 4,
+              "a": 0.402,
+              "sx": 306,
+              "sy": 387
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 5,
+              "a": 0.155,
+              "sx": 538,
+              "sy": 343
+            }
+          ]
+        },
+        {
+          "msAfterInput": 925,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 4,
+              "a": 0.689,
+              "sx": 604,
+              "sy": 265
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 3,
+              "a": 0.831,
+              "sx": 748,
+              "sy": 375
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 3,
+              "a": 0.074,
+              "sx": 369,
+              "sy": 288
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 4,
+              "a": 0.437,
+              "sx": 670,
+              "sy": 365
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 4,
+              "a": 0.066,
+              "sx": 306,
+              "sy": 374
+            }
+          ]
+        },
+        {
+          "msAfterInput": 1095,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 11,
+              "a": 0.707,
+              "sx": 358,
+              "sy": 245
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 4,
+              "a": 0.228,
+              "sx": 604,
+              "sy": 257
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 3,
+              "a": 0.508,
+              "sx": 748,
+              "sy": 366
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 4,
+              "a": 0.44,
+              "sx": 289,
+              "sy": 347
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 4,
+              "a": 0.171,
+              "sx": 670,
+              "sy": 344
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 3,
+              "a": 0.316,
+              "sx": 799,
+              "sy": 366
+            }
+          ]
+        }
+      ],
+      "assets": [],
+      "pool": 40,
+      "requests": [],
+      "errors": []
+    }
+  },
+  "after": {
+    "swordsman": {
+      "build": "CFh_SygT",
+      "role": "swordsman",
+      "ordinaryMove": "reed_wave",
+      "key": "KeyU",
+      "awakening": "oath_wake",
+      "phases": [
+        "formation",
+        "volley",
+        "volley",
+        "volley",
+        "volley",
+        "finisher",
+        "dissolve"
+      ],
+      "ordinary": [
+        {
+          "msAfterInput": 153,
+          "ink": [
+            {
+              "k": "vault:apparitions",
+              "f": 5,
+              "a": 0.909,
+              "sx": 291,
+              "sy": 323
+            },
+            {
+              "k": "role-ink:swordsman",
+              "f": 3,
+              "a": 0.736,
+              "sx": 313,
+              "sy": 380
+            }
+          ]
+        },
+        {
+          "msAfterInput": 204,
+          "ink": [
+            {
+              "k": "vault:apparitions",
+              "f": 5,
+              "a": 0.885,
+              "sx": 326,
+              "sy": 316
+            },
+            {
+              "k": "role-ink:swordsman",
+              "f": 3,
+              "a": 0.898,
+              "sx": 339,
+              "sy": 378
+            }
+          ]
+        },
+        {
+          "msAfterInput": 272,
+          "ink": [
+            {
+              "k": "vault:apparitions",
+              "f": 5,
+              "a": 0.828,
+              "sx": 355,
+              "sy": 310
+            },
+            {
+              "k": "role-ink:swordsman",
+              "f": 3,
+              "a": 0.83,
+              "sx": 361,
+              "sy": 376
+            }
+          ]
+        }
+      ],
+      "wake": [
+        {
+          "msAfterInput": 790,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.381,
+              "sx": 286,
+              "sy": 294
+            },
+            {
+              "k": "role-ink:swordsman",
+              "f": 1,
+              "a": 0.851,
+              "sx": 263,
+              "sy": 338
+            },
+            {
+              "k": "role-ink:swordsman",
+              "f": 0,
+              "a": 0.095,
+              "sx": 386,
+              "sy": 333
+            }
+          ]
+        },
+        {
+          "msAfterInput": 925,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 9,
+              "a": 0.434,
+              "sx": 322,
+              "sy": 297
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.097,
+              "sx": 275,
+              "sy": 289
+            },
+            {
+              "k": "role-ink:swordsman",
+              "f": 2,
+              "a": 0.931,
+              "sx": 336,
+              "sy": 341
+            },
+            {
+              "k": "role-ink:swordsman",
+              "f": 1,
+              "a": 0.424,
+              "sx": 235,
+              "sy": 334
+            }
+          ]
+        },
+        {
+          "msAfterInput": 1095,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.445,
+              "sx": 297,
+              "sy": 298
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 9,
+              "a": 0.097,
+              "sx": 341,
+              "sy": 289
+            },
+            {
+              "k": "role-ink:swordsman",
+              "f": 4,
+              "a": 0.948,
+              "sx": 286,
+              "sy": 342
+            },
+            {
+              "k": "role-ink:swordsman",
+              "f": 2,
+              "a": 0.424,
+              "sx": 381,
+              "sy": 334
+            }
+          ]
+        }
+      ],
+      "assets": [
+        {
+          "key": "role-ink:swordsman",
+          "sources": [
+            {
+              "width": 768,
+              "height": 512
+            }
+          ],
+          "frames": 7
+        }
+      ],
+      "pool": 40,
+      "requests": [
+        "swordsman.webp"
+      ],
+      "errors": []
+    },
+    "mage": {
+      "build": "CFh_SygT",
+      "role": "mage",
+      "ordinaryMove": "hearth_pillar",
+      "key": "KeyU",
+      "awakening": "falling_sun",
+      "phases": [
+        "formation",
+        "volley",
+        "volley",
+        "volley",
+        "volley",
+        "finisher",
+        "dissolve"
+      ],
+      "ordinary": [
+        {
+          "msAfterInput": 442,
+          "ink": [
+            {
+              "k": "role-ink:mage",
+              "f": 5,
+              "a": 0.969,
+              "sx": 417,
+              "sy": 367
+            }
+          ]
+        },
+        {
+          "msAfterInput": 493,
+          "ink": [
+            {
+              "k": "role-ink:mage",
+              "f": 5,
+              "a": 0.953,
+              "sx": 418,
+              "sy": 359
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 7,
+              "a": 0.775,
+              "sx": 419,
+              "sy": 427
+            }
+          ]
+        },
+        {
+          "msAfterInput": 561,
+          "ink": [
+            {
+              "k": "role-ink:mage",
+              "f": 5,
+              "a": 0.901,
+              "sx": 420,
+              "sy": 349
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 7,
+              "a": 0.725,
+              "sx": 425,
+              "sy": 426
+            }
+          ]
+        }
+      ],
+      "wake": [
+        {
+          "msAfterInput": 790,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 1,
+              "a": 0.402,
+              "sx": 289,
+              "sy": 295
+            },
+            {
+              "k": "role-ink:mage",
+              "f": 1,
+              "a": 0.883,
+              "sx": 304,
+              "sy": 279
+            },
+            {
+              "k": "role-ink:mage",
+              "f": 0,
+              "a": 0.269,
+              "sx": 315,
+              "sy": 297
+            }
+          ]
+        },
+        {
+          "msAfterInput": 925,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 11,
+              "a": 0.445,
+              "sx": 436,
+              "sy": 270
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 1,
+              "a": 0.097,
+              "sx": 275,
+              "sy": 289
+            },
+            {
+              "k": "role-ink:mage",
+              "f": 0,
+              "a": 0.948,
+              "sx": 310,
+              "sy": 271
+            },
+            {
+              "k": "role-ink:mage",
+              "f": 1,
+              "a": 0.424,
+              "sx": 301,
+              "sy": 296
+            }
+          ]
+        },
+        {
+          "msAfterInput": 1095,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 1,
+              "a": 0.454,
+              "sx": 301,
+              "sy": 299
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 11,
+              "a": 0.187,
+              "sx": 436,
+              "sy": 262
+            },
+            {
+              "k": "role-ink:mage",
+              "f": 5,
+              "a": 0.96,
+              "sx": 307,
+              "sy": 267
+            },
+            {
+              "k": "role-ink:mage",
+              "f": 0,
+              "a": 0.56,
+              "sx": 314,
+              "sy": 293
+            }
+          ]
+        }
+      ],
+      "assets": [
+        {
+          "key": "role-ink:mage",
+          "sources": [
+            {
+              "width": 768,
+              "height": 512
+            }
+          ],
+          "frames": 7
+        }
+      ],
+      "pool": 40,
+      "requests": [
+        "mage.webp"
+      ],
+      "errors": []
+    },
+    "paladin": {
+      "build": "CFh_SygT",
+      "role": "paladin",
+      "ordinaryMove": "paladin_rise",
+      "key": "KeyU",
+      "awakening": "paladin_awakening",
+      "phases": [
+        "formation",
+        "volley",
+        "volley",
+        "volley",
+        "volley",
+        "finisher",
+        "dissolve"
+      ],
+      "ordinary": [
+        {
+          "msAfterInput": 119,
+          "ink": [
+            {
+              "k": "role-ink:paladin",
+              "f": 0,
+              "a": 0.968,
+              "sx": 302,
+              "sy": 316
+            }
+          ]
+        },
+        {
+          "msAfterInput": 170,
+          "ink": [
+            {
+              "k": "role-ink:paladin",
+              "f": 0,
+              "a": 0.941,
+              "sx": 313,
+              "sy": 302
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.579,
+              "sx": 340,
+              "sy": 305
+            }
+          ]
+        },
+        {
+          "msAfterInput": 238,
+          "ink": [
+            {
+              "k": "role-ink:paladin",
+              "f": 0,
+              "a": 0.854,
+              "sx": 324,
+              "sy": 287
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.535,
+              "sx": 352,
+              "sy": 260
+            }
+          ]
+        }
+      ],
+      "wake": [
+        {
+          "msAfterInput": 790,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.381,
+              "sx": 319,
+              "sy": 358
+            },
+            {
+              "k": "role-ink:paladin",
+              "f": 3,
+              "a": 0.851,
+              "sx": 341,
+              "sy": 374
+            },
+            {
+              "k": "role-ink:paladin",
+              "f": 2,
+              "a": 0.184,
+              "sx": 289,
+              "sy": 277
+            }
+          ]
+        },
+        {
+          "msAfterInput": 925,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 8,
+              "a": 0.434,
+              "sx": 516,
+              "sy": 234
+            },
+            {
+              "k": "role-ink:paladin",
+              "f": 4,
+              "a": 0.931,
+              "sx": 392,
+              "sy": 279
+            },
+            {
+              "k": "role-ink:paladin",
+              "f": 3,
+              "a": 0.349,
+              "sx": 341,
+              "sy": 387
+            }
+          ]
+        },
+        {
+          "msAfterInput": 1095,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 0,
+              "a": 0.445,
+              "sx": 431,
+              "sy": 343
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 8,
+              "a": 0.143,
+              "sx": 516,
+              "sy": 227
+            },
+            {
+              "k": "role-ink:paladin",
+              "f": 3,
+              "a": 0.948,
+              "sx": 442,
+              "sy": 356
+            },
+            {
+              "k": "role-ink:paladin",
+              "f": 4,
+              "a": 0.495,
+              "sx": 392,
+              "sy": 298
+            }
+          ]
+        }
+      ],
+      "assets": [
+        {
+          "key": "role-ink:paladin",
+          "sources": [
+            {
+              "width": 768,
+              "height": 512
+            }
+          ],
+          "frames": 7
+        }
+      ],
+      "pool": 40,
+      "requests": [
+        "paladin.webp"
+      ],
+      "errors": []
+    },
+    "assassin": {
+      "build": "CFh_SygT",
+      "role": "assassin",
+      "ordinaryMove": "assassin_rise",
+      "key": "KeyU",
+      "awakening": "assassin_awakening",
+      "phases": [
+        "formation",
+        "volley",
+        "volley",
+        "volley",
+        "volley",
+        "finisher",
+        "dissolve"
+      ],
+      "ordinary": [
+        {
+          "msAfterInput": 102,
+          "ink": [
+            {
+              "k": "role-ink:assassin",
+              "f": 3,
+              "a": 0.968,
+              "sx": 302,
+              "sy": 316
+            }
+          ]
+        },
+        {
+          "msAfterInput": 153,
+          "ink": [
+            {
+              "k": "role-ink:assassin",
+              "f": 3,
+              "a": 0.941,
+              "sx": 313,
+              "sy": 302
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 2,
+              "a": 0.579,
+              "sx": 340,
+              "sy": 305
+            }
+          ]
+        },
+        {
+          "msAfterInput": 221,
+          "ink": [
+            {
+              "k": "role-ink:assassin",
+              "f": 3,
+              "a": 0.854,
+              "sx": 324,
+              "sy": 287
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 2,
+              "a": 0.535,
+              "sx": 352,
+              "sy": 260
+            }
+          ]
+        }
+      ],
+      "wake": [
+        {
+          "msAfterInput": 790,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 2,
+              "a": 0.402,
+              "sx": 426,
+              "sy": 245
+            },
+            {
+              "k": "role-ink:assassin",
+              "f": 1,
+              "a": 0.883,
+              "sx": 447,
+              "sy": 280
+            },
+            {
+              "k": "role-ink:assassin",
+              "f": 0,
+              "a": 0.269,
+              "sx": 415,
+              "sy": 377
+            }
+          ]
+        },
+        {
+          "msAfterInput": 925,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 10,
+              "a": 0.445,
+              "sx": 168,
+              "sy": 328
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 2,
+              "a": 0.097,
+              "sx": 440,
+              "sy": 240
+            },
+            {
+              "k": "role-ink:assassin",
+              "f": 4,
+              "a": 0.948,
+              "sx": 179,
+              "sy": 371
+            },
+            {
+              "k": "role-ink:assassin",
+              "f": 1,
+              "a": 0.424,
+              "sx": 480,
+              "sy": 271
+            }
+          ]
+        },
+        {
+          "msAfterInput": 1095,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 2,
+              "a": 0.454,
+              "sx": 476,
+              "sy": 259
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 10,
+              "a": 0.187,
+              "sx": 188,
+              "sy": 320
+            },
+            {
+              "k": "role-ink:assassin",
+              "f": 5,
+              "a": 0.96,
+              "sx": 484,
+              "sy": 309
+            },
+            {
+              "k": "role-ink:assassin",
+              "f": 4,
+              "a": 0.56,
+              "sx": 225,
+              "sy": 359
+            }
+          ]
+        }
+      ],
+      "assets": [
+        {
+          "key": "role-ink:assassin",
+          "sources": [
+            {
+              "width": 768,
+              "height": 512
+            }
+          ],
+          "frames": 7
+        }
+      ],
+      "pool": 40,
+      "requests": [
+        "assassin.webp"
+      ],
+      "errors": []
+    },
+    "guardian": {
+      "build": "CFh_SygT",
+      "role": "guardian",
+      "ordinaryMove": "guardian_wall",
+      "key": "KeyI",
+      "awakening": "guardian_awakening",
+      "phases": [
+        "formation",
+        "volley",
+        "volley",
+        "volley",
+        "volley",
+        "finisher",
+        "dissolve"
+      ],
+      "ordinary": [
+        {
+          "msAfterInput": 119,
+          "ink": [
+            {
+              "k": "role-ink:guardian",
+              "f": 1,
+              "a": 0.94,
+              "sx": 176,
+              "sy": 291
+            }
+          ]
+        },
+        {
+          "msAfterInput": 170,
+          "ink": [
+            {
+              "k": "role-ink:guardian",
+              "f": 1,
+              "a": 0.933,
+              "sx": 176,
+              "sy": 286
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 8,
+              "a": 0.521,
+              "sx": 176,
+              "sy": 366
+            }
+          ]
+        },
+        {
+          "msAfterInput": 238,
+          "ink": [
+            {
+              "k": "role-ink:guardian",
+              "f": 1,
+              "a": 0.913,
+              "sx": 176,
+              "sy": 281
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 8,
+              "a": 0.596,
+              "sx": 176,
+              "sy": 361
+            }
+          ]
+        }
+      ],
+      "wake": [
+        {
+          "msAfterInput": 790,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 8,
+              "a": 0.402,
+              "sx": 202,
+              "sy": 266
+            },
+            {
+              "k": "role-ink:guardian",
+              "f": 0,
+              "a": 0.883,
+              "sx": 320,
+              "sy": 351
+            },
+            {
+              "k": "role-ink:guardian",
+              "f": 1,
+              "a": 0.269,
+              "sx": 260,
+              "sy": 349
+            }
+          ]
+        },
+        {
+          "msAfterInput": 925,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 6,
+              "a": 0.434,
+              "sx": 509,
+              "sy": 268
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 8,
+              "a": 0.097,
+              "sx": 202,
+              "sy": 261
+            },
+            {
+              "k": "role-ink:guardian",
+              "f": 4,
+              "a": 0.931,
+              "sx": 384,
+              "sy": 352
+            },
+            {
+              "k": "role-ink:guardian",
+              "f": 0,
+              "a": 0.424,
+              "sx": 320,
+              "sy": 349
+            }
+          ]
+        },
+        {
+          "msAfterInput": 1095,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 8,
+              "a": 0.454,
+              "sx": 324,
+              "sy": 271
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 6,
+              "a": 0.143,
+              "sx": 509,
+              "sy": 261
+            },
+            {
+              "k": "role-ink:guardian",
+              "f": 5,
+              "a": 0.96,
+              "sx": 454,
+              "sy": 353
+            },
+            {
+              "k": "role-ink:guardian",
+              "f": 4,
+              "a": 0.495,
+              "sx": 384,
+              "sy": 349
+            }
+          ]
+        }
+      ],
+      "assets": [
+        {
+          "key": "role-ink:guardian",
+          "sources": [
+            {
+              "width": 768,
+              "height": 512
+            }
+          ],
+          "frames": 7
+        }
+      ],
+      "pool": 40,
+      "requests": [
+        "guardian.webp"
+      ],
+      "errors": []
+    },
+    "priest": {
+      "build": "CFh_SygT",
+      "role": "priest",
+      "ordinaryMove": "priest_hook",
+      "key": "KeyI",
+      "awakening": "priest_awakening",
+      "phases": [
+        "formation",
+        "volley",
+        "volley",
+        "volley",
+        "volley",
+        "finisher",
+        "dissolve"
+      ],
+      "ordinary": [
+        {
+          "msAfterInput": 153,
+          "ink": [
+            {
+              "k": "role-ink:priest",
+              "f": 0,
+              "a": 0.958,
+              "sx": 293,
+              "sy": 366
+            }
+          ]
+        },
+        {
+          "msAfterInput": 204,
+          "ink": [
+            {
+              "k": "role-ink:priest",
+              "f": 0,
+              "a": 0.924,
+              "sx": 307,
+              "sy": 359
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 1,
+              "a": 0.811,
+              "sx": 307,
+              "sy": 387
+            }
+          ]
+        },
+        {
+          "msAfterInput": 272,
+          "ink": [
+            {
+              "k": "role-ink:priest",
+              "f": 0,
+              "a": 0.816,
+              "sx": 322,
+              "sy": 352
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 1,
+              "a": 0.714,
+              "sx": 342,
+              "sy": 390
+            }
+          ]
+        }
+      ],
+      "wake": [
+        {
+          "msAfterInput": 790,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 11,
+              "a": 0.402,
+              "sx": 172,
+              "sy": 266
+            },
+            {
+              "k": "role-ink:priest",
+              "f": 1,
+              "a": 0.883,
+              "sx": 272,
+              "sy": 325
+            },
+            {
+              "k": "role-ink:priest",
+              "f": 0,
+              "a": 0.269,
+              "sx": 269,
+              "sy": 304
+            }
+          ]
+        },
+        {
+          "msAfterInput": 925,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 7,
+              "a": 0.445,
+              "sx": 320,
+              "sy": 313
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 11,
+              "a": 0.143,
+              "sx": 172,
+              "sy": 261
+            },
+            {
+              "k": "role-ink:priest",
+              "f": 3,
+              "a": 0.948,
+              "sx": 314,
+              "sy": 335
+            },
+            {
+              "k": "role-ink:priest",
+              "f": 1,
+              "a": 0.495,
+              "sx": 266,
+              "sy": 307
+            }
+          ]
+        },
+        {
+          "msAfterInput": 1095,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 11,
+              "a": 0.454,
+              "sx": 218,
+              "sy": 271
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 7,
+              "a": 0.143,
+              "sx": 341,
+              "sy": 304
+            },
+            {
+              "k": "role-ink:priest",
+              "f": 5,
+              "a": 0.96,
+              "sx": 335,
+              "sy": 339
+            },
+            {
+              "k": "role-ink:priest",
+              "f": 3,
+              "a": 0.495,
+              "sx": 324,
+              "sy": 307
+            }
+          ]
+        }
+      ],
+      "assets": [
+        {
+          "key": "role-ink:priest",
+          "sources": [
+            {
+              "width": 768,
+              "height": 512
+            }
+          ],
+          "frames": 7
+        }
+      ],
+      "pool": 40,
+      "requests": [
+        "priest.webp"
+      ],
+      "errors": []
+    },
+    "elementalist": {
+      "build": "CFh_SygT",
+      "role": "elementalist",
+      "ordinaryMove": "elementalist_spike",
+      "key": "KeyI",
+      "awakening": "elementalist_awakening",
+      "phases": [
+        "formation",
+        "volley",
+        "volley",
+        "volley",
+        "volley",
+        "finisher",
+        "dissolve"
+      ],
+      "ordinary": [
+        {
+          "msAfterInput": 204,
+          "ink": [
+            {
+              "k": "role-ink:elementalist",
+              "f": 1,
+              "a": 0.969,
+              "sx": 324,
+              "sy": 382
+            }
+          ]
+        },
+        {
+          "msAfterInput": 255,
+          "ink": [
+            {
+              "k": "role-ink:elementalist",
+              "f": 1,
+              "a": 0.957,
+              "sx": 326,
+              "sy": 371
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 3,
+              "a": 0.699,
+              "sx": 311,
+              "sy": 412
+            }
+          ]
+        },
+        {
+          "msAfterInput": 323,
+          "ink": [
+            {
+              "k": "role-ink:elementalist",
+              "f": 1,
+              "a": 0.917,
+              "sx": 329,
+              "sy": 358
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 3,
+              "a": 0.64,
+              "sx": 318,
+              "sy": 407
+            }
+          ]
+        }
+      ],
+      "wake": [
+        {
+          "msAfterInput": 790,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 3,
+              "a": 0.381,
+              "sx": 369,
+              "sy": 296
+            },
+            {
+              "k": "role-ink:elementalist",
+              "f": 1,
+              "a": 0.851,
+              "sx": 483,
+              "sy": 348
+            },
+            {
+              "k": "role-ink:elementalist",
+              "f": 0,
+              "a": 0.095,
+              "sx": 483,
+              "sy": 275
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 5,
+              "a": 0.105,
+              "sx": 539,
+              "sy": 342
+            }
+          ]
+        },
+        {
+          "msAfterInput": 925,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 4,
+              "a": 0.434,
+              "sx": 604,
+              "sy": 268
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 3,
+              "a": 0.831,
+              "sx": 748,
+              "sy": 375
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 3,
+              "a": 0.097,
+              "sx": 369,
+              "sy": 292
+            },
+            {
+              "k": "role-ink:elementalist",
+              "f": 2,
+              "a": 0.931,
+              "sx": 483,
+              "sy": 324
+            },
+            {
+              "k": "role-ink:elementalist",
+              "f": 1,
+              "a": 0.424,
+              "sx": 483,
+              "sy": 338
+            }
+          ]
+        },
+        {
+          "msAfterInput": 1095,
+          "ink": [
+            {
+              "k": "vault:crescendo",
+              "f": 11,
+              "a": 0.445,
+              "sx": 358,
+              "sy": 249
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 4,
+              "a": 0.097,
+              "sx": 604,
+              "sy": 261
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 3,
+              "a": 0.456,
+              "sx": 748,
+              "sy": 365
+            },
+            {
+              "k": "role-ink:elementalist",
+              "f": 0,
+              "a": 0.948,
+              "sx": 483,
+              "sy": 305
+            },
+            {
+              "k": "role-ink:elementalist",
+              "f": 2,
+              "a": 0.424,
+              "sx": 483,
+              "sy": 307
+            },
+            {
+              "k": "vault:crescendo",
+              "f": 3,
+              "a": 0.281,
+              "sx": 801,
+              "sy": 365
+            }
+          ]
+        }
+      ],
+      "assets": [
+        {
+          "key": "role-ink:elementalist",
+          "sources": [
+            {
+              "width": 768,
+              "height": 512
+            }
+          ],
+          "frames": 7
+        }
+      ],
+      "pool": 40,
+      "requests": [
+        "elementalist.webp"
+      ],
+      "errors": []
+    }
+  },
+  "chrome": "158.0.8127.108"
+}

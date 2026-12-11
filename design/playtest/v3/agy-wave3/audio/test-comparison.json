@@ -1,0 +1,15 @@
+{
+  "legacyBaseline": {
+    "passed": 19,
+    "failed": 49
+  },
+  "legacyAfter": {
+    "passed": 19,
+    "failed": 49
+  },
+  "changed": [],
+  "newReceiptTests": {
+    "passed": 4,
+    "failed": 0
+  }
+}

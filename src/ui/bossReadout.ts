@@ -1,13 +1,37 @@
 import type {ActorViewState,ZoneViewState} from '../shared/types';
 import {awaitingBellTail,currentBellDanger} from '../game/vfx/bellWarning';
 
-export function bossReadout(boss:Pick<ActorViewState,'phase'|'stagger'|'statuses'>&Partial<Pick<ActorViewState,'action'>>,phaseTwo?:string):string{
- if(boss.statuses.bossTransition>0)return '誓相更迭 · '+(phaseTwo||'第二誓相');
- if(boss.statuses.opening>0)return '露出破绽 · 现在反击';
+type ReadableBoss=Pick<ActorViewState,'phase'|'stagger'|'statuses'>&Partial<Pick<ActorViewState,'action'|'pose'|'definitionId'>>;
+type BossCue='idle'|'transition'|'windup'|'danger'|'opening'|'approach'|'execute';
+type Signal={kind:BossCue;text:string};
+
+function baseSignal(boss:ReadableBoss,phaseTwo?:string):Signal {
+ if(boss.statuses.bossTransition>0)return {kind:'transition',text:'誓相更迭 · '+(phaseTwo||'第二誓相')};
+ if(boss.statuses.opening>0){
+  const wall=boss.definitionId==='rootwarden'&&boss.pose==='knockdown'&&boss.action?.kind==='charge'&&boss.action.phase==='recovery';
+  return {kind:'opening',text:wall?'撞墙跪地 · 可反击':'露出破绽 · 现在反击'};
+ }
  // Brief phase pauses and recoil do not, by themselves, mean the stance broke.
- if(boss.statuses.breakGuard>0&&boss.stagger>0)return '架势崩解 · 抓住反击窗口';
- if(boss.action?.phase==='startup')return boss.action.name+' · 起势';
- return boss.phase===2?(phaseTwo||'第二誓相'):'第一誓相';
+ if(boss.statuses.breakGuard>0&&boss.stagger>0)return {kind:'opening',text:'架势崩解 · 抓住反击窗口'};
+ if(boss.action?.phase==='startup')return {kind:'windup',text:boss.action.name+' · 起势'};
+ return {kind:'idle',text:boss.phase===2?(phaseTwo||'第二誓相'):'第一誓相'};
+}
+
+export function bossReadout(boss:ReadableBoss,phaseTwo?:string){
+ return baseSignal(boss,phaseTwo).text;
+}
+
+/** Choose text and styling together. An out-of-range broken stance must not
+ * advertise an executable input; the simulation, not this view, owns eligibility. */
+export function bossSignal(boss:ReadableBoss,opts:{
+ phaseTwo?:string;collapse:boolean;inRange:boolean;executeHint:string;
+ danger?:string|null;direction?:string|null;
+}):Signal {
+ if(opts.collapse)return opts.inRange?{kind:'execute',text:'架势崩解 · '+opts.executeHint}:
+   {kind:'approach',text:'架势崩解 · 靠近首领可处决'};
+ if(opts.danger)return {kind:'danger',text:opts.danger};
+ if(opts.direction)return {kind:'windup',text:opts.direction};
+ return baseSignal(boss,opts.phaseTwo);
 }
 
 /** Text alternative to the real ground cue. Never predict an earned opening. */

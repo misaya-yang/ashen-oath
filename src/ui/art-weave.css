@@ -1,0 +1,14 @@
+.art-weave,.art-weave-locked{margin:8px 0;padding:8px 12px;border:1px solid #816d4a;border-radius:5px;background:#211e1b;color:#f0dcb8}
+.art-weave-locked{font-size:12px;color:#c7ba9f}
+.art-weave summary{cursor:pointer;line-height:1.55}
+.art-weave summary span{margin-left:10px;color:#ddd0bb;font-size:12px;overflow-wrap:anywhere}
+.weave-body{margin-top:6px;border-top:1px solid #6b5947;padding-top:6px}
+.weave-body p,.weave-body>small{margin:0;line-height:1.45;font-size:12px;color:#ddcfba}
+.weave-body fieldset{margin:6px 0;border:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.weave-body label>span{white-space:nowrap}
+.weave-body label{display:flex;gap:4px;align-items:center;font-size:12px}
+.weave-body select{color:#f1e1be;background:#292522;border:1px solid #877452;border-radius:3px;font:inherit;padding:4px;max-width:150px}
+.weave-body button{min-height:30px;padding:4px 8px;font-size:12px}
+.weave-styles{display:flex;gap:4px;flex-wrap:wrap}
+.ui-root .art-weave .weave-styles button[aria-pressed=true]{border-color:#f0c47e;color:#ffe3ad;background:#4d3c27}
+.weave-styles small{display:block;font-size:10px}

@@ -37,7 +37,7 @@ it('the actual final light hit kicks, zooms and pauses once on the same kill bea
   expect([hit.moveId,kill.data?.roomClear,clear.time]).toEqual(['ground_1',true,kill.time]);
   expect(impulses).toHaveLength(1);
   expect(impulses[0]).toMatchObject({time:hit.time,data:{feel:'light',roomClear:true}});
-  expect(freezeFrames).toBe(6);
+  expect(freezeFrames).toBe(14);
   const camera=new ImpactCamera(),reduced=new ImpactCamera();
   camera.add(impulses[0],false);reduced.add(impulses[0],true);
   let zoom=1;
@@ -48,21 +48,21 @@ it('the actual final light hit kicks, zooms and pauses once on the same kill bea
   expect(zoom).toBeGreaterThan(1.06);
 });
 
-it('a cleared wave with reinforcements still due keeps the two-frame light recoil',()=>{
+it('a cleared wave with reinforcements still due keeps the four-frame light recoil',()=>{
   const {events,freezeFrames}=finish({waves:true});
   expect(events.find(e=>e.type==='clear')).toBeUndefined();
   expect(events.find(e=>e.type==='kill')?.data?.roomClear).toBeUndefined();
   expect(events.find(e=>e.type==='shake')?.data?.roomClear).toBeUndefined();
-  expect(freezeFrames).toBe(2);
+  expect(freezeFrames).toBe(4);
 });
 
 it('the last kill preserves break contact and an awakening finisher keeps its stronger pause',()=>{
   const broken=finish({poise:1});
   expect(broken.events.find(e=>e.type==='shake')?.data).toMatchObject({feel:'break'});
-  expect(broken.events.find(e=>e.type==='shake')?.data?.roomClear).toBeUndefined();
-  expect(broken.freezeFrames).toBe(6);
+  expect(broken.events.find(e=>e.type==='shake')?.data?.roomClear).toBe(true);
+  expect(broken.freezeFrames).toBe(14);
   const ultimate=finish({ultimate:true});
   expect(ultimate.events.find(e=>e.type==='kill')?.moveId).toBe('ultimate_final');
   expect(ultimate.events.find(e=>e.type==='shake')?.data).toMatchObject({feel:'ultimate'});
-  expect(ultimate.freezeFrames).toBe(7);
+  expect(ultimate.freezeFrames).toBe(15);
 });

@@ -29,7 +29,7 @@ export const PROFESSION_RULES={
   },
   contact:{
     shield:{hand:.22,tip:.94,height:54,endHeight:78,padding:15},
-    hammer:{hand:.48,tip:1,height:123,endHeight:20,padding:11},
+    hammer:{hand:.16,tip:1,height:92,endHeight:20,padding:11},
   },
   awakening:{
     paladin:{choreography:'verdict',radius:418,advance:[95,147,198,248,174],depth:[-58,53,-34,46,0],lane:82,pull:0,finalLaunch:0,finalKnock:108},

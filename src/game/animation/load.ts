@@ -19,7 +19,8 @@ const roomTextures=new Set(Object.values(roomPaintings).flatMap(x=>[x.texture,..
 export function releaseRoomPaintings(scene:Phaser.Scene,keep:ReadonlySet<string>=new Set()){
   for(const key of roomTextures)if(!keep.has(key)&&scene.textures.exists(key))scene.textures.remove(key);
 }
-const isActor=(key:string)=>/^(actor|motion|hero|hand):/.test(key);
+// Profession ink has the same lifetime as its actor, not the Boot scene.
+const isActorBound=(key:string)=>/^(actor|motion|hero|hand|role-ink):/.test(key);
 const addCurated=(keys:Set<string>,id:string)=>{for(const sheet of Object.values(rigSheets['v3_'+id]??{}))keys.add(sheet.key);};
 function queueOriginal(scene:Phaser.Scene,data:AssetList,keep:(key:string)=>boolean):void{
   for(const e of data.files){
@@ -88,7 +89,7 @@ function queue(scene:Phaser.Scene,keep:(key:string)=>boolean):void{
     scene.load.json(manifestKey,'assets/manifest-v2.json');
   }
 }
-export function preloadVisuals(scene:Phaser.Scene):void{queue(scene,key=>!isActor(key)&&!roomTextures.has(key));}
+export function preloadVisuals(scene:Phaser.Scene):void{queue(scene,key=>!isActorBound(key)&&!roomTextures.has(key));}
 function addRig(scene:Phaser.Scene,keys:Set<string>,id:string):void{
   if(id==='hero_sword'&&usesSwordTrim(scene)){
     for(const page of swordTrimPages)keys.add(page.key);
@@ -104,13 +105,14 @@ function dropActorTexture(scene:Phaser.Scene,key:string):void{
   registered.delete(texture);scene.textures.remove(key);
 }
 export function releaseActorTextures(scene:Phaser.Scene,keep:ReadonlySet<string>=new Set()):void{
-  for(const key of scene.textures.getTextureKeys())if(isActor(key)&&!keep.has(key))dropActorTexture(scene,key);
+  for(const key of scene.textures.getTextureKeys())if(isActorBound(key)&&!keep.has(key))dropActorTexture(scene,key);
 }
 export function preloadCombatActors(scene:Phaser.Scene,job:ClassId,enemies:readonly EnemyDefinition[],roomSceneId?:string,profession?:ProfessionId):void{
   const painting=roomSceneId?roomPaintings[roomSceneId]:undefined;
   const roomKeep=new Set(painting?[painting.texture,...painting.props??[]]:[]);
   releaseRoomPaintings(scene,roomKeep);
   const keep=new Set<string>(),visited=new Set<string>();
+  keep.add('role-ink:'+(profession??job));
   if(profession)keep.add('actor:discipline:'+profession);
   if(!profession||!scene.textures.exists(VAULT_ACTORS)){
     addRig(scene,keep,job==='swordsman'?'hero_sword':'mage');

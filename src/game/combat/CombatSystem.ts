@@ -1,4 +1,5 @@
 import {hitFeel,hitFeelRules,impactLevel,knockbackVelocity,type HitFeel} from '../feel/hitFeel';
+import {ArtWeaveRhythm} from './ArtWeave';
 import {bloodMoonMove,combatBalance} from '../../data/combatBalance';
 import {auxiliaryArts,auxiliaryStart} from '../../data/auxiliaryArts';
 import {manualProfessionSkill, professionChargedArts, PROFESSIONS, PROFESSION_RULES} from '../../data/professions';
@@ -22,7 +23,7 @@ const BLOOD_MOON=combatBalance.bloodMoon,DAMAGE=combatBalance.damage,DEFENSE=com
 const fullCut=[{start:0,end:1}];
 const dashCuts=[{start:.005/.245-.00001,end:.24},{start:.095/.245-.00001,end:.65},{start:.20/.245-.00001,end:1}];
 interface FrostState {layers:Map<number,number>;skillMark:number}
-interface Command {kind:Intent;x:number;y:number;slot:number|null;manualSkill?:string;manualBloodMoon?:true;left:number;padEpoch?:number;released?:boolean;pressed?:boolean;lightPress?:number;afterMirrorCatch?:Action;afterRearGuard?:ActorViewState}
+interface Command {kind:Intent;x:number;y:number;slot:number|null;manualSkill?:string;manualBloodMoon?:true;left:number;padEpoch?:number;released?:boolean;pressed?:boolean;lightPress?:number; sprint?:true;afterMirrorCatch?:Action;afterRearGuard?:ActorViewState}
 const temporaryTimers=['opening','cleanStep','burn','down','stand','guard','guardCatch','riposte','dodgeDraw','launchGuard','wardTime','staminaDelay','manaDelay','chase','turn','land','armor','breakGuard','guardRecoil','heavyRecoil','parryImprint','frontalBreak','skyLift','foregroundRead','bossCollapse','entering','stealth','professionFury','professionBlessing','reactionMarkTime','shadowVeil'];
 function makeArt(id:string,name:string,effect:string,element:string,details:Partial<SkillDefinition>):SkillDefinition{
   return {id,name,effect,element,classId:'mage',kind:'active',description:'',branch:'基础',level:1,cost:0,maxRank:1,...details};
@@ -35,6 +36,7 @@ const mageNormals=[
 export class CombatSystem implements CombatPort,Arena {
   readonly player:ActorViewState;readonly enemies:ActorViewState[]=[];readonly width:number;
   private book:PlayerLoadout;private library=new Map<string,SkillDefinition>();private fx:Effects;private foes:Foes;
+  private readonly weaveRhythm=new ArtWeaveRhythm();
   private additionalArts:readonly SkillDefinition[]=[];
   get auxiliaryArts(){return this.additionalArts;}
   private events:CombatEvent[]=[];private serial=0;private time=0;private accumulator=0;private stopped=false;
@@ -48,12 +50,15 @@ export class CombatSystem implements CombatPort,Arena {
   private lightHold?:{air:boolean;eligible?:number};
   private heldCharge?:Action;
   private awakening?:{action:Action;tick:number;beat:number};
-  private freezeFrames=0;private hitstopCooldown=0;private slowMs=0;private slowScale=1;private complete=false;
+  private freezeFrames=0;private slowMs=0;private slowScale=1;private complete=false;
   private readonly impactBeats=new WeakMap<Action,number>();private chaseTarget?:ActorViewState;private riposteTarget?:ActorViewState;private riposteFromMageWard=false;private riposteRearCatch=false;private riposteFromIceCharge=false;private evadeTarget?:ActorViewState;
   private readonly groundedChaseActions=new WeakSet<Action>();
   private readonly finisherLoad=new WeakMap<Action,number>();
   private readonly lampSteps=new WeakMap<Action,{dx:number;dy:number;target:string}>();
   private readonly groundedConfirmActions=new WeakSet<Action>();
+  // The source action survives delayed projectiles. A later cast with the
+  // same move ID, or a second body in the sweep, is not another paid contact.
+  private readonly relicOathContacts=new WeakSet<Action>();
   private readonly caughtMirrorCasts=new WeakSet<Action>();
   private parryImprintSource?:{target:ActorViewState;action?:Action};
   private riposteRecoil?:{target:ActorViewState;velocity:number;distance:number};
@@ -124,10 +129,10 @@ export class CombatSystem implements CombatPort,Arena {
   private castBloodMoonFinisher(manualCommand:boolean){
     if(!this.bloodMoonFinisherReady())return;
     const p=this.player;
-    this.bloodMoonFinisherUsed=true;
+    this.bloodMoonFinisherUsed=true;this.weaveRhythm.clear();
     p.invulnerable=Math.max(p.invulnerable,BLOOD_MOON.finisherInvulnerability);
     const motion=castMotion(bloodMoonMove.id,bloodMoonMove.name,0,STEP,BLOOD_MOON.finisherRecoverySeconds);
-    this.begin(motion,p.dir).released=true;
+    const sourceAction=this.begin(motion,p.dir);sourceAction.released=true;
     pose(p,'cast');
     const comboBonus=Math.min(BLOOD_MOON.finisherComboBonusCap,this.combo*BLOOD_MOON.finisherComboBonusPerHit);
     const baseDamage=this.book.stats.attack*BLOOD_MOON.finisherAttackMultiplier*(1+comboBonus);
@@ -136,7 +141,7 @@ export class CombatSystem implements CombatPort,Arena {
       duration:BLOOD_MOON.finisherInvulnerability,data:{manualCommand}});
     let landed=false;
     for(const target of this.enemies)if(!target.dead){
-      if(this.hit(target,{attacker:p,move:bloodMoonMove.id,amount:baseDamage*(manualCommand?PROFESSION_RULES.manualDamage:1),
+      if(this.hit(target,{attacker:p,sourceAction,move:bloodMoonMove.id,amount:baseDamage*(manualCommand?PROFESSION_RULES.manualDamage:1),
         poise:BLOOD_MOON.finisherPoiseDamage,dir:direction(target.x-p.x,p.dir),element:'physical',heavy:true,
         launch:target.elite?undefined:BLOOD_MOON.finisherLaunchSpeed,piercesGuard:true,sharedImpact:true}))landed=true;
     }
@@ -162,6 +167,8 @@ export class CombatSystem implements CombatPort,Arena {
     // Only a real oath-level increase grants the newly earned capacity immediately.
     const former=this.book;
     const identityChanged=former.classId!==book.classId||former.profession!==book.profession;
+    const oldWeave=former.artWeave,newWeave=book.artWeave;
+    if(identityChanged||oldWeave?.lead!==newWeave?.lead||oldWeave?.finish!==newWeave?.finish||oldWeave?.style!==newWeave?.style)this.weaveRhythm.clear();
     const leveled=book.level>former.level&&!identityChanged;
     this.book=book;this.library=new Map(book.skillDefinitions.map(s=>[s.id,s]));
     this.additionalArts=auxiliaryArts(book);
@@ -198,7 +205,6 @@ export class CombatSystem implements CombatPort,Arena {
         if(this.events.length!==firstEvent)this.boons?.resolve(this,this.fx,this.book,this.events,firstEvent);
         if(intro&&this.awakening&&this.awakening.tick%5!==0)continue;
       }
-      if(this.hitstopCooldown>0)this.hitstopCooldown=Math.max(0,this.hitstopCooldown-STEP);
       if(this.freezeFrames>0){this.freezeFrames--;continue;}
       if(this.player.dead)continue;
       let stepDt=STEP;
@@ -214,7 +220,11 @@ export class CombatSystem implements CombatPort,Arena {
     const cast=this.awakening!,action=cast.action,p=this.player;
     cast.tick++;
     const clock=combatBalance.awakening.beats;
-    if(p.action&&this.current===action)p.action.awakeningTick=cast.tick;
+    // The cinematic retains its wall-clock duration, but the landing pose
+    // must hold through the whole final impact freeze.
+    const finalFrame=clock[clock.length-1];
+    if(p.action&&this.current===action)p.action.awakeningTick=
+      this.freezeFrames>0&&cast.tick>finalFrame?finalFrame:cast.tick;
     if(cast.tick>=combatBalance.awakening.durationFrames){
       this.awakening=undefined;
       if(this.current===action)this.end();
@@ -250,8 +260,8 @@ export class CombatSystem implements CombatPort,Arena {
   }
   private afterImpactSlow(feel:HitFeel){
     if(feel.slowMs<=0||feel.timeScale>=1)return;
+    this.slowScale=this.slowMs>0?Math.min(this.slowScale,feel.timeScale):feel.timeScale;
     this.slowMs=Math.max(this.slowMs,feel.slowMs);
-    this.slowScale=Math.max(.25,feel.timeScale);
   }
   private slottedSkill(slot:number|null):SkillDefinition|undefined{
     // Explicitly equipped skills take precedence over a supplemental binding.
@@ -324,7 +334,16 @@ export class CombatSystem implements CombatPort,Arena {
         // sample or a place ahead of a real follow-up in the buffer.
         const taps=e.kind==='light'?e.manualDirections:undefined;
         const manualBloodMoon=taps?.at(-2)==='up'&&taps.at(-1)==='down'&&this.bloodMoonFinisherReady();
-        const manualSkill=taps&&this.book.profession?manualProfessionSkill(this.book.profession,taps):undefined;
+        // A horizontal double tap that is still held is the sprint command,
+        // not the released direction chord for a manual cast. In either case
+        // a rejected manual cast must not eat the player's ordinary J edge.
+        const sprintLight=e.kind==='light'&&e.x!==0&&(e.running??(f.running&&e.x===f.x));
+        const manualId=taps&&this.book.profession&&!sprintLight?manualProfessionSkill(this.book.profession,taps):undefined;
+        const manual=this.skillFor(null,manualId);
+        const manualCost=manual?skillCost(manual):undefined;
+        const manualSkill=manual&&manualCost&&(this.isBloodMoonCommand(null,manual)||
+          ((p.cooldowns[manual.id]??0)<=BUFFER&&p[manualCost.kind]>=manualCost.amount&&canPayProfessionArt(p,manual)))
+          ?manualId:undefined;
         const slot=manualBloodMoon?4:e.slot,kind=manualBloodMoon||manualSkill?'skill':e.kind==='heal'?'drink':e.kind;
         const validSkill=this.skillFor(slot,manualSkill);
         const bloodMoonCut=kind==='skill'&&this.isBloodMoonCommand(slot,validSkill);
@@ -338,7 +357,8 @@ export class CombatSystem implements CombatPort,Arena {
         const replacesLight=kind==='light'&&e===lastLight&&f.light&&this.pending.at(-1)?.kind==='light';
         if(bloodMoonCut||replacesLight||this.pending.length<combatBalance.inputBufferCapacity){
           const c:Command={kind,x:e.x,y:kind==='light'||kind==='heavy'||kind==='skill'?0:e.y,slot,manualSkill,
-            manualBloodMoon:manualBloodMoon?true:undefined,left:BUFFER,pressed:true};
+            manualBloodMoon:manualBloodMoon?true:undefined,left:BUFFER,pressed:true,
+            ...(sprintLight?{sprint:true}:{})};
           if(e.padEpoch!==undefined)c.padEpoch=e.padEpoch;
           if(c.kind==='light'){
             if(e===lastLight)c.lightPress=this.lightPress;
@@ -597,7 +617,8 @@ export class CombatSystem implements CombatPort,Arena {
       this.emit('action',{actorId:'player',moveId:old.motion.id,phase:'cancel',kind:m.id});
       this.dropPaidGuard();
       if(old.hit&&['cast','defense','heavy'].includes(m.family)&&!(this.player.cooldowns.breath>0)){
-        this.player.stamina=clamp(this.player.stamina+passive(this.book,'cancelRegen'),0,this.player.maxStamina);this.player.cooldowns.breath=.65;
+        const refund=this.book.passives.relicOathWeave&&this.relicOathContacts.has(old)?this.book.passives.relicOathWeave:0;
+        this.player.stamina=clamp(this.player.stamina+passive(this.book,'cancelRegen')+refund,0,this.player.maxStamina);this.player.cooldowns.breath=.65;
       }
     }
     const p=this.player;p.dir=dir;p.poseTime=0;this.turn=0;
@@ -731,7 +752,7 @@ export class CombatSystem implements CombatPort,Arena {
           if(mage){a.motion={...m,blade:undefined,travel:0};a.targetUid=target.uid;a.target=foot(target);a.spell=makeArt('mage_riposte','镜光反击','beam','lightning',{range:reach,width:39,power:DEFENSE.counter.power,poiseDamage:DEFENSE.counter.poise});}return;}
       }
       const profession=p.profession?PROFESSIONS[p.profession]:undefined;
-      const runAttack=!mage&&p.z<=1&&this.intent.running&&c.x&&c.x===this.intent.x&&!this.runAttackUsed;
+      const runAttack=!mage&&p.z<=1&&(c.sprint||this.intent.running&&c.x===this.intent.x)&&c.x&&!this.runAttackUsed;
       if(profession&&(mage||p.z<=1&&!runAttack)){
         const index=this.chain%profession.chain.length;
         const a=this.beginNormal(profession.chain[index],face,index+1,profession.normalArts?.[index]);
@@ -827,6 +848,10 @@ export class CombatSystem implements CombatPort,Arena {
       if(s.superArmor)p.statuses.armor=s.superArmor;
       if(m.landing){a.power*=1+(s.airBonus??.40);this.dive();}
       p.cooldowns[s.id]=s.ultimate?30:Math.max(3,(s.cooldown??4)*(1-(s.rankCooldown??.06)*(rank-1))*(s.effect==='blink'?1-clamp(passive(this.book,'blinkHaste'),0,.48):1));
+      if(this.book.artWeave){
+        const receipt=this.weaveRhythm.paid(this.book.artWeave,this.book.level,this.time,s,p,cost);
+        if(receipt)this.emit('message',{...foot(p),actorId:p.uid,moveId:s.id,phase:'weave-finish',kind:'art-weave',...receipt});
+      }
       this.chain=this.chainTime=0;return;
     }
     if(c.kind==='jump'){
@@ -1191,6 +1216,7 @@ export class CombatSystem implements CombatPort,Arena {
       p.stamina=clamp(p.stamina+12,0,p.maxStamina);this.emit('parry',{...foot(p),actorId:p.uid,targetId:h.attacker.uid,moveId:h.move,dir:p.dir,data:{feel:'parry'}});
       const feel=hitFeel.parry;
       this.freezeFrames=Math.max(this.freezeFrames,feel.stopFrames);
+      this.afterImpactSlow(feel);
       this.emit('shake',{...foot(p),actorId:p.uid,dir:p.dir,amount:feel.cameraPx,duration:feel.cameraRecoveryMs/1000,data:{feel:'parry'}});
       if(counter)this.hit(h.attacker,{attacker:p,move:'bell_counter',amount:counter,poise:72,knock:142,dir:p.dir,element:'sword',piercesGuard:true});
       if(!h.attacker.boss&&!h.attacker.statuses.anchor&&!h.attacker.dead){
@@ -1363,6 +1389,11 @@ export class CombatSystem implements CombatPort,Arena {
           pulse:()=>this.fx.radial(center.x,center.y,88,center.z+130,{...h,element:'frost',amount:this.book.stats.attack*.56,poise:13,knock:22,secondary:true,onHit:undefined})});
       }
       this.recordCombo(actual);
+      const siphon=this.book.passives.relicOathSiphon;
+      if((siphon||this.book.passives.relicOathWeave)&&h.attacker===p&&!p.dead&&!blocked&&!h.secondary&&h.sourceAction&&!this.relicOathContacts.has(h.sourceAction)){
+        this.relicOathContacts.add(h.sourceAction);
+        if(siphon)p.hp=Math.min(p.maxHp,p.hp+actual*siphon);
+      }
       p.hp=Math.min(p.maxHp,p.hp+actual*(passive(this.book,'leech')+professionLeech(p)+(bloodMoon&&h.attacker===p?BLOOD_MOON.lifeSteal:0)));
       if(!h.secondary){
         if(basicMagic&&!(p.cooldowns['focus-'+h.move]>0)){
@@ -1411,17 +1442,13 @@ export class CombatSystem implements CombatPort,Arena {
         if(first===undefined)this.impactBeats.set(action,this.time);
         else repeats=first!==this.time;
       }
-      const contactStop=repeats&&!(roomClear&&broke)?hitFeelRules.repeatStopFrames:feel.stopFrames;
+      const contactStop=repeats?Math.max(hitFeelRules.repeatStopFrames,broke?hitFeel.break.stopFrames:0):feel.stopFrames;
       const clearanceStop=roomClear?hitFeel.room_clear.stopFrames:0;
       const roomClimax=clearanceStop>contactStop;
       const requestedStop=Math.max(contactStop,clearanceStop);
-      // Consolidate rapid light hits so cleaving a crowd feels crisp instead of stuttering; heavy+ hits always punch through.
-      if(requestedStop>=4||this.hitstopCooldown<=0||!repeats){
-        this.freezeFrames=Math.max(this.freezeFrames,requestedStop);
-        this.hitstopCooldown=Math.max(this.hitstopCooldown,requestedStop>=4?.04:.06);
-      }
-      if(!repeats&&swordBody)this.afterImpactSlow(feel);
-      if(roomClimax&&hitFeel.room_clear.timeScale<this.slowScale)this.afterImpactSlow(hitFeel.room_clear);
+      this.freezeFrames=Math.max(this.freezeFrames,requestedStop);
+      if((!repeats||broke)&&enemy&&h.attacker===p)this.afterImpactSlow(feel);
+      if(roomClimax)this.afterImpactSlow(hitFeel.room_clear);
       this.emit('shake',{...point,actorId:h.attacker.uid,dir:h.dir,amount:feel.cameraPx,duration:feel.cameraRecoveryMs/1000,
         data:{feel:feelKey,cameraToward:p.x>=point.x?1:-1,...(roomClimax?{roomClear:true}:{}),...(h.move==='boss_execute'?{execution:true}:{})}});
     }
@@ -1436,9 +1463,10 @@ export class CombatSystem implements CombatPort,Arena {
       enemies:this.enemies.filter(e=>!e.statuses.temporary).map(e=>({uid:e.uid,hp:e.hp,x:e.x,y:e.y,phase:e.phase,dead:e.dead}))};
   }
   restore(c:CombatCheckpoint){
+    this.weaveRhythm.clear();
     if(!c?.player||!Array.isArray(c.enemies))return;
     this.boons?.reset();
-    this.awakening=undefined;this.foes.reset();this.fx.clear();this.burns.clear();this.end();this.clearInput();this.events=[];this.freezeFrames=0;this.hitstopCooldown=0;this.slowMs=0;this.slowScale=1;this.accumulator=0;
+    this.awakening=undefined;this.foes.reset();this.fx.clear();this.burns.clear();this.end();this.clearInput();this.events=[];this.freezeFrames=0;this.slowMs=0;this.slowScale=1;this.accumulator=0;
     this.combo=0;this.comboDamage=0;this.comboTime=0;this.chain=0;this.aerial=0;this.chainTime=0;
     const bloodMoon=c.bloodMoon;
     this.bloodMoonRemaining=Number.isFinite(bloodMoon?.remaining)?clamp(bloodMoon!.remaining,0,BLOOD_MOON.duration):0;

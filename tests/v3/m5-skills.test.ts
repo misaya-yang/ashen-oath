@@ -34,7 +34,7 @@ it('FR3.3: both awakenings actually strike the 120px shield and 400px bow in the
     expect(events.filter(e=>e.phase==='volley'&&e.moveId===ultimate).map(e=>e.tick)).toEqual([30,41,52,63]);
     expect(new Set(events.filter(e=>e.type==='hit'&&e.moveId==='ultimate_final').map(e=>e.targetId))).toEqual(new Set(['rootguard','cinderbow']));
     expect(events.find(e=>e.phase==='finisher'&&e.moveId===ultimate)?.tick).toBe(72);
-    expect(ages[72].freeze*60).toBeCloseTo(hitFeel.ultimate.stopFrames,5);
+    expect(ages[72].freeze*60).toBeCloseTo(15,5);
     expect(events.find(e=>e.phase==='dissolve')?.tick).toBe(96);
     expect(ages[25].time-ages[0].time).toBeCloseTo((25/60)*.2,6);
   }

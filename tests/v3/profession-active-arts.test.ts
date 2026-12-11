@@ -81,3 +81,15 @@ it('draws separated enemies toward the Elementalist well before its single stron
     expect(damage.at(-1)?.amount).toBeGreaterThan(damage[0].amount!);
   }finally{run.cleanup();}
 });
+
+it('the Priest hammer connects point blank and within the melee lane without reaching behind or off lane',()=>{
+  const run=play('priest',[
+    ['close',338,440],['within-lane',386,482],['off-lane',386,501],['behind',240,440],
+  ]);
+  try{
+    run.tap('KeyJ');run.step(38);
+    const hits=run.events.filter(e=>e.type==='hit'&&e.moveId==='priest_normal_1'&&e.actorId==='player');
+    expect(hits.map(e=>e.targetId).sort()).toEqual(['close','within-lane']);
+    expect(hits.every(e=>e.z!==undefined&&e.z>=0&&e.z<105)).toBe(true);
+  }finally{run.cleanup();}
+});

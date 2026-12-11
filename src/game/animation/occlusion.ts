@@ -46,30 +46,50 @@ export function paintedFrameCovers(body:BodySample,x:number,y:number):boolean|un
   return c>=0&&r>=0&&c<columns&&r<rows&&opaque(mask(body),c,r);
 }
 
-/** Project occupied torso cells into the displayed foreground frame.
- * Heroes retain the early three-cell test. Small attacking enemies require a
- * substantial fraction of their painted torso, not an incidental tip or wing. */
+interface Torso {
+  w:number;h:number;height:number;ox:number;oy:number;
+  rows:{ly:number;xs:number[]}[];cells:number;
+}
+// Position, facing and scale move every frame; the occupied *local* torso
+// samples do not. Use the decoded mask as a weak key so evicting room art
+// also releases this data. One entry per mask even if its registration changes.
+const torsos=new WeakMap<Uint8Array,Torso>();
+function torso(body:BodySample):Torso {
+  const bits=mask(body),[w,h,,,height]=body.layout,ox=body.originX,oy=body.originY;
+  const prior=torsos.get(bits);
+  if(prior&&prior.w===w&&prior.h===h&&prior.height===height&&prior.ox===ox&&prior.oy===oy)return prior;
+  const shape:Torso={w,h,height,ox,oy,rows:[],cells:0};
+  for(let r=0;r<rows;r++){
+    const ly=(r+.5)*h/rows-oy;
+    if(ly < -height*1.08||ly > -height*.20)continue;
+    const xs:number[]=[];
+    for(let c=0;c<columns;c++){
+      const lx=(c+.5)*w/columns-ox;
+      if(Math.abs(lx)<=height*.47&&opaque(bits,c,r))xs.push(lx);
+    }
+    if(xs.length){shape.rows.push({ly,xs});shape.cells+=xs.length;}
+  }
+  torsos.set(bits,shape);return shape;
+}
+
+/** Project the same opaque cell centers in row order. Once the requested
+ * share is met further overlaps cannot change the answer. */
 export function coversPlayer(player:BodySample,front:BodySample,minShare=0):boolean{
-  const [pw,ph,,,height]=player.layout,[fw,fh]=front.layout;
-  const px=player.originX,py=player.originY,fx=front.originX,fy=front.originY;
+  const height=player.layout[4],[fw,fh]=front.layout,fx=front.originX,fy=front.originY;
   if(Math.abs(front.x-player.x)>height*player.scale*.47+Math.max(fx,fw-fx)*front.scale)return false;
   if(front.y+(fh-fy)*front.scale<player.y-height*player.scale*1.08||front.y-fy*front.scale>player.y-height*player.scale*.20)return false;
-  const playerBits=mask(player),frontBits=mask(front);
-  let overlaps=0,subjectCells=0;
-  for(let r=0;r<rows;r++){
-    const ly=(r+.5)*ph/rows-py;
-    if(ly < -height*1.08||ly > -height*.20)continue;
+  const subject=torso(player),frontBits=mask(front);
+  const need=minShare?Math.max(3,subject.cells*minShare):3;
+  let overlaps=0;
+  for(let i=0;i<subject.rows.length;i++){
+    const {ly,xs}=subject.rows[i];
     const ey=Math.floor(((player.y+ly*player.scale-front.y)/front.scale+fy)*rows/fh);
-    if(!minShare&&(ey<0||ey>=rows))continue;
-    for(let c=0;c<columns;c++){
-      const lx=(c+.5)*pw/columns-px;
-      if(Math.abs(lx)>height*.47||!opaque(playerBits,c,r))continue;
-      if(minShare)subjectCells++;
-      if(ey<0||ey>=rows)continue;
-      const worldX=player.x+player.dir*lx*player.scale;
+    if(ey<0||ey>=rows)continue;
+    for(let c=0;c<xs.length;c++){
+      const worldX=player.x+player.dir*xs[c]*player.scale;
       const ex=Math.floor(((worldX-front.x)*front.dir/front.scale+fx)*columns/fw);
-      if(ex>=0&&ex<columns&&opaque(frontBits,ex,ey)&&++overlaps>=3&&!minShare)return true;
+      if(ex>=0&&ex<columns&&opaque(frontBits,ex,ey)&&++overlaps>=need)return true;
     }
   }
-  return overlaps>=3&&overlaps>=subjectCells*minShare;
+  return false;
 }

@@ -130,3 +130,45 @@ it('the buffer survives a real hitstop and an independent reverse opener still w
     expect(run.starts().at(-1)).toMatchObject({moveId:'sword_pivot',dir:-1});
   }finally{run.dispose();}
 });
+
+
+it('a held sprint takes precedence over a recent double-direction command without spending that skill',()=>{
+  const run=session('paladin');
+  try{
+    run.tap('KeyD');run.step(3);
+    run.tap('KeyD');run.step(3);
+    run.input.setKey('KeyD',true);
+    run.tap('KeyJ');run.step(28);
+    expect(run.moves()).toEqual(['sword_lunge']);
+    expect(run.game.player.cooldowns.paladin_flame).toBeUndefined();
+    expect(run.events.some(e=>e.kind==='manual-command')).toBe(false);
+  }finally{run.dispose();}
+});
+
+it('releasing the directional chord still casts when ready and falls back to the normal when it is cooling down',()=>{
+  const run=session('paladin');
+  try{
+    const cast=()=>{run.tap('KeyD');run.step(3);run.tap('KeyD');run.tap('KeyJ');run.step(35);};
+    cast();
+    expect(run.moves()).toEqual(['paladin_flame']);
+    expect(run.events.some(e=>e.kind==='manual-command'&&e.moveId==='paladin_flame')).toBe(true);
+    expect(run.game.player.cooldowns.paladin_flame).toBeGreaterThan(2);
+    const cooldown=run.game.player.cooldowns.paladin_flame;
+    cast();
+    expect(run.moves()).toEqual(['paladin_flame','paladin_normal_1']);
+    expect(run.game.player.cooldowns.paladin_flame).toBeLessThan(cooldown);
+  }finally{run.dispose();}
+});
+
+it('keeps the sprint edge when the player releases direction before the next rendered input sample',()=>{
+  const run=session('paladin');
+  try{
+    run.tap('KeyD');run.step(3);
+    run.tap('KeyD');run.step(3);
+    run.input.setKey('KeyD',true);
+    run.tap('KeyJ');
+    run.input.setKey('KeyD',false);
+    run.step(26);
+    expect(run.moves()).toEqual(['sword_lunge']);
+  }finally{run.dispose();}
+});

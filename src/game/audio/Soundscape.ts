@@ -1,5 +1,6 @@
 import type {BellTone} from '../../data/bellScore';
 import {ImpactSamples} from './ImpactSamples';
+import {awakeningCue,collapseCasts,normalContactCue,type CombatCue} from './CombatVoices';
 import Phaser from 'phaser';
 import type { ActorViewState, CombatEvent, Vec3, VisualSettings } from '../../shared/types';
 
@@ -163,6 +164,10 @@ export class Soundscape{
       this.voices.delete(src);src.disconnect();filter.disconnect();amp.disconnect();stereo?.disconnect();
     };
   }
+  private playCue(cue:CombatCue,pan=0,level=1):void{
+    if(cue.sweep){const [a,b,s,v,q]=cue.sweep;this.rustle(a,b,s,v*level,q,pan);}
+    for(const [a,b,s,v,w,d] of cue.tones??[])this.note(a,b,s,v*level,w,d??0);
+  }
   private ashSettle(events:readonly CombatEvent[],listener?:ListenerFoot):void{
     const a=listener?.action;
     if(listener?.z!==0||a?.id!=='ashen_step'){this.ashFoot=undefined;return;}
@@ -313,12 +318,18 @@ export class Soundscape{
       const e=event.type==='hit'&&event.actorId==='player'?(playerBreaks?.get(sameHit(event))??event):event;
       const wireArrow=wireArrowContact(e);
       const lastKill=e.type==='kill'&&e.data?.roomClear===true;
-      const kind=wireArrow?'arrow-wire':lastKill?'clearance':e.kind==='blood-moon'?'blood-moon':'';
+      const wake=awakeningCue(e);
+      // Slow intro/hit-stop may leave two separately emitted beat receipts at
+      // nearly the same simulation time. A replay of the same beat stays silent.
+      const kind=wake?'awakening:'+e.moveId+':'+String(e.data?.beat??''):wireArrow?'arrow-wire':lastKill?'clearance':e.kind==='blood-moon'?'blood-moon':'';
       const key=e.type+':'+(e.phase||'')+':'+(e.element||'')+':'+(e.actorId||'')+':'+kind;
       if(e.time-(this.last.get(key)??-9)<.033)continue;
       this.last.set(key,e.time);
       const authoredSword=e.actorId==='player'&&!!e.moveId&&(/^ground_[1-6]$/.test(e.moveId)||e.moveId==='sword_heavy');
       if(e.actorId==='player'&&e.type==='action'&&e.phase==='strike'&&e.moveId){
+        if(e.kind==='profession-collapse'&&Object.hasOwn(collapseCasts,e.moveId)){
+          this.playCue(collapseCasts[e.moveId]);continue;
+        }
         const voice=castVoices[e.kind??''];
         if(voice){
           const [from,to,duration,attack,tail]=voice;
@@ -351,18 +362,11 @@ export class Soundscape{
       }
       // One dedicated finisher cue serves the entire simultaneous strike.
       if(e.type==='hit'&&e.data?.sharedImpact===true)continue;
-      if(e.actorId==='player'&&e.type==='action'&&e.kind==='awakening'){
-        if(e.phase==='formation'){
-          this.note(125,32,.62,.36,'sine');
-          this.note(440,440,.55,.06,'triangle',.02);
-          this.note(659,659,.55,.055,'triangle',.04);
-          this.note(880,880,.55,.05,'triangle',.06);
-        }else if(e.phase==='volley'){
-          this.note(1650,360,.10,.11,'sawtooth');
-        }else if(e.phase==='finisher'){
-          this.note(175,28,.68,.42,'sine');
-          this.rustle(2600,280,.50,.28,1.1);
-        }
+      if(wake){
+        // This is a release, not a remote hit. Actual target materials and
+        // breaks still use the separate hit below, even on the same step.
+        this.playCue(wake,e.moveId==='assassin_awakening'?(e.dir??0)*.52:0);
+        continue;
       }
       if(e.type==='hit'){
         if(e.actorId==='player'&&e.data?.secondary!==true){
@@ -392,7 +396,11 @@ export class Soundscape{
         else if(impact==='slam')this.note(87,33,.24,.145);
         const bodyBlade=e.actorId==='player'&&e.element==='sword'&&!!e.targetId&&!e.data?.secondary&&impact!=='break';
         const catchVoice=bodyBlade&&e.moveId&&Object.hasOwn(groundCatch,e.moveId)?groundCatch[e.moveId]:undefined;
-        if(catchVoice){
+        const hand=normalContactCue(e);
+        if(hand){
+          const [pan,level]=fromListener(e,listener);
+          this.playCue(hand,pan,level);
+        }else if(catchVoice){
           this.rustle(...catchVoice.scrape);this.note(...catchVoice.body);
         }else if(bodyBlade&&e.moveId==='ground_3'){
           // Tip pops, close and dry. No such contact on air or a held shield.

@@ -3,6 +3,7 @@ import {isProfession,validBar} from '../domain/professionBars';
 import {PROFESSIONS} from '../data/professions';
 import {normalizeGear} from '../domain/gear';
 import {combatBalance} from '../data/combatBalance';
+import {HUNT_EDITION,storyRoute,unlockedHunt} from '../data/returnHunts';
 import {content} from '../data/content';
 import {freshState,initialBook,classIds,creditXP} from '../domain/progression';
 import type {CampaignState,Earnings,Expedition,MissionStatus,RunResult} from '../domain/types';
@@ -56,7 +57,9 @@ function checkpoint(raw:unknown,room:string,legacy:boolean):CombatCheckpoint|nul
 function readRun(st:CampaignState,data:Fields,legacy:boolean):Expedition|null{
   const delve=!legacy&&data.dungeon===VAULT_ID?readDelve(data.delve):null;
   const origin=str(data.origin);
-  const d=delve?delveDungeon(delve,Object.hasOwn(content.towns,origin)?origin:st.town):content.dungeons[str(data.dungeon)];
+  const base=content.dungeons[str(data.dungeon)];
+  const hunt=!legacy&&base&&data.returnHuntEdition===HUNT_EDITION&&unlockedHunt(base.id,st)?HUNT_EDITION:undefined;
+  const d=delve?delveDungeon(delve,Object.hasOwn(content.towns,origin)?origin:st.town):base&&storyRoute(base,hunt);
   const room=delve?.mode==='endless'?d?.rooms[0]:d?.rooms.find(r=>r.key===data.room);if(!d||!room||room.key!==data.room)return null;
   const keep=(v:unknown)=>strings(v).filter(key=>d.rooms.some(r=>r.key===key));
   const path=delve?.mode==='endless'?[room.key]:list(data.path).map(v=>str(v)).filter(key=>d.rooms.some(r=>r.key===key));
@@ -68,13 +71,13 @@ function readRun(st:CampaignState,data:Fields,legacy:boolean):Expedition|null{
     if(d.rooms.some(r=>r.key===key))roomEnemies[key]=checkpointEnemies(values).filter(e=>e.uid.startsWith(key+'/'));
   }
   const oldEarnings=earned(data.earned);if(legacy)oldEarnings.drops=totals(data.drops);
-  return {...(delve?{delve}:{}),...(data.chapterWaves===true?{chapterWaves:true as const}:{}),...(data.chapterOneWaves===true?{chapterOneWaves:true as const}:{}),id:legacy?'legacy-'+integer(data.serial,1):str(data.id,'run-'+st.runCounter),dungeon:d.id,room:room.key,origin:d.town,difficulty:delve?delveDifficulty(delve.mode,difficulty(data.difficulty)):difficulty(data.difficulty),
+  return {...(hunt?{returnHuntEdition:hunt}:{}),...(delve?{delve}:{}),...(data.chapterWaves===true?{chapterWaves:true as const}:{}),...(data.chapterOneWaves===true?{chapterOneWaves:true as const}:{}),id:legacy?'legacy-'+integer(data.serial,1):str(data.id,'run-'+st.runCounter),dungeon:d.id,room:room.key,origin:d.town,difficulty:delve?delveDifficulty(delve.mode,difficulty(data.difficulty)):difficulty(data.difficulty),
     entryLevel:integer(data.entryLevel??data.level,st.level),path,visited:delve?.mode==='endless'?[room.key]:[...new Set([...keep(data.visited),room.key])],slain:kills,roomEnemies,events:truths(data.events),
     escortX:typeof data.escortX==='number'?data.escortX:null,checkpoint:checkpoint(data.checkpoint,room.key,legacy),earned:oldEarnings,
     maxCombo:integer(data.maxCombo),damageTaken:num(data.damageTaken),seconds:num(data.seconds)};
 }
 function readResult(st:CampaignState,data:Fields,legacy:boolean,death=false):RunResult{
-  const r=st.run!,d=r.delve?delveDungeon(r.delve,r.origin):content.dungeons[r.dungeon],
+  const r=st.run!,d=r.delve?delveDungeon(r.delve,r.origin):storyRoute(content.dungeons[r.dungeon],r.returnHuntEdition),
     reason=death?'death':data.reason==='death'||data.reason==='retreat'?data.reason:r.delve?.mode==='endless'?'retreat':'victory';
   const endless=r.delve?.mode==='endless'?r.delve.wave:undefined;
   const delveScore=r.delve?.mode==='daily'&&reason==='victory'?scoreDelve({...r,kills:Object.values(r.slain).reduce((total,room)=>total+room.filter(uid=>!isDelveReserveId(uid)).length,0)}):undefined;

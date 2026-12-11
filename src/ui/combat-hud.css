@@ -1,0 +1,94 @@
+/* Small, local HUD layers. The simulation owns every value and timing cue;
+   there is no second clock, continuous shimmer or full-stage filter here. */
+.hud .hud-meter i {
+ width:100%;transform-origin:left center;transition:transform 90ms linear;
+}
+.hud .boss-hud .hud-meter.poise i {transition:none}
+.hud .boss-hud {
+ --cue:#d2bc91;--cue-bg:#1b1815;
+ left:50%;top:16px;transform:translateX(-50%);width:410px;padding:7px 16px 9px;
+ text-align:center;background:linear-gradient(90deg,transparent,#0d0c10de 14% 86%,transparent);
+}
+.hud .boss-hud .boss-heading {
+ display:flex;align-items:baseline;justify-content:center;gap:10px;margin:0 0 6px;
+}
+.hud .boss-heading strong {color:#fff0d2;font:19px/1.15 Ashen,serif;letter-spacing:.06em}
+.hud .boss-heading .boss-phase {
+ color:#ddc49c;border-left:1px solid #8a744e;padding-left:9px;font:11px/1.1 Ashen,serif;
+}
+.hud .boss-hud .hud-meter.health {height:11px;margin:0 auto 3px}
+.hud .boss-hud .hud-meter.poise {height:4px;margin:0 auto 6px}
+.hud .boss-hud .boss-callout {
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0;
+ padding:2px 8px;color:var(--cue);background:var(--cue-bg);
+ border-inline:1px solid var(--cue);font:14px/1.25 Ashen,serif;letter-spacing:.025em;
+}
+.hud .boss-callout i {
+ display:inline-block;width:6px;height:6px;flex:none;transform:rotate(45deg);
+ background:currentColor;
+}
+.hud .boss-hud[data-boss-cue=idle] .boss-callout {display:none}
+.hud .boss-hud[data-boss-cue=windup] {--cue:#ffe1a5;--cue-bg:#3c2b16}
+.hud .boss-hud[data-boss-cue=danger] {--cue:#ffd3bb;--cue-bg:#572324}
+.hud .boss-hud[data-boss-cue=danger] .boss-callout {
+ border-inline-width:3px;font-weight:700;
+}
+.hud .boss-hud[data-boss-cue=danger] .boss-callout i {
+ width:0;height:0;transform:none;background:none;
+ border-inline:5px solid transparent;border-bottom:9px solid var(--cue);
+}
+.hud .boss-hud:is([data-boss-cue=execute],[data-boss-cue=approach],[data-boss-cue=opening]) {
+ --cue:#c4f4d9;--cue-bg:#163a36;
+}
+.hud .boss-hud[data-boss-cue=transition] {--cue:#d9d9ff;--cue-bg:#2c263c}
+.hotbar .hot-slot .slot-readout {
+ display:inline-flex;align-items:baseline;justify-content:center;gap:2px;z-index:2;
+ font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1;
+}
+.hotbar .slot-readout small {font:10px/1 sans-serif;color:#eadcc6}
+.hud .hotbar .hot-slot[data-skill-state=cooldown] .slot-readout {
+ top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);
+ font:600 23px/1 Georgia,serif;font-variant-numeric:tabular-nums;
+ padding:3px 5px 4px;color:#fff5df;background:#100e13e8;border-bottom:1px solid #cab18c;
+}
+.hud .hotbar .hot-slot[data-skill-state=cooldown] .skill-icon {opacity:.46}
+.hud .hotbar .auxiliary-hotbar [data-skill-state=cooldown] .slot-readout {font-size:18px}
+.hotbar .hot-slot[data-skill-state=resource] .slot-readout,
+.hotbar .hot-slot[data-skill-state=confirm] .slot-readout {padding:3px 5px}
+.hotbar button:focus-visible {outline:3px solid #fff4c5;outline-offset:4px;z-index:5}
+.hud .hotbar kbd {font-variant-numeric:tabular-nums}
+@media(pointer:coarse) {
+ .touch-hotbar .hot-slot[data-skill-state=cooldown] .slot-readout {
+  top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);
+  font:700 15px/1 system-ui,sans-serif;padding:3px;background:#100e13ec;color:#fff5df;
+ }
+ .touch-hotbar .slot-readout small {font-size:8px}
+}
+@media(max-width:650px) and (max-height:420px) {
+ .hud .boss-hud {width:440px;top:8px}
+ .hud .boss-hud .boss-callout {font-size:21px}
+}
+@media(prefers-reduced-motion:reduce) {.hud .hud-meter i {transition:none}}
+/* Resource names precede the tracks, so colour is not the only distinction.
+   Preserve the health track, the avatar silhouette and the space for hints. */
+.hud .player-vitals .resource-row {
+ display:flex;align-items:center;gap:5px;width:93%;height:12px;
+}
+.hud .resource-row>span {
+ width:25px;flex:none;text-align:center;font:10px/1 system-ui,sans-serif;
+ letter-spacing:.07em;color:#eee1c4;text-shadow:0 1px 2px #080606;
+}
+.hud .player-vitals .resource-row .hud-meter {
+ width:auto;height:8px;margin:0;flex:1;
+}
+.hud .player-vitals .resource-row .hud-meter.mana {margin-right:12px}
+@media(pointer:coarse) {
+ .hud .boss-hud .boss-callout {
+  max-width:100%;white-space:normal;text-align:left;
+  font-size:clamp(15px,calc(11px / var(--stage-scale,1)),44px);
+ }
+ .hud .boss-heading strong {font-size:clamp(19px,calc(10px / var(--stage-scale,1)),35px)}
+}
+/* Key and touch targets should not move under a finger: the generic button's
+   one-pixel depressed transform is for menus. Use the rim for press feedback. */
+.touch-controls .touch-hotbar button:active:not(:disabled) {transform:none;border-color:#f1d498}

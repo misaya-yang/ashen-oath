@@ -108,6 +108,6 @@ it('a travelling mage spark freezes four fixed steps on a live target and none o
       return {hits,stopped,travelled};
     }finally{io.dispose();sim.dispose();}
   }
-  expect(cast(440)).toEqual({hits:1,stopped:2,travelled:true});
+  expect(cast(440)).toEqual({hits:1,stopped:4,travelled:true});
   expect(cast(555)).toEqual({hits:0,stopped:0,travelled:true});
 });

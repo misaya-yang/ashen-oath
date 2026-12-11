@@ -1,7 +1,9 @@
 import {useEffect,useMemo,type CSSProperties} from 'react';
 import {runtime,type UiState} from '../game/Runtime';
 import {keyLabel,remappable} from '../game/combat/bindings';
-import {boonOffers,chosenBoons,VAULT_BOONS,type VaultBoon} from '../data/vaultBoons';
+import {boonOffers,draftedBoons,edictGift,VAULT_BOONS,type VaultBoon} from '../data/vaultBoons';
+import {activeEdict,isEdictWave,pendingEdict} from '../data/delveEdicts';
+import type {Expedition} from '../domain/types';
 import './vault-draft.css';
 
 function sigil(id:VaultBoon):CSSProperties{
@@ -43,14 +45,30 @@ function BoonOffer({signature,native}:{signature:string;native:boolean}){
   </section>;
 }
 
+const edictNames={strike:'先斩',watch:'留灯'} as const;
+function EdictReadout({run,drafted,remaining}:{run:Expedition;drafted:readonly VaultBoon[];remaining?:number}){
+  if(!isEdictWave(run.delve))return null;
+  const outcome=pendingEdict(run);
+  const prize=(side:keyof typeof edictNames)=>VAULT_BOONS[edictGift(side,drafted)].name;
+  const hasFallen=!!run.slain[run.room]?.length;
+  const title=outcome==='missed'?'未夺契':outcome?edictNames[outcome]+'成契':'精英夺契';
+  const note=outcome==='missed'?'照常通行，无额外借契。':outcome?'下一波借「'+prize(outcome)+'」':
+     hasFallen?'把金字精英独留最后：借「'+prize('watch')+'」':'先单独斩金字精英：'+prize('strike')+'　／　独留最后：'+prize('watch');
+  return <aside className="endless-edict" data-endless-edict={outcome??(hasFallen?'hold':'open')} aria-label="无尽夺契">
+    <strong>{title}{remaining!==undefined&&remaining>0&&<small>　余敌 {remaining}</small>}</strong><span>{note}</span>
+  </aside>;
+}
+
 export function VaultDraft({view,native}:{view:UiState;native:boolean}){
   const run=view.campaign?.run;
   if(view.scene!=='Dungeon'||view.campaign?.route!=='dungeon'||!run?.delve||!view.combat||
     view.combat.player.dead||!view.focused||view.panels.length)return null;
-  const taken=chosenBoons(run);
+  const taken=draftedBoons(run);
+  const style=activeEdict(run),gift=style?edictGift(style,taken):undefined;
   const options=!view.combat.awakening&&!view.combat.hitstop&&runtime.campaign?.roomClear()?boonOffers(run):[];
-  return <>{taken.length>0&&<aside className="vault-boons" aria-label="本局赐福">
+  return <><EdictReadout run={run} drafted={taken} remaining={view.combat.encounter?.remaining}/>{(taken.length>0||gift)&&<aside className="vault-boons" aria-label="本局赐福">
     {taken.map(id=><span key={id} title={VAULT_BOONS[id].description}><i style={sigil(id)}/>{VAULT_BOONS[id].name}</span>)}
+    {gift&&<span className="edict-gift" data-edict-gift={gift} title={VAULT_BOONS[gift].description+' 仅本波生效。'}><i style={sigil(gift)}/>借 · {VAULT_BOONS[gift].name}<small>仅本波</small></span>}
   </aside>}
     {options.length>0&&<BoonOffer signature={options.join(',')} native={native}/>}
   </>;

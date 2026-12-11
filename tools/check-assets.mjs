@@ -193,6 +193,11 @@ function inventory(){
     assert.deepEqual([sheet.width,sheet.height],[cols*size,rows*size],'vault '+key+' sheet bounds');
     Object.assign(sheet,{frameWidth:size,frameHeight:size,frames});
   }
+  for(const role of ['swordsman','mage','paladin','assassin','guardian','priest','elementalist']){
+    const sheet=add('phaser','role-ink:'+role,'assets/overhaul/role-ink/'+role+'.webp','spritesheet');
+    assert.deepEqual([sheet.width,sheet.height],[768,512],role+' 职业笔触图集尺寸错误');
+    Object.assign(sheet,{frameWidth:256,frameHeight:256,frames:6});
+  }
   const registration='src/game/animation/discipline-frames.json',cells=json(registration);
   manifest.animationSources.push({path:registration,sha256:sha(file(registration))});
   for(const job of ['paladin','assassin','guardian','priest','elementalist']){
@@ -224,6 +229,10 @@ function inventory(){
   for(const key of Object.keys(catalog.classes))add('ui','select:'+key,key==='swordsman'?'assets/sprites_v2/hero_sword/ui/select.webp':'assets/characters/'+key+'-select.webp');
   for(const id of Object.keys(catalog.skills))add('ui','skill:'+id,'assets/skills/'+id+'.webp');
   add('ui','flask','assets/icon-flask.webp');
+  for(const id of ['swordsman','mage','paladin','assassin','guardian','priest','elementalist']){
+    const art=add('ui','overhaul:cutin:'+id,'assets/overhaul/cutin-'+id+'.webp');
+    assert.deepEqual([art.width,art.height],[1024,512],id+' 觉醒立绘尺寸错误');
+  }
   add('ui','vault:cover','assets/vault/ui/eclipse.webp');
   for(const mode of ['dungeon','endless','daily']){
     const track=add('ui','vault:route:'+mode,'assets/vault/ui/'+mode+'.webp');

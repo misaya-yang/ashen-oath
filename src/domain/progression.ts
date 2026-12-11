@@ -1,6 +1,7 @@
 import {migrateSkillSlots} from './skillSlots';
 import {professionLoadout} from '../data/professions';
 import {applyGear} from './gear';
+import {readArtWeave} from './artWeave';
 import {content} from '../data/content';
 import type {ClassId,Difficulty,PlayerLoadout} from '../shared/types';
 import type {CampaignState,SkillBook,Earnings,RootImprintId,RootImprintOption} from './types';
@@ -79,5 +80,8 @@ export function currentLoadout(st:CampaignState,training=false):PlayerLoadout{
       defense:Math.min(.55,(2*st.forge.armor+(armor.defense||0))/100),speed:263,staminaRegen:34*(1+((skills.long_breath||0)*.07)),
       manaRegen:id==='mage'?6.4:0,poise:1+(passives.poise||0)+(weapon.poiseBonus||0)}};
   const job=st.profession;
-  return applyGear(job?professionLoadout(base,job,st.professionBars?.[job]):base,st.gear);
+  const built=applyGear(job?professionLoadout(base,job,st.professionBars?.[job]):base,st.gear);
+  const weave=!training&&readArtWeave(st);
+  if(weave)built.artWeave=weave;
+  return built;
 }

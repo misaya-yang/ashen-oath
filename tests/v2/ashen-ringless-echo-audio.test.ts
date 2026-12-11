@@ -117,11 +117,11 @@ it('真终王同三旧脚印：提示和挥空不抢音，只有三处实际落�
 it('贴身引旧脚步反噬，真两圈后取消第三：只排实在的两次，不把反噬提示当落刀',()=>{
  const a=route('return');
  expect(a.hits).toEqual([]);
- expect(a.pulses.map(e=>e.t)).toEqual([408,458]);expect(a.marks).toHaveLength(3);
- expect(a.echoed.map(e=>e.t)).toEqual([458]);expect(a.frames[458].stagger).toBe(1.7);expect(a.frames[458].bossAct).not.toBe(rite);
+ expect(a.pulses.map(e=>e.t)).toEqual([415,465]);expect(a.marks).toHaveLength(3);
+ expect(a.echoed.map(e=>e.t)).toEqual([465]);expect(a.frames[465].stagger).toBe(1.7);expect(a.frames[465].bossAct).not.toBe(rite);
  for(const e of a.pulses){const p=a.frames[e.t];expect(Math.hypot((e.x!-p.bossX)/90,(e.y!-p.bossY)/49)).toBeLessThan(1);}
- expect(a.sounds.map(v=>[v.t,v.freq])).toEqual([[408,edge],[408,stone],[458,edge],[458,stone]]);
- expect(a.journal.some(e=>e.t===509&&e.moveId===rite&&e.phase==='pulse')).toBe(false);
+ expect(a.sounds.map(v=>[v.t,v.freq])).toEqual([[415,edge],[415,stone],[465,edge],[465,stone]]);
+ expect(a.journal.some(e=>e.t===516&&e.moveId===rite&&e.phase==='pulse')).toBe(false);
  const full=route('return',{...low,effects:true,reducedFlash:false,reducedShake:false}),muted=route('return',{...low,muted:true});
  expect(full.journal).toEqual(a.journal);expect(full.voices).toEqual(a.voices);
  expect(muted.journal).toEqual(a.journal);expect(muted.voices).toEqual([]);

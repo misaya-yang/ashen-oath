@@ -25,7 +25,8 @@ const play=(cfg:{dir?:-1|0|1;side?:number;lane?:number;high?:number;held?:boolea
  if(cfg.killed){e.dead=true;e.hp=0;}
  const tick=(lightPressed=false)=>sim.update(1/60,{...EMPTY_INPUT,x:cfg.dir??0,light:!!cfg.held||lightPressed,lightPressed});
  tick(!cfg.held);
- for(let i=0;i<15;i++)tick();
+ // The post-parry windup now spans ten frozen ticks and 200 ms of slow motion.
+ for(let i=0;i<34;i++)tick();
  const xs=sim.drainEvents();
  return {first:xs.find(x=>x.actorId==='player'&&x.type==='action'&&x.phase==='start'),
    contacts:xs.filter(x=>x.type==='hit'&&x.moveId==='mage_riposte').map(x=>x.targetId)};

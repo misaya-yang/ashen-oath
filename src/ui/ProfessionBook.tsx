@@ -1,3 +1,4 @@
+import {ArtWeaveBook} from './ArtWeave';
 import {useState} from 'react';
 import {PROFESSIONS,PROFESSION_RULES,type ProfessionId} from '../data/professions';
 import {professionBar} from '../domain/professionBars';
@@ -19,7 +20,7 @@ export function ProfessionBook({id}:{id:ProfessionId}){
       <h3>普攻 · {job.chain.length} 段</h3><p>{job.chain.map(strike=>strike.name).join(' → ')}</p>
       <small>按顺序轻点并松开两个方向，再按 {light} 施放任一招式，伤害提高 {Math.round((PROFESSION_RULES.manualDamage-1)*100)}%。</small>
     </aside>
-    <section><div className="discipline-list">{job.skills.map(art=>{
+    <section><ArtWeaveBook key={c.state.profession??c.state.classId} campaign={c}/><div className="discipline-list">{job.skills.map(art=>{
       const slot=keys.indexOf(art.id);
       return <button key={art.id} data-art={art.id} aria-pressed={art.id===skill.id}
         onClick={()=>setPicked(art.id)} className={art.id===skill.id?'selected':''}>

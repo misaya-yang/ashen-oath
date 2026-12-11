@@ -1,0 +1,30 @@
+{
+  "swordsman": {
+    "ability": "oath_wake",
+    "phases": [
+      "formation",
+      "volley",
+      "volley",
+      "volley",
+      "volley",
+      "finisher",
+      "dissolve"
+    ],
+    "introArt": true,
+    "errors": []
+  },
+  "mage": {
+    "ability": "falling_sun",
+    "phases": [
+      "formation",
+      "volley",
+      "volley",
+      "volley",
+      "volley",
+      "finisher",
+      "dissolve"
+    ],
+    "introArt": true,
+    "errors": []
+  }
+}

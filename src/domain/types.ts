@@ -24,6 +24,7 @@ export interface SkillBook {
 export interface Earnings { xp: number; runes: number; sp: number; drops: Record<string, number> }
 export interface Expedition {
   delve?:DelveRun;
+  returnHuntEdition?:1;
   chapterOneWaves?:true;
   chapterWaves?:true;
   id: string;

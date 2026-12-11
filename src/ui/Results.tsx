@@ -1,3 +1,5 @@
+import {newWeaveMilestones} from '../data/artWeaveRules';
+import {KeepsakeReturnHint} from './TownKeepsake';
 import {gearName,gearFromRun} from '../domain/gear';
 import type {CSSProperties} from 'react';
 import {content} from '../data/content';
@@ -15,6 +17,7 @@ const cue:CSSProperties={margin:'3px 0 8px',fontSize:11,lineHeight:1.55,color:'v
 export function Results({view}:{view:UiState}){
  const r=view.campaign?.result,c=runtime.campaign;if(!r||!c)return null;
  const d=c.currentDungeon()!,q=content.quests[r.mission],won=r.reason==='victory',paths=resultRoutes(c,r);
+ const newArts=newWeaveMilestones(r.entryLevel,r.level);
  const trial=c.isRootImprintTrialReceipt();
  const recovered=r.delve?gearFromRun(c.state.gear,r.runId):[];
  // A revisit only tells a new rescue if this run actually brought Xiaohe home.
@@ -35,6 +38,7 @@ export function Results({view}:{view:UiState}){
    <p>{d.name} · {reason}</p>
    {!trial&&<span className="result-grade" data-outcome={r.reason}>{r.grade}</span>}
    <p className="result-message">{r.delve?<>{r.delve.mode==='endless'?'已抵达第 '+r.delve.wave+' 波。':r.delveScore!==undefined?'每日积分 '+r.delveScore+'。':''}本次带回 {recovered.length} 件遗物。{c.state.run?.events.autoSalvaged?'行囊装满后，额外遗物已分解为材料。':'强化材料已收入行囊。'}</>:rootReplay?replayMessage:won?(c.questText(q.id)||q.report):trial?<>这趟只打了拾炭小径，收获照留，不计再次通关。<br/><span data-root-trial-record={used?'used':'unused'}>{trialOutcome}</span></>:'已获得的经验、烬魂与物品全部保留。回城整备或重开远征，由你决定。'}</p>
+   <KeepsakeReturnHint state={c.state} result={r}/>
   </div>
   <div className="result-detail" style={column}>
    <header style={{flexShrink:0}}><h2>{won?'此行所获':trial?'此行已获':'带回的行囊'}</h2><div className="result-header-actions">
@@ -45,7 +49,7 @@ export function Results({view}:{view:UiState}){
     <div className="reward-grid">
      <div><small>经验</small><strong>+{num(r.xp)}</strong><span>含结算奖励 {r.bonusXP}</span></div>
      <div><small>烬魂</small><strong>+{num(r.runes)}</strong><span>含结算奖励 {r.bonusRunes}</span></div>
-     <div><small>誓阶成长</small><strong>{r.entryLevel} <i>→</i> {r.level}</strong><span>获得 {r.sp} 悟点</span></div>
+     <div><small>誓阶成长</small><strong>{r.entryLevel} <i>→</i> {r.level}</strong><span>获得 {r.sp} 悟点</span>{newArts.length>0&&<small data-weave-earned>{newArts.join('；')}。回城打开招式书即可编排。</small>}</div>
     </div>
     {won&&d.id==='rootcourt'&&r.first?<RootImprintChoice/>:null}
     <div className="result-stats">

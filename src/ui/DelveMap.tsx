@@ -1,12 +1,16 @@
 import {useState} from 'react';
 import {content} from '../data/content';
-import {DELVE_MODES,getDailyDelve,type DelveMode,type DelveRecords} from '../data/delves';
+import {DELVE_BALANCE,DELVE_MODES,getDailyDelve,type DelveMode,type DelveRecords} from '../data/delves';
 import {runtime} from '../game/Runtime';
 import type {Difficulty} from '../shared/types';
 import {asset} from './components';
+import {VAULT_PRESETS} from '../data/vaultEnemies';
 
 const modes=Object.keys(DELVE_MODES) as DelveMode[];
 const headlines={dungeon:'暮灯尽头，守墓者静候',endless:'一层又一层，直到余火熄灭',daily:'星轨重合，今夜再赴旧约'};
+
+const roomTypes={combat:'遭遇',elite:'精英',treasure:'烛匣',event:'祭坛',boss:'首领'} as const;
+const modeBrief={dungeon:'七间房里，三次择福。带着自己的组合去挑战守墓者。',endless:'先杀哪一个，决定下一波能借到哪一招。撤离不会丢掉已入袋的收获。',daily:'先看今日路线，再选打法。同一个日期，可以反复挑战自己的纪录。'};
 
 export function DelveMap({difficulty,setDifficulty,records}:{
  difficulty:Difficulty;setDifficulty:(value:Difficulty)=>void;records?:DelveRecords;
@@ -18,7 +22,7 @@ export function DelveMap({difficulty,setDifficulty,records}:{
     <div className="delve-art" style={{backgroundImage:'linear-gradient(0deg,#090f19fa 0%,#090f19cb 24%,transparent 64%),url('+asset('vault/ui/'+mode+'.webp')+')'}}>
       <span className="eyebrow">地窟远征　 /　{DELVE_MODES[mode].name}</span>
       <h2>{headlines[mode]}</h2>
-      <p>击败精英和首领，收集遗物。回城后打开行囊，穿戴套装或强化至 +10。</p>
+      <p>{modeBrief[mode]}</p>
     </div>
     <nav aria-label="地窟模式">{modes.map(id=>{
       const entry=DELVE_MODES[id];
@@ -36,11 +40,17 @@ export function DelveMap({difficulty,setDifficulty,records}:{
     </div>
     <span className="eyebrow">远征准备</span><h2>{DELVE_MODES[mode].name}</h2>
     {mode==='daily'?<>
+      <p><b>今日守墓者　{VAULT_PRESETS.bosses[daily.boss].name}</b></p>
+      <p aria-label="今日路线">{daily.layout.map(kind=>roomTypes[kind]).join(' › ')}</p>
       {daily.affixes.map(a=><p key={a.id}><b>{a.name}</b>　{a.description}</p>)}
-      <p>今日最佳　{today?today.score+' 分 · '+Math.round(today.seconds)+' 秒':'尚未通关'}</p>
-    </>:mode==='endless'?<p>敌人的生命与伤害逐波增长。清场后可前往下一波，或按 Esc 结束远征。</p>:
-     <p>清场后从右侧光门前进。靠近烛匣或祭坛按交互键。击破首领架势后近身轻击，可触发处决。</p>}
-    <div className="mission-note"><small>地窟遗物</small><b>两件激活 · 四件强化</b><p>穿戴和强化仅在城镇开放。已有的委托进度会保留。</p></div>
+      <div className="mission-note"><small>本地纪录 · 只计通关</small><b>{today?today.score+' 分 · '+Math.round(today.seconds)+' 秒':'今日尚未通关'}</b><p>每击倒一名非援兵 +{DELVE_BALANCE.dailyScore.kills}，最高连击每段 +{DELVE_BALANCE.dailyScore.combo}；每秒 −{DELVE_BALANCE.dailyScore.secondPenalty}，每点受伤 −{DELVE_BALANCE.dailyScore.damagePenalty}。</p></div>
+    </>:mode==='endless'?<>
+      <p>第 3、6、9… 波遇精英，第 5、10、15… 波由首领镇守。清场后可深入，或从暂停菜单撤离。</p>
+      <div className="mission-note"><small>可选目标 · 精英夺契</small><b>先单独斩杀，或独留到最后</b><p>认准头顶带两条金字词缀的精英。先斩优先借「陨星」，留后优先借「寒径」，仅在下一波生效；已拥有则换一招。没夺到也能进下一波。</p></div>
+    </>:<>
+      <p>第 1、3、5 房清场后三选一，赐福能组合并持续到本趟结束。第 7 房迎战守墓者。</p>
+      <div className="mission-note"><small>地窟遗物</small><b>两件激活 · 四件强化</b><p>靠近烛匣或祭坛按交互键。回城后可以穿戴和强化遗物。</p></div>
+    </>}
    </div>
    <div className="dungeon-actions">
     <label className="field-label" htmlFor="delve-difficulty">远征难度{mode==='daily'?' · 每日固定':''}</label>

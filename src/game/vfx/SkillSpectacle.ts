@@ -2,10 +2,13 @@ import type Phaser from 'phaser';
 import {apparitions,apparitionsKey,finalFigures,skillProfile,type Apparition,type Signature} from './skillChoreography';
 import type {CombatEvent, Direction, VisualSettings} from '../../shared/types';
 
+import {castInk,fieldInk,volleyInk,type RoleInk} from './roleInk';
+
 export const SKILL_SPECTACLE='vault:crescendo';
 const PAINT={arc:0,phoenix:1,shadowCut:2,ice:3,lightning:4,stars:5,shield:6,
   rupture:7,verdict:8,tide:9,wraith:10,meteor:11} as const;
 type Cel=keyof typeof PAINT | Apparition;
+type Brush=Cel|RoleInk;
 const isApparition=(cel:Cel):cel is Apparition=>Object.hasOwn(apparitions,cel);
 const backup:Record<Apparition,keyof typeof PAINT>={
   wings:'verdict',raven:'wraith',glacier:'ice',citadel:'shield',volcano:'rupture',dragon:'tide',
@@ -57,15 +60,17 @@ interface Layer {
   dx:number;dy:number;angle:number;turn:number;growth:number;wake:boolean;taper:boolean;
 }
 
-/** Paint from committed combat receipts. A fixed pool shares two atlases.
+/** Paint from committed combat receipts. A fixed pool shares the world brushes and the current role's sheet.
  * Passing frames, pulse timing and projectile trajectories belong to combat. */
 export class SkillSpectacle {
   private readonly pool:Layer[]=[];
   private cursor=0;
   private readonly illustrated:boolean;
+  private readonly textures:Phaser.Textures.TextureManager;
   private openingArc:string|undefined;
 
   constructor(scene:Phaser.Scene){
+    this.textures=scene.textures;
     this.illustrated=scene.textures.exists(apparitionsKey);
     for(let i=0;i<40;i++){
       const image=scene.add.image(0,0,SKILL_SPECTACLE,0).setName('skill:painted-beat').setVisible(false);
@@ -73,13 +78,23 @@ export class SkillSpectacle {
     }
   }
 
-  private add(cel:Cel,x:number,y:number,width:number,height:number,life:number,opacity:number,
+  private loaded(mark:RoleInk|undefined):RoleInk|undefined{
+    return mark&&this.textures.exists(mark.texture)?mark:undefined;
+  }
+
+  private add(cel:Brush,x:number,y:number,width:number,height:number,life:number,opacity:number,
     dir:Direction,depth=behindActors,angle=0,dx=0,dy=0,growth=.20,delay=0,turn=0,wake=false):void{
     const layer=this.pool[this.cursor];this.cursor=(this.cursor+1)%this.pool.length;
     layer.age=-delay;layer.life=life;layer.x=x;layer.y=y;layer.width=width;layer.height=height;
     layer.opacity=opacity;layer.dx=dx;layer.dy=dy;layer.angle=angle;
     layer.turn=turn;layer.growth=growth;layer.wake=wake;
-    if(isApparition(cel)){
+    if(typeof cel!=='string'){
+      layer.image.setTexture(cel.texture,cel.frame);
+      // These drawings are square compositions, not stretchable particle
+      // masks. Preserve the emblem and transparent edges even in a long wake.
+      const ratio=clamp(width/height,.80,1.25),extent=Math.min(Math.max(width,height),Math.min(width,height)*1.55);
+      layer.width=extent*Math.sqrt(ratio);layer.height=extent/Math.sqrt(ratio);
+    }else if(isApparition(cel)){
       if(this.illustrated)layer.image.setTexture(apparitionsKey,apparitions[cel]);
       else layer.image.setTexture(SKILL_SPECTACLE,PAINT[backup[cel]]);
     }else layer.image.setTexture(SKILL_SPECTACLE,PAINT[cel]);
@@ -89,49 +104,56 @@ export class SkillSpectacle {
 
   /** World-scale silhouettes sit just behind combatants. Thin moving edges
    * and contact flecks can cross in front without hiding the next windup. */
-  private opening(profile:Signature,x:number,y:number,dir:Direction):void{
-    const c=profile.figure,s=profile.scale??1;
+  private opening(id:string,profile:Signature,x:number,y:number,dir:Direction):void{
+    const c=profile.figure,s=profile.scale??1,lead=this.loaded(castInk[id])??c;
     switch(profile.opening){
       case 'ascent':
-        this.add(c,x+dir*112,y-124,279*s,350*s,.37,.97,dir,behindActors,-dir*.48,45*dir,-60,.23,0,dir*.55);
+        this.add(lead,x+dir*112,y-124,279*s,350*s,.37,.97,dir,behindActors,-dir*.48,45*dir,-60,.23,0,dir*.55);
         this.add(c,x+dir*150,y-128,183,342,.28,.58,dir,aboveActors,dir*.21,32*dir,-119,.10,.05,-dir*.25);
         break;
       case 'sweep':
-        this.add(c,x+dir*112,y-77,355*s,183*s,.33,.96,dir,behindActors,-dir*.35,dir*54,-26,.30,0,dir*.57);
+        this.add(lead,x+dir*112,y-77,355*s,183*s,.33,.96,dir,behindActors,-dir*.35,dir*54,-26,.30,0,dir*.57);
         this.add(c,x+dir*113,y-59,314*s,75*s,.25,.82,dir,aboveActors,-dir*.08,dir*89,7,.34,.038);
         break;
       case 'gate':
-        this.add(c,x,y-153*s,420*s,366*s,.76,.94,dir,behindActors,0,0,-35,.15);
+        this.add(lead,x,y-153*s,420*s,366*s,.76,.94,dir,behindActors,0,0,-35,.15);
         this.add('verdict',x,y-79,320*s,180*s,.44,.61,dir,aboveActors,0,0,-18,.27,.062);
         break;
       case 'flight':
-        this.add(c,x+dir*78,y-105,306*s,185*s,.39,.90,dir,behindActors,-dir*.22,dir*154,-16,.30,0,dir*.17);
+        this.add(lead,x+dir*78,y-105,306*s,185*s,.39,.90,dir,behindActors,-dir*.22,dir*154,-16,.30,0,dir*.17);
         break;
       case 'crest':
-        this.add(c,x+dir*105,y-120,358,293,.48,.94,dir,behindActors,.15*dir,dir*146,-30,.21,0,-dir*.28);
-        this.add('tide',x+dir*146,y-35,413,113,.41,.76,dir,aboveActors,-dir*.07,dir*88,-6,.20,.034);
+        // The sword's water dragon is already a signature. Ink its forward
+        // crest rather than erasing the creature to make room for new art.
+        if(id==='reed_wave'&&typeof lead!=='string'){
+          this.add(c,x+dir*105,y-120,358,293,.48,.91,dir,behindActors,.15*dir,dir*146,-30,.21,0,-dir*.28);
+          this.add(lead,x+dir*137,y-65,322,192,.41,.92,dir,aboveActors,-dir*.17,dir*91,-8,.22,.016,dir*.20);
+        }else{
+          this.add(lead,x+dir*105,y-120,358,293,.48,.94,dir,behindActors,.15*dir,dir*146,-30,.21,0,-dir*.28);
+          this.add('tide',x+dir*146,y-35,413,113,.41,.76,dir,aboveActors,-dir*.07,dir*88,-6,.20,.034);
+        }
         break;
       case 'spiral':
         for(let i=0;i<2;i++){
-          this.add(c,x+dir*57,y-84,261,258,.34,.83,dir,behindActors,i*Math.PI,dir*62,0,.24,i*.047,dir*1.33);
+          this.add(i===0?lead:c,x+dir*57,y-84,261,258,.34,.83,dir,behindActors,i*Math.PI,dir*62,0,.24,i*.047,dir*1.33);
         }
         break;
       case 'pounce':
-        this.add(c,x+dir*54,y-65,313,143,.29,.88,dir,behindActors,-dir*.23,dir*159,1,.38,0,dir*.25);
+        this.add(lead,x+dir*54,y-65,313,143,.29,.88,dir,behindActors,-dir*.23,dir*159,1,.38,0,dir*.25);
         break;
       case 'twin':
-        this.scissor(c,x+dir*105,y,dir,178);
+        this.scissor(c,x+dir*105,y,dir,178,lead);
         break;
       case 'conjure':
-        this.add(c,x+dir*52,y-113,211,240,.33,.78,dir,behindActors,-dir*.34,dir*53,-44,.23,0,dir*.25);
+        this.add(lead,x+dir*52,y-113,211,240,.33,.78,dir,behindActors,-dir*.34,dir*53,-44,.23,0,dir*.25);
         break;
       case 'mantle':
-        this.add(c,x+dir*32,y-93,251,259,.55,.83,dir,behindActors,.13*dir,dir*20,-13,.27);
+        this.add(lead,x+dir*32,y-93,251,259,.55,.83,dir,behindActors,.13*dir,dir*20,-13,.27);
         this.add(c,x+dir*48,y-78,124,213,.38,.45,dir,aboveActors,.06*dir,dir*17,0,.16,.08);
         break;
       case 'shards':
         for(let i=-1;i<=1;i++){
-          this.add(c,x+dir*66,y-79+i*28,206,80,.26,.77,dir,behindActors,dir*(i*.32-.08),dir*84,i*41,.25,(i+1)*.029);
+          this.add(i===0?lead:c,x+dir*66,y-79+i*28,206,80,.26,.77,dir,behindActors,dir*(i*.32-.08),dir*84,i*41,.25,(i+1)*.029);
         }
         break;
       case 'inferno':
@@ -141,29 +163,30 @@ export class SkillSpectacle {
     }
   }
 
-  private scissor(c:Cel,x:number,y:number,dir:Direction,r:number):void{
-    this.add(c,x-dir*20,y-95,r*2.16,r*.68,.33,.99,dir,aboveActors,-.63*dir,dir*37,-21,.16);
+  private scissor(c:Cel,x:number,y:number,dir:Direction,r:number,lead:Brush=c):void{
+    this.add(lead,x-dir*20,y-95,r*2.16,r*.68,.33,.99,dir,aboveActors,-.63*dir,dir*37,-21,.16);
     this.add(c,x+dir*13,y-111,r*2.28,r*.77,.37,.92,dir,behindActors,.61*dir,-dir*27,26,.18,.048);
   }
 
   private terrain(event:CombatEvent,profile:Signature,x:number,y:number,dir:Direction):boolean{
     const c=profile.figure,k=event.kind,r=clamp(event.radius??160,109,k==='beam'?540:255),beat=Number(event.data?.beat??1);
     const flood=event.phase==='burst',side:Direction=beat%2===0?(dir>0?-1:1):dir;
+    const ink=this.loaded(fieldInk[event.moveId??'']);
     switch(profile.arrival){
       case 'glacier':{
         // Grow from the floor. Fronts are scheduled by combat, not by a
         // second timer in the renderer. A cancelled front leaves no image.
         const height=r*1.91;
-        this.add('glacier',x,y-59,r*1.92,height,.55,.97,dir,behindActors,.085*dir,dir*16,65-height*.43,.13);
+        this.add(ink??'glacier',x,y-59,r*1.92,height,.55,.97,dir,behindActors,.085*dir,dir*16,65-height*.43,.13);
         this.add('ice',x-dir*17,y-29,2.15*r,109,.34,.71,dir,aboveActors,.035*dir,dir*23,-18,.16,.021);
         return true;
       }
       case 'fault':
-        this.add('rupture',x,y-48,2.18*r,r*.94,.43,.96,dir,behindActors,.05*dir,dir*27,-27,.18);
+        this.add(ink??'rupture',x,y-48,2.18*r,r*.94,.43,.96,dir,behindActors,.05*dir,dir*27,-27,.18);
         this.add('shield',x,y-82,r*1.36,r*1.45,.34,.72,dir,behindActors,dir*.23,dir*28,-73,.16,.032);
         return true;
       case 'volcano':
-        this.add('volcano',x,y-75,r*2.09,r*1.59,.48,.97,dir,behindActors,dir*.08,dir*9,-46,.21);
+        this.add(ink??'volcano',x,y-75,r*2.09,r*1.59,.48,.97,dir,behindActors,dir*.08,dir*9,-46,.21);
         this.add('rupture',x,y-17,r*2.25,r*.59,.35,.78,dir,aboveActors,0,dir*19,-4,.19,.035);
         return true;
       case 'sunwheel':
@@ -176,13 +199,13 @@ export class SkillSpectacle {
           this.scissor(c,x,y,dir,r*1.14);
           this.add('raven',x-dir*22,y-118,r*1.8,r*1.5,.43,.91,dir,behindActors,-.26*dir,dir*72,-82,.14);
         }else if(final&&dark){
-          this.add('stars',x,y-114,r*2.33,r*1.77,.52,.98,dir,behindActors,0,0,-52,.18,0,1.1);
+          this.add(ink??'stars',x,y-114,r*2.33,r*1.77,.52,.98,dir,behindActors,0,0,-52,.18,0,1.1);
           this.add('lightning',x,y-163,r*1.12,403,.37,.89,dir,aboveActors,0,0,-9,.23,.028);
         }else if(final){
           this.add('wings',x,y-147,r*2.02,r*1.64,.54,.94,dir,behindActors,0,0,-51,.2);
         }else{
           const wide=r*(dark?2.27:2.02),height=r*(dark?1.26:.75);
-          this.add(c,x,y-height*.39,wide,height,dark?.41:.31,.85,side,behindActors,
+          this.add(ink??c,x,y-height*.39,wide,height,dark?.41:.31,.85,side,behindActors,
             dark?beat*.86:side*.22,0,-15,dark?-.37:.09,0,dark?.98:side*.56);
           this.add(dark?'stars':c,x+side*r*.47,y-65,r*1.18,r*.53,.29,.66,side,aboveActors,
             side*-.28,-side*r*.42,18,-.19,.025,side*.68);
@@ -190,7 +213,7 @@ export class SkillSpectacle {
         return true;
       }
       case 'fall':
-        this.add(c,x,y-142,r*1.82,r*1.76,.40,.92,side,behindActors,-side*.17,side*21,66,.17);
+        this.add(ink??c,x,y-142,r*1.82,r*1.76,.40,.92,side,behindActors,-side*.17,side*21,66,.17);
         this.add('rupture',x,y-23,r*2.28,r*.87,.34,.78,side,aboveActors,0,0,-6,.22,.05);
         return true;
       case 'thunderhead':
@@ -201,12 +224,12 @@ export class SkillSpectacle {
         }
         return true;
       case 'column':
-        this.add('wings',x,y-128,r*2.11,r*1.97,.49,.95,dir,behindActors,0,0,-46,.16);
+        this.add(ink??'wings',x,y-128,r*2.11,r*1.97,.49,.95,dir,behindActors,0,0,-46,.16);
         this.add('verdict',x,y-140,r*1.7,366,.33,.79,dir,aboveActors,dir*.08,0,-42,.14,.037);
         return true;
       case 'aegis':
         if(k==='ward')return false;
-        this.add('citadel',x,y-103,r*1.99,r*1.61,.51,.93,dir,behindActors,0,0,-50,.18);
+        this.add(ink??'citadel',x,y-103,r*1.99,r*1.61,.51,.93,dir,behindActors,0,0,-50,.18);
         this.add('shield',x,y-67,r*1.7,r*.83,.29,.67,dir,aboveActors,0,dir*23,5,.31);
         return true;
       case 'ember':
@@ -222,12 +245,12 @@ export class SkillSpectacle {
         this.add('shadowCut',x,y-88,221,276,.29,.78,dir,aboveActors,-dir*.47,dir*37,-46,.2);
         return true;
       case 'twin':
-        this.add('arc',x+dir*r*.48,y-80,r*1.09,131,.35,.93,dir,aboveActors,dir*.09,dir*25,0,.11);
+        this.add(ink??'arc',x+dir*r*.48,y-80,r*1.09,131,.35,.93,dir,aboveActors,dir*.09,dir*25,0,.11);
         this.add('verdict',x+dir*r*.63,y-113,248,312,.32,.84,dir,behindActors,dir*.14,0,-27,.15);
         return true;
       case 'banner':
         if(k!=='ring')return false;
-        this.add('phoenix',x,y-96,r*2.19,r*1.51,.61,.87,dir,behindActors,-dir*.19,0,-76,.21);
+        this.add(ink??'phoenix',x,y-96,r*2.19,r*1.51,.61,.87,dir,behindActors,-dir*.19,0,-76,.21);
         return true;
       case 'frost':
         if(k!=='frost-step-wake')return false;
@@ -302,9 +325,20 @@ export class SkillSpectacle {
       const tall=vertical.has(volleyCel);
       const nx=at(x+(tall?side*r*.31:0));
       const w=r*(tall?1.08:1.74),h=tall?389:Math.max(239,w/2.22);
-      this.add(volleyCel,nx,y-h*.45,w,h,.27,.73,side,
-        behindActors,tall?-.12*side:.17*side,tall?0:side*33,-13,tall?.08:.20,0,.10,true);
-      this.add(secondary,at(x+side*r*.48),y-76,r*.55,114,.23,.44,dir,aboveActors,.31*side,0,-26,.22,.044,0,true);
+      const role=volleyInk(event.moveId??'',beat,event.element);
+      if(role&&this.loaded(role.cell)){
+        // A broad, softer perimeter keeps an awakening world-scale. The
+        // authoritative gesture sits at the real strike; still only two layers.
+        const g=role.gesture;
+        this.add(volleyCel,nx,y-h*.44,w*.91,h*.91,.27,.46,side,
+          behindActors,tall?-.12*side:.17*side,tall?0:side*33,-13,tall?.08:.20,0,.10,true);
+        this.add(role.cell,at(x),y-g.height,g.size*1.05,g.size*1.05,.32,.97,side,behindActors+1,g.angle*side,
+          g.advance*side,g.lift,.10,0,g.turn*side,true);
+      }else{
+        this.add(volleyCel,nx,y-h*.45,w,h,.27,.73,side,
+          behindActors,tall?-.12*side:.17*side,tall?0:side*33,-13,tall?.08:.20,0,.10,true);
+        this.add(secondary,at(x+side*r*.48),y-76,r*.55,114,.23,.44,dir,aboveActors,.31*side,0,-26,.22,.044,0,true);
+      }
       return true;
     }
     const image=finalFigures[event.moveId??''];
@@ -332,7 +366,7 @@ export class SkillSpectacle {
       if(event.kind==='awakening')return this.awakening(event,x,y,dir,arenaWidth);
       if(event.phase==='strike'){
         if(chainArts.has(id))this.openingArc=id;
-        if(profile?.opening){this.opening(profile,x,y,dir);return true;}
+        if(profile?.opening){this.opening(id,profile,x,y,dir);return true;}
         const cue=strikes[id];
         if(cue){this.melee(cue,x,y,dir);return true;}
       }

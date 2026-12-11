@@ -15,6 +15,8 @@ class GameAssetServer(ThreadingHTTPServer):
     # A scene transition can queue both Phaser textures and React images
     # before the previous screen's sockets have closed.
     request_queue_size = 64
+    daemon_threads = True
+    allow_reuse_address = True
 
 
 class GameRequestHandler(SimpleHTTPRequestHandler):
@@ -22,6 +24,14 @@ class GameRequestHandler(SimpleHTTPRequestHandler):
     # Close idle keep-alives so old tabs cannot hold worker threads forever.
     protocol_version = 'HTTP/1.1'
     timeout = 12
+    extensions_map = {
+        **SimpleHTTPRequestHandler.extensions_map,
+        '.webp': 'image/webp',
+        '.woff': 'font/woff',
+        '.woff2': 'font/woff2',
+        '.ogg': 'audio/ogg',
+        '.mp3': 'audio/mpeg',
+    }
 
     def translate_path(self, path):
         root = Path(self.directory).resolve()

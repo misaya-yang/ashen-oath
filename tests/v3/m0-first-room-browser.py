@@ -75,7 +75,7 @@ def play(page, address, output):
         set_keys(set())
 
     go(344, 438)
-    page.keyboard.press('KeyG')
+    page.keyboard.press('KeyE')
     advance(page, 120)
     page.locator('[data-accept="q1"]').click()
     advance(page, 65)
@@ -105,10 +105,14 @@ def play(page, address, output):
     for step in range(400):
         s = snap(page)['combat']
         p = s['player']
-        assert not p['dead']
+        assert not p['dead'], {'step': step, 'enemies': s['enemies'], 'player': p}
         enemies = [e for e in s['enemies'] if not e['dead']]
         if not enemies:
-            break
+            if s['complete']:
+                break
+            set_keys(set())
+            advance(page, 65)
+            continue
         e = min(enemies, key=lambda e: abs(e['x']-p['x'])+1.3*abs(e['y']-p['y']))
         dx, dy = e['x']-p['x'], e['y']-p['y']
         wanted = set()
@@ -116,18 +120,24 @@ def play(page, address, output):
             wanted.add('KeyD' if dx > 0 else 'KeyA')
         if abs(dy) > 17:
             wanted.add('KeyS' if dy > 0 else 'KeyW')
-        if abs(dx) < 123 and abs(dy) < 42:
-            wanted.add('KeyJ')
         set_keys(wanted)
-        if 'KeyJ' in wanted and step % 27 == 8 and (p.get('cooldowns', {}).get('cinder_slash') or 0) == 0:
+        skills = p.get('cooldowns') or {}
+        if p['hp'] < p['maxHp'] * .54 and p['flasks'] > 0 and not skills.get('heal'):
             page.keyboard.press('KeyQ')
+        elif abs(dy) < 29 and abs(dx) < 200 and p['dir'] * dx >= 0:
+            if not p.get('action') and not skills.get('reed_wave') and abs(dx) > 100:
+                page.keyboard.press('KeyP')
+            elif not p.get('action') and not skills.get('cinder_slash') and abs(dx) < 128:
+                page.keyboard.press('KeyU')
+            elif abs(dx) < 132:
+                page.keyboard.press('KeyJ')
         advance(page, 65)
     set_keys(set())
     advance(page, 120)
     s = snap(page)
     assert s['combat']['complete'], s['combat']
     slayed = sorted(s['campaign']['run']['slain']['path'])
-    assert slayed == ['path/mob0', 'path/mob1'], slayed
+    assert slayed == [f'path/mob{i}' for i in range(6)], slayed
     earned = s['campaign']['run']['earned']
     hp = s['combat']['player']['hp']
     page.screenshot(path=str(output / 'first-room-clear.jpg'), type='jpeg', quality=92)
@@ -135,7 +145,7 @@ def play(page, address, output):
     go(s['combat']['width'] - 103, 449, 8, 8)
     s = snap(page)
     if s['campaign']['run']['room'] == 'path':
-        page.keyboard.press('KeyG')
+        page.keyboard.press('KeyE')
     advance(page, 550)
     s = snap(page)
     assert s['campaign']['run']['room'] == 'kiln', s.get('interaction')

@@ -1,0 +1,88 @@
+// Cast notes belong to the attack, never the target: an empty cast still has a
+// release, while contact, guard and break have their own simulation receipts.
+import type {CombatEvent} from '../../shared/types';
+type Tone=readonly [from:number,to:number,seconds:number,gain:number,wave:OscillatorType,delay?:number];
+type Sweep=readonly [from:number,to:number,seconds:number,gain:number,quality:number];
+export type CombatCue=Readonly<{tones?:readonly Tone[];sweep?:Sweep}>;
+type Wake=Readonly<{formation:CombatCue;volley:readonly CombatCue[];finisher:CombatCue}>;
+
+// Small phone/laptop speakers need a midrange body, not just a sub kick.
+// Each release has at most two pitched voices plus one filtered noise voice.
+const fire:CombatCue={sweep:[530,1940,.135,.19,.81],tones:[[173,81,.12,.12,'triangle']]};
+const ice:CombatCue={tones:[[1613,1477,.15,.14,'sine'],[2689,2301,.082,.066,'sine',.028]]};
+const lightning:CombatCue={sweep:[3860,750,.044,.22,1.4],tones:[[786,141,.069,.091,'sawtooth']]};
+const awakenings:Readonly<Record<string,Wake>>={
+  oath_wake:{ // Exposed steel: an upward draw, four alternating blade angles, a long cut.
+    formation:{sweep:[910,3470,.24,.20,1.6],tones:[[707,1118,.28,.137,'triangle'],[1584,1662,.22,.056,'sine',.044]]},
+    volley:[{sweep:[3710,890,.091,.21,1.65],tones:[[1241,510,.074,.112,'triangle']]},
+      {sweep:[1490,3280,.098,.205,1.5],tones:[[1057,745,.081,.114,'triangle']]}],
+    finisher:{sweep:[4170,690,.25,.24,1.2],tones:[[1337,778,.225,.15,'triangle'],[307,188,.22,.12,'sine',.017]]}
+  },
+  falling_sun:{ // Falling star: air opens, the comet's whistle descends, then burns out.
+    formation:{sweep:[520,2350,.36,.22,.74],tones:[[237,683,.39,.19,'sine']]},
+    volley:[{sweep:[2240,480,.154,.19,.73],tones:[[867,239,.164,.135,'sine']]}],
+    finisher:{sweep:[1780,184,.34,.28,.8],tones:[[732,99,.29,.19,'sine'],[199,67,.26,.15,'triangle',.042]]}
+  },
+  paladin_awakening:{ // A struck bronze peal, with an inharmonic upper partial rather than a pad.
+    formation:{tones:[[371,368,.43,.175,'sine'],[1007,985,.30,.122,'sine',.009]]},
+    volley:[{tones:[[556,550,.16,.155,'sine'],[1433,1398,.097,.089,'sine']]},
+      {tones:[[743,737,.153,.132,'sine'],[1987,1900,.089,.077,'sine']]}],
+    finisher:{sweep:[2210,670,.087,.17,1.3],tones:[[278,272,.46,.22,'sine'],[759,723,.39,.138,'sine']]}
+  },
+  assassin_awakening:{ // Very close, dry double cut. The real ambush direction picks the side.
+    formation:{sweep:[4450,1260,.085,.22,1.7],tones:[[2231,979,.052,.103,'triangle',.067]]},
+    volley:[{sweep:[3840,1120,.053,.228,1.8],tones:[[1921,712,.047,.12,'triangle',.042]]}],
+    finisher:{sweep:[4690,1080,.10,.24,1.62],tones:[[2447,829,.073,.128,'triangle',.037],[1549,427,.093,.106,'triangle',.095]]}
+  },
+  guardian_awakening:{ // Tight low-mid shield plates lock together; no long bell sustain.
+    formation:{sweep:[875,225,.11,.24,1.42],tones:[[302,157,.105,.18,'triangle'],[231,106,.15,.134,'triangle',.085]]},
+    volley:[{sweep:[686,210,.09,.225,1.34],tones:[[255,122,.11,.171,'triangle']]}],
+    finisher:{sweep:[910,133,.182,.255,1.11],tones:[[296,92,.245,.213,'triangle'],[167,83,.146,.149,'sine',.052]]}
+  },
+  priest_awakening:{ // Loose chain links before the hammer's lower, unstable ring.
+    formation:{sweep:[2140,1010,.165,.16,2.15],tones:[[1171,907,.077,.122,'triangle'],[859,644,.108,.131,'triangle',.094]]},
+    volley:[{sweep:[1880,357,.13,.216,1.67],tones:[[392,131,.15,.173,'triangle']]},
+      {sweep:[2225,522,.09,.195,1.83],tones:[[549,181,.13,.154,'triangle',.028]]}],
+    finisher:{sweep:[1670,201,.23,.228,1.3],tones:[[406,113,.32,.198,'triangle'],[249,151,.253,.124,'sine',.073]]}
+  },
+  elementalist_awakening:{ // Gameplay supplies fire / frost / lightning; don't fake the cycle on a timer.
+    formation:{tones:[[417,831,.26,.122,'sine'],[1247,836,.32,.117,'triangle',.035]]},
+    volley:[fire],
+    finisher:{sweep:[3280,1110,.16,.19,.88],tones:[[831,416,.29,.142,'sine'],[313,416,.34,.154,'triangle',.033]]}
+  },
+};
+export function awakeningCue(e:CombatEvent):CombatCue|undefined{
+  if(e.type!=='action'||e.actorId!=='player'||e.kind!=='awakening'||!e.moveId||!Object.hasOwn(awakenings,e.moveId))return;
+  const voice=awakenings[e.moveId];
+  if(e.phase==='formation'||e.phase==='finisher')return voice[e.phase];
+  if(e.phase!=='volley')return;
+  if(e.moveId==='elementalist_awakening')return e.element==='lightning'?lightning:e.element==='frost'||e.element==='ice'?ice:fire;
+  const beat=e.data?.beat;
+  return voice.volley[typeof beat==='number'&&Number.isInteger(beat)&&beat>=0?beat%voice.volley.length:0];
+}
+
+// All three use the same gather→release combat handler, not the same instrument.
+export const collapseCasts:Readonly<Record<string,CombatCue>>={
+  paladin_vortex:{tones:[[468,465,.225,.121,'sine'],[1255,1143,.154,.074,'sine']],sweep:[935,1840,.120,.126,1.2]},
+  assassin_lotus:{tones:[[2185,652,.057,.103,'triangle',.051]],sweep:[3590,995,.071,.191,1.54]},
+  elementalist_well:{tones:[[691,231,.245,.131,'sine'],[344,225,.215,.084,'triangle',.025]]},
+};
+
+// Replace (do not add to) the generic body-tail on confirmed promoted normals.
+// Primary wound, guard, break and target material remain independent layers.
+const hands:Readonly<Record<string,CombatCue>>={
+  paladin:{sweep:[1837,621,.068,.158,1.4],tones:[[759,627,.104,.089,'sine']]},
+  assassin:{sweep:[3025,1008,.048,.179,1.65],tones:[[1397,489,.047,.087,'triangle',.017]]},
+  guardian:{sweep:[833,293,.086,.187,1.23],tones:[[253,114,.104,.126,'triangle']]},
+  priest:{sweep:[1535,329,.107,.165,1.79],tones:[[467,147,.136,.116,'triangle',.024]]},
+};
+export function normalContactCue(e:CombatEvent):CombatCue|undefined{
+  if(e.type!=='hit'||e.actorId!=='player'||!e.moveId||!e.targetId||e.targetId==='player'||
+     typeof e.amount!=='number'||!(e.amount>0)||!Number.isFinite(e.amount)||e.data?.secondary||
+     e.data?.blocked||e.data?.impact==='guard'||e.data?.impact==='break'||e.data?.earnedBreak)return;
+  const split=e.moveId.indexOf('_normal_');
+  if(split===-1)return;
+  const hand=e.moveId.slice(0,split);
+  if(hand==='elementalist')return e.element==='lightning'?lightning:e.element==='frost'||e.element==='ice'?ice:e.element==='fire'?fire:undefined;
+  return Object.hasOwn(hands,hand)?hands[hand]:undefined;
+}

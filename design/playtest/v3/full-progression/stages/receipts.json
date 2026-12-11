@@ -1,0 +1,177 @@
+{
+  "baselineNative": {
+    "build": "C3vcnv4D",
+    "ordinaryDoor": "kiln",
+    "pathWaves": [
+      0,
+      1
+    ]
+  },
+  "candidateNative": [
+    {
+      "build": "ComZ9A3l",
+      "dungeon": "rootcourt",
+      "fixture": "cxrp-swordsman-post-q5-ending-gate",
+      "path": [
+        "path",
+        "return-hunt",
+        "chief"
+      ],
+      "pathWaves": [
+        0,
+        1
+      ],
+      "huntWaves": [
+        0,
+        1
+      ],
+      "tactic": "上下两巷的弓手隔开站；先切一侧，再绕过守根卫。",
+      "huntKills": 5,
+      "cacheMaterial": 2
+    },
+    {
+      "build": "ComZ9A3l",
+      "dungeon": "belltower",
+      "fixture": "cxrp-swordsman-native-ending",
+      "path": [
+        "market",
+        "script",
+        "return-hunt",
+        "chief"
+      ],
+      "pathWaves": [
+        0,
+        1,
+        2
+      ],
+      "huntWaves": [
+        0,
+        1
+      ],
+      "tactic": "提炉者在卫兵身后起咒，穿过盾侧比顶着盾硬砍快。",
+      "huntKills": 4,
+      "cacheMaterial": 2
+    },
+    {
+      "build": "ComZ9A3l",
+      "dungeon": "tidalwell",
+      "fixture": "cxrp-swordsman-native-ending",
+      "path": [
+        "steps",
+        "return-hunt",
+        "chief"
+      ],
+      "pathWaves": [
+        0,
+        1,
+        2
+      ],
+      "huntWaves": [
+        0,
+        1
+      ],
+      "tactic": "鱼叉分守两端；趁第二批浮出前，换到缆绳另一侧。",
+      "huntKills": 4,
+      "cacheMaterial": 2
+    },
+    {
+      "build": "ComZ9A3l",
+      "dungeon": "bonepass",
+      "fixture": "cxrp-swordsman-native-ending",
+      "path": [
+        "trench",
+        "ribs",
+        "return-hunt",
+        "chief"
+      ],
+      "pathWaves": [
+        0,
+        1,
+        2
+      ],
+      "huntWaves": [
+        0,
+        1
+      ],
+      "tactic": "奔兽从上下两线冲来。让开一道冲锋，再追低飞的翼龙。",
+      "huntKills": 5,
+      "cacheMaterial": 2
+    },
+    {
+      "build": "ComZ9A3l",
+      "dungeon": "sunworks",
+      "fixture": "cxrp-swordsman-native-ending",
+      "path": [
+        "lift",
+        "return-hunt",
+        "chief"
+      ],
+      "pathWaves": [
+        0,
+        1,
+        2
+      ],
+      "huntWaves": [
+        0,
+        1
+      ],
+      "tactic": "第一班弩卫守着远端；巨卫从近侧进场，不要缩在同一条轨道上。",
+      "huntKills": 5,
+      "cacheMaterial": 2
+    },
+    {
+      "build": "ComZ9A3l",
+      "dungeon": "hollowthrone",
+      "fixture": "cxrp-swordsman-native-ending",
+      "path": [
+        "namegate",
+        "court",
+        "return-hunt",
+        "chief"
+      ],
+      "pathWaves": [
+        0,
+        1,
+        2
+      ],
+      "huntWaves": [
+        0,
+        1,
+        2
+      ],
+      "tactic": "游影先拦路，禁军与观星者最后一同进场。把大招留给第三拨。",
+      "huntKills": 6,
+      "cacheMaterial": 2
+    }
+  ],
+  "totalHuntEnemies": 29,
+  "totalHuntPacks": 13,
+  "baseCount": {
+    "rootcourt": 4,
+    "sevenbridge": 3,
+    "belltower": 5,
+    "waxarchive": 3,
+    "tidalwell": 5,
+    "lastferry": 3,
+    "bonepass": 5,
+    "bannertrail": 4,
+    "sunworks": 5,
+    "axleworks": 3,
+    "hollowthrone": 5,
+    "unsigned": 3
+  },
+  "reachableAfterFirstClears": {
+    "rootcourt": 5,
+    "sevenbridge": 3,
+    "belltower": 6,
+    "waxarchive": 3,
+    "tidalwell": 6,
+    "lastferry": 3,
+    "bonepass": 6,
+    "bannertrail": 4,
+    "sunworks": 6,
+    "axleworks": 3,
+    "hollowthrone": 6,
+    "unsigned": 3
+  }
+}

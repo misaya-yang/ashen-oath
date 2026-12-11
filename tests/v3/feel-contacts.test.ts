@@ -60,7 +60,7 @@ describe('awakening contacts seen by the renderer',()=>{
         }
       }
       expect(contacts).toBe(1);
-      expect(held).toBe(7);
+      expect(held).toBe(15);
       expect(frames.size).toBe(1);
       expect(resumed).toBe(true);
       expect([...bossFrames]).toEqual([0]);

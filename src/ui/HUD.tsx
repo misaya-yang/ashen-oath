@@ -1,9 +1,12 @@
+import {memo} from 'react';
+import {meterReading} from './hudMeters';
 import {VaultDraft} from './VaultDraft';
 import {BloodMoon} from './BloodMoon';
 import {executionOpening,executionTarget} from '../game/combat/execution';
 import {comboGrade} from '../data/balance';
+import {HUNT_CACHE,HUNT_ROOM} from '../data/returnHunts';
 import {PROFESSIONS,PROFESSION_RULES} from '../data/professions';
-import {bust,portrait} from './ProfessionSelect';
+import {bust,portrait,type PathId} from './ProfessionSelect';
 import {keyLabel,type KeyboardControl} from '../game/combat/bindings';
 import {runtime,type UiState} from '../game/Runtime';
 import {content} from '../data/content';
@@ -11,8 +14,31 @@ import {xpNeeded} from '../domain/progression';
 import {num} from './components';
 import {CombatHotbar} from './CombatHotbar';
 import {chargeReadout} from './chargeReadout';
-import {bellDirectionReadout,bossReadout,tideDirectionReadout} from './bossReadout';
+import {bellDirectionReadout,bossSignal,tideDirectionReadout} from './bossReadout';
 import {boundSkillKey} from './progressionGuide';
+const PlayerMedal=memo(function PlayerMedal({path,level}:{path:PathId;level:number}){
+ return <div className="level-medallion">
+   <img src={bust(path)} alt=""/>
+   <svg className="oath-crown" viewBox="0 0 108 108" aria-hidden="true">
+    <circle cx="54" cy="54" r="46" fill="none" stroke="#473423" strokeWidth="5"/>
+    <circle cx="54" cy="54" r="46" fill="none" stroke="#d6b37c" strokeWidth="1.5"/>
+    <circle cx="54" cy="54" r="43.5" fill="none" stroke="#90704a" strokeWidth="1"/>
+    {[0,45,90,135,180,225,270,315].map(angle=><g key={angle} transform={'rotate('+angle+' 54 54)'}>
+     <path d="M35 12 Q48 10 54 2 Q60 10 73 12 Q61 9 54 13 Q47 9 35 12" fill="#49331e" stroke="#d7b17b" strokeWidth=".95"/>
+     <path d="M54 4 L57 8 L54 12 L51 8 Z" fill="#f3dbab"/>
+    </g>)}
+   </svg>
+   <b aria-label={'誓阶 '+level}><span>{level}</span></b></div>;
+});
+
+type MeterKind='health'|'stamina'|'mana'|'experience'|'poise';
+const VitalMeter=memo(function VitalMeter({kind,label,value,maximum}:{kind:MeterKind;label:string;value:number;maximum:number}){
+ const {now,max,fill}=meterReading(value,maximum);
+ return <div className={'bar '+kind+' hud-meter'} role={kind==='experience'?'progressbar':'meter'}
+   aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={now}>
+   <i style={{transform:'scaleX('+fill+')'}}/>
+ </div>;
+});
 export function HUD({view,nativeCombat=false}:{view:UiState;nativeCombat?:boolean}){
  const label=(c:KeyboardControl,k:string)=>keyLabel(runtime.input?.keyboardFor(c)??k);
  const s=view.campaign,p=view.combat?.player;if(!s||!p)return null;
@@ -37,8 +63,10 @@ export function HUD({view,nativeCombat=false}:{view:UiState;nativeCombat?:boolea
  const inTownTask=firstTown?(nativeCombat?'走到璃灯身边，点「交互」接委托':'走到璃灯身边，按 '+label('interact','KeyE')+' 接委托'):!q?'向璃灯决定最后的誓言':mission==='active'?'按 Tab 选择 '+content.dungeons[q.dungeon].name
   :q.town!==s.town?'舆图 → '+content.towns[q.town].name+' · 找'+contact+missionAction:'向 '+contact+' '+missionAction;
  const encounter=view.combat?.encounter,awaiting=encounter?.nextIn!==null&&encounter?.nextIn!==undefined;
- const forkHint=r?.forkHint&&d&&s.quests[d.mission]==='active'&&!remaining&&runtime.campaign?.roomClear()?r.forkHint:null;
- const task=view.training?'点按轻击 · 按住蓄力 · N 更换技能':r?awaiting?'援军将入 · 调整站位，准备下一波':remaining?encounter?'读懂预兆，逐个击破':'余敌 '+remaining+' · 读懂预兆，逐个击破':firstClothLead?'去废弃炭窑找小禾的白布 · 走右侧光门':r.objects?.some(o=>!s.run?.events[o.id])?'检查房内标记的物件 · 靠近按 '+label('interact','KeyE'):r.escort&&!s.run?.events.escorted?'跟在'+r.escort.name+'身边，护送到安全处':forkHint||'门已开放 · 走入光门前进':inTownTask;
+ const huntFork=!!r?.exits.includes(HUNT_ROOM);
+ const forkHint=r?.forkHint&&d&&(s.quests[d.mission]==='active'||huntFork)&&!remaining&&runtime.campaign?.roomClear()
+   ?(huntFork?'门已开放 · 走入光门前进。'+r.forkHint:r.forkHint):null;
+ const task=view.training?'点按轻击 · 按住蓄力 · N 更换技能':r?awaiting?'援军将入 · 调整站位，准备下一波':remaining?r.key===HUNT_ROOM?r.feature:encounter?'读懂预兆，逐个击破':'余敌 '+remaining+' · 读懂预兆，逐个击破':firstClothLead?'去废弃炭窑找小禾的白布 · 走右侧光门':r.key===HUNT_ROOM&&!s.run?.events[HUNT_CACHE]?'猎匣可取 · 也可直接进首领房':r.objects?.some(o=>!s.run?.events[o.id])?'检查房内标记的物件 · 靠近按 '+label('interact','KeyE'):r.escort&&!s.run?.events.escorted?'跟在'+r.escort.name+'身边，护送到安全处':forkHint||'门已开放 · 走入光门前进':inTownTask;
  const charge=view.panels.length?null:chargeReadout(p);
  // Give the first normal sword fight one readable choice, even if the
  // player already tried J. The live charge readout takes over during hold.
@@ -65,6 +93,9 @@ export function HUD({view,nativeCombat=false}:{view:UiState;nativeCombat?:boolea
 
  const bellText=boss&&view.focused&&!view.panels.length&&!p.dead&&bellDirectionReadout(boss,view.combat?.zones??[]);
  const tideText=boss&&view.focused&&!view.panels.length&&!p.dead&&tideDirectionReadout(boss,view.combat?.zones??[]);
+ const phaseTwo=boss?.phaseName??(boss&&content.bosses[boss.definitionId]?.phaseName);
+ const signal=boss&&bossSignal(boss,{phaseTwo,collapse:executionOpening(boss),inRange:execute===boss,
+   executeHint,danger:bossDanger,direction:bellText||tideText||null});
  const wardHud=s.classId==='mage'&&!p.dead&&view.focused&&!view.panels.length&&(view.scene==='Dungeon'||view.scene==='Training');
  const wardAmount=wardHud&&p.statuses.wardTime>0&&Number.isFinite(p.statuses.ward)?Math.max(0,p.statuses.ward):0;
  const wardPool=wardAmount>0?(wardAmount<.1?'少于 0.1':String(Number(wardAmount.toFixed(1)))):null;
@@ -88,18 +119,7 @@ export function HUD({view,nativeCombat=false}:{view:UiState;nativeCombat?:boolea
   <VaultDraft view={view} native={nativeCombat}/>
   <BloodMoon combat={view.combat} keyLabel={nativeCombat?'觉醒':label('slot4','Space')}
     manualKeys={nativeCombat?['↑','↓','轻击']:[label('up','KeyW'),label('down','KeyS'),label('light','KeyJ')]}/>
-  <section className={'player-hud '+s.classId}><div className="level-medallion">
-   <img src={bust(s.profession??s.classId)} alt=""/>
-   <svg className="oath-crown" viewBox="0 0 108 108" aria-hidden="true">
-    <circle cx="54" cy="54" r="46" fill="none" stroke="#473423" strokeWidth="5"/>
-    <circle cx="54" cy="54" r="46" fill="none" stroke="#d6b37c" strokeWidth="1.5"/>
-    <circle cx="54" cy="54" r="43.5" fill="none" stroke="#90704a" strokeWidth="1"/>
-    {[0,45,90,135,180,225,270,315].map(angle=><g key={angle} transform={'rotate('+angle+' 54 54)'}>
-     <path d="M35 12 Q48 10 54 2 Q60 10 73 12 Q61 9 54 13 Q47 9 35 12" fill="#49331e" stroke="#d7b17b" strokeWidth=".95"/>
-     <path d="M54 4 L57 8 L54 12 L51 8 Z" fill="#f3dbab"/>
-    </g>)}
-   </svg>
-   <b aria-label={'誓阶 '+s.level}><span>{s.level}</span></b></div><div className="player-vitals"><div className="vital-label"><strong>{s.profession?PROFESSIONS[s.profession].name:content.classes[s.classId].name}</strong><span>{num(p.hp)} / {num(p.maxHp)}</span></div><div className="bar health"><i style={{width:p.hp/p.maxHp*100+'%'}}/></div><div className="bar stamina"><i style={{width:p.stamina/p.maxStamina*100+'%'}}/></div>{p.maxMana>0&&<div className="bar mana" role="meter" aria-label="星辉" aria-valuemin={0} aria-valuemax={p.maxMana} aria-valuenow={Math.round(p.mana)}><i style={{width:p.mana/p.maxMana*100+'%'}}/></div>}<div className="xp-label"><span>经验 {num(s.xp)} / {xpNeeded(s.level)}</span><strong>{s.profession?'遗物 '+(s.gear?.items.length??0):'悟点 '+book.points}</strong></div><div className="bar experience" role="progressbar" aria-label="升级经验" aria-valuemin={0} aria-valuemax={xpNeeded(s.level)} aria-valuenow={s.xp}><i style={{width:s.xp/xpNeeded(s.level)*100+'%'}}/></div>{s.classId==='mage'?((mageMarks.length>0||infusion)&&<div className="stored-power mage-marks" data-infused={!!infusion||undefined} aria-label={'星印 '+shownMarks.join(' ')}><span>星印</span>{([['fire','火'],['frost','霜'],['lightning','雷']] as const).map(([id,name])=><i key={id} data-element={id} data-active={shownMarks.includes(id)||id==='frost'&&shownMarks.includes('ice')||undefined}>{name}</i>)}<small>{infusion?'注入 '+infusion.name:mageMarks.length>=3?'满印 · 下一咒增威':mageMarks.length+' / 3'}</small></div>):(p.statuses.swordQi||0)>0&&<div className="stored-power">剑气 {p.statuses.swordQi} / 3</div>}<div className="currency">◇ {num(s.runes)} <span data-combat-status={combatStatus?(risk?'risk':'active'):undefined}>{combatStatus??content.items[book.weapon]?.name}</span></div>{wardHud&&<div className="ward-readout" data-active={!!(wardPool||wardAbsorbed||mirrorTip)}>{wardPool&&<span data-ward-pool>霜镜护壳 · 余 {wardPool}</span>}<span role="status" aria-atomic="true" data-ward-absorb={wardAbsorbed||undefined} data-mirror-counter={mirror}>{mirrorTip||(wardAbsorbed?'霜镜已吸收':'')}</span></div>}{cue&&<div className="imprint-cue" data-imprint={cue.id}>{cue.id==='pursuit'?'追灯印 · 追上一步':'折枝印 · 击中旁敌'}</div>}{charge&&<div className="charge-readout" data-stage={charge.stage}><strong>{charge.name}</strong><span>{charge.hint}</span><div className="charge-progress" data-prism-meter={charge.prismGate!=null||undefined} aria-hidden="true"><i style={{width:charge.fill+'%'}}/>{charge.prismGate!=null&&<b data-prism-gate="" style={{left:charge.prismGate+'%'}}/>}</div></div>}</div></section>
+  <section className={'player-hud '+s.classId}><PlayerMedal path={s.profession??s.classId} level={s.level}/><div className="player-vitals"><div className="vital-label"><strong>{s.profession?PROFESSIONS[s.profession].name:content.classes[s.classId].name}</strong><span>{num(p.hp)} / {num(p.maxHp)}</span></div><VitalMeter kind="health" label="生命" value={p.hp} maximum={p.maxHp}/><div className="resource-row"><span aria-hidden="true">气力</span><VitalMeter kind="stamina" label="气力" value={p.stamina} maximum={p.maxStamina}/></div>{p.maxMana>0&&<div className="resource-row"><span aria-hidden="true">星辉</span><VitalMeter kind="mana" label="星辉" value={p.mana} maximum={p.maxMana}/></div>}<div className="xp-label"><span>经验 {num(s.xp)} / {xpNeeded(s.level)}</span><strong>{s.profession?'遗物 '+(s.gear?.items.length??0):'悟点 '+book.points}</strong></div><VitalMeter kind="experience" label="升级经验" value={s.xp} maximum={xpNeeded(s.level)}/>{s.classId==='mage'?((mageMarks.length>0||infusion)&&<div className="stored-power mage-marks" data-infused={!!infusion||undefined} aria-label={'星印 '+shownMarks.join(' ')}><span>星印</span>{([['fire','火'],['frost','霜'],['lightning','雷']] as const).map(([id,name])=><i key={id} data-element={id} data-active={shownMarks.includes(id)||id==='frost'&&shownMarks.includes('ice')||undefined}>{name}</i>)}<small>{infusion?'注入 '+infusion.name:mageMarks.length>=3?'满印 · 下一咒增威':mageMarks.length+' / 3'}</small></div>):(p.statuses.swordQi||0)>0&&<div className="stored-power">剑气 {p.statuses.swordQi} / 3</div>}<div className="currency">◇ {num(s.runes)} <span data-combat-status={combatStatus?(risk?'risk':'active'):undefined}>{combatStatus??content.items[book.weapon]?.name}</span></div>{wardHud&&<div className="ward-readout" data-active={!!(wardPool||wardAbsorbed||mirrorTip)}>{wardPool&&<span data-ward-pool>霜镜护壳 · 余 {wardPool}</span>}<span role="status" aria-atomic="true" data-ward-absorb={wardAbsorbed||undefined} data-mirror-counter={mirror}>{mirrorTip||(wardAbsorbed?'霜镜已吸收':'')}</span></div>}{cue&&<div className="imprint-cue" data-imprint={cue.id}>{cue.id==='pursuit'?'追灯印 · 追上一步':'折枝印 · 击中旁敌'}</div>}{charge&&<div className="charge-readout" data-stage={charge.stage}><strong>{charge.name}</strong><span>{charge.hint}</span><div className="charge-progress" data-prism-meter={charge.prismGate!=null||undefined} aria-hidden="true"><i style={{width:charge.fill+'%'}}/>{charge.prismGate!=null&&<b data-prism-gate="" style={{left:charge.prismGate+'%'}}/>}</div></div>}</div></section>
   <section className="location-hud"><div className="location-title"><small>{d?.name||content.towns[s.town].district}</small><h2>{place}</h2></div><p>{learnedJ?<span data-first-light={view.groundLesson}>{learnedJ}</span>:firstSkills.length>0?<span className="opening-read" data-opening-read={s.classId}>
    <strong>开局招式</strong>
    {firstSkills.map(({id,key,use})=><span data-opening-skill={id} key={id}>
@@ -112,10 +132,18 @@ export function HUD({view,nativeCombat=false}:{view:UiState;nativeCombat?:boolea
   </section>}
   {!!view.combat?.combo&&view.combat.combo>1&&<div key={view.combat.combo} className="combo-counter combo-pop"><b>{comboGrade(view.combat.combo)}</b><div><strong>{view.combat.combo} 连击</strong><span>伤害 {num(view.combat.comboDamage)}</span></div></div>}
   {oath&&oath.age<.5&&<div className={'awakening-intro '+s.classId} data-awakening={oath.id} aria-hidden="true">
-    <img src={portrait(s.profession??s.classId)} alt=""/>
+    <img className="awakening-cut-in" src={`./assets/overhaul/cutin-${s.profession??s.classId}.webp`} alt=""
+      onError={e=>{const fallback=portrait(s.profession??s.classId);if(e.currentTarget.dataset.fallback)return;e.currentTarget.dataset.fallback='1';e.currentTarget.src=fallback;}}/>
     <b>{oath.name}</b>
   </div>}
-  {boss&&<section className="boss-hud"><div><strong>{boss.name}</strong><small data-boss-danger={bossDanger?true:undefined} data-bell-direction={bellText?true:undefined} data-tide-direction={tideText?true:undefined}>{executionOpening(boss)?(execute===boss?'架势崩解 · '+executeHint:'架势崩解 · 靠近首领可处决'):bossDanger||bellText||tideText||bossReadout(boss,boss.phaseName??content.bosses[boss.definitionId]?.phaseName)}</small></div><div className="bar health"><i style={{width:boss.hp/boss.maxHp*100+'%'}}/></div><div className="bar poise"><i style={{width:boss.poise/boss.maxPoise*100+'%'}}/></div></section>}
+  {boss&&signal&&<section className="boss-hud" aria-label={'首领 · '+boss.name} data-boss-cue={signal.kind}>
+   <div className="boss-heading"><strong>{boss.name}</strong><span className="boss-phase">{boss.phase===2?(phaseTwo||'第二誓相'):'第一誓相'}</span></div>
+   <VitalMeter kind="health" label="首领生命" value={boss.hp} maximum={boss.maxHp}/>
+   <VitalMeter kind="poise" label="首领架势" value={boss.poise} maximum={boss.maxPoise}/>
+   <small className="boss-callout" data-boss-danger={bossDanger?true:undefined} data-bell-direction={bellText?true:undefined} data-tide-direction={tideText?true:undefined}>
+    <i aria-hidden="true"/>{signal.text}
+   </small>
+  </section>}
   {execute&&!execute.boss&&<div className="interact-hint" role="status"><b>{execute.name} · {executeHint}</b></div>}
   {view.interaction&&<div className="interact-hint">{r?.sceneId==='d_waxarchive_stack'&&view.interaction.kind==='door'&&view.interaction.open===false?<small>未开放</small>:<kbd>{view.interaction.kind==='door'?view.interaction.entryRequiresUse?(nativeCombat?'交互':label('interact','KeyE')):'→':label('interact','KeyE')}</kbd>}<b>{view.interaction.name}</b></div>}
   <div className="control-hints">{lessonTitle&&<strong className="lesson-next">下一步 · {lessonTitle}</strong>}<span>WASD 移动 · {label('light','KeyJ')} 轻击 / 蓄力</span><span>{label('jump','KeyK')} 跳跃 · {label('dodge','KeyL')} 闪避 · {label('parry','ShiftLeft')} 防御</span><button onClick={()=>runtime.openPanel('help')}>查看战斗手札</button></div>

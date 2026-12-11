@@ -16,7 +16,7 @@ export interface RoomObject extends Spot {id:string; name:string; prop:string; m
 type FoePlacement=Spot & {type:string;pack:number};
 export interface RoomDefinition {
   panorama?:'belfry'|'lagoon'|'apse';
-  key:string; sceneId:string; name:string; exits:string[]; foes:FoePlacement[];
+  key:string; sceneId:string; name:string; exits:string[]; exitLabels?:Record<string,string>; foes:FoePlacement[];
   waves?:boolean; legacyFoes?:FoePlacement[]; reinforcements?:FoePlacement[]; rewardScale?:{xp:number;runes:number};
   feature?:string; forkHint?:string; optional?:boolean; chief?:boolean; width?:number; objects?:RoomObject[];
   escort?:{name:string;body:string;start:number;end:number;y:number};

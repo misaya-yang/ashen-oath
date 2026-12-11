@@ -1,0 +1,211 @@
+{
+  "before": [
+    {
+      "real": 0.966666666666668,
+      "px": 336.95591414347126,
+      "py": 445,
+      "cover": 0,
+      "screenX": 337.64045287732955,
+      "screenY": 445,
+      "remaining": 8,
+      "step": 13,
+      "ms": 1040,
+      "rgbSHA256": "925b745046b75d062ad61b5e673fe4aa9f146584059456326b5aa910c676beef"
+    },
+    {
+      "real": 1.3666666666666667,
+      "px": 363.69184400935893,
+      "py": 445,
+      "cover": 0,
+      "screenX": 363.68737688562436,
+      "screenY": 445,
+      "remaining": 8,
+      "step": 18,
+      "ms": 1440,
+      "rgbSHA256": "24c7b90e27adbb7a4ab2f4b96e25f92f0dd825de01a191b5a7845ff2b92f239f"
+    },
+    {
+      "real": 1.7666666666666653,
+      "px": 363.38263945226004,
+      "py": 445,
+      "cover": 1,
+      "screenX": 363.38383204738096,
+      "screenY": 445,
+      "remaining": 8,
+      "step": 23,
+      "ms": 1840,
+      "rgbSHA256": "64971079425874bff4070251c6202becc5c65cbfe045986f3e5d4e5e2f15d48d"
+    },
+    {
+      "real": 2.0999999999999974,
+      "px": 377.05916297448954,
+      "py": 461,
+      "cover": 2,
+      "screenX": 372.6080843116688,
+      "screenY": 460.88988756950863,
+      "remaining": 8,
+      "step": 28,
+      "ms": 2240,
+      "rgbSHA256": "10ec847a03d6deab2f4ab72db702c128f892a381ea6358ebd9597f0f396147c0"
+    },
+    {
+      "real": 2.1666666666666674,
+      "px": 379.3588037488071,
+      "py": 461,
+      "cover": 2,
+      "screenX": 379.34181480839123,
+      "screenY": 461,
+      "remaining": 8,
+      "step": 33,
+      "ms": 2640,
+      "rgbSHA256": "a00c3ce659d3b28dd3414e6c80b48eeac4f9613dc64974561074ddf1bb220fbe"
+    },
+    {
+      "real": 2.566666666666666,
+      "px": 379.3695399877263,
+      "py": 461,
+      "cover": 1,
+      "screenX": 379.3695419806281,
+      "screenY": 461,
+      "remaining": 8,
+      "step": 38,
+      "ms": 3040,
+      "rgbSHA256": "5e409b3d0fc5ce8494470510b5adebbf025df2814a50067ea0efa2155b5bff0d"
+    },
+    {
+      "real": 2.899999999999998,
+      "px": 379.36951967273313,
+      "py": 461,
+      "cover": 3,
+      "screenX": 375.94237965722004,
+      "screenY": 460.4317847427609,
+      "remaining": 8,
+      "step": 43,
+      "ms": 3440,
+      "rgbSHA256": "f7484a673a0b0d26c2611c95e611555c7dcbbb363d6abe8271dcfcaafe12d7f5"
+    }
+  ],
+  "after": [
+    {
+      "real": 0.966666666666668,
+      "px": 336.95591414347126,
+      "py": 445,
+      "cover": 0,
+      "screenX": 337.64045287732955,
+      "screenY": 445,
+      "remaining": 8,
+      "step": 13,
+      "ms": 1040,
+      "rgbSHA256": "91d29d9e33636d2ff4c936de80b2e554c1b60316c1cddb214598fed0bc7f1fb0"
+    },
+    {
+      "real": 1.3666666666666667,
+      "px": 363.69184400935893,
+      "py": 445,
+      "cover": 0,
+      "screenX": 363.68737688562436,
+      "screenY": 445,
+      "remaining": 8,
+      "step": 18,
+      "ms": 1440,
+      "rgbSHA256": "24c7b90e27adbb7a4ab2f4b96e25f92f0dd825de01a191b5a7845ff2b92f239f"
+    },
+    {
+      "real": 1.7666666666666653,
+      "px": 363.38263945226004,
+      "py": 445,
+      "cover": 1,
+      "screenX": 363.38383204738096,
+      "screenY": 445,
+      "remaining": 8,
+      "step": 23,
+      "ms": 1840,
+      "rgbSHA256": "64971079425874bff4070251c6202becc5c65cbfe045986f3e5d4e5e2f15d48d"
+    },
+    {
+      "real": 2.0999999999999974,
+      "px": 377.05916297448954,
+      "py": 461,
+      "cover": 2,
+      "screenX": 372.6080843116688,
+      "screenY": 460.88988756950863,
+      "remaining": 8,
+      "step": 28,
+      "ms": 2240,
+      "rgbSHA256": "aac12f499624d9dca4a072c7a966e316a7adfb99b92e4a09cb964c163aab1bfa"
+    },
+    {
+      "real": 2.1666666666666674,
+      "px": 379.3588037488071,
+      "py": 461,
+      "cover": 2,
+      "screenX": 379.34181480839123,
+      "screenY": 461,
+      "remaining": 8,
+      "step": 33,
+      "ms": 2640,
+      "rgbSHA256": "a00c3ce659d3b28dd3414e6c80b48eeac4f9613dc64974561074ddf1bb220fbe"
+    },
+    {
+      "real": 2.566666666666666,
+      "px": 379.3695399877263,
+      "py": 461,
+      "cover": 1,
+      "screenX": 379.3695419806281,
+      "screenY": 461,
+      "remaining": 8,
+      "step": 38,
+      "ms": 3040,
+      "rgbSHA256": "5e409b3d0fc5ce8494470510b5adebbf025df2814a50067ea0efa2155b5bff0d"
+    },
+    {
+      "real": 2.899999999999998,
+      "px": 379.36951967273313,
+      "py": 461,
+      "cover": 3,
+      "screenX": 375.94237965722004,
+      "screenY": 460.4317847427609,
+      "remaining": 8,
+      "step": 43,
+      "ms": 3440,
+      "rgbSHA256": "955a950ef2adff48d854282b9e870e1acc42ca07f429ee70613fb540993b4989"
+    }
+  ],
+  "cropComparison": [
+    {
+      "step": 13,
+      "exact": false,
+      "changedPixels": 466
+    },
+    {
+      "step": 18,
+      "exact": true,
+      "changedPixels": 0
+    },
+    {
+      "step": 23,
+      "exact": true,
+      "changedPixels": 0
+    },
+    {
+      "step": 28,
+      "exact": false,
+      "changedPixels": 1661
+    },
+    {
+      "step": 33,
+      "exact": true,
+      "changedPixels": 0
+    },
+    {
+      "step": 38,
+      "exact": true,
+      "changedPixels": 0
+    },
+    {
+      "step": 43,
+      "exact": false,
+      "changedPixels": 3558
+    }
+  ]
+}

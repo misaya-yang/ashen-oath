@@ -1,0 +1,24 @@
+{
+  "sprint_with_recent_taps": {
+    "build": "CONbp46b",
+    "moves": [
+      "sword_lunge"
+    ],
+    "errors": []
+  },
+  "sprint_released_same_sample": {
+    "build": "CONbp46b",
+    "moves": [
+      "sword_lunge"
+    ],
+    "errors": []
+  },
+  "released_chord_then_cooldown": {
+    "build": "CONbp46b",
+    "moves": [
+      "paladin_flame",
+      "paladin_normal_1"
+    ],
+    "errors": []
+  }
+}

@@ -60,6 +60,16 @@ export const GEAR_SETS: Record<GearSetId, {name:string;bonus2:StatLine;bonus4:St
   reliquary: {name:'镇祷',bonus2:{poisePct:12,staminaRegenPct:8},bonus4:{poisePct:20,maxStamina:18}},
 };
 
+// A single removable oath is bound to an owned, tempered relic. The cost is
+// a fraction of the final equipped pool, not a flat cost erased by later gear.
+export const RELIC_OATH_IDS = ['siphon','weave'] as const;
+export type RelicOath = (typeof RELIC_OATH_IDS)[number];
+export const RELIC_OATH_LEVELS = [1,4,7] as const;
+export const RELIC_OATHS = {
+  siphon:{name:'饮烬', costPct:12, yield:[5,7,9]},
+  weave:{name:'回梭', costPct:15, yield:[8,11,14]},
+} as const;
+
 export interface EnhancementStep {
   chance: number;
   statIncrease: number;

@@ -61,7 +61,7 @@ it('真实霜王背旗点兵：x=38墙沿仍损37，读红向上换道则0；可
  expect(stay.warn!.zone.delay).toBeGreaterThan(0);
  expect(stay.warn!.outline.every(({x,y})=>x>=38&&x<=1382&&y>=332&&y<=566)).toBe(true);
  expect(ringContains(stay.warn!.foot,stay.warn!.outline)).toBe(true);
- expect(stay.fired.t).toBe(539);expect(leave.fired.t).toBe(539);
+ expect(stay.fired.t).toBe(543);expect(leave.fired.t).toBe(543);
  expect(stay.priorHurt).toEqual([41,41]);expect(leave.priorHurt).toEqual(stay.priorHurt);
  expect(stay.h).toEqual([37]);expect(leave.h).toEqual([]);
  expect(stay.fired.plane).toBe(0);expect(leave.fired.plane).toBe(0);

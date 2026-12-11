@@ -34,7 +34,7 @@ with sync_playwright() as pw:
         page.clock.run_for(260)
         box=page.locator(f'[data-awakening="{id}"]')
         assert box.is_visible()
-        assert box.locator('img').evaluate("e => e.complete && e.naturalWidth > 0")
+        assert box.locator('img').evaluate("(e, who) => e.complete && e.naturalWidth === 1024 && e.naturalHeight === 512 && e.src.endsWith('/cutin-' + who + '.webp')", who)
         page.screenshot(path=str(o.output/(who+'-intro.jpg')),type='jpeg',quality=90)
         page.clock.run_for(530)
         assert not box.count()

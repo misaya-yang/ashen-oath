@@ -1,5 +1,6 @@
 import type {Expedition} from '../domain/types';
 import {delveSceneSeed} from './delves';
+import {activeEdict,type Edict} from './delveEdicts';
 
 export const VAULT_BOONS={
   storm:{name:'响雷',trigger:'连击',description:'每 6 次直接命中，落雷震击目标周围。',frame:4,color:'#d9b0ff',
@@ -19,7 +20,7 @@ export type VaultBoon=keyof typeof VAULT_BOONS;
 export const BOON_RULES={rooms:[1,3,5],options:3,height:170} as const;
 const ids=Object.keys(VAULT_BOONS) as VaultBoon[];
 const token=(stage:number,id:VaultBoon)=>'vault.boon.'+stage+'.'+id;
-export function chosenBoons(run:Expedition|null):VaultBoon[]{
+export function draftedBoons(run:Expedition|null):VaultBoon[]{
   const selected:VaultBoon[]=[];
   if(!run?.delve)return selected;
   for(const stage of BOON_RULES.rooms){
@@ -28,6 +29,19 @@ export function chosenBoons(run:Expedition|null):VaultBoon[]{
   }
   return selected;
 }
+const edictGifts:Record<Edict,readonly VaultBoon[]>={
+  strike:['star','storm','cinder','tide','ward','rime'],
+  watch:['rime','ward','tide','cinder','storm','star'],
+};
+export function edictGift(style:Edict,taken:readonly VaultBoon[]):VaultBoon{
+  // The permanent draft is capped at three out of six, so there is always a fresh gift.
+  return edictGifts[style].find(id=>!taken.includes(id))!;
+}
+export function chosenBoons(run:Expedition|null):VaultBoon[]{
+  const permanent=draftedBoons(run);
+  const style=run&&activeEdict(run);
+  return run&&style?[...permanent,edictGift(style,permanent)]:permanent;
+}
 export function boonStage(run:Expedition){
   return run.delve?.mode==='endless'?run.delve.wave:Number(run.room.slice('vault-'.length));
 }
@@ -35,7 +49,7 @@ export function boonOffers(run:Expedition):VaultBoon[]{
   if(!run.delve)return [];
   const stage=boonStage(run);
   if(!BOON_RULES.rooms.some(n=>n===stage)||ids.some(id=>run.events[token(stage,id)]))return [];
-  const taken=chosenBoons(run);
+  const taken=draftedBoons(run);
   const available=ids.filter(id=>!taken.includes(id));
   let seed=delveSceneSeed(run.delve,run.room+'/boon');
   for(let i=available.length-1;i>0;i--){

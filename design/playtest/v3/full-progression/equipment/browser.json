@@ -1,0 +1,36 @@
+{
+  "input": "public UI and keyboard; clean isolated Chromium context; no save fixture",
+  "build": "ViNeg-_9",
+  "earned": {
+    "room": "vault-1",
+    "kills": 8,
+    "id": "[\"run-1\",\"vault-1/mob1\"]",
+    "materials": {
+      "iron": 3,
+      "dust": 0,
+      "cores": 0
+    }
+  },
+  "siphon": {
+    "hp": 183,
+    "maxHp": 183,
+    "maxStamina": 110
+  },
+  "weave": {
+    "hp": 183,
+    "maxHp": 208,
+    "maxStamina": 93
+  },
+  "reloaded": {
+    "id": "[\"run-1\",\"vault-1/mob1\"]",
+    "kind": "weave"
+  },
+  "before": {
+    "hp": 202,
+    "maxHp": 208,
+    "maxStamina": 110
+  },
+  "dormantAndReactivated": true,
+  "cleared": true,
+  "pageErrors": []
+}

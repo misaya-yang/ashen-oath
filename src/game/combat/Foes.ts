@@ -345,10 +345,22 @@ export class Foes {
     const aim={x:p.x,y:p.y,z:0};
     if(plan.beat.move){
       const dx=p.x-a.x,dy=(p.y-a.y)*1.6,length=Math.hypot(dx,dy)||1;
-      const dxUnit=dx||dy?dx/length:a.dir;
-      const uncapped=a.x+dxUnit*plan.beat.move;
-      aim.x=clamp(uncapped,40,this.arena.width-40);aim.y=clamp(a.y+dy/length*plan.beat.move/1.6,332,566);
-      plan={...plan,wall:Math.abs(uncapped-aim.x)>.1};
+      const travelX=(dx||dy?dx/length:a.dir)*plan.beat.move,travelY=dy/length*plan.beat.move/1.6;
+      let fraction=1,left=40,right=this.arena.width-40;
+      if(plan.beat.wallRecovery){
+        // Stop on the FIRST edge along the committed ray. Independently clamping
+        // X/Y turned a diagonal into a different lane and slowed short charges.
+        const edgeTime=(at:number,by:number,lo:number,hi:number)=>
+          by>0?(hi-at)/by:by<0?(lo-at)/by:Infinity;
+        // Walking/knockback can plant a foot slightly outside a charge rail.
+        // Facing out means immediate impact there, not a backwards teleport.
+        left=Math.min(left,a.x);right=Math.max(right,a.x);
+        const first=Math.min(edgeTime(a.x,travelX,left,right),edgeTime(a.y,travelY,332,566));
+        fraction=clamp(first,0,1);
+        plan={...plan,wall:first<=1};
+        spec.active*=fraction;
+      }
+      aim.x=clamp(a.x+travelX*fraction,left,right);aim.y=clamp(a.y+travelY*fraction,332,566);
     }
     const m:Attack={graph:plan,spec,age:0,start,target:aim,dir:a.dir,fired:false,contacts:new Set(),active:true,landed:false,opening:false};
     a.target={x:aim.x,y:aim.y};a.vx=0;a.vy=0;a.statuses.opening=0;
@@ -409,7 +421,7 @@ export class Foes {
     // Herl's normal ground thrust follows the impact frame, not the
     // earlier mark clock. His distant thorn and separate rite keep theirs.
     const herlSlam=s.id==='rootwarden-1'&&a.uid==='chief/chief'&&!this.config.training;
-    const birthBeat=m.rush||m.laneEnd||s.kind==='melee'||s.kind==='combo'||bailiffBeam||marketBoard||gateStarfall||herlSlam?tick:0;
+    const birthBeat=m.rush||m.laneEnd||m.graph?.beat.wallRecovery||s.kind==='melee'||s.kind==='combo'||bailiffBeam||marketBoard||gateStarfall||herlSlam?tick:0;
     const aimed=s.kind==='slam',rad=s.radius??(aimed?DEFAULT_SLAM_RADIUS:s.kind==='ring'?s.range:Math.min(s.range,150));
     if(s.kind==='bolt'){
       const socket=foeReleaseSocket(a,s.id,s.kind),origin={x:a.x+m.dir*socket.x,y:a.y,z:a.z+socket.z};
@@ -503,7 +515,7 @@ export class Foes {
     const total=s.windup+s.active+recovery;
     const dive=s.id==='moth-0';
     if(s.kind==='charge'&&m.age>=s.windup){
-      const u=clamp((m.age-s.windup)/s.active,0,1);
+      const u=s.active>0?clamp((m.age-s.windup)/s.active,0,1):1;
       a.x=m.start.x+(m.target.x-m.start.x)*u;a.y=m.start.y+(m.target.y-m.start.y)*u;
       if(dive){a.z=m.start.z*(1-u);a.vz=0;}
     }else if(dive){
@@ -520,7 +532,7 @@ export class Foes {
       ...(danger?{unparryable:true as const}:{}),...(m.graph?{graphPose:m.graph.beat.pose}:{}),
       ...(this.config.waves&&a.tier==='elite'&&s.kind==='combo'?{repeatInterval:s.interval??.39}:{}),
       recovery,dir:m.dir,hit:m.contacts.size>0,progress:clamp(m.age/total,0,1)};
-    a.aiState=phase==='startup'?'windup':phase==='active'?'attack':'recover';pose(a,reaction??(phase==='startup'?'windup':phase==='recovery'?'recover':s.kind==='ritual'?'ritual':'attack'));
+    a.aiState=phase==='startup'?'windup':phase==='active'?'attack':'recover';pose(a,reaction??(phase==='startup'?'windup':phase==='recovery'?(m.graph?.wall?'knockdown':'recover'):s.kind==='ritual'?'ritual':'attack'));
     if(m.graph?.beat.footprint==='tracking-cracks')this.trackGraphCracks(a,m);
     if(m.age>=s.windup&&!m.fired){m.fired=true;this.release(a,m);}
     if(s.detonation&&!m.active)return;
@@ -585,6 +597,7 @@ export class Foes {
       m.opening=true;
       if((m.graph?.wall&&m.graph.beat.wallRecovery)||(!m.landed&&(m.graph?!!m.graph.beat.missRecovery:s.kind==='charge'||s.kind==='melee'||s.kind==='combo'))){
         a.statuses.opening=recovery;
+        if(m.graph?.wall)this.arena.emit('land',{...foot(a),actorId:a.uid,moveId:s.id,kind:'wall-impact',dir:m.dir});
         this.arena.emit('action',{...foot(a),actorId:a.uid,moveId:s.id,phase:'opening',kind:s.kind,dir:a.dir,duration:recovery});
         if(s.id==='rootwarden-2')this.arena.emit('message',{...foot(a),actorId:a.uid,moveId:s.id,text:'赫尔冲锋落空 · 追击破绽'});
       }

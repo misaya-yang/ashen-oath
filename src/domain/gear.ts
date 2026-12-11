@@ -1,7 +1,7 @@
 import {
   GEAR_DIFFICULTY_WEIGHTS, GEAR_DROP_SOURCES, GEAR_ENHANCEMENT, GEAR_MATERIALS, GEAR_RARITIES,
   GEAR_RARITY_CONFIG, GEAR_RULES, GEAR_SET_IDS, GEAR_SETS, GEAR_SLOT_CONFIG, GEAR_SLOTS,
-  GEAR_STAT_KEYS, type GearMaterials, type GearRarity, type GearSetId, type GearSlot,
+  GEAR_STAT_KEYS, RELIC_OATH_IDS, RELIC_OATH_LEVELS, RELIC_OATHS, type RelicOath, type GearMaterials, type GearRarity, type GearSetId, type GearSlot,
   type GearSource, type GearStats,
 } from '../data/gearConfig';
 import type { Difficulty, PlayerLoadout } from '../shared/types';
@@ -22,6 +22,7 @@ export interface GearState {
   items:GearItem[];
   equipped:Partial<Record<GearSlot,string>>;
   materials:GearMaterials;
+  oath?:{id:string;kind:RelicOath};
 }
 
 export interface GearLootContext {
@@ -66,7 +67,11 @@ export function normalizeGear(raw:unknown):GearState|undefined {
     items.push(clean);seen.add(id);
     if(requested[slot]===id)equipped[slot]=id;
   }
-  return {version:1,items,equipped,materials:{iron:materialCount('iron'),dust:materialCount('dust'),cores:materialCount('cores')}};
+  const clean:GearState={version:1,items,equipped,materials:{iron:materialCount('iron'),dust:materialCount('dust'),cores:materialCount('cores')}};
+  const oath=record(gear.oath);
+  if(typeof oath.id==='string'&&isMember(RELIC_OATH_IDS,oath.kind)&&items.some(item=>item.id===oath.id&&item.level>=RELIC_OATH_LEVELS[0]))
+    clean.oath={id:oath.id,kind:oath.kind};
+  return clean;
 }
 
 export function gearName(item:GearItem):string {
@@ -105,11 +110,33 @@ export function gearBonuses(gear:GearState|undefined) {
   return {stats,counts};
 }
 
+export function oathTier(level:number):number{
+  return RELIC_OATH_LEVELS.reduce((n,threshold)=>n+Number(level>=threshold),0);
+}
+
+export function oathRelic(gear:GearState|undefined){
+  const id=gear?.oath?.id;
+  return id?gear?.items.find(item=>item.id===id&&oathTier(item.level)>0):undefined;
+}
+
+export function inscribeGear(gear:GearState|undefined,id:string,kind:RelicOath|null):GearState|null{
+  if(!gear)return null;
+  const item=gear.items.find(piece=>piece.id===id);
+  if(!item)return null;
+  if(kind===null){
+    if(gear.oath?.id!==id)return null;
+    const next={...gear};delete next.oath;return next;
+  }
+  if(!isMember(RELIC_OATH_IDS,kind)||gear.equipped[item.slot]!==id||!oathTier(item.level)||
+    (gear.oath?.id===id&&gear.oath.kind===kind))return null;
+  return {...gear,oath:{id,kind}};
+}
+
 export function applyGear(loadout:PlayerLoadout,gear:GearState|undefined):PlayerLoadout {
   if(!gear||!Object.keys(gear.equipped).length)return loadout;
   const {stats:base}=loadout;
   const {stats}=gearBonuses(gear);
-  return {...loadout,stats:{
+  const result:PlayerLoadout={...loadout,stats:{
     ...base,
     attack:base.attack*(1+stats.attackPct/100),
     maxHp:base.maxHp+Math.round(stats.maxHp),
@@ -119,6 +146,14 @@ export function applyGear(loadout:PlayerLoadout,gear:GearState|undefined):Player
     staminaRegen:base.staminaRegen*(1+stats.staminaRegenPct/100),
     poise:base.poise*(1+stats.poisePct/100),
   }};
+  const item=oathRelic(gear),oath=gear.oath;
+  if(item&&oath&&gear.equipped[item.slot]===item.id){
+    const rule=RELIC_OATHS[oath.kind],amount=rule.yield[oathTier(item.level)-1];
+    const pool=oath.kind==='siphon'?'maxHp':'maxStamina';
+    result.stats[pool]=Math.max(1,Math.floor(result.stats[pool]*(100-rule.costPct)/100));
+    result.passives={...loadout.passives,[oath.kind==='siphon'?'relicOathSiphon':'relicOathWeave']:oath.kind==='siphon'?amount/100:amount};
+  }
+  return result;
 }
 
 function seededRandom(key:string) {
@@ -192,7 +227,9 @@ export function salvageValue(item:GearItem):GearMaterials {
 export function salvageGear(gear:GearState|undefined,id:string):GearState|null {
   const item=gear?.items.find(piece=>piece.id===id);
   if(!gear||!item||gear.equipped[item.slot]===id)return null;
-  return {...gear,items:gear.items.filter(piece=>piece.id!==id),materials:addMaterials(gear.materials,salvageValue(item))};
+  const next={...gear,items:gear.items.filter(piece=>piece.id!==id),materials:addMaterials(gear.materials,salvageValue(item))};
+  if(next.oath?.id===id)delete next.oath;
+  return next;
 }
 
 export function canEnhanceGear(gear:GearState,item:GearItem):boolean {

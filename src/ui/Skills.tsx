@@ -1,3 +1,4 @@
+import {ArtWeaveBook} from './ArtWeave';
 import {acceptsSkill} from '../domain/skillSlots';
 import {useEffect,useRef,useState} from 'react';
 import {content} from '../data/content';
@@ -65,6 +66,7 @@ export function Skills({retryPrep=false}:{retryPrep?:boolean}={}){
    })}</div>
    <div className="builds">{[0,1,2].map(i=><div key={i}><b>配装 {i+1}</b><button data-build-save={i} onClick={()=>runtime.act(()=>c.saveBuild(i),'配装已保存')}>保存</button><button data-build-load={i} disabled={!b.builds[i]} onClick={()=>{if(runtime.act(()=>c.loadBuild(i),'已套用配装'))setSlotIntent(null);}}>套用</button></div>)}</div>
   </div>
+  <ArtWeaveBook key={c.state.profession??c.state.classId} campaign={c}/>
   {relay?<div aria-label="霜雷连携" className="notice">
    <b>霜雷连携：</b>{relay.map((part,i)=><span key={part.id}>{i?' → ':''}{part.key?<kbd>{part.key}</kbd>:null}{part.name}{part.key?'':part.learned?'（未装入技能槽）':'（未领悟）'}</span>)}
    <span>。先用冰针命中，再趁霜标还在接雷，下一跳更远。</span>

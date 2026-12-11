@@ -1,0 +1,53 @@
+{
+  "errors": [],
+  "steps": [
+    "第一章交付，灰港捎信，接第二章",
+    "重载后口信和路线已记住",
+    {
+      "entered": "market",
+      "step": 0
+    },
+    {
+      "entered": "vestry",
+      "step": 176
+    },
+    {
+      "retrieved": "第十三响原页"
+    },
+    {
+      "route": [
+        "market",
+        "vestry",
+        "chief"
+      ],
+      "inputSteps": 224,
+      "sampledHits": 59
+    },
+    "重载后仍在钟室；首领存活，主线未提前交付",
+    "未救援旧档：弦生仍给主线，不出现白布口信"
+  ],
+  "build": "GJFezpIq",
+  "liveDoor": "白布侧梯 · 直上第十三钟室",
+  "path": [
+    "market",
+    "vestry",
+    "chief"
+  ],
+  "kills": {
+    "market": [
+      "market/mob0",
+      "market/mob1",
+      "market/mob2",
+      "market/mob4",
+      "market/mob3",
+      "market/mob5",
+      "market/mob7",
+      "market/mob6"
+    ],
+    "vestry": [
+      "vestry/mob0",
+      "vestry/mob1"
+    ]
+  },
+  "endOfRouteHP": 340
+}

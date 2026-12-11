@@ -25,7 +25,7 @@ export function skillMotion(s:SkillDefinition,book:PlayerLoadout,air:boolean,cut
   const effect=s.effect,id=s.id,haste=1-clamp(passive(book,'castHaste'),0,.40);
   const heavy=['meteor','beam','profession-cross','ultimate','plunge'].includes(effect)||s.style==='meteor';
   const m=castMotion(id,s.name,effect==='blink'?.046:effect==='ward'?.07:heavy?.20:.102,.086,heavy?.25:.17);
-  m.reach=s.range??170;m.lane=s.width??35;m.poise=s.poiseDamage??34;m.power=s.power??1;
+  m.reach=s.range??170;m.lane=s.width??(book.classId==='swordsman'&&['slash','launch','thrust','dash'].includes(effect)?44:35);m.poise=s.poiseDamage??34;m.power=s.power??1;
   if(effect==='slash'||effect==='launch'||effect==='thrust'){
     m.blade=effect==='launch'?'rise':effect==='thrust'?'thrust':'cut';m.travel=s.distance??(effect==='launch'?18:26);
     m.waveHeight=s.waveHeight;

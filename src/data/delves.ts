@@ -7,14 +7,14 @@ export const CURRENT_DELVE_ROSTER=3;
 
 export const DELVE_MODES={
   dungeon:{name:'暮灯地窟',description:'七间房，三次选赐福。击破双词缀精英，挑战守墓首领。'},
-  endless:{name:'无尽地窟',description:'每三波出现精英，每五波出现首领。深入或撤离，已获取战利品保留。'},
+  endless:{name:'无尽地窟',description:'每三波逢精英，每五波遇首领。抢先或留后击破精英，为下一波夺契。'},
   daily:{name:'每日挑战',description:'同一天采用相同的首领、房间顺序和双重词缀。以标准难度刷新本地纪录。'},
 } as const;
 
 export type DelveMode=keyof typeof DELVE_MODES;
 export type DelveRun=
   ({mode:'dungeon';seed:number;wave:1}
-  | {mode:'endless';seed:number;wave:number}
+  | {mode:'endless';seed:number;wave:number;edict?:1}
   | {mode:'daily';seed:number;wave:1;date:string})&{roster?:2|typeof CURRENT_DELVE_ROSTER};
 
 export interface DelveRecords {
@@ -107,7 +107,7 @@ export function newDelve(mode:DelveMode,serial:number,date?:string):DelveRun{
     return {mode,seed,wave:1,date:today,roster:CURRENT_DELVE_ROSTER};
   }
   const seed=hash(VAULT_ID+':'+serial);
-  return {mode,seed,wave:1,roster:CURRENT_DELVE_ROSTER};
+  return mode==='endless'?{mode,seed,wave:1,roster:CURRENT_DELVE_ROSTER,edict:1}:{mode,seed,wave:1,roster:CURRENT_DELVE_ROSTER};
 }
 
 export function readDelve(raw:unknown):DelveRun|null{
@@ -121,7 +121,7 @@ export function readDelve(raw:unknown):DelveRun|null{
   if(!('seed' in raw)||typeof raw.seed!=='number'||!Number.isSafeInteger(raw.seed)||raw.seed<0||raw.seed>0xffffffff)return null;
   if(raw.mode==='dungeon')return {mode:'dungeon',seed:raw.seed,wave:1,...roster};
   if(!('wave' in raw)||typeof raw.wave!=='number'||!Number.isSafeInteger(raw.wave)||raw.wave<1)return null;
-  return {mode:'endless',seed:raw.seed,wave:raw.wave,...roster};
+  return {mode:'endless',seed:raw.seed,wave:raw.wave,...roster,...('edict' in raw&&raw.edict===1?{edict:1 as const}:{})};
 }
 
 export function readDelveRecords(raw:unknown):DelveRecords|undefined{

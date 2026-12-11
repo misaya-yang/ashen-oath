@@ -30,3 +30,13 @@
 .hud .vault-draft{top:151px;z-index:6;width:824px}
 .vault-draft .draft-choices button{border-color:color-mix(in srgb,var(--hue) 65%,#897765)}
 .ui-root:has(.vault-draft) .vault-boons{top:117px}
+.hud .endless-edict{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:max-content;max-width:498px;display:grid;align-items:center;text-align:center;gap:2px;padding:5px 12px;color:#f3ead7;background:linear-gradient(90deg,#18151be8,#171b23eb);border-left:2px solid #d9ad60;pointer-events:none;font:13px/1.4 Ashen,serif;white-space:normal;text-shadow:0 1px 3px #000}
+.endless-edict strong{color:#f4c77b;white-space:nowrap;letter-spacing:2px;font-size:16px}
+.endless-edict strong small{font:11px/1.4 sans-serif;letter-spacing:0;color:#ddd1ba}
+.ui-root .hud:has(.endless-edict) .encounter-hud{display:none}
+.endless-edict[data-endless-edict="watch"],.endless-edict[data-endless-edict="hold"]{border-left-color:#92d4d8}
+.endless-edict[data-endless-edict="missed"]{border-left-color:#89939c}
+.vault-boons .edict-gift{border-bottom:1px solid #c3aa6b;color:#fff1c2}
+.vault-boons .edict-gift small{font:10px/1 sans-serif;color:#e1ccb1}
+
+.ui-root .hud:has(.vault-draft) .endless-edict{top:99px}

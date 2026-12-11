@@ -33,8 +33,8 @@ it('a cleared wave breathes, previews the exact arrival feet, and blocks AI duri
   expect(sim.enemies.map(e=>e.uid)).toEqual(['first']);
   for(let tick=0;tick<12;tick++)sim.update(STEP,input.sample());
   expect(sim.enemies.map(e=>e.uid)).toEqual(['first']);
-  // The killing J1 has two crisp frozen ticks; the wave clock shares that pause.
-  expect(sim.snapshot.encounter!.nextIn!).toBeCloseTo(WAVE_REST_SECONDS-10*STEP,6);
+  // The killing J1 has four frozen ticks; the wave clock shares that pause.
+  expect(sim.snapshot.encounter!.nextIn!).toBeCloseTo(WAVE_REST_SECONDS-8*STEP,6);
   for(let tick=0;tick<45&&sim.enemies.length===1;tick++){
    sim.update(STEP,input.sample());entered??=sim.drainEvents().find(e=>e.kind==='reinforcement'&&e.phase==='enter');
   }
@@ -134,7 +134,12 @@ it('audio crests duck only music and route the real master through a gentle limi
   const formation:CombatEvent={id:1,type:'action',time:0,actorId:'player',moveId:'oath_wake',kind:'awakening',phase:'formation'};
   const before=sources.length;sound.consume([formation],settings,{x:285,y:447});
   expect(gains[1].gain.targets).toEqual([.36,.74]);
-  expect(sources.length).toBeGreaterThan(before);
-  for(const source of sources.slice(before))expect(chain(source)).toEqual(['osc','voice','master','limiter','output']);
+  // The steel intake now starts with a filtered draw and two pitched layers.
+  // All three must bypass music ducking but pass through the same limiter.
+  expect(sources.slice(before).map(chain)).toEqual([
+    ['noise','filter','voice','master','limiter','output'],
+    ['osc','voice','master','limiter','output'],
+    ['osc','voice','master','limiter','output'],
+  ]);
  }finally{sound.destroy();}
 });

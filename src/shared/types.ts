@@ -8,7 +8,7 @@ export type Direction = -1 | 1;
 export type Element = 'sword' | 'fire' | 'ice' | 'lightning' | 'arcane' | 'physical' | string;
 export interface Vec3 { x: number; y: number; z: number }
 export type ActionPhase = 'startup' | 'active' | 'recovery';
-export type ActorPose = 'idle' | 'run' | 'turn' | 'jump' | 'air' | 'land' | 'attack' | 'heavy' | 'charge' | 'cast' | 'guard' | 'dodge' | 'hurt' | 'knockdown' | 'rise' | 'dead' | 'windup' | 'recover' | 'ritual';
+export type ActorPose = 'idle' | 'walk' | 'run' | 'turn' | 'jump' | 'air' | 'land' | 'attack' | 'heavy' | 'charge' | 'cast' | 'guard' | 'dodge' | 'hurt' | 'knockdown' | 'rise' | 'dead' | 'windup' | 'recover' | 'ritual';
 export interface SkillDefinition {
  id: string; name: string; classId: ClassId; kind: 'active' | 'passive'; effect: string;
  description: string; level: number; maxRank: number; cost: number; branch: string;
@@ -20,16 +20,18 @@ export interface SkillDefinition {
  healFraction?: number; wardFraction?: number; airBonus?: number; rankPower?: number; rankCooldown?: number;
  color?: string; element?: Element; icon?: string; artKey?: string; profile?: string; style?: string;
  role?: string; lore?: string; default?: boolean; unlockLevel?: number; requiresBoss?: string | null;
- prerequisites?: string[]; type?: string; ultimate?: boolean;
+ prerequisites?: string[]; type?: string; ultimate?: boolean; guardBreak?: boolean;
 }
 export interface PlayerStats {
  maxHp: number; maxStamina: number; maxMana: number; attack: number; defense: number;
  speed: number; staminaRegen: number; manaRegen: number; poise: number;
 }
+export interface ArtWeave {lead:string;finish:string;style:'breath'|'return'}
 export interface PlayerLoadout {
+ artWeave?:ArtWeave;
  classId: ClassId; profession?: ProfessionId; level: number; stats: PlayerStats; skills: Record<string, number>;
  equipped: Array<string | null>; skillDefinitions: SkillDefinition[]; maxFlasks: number;
- weaponName: string; passives: Record<string, number>;
+ weaponName: string; passives: Record<string, number>; setCounts?: Partial<Record<string, number>>;
 }
 export interface EnemyAttackSpec {
  id: string; name: string; kind: 'melee' | 'charge' | 'bolt' | 'slam' | 'ring' | 'beam' | 'summon' | 'combo' | 'ritual';
@@ -151,9 +153,9 @@ export interface CombatSnapshot {
  /** Actual basic-magic elements and the paid cast that consumed a full set. */
  mageMarks?: readonly Element[];
  mageInfusion?:{moveId:string;name:string;marks:readonly Element[]};
- awakening?:{id:string;name:string;age:number};
- bloodMoon?:{remaining:number;finisherReady:boolean};
- projectiles: ProjectileViewState[]; zones: ZoneViewState[]; combo: number; comboDamage: number;
+ awakening?:{id:string;name:string;age:number;profession?:ProfessionId;classId?:ClassId;focusX?:number;focusY?:number;zoom?:number};
+ bloodMoon?:{remaining:number;finisherReady:boolean;cooldown?:number;threshold?:number};
+ projectiles: ProjectileViewState[]; zones: ZoneViewState[]; combo: number; comboDamage: number; comboTime?: number; comboWindow?: number;
  /** Read-only offer from the live, paid Frost Mirror cast, not a second action. */
  mirrorCounter?: 'prepare'|'ready';
  /** This actual Mirror started and remains on ground: a depth-only Needle may plant a fence. */
@@ -166,7 +168,7 @@ export interface CombatSnapshot {
 }
 export type CombatInputKind = 'light'|'heavy'|'heavy-release'|'heavy-cancel'|'jump'|'dodge'|'parry'|'heal'|'skill';
 /** Per-device edges retain arrival order and the chord at keydown, separate from held state. */
-export interface CombatInputEdge {kind:CombatInputKind; x:number; y:number; slot:number|null; padEpoch?:number; manualDirections?:readonly CommandDirection[]}
+export interface CombatInputEdge {kind:CombatInputKind; x:number; y:number; slot:number|null; padEpoch?:number; running?:boolean; manualDirections?:readonly CommandDirection[]}
 /** A retired pad loses only its own buffered edges; held Heavy can have another source. */
 export interface PadInputLoss {epoch:number; heavy:'none'|'continued'|'lost'}
 export interface InputFrame {

@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import {displayTickBudget} from '../rendering/framePacing';
 import {chosenBoons} from '../../data/vaultBoons';
 import {delveSceneSeed} from '../../data/delves';
 import {townNameplate} from './townLabels';
@@ -51,7 +52,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
  protected campaign!:Campaign;protected sim!:CombatSystem;protected actors=new Map<string,ActorView>();
  protected back!:Backdrop;protected effects!:CombatEffects;protected audio!:Soundscape;
  protected mode:'town'|'dungeon'|'training';protected room:RoomDefinition|null=null;protected roomKey='';protected runId='';protected townId='';
- protected marks:Mark[]=[];protected accumulator=0;protected sinceSave=0;protected age=0;protected changed=false;protected escort?:Phaser.GameObjects.Image;protected escortLabel?:Phaser.GameObjects.Text;
+ protected marks:Mark[]=[];protected tickDebt=0;protected sinceSave=0;protected age=0;protected changed=false;protected escort?:Phaser.GameObjects.Image;protected escortLabel?:Phaser.GameObjects.Text;
  private appliedSettings:VisualSettings|null=null;private settlementAge=0;
  private scrollBase=0;private cameraLookAhead=150;private impactOffset={x:0,y:0,zoom:1};
  private prevPos=new Map<string,RenderCoords>();
@@ -72,7 +73,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
   this.campaign=runtime.campaign!;if(!this.campaign){this.scene.start('Title');return;}
   registerClips(this);
   const c=this.campaign,run=c.state.run;this.townId=c.state.town;this.runId=run?.id||'';this.roomKey=run?.room||'';this.room=this.mode==='dungeon'?c.currentRoom():null;
-  this.accumulator=0;this.sinceSave=0;this.age=0;this.changed=false;this.settlementAge=0;this.cameraLookAhead=150;this.marks=[];this.actors=new Map();this.prevPos.clear();
+  this.tickDebt=0;this.sinceSave=0;this.age=0;this.changed=false;this.settlementAge=0;this.cameraLookAhead=150;this.marks=[];this.actors=new Map();this.prevPos.clear();
   this.lightTrace=undefined;this.lightTracePlate=undefined;
   const town=this.mode==='town',training=this.mode==='training',d=c.currentDungeon(),width=town?c.currentTown().width:training?1520:this.room?.width||1280;
   const enemies:EnemySpawn[]=training?practiceSpawns():town?[]:c.spawns();
@@ -137,10 +138,11 @@ abstract class ExpeditionScene extends Phaser.Scene{
   const room=this.room!,run=this.campaign.state.run!,d=this.campaign.currentDungeon()!,width=this.sim.width;
   for(const [i,key] of room.exits.entries()){
    const target=d.rooms.find(v=>v.key===key)!,x=width-103,y=room.exits.length===1?449:i===0?381:519;
-   const label=this.add.text(x,y-107,(target.optional?'支路 · ':'')+target.name,{...textStyle,fontSize:'14px',align:'center'}).setOrigin(.5).setDepth(2100);
+   const doorName=room.exitLabels?.[key]??target.name;
+   const label=this.add.text(x,y-107,(target.optional?'支路 · ':'')+doorName,{...textStyle,fontSize:'14px',align:'center'}).setOrigin(.5).setDepth(2100);
    const image=this.roomDoor(x,y,false);
    const firstThreshold=room.sceneId==='d_rootcourt_path'&&key==='kiln'?new FirstRoomThreshold():undefined;
-   this.marks.push({interaction:{kind:'door',id:key,name:target.name,x,y,open:false},image,label,firstThreshold,doorArt:true});
+   this.marks.push({interaction:{kind:'door',id:key,name:doorName,x,y,open:false},image,label,firstThreshold,doorArt:true});
   }
   if(run.path.length>1){
    const key=run.path.at(-2)!,x=90,y=445;
@@ -162,15 +164,15 @@ abstract class ExpeditionScene extends Phaser.Scene{
  }
  update(_time:number,delta:number){
   if(!this.sim)return;const begun=performance.now();
-  if(runtime.paused){runtime.input?.pollGamepad();this.accumulator=0;this.audio.update(0,true);return;}
+  if(runtime.paused){runtime.input?.pollGamepad();this.tickDebt=0;this.audio.update(0,true);return;}
   if(this.mode==='dungeon'&&this.campaign.state.route==='results'){
    runtime.input?.clear();const dt=Math.min(delta/1000,.05);this.settlementAge+=dt;const visual=this.sim.snapshot;this.syncActors(dt,this.settlementAge,visual);this.effects.sync(visual,0);runtime.interaction(null);
    if(this.settlementAge>=.78){runtime.setScreen('results');runtime.navigate('Results');}else runtime.publishFrame(performance.now());return;
   }
   const frameDt=Math.min(Math.max(delta/1000,0),.05);
-  this.accumulator+=Math.min(delta/1000,.1);let steps=0;
-  while(this.accumulator>=1/60&&steps++<5&&!runtime.transitioning){
-   this.accumulator-=1/60;const frame=runtime.input!.sample();if(runtime.paused)break;
+  this.tickDebt=displayTickBudget(this.tickDebt,delta);
+  while(this.tickDebt>=1&&!runtime.transitioning){
+   this.tickDebt-=1;const frame=runtime.input!.sample();if(runtime.paused)break;
    // Record pre-step actor coordinates so high-refresh displays interpolate smoothly instead of juddering.
    const p0=this.sim.player;
    const prevPlayer=this.prevPos.get(p0.uid);
@@ -217,13 +219,12 @@ abstract class ExpeditionScene extends Phaser.Scene{
    this.audio.update(1/60,false);
    if(this.mode==='dungeon'&&this.campaign.state.route==='results')break;
   }
-  if(steps>=5)this.accumulator=0;
   if(runtime.transitioning)return;
   const visual=this.sim.snapshot;
   const fighting=this.mode!=='town'&&!visual.player.dead&&!visual.complete&&visual.enemies.some(a=>!a.dead);
-  this.registry.set('ash:inCombat',fighting);
+  if(this.registry.get('ash:inCombat')!==fighting)this.registry.set('ash:inCombat',fighting);
   this.back.setCombat(fighting,frameDt,!!visual.awakening&&visual.awakening.age<.5);
-  const alpha=visual.hitstop>0?1:Math.min(1,Math.max(0,this.accumulator*60));
+  const alpha=visual.hitstop>0?1:Math.min(1,this.tickDebt);
   // Render actors, VFX, camera kick, and backdrop ONCE per display frame at full native refresh rate.
   this.syncActors(frameDt,this.settlementAge,visual,undefined,alpha);
   this.effects.sync(visual,frameDt);

@@ -209,7 +209,9 @@ export class InputController {
       this.directionTaps=[];
     }
     this.remember(kind,slot);
-    if(this.events.length<64)this.events.push({kind,x,y,slot,...(padEpoch===undefined?{}:{padEpoch}),...(manualDirections?{manualDirections}:{})});
+    const running=kind==='light'&&x!==0?!!this.keyboardRun||this.padRunAt!==undefined&&this.now()-this.padRunAt>=300:undefined;
+    if(this.events.length<64)this.events.push({kind,x,y,slot,...(padEpoch===undefined?{}:{padEpoch}),
+      ...(running===undefined?{}:{running}),...(manualDirections?{manualDirections}:{})});
   }
   setKey(code:string,pressed:boolean){
     const control=this.reverse.get(code);if(!control)return;
