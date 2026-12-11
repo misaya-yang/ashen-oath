@@ -2519,6 +2519,26 @@
       "frames": 49
     },
     {
+      "key": "npc:frost-medic",
+      "path": "assets/world/frost-medic.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 59158,
+      "sha256": "f0db93bdb0328441c85d95caf10542d3a6d6ac3b79a81b9cbac5fdbeba79899b",
+      "width": 299,
+      "height": 600
+    },
+    {
+      "key": "npc:harbor-coiler",
+      "path": "assets/world/harbor-coiler.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 49864,
+      "sha256": "5358e6952f6acae3aa52581c1fa04d766c52bfffe499fe35853500c5049edb1c",
+      "width": 269,
+      "height": 600
+    },
+    {
       "key": "npc:ivra",
       "path": "assets/world/ivra-lamplighter.webp",
       "consumer": "phaser",
@@ -2569,6 +2589,26 @@
       "height": 512
     },
     {
+      "key": "npc:pilot",
+      "path": "assets/world/moon-pilot.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 49092,
+      "sha256": "5601ea57a4e3a9d1d7d50427b3edc91555fba2132af85d69de2b7124a241c822",
+      "width": 254,
+      "height": 600
+    },
+    {
+      "key": "npc:scribe",
+      "path": "assets/world/gray-scribe.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 37198,
+      "sha256": "d0ff8297ad5c5953d4abccca4a74d379cc386781ab8fb1ab58f7cdc875dabace",
+      "width": 211,
+      "height": 600
+    },
+    {
       "key": "npc:smith",
       "path": "assets/npcbody-smith.png",
       "consumer": "phaser",
@@ -2577,6 +2617,26 @@
       "sha256": "4abb367ca3c4767ee6eb8f88763c20c4ec610c2c77e8bfa8cda5400d9686bd71",
       "width": 326,
       "height": 510
+    },
+    {
+      "key": "npc:standard",
+      "path": "assets/world/snow-standard.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 48862,
+      "sha256": "47e35deec7007305d763b9a97bef21abbed663500a614ee45cdc42b0af85c69e",
+      "width": 274,
+      "height": 600
+    },
+    {
+      "key": "npc:tide-sounder",
+      "path": "assets/world/tide-sounder.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 52080,
+      "sha256": "fc1afc768848c232b40bbd9f4cb666e01c3837f3ff963dce3a6b554a40969afd",
+      "width": 236,
+      "height": 600
     },
     {
       "key": "npc:wanderer",

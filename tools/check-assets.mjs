@@ -88,6 +88,10 @@ function inventory(){
   for(const id of ['charcoal-kiln','charcoal-camp'])scalar('prop:'+id,'world/'+id+'.webp');
   for(const id of ['keeper','smith','mentor','merchant','wanderer','knight'])scalar('npc:'+id,'npcbody-'+id+'.png');
   scalar('npc:ivra','world/ivra-lamplighter.webp');
+  for(const [id,art] of Object.entries({
+    'harbor-coiler':'harbor-coiler','tide-sounder':'tide-sounder','frost-medic':'frost-medic',
+    scribe:'gray-scribe',pilot:'moon-pilot',standard:'snow-standard'
+  }))scalar('npc:'+id,'world/'+art+'.webp');
   // New hero sheets include their painted weapons. Loading the obsolete weapon
   // textures makes an accidental second weapon possible and wastes residency.
   const characters=new Map();
