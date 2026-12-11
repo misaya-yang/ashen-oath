@@ -34,8 +34,8 @@ export class FieldMarks {
     g.lineStyle(2,0xa5e2df,.48).beginPath().moveTo(x+8,rail-5).lineTo(x,rail).lineTo(x+8,rail+5).strokePath();
    }
    const side=q.far?'后道':'前道',dry=q.far?'前道':'后道';
-   const hit={air:'越过闸潮',braced:'挡住水势',dry:'干道避潮',swept:'潮水推退'};
-   const word=active?(q.outcome?hit[q.outcome]:'闸潮已至'):side+'进水 · 换'+dry+'或跃过';
+   const hit={air:'跃过闸潮',slipped:'避开水头',braced:'挡住水势',dry:'干道避潮',swept:'潮水推退'};
+   const word=active?(q.outcome?hit[q.outcome]:'闸潮已至'):side+'进水 · 换'+dry+'、跳或挡';
    this.title(word,loc,seam+(q.far?1:-1)*24);return;
   }
   const a=s.enemies.find(e=>e.uid===q.from),b=s.enemies.find(e=>e.uid===q.to);

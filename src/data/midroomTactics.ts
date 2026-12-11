@@ -10,4 +10,4 @@ export function chartedTactic(dungeon:string,room:string,events:Record<string,bo
 export type MidroomSave={kind:'snow-cord';silence:number}|{kind:'salt-sluice';far:boolean;phase:'tell'|'surge'|'ebb';left:number};
 export type MidroomView=
  {kind:'snow-cord';stage:'tying'|'bound'|'broken';from:string;to:string;progress:number}|
- {kind:'salt-sluice';stage:'tell'|'surge';far:boolean;left:number;right:number;top:number;bottom:number;progress:number;outcome?:'dry'|'air'|'braced'|'swept'};
+ {kind:'salt-sluice';stage:'tell'|'surge';far:boolean;left:number;right:number;top:number;bottom:number;progress:number;outcome?:'dry'|'air'|'slipped'|'braced'|'swept'};

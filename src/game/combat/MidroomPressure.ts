@@ -17,13 +17,13 @@ export class MidroomPressure {
  private pair(){return live(this.lead)&&live(this.runner);}
  private inReach(){return this.pair()&&Math.hypot(this.lead!.x-this.runner!.x,(this.lead!.y-this.runner!.y)*1.45)<=REACH;}
  private able(){return this.inReach()&&this.silence<=0&&this.lead!.stagger<=0&&this.lead!.z<19;}
- private disconnect(why:'distance'|'struck'){
+ private disconnect(why:'distance'|'struck'|'stumbled'|'fallen'){
   if(this.linked){this.arena.emit('action',{actorId:this.lead!.uid,targetId:this.runner!.uid,moveId:'snow-cord',phase:'severed',kind:'field-order',data:{cause:why}});this.lossy=.92;}
   this.linked=false;this.tying=0;
  }
  /** Being hit spoils the reader's next knot. A live cable reduces only
   * incoming damage, never a shove, launch, stun or an ordinary stagger. */
- protection(target:ActorViewState){return this.kind==='snow-cord'&&this.linked&&this.able()&&target===this.runner? .42:0;}
+ protection(target:ActorViewState){return this.kind==='snow-cord'&&this.linked&&this.able()&&target===this.runner ? .42 : 0;}
  struck(target:ActorViewState){
   if(this.kind!=='snow-cord'||target!==this.lead||!live(this.runner))return;
   this.disconnect('struck');this.silence=SILENCE;
@@ -34,10 +34,11 @@ export class MidroomPressure {
  private sample(){
   const p=this.arena.player,b=this.waterBox();
   if(p.x<b.left||p.x>b.right||p.y<b.top||p.y>b.bottom)this.outcome='dry';
-  else if(p.z>=27||p.invulnerable>0)this.outcome='air';
+  else if(p.z>=27)this.outcome='air';
   else if(p.statuses.guard>0||p.statuses.ward>0&&p.statuses.wardTime>0)this.outcome='braced';
+  else if(p.invulnerable>0)this.outcome='slipped';
   else{this.outcome='swept';p.stamina=Math.max(0,p.stamina-10);p.statuses.staminaDelay=Math.max(.35,p.statuses.staminaDelay||0);}
-  this.arena.emit('action',{actorId:'sluice-gate',targetId:p.uid,moveId:'salt-sluice',phase:this.outcome,kind:'field-order',x:p.x,y:p.y,data:{far:this.far}});
+  this.arena.emit('action',{actorId:'sluice-gate',targetId:p.uid,moveId:'salt-sluice',phase:this.outcome,kind:'field-order',x:p.x,y:p.y,data:{far:this.far,height:Math.round(p.z*10)/10,guard:!!(p.statuses.guard||p.statuses.ward&&p.statuses.wardTime)}});
  }
  tick(dt:number){
   if(this.complete||this.arena.player.dead)return;
@@ -45,7 +46,7 @@ export class MidroomPressure {
    this.lead??=this.arena.enemies.find(a=>a.uid==='trench/mob2'&&a.definitionId==='frostseer');
    this.runner??=this.arena.enemies.find(a=>a.uid==='trench/mob1'&&a.definitionId==='icecharger');
    this.silence=Math.max(0,this.silence-dt);this.lossy=Math.max(0,this.lossy-dt);
-   if(!this.able()){this.disconnect('distance');return;}
+   if(!this.able()){this.disconnect(!this.pair()?'fallen':!this.inReach()?'distance':'stumbled');return;}
    if(!this.linked){this.tying+=dt;if(this.tying>=TIED){this.linked=true;this.arena.emit('action',{actorId:this.lead!.uid,targetId:this.runner!.uid,moveId:'snow-cord',phase:'tied',kind:'field-order'});}}
    return;
   }
