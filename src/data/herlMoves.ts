@@ -1,3 +1,4 @@
+import {pursuitMove} from './bossPursuit';
 import type {BossGraph,GraphBeat} from '../game/ai/BossMoveGraph';
 
 const cut=(id:string,pose:GraphBeat['pose'],windup:number,range:number,damage:number,
@@ -15,7 +16,7 @@ const moves:BossGraph['moves']=[
     cut('cracks','root-cast',.80,1000,21,{attack:'slam',radius:104,recovery:1.02,footprint:'tracking-cracks',unparryable:true})]},
   {id:'armor_charge',name:'朽甲冲锋',phases:[1],starts:'brace',window:[106,710],cooldown:6.0,weight:1.5,beats:[
     cut('brace','brace',.60,640,33,{attack:'charge',active:.72,move:570,recovery:.72,wallRecovery:1.20})]},
-  {id:'rootwarden-rite',name:'同根借寿',phases:[1,2],starts:'root',window:[0,1200],cooldown:14,weight:.8,beats:[
+  {id:'rootwarden-rite',name:'同根借寿',phases:[1,2],starts:'root',window:[0,1200],earliest:3.3,cooldown:14,weight:.8,beats:[
     cut('root','root-cast',1.15,1250,26,{attack:'ritual',depth:120,active:3.56,recovery:.94,mechanic:'root'})]},
   {id:'root_feint',name:'劈枝试探',phases:[1],starts:'low',window:[0,245],cooldown:5.0,weight:2.3,beats:[
     cut('low','return',.44,142,20,{recovery:.09,next:[{to:'far',when:'last-hit'},{to:'near',when:'near'},{to:'far'}]}),
@@ -42,4 +43,4 @@ const moves:BossGraph['moves']=[
     cut('chase','lunge',.52,222,24,{attack:'charge',active:.34,move:190,recovery:.11,next:[{to:'finish'}]}),
     cut('finish','overhead',.60,202,32,{recovery:.82,missRecovery:1.1})]},
 ];
-export const herlGraph:BossGraph={transition:1.5,executeTime:1.18,moves};
+export const herlGraph:BossGraph={transition:1.5,executeTime:1.18,pursuit:true,moves:[...moves,pursuitMove('rootwarden',21)]};

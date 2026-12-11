@@ -49,6 +49,12 @@ READ_ENEMY_STRESS = """room => window.__ASHEN__.events().filter(e=>
     e.kind==='summon'&&e.phase==='arrive'||e.kind==='detonation'&&e.phase==='burst'
   )
 )"""
+READ_REPLAY = """() => {
+  const {campaign:c}=window.__ASHEN__.snapshot(), run=c.run;
+  return {id:run.id,seed:run.delve.seed,room:run.room,difficulty:run.difficulty,profession:c.profession??c.classId,
+    result:c.result,rewards:{runes:c.runes,xp:c.xp,level:c.level,claims:c.claims,gear:c.gear},
+    records:c.vaultClearRecords,earned:run.earned};
+}"""
 
 
 def run(browser, receipt):
@@ -178,7 +184,15 @@ def run(browser, receipt):
                 {id:e.uid,texture:e.sprite.texture,frame:e.sprite.frame}]:[])""")
             print(room,'HP',round(s['hp']),flush=True)
             screenshot(room+'-arrival')
+            entered_at=frames
         if args.direct:
+            if room in ('vault-2','vault-4','vault-6') and (frames-entered_at)*advance_ms>=500 and 'squad' not in latest:
+                active=page.evaluate("""() => window.__ASHEN__.art().flatMap(a=>a.sprite?.texture?.endsWith('-march')?[
+                    {id:a.uid,texture:a.sprite.texture,frame:a.sprite.frame}]:[])""")
+                expected={'vault-2':'actor:sentinel-march','vault-4':'actor:oracle-march','vault-6':'actor:ram-march'}[room]
+                assert any(a['texture']==expected for a in active),(room,active,latest['actors'])
+                latest['squad']=active
+                screenshot(room+'-squad')
             if s.get('wave') and enemies:
                 latest.setdefault('waveCounts',{}).setdefault(str(s['wave']),len(enemies))
             if room=='vault-1' and 0<(s.get('nextIn') or 0)<.25 and 'reinforcements' not in encountered:
@@ -199,6 +213,9 @@ def run(browser, receipt):
                 taken[room]=choice
                 receipt['chosen']=taken
             for effect in page.evaluate("window.__ASHEN__.events().filter(e=>e.type==='zone'&&e.kind?.startsWith('boon-')).slice(-8)"):
+                if effect['kind'].startswith('boon-link-') and effect.get('phase') in ('burst','pulse') and 'confluence' not in receipt:
+                    receipt['confluence']=effect
+                    screenshot(room+'-confluence')
                 if effect['kind'] not in effects:
                     effects[effect['kind']]=effect
                     screenshot(room+'-'+effect['kind'])
@@ -327,6 +344,17 @@ def run(browser, receipt):
     assert receipt['result']['first'] and receipt['gearItems']>0,receipt
     assert any(e['type']=='phase' and e.get('phase')=='2' for e in receipt.get('bossEvents',[])),receipt
     assert any(e['type']=='kill' for e in receipt.get('bossEvents',[])),receipt
+    win_state=page.evaluate(READ_REPLAY)
+    record=win_state['records'][args.profession][args.difficulty]
+    assert record['runId']==receipt['campaignRunId'],record
+    assert record['best']['combo']==receipt['result']['maxCombo'],record
+    assert record['best']['damage']==int(receipt['result']['damageTaken']+.5),record
+    assert record['best']['tenths']==int(receipt['result']['seconds']*10+.5),record
+    clear_sheet=page.locator('.vault-clear-sheet')
+    assert clear_sheet.is_visible() and clear_sheet.get_by_role('heading',name='个人纪录').is_visible()
+    assert clear_sheet.get_by_text('下趟目标').is_visible()
+    sheet_text=clear_sheet.inner_text()
+    receipt['personalRecord']=record
     if args.enemy_stress:
         assert {'summon','detonation'}<={event['kind'] for event in receipt.get('advancedEnemyEvents',[])},receipt
     if args.require_specialist_art:
@@ -341,6 +369,7 @@ def run(browser, receipt):
     if args.direct:
         assert len(taken)==3 and len(effects)>=1,(taken,effects)
         for row in rooms:
+            if row['room'] in ('vault-2','vault-4','vault-6'):assert row.get('squad'),row
             if row['room'] in EXPECTED_WAVES:
                 a,b=EXPECTED_WAVES[row['room']]
                 assert row['waveCounts']=={'1':a,'2':b-a},row
@@ -354,6 +383,23 @@ def run(browser, receipt):
     loaded=page.evaluate(READ)
     assert loaded['result']==receipt['result'] and loaded['gear']==receipt['gearItems'],loaded
     receipt['persistedResult']=True
+    assert clear_sheet.inner_text()==sheet_text
+    assert page.evaluate(READ_REPLAY)==win_state
+    receipt['persistedPersonalRecord']=True
+    retry=page.get_by_role('button',name='再闯地窟')
+    assert retry.is_visible() and retry.is_enabled()
+    retry.click()
+    page.wait_for_function("window.__ASHEN__.snapshot().scene==='Dungeon'")
+    replay=page.evaluate(READ_REPLAY)
+    assert replay['room']=='vault-1' and replay['result'] is None,replay
+    assert replay['id']!=win_state['id'] and replay['seed']!=win_state['seed'],replay
+    for key in ('difficulty','profession','rewards','records'):
+        assert replay[key]==win_state[key],key
+    assert replay['earned']=={'xp':0,'runes':0,'sp':0,'drops':{}},replay['earned']
+    if args.direct:
+        assert page.evaluate("localStorage.getItem('ashen_oath_v2')")==story
+    receipt['replay']={key:replay[key] for key in ('id','seed','room','profession','difficulty')}
+    screenshot('replay-entry')
     assert not page_errors and not missing,(page_errors,missing)
     assert not [m for m in console_warnings if m['type']=='error'
         and not m['location']['url'].endswith('/favicon.ico')],console_warnings

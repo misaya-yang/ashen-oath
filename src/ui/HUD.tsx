@@ -3,18 +3,21 @@ import {meterReading} from './hudMeters';
 import {VaultDraft} from './VaultDraft';
 import {BloodMoon} from './BloodMoon';
 import {executionOpening,executionTarget} from '../game/combat/execution';
+import {combatBalance} from '../data/combatBalance';
 import {comboGrade} from '../data/balance';
 import {HUNT_CACHE,HUNT_ROOM} from '../data/returnHunts';
+import {isSurveyRoom,SURVEY_ROOMS} from '../data/expeditionSurvey';
 import {PROFESSIONS,PROFESSION_RULES} from '../data/professions';
 import {bust,portrait,type PathId} from './ProfessionSelect';
 import {keyboardLabel,type KeyboardControl} from '../game/combat/bindings';
 import {runtime,type UiState} from '../game/Runtime';
 import {content} from '../data/content';
+import {townResidentName} from '../data/districtDesks';
 import {xpNeeded} from '../domain/progression';
 import {num} from './components';
 import {CombatHotbar} from './CombatHotbar';
 import {chargeReadout} from './chargeReadout';
-import {bellDirectionReadout,bossSignal,tideDirectionReadout} from './bossReadout';
+import {bellDirectionReadout,bossSignal,bossWindowSeconds,tideDirectionReadout} from './bossReadout';
 import {boundSkillKey} from './progressionGuide';
 const PlayerMedal=memo(function PlayerMedal({path,level}:{path:PathId;level:number}){
  return <div className="level-medallion">
@@ -57,16 +60,30 @@ export function HUD({view,nativeCombat=false}:{view:UiState;nativeCombat?:boolea
  const remaining=view.combat?.enemies.filter(e=>!e.dead).length||0;
  const place=view.training?'试剑庭':r?.name||content.towns[s.town].name;
  const firstClothLead=!s.profession&&d?.id==='rootcourt'&&r?.key==='path'&&s.quests.q1==='active'&&!s.clears.rootcourt;
- const mission=q?runtime.campaign?.missionStatus(q.id):null,contact=q?content.npcs[q.host].name:'';
+ const mission=q?runtime.campaign?.missionStatus(q.id):null,contact=q?townResidentName(q.town,q.host):'';
+ const townGuide=!view.training&&view.scene==='Town'&&s.route==='town'&&content.towns[s.town].people.includes('ivra');
  const missionAction=mission==='ready'?'交付任务':'接取任务';
  const firstTown=!view.training&&view.scene==='Town'&&s.town==='sanctuary'&&q?.id==='q1'&&mission==='available';
  const inTownTask=firstTown?(nativeCombat?'走到璃灯身边，点「交互」接委托':'走到璃灯身边，按 '+label('interact')+' 接委托'):!q?'向璃灯决定最后的誓言':mission==='active'?'按 Tab 选择 '+content.dungeons[q.dungeon].name
   :q.town!==s.town?'舆图 → '+content.towns[q.town].name+' · 找'+contact+missionAction:'向 '+contact+' '+missionAction;
  const encounter=view.combat?.encounter,awaiting=encounter?.nextIn!==null&&encounter?.nextIn!==undefined;
  const huntFork=!!r?.exits.includes(HUNT_ROOM);
- const forkHint=r?.forkHint&&d&&(s.quests[d.mission]==='active'||huntFork)&&!remaining&&runtime.campaign?.roomClear()
-   ?(huntFork?'门已开放 · 走入光门前进。'+r.forkHint:r.forkHint):null;
- const task=view.training?(nativeCombat?'点轻击出手，按住蓄力 · 点传承换招':'点按轻击 · 按住蓄力 · '+label('skills')+' 更换技能'):r?awaiting?'援军将入 · 调整站位，准备下一波':remaining?r.key===HUNT_ROOM?r.feature:encounter?'读懂预兆，逐个击破':'余敌 '+remaining+' · 读懂预兆，逐个击破':firstClothLead?'去废弃炭窑找小禾的白布 · 走右侧光门':r.key===HUNT_ROOM&&!s.run?.events[HUNT_CACHE]?'猎匣可取 · 也可直接进首领房':r.objects?.some(o=>!s.run?.events[o.id])?'检查房内标记的物件 · 靠近按 '+label('interact'):r.escort&&!s.run?.events.escorted?'跟在'+r.escort.name+'身边，护送到安全处':forkHint||'门已开放 · 走入光门前进':inTownTask;
+ const surveyFork=!!r?.exits.includes(SURVEY_ROOMS[0]);
+ const surveying=!!r&&isSurveyRoom(r.key);
+ const surveyEvidence=surveying?r?.objects?.find(o=>!s.run?.events[o.id]):undefined;
+ const forkHint=r?.forkHint&&d&&(s.quests[d.mission]==='active'||huntFork||surveyFork||surveying)&&!remaining&&runtime.campaign?.roomClear()
+   ?(huntFork||surveyFork?'门已开放 · 走入光门前进。'+r.forkHint:r.forkHint):null;
+ const task=view.training?(nativeCombat?'点轻击出手，按住蓄力 · 点传承换招':'点按轻击 · 按住蓄力 · '+label('skills')+' 更换技能')
+   :!r?inTownTask
+   :awaiting?'援军将入 · 调整站位，准备下一波'
+   :remaining?(r.key===HUNT_ROOM||surveying||r.feature&&s.run?.delve?r.feature:encounter?'读懂预兆，逐个击破':'余敌 '+remaining+' · 读懂预兆，逐个击破')
+   :surveyFork&&forkHint?forkHint
+   :firstClothLead?'去废弃炭窑找小禾的白布 · 走右侧光门'
+   :r.key===HUNT_ROOM&&!s.run?.events[HUNT_CACHE]?'猎匣可取 · 也可直接进首领房'
+   :surveyEvidence?(nativeCombat?'靠近'+surveyEvidence.name+'，点「交互」':'靠近'+surveyEvidence.name+'按 '+label('interact'))+'。'+(forkHint||'')
+   :r.objects?.some(o=>!s.run?.events[o.id])?'检查房内标记的物件 · 靠近按 '+label('interact')
+   :r.escort&&!s.run?.events.escorted?'跟在'+r.escort.name+'身边，护送到安全处'
+   :forkHint||'门已开放 · 走入光门前进';
  const charge=view.panels.length?null:chargeReadout(p);
  // Give the first normal sword fight one readable choice, even if the
  // player already tried J. The live charge readout takes over during hold.
@@ -79,23 +96,26 @@ export function HUD({view,nativeCombat=false}:{view:UiState;nativeCombat?:boolea
  const firstRead=firstClothLead&&remaining>0&&view.scene==='Dungeon'&&!view.training&&view.focused&&
    !view.panels.length&&!p.dead&&!charge&&!learnedJ&&(view.combat?.time??99)<12;
  const firstSkills=(s.classId==='mage'?
-   [['rime_bolt','直射留霜 / ↑↓布冰栏'],['spark_chain','接霜电击']]:
+   [['rime_bolt','直射留霜'],['spark_chain','接霜电击']]:
    [['reed_wave','同线打远'],['cinder_slash','轻击中后接']]).flatMap(([id,use])=>{
      const key=firstRead&&boundSkillKey(book,id,runtime.input);
      return key?[{id,key,use}]:[];
    });
  const cue=!view.panels.length&&view.imprintCue&&view.imprintCue.until>(view.combat?.time??0)?view.imprintCue:null;
  const boss=view.combat?.enemies.find(e=>e.boss&&!e.dead);
- const bossDanger=boss?.action?.phase==='startup'&&boss.action.unparryable?
-   boss.action.name+' · 危招 · '+(nativeCombat?'点闪避':label('dodge')+' 闪避'):null;
+ const bossReading=boss&&view.focused&&!view.panels.length&&!p.dead;
+ const dodgeHint=nativeCombat?'闪避':label('dodge')+' 闪避';
+ const guardAction=s.classId==='mage'?'折镜':'招架';
+ const guardHint=(nativeCombat?guardAction:label('parry')+' '+guardAction)+' / '+dodgeHint;
  const execute=executionTarget(p,view.combat?.enemies??[]);
  const executeHint=nativeCombat?'点轻击处决':label('light')+' 处决';
 
- const bellText=boss&&view.focused&&!view.panels.length&&!p.dead&&bellDirectionReadout(boss,view.combat?.zones??[]);
- const tideText=boss&&view.focused&&!view.panels.length&&!p.dead&&tideDirectionReadout(boss,view.combat?.zones??[]);
+ const bellText=bossReading&&bellDirectionReadout(boss,view.combat?.zones??[]);
+ const tideText=bossReading&&tideDirectionReadout(boss,view.combat?.zones??[]);
  const phaseTwo=boss?.phaseName??(boss&&content.bosses[boss.definitionId]?.phaseName);
- const signal=boss&&bossSignal(boss,{phaseTwo,collapse:executionOpening(boss),inRange:execute===boss,
-   executeHint,danger:bossDanger,direction:bellText||tideText||null});
+ const signal=bossReading&&bossSignal(boss,{phaseTwo,collapse:executionOpening(boss),inRange:execute===boss,
+   executeHint,dodgeHint,direction:bellText||tideText||null,parryHint:guardHint});
+ const bossTime=boss&&signal?bossWindowSeconds(boss,signal.kind):0;
  const wardHud=s.classId==='mage'&&!p.dead&&view.focused&&!view.panels.length&&(view.scene==='Dungeon'||view.scene==='Training');
  const wardAmount=wardHud&&p.statuses.wardTime>0&&Number.isFinite(p.statuses.ward)?Math.max(0,p.statuses.ward):0;
  const wardPool=wardAmount>0?(wardAmount<.1?'少于 0.1':String(Number(wardAmount.toFixed(1)))):null;
@@ -125,30 +145,38 @@ export function HUD({view,nativeCombat=false}:{view:UiState;nativeCombat?:boolea
    {firstSkills.map(({id,key,use})=><span data-opening-skill={id} key={id}>
     {!nativeCombat&&<kbd>{key}</kbd>}{content.skills[id].name} <small>{use}</small>
    </span>)}
-  </span>:firstStance?<span data-first-stance="">点按出轻击，继续按住蓄力；松开发出重击或满蓄剑潮。</span>:trialHint?<span data-root-trial-hint={trialChoice}>{trialHint}</span>:task}</p><nav><button onClick={()=>runtime.openMap()}>舆图 <kbd>Tab</kbd></button><button onClick={()=>runtime.openPanel('skills')}>传承 <kbd>{label('skills')}</kbd></button><button onClick={()=>runtime.openPanel('inventory')}>行囊 <kbd>{label('inventory')}</kbd></button><button aria-label="暂停" onClick={()=>runtime.openPanel('pause')}>☰</button></nav>{rootTrial&&<button type="button" className="root-trial-exit" data-root-trial="hud" onClick={()=>runtime.retreat('root-imprint-trial')}>结束试印 · 保留收获</button>}</section>
+  </span>:firstStance?<span data-first-stance="">点按出轻击，继续按住蓄力；松开发出重击或满蓄剑潮。</span>:trialHint?<span data-root-trial-hint={trialChoice}>{trialHint}</span>:task}</p><nav><button onClick={()=>runtime.openMap()}>舆图 <kbd>Tab</kbd></button><button onClick={()=>runtime.openPanel('skills')}>传承 <kbd>{label('skills')}</kbd></button><button onClick={()=>runtime.openPanel('inventory')}>行囊 <kbd>{label('inventory')}</kbd></button><button aria-label="暂停" onClick={()=>runtime.openPanel('pause')}>☰</button></nav>
+   {townGuide&&<button type="button" className="ivra-hud-button" data-lamplighter-hud onClick={()=>{if(!runtime.transitioning)runtime.openPanel('dialogue','ivra');}}>问伊芙拉</button>}
+   {rootTrial&&<button type="button" className="root-trial-exit" data-root-trial="hud" onClick={()=>runtime.retreat('root-imprint-trial')}>结束试印 · 保留收获</button>}</section>
   {encounter&&!boss&&!view.combat?.complete&&<section className="encounter-hud" aria-label="战斗波次">
    <div><strong>{encounter.nextIn!==null?'下一波':'第'} {Math.min(encounter.total,encounter.wave+(encounter.nextIn!==null?1:0))} / {encounter.total} 波</strong><span>{encounter.nextIn!==null?'援军 '+encounter.nextIn.toFixed(1)+' s':'余敌 '+encounter.remaining}</span></div>
    <div className="encounter-pips" aria-hidden="true">{Array.from({length:encounter.total},(_,i)=>{const shown=Math.min(encounter.total,encounter.wave+(encounter.nextIn!==null?1:0));return <i key={i} data-complete={i<shown-1||undefined} data-current={i===shown-1||undefined}/>;})}</div>
   </section>}
-  {!!view.combat?.combo&&view.combat.combo>1&&<div key={view.combat.combo} className="combo-counter combo-pop"><b>{comboGrade(view.combat.combo)}</b><div><strong>{view.combat.combo} 连击</strong><span>伤害 {num(view.combat.comboDamage)}</span></div></div>}
+  {!!view.combat?.combo&&view.combat.combo>1&&<div key={view.combat.combo} className="combo-counter combo-pop"><b>{comboGrade(view.combat.combo)}</b><div><strong>{view.combat.combo} 连击</strong><span>伤害 {num(view.combat.comboDamage)}</span>
+    <i className="chain-time"><i style={{transform:'scaleX('+((view.combat.comboTime??0)/(view.combat.comboWindow||1))+')'}}/></i></div></div>}
   {oath&&oath.age<.5&&<div className={'awakening-intro '+s.classId} data-awakening={oath.id} aria-hidden="true">
     <img className="awakening-cut-in" src={`./assets/overhaul/cutin-${s.profession??s.classId}.webp`} alt=""
       onError={e=>{const fallback=portrait(s.profession??s.classId);if(e.currentTarget.dataset.fallback)return;e.currentTarget.dataset.fallback='1';e.currentTarget.src=fallback;}}/>
     <b>{oath.name}</b>
   </div>}
-  {boss&&signal&&<section className="boss-hud" aria-label={'首领 · '+boss.name} data-boss-cue={signal.kind}>
-   <div className="boss-heading"><strong>{boss.name}</strong><span className="boss-phase">{boss.phase===2?(phaseTwo||'第二誓相'):'第一誓相'}</span></div>
+  {boss&&<section className="boss-hud" aria-label={'首领 · '+boss.name} data-boss-phase={boss.phase} data-boss-cue={signal?signal.kind:'idle'}>
+   <div className="boss-heading"><strong>{boss.name}</strong><span className="boss-phase"><i aria-hidden="true"/>{boss.phase===2?(phaseTwo||'第二誓相'):'第一誓相'}</span></div>
    <VitalMeter kind="health" label="首领生命" value={boss.hp} maximum={boss.maxHp}/>
    <VitalMeter kind="poise" label="首领架势" value={boss.poise} maximum={boss.maxPoise}/>
-   <small className="boss-callout" data-boss-danger={bossDanger?true:undefined} data-bell-direction={bellText?true:undefined} data-tide-direction={tideText?true:undefined}>
-    <i aria-hidden="true"/>{signal.text}
+   <small className="boss-callout" data-boss-danger={signal&&signal.kind==='danger'||undefined} data-boss-parry={!!(signal&&signal.parryHint)||undefined}
+     data-bell-direction={bellText?true:undefined} data-tide-direction={tideText?true:undefined}>
+    {signal&&signal.kind!=='idle'&&<>
+     <span className="boss-cue-name"><i aria-hidden="true"/>{signal.text}</span>
+     {signal.parryHint&&<span className="boss-cue-response">{signal.parryHint}</span>}
+     {bossTime>0&&<span className="boss-window" data-boss-window={signal.kind}>{seconds(bossTime)}</span>}
+    </>}
    </small>
   </section>}
   {execute&&!execute.boss&&<div className="interact-hint" role="status"><b>{execute.name} · {executeHint}</b></div>}
   {view.interaction&&<div className="interact-hint">{r?.sceneId==='d_waxarchive_stack'&&view.interaction.kind==='door'&&view.interaction.open===false?<small>未开放</small>:<kbd>{view.interaction.kind==='door'?view.interaction.entryRequiresUse?(nativeCombat?'交互':label('interact')):'→':label('interact')}</kbd>}<b>{view.interaction.name}</b></div>}
   {!nativeCombat&&<div className="control-hints field-controls" aria-label="战斗操作">
    {lessonTitle&&<strong className="lesson-next">下一步 · {lessonTitle}</strong>}
-   <div className="field-actions"><span className="evasion" data-recovering={p.cooldowns.dodge>0||undefined}><kbd>{label('dodge')}</kbd>闪避</span><span><kbd>{label('jump')}</kbd>跳跃</span><span><kbd>{label('parry')}</kbd>防御</span></div>
+   <div className="field-actions"><span className="evasion" data-recovering={p.cooldowns.dodge>0||p.stamina<combatBalance.defense.dodgeCost||undefined}><kbd>{label('dodge')}</kbd>{p.stamina<combatBalance.defense.dodgeCost?'缺气':'闪避'}</span><span><kbd>{label('jump')}</kbd>跳跃</span><span data-recovering={p.cooldowns.parry>0||p.stamina<combatBalance.defense.parryCost||undefined}><kbd>{label('parry')}</kbd>{p.stamina<combatBalance.defense.parryCost?'缺气':'防御'}</span></div>
    <span>{[label('up'),label('left'),label('down'),label('right')].join(' ')} 移动 · {label('light')} 轻击 / 蓄力</span>
    <div className="field-links"><button onClick={()=>runtime.openPanel('skills')}>{label('skills')} · 装配招式</button><button onClick={()=>runtime.openPanel('help')}>查看战斗手札</button></div>
   </div>}

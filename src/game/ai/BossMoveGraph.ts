@@ -1,3 +1,4 @@
+import {pursuitRules} from '../../data/bossPursuit';
 import type {EnemyAttackSpec} from '../../shared/types';
 
 export type MoveSignal='near'|'last-hit'|'dodged-twice'|'heal-near';
@@ -16,11 +17,12 @@ export interface GraphBeat extends Pick<EnemyAttackSpec,'speed'|'projectiles'|'s
 export interface GraphMove {
   id:string; name:string; starts:string; phases:readonly (1|2)[];
   window:readonly [number,number]; cooldown:number;
-  weight:number; earliest?:number; reacts?:'dodged-twice'|'heal-near';
+  weight:number; earliest?:number; reacts?:'dodged-twice'|'heal-near'|'outreach';
   beats:readonly GraphBeat[];
 }
 export interface BossGraph {
   transition:number; executeTime:number; moves:readonly GraphMove[];
+  pursuit?:boolean;
   phaseTwo?:{damage:number;speed:number};
   liveness?:{approach:number;maxBeats:number;afterInterrupt:number;afterBeat:number};
 }
@@ -38,7 +40,15 @@ export function nextGraphBeat(move:GraphMove,beat:GraphBeat,read:BeatRead):Graph
 export class BossGraphBrain {
   private cursor:number; private cooling=new Map<string,number>();private lastMove='';private heal=-Infinity;
   private dodges:number[]=[];
-  constructor(private readonly graph:BossGraph,seed:number){this.cursor=(seed||1)>>>0;}
+  private spacing=0;
+  observeRange(distance:number,dt:number){
+    this.spacing=distance>pursuitRules.far?this.spacing+dt:0;
+  }
+  private readonly pursuit?:GraphMove;
+  constructor(private readonly graph:BossGraph,seed:number){
+    this.cursor=(seed||1)>>>0;
+    this.pursuit=graph.moves.find(m=>m.reacts==='outreach');
+  }
   note(signal:'dodge'|'heal',time:number){
     if(signal==='heal')this.heal=time;
     else this.dodges=[...this.dodges.filter(v=>time-v<=1.5),time];
@@ -47,7 +57,13 @@ export class BossGraphBrain {
     return {distance,landed,dodged:this.dodges.filter(t=>time-t<=1.5).length>=2,healed:time-this.heal<=2};
   }
   choose(time:number,phase:number,distance:number,available?:(move:GraphMove)=>boolean):{move:GraphMove;beat:GraphBeat;read:BeatRead}|undefined {
-    const range=this.graph.moves.filter(m=>time>=(m.earliest??0)&&m.phases.some(p=>p===phase)&&distance>=m.window[0]&&distance<=m.window[1]&&(!available||available(m)));
+    // Once the player has stayed outside the threat lane, close the gap
+    // instead of chaining room-wide rituals forever. A committed sequence
+    // finishes first. During pursuit cooldown the ranged kit stays available.
+    const pursuit=this.pursuit;
+    if(pursuit&&this.spacing>=pursuitRules.exposure&&distance>pursuit.window[1]&&
+       (this.cooling.get(pursuit.id)??0)<=time&&pursuit.phases.includes(phase as 1|2))return;
+    const range=this.graph.moves.filter(m=>(m.reacts!=='outreach'||this.spacing>=pursuitRules.exposure)&&time>=(m.earliest??0)&&m.phases.some(p=>p===phase)&&distance>=m.window[0]&&distance<=m.window[1]&&(!available||available(m)));
     const read=this.read(time,distance);
     const ready=range.filter(m=>(this.cooling.get(m.id)??0)<=time);
     const heal=read.healed&&distance<=400?range.find(m=>m.reacts==='heal-near'):undefined,
@@ -56,9 +72,11 @@ export class BossGraphBrain {
     const pool=ready.length>1?ready.filter(m=>m.id!==this.lastMove):ready;
     this.cursor=(Math.imul(1664525,this.cursor)+1013904223)>>>0;
     let lottery=this.cursor/4294967296*pool.reduce((v,m)=>v+m.weight,0);
-    const move=heal||delay||pool.find(m=>(lottery-=m.weight)<=0)||pool[0];
+    const counter=ready.find(m=>m.reacts==='outreach');
+    const move=heal||delay||counter||pool.find(m=>(lottery-=m.weight)<=0)||pool[0];
     const beat=move.beats.find(b=>b.id===move.starts);if(!beat)return;
-    this.cooling.set(move.id,time+move.cooldown);this.lastMove=move.id;
+    if(move.reacts==='outreach')this.spacing=0;
+    this.cooling.set(move.id,time+(move.reacts==='outreach'&&phase===2?pursuitRules.phaseTwoInterval:move.cooldown));this.lastMove=move.id;
     if(heal)this.heal=-Infinity;
     if(delay)this.dodges=[];
     return {move,beat,read};

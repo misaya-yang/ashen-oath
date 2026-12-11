@@ -18,7 +18,7 @@ export interface SkillDefinition {
  returning?: boolean; pull?: number; spread?: number; burn?: number; slow?: number; splash?: number;
  poiseDamage?: number; bonus?: number; regen?: number; invulnerable?: number; superArmor?: number;
  healFraction?: number; wardFraction?: number; airBonus?: number; rankPower?: number; rankCooldown?: number;
- color?: string; element?: Element; icon?: string; artKey?: string; profile?: string; style?: string;
+ color?: string; element?: Element; icon?: string; artKey?: string; profile?: string; style?: string; pierceFormation?: boolean;
  role?: string; lore?: string; default?: boolean; unlockLevel?: number; requiresBoss?: string | null;
  prerequisites?: string[]; type?: string; ultimate?: boolean; guardBreak?: boolean;
 }
@@ -48,6 +48,7 @@ export type EnemyMaterial = 'flesh' | 'bone' | 'wood' | 'metal' | 'spirit';
 export type EnemyRole = 'melee' | 'shield' | 'ranged' | 'caster' | 'charger' | 'flier' | 'boss';
 export type EnemyAffix = 'plated' | 'rabid' | 'swift' | 'echo';
 export interface EnemyDefinition {
+ formationRole?:'vanguard'|'outrider'|'skirmisher'|'hunter'|'interceptor';
  windupCue?:'powder'|'lantern'|'shield'|'rush'|'boss';
  affixes?:readonly [EnemyAffix,EnemyAffix];
  turnDelay?:number;
@@ -62,6 +63,7 @@ export interface EnemyDefinition {
 }
 export interface EnemySpawn { id: string; definition: EnemyDefinition; x: number; y: number; pack: number; chief?: boolean; wave?: true; authoredMoves?: true }
 export interface ActionView {
+ parryable?:boolean;
  /** Cinematic timeline in fixed ticks, independent of the slowed action clock. */
  awakeningTick?: number;
  id: string; name: string; kind: string; phase: ActionPhase; landsFromAir?: true; unparryable?:true; variant?:'compact'|'ember-trap'|'cinder-confirm'|'cinder-side-settle'|'ash-step-depth'|'rime-fence'|'storm-lance-down'|'lamp-pursuit'|'lamp-pursuit-turn'; elapsed: number; duration: number;
@@ -151,6 +153,9 @@ export interface EncounterSnapshot {
  arrivals: readonly EncounterArrival[];
 }
 export interface CombatSnapshot {
+ /** Available only after a real evade. Never resets the underlying cooldown. */
+ reprise?:{id:string;remaining:number};
+ followUp?:{name:string;skill?:string;control?:'jump'|'light'|'dodge';direction?:'left'|'right';remaining:number};
  roomPressure?:import('../data/midroomTactics').MidroomView;
  time: number; width: number; player: ActorViewState; enemies: ActorViewState[];
  encounter?: EncounterSnapshot;
@@ -172,7 +177,7 @@ export interface CombatSnapshot {
 }
 export type CombatInputKind = 'light'|'heavy'|'heavy-release'|'heavy-cancel'|'jump'|'dodge'|'parry'|'heal'|'skill';
 /** Per-device edges retain arrival order and the chord at keydown, separate from held state. */
-export interface CombatInputEdge {kind:CombatInputKind; x:number; y:number; /** Tactical depth physically held when a skill edge was pressed; ordinary attack aim remains level. */ heldY?:number; slot:number|null; padEpoch?:number; running?:boolean; manualDirections?:readonly CommandDirection[]}
+export interface CombatInputEdge {kind:CombatInputKind; x:number; y:number; slot:number|null; padEpoch?:number; running?:boolean; manualDirections?:readonly CommandDirection[]}
 /** A retired pad loses only its own buffered edges; held Heavy can have another source. */
 export interface PadInputLoss {epoch:number; heavy:'none'|'continued'|'lost'}
 export interface InputFrame {

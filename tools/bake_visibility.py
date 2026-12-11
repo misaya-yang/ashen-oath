@@ -52,7 +52,9 @@ def actor_masks(entries,chromium):
                 const frameBytes=cols*rows/8, bits=new Uint8Array(frameBytes*count);
                 for(let f=0;f<count;f++){
                     ctx.clearRect(0,0,cols,rows);
-                    ctx.drawImage(img,f%stride*w,Math.floor(f/stride)*h,w,h,0,0,cols,rows);
+                    const cell=e.crops?.[f];
+                    if(cell)ctx.drawImage(img,cell[0],cell[1],cell[2]-cell[0],cell[3]-cell[1],0,0,cols,rows);
+                    else ctx.drawImage(img,f%stride*w,Math.floor(f/stride)*h,w,h,0,0,cols,rows);
                     const data=ctx.getImageData(0,0,cols,rows).data;
                     for(let i=0;i<cols*rows;i++)if(data[i*4+3]>99)bits[f*frameBytes+(i>>3)]|=1<<(i&7);
                 }
@@ -100,6 +102,9 @@ def main():
     manifest=json.loads((root/'assets/manifest-v2.json').read_text())
     entries=[e for e in manifest['files'] if e['consumer']=='phaser' and
              (e['key'].startswith('actor:') or e['key'] in ('vault:actors','vault:movement','vault:boss-poses','vault:enemy-roles','vault:guardian-empty','vault:guardian-empty-movement') or e['key'] in prop_keys)]
+    regional=json.loads((animation/'regional-frames.json').read_text())
+    for entry in entries:
+        if entry['key'] in regional:entry['crops']=regional[entry['key']]
     baked=actor_masks(entries,args.chromium)
     for e in entries:
         assert len(base64.b64decode(baked[e['key']]))==columns*rows//8*e.get('frames',1),e['key']

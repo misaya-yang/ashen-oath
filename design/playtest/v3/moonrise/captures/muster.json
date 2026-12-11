@@ -1,0 +1,550 @@
+{
+  "after": {
+    "desktop": {
+      "swordsman": {
+        "advertisedAndEquipped": [
+          [
+            "cinder_slash",
+            "U"
+          ],
+          [
+            "reed_wave",
+            "P"
+          ]
+        ],
+        "previewArts": [
+          {
+            "id": "cinder_slash",
+            "slot": 0,
+            "key": "U",
+            "locked": false
+          },
+          {
+            "id": "sky_break",
+            "slot": 1,
+            "key": "I",
+            "locked": false
+          },
+          {
+            "id": "ashen_step",
+            "slot": 2,
+            "key": "O",
+            "locked": false
+          },
+          {
+            "id": "reed_wave",
+            "slot": 3,
+            "key": "P",
+            "locked": false
+          },
+          {
+            "id": "aux_coal_hook",
+            "slot": 5,
+            "key": "1",
+            "locked": false
+          },
+          {
+            "id": "aux_heel_quake",
+            "slot": 6,
+            "key": "2",
+            "locked": false
+          },
+          {
+            "id": "aux_wandering_edges",
+            "slot": 7,
+            "key": "3",
+            "locked": false
+          },
+          {
+            "id": "oath_wake",
+            "slot": 4,
+            "key": "G",
+            "locked": true
+          }
+        ],
+        "screens": false,
+        "errors": []
+      },
+      "mage": {
+        "advertisedAndEquipped": [
+          [
+            "rime_bolt",
+            "I"
+          ],
+          [
+            "spark_chain",
+            "O"
+          ]
+        ],
+        "previewArts": [
+          {
+            "id": "cinder_bolt",
+            "slot": 0,
+            "key": "U",
+            "locked": false
+          },
+          {
+            "id": "rime_bolt",
+            "slot": 1,
+            "key": "I",
+            "locked": false
+          },
+          {
+            "id": "spark_chain",
+            "slot": 2,
+            "key": "O",
+            "locked": false
+          },
+          {
+            "id": "rime_step",
+            "slot": 3,
+            "key": "P",
+            "locked": false
+          },
+          {
+            "id": "aux_brazier_fan",
+            "slot": 5,
+            "key": "1",
+            "locked": false
+          },
+          {
+            "id": "aux_frost_shell",
+            "slot": 6,
+            "key": "2",
+            "locked": false
+          },
+          {
+            "id": "aux_frost_sink",
+            "slot": 7,
+            "key": "3",
+            "locked": false
+          },
+          {
+            "id": "falling_sun",
+            "slot": 4,
+            "key": "G",
+            "locked": true
+          }
+        ],
+        "screens": false,
+        "errors": []
+      },
+      "paladin": {
+        "advertisedAndEquipped": [
+          [
+            "paladin_rise",
+            "U"
+          ],
+          [
+            "paladin_flame",
+            "I"
+          ]
+        ],
+        "previewArts": [
+          {
+            "id": "paladin_rise",
+            "slot": 0,
+            "key": "U",
+            "locked": false
+          },
+          {
+            "id": "paladin_flame",
+            "slot": 1,
+            "key": "I",
+            "locked": false
+          },
+          {
+            "id": "paladin_vortex",
+            "slot": 2,
+            "key": "O",
+            "locked": false
+          },
+          {
+            "id": "paladin_charge",
+            "slot": 3,
+            "key": "P",
+            "locked": false
+          },
+          {
+            "id": "paladin_fall",
+            "slot": 5,
+            "key": "1",
+            "locked": false
+          },
+          {
+            "id": "paladin_cross",
+            "slot": 6,
+            "key": "2",
+            "locked": false
+          },
+          {
+            "id": "paladin_blessing",
+            "slot": 7,
+            "key": "3",
+            "locked": false
+          },
+          {
+            "id": "paladin_awakening",
+            "slot": 4,
+            "key": "G",
+            "locked": false
+          }
+        ],
+        "screens": false,
+        "errors": []
+      },
+      "assassin": {
+        "advertisedAndEquipped": [
+          [
+            "assassin_backstab",
+            "I"
+          ],
+          [
+            "assassin_decoy",
+            "P"
+          ]
+        ],
+        "previewArts": [
+          {
+            "id": "assassin_rise",
+            "slot": 0,
+            "key": "U",
+            "locked": false
+          },
+          {
+            "id": "assassin_backstab",
+            "slot": 1,
+            "key": "I",
+            "locked": false
+          },
+          {
+            "id": "assassin_lotus",
+            "slot": 2,
+            "key": "O",
+            "locked": false
+          },
+          {
+            "id": "assassin_decoy",
+            "slot": 3,
+            "key": "P",
+            "locked": false
+          },
+          {
+            "id": "assassin_flurry",
+            "slot": 5,
+            "key": "1",
+            "locked": false
+          },
+          {
+            "id": "assassin_fan",
+            "slot": 6,
+            "key": "2",
+            "locked": false
+          },
+          {
+            "id": "assassin_cross",
+            "slot": 7,
+            "key": "3",
+            "locked": false
+          },
+          {
+            "id": "assassin_awakening",
+            "slot": 4,
+            "key": "G",
+            "locked": false
+          }
+        ],
+        "screens": false,
+        "errors": []
+      },
+      "guardian": {
+        "advertisedAndEquipped": [
+          [
+            "guardian_wall",
+            "I"
+          ],
+          [
+            "guardian_ram",
+            "O"
+          ]
+        ],
+        "previewArts": [
+          {
+            "id": "guardian_crush",
+            "slot": 0,
+            "key": "U",
+            "locked": false
+          },
+          {
+            "id": "guardian_wall",
+            "slot": 1,
+            "key": "I",
+            "locked": false
+          },
+          {
+            "id": "guardian_ram",
+            "slot": 2,
+            "key": "O",
+            "locked": false
+          },
+          {
+            "id": "guardian_fault",
+            "slot": 3,
+            "key": "P",
+            "locked": false
+          },
+          {
+            "id": "guardian_reflect",
+            "slot": 5,
+            "key": "1",
+            "locked": false
+          },
+          {
+            "id": "guardian_boomerang",
+            "slot": 6,
+            "key": "2",
+            "locked": false
+          },
+          {
+            "id": "guardian_drop",
+            "slot": 7,
+            "key": "3",
+            "locked": false
+          },
+          {
+            "id": "guardian_awakening",
+            "slot": 4,
+            "key": "G",
+            "locked": false
+          }
+        ],
+        "screens": false,
+        "errors": []
+      },
+      "priest": {
+        "advertisedAndEquipped": [
+          [
+            "priest_quake",
+            "U"
+          ],
+          [
+            "priest_hook",
+            "I"
+          ]
+        ],
+        "previewArts": [
+          {
+            "id": "priest_quake",
+            "slot": 0,
+            "key": "U",
+            "locked": false
+          },
+          {
+            "id": "priest_hook",
+            "slot": 1,
+            "key": "I",
+            "locked": false
+          },
+          {
+            "id": "priest_shoulder",
+            "slot": 2,
+            "key": "O",
+            "locked": false
+          },
+          {
+            "id": "priest_banner",
+            "slot": 3,
+            "key": "P",
+            "locked": false
+          },
+          {
+            "id": "priest_meteor",
+            "slot": 5,
+            "key": "1",
+            "locked": false
+          },
+          {
+            "id": "priest_rage",
+            "slot": 6,
+            "key": "2",
+            "locked": false
+          },
+          {
+            "id": "priest_spin",
+            "slot": 7,
+            "key": "3",
+            "locked": false
+          },
+          {
+            "id": "priest_awakening",
+            "slot": 4,
+            "key": "G",
+            "locked": false
+          }
+        ],
+        "screens": true,
+        "errors": []
+      },
+      "elementalist": {
+        "advertisedAndEquipped": [
+          [
+            "elementalist_thunder",
+            "O"
+          ],
+          [
+            "elementalist_well",
+            "P"
+          ]
+        ],
+        "previewArts": [
+          {
+            "id": "elementalist_orb",
+            "slot": 0,
+            "key": "U",
+            "locked": false
+          },
+          {
+            "id": "elementalist_spike",
+            "slot": 1,
+            "key": "I",
+            "locked": false
+          },
+          {
+            "id": "elementalist_thunder",
+            "slot": 2,
+            "key": "O",
+            "locked": false
+          },
+          {
+            "id": "elementalist_well",
+            "slot": 3,
+            "key": "P",
+            "locked": false
+          },
+          {
+            "id": "elementalist_meteor",
+            "slot": 5,
+            "key": "1",
+            "locked": false
+          },
+          {
+            "id": "elementalist_lance",
+            "slot": 6,
+            "key": "2",
+            "locked": false
+          },
+          {
+            "id": "elementalist_blink",
+            "slot": 7,
+            "key": "3",
+            "locked": false
+          },
+          {
+            "id": "elementalist_awakening",
+            "slot": 4,
+            "key": "G",
+            "locked": false
+          }
+        ],
+        "screens": false,
+        "errors": []
+      }
+    },
+    "320x568": {
+      "reboundToSlot0": "guardian_boomerang",
+      "minPathHeight": 60,
+      "minPathWidth": 72,
+      "slots": [
+        {
+          "id": "guardian_crush",
+          "text": "壁门震击"
+        },
+        {
+          "id": "guardian_wall",
+          "text": "刻光壁垒"
+        },
+        {
+          "id": "guardian_ram",
+          "text": "铁壁攻城"
+        },
+        {
+          "id": "guardian_fault",
+          "text": "盾根脉冲"
+        },
+        {
+          "id": "guardian_awakening",
+          "text": "觉醒"
+        },
+        {
+          "id": "guardian_reflect",
+          "text": "逆击圣壁"
+        },
+        {
+          "id": "guardian_boomerang",
+          "text": "轮壁飞盾"
+        },
+        {
+          "id": "guardian_drop",
+          "text": "天垒落印"
+        }
+      ],
+      "errors": []
+    },
+    "568x320": {
+      "reboundToSlot0": "guardian_boomerang",
+      "minPathHeight": 60,
+      "minPathWidth": 73.140625,
+      "slots": [
+        {
+          "id": "guardian_crush",
+          "text": "壁门震击"
+        },
+        {
+          "id": "guardian_wall",
+          "text": "刻光壁垒"
+        },
+        {
+          "id": "guardian_ram",
+          "text": "铁壁攻城"
+        },
+        {
+          "id": "guardian_fault",
+          "text": "盾根脉冲"
+        },
+        {
+          "id": "guardian_awakening",
+          "text": "觉醒"
+        },
+        {
+          "id": "guardian_reflect",
+          "text": "逆击圣壁"
+        },
+        {
+          "id": "guardian_boomerang",
+          "text": "轮壁飞盾"
+        },
+        {
+          "id": "guardian_drop",
+          "text": "天垒落印"
+        }
+      ],
+      "errors": []
+    },
+    "keyboard": {
+      "dodge": "V",
+      "slot0": "H",
+      "fired": "reed_wave",
+      "returnFocus": [
+        "newGame",
+        "practiceGame"
+      ],
+      "errors": []
+    },
+    "saveScope": {
+      "campaignAfterQuickVault": "星契法师",
+      "isolatedQuickVault": "狂怒祭司",
+      "stickyActions": 3,
+      "errors": []
+    }
+  }
+}

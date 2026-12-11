@@ -49,6 +49,7 @@ const awakenings:Readonly<Record<string,readonly [Cel,Cel,Cel,Readonly<Record<st
   guardian_awakening:['shield','verdict','rupture'],priest_awakening:['rupture','meteor','phoenix'],
   elementalist_awakening:['stars','lightning','meteor',elementalAwakening],
 };
+const confluence=([0,1,2,3,4,5] as const).map(frame=>({texture:'vault:confluence',frame}));
 const vertical:ReadonlySet<Cel>=new Set(['ice','lightning','shield','verdict','meteor']);
 const behindActors=1330,aboveActors=1760;
 const WORLD_MIN=38;
@@ -356,6 +357,16 @@ export class SkillSpectacle {
     const x=event.x, ground=event.y, y=ground-(event.z??0),dir=event.dir??1,id=event.moveId??'';
     const profile=skillProfile(id);
     if(event.type==='action'){
+      if(event.phase==='class-link'){
+        this.add(this.loaded(confluence[4])??'verdict',x+dir*31,y-84,125,125,.27,.80,dir,aboveActors,0,dir*18,-23,.32);
+        return true;
+      }
+      if(event.phase==='reprise'){
+        this.add(this.loaded(confluence[3])??'arc',x-dir*66,y-99,241,241,.46,.94,dir===1?-1:1,behindActors,-.12*dir,dir*136,-23,.17);
+        this.add('tide',x-dir*65,y-65,268,124,.31,.86,dir,behindActors,-.26*dir,dir*96,-22,.23);
+        this.add('stars',x,y-70,163,164,.35,.73,dir,behindActors,.31*dir,0,-29,-.23,.035);
+        return true;
+      }
       if(event.kind==='awakening')return this.awakening(event,x,y,dir,arenaWidth);
       if(event.phase==='strike'){
         if(chainArts.has(id))this.openingArc=id;
@@ -382,6 +393,20 @@ export class SkillSpectacle {
           behindActors,-.13*face,face*12,-21,.18,.018);
         return true;
       }
+    }
+    if(event.type==='zone'&&event.phase==='pulse'&&event.kind?.startsWith('boon-link-')){
+      const soft=settings.reducedFlash?.64:1;
+      if(event.element==='lightning'){
+        this.add(this.loaded(confluence[0])??'lightning',x,y-149,298,298,.43,.93*soft,dir,behindActors,0,0,52,.11);
+        this.add('lightning',x,y-138,106,354,.23,.78*soft,dir,aboveActors,-.09*dir,0,28,.14,.04);
+      }else if(event.element==='frost'){
+        this.add(this.loaded(confluence[1])??'glacier',x-dir*79,y-102,270,247,.44,.96*soft,dir,behindActors,-.18*dir,dir*149,32,.16);
+        this.add('ice',x,y-30,276,115,.35,.79*soft,dir,aboveActors,0,0,-42,.16,.07);
+      }else{
+        this.add(this.loaded(confluence[2])??'phoenix',x-dir*72,y-102,220,213,.36,.94*soft,dir,behindActors,0,dir*150,-36,.13);
+        this.add(this.loaded(confluence[5])??'rupture',x,y-36,187,154,.35,.79*soft,dir,behindActors,0,dir*24,-26,.14,.05);
+      }
+      return true;
     }
     if(event.type==='zone'&&(event.phase==='pulse'||event.phase==='burst')){
       const reaction=event.kind==='shatter'||event.kind==='steam';

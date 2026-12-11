@@ -1,4 +1,6 @@
-import {VAULT_BOONS,BOON_RULES} from './vaultBoons';
+import {VAULT_BOONS,BOON_RULES,BOON_PAIRS} from './vaultBoons';
+import {pursuitRules} from './bossPursuit';
+import {regionalRules} from './regionalEncounters';
 import {combatBalance} from './combatBalance';
 import {PROFESSIONS,PROFESSION_RULES} from './professions';
 import {DAILY_DELVE_AFFIXES,DELVE_BALANCE} from './delves';
@@ -17,9 +19,9 @@ export const balance={
   startingArts:auxiliaryPracticeArts,
   startingFootprints:starterArtFootprints,
   dungeon:DELVE_BALANCE,
-  boons:{choices:VAULT_BOONS,rules:BOON_RULES},
+  boons:{choices:VAULT_BOONS,rules:BOON_RULES,pairs:BOON_PAIRS},
   dailyAffixes:DAILY_DELVE_AFFIXES,
-  enemies:{...VAULT_PRESETS,affixes:VAULT_AFFIXES,pairs:VAULT_AFFIX_PAIRS,
+  enemies:{pursuit:pursuitRules,regional:regionalRules,...VAULT_PRESETS,affixes:VAULT_AFFIXES,pairs:VAULT_AFFIX_PAIRS,
     scaling:VAULT_ENEMY_SCALING,bossTiming:VAULT_BOSS_TIMING},
   gear:{rules:GEAR_RULES,slots:GEAR_SLOT_CONFIG,rarity:GEAR_RARITY_CONFIG,
     difficulty:GEAR_DIFFICULTY_WEIGHTS,drops:GEAR_DROP_SOURCES,sets:GEAR_SETS,enhancement:GEAR_ENHANCEMENT},

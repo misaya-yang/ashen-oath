@@ -76,6 +76,15 @@ def chapter(browser, fixture, giver, incoming, destination, next_host, arrival, 
     page, build = resume(browser, fixture)
     view = snapshot(page)
     if view['scene']=='Results':
+        story = page.locator('[data-chapter-witness]')
+        first = view['campaign']['result']['first']
+        witness = {'q1':'炭窑下还挂着半截白布', 'q2':'东岸的渡位仍是空的'}.get(incoming)
+        if first and witness:
+            expect(story).to_have_attribute('data-chapter-witness', incoming)
+            expect(story.locator('.chapter-witness')).to_contain_text(witness)
+            page.screenshot(path=args.output / f'{fixture}-witness-{build}.jpg', quality=85)
+        elif not first:
+            expect(story).to_have_count(0)
         page.locator('#returnTown').click()
     wait_desk(page, giver)
     if incoming:

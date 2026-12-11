@@ -1,9 +1,10 @@
 import type {ActorViewState,ZoneViewState} from '../shared/types';
+import {combatBalance} from '../data/combatBalance';
 import {awaitingBellTail,currentBellDanger} from '../game/vfx/bellWarning';
 
 type ReadableBoss=Pick<ActorViewState,'phase'|'stagger'|'statuses'>&Partial<Pick<ActorViewState,'action'|'pose'|'definitionId'>>;
 type BossCue='idle'|'transition'|'windup'|'danger'|'opening'|'approach'|'execute';
-type Signal={kind:BossCue;text:string};
+type Signal={kind:BossCue;text:string;parryHint?:string};
 
 function baseSignal(boss:ReadableBoss,phaseTwo?:string):Signal {
  if(boss.statuses.bossTransition>0)return {kind:'transition',text:'誓相更迭 · '+(phaseTwo||'第二誓相')};
@@ -25,13 +26,30 @@ export function bossReadout(boss:ReadableBoss,phaseTwo?:string){
  * advertise an executable input; the simulation, not this view, owns eligibility. */
 export function bossSignal(boss:ReadableBoss,opts:{
  phaseTwo?:string;collapse:boolean;inRange:boolean;executeHint:string;
- danger?:string|null;direction?:string|null;
+ danger?:string|null;direction?:string|null;parryHint?:string;dodgeHint?:string;
 }):Signal {
  if(opts.collapse)return opts.inRange?{kind:'execute',text:'架势崩解 · '+opts.executeHint}:
    {kind:'approach',text:'架势崩解 · 靠近首领可处决'};
  if(opts.danger)return {kind:'danger',text:opts.danger};
+ const action=boss.action;
+ if(action?.phase==='startup'&&action.unparryable&&opts.dodgeHint)
+  return {kind:'danger',text:action.name+' · 危招 · '+opts.dodgeHint};
  if(opts.direction)return {kind:'windup',text:opts.direction};
- return baseSignal(boss,opts.phaseTwo);
+ const signal=baseSignal(boss,opts.phaseTwo);
+ if(signal.kind==='windup'&&action?.parryable===true&&!action.unparryable&&opts.parryHint)
+  return {kind:'windup',text:action.name,parryHint:opts.parryHint};
+ return signal;
+}
+
+export function bossWindowSeconds(boss:ReadableBoss,kind:BossCue):number {
+ if(kind==='execute'||kind==='approach'){
+  return Math.max(0,(boss.statuses.bossCollapse??0)-combatBalance.defense.execution.minimumWindow);
+ }
+ if(kind==='opening'){
+  if(boss.statuses.opening>0)return boss.statuses.opening;
+  if(boss.statuses.breakGuard>0&&boss.stagger>0)return Math.min(boss.statuses.breakGuard,boss.stagger);
+ }
+ return 0;
 }
 
 /** Text alternative to the real ground cue. Never predict an earned opening. */

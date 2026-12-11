@@ -1,4 +1,6 @@
 import {ArtWeaveBook} from './ArtWeave';
+import {auxiliaryArts,auxiliaryStart} from '../data/auxiliaryArts';
+import {keyboardLabel,skillControls} from '../game/combat/bindings';
 import {acceptsSkill} from '../domain/skillSlots';
 import {useEffect,useRef,useState} from 'react';
 import {content} from '../data/content';
@@ -9,7 +11,7 @@ import {boundSkillKey,liveSkillCooldown,mageRelayBindings,boundSkillKeys} from '
 
 export function Skills({retryPrep=false}:{retryPrep?:boolean}={}){
  const c=runtime.campaign!,s=c.state,b=c.currentBook(),mage=s.classId==='mage';
- const keys=boundSkillKeys(runtime.input);
+ const keys=boundSkillKeys(runtime.input),extra=auxiliaryArts(c.getLoadout(runtime.training));
  const all=Object.values(content.skills).filter(v=>v.classId===s.classId);
  const [filter,setFilter]=useState('全部'),[selected,setSelected]=useState(()=>{
   const panel=runtime.getSnapshot().panels.at(-1),asked=panel?.kind==='skills'&&panel.subject?content.skills[panel.subject]:null;
@@ -67,6 +69,11 @@ export function Skills({retryPrep=false}:{retryPrep?:boolean}={}){
    })}</div>
    <div className="builds">{[0,1,2].map(i=><div key={i}><b>配装 {i+1}</b><button data-build-save={i} onClick={()=>runtime.act(()=>c.saveBuild(i),'配装已保存')}>保存</button><button data-build-load={i} disabled={!b.builds[i]} onClick={()=>{if(runtime.act(()=>c.loadBuild(i),'已套用配装'))setSlotIntent(null);}}>套用</button></div>)}</div>
   </div>
+  {extra.length>0&&<div className="book-reserves" aria-label="副栏招式">
+    <strong>副栏</strong>{extra.map((art,i)=><span key={art.id} title={art.description}>
+      <kbd>{keyboardLabel(skillControls[auxiliaryStart+i],runtime.input)}</kbd><Icon id={art.icon??art.id}/>{art.name}
+    </span>)}
+  </div>}
   <ArtWeaveBook key={c.state.profession??c.state.classId} campaign={c}/>
   {relay?<div aria-label="霜雷连携" className="notice">
    <b>霜雷连携：</b>{relay.map((part,i)=><span key={part.id}>{i?' → ':''}{part.key?<kbd>{part.key}</kbd>:null}{part.name}{part.key?'':part.learned?'（未装入技能槽）':'（未领悟）'}</span>)}

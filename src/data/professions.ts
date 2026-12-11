@@ -147,7 +147,7 @@ export const PROFESSIONS={
       ['backstab','无烛背袭','潜行越过目标，从背后出刃，留下一道延迟回切。潜行持续到时限或受击。','profession-shadow',{style:'impact-wake',power:1.85,range:292,radius:131,poiseDamage:28,cooldown:6}],
       ['lotus','暗刃重莲','暗刃连绞将目标卷入中心，末段交叉斩击。','profession-collapse',{style:'near-center',element:'arcane',power:2.28,radius:190,pull:320,hits:6,interval:.105,duration:.78,cooldown:6}],
       ['decoy','遗影连斩','派出遗影追逐敌人，协同攻击，至多连击四次。','profession-echo',{power:1.93,element:'arcane',style:'shadow-echo',radius:153,range:390,hits:4,delay:.21,interval:.42,duration:2.1,cooldown:7}],
-      ['flurry','幻潮连步','沿地面疾驰，分三次切过目标。','dash',{power:1.65,range:98,distance:205,cooldown:5}],
+      ['flurry','幻潮连步','穿过前排杂兵，沿路分三次切击。遇首领或稳固目标止步。','dash',{pierceFormation:true,power:1.65,range:98,distance:205,cooldown:5}],
       ['fan','冷影飞锋','散射五柄锋刃压制前方。','fan',{power:1.57,range:393,speed:800,pierce:2,hits:5,spread:.091,cooldown:5}],
       ['cross','绝影交裁','两道交叉刃波贯穿前排，击穿正面防御。','thrust',{power:2.42,range:210,width:54,waveHeight:138,poiseDamage:55,cooldown:8}],
       ['awakening','幽影 · 无烛回廊','将整条战线拖入影刃杀阵。','ultimate',{power:6.1,poiseDamage:123,element:'arcane',stamina:22}]

@@ -1,13 +1,18 @@
-import type {ActorViewState,Vec3} from '../../shared/types';
+import type {ActorViewState,CombatSnapshot,Direction,SkillDefinition,Vec3} from '../../shared/types';
 import {foot,type Action,type Arena,type Hit} from './model';
 import {laneDistance} from './groundGeometry';
 import {clamp} from './motions';
+import {combatBalance} from '../../data/combatBalance';
 
 export type FollowKind='well-lead'|'lift-wave'|'shadow-return'|'ward-drive'|'chain-anvil'|'ice-conductor';
 export interface FollowReceipt {kind:FollowKind;target:ActorViewState;ground:Vec3;from:Vec3;until:number}
 export interface FollowChoice {receipt:FollowReceipt;x:number;y:number}
 export interface FollowResult {kind:FollowKind;target:ActorViewState;point:Vec3}
 const label:Record<FollowKind,string>={'well-lead':'移井','lift-wave':'追空裁波','shadow-return':'返影','ward-drive':'卸盾横推','chain-anvil':'落链钉砧','ice-conductor':'冰芯导雷'};
+const followArts:Record<FollowKind,readonly string[]>={
+ 'well-lead':['winter_well','aux_frost_sink'],'lift-wave':['paladin_flame'],'shadow-return':['dodge'],
+ 'ward-drive':['guardian_crush'],'chain-anvil':['priest_quake'],'ice-conductor':['elementalist_thunder']
+};
 
 /** One short-lived, real contact, not another permanent character buff. */
 export class ClassFollows{
@@ -41,46 +46,74 @@ export class ClassFollows{
  /** Freeze the opportunity on the input edge. A buffered premature cast cannot buy a future contact. */
  choose(now:number,p:ActorViewState,key:string|undefined,x:number,y:number):FollowChoice|undefined{
    const r=this.last;if(!r||r.until<now)return;
-   const ok=r.kind==='well-lead'?(key==='winter_well'||key==='aux_frost_sink')&&!x&&!!y:
-     r.kind==='lift-wave'?key==='paladin_flame':
-     r.kind==='shadow-return'?key==='dodge'&&!y&&x*(r.from.x-p.x)>4:
-     r.kind==='ward-drive'?key==='guardian_crush'&&x===p.dir&&!y:
-     r.kind==='chain-anvil'?key==='priest_quake'&&y>0&&!x:key==='elementalist_thunder';
+   if(!key||!followArts[r.kind].includes(key))return;
+   const ok=r.kind==='shadow-return'?!y&&x*(r.from.x-p.x)>4:
+     r.kind==='ward-drive'||r.kind==='chain-anvil'||r.kind==='well-lead'?x===p.dir:true;
    if(ok)return {receipt:r,x,y};
+ }
+ private available(r:FollowReceipt,p:ActorViewState,now:number,dir:Direction,spell?:SkillDefinition){
+   const t=r.target;
+   switch(r.kind){
+    case 'well-lead':return p.z<=1&&(r.ground.x-p.x)*dir>=0&&laneDistance(p,r.ground)<=(spell?.range??370);
+    case 'lift-wave':return !t.dead&&t.z>1&&(t.x-p.x)*dir>=0&&laneDistance(p,t)<=(spell?.range??0)&&Math.abs(t.y-p.y)<=64;
+    case 'shadow-return':return p.z<=1&&Math.abs(r.from.x-p.x)>4;
+    case 'ward-drive':return p.statuses.ward>0&&p.statuses.wardTime>0&&p.z<=1&&!(p.statuses.shieldAway>0)&&now<=this.wardUntil;
+    case 'chain-anvil':return !t.dead&&!t.boss&&!t.statuses.anchor&&p.z<=1&&laneDistance(p,t)<=145&&(t.x-p.x)*dir>=-16;
+    case 'ice-conductor':return !t.dead&&t.invulnerable<=0&&t.statuses.reactionMark===2&&t.statuses.reactionMarkTime>0&&
+       (t.x-p.x)*dir>=0&&laneDistance(p,t)<=(spell?.range??0);
+   }
+ }
+ preview(now:number,p:ActorViewState,ready:(id:string)=>SkillDefinition|undefined,canDodge:boolean):CombatSnapshot['followUp']{
+   const r=this.last;if(!r||r.until<=now)return;
+   const name=label[r.kind],remaining=r.until-now;
+   if(r.kind==='shadow-return'){
+     if(canDodge&&this.available(r,p,now,p.dir))return {name,remaining,control:'dodge',direction:r.from.x<p.x?'left':'right'};
+     return;
+   }
+   for(const id of followArts[r.kind]){
+     const skill=ready(id);
+     if(!skill||!this.available(r,p,now,p.dir,skill))continue;
+     const direction=r.kind==='well-lead'||r.kind==='chain-anvil'||r.kind==='ward-drive'?(p.dir>0?'right':'left'):undefined;
+     return {name,remaining,skill:id,direction};
+   }
  }
  apply(arena:Arena,now:number,a:Action,c?:FollowChoice){
    const r=c?.receipt;if(!c||!r||r!==this.last||r.until<now)return;
    const p=arena.player,t=r.target,dir=a.direction,kind=r.kind;
+   if(!this.available(r,p,now,dir,a.spell))return;
    let point={...r.ground};
    switch(kind){
     case 'well-lead':{
       const reach=a.spell?.range??370;
-      if(p.z>1||(point.x-p.x)*dir<0||laneDistance(p,point)>reach)return;
-      point.y=clamp(point.y+Math.sign(c.y)*62,332,566);point.z=0;
+      // Split the distance to the nearest off-lane enemy. A solo target
+      // anchors the vortex at the point of contact even while we move.
+      const {reachY,neighbourRange}=combatBalance.wellLead;
+      let nearest:number=neighbourRange,offset=0;
+      for(const other of arena.enemies){
+        if(other===t||other.dead||other.hp<=0||other.invulnerable>0)continue;
+        const dist=laneDistance(point,other);
+        if(dist<nearest){nearest=dist;offset=(other.y-point.y)*.5;}
+      }
+      point.y=clamp(point.y+clamp(offset,-reachY,reachY),332,566);point.z=0;
       const d=laneDistance(p,point);if(d>reach){const k=reach/d;point.x=p.x+(point.x-p.x)*k;point.y=p.y+(point.y-p.y)*k;}
       a.target={...point};break;
     }
     case 'lift-wave':{
-      if(t.dead||t.z<=1||(t.x-p.x)*dir<0||laneDistance(p,t)>(a.spell?.range??0)||Math.abs(t.y-p.y)>64)return;
       point=foot(t);break;
     }
     case 'shadow-return':{
-      if(p.z>1||c.x*(r.from.x-p.x)<=4)return;
+      if(c.x*(r.from.x-p.x)<=4)return;
       const dx=r.from.x-p.x,dy=r.from.y-p.y,d=Math.hypot(dx,dy*1.65);
       const k=Math.min(1,166/Math.max(1,d));point={x:p.x+dx*k,y:p.y+dy*k,z:0};break;
     }
     case 'ward-drive':{
-      if(!(p.statuses.ward>0&&p.statuses.wardTime>0)||p.z>1||p.statuses.shieldAway>0||now>this.wardUntil)return;
       p.statuses.ward=0;p.statuses.wardTime=0;this.wardUntil=0;
       break;
     }
     case 'chain-anvil':{
-      if(t.dead||t.boss||t.statuses.anchor||p.z>1||laneDistance(p,t)>145||(t.x-p.x)*dir < -16)return;
       point={x:clamp(p.x+dir*58,38,arena.width-38),y:p.y,z:0};break;
     }
     case 'ice-conductor':{
-      if(t.dead||t.invulnerable>0||t.statuses.reactionMark!==2||!(t.statuses.reactionMarkTime>0)||
-       (t.x-p.x)*dir<0||laneDistance(p,t)>(a.spell?.range??0))return;
       point=foot(t);break;
     }
    }

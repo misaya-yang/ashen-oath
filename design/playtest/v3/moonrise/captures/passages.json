@@ -1,0 +1,170 @@
+[
+  {
+    "build": "DuZB28fI",
+    "dungeon": "axleworks",
+    "first": true,
+    "path": [
+      "valve",
+      "survey-approach",
+      "survey-landmark",
+      "quench"
+    ],
+    "cue": "门已开放 · 走入光门前进。中门继续前往旧淬火池。下门调查灰渣水道与废轴试门间，再汇回。",
+    "approachKills": 2,
+    "landmarkKills": 4,
+    "evidence": true
+  },
+  {
+    "build": "DuZB28fI",
+    "dungeon": "belltower",
+    "first": false,
+    "path": [
+      "market",
+      "script",
+      "survey-approach",
+      "survey-landmark",
+      "choir"
+    ],
+    "cue": "门已开放 · 走入光门前进。中门继续前往无字唱席。下门调查旧响索道与卸铜井，再汇回。",
+    "approachKills": 2,
+    "landmarkKills": 4,
+    "evidence": true
+  },
+  {
+    "build": "DuZB28fI",
+    "dungeon": "bonepass",
+    "first": false,
+    "path": [
+      "trench",
+      "ribs",
+      "survey-approach",
+      "survey-landmark",
+      "camp"
+    ],
+    "cue": "门已开放 · 走入光门前进。中门继续前往空饷行营。下门调查雪下归营道与军需转辙房，再汇回。",
+    "approachKills": 2,
+    "landmarkKills": 4,
+    "evidence": true
+  },
+  {
+    "build": "DuZB28fI",
+    "dungeon": "hollowthrone",
+    "first": false,
+    "path": [
+      "namegate",
+      "court",
+      "survey-approach",
+      "survey-landmark",
+      "axis"
+    ],
+    "cue": "门已开放 · 走入光门前进。中门继续前往环轴之下。下门调查无印候见席与点名残厅，再汇回。",
+    "approachKills": 2,
+    "landmarkKills": 5,
+    "evidence": true
+  },
+  {
+    "build": "DuZB28fI",
+    "dungeon": "lastferry",
+    "first": true,
+    "path": [
+      "pier",
+      "survey-approach",
+      "survey-landmark",
+      "tow"
+    ],
+    "cue": "门已开放 · 走入光门前进。中门继续前往拖缆长滩。下门调查泊缆棚与风挡船闸，再汇回。",
+    "approachKills": 2,
+    "landmarkKills": 4,
+    "evidence": true
+  },
+  {
+    "build": "DuZB28fI",
+    "dungeon": "rootcourt",
+    "first": true,
+    "path": [
+      "path",
+      "survey-approach",
+      "survey-landmark",
+      "kiln"
+    ],
+    "cue": "门已开放 · 走入光门前进。中门继续前往废弃炭窑。下门调查沉炭旧道与旧送灯台，再汇回。",
+    "approachKills": 2,
+    "landmarkKills": 4,
+    "evidence": true
+  },
+  {
+    "build": "DuZB28fI",
+    "dungeon": "sevenbridge",
+    "first": true,
+    "path": [
+      "ford",
+      "survey-approach",
+      "survey-landmark",
+      "cages"
+    ],
+    "cue": "门已开放 · 走入光门前进。中门继续前往桥栏囚笼。下门调查桥腹巡道与木牌晾棚，再汇回。",
+    "approachKills": 2,
+    "landmarkKills": 4,
+    "evidence": true
+  },
+  {
+    "build": "DuZB28fI",
+    "dungeon": "sunworks",
+    "first": false,
+    "path": [
+      "lift",
+      "survey-approach",
+      "survey-landmark",
+      "crucible"
+    ],
+    "cue": "门已开放 · 走入光门前进。中门继续前往流渣槽。下门调查炉籍偏房与日链检修桥，再汇回。",
+    "approachKills": 2,
+    "landmarkKills": 4,
+    "evidence": true
+  },
+  {
+    "build": "DuZB28fI",
+    "dungeon": "tidalwell",
+    "first": false,
+    "path": [
+      "steps",
+      "survey-approach",
+      "survey-landmark",
+      "sluice"
+    ],
+    "cue": "门已开放 · 走入光门前进。中门继续前往盐闸夹道。下门调查潮簿走廊与北岸粮船泊位，再汇回。",
+    "approachKills": 2,
+    "landmarkKills": 4,
+    "evidence": true
+  },
+  {
+    "build": "DuZB28fI",
+    "dungeon": "unsigned",
+    "first": true,
+    "path": [
+      "vestibule",
+      "survey-approach",
+      "survey-landmark",
+      "record"
+    ],
+    "cue": "门已开放 · 走入光门前进。中门继续前往未生者档案室。下门调查签泥洗池与未递签柜，再汇回。",
+    "approachKills": 2,
+    "landmarkKills": 4,
+    "evidence": true
+  },
+  {
+    "build": "DuZB28fI",
+    "dungeon": "waxarchive",
+    "first": true,
+    "path": [
+      "press",
+      "survey-approach",
+      "survey-landmark",
+      "stack"
+    ],
+    "cue": "门已开放 · 走入光门前进。中门继续前往上锁书架。下门调查副本回字廊与空印筒库，再汇回。",
+    "approachKills": 2,
+    "landmarkKills": 4,
+    "evidence": true
+  }
+]

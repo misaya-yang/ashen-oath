@@ -1,0 +1,15 @@
+{
+  "build": "DbH0ryCD",
+  "dungeon": "rootcourt",
+  "first": true,
+  "path": [
+    "path",
+    "survey-approach",
+    "survey-landmark",
+    "kiln"
+  ],
+  "cue": "门已开放 · 走入光门前进。中门继续前往废弃炭窑。下门调查沉炭旧道与旧送灯台，再汇回。",
+  "approachKills": 2,
+  "landmarkKills": 4,
+  "evidence": true
+}

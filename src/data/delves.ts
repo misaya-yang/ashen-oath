@@ -1,9 +1,10 @@
+import {regionalReserve,rotations,type March} from './regionalEncounters';
 import type {Difficulty, EnemySpawn} from '../shared/types';
 import type {DungeonDefinition, RoomDefinition} from './content';
 import {VAULT_AFFIX_PAIRS,VAULT_BOSSES,VAULT_CORE_ROLES,vaultBoss,vaultEnemy,type EnemyScale,type VaultRole} from './vaultEnemies';
 
 export const VAULT_ID='gloam-vault';
-export const CURRENT_DELVE_ROSTER=3;
+export const CURRENT_DELVE_ROSTER=4;
 
 export const DELVE_MODES={
   dungeon:{name:'暮灯地窟',description:'七间房，三次选赐福。击破双词缀精英，挑战守墓首领。'},
@@ -15,7 +16,7 @@ export type DelveMode=keyof typeof DELVE_MODES;
 export type DelveRun=
   ({mode:'dungeon';seed:number;wave:1}
   | {mode:'endless';seed:number;wave:number;edict?:1}
-  | {mode:'daily';seed:number;wave:1;date:string})&{roster?:2|typeof CURRENT_DELVE_ROSTER};
+  | {mode:'daily';seed:number;wave:1;date:string})&{roster?:2|3|typeof CURRENT_DELVE_ROSTER};
 
 export interface DelveRecords {
   endlessBest:number;
@@ -23,7 +24,7 @@ export interface DelveRecords {
 }
 
 type RoomKind='combat'|'elite'|'treasure'|'event'|'boss';
-type VaultRoom=RoomDefinition & {vaultKind:RoomKind};
+type VaultRoom=RoomDefinition & {vaultKind:RoomKind;march?:March};
 export type VaultDungeon=Omit<DungeonDefinition,'rooms'> & {rooms:VaultRoom[]};
 
 const ROOM_NAMES:Record<RoomKind,string>={
@@ -112,7 +113,7 @@ export function newDelve(mode:DelveMode,serial:number,date?:string):DelveRun{
 
 export function readDelve(raw:unknown):DelveRun|null{
   if(!raw||typeof raw!=='object'||!('mode' in raw)||!isDelveMode(raw.mode))return null;
-  const roster:Pick<DelveRun,'roster'>='roster' in raw&&(raw.roster===2||raw.roster===CURRENT_DELVE_ROSTER)?{roster:raw.roster}:{};
+  const roster:Pick<DelveRun,'roster'>='roster' in raw&&(raw.roster===2||raw.roster===3||raw.roster===CURRENT_DELVE_ROSTER)?{roster:raw.roster}:{};
   if(raw.mode==='daily'){
     if(!('date' in raw)||!validDayKey(raw.date))return null;
     const daily=getDailyDelve(raw.date);
@@ -171,6 +172,19 @@ export function delveDungeon(run:DelveRun,origin:string):VaultDungeon{
   const layout=daily?.layout??DELVE_BALANCE.layout;
   const rooms=run.mode==='endless'?[endlessRoom(run.wave),endlessRoom(run.wave+1)]
     :layout.map((kind,i)=>vaultRoom(kind,'vault-'+(i+1),i<layout.length-1?'vault-'+(i+2):undefined));
+  if(run.roster===CURRENT_DELVE_ROSTER){
+    let battle=0;
+    for(const [i,room] of rooms.entries()){
+      if(room.vaultKind==='event')room.panorama='votive';
+      if(!room.waves)continue;
+      const n=run.mode==='endless'?run.wave+i-1:battle++;
+      if(n===0)continue;
+      const rotation=rotations[(n-1)%rotations.length];
+      room.march=rotation;room.panorama=rotation.panorama;
+      room.name=(run.mode==='endless'?'第 '+(run.wave+i)+' 波 · ':'')+rotation.name;
+      room.feature=rotation.hint;
+    }
+  }
   const boss=daily?.boss??VAULT_BOSSES[draw(delveSceneSeed(run,String(run.mode==='endless'?Math.floor(run.wave/DELVE_BALANCE.endless.bossEvery):0)))(VAULT_BOSSES.length)];
   return {id:VAULT_ID,name:DELVE_MODES[run.mode].name,region:'ashwood',town:origin,mission:'',level:1,chapter:0,side:true,boss,
     hook:DELVE_MODES[run.mode].description,rooms,bossXP:DELVE_BALANCE.bossXP,firstXP:DELVE_BALANCE.firstXP,firstItem:'',salvage:''};
@@ -215,7 +229,7 @@ export function isDelveReserveId(id:string):boolean{
   return /\/reserve\d+-\d+$/.test(id);
 }
 
-function denseSpawns(run:DelveRun,kind:'combat'|'elite',room:RoomDefinition,rewarding:EnemySpawn[],base:EnemyScale):EnemySpawn[]{
+function denseSpawns(run:DelveRun,kind:'combat'|'elite',room:VaultRoom,rewarding:EnemySpawn[],base:EnemyScale):EnemySpawn[]{
   const cfg=DELVE_BALANCE,formation=cfg.dense;
   const opening=room.key==='vault-1';
   const counts=run.mode==='endless'?[Math.min(cfg.endless.maxEnemies,formation.endlessBaseEnemies+run.wave-1)]
@@ -230,7 +244,8 @@ function denseSpawns(run:DelveRun,kind:'combat'|'elite',room:RoomDefinition,rewa
     const reserveCount=count-members.length;
     for(let i=0;i<reserveCount;i++){
       const role=roles[(i+offset)%roles.length];
-      const definition={...vaultEnemy(role,scale),xp:0,reward:0};
+      const specialist=room.march?.squads[pack%2][i];
+      const definition=specialist?regionalReserve(specialist,scale):{...vaultEnemy(role,scale),xp:0,reward:0};
       members.push({id:room.key+'/reserve'+pack+'-'+i,definition,x:0,y:0,pack,wave:true,authoredMoves:true});
     }
     const mirror=rolls(2)===1;
@@ -260,6 +275,7 @@ export function delveSpawns(run:DelveRun,dungeon:VaultDungeon,room:RoomDefinitio
 export function deployDelve(run:DelveRun,dungeon:VaultDungeon,room:RoomDefinition):EnemySpawn[]{
   const original=delveSpawns(run,dungeon,room);
   const kind=dungeon.rooms.find(candidate=>candidate.key===room.key)?.vaultKind;
-  if(run.roster!==CURRENT_DELVE_ROSTER||(kind!=='combat'&&kind!=='elite'))return original;
-  return denseSpawns(run,kind,room,original,enemyScale(run));
+  if((run.roster!==3&&run.roster!==CURRENT_DELVE_ROSTER)||(kind!=='combat'&&kind!=='elite'))return original;
+  const authored=dungeon.rooms.find(r=>r.key===room.key)!;
+  return denseSpawns(run,kind,authored,original,enemyScale(run));
 }

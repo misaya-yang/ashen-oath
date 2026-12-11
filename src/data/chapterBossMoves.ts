@@ -1,3 +1,4 @@
+import {pursuitMove} from './bossPursuit';
 import type {EnemyAttackSpec} from '../shared/types';
 import type {BeatShape, BossGraph, GraphBeat, GraphMove} from '../game/ai/BossMoveGraph';
 
@@ -57,7 +58,8 @@ export function chapterBossGraph(id:string,attacks:readonly EnemyAttackSpec[]):B
       {id:'dash',attack:'charge',pose:'lunge',range:c.travel,move:c.travel,depth:38,
         damage,windup:.56,active:.40,recovery:.68,missRecovery:.94}
     ]};
-  return {transition:1.5,executeTime:1.18,moves:[
+  return {transition:1.5,executeTime:1.18,pursuit:true,moves:[
+    pursuitMove(id,damage),
     ...attacks.map(nativeMove),advance,
     chain(id+'-cadence',c.chains[0],damage,true),
     chain(id+'-reprise',c.chains[1],damage,false)

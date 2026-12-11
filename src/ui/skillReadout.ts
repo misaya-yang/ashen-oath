@@ -2,10 +2,11 @@ import type {ActorViewState,SkillDefinition} from '../shared/types';
 import {skillCost} from '../game/combat/skillCost';
 
 type Vitals=Pick<ActorViewState,'cooldowns'|'stamina'|'mana'>;
-export function skillReadout(skill:SkillDefinition,player:Vitals){
+export function skillReadout(skill:SkillDefinition,player:Vitals,reprise=false){
  const {kind,amount}=skillCost(skill);
  const remaining=player.cooldowns[skill.id]??0;
- if(remaining>0){
+ if(reprise&&player[kind]>=amount)return {state:'reprise',label:'再施',description:'精准闪避 · 可再次施放，原冷却继续计时'} as const;
+ if(remaining>0&&!reprise){
   // Never show '0.0' while the simulation still refuses the cast. Round away
   // only the numerical noise of exact tenths from the repeated 60 Hz updates.
   const label=(Math.max(1,Math.ceil(remaining*10-1e-8))/10).toFixed(1);

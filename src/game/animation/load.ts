@@ -1,3 +1,4 @@
+import {registerRegionalFrames} from './regionalFrames';
 import Phaser from 'phaser';
 import type { ClassId, EnemyDefinition, ProfessionId } from '../../shared/types';
 import { content } from '../../data/content';
@@ -122,7 +123,8 @@ export function preloadCombatActors(scene:Phaser.Scene,job:ClassId,enemies:reado
     if(visited.has(d.id))return;
     visited.add(d.id);
     const native=firstExpedition[d.id];
-    if(native&&rigSheets[native]){addRig(scene,keep,native);addCurated(keep,native);}
+    if(d.visualId.startsWith('actor:'))keep.add(d.visualId);
+    else if(native&&rigSheets[native]){addRig(scene,keep,native);addCurated(keep,native);}
     else keep.add('motion:'+d.visualId.replace(/^(enemy|boss)[:-]/,''));
     for(const move of d.moves){
       if(move.summon&&content.enemies[move.summon])visit(content.enemies[move.summon]);
@@ -142,6 +144,7 @@ export function preloadPreviewActors(scene:Phaser.Scene,roles:readonly string[])
 }
 /** Register only resident textures, once per texture lifetime. Game playback samples frames on the simulation clock. */
 export function registerClips(scene:Phaser.Scene):void{
+  registerRegionalFrames(scene);
   function register(key:string,clips:ReadonlyArray<readonly [string,number,number,number,boolean]>){
     if(!scene.textures.exists(key))return;
     const texture=scene.textures.get(key);if(registered.has(texture))return;

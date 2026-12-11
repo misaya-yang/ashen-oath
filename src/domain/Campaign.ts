@@ -1,4 +1,5 @@
 import {MIDROOM_CHART,chartedTactic} from '../data/midroomTactics';
+import {districtCombat} from '../data/regionalEncounters';
 import {districtFoes,withDistrictRoster,REGIONAL_CHART,SLING,SOUNDING,CARE,FIELD_MED,ROPE_COPY,type DistrictService} from '../data/districtRoster';
 import {districtStation} from '../data/districtDesks';
 import {CLOTH_CHART,CLOTH_WORD,CLOTH_WALKED,whiteClothBrief,whiteClothDelivered,whiteClothEligible,whiteClothEpilogue,withWhiteClothStair} from '../data/whiteClothPassage';
@@ -14,12 +15,14 @@ import {browserStorage,readRaw,writeSave,SAVE_KEY,LEGACY_KEY,type SaveStorage} f
 import {restoreCampaign} from '../save/migrate';
 import {combatBalance} from '../data/combatBalance';
 import {gradeRouteCovered,HUNT_CACHE,HUNT_EDITION,HUNT_ROOM,huntClaim,storyRoute,unlockedHunt} from '../data/returnHunts';
+import {surveyAtDeparture,SURVEY_EDITION,withExpeditionSurvey,type StoryItinerary} from '../data/expeditionSurvey';
 import {PROFESSIONS,type ProfessionId} from '../data/professions';
 import {bindProfessionSkill,isProfession} from './professionBars';
 import {enhanceGear,equipGear,grantGearLoot,inscribeGear,salvageGear,unequipGear,type GearSlot,type GearState} from './gear';
 import type {RelicOath} from '../data/gearConfig';
 import {acceptBoon,type VaultBoon} from '../data/vaultBoons';
 import {crossEdictGate,isEdictWave,recordEdictBeat} from '../data/delveEdicts';
+import {recordVaultClear} from './vaultClearRecords';
 import {DELVE_BALANCE,VAULT_ID,isDelveReserveId,delveDifficulty,delveDungeon,deployDelve,isDelveMode,newDelve,scoreDelve,type DelveMode,type DelveRun,type VaultDungeon} from '../data/delves';
 
 const lampQuest='q1',lampDungeon='rootcourt',lampRoom='hollow';
@@ -39,6 +42,13 @@ export class Campaign {
   static create(classId:ClassId='swordsman',difficulty:Difficulty='standard',storage:SaveStorage|null=browserStorage()){return Campaign.newGame(classId,difficulty,storage);}
   static newGame(classId:ClassId='swordsman',difficulty:Difficulty='standard',storage:SaveStorage|null=browserStorage()):Campaign{
     const g=new Campaign(freshState(classId,difficulty),storage);g.save();return g;
+  }
+  static newVaultGame(classId:ClassId,difficulty:Difficulty,storage:SaveStorage|null,profession?:ProfessionId):Campaign|null{
+    const previous=restoreCampaign(readRaw(storage,SAVE_KEY),null),state=freshState(classId,difficulty);
+    if(previous?.vaultClearRecords)state.vaultClearRecords=previous.vaultClearRecords;
+    if(isProfession(profession)&&PROFESSIONS[profession].baseClass===classId)state.profession=profession;
+    const g=new Campaign(state,storage);
+    return g.enterDelve('dungeon',difficulty)?g:null;
   }
   static load(storage:SaveStorage|null=browserStorage()):Campaign|null{
     const data=readRaw(storage,SAVE_KEY),current=restoreCampaign(data,null),state=current||restoreCampaign(null,readRaw(storage,LEGACY_KEY));
@@ -100,7 +110,8 @@ export class Campaign {
   currentDungeon(){
     const run=this.state.run;if(!run)return null;
     const base=content.dungeons[run.dungeon];
-    return this.currentVault()?.dungeon??(base?withDistrictRoster(withWhiteClothStair(storyRoute(base,run.returnHuntEdition),run.events[CLOTH_CHART]===true&&whiteClothDelivered(this.state)),run.events):null);
+    const chart=base&&withExpeditionSurvey(storyRoute(base,run.returnHuntEdition),run.surveyEdition);
+    return this.currentVault()?.dungeon??(chart?withDistrictRoster(withWhiteClothStair(chart,run.events[CLOTH_CHART]===true&&whiteClothDelivered(this.state)),run.events):null);
   }
   districtService(action:DistrictService,enabled=true):boolean{
     const st=this.state,desk=districtStation(st.town,action),pos=desk&&this.currentTown().peoplePositions[desk],p=st.townPosition;
@@ -222,6 +233,17 @@ export class Campaign {
       :{title:'墓市下门 · 可取证词',detail:'上门经抄钟回廊。下门进铅封衣室，清场后靠近案台取回原页。'};
   }
   nextMainQuest(){return Object.values(content.quests).find(q=>!q.side&&this.missionStatus(q.id)!=='complete')||null;}
+  private chapterLine(line:ChapterLine):string{
+    if(typeof line==='string')return line;
+    const recorded='claim' in line?this.state.claims[line.claim]:this.state.flags[line.flag];
+    return recorded===true?line.whenTrue:line.text;
+  }
+  chapterWitness(){
+    const {route,result}=this.state;
+    if(route!=='results'||!result||result.delve||!result.first||result.reason!=='victory'||this.missionStatus(result.mission)!=='ready')return null;
+    const witness=content.quests[result.mission]?.conversation?.witness;
+    return witness?{title:witness.title,detail:this.chapterLine(witness.detail)}:null;
+  }
   chapterDialogue(host:string){
     const current=this.nextMainQuest();
     const local=(q:QuestDefinition)=>q.host===host&&q.town===this.state.town;
@@ -239,12 +261,7 @@ export class Campaign {
       const last=Object.values(content.quests).filter(q=>!q.side&&local(q)&&this.missionStatus(q.id)==='complete').at(-1);
       line=last?.id==='q6'&&this.state.ending?content.endings[this.state.ending]?.keeper:last?.conversation?.settled;
     }
-    let greeting=typeof line==='string'?line:line?.text;
-    if(line&&typeof line!=='string'){
-      const recorded='claim' in line?this.state.claims[line.claim]:this.state.flags[line.flag];
-      if(recorded===true)greeting=line.whenTrue;
-    }
-    return {greeting,destination};
+    return {greeting:line?this.chapterLine(line):undefined,destination};
   }
   trackedMission(){const q=content.quests[this.state.trackedQuest||''];return q&&!['locked','complete'].includes(this.missionStatus(q.id))?q:this.nextMainQuest();}
   setTownPosition(x:number,y:number,persist=false):void{
@@ -295,19 +312,22 @@ export class Campaign {
   }
   trackQuest(id:string):boolean{if(['locked','complete'].includes(this.missionStatus(id)))return false;this.state.trackedQuest=id;this.commit();return true;}
   canEnter(id:string):boolean{const d=content.dungeons[id];return id===VAULT_ID||!!d&&this.townUnlocked(d.town)&&['active','ready','complete'].includes(this.missionStatus(d.mission));}
-  enterDungeon(id:string,difficulty:Difficulty=this.state.difficulty):boolean{
+  enterDungeon(id:string,difficulty:Difficulty=this.state.difficulty,itinerary?:StoryItinerary):boolean{
     if(this.state.route!=='town'||!content.dungeons[id]||!this.canEnter(id)||!content.difficulties[difficulty])return false;
-    return this.startExpedition(content.dungeons[id],difficulty);
+    if(itinerary==='hunt'&&!unlockedHunt(id,this.state)||itinerary==='survey'&&!surveyAtDeparture(id,this.state.flags))return false;
+    return this.startExpedition(content.dungeons[id],difficulty,undefined,itinerary);
   }
   enterDelve(mode:DelveMode,difficulty:Difficulty=this.state.difficulty):boolean{
     if(this.state.route!=='town'||!isDelveMode(mode)||!content.difficulties[difficulty])return false;
     const run=newDelve(mode,this.state.runCounter+1);
     return this.startExpedition(delveDungeon(run,this.state.town),delveDifficulty(mode,difficulty),run);
   }
-  private startExpedition(d:DungeonDefinition,difficulty:Difficulty,delve?:DelveRun):boolean{
+  private startExpedition(d:DungeonDefinition,difficulty:Difficulty,delve?:DelveRun,itinerary?:StoryItinerary):boolean{
     const st=this.state,room=d.rooms[0].key;
+    const hunt=!delve&&itinerary!=='survey'&&unlockedHunt(d.id,st);
+    const survey=!delve&&!hunt&&surveyAtDeparture(d.id,st.flags);
     st.difficulty=difficulty;st.runCounter++;st.result=null;st.route='dungeon';st.run={id:'run-'+st.runCounter,dungeon:d.id,room,origin:d.town,difficulty,
-      ...(!delve&&unlockedHunt(d.id,st)?{returnHuntEdition:HUNT_EDITION}:{}),
+      ...(hunt?{returnHuntEdition:HUNT_EDITION}:{}),...(survey?{surveyEdition:SURVEY_EDITION}:{}),
       ...(delve?{delve}:d.chapter===1?{chapterOneWaves:true as const}:{chapterWaves:true as const}),entryLevel:st.level,path:[room],visited:[room],slain:{},roomEnemies:{},events:{},escortX:null,checkpoint:null,earned:{xp:0,runes:0,sp:0,drops:{}},maxCombo:0,damageTaken:0,seconds:0};
     if(!delve){
       st.run.events[REGIONAL_CHART]=true;
@@ -329,7 +349,19 @@ export class Campaign {
       vault.rooms.set(r.key,spawns);
       return spawns;
     }
-    const list:EnemySpawn[]=r.foes.map((foe,i)=>({id:r.key+'/mob'+i,definition:content.enemies[foe.type],x:foe.x,y:foe.y,pack:foe.pack,...(r.waves?{wave:true as const}:{}),...((r.reinforcements&&r.waves&&foe.pack===0||Object.hasOwn(districtFoes,foe.type))?{authoredMoves:true as const}:{})}));
+    // Formation tactics belong to the marching roster. Standalone enemies
+    // and expeditions begun before regional charts keep their native moves.
+    const regional=this.state.run?.events[REGIONAL_CHART];
+    const list:EnemySpawn[]=r.foes.map((foe,i)=>{
+      const body=content.enemies[foe.type],profile=regional&&districtCombat[foe.type];
+      // Let the front rank demonstrate its original tell at the entrance.
+      // Reserves and interior rooms have space to split and intercept.
+      const deployment=profile&&r.key===d.rooms[0].key&&foe.pack===0
+        ?(profile.visualId?{visualId:profile.visualId,windupCue:profile.windupCue}:undefined):profile;
+      const authored=r.reinforcements&&r.waves&&foe.pack===0||Object.hasOwn(districtFoes,foe.type);
+      return {id:r.key+'/mob'+i,definition:deployment?{...body,...deployment}:body,x:foe.x,y:foe.y,pack:foe.pack,
+        ...(r.waves?{wave:true as const}:{}),...(authored?{authoredMoves:true as const}:{})};
+    });
     if(r.chief){
       const source=content.enemies[d.boss||d.elite||''];
       // A saved expedition keeps its original encounter contract until the next departure.
@@ -579,6 +611,7 @@ export class Campaign {
     const visited=endless?delve.wave:r.visited.length;
     st.result={...r.earned,drops:{...r.earned.drops},delve,delveScore,runId:r.id,dungeon:d.id,town:r.origin,reason,grade,first,bonusXP,bonusRunes:0,
       entryLevel:r.entryLevel,level:st.level,visited,totalRooms:endless?visited:d.rooms.length,maxCombo:r.maxCombo,damageTaken:r.damageTaken,seconds:r.seconds,mission:d.mission};
+    recordVaultClear(st,st.result);
     st.route='results';r.checkpoint=null;
     return st.result;
   }
@@ -602,7 +635,7 @@ export class Campaign {
       const next=run.delve.mode==='daily'?run.delve:newDelve(run.delve.mode,this.state.runCounter+1);
       return this.startExpedition(delveDungeon(next,run.origin),run.difficulty,next);
     }
-    return this.startExpedition(content.dungeons[run.dungeon],run.difficulty);
+    return this.startExpedition(content.dungeons[run.dungeon],run.difficulty,undefined,run.surveyEdition?'survey':undefined);
   }
   configureArtWeave(weave:ArtWeave|null):boolean{
     if(!setArtWeave(this.state,weave))return false;
@@ -724,7 +757,7 @@ export class Campaign {
   }
   epilogue():string[]{
     const st=this.state,ending=content.endings[st.ending||''];if(!ending)return [];
-    const lines=[...ending.text];
+    const lines=ending.text.map(line=>this.chapterLine(line));
     const cloth=whiteClothEpilogue(st);if(cloth)lines.push(cloth);
     for(const c of content.chronicles){const choice=st.flags['chronicle_'+c.id];if(typeof choice==='string'&&content.chronicleAftermath[c.id]?.[choice])lines.push(content.chronicleAftermath[c.id][choice]);}
     for(const [id,line] of Object.entries(content.contractAftermath))if(this.missionStatus(id)==='complete')lines.push(line);

@@ -5,42 +5,60 @@
 }
 .hud .boss-hud .hud-meter.poise i {transition:none}
 .hud .boss-hud {
- --cue:#d2bc91;--cue-bg:#1b1815;
- left:50%;top:16px;transform:translateX(-50%);width:410px;padding:7px 16px 9px;
- text-align:center;background:linear-gradient(90deg,transparent,#0d0c10de 14% 86%,transparent);
+ --phase-ink:#ded0aa;--phase-line:#ab916b77;
+ --cue:#ebd4ad;--cue-bg:#241e18;
+ left:50%;top:13px;transform:translateX(-50%);width:410px;padding:8px 15px 6px;
+ background:linear-gradient(180deg,#100d14ee,#100d14ca 68%,#100d1400);
+ border-top:1px solid var(--phase-line);text-align:center;
+}
+.hud .boss-hud[data-boss-phase="2"] {
+ --phase-ink:#f1c382;--phase-line:#d69e689c;
+ background:linear-gradient(180deg,#251718ef,#180f13ca 68%,#110e1300);
 }
 .hud .boss-hud .boss-heading {
- display:flex;align-items:baseline;justify-content:center;gap:10px;margin:0 0 6px;
+ display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 7px;text-align:left;
 }
-.hud .boss-heading strong {color:#fff0d2;font:19px/1.15 Ashen,serif;letter-spacing:.06em}
+.hud .boss-heading strong {color:#fff0d2;font:20px/1.1 Ashen,serif;letter-spacing:.025em}
 .hud .boss-heading .boss-phase {
- color:#ddc49c;border-left:1px solid #8a744e;padding-left:9px;font:11px/1.1 Ashen,serif;
+ color:var(--phase-ink);text-align:right;font:12px/1.18 Ashen,serif;
 }
-.hud .boss-hud .hud-meter.health {height:11px;margin:0 auto 3px}
-.hud .boss-hud .hud-meter.poise {height:4px;margin:0 auto 6px}
+.hud .boss-phase i {
+ display:inline-block;width:.45em;height:.45em;margin:0 .55em .15em 0;
+ border:1px solid currentColor;transform:rotate(45deg);
+}
+.hud .boss-hud[data-boss-phase="2"] .boss-phase i {background:currentColor;box-shadow:0 0 6px #d9a26988}
+.hud .boss-hud .hud-meter.health {height:10px;margin:0 0 3px;border-color:#db9a7e51;background:#1f1419}
+.hud .boss-hud .hud-meter.health i {background:linear-gradient(90deg,#864047,#cf7567)}
+.hud .boss-hud .hud-meter.poise {height:4px;margin:0 0 6px;border:0;background:#382a23}
+.hud .boss-hud .hud-meter.poise i {background:linear-gradient(90deg,#9f825e,#efe0b5)}
+.hud .boss-hud[data-boss-cue=transition] .boss-heading strong {color:var(--cue)}
 .hud .boss-hud .boss-callout {
- display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0;
- padding:2px 8px;color:var(--cue);background:var(--cue-bg);
- border-inline:1px solid var(--cue);font:14px/1.25 Ashen,serif;letter-spacing:.025em;
+ display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;
+ gap:2px .65em;margin:0;padding:3px 9px 4px;max-width:100%;
+ color:var(--cue);background:var(--cue-bg);border:1px solid color-mix(in srgb,var(--cue),transparent 58%);
+ font:14px/1.24 Ashen,serif;
+}
+.hud .boss-cue-response,.hud .boss-window {color:#fff1d7;font-family:system-ui,sans-serif;font-size:.87em}
+.hud .boss-window {
+ padding:0 .32em;background:#0d1715;color:var(--cue);font-weight:650;
+ font-variant-numeric:tabular-nums;white-space:nowrap;
 }
 .hud .boss-callout i {
- display:inline-block;width:6px;height:6px;flex:none;transform:rotate(45deg);
- background:currentColor;
+ display:inline-block;width:.35em;height:.35em;margin-right:.55em;margin-bottom:.14em;
+ transform:rotate(45deg);background:currentColor;
 }
 .hud .boss-hud[data-boss-cue=idle] .boss-callout {display:none}
-.hud .boss-hud[data-boss-cue=windup] {--cue:#ffe1a5;--cue-bg:#3c2b16}
-.hud .boss-hud[data-boss-cue=danger] {--cue:#ffd3bb;--cue-bg:#572324}
-.hud .boss-hud[data-boss-cue=danger] .boss-callout {
- border-inline-width:3px;font-weight:700;
-}
+.hud .boss-hud [data-boss-parry=true] {--cue:#cde1f6;--cue-bg:#162732}
+.hud .boss-hud [data-boss-parry=true] i {background:none;border:1px solid currentColor}
+.hud .boss-hud[data-boss-cue=danger] {--cue:#ffd3bb;--cue-bg:#482122}
 .hud .boss-hud[data-boss-cue=danger] .boss-callout i {
  width:0;height:0;transform:none;background:none;
- border-inline:5px solid transparent;border-bottom:9px solid var(--cue);
+ border-inline:.29em solid transparent;border-bottom:.53em solid var(--cue);
 }
 .hud .boss-hud:is([data-boss-cue=execute],[data-boss-cue=approach],[data-boss-cue=opening]) {
- --cue:#c4f4d9;--cue-bg:#163a36;
+ --cue:#cbf2d5;--cue-bg:#19332d;
 }
-.hud .boss-hud[data-boss-cue=transition] {--cue:#d9d9ff;--cue-bg:#2c263c}
+.hud .boss-hud[data-boss-cue=transition] {--cue:#e1dcfb;--cue-bg:#2c263c}
 .hotbar .hot-slot .slot-readout {
  display:inline-flex;align-items:baseline;justify-content:center;gap:2px;z-index:2;
  font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1;
@@ -84,10 +102,12 @@
 .hud .player-vitals .resource-row .hud-meter.mana {margin-right:12px}
 @media(pointer:coarse) {
  .hud .boss-hud .boss-callout {
-  max-width:100%;white-space:normal;text-align:left;
+  white-space:normal;text-wrap:balance;
   font-size:clamp(15px,calc(11px / var(--stage-scale,1)),44px);
  }
+ .hud .boss-cue-response,.hud .boss-window {font-size:1em}
  .hud .boss-heading strong {font-size:clamp(19px,calc(10px / var(--stage-scale,1)),35px)}
+ .hud .boss-heading .boss-phase {font-size:clamp(13px,calc(9px / var(--stage-scale,1)),32px)}
 }
 /* Key and touch targets should not move under a finger: the generic button's
    one-pixel depressed transform is for menus. Use the rim for press feedback. */

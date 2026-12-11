@@ -31,3 +31,32 @@
 @media(pointer:coarse) and (orientation:landscape) and (max-height:380px){
  .touch-hotbar.has-auxiliary .hotbar-lane-note{bottom:calc(100dvh - 78px - max(7px,env(safe-area-inset-bottom,0px)))}
 }
+
+/* Combat time comes from the simulation, including pauses and hitstop. */
+.hud .chain-time{display:block;margin-top:6px;height:3px;background:#16151be0;box-shadow:0 1px 2px #000}
+.chain-time i{display:block;height:100%;transform-origin:left;background:linear-gradient(to right,#d3773c,#ffe3a1)}
+.hotbar .art-window{
+ position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);
+ display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;
+ padding:5px 28px;line-height:1.25;color:#ffe6a0;pointer-events:none;
+ background:linear-gradient(90deg,transparent,#13100cfa 15% 85%,transparent);
+ border-block:1px solid;border-image:linear-gradient(90deg,transparent,currentColor,transparent) 1;
+}
+.art-window b{font:600 17px Ashen,serif;letter-spacing:.1em}
+.art-window strong{font:700 15px system-ui;color:#fff}
+.art-window em,.art-window small{font:13px system-ui;color:#eae5da;font-variant-numeric:tabular-nums}
+.hotbar [data-action-window=reprise]{color:#a1fff2;background:linear-gradient(90deg,transparent,#072122f7 15% 85%,transparent)}
+.hud .hotbar .hot-slot[data-opportunity],.touch-hotbar .hot-slot[data-opportunity]{
+ outline:2px solid #ffedac;outline-offset:2px;box-shadow:0 0 16px #ffc65b;
+}
+.hud .hotbar .hot-slot[data-opportunity=reprise],.touch-hotbar .hot-slot[data-opportunity=reprise]{
+ outline-color:#92ffe5;box-shadow:0 0 17px #49ffe2;
+}
+.hotbar [data-skill-state=reprise] .slot-readout{color:#a7ffec;background:#042727e8;font-size:13px;inset:auto 3px 9px}
+.field-actions [data-recovering] kbd,.touch-actions [data-recovering]{border-style:dashed;opacity:.64}
+.touch-hotbar .art-window{font-size:12px;padding:4px 19px;gap:6px;bottom:calc(100% + 4px)}
+.touch-hotbar .art-window :is(b,strong,small,em){font-size:12px}
+@media(pointer:coarse) and (max-width:459px){
+ .touch-hotbar .art-window{bottom:calc(var(--touch-bottom) + var(--touch-target)*3 + 24px)}
+}
+.discipline-list kbd[data-aux],.discipline-detail .book-aux-note{color:#9de8dc}

@@ -1,5 +1,11 @@
 interface RoomPainting{region:string;texture:string;name:string;props?:readonly string[];foreground?:boolean}
 export const roomPaintings:Readonly<Record<string,RoomPainting>>={
+  d_rootcourt_survey_2:{region:'ashwood',texture:'bg:survey-rootcourt',name:'survey:rootcourt'},
+  d_belltower_survey_2:{region:'bellcrypt',texture:'bg:survey-belltower',name:'survey:belltower'},
+  d_tidalwell_survey_2:{region:'drowned',texture:'bg:survey-tidalwell',name:'survey:tidalwell'},
+  d_bonepass_survey_2:{region:'frostpeak',texture:'bg:survey-bonepass',name:'survey:bonepass'},
+  d_sunworks_survey_2:{region:'sunforge',texture:'bg:survey-sunworks',name:'survey:sunworks'},
+  d_hollowthrone_survey_2:{region:'throne',texture:'bg:survey-hollowthrone',name:'survey:hollowthrone'},
   d_rootcourt_chief:{region:'ashwood',texture:'bg:herl-rootcourt',name:'rootcourt:oath-chapel',foreground:true},
   d_belltower_chief:{region:'bellcrypt',texture:'bg:bell-vault',name:'bell-vault:interior'},
   d_belltower_vestry:{region:'bellcrypt',texture:'bg:bell-vestry',name:'bell-vestry:interior',props:['prop:lead-seal-desk','prop:lead-seal-desk-open']},

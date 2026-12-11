@@ -16,8 +16,8 @@ export interface TownDefinition {
 export interface RoomObject extends Spot {id:string; name:string; prop:string; message:string; optional?:true}
 type FoePlacement=Spot & {type:string;pack:number};
 export interface RoomDefinition {
-  panorama?:'belfry'|'lagoon'|'apse';
-  key:string; sceneId:string; name:string; exits:string[]; exitLabels?:Record<string,string>; foes:FoePlacement[];
+  panorama?:'belfry'|'lagoon'|'apse'|'moonchannel'|'ramfoundry'|'votive';
+  key:string; sceneId:string; name:string; exits:string[]; exitLabels?:Record<string,string>; exitHeights?:Record<string,number>; foes:FoePlacement[];
   waves?:boolean; rewardBasis?:readonly FoePlacement[]; legacyFoes?:FoePlacement[]; reinforcements?:FoePlacement[]; rewardScale?:{xp:number;runes:number};
   feature?:string; forkHint?:string; optional?:boolean; chief?:boolean; width?:number; objects?:RoomObject[];
   escort?:{name:string;body:string;start:number;end:number;y:number};
@@ -30,7 +30,10 @@ export interface DungeonDefinition {
 export type ChapterLine=string|({text:string;whenTrue:string}&({flag:string}|{claim:string}));
 export interface QuestDefinition {
   id:string; title:string; host:string; town:string; dungeon:string; side:boolean; requires:string|null;
-  conversation?:{arrive?:ChapterLine;active:ChapterLine;ready:ChapterLine;depart?:ChapterLine;settled:ChapterLine};
+  conversation?:{
+    arrive?:ChapterLine;active:ChapterLine;ready:ChapterLine;depart?:ChapterLine;settled:ChapterLine;
+    witness?:{title?:string;detail:ChapterLine};
+  };
   returnObjective?:string;
   brief:string; report:string; reward:{xp:number;runes:number;skillPoints:number;item?:string;shards?:number};
 }
@@ -44,6 +47,9 @@ export interface NpcDefinition {
   branches:Array<{id:string;label:string;response:string;flag:string;requiresBoss?:string}>;
   shop?:string[];sideQuest?:{id:string;name:string;objective:string;requires:string[];reward:{runes:number;skillPoints:number}};
   classDialogues?:Record<string,{greeting:string;topic:string;text:string}>;
+}
+interface EndingDefinition {
+  id:string;title:string;choice:string;subtitle:string;text:ChapterLine[];keeper:string;
 }
 interface OriginalMove {
   name:string;type:string;windup:number;cooldown:number;range:number;damage:number;phase?:number;radius?:number;speed?:number;
@@ -97,7 +103,7 @@ export const content={
   items:storyData.items as Record<string,ItemDefinition>,npcs:storyData.npcs as unknown as Record<string,NpcDefinition>,
   chronicleAftermath:storyData.chronicleAftermath as Record<string,Record<string,string>>,contractAftermath:storyData.contractAftermath as Record<string,string>,
   chronicles:storyData.chronicles,recipes:storyData.recipes as Record<string,(typeof storyData.recipes)['river_temper']>,
-  endings:storyData.endings as Record<string,(typeof storyData.endings)['break']>,opening:storyData.opening,tutorial:storyData.tutorial,
+  endings:storyData.endings as Record<string,EndingDefinition>,opening:storyData.opening,tutorial:storyData.tutorial,
 };
 export function validateContent(): string[]{
   const errors:string[]=[];

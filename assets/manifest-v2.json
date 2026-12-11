@@ -159,6 +159,10 @@
       "sha256": "670782f225d2a5ff73c52eccc19d076ced60c7f29e14c96556322888fb19a9a0"
     },
     {
+      "path": "src/game/animation/regional-frames.json",
+      "sha256": "edf95cfb14238ed32905ce01179a6dc807ebe92bece93a4c40967dd63f29da0b"
+    },
+    {
       "path": "src/game/animation/discipline-frames.json",
       "sha256": "03aca323783d12c5947686a16042b94e29eb69e4ed3a7c3531943ff7ee0f16fc"
     }
@@ -1275,6 +1279,32 @@
       "action": "walk"
     },
     {
+      "key": "actor:oracle-march",
+      "path": "assets/vault/oracle-march.webp",
+      "consumer": "phaser",
+      "kind": "spritesheet",
+      "bytes": 561486,
+      "sha256": "638a64223f727d1dc27d1d70730083bb4de1e478d51b69e2c0d15676b67f0539",
+      "width": 1536,
+      "height": 1024,
+      "frameWidth": 512,
+      "frameHeight": 512,
+      "frames": 6
+    },
+    {
+      "key": "actor:ram-march",
+      "path": "assets/vault/ram-march.webp",
+      "consumer": "phaser",
+      "kind": "spritesheet",
+      "bytes": 308482,
+      "sha256": "00f26c8241c53f23e0a7fd3f329e8cf0a9b1a820cc837a29436f8eb8b0056ca7",
+      "width": 1536,
+      "height": 1024,
+      "frameWidth": 512,
+      "frameHeight": 512,
+      "frames": 6
+    },
+    {
       "key": "actor:ranged:attack",
       "path": "assets/sprites_v2/ranged/processed/attack.png",
       "consumer": "phaser",
@@ -1543,6 +1573,19 @@
       "frames": 3,
       "character": "rootwarden",
       "action": "walk"
+    },
+    {
+      "key": "actor:sentinel-march",
+      "path": "assets/vault/sentinel-march.webp",
+      "consumer": "phaser",
+      "kind": "spritesheet",
+      "bytes": 488216,
+      "sha256": "36473c1630e9b5a390887e0cfcb9e4c2efd0886fe69188c45aeb5d3b2f5c9958",
+      "width": 1536,
+      "height": 1024,
+      "frameWidth": 512,
+      "frameHeight": 512,
+      "frames": 6
     },
     {
       "key": "actor:shield:attack",
@@ -2265,6 +2308,66 @@
       "height": 512
     },
     {
+      "key": "bg:survey-belltower",
+      "path": "assets/world/survey-belltower.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 188650,
+      "sha256": "dcaf9c313e589f69bf2cfe5f367d6c65f57081a6ff1e558a24e071535c300a04",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "bg:survey-bonepass",
+      "path": "assets/world/survey-bonepass.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 228456,
+      "sha256": "7dc38e4a6b85f4c49c2ba37ceac503f3684a71ad720fb27804e59cc4824a3d7a",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "bg:survey-hollowthrone",
+      "path": "assets/world/survey-hollowthrone.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 256316,
+      "sha256": "d816b425e0569c9b28197b692433c6104ab19342c0a2b41031018900435fef7f",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "bg:survey-rootcourt",
+      "path": "assets/world/survey-rootcourt.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 259238,
+      "sha256": "de8b25e02e7ddee7301312d0815f70f80a4d40036039d3b63d074ec637721ce3",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "bg:survey-sunworks",
+      "path": "assets/world/survey-sunworks.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 223372,
+      "sha256": "f6f21e1693455332cf4b59b13cef2bad7c6ee9ed5e417f12f72e079c9b48d282",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "key": "bg:survey-tidalwell",
+      "path": "assets/world/survey-tidalwell.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 208836,
+      "sha256": "33464775028d933d25b98acddb52278685044bef1e3c3f10015bcbab4c0fb0a8",
+      "width": 1672,
+      "height": 941
+    },
+    {
       "key": "bg:throne",
       "path": "assets/bg-throne-hd.webp",
       "consumer": "phaser",
@@ -2539,6 +2642,36 @@
       "height": 600
     },
     {
+      "key": "npc:frost-smith",
+      "path": "assets/world/frost-smith.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 66856,
+      "sha256": "2dc49fd98e99c45801a39b51bf3b292ce0f856688e34710d750c2fabc2dcd7fe",
+      "width": 424,
+      "height": 516
+    },
+    {
+      "key": "npc:frost-trader",
+      "path": "assets/world/frost-trader.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 54724,
+      "sha256": "9379c2e90d5e1db9eaec468a90ee5e210ed0e76bec56535a48bcd86c2f1490fe",
+      "width": 424,
+      "height": 516
+    },
+    {
+      "key": "npc:harbor-coach",
+      "path": "assets/world/harbor-coach.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 43786,
+      "sha256": "e3b9188e9ededf586241d4f0c21757be2baf9ecd1f6ffb102982e548d3d4fd0b",
+      "width": 424,
+      "height": 502
+    },
+    {
       "key": "npc:harbor-coiler",
       "path": "assets/world/harbor-coiler.webp",
       "consumer": "phaser",
@@ -2547,6 +2680,16 @@
       "sha256": "5358e6952f6acae3aa52581c1fa04d766c52bfffe499fe35853500c5049edb1c",
       "width": 269,
       "height": 600
+    },
+    {
+      "key": "npc:harbor-trader",
+      "path": "assets/world/harbor-trader.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 53514,
+      "sha256": "74cacbe5e9fdec3dc51c2f69d33c02f0c23f9818e37f90020eec92b5bc674d0c",
+      "width": 424,
+      "height": 502
     },
     {
       "key": "npc:ivra",
@@ -2597,6 +2740,26 @@
       "sha256": "42d120d1eba85a8d1f502ebc093812e9e073e315b4b2adbdf7fd73e3cbe90d37",
       "width": 307,
       "height": 512
+    },
+    {
+      "key": "npc:moon-coach",
+      "path": "assets/world/moon-coach.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 68598,
+      "sha256": "ff4ce316fb9f7f28c615c74bc68175eb076e7babb11c9a3604023d81c1fcb70e",
+      "width": 424,
+      "height": 516
+    },
+    {
+      "key": "npc:moon-smith",
+      "path": "assets/world/moon-smith.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 44486,
+      "sha256": "262cef62bb15a0a879f2b5cde42321924bb2e9102bf2ba396d4b6ef1059d891c",
+      "width": 424,
+      "height": 502
     },
     {
       "key": "npc:pilot",
@@ -2847,6 +3010,16 @@
       "sha256": "e12fd8fd8d29847f0b229da0a31451c8238128690534b942a3e6cbeb0b482838",
       "width": 508,
       "height": 430
+    },
+    {
+      "key": "prop:survey-arch",
+      "path": "assets/world/survey-arch.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 34560,
+      "sha256": "2f822b1875789cee604047db2de11323bb8989bc0399a0b42f4dbe704e47d29c",
+      "width": 275,
+      "height": 320
     },
     {
       "key": "prop:vault-altar",
@@ -4100,6 +4273,19 @@
       "frames": 3
     },
     {
+      "key": "vault:confluence",
+      "path": "assets/vault/confluence.webp",
+      "consumer": "phaser",
+      "kind": "spritesheet",
+      "bytes": 631186,
+      "sha256": "6f92fb5b1fda5b96fb62f45beccb55199d3de85f6228912a9ee29086ed71400c",
+      "width": 1536,
+      "height": 1024,
+      "frameWidth": 512,
+      "frameHeight": 512,
+      "frames": 6
+    },
+    {
       "key": "vault:cover",
       "path": "assets/vault/ui/eclipse.webp",
       "consumer": "ui",
@@ -4213,6 +4399,16 @@
       "sha256": "b9f339abe988560202177fdabcc7b979599aa0da806c556d40966495b9672b06",
       "width": 1536,
       "height": 336
+    },
+    {
+      "key": "vault:moonchannel",
+      "path": "assets/vault/moonchannel.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 147992,
+      "sha256": "6cbff52d36b49d4b68b8422cbe947a0f6bb3938340017feb2ae7be9e1fe0f394",
+      "width": 1536,
+      "height": 338
     },
     {
       "key": "vault:movement",
@@ -4352,6 +4548,16 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "frames": 8
+    },
+    {
+      "key": "vault:ramfoundry",
+      "path": "assets/vault/ramfoundry.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 117384,
+      "sha256": "3b4dfbb6f39d4a622bc66c257b7dbc7426babeeac1a988ce15ab08c71eae0b0e",
+      "width": 1536,
+      "height": 338
     },
     {
       "key": "vault:reliquary",
@@ -4792,6 +4998,16 @@
       "sha256": "0e2baa7bd365c375683967dfb77424f1b7783699ac6b45f9bdeea6602c650887",
       "width": 128,
       "height": 128
+    },
+    {
+      "key": "vault:votive",
+      "path": "assets/vault/votive.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 143790,
+      "sha256": "bd47755cf6b5f170c3a20a9f99e0e6787eef1a44310640b51526eadc80722759",
+      "width": 1536,
+      "height": 338
     },
     {
       "key": "workshop:forge",

@@ -2,6 +2,7 @@ import type { ClassId, Difficulty, CombatCheckpoint, VisualSettings } from '../s
 import type {DelveRecords,DelveRun} from '../data/delves';
 import type {ProfessionId} from '../data/professions';
 import type { GearState } from './gear';
+import type {VaultClearRecords} from './vaultClearRecords';
 
 export type MissionStatus = 'locked' | 'available' | 'active' | 'ready' | 'complete';
 export type CampaignRoute = 'town' | 'dungeon' | 'results';
@@ -25,6 +26,7 @@ export interface Earnings { xp: number; runes: number; sp: number; drops: Record
 export interface Expedition {
   delve?:DelveRun;
   returnHuntEdition?:1;
+  surveyEdition?:1;
   chapterOneWaves?:true;
   chapterWaves?:true;
   id: string;
@@ -67,6 +69,7 @@ export interface RunResult extends Earnings {
 }
 export interface CampaignState {
   delveRecords?:DelveRecords;
+  vaultClearRecords?:VaultClearRecords;
   profession?:ProfessionId;
   professionBars?:Partial<Record<ProfessionId,string[]>>;
   version: 2;

@@ -1,3 +1,4 @@
+import {regionalFrame} from './regionalFrames';
 import type {ActorViewState,ProfessionId} from '../../shared/types';
 import type {FrameModel} from './frameModel';
 import type {Point} from './rigSheets';
@@ -182,6 +183,7 @@ export function vaultFrame(actor:ActorViewState, phase=0, movementResident=true,
   const extension=!actor.dead&&actor.stagger<=0&&action&&(action.phase==='active'||
     (action.phase==='recovery'&&action.elapsed-action.startup-action.active<.08));
   if(actor.team==='enemy'){
+    const regional=regionalFrame(actor,phase);if(regional)return regional;
     if(specialistsResident){
       const role=specialistRows.get(actor.visualId);
       if(role!==undefined)return specialistEnemies[role+(!actor.dead&&action?2:0)];

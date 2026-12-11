@@ -1,4 +1,5 @@
 import {content} from '../data/content';
+import {townResidentName} from '../data/districtDesks';
 import type {Campaign} from '../domain/Campaign';
 import {ROOT_IMPRINTS} from '../domain/progression';
 import type {RunResult} from '../domain/types';
@@ -9,12 +10,13 @@ export interface ResultRoutes{town:Destination;retry:Destination;retryAllowed:bo
 export function resultRoutes(c:Campaign,r:RunResult):ResultRoutes{
  if(r.delve){
   const run=c.state.run;
+  const vaultWin=r.delve.mode==='dungeon'&&r.reason==='victory';
   return {town:{title:'回城整备',detail:'打开行囊中的地窟遗物，穿戴套装或强化装备。'},
-   retry:{title:'再次挑战',detail:r.delve.mode==='daily'?'重试同一天的房间和词缀。':'保留全部收获，从入口重新开始。'},
+   retry:{title:vaultWin?'刷新个人纪录':'再次挑战',detail:r.delve.mode==='daily'?'重试同一天的房间和词缀。':vaultWin?'带上已有装备与收获，从入口迎战新阵势。':'保留全部收获，从入口重新开始。'},
    retryAllowed:run?.id===r.runId&&run.dungeon===r.dungeon&&c.canEnter(r.dungeon),
    difficulty:content.difficulties[run?.difficulty??c.state.difficulty].name,firstTaken:false};
  }
- const status=c.missionStatus(r.mission),q=content.quests[r.mission],host=content.npcs[q.host].name;
+ const status=c.missionStatus(r.mission),q=content.quests[r.mission],host=townResidentName(q.town,q.host);
  const ready=status==='ready',won=r.reason==='victory',run=c.state.run;
  const retryAllowed=run?.id===r.runId&&run.dungeon===r.dungeon&&c.canEnter(r.dungeon);
  const firstTaken=c.state.claims['first:'+r.dungeon]===true;

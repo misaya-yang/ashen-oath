@@ -1,49 +1,3 @@
-/* Character selection: one muster for all seven paths. First two original
-   classes are full peers, not secondary options beneath the five vault jobs. */
-.title-screen .path-select {
- --ink-gold:#d9b779;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
- inset:28px 72px;padding:22px 28px 18px;gap:13px;
- background:linear-gradient(118deg,#141b20f7 10%,#211e1af7 65%,#11161a 100%);
-}
-.path-select header{text-align:left;border-bottom:1px solid #b596623f;padding-bottom:11px}
-.path-select header small{font:600 12px/1.2 system-ui,sans-serif;color:#dcc594;letter-spacing:.2em}
-.path-select header h2{font:600 31px/1.14 Ashen,serif;letter-spacing:.11em;margin:6px 0 0}
-.path-select .muster-scroll{min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#66573e transparent;padding:3px 4px}
-.journey-loadout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:stretch}
-.muster-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:74px;gap:7px;align-content:start}
-.muster-card{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:10px;
- min-width:0;padding:0 12px 0 0;text-align:left;border-radius:1px;border:1px solid #73634999;
- background:linear-gradient(96deg,#26292b,#171b20 80%);overflow:hidden}
-.muster-card img{width:64px;height:100%;object-fit:cover;object-position:center 31%}
-.muster-card b,.muster-card small{display:block}
-.muster-card b{font:600 19px/1.3 Ashen,serif;color:#f3e9d5;letter-spacing:.06em}
-.muster-card small{font:13px/1.3 system-ui,sans-serif;color:#b9bebc;margin-top:4px}
-.muster-card i{font:11px/1 Georgia,serif;color:#a49e8b}
-.muster-card:is([aria-pressed=true],[data-previewed]){border-color:var(--ink-accent);box-shadow:inset 2px 0 var(--ink-accent);background:linear-gradient(100deg,#423625,#282a28)}
-.muster-card:is([aria-pressed=true],[data-previewed]) i{color:var(--ink-accent)}
-.muster-card:focus-visible{outline-offset:-4px;outline:2px solid #fff0ba}
-.muster-profile{position:relative;isolation:isolate;min-width:0;min-height:315px;overflow:hidden;background:linear-gradient(125deg,#20242a,#34302d);border:1px solid #b39a6d77}
-.muster-portrait{position:absolute;z-index:-1;top:0;right:0;width:72%;height:100%;object-fit:cover;object-position:50% 23%;mask-image:linear-gradient(90deg,transparent,#000 32%);opacity:.92}
-.muster-caption{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;
- background:linear-gradient(0deg,#121619 0%,#121619f5 32%,#12161920 73%)}
-.muster-caption>small{font:600 12px/1 system-ui,sans-serif;color:var(--ink-accent);letter-spacing:.12em}
-.muster-caption>small i{padding:0 4px;color:#ddd3bf}
-.muster-caption h3{font:600 33px/1.2 Ashen,serif;letter-spacing:.09em;color:#fff0d6;margin:7px 0 4px}
-.muster-caption p{font:14px/1.55 system-ui,sans-serif;color:#e2ded3;max-width:37em;margin:0}
-.muster-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-.muster-skills>div{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:6px;min-width:0;border-top:1px solid #ad8e5f7c;padding-top:7px}
-.muster-skills .skill-icon{width:32px;height:32px;border:1px solid #a28f6f79;border-radius:2px}
-.muster-skills small,.muster-skills b{display:block;white-space:nowrap}
-.muster-skills small{font:10px/1.15 system-ui,sans-serif;color:#c6b187}
-.muster-skills b{font:600 14px/1.45 Ashen,serif;color:#f2eada}
-.muster-skills kbd{height:21px;min-width:20px}
-.muster-caption .muster-practice-hint{margin-top:8px;color:#d3bb90}
-.path-select .difficulty-row{gap:8px;margin-top:16px}
-.path-select .difficulty-row button{border-radius:1px}
-.path-select .muster-scroll>.muted{margin:11px 0 0;font-size:12px;color:#cdc3b0}
-.path-select footer{border-top:1px solid #b596623f;padding:10px 0 0}
-.path-select footer button{min-height:42px}
-.path-select footer .primary{min-width:160px}
 .hud .control-hints.field-controls {gap:5px;max-width:265px}
 .field-controls .field-actions{display:flex;gap:8px;align-items:center}
 .field-actions span,.field-actions .evasion{display:inline-flex;align-items:center;gap:4px}
@@ -78,46 +32,6 @@
 .title-native .title-copy .title-footer{margin:10px 0 0}
 .title-native .title-actions{max-width:100%;gap:7px}
 .title-native .title-actions button{height:44px;min-height:44px}
-.title-native .path-select{inset:0;padding:max(9px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));gap:4px;outline:none;border:none}
-.title-native .path-select header{padding-bottom:5px}
-.title-native .path-select header small{font-size:10px;letter-spacing:.12em}
-.title-native .path-select header h2{font-size:clamp(18px,5vmin,24px);margin:2px 0}
-.title-native .muster-scroll{padding:3px}
-.title-native .journey-loadout{grid-template-columns:1fr;gap:7px}
-.title-native .muster-list{grid-auto-rows:49px;gap:5px}
-.title-native .muster-card{grid-template-columns:35px 1fr auto;gap:5px;padding-right:5px}
-.title-native .muster-card img{width:35px}
-.title-native .muster-card b{font-size:14px}
-.title-native .muster-card small{font-size:11px;margin-top:1px}
-.title-native .muster-card i{font-size:10px}
-.title-native .muster-profile{min-height:142px}
-.title-native .muster-caption{padding:8px;position:relative;background:linear-gradient(0deg,#121619fa 0%,#121619eb 45%,#12161980 100%)}
-.title-native .muster-caption h3{font-size:20px;margin:3px 0}
-.title-native .muster-caption p{font-size:13px;line-height:1.4}
-.title-native .muster-caption>small{font-size:11px}
-.title-native .muster-skills{margin-top:6px}
-.title-native .muster-skills>div{grid-template-columns:25px minmax(0,1fr);padding-top:4px}
-.title-native .muster-skills .skill-icon{width:24px;height:24px}
-.title-native .difficulty-row{gap:4px;margin:8px 0}
-.title-native .difficulty-row button{min-height:44px;padding:7px;font-size:14px}
-.title-native .difficulty-row span{font-size:11px;line-height:1.25}
-.title-native .muster-scroll>.muted{margin:4px 0;font-size:12px}
-.title-native .path-select footer{padding:3px 0 0;gap:5px;align-items:center}
-.title-native .path-select footer button{min-width:48px;min-height:44px;font-size:14px;padding:5px 8px}
-.title-native .path-select footer .quick-vault-actions{gap:4px}
-@media (orientation:landscape){
- .title-native .journey-loadout{grid-template-columns:minmax(0,1fr) minmax(0,.83fr)}
- .title-native .muster-profile{min-height:0}
- .title-native .muster-caption{position:absolute}
-}
-.path-select footer{flex-wrap:wrap}
-.path-select footer .muster-save-note{flex:0 0 100%;margin:0 0 5px;text-align:right;color:#ffcca7;font:13px/1.25 system-ui,sans-serif}
-.title-native .path-select footer .muster-save-note{margin-bottom:0;font-size:12px}
-.muster-caption .muster-equipped-count{margin:6px 0 -5px;font-size:12px;color:#d2c0a6}
-.muster-equipped-count i{padding:0 3px;color:#9d855c}
-.muster-list .muster-card{ -webkit-tap-highlight-color:transparent }
-.muster-list .muster-card:hover:not(:disabled){background:linear-gradient(96deg,#302b25,#202322);border-color:#c3a679}
-.muster-list .muster-card[aria-pressed=true]:hover:not(:disabled){border-color:var(--ink-accent);background:linear-gradient(100deg,#423625,#282a28)}
 /* The open square above Left belongs to the book; no new combat lane or tap
    area overlaps the movement/skill buttons. The ordinary skills panel still
    owns pause, skill binding, validation, saving and keyboard focus. */
@@ -160,12 +74,6 @@
 .native-skillbook .toast{position:fixed;top:auto;bottom:max(8px,env(safe-area-inset-bottom));width:max-content;max-width:90vw;padding:6px 10px;font-size:13px}
 .native-skillbook .book-footer small{font-size:12px}
 @media(min-width:740px) and (min-height:460px){
- .title-native .path-select{inset:2.5vh 3vw;padding:16px;gap:10px}
- .title-native .journey-loadout{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
- .title-native .muster-list{grid-auto-rows:67px}
- .title-native .muster-card{grid-template-columns:52px 1fr auto}.title-native .muster-card img{width:52px}
- .title-native .muster-card b{font-size:18px}.title-native .muster-card small{font-size:13px}
- .title-native .muster-caption{position:absolute;padding:12px}
  .native-skillbook .modal.wide{max-width:930px;max-height:90vh}
  .native-skillbook .discipline-book{grid-template-columns:178px minmax(0,1fr)}
  .native-skillbook .book-main{grid-template-columns:minmax(0,1fr) minmax(270px,.85fr)}

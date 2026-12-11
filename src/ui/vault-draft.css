@@ -40,3 +40,21 @@
 .vault-boons .edict-gift small{font:10px/1 sans-serif;color:#e1ccb1}
 
 .ui-root .hud:has(.vault-draft) .endless-edict{top:99px}
+
+/* The upper row is the blessing itself. Its partner and actual trigger stay
+   together so that selecting an unpaired blessing remains a deliberate choice. */
+.hud .vault-draft .draft-choices button{display:grid;grid-template-columns:72px 1fr;grid-template-rows:86px auto;padding:5px 10px 8px 4px;gap:3px}
+.vault-draft .draft-choices button>i{width:70px;height:70px}
+.pair-recipe{grid-column:1/-1;display:flex;align-items:center;gap:7px;color:var(--spirit);padding:7px 0 0 4px;border-top:1px solid #baa16947}
+.draft-choices .pair-recipe i,.vault-boons .pair-mark i{background-repeat:no-repeat;background-size:300% 200%;width:56px;height:56px}
+.pair-recipe strong{font:600 15px Ashen,serif}
+.draft-choices .pair-recipe small{margin-top:3px;line-height:1.4;font-size:12px;color:#d5d2cf}
+.hud .draft-choices [data-resonance]{box-shadow:inset 0 0 0 2px #18140b,inset 0 0 0 3px #dcbb72,0 0 20px #e3b35135;border-color:#f1d592}
+.draft-choices [data-resonance] .pair-recipe{background:linear-gradient(90deg,transparent,#eac16e21,transparent)}
+.vault-boons .pair-mark{display:inline-flex;align-items:center;gap:2px;border-bottom:1px solid currentColor;font:600 15px Ashen,serif}
+.vault-boons .pair-mark i{width:34px;height:34px}
+.ui-root .hud:has(.vault-draft) .combo-counter{top:394px}
+.book-reserves,.book-reserves span{display:flex;align-items:center;gap:9px}
+.book-reserves{flex-wrap:wrap;padding:7px 0;column-gap:18px;color:#e2d3b9;font-size:13px}
+.book-reserves .skill-icon{width:25px;height:25px}
+.book-reserves kbd,.book-reserves strong{color:#a2eada}

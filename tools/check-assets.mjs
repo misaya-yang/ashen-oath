@@ -70,6 +70,8 @@ function inventory(){
   const regions=['sanctuary','ashwood','bellcrypt','drowned','frostpeak','sunforge','throne'];
   const world=json('src/data/world-content.json'),catalog=json('src/data/combat-content.json');
   scalar('bg:title','title-hd.webp');
+  for(const district of ['rootcourt','belltower','tidalwell','bonepass','sunworks','hollowthrone'])scalar('bg:survey-'+district,'world/survey-'+district+'.webp');
+  scalar('prop:survey-arch','world/survey-arch.webp');
   scalar('bg:herl-rootcourt','world/herl-rootcourt-stage.webp');
   scalar('bg:bell-vault','world/bell-vault-stage.webp');
   scalar('bg:bell-vestry','world/bell-vestry-stage.webp');
@@ -89,6 +91,8 @@ function inventory(){
   for(const id of ['charcoal-kiln','charcoal-camp'])scalar('prop:'+id,'world/'+id+'.webp');
   for(const id of ['keeper','smith','mentor','merchant','wanderer','knight'])scalar('npc:'+id,'npcbody-'+id+'.png');
   scalar('npc:ivra','world/ivra-lamplighter.webp');
+  for(const id of ['harbor-trader','harbor-coach','moon-smith','moon-coach','frost-smith','frost-trader'])
+    scalar('npc:'+id,'world/'+id+'.webp');
   for(const [id,art] of Object.entries({
     'harbor-coiler':'harbor-coiler','tide-sounder':'tide-sounder','frost-medic':'frost-medic',
     scribe:'gray-scribe',pilot:'moon-pilot',standard:'snow-standard'
@@ -190,7 +194,7 @@ function inventory(){
   for(const [key,file,cols,rows,size,frames] of [
     ['invocations','invocations',3,2,384,6],['boss-poses','boss-poses',3,2,384,6],
     ['crescendo','crescendo',4,3,384,12], ['omens','omens',3,2,384,6],
-    ['apparitions','apparitions',3,2,512,6],
+    ['apparitions','apparitions',3,2,512,6], ['confluence','confluence',3,2,512,6],
     ['actors','actors',8,6,256,44], ['movement','movement',5,8,256,40], ['brush','brush',2,2,512,4], ['guardian-empty','guardian-empty',2,1,256,2],
     ['projectiles','projectiles',4,2,256,8], ['cast-and-quake','cast-and-quake',3,1,256,3],
     ['enemy-roles','enemy-roles',2,2,384,4], ['guardian-empty-movement','guardian-empty-movement',3,2,256,6],
@@ -204,6 +208,18 @@ function inventory(){
     assert.deepEqual([sheet.width,sheet.height],[768,512],role+' 职业笔触图集尺寸错误');
     Object.assign(sheet,{frameWidth:256,frameHeight:256,frames:6});
   }
+  const marchFile='src/game/animation/regional-frames.json',marchCells=json(marchFile);
+  manifest.animationSources.push({path:marchFile,sha256:sha(file(marchFile))});
+  for(const region of ['sentinel','oracle','ram']){
+    const sheet=add('phaser','actor:'+region+'-march','assets/vault/'+region+'-march.webp','spritesheet');
+    assert.deepEqual([sheet.width,sheet.height],[1536,1024],region+' 地区动作图集尺寸错误');
+    const march=marchCells[sheet.key];
+    assert.equal(march.length,6);
+    assert(march.every(frame=>frame.length===11&&frame.every(Number.isFinite)));
+    for(const [left,top,right,bottom,x,y] of march)
+      assert(left>=0&&top>=0&&right<=1536&&bottom<=1024&&x>0&&x<right-left&&y>0&&y<bottom-top,region+' 非法角色帧');
+    Object.assign(sheet,{frameWidth:512,frameHeight:512,frames:6});
+  }
   const registration='src/game/animation/discipline-frames.json',cells=json(registration);
   manifest.animationSources.push({path:registration,sha256:sha(file(registration))});
   for(const job of ['paladin','assassin','guardian','priest','elementalist']){
@@ -214,7 +230,7 @@ function inventory(){
     }
     Object.assign(sheet,{frameWidth:288,frameHeight:288,frames:16});
   }
-  for(const key of ['nave','belfry','lagoon','apse','gargoyle','arch','reliquary','pier','paving','flying-shield'])add('phaser','vault:'+key,'assets/vault/'+key+'.webp');
+  for(const key of ['nave','belfry','lagoon','apse','moonchannel','ramfoundry','votive','gargoyle','arch','reliquary','pier','paving','flying-shield'])add('phaser','vault:'+key,'assets/vault/'+key+'.webp');
   for(const key of ['chest','chest-open','altar','portal-open','portal-locked','notice-board','votive','relic'])
     add('phaser','prop:vault-'+key,'assets/vault/props/'+key+'.webp');
   for(const key of ['paladin-banner','priest-banner','assassin-echo','guardian-shell'])

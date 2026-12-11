@@ -65,10 +65,18 @@ def play(browser,url,out,job,old=False):
         contact=wait_for(contacted,tag='real source contact')
         if job=='priest':
             wait_for(lambda:any(e['id']==contact['targetId'] and abs(e['x']-state()['p']['x'])<124 for e in state()['es']),tag='pull to feet')
+        prompt=None
+        if not old:
+            wait_for(lambda:p.locator('[data-action-window=follow]:visible').count(),limit=33,tag='visible key')
+            prompt=p.locator('[data-action-window=follow]:visible').inner_text()
+            assert (bar[after] if after!='dodge' else 'Shift') in prompt,prompt
+            p.screenshot(path=str(out/(job+'-prompt.jpg')),type='jpeg',quality=91)
         before=state();e0=max(e['id'] for e in events())
         if job=='assassin': hold({'KeyA'} if before['p']['x']>176 else {'KeyD'})
-        if job=='guardian': hold({'KeyD'} if before['p']['dir']>0 else {'KeyA'})
-        if job in ('mage','priest'):hold({'KeyS'})
+        if job in ('guardian','mage','priest'):
+            face='KeyD' if before['p']['dir']>0 else 'KeyA'
+            if not old:assert face[-1] in prompt,prompt
+            hold({face})
         p.keyboard.press('ShiftLeft' if job=='assassin' else key(after));step(40);hold(set())
         wait_for(lambda:just(lambda e:e.get('actorId')=='player' and e.get('phase')=='start' and e.get('moveId')==after,e0),tag='paid follow-up starts')
         link=just(lambda e:e.get('kind')==TACTICS[job] and e.get('phase')=='class-link',e0)
@@ -84,7 +92,8 @@ def play(browser,url,out,job,old=False):
             hits=[e for e in actions if e['type']=='hit' and e.get('moveId')==after and not e.get('data',{}).get('secondary')]
             if job=='mage':
                 ground=next(e for e in actions if e['type']=='zone' and e.get('kind')=='vortex' and e.get('phase')=='mark')
-                assert abs(ground['y']-link['targetY'])<1 and ground['y']-contact['y']>30 and hits
+                assert abs(ground['y']-link['targetY'])<1 and link['targetId']==contact['targetId'] and hits
+                assert any(hit.get('targetId')==contact['targetId'] for hit in hits)
             if job=='paladin':
                 shots=[e for e in actions if e['type']=='projectile' and e.get('phase')=='release'];assert len(shots)==1 and shots[0]['data']['manualLane']
                 assert any(e.get('targetId')==link['targetId'] for e in hits)
@@ -100,7 +109,7 @@ def play(browser,url,out,job,old=False):
                 arc=next(e for e in actions if e['type']=='projectile' and e.get('phase')=='arc')
                 assert arc['targetId']==link['targetId'] and any(e.get('kind')=='shatter' for e in actions)
         assert not errs and p.evaluate("localStorage.getItem('ashen_oath_v2')===null"),errs
-        return {'job':job,'build':stamp,'bar':bar,'tap':after,'sourceContact':contact,'before':before,'after':peak,'link':link,'events':actions,'errors':errs}
+        return {'job':job,'prompt':prompt,'build':stamp,'bar':bar,'tap':after,'sourceContact':contact,'before':before,'after':peak,'link':link,'events':actions,'errors':errs}
 if __name__=='__main__':
     a=argparse.ArgumentParser();a.add_argument('--url',required=True);a.add_argument('--out',type=Path,required=True);a.add_argument('--job',action='append',choices=TACTICS);a.add_argument('--before',action='store_true');a.add_argument('--chromium',default='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');args=a.parse_args()
     assert urlparse(args.url).hostname in ('127.0.0.1','localhost','::1');args.out.mkdir(parents=True,exist_ok=True)

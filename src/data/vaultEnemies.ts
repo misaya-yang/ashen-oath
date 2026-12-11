@@ -1,3 +1,4 @@
+import {pursuitMove} from './bossPursuit';
 import type {BossDefinition} from './content';
 import type {BossGraph, GraphBeat, GraphMove} from '../game/ai/BossMoveGraph';
 import type {EnemyAffix, EnemyAttackSpec, EnemyDefinition} from '../shared/types';
@@ -159,7 +160,7 @@ function vaultBossGraph(id:VaultBoss,damage:number):BossGraph{
   });
   return {
     transition:VAULT_BOSS_TIMING.transition,executeTime:VAULT_BOSS_TIMING.execution,phaseTwo:VAULT_BOSS_TIMING.phaseTwo,
-    liveness:VAULT_BOSS_TIMING.liveness,
+    liveness:VAULT_BOSS_TIMING.liveness,pursuit:true,
     moves:[
       combo('cadence',p.firstChain,p.poses,false),
       combo('reprise',p.secondChain,p.alternate,true),
@@ -170,6 +171,7 @@ function vaultBossGraph(id:VaultBoss,damage:number):BossGraph{
         attack:'charge',move:p.travel,range:p.travel,active:.41,recovery:.72,missRecovery:.97,wallRecovery:1.12,
       }),p.travel+95,4.5,{reacts:'heal-near'}),
       single('signature',p.signature,special(p.signatureKind,1.08),p.signatureKind==='ring'?250:460,5.8),
+      pursuitMove(id,damage),
       single('phase-two',p.phaseMove,special(p.phaseKind,1.27),p.phaseKind==='ring'?250:460,6.2,{phases:[2],weight:4}),
       ...('reinforcement' in p?[single('summon','空龛接唱',
         strike('sustain','root-cast',summon.windup,{attack:'summon',range:summon.range,damage:0,recovery:summon.recovery,count:1}),

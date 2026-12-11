@@ -1,0 +1,55 @@
+.results-screen[data-vault-records]{
+  grid-template-columns:minmax(0,430px) minmax(0,1fr);
+  gap:58px;
+  padding:59px 94px 53px;
+}
+.results-screen[data-vault-records] .result-intro h1{
+  font-size:47px;
+  margin:15px 0 8px;
+}
+.results-screen[data-vault-records] .result-intro>p{margin:8px 0}
+.results-screen[data-vault-records] .result-grade{
+  font-size:103px;
+  line-height:1;
+  margin:12px 0;
+}
+.results-screen[data-vault-records] .result-message{line-height:1.65}
+.vault-clear-sheet{
+  margin-top:22px;
+  padding:16px 18px 14px;
+  border:1px solid #9e815b77;
+  border-top-color:#b79764;
+  border-radius:4px;
+  background:linear-gradient(124deg,#30271eeb,#161b24f7 72%);
+  box-shadow:0 12px 24px #03070c4d;
+  color:#f4e4ca;
+}
+.vault-clear-heading{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:14px;
+}
+.vault-clear-heading h2{margin:0;font:600 22px/1.25 Ashen,serif}
+.vault-clear-heading span{font-size:12px;color:#d8c6a6}
+.vault-clear-metrics{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  margin:0;
+}
+.vault-clear-metrics>div+div{padding-left:12px;border-left:1px solid #d5b58038}
+.vault-clear-metrics dt{font-size:12px;color:#bfc9ce}
+.vault-clear-metrics dd{
+  margin:3px 0 0;
+  font:600 26px/1.2 Ashen,serif;
+  font-variant-numeric:tabular-nums;
+  color:#fff0d3;
+}
+.vault-clear-metrics .vault-clear-change{font:12px/1.45 system-ui,sans-serif;color:#c1cbd0}
+.vault-clear-change[data-improved]{color:#a8dec9}
+.vault-clear-goal{border-top:1px solid #d5b58040;margin-top:15px;padding-top:11px}
+.vault-clear-goal>div{display:flex;align-items:baseline;gap:10px}
+.vault-clear-goal span{font-size:12px;color:#e1b97e}
+.vault-clear-goal strong{font-size:15px;color:#fff0d3}
+.vault-clear-goal p{margin:4px 0 0;font-size:12px;line-height:1.5;color:#bfccd2}

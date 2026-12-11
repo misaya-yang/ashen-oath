@@ -1,0 +1,79 @@
+[
+  {
+    "sourceSave": "q1-native-mage-greyharbor",
+    "sha256": "c245c49237c547e669d79d8c6d6addffbc69ecb6cf8992606ff19fd5ad96061d",
+    "town": "greyharbor",
+    "resident": "佟叔",
+    "mission": "waxarchive",
+    "room": "press",
+    "firstWave": [
+      "bellpilgrim"
+    ],
+    "enemyIds": [
+      "bellpilgrim",
+      "moth",
+      "wick_choirmaster",
+      "wick_echo"
+    ],
+    "sampledHits": 40,
+    "paperHoundSummoned": true,
+    "tookCopperStamp": true,
+    "tookWitnessCopy": true,
+    "actualNextRoom": "chief",
+    "pageErrors": []
+  },
+  {
+    "sourceSave": "native-first-moonquay-mage-natural",
+    "sha256": "843ca6971d2cb56c363e2f563edf43c091fb923987e8484052af0f66ff7cf3da",
+    "town": "moonquay",
+    "resident": "竹湾",
+    "mission": "lastferry",
+    "room": "pier",
+    "firstWave": [
+      "harpooner",
+      "moon_fork"
+    ],
+    "enemyIds": [
+      "brineknight",
+      "drownedglider",
+      "harpooner",
+      "moon_fork"
+    ],
+    "sampledHits": 49,
+    "firstTelegraphCount": 2,
+    "simultaneousForkVelocities": [
+      [
+        -254,
+        -70.11
+      ],
+      [
+        -254,
+        41.65
+      ]
+    ],
+    "pageErrors": []
+  },
+  {
+    "sourceSave": "ctq-swordsman-post-q4",
+    "sha256": "d14a34b62ead7e88b415285cdf04c5d277d2b2686486c016f9ee4fc44b5c2395",
+    "town": "frostwatch",
+    "resident": "绒枝",
+    "mission": "bonepass",
+    "room": "trench",
+    "firstWave": [
+      "frostdead",
+      "icecharger",
+      "frostseer"
+    ],
+    "enemyIds": [
+      "frostdead",
+      "frostseer",
+      "icecharger"
+    ],
+    "sampledHits": 24,
+    "vialsBefore": 0,
+    "vialsAfter": 1,
+    "repeatedInteractionGaveNothing": true,
+    "pageErrors": []
+  }
+]

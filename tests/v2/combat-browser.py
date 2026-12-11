@@ -10,6 +10,7 @@ import functools
 import hashlib
 import json
 import math
+import re
 import threading
 import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -234,7 +235,7 @@ def chain_setup(page):
 
 
 def awakening_frames(browser, job):
-    """Observe the same Space input on two production builds, without editing combat state."""
+    """Observe the advertised awakening key on each release, without editing combat state."""
     out = args.output / job
     out.mkdir(parents=True, exist_ok=True)
     page = browser.new_page(viewport={'width': 1280, 'height': 720})
@@ -250,7 +251,9 @@ def awakening_frames(browser, job):
     spell = 'oath_wake' if job == 'swordsman' else 'falling_sun'
     before = page.evaluate(read)
     assert len(before['slot']) == 5 and before['slot'][4] == spell
-    page.keyboard.press('Space')
+    key = page.locator('[data-combat-slot="4"]:visible kbd').first.inner_text().strip()
+    assert key in ('G', '空格', 'Space'), key
+    page.keyboard.press('KeyG' if key == 'G' else 'Space')
     frames = []
     for i in range(108):
         page.clock.run_for(16)
@@ -266,7 +269,7 @@ def awakening_frames(browser, job):
     assert phases == ['formation', 'volley', 'volley', 'volley', 'volley', 'finisher', 'dissolve'], phases
     assert sum(frames[-1]['hp']) < sum(e['hp'] for e in before['enemies']), frames
     assert not errors, errors
-    entry = next((args.build / 'app').glob('game-*.js'))
+    entry = args.build / re.search(r'src="\./(app/game-[^"]+\.js)"', (args.build/'index.html').read_text()).group(1)
     (out / 'frames.json').write_text(json.dumps({'entry':entry.name,'sha256':hashlib.sha256(entry.read_bytes()).hexdigest(),
         'browser':browser.version,'spell':spell,'phases':phases,'errors':errors,'frames':frames}, indent=2))
     page.close()

@@ -24,19 +24,25 @@ const refs=(job:Job,targets:number[][]=[[378,447]])=>{
 
 describe('six paid profession follow-throughs',()=>{
  it('mage points the same paid ice well across the tagged lane; neutral or expired contact keeps stock placement',()=>{
-  function trial(depth?:string,expiry=false){
-   const r=refs('mage',[[490,447]]);
+  function trial(depth?:string,expiry=false,adjacent?:number){
+   const r=refs('mage',adjacent?[[490,447],[490,adjacent]]:[[490,447]]);
    try{
     r.tap('KeyJ');r.wait(()=>!!r.hit('mage_spark'),'basic projectile did not physically hit');
     if(expiry)r.step(115);
-    if(depth){r.input.setKey(depth,true);r.input.setKey('Digit3',true);r.input.setKey('Digit3',false);r.input.setKey(depth,false);r.step();}
-    else r.tap('Digit3');r.wait(()=>r.sim.snapshot.zones.some(z=>z.sourceMove==='aux_frost_sink'),'paid ice well missing');
+    if(adjacent)r.input.setKey('KeyD',true);
+    r.tap('Digit3',depth);r.input.setKey('KeyD',false);
+    r.wait(()=>r.sim.snapshot.zones.some(z=>z.sourceMove==='aux_frost_sink'),'paid ice well missing');
     return {y:r.sim.snapshot.zones.find(z=>z.sourceMove==='aux_frost_sink')!.y,link:r.branch('well-lead')};
    }finally{r.end();}
   }
-  const down=trial('KeyS'),up=trial('KeyW'),neutral=trial(),late=trial('KeyS',true);
+  const down=trial(undefined,false,551),up=trial(undefined,false,343),neutral=trial(),late=trial(undefined,true,551);
   expect(down.link?.targetId).toBe('target0');expect(up.link?.targetId).toBe('target0');
-  expect(down.y-up.y).toBeCloseTo(124);expect(neutral.y).toBeCloseTo(447);expect(neutral.link).toBeUndefined();expect(late.link).toBeUndefined();
+  expect(down.y-up.y).toBeCloseTo(104);expect(neutral.y).toBeCloseTo(447);expect(neutral.link).toBeUndefined();expect(late.link).toBeUndefined();
+  for(const direction of ['KeyW','KeyS']){
+   expect(trial(direction)).toEqual(neutral);
+   const diagonal=trial(direction,false,551);
+   expect(diagonal.y).toBeCloseTo(down.y);expect(diagonal.link?.targetId).toBe('target0');
+  }
  });
  it('paladin bends one existing piercing wave onto its own physically launched foe, not the secondary wake',()=>{
   function trial(x:number){
@@ -83,16 +89,20 @@ describe('six paid profession follow-throughs',()=>{
   expect(normal.z).toBeGreaterThan(0);expect(normal.ward).toBeGreaterThan(0);expect(untouched.link).toBeUndefined();expect(trial(true,true,true).link).toBeUndefined();
  });
  it('priest plants the hammer in the hook landing pocket, giving up its advancing outer fronts',()=>{
-  function trial(planted:boolean){
+  function trial(held?:string){
    const r=refs('priest',[[510,447],[590,499]]);
    try{
     r.tap('KeyI');r.wait(()=>!!r.hit('priest_hook'),'no direct chain');r.wait(()=>Math.abs(r.enemy.x-r.p.x)<120,'no pull');
-    const before=r.sim.enemies[1].hp;r.tap('KeyU',planted?'KeyS':undefined);r.step(100);
+    const before=r.sim.enemies[1].hp;r.tap('KeyU',held);r.step(100);
     return {link:r.branch('chain-anvil'),close:r.hit('priest_quake'),farLoss:before-r.sim.enemies[1].hp,
       fronts:r.events.filter(e=>e.type==='zone'&&e.phase==='mark'&&e.moveId==='priest_quake').length};
    }finally{r.end();}
   }
-  const planted=trial(true),stock=trial(false);
+  const planted=trial('KeyD'),stock=trial();
+  for(const key of ['KeyW','KeyS']){
+   const ordinary=trial(key);
+   expect(ordinary.link).toBeUndefined();expect(ordinary.fronts).toBe(stock.fronts);expect(ordinary.farLoss).toBe(stock.farLoss);
+  }
   expect(planted.link?.kind).toBe('chain-anvil');expect(planted.close?.targetId).toBe('target0');
   expect(planted.fronts).toBe(0);expect(stock.fronts).toBe(2);expect(planted.farLoss).toBe(0);expect(stock.farLoss).toBeGreaterThan(0);
  });

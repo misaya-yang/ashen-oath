@@ -1,6 +1,12 @@
+import {readFileSync} from 'node:fs';
+import {createElement} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
 import {describe,expect,it} from 'vitest';
 import {Campaign} from '../../src/domain/Campaign';
+import {runtime} from '../../src/game/Runtime';
 import {InputController} from '../../src/game/combat/bindings';
+import {SAVE_KEY} from '../../src/save/storage';
+import {Results} from '../../src/ui/Results';
 
 describe('room movement',()=>{
   it('carries held remapped and touch directions across loading, discards actions, and observes releases',()=>{
@@ -64,6 +70,9 @@ it.each(['break','rekindle'] as const)('keeps six commissions, evidence, travel 
     expect(c.chapterDialogue(host).destination).toBeUndefined();
     expect(c.canEnter(dungeon)).toBe(false);
     if(id==='q3')expect(c.chapterDialogue(host).greeting).toContain('名字抄下来了');
+    if(id==='q4')expect(c.chapterDialogue(host).greeting).toContain('南岸那盏灯是你点的');
+    if(id==='q5')expect(c.chapterDialogue(host).greeting).toContain('绕过断门下山');
+    if(id==='q6')expect(c.chapterDialogue(host).greeting).toContain('下过山的人又回去撑了门');
     expect(c.acceptQuest(id,host)).toBe(true);
     expect(c.enterDungeon(dungeon)).toBe(true);
     for(const next of [...rooms,null]){
@@ -73,8 +82,16 @@ it.each(['break','rekindle'] as const)('keeps six commissions, evidence, travel 
       if(next)expect(c.enterRoom(next)).toBe(true);
     }
     expect(c.state.result?.reason).toBe('victory');
+    if(id==='q1')expect(c.chapterWitness()?.detail).toContain('炭窑下还挂着半截白布');
+    if(id==='q2')expect(c.chapterWitness()?.detail).toContain('二十九个名字还在');
+    if(id==='q3')expect(c.chapterWitness()?.detail).toContain('循着引渡灯');
+    if(id==='q4')expect(c.chapterWitness()?.title).toBe('归令终于送到了');
+    if(id==='q5')expect(c.chapterWitness()?.detail).toContain('炉门里的人还在敲门');
+    if(id==='q6')expect(c.chapterWitness()?.title).toBe('两岸终于可以见面');
     expect(c.returnTown()).toBe(true);
+    expect(c.chapterWitness()).toBeNull();
     expect(c.chapterDialogue(host).destination).toBeUndefined();
+    if(id==='q6')expect(c.chapterDialogue(host).greeting).toContain('照着二十九个名字');
     expect(c.reportQuest(id,host)).toBe(true);
     expect(c.reportQuest(id,host)).toBe(false);
     c=Campaign.load(disk)!;
@@ -83,5 +100,63 @@ it.each(['break','rekindle'] as const)('keeps six commissions, evidence, travel 
   expect(c.chooseEnding(ending)).toBe(true);
   const cold=Campaign.load(disk)!;
   expect(cold.chapterDialogue('keeper').greeting).toContain(ending==='break'?'早船回来了':'值夜簿');
+  expect(cold.epilogue()[2]).toContain(ending==='break'?'弦生的抄本带上了早船':'弦生的抄本摊在膝上');
   expect(cold.nextMainQuest()).toBeNull();
+});
+
+it('shows a first return without names, and keeps evidence found on a later visit out of the original handoff',()=>{
+  let raw=readFileSync(new URL('../v2/fixtures/first-bell-for-delivery-focus.raw.json',import.meta.url),'utf8');
+  const disk={getItem:(k:string)=>k===SAVE_KEY?raw:null,setItem:(k:string,v:string)=>{if(k===SAVE_KEY)raw=v;}};
+  const c=Campaign.load(disk)!;
+  const previous=runtime.campaign;
+  try{
+    runtime.campaign=c;
+    const markup=renderToStaticMarkup(createElement(Results,{view:{...runtime.getSnapshot(),campaign:c.state}}));
+    expect(markup).toContain('data-chapter-witness="q2"');
+    expect(markup).toContain('东岸的渡位仍是空的');
+    expect(markup).toContain('id="returnTown"');
+  }finally{runtime.campaign=previous;}
+  expect(c.returnTown()).toBe(true);
+  expect(c.reportQuest('q2','scribe')).toBe(true);
+  expect(c.chapterDialogue('scribe').greeting).toContain('船钱却一天也没停过');
+  expect(c.enterDungeon('belltower')).toBe(true);
+  for(const next of ['vestry','choir','chief',null]){
+    for(const enemy of c.spawns())expect(c.recordKill(enemy.id,enemy.definition.id)).toBe(true);
+    const proof=c.currentRoom()?.objects?.find(o=>o.id==='bell_roll_note');
+    if(proof)expect(c.inspectObject(proof.id,proof)).toBe(true);
+    if(next)expect(c.enterRoom(next)).toBe(true);
+  }
+  expect(c.state.result).toMatchObject({first:false,reason:'victory'});
+  expect(c.chapterWitness()).toBeNull();
+  expect(c.bellRollRecovered()).toBe(true);
+  expect(c.returnTown()).toBe(true);
+  expect(c.travelTown('moonquay')).toBe(true);
+  const cold=Campaign.load(disk)!;
+  expect(cold.chapterDialogue('pilot').greeting).toContain('盐契院照着空渡位收钱');
+  expect(cold.chapterDialogue('pilot').greeting).not.toContain('名字抄下来了');
+});
+
+it('acknowledges the repaired mountain gate while the foundry rescue stays available',()=>{
+  let raw=readFileSync(new URL('../v2/fixtures/ctq-mage-post-q4.raw.json',import.meta.url),'utf8');
+  const disk={getItem:(k:string)=>k===SAVE_KEY?raw:null,setItem:(k:string,v:string)=>{if(k===SAVE_KEY)raw=v;}};
+  const c=Campaign.load(disk)!;
+  expect(c.chapterDialogue('standard').greeting).toContain('第一队伤兵绕过断门下山');
+  const smith=c.currentTown().peoplePositions.smith;
+  c.setTownPosition(smith.x,smith.y);
+  expect(c.acceptQuest('gate_axle','smith')).toBe(true);
+  expect(c.enterDungeon('axleworks')).toBe(true);
+  for(const next of ['quench','chief',null]){
+    for(const enemy of c.spawns())expect(c.recordKill(enemy.id,enemy.definition.id)).toBe(true);
+    for(const obj of c.currentRoom()?.objects??[])expect(c.inspectObject(obj.id,obj)).toBe(true);
+    if(next)expect(c.enterRoom(next)).toBe(true);
+  }
+  expect(c.chapterWitness()).toBeNull();
+  expect(c.returnTown()).toBe(true);
+  expect(c.reportQuest('gate_axle','smith')).toBe(true);
+  const cold=Campaign.load(disk)!;
+  expect(cold.chapterDialogue('standard').greeting).toContain('冬钉照着旧门轴装好了下山门');
+  expect(cold.chapterDialogue('standard').greeting).toContain('冶场的人还困在另一扇门后头');
+  const host=cold.currentTown().peoplePositions.standard;
+  cold.setTownPosition(host.x,host.y);
+  expect(cold.acceptQuest('q5','standard')).toBe(true);
 });

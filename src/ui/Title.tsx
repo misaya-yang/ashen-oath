@@ -33,12 +33,15 @@ export function Title({view,native=false}:{view:UiState;native?:boolean}){
   {practice||creation?<section className="character-select path-select" aria-labelledby={practice?'practice-title':'journey-title'}
     onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();closePicker();}}}>
     <header><small>{practice?'独立演武 · 不影响正式旅程':quick?'暮灯地窟　／　七间远征　·　三次赐福':'新的巡烬者'}</small>
-      <h2 id={practice?'practice-title':'journey-title'}>{practice?'选择演武职业':quick?'选择出战职业':'以何种力量，走过长夜？'}</h2></header>
+      <div><h2 id={practice?'practice-title':'journey-title'}>{practice?'选择演武职业':quick?'选择出战职业':'以何种力量，走过长夜？'}</h2>
+       {practice&&<p>{native?'点选职业即入场 · 招式全开':'悬停或聚焦可预览 · 选职业即入场 · 招式全开'}</p>}
+      </div>
+    </header>
     <div className="muster-scroll"><JourneyPaths selected={path} practice={practice} native={native} first={firstChoice} onSelect={practice?enter:setPath}/>
     {!practice&&<div className="difficulty-row">{Object.entries(content.difficulties).map(([id,d])=>
       <button key={id} data-difficulty={id} aria-pressed={difficulty===id} className={difficulty===id?'selected':''}
         onClick={()=>setDifficulty(id as Difficulty)}><b>{d.name}</b><span>{id==='explore'?'更长预警，留心故事':id==='standard'?'读懂招式，连缀攻势':'紧密节奏，主动破局'}</span></button>)}</div>}
-    <p className="muted">{practice?'选择职业即进入演武场，练习不会替换正式存档。':quick?'独立地窟存档，不影响故事旅程。清房后任选赐福，可叠加到首领战。':'可在城镇切换职业，快捷栏分别保存。'}</p>
+    {!practice&&<p className="muted">{quick?'独立地窟存档。途中任选赐福，可叠加到首领战。':'可在城镇切换职业，快捷栏分别保存。'}</p>}
     </div><footer>{warning&&<p className="muster-save-note" id="muster-save-note">{warning}</p>}<button type="button" onClick={closePicker}>{practice?'返回标题':'返回'}</button>
       {!practice&&quick&&<div className="quick-vault-actions">
         {hasQuick&&<button id="resumeVault" onClick={()=>runtime.continue(true)}>继续上次地窟存档</button>}

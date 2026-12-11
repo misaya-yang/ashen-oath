@@ -519,6 +519,10 @@ export class Soundscape{
           }
         }
       }
+      else if(e.type==='action'&&e.actorId==='player'&&(e.phase==='reprise'||e.phase==='class-link')){
+        this.note(524,784,.115,.048,'triangle');
+        this.note(784,1047,.139,.035,'sine',.052);
+      }
       else if(skyTakeoff(e)){
         // This is the player's boot driving off the floor and a longer lift
         // through air, not an extra hit. The enemy's contact is mixed above.

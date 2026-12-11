@@ -1,12 +1,12 @@
 import type Phaser from 'phaser';
 import type {Spot} from '../../data/content';
-import type {LampStop} from '../../domain/lamplighter';
 
 /** Two cuts in a wedge, like the windows in Ivra's lamp; drawn once on the
  * ground, below feet and shop props. No HUD compass or per-frame allocations. */
-export function chalkRoute(scene:Phaser.Scene,from:Spot,to:Spot,stop:LampStop){
+export function chalkRoute(scene:Phaser.Scene,from:Spot,to:Spot,stop:string){
  const g=scene.add.graphics().setName('ivra:chalk:'+stop).setDepth(910);
- const points=stop==='gate'?[from,{x:from.x+105,y:526},{x:to.x-124,y:526},to]:[from,to];
+ const direction=Math.sign(to.x-from.x);
+ const points=Math.abs(to.x-from.x)>360?[from,{x:from.x+105*direction,y:526},{x:to.x-124*direction,y:526},to]:[from,to];
  for(let section=1;section<points.length;section++){
   const a=points[section-1],b=points[section],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
   if(d<1)continue;

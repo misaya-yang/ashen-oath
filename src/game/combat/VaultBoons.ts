@@ -1,13 +1,17 @@
-import {BOON_RULES,VAULT_BOONS,type VaultBoon} from '../../data/vaultBoons';
+import {BOON_RULES,VAULT_BOONS,BOON_PAIRS,type BoonPair,type VaultBoon} from '../../data/vaultBoons';
 import type {CombatEvent,PlayerLoadout} from '../../shared/types';
 import type {Arena} from './model';
 import type {Effects} from './Effects';
-import {laneDistance} from './groundGeometry';
+import {GROUND_DEPTH_SCALE,laneDistance} from './groundGeometry';
+import {clamp} from './motions';
 
 /** Resolve only the primary events of one fixed step. A proc can never proc itself. */
 export class VaultBoons {
   private strikes=0;
-  constructor(private readonly chosen:readonly VaultBoon[]){}
+  private readonly pairs:readonly BoonPair[];
+  constructor(private readonly chosen:readonly VaultBoon[]){
+    this.pairs=BOON_PAIRS.filter(pair=>pair.parts.every(id=>chosen.includes(id)));
+  }
   reset(){this.strikes=0;}
   dodge(arena:Arena,fx:Effects,book:PlayerLoadout){
     if(this.chosen.includes('rime')&&!arena.player.cooldowns['boon-rime']){
@@ -37,7 +41,29 @@ export class VaultBoons {
         }
         const x=event.targetX??event.x??p.x,y=event.targetY??event.y??p.y;
         this.burst(id,arena,fx,book,x,y,event.dir??p.dir);
+        for(const pair of this.pairs)if(id===pair.trigger)this.resonate(pair,arena,fx,book,event,x,y);
       }
+    }
+  }
+  private resonate(pair:BoonPair,arena:Arena,fx:Effects,book:PlayerLoadout,event:CombatEvent,x:number,y:number){
+    const p=arena.player,move='boon-link-'+pair.trigger;
+    if(p.cooldowns[move]>0)return;
+    let dir=event.dir??p.dir;
+    if(pair.trigger==='ward'){
+      const attacker=arena.enemies.find(e=>e.uid===event.targetId);
+      if(!attacker)return;
+      x=attacker.x;y=attacker.y;dir=x<p.x?-1:1;
+    }
+    p.cooldowns[move]=pair.cooldown;
+    for(let i=0;i<pair.beats;i++){
+      const cx=clamp(x+pair.step*(i+1)*dir,38,arena.width-38),delay=pair.delay+pair.interval*i;
+      // Fixed ground commitments. A moving target can leave before a later pulse.
+      fx.zone({owner:p,kind:move,move,element:pair.element,x:cx,y,dir,radius:pair.radius,depth:pair.radius/GROUND_DEPTH_SCALE,
+        delay,duration:delay+.06,color:pair.color,pulse:()=>{
+          fx.radial(cx,y,pair.radius,BOON_RULES.height,{attacker:p,move,dir,element:pair.element,
+            amount:book.stats.attack*pair.power,poise:pair.poise,secondary:true,
+            crowdControl:pair.slow>0,slow:pair.slow});
+        }});
     }
   }
   private burst(id:VaultBoon,arena:Arena,fx:Effects,book:PlayerLoadout,x:number,y:number,dir:1|-1){

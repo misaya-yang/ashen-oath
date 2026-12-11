@@ -1,6 +1,8 @@
 import {BELL_SCYTHE_ID,bellScytheBeat} from '../ai/bellChain';
 import {committedReap,isReapingDouble,reapBeat,REAP_SWEEP} from '../ai/reapingBeat';
 import type {ActorPose,ActorViewState,CombatConfig,CombatSnapshot,Direction,EnemyAttackSpec,EnemyDefinition,EnemySpawn,Vec3,ZoneViewState} from '../../shared/types';
+import {pursuitRules} from '../../data/bossPursuit';
+import {tactics} from '../../data/regionalEncounters';
 import {WAVE_ENTER_SECONDS,WAVE_REST_SECONDS} from './encounterFlow';
 import {content,type BossDefinition} from '../../data/content';
 import {EnemyDirector} from '../ai/EnemyDirector';
@@ -17,7 +19,7 @@ import {combatBalance} from '../../data/combatBalance';
 import {ENEMY_STEALTH_RESPONSE} from '../../data/vaultEnemies';
 
 interface GraphActive {move:GraphMove;beat:GraphBeat;read:BeatRead;wall?:boolean;beatCount?:number}
-interface GraphFight {brain:BossGraphBrain;readyAt:number;transitionUntil?:number;queued?:GraphActive;disarmed?:true}
+interface GraphFight {brain:BossGraphBrain;sideUntil?:number;nextSide?:number;side?:1|-1;readyAt:number;transitionUntil?:number;queued?:GraphActive;disarmed?:true}
 interface Attack {graph?:GraphActive;spec:EnemyAttackSpec; age:number; start:Vec3; target:Vec3; dir:Direction; fired:boolean; contacts:Set<number>; active:boolean; landed:boolean; opening:boolean;rush?:LaneRush;laneEnd?:Pick<Vec3,'x'|'y'>;bolts?:ShotOptions[];trackRitualAim?:()=>void}
 const DEFAULT_SLAM_RADIUS=95;
 /** The painted axe interrupts an arrow, not an invisible inflated body box. */
@@ -181,6 +183,7 @@ export class Foes {
       const observation={time,dt,self:a,player:this.arena.player,allies:this.arena.enemies,width:this.arena.width,
         difficulty:this.config.difficulty,threats,canSummon:def.reinforcement?this.freeSummonSlots(a,def)>0:undefined};
       const unseen=this.arena.player.statuses.stealth>0;
+      if(graph&&def.graph?.pursuit)graph.brain.observeRange(unseen?0:laneDistance(a,this.arena.player),dt);
       if(!unseen)this.director.observe(observation);
       if(def.boss&&a.phase===1&&(def.phaseGate||!(a.statuses.bossCollapse>0)||a.hp<=1)&&a.hp/a.maxHp<(def.phaseAt??.5)){
         if(graph&&def.graph){
@@ -224,7 +227,7 @@ export class Foes {
       const player=this.arena.player;
       if(graph&&def.graph){
         const dx=player.x-a.x,dy=player.y-a.y,distance=Math.hypot(dx,dy*1.6);
-        const laneAware=!!def.graph.liveness;
+        const laneAware=!!def.graph.liveness||!!def.graph.pursuit;
         let needsAlignment=false;
         const ready=time>=graph.readyAt;
         const plan=ready?(graph.queued??graph.brain.choose(time,a.phase,distance,move=>{
@@ -233,29 +236,48 @@ export class Foes {
           // A free-standing player can be within radial range but above
           // or below every pixel of the opening swing. The boss walks the
           // lane in that case. Already queued beats still commit as authored.
-          if(laneAware&&(lead.attack==='melee'||lead.attack==='combo')&&Math.abs(dy)>lead.depth){
+          if(laneAware&&(lead.attack==='melee'||lead.attack==='combo')&&
+            (Math.abs(dy)>lead.depth||Math.abs(dx)>lead.range+tactics.openingMargin)){
             needsAlignment=true;
             return false;
           }
           return true;
         })):undefined;
         if(plan){
-          graph.queued=undefined;this.startGraphBeat(a,plan,dt);continue;
+          graph.queued=undefined;graph.sideUntil=undefined;
+          this.startGraphBeat(a,plan,dt);continue;
         }
         // Close longitudinal distance or step into the fight's depth lane.
         // During the latter, hold x rather than following the player on top
         // of their silhouette while waiting for the next ready move.
         a.dir=direction(dx,a.dir);
-        const approach=def.graph.liveness?.approach??114;
-        const align=needsAlignment&&Math.abs(dx)<approach;
+        const approach=def.graph.liveness?.approach??pursuitRules.approach;
+        const align=needsAlignment&&Math.abs(dx)<approach&&Math.abs(dy)>5;
         const moving=ready&&(align||distance>approach);
         if(moving){
-          const step=def.speed*(a.phase===2?(def.graph.phaseTwo?.speed??1):1)*dt;
+          const close=def.graph.pursuit&&distance>pursuitRules.far?
+            (a.phase===2?pursuitRules.phaseTwoSpeed:pursuitRules.farSpeed):1;
+          const step=def.speed*(a.phase===2?(def.graph.phaseTwo?.speed??1):1)*close*dt;
           if(align){
             a.y+=Math.sign(dy)*Math.min(Math.abs(dy),step);
           }else{
             a.x=clamp(a.x+dx/(distance||1)*step,38,this.arena.width-38);
             a.y=clamp(a.y+dy/(distance||1)*step,332,566);
+          }
+        }
+        // Between committed sequences, circle toward the open half of the
+        // lane instead of idling on the player's toes during long cooldowns.
+        if(ready&&!moving&&def.graph.pursuit&&!needsAlignment){
+          if(time>=(graph.nextSide??0)){
+            graph.side=a.y<408?1:a.y>488?-1:graph.side===1?-1:1;
+            graph.sideUntil=time+pursuitRules.repositionTime;
+            graph.nextSide=graph.sideUntil+pursuitRules.rest;
+          }
+          if((graph.sideUntil??0)>time&&graph.side){
+            const step=def.speed*pursuitRules.sidestepSpeed*dt;
+            a.y=clamp(a.y+step*graph.side,332,566);
+            if(Math.abs(dx)<approach*.72)a.x=clamp(a.x-step*a.dir*.61,38,this.arena.width-38);
+            a.aiState='换步封线';pose(a,'run');continue;
           }
         }
         a.aiState=moving?(align?'调整攻击线路':'逼近'):'observe';
@@ -528,7 +550,7 @@ export class Foes {
     const dangerCue=s.windup-.15;
     if(danger&&before<dangerCue&&m.age>=dangerCue)
       this.arena.emit('sound',{...foot(a),actorId:a.uid,moveId:s.id,kind:'enemy-danger',phase:'prepare'});
-    a.action={id:s.id,name:s.name,kind:s.kind,phase,elapsed:m.age,duration:total,startup:s.windup,active:s.active,
+    a.action={id:s.id,name:s.name,kind:s.kind,phase,parryable:parryable(s),elapsed:m.age,duration:total,startup:s.windup,active:s.active,
       ...(danger?{unparryable:true as const}:{}),...(m.graph?{graphPose:m.graph.beat.pose}:{}),
       ...(this.config.waves&&a.tier==='elite'&&s.kind==='combo'?{repeatInterval:s.interval??.39}:{}),
       recovery,dir:m.dir,hit:m.contacts.size>0,progress:clamp(m.age/total,0,1)};

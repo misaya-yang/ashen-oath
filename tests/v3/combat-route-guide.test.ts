@@ -6,10 +6,10 @@ import {InputController} from '../../src/game/combat/bindings';
 
 it('the six playable class routes show the buttons that are actually bound',()=>{
  const mage=Campaign.create('mage','standard',null).getLoadout();
- expect(routeGuideKeys(combatRouteGuide.mage,mage).map(s=>s.key)).toEqual(['J','W','S','3']);
+ expect(routeGuideKeys(combatRouteGuide.mage,mage).map(s=>s.key)).toEqual(['J','A','D','3']);
  const base=Campaign.create('swordsman','standard',null).getLoadout();
  for(const [job,keys] of [['paladin',['U','I']],['assassin',['I','Shift']],['guardian',['I','A','D','U']],
-  ['priest',['I','S','U']],['elementalist',['I','O']]] as const){
+  ['priest',['I','A','D','U']],['elementalist',['I','O']]] as const){
    expect(routeGuideKeys(combatRouteGuide[job],professionLoadout(base,job)).map(s=>s.key)).toEqual(keys);
  }
 });

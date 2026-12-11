@@ -1,0 +1,160 @@
+{
+  "before": 1484,
+  "after": 1522,
+  "different": [],
+  "removed": [],
+  "added": [
+    [
+      "tests/v3/boss-hud-encounter.test.ts • offers guard and dodge on a live parryable charge and stops those cues after the actual catch1",
+      "passed"
+    ],
+    [
+      "tests/v3/boss-hud-encounter.test.ts • offers only dodge on the real root-spike danger and clears that prompt on release1",
+      "passed"
+    ],
+    [
+      "tests/v3/boss-hud-encounter.test.ts • counts down the earned wall opening and removes it with the actual recovery1",
+      "passed"
+    ],
+    [
+      "tests/v3/boss-hud-encounter.test.ts • stops advertising execution at its input cutoff while the real punish remains1",
+      "passed"
+    ],
+    [
+      "tests/v3/chapter-handoffs.test.ts • shows a first return without names, and keeps evidence found on a later visit out of the original handoff1",
+      "passed"
+    ],
+    [
+      "tests/v3/chapter-handoffs.test.ts • acknowledges the repaired mountain gate while the foundry rescue stays available1",
+      "passed"
+    ],
+    [
+      "tests/v3/expedition-survey.test.ts • opens a two-room investigation on the first departure in every act and each short contract, then rejoins the same quest route1",
+      "passed"
+    ],
+    [
+      "tests/v3/expedition-survey.test.ts • preserves the original direct payout and grade, keeps pre-upgrade trips frozen, and allows an explicit survey replay1",
+      "passed"
+    ],
+    [
+      "tests/v3/ivra-campaign-guide.test.ts • takes a prior save from a real receipt back to the original quest host and onward to greyharbor1",
+      "passed"
+    ],
+    [
+      "tests/v3/ivra-campaign-guide.test.ts • offers distinct greetings in the four towns, returning to the final host after the furnace1",
+      "passed"
+    ],
+    [
+      "tests/v3/ivra-campaign-guide.test.ts • can read either the tracked local commission or the main turn without changing the save1",
+      "passed"
+    ],
+    [
+      "tests/v3/ivra-campaign-guide.test.ts • greets a return to greyharbor and keeps the next destination locked until the bell is reported1",
+      "passed"
+    ],
+    [
+      "tests/v3/ivra-campaign-guide.test.ts • guides an old ending save to the original final decision, then to open routes after choosing1",
+      "passed"
+    ],
+    [
+      "tests/v3/ivra-campaign-guide.test.ts • only follows an actual guide trip from Ivra’s town dialogue and keeps the selected quest intact1",
+      "passed"
+    ],
+    [
+      "tests/v3/ivra-campaign-guide.test.ts • keeps one shared forge ledger while the four smiths serve under different local names and art1",
+      "passed"
+    ],
+    [
+      "tests/v3/ivra-campaign-guide.test.ts • a recovered original and an issued dressing stay off the shopping list after retreat and reload1",
+      "passed"
+    ],
+    [
+      "tests/v3/region-tactics.test.ts • 缠根监守·赫尔 responds to a distant target, commits to the follow-up and leaves recovery1",
+      "passed"
+    ],
+    [
+      "tests/v3/region-tactics.test.ts • 无声钟圣·伊瑟尔 responds to a distant target, commits to the follow-up and leaves recovery1",
+      "passed"
+    ],
+    [
+      "tests/v3/region-tactics.test.ts • 潮汐孀后·弥娅 responds to a distant target, commits to the follow-up and leaves recovery1",
+      "passed"
+    ],
+    [
+      "tests/v3/region-tactics.test.ts • 霜骸王·罗德 responds to a distant target, commits to the follow-up and leaves recovery1",
+      "passed"
+    ],
+    [
+      "tests/v3/region-tactics.test.ts • 噬日狮·索拉 responds to a distant target, commits to the follow-up and leaves recovery1",
+      "passed"
+    ],
+    [
+      "tests/v3/region-tactics.test.ts • 无王者·埃瑟 responds to a distant target, commits to the follow-up and leaves recovery1",
+      "passed"
+    ],
+    [
+      "tests/v3/region-tactics.test.ts • 锁墓堡主 · 沃铎 responds to a distant target, commits to the follow-up and leaves recovery1",
+      "passed"
+    ],
+    [
+      "tests/v3/region-tactics.test.ts • 丧诗领唱 · 烬伊 responds to a distant target, commits to the follow-up and leaves recovery1",
+      "passed"
+    ],
+    [
+      "tests/v3/region-tactics.test.ts • 负棺巨兽 · 钉脊 responds to a distant target, commits to the follow-up and leaves recovery1",
+      "passed"
+    ],
+    [
+      "tests/v3/region-tactics.test.ts • regional reserves rotate between actual rooms without replacing any saved reward or loot identity1",
+      "passed"
+    ],
+    [
+      "tests/v3/second-wind.test.ts • an available G beats a waiting second skill before either ordinary strike releases1",
+      "passed"
+    ],
+    [
+      "tests/v3/second-wind.test.ts • a cooling roll cannot swallow U, and a fresh roll can leave the active guard stance1",
+      "passed"
+    ],
+    [
+      "tests/v3/second-wind.test.ts • an actual perfect dodge reopens one paid cast without refreshing the original timer, once only1",
+      "passed"
+    ],
+    [
+      "tests/v3/second-wind.test.ts • ordinary dodge and expired openings never duplicate a cooling art1",
+      "passed"
+    ],
+    [
+      "tests/v3/second-wind.test.ts • two storm pulses stay on the gathered ground, cannot self-trigger and leave distant enemies untouched1",
+      "passed"
+    ],
+    [
+      "tests/v3/second-wind.test.ts • frost counters the attacker only on a catch, and fire reaches a second line on a committed heavy1",
+      "passed"
+    ],
+    [
+      "tests/v3/second-wind.test.ts • a buffered guard cannot hold an affordable awakening behind an uncancellable part of a roll1",
+      "passed"
+    ],
+    [
+      "tests/v3/second-wind.test.ts • a clean dodge offers the priest a second oath only if the health payment is legal1",
+      "passed"
+    ],
+    [
+      "tests/v3/second-wind.test.ts • the three passing cuts cross a packed front line, reach the rear and stay inside the room1",
+      "passed"
+    ],
+    [
+      "tests/v3/vault-clear-records.test.ts • 暮灯地窟个人纪录 真实结算展示成绩，重载后可从胜利页重开并保留奖励、刷新单项纪录1",
+      "passed"
+    ],
+    [
+      "tests/v3/vault-clear-records.test.ts • 暮灯地窟个人纪录 标题重新出战继承同槽战绩，按职业和难度独立更新，其他模式和败退不入账1",
+      "passed"
+    ],
+    [
+      "tests/v3/vault-clear-records.test.ts • 暮灯地窟个人纪录 旧存档只可从真实可重开的胜利结算找回成绩，读取幂等且不写档1",
+      "passed"
+    ]
+  ]
+}

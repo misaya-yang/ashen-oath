@@ -1,3 +1,4 @@
+import {tactics} from '../../data/regionalEncounters';
 import {content} from '../../data/content';
 import {isLaneRush,laneRushETA,planLaneRush} from './charges';
 import {isReapingDouble,REAP_SWEEP} from './reapingBeat';
@@ -10,6 +11,7 @@ interface Tactics {
   phase:number; rushShownThisPhase:boolean; nextRite:number; attacks:number; retreatUntil:number; direction:Direction; turnAt:number; turning?:Direction; vestryDiveShown?:true; saltScreen?:number;
   // One attempt to cross the lane after an actual bow shot. Never track the
   // player's new y mid-step or keep stepping just because they stand close.
+  crossTo?:{until:number;y:number};lead?:Point;
   bowLoose?:{until:number;face:Direction};bowCross?:{until:number;y:number;face:Direction};
 }
 interface Commitment {impact:number;until:number;tail?:number}
@@ -34,7 +36,7 @@ export class EnemyDirector {
   interrupt(uid:string){
     this.committed.delete(uid);
     const t=this.memory.get(uid);
-    if(t){t.decideAt=0;t.retreatUntil=0;t.bowLoose=undefined;t.bowCross=undefined;}
+    if(t){t.decideAt=0;t.retreatUntil=0;t.crossTo=undefined;t.bowLoose=undefined;t.bowCross=undefined;}
   }
   /** Perception advances during a commitment, but cannot retarget an announced move. */
   observe(o:AIObservation):Tactics{
@@ -54,6 +56,12 @@ export class EnemyDirector {
       t.stillTime=distance(player,t.watched)<8?t.stillTime+time-t.lookedAt:0;
       t.posture=player.z>43?'air':player.pose==='guard'?'guarding':
         player.pose==='charge'||player.pose==='cast'?'casting':'free';
+      const interval=time-t.lookedAt;
+      if(interval>0){
+        const k=tactics.leadSeconds/interval;
+        t.lead={x:bound((player.x-t.watched.x)*k,-tactics.maxLead,tactics.maxLead),
+          y:bound((player.y-t.watched.y)*k,-tactics.maxLead,tactics.maxLead)};
+      }
       t.watched={x:player.x,y:player.y};t.lookedAt=time;t.nextLook=time+.15+random(t)*.11;
     }
     return t;
@@ -177,6 +185,14 @@ export class EnemyDirector {
       Math.hypot(self.x-z.x,(self.y-z.y)*1.65)<=z.radius&&
       allies.some(a=>a.uid===z.owner&&!a.dead&&a.definitionId==='censer'));
     if(brace)return {x:0,y:0,face:t.direction,state:'告解板稳势'};
+    // The next flank is picked when the cast commits. Chase the shooter to
+    // push it out of this retreat, or cut across its announced escape lane.
+    if(t.crossTo){
+      const gap=t.crossTo.y-self.y;
+      if(time<t.crossTo.until&&Math.abs(gap)>5&&ax>tactics.sentryGap)
+        return {x:ax<tactics.interceptDistance?-face*.4:0,y:sign(gap),face:t.direction,state:'换翼再射'};
+      t.crossTo=undefined;
+    }
     const choices=waiting&&!supportCaster?[]:d.moves.filter(m=>{
       if(supportCaster&&m.kind==='summon'?otherRitual:waiting)return false;
       // A real two-pellet wing hold blocks a new dive, not its ground claw.
@@ -254,6 +270,10 @@ export class EnemyDirector {
           this.committed.set(self.uid,{impact:chosen.impact,until:Math.max(end,chosen.impact+.13),tail});
           this.lastAttack=time;
         }
+        if(d.formationRole==='skirmisher'&&['bolt','slam','beam'].includes(m.kind)){
+          const side=self.y>448?-1:1;
+          t.crossTo={until:end+m.recovery+tactics.skirmishTime,y:bound(self.y+side*tactics.sideStep,340,558)};
+        }
         if(m.id==='cinderbow-0')t.bowLoose={until:end+m.recovery+2.0,face};
         if(vestry&&m.id==='moth-0')t.vestryDiveShown=true;
         t.direction=face;t.ready[m.id]=time+m.cooldown;
@@ -263,6 +283,10 @@ export class EnemyDirector {
         if(m.kind==='ritual'){t.nextRite=time+(self.phase===2?9:11);t.attacks=0;}
         else if(contract&&m.id===follow)t.attacks=0;else t.attacks++;
         const target=m.kind==='slam'&&m.targeted===false?{x:self.x+face*m.range*.66,y:self.y}:{...t.watched};
+        if(d.formationRole==='skirmisher'&&t.lead&&m.kind==='slam'&&m.targeted){
+          target.x=bound(target.x+t.lead.x,38,o.width-38);
+          target.y=bound(target.y+t.lead.y,332,566);
+        }
         return {x:0,y:0,face,state:'攻击承诺',attack:m,target};
       }
     }
@@ -287,7 +311,29 @@ export class EnemyDirector {
       offset=ranged?43:hound?48:24;
     }
     const lane=t.watched.y<385?1:t.watched.y>513?-1:t.lane;
-    const aimY=bound(t.watched.y+lane*offset,338,560);
+    let aimY=bound(t.watched.y+lane*offset,338,560);
+    // Use observations sampled by the director. Nobody turns an attack once
+    // its wind-up starts, and a retreat or a paid opening always wins.
+    if(!retreat&&d.formationRole){
+      const role=d.formationRole;
+      if(role==='vanguard'){
+        const rear=allies.find(a=>a!==self&&!a.dead&&
+          (a.enemyRole==='caster'||a.enemyRole==='ranged')&&(self.x-a.x)*face>0&&Math.abs(a.y-self.y)<tactics.coverDepth);
+        if(rear){
+          state='截住前路';aimX=bound(t.watched.x-face*tactics.sentryGap,51,o.width-51);
+          aimY=bound(t.watched.y+(rear.y-t.watched.y)*.35,338,560);
+        }
+      }else if(role==='outrider'&&ax<tactics.flankRange&&(waiting||ax>d.range)){
+        state='斜切蓄势';aimY=bound(t.watched.y+lane*tactics.chargeLine,338,560);
+        aimX=bound(t.watched.x-face*Math.min(d.range*.72,tactics.interceptDistance),51,o.width-51);
+      }else if(role==='hunter'||role==='interceptor'){
+        const side=role==='hunter'?t.side:-face;
+        const shift=t.lead??{x:0,y:0};
+        aimX=bound(t.watched.x+side*preferred+shift.x,51,o.width-51);
+        aimY=bound(t.watched.y+shift.y+(waiting?lane*tactics.interceptDepth:0),338,560);
+        state=role==='hunter'?'抢背追击':'封住去路';
+      }
+    }
     // Ease into a formation slot and walk tangentially around a committed ally.
     let vx=bound((aimX-self.x)/28,-1,1),vy=bound((aimY-self.y)/23,-1,1);
     for(const a of allies){

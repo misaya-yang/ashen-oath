@@ -17,6 +17,22 @@ export const VAULT_BOONS={
     element:'arcane',radius:168,power:1.28,poise:30,cooldown:.7,refund:22,launch:260},
 } as const;
 export type VaultBoon=keyof typeof VAULT_BOONS;
+export const BOON_PAIRS=[
+  {name:'雷鳐',parts:['storm','tide'],trigger:'tide',frame:0,color:'#ceb3ff',element:'lightning',
+    description:'回潮聚怪后，原地连落两道雷。',radius:137,power:.62,poise:11,delay:.24,interval:.31,beats:2,step:0,slow:0,cooldown:2.4},
+  {name:'霜狼',parts:['rime','ward'],trigger:'ward',frame:1,color:'#95efff',element:'frost',
+    description:'弹反或精准闪避，霜狼反扑攻击者并减速。',radius:136,power:1.42,poise:31,delay:.08,interval:0,beats:1,step:0,slow:1.4,cooldown:1.25},
+  {name:'焰鹿',parts:['cinder','star'],trigger:'star',frame:2,color:'#ffad6b',element:'fire',
+    description:'重击落陨火，向前连掀两道地裂。',radius:105,power:.82,poise:20,delay:.12,interval:.17,beats:2,step:108,slow:0,cooldown:1.8},
+] as const;
+export type BoonPair=typeof BOON_PAIRS[number];
+export function pairFor(id:VaultBoon){
+  return BOON_PAIRS.find(pair=>pair.parts.some(part=>part===id))!;
+}
+export function partnerOf(id:VaultBoon){
+  const [a,b]=pairFor(id).parts;
+  return id===a?b:a;
+}
 export const BOON_RULES={rooms:[1,3,5],options:3,height:170} as const;
 const ids=Object.keys(VAULT_BOONS) as VaultBoon[];
 const token=(stage:number,id:VaultBoon)=>'vault.boon.'+stage+'.'+id;
@@ -57,7 +73,15 @@ export function boonOffers(run:Expedition):VaultBoon[]{
     const j=Math.floor(seed/4294967296*(i+1));
     [available[i],available[j]]=[available[j],available[i]];
   }
-  return available.slice(0,BOON_RULES.options);
+  const offer=available.slice(0,BOON_RULES.options);
+  // Keep the rolled order where possible. A player who chose two unrelated
+  // blessings gets to complete either path at the last shrine.
+  const partners=taken.map(partnerOf).filter(id=>!taken.includes(id));
+  for(const partner of partners){
+    if(offer.includes(partner))continue;
+    for(let n=offer.length-1;n>=0;n--)if(!partners.includes(offer[n])){offer[n]=partner;break;}
+  }
+  return offer;
 }
 export function acceptBoon(run:Expedition,id:VaultBoon):boolean{
   if(!boonOffers(run).includes(id))return false;

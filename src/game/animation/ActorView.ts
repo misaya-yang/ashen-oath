@@ -244,8 +244,8 @@ export class ActorView{
     }
     const x=rx+this.plantedOffsetX,y=ry-rz+this.plantedOffsetY;
     let m:FrameModel,bladeLock:FrameModel|undefined,pitch=0;
-    const illustrated=this.illustratedFrame(a,hasMovement?this.runPhase:this.stride);
-    const authoredAction=!!a.action&&illustrated?.key.startsWith('actor:discipline:');
+    const illustrated=this.illustratedFrame(a,motion&&hasMovement?this.runPhase:this.stride);
+    const authoredAction=!!a.action&&illustrated?.key.startsWith('actor:');
     if(illustrated){
       m=illustrated;
       this.clip='vault:'+(authoredAction?a.action!.id:a.pose);

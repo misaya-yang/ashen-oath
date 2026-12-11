@@ -1,6 +1,6 @@
 import {memo,useRef, type MouseEvent, type PointerEvent} from 'react';
 import {runtime,type UiState} from '../game/Runtime';
-import {BINDINGS,keyLabel,skillControls} from '../game/combat/bindings';
+import {BINDINGS,keyLabel,keyboardLabel,skillControls} from '../game/combat/bindings';
 import {content} from '../data/content';
 import {auxiliaryStart} from '../data/auxiliaryArts';
 import {bloodMoonMove} from '../data/combatBalance';
@@ -13,7 +13,7 @@ import './auxiliary-hotbar.css';
 
 type SlotProps={
  label:string;index:number;skill:SkillDefinition|null;state?:NonNullable<ReturnType<typeof skillReadout>>['state'];
- readoutLabel?:string;description?:string;laneMark?:string;touch:boolean;fastTouch:boolean;bloodMoon?:boolean;
+ opportunity?:'reprise'|'follow';readoutLabel?:string;description?:string;laneMark?:string;touch:boolean;fastTouch:boolean;bloodMoon?:boolean;
 };
 
 // The input shell owns touch de-duplication. The icon, glass, timer and
@@ -30,7 +30,7 @@ const SkillFace=memo(function SkillFace({label,skill,state,readoutLabel,laneMark
  </>;
 });
 
-function SkillSlot({label,index,skill,state,readoutLabel,description,laneMark,touch,fastTouch,bloodMoon}:SlotProps){
+function SkillSlot({label,index,skill,opportunity,state,readoutLabel,description,laneMark,touch,fastTouch,bloodMoon}:SlotProps){
  const touchStarted=useRef(false);
  const down=(e:PointerEvent<HTMLButtonElement>)=>{
   touchStarted.current=e.pointerType==='touch';
@@ -53,7 +53,7 @@ function SkillSlot({label,index,skill,state,readoutLabel,description,laneMark,to
  const text=bloodMoon?'全场绝斩 · 破势':description;
  const name=bloodMoon?bloodMoonMove.name:skill?.name;
  return <button type="button" className={'hot-slot '+(skill||bloodMoon?'':'empty')} data-skill-state={bloodMoon?'blood-moon':state}
-   data-combat-slot={index} data-combat-skill={skill?.id}
+   data-opportunity={opportunity} data-combat-slot={index} data-combat-skill={skill?.id}
    onPointerDown={fastTouch?down:undefined} onClick={click}
    title={text??skill?.description??'学习传承后自由装配'} aria-description={text} aria-label={(touch?'':label+' ')+(name||'空技能槽')}>
    <SkillFace label={label} touch={touch} skill={skill} state={state} readoutLabel={readoutLabel} laneMark={laneMark} bloodMoon={bloodMoon}/>
@@ -73,11 +73,20 @@ export function CombatHotbar({view,touch=false}:{view:UiState;touch?:boolean}){
  };
  const mainBar=equipped.map(prepare),secondaryBar=auxiliary.map((skill,i)=>prepare(skill,i+auxiliaryStart));
  const touchLane=combatTouch&&view.focused&&!view.panels.length?touchLaneSummary([...mainBar,...secondaryBar].map(({hint})=>hint)):null;
+ const visible=inCombat&&view.focused&&!view.panels.length;
+ const follow=visible?view.combat?.followUp:undefined,reprise=visible?view.combat?.reprise:undefined;
+ const all=[...mainBar,...secondaryBar];
+ const slot=all.find(item=>item.skill&&item.skill.id===(reprise?.id??follow?.skill));
+ const activeKey=slot?.key??(follow?.control&&keyboardLabel(follow.control,runtime.input));
+ const direction=!reprise&&follow?.direction;
+ const modifier=!direction?'':touch?{left:'←',right:'→'}[direction]:keyboardLabel(direction,runtime.input);
+ const action=touch?(slot?.skill?.name??(follow?.control&&{light:'轻击',jump:'跳跃',dodge:'闪避'}[follow.control])):activeKey;
  const renderSlot=({key,skill,index,hint}:ReturnType<typeof prepare>)=>{
    const bloodMoon=index===4&&view.combat?.bloodMoon?.finisherReady;
-   const readout=skill?skillReadout(skill,p):null;
-   const description=hint?[readout?.description,hint.description].filter(Boolean).join('；'):readout?.description;
-   return <SkillSlot key={index} label={key} index={index} skill={skill} state={readout?.state}
+   const opportunity=skill&&slot?.index===index?(reprise?'reprise':'follow'):undefined;
+   const readout=skill?skillReadout(skill,p,opportunity==='reprise'):null;
+   const description=[readout?.description,hint?.description,skill?.description].filter(Boolean).join('；')||undefined;
+   return <SkillSlot key={index} opportunity={opportunity} label={key} index={index} skill={skill} state={readout?.state}
      readoutLabel={readout?.label} description={description} laneMark={hint?.mark}
      touch={touch} fastTouch={combatTouch&&!!(skill||bloodMoon)} bloodMoon={bloodMoon}/>;
  };
@@ -88,6 +97,12 @@ export function CombatHotbar({view,touch=false}:{view:UiState;touch?:boolean}){
     {!touch&&<span className="auxiliary-hotbar-label">副栏招式</span>}
     {secondaryBar.map(renderSlot)}
   </div>}
-  {touchLane&&<span className="hotbar-lane-note" aria-hidden="true">{touchLane}</span>}
+  {action&&(reprise||follow)&&<div className="art-window" data-action-window={reprise?'reprise':'follow'}>
+    <b>{reprise?'精准闪避':follow?.name}</b>
+    <strong>{modifier&&<>{modifier} ＋ </>}{action}</strong>
+    {reprise&&<em>再放一次</em>}
+    <small>{(Math.ceil((reprise??follow)!.remaining*10)/10).toFixed(1)}s</small>
+  </div>}
+  {touchLane&&!action&&<span className="hotbar-lane-note" aria-hidden="true">{touchLane}</span>}
  </div>;
 }

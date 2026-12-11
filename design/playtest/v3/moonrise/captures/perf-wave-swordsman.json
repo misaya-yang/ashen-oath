@@ -1,0 +1,1630 @@
+{
+  "entries": [
+    {
+      "t": 7610.6,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 7627.3,
+      "dt": 16.699999999999818
+    },
+    {
+      "t": 7643.9,
+      "dt": 16.599999999999454
+    },
+    {
+      "t": 7660.6,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 7677.3,
+      "dt": 16.699999999999818
+    },
+    {
+      "t": 7694,
+      "dt": 16.699999999999818
+    },
+    {
+      "t": 7710.6,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 7727.3,
+      "dt": 16.699999999999818
+    },
+    {
+      "t": 7743.9,
+      "dt": 16.599999999999454
+    },
+    {
+      "t": 7760.6,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 7777.3,
+      "dt": 16.699999999999818
+    },
+    {
+      "t": 7794,
+      "dt": 16.699999999999818
+    },
+    {
+      "t": 7810.6,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 7827.3,
+      "dt": 16.699999999999818
+    },
+    {
+      "t": 7844,
+      "dt": 16.699999999999818
+    },
+    {
+      "t": 7860.6,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 7877.3,
+      "dt": 16.699999999999818
+    },
+    {
+      "t": 7894,
+      "dt": 16.699999999999818
+    },
+    {
+      "t": 7910.6,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 7927.3,
+      "dt": 16.699999999999818
+    },
+    {
+      "t": 7944,
+      "dt": 16.699999999999818
+    },
+    {
+      "t": 7960.6,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 7977.3,
+      "dt": 16.699999999999818
+    },
+    {
+      "t": 7993.9,
+      "dt": 16.599999999999454
+    },
+    {
+      "t": 8010.7,
+      "dt": 16.800000000000182
+    },
+    {
+      "t": 8027.3,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 8043.9,
+      "dt": 16.599999999999454
+    },
+    {
+      "t": 8060.6,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 8077.2,
+      "dt": 16.599999999999454
+    },
+    {
+      "t": 8093.9,
+      "dt": 16.699999999999818
+    },
+    {
+      "t": 8110.7,
+      "dt": 16.800000000000182
+    },
+    {
+      "t": 8127.3,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 8143.9,
+      "dt": 16.599999999999454
+    },
+    {
+      "t": 8160.7,
+      "dt": 16.800000000000182
+    },
+    {
+      "t": 8177.3,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 8194,
+      "dt": 16.699999999999818
+    },
+    {
+      "t": 8210.6,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 8227.3,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 8243.9,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 8260.7,
+      "dt": 16.80000000000109
+    },
+    {
+      "t": 8277.3,
+      "dt": 16.599999999998545
+    },
+    {
+      "t": 8294,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 8310.6,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 8327.3,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 8344,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 8360.6,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 8377.3,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 8393.9,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 8410.6,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 8427.3,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 8443.9,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 8460.6,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 8477.3,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 8494,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 8510.6,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 8527.3,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 8544,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 8560.6,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 8577.2,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 8593.9,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 8610.6,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 8627.2,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 8643.9,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 8660.6,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 8677.3,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 8693.9,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 8710.6,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 8727.3,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 8743.9,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 8760.6,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 8777.3,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 8793.9,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 8810.6,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 8827.2,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 8844,
+      "dt": 16.799999999999272
+    },
+    {
+      "t": 8860.6,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 8877.3,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 8893.9,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 8910.6,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 8927.3,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 8943.9,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 8960.6,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 8977.3,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 8993.9,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9010.5,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9027.3,
+      "dt": 16.799999999999272
+    },
+    {
+      "t": 9044,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 9060.6,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9077.3,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 9093.9,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9110.6,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 9127.2,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9143.9,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 9160.6,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 9177.3,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 9193.9,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9210.5,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9227.3,
+      "dt": 16.799999999999272
+    },
+    {
+      "t": 9243.9,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9260.5,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9277.3,
+      "dt": 16.799999999999272
+    },
+    {
+      "t": 9294,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 9310.6,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9327.3,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 9343.9,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9360.6,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 9377.2,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9393.9,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 9410.6,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 9427.3,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 9443.9,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9460.6,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 9477.2,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9493.9,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 9510.6,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 9527.2,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9543.9,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 9560.6,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 9577.2,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9593.9,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 9610.5,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9627.2,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 9643.9,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 9660.6,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 9677.2,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9693.9,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 9710.5,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9727.2,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 9743.9,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 9760.5,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9777.3,
+      "dt": 16.799999999999272
+    },
+    {
+      "t": 9793.9,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9810.5,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9827.2,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 9843.9,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 9860.6,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 9877.2,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9893.9,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 9910.6,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 9927.3,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 9943.9,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9960.6,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 9977.2,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 9993.9,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 10010.5,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 10027.2,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 10043.9,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 10060.5,
+      "dt": 16.600000000000364
+    },
+    {
+      "t": 10077.2,
+      "dt": 16.700000000000728
+    },
+    {
+      "t": 10093.9,
+      "dt": 16.69999999999891
+    },
+    {
+      "t": 10110.5,
+      "dt": 16.600000000000364
+    }
+  ],
+  "longTasks": [],
+  "shaderStalls": [],
+  "game": {
+    "frameP50": 16.7,
+    "frameP95": 16.7,
+    "updateP50": 0.6,
+    "updateP95": 1.4,
+    "objects": 267,
+    "peakObjects": 279,
+    "transitions": 1,
+    "samples": 490
+  },
+  "renderer": {
+    "phaser": "4.2.1",
+    "type": 2,
+    "webgl": true,
+    "maxTextureSize": 16384,
+    "maxTextures": 4,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+  },
+  "scenes": [
+    {
+      "key": "Dungeon",
+      "children": 267,
+      "listeners": 10
+    }
+  ],
+  "audio": {
+    "state": "running",
+    "sampleRate": 48000,
+    "currentTime": 9.877333333333333
+  },
+  "combat": {
+    "time": 7.683333333333311,
+    "width": 1280,
+    "player": {
+      "uid": "player",
+      "definitionId": "swordsman",
+      "visualId": "swordsman",
+      "name": "巡烬剑士",
+      "team": "player",
+      "x": 468.21917262992537,
+      "y": 385.71685877544877,
+      "z": 0,
+      "previous": {
+        "x": 465.807648112168,
+        "y": 385.71685877544877,
+        "z": 0
+      },
+      "dir": 1,
+      "pose": "attack",
+      "poseTime": 0.15,
+      "action": {
+        "id": "sky_break",
+        "name": "挑月式",
+        "kind": "launch",
+        "phase": "active",
+        "elapsed": 0.15,
+        "duration": 0.358,
+        "startup": 0.102,
+        "active": 0.086,
+        "recovery": 0.17,
+        "dir": 1,
+        "hit": true,
+        "progress": 0.41899441340782123
+      },
+      "hp": 274,
+      "maxHp": 292,
+      "poise": 1,
+      "maxPoise": 1,
+      "stamina": 74.43333333333325,
+      "maxStamina": 116,
+      "mana": 0,
+      "maxMana": 0,
+      "flasks": 3,
+      "vx": -3.2021730408195975e-19,
+      "vy": 0,
+      "vz": 0,
+      "dead": false,
+      "invulnerable": 0,
+      "hitFlash": 0,
+      "stagger": 0,
+      "boss": false,
+      "elite": false,
+      "phase": 1,
+      "scale": 1,
+      "color": "#cbb383",
+      "cooldowns": {
+        "cinder_slash": 2.8333333333333366,
+        "sky_break": 4.3500000000000005,
+        "breath": 0,
+        "reed_wave": 2.8833333333333364
+      },
+      "statuses": {
+        "ward": 0,
+        "counter": 0,
+        "veilSpent": 0,
+        "shadowVeil": 0,
+        "stealth": 0,
+        "staminaDelay": 0.14,
+        "swordQi": 3,
+        "chase": 0,
+        "skyLift": 0,
+        "turn": 0,
+        "land": 0
+      },
+      "classId": "swordsman",
+      "profession": null,
+      "charge": 0
+    },
+    "enemies": [
+      {
+        "uid": "path/mob0",
+        "definitionId": "ashbone",
+        "visualId": "melee",
+        "name": "负薪亡卒",
+        "team": "enemy",
+        "x": 127.94182338840882,
+        "y": 360.72385375338075,
+        "z": 0,
+        "previous": {
+          "x": 127.94182338840882,
+          "y": 360.72385375338075,
+          "z": 0
+        },
+        "dir": -1,
+        "pose": "dead",
+        "poseTime": 2.9833333333333276,
+        "action": null,
+        "hp": 0,
+        "maxHp": 100,
+        "poise": 20,
+        "maxPoise": 20,
+        "stamina": 0,
+        "maxStamina": 0,
+        "mana": 0,
+        "maxMana": 0,
+        "flasks": 0,
+        "vx": 0,
+        "vy": 0,
+        "vz": 0,
+        "dead": true,
+        "invulnerable": 0,
+        "hitFlash": 0.048,
+        "stagger": 0.9199999999999998,
+        "boss": false,
+        "elite": false,
+        "phase": 1,
+        "scale": 1,
+        "color": "#b7a999",
+        "cooldowns": {
+          "ashbone-0": 1.3166666666666687
+        },
+        "statuses": {
+          "pack": 0,
+          "ward": 0,
+          "counter": 0,
+          "foregroundRead": 0.4,
+          "rootBound": 0,
+          "armorShown": 0,
+          "opening": 0,
+          "heavyRecoil": 0.12000000000000002,
+          "breakGuard": 1.1900000000000004,
+          "juggles": 1,
+          "deathDrift": 0
+        },
+        "tier": "grunt",
+        "enemyRole": "melee",
+        "affixes": null,
+        "phaseName": null,
+        "windupCue": null,
+        "aiState": "windup",
+        "target": {
+          "x": 170.67656794935834,
+          "y": 364.4598556941877
+        }
+      },
+      {
+        "uid": "path/mob1",
+        "definitionId": "ashbone",
+        "visualId": "melee",
+        "name": "负薪亡卒",
+        "team": "enemy",
+        "x": 43.90498334477687,
+        "y": 374.47874342353737,
+        "z": 0,
+        "previous": {
+          "x": 43.90498334477687,
+          "y": 374.47874342353737,
+          "z": 0
+        },
+        "dir": 1,
+        "pose": "dead",
+        "poseTime": 2.933333333333328,
+        "action": null,
+        "hp": 0,
+        "maxHp": 100,
+        "poise": 20,
+        "maxPoise": 20,
+        "stamina": 0,
+        "maxStamina": 0,
+        "mana": 0,
+        "maxMana": 0,
+        "flasks": 0,
+        "vx": 0,
+        "vy": 0,
+        "vz": 0,
+        "dead": true,
+        "invulnerable": 0,
+        "hitFlash": 0.048,
+        "stagger": 0.08666666666666528,
+        "boss": false,
+        "elite": false,
+        "phase": 1,
+        "scale": 1,
+        "color": "#b7a999",
+        "cooldowns": {
+          "ashbone-0": 0.6333333333333353
+        },
+        "statuses": {
+          "pack": 0,
+          "ward": 0,
+          "counter": 0,
+          "armorShown": 0,
+          "opening": 0,
+          "foregroundRead": 0.4,
+          "heavyRecoil": 0,
+          "breakGuard": 0.3566666666666662,
+          "rootBound": 0,
+          "deathDrift": 0
+        },
+        "tier": "grunt",
+        "enemyRole": "melee",
+        "affixes": null,
+        "phaseName": null,
+        "windupCue": null,
+        "aiState": "windup",
+        "target": {
+          "x": 178.94513226170173,
+          "y": 417.84356897492023
+        }
+      },
+      {
+        "uid": "path/mob2",
+        "definitionId": "thornhound",
+        "visualId": "charger",
+        "name": "棘背猎犬",
+        "team": "enemy",
+        "x": 49.86511829772026,
+        "y": 430.9376906934315,
+        "z": 0,
+        "previous": {
+          "x": 49.86511829772026,
+          "y": 430.9376906934315,
+          "z": 0
+        },
+        "dir": -1,
+        "pose": "dead",
+        "poseTime": 4.533333333333323,
+        "action": null,
+        "hp": 0,
+        "maxHp": 78,
+        "poise": 20,
+        "maxPoise": 20,
+        "stamina": 0,
+        "maxStamina": 0,
+        "mana": 0,
+        "maxMana": 0,
+        "flasks": 0,
+        "vx": 0,
+        "vy": 0,
+        "vz": 0,
+        "dead": true,
+        "invulnerable": 0,
+        "hitFlash": 0.048,
+        "stagger": 0.8699999999999997,
+        "boss": false,
+        "elite": false,
+        "phase": 1,
+        "scale": 0.8,
+        "color": "#c98569",
+        "cooldowns": {
+          "thornhound-0": 0
+        },
+        "statuses": {
+          "pack": 0,
+          "ward": 0,
+          "counter": 0,
+          "armorShown": 0,
+          "opening": 0,
+          "rootBound": 0,
+          "foregroundRead": 0.4,
+          "heavyRecoil": 0.07000000000000003,
+          "breakGuard": 1.1400000000000006,
+          "juggles": 1,
+          "deathDrift": 0
+        },
+        "tier": "grunt",
+        "enemyRole": "charger",
+        "affixes": null,
+        "phaseName": null,
+        "windupCue": null,
+        "aiState": "回侧道",
+        "target": {
+          "x": 122.37134618944651,
+          "y": 426.46406179112455
+        }
+      },
+      {
+        "uid": "path/mob3",
+        "definitionId": "thornhound",
+        "visualId": "charger",
+        "name": "棘背猎犬",
+        "team": "enemy",
+        "x": 548.4384517059426,
+        "y": 409.46750056568493,
+        "z": 0,
+        "previous": {
+          "x": 548.4384517059426,
+          "y": 409.46750056568493,
+          "z": 0
+        },
+        "dir": -1,
+        "pose": "dead",
+        "poseTime": 0.6500000000000004,
+        "action": null,
+        "hp": 0,
+        "maxHp": 78,
+        "poise": 20,
+        "maxPoise": 20,
+        "stamina": 0,
+        "maxStamina": 0,
+        "mana": 0,
+        "maxMana": 0,
+        "flasks": 0,
+        "vx": 0,
+        "vy": -430,
+        "vz": 0,
+        "dead": true,
+        "invulnerable": 0,
+        "hitFlash": 0.048,
+        "stagger": 0.9199999999999998,
+        "boss": false,
+        "elite": false,
+        "phase": 1,
+        "scale": 0.8,
+        "color": "#c98569",
+        "cooldowns": {
+          "thornhound-0": 1.416666666666668
+        },
+        "statuses": {
+          "pack": 1,
+          "entering": 0,
+          "ward": 0,
+          "counter": 0,
+          "armorShown": 0,
+          "opening": 0,
+          "foregroundRead": 0.4,
+          "heavyRecoil": 0.12000000000000002,
+          "breakGuard": 1.1900000000000004,
+          "rootBound": 0,
+          "deathDrift": 0
+        },
+        "tier": "grunt",
+        "enemyRole": "charger",
+        "affixes": null,
+        "phaseName": null,
+        "windupCue": null,
+        "aiState": "windup",
+        "target": {
+          "x": 229.42077186962229,
+          "y": 368.45026274530346
+        }
+      },
+      {
+        "uid": "path/mob4",
+        "definitionId": "ashbone",
+        "visualId": "melee",
+        "name": "负薪亡卒",
+        "team": "enemy",
+        "x": 554.8886982164665,
+        "y": 386.7027045545267,
+        "z": 0,
+        "previous": {
+          "x": 554.8886982164665,
+          "y": 386.7027045545267,
+          "z": 0
+        },
+        "dir": -1,
+        "pose": "dead",
+        "poseTime": 0.6666666666666671,
+        "action": null,
+        "hp": 0,
+        "maxHp": 100,
+        "poise": 20,
+        "maxPoise": 20,
+        "stamina": 0,
+        "maxStamina": 0,
+        "mana": 0,
+        "maxMana": 0,
+        "flasks": 0,
+        "vx": 0,
+        "vy": -83.17447203263808,
+        "vz": 0,
+        "dead": true,
+        "invulnerable": 0,
+        "hitFlash": 0.048,
+        "stagger": 0.9366666666666665,
+        "boss": false,
+        "elite": false,
+        "phase": 1,
+        "scale": 1,
+        "color": "#b7a999",
+        "cooldowns": {},
+        "statuses": {
+          "pack": 1,
+          "entering": 0,
+          "ward": 0,
+          "counter": 0,
+          "foregroundRead": 0.4,
+          "heavyRecoil": 0.1366666666666667,
+          "breakGuard": 1.206666666666667,
+          "rootBound": 0,
+          "deathDrift": 0
+        },
+        "tier": "grunt",
+        "enemyRole": "melee",
+        "affixes": null,
+        "phaseName": null,
+        "windupCue": null,
+        "aiState": "让出冲锋线"
+      },
+      {
+        "uid": "path/mob5",
+        "definitionId": "ashbone",
+        "visualId": "melee",
+        "name": "负薪亡卒",
+        "team": "enemy",
+        "x": 606.6568491032637,
+        "y": 383.5466744010043,
+        "z": 0,
+        "previous": {
+          "x": 606.603199592844,
+          "y": 383.53847876123183,
+          "z": 0
+        },
+        "dir": -1,
+        "pose": "dead",
+        "poseTime": 0,
+        "action": null,
+        "hp": 0,
+        "maxHp": 100,
+        "poise": 20,
+        "maxPoise": 20,
+        "stamina": 0,
+        "maxStamina": 0,
+        "mana": 0,
+        "maxMana": 0,
+        "flasks": 0,
+        "vx": 275,
+        "vy": 0.43035631568161137,
+        "vz": 178,
+        "dead": true,
+        "invulnerable": 0,
+        "hitFlash": 0.048,
+        "stagger": 0.4366666666666652,
+        "boss": false,
+        "elite": false,
+        "phase": 1,
+        "scale": 1,
+        "color": "#b7a999",
+        "cooldowns": {},
+        "statuses": {
+          "pack": 1,
+          "entering": 0,
+          "ward": 0,
+          "counter": 0,
+          "foregroundRead": 0.4,
+          "heavyRecoil": 0,
+          "breakGuard": 0.7066666666666668,
+          "rootBound": 0,
+          "deathDrift": 0.36
+        },
+        "tier": "grunt",
+        "enemyRole": "melee",
+        "affixes": null,
+        "phaseName": null,
+        "windupCue": null,
+        "aiState": "侧翼换位"
+      }
+    ],
+    "projectiles": [],
+    "zones": [],
+    "combo": 6,
+    "comboDamage": 278,
+    "comboTime": 1.4,
+    "comboWindow": 1.4,
+    "encounter": {
+      "wave": 2,
+      "total": 2,
+      "remaining": 0,
+      "nextIn": null,
+      "arrivals": []
+    },
+    "hitstop": 0.16666666666666666,
+    "complete": true,
+    "training": false,
+    "objects": 1
+  },
+  "heap": {
+    "used": 29340344,
+    "total": 44519424
+  },
+  "raf": {
+    "count": 151,
+    "seconds": 2.5165,
+    "meanMs": 16.665562913907284,
+    "fps": 60.00397377309756,
+    "p50Ms": 16.69999999999891,
+    "p95Ms": 16.799999999999272,
+    "p99Ms": 16.800000000000182,
+    "maxMs": 16.80000000000109,
+    "over20Ms": 0,
+    "over34Ms": 0,
+    "over50Ms": 0,
+    "worst": [
+      {
+        "t": 8260.7,
+        "dt": 16.80000000000109
+      },
+      {
+        "t": 8010.7,
+        "dt": 16.800000000000182
+      },
+      {
+        "t": 8110.7,
+        "dt": 16.800000000000182
+      },
+      {
+        "t": 8160.7,
+        "dt": 16.800000000000182
+      },
+      {
+        "t": 8844,
+        "dt": 16.799999999999272
+      },
+      {
+        "t": 9027.3,
+        "dt": 16.799999999999272
+      },
+      {
+        "t": 9227.3,
+        "dt": 16.799999999999272
+      },
+      {
+        "t": 9277.3,
+        "dt": 16.799999999999272
+      }
+    ]
+  },
+  "profileTop": [
+    {
+      "function": "(idle)",
+      "location": ":0",
+      "selfSamples": 3734
+    },
+    {
+      "function": "(program)",
+      "location": ":0",
+      "selfSamples": 142
+    },
+    {
+      "function": "(garbage collector)",
+      "location": ":0",
+      "selfSamples": 16
+    },
+    {
+      "function": "(anonymous)",
+      "location": ":0",
+      "selfSamples": 15
+    },
+    {
+      "function": "batch",
+      "location": "http://127.0.0.1:58576/app/load-yQeINQbg.js:29",
+      "selfSamples": 12
+    },
+    {
+      "function": "run",
+      "location": "http://127.0.0.1:58576/app/load-yQeINQbg.js:29",
+      "selfSamples": 10
+    },
+    {
+      "function": "sync",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:10",
+      "selfSamples": 9
+    },
+    {
+      "function": "sync",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:27",
+      "selfSamples": 8
+    },
+    {
+      "function": "run",
+      "location": "http://127.0.0.1:58576/app/load-yQeINQbg.js:36",
+      "selfSamples": 8
+    },
+    {
+      "function": "snapshot",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:27",
+      "selfSamples": 8
+    },
+    {
+      "function": "syncActors",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:27",
+      "selfSamples": 7
+    },
+    {
+      "function": "updateAndRender",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:10",
+      "selfSamples": 7
+    },
+    {
+      "function": "e.exports",
+      "location": "http://127.0.0.1:58576/app/load-yQeINQbg.js:6",
+      "selfSamples": 7
+    },
+    {
+      "function": "X_",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:27",
+      "selfSamples": 7
+    },
+    {
+      "function": "update",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:27",
+      "selfSamples": 6
+    },
+    {
+      "function": "step",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:10",
+      "selfSamples": 6
+    },
+    {
+      "function": "getVisibleChildren",
+      "location": "http://127.0.0.1:58576/app/load-yQeINQbg.js:1",
+      "selfSamples": 6
+    },
+    {
+      "function": "playerStep",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:10",
+      "selfSamples": 5
+    },
+    {
+      "function": "bufferSubData",
+      "location": ":0",
+      "selfSamples": 5
+    },
+    {
+      "function": "frame",
+      "location": ":4",
+      "selfSamples": 5
+    },
+    {
+      "function": "innerSerialize",
+      "location": ":221",
+      "selfSamples": 5
+    },
+    {
+      "function": "get",
+      "location": "http://127.0.0.1:58576/app/load-yQeINQbg.js:6",
+      "selfSamples": 4
+    },
+    {
+      "function": "(anonymous)",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:10",
+      "selfSamples": 4
+    },
+    {
+      "function": "consume",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:27",
+      "selfSamples": 4
+    },
+    {
+      "function": "s.emit",
+      "location": "http://127.0.0.1:58576/app/load-yQeINQbg.js:1",
+      "selfSamples": 4
+    },
+    {
+      "function": "e.exports",
+      "location": "http://127.0.0.1:58576/app/load-yQeINQbg.js:15",
+      "selfSamples": 4
+    },
+    {
+      "function": "K1",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:27",
+      "selfSamples": 4
+    },
+    {
+      "function": "serialize",
+      "location": ":210",
+      "selfSamples": 4
+    },
+    {
+      "function": "setAlpha",
+      "location": "http://127.0.0.1:58576/app/load-yQeINQbg.js:6",
+      "selfSamples": 3
+    },
+    {
+      "function": "yu",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:10",
+      "selfSamples": 3
+    },
+    {
+      "function": "consume",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:10",
+      "selfSamples": 3
+    },
+    {
+      "function": "getGamepads",
+      "location": ":0",
+      "selfSamples": 3
+    },
+    {
+      "function": "clear",
+      "location": ":0",
+      "selfSamples": 3
+    },
+    {
+      "function": "activeTexture",
+      "location": ":0",
+      "selfSamples": 3
+    },
+    {
+      "function": "finalizeTextureCount",
+      "location": "http://127.0.0.1:58576/app/load-yQeINQbg.js:29",
+      "selfSamples": 3
+    },
+    {
+      "function": "each",
+      "location": "http://127.0.0.1:58576/app/load-yQeINQbg.js:3197",
+      "selfSamples": 3
+    },
+    {
+      "function": "drawElements",
+      "location": ":0",
+      "selfSamples": 3
+    },
+    {
+      "function": "a",
+      "location": "http://127.0.0.1:58576/app/load-yQeINQbg.js:23",
+      "selfSamples": 3
+    },
+    {
+      "function": "e.exports",
+      "location": "http://127.0.0.1:58576/app/load-yQeINQbg.js:3200",
+      "selfSamples": 3
+    },
+    {
+      "function": "t",
+      "location": "http://127.0.0.1:58576/app/load-yQeINQbg.js:1",
+      "selfSamples": 2
+    }
+  ],
+  "allocationTop": [
+    {
+      "function": "yd",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:10",
+      "bytes": 98616
+    },
+    {
+      "function": "set",
+      "location": "http://127.0.0.1:58576/app/load-yQeINQbg.js:6",
+      "bytes": 66048
+    },
+    {
+      "function": "emit",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:10",
+      "bytes": 32920
+    },
+    {
+      "function": "frame",
+      "location": ":4",
+      "bytes": 32808
+    },
+    {
+      "function": "k1",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:27",
+      "bytes": 32800
+    },
+    {
+      "function": "begin",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:10",
+      "bytes": 32800
+    },
+    {
+      "function": "playerStep",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:10",
+      "bytes": 31896
+    },
+    {
+      "function": "metric",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:9",
+      "bytes": 17760
+    },
+    {
+      "function": "test",
+      "location": ":0",
+      "bytes": 17408
+    },
+    {
+      "function": "hit",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:10",
+      "bytes": 17280
+    },
+    {
+      "function": "snapshot",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:27",
+      "bytes": 17172
+    },
+    {
+      "function": "jn",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:9",
+      "bytes": 16800
+    },
+    {
+      "function": "emitParticle",
+      "location": "http://127.0.0.1:58576/app/load-yQeINQbg.js:15",
+      "bytes": 16684
+    },
+    {
+      "function": "sortByDepth",
+      "location": "http://127.0.0.1:58576/app/load-yQeINQbg.js:1",
+      "bytes": 16512
+    },
+    {
+      "function": "markTutorial",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:9",
+      "bytes": 16472
+    },
+    {
+      "function": "draw",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:10",
+      "bytes": 16468
+    },
+    {
+      "function": "(BYTECODE_COMPILER)",
+      "location": ":0",
+      "bytes": 16464
+    },
+    {
+      "function": "bc",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:10",
+      "bytes": 16464
+    },
+    {
+      "function": "C",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:27",
+      "bytes": 16448
+    },
+    {
+      "function": "Ku",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:8",
+      "bytes": 16416
+    },
+    {
+      "function": "(anonymous)",
+      "location": "http://127.0.0.1:58576/app/load-yQeINQbg.js:6",
+      "bytes": 16416
+    },
+    {
+      "function": "resetCropObject",
+      "location": "http://127.0.0.1:58576/app/load-yQeINQbg.js:6",
+      "bytes": 16416
+    },
+    {
+      "function": "Yl",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:10",
+      "bytes": 16416
+    },
+    {
+      "function": "push",
+      "location": ":0",
+      "bytes": 16416
+    },
+    {
+      "function": "a",
+      "location": "http://127.0.0.1:58576/app/load-yQeINQbg.js:23",
+      "bytes": 16416
+    },
+    {
+      "function": "vitals",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:10",
+      "bytes": 16412
+    },
+    {
+      "function": "Cm",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:10",
+      "bytes": 16412
+    },
+    {
+      "function": "(anonymous)",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:10",
+      "bytes": 16408
+    },
+    {
+      "function": "K1",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:27",
+      "bytes": 16400
+    },
+    {
+      "function": "consume",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:27",
+      "bytes": 16400
+    },
+    {
+      "function": "duckMusic",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:27",
+      "bytes": 16400
+    },
+    {
+      "function": "render",
+      "location": "http://127.0.0.1:58576/app/load-yQeINQbg.js:1",
+      "bytes": 16400
+    },
+    {
+      "function": "handleCombat",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:9",
+      "bytes": 16392
+    },
+    {
+      "function": "step",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:10",
+      "bytes": 16392
+    },
+    {
+      "function": "consume",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:10",
+      "bytes": 16392
+    },
+    {
+      "function": "Dc",
+      "location": "http://127.0.0.1:58576/app/game-DuZB28fI.js:10",
+      "bytes": 16388
+    }
+  ],
+  "scenario": "wave-swordsman",
+  "errors": [],
+  "cdpBefore": {
+    "Timestamp": 2231498.651873,
+    "AudioHandlers": 87,
+    "AudioWorkletProcessors": 0,
+    "Documents": 1,
+    "Frames": 1,
+    "JSEventListeners": 791,
+    "LayoutObjects": 309,
+    "MediaKeySessions": 0,
+    "MediaKeys": 0,
+    "Nodes": 482,
+    "Resources": 141,
+    "ContextLifecycleStateObservers": 8,
+    "V8PerContextDatas": 3,
+    "WorkerGlobalScopes": 0,
+    "UACSSResources": 0,
+    "RTCPeerConnections": 0,
+    "ResourceFetchers": 1,
+    "AdSubframes": 0,
+    "DetachedScriptStates": 0,
+    "ArrayBufferContents": 87,
+    "LayoutCount": 29,
+    "RecalcStyleCount": 155,
+    "LayoutDuration": 0.012485,
+    "RecalcStyleDuration": 0.016722,
+    "DevToolsCommandDuration": 0.112116,
+    "ScriptDuration": 0.345352,
+    "V8CompileDuration": 0,
+    "TaskDuration": 0.598277,
+    "TaskOtherDuration": 0.111602,
+    "ThreadTime": 0.628197,
+    "ProcessTime": 3.019112,
+    "JSHeapUsedSize": 18271816,
+    "JSHeapTotalSize": 32604160,
+    "FirstMeaningfulPaint": 2231491.977848,
+    "DomContentLoaded": 2231491.141572,
+    "NavigationStart": 2231491.065627
+  },
+  "cdpAfter": {
+    "Timestamp": 2231501.173272,
+    "AudioHandlers": 300,
+    "AudioWorkletProcessors": 0,
+    "Documents": 1,
+    "Frames": 1,
+    "JSEventListeners": 1297,
+    "LayoutObjects": 386,
+    "MediaKeySessions": 0,
+    "MediaKeys": 0,
+    "Nodes": 559,
+    "Resources": 141,
+    "ContextLifecycleStateObservers": 8,
+    "V8PerContextDatas": 3,
+    "WorkerGlobalScopes": 0,
+    "UACSSResources": 0,
+    "RTCPeerConnections": 0,
+    "ResourceFetchers": 1,
+    "AdSubframes": 0,
+    "DetachedScriptStates": 0,
+    "ArrayBufferContents": 91,
+    "LayoutCount": 57,
+    "RecalcStyleCount": 232,
+    "LayoutDuration": 0.018724,
+    "RecalcStyleDuration": 0.022975,
+    "DevToolsCommandDuration": 0.140261,
+    "ScriptDuration": 0.528077,
+    "V8CompileDuration": 0,
+    "TaskDuration": 0.880027,
+    "TaskOtherDuration": 0.16999,
+    "ThreadTime": 0.930252,
+    "ProcessTime": 3.529893,
+    "JSHeapUsedSize": 23495408,
+    "JSHeapTotalSize": 32866304,
+    "FirstMeaningfulPaint": 2231491.977848,
+    "DomContentLoaded": 2231491.141572,
+    "NavigationStart": 2231491.065627
+  }
+}

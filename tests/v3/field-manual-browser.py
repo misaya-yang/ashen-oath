@@ -8,6 +8,7 @@ from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
 JOBS = ['swordsman','mage','paladin','assassin','guardian','priest','elementalist']
+LOCKED_AWAKENINGS = {'swordsman': ('oath_wake', '14 级'), 'mage': ('falling_sun', '16 级')}
 
 
 def open_page(browser,url,w=1280,h=720,touch=False):
@@ -35,6 +36,55 @@ def observe(p,fn):
     p.wait_for_function(fn,timeout=25000)
 
 
+def preview_arts(p, job, practice=False, native=False):
+    profile=p.locator('[data-path-profile='+job+']')
+    tabs=profile.get_by_role('tab')
+    moves=tabs.evaluate_all("""els=>els.map(el=>({
+        id:el.dataset.musterArt,slot:Number(el.dataset.musterSlot),
+        key:el.querySelector('kbd')?.textContent??null,locked:el.hasAttribute('data-locked')
+    }))""")
+    assert [m['slot'] for m in moves]==[0,1,2,3,5,6,7,4],moves
+    assert len({m['id'] for m in moves})==8,moves
+    p.wait_for_function("""()=>[...document.querySelectorAll('[data-muster-art] img,.muster-portrait img')]
+                              .every(img=>img.complete&&img.naturalWidth>0)""")
+    assert all((m['key'] is None)==native for m in moves),moves
+    if job in LOCKED_AWAKENINGS and not practice:
+        art,level=LOCKED_AWAKENINGS[job]
+        assert moves[-1]['id']==art and moves[-1]['locked'],moves
+        tabs.last.click()
+        requirements=profile.get_by_role('tabpanel').inner_text()
+        assert level in requirements and '噬日狮·索拉' in requirements,requirements
+        if job=='mage':
+            assert '习得' in requirements and '技能点' in requirements,requirements
+    else:
+        assert not any(m['locked'] for m in moves),moves
+    if not native:
+        tabs.first.focus()
+        p.keyboard.press('Enter')
+        p.keyboard.press('ArrowRight')
+        assert tabs.nth(1).get_attribute('aria-selected')=='true'
+        assert tabs.nth(1).evaluate('el=>el===document.activeElement')
+        assert tabs.nth(1).locator('b').inner_text() in profile.get_by_role('tabpanel').inner_text()
+        portrait=profile.locator('.muster-portrait').bounding_box()
+        caption=profile.locator('.muster-caption').bounding_box()
+        assert portrait['x']+portrait['width']<=caption['x']+.5,(portrait,caption)
+        bottom=max(r['y']+r['h'] for r in rects(p,'[data-muster-art]'))
+        assert bottom<=p.locator('.path-select footer').bounding_box()['y'],bottom
+    return moves
+
+
+def assert_preview_equipped(p, moves):
+    for move in moves:
+        buttons=p.locator(f'[data-combat-skill="{move["id"]}"]:visible')
+        if move['locked']:
+            assert buttons.count()==0,move
+        else:
+            assert buttons.count()==1,move
+            assert buttons.get_attribute('data-combat-slot')==str(move['slot']),move
+            if move['key']:
+                assert buttons.locator('kbd').inner_text()==move['key'],move
+
+
 def desktop(browser,url,out,before):
     note={}
     # Use the quick vault: clicking a class, pressing the displayed skills and dodging
@@ -43,17 +93,20 @@ def desktop(browser,url,out,before):
         ctx,p,errors=open_page(browser,url)
         p.locator('#quickVault').click();p.locator('[data-class='+job+']').click()
         arts=[]
+        moves=[]
         if not before:
             assert p.locator('[data-path-profile='+job+']').count()==1
             assert len(rects(p,'[data-class]'))==7
             for a in p.locator('[data-starting-art]').all():
                 arts.append((a.get_attribute('data-starting-art'),a.locator('kbd').inner_text()))
             assert len(arts)==2
+            moves=preview_arts(p,job)
         if job=='priest':
             screenshot(p,out,('before' if before else 'after')+'-muster')
         p.locator('#beginVault').click()
         observe(p,"window.__ASHEN__?.snapshot().scene==='Dungeon' && !window.__ASHEN__.snapshot().paused")
         if not before:
+            assert_preview_equipped(p,moves)
             for art,key in arts:
                 button=p.locator('[data-combat-skill="'+art+'"]:visible')
                 assert button.count()==1 and button.locator('kbd').inner_text()==key,(job,art,key)
@@ -70,7 +123,7 @@ def desktop(browser,url,out,before):
         else:
             screenshot(p,out,'before-combat')
         assert not errors,(job,errors)
-        note[job]={'advertisedAndEquipped':arts,'screens':job=='priest','errors':errors}
+        note[job]={'advertisedAndEquipped':arts,'previewArts':moves,'screens':job=='priest','errors':errors}
         print('desktop', 'before' if before else 'after',job,flush=True)
         ctx.close()
     return note
@@ -78,12 +131,24 @@ def desktop(browser,url,out,before):
 
 def mobile(browser,url,out,w,h,before):
     ctx,p,errors=open_page(browser,url,w,h,True)
+    if not before:
+        p.locator('#practiceGame').tap()
+        p.get_by_label('招式预览').select_option('mage')
+        practice=preview_arts(p,'mage',practice=True,native=True)
+        assert practice[-1]['id']=='falling_sun' and not practice[-1]['locked']
+        assert p.locator('#practice-title').is_visible()
+        p.get_by_role('button',name='返回标题',exact=True).tap()
     p.locator('#quickVault').tap();p.locator('[data-class=guardian]').tap()
     bounds=rects(p,'[data-class]')
     if not before:
         assert len(bounds)==7 and all(b['h']>=44 and b['w']>=44 for b in bounds), bounds
         assert p.locator('body > .title-native').count()==1
         assert p.locator('[data-starting-art] kbd').count()==0
+        assert p.locator('.muster-scroll').evaluate('e=>e.scrollWidth<=e.clientWidth+2')
+        moves=preview_arts(p,'guardian',native=True)
+        assert all(b['h']>=44 and b['w']>=44 for b in rects(p,'[data-muster-art]'))
+        p.locator('[data-muster-art=guardian_awakening]').tap()
+        assert '圣盾 · 永固山门' in p.get_by_role('tabpanel').inner_text()
         launch=rects(p,'#beginVault')[0]
         assert launch['y']>=0 and launch['y']+launch['h']<=h+.5,launch
     p.locator('.muster-scroll').evaluate('e=>e.scrollTop=0') if not before else None
@@ -93,6 +158,7 @@ def mobile(browser,url,out,w,h,before):
     slots=p.locator('.touch-hotbar [data-combat-slot]')
     skills=slots.evaluate_all("es=>es.map(e=>({id:e.dataset.combatSkill,text:e.querySelector('.touch-art-label')?.textContent||null}))")
     if not before:
+        assert_preview_equipped(p,moves)
         assert len(skills)>=5 and all(x['text'] for x in skills),skills
         assert not p.locator('.touch-hotbar [data-combat-slot] kbd:visible').count()
         assert p.get_by_role('button',name='闪避',exact=True).count()==1
@@ -137,8 +203,10 @@ def remap(browser,url):
     p.keyboard.press('Escape')
     observe(p,"document.activeElement?.id==='practiceGame'")
     p.get_by_role('button',name='进入演武场').click()
+    moves=preview_arts(p,'swordsman',practice=True)
     p.locator('[data-practice-class=swordsman]').click()
     observe(p,"window.__ASHEN__?.snapshot().scene==='Training'&&!window.__ASHEN__.snapshot().paused")
+    assert_preview_equipped(p,moves)
     p.keyboard.press('Escape')
     p.locator('.keyboard-settings summary').click()
     for label,key in [('闪避','v'),('技能 1','h')]:

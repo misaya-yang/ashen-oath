@@ -105,7 +105,9 @@ const specials: Partial<Record<string,Timeline>>={
   },
   ember_hook:{
     startup:[{t:0,art:pose('cast',1)},{t:.44,art:pose('cast',2)}],
-    active:motion('skill_wave').active,
+    // Cast the hook with a forward lunge. The arm braces for the
+    // returning weight instead of tracing the reed wave's sword arc.
+    active:[{t:0,art:pose('step_thrust_03_v22',2)},{t:.56,art:pose('skill_return',2)}],
     // The empty hand settles with no opposing weight. A genuine load uses
     // its live tether clock rather than this unconditional return.
     recovery:[{t:0,art:pose('recover',0)},{t:.50,art:pose('recover',1)},{t:.72,art:pose('recover',3)}],
@@ -223,7 +225,7 @@ export function sampleSword(a:ActorViewState,stride:number,hookProgress?:number,
       // Leave the first launch sample on its authored emitter, even for a
       // point-blank latch. Bear against the contact, then draw with the elbow
       // only while the same live endpoint is still being pulled.
-      return pose(hookProgress<.29?'skill_wave':'skill_return',2);
+      return pose(hookProgress<.29?'step_thrust_03_v22':'skill_return',2);
     }
     if(act.id==='grave_dive'&&phase==='startup'){
       // A dive pressed in the air stays a dive after physical touchdown.

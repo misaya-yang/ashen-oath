@@ -5,7 +5,7 @@ import {displayTickBudget} from '../rendering/framePacing';
 import {chosenBoons} from '../../data/vaultBoons';
 import {delveSceneSeed} from '../../data/delves';
 import {districtDesk,districtHostArt} from '../../data/districtDesks';
-import {IVRA_ART,type LampStop} from '../../domain/lamplighter';
+import {IVRA_ART,lampDestination} from '../../domain/lamplighter';
 import {chalkRoute} from './chalkRoute';
 import {townNameplate} from './townLabels';
 import {FirstRoomThreshold} from './firstRoomThreshold';
@@ -16,6 +16,7 @@ import {ActorView,Backdrop,preloadVisuals,preloadCombatActors,releaseActorTextur
 import type {RenderCoords} from '../animation/ActorView';
 import {foregroundImageCoversPlayer} from '../animation/ActorView';
 import {hookPullProgress} from '../animation/weaponGeometry';
+import {SURVEY_ROOMS} from '../../data/expeditionSurvey';
 import {revealCaptive,revealStoryForeground,isVestryThreatDesk,isLiveMothAttack} from '../animation/roomPaintings';
 import {CombatEffects} from '../vfx/CombatEffects';
 import {Soundscape} from '../audio/Soundscape';
@@ -64,14 +65,14 @@ abstract class ExpeditionScene extends Phaser.Scene{
  private readonly visibleActors=new Set<string>();
  private readonly interpolated:RenderCoords={x:0,y:0,z:0};
  private fieldMarks?:FieldMarks;
- private lampRoute?:{stop:LampStop;trail:Phaser.GameObjects.Graphics};
+ private lampRoute?:{stop:string;trail:Phaser.GameObjects.Graphics};
  private lightTrace?:LightChainPractice;private lightTracePlate?:Phaser.GameObjects.Text;
  private debug!:CollisionDebug;
  private actorClass='';
  constructor(key:string,mode:'town'|'dungeon'|'training'){super(key);this.mode=mode;}
  preload(){
   const campaign=runtime.campaign;if(!campaign)return;
-  if(this.mode==='town'&&campaign.state.town==='sanctuary'&&!this.textures.exists('npc:ivra'))this.load.image('npc:ivra',IVRA_ART);
+  if(this.mode==='town'&&!this.textures.exists('npc:ivra'))this.load.image('npc:ivra',IVRA_ART);
   if(this.mode==='town')for(const id of campaign.currentTown().people){
    const desk=districtDesk(campaign.state.town,id),lead=districtHostArt(id),texture=desk?.texture??lead?.texture,path=desk?.portrait??lead?.path;
    if(texture&&path&&!this.textures.exists(texture))this.load.image(texture,path);
@@ -139,7 +140,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
   const bodies:Record<string,string>={scribe:'keeper',pilot:'wanderer',standard:'knight'};
   for(const id of town.people){const pos=town.peoplePositions[id],npc=content.npcs[id],desk=districtDesk(town.id,id),host=districtHostArt(id),body=bodies[id]||id;
    const key=desk?.texture??host?.texture??'npc:'+body,name=desk?.name??npc.name,height=desk?.height??126;
-   const image=this.add.image(pos.x,pos.y,key).setOrigin(.5,1);image.setScale(height/image.height).setDepth(1000+pos.y);
+   const image=this.add.image(pos.x,pos.y,key).setOrigin(.5,1).setName('npc-body:'+id);image.setScale(height/image.height).setDepth(1000+pos.y);
    const label=this.add.text(pos.x,pos.y-height-8,name,{...textStyle,fontSize:'14px'}).setName('npc-label:'+id).setOrigin(.5,0).setDepth(2000);
    const ring=this.add.ellipse(pos.x,pos.y+2,46,11,0xd3bd81,.12).setDepth(900+pos.y);
    // The flame belongs to the two amber windowpanes of this particular prop,
@@ -157,21 +158,26 @@ abstract class ExpeditionScene extends Phaser.Scene{
    const label=this.add.text(pos.x,pos.y-image.displayHeight-8,name,textStyle).setName('npc-label:'+id).setOrigin(.5,0).setDepth(2100);this.marks.push({interaction:{kind,id,name,...pos},image,label});
   }
  }
- private lightGuideRoute(stop:LampStop){
-  const town=this.campaign.currentTown(),origin=town.peoplePositions.ivra;
-  if(this.mode!=='town'||town.id!=='sanctuary'||!origin)return false;
-  const end=stop==='gate'?town.gateSpot:town.peoplePositions.keeper;
+ private lightGuideRoute(stop:string){
+  if(this.mode!=='town'||this.campaign.state.route!=='town')return false;
+  const town=this.campaign.currentTown(),end=lampDestination(town,stop);
+  if(!town.people.includes('ivra')||!end)return false;
+  const player=this.sim.player;
   this.lampRoute?.trail.destroy();
-  this.lampRoute={stop,trail:chalkRoute(this,origin,end,stop)};
+  this.lampRoute={stop,trail:chalkRoute(this,{x:player.x,y:player.y},end,stop)};
   return true;
  }
  protected roomMarks(){
   const room=this.room!,run=this.campaign.state.run!,d=this.campaign.currentDungeon()!,width=this.sim.width;
   for(const [i,key] of room.exits.entries()){
-   const target=d.rooms.find(v=>v.key===key)!,x=width-103,y=room.exits.length===1?449:i===0?381:519;
+   const target=d.rooms.find(v=>v.key===key)!,x=width-103,y=room.exitHeights?.[key]??(room.exits.length===1?449:i===0?381:519);
    const doorName=room.exitLabels?.[key]??target.name;
-   const label=this.add.text(x,y-107,(target.optional?'支路 · ':'')+doorName,{...textStyle,fontSize:'14px',align:'center'}).setOrigin(.5).setDepth(2100);
+   // Keep the lower sign clear of the threshold of the upper doorway.
+   const inquiry=key===SURVEY_ROOMS[0];
+   const label=this.add.text(x,inquiry?y+16:y-107,(target.optional&&!room.exitLabels?.[key]?'支路 · ':'')+doorName,
+     {...textStyle,fontSize:'14px',align:'center',...(inquiry?{color:'#a2fff5'}:{})}).setOrigin(.5).setDepth(2100);
    const image=this.roomDoor(x,y,false);
+   if(inquiry)image.setDisplaySize(68,78);
    const firstThreshold=room.sceneId==='d_rootcourt_path'&&key==='kiln'?new FirstRoomThreshold():undefined;
    this.marks.push({interaction:{kind:'door',id:key,name:doorName,x,y,open:false},image,label,firstThreshold,doorArt:true});
   }
@@ -345,8 +351,9 @@ abstract class ExpeditionScene extends Phaser.Scene{
    if(mark.firstThreshold)i.entryRequiresUse=mark.firstThreshold.sample(!!i.open,dist<43)||undefined;
    if(visible&&dist<distance&&(i.kind!=='object'||dist<=115)){nearest=i;distance=dist;}
    if(mark.doorArt&&mark.image){
-    const paint=i.open?'prop:vault-portal-open':'prop:vault-portal-locked';
-    if(mark.image.texture.key!==paint)mark.image.setTexture(paint).setDisplaySize(90,98);
+    const inquiry=i.kind==='door'&&i.id===SURVEY_ROOMS[0];
+    const paint=!i.open?'prop:vault-portal-locked':inquiry?'prop:survey-arch':'prop:vault-portal-open';
+    if(mark.image.texture.key!==paint)mark.image.setTexture(paint).setDisplaySize(inquiry?68:90,inquiry?78:98);
    }
    if(mark.ring)mark.ring.setAlpha(dist<110?.8:.2);
    if(mark.lantern){

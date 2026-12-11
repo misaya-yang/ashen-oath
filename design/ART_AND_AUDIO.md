@@ -224,7 +224,7 @@ Canvas 粒子覆盖剑弧、火星、冲击环、弹反星芒、治疗微光、�
 
 ### 引灯人·伊芙拉
 
-首镇引导人使用独立的透明立绘 `assets/world/ivra-lamplighter.webp`。靛蓝披肩与暖铜灯用于区分附近的委托和服务 NPC；对话复用同一套人物美术。来源见 [伊芙拉立绘](../LICENSES/ivra-lamplighter.md)。
+四城引导人共用透明立绘 `assets/world/ivra-lamplighter.webp`。靛蓝披肩与暖铜灯在守火庭、灰港城、沉月水都和霜骸边境标识同一位旅伴；路签对话复用这张立绘。来源见 [伊芙拉立绘](../LICENSES/ivra-lamplighter.md)。
 
 ### 灰港城、沉月水都、霜骸边境
 
@@ -233,3 +233,23 @@ Canvas 粒子覆盖剑弧、火星、冲击环、弹反星芒、治疗微光、�
 ### 赫尔 · 根誓礼拜堂
 
 仅首章赫尔战采用 Web Pro 原创场景原画，按实际场地尺寸和脚底平面配准；远近景边缘与地面光层继续使用现有布景。来源、裁切、生成提示及散列见 [授权记录](../LICENSES/herl-rootcourt-stage.md)。
+
+## 2026-12-11 · 暮灯地窟赐福共鸣
+
+`assets/vault/confluence.webp` 是 OpenAI 内置 Image Gen 生成的原创透明图集。[来源、许可和完整提示词](../LICENSES/vault-confluence.md)。单格 512 像素，3 列 2 行。前三格在赐福配对及战场触发时出现，回燕用于精准闪避后再施，金芒用于职业连携，熔岩用于焰鹿的后续地裂。提示音由项目原有 Web Audio 合成器播放。
+
+## 2026-12-11 · 地区敌人
+
+三张透明角色图集为 OpenAI 内置 Image Gen 原创生成。[许可、来源和完整提示词](../LICENSES/regional-foes.md)。`assets/vault/sentinel-march.webp` 为钟盾卫，`oracle-march.webp` 为潮灯巫，`ram-march.webp` 为熔角兽。六个动作姿态分别对齐脚点，随战斗房间加载和释放。沿用已有移动和攻击声音。
+
+## 2026-12-11 · 三城居民
+
+[六位旅途居民的来源、许可和生成提示词](../LICENSES/district-people.md)。六位均为本项目使用内置 Image Gen 生成的原创透明人物，分格编码后在城镇场景使用。
+
+新远景 `assets/vault/moonchannel.webp`、`ramfoundry.webp` 与 `votive.webp` 分别用于逆潮灯渠、熔角长庭和封烛祭坛。视差保留前景立柱和石像。[内置 Image Gen 提示词与许可](../LICENSES/regional-foes.md)。
+
+### 首行调查 · 六处遗迹
+
+六幕主线调查第二室分别使用 `assets/world/survey-{rootcourt,belltower,tidalwell,bonepass,sunworks,hollowthrone}.webp`。从送灯铜牌、浸水船牌到终章留空的誓座，每间的视线焦点都位于可行走地面上方。按房加载和释放，登记在 `roomPaintings.ts`。内置 OpenAI Image Gen 原创输出，完整来源与使用说明见 [调查场景登记](../LICENSES/survey-rooms.md)。
+
+调查支路另配独立的青色提灯门 `assets/world/survey-arch.webp`，透明底，开启后显示。原有金色门继续标识直行路线。来源和许可见同页登记。

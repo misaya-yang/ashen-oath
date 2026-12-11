@@ -1,11 +1,13 @@
-import type {LampStop} from '../domain/lamplighter';
+import {campaignWaybill} from '../domain/lamplighter';
 import {newWeaveMilestones} from '../data/artWeaveRules';
 import type {BellTone} from '../data/bellScore';
 import {migrateSkillSlots} from '../domain/skillSlots';
+import {prepareTrainingBook} from '../domain/trainingBook';
 import {vaultStorage} from '../save/storage';
 import { Campaign } from '../domain/Campaign';
 import {PROFESSIONS,type ProfessionId} from '../data/professions';
 import type {DelveMode} from '../data/delves';
+import type {StoryItinerary} from '../data/expeditionSurvey';
 import {gearName} from '../domain/gear';
 import { content } from '../data/content';
 import type { CampaignState } from '../domain/types';
@@ -22,7 +24,7 @@ export interface UiState {
  imprintCue:ImprintCue|null;wardAbsorbUntil:number;mirrorSpentUntil?:number;mirrorSpentBranch?:'needle'|'fence';groundLesson?:CombatSnapshot['groundLesson'];loading:number;focused:boolean;message:string|null;toast:string|null;scene:string;hasSave:boolean;
 }
 export interface SceneBridge {interact():void;checkpoint():void;reset?():void;refresh?():void;
- lightGuideRoute?(stop:LampStop):boolean;
+ lightGuideRoute?(stop:string):boolean;
  bellLesson?():{ring(tone:BellTone):void;stop():void}
 }
 export class PauseReasons {
@@ -103,9 +105,8 @@ class Runtime {
  }
  startVault(classId:ClassId,difficulty:Difficulty,profession?:ProfessionId){
   if(this.transitioning||this.view.screen!=='title')return;
-  const fresh=Campaign.newGame(classId,difficulty,vaultStorage());
-  if(profession)fresh.switchProfession(profession);
-  if(!fresh.enterDelve('dungeon',difficulty))return;
+  const fresh=Campaign.newVaultGame(classId,difficulty,vaultStorage(),profession);
+  if(!fresh)return;
   this.training=false;this.returnCampaign=null;this.useCampaign(fresh);this.clearPanels();this.route();
  }
  continue(vault=false){const saved=vault?Campaign.load(vaultStorage()):Campaign.load();if(!saved){this.toast('没有可继续的旅程。');return;}this.training=false;this.useCampaign(saved);this.clearPanels();this.route();}
@@ -132,7 +133,7 @@ class Runtime {
  // WorldMap can paint before Phaser attaches. Wait before committing travel or a new run.
  private canLeaveWorldMap(){return !this.transitioning&&this.sceneName==='WorldMap'&&this.view.screen==='map';}
  closeMap(){if(!this.canLeaveWorldMap())return;this.view.screen='play';this.navigate('Town');}
- enterDungeon(id:string,difficulty:Difficulty){if(!this.canLeaveWorldMap())return;if(this.campaign?.enterDungeon(id,difficulty)){this.view.screen='play';this.navigate('Dungeon');}else this.toast('请先向委托人接取这项任务。');}
+ enterDungeon(id:string,difficulty:Difficulty,itinerary?:StoryItinerary){if(!this.canLeaveWorldMap())return;if(this.campaign?.enterDungeon(id,difficulty,itinerary)){this.view.screen='play';this.navigate('Dungeon');}else this.toast('请先向委托人接取这项任务。');}
  enterDelve(mode:DelveMode,difficulty:Difficulty){
   if(!this.canLeaveWorldMap()||!this.campaign?.enterDelve(mode,difficulty))return;
   this.view.screen='play';this.navigate('Dungeon');
@@ -143,6 +144,13 @@ class Runtime {
   if(!c||this.training||this.transitioning||this.sceneName!=='Town'||this.view.screen!=='play'||panel?.kind!=='dialogue'||!panel.subject)return;
   const next=c.chapterDialogue(panel.subject).destination;
   if(next?.id===questId&&c.travelTown(next.town))this.navigate('Town');
+ }
+ followLampGuide(town:string,mainOnly:boolean){
+  const c=this.campaign,panel=this.view.panels.at(-1);
+  if(!c||this.training||this.transitioning||this.sceneName!=='Town'||this.view.screen!=='play'||
+     panel?.kind!=='dialogue'||panel.subject!=='ivra')return;
+  const next=campaignWaybill(c,mainOnly).action;
+  if(next.kind==='travel'&&next.town===town&&c.travelTown(town))this.navigate('Town');
  }
  // The results overlay can render while Phaser still has its scene start queued. Do
  // not consume a real receipt until we can also queue its destination.
@@ -189,18 +197,7 @@ class Runtime {
   // Practice is a real rehearsal of the current presentation, not a forced
   // graphics/audio reset. The scalar copy remains independent of the save.
   if(this.returnCampaign)practice.state.settings={...this.returnCampaign.state.settings};
-  const catalog=Object.values(content.skills).filter(s=>s.classId===classId);
-  // Keep the formal ranks of learned skills; all other arts are still available to try here.
-  for(const s of catalog)book.skills[s.id]=from?.skills[s.id]||1;
-  book.points=0;
-  if(from){
-   // Copy only the current bindings, not equipment, progression, or preset references.
-   book.equipped=from.equipped.map(id=>id&&from.skills[id]>0&&content.skills[id]?.classId===classId&&content.skills[id]?.kind==='active'?id:null);
-  }else{
-   book.equipped=classId==='swordsman'?['reed_wave','returning_wave','ashen_step','swallow_blades','star_cage','oath_wake']:['hearth_pillar','ice_spire','spark_chain','winter_well','meridian','falling_sun'];
-   const effects=classId==='swordsman'?['wave','wave','dash','blades','field','awakening']:['pillar','nova','chain','field','beam','meteor'];
-   book.equipped=migrateSkillSlots(book.equipped.map((id,i)=>id&&content.skills[id]?.classId===classId?id:catalog.find(s=>s.kind==='active'&&s.effect===effects[i])?.id||content.classes[classId].initialSkills[i%4]||null),book.skills);
-  }
+  prepareTrainingBook(book,classId,from);
   this.training=true;this.practiceDrill=false;this.practiceLightChain=lightChain&&classId==='swordsman';this.useCampaign(practice);this.clearPanels();this.view.screen='play';this.navigate('Training');
  }
  startLightChainPractice():boolean{
@@ -257,11 +254,13 @@ class Runtime {
   let mirrorChanged=this.view.combat?.mirrorCounter!==battle.mirrorCounter||
    this.view.combat?.mirrorFenceChoice!==battle.mirrorFenceChoice;
   const groundLesson=this.firstGroundLesson()?battle.groundLesson:undefined;
+  const old=this.view.combat,opportunityChanged=old?.reprise?.id!==battle.reprise?.id||
+    old?.followUp?.name!==battle.followUp?.name||old?.followUp?.direction!==battle.followUp?.direction;
   const bossBeat=events.some(e=>{
    // Match the few real commitment beats before looking up actors. A wall
    // opening should appear with the contact, not one throttled HUD tick later.
    const cue=e.type==='phase'||e.type==='land'&&e.kind==='wall-impact'||
-    e.type==='action'&&(e.phase==='windup'||e.kind==='boss-collapse');
+    e.type==='action'&&(e.phase==='windup'||e.phase==='opening'||e.kind==='boss-collapse');
    return cue&&enemies.some(a=>a.boss&&a.uid===e.actorId);
   });
   if(c.state.classId==='mage'&&!player.dead){
@@ -275,7 +274,7 @@ class Runtime {
     this.view.mirrorSpentBranch=spent.data?.mirrorBranch==='fence'?'fence':'needle';mirrorChanged=true;
    }
   }
-  if(this.training){if(mirrorChanged||bossBeat)this.publish();return;}
+  if(this.training){if(opportunityChanged||mirrorChanged||bossBeat)this.publish();return;}
   // Moving casts keep their cast pose. Count intended travel, not a pose name,
   // a key held against a wall, or an involuntary knockback.
   if(!player.dead&&player.stagger<=0&&!player.statuses.down&&!player.statuses.stand&&intendedTravel>.01)c.markTutorial('move');
@@ -288,7 +287,7 @@ class Runtime {
     this.view.imprintCue={id:imprint,until:event.time+1.0};
     c.noteRootImprintTrialUse(imprint);
    }
-   if(event.type==='action'&&event.phase==='strike'&&(/^(ground_|air_|sword_|mage_)/.test(move)||move==='heel_break'||move==='stance_draw')&&!['mage_blink','mage_ward'].includes(move))c.markTutorial('attack');
+   if(event.type==='action'&&event.phase==='strike'&&(/^(ground_|air_|sword_|mage_)/.test(move)||c.state.profession&&PROFESSIONS[c.state.profession].chain.some(m=>m.id===move)||move==='heel_break'||move==='stance_draw')&&!['mage_blink','mage_ward'].includes(move))c.markTutorial('attack');
    // Dodge is protective on start; paid steps can still be interrupted during
    // a spent windup. Count those steps only when the blink actually resolves.
    if(event.type==='parry'||event.type==='action'&&(
@@ -322,7 +321,7 @@ class Runtime {
    const next=newArts.length?' · '+newArts.join('、')+'（回城打开招式书）':c.state.profession?'，按 N 查看招式':'，按 N 学习新传承';
    this.toast('誓阶 '+before+' → '+c.state.level+' · 获得 '+(c.state.level-before)+' 悟点'+next);
   }
-  if(mirrorChanged||bossBeat||this.view.groundLesson!==groundLesson)this.publish(); // Read branches and boss commitments on their real beat, not the 90ms HUD throttle.
+  if(opportunityChanged||mirrorChanged||bossBeat||this.view.groundLesson!==groundLesson)this.publish(); // Read branches and boss commitments on their real beat, not the 90ms HUD throttle.
   // The Scene keeps the final hit and authored fall visible before changing view.
  }
  metric(frame:number,cost:number,objects:number){

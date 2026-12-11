@@ -7,6 +7,9 @@ import {runtime,type UiState} from '../game/Runtime';
 import {asset,num} from './components';
 import {RootImprintChoice} from './RootImprintChoice';
 import {resultRoutes} from './resultRoutes';
+import {vaultClearForResult,vaultClearMetrics} from '../domain/vaultClearRecords';
+import {VaultClearSheet,vaultClearTime} from './VaultClearSheet';
+import './chapter-witness.css';
 
 const column:CSSProperties={display:'flex',flexDirection:'column',overflow:'hidden'};
 const details:CSSProperties={minHeight:0,flex:'1 1 auto',overflowY:'auto',paddingRight:7};
@@ -17,9 +20,12 @@ const cue:CSSProperties={margin:'3px 0 8px',fontSize:11,lineHeight:1.55,color:'v
 export function Results({view}:{view:UiState}){
  const r=view.campaign?.result,c=runtime.campaign;if(!r||!c)return null;
  const d=c.currentDungeon()!,q=content.quests[r.mission],won=r.reason==='victory',paths=resultRoutes(c,r);
+ const witness=c.chapterWitness();
  const newArts=newWeaveMilestones(r.entryLevel,r.level);
  const trial=c.isRootImprintTrialReceipt();
  const recovered=r.delve?gearFromRun(c.state.gear,r.runId):[];
+ const vaultWin=won&&r.delve?.mode==='dungeon';
+ const vaultRecord=vaultClearForResult(c.state,r);
  // A revisit only tells a new rescue if this run actually brought Xiaohe home.
  const rootReplay=won&&d.id==='rootcourt'&&!r.first;
  const freshRescue=rootReplay&&c.seventhLampRescuedInRun();
@@ -31,14 +37,16 @@ export function Results({view}:{view:UiState}){
   :tested==='counter'?(used?'折枝印已连中旁敌。':'未记录折枝印连中，下次可留着旁敌再招架反击。'):'';
  const background=asset(r.delve?'vault/ui/'+r.delve.mode+'.webp':'bg-'+d.region+'-hd.webp');
  const reason=won?'远征完成':trial?'一房短试':r.reason==='death'?'战斗失败':'主动撤离';
- return <section className="results-screen full-panel" data-delve={r.delve?.mode} style={{backgroundImage:`linear-gradient(90deg,rgba(9,14,23,.85),rgba(9,14,23,.93)),url(${background})`}} aria-label="远征结算">
+ return <section className="results-screen full-panel" data-delve={r.delve?.mode} data-vault-records={vaultRecord?true:undefined} data-chapter-witness={witness?r.mission:undefined} style={{backgroundImage:`linear-gradient(90deg,rgba(9,14,23,.85),rgba(9,14,23,.93)),url(${background})`}} aria-label="远征结算">
   <div className="result-intro">
    <span className="eyebrow">远征归来 · {r.delve?d.name:rootReplay?(freshRescue?'本趟救援':'缠根余响'):won?'带回一则消息':trial?'拾炭小径':'余火仍记得你'}</span>
-   <h1>{rootReplay?(freshRescue?'第七盏窗灯亮了':'余响已清'):won?'灯还亮着':trial?'试印收尾':r.reason==='death'?'余火接住了你':'暂别这条路'}</h1>
+   <h1>{witness?.title??(rootReplay?(freshRescue?'第七盏窗灯亮了':'余响已清'):won?'灯还亮着':trial?'试印收尾':r.reason==='death'?'余火接住了你':'暂别这条路')}</h1>
    <p>{d.name} · {reason}</p>
    {!trial&&<span className="result-grade" data-outcome={r.reason}>{r.grade}</span>}
+   {witness&&<p className="chapter-witness">{witness.detail}</p>}
    <p className="result-message">{r.delve?<>{r.delve.mode==='endless'?'已抵达第 '+r.delve.wave+' 波。':r.delveScore!==undefined?'每日积分 '+r.delveScore+'。':''}本次带回 {recovered.length} 件遗物。{c.state.run?.events.autoSalvaged?'行囊装满后，额外遗物已分解为材料。':'强化材料已收入行囊。'}</>:rootReplay?replayMessage:won?(c.questText(q.id)||q.report):trial?<>这趟只打了拾炭小径，收获照留，不计再次通关。<br/><span data-root-trial-record={used?'used':'unused'}>{trialOutcome}</span></>:'已获得的经验、烬魂与物品全部保留。回城整备或重开远征，由你决定。'}</p>
    <KeepsakeReturnHint state={c.state} result={r}/>
+   {vaultRecord&&<VaultClearSheet state={c.state} result={r} record={vaultRecord}/>}
   </div>
   <div className="result-detail" style={column}>
    <header style={{flexShrink:0}}><h2>{won?'此行所获':trial?'此行已获':'带回的行囊'}</h2><div className="result-header-actions">
@@ -55,7 +63,7 @@ export function Results({view}:{view:UiState}){
     <div className="result-stats">
      <span>{r.delve?.mode==='endless'?<>抵达波次 <b>{r.delve.wave}</b></>:<>探索房间 <b>{r.visited}/{r.totalRooms}</b></>}</span><span>最高连击 <b>{r.maxCombo}</b></span>
      <span>承受伤害 <b>{num(r.damageTaken)}</b></span>
-     <span>用时 <b>{Math.floor(r.seconds/60)}:{String(Math.floor(r.seconds%60)).padStart(2,'0')}</b></span>
+     <span>用时 <b>{vaultRecord?vaultClearTime(vaultClearMetrics(r).tenths):`${Math.floor(r.seconds/60)}:${String(Math.floor(r.seconds%60)).padStart(2,'0')}`}</b></span>
     </div>
     <div className="loot-list" style={{maxHeight:'none',overflow:'visible'}}>{recovered.map(item=><div key={item.id}><img width="28" height="28" alt="" src={asset('reliquary/'+item.slot+'.webp')}/><b>{gearName(item)}</b></div>)}{Object.entries(r.drops).map(([id,n])=><div key={id}><span>◇</span><b>{content.items[id]?.name||id}</b><em>×{n}</em></div>)}</div>
    </div>
@@ -64,14 +72,14 @@ export function Results({view}:{view:UiState}){
      <div id="result-town-cue" data-result-town-note>
       <strong>{paths.town.title}</strong><p style={cue}>{paths.town.detail}</p>
      </div>
-     <button id="returnTown" className="primary result-route-button" aria-describedby="result-town-cue" onClick={()=>runtime.returnTown()}>回到 {content.towns[r.town].name} <span aria-hidden="true">→</span></button>
+     <button id="returnTown" className={vaultWin?'result-route-button':'primary result-route-button'} aria-describedby="result-town-cue" onClick={()=>runtime.returnTown()}>回到 {content.towns[r.town].name} <span aria-hidden="true">→</span></button>
     </div>
     <div style={choice}>
      <div id="result-retry-cue" data-result-retry-note>
       <strong>{paths.retry.title}</strong><p style={cue}>{paths.retry.detail}</p>
-      {paths.retryAllowed?<p style={cue}>同难度：{paths.difficulty} · 从入口开始{paths.firstTaken?' · 首通奖励不重发':''}</p>:null}
+      {paths.retryAllowed?<p style={cue}>{vaultWin?`本局难度 · ${paths.difficulty}`:<>同难度：{paths.difficulty} · 从入口开始{paths.firstTaken?' · 首通奖励不重发':''}</>}</p>:null}
      </div>
-     <button id="retryDungeon" className="result-route-button" aria-describedby="result-retry-cue" disabled={!paths.retryAllowed} onClick={()=>runtime.retry()}>再次挑战</button>
+     <button id="retryDungeon" className={vaultWin?'primary result-route-button':'result-route-button'} aria-describedby="result-retry-cue" disabled={!paths.retryAllowed} onClick={()=>runtime.retry()}>{vaultWin?'再闯地窟':'再次挑战'}</button>
     </div>
    </footer>
   </div>

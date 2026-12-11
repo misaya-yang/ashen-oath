@@ -1,4 +1,5 @@
 import type {DungeonDefinition, RoomDefinition} from './content';
+import {isSurveyRoom} from './expeditionSurvey';
 
 // Frozen in the expedition at departure. An old save, a first visit or a side
 // contract must never acquire new doors halfway through its story.
@@ -79,8 +80,8 @@ export function storyRoute(base:DungeonDefinition,edition?:typeof HUNT_EDITION):
 // Visiting a new side room cannot quietly raise (or pad) the grade threshold
 // of a normal rerun. A direct hunt completion has its own short itinerary.
 export function gradeRouteCovered(d:DungeonDefinition,path:readonly string[],visited:readonly string[]){
-  if(!d.rooms.some(r=>r.key===HUNT_ROOM))return visited.length>=d.rooms.length-1;
-  if(path.at(-2)===HUNT_ROOM&&path.at(-1)==='chief')return true;
-  const baseCount=d.rooms.length-1;
-  return visited.filter(k=>k!==HUNT_ROOM).length>=baseCount-1;
+  const optional=(key:string)=>key===HUNT_ROOM||isSurveyRoom(key);
+  const baseCount=d.rooms.filter(r=>!optional(r.key)).length;
+  return path.at(-2)===HUNT_ROOM&&path.at(-1)==='chief'||
+    visited.filter(key=>!optional(key)).length>=baseCount-1;
 }
