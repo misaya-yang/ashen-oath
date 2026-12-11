@@ -55,10 +55,17 @@ export function starterSwordContactStrokes(m:StarterSwordContact,now:number,redu
    line(0x4d4167,3.7,[[-15-u*8,8],[0,0],[17+u*10,-6-u*2]],.84),
    line(0xede0f8,1.75,[[-15-u*8,8],[0,0],[17+u*10,-6-u*2]]),
    line(0xaf9bd9,1.44,[[-4,-8],[1,-3],[5,4],[8+u*5,11]],.73)];
-  case 'wave':return [
-   line(0x346974,3.3,[[-11-u*7,-10],[0,-6],[6,0],[0,6],[-11-u*7,10]],.82),
-   line(0xc0f3eb,1.8,[[-11-u*7,-10],[0,-6],[6,0],[0,6],[-11-u*7,10]]),
-   line(0xa4dedc,1.15,[[9,0],[15+u*8,0]],.78)];
+  case 'wave':{
+   // The bow splits to either side of the *resolved* contact. Keep the
+   // dark lip against white target flashes; no target means no split.
+   const curl=(side:number)=>[[1,0],[5+u*4,side*5],[3,side*(11+4*u)],
+     [-5-8*u,side*(15+6*u)],[-13-11*u,side*(15+8*u)]] as const;
+   const far=curl(-1),near=curl(1);
+   return [line(0x143b48,5.5,far,.96),line(0x164250,4.8,near,.92),
+     line(0xabeee1,2.8,far),line(0x62c9cb,2.4,near),
+     line(0xe5ffef,1.8,[[-12-u*12,-16-u*9],[-16-u*15,-19-u*9]],.94),
+     line(0xacf0e8,1.6,[[-9-u*9,17+u*9],[-12-u*12,19+u*11]],.88)];
+  }
  }
 }
 

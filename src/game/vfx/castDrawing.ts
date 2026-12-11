@@ -121,6 +121,16 @@ export function drawHearthField(g:Pen,z:ZoneViewState,settings:VisualSettings):v
     fill(g,[...outer,...lip.slice().reverse()],0x9d442f,opacity*.86);
     fill(g,[...curve(9,t=>edge(t,-1,true)),...curve(9,t=>edge(t,1,true)).reverse()],0xef9656,opacity);
     stroke(g,outer.slice(2,9),1.9,0xffc780,opacity*.88);
+    if(settings.effects&&!settings.reducedFlash){
+      // The hotter core folds up through the darker shell; a traveling
+      // filament and a lifted coal reveal the ascent during the same pulse.
+      const wick=curve(8,t=>edge(.07+.67*t,.58*Math.sin(t*7.8-u*8+jet.offset),true));
+      stroke(g,wick,jet.width*12,0xffcc73,opacity*.89);
+      stroke(g,wick.slice(2,6),1.65,0xfff0aa,opacity*.92);
+      const t=(u*2.3+jet.lag*4)%1,coal=edge(.38+.43*t,Math.sin(8*jet.offset+u*4)*1.16);
+      const lift=3+12*t;
+      stroke(g,[coal,at(coal.x+4*t,coal.y-lift)],1.6,0xffc06c,opacity*(1-t*.5));
+    }
     if(u>.38){
       const c=edge(.81,.25),h=(6+12*dissolve)*(1-dissolve*.38),w=2+.8*lift;
       fill(g,[at(c.x-w,c.y),at(c.x+w*2,c.y-h),at(c.x+w,c.y+h*.29)],0xffbd73,opacity);

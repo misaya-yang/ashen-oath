@@ -1,0 +1,766 @@
+{
+  "before": {
+    "swordsman": {
+      "key": "U",
+      "move": "reed_wave",
+      "relative": {
+        "releaseMs": 116.7,
+        "firstHitMs": 416.7
+      },
+      "hits": [
+        [
+          5,
+          1.0333333333333345,
+          "practice-front",
+          46,
+          476.50493827160494,
+          445,
+          50
+        ],
+        [
+          7,
+          1.4666666666666663,
+          "practice-rear",
+          16,
+          783.4937213472483,
+          445,
+          50
+        ]
+      ],
+      "label": "real input in independent training room, isolated origin",
+      "startingHP": {
+        "practice-front": 100,
+        "practice-rear": 245,
+        "practice-range": 75
+      },
+      "endingHP": {
+        "practice-front": 54,
+        "practice-rear": 229,
+        "practice-range": 75
+      },
+      "travelPx": 724.5,
+      "groundPoint": null,
+      "captured": [
+        {
+          "frame": 1,
+          "p": [
+            176,
+            445,
+            0,
+            1
+          ],
+          "phase": "startup",
+          "cel": "actor:hero_sword:skill_wave:0",
+          "ball": [],
+          "field": [],
+          "stop": 0
+        },
+        {
+          "frame": 9,
+          "p": [
+            176,
+            445,
+            0,
+            1
+          ],
+          "phase": "active",
+          "cel": "actor:hero_sword:skill_wave:3",
+          "ball": [
+            [
+              1,
+              304.00493827160494,
+              445,
+              81.64944633408918,
+              1.0311594202898553,
+              1.0811594202898551
+            ]
+          ],
+          "field": [],
+          "stop": 0
+        },
+        {
+          "frame": 16,
+          "p": [
+            176,
+            445,
+            0,
+            1
+          ],
+          "phase": "recovery",
+          "cel": "actor:hero_sword:skill_wave:3",
+          "ball": [
+            [
+              1,
+              384.50493827160494,
+              445,
+              50,
+              0.9144927536231884,
+              1.0811594202898551
+            ]
+          ],
+          "field": [],
+          "stop": 0
+        },
+        {
+          "frame": 25,
+          "p": [
+            176,
+            445,
+            0,
+            1
+          ],
+          "phase": null,
+          "cel": "actor:hero_sword:idle:0",
+          "ball": [
+            [
+              1,
+              488.00493827160494,
+              445,
+              50,
+              0.7644927536231879,
+              1.0811594202898551
+            ]
+          ],
+          "field": [],
+          "stop": 0.06666666666666667
+        },
+        {
+          "frame": 49,
+          "p": [
+            176,
+            445,
+            0,
+            1
+          ],
+          "phase": null,
+          "cel": "actor:hero_sword:idle:3",
+          "ball": [
+            [
+              1,
+              729.5049382716049,
+              445,
+              50,
+              0.41449275362318716,
+              1.0811594202898551
+            ]
+          ],
+          "field": [],
+          "stop": 0
+        },
+        {
+          "frame": 85,
+          "p": [
+            176,
+            445,
+            0,
+            1
+          ],
+          "phase": null,
+          "cel": "actor:hero_sword:idle:3",
+          "ball": [],
+          "field": [],
+          "stop": 0
+        }
+      ],
+      "errors": [],
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 16384,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+      }
+    },
+    "mage": {
+      "key": "U",
+      "move": "hearth_pillar",
+      "relative": {
+        "releaseMs": 100.0,
+        "firstHitMs": 416.7
+      },
+      "hits": [
+        [
+          6,
+          1.5499999999999994,
+          "practice-front",
+          75,
+          479.81522096792145,
+          445.0146026115795,
+          44
+        ]
+      ],
+      "label": "real input in independent training room, isolated origin",
+      "startingHP": {
+        "practice-front": 100,
+        "practice-rear": 245,
+        "practice-range": 75
+      },
+      "endingHP": {
+        "practice-front": 22,
+        "practice-rear": 245,
+        "practice-range": 75
+      },
+      "travelPx": null,
+      "groundPoint": [
+        516.2151897031562,
+        445.04760597054934
+      ],
+      "captured": [
+        {
+          "frame": 1,
+          "p": [
+            294.3499999999998,
+            445,
+            0,
+            1
+          ],
+          "phase": "startup",
+          "cel": "actor:mage:pillar:0",
+          "ball": [],
+          "field": [],
+          "stop": 0
+        },
+        {
+          "frame": 9,
+          "p": [
+            294.3499999999998,
+            445,
+            0,
+            1
+          ],
+          "phase": "active",
+          "cel": "actor:mage:pillar:2",
+          "ball": [],
+          "field": [
+            [
+              1,
+              516.2151897031562,
+              445.04760597054934,
+              false,
+              0.4366666666666667,
+              0,
+              null
+            ]
+          ],
+          "stop": 0
+        },
+        {
+          "frame": 16,
+          "p": [
+            294.3499999999998,
+            445,
+            0,
+            1
+          ],
+          "phase": "recovery",
+          "cel": "actor:mage:pillar:2",
+          "ball": [],
+          "field": [
+            [
+              1,
+              516.2151897031562,
+              445.04760597054934,
+              false,
+              0.32000000000000006,
+              0,
+              null
+            ]
+          ],
+          "stop": 0
+        },
+        {
+          "frame": 25,
+          "p": [
+            294.3499999999998,
+            445,
+            0,
+            1
+          ],
+          "phase": null,
+          "cel": "actor:mage:idle:0",
+          "ball": [],
+          "field": [
+            [
+              1,
+              516.2151897031562,
+              445.04760597054934,
+              true,
+              0.1866666666666667,
+              0.06666666666666654,
+              null
+            ]
+          ],
+          "stop": 0.18333333333333332
+        },
+        {
+          "frame": 49,
+          "p": [
+            294.3499999999998,
+            445,
+            0,
+            1
+          ],
+          "phase": null,
+          "cel": "actor:mage:idle:0",
+          "ball": [],
+          "field": [
+            [
+              1,
+              516.2151897031562,
+              445.04760597054934,
+              true,
+              0.13250000000000023,
+              0.3374999999999989,
+              null
+            ]
+          ],
+          "stop": 0
+        },
+        {
+          "frame": 85,
+          "p": [
+            294.3499999999998,
+            445,
+            0,
+            1
+          ],
+          "phase": null,
+          "cel": "actor:mage:idle:1",
+          "ball": [],
+          "field": [],
+          "stop": 0
+        }
+      ],
+      "errors": [],
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 16384,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+      }
+    },
+    "whiffChain": {
+      "phases": "startup \u2192 active \u2192 recovery for every J; no positive contacts/hitstop while facing empty ground",
+      "contactCels": [
+        [
+          "actor:v3_hero_sword:ground_1:2",
+          "actor:v3_hero_sword:ground_1:3"
+        ],
+        [
+          "actor:v3_hero_sword:ground_2:4",
+          "actor:v3_hero_sword:ground_2:5"
+        ],
+        [
+          "actor:v3_hero_sword:ground_3:2",
+          "actor:v3_hero_sword:ground_3:3"
+        ],
+        [
+          "actor:v3_hero_sword:ground_4:2",
+          "actor:v3_hero_sword:ground_4:3"
+        ],
+        [
+          "actor:v3_hero_sword:ground_5:3",
+          "actor:v3_hero_sword:ground_5:4"
+        ],
+        [
+          "actor:v3_hero_sword:ground_6:3",
+          "actor:v3_hero_sword:ground_6:4"
+        ]
+      ],
+      "errors": []
+    }
+  },
+  "after": {
+    "swordsman": {
+      "key": "U",
+      "move": "reed_wave",
+      "relative": {
+        "releaseMs": 116.7,
+        "firstHitMs": 416.7
+      },
+      "hits": [
+        [
+          5,
+          1.0333333333333345,
+          "practice-front",
+          46,
+          476.50493827160494,
+          445,
+          50
+        ],
+        [
+          7,
+          1.4666666666666663,
+          "practice-rear",
+          16,
+          783.4937213472483,
+          445,
+          50
+        ]
+      ],
+      "label": "real input in independent training room, isolated origin",
+      "startingHP": {
+        "practice-front": 100,
+        "practice-rear": 245,
+        "practice-range": 75
+      },
+      "endingHP": {
+        "practice-front": 54,
+        "practice-rear": 229,
+        "practice-range": 75
+      },
+      "travelPx": 713.0,
+      "groundPoint": null,
+      "captured": [
+        {
+          "frame": 1,
+          "p": [
+            176,
+            445,
+            0,
+            1
+          ],
+          "phase": "startup",
+          "cel": "actor:hero_sword:charge:2",
+          "ball": [],
+          "field": [],
+          "stop": 0
+        },
+        {
+          "frame": 9,
+          "p": [
+            176,
+            445,
+            0,
+            1
+          ],
+          "phase": "active",
+          "cel": "actor:hero_sword:skill_wave:3",
+          "ball": [
+            [
+              1,
+              304.00493827160494,
+              445,
+              81.64944633408918,
+              1.0311594202898553,
+              1.0811594202898551
+            ]
+          ],
+          "field": [],
+          "stop": 0
+        },
+        {
+          "frame": 16,
+          "p": [
+            176,
+            445,
+            0,
+            1
+          ],
+          "phase": "recovery",
+          "cel": "actor:hero_sword:recover:1",
+          "ball": [
+            [
+              1,
+              384.50493827160494,
+              445,
+              50,
+              0.9144927536231884,
+              1.0811594202898551
+            ]
+          ],
+          "field": [],
+          "stop": 0
+        },
+        {
+          "frame": 25,
+          "p": [
+            176,
+            445,
+            0,
+            1
+          ],
+          "phase": null,
+          "cel": "actor:hero_sword:idle:0",
+          "ball": [
+            [
+              1,
+              488.00493827160494,
+              445,
+              50,
+              0.7644927536231879,
+              1.0811594202898551
+            ]
+          ],
+          "field": [],
+          "stop": 0.06666666666666667
+        },
+        {
+          "frame": 49,
+          "p": [
+            176,
+            445,
+            0,
+            1
+          ],
+          "phase": null,
+          "cel": "actor:hero_sword:idle:3",
+          "ball": [
+            [
+              1,
+              729.5049382716049,
+              445,
+              50,
+              0.41449275362318716,
+              1.0811594202898551
+            ]
+          ],
+          "field": [],
+          "stop": 0
+        },
+        {
+          "frame": 85,
+          "p": [
+            176,
+            445,
+            0,
+            1
+          ],
+          "phase": null,
+          "cel": "actor:hero_sword:idle:3",
+          "ball": [],
+          "field": [],
+          "stop": 0
+        }
+      ],
+      "errors": [],
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 16384,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+      }
+    },
+    "mage": {
+      "key": "U",
+      "move": "hearth_pillar",
+      "relative": {
+        "releaseMs": 100.0,
+        "firstHitMs": 416.7
+      },
+      "hits": [
+        [
+          6,
+          1.566666666666666,
+          "practice-front",
+          75,
+          478.4152212500866,
+          445.01395374783925,
+          44
+        ]
+      ],
+      "label": "real input in independent training room, isolated origin",
+      "startingHP": {
+        "practice-front": 100,
+        "practice-rear": 245,
+        "practice-range": 75
+      },
+      "endingHP": {
+        "practice-front": 22,
+        "practice-rear": 245,
+        "practice-range": 75
+      },
+      "travelPx": null,
+      "groundPoint": [
+        514.8151927020689,
+        445.04549061412837
+      ],
+      "captured": [
+        {
+          "frame": 1,
+          "p": [
+            294.3499999999998,
+            445,
+            0,
+            1
+          ],
+          "phase": "startup",
+          "cel": "actor:mage:charge:1",
+          "ball": [],
+          "field": [],
+          "stop": 0
+        },
+        {
+          "frame": 9,
+          "p": [
+            294.3499999999998,
+            445,
+            0,
+            1
+          ],
+          "phase": "active",
+          "cel": "actor:mage:pillar:2",
+          "ball": [],
+          "field": [
+            [
+              1,
+              514.8151927020689,
+              445.04549061412837,
+              false,
+              0.45333333333333337,
+              0,
+              {
+                "x": 322.17762345678995,
+                "y": 445,
+                "z": 111.1162962962963
+              }
+            ]
+          ],
+          "stop": 0
+        },
+        {
+          "frame": 16,
+          "p": [
+            294.3499999999998,
+            445,
+            0,
+            1
+          ],
+          "phase": "recovery",
+          "cel": "actor:mage:field:1",
+          "ball": [],
+          "field": [
+            [
+              1,
+              514.8151927020689,
+              445.04549061412837,
+              false,
+              0.33666666666666667,
+              0,
+              {
+                "x": 322.17762345678995,
+                "y": 445,
+                "z": 111.1162962962963
+              }
+            ]
+          ],
+          "stop": 0
+        },
+        {
+          "frame": 25,
+          "p": [
+            294.3499999999998,
+            445,
+            0,
+            1
+          ],
+          "phase": null,
+          "cel": "actor:mage:idle:0",
+          "ball": [],
+          "field": [
+            [
+              1,
+              514.8151927020689,
+              445.04549061412837,
+              true,
+              0.1866666666666667,
+              0.06666666666666654,
+              {
+                "x": 322.17762345678995,
+                "y": 445,
+                "z": 111.1162962962963
+              }
+            ]
+          ],
+          "stop": 0.18333333333333332
+        },
+        {
+          "frame": 49,
+          "p": [
+            294.3499999999998,
+            445,
+            0,
+            1
+          ],
+          "phase": null,
+          "cel": "actor:mage:idle:0",
+          "ball": [],
+          "field": [
+            [
+              1,
+              514.8151927020689,
+              445.04549061412837,
+              true,
+              0.12833333333333358,
+              0.35833333333333217,
+              {
+                "x": 322.17762345678995,
+                "y": 445,
+                "z": 111.1162962962963
+              }
+            ]
+          ],
+          "stop": 0
+        },
+        {
+          "frame": 85,
+          "p": [
+            294.3499999999998,
+            445,
+            0,
+            1
+          ],
+          "phase": null,
+          "cel": "actor:mage:idle:1",
+          "ball": [],
+          "field": [],
+          "stop": 0
+        }
+      ],
+      "errors": [],
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 16384,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+      }
+    },
+    "whiffChain": {
+      "phases": "startup \u2192 active \u2192 recovery for every J; no positive contacts/hitstop while facing empty ground",
+      "contactCels": [
+        [
+          "actor:v3_hero_sword:ground_1:2",
+          "actor:v3_hero_sword:ground_1:3"
+        ],
+        [
+          "actor:v3_hero_sword:ground_2:4",
+          "actor:v3_hero_sword:ground_2:5"
+        ],
+        [
+          "actor:v3_hero_sword:ground_3:2",
+          "actor:v3_hero_sword:ground_3:3"
+        ],
+        [
+          "actor:v3_hero_sword:ground_4:2",
+          "actor:v3_hero_sword:ground_4:3"
+        ],
+        [
+          "actor:v3_hero_sword:ground_5:3",
+          "actor:v3_hero_sword:ground_5:4"
+        ],
+        [
+          "actor:v3_hero_sword:ground_6:3",
+          "actor:v3_hero_sword:ground_6:4"
+        ]
+      ],
+      "errors": []
+    }
+  }
+}

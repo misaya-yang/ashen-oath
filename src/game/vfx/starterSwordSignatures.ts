@@ -195,6 +195,14 @@ export function drawLiveStarterWave(air:G,shot:ProjectileViewState,reducedFlash:
     strip(air,top,samples(17,u=>flank(u,.12-.28*Math.cos(u*6.9-age*5))),0x429bb0,a*.93);
     ink(air,top,2.4,0xa0f3e5,a*.98);
     ink(air,samples(13,u=>flank(.11+.84*u,.53)),1.55,0x71cdd3,a*.87);
+    // Refraction runs along the wet skin while the darker belly rolls
+    // underneath. Broken strokes, not an opaque silhouette mask.
+    if(!reducedFlash){
+      for(let k=0;k<5;k++){
+        const start=.06+.162*k,glint=samples(5,j=>flank(start+j*.118,-.53+.39*Math.sin(j*pi+k-age*5)));
+        ink(air,glint,k%2?1.2:2.0,k%2?0xd0f9eb:0x80dfd9,a*(k%2?.83:.66));
+      }
+    }
     if(!shot.manualLane){
       const q=(x:number,y:number)=>at(Math.max(-tail,x*height),y*height);
       const tooth=.038+.035*Math.sin(age*17);
