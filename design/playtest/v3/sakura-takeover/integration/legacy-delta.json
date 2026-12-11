@@ -1,0 +1,16 @@
+{
+  "baseline": {
+    "numTotalTests": 1138,
+    "numPassedTests": 401,
+    "numFailedTests": 732,
+    "numPendingTests": 5
+  },
+  "candidate": {
+    "numTotalTests": 1138,
+    "numPassedTests": 401,
+    "numFailedTests": 732,
+    "numPendingTests": 5
+  },
+  "newly_failed": [],
+  "recovered": []
+}
