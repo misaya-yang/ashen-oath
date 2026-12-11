@@ -6,6 +6,12 @@ import {runtime,type UiState} from '../game/Runtime';
 import type {Difficulty} from '../shared/types';
 import {asset} from './components';
 
+const fieldIntel={
+ tidalwell:{room:'盐闸夹道',cue:'闸响先看脚下的潮线。没必要硬吃：换到干道、跃过水线，或面向潮来方向架住。'},
+ bonepass:{room:'埋旗雪沟',cue:'霜祭者牵着前锋的庇护。先打断祭者，或让前锋离开牵线，再回身打。'},
+};
+
+
 export function WorldMap({view}:{view:UiState}){
  const c=runtime.campaign!,state=view.campaign!;
  const [vault,setVault]=useState(false);
@@ -15,6 +21,7 @@ export function WorldMap({view}:{view:UiState}){
  useEffect(()=>{closeButton.current?.focus({preventScroll:true});},[]);
  const d=content.dungeons[selected],q=content.quests[d.mission],region=content.regions[d.region];
  const allowed=c.canEnter(d.id),stage=c.missionStatus(q.id),brief=c.expeditionBrief(d.id),host=content.npcs[q.host].name;
+ const intel=allowed&&Object.hasOwn(fieldIntel,d.id)?fieldIntel[d.id as keyof typeof fieldIntel]:null;
  const hunt=unlockedHunt(d.id,state),huntGate=hunt&&d.rooms.find(r=>r.key===hunt.from);
  const changedDifficulty=difficulty!==state.difficulty,difficultyName=content.difficulties[difficulty].name;
  const nextStep=stage==='complete'?'委托已交付。可再次远征，首通奖励不会重复发放。'
@@ -44,6 +51,7 @@ export function WorldMap({view}:{view:UiState}){
     {brief?<div className="mission-note" aria-label="支路近况"><b>{brief.title}</b><p>{brief.detail}</p></div>:<p>{d.hook}</p>}
     <dl><div><dt>推荐誓阶</dt><dd>Lv.{d.level}</dd></div><div><dt>房间</dt><dd>{d.rooms.length} 间{hunt?' ＋ 1 间追猎':d.rooms.some(r=>r.optional)?' · 可选支路':' · 事件与战斗'}</dd></div><div><dt>驻地</dt><dd>{content.towns[d.town].name}</dd></div><div><dt>首次寻获</dt><dd>{content.items[d.firstItem]?.name}{state.claims['first:'+d.id]?'（已领）':''}</dd></div></dl>
     {hunt&&huntGate&&<div className="mission-note" aria-label="回程追猎"><small>回程追猎 · 可选</small><b>{hunt.title}</b><p>在{huntGate.name}走下门；上门仍是旧路。{hunt.cue}</p><p>清敌后拆匣取{content.items[d.salvage].name} ×{state.claims[huntClaim(d.id)]?1:2}，或直接进首领房。</p></div>}
+    {intel&&<div className="mission-note" aria-label="房间战报" data-field-intel={d.id}><small>斥候短报</small><b>{intel.room}</b><p>{intel.cue}</p></div>}
     <div className="mission-note"><small>委托 · {host}</small><b>{q.title}</b><p>{nextStep}</p></div>
     </div>
     <div className="dungeon-actions">
