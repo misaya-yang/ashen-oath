@@ -1,0 +1,825 @@
+{
+  "baseline": "96f0bc4",
+  "candidate": "fc08bcb",
+  "gpu": {
+    "phaser": "4.2.1",
+    "type": 2,
+    "webgl": true,
+    "maxTextureSize": 16384,
+    "maxTextures": 4,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+  },
+  "core_sequence": [
+    "before-drill-1",
+    "final-drill-1",
+    "final-drill-2",
+    "before-drill-2",
+    "before-campaign-1",
+    "final-campaign-1"
+  ],
+  "runs": {
+    "before-drill-1": {
+      "raf_intervals": 340,
+      "raf_p95_ms": 16.8,
+      "raf_max_ms": 16.8,
+      "raf_gt20_ms": 0,
+      "hits": 11,
+      "primary_hits": 3,
+      "stop_active_samples": 61,
+      "confirmed_frozen_intervals": 61,
+      "running_slow_samples": 48,
+      "sim_elapsed_s": 4.05,
+      "input2_during_stop": 4,
+      "input2_to_action2_wall_ms": 117.7,
+      "action1_to_action2_wall_ms": 198.4,
+      "contact1_to_action2_wall_ms": 130.6,
+      "contact1_to_action2_sim_ticks": 4,
+      "same_target_j1_j2_damage": [
+        23,
+        26
+      ],
+      "raster_fillText": 32,
+      "text_redraws": 32,
+      "label_gpu_uploads": 32,
+      "errors": [],
+      "wall_elapsed_s": 5.6664,
+      "hit_receipts": [
+        {
+          "move": "ground_1",
+          "target": "practice-front",
+          "amount": 23,
+          "feel": "light",
+          "sim_s": 1.9833,
+          "stop_frames_at_drain": 4,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "ground_2",
+          "target": "practice-front",
+          "amount": 26,
+          "feel": "light",
+          "sim_s": 2.1167,
+          "stop_frames_at_drain": 4,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "reed_wave",
+          "target": "practice-front",
+          "amount": 46,
+          "feel": "break",
+          "sim_s": 2.25,
+          "stop_frames_at_drain": 12,
+          "remaining_slow_ms_at_drain": 250
+        },
+        {
+          "move": "ground_1",
+          "target": "practice-front",
+          "amount": 5,
+          "feel": "light",
+          "sim_s": 2.4167,
+          "stop_frames_at_drain": 4,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "reed_wave",
+          "target": "practice-rear",
+          "amount": 16,
+          "feel": "guard",
+          "sim_s": 2.5667,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "returning_wave",
+          "target": "practice-rear",
+          "amount": 24,
+          "feel": "guard",
+          "sim_s": 2.8833,
+          "stop_frames_at_drain": 3,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "reed_wave",
+          "target": "practice-range",
+          "amount": 46,
+          "feel": "break",
+          "sim_s": 2.9,
+          "stop_frames_at_drain": 12,
+          "remaining_slow_ms_at_drain": 250
+        },
+        {
+          "move": "returning_wave",
+          "target": "practice-rear",
+          "amount": 54,
+          "feel": "break",
+          "sim_s": 3.6833,
+          "stop_frames_at_drain": 12,
+          "remaining_slow_ms_at_drain": 250
+        },
+        {
+          "move": "swallow_blades",
+          "target": "practice-rear",
+          "amount": 22,
+          "feel": "light",
+          "sim_s": 3.7667,
+          "stop_frames_at_drain": 4,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "swallow_blades",
+          "target": "practice-rear",
+          "amount": 22,
+          "feel": "light",
+          "sim_s": 3.9167,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "swallow_blades",
+          "target": "practice-rear",
+          "amount": 22,
+          "feel": "light",
+          "sim_s": 4.1,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        }
+      ],
+      "raw_trace_sha256": "786e428841cfa6f21e32d2d371ce82a497f6529e0e3c15b97eef1ff858ea8c11"
+    },
+    "final-drill-1": {
+      "raf_intervals": 338,
+      "raf_p95_ms": 16.8,
+      "raf_max_ms": 16.8,
+      "raf_gt20_ms": 0,
+      "hits": 9,
+      "primary_hits": 3,
+      "stop_active_samples": 15,
+      "confirmed_frozen_intervals": 15,
+      "running_slow_samples": 0,
+      "sim_elapsed_s": 5.3667,
+      "input2_during_stop": 2,
+      "input2_to_action2_wall_ms": 86.6,
+      "action1_to_action2_wall_ms": 166.0,
+      "contact1_to_action2_wall_ms": 98.2,
+      "contact1_to_action2_sim_ticks": 4,
+      "same_target_j1_j2_damage": [
+        23,
+        26
+      ],
+      "raster_fillText": 0,
+      "text_redraws": 0,
+      "label_gpu_uploads": 0,
+      "errors": [],
+      "wall_elapsed_s": 5.6331,
+      "hit_receipts": [
+        {
+          "move": "ground_1",
+          "target": "practice-front",
+          "amount": 23,
+          "feel": "light",
+          "sim_s": 2.0333,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "ground_2",
+          "target": "practice-front",
+          "amount": 26,
+          "feel": "light",
+          "sim_s": 2.1667,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "reed_wave",
+          "target": "practice-front",
+          "amount": 46,
+          "feel": "break",
+          "sim_s": 2.3,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "ground_1",
+          "target": "practice-front",
+          "amount": 5,
+          "feel": "light",
+          "sim_s": 2.4667,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "reed_wave",
+          "target": "practice-rear",
+          "amount": 16,
+          "feel": "guard",
+          "sim_s": 2.6,
+          "stop_frames_at_drain": 1,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "reed_wave",
+          "target": "practice-range",
+          "amount": 46,
+          "feel": "break",
+          "sim_s": 2.9333,
+          "stop_frames_at_drain": 1,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "returning_wave",
+          "target": "practice-rear",
+          "amount": 24,
+          "feel": "guard",
+          "sim_s": 3.15,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "returning_wave",
+          "target": "practice-range",
+          "amount": 29,
+          "feel": "light",
+          "sim_s": 3.6167,
+          "stop_frames_at_drain": 1,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "ashen_step",
+          "target": "practice-rear",
+          "amount": 5,
+          "feel": "guard",
+          "sim_s": 3.7167,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        }
+      ],
+      "raw_trace_sha256": "a071ed8ffc98c6d2beeae863999ceb5ccb8b3251718ceceddc68e766d47e6a7a"
+    },
+    "final-drill-2": {
+      "raf_intervals": 329,
+      "raf_p95_ms": 16.7,
+      "raf_max_ms": 16.8,
+      "raf_gt20_ms": 0,
+      "hits": 9,
+      "primary_hits": 3,
+      "stop_active_samples": 15,
+      "confirmed_frozen_intervals": 15,
+      "running_slow_samples": 0,
+      "sim_elapsed_s": 5.2167,
+      "input2_during_stop": 2,
+      "input2_to_action2_wall_ms": 92.3,
+      "action1_to_action2_wall_ms": 149.3,
+      "contact1_to_action2_wall_ms": 99.0,
+      "contact1_to_action2_sim_ticks": 4,
+      "same_target_j1_j2_damage": [
+        23,
+        26
+      ],
+      "raster_fillText": 0,
+      "text_redraws": 0,
+      "label_gpu_uploads": 0,
+      "errors": [],
+      "wall_elapsed_s": 5.4831,
+      "hit_receipts": [
+        {
+          "move": "ground_1",
+          "target": "practice-front",
+          "amount": 23,
+          "feel": "light",
+          "sim_s": 1.9,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "ground_2",
+          "target": "practice-front",
+          "amount": 26,
+          "feel": "light",
+          "sim_s": 2.0333,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "reed_wave",
+          "target": "practice-front",
+          "amount": 46,
+          "feel": "break",
+          "sim_s": 2.1667,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "ground_1",
+          "target": "practice-front",
+          "amount": 5,
+          "feel": "light",
+          "sim_s": 2.3333,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "reed_wave",
+          "target": "practice-rear",
+          "amount": 16,
+          "feel": "guard",
+          "sim_s": 2.4833,
+          "stop_frames_at_drain": 1,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "reed_wave",
+          "target": "practice-range",
+          "amount": 46,
+          "feel": "break",
+          "sim_s": 2.8167,
+          "stop_frames_at_drain": 1,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "returning_wave",
+          "target": "practice-rear",
+          "amount": 24,
+          "feel": "guard",
+          "sim_s": 3.0333,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "returning_wave",
+          "target": "practice-range",
+          "amount": 29,
+          "feel": "light",
+          "sim_s": 3.5,
+          "stop_frames_at_drain": 1,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "ashen_step",
+          "target": "practice-rear",
+          "amount": 5,
+          "feel": "guard",
+          "sim_s": 3.5167,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        }
+      ],
+      "raw_trace_sha256": "4bdedce28a254c6b39e51be49bb11e7b1e0017a7019d87fb32fba58887c67016"
+    },
+    "before-drill-2": {
+      "raf_intervals": 330,
+      "raf_p95_ms": 16.7,
+      "raf_max_ms": 16.8,
+      "raf_gt20_ms": 0,
+      "hits": 11,
+      "primary_hits": 3,
+      "stop_active_samples": 61,
+      "confirmed_frozen_intervals": 61,
+      "running_slow_samples": 48,
+      "sim_elapsed_s": 3.8833,
+      "input2_during_stop": 4,
+      "input2_to_action2_wall_ms": 122.4,
+      "action1_to_action2_wall_ms": 199.5,
+      "contact1_to_action2_wall_ms": 131.7,
+      "contact1_to_action2_sim_ticks": 4,
+      "same_target_j1_j2_damage": [
+        23,
+        26
+      ],
+      "raster_fillText": 32,
+      "text_redraws": 32,
+      "label_gpu_uploads": 32,
+      "errors": [],
+      "wall_elapsed_s": 5.4997,
+      "hit_receipts": [
+        {
+          "move": "ground_1",
+          "target": "practice-front",
+          "amount": 23,
+          "feel": "light",
+          "sim_s": 1.9667,
+          "stop_frames_at_drain": 4,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "ground_2",
+          "target": "practice-front",
+          "amount": 26,
+          "feel": "light",
+          "sim_s": 2.1,
+          "stop_frames_at_drain": 4,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "reed_wave",
+          "target": "practice-front",
+          "amount": 46,
+          "feel": "break",
+          "sim_s": 2.2333,
+          "stop_frames_at_drain": 12,
+          "remaining_slow_ms_at_drain": 250
+        },
+        {
+          "move": "ground_1",
+          "target": "practice-front",
+          "amount": 5,
+          "feel": "light",
+          "sim_s": 2.4,
+          "stop_frames_at_drain": 4,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "reed_wave",
+          "target": "practice-rear",
+          "amount": 16,
+          "feel": "guard",
+          "sim_s": 2.55,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "returning_wave",
+          "target": "practice-rear",
+          "amount": 24,
+          "feel": "guard",
+          "sim_s": 2.8667,
+          "stop_frames_at_drain": 3,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "reed_wave",
+          "target": "practice-range",
+          "amount": 46,
+          "feel": "break",
+          "sim_s": 2.8833,
+          "stop_frames_at_drain": 12,
+          "remaining_slow_ms_at_drain": 250
+        },
+        {
+          "move": "returning_wave",
+          "target": "practice-rear",
+          "amount": 54,
+          "feel": "break",
+          "sim_s": 3.6667,
+          "stop_frames_at_drain": 12,
+          "remaining_slow_ms_at_drain": 250
+        },
+        {
+          "move": "swallow_blades",
+          "target": "practice-rear",
+          "amount": 22,
+          "feel": "light",
+          "sim_s": 3.75,
+          "stop_frames_at_drain": 4,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "swallow_blades",
+          "target": "practice-rear",
+          "amount": 22,
+          "feel": "light",
+          "sim_s": 3.9,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "swallow_blades",
+          "target": "practice-rear",
+          "amount": 22,
+          "feel": "light",
+          "sim_s": 4.0833,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        }
+      ],
+      "raw_trace_sha256": "0a58d9ddae1388aeafdc5d4d0deb84f2f7f1f61158c549b26d889dc23adf110c"
+    },
+    "before-campaign-1": {
+      "raf_intervals": 307,
+      "raf_p95_ms": 16.7,
+      "raf_max_ms": 16.8,
+      "raf_gt20_ms": 0,
+      "hits": 6,
+      "primary_hits": 3,
+      "stop_active_samples": 42,
+      "confirmed_frozen_intervals": 42,
+      "running_slow_samples": 32,
+      "sim_elapsed_s": 4.0167,
+      "input2_during_stop": 4,
+      "input2_to_action2_wall_ms": 73.6,
+      "action1_to_action2_wall_ms": 214.6,
+      "contact1_to_action2_wall_ms": 81.0,
+      "contact1_to_action2_sim_ticks": 1,
+      "same_target_j1_j2_damage": [
+        23,
+        26
+      ],
+      "raster_fillText": 14,
+      "text_redraws": 14,
+      "label_gpu_uploads": 14,
+      "errors": [],
+      "wall_elapsed_s": 5.1164,
+      "hit_receipts": [
+        {
+          "move": "ground_1",
+          "target": "path/mob0",
+          "amount": 23,
+          "feel": "light",
+          "sim_s": 1.5167,
+          "stop_frames_at_drain": 4,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "ground_2",
+          "target": "path/mob0",
+          "amount": 26,
+          "feel": "break",
+          "sim_s": 1.6,
+          "stop_frames_at_drain": 12,
+          "remaining_slow_ms_at_drain": 250
+        },
+        {
+          "move": "ground_2",
+          "target": "path/mob1",
+          "amount": 26,
+          "feel": "light",
+          "sim_s": 1.6,
+          "stop_frames_at_drain": 12,
+          "remaining_slow_ms_at_drain": 250
+        },
+        {
+          "move": "cinder_slash",
+          "target": "path/mob0",
+          "amount": 51,
+          "feel": "heavy",
+          "sim_s": 1.7333,
+          "stop_frames_at_drain": 8,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "cinder_slash",
+          "target": "path/mob1",
+          "amount": 53,
+          "feel": "break",
+          "sim_s": 1.7833,
+          "stop_frames_at_drain": 12,
+          "remaining_slow_ms_at_drain": 250
+        },
+        {
+          "move": "sky_break",
+          "target": "path/mob1",
+          "amount": 21,
+          "feel": "launch",
+          "sim_s": 2.05,
+          "stop_frames_at_drain": 6,
+          "remaining_slow_ms_at_drain": 0
+        }
+      ],
+      "raw_trace_sha256": "b5ff65f8255622da2c295587138b339fbbd2998fcd87eab64b1303be0a5fa43c"
+    },
+    "final-campaign-1": {
+      "raf_intervals": 307,
+      "raf_p95_ms": 16.7,
+      "raf_max_ms": 16.8,
+      "raf_gt20_ms": 0,
+      "hits": 3,
+      "primary_hits": 2,
+      "stop_active_samples": 12,
+      "confirmed_frozen_intervals": 12,
+      "running_slow_samples": 0,
+      "sim_elapsed_s": 4.9,
+      "input2_during_stop": 2,
+      "input2_to_action2_wall_ms": 56.9,
+      "action1_to_action2_wall_ms": 181.6,
+      "contact1_to_action2_wall_ms": 64.8,
+      "contact1_to_action2_sim_ticks": 1,
+      "same_target_j1_j2_damage": [
+        23,
+        26
+      ],
+      "raster_fillText": 0,
+      "text_redraws": 0,
+      "label_gpu_uploads": 0,
+      "errors": [],
+      "wall_elapsed_s": 5.1165,
+      "hit_receipts": [
+        {
+          "move": "ground_1",
+          "target": "path/mob0",
+          "amount": 23,
+          "feel": "light",
+          "sim_s": 1.5833,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "ground_2",
+          "target": "path/mob0",
+          "amount": 26,
+          "feel": "break",
+          "sim_s": 1.6667,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "cinder_slash",
+          "target": "path/mob0",
+          "amount": 51,
+          "feel": "heavy",
+          "sim_s": 1.8167,
+          "stop_frames_at_drain": 8,
+          "remaining_slow_ms_at_drain": 0
+        }
+      ],
+      "raw_trace_sha256": "9d6e49e8a107192aebbe5274cacdb9641c2c26f06f69bbc566e60042f05780f6"
+    }
+  },
+  "secondary_validation_runs": {
+    "final-campaign-2": {
+      "raf_intervals": 305,
+      "raf_p95_ms": 16.7,
+      "raf_max_ms": 16.8,
+      "raf_gt20_ms": 0,
+      "hits": 6,
+      "primary_hits": 4,
+      "stop_active_samples": 15,
+      "confirmed_frozen_intervals": 15,
+      "running_slow_samples": 0,
+      "sim_elapsed_s": 4.8333,
+      "input2_during_stop": 2,
+      "input2_to_action2_wall_ms": 45.6,
+      "action1_to_action2_wall_ms": 182.8,
+      "contact1_to_action2_wall_ms": 49.3,
+      "contact1_to_action2_sim_ticks": 1,
+      "same_target_j1_j2_damage": [
+        23,
+        26
+      ],
+      "raster_fillText": 0,
+      "text_redraws": 0,
+      "label_gpu_uploads": 0,
+      "errors": [],
+      "wall_elapsed_s": 5.0832,
+      "hit_receipts": [
+        {
+          "move": "ground_1",
+          "target": "path/mob0",
+          "amount": 23,
+          "feel": "light",
+          "sim_s": 1.55,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "ground_2",
+          "target": "path/mob0",
+          "amount": 26,
+          "feel": "break",
+          "sim_s": 1.6333,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "ground_2",
+          "target": "path/mob1",
+          "amount": 26,
+          "feel": "light",
+          "sim_s": 1.6333,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "cinder_slash",
+          "target": "path/mob0",
+          "amount": 51,
+          "feel": "heavy",
+          "sim_s": 1.8,
+          "stop_frames_at_drain": 8,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "cinder_slash",
+          "target": "path/mob1",
+          "amount": 53,
+          "feel": "break",
+          "sim_s": 1.8333,
+          "stop_frames_at_drain": 1,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "ground_1",
+          "target": "path/mob1",
+          "amount": 21,
+          "feel": "light",
+          "sim_s": 2.05,
+          "stop_frames_at_drain": 2,
+          "remaining_slow_ms_at_drain": 0
+        }
+      ],
+      "raw_trace_sha256": "3a8b2d18d819cf14e44453d89d51d05a853f6db8c0c45537963ffc3c674418fd"
+    },
+    "before-campaign-2": {
+      "raf_intervals": 308,
+      "raf_p95_ms": 16.8,
+      "raf_max_ms": 16.8,
+      "raf_gt20_ms": 0,
+      "hits": 6,
+      "primary_hits": 3,
+      "stop_active_samples": 42,
+      "confirmed_frozen_intervals": 42,
+      "running_slow_samples": 33,
+      "sim_elapsed_s": 4.0167,
+      "input2_during_stop": 3,
+      "input2_to_action2_wall_ms": 79.0,
+      "action1_to_action2_wall_ms": 216.7,
+      "contact1_to_action2_wall_ms": 83.0,
+      "contact1_to_action2_sim_ticks": 1,
+      "same_target_j1_j2_damage": [
+        23,
+        26
+      ],
+      "raster_fillText": 14,
+      "text_redraws": 14,
+      "label_gpu_uploads": 14,
+      "errors": [],
+      "wall_elapsed_s": 5.1331,
+      "hit_receipts": [
+        {
+          "move": "ground_1",
+          "target": "path/mob0",
+          "amount": 23,
+          "feel": "light",
+          "sim_s": 1.5333,
+          "stop_frames_at_drain": 4,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "ground_2",
+          "target": "path/mob0",
+          "amount": 26,
+          "feel": "break",
+          "sim_s": 1.6167,
+          "stop_frames_at_drain": 12,
+          "remaining_slow_ms_at_drain": 250
+        },
+        {
+          "move": "ground_2",
+          "target": "path/mob1",
+          "amount": 26,
+          "feel": "light",
+          "sim_s": 1.6167,
+          "stop_frames_at_drain": 12,
+          "remaining_slow_ms_at_drain": 250
+        },
+        {
+          "move": "cinder_slash",
+          "target": "path/mob0",
+          "amount": 51,
+          "feel": "heavy",
+          "sim_s": 1.75,
+          "stop_frames_at_drain": 8,
+          "remaining_slow_ms_at_drain": 0
+        },
+        {
+          "move": "cinder_slash",
+          "target": "path/mob1",
+          "amount": 53,
+          "feel": "break",
+          "sim_s": 1.8,
+          "stop_frames_at_drain": 12,
+          "remaining_slow_ms_at_drain": 250
+        },
+        {
+          "move": "sky_break",
+          "target": "path/mob1",
+          "amount": 21,
+          "feel": "launch",
+          "sim_s": 2.0667,
+          "stop_frames_at_drain": 6,
+          "remaining_slow_ms_at_drain": 0
+        }
+      ],
+      "raw_trace_sha256": "803b87ba744a4eb33645d45c59aed4a64904ac349aedcc21e3c8b6495f5b3ae1"
+    }
+  },
+  "proof_labels": {
+    "before": {
+      "type": "Text",
+      "text": "23",
+      "x": 410.53003265052985,
+      "y": 287.9633343336431,
+      "w": 37.12512000000001,
+      "h": 38.42334065093995,
+      "zoom": 1.25
+    },
+    "final": {
+      "type": "BitmapText",
+      "text": "23",
+      "x": 410.7372635967741,
+      "y": 287.96333627114313,
+      "w": 31.045870399058952,
+      "h": 34.17198545454546,
+      "zoom": 1.25
+    }
+  }
+}
