@@ -16,11 +16,12 @@ const specifications={
  'sevenbridge/ford':[8,12,3,0,1],'sevenbridge/cages':[4,6,2,0,0]
 } as const;
 
-it('FR5.1 explicitly classifies all 30 ordinary enemies and no boss',()=>{
+it('FR5.1 explicitly classifies all 34 ordinary enemies and no boss',()=>{
   expect(validateContent()).toEqual([]);
   const common=Object.values(content.enemies).filter(e=>!e.boss);
-  expect(common).toHaveLength(30);
-  expect(common.filter(e=>['grunt','ranged','elite'].includes(e.tier??''))).toHaveLength(30);
+  expect(common).toHaveLength(34);
+  expect(common.filter(e=>['ember_pot','wick_choirmaster','moon_fork','flag_buckler'].includes(e.id)).map(e=>e.id).sort()).toEqual(['ember_pot','flag_buckler','moon_fork','wick_choirmaster']);
+  expect(common.filter(e=>['grunt','ranged','elite'].includes(e.tier??''))).toHaveLength(34);
   for(const e of Object.values(content.bosses))expect(e.tier).toBeUndefined();
 });
 
