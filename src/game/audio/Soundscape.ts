@@ -325,12 +325,9 @@ export class Soundscape{
       const key=e.type+':'+(e.phase||'')+':'+(e.element||'')+':'+(e.actorId||'')+':'+kind;
       if(e.time-(this.last.get(key)??-9)<.033)continue;
       this.last.set(key,e.time);
-      if(e.actorId==='player'&&e.moveId==='reed_wave'){
-        if(e.type==='action'&&e.phase==='strike')continue;
-        if(e.type==='projectile'&&e.phase==='release'&&e.data?.manualLane!==true){
-          this.rustle(830,3280,.095,.117,1.46);this.note(682,448,.104,.037,'sine');continue;
-        }
-      }
+      // One physical blade release, one voice; its original wind-cut note
+      // (and the distinct manually steered variant) belongs to the projectile below.
+      if(e.actorId==='player'&&e.moveId==='reed_wave'&&e.type==='action'&&e.phase==='strike')continue;
       if(e.actorId==='player'&&e.moveId==='hearth_pillar'){
         if(e.type==='action'&&e.phase==='start'){this.rustle(428,1255,.092,.072,.83);continue;}
         if(e.type==='action'&&e.phase==='strike')continue;
