@@ -1,0 +1,50 @@
+{
+  "Brazier": {
+    "before": {
+      "screenCrop": [
+        835,
+        187,
+        960,
+        271
+      ],
+      "changedAbove2": 0,
+      "pixels": 10500,
+      "meanAbsLumaChannelDifference": 0.0
+    },
+    "after": {
+      "screenCrop": [
+        913,
+        127,
+        1070,
+        232
+      ],
+      "changedAbove2": 9803,
+      "pixels": 16485,
+      "meanAbsLumaChannelDifference": 7.632
+    }
+  },
+  "Ragged banner": {
+    "before": {
+      "screenCrop": [
+        404,
+        86,
+        539,
+        158
+      ],
+      "changedAbove2": 0,
+      "pixels": 9720,
+      "meanAbsLumaChannelDifference": 0.0
+    },
+    "after": {
+      "screenCrop": [
+        375,
+        2,
+        544,
+        92
+      ],
+      "changedAbove2": 6161,
+      "pixels": 15210,
+      "meanAbsLumaChannelDifference": 4.885
+    }
+  }
+}

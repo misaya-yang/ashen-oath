@@ -1,0 +1,1156 @@
+{
+  "before": {
+    "fresh": {
+      "sanctuary-w": {
+        "scene": "Town",
+        "t": 0.5166666666666666,
+        "training": false,
+        "room": null,
+        "town": "sanctuary",
+        "state": {
+          "x": 282,
+          "y": 445,
+          "z": 0,
+          "hp": 220,
+          "dir": 1
+        },
+        "cel": "town_idle",
+        "hand": {
+          "x": 266.4691358024691,
+          "y": 369.6296296296296
+        },
+        "tip": {
+          "x": 326.30864197530866,
+          "y": 418.5061728395062
+        },
+        "boss": [],
+        "camera": null,
+        "paused": false,
+        "interaction": {
+          "kind": "npc",
+          "id": "keeper",
+          "name": "守火人·璃灯",
+          "x": 344,
+          "y": 438
+        }
+      },
+      "sanctuary-breath": {
+        "scene": "Town",
+        "t": 1.0000000000000013,
+        "training": false,
+        "room": null,
+        "town": "sanctuary",
+        "state": {
+          "x": 282,
+          "y": 445,
+          "z": 0,
+          "hp": 220,
+          "dir": 1
+        },
+        "cel": "town_idle",
+        "hand": {
+          "x": 266.4691358024691,
+          "y": 369.6296296296296
+        },
+        "tip": {
+          "x": 326.30864197530866,
+          "y": 418.5061728395062
+        },
+        "boss": [],
+        "camera": null,
+        "paused": false,
+        "interaction": {
+          "kind": "npc",
+          "id": "keeper",
+          "name": "守火人·璃灯",
+          "x": 344,
+          "y": 438
+        }
+      },
+      "sanctuary-e": {
+        "scene": "Town",
+        "t": 4.166666666666657,
+        "training": false,
+        "room": null,
+        "town": "sanctuary",
+        "state": {
+          "x": 1049.6151208392691,
+          "y": 452.0668251711783,
+          "z": 0,
+          "hp": 220,
+          "dir": 1
+        },
+        "cel": "town_idle",
+        "hand": {
+          "x": 1034.9978368886518,
+          "y": 376.2396646773512
+        },
+        "tip": {
+          "x": 1093.9237628145777,
+          "y": 425.5729980106845
+        },
+        "boss": [],
+        "camera": null,
+        "paused": false,
+        "interaction": {
+          "kind": "npc",
+          "id": "smith",
+          "name": "失臂铁匠·索恩",
+          "x": 975,
+          "y": 421
+        }
+      },
+      "path": {
+        "scene": "Dungeon",
+        "t": 0.7000000000000005,
+        "training": false,
+        "room": "path",
+        "town": "sanctuary",
+        "state": {
+          "x": 176,
+          "y": 445,
+          "z": 0,
+          "hp": 220,
+          "dir": 1
+        },
+        "cel": "idle",
+        "hand": {
+          "x": 161.3827160493827,
+          "y": 369.17283950617286
+        },
+        "tip": {
+          "x": 220.30864197530863,
+          "y": 418.5061728395062
+        },
+        "boss": [
+          [
+            "path/mob0",
+            100
+          ],
+          [
+            "path/mob1",
+            100
+          ],
+          [
+            "path/mob2",
+            78
+          ]
+        ],
+        "camera": null,
+        "paused": false,
+        "interaction": null
+      },
+      "path-breath": {
+        "scene": "Dungeon",
+        "t": 1.4333333333333331,
+        "training": false,
+        "room": "path",
+        "town": "sanctuary",
+        "state": {
+          "x": 176,
+          "y": 445,
+          "z": 0,
+          "hp": 220,
+          "dir": 1
+        },
+        "cel": "idle",
+        "hand": {
+          "x": 160.92592592592592,
+          "y": 370.08641975308643
+        },
+        "tip": {
+          "x": 219.85185185185185,
+          "y": 418.04938271604937
+        },
+        "boss": [
+          [
+            "path/mob0",
+            100
+          ],
+          [
+            "path/mob1",
+            100
+          ],
+          [
+            "path/mob2",
+            78
+          ]
+        ],
+        "camera": null,
+        "paused": false,
+        "interaction": null
+      },
+      "kiln": {
+        "scene": "Dungeon",
+        "t": 0.5833333333333335,
+        "training": false,
+        "room": "kiln",
+        "town": "sanctuary",
+        "state": {
+          "x": 176,
+          "y": 445,
+          "z": 0,
+          "hp": 202,
+          "dir": 1
+        },
+        "cel": "idle",
+        "hand": {
+          "x": 160.46913580246914,
+          "y": 369.6296296296296
+        },
+        "tip": {
+          "x": 220.30864197530863,
+          "y": 418.5061728395062
+        },
+        "boss": [
+          [
+            "kiln/mob0",
+            100
+          ],
+          [
+            "kiln/mob1",
+            75
+          ],
+          [
+            "kiln/mob2",
+            78
+          ]
+        ],
+        "camera": null,
+        "paused": false,
+        "interaction": {
+          "kind": "back",
+          "id": "path",
+          "name": "返回上一房间",
+          "x": 90,
+          "y": 445,
+          "open": true
+        }
+      },
+      "saveReturn": {
+        "room": "kiln",
+        "slain": [
+          "path/mob0",
+          "path/mob1",
+          "path/mob2",
+          "path/mob3",
+          "path/mob4",
+          "path/mob5"
+        ],
+        "earned": {
+          "xp": 70,
+          "runes": 70,
+          "sp": 0,
+          "drops": {
+            "soot_token": 1
+          }
+        }
+      },
+      "errors": [],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+    },
+    "cityFixture": {
+      "harbor-west": {
+        "scene": "Town",
+        "t": 0.4833333333333333,
+        "training": false,
+        "room": null,
+        "town": "greyharbor",
+        "state": {
+          "x": 282,
+          "y": 445,
+          "z": 0,
+          "hp": 292,
+          "dir": 1
+        },
+        "cel": "idle",
+        "hand": {
+          "x": 300.6694444444445,
+          "y": 344.75876543209876
+        },
+        "tip": {
+          "x": 302.3421913580247,
+          "y": 311.2243827160494
+        },
+        "boss": [],
+        "camera": null,
+        "paused": false,
+        "interaction": {
+          "kind": "npc",
+          "id": "scribe",
+          "name": "弦生",
+          "x": 350,
+          "y": 449
+        }
+      },
+      "harbor-east": {
+        "scene": "Town",
+        "t": 3.7833333333333248,
+        "training": false,
+        "room": null,
+        "town": "greyharbor",
+        "state": {
+          "x": 1077.7307569543386,
+          "y": 456.77804195196387,
+          "z": 0,
+          "hp": 292,
+          "dir": 1
+        },
+        "cel": "idle",
+        "hand": {
+          "x": 1097.1814051024867,
+          "y": 355.17742466801326
+        },
+        "tip": {
+          "x": 1099.7148001642151,
+          "y": 322.3094925692478
+        },
+        "boss": [],
+        "camera": null,
+        "paused": false,
+        "interaction": {
+          "kind": "inn",
+          "id": "inn",
+          "name": "沉锚客栈",
+          "x": 1110,
+          "y": 510
+        }
+      },
+      "errors": [],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+    }
+  },
+  "after": {
+    "fresh": {
+      "sanctuary-w": {
+        "scene": "Town",
+        "t": 0.44999999999999996,
+        "training": false,
+        "room": null,
+        "town": "sanctuary",
+        "state": {
+          "x": 282,
+          "y": 445,
+          "z": 0,
+          "hp": 220,
+          "dir": 1
+        },
+        "cel": "town_idle",
+        "hand": {
+          "x": 266.9259259259259,
+          "y": 370.08641975308643
+        },
+        "tip": {
+          "x": 325.85185185185185,
+          "y": 418.04938271604937
+        },
+        "boss": [],
+        "camera": {
+          "scene": "Town",
+          "zoom": 1.25,
+          "left": 0,
+          "top": 101,
+          "width": 1024,
+          "height": 576,
+          "planes": [
+            {
+              "name": "stage:far-paint",
+              "frame": "__BASE",
+              "x": 0,
+              "y": -231.05,
+              "width": 1482,
+              "height": 768,
+              "screenX": -160,
+              "screenY": -378.8125,
+              "travel": 0
+            },
+            {
+              "name": "stage:living-fire",
+              "frame": "phase9",
+              "x": 841.34375,
+              "y": 146.95,
+              "width": 160.1640625,
+              "height": 117,
+              "screenX": 891.6796875,
+              "screenY": 93.6875,
+              "travel": 0
+            },
+            {
+              "name": "stage:receiving-light",
+              "frame": "__BASE",
+              "x": 0,
+              "y": 348,
+              "width": 1880,
+              "height": 343,
+              "screenX": 0,
+              "screenY": 308.75,
+              "travel": 1
+            },
+            {
+              "name": "stage:near-column",
+              "frame": "__BASE",
+              "x": -26,
+              "y": 681,
+              "width": 244,
+              "height": 241.54527162977868,
+              "screenX": -18.100000000000023,
+              "screenY": 725,
+              "travel": 1.09
+            },
+            {
+              "name": "stage:near-column",
+              "frame": "__BASE",
+              "x": 1421.1999999999998,
+              "y": 730,
+              "width": 213,
+              "height": 210.85714285714283,
+              "screenX": 1795.6999999999998,
+              "screenY": 786.25,
+              "travel": 1.12
+            }
+          ]
+        },
+        "paused": false,
+        "interaction": {
+          "kind": "npc",
+          "id": "keeper",
+          "name": "守火人·璃灯",
+          "x": 344,
+          "y": 438
+        }
+      },
+      "sanctuary-breath": {
+        "scene": "Town",
+        "t": 0.9500000000000013,
+        "training": false,
+        "room": null,
+        "town": "sanctuary",
+        "state": {
+          "x": 282,
+          "y": 445,
+          "z": 0,
+          "hp": 220,
+          "dir": 1
+        },
+        "cel": "town_idle",
+        "hand": {
+          "x": 266.9259259259259,
+          "y": 370.08641975308643
+        },
+        "tip": {
+          "x": 325.85185185185185,
+          "y": 418.04938271604937
+        },
+        "boss": [],
+        "camera": {
+          "scene": "Town",
+          "zoom": 1.25,
+          "left": 0,
+          "top": 101,
+          "width": 1024,
+          "height": 576,
+          "planes": [
+            {
+              "name": "stage:far-paint",
+              "frame": "__BASE",
+              "x": 0,
+              "y": -231.05,
+              "width": 1482,
+              "height": 768,
+              "screenX": -160,
+              "screenY": -378.8125,
+              "travel": 0
+            },
+            {
+              "name": "stage:living-fire",
+              "frame": "phase15",
+              "x": 841.34375,
+              "y": 146.95,
+              "width": 160.1640625,
+              "height": 117,
+              "screenX": 891.6796875,
+              "screenY": 93.6875,
+              "travel": 0
+            },
+            {
+              "name": "stage:receiving-light",
+              "frame": "__BASE",
+              "x": 0,
+              "y": 348,
+              "width": 1880,
+              "height": 343,
+              "screenX": 0,
+              "screenY": 308.75,
+              "travel": 1
+            },
+            {
+              "name": "stage:near-column",
+              "frame": "__BASE",
+              "x": -26,
+              "y": 681,
+              "width": 244,
+              "height": 241.54527162977868,
+              "screenX": -18.100000000000023,
+              "screenY": 725,
+              "travel": 1.09
+            },
+            {
+              "name": "stage:near-column",
+              "frame": "__BASE",
+              "x": 1421.1999999999998,
+              "y": 730,
+              "width": 213,
+              "height": 210.85714285714283,
+              "screenX": 1795.6999999999998,
+              "screenY": 786.25,
+              "travel": 1.12
+            }
+          ]
+        },
+        "paused": false,
+        "interaction": {
+          "kind": "npc",
+          "id": "keeper",
+          "name": "守火人·璃灯",
+          "x": 344,
+          "y": 438
+        }
+      },
+      "sanctuary-e": {
+        "scene": "Town",
+        "t": 4.116666666666657,
+        "training": false,
+        "room": null,
+        "town": "sanctuary",
+        "state": {
+          "x": 1049.6151208392691,
+          "y": 452.0668251711783,
+          "z": 0,
+          "hp": 220,
+          "dir": 1
+        },
+        "cel": "town_idle",
+        "hand": {
+          "x": 1034.9978368886518,
+          "y": 376.2396646773512
+        },
+        "tip": {
+          "x": 1093.9237628145777,
+          "y": 425.5729980106845
+        },
+        "boss": [],
+        "camera": {
+          "scene": "Town",
+          "zoom": 1.25,
+          "left": 670.4610425675774,
+          "top": 101,
+          "width": 1024,
+          "height": 576,
+          "planes": [
+            {
+              "name": "stage:far-paint",
+              "frame": "__BASE",
+              "x": -163.23166759234485,
+              "y": -231.05,
+              "width": 1482,
+              "height": 768,
+              "screenX": -364.039584490431,
+              "screenY": -378.8125,
+              "travel": 0
+            },
+            {
+              "name": "stage:living-fire",
+              "frame": "phase10",
+              "x": 678.1120824076552,
+              "y": 146.95,
+              "width": 160.1640625,
+              "height": 117,
+              "screenX": 687.640103009569,
+              "screenY": 93.6875,
+              "travel": 0
+            },
+            {
+              "name": "stage:receiving-light",
+              "frame": "__BASE",
+              "x": 0,
+              "y": 348,
+              "width": 1880,
+              "height": 343,
+              "screenX": -838.0763032094717,
+              "screenY": 308.75,
+              "travel": 1
+            },
+            {
+              "name": "stage:near-column",
+              "frame": "__BASE",
+              "x": -26,
+              "y": 681,
+              "width": 244,
+              "height": 241.54527162977868,
+              "screenX": -931.6031704983243,
+              "screenY": 725,
+              "travel": 1.09
+            },
+            {
+              "name": "stage:near-column",
+              "frame": "__BASE",
+              "x": 1421.1999999999998,
+              "y": 730,
+              "width": 213,
+              "height": 210.85714285714283,
+              "screenX": 857.0545404053914,
+              "screenY": 786.25,
+              "travel": 1.12
+            }
+          ]
+        },
+        "paused": false,
+        "interaction": {
+          "kind": "npc",
+          "id": "smith",
+          "name": "失臂铁匠·索恩",
+          "x": 975,
+          "y": 421
+        }
+      },
+      "path": {
+        "scene": "Dungeon",
+        "t": 0.7000000000000005,
+        "training": false,
+        "room": "path",
+        "town": "sanctuary",
+        "state": {
+          "x": 176,
+          "y": 445,
+          "z": 0,
+          "hp": 220,
+          "dir": 1
+        },
+        "cel": "idle",
+        "hand": {
+          "x": 161.3827160493827,
+          "y": 369.17283950617286
+        },
+        "tip": {
+          "x": 220.30864197530863,
+          "y": 418.5061728395062
+        },
+        "boss": [
+          [
+            "path/mob0",
+            100
+          ],
+          [
+            "path/mob1",
+            100
+          ],
+          [
+            "path/mob2",
+            78
+          ]
+        ],
+        "camera": {
+          "scene": "Dungeon",
+          "zoom": 1.25,
+          "left": 0,
+          "top": 101,
+          "width": 1024,
+          "height": 576,
+          "planes": [
+            {
+              "name": "stage:far-paint",
+              "frame": "__BASE",
+              "x": 0,
+              "y": -231.05,
+              "width": 1482,
+              "height": 768,
+              "screenX": -160,
+              "screenY": -378.8125,
+              "travel": 0
+            },
+            {
+              "name": "stage:living-cloth",
+              "frame": "phase19",
+              "x": 382.078125,
+              "y": -103.55000000000001,
+              "width": 235.421875,
+              "height": 282,
+              "screenX": 317.59765625,
+              "screenY": -219.4375,
+              "travel": 0
+            },
+            {
+              "name": "stage:receiving-light",
+              "frame": "__BASE",
+              "x": 0,
+              "y": 348,
+              "width": 1280,
+              "height": 343,
+              "screenX": 0,
+              "screenY": 308.75,
+              "travel": 1
+            },
+            {
+              "name": "stage:near-root",
+              "frame": "__BASE",
+              "x": -26,
+              "y": 681,
+              "width": 298,
+              "height": 252.24409448818895,
+              "screenX": -18.100000000000023,
+              "screenY": 725,
+              "travel": 1.09
+            },
+            {
+              "name": "stage:near-root",
+              "frame": "__BASE",
+              "x": 1224.8,
+              "y": 730,
+              "width": 332,
+              "height": 281.0236220472441,
+              "screenX": 1550.1999999999998,
+              "screenY": 786.25,
+              "travel": 1.12
+            }
+          ]
+        },
+        "paused": false,
+        "interaction": null
+      },
+      "path-breath": {
+        "scene": "Dungeon",
+        "t": 1.4333333333333331,
+        "training": false,
+        "room": "path",
+        "town": "sanctuary",
+        "state": {
+          "x": 176,
+          "y": 445,
+          "z": 0,
+          "hp": 220,
+          "dir": 1
+        },
+        "cel": "idle",
+        "hand": {
+          "x": 160.92592592592592,
+          "y": 370.08641975308643
+        },
+        "tip": {
+          "x": 219.85185185185185,
+          "y": 418.04938271604937
+        },
+        "boss": [
+          [
+            "path/mob0",
+            100
+          ],
+          [
+            "path/mob1",
+            100
+          ],
+          [
+            "path/mob2",
+            78
+          ]
+        ],
+        "camera": {
+          "scene": "Dungeon",
+          "zoom": 1.25,
+          "left": 0,
+          "top": 101,
+          "width": 1024,
+          "height": 576,
+          "planes": [
+            {
+              "name": "stage:far-paint",
+              "frame": "__BASE",
+              "x": 0,
+              "y": -231.05,
+              "width": 1482,
+              "height": 768,
+              "screenX": -160,
+              "screenY": -378.8125,
+              "travel": 0
+            },
+            {
+              "name": "stage:living-cloth",
+              "frame": "phase4",
+              "x": 382.078125,
+              "y": -103.55000000000001,
+              "width": 235.421875,
+              "height": 282,
+              "screenX": 317.59765625,
+              "screenY": -219.4375,
+              "travel": 0
+            },
+            {
+              "name": "stage:receiving-light",
+              "frame": "__BASE",
+              "x": 0,
+              "y": 348,
+              "width": 1280,
+              "height": 343,
+              "screenX": 0,
+              "screenY": 308.75,
+              "travel": 1
+            },
+            {
+              "name": "stage:near-root",
+              "frame": "__BASE",
+              "x": -26,
+              "y": 681,
+              "width": 298,
+              "height": 252.24409448818895,
+              "screenX": -18.100000000000023,
+              "screenY": 725,
+              "travel": 1.09
+            },
+            {
+              "name": "stage:near-root",
+              "frame": "__BASE",
+              "x": 1224.8,
+              "y": 730,
+              "width": 332,
+              "height": 281.0236220472441,
+              "screenX": 1550.1999999999998,
+              "screenY": 786.25,
+              "travel": 1.12
+            }
+          ]
+        },
+        "paused": false,
+        "interaction": null
+      },
+      "kiln": {
+        "scene": "Dungeon",
+        "t": 0.5833333333333335,
+        "training": false,
+        "room": "kiln",
+        "town": "sanctuary",
+        "state": {
+          "x": 176,
+          "y": 445,
+          "z": 0,
+          "hp": 220,
+          "dir": 1
+        },
+        "cel": "idle",
+        "hand": {
+          "x": 160.46913580246914,
+          "y": 369.6296296296296
+        },
+        "tip": {
+          "x": 220.30864197530863,
+          "y": 418.5061728395062
+        },
+        "boss": [
+          [
+            "kiln/mob0",
+            100
+          ],
+          [
+            "kiln/mob1",
+            75
+          ],
+          [
+            "kiln/mob2",
+            78
+          ]
+        ],
+        "camera": {
+          "scene": "Dungeon",
+          "zoom": 1.25,
+          "left": 0,
+          "top": 101,
+          "width": 1024,
+          "height": 576,
+          "planes": [
+            {
+              "name": "stage:far-paint",
+              "frame": "__BASE",
+              "x": -94.01951219512195,
+              "y": -295.05,
+              "width": 1482,
+              "height": 768,
+              "screenX": -277.5243902439024,
+              "screenY": -458.8125,
+              "travel": 0
+            },
+            {
+              "name": "stage:living-cloth",
+              "frame": "phase2",
+              "x": 288.05861280487807,
+              "y": -167.55,
+              "width": 235.421875,
+              "height": 282,
+              "screenX": 200.07326600609758,
+              "screenY": -299.4375,
+              "travel": 0
+            },
+            {
+              "name": "stage:receiving-light",
+              "frame": "__BASE",
+              "x": 0,
+              "y": 348,
+              "width": 1280,
+              "height": 343,
+              "screenX": 0,
+              "screenY": 308.75,
+              "travel": 1
+            },
+            {
+              "name": "stage:near-root",
+              "frame": "__BASE",
+              "x": -26,
+              "y": 681,
+              "width": 298,
+              "height": 252.24409448818895,
+              "screenX": -18.100000000000023,
+              "screenY": 725,
+              "travel": 1.09
+            },
+            {
+              "name": "stage:near-root",
+              "frame": "__BASE",
+              "x": 1224.8,
+              "y": 730,
+              "width": 332,
+              "height": 281.0236220472441,
+              "screenX": 1550.1999999999998,
+              "screenY": 786.25,
+              "travel": 1.12
+            }
+          ]
+        },
+        "paused": false,
+        "interaction": {
+          "kind": "back",
+          "id": "path",
+          "name": "返回上一房间",
+          "x": 90,
+          "y": 445,
+          "open": true
+        }
+      },
+      "saveReturn": {
+        "room": "kiln",
+        "slain": [
+          "path/mob0",
+          "path/mob1",
+          "path/mob2",
+          "path/mob3",
+          "path/mob4",
+          "path/mob5"
+        ],
+        "earned": {
+          "xp": 70,
+          "runes": 70,
+          "sp": 0,
+          "drops": {
+            "soot_token": 1
+          }
+        }
+      },
+      "errors": [],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+    },
+    "cityFixture": {
+      "harbor-west": {
+        "scene": "Town",
+        "t": 0.4666666666666666,
+        "training": false,
+        "room": null,
+        "town": "greyharbor",
+        "state": {
+          "x": 282,
+          "y": 445,
+          "z": 0,
+          "hp": 292,
+          "dir": 1
+        },
+        "cel": "idle",
+        "hand": {
+          "x": 300.6694444444445,
+          "y": 344.75876543209876
+        },
+        "tip": {
+          "x": 302.3421913580247,
+          "y": 311.2243827160494
+        },
+        "boss": [],
+        "camera": {
+          "scene": "Town",
+          "zoom": 1.25,
+          "left": 0,
+          "top": 101,
+          "width": 1024,
+          "height": 576,
+          "planes": [
+            {
+              "name": "stage:far-paint",
+              "frame": "__BASE",
+              "x": 0,
+              "y": -25.05,
+              "width": 1474,
+              "height": 744,
+              "screenX": -160,
+              "screenY": -121.3125,
+              "travel": 0
+            },
+            {
+              "name": "stage:city-pavement",
+              "frame": "__BASE",
+              "x": 0,
+              "y": 362,
+              "width": 1880,
+              "height": 370,
+              "screenX": 0,
+              "screenY": 326.25,
+              "travel": 1
+            },
+            {
+              "name": "stage:receiving-light",
+              "frame": "__BASE",
+              "x": 0,
+              "y": 348,
+              "width": 1880,
+              "height": 343,
+              "screenX": 0,
+              "screenY": 308.75,
+              "travel": 1
+            },
+            {
+              "name": "stage:near-waterside",
+              "frame": "__BASE",
+              "x": -26,
+              "y": 681,
+              "width": 278,
+              "height": 219.0970297029703,
+              "screenX": -18.100000000000023,
+              "screenY": 725,
+              "travel": 1.09
+            },
+            {
+              "name": "stage:near-waterside",
+              "frame": "__BASE",
+              "x": 1421.1999999999998,
+              "y": 730,
+              "width": 248,
+              "height": 195.45346534653464,
+              "screenX": 1795.6999999999998,
+              "screenY": 786.25,
+              "travel": 1.12
+            }
+          ]
+        },
+        "paused": false,
+        "interaction": {
+          "kind": "npc",
+          "id": "scribe",
+          "name": "弦生",
+          "x": 350,
+          "y": 449
+        }
+      },
+      "harbor-east": {
+        "scene": "Town",
+        "t": 3.7499999999999916,
+        "training": false,
+        "room": null,
+        "town": "greyharbor",
+        "state": {
+          "x": 1075.1630597360738,
+          "y": 461.4892587327494,
+          "z": 0,
+          "hp": 292,
+          "dir": 1
+        },
+        "cel": "idle",
+        "hand": {
+          "x": 1094.6137078842219,
+          "y": 359.8886414487988
+        },
+        "tip": {
+          "x": 1097.1471029459503,
+          "y": 327.02070935003337
+        },
+        "boss": [],
+        "camera": {
+          "scene": "Town",
+          "zoom": 1.25,
+          "left": 696.0865713451544,
+          "top": 101,
+          "width": 1024,
+          "height": 576,
+          "planes": [
+            {
+              "name": "stage:far-paint",
+              "frame": "__BASE",
+              "x": -162.2343990273209,
+              "y": -25.05,
+              "width": 1474,
+              "height": 744,
+              "screenX": -362.7929987841512,
+              "screenY": -121.3125,
+              "travel": 0
+            },
+            {
+              "name": "stage:city-pavement",
+              "frame": "__BASE",
+              "x": 0,
+              "y": 362,
+              "width": 1880,
+              "height": 370,
+              "screenX": -870.1082141814431,
+              "screenY": 326.25,
+              "travel": 1
+            },
+            {
+              "name": "stage:receiving-light",
+              "frame": "__BASE",
+              "x": 0,
+              "y": 348,
+              "width": 1880,
+              "height": 343,
+              "screenX": -870.1082141814431,
+              "screenY": 308.75,
+              "travel": 1
+            },
+            {
+              "name": "stage:near-waterside",
+              "frame": "__BASE",
+              "x": -26,
+              "y": 681,
+              "width": 278,
+              "height": 219.0970297029703,
+              "screenX": -966.5179534577733,
+              "screenY": 725,
+              "travel": 1.09
+            },
+            {
+              "name": "stage:near-waterside",
+              "frame": "__BASE",
+              "x": 1421.1999999999998,
+              "y": 730,
+              "width": 248,
+              "height": 195.45346534653464,
+              "screenX": 821.1788001167836,
+              "screenY": 786.25,
+              "travel": 1.12
+            }
+          ]
+        },
+        "paused": false,
+        "interaction": {
+          "kind": "inn",
+          "id": "inn",
+          "name": "沉锚客栈",
+          "x": 1110,
+          "y": 510
+        }
+      },
+      "errors": [],
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+    }
+  }
+}
