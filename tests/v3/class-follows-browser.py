@@ -53,7 +53,11 @@ def play(browser,url,out,job,old=False):
         if job=='guardian':
             p.keyboard.press(key('guardian_wall'));step(260);seek(55,20)
         else:
-            seek({'paladin':98,'mage':295,'assassin':200,'priest':183,'elementalist':245}[job],18)
+            seek({'paladin':98,'mage':295,'assassin':105,'priest':183,'elementalist':245}[job],18)
+            if job=='assassin':
+                # Make the original footprint meaningfully off the victim's
+                # lane: a straight left dodge cannot return to that depth.
+                hold({'KeyW'});step(185);hold(set())
             p.keyboard.press('KeyJ' if job=='mage' else key(SOURCE[job]))
         def contacted():
             if job=='guardian':return just(lambda e:e.get('phase')=='ward-absorb')
@@ -69,8 +73,11 @@ def play(browser,url,out,job,old=False):
         wait_for(lambda:just(lambda e:e.get('actorId')=='player' and e.get('phase')=='start' and e.get('moveId')==after,e0),tag='paid follow-up starts')
         link=just(lambda e:e.get('kind')==TACTICS[job] and e.get('phase')=='class-link',e0)
         assert bool(link)!=old,(job,'unexpected route',link)
-        step(300)
-        p.screenshot(path=str(out/(job+'.jpg')),type='jpeg',quality=75)
+        # Captures are taken with the installed clock stopped: the two bundles
+        # use the same offsets from their actual paid follow-up, not wall time.
+        for stamp_ms,delta in ((0,0),(133,133),(300,167)):
+            if delta:step(delta)
+            p.screenshot(path=str(out/(job+('-'+str(stamp_ms) if stamp_ms!=300 else '')+'.jpg')),type='jpeg',quality=75)
         peak=state();step(470)
         actions=[{k:e[k] for k in ('type','phase','kind','moveId','targetId','actorId','amount','x','y','z','targetX','targetY','data') if k in e} for e in events() if e['id']>e0 and (e.get('moveId')==after or e.get('phase')=='class-link') and e['type'] in ('action','hit','projectile','zone')]
         if not old:
@@ -83,6 +90,7 @@ def play(browser,url,out,job,old=False):
                 assert any(e.get('targetId')==link['targetId'] for e in hits)
             if job=='assassin':
                 t=link['targetX'];assert abs(peak['p']['x']-t)<abs(before['p']['x']-t)-20
+                y=link['targetY'];assert abs(peak['p']['y']-y)<abs(before['p']['y']-y)-3
             if job=='guardian':assert before['p']['ward']>0 and peak['p']['ward']==0 and hits
             if job=='priest':
                 shock=next(e for e in actions if e['type']=='zone' and e.get('kind')=='rupture' and e.get('phase')=='burst')

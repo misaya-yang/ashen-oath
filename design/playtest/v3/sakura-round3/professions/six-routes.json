@@ -1,0 +1,780 @@
+{
+  "mage": {
+    "before": {
+      "build": "CZaFjGZa",
+      "tap": "aux_frost_sink",
+      "binding": "3",
+      "source": "mage_spark",
+      "contact": "vault-1/mob0",
+      "qualifier": null,
+      "heroBefore": {
+        "id": "player",
+        "x": 176,
+        "y": 445,
+        "z": 0,
+        "hp": 220,
+        "dir": 1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 0,
+        "poise": 1,
+        "mark": 0
+      },
+      "heroAt300ms": {
+        "id": "player",
+        "x": 176,
+        "y": 445,
+        "z": 0,
+        "hp": 220,
+        "dir": 1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 0,
+        "poise": 1,
+        "mark": 0
+      },
+      "zoneMarks": [
+        {
+          "kind": "vortex",
+          "target": null,
+          "x": 313.97812679253695,
+          "y": 445.9534534074867,
+          "data": null
+        }
+      ],
+      "arcReleases": [],
+      "waveReleases": [],
+      "realVictims": [
+        "vault-1/mob0",
+        "vault-1/reserve0-0",
+        "vault-1/reserve0-3",
+        "vault-1/reserve0-1",
+        "vault-1/reserve0-4",
+        "vault-1/mob1"
+      ],
+      "pageErrors": []
+    },
+    "after": {
+      "build": "BnKIWdu3",
+      "tap": "aux_frost_sink",
+      "binding": "3",
+      "source": "mage_spark",
+      "contact": "vault-1/mob0",
+      "qualifier": {
+        "x": 176,
+        "y": 445,
+        "z": 0,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "aux_frost_sink",
+        "phase": "class-link",
+        "kind": "well-lead",
+        "text": "移井",
+        "dir": 1,
+        "targetX": 312.2305532591382,
+        "targetY": 507.9534534074867,
+        "data": {
+          "targetZ": 0
+        },
+        "type": "action",
+        "id": 10,
+        "time": 0.5166666666666666
+      },
+      "heroBefore": {
+        "id": "player",
+        "x": 176,
+        "y": 445,
+        "z": 0,
+        "hp": 220,
+        "dir": 1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 0,
+        "poise": 1,
+        "mark": 0
+      },
+      "heroAt300ms": {
+        "id": "player",
+        "x": 176,
+        "y": 445,
+        "z": 0,
+        "hp": 220,
+        "dir": 1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 0,
+        "poise": 1,
+        "mark": 0
+      },
+      "zoneMarks": [
+        {
+          "kind": "vortex",
+          "target": null,
+          "x": 312.2305532591382,
+          "y": 507.9534534074867,
+          "data": null
+        }
+      ],
+      "arcReleases": [],
+      "waveReleases": [],
+      "realVictims": [
+        "vault-1/mob0",
+        "vault-1/reserve0-0",
+        "vault-1/reserve0-4"
+      ],
+      "pageErrors": []
+    }
+  },
+  "paladin": {
+    "before": {
+      "build": "CZaFjGZa",
+      "tap": "paladin_flame",
+      "binding": "I",
+      "source": "paladin_rise",
+      "contact": "vault-1/mob0",
+      "qualifier": null,
+      "heroBefore": {
+        "id": "player",
+        "x": 234.65666666666658,
+        "y": 445,
+        "z": 1,
+        "hp": 238,
+        "dir": 1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 0,
+        "poise": 1,
+        "mark": 0
+      },
+      "heroAt300ms": {
+        "id": "player",
+        "x": 271.13333333333316,
+        "y": 458.16587669308086,
+        "z": 56.793055555555505,
+        "hp": 238,
+        "dir": 1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 0,
+        "poise": 1,
+        "mark": 0
+      },
+      "zoneMarks": [
+        {
+          "kind": "burst",
+          "target": null,
+          "x": 334.45986394557804,
+          "y": 458.16587669308086,
+          "data": null
+        }
+      ],
+      "arcReleases": [],
+      "waveReleases": [
+        {
+          "kind": "wave",
+          "target": null,
+          "x": 334.45986394557804,
+          "y": 458.16587669308086,
+          "data": null
+        }
+      ],
+      "realVictims": [
+        "vault-1/mob0",
+        "vault-1/mob2"
+      ],
+      "pageErrors": []
+    },
+    "after": {
+      "build": "BnKIWdu3",
+      "tap": "paladin_flame",
+      "binding": "I",
+      "source": "paladin_rise",
+      "contact": "vault-1/mob0",
+      "qualifier": {
+        "x": 244.76666666666654,
+        "y": 446.75,
+        "z": 10.002604166666664,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "paladin_flame",
+        "phase": "class-link",
+        "kind": "lift-wave",
+        "text": "追空裁波",
+        "dir": 1,
+        "targetX": 315.0092058253373,
+        "targetY": 459.2240619911265,
+        "data": {
+          "targetZ": 9.442708333333332
+        },
+        "type": "action",
+        "id": 12,
+        "time": 0.6208333333333335
+      },
+      "heroBefore": {
+        "id": "player",
+        "x": 239.0399999999999,
+        "y": 445,
+        "z": 1,
+        "hp": 238,
+        "dir": 1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 0,
+        "poise": 1,
+        "mark": 0
+      },
+      "heroAt300ms": {
+        "id": "player",
+        "x": 275.51666666666654,
+        "y": 459.2240619911265,
+        "z": 56.793055555555505,
+        "hp": 238,
+        "dir": 1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 0,
+        "poise": 1,
+        "mark": 0
+      },
+      "zoneMarks": [
+        {
+          "kind": "burst",
+          "target": null,
+          "x": 338.8431972789114,
+          "y": 459.2240619911265,
+          "data": null
+        }
+      ],
+      "arcReleases": [],
+      "waveReleases": [
+        {
+          "kind": "wave",
+          "target": null,
+          "x": 338.8431972789114,
+          "y": 459.2240619911265,
+          "data": {
+            "manualLane": true
+          }
+        }
+      ],
+      "realVictims": [
+        "vault-1/mob0"
+      ],
+      "pageErrors": []
+    }
+  },
+  "assassin": {
+    "before": {
+      "build": "CZaFjGZa",
+      "tap": "dodge",
+      "binding": "Shift",
+      "source": "assassin_backstab",
+      "contact": "vault-1/mob0",
+      "qualifier": null,
+      "heroBefore": {
+        "id": "player",
+        "x": 370.3052930292076,
+        "y": 459.0814754223294,
+        "z": 0,
+        "hp": 189,
+        "dir": -1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 0,
+        "poise": 1,
+        "mark": 0
+      },
+      "heroAt300ms": {
+        "id": "player",
+        "x": 308.01362636254123,
+        "y": 459.0814754223294,
+        "z": 0,
+        "hp": 189,
+        "dir": -1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 0,
+        "poise": 1,
+        "mark": 0
+      },
+      "zoneMarks": [],
+      "arcReleases": [],
+      "waveReleases": [],
+      "realVictims": [],
+      "pageErrors": []
+    },
+    "after": {
+      "build": "BnKIWdu3",
+      "tap": "dodge",
+      "binding": "Shift",
+      "source": "assassin_backstab",
+      "contact": "vault-1/mob0",
+      "qualifier": {
+        "x": 367.2162672616396,
+        "y": 457.34317758011724,
+        "z": 0,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "dodge",
+        "phase": "class-link",
+        "kind": "shadow-return",
+        "text": "返影",
+        "dir": -1,
+        "targetX": 227.62506304425543,
+        "targetY": 402.8978293571638,
+        "data": {
+          "targetZ": 0
+        },
+        "type": "action",
+        "id": 12,
+        "time": 0.7541666666666673
+      },
+      "heroBefore": {
+        "id": "player",
+        "x": 367.2162672616396,
+        "y": 457.34317758011724,
+        "z": 0,
+        "hp": 189,
+        "dir": -1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 0,
+        "poise": 1,
+        "mark": 0
+      },
+      "heroAt300ms": {
+        "id": "player",
+        "x": 305.63191245985234,
+        "y": 433.3231710111668,
+        "z": 0,
+        "hp": 189,
+        "dir": -1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 0,
+        "poise": 1,
+        "mark": 0
+      },
+      "zoneMarks": [],
+      "arcReleases": [],
+      "waveReleases": [],
+      "realVictims": [],
+      "pageErrors": []
+    }
+  },
+  "guardian": {
+    "before": {
+      "build": "CZaFjGZa",
+      "tap": "guardian_crush",
+      "binding": "U",
+      "source": "ward",
+      "contact": "vault-1/mob2",
+      "qualifier": null,
+      "heroBefore": {
+        "id": "player",
+        "x": 232.49903855027455,
+        "y": 455.24689649820857,
+        "z": 0,
+        "hp": 279,
+        "dir": 1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 68.6336,
+        "poise": 1,
+        "mark": 0
+      },
+      "heroAt300ms": {
+        "id": "player",
+        "x": 245.99722878836988,
+        "y": 455.24689649820857,
+        "z": 1,
+        "hp": 279,
+        "dir": 1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 68.6336,
+        "poise": 1,
+        "mark": 0
+      },
+      "zoneMarks": [
+        {
+          "kind": "pillar",
+          "target": null,
+          "x": 391.99722878836985,
+          "y": 455.24689649820857,
+          "data": null
+        }
+      ],
+      "arcReleases": [],
+      "waveReleases": [],
+      "realVictims": [
+        "vault-1/mob0"
+      ],
+      "pageErrors": []
+    },
+    "after": {
+      "build": "BnKIWdu3",
+      "tap": "guardian_crush",
+      "binding": "U",
+      "source": "ward",
+      "contact": "vault-1/mob2",
+      "qualifier": {
+        "x": 231.25161684021964,
+        "y": 453.19751719856686,
+        "z": 0,
+        "actorId": "player",
+        "targetId": "vault-1/mob2",
+        "moveId": "guardian_crush",
+        "phase": "class-link",
+        "kind": "ward-drive",
+        "text": "卸盾横推",
+        "dir": 1,
+        "targetX": 581.1518611281714,
+        "targetY": 468.3572803647909,
+        "data": {
+          "targetZ": 0
+        },
+        "type": "action",
+        "id": 16,
+        "time": 1.6333333333333324
+      },
+      "heroBefore": {
+        "id": "player",
+        "x": 231.25161684021964,
+        "y": 453.19751719856686,
+        "z": 0,
+        "hp": 279,
+        "dir": 1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 68.6336,
+        "poise": 1,
+        "mark": 0
+      },
+      "heroAt300ms": {
+        "id": "player",
+        "x": 244.02524207831496,
+        "y": 453.19751719856686,
+        "z": 0,
+        "hp": 279,
+        "dir": 1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 0,
+        "poise": 1,
+        "mark": 0
+      },
+      "zoneMarks": [],
+      "arcReleases": [],
+      "waveReleases": [],
+      "realVictims": [
+        "vault-1/mob0",
+        "vault-1/mob1"
+      ],
+      "pageErrors": []
+    }
+  },
+  "priest": {
+    "before": {
+      "build": "CZaFjGZa",
+      "tap": "priest_quake",
+      "binding": "U",
+      "source": "priest_hook",
+      "contact": "vault-1/mob0",
+      "qualifier": null,
+      "heroBefore": {
+        "id": "player",
+        "x": 176,
+        "y": 445,
+        "z": 0,
+        "hp": 262,
+        "dir": 1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 0,
+        "poise": 1,
+        "mark": 0
+      },
+      "heroAt300ms": {
+        "id": "player",
+        "x": 176,
+        "y": 445.5759875333333,
+        "z": 0,
+        "hp": 262,
+        "dir": 1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 0,
+        "poise": 1,
+        "mark": 0
+      },
+      "zoneMarks": [
+        {
+          "kind": "rupture",
+          "target": null,
+          "x": 406,
+          "y": 445.5759875333333,
+          "data": null
+        },
+        {
+          "kind": "rupture",
+          "target": null,
+          "x": 514,
+          "y": 445.5759875333333,
+          "data": null
+        }
+      ],
+      "arcReleases": [],
+      "waveReleases": [],
+      "realVictims": [
+        "vault-1/mob0",
+        "vault-1/reserve0-0",
+        "vault-1/reserve0-3",
+        "vault-1/reserve0-1",
+        "vault-1/reserve0-4"
+      ],
+      "pageErrors": []
+    },
+    "after": {
+      "build": "BnKIWdu3",
+      "tap": "priest_quake",
+      "binding": "U",
+      "source": "priest_hook",
+      "contact": "vault-1/mob0",
+      "qualifier": {
+        "x": 176,
+        "y": 445,
+        "z": 0,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "priest_quake",
+        "phase": "class-link",
+        "kind": "chain-anvil",
+        "text": "落链钉砧",
+        "dir": 1,
+        "targetX": 234,
+        "targetY": 445,
+        "data": {
+          "targetZ": 0
+        },
+        "type": "action",
+        "id": 13,
+        "time": 0.5333333333333332
+      },
+      "heroBefore": {
+        "id": "player",
+        "x": 176,
+        "y": 445,
+        "z": 0,
+        "hp": 262,
+        "dir": 1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 0,
+        "poise": 1,
+        "mark": 0
+      },
+      "heroAt300ms": {
+        "id": "player",
+        "x": 176,
+        "y": 445.8639813,
+        "z": 0,
+        "hp": 262,
+        "dir": 1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 0,
+        "poise": 1,
+        "mark": 0
+      },
+      "zoneMarks": [],
+      "arcReleases": [],
+      "waveReleases": [],
+      "realVictims": [
+        "vault-1/mob0"
+      ],
+      "pageErrors": []
+    }
+  },
+  "elementalist": {
+    "before": {
+      "build": "CZaFjGZa",
+      "tap": "elementalist_thunder",
+      "binding": "O",
+      "source": "elementalist_spike",
+      "contact": "vault-1/mob0",
+      "qualifier": null,
+      "heroBefore": {
+        "id": "player",
+        "x": 176,
+        "y": 445,
+        "z": 0,
+        "hp": 202,
+        "dir": 1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 0,
+        "poise": 1,
+        "mark": 0
+      },
+      "heroAt300ms": {
+        "id": "player",
+        "x": 176,
+        "y": 445,
+        "z": 0,
+        "hp": 202,
+        "dir": 1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 0,
+        "poise": 1,
+        "mark": 0
+      },
+      "zoneMarks": [
+        {
+          "kind": "chain",
+          "target": null,
+          "x": 307.50398109481085,
+          "y": 447.01163870553233,
+          "data": null
+        },
+        {
+          "kind": "burst",
+          "target": null,
+          "x": 293.2969539218476,
+          "y": 448.36611588703084,
+          "data": null
+        }
+      ],
+      "arcReleases": [
+        {
+          "kind": "chain",
+          "target": "vault-1/mob0",
+          "x": 197.32116788321167,
+          "y": 445,
+          "data": {
+            "targetZ": 54,
+            "primed": false,
+            "conducted": false
+          }
+        },
+        {
+          "kind": "chain",
+          "target": "vault-1/reserve0-0",
+          "x": 317.5838495085313,
+          "y": 448.36611588703084,
+          "data": {
+            "targetZ": 54,
+            "primed": false,
+            "conducted": false
+          }
+        }
+      ],
+      "waveReleases": [],
+      "realVictims": [
+        "vault-1/mob0",
+        "vault-1/reserve0-0"
+      ],
+      "pageErrors": []
+    },
+    "after": {
+      "build": "BnKIWdu3",
+      "tap": "elementalist_thunder",
+      "binding": "O",
+      "source": "elementalist_spike",
+      "contact": "vault-1/mob0",
+      "qualifier": {
+        "x": 176,
+        "y": 445,
+        "z": 0,
+        "actorId": "player",
+        "targetId": "vault-1/mob0",
+        "moveId": "elementalist_thunder",
+        "phase": "class-link",
+        "kind": "ice-conductor",
+        "text": "冰芯导雷",
+        "dir": 1,
+        "targetX": 308.9535499962433,
+        "targetY": 445.9534534074867,
+        "data": {
+          "targetZ": 0
+        },
+        "type": "action",
+        "id": 19,
+        "time": 0.5333333333333333
+      },
+      "heroBefore": {
+        "id": "player",
+        "x": 176,
+        "y": 445,
+        "z": 0,
+        "hp": 202,
+        "dir": 1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 0,
+        "poise": 1,
+        "mark": 0
+      },
+      "heroAt300ms": {
+        "id": "player",
+        "x": 176,
+        "y": 445,
+        "z": 0,
+        "hp": 202,
+        "dir": 1,
+        "dead": false,
+        "stagger": 0,
+        "ward": 0,
+        "poise": 1,
+        "mark": 0
+      },
+      "zoneMarks": [
+        {
+          "kind": "chain",
+          "target": null,
+          "x": 308.9535499962433,
+          "y": 445.9534534074867,
+          "data": null
+        },
+        {
+          "kind": "burst",
+          "target": null,
+          "x": 294.74652282328003,
+          "y": 447.3079305889852,
+          "data": null
+        }
+      ],
+      "arcReleases": [
+        {
+          "kind": "chain",
+          "target": "vault-1/mob0",
+          "x": 197.32116788321167,
+          "y": 445,
+          "data": {
+            "targetZ": 54,
+            "primed": false,
+            "conducted": false
+          }
+        },
+        {
+          "kind": "chain",
+          "target": "vault-1/reserve0-0",
+          "x": 319.0334184099637,
+          "y": 447.3079305889852,
+          "data": {
+            "targetZ": 54,
+            "primed": false,
+            "conducted": false
+          }
+        }
+      ],
+      "waveReleases": [],
+      "realVictims": [
+        "vault-1/mob0",
+        "vault-1/reserve0-0"
+      ],
+      "pageErrors": []
+    }
+  }
+}
