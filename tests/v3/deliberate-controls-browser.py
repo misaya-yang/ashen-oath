@@ -33,7 +33,7 @@ def replay(browser,url,out,legacy=False):
         controls=p.locator('.field-actions span kbd').all_inner_texts()
         assert controls==(['左 Shift','J','2'] if legacy else ['Shift','空格','K']),controls
         assert slot.locator('kbd').inner_text()==('Y' if legacy else 'G')
-        actions=[]
+        actions=[];first_jump_z=None;awake_cd_after_jumps=None
         def edge(key,dt,expect=None,forbid=()):
             initial=max((e['id'] for e in p.evaluate(TRACE)),default=0)
             p.keyboard.press(key);p.clock.run_for(dt)
@@ -53,15 +53,16 @@ def replay(browser,url,out,legacy=False):
         else:
             slot.focus()
             edge('Space',120,'jump',(move,))
-            z=p.evaluate("window.__ASHEN__.snapshot().combat.player.z");assert z>15,z
+            first_jump_z=p.evaluate("window.__ASHEN__.snapshot().combat.player.z");assert first_jump_z>15,first_jump_z
             # Repeated physical Space presses during an actual jump may buffer
             # the next jump, but must never spend the dedicated awakening.
             for _ in range(4):edge('Space',85,forbid=(move,))
             p.clock.run_for(1400)
-            assert not p.evaluate("id=>window.__ASHEN__.snapshot().combat.player.cooldowns[id]>0",move)
+            awake_cd_after_jumps=p.evaluate("id=>window.__ASHEN__.snapshot().combat.player.cooldowns[id]??0",move)
+            assert awake_cd_after_jumps==0,awake_cd_after_jumps
             edge('ShiftLeft',730,'dodge',(move,));edge('ShiftRight',730,'dodge',(move,))
             edge('KeyK',800,'parry',(move,));edge('KeyG',1750,move)
-            assert any(phase=='formation' for e in actions[-1]['new'] for _,phase in [e])
+            assert (move,'formation') in actions[-1]['new']
             p.screenshot(path=str(out/'vault-controls.jpg'),type='jpeg',quality=83)
         p.locator('.field-links').get_by_role('button',name='查看战斗手札').click()
         help_text=p.locator('.key-guide').inner_text()
@@ -69,7 +70,10 @@ def replay(browser,url,out,legacy=False):
         assert ('1 I O P / Y' in help_text if legacy else 'U I O P / G' in help_text)
         if not legacy:p.screenshot(path=str(out/'controls-handbook.jpg'),type='jpeg',quality=85)
         assert not errs,errs
-        return {'scene':scene,'hud':controls,'awakeningId':move,'trace':actions,'sourceKeyUnchanged':not legacy or p.evaluate(f"localStorage.getItem('{ENV}')")==encoded,'errors':errs}
+        controls_unchanged=p.evaluate(f"localStorage.getItem('{ENV}')")==(encoded if legacy else None)
+        campaign_untouched=p.evaluate("localStorage.getItem('ashen_oath_v2')===null")
+        assert controls_unchanged and campaign_untouched
+        return {'scene':scene,'hud':controls,'awakeningId':move,'trace':actions,'firstJumpHeight':first_jump_z,'awakeningCooldownAfterFiveSpaces':awake_cd_after_jumps,'sourceKeyUnchanged':controls_unchanged,'noCampaignSaveCreated':campaign_untouched,'errors':errs}
 
 
 if __name__=='__main__':

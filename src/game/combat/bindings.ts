@@ -38,6 +38,7 @@ export class InputController {
   private readonly held=new Set<string>();
   private override:BindingOverride={};
   private keys:BindingOverride={};
+  private readonly resolved:Partial<Record<Control,readonly string[]>>={};
   private pairedShift=false;
   private readonly directionPressed=new Map<string,number>();
   private directionTaps:Array<{direction:CommandDirection;at:number;code:string}>=[];
@@ -147,9 +148,7 @@ export class InputController {
   };
   private contextMenu=(e:MouseEvent)=>{if(this.onCanvas(e.target))e.preventDefault();};
   private codes(c:Control):readonly string[]{
-    if(!remappable.includes(c as KeyboardControl))return BINDINGS[c];
-    const primary=this.keys[c as KeyboardControl]??BINDINGS[c][0];
-    return c==='dodge'&&this.pairedShift?[primary,'ShiftRight',...BINDINGS[c].slice(1)]:[primary,...BINDINGS[c].slice(1)];
+    return this.resolved[c]??BINDINGS[c];
   }
   private restoreKeyboard(saved:unknown){
     const raw=saved&&typeof saved==='object'&&!Array.isArray(saved)?saved as Record<string,unknown>:{};
@@ -179,7 +178,14 @@ export class InputController {
   sharesDodgeShifts(){return this.pairedShift;}
   private rebind(){
     this.reverse.clear();
-    for(const c of Object.keys(BINDINGS) as Control[])for(const code of this.codes(c))this.reverse.set(code,c);
+    // Build both lookups only at boot/remap. Sampling held keys every combat
+    // frame must not allocate fresh binding-array copies for each action.
+    for(const c of Object.keys(BINDINGS) as Control[]){
+      const defaults=BINDINGS[c],primary=this.keys[c as KeyboardControl]??defaults[0];
+      const codes=c==='dodge'&&this.pairedShift?[primary,'ShiftRight',...defaults.slice(1)]:
+        primary===defaults[0]?defaults:[primary,...defaults.slice(1)];
+      this.resolved[c]=codes;for(const code of codes)this.reverse.set(code,c);
+    }
   }
   keyboardFor(c:KeyboardControl){return this.codes(c)[0];}
   setKeyboard(c:KeyboardControl,code:string,persist=true):boolean{

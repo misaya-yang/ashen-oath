@@ -43,6 +43,14 @@ describe('deliberate awakening keyboard layout',()=>{
    i.resetKeyboard();expect(i.keyboardFor('slot4')).toBe('KeyG');expect(storage.has(id)).toBe(false);
   }finally{i.dispose();}
  });
+ it('keeps an explicit legacy Space awakening rather than stealing it for the new jump default',()=>{
+  const original=JSON.stringify({slot4:'Space'}),{w,writes,storage}=windowWith(original),i=new InputController(w);
+  try{
+   expect(tap(i,'Space')?.map(e=>[e.kind,e.slot])).toEqual([['skill',4]]);
+   expect(tap(i,i.keyboardFor('jump'))?.[0].kind).toBe('jump');expect(i.keyboardFor('jump')).not.toBe('Space');
+   expect(writes).toEqual([]);expect(storage.get(id)).toBe(original);
+  }finally{i.dispose();}
+ });
  it('allows deliberate right-Shift reassignment without stealing the left key and keeps non-keyboard edges',()=>{
   const {w}=windowWith(),i=new InputController(w);
   try{
