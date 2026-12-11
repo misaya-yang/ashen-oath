@@ -2519,6 +2519,16 @@
       "frames": 49
     },
     {
+      "key": "npc:ivra",
+      "path": "assets/world/ivra-lamplighter.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 51496,
+      "sha256": "730177939c5ea00216c9137c227c25f78ecf40f6ecec31986347880a0cea7d0b",
+      "width": 233,
+      "height": 600
+    },
+    {
       "key": "npc:keeper",
       "path": "assets/npcbody-keeper.png",
       "consumer": "phaser",

@@ -87,6 +87,7 @@ function inventory(){
   assert.deepEqual([openDesk.width,openDesk.height],[sealDesk.width,sealDesk.height],'铅封工作台开闭尺寸必须一致');
   for(const id of ['charcoal-kiln','charcoal-camp'])scalar('prop:'+id,'world/'+id+'.webp');
   for(const id of ['keeper','smith','mentor','merchant','wanderer','knight'])scalar('npc:'+id,'npcbody-'+id+'.png');
+  scalar('npc:ivra','world/ivra-lamplighter.webp');
   // New hero sheets include their painted weapons. Loading the obsolete weapon
   // textures makes an accidental second weapon possible and wastes residency.
   const characters=new Map();
