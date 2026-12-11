@@ -1,0 +1,149 @@
+{
+  "swordsman": {
+    "build": "CBYpPTHZ",
+    "normal": "ground_1",
+    "slots": [
+      "reed_wave",
+      "returning_wave",
+      "ashen_step",
+      "swallow_blades",
+      "oath_wake"
+    ],
+    "awakeningPhases": [
+      "formation",
+      "volley",
+      "volley",
+      "volley",
+      "volley",
+      "finisher",
+      "dissolve"
+    ],
+    "errors": []
+  },
+  "mage": {
+    "build": "CBYpPTHZ",
+    "normal": "mage_spark",
+    "slots": [
+      "hearth_pillar",
+      "ice_spire",
+      "spark_chain",
+      "winter_well",
+      "falling_sun"
+    ],
+    "awakeningPhases": [
+      "formation",
+      "volley",
+      "volley",
+      "volley",
+      "volley",
+      "finisher",
+      "dissolve"
+    ],
+    "errors": []
+  },
+  "paladin": {
+    "build": "CBYpPTHZ",
+    "normal": "paladin_normal_1",
+    "slots": [
+      "paladin_rise",
+      "paladin_flame",
+      "paladin_vortex",
+      "paladin_charge",
+      "paladin_awakening"
+    ],
+    "awakeningPhases": [
+      "formation",
+      "volley",
+      "volley",
+      "volley",
+      "volley",
+      "finisher",
+      "dissolve"
+    ],
+    "errors": []
+  },
+  "assassin": {
+    "build": "CBYpPTHZ",
+    "normal": "assassin_normal_1",
+    "slots": [
+      "assassin_rise",
+      "assassin_backstab",
+      "assassin_lotus",
+      "assassin_decoy",
+      "assassin_awakening"
+    ],
+    "awakeningPhases": [
+      "formation",
+      "volley",
+      "volley",
+      "volley",
+      "volley",
+      "finisher",
+      "dissolve"
+    ],
+    "errors": []
+  },
+  "guardian": {
+    "build": "CBYpPTHZ",
+    "normal": "guardian_normal_1",
+    "slots": [
+      "guardian_crush",
+      "guardian_wall",
+      "guardian_ram",
+      "guardian_fault",
+      "guardian_awakening"
+    ],
+    "awakeningPhases": [
+      "formation",
+      "volley",
+      "volley",
+      "volley",
+      "volley",
+      "finisher",
+      "dissolve"
+    ],
+    "errors": []
+  },
+  "priest": {
+    "build": "CBYpPTHZ",
+    "normal": "priest_normal_1",
+    "slots": [
+      "priest_quake",
+      "priest_hook",
+      "priest_shoulder",
+      "priest_banner",
+      "priest_awakening"
+    ],
+    "awakeningPhases": [
+      "formation",
+      "volley",
+      "volley",
+      "volley",
+      "volley",
+      "finisher",
+      "dissolve"
+    ],
+    "errors": []
+  },
+  "elementalist": {
+    "build": "CBYpPTHZ",
+    "normal": "elementalist_normal_1",
+    "slots": [
+      "elementalist_orb",
+      "elementalist_spike",
+      "elementalist_thunder",
+      "elementalist_well",
+      "elementalist_awakening"
+    ],
+    "awakeningPhases": [
+      "formation",
+      "volley",
+      "volley",
+      "volley",
+      "volley",
+      "finisher",
+      "dissolve"
+    ],
+    "errors": []
+  }
+}

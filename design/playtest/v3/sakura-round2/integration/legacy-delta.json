@@ -1,0 +1,53 @@
+{
+  "baseline": {
+    "numTotalTests": 1138,
+    "numPassedTests": 401,
+    "numFailedTests": 732,
+    "numPendingTests": 5
+  },
+  "candidate": {
+    "numTotalTests": 1138,
+    "numPassedTests": 410,
+    "numFailedTests": 723,
+    "numPendingTests": 5
+  },
+  "newly_failed": [],
+  "recovered": [
+    [
+      "v2/ashen-frost-ranks-opening-audio.test.ts",
+      "无伤缝隙、腾空、迟到都没有开窗声；两次真实行列本身依旧响"
+    ],
+    [
+      "v2/ashen-grounded-turnbite-height.test.ts",
+      "站地、过早落地、小跳未越过低犬，都照原样被正面的真咬扣14"
+    ],
+    [
+      "v2/ashen-grounded-turnbite-height.test.ts",
+      "过早的跳跃即使越过起口，落回同一仍活跃的咬击时依旧真中，不送整窗免伤"
+    ],
+    [
+      "v2/ashen-hound-clearance.test.ts",
+      "拾炭小径 · 低扑没有115u隐形竖墙 mage 首访真原档：同一锁线的小跳、站地仍扣18；身体上方真越过"
+    ],
+    [
+      "v2/ashen-hound-clearance.test.ts",
+      "拾炭小径 · 低扑没有115u隐形竖墙 swordsman 首访真原档：同一锁线的小跳、站地仍扣18；身体上方真越过"
+    ],
+    [
+      "v2/ashen-map-native-key-routing.test.ts",
+      "舆图由Tab打开，浏览时保留浏览器的键盘路径 从游戏打开、正逆浏览、原生Escape边界，回到战斗才处理空格/J"
+    ],
+    [
+      "v2/ashen-script-moth-descending-clearance.test.ts",
+      "抄钟回廊的食音蛾只击中仍在真实俯冲体高内的脚 地面和低跳仍吃同一拍原伤，原长走位蓄势与落地完整"
+    ],
+    [
+      "v2/ashen-script-moth-descending-clearance.test.ts",
+      "抄钟回廊的食音蛾只击中仍在真实俯冲体高内的脚 跳晚一步，即使这一拍末端已略高，早端身体仍交叠而实伤20"
+    ],
+    [
+      "v2/ashen-steps-guard-throw.test.ts",
+      "真井阶第二支叉已锁，侧闪穿盾反身 J 才能趁敌方分工打到实体背面"
+    ]
+  ]
+}
