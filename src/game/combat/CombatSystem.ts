@@ -1451,12 +1451,17 @@ export class CombatSystem implements CombatPort,Arena {
         if(first===undefined)this.impactBeats.set(action,this.time);
         else repeats=first!==this.time;
       }
-      const contactStop=repeats?Math.max(hitFeelRules.repeatStopFrames,broke?hitFeel.break.stopFrames:0):feel.stopFrames;
+      // A grunt exhausting poise still gets the full local break spark, recoil, sound
+      // and opening. Only a genuine elite/boss collapse may slow every actor for 250 ms.
+      // Otherwise several cheap targets on one travelling skill can almost stop the game.
+      const majorBreak=broke&&canCollapse;
+      const timeline=broke&&!canCollapse?hitFeel[base]:feel;
+      const contactStop=repeats?Math.max(hitFeelRules.repeatStopFrames,majorBreak?hitFeel.break.stopFrames:0):timeline.stopFrames;
       const clearanceStop=roomClear?hitFeel.room_clear.stopFrames:0;
       const roomClimax=clearanceStop>contactStop;
       const requestedStop=Math.max(contactStop,clearanceStop);
       this.freezeFrames=Math.max(this.freezeFrames,requestedStop);
-      if((!repeats||broke)&&enemy&&h.attacker===p)this.afterImpactSlow(feel);
+      if((!repeats||majorBreak)&&enemy&&h.attacker===p)this.afterImpactSlow(timeline);
       if(roomClimax)this.afterImpactSlow(hitFeel.room_clear);
       this.emit('shake',{...point,actorId:h.attacker.uid,dir:h.dir,amount:feel.cameraPx,duration:feel.cameraRecoveryMs/1000,
         data:{feel:feelKey,cameraToward:p.x>=point.x?1:-1,...(roomClimax?{roomClear:true}:{}),...(h.move==='boss_execute'?{execution:true}:{})}});

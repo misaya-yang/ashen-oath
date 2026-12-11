@@ -130,8 +130,8 @@ def dev_test(browser, url):
         with page.expect_download() as pending:
             editor.get_by_role('button',name='导出 JSON').click()
         settings=json.loads(Path(pending.value.path()).read_text())
-        assert settings['levels']['light']['stopFrames']==7 and len(settings['levels'])==11
-        assert settings['rules']['repeatStopFrames']==2
+        assert settings['levels']['light']['stopFrames']==7 and len(settings['levels'])==12
+        assert settings['rules']['repeatStopFrames']==1
         page.keyboard.press('F10')
         assert not editor.is_visible()
         page.keyboard.down('KeyD')

@@ -90,7 +90,7 @@ it('new later rooms pay the original XP and runes, and old saves keep their livi
   expect(oldRun.spawns().length).toBeLessThanOrEqual(content.dungeons.belltower.rooms[1].foes.length);
 });
 
-it('a travelling mage spark freezes four fixed steps on a live target and none on an empty lane',()=>{
+it('a travelling mage spark gets the light contact hold on a live target and none on an empty lane',()=>{
   const c=Campaign.newGame('mage','standard',null);
   function cast(y:number){
     const sim=new CombatSystem({player:c.getLoadout(),width:1280,difficulty:'standard',spawn:{x:200,y:440},
@@ -108,6 +108,6 @@ it('a travelling mage spark freezes four fixed steps on a live target and none o
       return {hits,stopped,travelled};
     }finally{io.dispose();sim.dispose();}
   }
-  expect(cast(440)).toEqual({hits:1,stopped:4,travelled:true});
+  expect(cast(440)).toEqual({hits:1,stopped:2,travelled:true});
   expect(cast(555)).toEqual({hits:0,stopped:0,travelled:true});
 });

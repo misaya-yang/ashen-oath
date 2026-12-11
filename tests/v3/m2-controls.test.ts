@@ -217,7 +217,7 @@ it('FR2.5 J hit cancels to U, I cancels only once a skill starts attacking, and 
  const good=drive('follow'),early=drive('early'),awake=drive('awake');
  const [u,i]=good.skills;
  const start=(r:typeof good,move:string|null)=>r.timeline.find(e=>e.phase==='start'&&e.move===move);
- expect(good.firstSkill-good.hit).toBe(5);
+ expect(good.firstSkill-good.hit).toBe(3);
  expect(good.firstActive).toBeGreaterThan(good.firstSkill);
  const chained=start(good,i)!;
  expect(chained).toBeDefined();

@@ -98,7 +98,7 @@ it('FR1.4: shove has a physical direction and a 0.3 accessibility scale, with no
   expect(c.step(dt,0,false)).toEqual({x:0,y:0,zoom:1});
 });
 
-it('FR1.1: actual J1 pauses four frames and recoils 14 px',()=>{
+it('FR1.1: actual J1 pauses two frames and recoils 14 px',()=>{
   const d=drill();
   try{
     tap(d.input);let paused=0,x:number|undefined;
@@ -107,7 +107,7 @@ it('FR1.1: actual J1 pauses four frames and recoils 14 px',()=>{
       if(x!==undefined&&d.game.snapshot.hitstop>0)paused++;
     }
     expect(x).toBe(480);
-    expect(paused).toBe(4);
+    expect(paused).toBe(2);
     expect(d.foe.x-x!).toBeCloseTo(14,2);
   }finally{d.dispose();}
 });
@@ -146,7 +146,7 @@ it('FR1.1: J during hitstop survives; one 200ms before real contact expires',()=
     const starts:number[]=[];let hitAt=-1;
     tap(positive.input);
     for(let n=0;n<45;n++){
-      if(hitAt>=0&&n===hitAt+2)tap(positive.input);
+      if(hitAt>=0&&n===hitAt+1)tap(positive.input);
       for(const e of positive.step()){
         if(e.type==='action'&&e.phase==='start'&&e.moveId==='ground_2')starts.push(n);
         if(e.type==='hit'&&e.moveId==='ground_1'&&e.targetId==='foe')hitAt=n;

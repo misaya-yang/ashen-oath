@@ -24,29 +24,31 @@ function lightContact(rank:'normal'|'elite'|'boss'='normal',poise=1000){
     id:'bone',x:415,y:445,pack:0,definition:{...content.enemies.ashbone,speed:0,moves:[],block:0,hp:950,poise,elite:rank==='elite',boss:rank==='boss'},
   }]});
   const keys=new InputController(new EventTarget() as Window);
-  let pause=0,contact=false,stopX=0,impact;
+  let pause=0,contact=false,stopX=0,impact,resumedRate=-1;
   try{
     tap(keys);
     for(let tick=0;tick<100;tick++){
+      const previous=s.snapshot.time;
       s.update(frame,keys.sample());
+      if(contact&&resumedRate<0&&s.snapshot.time>previous)resumedRate=(s.snapshot.time-previous)/frame;
       const hit=s.drainEvents().find(e=>e.type==='hit'&&e.moveId==='ground_1'&&e.targetId==='bone');
       if(hit){contact=true;stopX=s.enemies[0].x;impact=hit.data?.impact;}
       if(contact&&s.snapshot.hitstop>0)pause++;
     }
     expect(contact).toBe(true);
-    return {pause,distance:s.enemies[0].x-stopX,impact};
+    return {pause,distance:s.enemies[0].x-stopX,impact,resumedRate};
   }finally{keys.dispose();s.dispose();}
 }
 
 it('FR1.1 J1 gives crisp measured fixed-step frames and 14 pixels of recoil',()=>{
   const {pause,distance}=lightContact();
-  expect(pause).toBe(4);
+  expect(pause).toBe(2);
   expect(Math.abs(distance-14)).toBeLessThanOrEqual(2);
 });
 
 it('FR1.1 the same actual J1 gives an elite 60% recoil and a boss none',()=>{
   const normal=lightContact(),elite=lightContact('elite'),boss=lightContact('boss');
-  expect([normal.pause,elite.pause,boss.pause]).toEqual([4,4,4]);
+  expect([normal.pause,elite.pause,boss.pause]).toEqual([2,2,2]);
   expect(elite.distance).toBeCloseTo(8.4,2);
   expect(elite.distance/normal.distance).toBeCloseTo(.6,4);
   expect(boss.distance).toBe(0);
@@ -60,12 +62,16 @@ it('FR7.1 changing the live table affects the next actual J1 contact',()=>{
   }finally{hitFeel.light.stopFrames=original;}
 });
 
-it('FR1.1 chooses the longer actual pause when a J1 also breaks poise',()=>{
+it('FR1.1 ordinary breaks keep the local reaction; real elite collapses retain the longer global pause',()=>{
   const original=hitFeel.break.stopFrames;
   try{
-    expect(lightContact('normal',1)).toMatchObject({pause:12,impact:'break'});
+    const grunt=lightContact('normal',1),elite=lightContact('elite',1);
+    expect(grunt).toMatchObject({pause:2,impact:'break'});
+    expect(elite).toMatchObject({pause:12,impact:'break'});
+    expect(grunt.resumedRate).toBeCloseTo(1,8);
+    expect(elite.resumedRate).toBeCloseTo(.25,8);
     hitFeel.break.stopFrames=1;
-    expect(lightContact('normal',1)).toMatchObject({pause:4,impact:'break'});
+    expect(lightContact('elite',1)).toMatchObject({pause:2,impact:'break'});
   }finally{hitFeel.break.stopFrames=original;}
 });
 
@@ -98,7 +104,7 @@ it('FR1.1 six fresh J inputs reach a true J6 hit that freezes nine frames',()=>{
   }finally{keys.dispose();s.dispose();}
 });
 
-it('FR1.1 one equipped lance cast through two spaced enemies uses the first pause then a two-frame repeat',()=>{
+it('FR1.1 one equipped lance cast through two spaced enemies uses the first pause then a one-frame repeat',()=>{
   const saved=JSON.parse(readFileSync(new URL('../v2/fixtures/real-learned-kiln-replay.raw.json',import.meta.url),'utf8'));
   const c=new Campaign(restoreCampaign(saved,null)!,null);
   expect(c.equipSkill('ember_lance',3)).toBe(true);
@@ -115,7 +121,7 @@ it('FR1.1 one equipped lance cast through two spaced enemies uses the first paus
         hits.push([e.targetId,Math.round(s.snapshot.hitstop/frame)]);
       }
     }
-    expect(hits).toEqual([['bone0',4],['bone1',2]]);
+    expect(hits).toEqual([['bone0',2],['bone1',1]]);
   }finally{keys.dispose();s.dispose();}
 });
 

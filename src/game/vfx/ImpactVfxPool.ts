@@ -1,3 +1,4 @@
+import {impactLabelFactory,colorImpactLabel,type ImpactLabel} from './impactNumberFont';
 import Phaser from 'phaser';
 import {CAST_AND_QUAKE_PAINT,castAndQuakeFrames} from './paintedProjectiles';
 import type { CombatEvent } from '../../shared/types';
@@ -274,7 +275,7 @@ interface PooledFracture {
 }
 
 interface PooledDamageText extends DamageNumberValue {
-  label: Phaser.GameObjects.Text;
+  label: ImpactLabel;
   active: boolean;
   x: number;
   y: number;
@@ -284,7 +285,7 @@ interface PooledDamageText extends DamageNumberValue {
 }
 
 interface PooledCallout {
-  label: Phaser.GameObjects.Text;
+  label: ImpactLabel;
   active: boolean;
   x: number;
   y: number;
@@ -362,15 +363,9 @@ export class ImpactVfxPool {
     }
 
     if (this.canCreateText) {
+      const makeLabel=impactLabelFactory(scene);
       for (let i = 0; i < MAX_DAMAGE_TEXTS; i++) {
-        const label = scene.add.text(0, 0, '', {
-          fontFamily: 'Ashen, "Noto Sans SC", "PingFang SC", sans-serif',
-          fontSize: '24px',
-          fontStyle: 'bold',
-          color: '#f8fafc',
-          stroke: '#090b12',
-          strokeThickness: 5,
-        });
+        const label=makeLabel(24,0xf8fafc);
         label.setName?.('impact:damage-number');
         label.setOrigin?.(0.5, 0.5);
         label.setDepth?.(2150);
@@ -381,14 +376,7 @@ export class ImpactVfxPool {
         });
       }
       for (let i = 0; i < MAX_CALLOUTS; i++) {
-        const label = scene.add.text(0, 0, '', {
-          fontFamily: 'Ashen, "Noto Sans SC", "PingFang SC", sans-serif',
-          fontSize: '26px',
-          fontStyle: 'bold',
-          color: '#fb923c',
-          stroke: '#090b12',
-          strokeThickness: 5,
-        });
+        const label=makeLabel(26,0xfb923c);
         label.setName?.('impact:poise-break');
         label.setOrigin?.(0.5, 0.5);
         label.setDepth?.(2160);
@@ -423,9 +411,9 @@ export class ImpactVfxPool {
 
     // 1. Callouts (Poise Break / Parry / Phase)
     if (e.type === 'message' && e.kind === 'poise-break') {
-      this.spawnCallout(x, py - 92, '破势!', '#fb923c', 30);
+      this.spawnCallout(x, py - 92, '破势!', 0xfb923c, 30);
     } else if (e.type === 'parry') {
-      this.spawnCallout(x, py - 92, '精准格挡!', '#fde047', 28);
+      this.spawnCallout(x, py - 92, '精准格挡!', 0xfde047, 28);
       const edge=x+dir*29, height=z+52;
       if(effectsOn)this.spawnSparks(edge,y,height,dir,reducedFlash?7:13,0xffde9d,0x85dfff);
       this.spawnFlare(edge,y-height,reducedFlash?36:53,0xffde9d,.105,-28*dir,true);
@@ -732,7 +720,7 @@ export class ImpactVfxPool {
       existing.label.setScale?.(1.32);
       if (broken || isCrit) {
         existing.label.setFontSize?.(broken ? 34 : 30);
-        existing.label.setColor?.(broken ? '#fb923c' : '#fde047');
+        colorImpactLabel(existing.label,broken?0xfb923c:0xfde047);
       }
       return;
     }
@@ -752,10 +740,10 @@ export class ImpactVfxPool {
     slot.amount = e.amount!;
 
     const content = blocked ? `格挡 ${e.amount}` : (isCrit || broken) ? `${e.amount}!` : String(e.amount);
-    const color = blocked ? '#93c5fd' : broken ? '#fb923c' : isCrit ? '#fde047' : '#f8fafc';
+    const color = blocked ? 0x93c5fd : broken ? 0xfb923c : isCrit ? 0xfde047 : 0xf8fafc;
     const fontSize = blocked ? 19 : broken ? 34 : isCrit ? 30 : 24;
     slot.label.setText?.(content);
-    slot.label.setColor?.(color);
+    colorImpactLabel(slot.label,color);
     slot.label.setFontSize?.(fontSize);
     // Inspect a bounded fan once at spawn. Repeated hits stay attached to
     // their original label, even when several targets occupy the same lane.
@@ -783,7 +771,7 @@ export class ImpactVfxPool {
     slot.label.setVisible?.(true);
   }
 
-  private spawnCallout(x: number, y: number, text: string, color: string, fontSize: number): void {
+  private spawnCallout(x: number, y: number, text: string, color: number, fontSize: number): void {
     if (!this.callouts.length) return;
     let slot = this.callouts[0];
     for (let i = 0; i < this.callouts.length; i++) {
@@ -797,7 +785,7 @@ export class ImpactVfxPool {
     slot.age = 0;
     slot.life = 0.80;
     slot.label.setText?.(text);
-    slot.label.setColor?.(color);
+    colorImpactLabel(slot.label,color);
     slot.label.setFontSize?.(fontSize);
     slot.label.setPosition?.(x, y);
     slot.label.setAlpha?.(1);

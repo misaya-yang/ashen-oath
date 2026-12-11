@@ -48,12 +48,12 @@ it('the actual final light hit kicks, zooms and pauses once on the same kill bea
   expect(zoom).toBeGreaterThan(1.06);
 });
 
-it('a cleared wave with reinforcements still due keeps the four-frame light recoil',()=>{
+it('a cleared wave with reinforcements still due keeps the two-frame light recoil',()=>{
   const {events,freezeFrames}=finish({waves:true});
   expect(events.find(e=>e.type==='clear')).toBeUndefined();
   expect(events.find(e=>e.type==='kill')?.data?.roomClear).toBeUndefined();
   expect(events.find(e=>e.type==='shake')?.data?.roomClear).toBeUndefined();
-  expect(freezeFrames).toBe(4);
+  expect(freezeFrames).toBe(2);
 });
 
 it('the last kill preserves break contact and an awakening finisher keeps its stronger pause',()=>{
