@@ -1,3 +1,4 @@
+import {graphGesture} from './graphGesture';
 import {vaultFrame} from './vaultArt';
 import {BELL_SCYTHE_ID,bellScytheFrame} from '../ai/bellChain';
 import {isReapingDouble,REAP_SWEEP} from '../ai/reapingBeat';
@@ -35,6 +36,8 @@ export function foeClip(a:ActorViewState,palette:string):string{
   if(a.statuses.guardRecoil>0&&!a.action)return 'hurt';
   if(a.action){
     const {kind,id}=a.action;
+    const beat=a.boss&&!nativeFoe(a)&&graphGesture(a.action);
+    if(beat)return 'graph:'+beat.shape;
     if(palette==='ranged' && kind==='bolt')return id==='cinderbow-0'?'attack':'cast';
     if(palette==='rootwarden'){
       if(kind==='charge')return 'charge';
@@ -47,6 +50,8 @@ export function foeClip(a:ActorViewState,palette:string):string{
 }
 const foeFrames:Readonly<Record<string,[number,number]>>={idle:[0,4],walk:[4,8],attack:[12,13],cast:[25,13],hurt:[38,6],down:[44,5]};
 export function foeModel(a:ActorViewState,clip:string,stride:number):FrameModel {
+  // Physics retains its original release/contact timeline; only the drawn cel changes.
+  if(clip.startsWith('graph:'))clip=['bolt','beam','ring','ritual','summon','slam'].includes(a.action?.kind??'')?'cast':'attack';
   const id=monsterId(a),role=nativeFoe(a),sheet=role?rigSheets[role][clip]:undefined,height=foeHeight(a,id);
   if(role&&!sheet)throw new Error('缺少角色动作图集：'+role+'/'+clip);
   let t:number;
@@ -101,6 +106,13 @@ const tideGather=[25,24,23,22,21,20] as const,tideLift=[22,24,29,32] as const,ti
 // back to high guard across the final .375s. No cover/depth/footstep moves.
 const yieldedTide=[40,44,45,46,47,48] as const;
 export function foePresentationModel(a:ActorViewState,clip:string,stride:number):FrameModel {
+  const beat=clip.startsWith('graph:')&&a.action?.graphPose&&graphGesture(a.action);
+  if(beat){
+    const vault=vaultFrame(a,stride);if(vault)return vault;
+    if(a.action?.id===BELL_SCYTHE_ID||a.action?.id&&isReapingDouble(a.action.id))clip='attack';
+    else if(a.action?.id==='tidalwidow-5'||a.action?.id==='tidalwidow-rite'&&a.statuses.opening>0)clip='cast';
+    else return motionFrame(monsterId(a),beat.frame,foeHeight(a,monsterId(a)));
+  }
   if(!a.dead&&clip==='attack'&&a.definitionId==='bellsaint'&&a.action?.id===BELL_SCYTHE_ID&&a.action.phase==='active')
     return motionFrame('bellsaint',bellScytheFrame(a.action.elapsed-a.action.startup),foeHeight(a,'bellsaint'));
   const role=a.definitionId==='ashbone'?'melee':a.definitionId==='thornhound'?'charger':null;

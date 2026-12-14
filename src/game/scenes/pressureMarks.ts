@@ -1,3 +1,4 @@
+import {EncounterMarks} from './EncounterMarks';
 import Phaser from 'phaser';
 import type {CombatSnapshot} from '../../shared/types';
 
@@ -5,7 +6,9 @@ import type {CombatSnapshot} from '../../shared/types';
  * Both halves of the pulse and both tether endpoints come from the live sim. */
 export class FieldMarks {
  private ground:Phaser.GameObjects.Graphics;private cord:Phaser.GameObjects.Graphics;private label:Phaser.GameObjects.Text;private dirty=false;
+ private encounter:EncounterMarks;
  constructor(s:Phaser.Scene){
+  this.encounter=new EncounterMarks(s);
   this.ground=s.add.graphics().setName('room-order:floor').setDepth(860);
   this.cord=s.add.graphics().setName('room-order:seam').setDepth(1802);
   this.label=s.add.text(0,0,'',{fontFamily:'"Noto Sans SC","Microsoft YaHei",sans-serif',fontSize:'15px',fontStyle:'bold',color:'#e0f8f1',stroke:'#13272c',strokeThickness:4,padding:{x:5,y:2}})
@@ -15,6 +18,7 @@ export class FieldMarks {
   if(this.label.text!==s)this.label.setText(s);this.label.setVisible(true).setPosition(x,y);
  }
  update(s:CombatSnapshot){
+  this.encounter.update(s);
   const q=s.roomPressure;if(!q){if(this.dirty){this.ground.clear();this.cord.clear();this.label.setVisible(false);this.dirty=false;}return;}
   this.dirty=true;const g=this.ground.clear(),l=this.cord.clear();
   if(q.kind==='salt-sluice'){
@@ -54,5 +58,5 @@ export class FieldMarks {
   // A short reminder only while it can change the player's next target.
   this.title(q.stage==='broken'?'护线断开':q.stage==='bound'?'打祭者，或拉开冲锋手':'祭者正在系护线',Math.max(140,Math.min(s.width-140,(x1+x2)/2)),Math.min(y1,y2)-30);
  }
- destroy(){this.label.destroy();this.cord.destroy();this.ground.destroy();}
+ destroy(){this.encounter.destroy();this.label.destroy();this.cord.destroy();this.ground.destroy();}
 }

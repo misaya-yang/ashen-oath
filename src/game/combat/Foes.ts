@@ -1,3 +1,4 @@
+import {EncounterField} from './EncounterField';
 import {BELL_SCYTHE_ID,bellScytheBeat} from '../ai/bellChain';
 import {committedReap,isReapingDouble,reapBeat,REAP_SWEEP} from '../ai/reapingBeat';
 import type {ActorPose,ActorViewState,CombatConfig,CombatSnapshot,Direction,EnemyAttackSpec,EnemyDefinition,EnemySpawn,Vec3,ZoneViewState} from '../../shared/types';
@@ -47,6 +48,7 @@ function withinTideDiveTell(from:{x:number;y:number},to:{x:number;y:number},p:{x
 }
 const parryable=(s:EnemyAttackSpec)=>!s.unparryable&&['melee','charge','combo','bolt'].includes(s.kind);
 export class Foes {
+  readonly field:EncounterField;
   readonly defs=new Map<string,BossDefinition>();private attacks=new Map<string,Attack>();
   private director:EnemyDirector;private serial=0;private nextFootstep=0;private time=0;
   private waiting:EnemySpawn[]=[];
@@ -57,6 +59,7 @@ export class Foes {
   private fallenCensers=new Set<ActorViewState>();
   constructor(private arena:Arena,private fx:Effects,private config:CombatConfig){
     this.director=new EnemyDirector(config.seed??1);
+    this.field=new EncounterField(arena,a=>this.interrupt(a),a=>this.defs.get(a.uid)?.damage??14);
     if(config.waves){
       this.waiting=[...config.enemies].sort((a,b)=>a.pack-b.pack);
       this.totalWaves=new Set(this.waiting.map(s=>s.pack)).size;this.nextWave(0);
@@ -75,6 +78,7 @@ export class Foes {
     return pack;
   }
   get pendingWaves(){return this.waiting.length>0;}
+  get betweenWaves(){return this.nextWaveAt!==undefined;}
   get encounter():CombatSnapshot['encounter']{
     if(!this.config.waves)return undefined;
     const nextIn=this.nextWaveAt===undefined?null:Math.max(0,this.nextWaveAt-this.time),pack=this.waiting[0]?.pack;
@@ -96,10 +100,10 @@ export class Foes {
       windupCue:d.windupCue,color:d.color,scale:d.scale||1,dir:-1,z:d.altitude||0});
     a.previous=foot(a);a.statuses.pack=s.pack;if(temp)a.statuses.temporary=1;
     if(this.config.waves&&s.pack>0&&!temp){
-      a.statuses.entering=WAVE_ENTER_SECONDS;
+      a.statuses.entering=a.invulnerable=WAVE_ENTER_SECONDS;
       this.arena.emit('action',{...foot(a),actorId:a.uid,moveId:'encounter',kind:'reinforcement',phase:'enter',duration:WAVE_ENTER_SECONDS});
     }
-    this.defs.set(a.uid,d);this.arena.enemies.push(a);
+    this.defs.set(a.uid,d);this.arena.enemies.push(a);this.field.admit(a);
     if(source.boss&&(source as BossDefinition).graph)this.createGraph(a.uid,(source as BossDefinition).graph!);
     return a;
   }
@@ -108,7 +112,17 @@ export class Foes {
     this.graphFights.set(uid,{brain:new BossGraphBrain(graph,(this.config.seed??1)^salt),readyAt:.28});
   }
   notePlayer(signal:'dodge'|'heal',time:number){for(const fight of this.graphFights.values())fight.brain.note(signal,time);}
-  executeWindow(a:ActorViewState):number{return this.defs.get(a.uid)?.graph?.executeTime??(a.elite||a.tier==='elite'?combatBalance.defense.execution.eliteWindow:0);}
+  executeWindow(a:ActorViewState):number{
+    const rule=combatBalance.defense.execution;
+    return a.boss?rule.bossWindow:(a.elite||a.tier==='elite')?rule.eliteWindow:0;
+  }
+  collapse(a:ActorViewState,duration:number){
+    a.poise=0;a.stagger=a.statuses.bossCollapse=a.statuses.opening=duration;
+    a.statuses.breakGuard=duration+.27;
+    a.vx=a.vy=a.vz=0;a.z=0;
+    this.interrupt(a);pose(a,'knockdown');
+    this.arena.emit('action',{...foot(a),actorId:a.uid,kind:'boss-collapse',phase:'start',duration});
+  }
   private keepsHollowShieldRecovery(a:ActorViewState,m:Attack):boolean{
     return m.spec.id==='rootguard-0'&&m.opening&&!m.landed&&!a.dead&&
       a.uid.startsWith('hollow/')&&!this.config.training;
@@ -135,7 +149,7 @@ export class Foes {
     a.statuses.rootBound=0;a.action=null;
   }
   forget(uid:string){this.graphFights.delete(uid);this.summons.delete(uid);this.defs.delete(uid);this.attacks.delete(uid);this.director.forget(uid);}
-  reset(){for(const a of this.attacks.values())a.active=false;this.attacks.clear();this.director.reset();this.footsteps=[];this.nextFootstep=0;this.nextWaveAt=undefined;this.fallenCensers.clear();this.graphFights.clear();
+  reset(){this.field.reset();for(const a of this.attacks.values())a.active=false;this.attacks.clear();this.director.reset();this.footsteps=[];this.nextFootstep=0;this.nextWaveAt=undefined;this.fallenCensers.clear();this.graphFights.clear();
     this.summons.clear();for(const [id,d] of this.defs)if(d.graph)this.createGraph(id,d.graph); }
   noteGroundThrustKill(a:ActorViewState){
     if(!this.config.training&&a.definitionId==='censer'&&a.uid.startsWith('choir/'))
@@ -165,7 +179,7 @@ export class Foes {
   }
 
   update(dt:number,time:number){
-    this.time=time;this.resolveFallenCensers();
+    this.time=time;this.resolveFallenCensers();this.field.tick(dt,time);
     if(time>=this.nextFootstep){
       const player=this.arena.player;this.footsteps.push({x:player.x,y:player.y});
       if(this.footsteps.length>7)this.footsteps.shift();
@@ -185,12 +199,12 @@ export class Foes {
       const unseen=this.arena.player.statuses.stealth>0;
       if(graph&&def.graph?.pursuit)graph.brain.observeRange(unseen?0:laneDistance(a,this.arena.player),dt);
       if(!unseen)this.director.observe(observation);
-      if(def.boss&&a.phase===1&&(def.phaseGate||!(a.statuses.bossCollapse>0)||a.hp<=1)&&a.hp/a.maxHp<(def.phaseAt??.5)){
+      if(def.boss&&a.phase===1&&!a.statuses.finishBurst&&a.hp/a.maxHp<(def.phaseAt??.5)){
         if(graph&&def.graph){
-          a.phase=2;this.interrupt(a);a.poise=a.maxPoise;
+          a.phase=2;this.interrupt(a);if(!(a.statuses.bossCollapse>0))a.poise=a.maxPoise;
           if(def.phaseGate){
-            a.z=0;a.vx=0;a.vy=0;a.vz=0;a.stagger=0;
-            a.statuses.bossCollapse=0;a.statuses.opening=0;
+            a.z=0;a.vx=0;a.vy=0;a.vz=0;
+            if(!(a.statuses.bossCollapse>0)){a.stagger=0;a.statuses.opening=0;}
             this.fx.clearOwner(a.uid);
             this.dismissSummons(a);
           }
@@ -203,7 +217,7 @@ export class Foes {
         // The early chapters' visible transformation is a pause in boss attacks,
         // not a hidden immunity gate. Preserve any already earned break or opening.
         a.phase=2;this.interrupt(a);a.stagger=keepRhythm?Math.max(a.stagger,a.statuses.opening||0,.68):.68;
-        a.invulnerable=keepRhythm?0:.44;a.poise=a.maxPoise;
+        a.invulnerable=keepRhythm?0:.44;if(!(a.statuses.bossCollapse>0))a.poise=a.maxPoise;
         pose(a,'ritual');this.arena.emit('phase',{...foot(a),actorId:a.uid,phase:'2',text:def.phaseName??'誓相更迭'});continue;
       }
       if(graph?.transitionUntil!==undefined){
@@ -212,6 +226,8 @@ export class Foes {
         if(remain>1e-6){pose(a,'ritual');continue;}
         graph.transitionUntil=undefined;a.statuses.bossTransition=0;pose(a,'idle');
       }
+      if(a.statuses.frozen>0&&!(a.statuses.bossCollapse>0)){a.aiState='冻僵';pose(a,'hurt');continue;}
+      if(a.statuses.shellCharge>0){pose(a,'windup');continue;}
       const m=this.attacks.get(a.uid);
       const reaction=a.statuses.bossCollapse>0||a.statuses.down>0?'knockdown':a.stagger>0?'hurt':a.statuses.stand>0?'rise':undefined;
       if(reaction&&(!m||!this.keepsHollowShieldRecovery(a,m))){
@@ -712,7 +728,7 @@ export class Foes {
         for(let i=0;i<count;i++){
           const x=clamp(a.x+(i%2===0?-1:1)*125,45,this.arena.width-45),y=clamp(a.y+(i%2===0?42:-42),335,560);
           const child=this.spawn({id:a.uid+'-summon-'+(++this.serial),definition:reinforcement.definition,pack:0,x,y,authoredMoves:true},true);
-          child.statuses.entering=WAVE_ENTER_SECONDS;
+          child.statuses.entering=child.invulnerable=WAVE_ENTER_SECONDS;
           this.summons.set(child.uid,{owner:a,expires:this.time+reinforcement.lifetime});
           this.arena.emit('action',{...foot(child),actorId:a.uid,targetId:child.uid,moveId:s.id,kind:'summon',phase:'arrive',duration:reinforcement.lifetime});
         }
@@ -746,6 +762,18 @@ export class Foes {
     const innerScale=.82;
     const bellRead=bellCore?{x:bellCore.x,y:bellCore.y,radius:innerScale*bellCore.radius,depth:innerScale*bellCore.depth,eligible:true}:undefined;
     const hit=this.enemyHit(a,m);
+    const unravel=(text:string)=>{
+      if(!m.active||a.dead||p.dead)return;
+      const rule=combatBalance.defense.execution,duration=rule.bossWindow;
+      this.collapse(a,duration);
+      p.mana=Math.min(p.maxMana,p.mana+p.maxMana*rule.refill);
+      p.stamina=Math.min(p.maxStamina,p.stamina+p.maxStamina*rule.refill);
+      for(const id of this.arena.encounterSkills??this.config.player.skillDefinitions.map(skill=>skill.id)){
+        if(p.cooldowns[id]>0)p.cooldowns[id]=Math.max(0,p.cooldowns[id]-rule.refund);
+      }
+      this.arena.emit('action',{...foot(a),actorId:a.uid,moveId:s.id,phase:'opening',kind:'ritual',dir:a.dir,duration});
+      this.arena.emit('message',{...foot(a),actorId:a.uid,moveId:s.id,kind:'ritual-break',text});
+    };
     for(const beat of pattern){
       const at=s.windup+beat.at;
       const rank=rankFlags.findIndex(v=>v.at===beat.at);
@@ -756,15 +784,16 @@ export class Foes {
         anchor=this.spawn({id,definition:def,pack:0,x:beat.x,y:beat.y},true);anchor.statuses.anchor=1;a.statuses.rootBound=1;
       }
       const danger=beat.kind!=='safe'&&beat.kind!=='anchor';
-      const canceled=()=>{if(anchor?.dead&&!anchor.statuses.expired&&m.active&&!a.dead){
-      this.interrupt(a);a.stagger=1.35;a.statuses.opening=1.35;
-      if(this.executeWindow(a)>0){a.poise=0;a.statuses.bossCollapse=1.35;}this.arena.emit('message',{actorId:a.uid,text:'誓结破裂 · 反击'});}return !m.active||a.dead;};
+      const canceled=()=>{
+        if(anchor?.dead&&!anchor.statuses.expired)unravel('誓结破裂 · 反击');
+        return !m.active||a.dead;
+      };
       const view=this.fx.zone({owner:a,kind:'ritual-'+beat.kind,move:s.id,dir:m.dir,element:'arcane',x:beat.x,y:beat.y,radius:beat.radius,
         width:beat.radius*2,depth:beat.depth,safe:beat.kind==='safe',endX:beat.endX,endY:beat.endY,color:beat.kind==='safe'?'#6ed8b1':'#e68080',
         delay:at,duration:at+Math.max(.14,beat.duration),cancel:canceled,pulse:()=>{
           if(!danger||canceled())return;
           if(beat.kind==='line'&&s.mechanic==='chain'&&beat.damageScale===0){
-            this.interrupt(a);a.stagger=1.4;this.arena.emit('message',{actorId:a.uid,text:'炉扣断裂 · 反击'});return;
+            unravel('炉扣断裂 · 反击');return;
           }
           if(beat.damageScale<=0)return;
           if(s.mechanic==='root'&&anchor&&!anchor.dead){a.statuses.rootBound=0;expireKnot(anchor);const amount=Math.min(a.maxHp-a.hp,Math.round(a.maxHp*.055));a.hp+=amount;
@@ -777,11 +806,9 @@ export class Foes {
           if(s.mechanic==='echoes'&&beat.kind==='circle'&&Math.hypot((a.x-beat.x)/beat.radius,(a.y-beat.y)/beat.depth)<1){
             echoHits++;
             if(echoHits===2){
-              this.interrupt(a);
-              const duration=1.7;
-              a.stagger=duration;a.statuses.opening=Math.max(a.statuses.opening||0,duration);
-              this.arena.emit('action',{...foot(a),actorId:a.uid,moveId:s.id,phase:'opening',kind:'ritual',dir:a.dir,duration});
-              this.arena.emit('message',{...foot(a),actorId:a.uid,moveId:s.id,text:'倒影反噬 · 反击'});
+              // The telegraphed echo has already landed. Cancel future beats,
+              // not the damage of this one if the player stayed inside.
+              unravel('倒影反噬 · 反击');
             }
           }
           if(beat.kind==='ring')inside=Math.abs(ellipse-1)<=.12;
@@ -797,10 +824,7 @@ export class Foes {
             readBell=readBell&&(beat.kind==='ring'?ellipse<.88&&fromCore<=innerScale:fromCore>1);
             if(bellRead)bellRead.eligible=readBell;
             if(beat===pattern.at(-1)&&readBell&&!p.dead){
-              const duration=1.5*content.difficulties[this.config.difficulty].recovery;
-              a.statuses.opening=Math.max(a.statuses.opening||0,duration);
-              this.arena.emit('action',{...foot(a),actorId:a.uid,moveId:s.id,phase:'opening',kind:'ritual',dir:a.dir,duration});
-              this.arena.emit('message',{...foot(a),actorId:a.uid,moveId:s.id,text:'错拍已过 · 追击钟圣'});
+              unravel('错拍已过 · 追击钟圣');return;
             }
           }
           if(tideLead){
@@ -810,10 +834,7 @@ export class Foes {
             const core=Math.hypot((p.x-tideLead.x)/tideLead.radius,(p.y-tideLead.y)/tideLead.depth);
             if(beat===tideLead)leftTideMark=p.z<=.01&&!inside;
             else if(beat===pattern.at(-1)&&leftTideMark&&safe&&core<1&&p.z<=.01&&!p.dead){
-              const duration=1.5*content.difficulties[this.config.difficulty].recovery;
-              a.statuses.opening=Math.max(a.statuses.opening||0,duration);
-              this.arena.emit('action',{...foot(a),actorId:a.uid,moveId:s.id,phase:'opening',kind:'ritual',dir:a.dir,duration});
-              this.arena.emit('message',{...foot(a),actorId:a.uid,moveId:s.id,text:'回潮眼读准 · 追击弥娅'});
+              unravel('回潮眼读准 · 追击弥娅');return;
             }
           }
           if(beat===rankTails[rank]){
@@ -822,10 +843,7 @@ export class Foes {
             const read=safe&&p.z<=.01&&!p.dead;
             if(rank===0)readFirstRank=read;
             else if(rank===1&&readFirstRank&&read){
-              const duration=1.35*content.difficulties[this.config.difficulty].recovery;
-              a.statuses.opening=Math.max(a.statuses.opening||0,duration);
-              this.arena.emit('action',{...foot(a),actorId:a.uid,moveId:s.id,phase:'opening',kind:'ritual',dir:a.dir,duration});
-              this.arena.emit('message',{...foot(a),actorId:a.uid,moveId:s.id,text:'两列军令读准 · 追击霜王'});
+              unravel('两列军令读准 · 追击霜王');return;
             }
           }
           if(inside&&!safe&&p.z<(beat.kind==='ring'?53:180))this.arena.hit(p,{...hit,amount:hit.amount*beat.damageScale,parryable:false});

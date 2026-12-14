@@ -166,11 +166,11 @@ describe('暮灯地窟首领实战',()=>{
     });
   }
 
-  it('真实技能耗尽架势后，轻击可触发带破防反馈的处决',()=>{
+  it('真实技能耗尽架势后，E 可触发带破防反馈的处决',()=>{
     const sim=makeFight('vault-castellan',{poise:8});
     try{
       const boss=sim.enemies[0];
-      const events=step(sim,145,i=>i===1?{skill:1}:i>=37&&i%7===0?{light:true,lightPressed:true}:{});
+      const events=step(sim,145,i=>i===1?{skill:1}:i>=37&&i%7===0?{execute:true}:{});
       expect(events.find(e=>e.kind==='boss-collapse')).toMatchObject({actorId:boss.uid,phase:'start'});
       expect(events.find(e=>e.moveId==='boss_execute'&&e.type==='hit')).toMatchObject({targetId:boss.uid,data:{feel:'break'}});
     }finally{sim.dispose();}

@@ -65,7 +65,7 @@ describe('铅封衣室 · 镰柄反撩先扫、收柄、再撩',()=>{
     expect(gapJ).toMatchObject({moveId:'mage_spark',data:{opening:false}});
     expect(events.filter(e=>e.type==='hit'&&e.targetId==='player')).toEqual([]);
     expect(events.find(e=>e.moveId===move&&e.phase==='opening')?.tick).toBe(121);
-    expect(events.find(e=>e.type==='hit'&&e.targetId===foe)).toMatchObject({tick:135,moveId:'mage_spark',amount:34,data:{opening:true}});
+    expect(events.find(e=>e.type==='hit'&&e.targetId===foe)).toMatchObject({tick:135,moveId:'mage_spark',amount:36,data:{opening:true,counterHit:false}});
   });
   it('第一刀站桩、第二刀踩回，各扣原23；读第二挥再按L→J才能真正格反',()=>{
     for(const [arm,t] of [['stand',94],['stay',112]] as const){

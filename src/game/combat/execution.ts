@@ -2,7 +2,7 @@ import {combatBalance} from '../../data/combatBalance';
 import type {ActorViewState} from '../../shared/types';
 
 export function executionOpening(enemy:ActorViewState):boolean{
-  return !enemy.dead&&(enemy.boss||enemy.elite||enemy.tier==='elite')&&
+  return !enemy.dead&&!(enemy.statuses.bossTransition>0)&&(enemy.boss||enemy.elite||enemy.tier==='elite')&&
     enemy.poise<=0&&enemy.statuses.bossCollapse>combatBalance.defense.execution.minimumWindow;
 }
 

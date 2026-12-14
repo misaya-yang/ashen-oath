@@ -120,6 +120,7 @@ function clearRoom(c:Campaign,expectedWaves:number){
     for(let wave=0;wave<expectedWaves;wave++){
       const targets=sim.enemies.filter(e=>!e.dead);
       expect([...new Set(targets.map(e=>e.statuses.pack))]).toEqual([wave]);seen.add(wave);
+      expect(targets.every(t=>t.invulnerable===0)).toBe(true);
       for(const t of targets)sim.hit(t,{amount:1e4,poise:90,attacker:sim.player,move:'test-hit',dir:1,element:'physical',piercesGuard:true});
       for(let i=0;i<90;i++){
         sim.update(1/60,EMPTY_INPUT);
@@ -127,7 +128,8 @@ function clearRoom(c:Campaign,expectedWaves:number){
           if(e.type==='kill')expect(c.recordKill(e.targetId!,String(e.data?.definitionId))).toBe(true);
           if(e.type==='clear'&&e.kind==='room_clear')cleared++;
         }
-        if(sim.enemies.some(e=>!e.dead)||sim.snapshot.complete)break;
+        // A reinforcement is visible but not yet targetable during the 0.42s arrival.
+        if(sim.enemies.some(e=>!e.dead&&!(e.statuses.entering>0))||sim.snapshot.complete)break;
       }
     }
     expect(seen.size).toBe(expectedWaves);expect(cleared).toBe(1);

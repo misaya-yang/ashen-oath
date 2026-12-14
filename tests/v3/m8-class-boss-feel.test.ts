@@ -53,7 +53,7 @@ function bossExecution(who:ClassId){
   sim.hit(boss,{attacker:sim.player,move:'sky_break',dir:1,element:who==='mage'?'lightning':'sword',amount:32,poise:300,heavy:true});
   events.push(...sim.drainEvents());
   for(let tick=0;tick<96;tick++){
-   if(tick===17)tap(input,'KeyJ');
+   if(tick===17)tap(input,'KeyE');
    sim.update(STEP,input.sample());events.push(...sim.drainEvents());
   }
   const start=events.find(e=>e.type==='action'&&e.actorId==='player'&&e.moveId==='boss_execute'&&e.phase==='start');
@@ -67,7 +67,9 @@ it('both classes use the same earned boss window but keep their own real executi
   const run=bossExecution(who);
   expect(run.events.some(e=>e.type==='message'&&e.kind==='poise-break'&&e.targetId==='chief/chief')).toBe(true);
   expect(run.start?.text).toBe(who==='mage'?'星锁破誓':'破誓处决');
-  expect(run.strike).toMatchObject({kind:who==='mage'?'beam':'heavy',element:who==='mage'?'lightning':'sword',targetX:run.boss.x,targetY:run.boss.y});
+  // V4 restores poise on execution. The boss can step away before the 96-frame observation ends.
+  expect(run.hit).toMatchObject({targetX:540,targetY:445});
+  expect(run.strike).toMatchObject({kind:who==='mage'?'beam':'heavy',element:who==='mage'?'lightning':'sword',targetX:run.hit!.targetX,targetY:run.hit!.targetY});
   expect(run.hit).toMatchObject({element:who==='mage'?'lightning':'sword'});
   expect(run.hit?.data?.feel).toBe('break');expect(run.hit!.amount!).toBeGreaterThan(170);
   expect(run.boss.statuses.bossCollapse).toBe(0);

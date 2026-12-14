@@ -84,7 +84,7 @@ it('同脚提前返线仍真吃12，半身重叠与正面追割也不被放过',
  // Clock step and damage/geometry stay separate: the follow-on contact is still sim tick 292.
  expect(early.hits).toEqual([[233,chase,12],[297,dog,18]]);
  expect(early.events.filter(e=>e.type==='hit'&&e.targetId==='player').map(e=>Math.round(e.time*60))).toEqual([235,292]);
- expect(early.riposte[0]).toMatchObject({tick:255,targetId:ash,amount:30,data:{opening:false}});
+ expect(early.riposte[0]).toMatchObject({tick:255,targetId:ash,amount:43,data:{opening:false,counterHit:true,backAttack:true}});
  expect(shoulder.frames[237]).toMatchObject({front:-16.4974,bodyX:19});
  expect(shoulder.hits).toEqual([[237,chase,12],[295,dog,18]]);
  expect(direct.hits).toEqual([[232,chase,12],[292,dog,18]]);

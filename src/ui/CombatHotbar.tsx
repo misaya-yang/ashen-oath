@@ -1,4 +1,4 @@
-import {memo,useRef, type MouseEvent, type PointerEvent} from 'react';
+import {memo,useRef,useLayoutEffect, type RefObject, type MouseEvent, type PointerEvent} from 'react';
 import {runtime,type UiState} from '../game/Runtime';
 import {BINDINGS,keyLabel,keyboardLabel,skillControls} from '../game/combat/bindings';
 import {content} from '../data/content';
@@ -12,6 +12,7 @@ import {skillReadout,skillLaneHint,touchLaneSummary} from './skillReadout';
 import './auxiliary-hotbar.css';
 
 type SlotProps={
+ shortfall?:boolean;cooling?:boolean;soft?:boolean;
  label:string;index:number;skill:SkillDefinition|null;state?:NonNullable<ReturnType<typeof skillReadout>>['state'];
  opportunity?:'reprise'|'follow';readoutLabel?:string;description?:string;laneMark?:string;touch:boolean;fastTouch:boolean;bloodMoon?:boolean;
 };
@@ -30,8 +31,24 @@ const SkillFace=memo(function SkillFace({label,skill,state,readoutLabel,laneMark
  </>;
 });
 
-function SkillSlot({label,index,skill,opportunity,state,readoutLabel,description,laneMark,touch,fastTouch,bloodMoon}:SlotProps){
+// Keep the transient, DOM-only cue out of the input shell. Remapping a
+// skill, unmounting the bar or starting another CD cancels the old pulse.
+function ReadyPulse({button,id,cooling}:{button:RefObject<HTMLButtonElement|null>;id?:string;cooling?:boolean}){
+ const previous=useRef({id,cooling});
+ useLayoutEffect(()=>{
+  const old=previous.current;previous.current={id,cooling};
+  if(!button.current||old.id!==id||!old.cooling||cooling)return;
+  const node=button.current;
+  node.dataset.cdReady='true';
+  const timer=setTimeout(()=>delete node.dataset.cdReady,250);
+  return ()=>{clearTimeout(timer);delete node.dataset.cdReady;};
+ },[cooling,id,button]);
+ return null;
+}
+
+function SkillSlot({label,index,skill,shortfall,cooling,soft,opportunity,state,readoutLabel,description,laneMark,touch,fastTouch,bloodMoon}:SlotProps){
  const touchStarted=useRef(false);
+ const button=useRef<HTMLButtonElement>(null);
  const down=(e:PointerEvent<HTMLButtonElement>)=>{
   touchStarted.current=e.pointerType==='touch';
   if(!touchStarted.current||e.button!==0)return;
@@ -52,10 +69,11 @@ function SkillSlot({label,index,skill,opportunity,state,readoutLabel,description
  };
  const text=bloodMoon?'全场绝斩 · 破势':description;
  const name=bloodMoon?bloodMoonMove.name:skill?.name;
- return <button type="button" className={'hot-slot '+(skill||bloodMoon?'':'empty')} data-skill-state={bloodMoon?'blood-moon':state}
+ return <button ref={button} type="button" data-shortfall={shortfall||undefined} data-soft={soft||undefined} className={'hot-slot '+(skill||bloodMoon?'':'empty')} data-skill-state={bloodMoon?'blood-moon':state}
    data-opportunity={opportunity} data-combat-slot={index} data-combat-skill={skill?.id}
    onPointerDown={fastTouch?down:undefined} onClick={click}
    title={text??skill?.description??'学习传承后自由装配'} aria-description={text} aria-label={(touch?'':label+' ')+(name||'空技能槽')}>
+   <ReadyPulse button={button} id={skill?.id} cooling={cooling}/>
    <SkillFace label={label} touch={touch} skill={skill} state={state} readoutLabel={readoutLabel} laneMark={laneMark} bloodMoon={bloodMoon}/>
  </button>;
 }
@@ -86,7 +104,8 @@ export function CombatHotbar({view,touch=false}:{view:UiState;touch?:boolean}){
    const opportunity=skill&&slot?.index===index?(reprise?'reprise':'follow'):undefined;
    const readout=skill?skillReadout(skill,p,opportunity==='reprise'):null;
    const description=[readout?.description,hint?.description,skill?.description].filter(Boolean).join('；')||undefined;
-   return <SkillSlot key={index} opportunity={opportunity} label={key} index={index} skill={skill} state={readout?.state}
+   return <SkillSlot cooling={!!skill&&p.cooldowns[skill.id]>0} soft={s.settings?.reducedFlash}
+     shortfall={!!skill&&p.statuses?.['shortfall:'+skill.id]>(view.combat?.time??0)} key={index} opportunity={opportunity} label={key} index={index} skill={skill} state={readout?.state}
      readoutLabel={readout?.label} description={description} laneMark={hint?.mark}
      touch={touch} fastTouch={combatTouch&&!!(skill||bloodMoon)} bloodMoon={bloodMoon}/>;
  };

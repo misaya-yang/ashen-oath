@@ -298,10 +298,11 @@ class Runtime {
   }
   const before=c.state.level,taken=events.reduce((sum,event)=>sum+(event.type==='hit'&&event.targetId===player.uid?event.amount||0:0),0);
   c.updateMetrics(dt,combo,taken);
+  const awaitingBlast=battle.field?.pendingBlast===true;
   let kills:{uid:string;definitionId?:string}[]|undefined;
   for(const event of events){
    if(event.type==='player-death'){
-    if(kills){c.recordKills(kills);kills=undefined;}
+    if(kills){c.recordKills(kills,awaitingBlast);kills=undefined;}
     c.finishRun('death');break;
    }
    if(event.type==='kill'&&event.targetId){
@@ -311,10 +312,11 @@ class Runtime {
   }
   if(kills){
    const prior=c.state.gear?.items.length??0;
-   c.recordKills(kills);
+   c.recordKills(kills,awaitingBlast);
    const items=c.state.gear?.items;
    if(items&&items.length>prior)this.toast('拾获 '+(items.length>prior+1?(items.length-prior)+' 件遗物':gearName(items[prior]))+' · 行囊中查看');
   }
+  if(!awaitingBlast&&!player.dead)c.resolveLastBlast();
   if(c.state.level>before){
    sim.applyLoadout(c.getLoadout());
    const newArts=newWeaveMilestones(before,c.state.level);

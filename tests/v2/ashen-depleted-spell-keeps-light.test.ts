@@ -49,7 +49,8 @@ it.each(['KeyQ','KeyE'])('空星辉真小径 %s+J，提示仍在但真轻击反�
 it('空星辉真炭窑，不改已经要扣的14；现在被打断前真实送出的轻击能中并恢复自己的基本循环',()=>{
  const j=run(kiln,['KeyJ']),chord=run(kiln,['KeyE','KeyJ']);
  expect(chord.before).toEqual(j.before);expect(chord.hit).toEqual(j.hit);
- expect(chord.hit).toEqual([['ashbone-0','player',14,73],['mage_spark','kiln/mob0',19,79]]);
+ expect(chord.trace.find(e=>e.type==='hit'&&e.moveId==='mage_spark')?.data).toMatchObject({counterHit:true,opening:false});
+ expect(chord.hit).toEqual([['ashbone-0','player',14,73],['mage_spark','kiln/mob0',24,79]]);
 });
 it('确实付得起时先出的技能继续拥有该拍，不优先普通攻击；不凭空给没按过的J',()=>{
  const q=run(ready,['KeyQ','KeyJ']),j=run(ready,['KeyQ']),failed=run(path,['KeyQ']);

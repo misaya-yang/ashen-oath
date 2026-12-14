@@ -118,7 +118,7 @@ it('走开仍真裂地，不冒充中招；还在原线吃33时，裂地让位�
 it('真 O 打断锁点只听见结冰；减闪切换不掉信号，静音不混入',()=>{
  const a=route('stand'),cut=route('cut');
  expect(cut.wind).toEqual(a.wind);expect(cut.premature).toBeUndefined();expect(cut.strike).toBeUndefined();expect(cut.hit).toBeUndefined();
- expect(cut.journal.find(e=>e.type==='hit'&&e.targetId===owner)).toMatchObject({t:161,actorId:'player',moveId:'spark_chain',amount:61,data:{impact:'tap'}});
+ expect(cut.journal.find(e=>e.type==='hit'&&e.targetId===owner)).toMatchObject({t:161,actorId:'player',moveId:'spark_chain',amount:76,data:{impact:'tap',counterHit:true,opening:false}});
  const action=(t:number)=>cut.frames[t].foes.find(e=>e[0]===owner)?.slice(5);
  expect(action(160)).toEqual([move,'startup']);expect(action(161)).toEqual([undefined,undefined]);
  expect(cut.signs.map(v=>[v.t,v.freq])).toEqual([[124,strain]]);

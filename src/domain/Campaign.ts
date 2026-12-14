@@ -25,6 +25,7 @@ import {crossEdictGate,isEdictWave,recordEdictBeat} from '../data/delveEdicts';
 import {recordVaultClear} from './vaultClearRecords';
 import {DELVE_BALANCE,VAULT_ID,isDelveReserveId,delveDifficulty,delveDungeon,deployDelve,isDelveMode,newDelve,scoreDelve,type DelveMode,type DelveRun,type VaultDungeon} from '../data/delves';
 
+const LAST_BLAST='last_cinder_pending';
 const lampQuest='q1',lampDungeon='rootcourt',lampRoom='hollow';
 const rootTrialRoom='path',rootTrialMark='root_imprint_trial_closed',rootTrialUse='root_imprint_trial_used';
 const lampObject='seventh_lamp_rescue',lampHomeFlag='seventhLampHome';
@@ -379,9 +380,9 @@ export class Campaign {
   }
   // Multi-target attacks resolve in order, but no UI can observe or save
   // half of a single combat beat. Each foe still passes the same ledger checks.
-  recordKills(kills:readonly {uid:string;definitionId?:string}[]):number{
+  recordKills(kills:readonly {uid:string;definitionId?:string}[],awaitingBlast=false):number{
     let credited=0;
-    for(const {uid,definitionId} of kills)if(this.creditKill(uid,definitionId))credited++;
+    for(const {uid,definitionId} of kills)if(this.creditKill(uid,definitionId,awaitingBlast))credited++;
     if(credited){
       const run=this.state.run;
       if(run&&isEdictWave(run.delve))recordEdictBeat(run,this.allSpawns(),credited);
@@ -389,7 +390,7 @@ export class Campaign {
     }
     return credited;
   }
-  private creditKill(uid:string,definitionId?:string):boolean{
+  private creditKill(uid:string,definitionId:string|undefined,awaitingBlast:boolean):boolean{
     const st=this.state,run=st.run,d=this.currentDungeon(),r=this.currentRoom();
     if(!run||!d||!r||st.route!=='dungeon')return false;
     const spawns=this.allSpawns(),spawn=spawns.find(s=>s.id===uid);if(!spawn||definitionId&&spawn.definition.id!==definitionId)return false;
@@ -426,12 +427,26 @@ export class Campaign {
       creditItem(st,d.salvage,combined?2:1,run.earned);
     }
     if(!this.spawns().length){
-      if(run.delve?.mode==='endless'){
-        const records=st.delveRecords??{endlessBest:0};
-        st.delveRecords={...records,endlessBest:Math.max(records.endlessBest,run.delve.wave)};
-      }else if(r.chief)this.settle('victory');
+      if(awaitingBlast)run.events[LAST_BLAST]=true;
+      else this.onFinalKill(run);
     }
     return true;
+  }
+  private onFinalKill(run:Expedition){
+    if(run.delve?.mode==='endless'){
+      const records=this.state.delveRecords??{endlessBest:0};
+      this.state.delveRecords={...records,endlessBest:Math.max(records.endlessBest,run.delve.wave)};
+    }else if(this.currentRoom()?.chief)this.settle('victory');
+  }
+  // Credit drops and kills on contact, but only open exits / award victory
+  // after a death ring resolves. The journal survives a checkpoint reload;
+  // like other transient combat zones a blast is not replayed on re-entry.
+  resolveLastBlast(){
+    const run=this.state.run;
+    if(!run?.events[LAST_BLAST]||this.state.route!=='dungeon')return;
+    delete run.events[LAST_BLAST];
+    if(!this.spawns().length)this.onFinalKill(run);
+    this.commit();
   }
   chooseBoon(id:VaultBoon):boolean{
     const {run,route}=this.state;
@@ -439,7 +454,7 @@ export class Campaign {
     this.commit();return true;
   }
   roomClear():boolean{
-    const run=this.state.run,r=this.currentRoom();return !!(run&&r&&!this.spawns().length&&!(r.objects||[]).some(o=>!o.optional&&!run.events[o.id])&&(!r.escort||run.events.escorted));
+    const run=this.state.run,r=this.currentRoom();return !!(run&&r&&!run.events[LAST_BLAST]&&!this.spawns().length&&!(r.objects||[]).some(o=>!o.optional&&!run.events[o.id])&&(!r.escort||run.events.escorted));
   }
   doorOpen(key:string):boolean{
     const d=this.currentDungeon(),r=this.currentRoom(),run=this.state.run;
@@ -449,8 +464,15 @@ export class Campaign {
         (d.id!==tideDungeon||r.key!==tideRoom||run.events[tideLamp]===true)&&
         (d.id!==bellDungeon||r.key!==bellRoom||this.bellRollRecovered()))));
   }
+  private roomRhythm(prior:CombatCheckpoint,back=false){
+    const rhythm=prior.rhythm;
+    return {
+      ...(prior.critState!==undefined?{critState:prior.critState}:{}),
+      ...(!back&&rhythm&&prior.player.hp>0?{rhythm:{...rhythm,remaining:combatBalance.doorCarry}}:{}),
+    };
+  }
   enterRoom(key:string,checkpoint?:CombatCheckpoint,back=false):boolean{
-    const run=this.state.run,d=this.currentDungeon(),st=this.state;if(!run||!d||st.route!=='dungeon')return false;
+    const run=this.state.run,d=this.currentDungeon(),st=this.state;if(!run||!d||st.route!=='dungeon'||run.events[LAST_BLAST])return false;
     if(run.delve?.mode==='endless'){
       if(back||!this.doorOpen(key))return false;
       const prior=checkpoint||run.checkpoint;
@@ -458,7 +480,7 @@ export class Campaign {
       crossEdictGate(run);
       run.delve={...run.delve,wave:run.delve.wave+1};
       run.room=key;run.path=[key];run.visited=[key];run.roomEnemies={};run.slain={};
-      run.checkpoint=prior?{...prior,time:0,player:{
+      run.checkpoint=prior?{...prior,...this.roomRhythm(prior),time:0,player:{
         ...prior.player,x:176,y:445,
         hp:prior.player.hp>0?Math.min(maxHp,prior.player.hp+DELVE_BALANCE.endless.betweenWaveHeal):0,
       },enemies:[]}:null;
@@ -479,12 +501,12 @@ export class Campaign {
     // Doors change the encounter, not a paid personal shell. Only the exact
     // unspent pool and duration cross; no action, guard timing or room zones.
     const surge=prior?.bloodMoon&&prior.player.hp>0?{bloodMoon:{...prior.bloodMoon}}:{};
-    run.checkpoint=prior?{...ward,...surge,time:0,player:{...prior.player,x:back?width-245:176,y:445,cooldowns:{...prior.player.cooldowns}},enemies:structuredClone(run.roomEnemies[key]||[])}:null;
+    run.checkpoint=prior?{...ward,...surge,...this.roomRhythm(prior,back),time:0,player:{...prior.player,x:back?width-245:176,y:445,cooldowns:{...prior.player.cooldowns}},enemies:structuredClone(run.roomEnemies[key]||[])}:null;
     this.commit();return true;
   }
   inspectObject(id:string,position?:{x:number;y:number}):boolean{
     const run=this.state.run,o=this.currentRoom()?.objects?.find(v=>v.id===id);
-    if(!run||this.state.route!=='dungeon'||!o||run.events[id]||this.spawns().length||position&&Math.hypot(o.x-position.x,(o.y-position.y)*1.5)>115)return false;
+    if(!run||this.state.route!=='dungeon'||!o||run.events[LAST_BLAST]||run.events[id]||this.spawns().length||position&&Math.hypot(o.x-position.x,(o.y-position.y)*1.5)>115)return false;
     // The ferry requires the actual on-site interaction after clearing the priest.
     if(id===tideLamp&&(!position||!Number.isFinite(position.x)||!Number.isFinite(position.y)))return false;
     if(id===bellObject&&run.dungeon===bellDungeon&&run.room===bellRoom){

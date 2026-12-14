@@ -264,7 +264,13 @@ export class InputController {
     const wasActive=this.active(control),fromPad=code.startsWith('Pad');
     this.held.add(code);
     if(isCommandDirection(control)&&!wasActive)this.directionPressed.set(code,this.now());
-    if(ui.has(control)){if(!wasActive)this.onCommand?.(control as UiCommand);return;}
+    if(ui.has(control)){
+      if(!wasActive){
+        if(control==='interact')this.record('execute',code);
+        this.onCommand?.(control as UiCommand);
+      }
+      return;
+    }
     if(control==='left'||control==='right'){this.tapX=control==='right'?1:-1;if(!fromPad)this.nonPadTapX=this.tapX;}
     if(control==='up'||control==='down'){this.tapY=control==='down'?1:-1;if(!fromPad)this.nonPadTapY=this.tapY;}
     if(wasActive)return;
@@ -343,7 +349,7 @@ export class InputController {
     // The tap latch preserves a quick release between samples, not a direction
     // when both sides are still held. Edge chords keep their own arrival order.
     const axis=(positive:boolean,negative:boolean,tap:number)=>positive||negative?Number(positive)-Number(negative):tap;
-    const frame={...this.edges,...(this.events.length?{events:this.events}:{}),...(this.padLost.length?{padLost:this.padLost}:{}),x:axis(right,left,this.tapX),
+    const frame={...this.edges,...(this.active('dodge')?{dodgeHeld:true}:{}),...(this.events.length?{events:this.events}:{}),...(this.padLost.length?{padLost:this.padLost}:{}),x:axis(right,left,this.tapX),
       y:axis(down,up,this.tapY),running:!!this.keyboardRun||this.padRunAt!==undefined&&this.now()-this.padRunAt>=300,light:this.active('light'),heavy:this.active('heavy')};
     this.edges={...EMPTY_INPUT};this.events=[];this.padLost=[];this.tapX=this.tapY=this.nonPadTapX=this.nonPadTapY=0;return frame;
   }

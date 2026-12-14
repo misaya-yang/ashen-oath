@@ -1,3 +1,5 @@
+import {graphGesture} from './graphGesture';
+import {VAULT_AFFIXES} from '../../data/vaultEnemies';
 import {paintFootShade} from './stageDepth';
 import {actorBodyOpacity,feelOf} from '../feel/impactPresentation';
 import {hitFeelRules,type HitFeel} from '../feel/hitFeel';
@@ -55,7 +57,8 @@ const poses=new WeakMap<Phaser.Scene,Map<string,ActorGeometry>>();
 export const actorGeometry=(scene:Phaser.Scene,id:string|undefined):Readonly<ActorGeometry>|undefined=>id?poses.get(scene)?.get(id):undefined;
 export const actorHand=(scene:Phaser.Scene,id:string|undefined)=>{
   const p=actorGeometry(scene,id);
-  return p&&{x:p.hand.x,y:p.hand.y,tipX:p.tip.x,tipY:p.tip.y};
+  const at=p?.clip.startsWith('graph:')?p.inkSockets:p;
+  return at&&{x:at.hand.x,y:at.hand.y,tipX:at.tip.x,tipY:at.tip.y};
 };
 
 // After a terminal event the simulation stays frozen while the drawn fall and last recovery finish.
@@ -117,6 +120,7 @@ export class ActorView{
   private previousY:number;
   private hit?:{age:number;dir:number;feel:HitFeel};
   private playerRecoil=0;
+  private tucked=false;
   private visualClock=0;
   private silhouette?:Phaser.GameObjects.Sprite;
   private silhouetteEdges?:readonly [Phaser.GameObjects.Sprite,Phaser.GameObjects.Sprite];
@@ -151,7 +155,7 @@ export class ActorView{
         this.hpBg=meter(scene,w+2,7,0x090b12,.88);
         this.hpFill=meter(scene,w,5,state.elite?0xf43f5e:0xe11d48).setOrigin(0,.5);
         if(state.affixes?.length){
-          const affixes=state.name.split(' · ').at(-1)??'';
+          const affixes=state.affixes.map(key=>VAULT_AFFIXES[key].name).join(' · ');
           this.affixLabel=scene.add.text(state.x,state.y-133,affixes,{
             fontFamily:'AshenSerif, serif',fontSize:'12px',color:'#facc86',stroke:'#181414',strokeThickness:4
           }).setOrigin(.5,1).setVisible(false);
@@ -181,7 +185,13 @@ export class ActorView{
     }
   }
   sync(source:ActorViewState,dt:number,player?:ActorViewState,presentationAge=0,hookProgress?:number,events?:readonly CombatEvent[],interp?:RenderCoords):void {
-    const a=terminalPose(source,presentationAge);
+    const state=terminalPose(source,presentationAge);
+    // Keep the feet planted on the compressed landing cel during a held
+    // recovery. Waking via Shift must not replay the prone get-up frames.
+    const tuck=state.team==='player'&&!state.dead&&state.statuses.rebound>0;
+    const rising=this.tucked&&state.pose==='rise'&&!state.dead;
+    this.tucked=tuck||rising;
+    const a=this.tucked?{...state,pose:'land' as const,poseTime:tuck?.04:.04+state.poseTime,action:null}:state;
     const safeDt=Math.max(0,Math.min(.05,dt));
     this.visualClock+=safeDt;
     for(const e of events??[]){
@@ -248,7 +258,7 @@ export class ActorView{
     const authoredAction=!!a.action&&illustrated?.key.startsWith('actor:');
     if(illustrated){
       m=illustrated;
-      this.clip='vault:'+(authoredAction?a.action!.id:a.pose);
+      this.clip=a.boss&&a.action?.graphPose?foeClip(a,monsterId(a)):'vault:'+(authoredAction?a.action!.id:a.pose);
     }else if(a.team==='player'){
       // This is the actual live town scene, never the battle, practice or
       // preview. No body shift is inferred from pressing into a room edge.
@@ -409,13 +419,13 @@ export class ActorView{
       else if(a.action?.phase==='startup')turn=-.10*dir;
       else if(a.action?.phase==='active')turn=.12*dir;
     }
-    if(!a.dead&&a.action?.graphPose&&!this.clip.startsWith('v3_')){
-      const view=a.action,shape=view.graphPose??'';
-      const hold=view.phase==='startup'?Math.min(1,(view.elapsed/view.startup)*1.8):view.phase==='active'?-1:.20;
-      const bias:Record<string,[number,number]>={sweep:[-.08,1],return:[.13,.97],lift:[.22,.98],overhead:[-.28,1.04],
-        lunge:[.13,.87],brace:[-.13,.82],'root-cast':[-.02,1.03],snare:[.20,.95],crown:[-.015,1.07]};
-      const [offset,height]=bias[shape]??[0,1];
-      turn=offset*hold*view.dir;sy=1+(height-1)*Math.abs(hold);sx=1+(1-sy)*.48;
+    if(this.tucked){
+      const bend=tuck?1:clamp(1-state.poseTime/.14);
+      sy*=1-.22*bend;sx*=1+.04*bend;turn+=.08*dir*bend;
+    }
+    const beat=!a.dead&&this.clip.startsWith('graph:')&&graphGesture(a.action);
+    if(beat){
+      turn=beat.tilt;sy=beat.height;sx=1+(1-sy)*.48;
     }else if(a.statuses.bossTransition>0){
       const wave=Math.sin(a.poseTime*13)*.015;
       sx=1+wave;sy=1-wave+.035;
@@ -433,12 +443,13 @@ export class ActorView{
         if(!a.elite&&a.pose==='hurt')turn=impact.dir*(.16*squash);
       }
     }
+    if(beat){jiggle+=beat.x;jiggleY+=beat.y;}
     this.sprite.setPosition(x+jiggle,y+jiggleY-(1-entry)*12).setScale(k*sx*(.95+.05*entry),k*sy*(.90+.10*entry));
     const visualTurn=rotation+turn;
     if(this.spriteRotation!==visualTurn){this.sprite.setRotation(visualTurn);this.spriteRotation=visualTurn;}
     // Ink follows the final sprite (including mirrored lean and impact squash).
     // Keep authored sockets above immutable for physics, aim and diagnostics.
-    if(stroke||a.action?.id==='reed_wave'||a.action?.id==='hearth_pillar'){
+    if(beat||stroke||a.action?.id==='reed_wave'||a.action?.id==='hearth_pillar'){
       const g=poses.get(this.scene)!.get(this.uid)!,cs=Math.cos(visualTurn),sn=Math.sin(visualTurn);
       const display=(point:Point):XY=>{
         const lx=sign*(point[0]-ax)*this.sprite.scaleX,ly=(point[1]-ay)*this.sprite.scaleY;

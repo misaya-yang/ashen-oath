@@ -12,7 +12,7 @@ export const PROFESSION_RULES={
   normal:{active:.08,recovery:.145,lane:45,travel:17,poise:17,knock:30,chainWindow:.70,cleanStepDamage:1.22},
   reaction:{duration:3.5,steamRadius:114,steamDamage:.33,shatterPoise:48,arcRange:225,arcDamage:.48,arcPoise:.40,arcDepth:.55,height:100},
   stance:{range:145,pulse:.75,duration:5.25,damage:1.23,wardPulse:.03},
-  shadow:{dashRange:230,stealth:2.55,backstab:1.28,ambush:1.42,dodgeStealth:1.05,targetDepth:68,behindOffset:70,emptyStride:.55,echoSpeed:355,echoAcquire:330,echoReach:122,echoDepth:62,echoStopFraction:.42,echoStagger:.22},
+  shadow:{dashRange:230,stealth:2.55,backstab:.10,backstabCrit:.10,ambush:1.42,dodgeStealth:1.05,targetDepth:68,behindOffset:70,emptyStride:.55,echoSpeed:355,echoAcquire:330,echoReach:122,echoDepth:62,echoStopFraction:.42,echoStagger:.22},
   fury:{maxDamage:.31,maxSpeed:.16,lifesteal:.055,comboScaling:.024,stanceDamage:1.25,stanceLifesteal:1.65,lifeCost:.14,vulnerability:1.32,lowHpFloor:.18,quakeAdvance:122,quakeHeight:45},
   guardian:{parryWindow:.26,returnDamage:.82,returningShieldRadius:22,airborneTargetDepth:70,shieldCruiseZ:52,unarmedDamage:.68,unarmedPoise:.44,unarmedReach:.72,unarmedTravel:.78,withoutShieldGuard:.095,awakeningWardFraction:.32,awakeningWardTime:4.2},
   paladin:{finisher:1.14,parryHeal:.03,crossDelay:.13,crossDamage:[.56,.44],crossAngle:34},

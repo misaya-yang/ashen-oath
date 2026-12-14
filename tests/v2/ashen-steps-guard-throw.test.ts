@@ -43,7 +43,7 @@ it('真井阶第二支叉已锁，侧闪穿盾反身 J 才能趁敌方分工打�
   const r=play(flank),hit=r.hits[0],f=r.frames[321],start=r.frames[286].g;
   expect(r.hurt).toEqual([]);
   expect(r.journal.some(e=>e.actorId==='player'&&e.moveId==='mage_blink'&&e.phase==='start'&&e.tick===287)).toBe(true);
-  expect(r.hits).toMatchObject([{tick:321,moveId:'mage_spark',amount:35,data:{blocked:false,opening:false}}]);
+  expect(r.hits).toMatchObject([{tick:321,moveId:'mage_spark',amount:41,data:{blocked:false,opening:false,backAttack:true}}]);
   expect(r.frames[286].h).toMatchObject({phase:'startup',id:move});
   expect(start.state).not.toBe(holding);
   expect(f.g).toMatchObject({dir:-1,state:holding,pose:'idle',opening:0});

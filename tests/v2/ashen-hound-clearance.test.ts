@@ -76,7 +76,7 @@ describe('拾炭小径 · 低扑没有115u隐形竖墙',()=>{
     expect(a.at.cd).toBe(0);expect(a.trace.every(t=>t.clean===0&&t.ds===0)).toBe(true);
     expect(a.events.some(e=>e.phase==='evade'||e.moveId==='sword_draw')).toBe(false);
     const hit=a.events.find(e=>e.type==='hit'&&e.actorId==='player'&&e.targetId===dog);
-    expect(hit).toMatchObject({moveId:hero==='mage'?'mage_spark':'ground_1',amount:hero==='mage'?24:29,data:{opening:true}});
+    expect(hit).toMatchObject({moveId:hero==='mage'?'mage_spark':'ground_1',amount:hero==='mage'?30:37,data:{opening:true,backAttack:true,counterHit:false}});
   });
   it.each(['swordsman','mage'] as const)('%s 真格和真K不被起跳偷换，窗口与拔刀规则仍走原路径',hero=>{
     const guard=replay(hero,'l'),dodge=replay(hero,'roll');

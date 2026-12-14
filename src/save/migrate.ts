@@ -53,10 +53,15 @@ function checkpoint(raw:unknown,room:string,legacy:boolean):CombatCheckpoint|nul
   const moonRemaining=bounded(moon.remaining,0,rule.duration,0);
   const cooldown=bounded(moon.cooldown,moonRemaining,rule.duration+rule.cooldownAfterSurge,moonRemaining);
   const surge=cooldown>0?{bloodMoon:{remaining:moonRemaining,cooldown,finisherUsed:moon.finisherUsed===true}}:{};
+  const link=obj(o.rhythm),peak=bounded(link.peakStyleScore,0,combatBalance.style.max,0);
+  const rhythm=num(link.remaining)>0||peak>0?{rhythm:{
+    combo:integer(link.combo),damage:integer(link.damage),remaining:bounded(link.remaining,0,combatBalance.doorCarry,0),
+    styleScore:bounded(link.styleScore,0,peak,0),peakStyleScore:peak,styleTimeSPlus:Math.max(0,num(link.styleTimeSPlus)),
+  }}:{};
   const m=obj(o.roomPressure),roomPressure:CombatCheckpoint['roomPressure']=m.kind==='snow-cord'&&room==='trench'?
     {kind:'snow-cord',silence:bounded(m.silence,0,3.1,0)}:m.kind==='salt-sluice'&&room==='sluice'&&typeof m.far==='boolean'&&
     (m.phase==='tell'||m.phase==='surge'||m.phase==='ebb')?{kind:'salt-sluice',far:m.far,phase:m.phase,left:bounded(m.left,0,3.7,0)}:undefined;
-  return {...(roomPressure?{roomPressure}:{}),...ward,...surge,time:num(o.time),player:{x:num(p.x,177),y:bounded(p.y,332,566,445),hp:Math.max(0,num(p.hp)),stamina:num(p.stamina),mana:num(p.mana),flasks:integer(p.flasks),cooldowns:Object.fromEntries(Object.entries(obj(p.cooldowns)).filter((entry):entry is [string,number]=>typeof entry[1]==='number'&&Number.isFinite(entry[1])&&entry[1]>0))},
+  return {...(roomPressure?{roomPressure}:{}),...ward,...surge,...rhythm,...(Number.isFinite(o.critState)?{critState:integer(o.critState)>>>0}:{}),time:num(o.time),player:{x:num(p.x,177),y:bounded(p.y,332,566,445),hp:Math.max(0,num(p.hp)),stamina:num(p.stamina),mana:num(p.mana),flasks:integer(p.flasks),cooldowns:Object.fromEntries(Object.entries(obj(p.cooldowns)).filter((entry):entry is [string,number]=>typeof entry[1]==='number'&&Number.isFinite(entry[1])&&entry[1]>0))},
     enemies:checkpointEnemies(foes)};
 }
 function readRun(st:CampaignState,data:Fields,legacy:boolean):Expedition|null{
@@ -145,6 +150,7 @@ export function restoreCampaign(raw2:unknown,raw1:unknown):CampaignState|null{
   st.lore=strings(o.lore);st.tutorial=strings(o.tutorial);st.kills=integer(o.kills);st.deaths=integer(o.deaths);st.playtime=num(o.playtime);
   st.ending=content.endings[str(o.ending)]?str(o.ending):null;
   const settings=obj(o.settings);for(const key of Object.keys(st.settings) as Array<keyof typeof st.settings>)if(typeof settings[key]==='boolean')st.settings[key]=settings[key] as boolean;
+  if(typeof settings.autoExecute==='boolean')st.settings.autoExecute=settings.autoExecute;
   if(typeof settings.dangerAssist==='boolean')st.settings.dangerAssist=settings.dangerAssist;
   if(typeof settings.damageNumbers==='boolean')st.settings.damageNumbers=settings.damageNumbers;
   const rawRun=obj(legacy?j.run:o.run);st.run=readRun(st,rawRun,legacy);

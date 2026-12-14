@@ -28,6 +28,8 @@ export interface PlayerStats {
 }
 export interface ArtWeave {lead:string;finish:string;style:'breath'|'return'}
 export interface PlayerLoadout {
+ /** Already reflected in displayed attack; unstack it for the additive combat bucket. */
+ gearDamageBonus?:number;
  artWeave?:ArtWeave;
  classId: ClassId; profession?: ProfessionId; level: number; stats: PlayerStats; skills: Record<string, number>;
  equipped: Array<string | null>; skillDefinitions: SkillDefinition[]; maxFlasks: number;
@@ -46,7 +48,7 @@ export interface EnemyAttackSpec {
 export type EnemyTier = 'grunt' | 'ranged' | 'elite';
 export type EnemyMaterial = 'flesh' | 'bone' | 'wood' | 'metal' | 'spirit';
 export type EnemyRole = 'melee' | 'shield' | 'ranged' | 'caster' | 'charger' | 'flier' | 'boss';
-export type EnemyAffix = 'plated' | 'rabid' | 'swift' | 'echo';
+export type EnemyAffix = 'plated' | 'rabid' | 'swift' | 'echo' | 'aegis_aura' | 'snare_chain' | 'rebound_shell' | 'cinder_martyr' | 'tether_twin';
 export interface EnemyDefinition {
  formationRole?:'vanguard'|'outrider'|'skirmisher'|'hunter'|'interceptor';
  windupCue?:'powder'|'lantern'|'shield'|'rush'|'boss';
@@ -153,6 +155,9 @@ export interface EncounterSnapshot {
  arrivals: readonly EncounterArrival[];
 }
 export interface CombatSnapshot {
+ styleScore?:number;styleRank?:'D'|'C'|'B'|'A'|'S'|'SS'|'SSS';peakStyleScore?:number;styleTimeSPlus?:number;
+ /** Same footprints drive the floor painter and collision; no second HUD timer. */
+ field?:import('../game/combat/EncounterField').FieldSnapshot;
  /** Available only after a real evade. Never resets the underlying cooldown. */
  reprise?:{id:string;remaining:number};
  followUp?:{name:string;skill?:string;control?:'jump'|'light'|'dodge';direction?:'left'|'right';remaining:number};
@@ -175,12 +180,13 @@ export interface CombatSnapshot {
  terminalEnemyRings?: readonly ZoneViewState[];
  hitstop: number; complete: boolean; training: boolean; objects: number;
 }
-export type CombatInputKind = 'light'|'heavy'|'heavy-release'|'heavy-cancel'|'jump'|'dodge'|'parry'|'heal'|'skill';
+export type CombatInputKind = 'execute'|'light'|'heavy'|'heavy-release'|'heavy-cancel'|'jump'|'dodge'|'parry'|'heal'|'skill';
 /** Per-device edges retain arrival order and the chord at keydown, separate from held state. */
 export interface CombatInputEdge {kind:CombatInputKind; x:number; y:number; slot:number|null; padEpoch?:number; running?:boolean; manualDirections?:readonly CommandDirection[]}
 /** A retired pad loses only its own buffered edges; held Heavy can have another source. */
 export interface PadInputLoss {epoch:number; heavy:'none'|'continued'|'lost'}
 export interface InputFrame {
+ execute?:boolean;dodgeHeld?:boolean;
  events?: readonly CombatInputEdge[];
  manualSkill?: string;
  padLost?: readonly PadInputLoss[];
@@ -188,12 +194,15 @@ export interface InputFrame {
  heavyReleased: boolean; jump: boolean; dodge: boolean; parry: boolean; heal: boolean; skill: number | null;
 }
 export interface CombatConfig {
+ autoExecute?:boolean;
  roomTactic?:import('../data/midroomTactics').MidroomTactic;
  boons?:readonly import('../data/vaultBoons').VaultBoon[];
  player: PlayerLoadout; enemies: EnemySpawn[]; width: number; difficulty: Difficulty;
  spawn?: {x: number; y: number}; training?: boolean; seed?: number; waves?:boolean;
 }
 export interface CombatCheckpoint {
+ critState?:number;
+ rhythm?:{combo:number;damage:number;remaining:number;styleScore:number;peakStyleScore:number;styleTimeSPlus:number};
  roomPressure?:import('../data/midroomTactics').MidroomSave;
  time: number; player: {x: number; y: number; hp: number; stamina: number; mana: number; flasks: number; cooldowns: Record<string, number>};
  /** Already released personal shell; only its remaining pool/time follow this expedition. */
@@ -222,5 +231,5 @@ export interface AIIntent {
  x: number; y: number; face?: Direction; state: string; attack?: EnemyAttackSpec;
  target?: {x: number; y: number};
 }
-export interface VisualSettings { reducedShake: boolean; reducedFlash: boolean; effects: boolean; muted: boolean; damageNumbers?: boolean; dangerAssist?:boolean }
+export interface VisualSettings { autoExecute?:boolean; reducedShake: boolean; reducedFlash: boolean; effects: boolean; muted: boolean; damageNumbers?: boolean; dangerAssist?:boolean }
 export const EMPTY_INPUT: InputFrame = {x:0,y:0,light:false,lightPressed:false,heavy:false,heavyPressed:false,heavyReleased:false,jump:false,dodge:false,parry:false,heal:false,skill:null};

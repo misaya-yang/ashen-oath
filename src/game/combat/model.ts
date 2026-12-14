@@ -2,6 +2,7 @@ import type {ActorPose,ActorViewState,BladeContactSweep,CombatEvent,Direction,El
 import type {Motion} from './motions';
 
 export interface Hit {
+  tacticalBonus?:number;
   attacker:ActorViewState; move:string; amount:number; poise:number; dir:Direction; element:Element;
   sourceAction?:Action; point?:Vec3; enemyBolt?:number; bladeSweep?:BladeContactSweep; knock?:number; launch?:number; slam?:boolean; piercesGuard?:boolean; heavy?:boolean;
   burn?:number; slow?:number; secondary?:boolean; crowdControl?:boolean; parryable?:boolean; onHit?:(target:ActorViewState,point:Vec3)=>void;
@@ -9,11 +10,14 @@ export interface Hit {
   sharedImpact?:boolean;
 }
 export interface Arena {
+  readonly encounterTime?:number;
+  readonly encounterSkills?:Iterable<string>;
   readonly player:ActorViewState; readonly enemies:ActorViewState[]; readonly width:number;
   hit(target:ActorViewState,hit:Hit):boolean;
   emit(type:CombatEvent['type'],data:Omit<CombatEvent,'type'|'id'|'time'>):void;
 }
 export interface Action {
+  manual?:boolean; executionFinale?:boolean; lastContact?:number; refundsOnHit?:boolean;
   motion:Motion; age:number; startedAt:number; direction:Direction; start:Vec3; target:Vec3; hit:boolean; released:boolean;
   follow?:import('./ClassFollows').FollowResult;
   targetUid?:string; variant?:'compact'|'ember-trap'|'ash-step-depth'|'rime-fence'|'storm-lance-down'|'lamp-pursuit'|'lamp-pursuit-turn';

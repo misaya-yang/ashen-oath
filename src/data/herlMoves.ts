@@ -1,3 +1,4 @@
+import {combatBalance} from './combatBalance';
 import {pursuitMove} from './bossPursuit';
 import type {BossGraph,GraphBeat} from '../game/ai/BossMoveGraph';
 
@@ -43,4 +44,4 @@ const moves:BossGraph['moves']=[
     cut('chase','lunge',.52,222,24,{attack:'charge',active:.34,move:190,recovery:.11,next:[{to:'finish'}]}),
     cut('finish','overhead',.60,202,32,{recovery:.82,missRecovery:1.1})]},
 ];
-export const herlGraph:BossGraph={transition:1.5,executeTime:1.18,pursuit:true,moves:[...moves,pursuitMove('rootwarden',21)]};
+export const herlGraph:BossGraph={transition:1.5,executeTime:combatBalance.defense.execution.bossWindow,pursuit:true,moves:[...moves,pursuitMove('rootwarden',21)]};

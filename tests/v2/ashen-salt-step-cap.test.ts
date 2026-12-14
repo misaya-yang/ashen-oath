@@ -51,7 +51,7 @@ it('真盐闸：退出同一条盐脊截步的端外 45 仍有时间回身，用
   expect(Math.abs(oldDangerOutside.cross)).toBeLessThan(2);
   expect(f.phase).toBe('active');expect(f.eyes?.active).toBe(true);
   expect(x.hurt).toEqual([]);
-  expect(x.playerHits).toMatchObject([{tick:148,moveId:'mage_spark',targetId:foe,amount:65,data:{opening:true,blocked:false}}]);
+  expect(x.playerHits).toMatchObject([{tick:148,moveId:'mage_spark',targetId:foe,amount:70,data:{opening:true,blocked:false,counterHit:false}}]);
 });
 it('少退一步，脚仍在原盐脊截步线内则原样扣血，没有送破绽',()=>{
   const x=replay(route(56)),mark=x.frames[17].eyes!,hp=x.hurt[0];

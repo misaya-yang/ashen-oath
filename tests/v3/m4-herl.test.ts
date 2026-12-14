@@ -94,14 +94,14 @@ it('FR5.5 applies the same no-floor default during the new graph’s actual clos
   }finally{sim.dispose();}
 });
 
-it('FR5.4: empty posture leaves a real visible collapse; J can execute with break-grade impact',()=>{
+it('FR5.4: empty posture leaves a real visible collapse; E can execute with break-grade impact',()=>{
   const sim=fight(8,540,445);
   try{
     const boss=sim.enemies[0];
     sim.hit(boss,{attacker:sim.player,move:'sky_break',dir:1,element:'sword',amount:32,poise:300,heavy:true});
     expect(boss.poise).toBe(0);expect(boss.statuses.bossCollapse).toBeGreaterThan(1);
     drive(sim,16);
-    const outcome=drive(sim,80,{1:['KeyJ']});
+    const outcome=drive(sim,80,{1:['KeyE']});
     const execution=outcome.find(e=>e.type==='hit'&&e.moveId==='boss_execute'&&e.targetId===boss.uid);
     expect(execution?.data?.feel).toBe('break');
     expect(outcome.some(e=>e.type==='shake'&&e.data?.feel==='break')).toBe(true);

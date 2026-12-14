@@ -386,7 +386,16 @@ export class Soundscape{
           const feel=String(e.data?.feel??(e.heavy?'heavy':'light'));
           const blocked=e.data?.blocked===true;
           const isBreak=e.data?.impact==='break'||e.data?.earnedBreak===true||feel==='break';
-          const isCrit=isBreak||e.data?.opening===true||feel==='finisher'||feel==='ultimate';
+          const isCrit=e.data?.crit===true||isBreak||feel==='finisher'||feel==='ultimate';
+          if(e.data?.counterHit){
+            this.note(1850,1210,.13,.072,'triangle');
+            this.note(3290,2860,.16,.036,'sine',.012);
+          }
+          if(e.data?.shatter){
+            this.rustle(4700,1460,.16,.16,2);
+            this.note(3970,3050,.09,.04,'sine');
+            this.note(2350,1820,.19,.047,'triangle',.032);
+          }
           this.playImpactPunch(feel,blocked,isCrit,isBreak);
         }
         if(authoredSword&&e.data?.secondary!==true){

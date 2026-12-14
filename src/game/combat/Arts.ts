@@ -60,7 +60,8 @@ export function skillHit(arena:Arena,a:Action,book:PlayerLoadout):Hit{
   const unarmed=a.motion.unarmed,drive=a.follow?.kind==='ward-drive';
   const damageScale=unarmed?PROFESSION_RULES.guardian.unarmedDamage:1;
   const poiseScale=unarmed?PROFESSION_RULES.guardian.unarmedPoise:1;
-  return {attacker:p,sourceAction:a,move:id,element,amount:book.stats.attack*power*(1+bonus)*(wave?1+passive(book,'wavePower'):1)*a.power*damageScale,
+  return {attacker:p,sourceAction:a,move:id,element,amount:book.stats.attack*power*a.power*damageScale,
+    tacticalBonus:bonus+(wave?passive(book,'wavePower'):0),
     dir:a.direction,poise:(s?.poiseDamage??a.motion.poise??28)*(1+.12*rank)*book.stats.poise*poiseScale*(drive?1.65:1),
     knock:a.motion.knock||36,launch:drive?undefined:s?.launch??a.motion.launch,slam:a.motion.slam,
     heavy:a.motion.family==='heavy'||a.motion.heavyContact||s?.effect==='ultimate'||s?.effect==='meteor'||s?.style==='rupture'||s?.style==='meteor',burn:s?.burn,slow:s?.slow,

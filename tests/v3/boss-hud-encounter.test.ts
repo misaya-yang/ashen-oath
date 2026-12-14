@@ -23,7 +23,7 @@ function encounter(move:string,heroX:number,bossX:number,poise=content.bosses.ro
  };
  const read=()=>{
   const cue=bossSignal(boss,{collapse:executionOpening(boss),inRange:executionTarget(sim.player,sim.enemies)===boss,
-   parryHint:'K 招架 / Shift 闪避',dodgeHint:'Shift 闪避',executeHint:'J 处决'});
+   parryHint:'K 招架 / Shift 闪避',dodgeHint:'Shift 闪避',executeHint:'E 处决'});
   return {...cue,seconds:bossWindowSeconds(boss,cue.kind)};
  };
  return {boss,input,events,step,until,read,dispose(){input.dispose();sim.dispose();}};
@@ -70,16 +70,21 @@ it('counts down the earned wall opening and removes it with the actual recovery'
  }finally{fight.dispose();}
 });
 
-it('stops advertising execution at its input cutoff while the real punish remains',()=>{
+it('offers E for the full collapse including the last input frame, then restores poise',()=>{
  const fight=encounter('armor_charge',445,530,1);
  try{
   fight.input.setKey('KeyJ',true);
   fight.input.setKey('KeyJ',false);
   fight.until(()=>fight.events.some(event=>event.kind==='boss-collapse'));
-  expect(fight.read()).toMatchObject({kind:'execute',text:'架势崩解 · J 处决'});
-  expect(fight.read().seconds).toBeCloseTo(.96,2);
-  fight.until(()=>fight.read().kind!=='execute');
-  expect(fight.read()).toMatchObject({kind:'opening',text:'露出破绽 · 现在反击'});
-  expect(fight.read().seconds).toBeCloseTo(.22,1);
+  expect(fight.read()).toMatchObject({kind:'execute',text:'架势崩解 · E 处决'});
+  expect(fight.read().seconds).toBeCloseTo(4.5,2);
+  fight.until(()=>fight.read().seconds<1.2);
+  fight.until(()=>fight.read().seconds<.02);
+  expect(fight.read().kind).toBe('execute');
+  expect(fight.read().seconds).toBeCloseTo(1/60,5);
+  fight.step();
+  expect(fight.read().kind).not.toBe('execute');
+  expect(fight.read().seconds).toBe(0);
+  expect(fight.boss.poise).toBe(fight.boss.maxPoise);
  }finally{fight.dispose();}
 });

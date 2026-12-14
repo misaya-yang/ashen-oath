@@ -1,3 +1,4 @@
+import {combatBalance} from './combatBalance';
 import {pursuitMove} from './bossPursuit';
 import type {BossDefinition} from './content';
 import type {BossGraph, GraphBeat, GraphMove} from '../game/ai/BossMoveGraph';
@@ -33,7 +34,13 @@ const WINDUP_CUES:Partial<Record<VaultRole,EnemyDefinition['windupCue']>>={
 export const VAULT_ROLES=Object.keys(ROLES) as VaultRole[];
 export const VAULT_CORE_ROLES:readonly VaultRole[]=['marauder','sentinel','marksman','acolyte','hound'];
 
+const interactive={hp:1,poise:1,damage:1,speed:1,windup:1} as const;
 export const VAULT_AFFIXES={
+  aegis_aura:{...interactive,name:'护主壁垒'},
+  snare_chain:{...interactive,name:'缚影锁链'},
+  rebound_shell:{...interactive,name:'反震外壳'},
+  cinder_martyr:{...interactive,name:'焚骸余爆'},
+  tether_twin:{...interactive,name:'共生牵引'},
   plated:{name:'披铁',hp:1.12,poise:1.25,damage:1,speed:1,windup:1,block:.46},
   rabid:{name:'嗜斗',hp:1,poise:1,damage:1.22,speed:1.08,windup:1},
   swift:{name:'迅行',hp:1,poise:1,damage:1,speed:1.16,windup:.88},
@@ -42,7 +49,8 @@ export const VAULT_AFFIXES={
 
 export type VaultAffix=EnemyAffix;
 export const VAULT_AFFIX_PAIRS:readonly (readonly [VaultAffix,VaultAffix])[]=[
-  ['plated','swift'],['plated','rabid'],['plated','echo'],['rabid','swift'],['swift','echo'],
+  ['aegis_aura','snare_chain'],['rebound_shell','echo'],['cinder_martyr','tether_twin'],
+  ['snare_chain','cinder_martyr'],['echo','tether_twin'],['aegis_aura','rebound_shell'],
 ];
 
 export const VAULT_ENEMY_SCALING={
@@ -128,7 +136,7 @@ const BOSSES={
 export const VAULT_PRESETS={roles:ROLES,attacks:ROLE_ATTACKS,bosses:BOSSES} as const;
 export type VaultBoss=keyof typeof BOSSES;
 export const VAULT_BOSSES=Object.keys(BOSSES) as VaultBoss[];
-export const VAULT_BOSS_TIMING={phaseAt:.5,transition:1.5,execution:1.65,delay:.58,phaseTwo:{damage:1.15,speed:1.17},
+export const VAULT_BOSS_TIMING={phaseAt:.5,transition:1.5,execution:combatBalance.defense.execution.bossWindow,delay:.58,phaseTwo:{damage:1.15,speed:1.17},
   liveness:{approach:126,maxBeats:4,afterInterrupt:.16,afterBeat:.12},
   summon:{windup:1.02,range:535,recovery:.73,cooldown:7.6,earliest:2.5}} as const;
 

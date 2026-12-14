@@ -496,7 +496,7 @@ export class ImpactVfxPool {
       const broken = e.data?.impact === 'break' || e.data?.earnedBreak === true || feelKey === 'break';
       const isFinisher = feelKey === 'finisher' || feelKey === 'ultimate' || broken;
       const isHeavy = isFinisher || feelKey === 'heavy' || feelKey === 'slam' || feelKey === 'launch' || e.heavy === true;
-      const isCrit = broken || e.data?.opening === true || feelKey === 'finisher' || feelKey === 'ultimate';
+      const isCrit = e.data?.crit === true;
       const fromPlayer = e.actorId === 'player';
 
       if (effectsOn && e.data?.secondary !== true) {
@@ -545,6 +545,12 @@ export class ImpactVfxPool {
 
       if (showDamageNumbers && fromPlayer) {
         this.spawnDamageText(e, x, py - 28, dir, broken, isCrit, blocked);
+        const tag = e.data?.shatter ? '碎冰' : e.data?.buildup === 'fire' ? '烈焚'
+          : e.data?.buildup === 'frost' ? '冻僵' : e.data?.buildup === 'lightning' ? '感电' : '';
+        const double = e.data?.counterHit && e.data?.backAttack;
+        if (e.data?.counterHit) this.spawnCallout(x - (double ? 33 : 0), py - 64, '破隙', 0xff9750, 24 * 1.18);
+        if (e.data?.backAttack) this.spawnCallout(x + (double ? 33 : 0), py - 64, '袭背', 0xffdaa1, 24);
+        if (tag) this.spawnCallout(x, py - (broken ? 124 : 97), tag, tag === '烈焚' ? 0xff8443 : tag === '感电' ? 0xe3b8ff : 0x93eaff, 23);
       }
     }
 

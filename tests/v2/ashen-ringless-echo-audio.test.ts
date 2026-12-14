@@ -118,7 +118,7 @@ it('贴身引旧脚步反噬，真两圈后取消第三：只排实在的两次�
  const a=route('return');
  expect(a.hits).toEqual([]);
  expect(a.pulses.map(e=>e.t)).toEqual([415,465]);expect(a.marks).toHaveLength(3);
- expect(a.echoed.map(e=>e.t)).toEqual([465]);expect(a.frames[465].stagger).toBe(1.7);expect(a.frames[465].bossAct).not.toBe(rite);
+ expect(a.echoed.map(e=>e.t)).toEqual([465]);expect(a.frames[465].stagger).toBe(4.5);expect(a.frames[465].bossAct).not.toBe(rite);
  for(const e of a.pulses){const p=a.frames[e.t];expect(Math.hypot((e.x!-p.bossX)/90,(e.y!-p.bossY)/49)).toBeLessThan(1);}
  expect(a.sounds.map(v=>[v.t,v.freq])).toEqual([[415,edge],[415,stone],[465,edge],[465,stone]]);
  expect(a.journal.some(e=>e.t===516&&e.moveId===rite&&e.phase==='pulse')).toBe(false);

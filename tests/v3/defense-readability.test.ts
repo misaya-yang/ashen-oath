@@ -81,7 +81,7 @@ it('a real empty poise bar allows near-range execution on an elite, while an ord
         expect(d.foe.pose).toBe('knockdown');
       }
       for(let n=0;n<52;n++){
-        if(n%6===0)d.tap('KeyJ');
+        if(n%6===0)d.tap(kind==='elite'?'KeyE':'KeyJ');
         d.run();
       }
       const execution=d.events.find(e=>e.type==='hit'&&e.moveId==='boss_execute');

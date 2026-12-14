@@ -1,3 +1,4 @@
+import {graphGesture} from '../animation/graphGesture';
 import type {ActorViewState, ZoneViewState} from '../../shared/types';
 
 type Point={x:number;y:number};
@@ -51,7 +52,8 @@ export function enemyBodyTell(a:ActorViewState,painted:PaintedEnemyWeapon|undefi
                               view?:EnemyTellViewport):EnemyBodyTell|undefined{
   const act=a.action;
   if(a.team!=='enemy'||a.dead||!act||act.kind==='ritual')return;
-  const preparation=a.windupCue?vaultPrepare[act.kind==='summon'?'lantern':a.windupCue]:undefined;
+  const graph=a.boss?graphGesture(act):undefined;
+  const preparation=graph?vaultPrepare.boss:a.windupCue?vaultPrepare[act.kind==='summon'?'lantern':a.windupCue]:undefined;
   if(act.kind==='summon'&&!preparation)return;
   const due=act.startup-act.elapsed;
   const close=act.unparryable||!routine(a,act.kind)||(act.kind==='melee'||act.kind==='combo'||act.kind==='charge');
@@ -71,7 +73,7 @@ export function enemyBodyTell(a:ActorViewState,painted:PaintedEnemyWeapon|undefi
   const drag=act.kind==='charge'&&draggingCleaver(a);
   const feather=!drag&&(a.visualId==='flier'||a.visualId==='charger'||act.kind==='charge');
   const l=Math.min(drag?27:act.kind==='bolt'?15:feather?13:25,d*((drag?.38:.27)+.22*charge)),
-    reach=act.kind==='bolt'?.81:feather?.90:.94;
+    reach=graph?.spark??(act.kind==='bolt'?.81:feather?.90:.94);
   const from=Math.max(.23,reach-l/d);
   return {
     points:[{x:x+dx*from,y:y+dy*from},{x:x+dx*reach,y:y+dy*reach}],

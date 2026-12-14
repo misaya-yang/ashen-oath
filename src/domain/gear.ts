@@ -136,7 +136,7 @@ export function applyGear(loadout:PlayerLoadout,gear:GearState|undefined):Player
   if(!gear||!Object.keys(gear.equipped).length)return loadout;
   const {stats:base}=loadout;
   const {stats}=gearBonuses(gear);
-  const result:PlayerLoadout={...loadout,stats:{
+  const result:PlayerLoadout={...loadout,gearDamageBonus:stats.attackPct/100,stats:{
     ...base,
     attack:base.attack*(1+stats.attackPct/100),
     maxHp:base.maxHp+Math.round(stats.maxHp),

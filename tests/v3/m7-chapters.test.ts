@@ -46,7 +46,7 @@ it.each(encounters)('%s has two playable phases, follows its graph and dies to n
       const attack=b.action,imminent=attack?.phase==='startup'&&attack.startup-attack.elapsed<.12;
       if(p.hp<p.maxHp*.55&&p.flasks&&!p.cooldowns.heal&&n%7===0)tap('KeyQ');
       else if(imminent&&!p.cooldowns.dodge&&close<200&&n%4===0)tap('ShiftLeft');
-      else if(collapsed&&close<130&&n%5===0)tap('KeyJ');
+      else if(collapsed&&close<130&&n%5===0)tap('KeyE');
       else if(close<reach+64&&Math.abs(dy)<45){
         const slots=c.currentBook().equipped;
         const ready=slots.findIndex((s,i)=>i<4&&s&&s!=='ashen_step'&&s!=='rime_step'&&!p.cooldowns[s]);

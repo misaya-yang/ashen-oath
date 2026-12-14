@@ -12,6 +12,8 @@ import {FirstRoomThreshold} from './firstRoomThreshold';
 import {LightChainPractice,lightChainSpawns} from './lightChainPractice';
 import {runtime,type Interaction} from '../Runtime';
 import {CombatSystem} from '../combat';
+import {executionTarget} from '../combat/execution';
+import {CombatCues} from '../vfx/CombatCues';
 import {ActorView,Backdrop,preloadVisuals,preloadCombatActors,releaseActorTextures,releaseRoomPaintings,registerClips} from '../animation';
 import type {RenderCoords} from '../animation/ActorView';
 import {foregroundImageCoversPlayer} from '../animation/ActorView';
@@ -64,7 +66,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
  private prevPos=new Map<string,RenderCoords>();
  private readonly visibleActors=new Set<string>();
  private readonly interpolated:RenderCoords={x:0,y:0,z:0};
- private fieldMarks?:FieldMarks;
+ private fieldMarks?:FieldMarks;private cues?:CombatCues;
  private lampRoute?:{stop:string;trail:Phaser.GameObjects.Graphics};
  private lightTrace?:LightChainPractice;private lightTracePlate?:Phaser.GameObjects.Text;
  private debug!:CollisionDebug;
@@ -93,8 +95,9 @@ abstract class ExpeditionScene extends Phaser.Scene{
   const delve=this.mode==='dungeon'?run?.delve:undefined;
   const seed=delve?delveSceneSeed(delve,run!.room):c.state.runCounter+17;
   const roomTactic=this.mode==='dungeon'?c.currentRoomTactic():undefined;
-  this.fieldMarks=roomTactic?new FieldMarks(this):undefined;
-  this.sim=new CombatSystem({roomTactic,player:c.getLoadout(training),boons:chosenBoons(run),enemies,width,difficulty:this.mode==='dungeon'?(run?.difficulty??c.state.difficulty):c.state.difficulty,spawn:town?c.state.townPosition:{x:176,y:445},training,waves:this.room?.waves,seed});
+  this.fieldMarks=town?undefined:new FieldMarks(this);
+  this.cues=town?undefined:new CombatCues(this);
+  this.sim=new CombatSystem({roomTactic,autoExecute:c.state.settings.autoExecute,player:c.getLoadout(training),boons:chosenBoons(run),enemies,width,difficulty:this.mode==='dungeon'?(run?.difficulty??c.state.difficulty):c.state.difficulty,spawn:town?c.state.townPosition:{x:176,y:445},training,waves:this.room?.waves,seed});
   if(this.mode==='dungeon'&&c.checkpoint())this.sim.restore(c.checkpoint()!);
   this.back=new Backdrop(this,town?c.currentTown().art:training?'sanctuary':d?.region||'ashwood',width,town?c.state.town:undefined,this.room?.sceneId,this.room?.panorama);
   this.effects=new CombatEffects(this,c.state.settings,c.state.classId==='mage');this.audio=new Soundscape(this);this.audio.setRegion(town?c.state.town:training?'sanctuary':d?.region||'ashwood',!!this.room?.chief);
@@ -237,7 +240,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
      if(t==='hit'||t==='parry'||(t==='action'&&(ph==='strike'||ph==='volley'||ph==='release'||ph==='finisher'))){needSocket=true;break;}
     }
     if(needSocket)this.syncActors(0,this.settlementAge,visual,events,1);
-    this.effects.consume(events);this.debug.consume(events);
+    this.effects.consume(events);this.cues?.consume(events);this.debug.consume(events);
     this.audio.consume(events,this.campaign.state.settings,visual.player);
     for(let i=0;i<events.length;i++){
      const event=events[i];
@@ -265,6 +268,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
   // Render actors, VFX, camera kick, and backdrop ONCE per display frame at full native refresh rate.
   this.syncActors(frameDt,this.settlementAge,visual,undefined,alpha);
   this.effects.sync(visual,frameDt);this.fieldMarks?.update(visual);
+  this.cues?.update(visual,frameDt,this.campaign.state.settings,runtime.input);
   this.impactOffset=this.effects.impactCamera.step(frameDt,visual.hitstop,this.campaign.state.settings.reducedShake);
   this.debug.sync(visual);
   const player=this.sim.player,camera=this.cameras.main;
@@ -278,7 +282,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
   if(this.sinceSave>4){this.checkpoint();this.sinceSave=0;}
   // Campaign.setSettings replaces this object. A reference check avoids a
   // JSON serialization on every rendered frame without missing a real change.
-  const settings=this.campaign.state.settings;if(settings!==this.appliedSettings){this.effects.configure(settings);this.audio.configure(settings);this.appliedSettings=settings;}
+  const settings=this.campaign.state.settings;if(settings!==this.appliedSettings){this.effects.configure(settings);this.audio.configure(settings);this.sim.setAutoExecute(!!settings.autoExecute);this.appliedSettings=settings;}
   runtime.publishFrame(performance.now());runtime.metric(this.game.loop.rawDelta,performance.now()-begun,this.children.length);
  }
  protected syncActors(dt:number,presentationAge=0,visual:CombatSnapshot=this.sim.snapshot,events?:readonly CombatEvent[],alpha=1){
@@ -375,7 +379,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
  }
  protected enterDoor(i:Interaction){if(this.changed||runtime.transitioning)return;const cp=this.sim.checkpoint();if(this.campaign.enterRoom(i.id,cp,i.kind==='back')){this.changed=true;runtime.navigate('Dungeon',true);}}
  interact(){
-  if(runtime.paused)return;const i=runtime.getSnapshot().interaction;if(!i)return;
+  if(runtime.paused||executionTarget(this.sim.player,this.sim.enemies))return;const i=runtime.getSnapshot().interaction;if(!i)return;
   if(this.lampRoute?.stop===i.id){this.lampRoute.trail.destroy();this.lampRoute=undefined;}
   if(i.kind==='npc'||i.kind==='board'||i.kind==='inn')runtime.openPanel('dialogue',i.id);
   else if(i.kind==='gate')runtime.openMap();
@@ -390,9 +394,9 @@ abstract class ExpeditionScene extends Phaser.Scene{
  reset(){if(this.mode==='training')runtime.navigate('Training');}
  refresh(){
   if(this.actorClass!==(this.campaign.state.profession??this.campaign.state.classId)){runtime.navigate(this.sys.settings.key);return;}
-  this.effects?.configure(this.campaign.state.settings);this.audio?.configure(this.campaign.state.settings);this.updateMarks();
+  this.sim.setAutoExecute(!!this.campaign.state.settings.autoExecute);this.effects?.configure(this.campaign.state.settings);this.audio?.configure(this.campaign.state.settings);this.updateMarks();
  }
- protected release(){this.fieldMarks?.destroy();this.fieldMarks=undefined;this.checkpoint();for(const a of this.actors.values())a.destroy();this.actors.clear();this.visibleActors.clear();this.prevPos.clear();this.effects?.destroy();this.debug?.destroy();this.audio?.destroy();this.back?.destroy();releaseRoomPaintings(this);this.sim?.dispose();if(runtime.combat===this.sim)runtime.bindCombat(null);this.lampRoute?.trail.destroy();this.lampRoute=undefined;this.marks=[];this.escort=undefined;this.escortLabel=undefined;this.lightTrace=undefined;this.lightTracePlate=undefined;}
+ protected release(){this.cues?.destroy();this.cues=undefined;this.fieldMarks?.destroy();this.fieldMarks=undefined;this.checkpoint();for(const a of this.actors.values())a.destroy();this.actors.clear();this.visibleActors.clear();this.prevPos.clear();this.effects?.destroy();this.debug?.destroy();this.audio?.destroy();this.back?.destroy();releaseRoomPaintings(this);this.sim?.dispose();if(runtime.combat===this.sim)runtime.bindCombat(null);this.lampRoute?.trail.destroy();this.lampRoute=undefined;this.marks=[];this.escort=undefined;this.escortLabel=undefined;this.lightTrace=undefined;this.lightTracePlate=undefined;}
 }
 export class Town extends ExpeditionScene{constructor(){super('Town','town');}}
 export class Dungeon extends ExpeditionScene{constructor(){super('Dungeon','dungeon');}}

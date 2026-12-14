@@ -1,4 +1,4 @@
-export type Intent = 'light' | 'heavy' | 'skill' | 'jump' | 'dodge' | 'parry' | 'drink';
+export type Intent = 'execute' | 'light' | 'heavy' | 'skill' | 'jump' | 'dodge' | 'parry' | 'drink';
 export const CHARGE_SECONDS=.82, CHARGED_RATIO=.40/CHARGE_SECONDS, CHARGE_BRANCH_SECONDS=.08;
 export type MotionFamily = 'light' | 'heavy' | 'cast' | 'defense' | 'drink' | 'charge';
 export type BladeShape = 'cut' | 'back' | 'thrust' | 'rise' | 'wheel' | 'heavy' | 'fall';

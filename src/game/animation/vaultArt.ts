@@ -1,3 +1,4 @@
+import {graphGesture} from './graphGesture';
 import {regionalFrame} from './regionalFrames';
 import type {ActorViewState,ProfessionId} from '../../shared/types';
 import type {FrameModel} from './frameModel';
@@ -194,6 +195,11 @@ export function vaultFrame(actor:ActorViewState, phase=0, movementResident=true,
       const index=frame-15;
       if(actor.dead||actor.statuses.bossCollapse>0&&actor.poise<=0)
         return bossPosesResident?bossFrames[index+3]:paintedFrames[poses.bossCollapse+index];
+      const gesture=actor.stagger<=0&&graphGesture(action);
+      if(gesture&&bossPosesResident){
+        if(gesture.vault==='strike')return bossFrames[index];
+        return gesture.vault==='windup'?paintedFrames[poses.bossWindup+index]:paintedFrames[frame];
+      }
       if(extension)return bossPosesResident?bossFrames[index]:paintedFrames[poses.bossCollapse+index];
       if(action?.phase==='startup'||actor.statuses.bossTransition>0)return paintedFrames[poses.bossWindup+index];
     }else if(extension||(action?.phase==='startup'&&['bolt','beam'].includes(action.kind))){

@@ -58,11 +58,11 @@ it('同档钟室：绳起、外低、内高；安全但没踩准的人听到同�
   expect(rings.map(r=>r.tones)).toEqual([[186,478],[421,1136,249]]);
   expect(near.map(r=>r.tones)).toEqual([[186,478],[421,1136]]);
   expect(rings[1].state).toContain('action/opening/ritual');expect(near[1].state).not.toContain('action/opening/ritual');
-  expect(rings[1].open).toBeCloseTo(1.5);expect(near[1].open).toBe(0);
+  expect(rings[1].open).toBeCloseTo(4.5);expect(near[1].open).toBe(0);
 });
 it('即使同一条真实路线得到了反击窗口，开着静音也不出声',()=>{
  const muted=trial(80,true);
- expect(muted.rows.at(-1)?.open).toBeCloseTo(1.5);
+ expect(muted.rows.at(-1)?.open).toBeCloseTo(4.5);
  expect(muted.rows.flatMap(r=>[...r.tones,...r.noise])).toEqual([]);
 });
 it('同一前摇中多按一次火珠提早打崩架势：未敲的钟绝不预播，敲过的外钟不因稍晚打崩而消失',()=>{

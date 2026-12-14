@@ -39,7 +39,7 @@ function replay(hero:'sword'|'mage',first=false){
 describe('铅封衣室：首扑照旧，后续俯冲才为已锁定的真实第二挥留拍',()=>{
  it.each([
    ['sword',425,443,452,466,469,45,469],
-   ['mage',402,420,429,443,448,34,446],
+   ['mage',402,420,429,443,448,36,446],
  ]as const)('同一首访 %s：读完两真刀、短回击得果，蛾仍随后俯冲',(hero,first,second,open,j,hit,amount,fly)=>{
   const e=replay(hero),reapEvents=e.filter(x=>x.moveId===reap&&x.tick>=first&&x.tick<=open);
   expect(reapEvents.filter(x=>x.type==='action'&&x.phase==='strike').map(x=>x.tick)).toEqual([first,second]);
@@ -47,7 +47,7 @@ describe('铅封衣室：首扑照旧，后续俯冲才为已锁定的真实第�
   expect(reapEvents.find(x=>x.phase==='opening')).toMatchObject({tick:open,duration:.97});
   const move=hero==='sword'?'ground_1':'mage_spark';
   expect(e.find(x=>x.actorId==='player'&&x.moveId===move&&x.phase==='start'&&x.tick>=open)).toMatchObject({tick:j});
-  expect(e.find(x=>x.targetId==='vestry/mob0'&&x.type==='hit'&&x.tick>=open)).toMatchObject({tick:hit,amount,data:{opening:true}});
+  expect(e.find(x=>x.targetId==='vestry/mob0'&&x.type==='hit'&&x.tick>=open)).toMatchObject({tick:hit,amount,data:{opening:true,counterHit:false}});
   expect(e.filter(x=>x.type==='hit'&&x.targetId==='player'&&x.tick>=first&&x.tick<=fly+12)).toEqual([]);
   expect(e.find(x=>x.moveId===moth&&x.phase==='strike'&&x.tick>=second)).toMatchObject({tick:fly});
   expect(e.some(x=>x.moveId===moth&&x.phase==='windup'&&x.tick>=first&&x.tick<second)).toBe(true);

@@ -80,3 +80,21 @@ export function tideDirectionReadout(boss:Pick<ActorViewState,'definitionId'|'ui
  const eye=own.find(z=>z.tideCue==='eye');
  return eye&&eye.delay>0&&eye.delay<=1.65?'回到青眼中心 · 争取反击':null;
 }
+
+const lives=['#d54a48','#e6893c','#d8b54b','#42b795','#ad78dc'] as const;
+const unit=(v:number)=>Math.max(0,Math.min(1,v));
+/** A partial bar is the last remaining layer, never an extra empty life.
+ * Across a layer boundary the current bar shows the lost part in white;
+ * the small total track underneath also records entire lost layers. */
+export function bossLayers(boss:Pick<ActorViewState,'maxHp'|'hp'|'uid'>,time:number,
+  ghost?:{uid:string;hp:number;at:number}){
+  const max=Math.max(1,boss.maxHp),total=Math.max(3,Math.min(10,Math.ceil(max/570)));
+  const health=unit(boss.hp/max),scaled=health*total,remaining=Math.ceil(scaled-1e-9);
+  const fill=remaining?unit(scaled-remaining+1):0;
+  const origin=ghost?.uid===boss.uid?unit(ghost.hp/max):health;
+  const age=ghost?Math.max(0,time-ghost.at):Infinity;
+  const trail=health+Math.max(0,origin-health)*unit((.68-age)/.23);
+  return {total,remaining,fill,health,trail,delayed:trail>health+1e-6&&age<.45,
+    white:remaining?unit(trail*total-remaining+1):0,color:lives[Math.max(0,remaining-1)%lives.length],
+    under:remaining>1?lives[(remaining-2)%lives.length]:'#2e181c'};
+}

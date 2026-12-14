@@ -66,7 +66,7 @@ it('真霜望冰兽，锁线端头外再回去能拿真实破绽；同一条斜�
  expect(inside.phase('opening')).toEqual([]);
  expect(escaped.phase('opening')).toEqual([expect.objectContaining({t:155,duration:1.05})]);
  expect(escaped.e.find(v=>v.type==='hit'&&v.moveId==='spark_chain'&&v.targetId===foe))
-  .toMatchObject({t:173,amount:76,data:{opening:true}});
+  .toMatchObject({t:173,amount:82,data:{opening:true,counterHit:false}});
 });
 
 it('同一条真预警线不再抢拍亮，贯穿整个冲身有效期',()=>{

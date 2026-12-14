@@ -49,6 +49,7 @@ it('FR4.1 new keyboard edges dispatch five slots, defense, movement and the new 
   }
   for(const key of ['KeyE','Tab','KeyB','KeyN','Escape','KeyT'])tap(key);
   expect(commands).toEqual(['interact','map','inventory','skills','pause','reset']);
+ expect(input.sample().events).toEqual([{kind:'execute',x:0,y:0,slot:null}]);
   for(const key of ['KeyH','KeyC','KeyV','KeyL','KeyR','KeyF','KeyY'])tap(key);
   expect(input.sample().events).toBeUndefined();
   input.setKey('KeyW',true);tap('KeyJ');const f=input.sample();
@@ -182,7 +183,7 @@ it('FR4.2 six real J contacts are identical while W is held, and W still moves a
  expect(north.finishY).toBeLessThan(flat.finishY);
 });
 
-it('FR2.5 J hit cancels to U, I cancels only once a skill starts attacking, and the payment adds exactly ten percent',()=>{
+it('FR2.5 J hit cancels to U, I cancels only once a skill starts attacking, and the precise contact waives the cancel tax',()=>{
  const drive=(mode:'follow'|'early'|'awake')=>{
    const c=Campaign.create('swordsman','standard',null),book=c.currentBook();
    book.skills.oath_wake=1;c.equipSkill('oath_wake',4);
@@ -222,7 +223,7 @@ it('FR2.5 J hit cancels to U, I cancels only once a skill starts attacking, and 
  const chained=start(good,i)!;
  expect(chained).toBeDefined();
  expect(chained.tick).toBeGreaterThan(good.firstActive);
- expect(chained.before-chained.after).toBeCloseTo((content.skills[i!].stamina??15)+good.max*.1,8);
+ expect(chained.before-chained.after).toBeCloseTo(content.skills[i!].stamina??15,8);
  const attempted=start(early,i);
  expect(attempted===undefined||attempted.tick>early.firstActive).toBe(true);
  expect(early.timeline.some(e=>e.move===u&&e.phase==='strike')).toBe(true);

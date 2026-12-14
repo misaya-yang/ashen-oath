@@ -7,22 +7,20 @@ import {direction, foot, type Action, type Arena, type Hit} from './model';
 import {clamp} from './motions';
 
 const rules=PROFESSION_RULES;
-export function professionDamage(player:ActorViewState,target:ActorViewState,hit:Hit,combo:number):number{
+export function professionDamage(player:ActorViewState,hit:Hit,combo:number):number{
   let multiplier=player.statuses.professionBlessing>0?rules.stance.damage:1;
-  if(player.profession==='paladin'&&(hit.heavy||hit.move==='ultimate_final'))multiplier*=rules.paladin.finisher;
+  if(player.profession==='paladin'&&(hit.heavy||hit.move==='ultimate_final'))multiplier+=rules.paladin.finisher-1;
   if(player.profession==='assassin'&&!hit.secondary){
-    const behind=(player.x-target.x)*target.dir<0;
-    if(behind)multiplier*=rules.shadow.backstab;
     if(player.statuses.stealth>0&&!player.statuses.veilSpent){
-      multiplier*=rules.shadow.ambush;
+      multiplier+=rules.shadow.ambush-1;
       if(player.statuses.shadowVeil>0)player.statuses.veilSpent=1;
       else player.statuses.stealth=0;
     }
   }
   if(player.profession==='priest'){
     const momentum=clamp(1-player.hp/player.maxHp+combo*rules.fury.comboScaling,0,1);
-    multiplier*=1+rules.fury.maxDamage*momentum;
-    if(player.statuses.professionFury>0)multiplier*=rules.fury.stanceDamage;
+    multiplier+=rules.fury.maxDamage*momentum;
+    if(player.statuses.professionFury>0)multiplier+=rules.fury.stanceDamage-1;
   }
   return multiplier;
 }

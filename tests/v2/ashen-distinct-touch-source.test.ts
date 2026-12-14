@@ -65,7 +65,8 @@ describe('physical touchscreen has independent buttons from the keyboard',()=>{
     i.setKey('TouchInteract',false);i.setKey(i.keyboardFor('interact'),false);
     i.setKey(i.keyboardFor('interact'),true);i.setKey('TouchInteract',true);
     expect(ui).toEqual(['interact','interact']);
-    expect(i.sample().events?.map(e=>e.kind)).toEqual(['jump','dodge','parry']);
+    // FR1.2: only one contextual E edge per aggregate press, even across two devices.
+    expect(i.sample().events?.map(e=>e.kind)).toEqual(['execute','jump','dodge','parry','execute']);
     expect(i.sample().events).toBeUndefined();
     i.setKey('TouchDown',true);i.clear();
     expect(i.sample()).toMatchObject({y:0,light:false,heavy:false});
