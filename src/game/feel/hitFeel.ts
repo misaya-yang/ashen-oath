@@ -23,18 +23,18 @@ const feel=(stopFrames:number,targetShakePx:number,knockbackPx:number|null,camer
 
 // Combat PRD FR1.1: use fixed simulation frames, not renderer timing.
 export const hitFeel={
-  light:feel(2,3,14,2,1,64,{cameraRecoveryMs:120}),
-  light_mid:feel(3,4,20,3,2,80),
-  launch:feel(6,4,10,5,2,96,{knockbackMode:'launch',cameraDirection:'up'}),
-  finisher:feel(9,6,70,8,3,140,{zoom:1.04,timeScale:.35,slowMs:120}),
-  heavy:feel(8,6,60,7,3,120),
-  slam:feel(8,6,0,8,2,128,{knockbackMode:'ground-bounce',cameraDirection:'down',sparkStyle:'ground-crack'}),
-  break:feel(12,8,40,10,4,160,{zoom:1.06,timeScale:.25,slowMs:250}),
-  parry:feel(10,0,50,6,2,180,{flashMode:'fullscreen',flashOpacity:.32,timeScale:.3,slowMs:200}),
-  room_clear:feel(14,0,null,0,3,null,{knockbackMode:'move',cameraDirection:'none',zoom:1.08,sparkStyle:'move',timeScale:.2,slowMs:400}),
-  ultimate:feel(15,13,80,13,5,210,{zoom:1.08,flashMode:'fullscreen',flashOpacity:.69,cameraRecoveryMs:210}),
-  guard:feel(2,2,8,1,0,48,{flashMode:'none',flashOpacity:0,sparkStyle:'shield'}),
-  player_hurt:feel(5,4,30,4,0,0,{cameraDirection:'toward-player',flashMode:'edge-red',sparkStyle:'none'}),
+  light:feel(2,5,14,4,3,96,{cameraRecoveryMs:120}),
+  light_mid:feel(3,6,20,5,3,116),
+  launch:feel(6,7,10,7,4,136,{knockbackMode:'launch',cameraDirection:'up'}),
+  finisher:feel(9,9,70,11,5,190,{zoom:1.04,timeScale:.35,slowMs:120}),
+  heavy:feel(8,8,60,9,4,162),
+  slam:feel(8,9,0,11,4,176,{knockbackMode:'ground-bounce',cameraDirection:'down',sparkStyle:'ground-crack'}),
+  break:feel(12,11,40,13,5,220,{zoom:1.06,timeScale:.25,slowMs:250}),
+  parry:feel(10,0,50,9,3,225,{flashMode:'fullscreen',flashOpacity:.32,timeScale:.3,slowMs:200}),
+  room_clear:feel(14,0,null,0,4,null,{knockbackMode:'move',cameraDirection:'none',zoom:1.08,sparkStyle:'move',timeScale:.2,slowMs:400}),
+  ultimate:feel(15,14,80,15,5,265,{zoom:1.08,flashMode:'fullscreen',flashOpacity:.69,cameraRecoveryMs:210}),
+  guard:feel(2,3,8,2,1,70,{flashMode:'none',flashOpacity:0,sparkStyle:'shield'}),
+  player_hurt:feel(5,6,30,6,2,0,{cameraDirection:'toward-player',flashMode:'edge-red',sparkStyle:'none'}),
 } satisfies Record<string,HitFeel>;
 
 export const hitFeelRules={

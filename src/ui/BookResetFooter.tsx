@@ -24,7 +24,7 @@ function bookResetControls({campaign:c,training,retryRunId,armed,setArmed,ordina
  const slots=c.currentBook().builds.flatMap((v,i)=>v?[i+1]:[]),refund=c.bookResetRefund(),revision=c.state.revision;
  return <footer className="book-footer" aria-label="核对重修传承" style={{gap:12,flexWrap:'wrap'}}>
   <p role="status" style={{margin:0,flex:'1 1 280px',lineHeight:1.5}}>
-   重修{content.classes[c.state.classId].name}：退还 {refund} 悟点，六键恢复初始。{slots.length?'配装 '+slots.join('、')+' 将清空。':'没有已存配装会丢失。'}另一职业和首通刻印不变。
+   重修{content.classes[c.state.classId].name}：退还 {refund} 悟点，五格技能栏恢复初始。{slots.length?'配装 '+slots.join('、')+' 将清空。':'没有已存配装会丢失。'}另一职业和首通刻印不变。
    {retryRunId!==undefined?'这趟收获照留，重修不会自动重试。':null}
   </p>
   <div style={{display:'flex',gap:8,marginLeft:'auto'}}>

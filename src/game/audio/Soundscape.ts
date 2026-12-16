@@ -321,7 +321,7 @@ export class Soundscape{
       const wake=awakeningCue(e);
       // Slow intro/hit-stop may leave two separately emitted beat receipts at
       // nearly the same simulation time. A replay of the same beat stays silent.
-      const kind=wake?'awakening:'+e.moveId+':'+String(e.data?.beat??''):wireArrow?'arrow-wire':lastKill?'clearance':e.kind==='blood-moon'?'blood-moon':'';
+      const kind=e.type==='sound'?e.kind:wake?'awakening:'+e.moveId+':'+String(e.data?.beat??''):wireArrow?'arrow-wire':lastKill?'clearance':e.kind==='blood-moon'?'blood-moon':'';
       const key=e.type+':'+(e.phase||'')+':'+(e.element||'')+':'+(e.actorId||'')+':'+kind;
       if(e.time-(this.last.get(key)??-9)<.033)continue;
       this.last.set(key,e.time);
@@ -398,10 +398,11 @@ export class Soundscape{
           }
           this.playImpactPunch(feel,blocked,isCrit,isBreak);
         }
-        if(authoredSword&&e.data?.secondary!==true){
+        const bodyContact=e.actorId==='player'&&e.moveId?.includes('_adv_');
+        if((authoredSword||bodyContact)&&e.data?.secondary!==true){
           const [pan,level]=fromListener(e,listener);
           const material=e.data?.blocked?'metal':String(e.data?.material??'flesh');
-          const weight=e.data?.feel==='break'||e.data?.feel==='finisher'||e.data?.earnedBreak===true;
+          const weight=bodyContact&&e.heavy===true||e.data?.feel==='break'||e.data?.feel==='finisher'||e.data?.earnedBreak===true;
           if(this.samples?.strike(material,weight,pan,level))continue;
         }
         const visual=String(e.data?.targetVisual??'').replace(/^(enemy|boss)[:-]/,'');
@@ -765,6 +766,32 @@ export class Soundscape{
       }else if(e.type==='action'&&e.moveId!=='ember_hook'&&['active','release','strike'].includes(e.phase||'')){
         const finish=e.heavy;
         this.rustle(finish?1900:3400,finish?440:1110,finish?.19:.10,finish?.15:.10);
+      }else if(e.type==='sound'&&e.kind==='rite-pulse'){
+        this.ringBell(e.amount===3?'high':'low');
+      }else if(e.type==='sound'&&e.kind==='charge-rise'){
+        const span=e.duration??.65;
+        this.note(105,378,span,.083,'triangle');
+        this.note(211,572,span*.65,.052,'sine',.105);
+      }else if(e.type==='message'&&e.kind==='ritual-break'&&e.moveId==='vault-rite'){
+        this.note(148,35,.38,.23,'sine');this.ringBell('high');
+      }else if(e.type==='sound'&&e.kind==='charge-full'){
+        this.note(880,1760,.16,.11,'sine');this.note(1320,1980,.14,.07,'triangle',.03);
+      }else if(e.type==='sound'&&e.kind==='flurry-beat'){
+        const step=Number(e.data?.beat??0),mult=Math.pow(1.045,Math.min(10,step));
+        this.rustle(2800*mult,950*mult,.085,.12);
+        if(e.data?.final)this.note(110,36,.24,.18,'sine');
+      }else if(e.type==='sound'&&e.kind==='grab-lock'){
+        this.samples?.play('metal',.26,0);
+        this.note(190,72,.12,.16,'triangle');this.rustle(920,260,.09,.14);
+      }else if(e.type==='sound'&&e.kind==='grab-slam'){
+        this.note(125,28,.28,.22,'sine');this.rustle(1100,140,.22,.20);
+      }else if(e.type==='sound'&&(e.kind==='loot-epic'||e.kind==='loot-mythic'||e.kind==='flip-gold')){
+        const chord=e.kind==='loot-mythic'?[523,659,784,1046,1318]:[440,554,659,880];
+        this.duckMusic(.32,.62);
+        chord.forEach((f,i)=>{
+          this.note(f,f*1.002,.97,.135,'sine',.11+i*.068);
+          this.note(2*f,2.01*f,.38,.035,'sine',.11+i*.068);
+        });
       }else if(e.type==='sound'&&e.kind==='enemy-danger'){
         const [,level]=fromListener(e,listener);
         this.note(246,117,.13,.135*level,'sawtooth');
@@ -796,6 +823,22 @@ export class Soundscape{
     this.remaining-=dt;if(this.remaining>0)return;
     const [root,beat,scale]=themes[this.region]||themes.sanctuary;
     this.remaining=beat*(this.boss?.75:1);const i=this.step++,f=root*Math.pow(2,scale[i%scale.length]/12);
+    if(i%4===0&&!this.boss){
+      // Overlapping, slowly swelling partials under the plucked town theme.
+      const bed:Record<string,[number,number,number]>={
+        sanctuary:[73.42,110,293.66],greyharbor:[65.4,98,131.4],
+        moonquay:[82.41,123.47,329.63],frostwatch:[55,82.41,220.6],
+      };
+      bed[this.region]?.forEach((hz,index)=>{
+        const ctx=this.ctx!,osc=ctx.createOscillator(),gain=ctx.createGain(),at=ctx.currentTime;
+        osc.frequency.setValueAtTime(hz,at);osc.frequency.exponentialRampToValueAtTime(hz*(i%8?1.006:.994),at+beat*7);
+        gain.gain.setValueAtTime(.001,at);gain.gain.exponentialRampToValueAtTime(.025/(1+index),at+beat*2);
+        gain.gain.exponentialRampToValueAtTime(.001,at+beat*7);
+        osc.connect(gain);gain.connect(this.musicBus!);this.voices.add(osc);
+        osc.onended=()=>{this.voices.delete(osc);osc.disconnect();gain.disconnect();};
+        osc.start(at);osc.stop(at+beat*7);
+      });
+    }
     if(i%4===0){this.musicNote(root*.5,root*.5,beat*2.4,.058,'sine');this.musicNote(root*.75,root*.75,beat*2,.019,'sine');}
     this.musicNote(f*2,f*1.997,beat*.84,.037,'sine');
     if(this.boss&&i%2===0)this.musicNote(74,32,.15,.095,'sine');

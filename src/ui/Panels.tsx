@@ -14,7 +14,12 @@ import {Modal,num} from './components';
 import {KeyboardSettings} from './KeyboardSettings';
 import {Skills} from './Skills';
 import {SkillEffectsSettings} from './SkillEffectsSettings';
-import {districtDesk,forgeSpecialties,townResidentName} from '../data/districtDesks';
+import {districtDesk,forgeSpecialties,townForgeBonus,townResidentName} from '../data/districtDesks';
+import {downloadSaveFile} from '../save/backup';
+import {AFFINITY_GIFTS,affinityLevel,PROFESSION_GREETINGS,REGIONAL_PACKS,stanceTally,TOWN_MEALS,findTownMeal} from '../data/townLife';
+import {ASSIST_SKILLS} from '../data/assistSkills';
+import {ACHIEVEMENT_TITLES} from '../data/endgame';
+import type {ProfessionId} from '../data/professions';
 import {DistrictServicePanel} from './DistrictService';
 import {Lamplighter} from './Lamplighter';
 import './town-residents.css';
@@ -31,14 +36,23 @@ export function Panels({view}:{view:UiState}){return <>{view.panels.map((p,i)=><
 function PanelBody({panel,view}:{panel:Panel;view:UiState}){
  if(panel.kind==='gear'){
   const c=runtime.campaign!;
-  return <Modal title="地窟遗物" wide><Gear gear={c.state.gear} editable={c.state.route==='town'}
+  const perk=townForgeBonus(c.state.town).perk;
+  return <Modal title="契印遗物工坊" wide><Gear gear={c.state.gear} editable={c.state.route==='town'}
+    codex={c.state.codex} codexShards={c.state.codexShards} forgePerk={perk}
+    discountFor={slot=>c.relicEnhanceDiscount(slot)}
     onEquip={id=>runtime.act(()=>c.equipRelic(id),'遗物已装备')}
     onUnequip={slot=>runtime.act(()=>c.removeRelic(slot),'遗物已卸下')}
     onInscribe={(id,kind)=>runtime.act(()=>c.inscribeRelic(id,kind),kind?'新契铭已生效':'契铭已抹去')}
     onSalvage={id=>runtime.act(()=>c.salvageRelic(id),'已分解为强化材料')}
+    onToggleLock={id=>runtime.act(()=>c.toggleLockRelic(id))}
+    onBatchSalvage={max=>{const n=c.batchSalvageRelics(max);runtime.toast(n>0?`已批量分解 ${n} 件遗物`:'没有可分解的未锁定低品级遗物');runtime.publish();}}
+    onClaimOverflow={id=>runtime.act(()=>c.claimOverflowRelic(id),'已从溢出箱领取')}
+    onInherit={(fromId,toId)=>runtime.act(()=>c.inheritRelic(fromId,toId),'强化等级已继承')}
+    onReroll={id=>runtime.act(()=>c.rerollRelic(id),'副词条已重铸')}
+    onCraftCodex={(slot,uid,setId)=>runtime.act(()=>c.craftMythicFromCodex(slot,uid,setId),'神话遗物已铸成！')}
     onEnhance={id=>{
       const result=c.enhanceRelic(id);
-      runtime.toast(result===null?'材料不足或已达上限':result?'强化成功':'强化未成功，保留当前等级');
+      runtime.toast(result===null?'材料不足或已达上限':result?'强化成功':'强化未成功，保留当前等级并累计保底');
     }}/></Modal>;
  }
  if(panel.kind==='skills'&&view.campaign?.profession)
@@ -57,7 +71,7 @@ function Pause({view}:{view:UiState}){
  const pauseNote=run?'保存回标题：续当前房间；结束远征：经验、烬魂、物品照留，重试从入口开始。'+consequence:'时间停在此刻。关闭界面后，旅途继续。';
  const rootTrial=runtime.canFinishRootImprintTrial();
  const lightChain=!c.state.profession&&c.state.classId==='swordsman'&&(view.training||c.state.route==='town');
- return <div className="pause-content"><p className="muted" style={run?{fontSize:16,lineHeight:1.5}:undefined}>{pauseNote}</p><button className="primary" onClick={()=>runtime.closePanel()}>继续旅途 <kbd>Esc</kbd></button>{rootTrial&&<button type="button" className="root-trial-exit" data-root-trial="pause" onClick={()=>runtime.retreat('root-imprint-trial')}>结束试印 · 保留收获</button>}<div className="menu-grid"><button onClick={()=>runtime.openPanel('journal')}>委托手记</button><button onClick={()=>runtime.openPanel('lore')}>世界与人物</button><button onClick={()=>runtime.openPanel('help')}>操作与连招</button><button onClick={()=>runtime.openPanel('skills')}>技能传承</button></div><fieldset className="settings"><legend>视听</legend><SkillEffectsSettings campaign={c} preview={view.training}/>{([['reducedShake','减轻镜头震动'],['reducedFlash','减轻闪光'],['muted','静音'],['autoExecute','轻击自动处决']] as const).map(([id,label])=><label key={id}><input type="checkbox" checked={view.campaign!.settings[id]===true} onChange={e=>c.setSettings({[id]:e.target.checked})}/>{label}</label>)}<label><input type="checkbox" checked={view.campaign!.settings.damageNumbers!==false} onChange={e=>c.setSettings({damageNumbers:e.target.checked})}/>显示伤害数字</label><label><input type="checkbox" checked={view.campaign!.settings.dangerAssist===true} onChange={e=>c.setSettings({dangerAssist:e.target.checked})}/>危险提示辅助</label></fieldset><KeyboardSettings/>{view.training?<div className="menu-grid"><button onClick={()=>runtime.equipPracticeDrill()}>装配连段练习</button><button onClick={()=>runtime.leaveTraining()}>离开演武场</button></div>:view.campaign?.route==='dungeon'?<button onClick={()=>runtime.retreat()}>结束远征 · 保留已获物品</button>:<button onClick={()=>runtime.startTraining(c.state.classId)}>前往独立演武场</button>}{lightChain&&<button type="button" data-light-chain-practice="" onClick={()=>runtime.startLightChainPractice()}>检验六段轻击</button>}<button className="text-button" onClick={()=>runtime.quit()}>保存并返回标题</button><small className="muted" data-pause-build={runningBuild}>当前构建 {runningBuild}</small></div>;
+ return <div className="pause-content"><p className="muted" style={run?{fontSize:16,lineHeight:1.5}:undefined}>{pauseNote}</p><button className="primary" onClick={()=>runtime.closePanel()}>继续旅途 <kbd>Esc</kbd></button>{rootTrial&&<button type="button" className="root-trial-exit" data-root-trial="pause" onClick={()=>runtime.retreat('root-imprint-trial')}>结束试印 · 保留收获</button>}<div className="menu-grid"><button onClick={()=>runtime.openPanel('journal')}>委托手记</button><button onClick={()=>runtime.openPanel('lore')}>世界与人物</button><button onClick={()=>runtime.openPanel('help')}>操作与连招</button><button onClick={()=>runtime.openPanel('skills')}>技能传承</button></div><fieldset className="settings"><legend>视听</legend><SkillEffectsSettings campaign={c} preview={view.training}/>{([['reducedShake','减轻镜头震动'],['reducedFlash','减轻闪光'],['muted','静音'],['autoExecute','轻击自动处决'],['autoPot','濒危自动喝药']] as const).map(([id,label])=><label key={id}><input type="checkbox" checked={view.campaign!.settings[id]===true} onChange={e=>c.setSettings({[id]:e.target.checked})}/>{label}</label>)}<label><input type="checkbox" checked={view.campaign!.settings.damageNumbers!==false} onChange={e=>c.setSettings({damageNumbers:e.target.checked})}/>显示伤害数字</label><label><input type="checkbox" checked={view.campaign!.settings.dangerAssist===true} onChange={e=>c.setSettings({dangerAssist:e.target.checked})}/>危险提示辅助</label></fieldset><KeyboardSettings/>{view.training?<div className="menu-grid"><button onClick={()=>runtime.equipPracticeDrill()}>装配连段练习</button><button onClick={()=>runtime.leaveTraining()}>离开演武场</button></div>:view.campaign?.route==='dungeon'?<button onClick={()=>runtime.retreat()}>结束远征 · 保留已获物品</button>:<button onClick={()=>runtime.startTraining(c.state.classId,false,c.state.profession)}>前往独立演武场</button>}{lightChain&&<button type="button" data-light-chain-practice="" onClick={()=>runtime.startLightChainPractice()}>检验六段轻击</button>}<button className="text-button" onClick={()=>runtime.quit()}>保存并返回标题</button><div style={{display:'flex',gap:8,marginTop:4}}><button type="button" className="text-button" onClick={()=>{downloadSaveFile(c.state);runtime.toast('已导出存档 JSON');}}>导出存档备份</button><label className="text-button" style={{cursor:'pointer'}}>导入存档备份<input type="file" accept="application/json" style={{display:'none'}} onChange={e=>{const f=e.target.files?.[0];if(f)f.text().then(t=>runtime.importSave(t));}}/></label></div><small className="muted" data-pause-build={runningBuild}>当前构建 {runningBuild}</small></div>;
 }
 function Inventory({view}:{view:UiState}){
  const c=runtime.campaign!,s=view.campaign!,b=c.currentBook(),load=c.getLoadout(view.training);
@@ -70,6 +84,7 @@ function Inventory({view}:{view:UiState}){
    <h3>{s.profession?PROFESSIONS[s.profession].name:content.classes[s.classId].name}</h3>
    <div className="inventory-banner-meta"><span>誓阶 <b>{s.level}</b></span><span>烬魂 <b>{num(s.runes)}</b></span></div>
    <button type="button" className="small relic-open" onClick={()=>runtime.openPanel('gear')}><span>地窟遗物 · {s.gear?.items.length??0} 件</span><span aria-hidden="true">→</span></button>
+   {s.route==='town'&&<button type="button" className="small" onClick={()=>{const r=c.sellAllJunk();runtime.toast(r.count>0?`已售出 ${r.count} 件普通材料，获 ${r.runes} 烬魂`:'没有可一键出售的材料（已保留余铁碎片）');runtime.publish();}}>一键卖杂物</button>}
   </WorkshopBanner>
   <div className="inventory-layout">
   <aside className="equipment-card">
@@ -81,6 +96,13 @@ function Inventory({view}:{view:UiState}){
    </div>)}</dl>
    <div className="attributes">{[['攻击',load.stats.attack],['减伤',load.stats.defense],['生命上限',load.stats.maxHp],['气力上限',load.stats.maxStamina],...(s.classId==='mage'?[['星辉上限',load.stats.maxMana]]:[])].map(([k,v])=><span key={k}>{k}<b>{k==='减伤'?(Number(v)*100).toFixed(1)+'%':num(Number(v))}</b></span>)}</div>
    <p className="inventory-rule">武器分职业，护甲、护符和烬魂共用。换装不补生命、气力或星辉。</p>
+   <div style={{marginTop:8,fontSize:12}}>
+    <b style={{color:'#fde68a',display:'block',marginBottom:4}}>成就称号（{c.unlockedTitles().length}/{ACHIEVEMENT_TITLES.length}）</b>
+    <select value={s.equippedTitle??''} onChange={e=>runtime.act(()=>c.equipTitle(e.target.value||null),e.target.value?'已佩戴称号':'已卸下称号')} style={{width:'100%',fontSize:12,padding:'4px 6px'}}>
+     <option value="">不佩戴称号</option>
+     {ACHIEVEMENT_TITLES.map(t=>{const ok=t.check(s);return <option key={t.id} value={t.id} disabled={!ok}>{t.name}{ok?'':'（未解锁：'+t.condition+'）'}</option>;})}
+    </select>
+   </div>
    {imprint?<section className="imprint-choice settled" aria-label="根誓刻印">
     <strong>{activeImprint?.name||'根誓刻印待选'}</strong><br/>
     <small>{activeImprint?activeImprint.description:'已击败赫尔。回守火庭找璃灯，可在两种打法中选一个。'}</small>
@@ -122,8 +144,14 @@ function Dialogue({id,view}:{id:string;view:UiState}){
  const c=runtime.campaign!,s=view.campaign!,n=content.npcs[id];const [topic,setTopic]=useState<{index:number;greeting:string}|null>(null);
  const qs=Object.values(content.quests).filter(q=>q.town===s.town&&(id==='board'?q.side:q.host===id)&&c.missionStatus(q.id)!=='locked');
  if(id==='ivra')return <Lamplighter/>;
- if(id==='inn')return <div className="inn-panel"><span className="eyebrow">{c.currentTown().inn}</span><h2>让盔甲先坐一会儿。</h2><p>{c.townNews()}</p><p>在余火旁歇息，补满生命、气力、星辉与圣露。</p><button className="primary" onClick={()=>{runtime.route();runtime.toast('余火温热，圣露已补满。');}}>歇息后起身</button><button onClick={()=>runtime.openPanel('lore')}>听一听城里的故事</button></div>;
- if(id==='board')return <div className="quest-list"><p className="muted">{c.currentTown().guild} · 失物、归途与未了的承诺。</p>{qs.map(q=><QuestCard key={q.id} id={q.id} host="board" view={view}/>)}{!qs.length&&<p>暂时没有新的委托。先听听驻地负责人的消息。</p>}</div>;
+ if(id==='inn'){
+  const meals=TOWN_MEALS.filter(m=>m.town===s.town),activeMeal=findTownMeal(s.mealBuff);
+  return <div className="inn-panel"><span className="eyebrow">{c.currentTown().inn}</span><h2>让盔甲先坐一会儿。</h2><p>{c.townNews()}</p><p>在余火旁歇息，补满生命、气力、星辉与圣露。</p>{activeMeal&&<p style={{color:'#fde68a',fontSize:13}}>当前料理增益：<b>{activeMeal.name}</b> — {activeMeal.summary}</p>}<div style={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:8,margin:'10px 0'}}>{meals.map(m=><button key={m.id} type="button" disabled={s.runes<m.price||s.mealBuff===m.id} onClick={()=>runtime.act(()=>c.orderMeal(m.id),'享用了 '+m.name)} style={{textAlign:'left',padding:'8px 10px',borderRadius:6,border:s.mealBuff===m.id?'1px solid #fbbf24':'1px solid rgba(214,188,123,.3)'}}><b style={{display:'block'}}>{m.name} · {m.price} 烬魂</b><small style={{color:'#cbd5e1'}}>{m.summary}</small></button>)}</div><button className="primary" onClick={()=>{runtime.route();runtime.toast('余火温热，圣露已补满。');}}>歇息后起身</button><button onClick={()=>runtime.openPanel('lore')}>听一听城里的故事</button></div>;
+ }
+ if(id==='board'){
+  const bounties=c.bountyStatus();
+  return <div className="quest-list"><p className="muted">{c.currentTown().guild} · 失物、归途与未了的承诺。支线亦可直接在此交付。</p><section style={{padding:'8px 10px',marginBottom:8,borderRadius:8,background:'rgba(15,23,42,.55)',border:'1px solid rgba(245,188,113,.3)'}}><h3 style={{margin:'0 0 6px',fontSize:14,color:'#fde68a'}}>今日悬赏（每日刷新）</h3><div style={{display:'grid',gap:6}}>{bounties.map(({def,count,claimed})=>{const done=count>=def.goal;return <div key={def.id} style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:8,fontSize:12}}><span><b>{def.title}</b>（{Math.min(count,def.goal)}/{def.goal}）<br/><small style={{color:'#cbd5e1'}}>{def.runes} 烬魂 · {def.xp} 经验 · 炉铁×{def.iron}{def.dust?` 铭尘×${def.dust}`:''}{def.cores?` 核心×${def.cores}`:''}</small></span><button type="button" className={done&&!claimed?'primary small':'small'} disabled={!done||claimed} onClick={()=>runtime.act(()=>c.claimBounty(def.id),'已领取悬赏报酬！')}>{claimed?'已领取':done?'领取':'进行中'}</button></div>;})}</div></section>{qs.map(q=><QuestCard key={q.id} id={q.id} host="board" view={view}/>)}{!qs.length&&<p>暂时没有新的委托。先听听驻地负责人的消息。</p>}</div>;
+ }
  if(!n)return null;
  const local=districtDesk(s.town,id);
  const topics=local?.topics??n.dialogue?.topics.filter(t=>!t.requiresBoss||s.defeated.includes(t.requiresBoss))??[];
@@ -132,7 +160,8 @@ function Dialogue({id,view}:{id:string;view:UiState}){
  const axle=id==='smith'&&s.town==='frostwatch'?c.missionStatus('gate_axle'):null;
  const axleLine=axle==='ready'?'这一对没裂，把领料簿也翻开吧。新轴交给我，村里的人已经在外头等了。'
   :axle==='complete'?'下山门试过三回，谁从里面都能推了。索恩那张图我记得，下次换我给他寄东西。':null;
- const greeting=chapterLine||axleLine||local?.greeting||n.classDialogues?.[s.classId]?.greeting||n.dialogue.greeting;
+ const profLine=!chapterLine&&(id==='keeper'||id==='mentor')&&s.profession?PROFESSION_GREETINGS[id][s.profession]:undefined;
+ const greeting=chapterLine||axleLine||profLine||local?.greeting||n.classDialogues?.[s.classId]?.greeting||n.dialogue.greeting;
  const selected=topic?.greeting===greeting?topic.index:-1;
  const main=c.nextMainQuest();
  if(main)qs.sort((a,b)=>Number(b.id===main.id)-Number(a.id===main.id));
@@ -148,10 +177,16 @@ function Dialogue({id,view}:{id:string;view:UiState}){
    <div className="npc-services">
     {destination&&<button className="primary" data-chapter-travel={destination.id} onClick={()=>runtime.followChapter(destination.id)}>前往{content.towns[destination.town].name} · 找{townResidentName(destination.town,destination.host)}</button>}
     {n.shop&&<button onClick={()=>runtime.openPanel('shop',id)}>{id==='smith'?'锻造与装备':'交易'}</button>}
-    {id==='mentor'&&<><button onClick={()=>runtime.openPanel('skills')}>研习传承</button><button onClick={()=>runtime.openPanel('classes')}>切换职业</button><button onClick={()=>runtime.startTraining(s.classId)}>独立演武场</button></>}
+    {id==='smith'&&<button className="primary" onClick={()=>runtime.openPanel('gear')}>打开契印锻造工坊</button>}
+    {id==='mentor'&&<><button onClick={()=>runtime.openPanel('skills')}>研习传承</button><button onClick={()=>runtime.openPanel('classes')}>切换职业</button><button onClick={()=>runtime.startTraining(s.classId,false,s.profession)}>独立演武场</button><div style={{width:'100%',marginTop:6,fontSize:12}}><label style={{color:'#fde68a',display:'block',marginBottom:2}}>传火援护伙伴（战中按 H，25s 冷却）</label><select value={s.assistJob??''} onChange={e=>runtime.act(()=>c.setAssistJob((e.target.value||null) as ProfessionId|null),e.target.value?'已指定援护伙伴':'已解除援护')} style={{width:'100%',fontSize:12,padding:'4px 6px'}}><option value="">暂不指定</option>{(Object.keys(ASSIST_SKILLS) as ProfessionId[]).filter(j=>j!==s.profession).map(j=><option key={j} value={j}>{PROFESSIONS[j].name} · {ASSIST_SKILLS[j].name}</option>)}</select></div></>}
     {id==='keeper'&&<button onClick={()=>runtime.openPanel('lore')}>无王之书</button>}
     {id==='keeper'&&c.missionStatus('q6')==='complete'&&<button className="primary" onClick={()=>runtime.openPanel('ending')}>{s.ending?'回看结局':'走向环心'}</button>}
     {id==='wanderer'&&<button disabled={!!s.claims.names||!n.sideQuest?.requires.every(v=>s.defeated.includes(v))} onClick={()=>runtime.act(()=>c.claimNames(),'那些名字被留在了册页上。')}>交还寻名册</button>}
+   </div>
+   <div style={{marginTop:10,paddingTop:8,borderTop:'1px solid rgba(255,255,255,.12)',fontSize:12}}>
+    <span style={{color:'#fde68a'}}>羁绊 Lv.{affinityLevel(s.affinity?.[id])}</span>
+    <span style={{color:'#94a3b8',marginLeft:6}}>（{s.affinity?.[id]||0}）</span>
+    <div style={{display:'flex',gap:4,flexWrap:'wrap',marginTop:4}}>{AFFINITY_GIFTS.map(g=><button key={g.itemId} type="button" className="small" style={{fontSize:11,padding:'2px 6px'}} disabled={(s.inventory[g.itemId]||0)<1} onClick={()=>runtime.act(()=>c.giftNpc(id,g.itemId),`赠予 ${g.label}，羁绊 +${g.points}`)}>赠 {g.label} ({s.inventory[g.itemId]||0})</button>)}</div>
    </div>
   </aside>
   <section className="dialogue-quests" data-resident-town={local||forge?s.town:undefined}
@@ -159,7 +194,7 @@ function Dialogue({id,view}:{id:string;view:UiState}){
    {local?.service&&<DistrictServicePanel desk={local}/>}
    {forge&&<article className="town-resident-feature" data-forge-specialty={forge.kind}>
     {!local?.service&&<img src={local?.portrait??'assets/npcbody-smith.png'} alt=""/>}
-    <div><h3>{forge.name}</h3><p>{forge.detail}</p></div>
+    <div><h3>{forge.name}</h3><p>{forge.detail}</p><small style={{color:'#fde68a'}}>{forge.perk}</small></div>
    </article>}
    {local&&!forge&&!local.service&&<figure className="town-resident-portrait"><img src={local.portrait} alt=""/><figcaption>{c.currentTown().name} · {local.tag}</figcaption></figure>}
    {id==='keeper'&&<RootImprintChoice/>}
@@ -173,10 +208,13 @@ function Dialogue({id,view}:{id:string;view:UiState}){
 function Journal({view}:{view:UiState}){return <div className="quest-list journal-list">{Object.values(content.quests).map(q=><QuestCard key={q.id} id={q.id} view={view}/>)}</div>;}
 function Shop({id,view}:{id:string;view:UiState}){
  const c=runtime.campaign!,s=view.campaign!,npc=content.npcs[id],specialty=forgeSpecialties[s.town];
- return <div className="shop-content"><div className="shop-heading"><p>{districtDesk(s.town,id)?.name??npc?.name} · <strong>{num(s.runes)} 烬魂</strong></p><span>余铁碎片 {s.inventory.forge_shard||0}</span></div>{id==='smith'&&<><h3>温锻与养护</h3><div className="forge-grid">{(['weapon','armor','flask'] as ForgeKind[]).map(k=><article key={k} data-local-forge={specialty?.kind===k||undefined}><h4>{{weapon:'武器温锻',armor:'护甲加固',flask:'圣露调和'}[k]} +{s.forge[k]}</h4>{specialty?.kind===k&&<small>{specialty.name}</small>}<p>{{weapon:'提升当前职业武器的攻击力。',armor:'提升共享护甲的防御。',flask:'提升每次饮用的恢复量。'}[k]}</p><button disabled={s.runes<c.forgeCost(k)} data-upgrade={k} onClick={()=>runtime.act(()=>c.upgrade(k),'锻造完成。')}>{c.forgeCost(k)} 烬魂</button></article>)}</div><h3>有来处的装备</h3><div className="recipe-list">{Object.values(content.recipes).map(r=><article key={r.id}><div><h4>{r.title}</h4><p>{r.description}</p><small>{r.shards} 余铁 · {r.runes} 烬魂 · 击败 {content.bosses[r.requiresBoss]?.name}</small></div><button disabled={!!s.claims['craft:'+r.id]||!s.defeated.includes(r.requiresBoss)||(s.inventory.forge_shard||0)<r.shards||s.runes<r.runes} onClick={()=>runtime.act(()=>c.craft(r.id),'装备已放入行囊。')}>{s.claims['craft:'+r.id]?'已制成':'锻造'}</button></article>)}</div></>}<h3>货架</h3><div className="shop-items">{npc?.shop?.map(key=>{const it=content.items[key],price=c.price(key,id),locked=!!it.requiresBoss&&!s.defeated.includes(it.requiresBoss);return <article key={key}><div><h4>{it.name}</h4><p>{it.description}</p><small>{locked?'需要击败 '+content.bosses[it.requiresBoss!]?.name:'已持有 '+(s.inventory[key]||0)}</small></div><button disabled={locked||s.runes<price||it.effect==='flask'&&s.maxFlasks>=7} data-buy={key} onClick={()=>runtime.act(()=>c.buy(key,id),'购入 '+it.name)}>{price} 烬魂</button></article>;})}</div><button className="text-button" onClick={()=>runtime.openPanel('inventory')}>整理装备与出售物品</button></div>;
+ return <div className="shop-content"><div className="shop-heading"><p>{districtDesk(s.town,id)?.name??npc?.name} · <strong>{num(s.runes)} 烬魂</strong></p><span>余铁碎片 {s.inventory.forge_shard||0}</span></div>{id==='smith'&&<><h3>温锻与养护 <small style={{color:'#fde68a',fontWeight:400}}>· {specialty?.perk}</small></h3><div style={{marginBottom:8}}><button type="button" className="small" disabled={(s.inventory.forge_shard||0)<1} onClick={()=>runtime.act(()=>c.exchangeForgeShard(),'已兑换 余烬核心 ×2 · 铭尘 ×6')}>余铁碎片兑换核心（1 余铁 → 2 核心 + 6 铭尘）</button></div><div className="forge-grid">{(['weapon','armor','flask'] as ForgeKind[]).map(k=><article key={k} data-local-forge={specialty?.kind===k||undefined}><h4>{{weapon:'武器温锻',armor:'护甲加固',flask:'圣露调和'}[k]} +{s.forge[k]}</h4>{specialty?.kind===k&&<small>{specialty.name}</small>}<p>{{weapon:'提升当前职业武器的攻击力。',armor:'提升共享护甲的防御。',flask:'提升每次饮用的恢复量。'}[k]}</p><button disabled={s.runes<c.forgeCost(k)} data-upgrade={k} onClick={()=>runtime.act(()=>c.upgrade(k),'锻造完成。')}>{c.forgeCost(k)} 烬魂</button></article>)}</div><h3>有来处的装备</h3><div className="recipe-list">{Object.values(content.recipes).map(r=><article key={r.id}><div><h4>{r.title}</h4><p>{r.description}</p><small>{r.shards} 余铁 · {r.runes} 烬魂 · 击败 {content.bosses[r.requiresBoss]?.name}</small></div><button disabled={!!s.claims['craft:'+r.id]||!s.defeated.includes(r.requiresBoss)||(s.inventory.forge_shard||0)<r.shards||s.runes<r.runes} onClick={()=>runtime.act(()=>c.craft(r.id),'装备已放入行囊。')}>{s.claims['craft:'+r.id]?'已制成':'锻造'}</button></article>)}</div></>}<h3>货架</h3><div className="shop-items">{npc?.shop?.map(key=>{const it=content.items[key],price=c.price(key,id),locked=!!it.requiresBoss&&!s.defeated.includes(it.requiresBoss);return <article key={key}><div><h4>{it.name}</h4><p>{it.description}</p><small>{locked?'需要击败 '+content.bosses[it.requiresBoss!]?.name:'已持有 '+(s.inventory[key]||0)}</small></div><button disabled={locked||s.runes<price||it.effect==='flask'&&s.maxFlasks>=7} data-buy={key} onClick={()=>runtime.act(()=>c.buy(key,id),'购入 '+it.name)}>{price} 烬魂</button></article>;})}</div>{id==='merchant'&&<><h3>本城特产补给</h3><div className="shop-items">{REGIONAL_PACKS.filter(p=>p.town===s.town).map(p=><article key={p.id}><div><h4>{p.name}</h4><p>{p.detail}</p></div><button disabled={s.runes<p.price} onClick={()=>runtime.act(()=>c.buyRegionalPack(p.id),'购入 '+p.name)}>{p.price} 烬魂</button></article>)}</div></>}<button className="text-button" onClick={()=>runtime.openPanel('inventory')}>整理装备与出售物品</button></div>;
 }
 function Lore({view}:{view:UiState}){
- const c=runtime.campaign!,s=view.campaign!;return <div className="lore-content"><p className="lore-lead">王死了，替他作主的誓约仍在。你要穿过六处执念，把每个人的名字带回城里。</p>{content.chronicles.map(ch=>{const locked=!!ch.requiresBoss&&!s.defeated.includes(ch.requiresBoss),choice=s.flags['chronicle_'+ch.id];return <article className="chronicle" key={ch.id}><span className="eyebrow">{content.regions[ch.region]?.name} · {locked?'未抵达':'旅途片段'}</span><h3>{ch.title}</h3>{locked?<p>前路还有尚未归来的消息。</p>:<>{ch.lines.map((l,i)=><p key={i}><b>{l.speaker}</b>　{l.text}</p>)}{choice?<p className="reply">{ch.choices.find(v=>v.id===choice)?.answer}</p>:<div className="story-choices">{ch.choices.map(v=><button key={v.id} onClick={()=>runtime.act(()=>c.resolveChronicle(ch.id,v.id))}>{v.label}</button>)}</div>}<small>{ch.codex}</small></>}</article>;})}<h3>执誓者</h3><div className="bestiary">{Object.values(content.bosses).map(b=><article key={b.id}><h4>{b.name}</h4><p>{b.lore||b.description||b.intro}</p><small>{b.counter}</small></article>)}</div></div>;
+ const c=runtime.campaign!,s=view.campaign!;
+ const stance=stanceTally(s.flags);
+ const recap=[c.seventhLampHome()&&'· 小禾已归家，守火庭第七盏窗灯重燃。',s.flags.bellRollFiled===true&&'· 弦生已抄录东岸二十九户名单。',s.flags.tideFerryHome===true&&'· 无名小码头的灯舟再次停靠。'].filter(Boolean) as string[];
+ return <div className="lore-content"><p className="lore-lead">王死了，替他作主的誓约仍在。你要穿过六处执念，把每个人的名字带回城里。</p><div style={{padding:'8px 10px',margin:'6px 0 12px',borderRadius:8,background:'rgba(15,23,42,.55)',border:'1px solid rgba(214,188,123,.28)',fontSize:12}}><b>立场倾向：{stance.label}</b>（守火之仁 {stance.mercy} · 断环之决 {stance.sever}{s.defeated.length>=5?' · 已激活终章祝福':' · 击败 5 位执誓者后生效'}）{recap.length>0&&<div style={{marginTop:4,color:'#cbd5e1'}}>{recap.map(line=><div key={line}>{line}</div>)}</div>}</div>{s.lore.length>0&&<div style={{marginBottom:12}}><h3>旅途回响（{s.lore.length}）</h3>{s.lore.map((t,i)=><p key={i} style={{fontSize:12,color:'#e2d5b7',margin:'3px 0'}}>「{t}」</p>)}</div>}{content.chronicles.map(ch=>{const locked=!!ch.requiresBoss&&!s.defeated.includes(ch.requiresBoss),choice=s.flags['chronicle_'+ch.id];return <article className="chronicle" key={ch.id}><span className="eyebrow">{content.regions[ch.region]?.name} · {locked?'未抵达':'旅途片段'}</span><h3>{ch.title}</h3>{locked?<p>前路还有尚未归来的消息。</p>:<>{ch.lines.map((l,i)=><p key={i}><b>{l.speaker}</b>　{l.text}</p>)}{choice?<p className="reply">{ch.choices.find(v=>v.id===choice)?.answer}</p>:<div className="story-choices">{ch.choices.map(v=><button key={v.id} onClick={()=>runtime.act(()=>c.resolveChronicle(ch.id,v.id))}>{v.label}</button>)}</div>}<small>{ch.codex}</small></>}</article>;})}<h3>执誓者</h3><div className="bestiary">{Object.values(content.bosses).map(b=><article key={b.id}><h4>{b.name}</h4><p>{b.lore||b.description||b.intro}</p><small>{b.counter}</small></article>)}</div></div>;
 }
 function Ending({view}:{view:UiState}){
  const c=runtime.campaign!,chosen=view.campaign?.ending;

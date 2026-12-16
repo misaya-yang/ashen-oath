@@ -4,7 +4,7 @@ import type {FieldMark} from '../combat/EncounterField';
 
 type Ink=Phaser.GameObjects.Graphics;
 const tint:Record<FieldMark['kind'],number>={
-  thorns:0xe79a74,resonance:0xf7ce89,tide:0x71f7ee,frost:0xbbebff,star:0xffb45c,rift:0xd5a2ff,
+  gate:0xffac62,bells:0xffde88,quake:0xff795b,thorns:0xe79a74,resonance:0xf7ce89,tide:0x71f7ee,frost:0xbbebff,star:0xffb45c,rift:0xd5a2ff,
   cinder:0xff7052,shell:0xffb24c,shock:0xff8273,chain:0xcab6ff,
 };
 const tau=Math.PI*2;
@@ -97,12 +97,38 @@ export class EncounterMarks {
     }
     const g=this.floor.clear(),l=this.line.clear(),soft=!!this.scene.registry.get('ash:reducedFlash');
     this.dirty=true;
-    for(const m of field.marks)seal(g,l,m,t,soft);
+    for(const m of field.marks){
+      if(m.kind==='gate'||m.kind==='bells'||m.kind==='quake'){
+        const x=player.x,y=player.y,q=m.progress,c=tint[m.kind];
+        if(m.kind==='gate'){
+          for(const sign of [-1,1]){
+            const X=x+sign*(38+172*(1-q));
+            for(let i=0;i<4;i++){
+              const u=X+sign*i*12;
+              l.lineStyle(5,0x211b22,.72).lineBetween(u,y+9,u,y-106);
+              l.lineStyle(1.8,c,.85).lineBetween(u,y+9,u,y-106);gem(l,u,y-109,9,c);
+            }
+          }
+        }else if(m.kind==='bells'){
+          for(const a of enemies)if(!a.dead&&a.visualId==='votive'){
+            g.lineStyle(2,c,.78).strokeEllipse(a.x,a.y,64,23);
+            gem(l,a.x,a.y-82+Math.sin(t*7)*4,9,c);
+          }
+        }else{
+          for(const sign of [-1,1]){
+            const Y=y+sign*(1-q)*120;
+            for(let u=x-680;u<x+680;u+=24)g.lineStyle(1+q*3,c,.76).lineBetween(u,Y,u+19,Y+Math.sin(u+t*7)*4);
+          }
+        }
+        g.lineStyle(3,c,.94).lineBetween(x-96,y+26,x-96+192*q,y+26);
+      }else seal(g,l,m,t,soft);
+    }
     const head=field.marks.find(m=>m.guest||m.kind==='star'&&!m.live);
     if(head){
       const caption=head.guest??'击破星核 · 反噬';
       if(this.legend.text!==caption)this.legend.setText(caption);
-      this.legend.setPosition(Math.max(96,Math.min(width-96,head.x)),head.y-47).setVisible(true);
+      const rite=['gate','bells','quake'].includes(head.kind);
+      this.legend.setPosition(Math.max(136,Math.min(width-136,rite?player.x:head.x)),rite?player.y-143:head.y-47).setVisible(true);
     }else this.legend.setVisible(false);
     if(field.terrain==='frost'){
       const left=player.x-680;

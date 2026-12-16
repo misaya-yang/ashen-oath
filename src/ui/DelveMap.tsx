@@ -5,21 +5,23 @@ import {runtime} from '../game/Runtime';
 import type {Difficulty} from '../shared/types';
 import {asset} from './components';
 import {VAULT_PRESETS} from '../data/vaultEnemies';
+import {DELVE_MODIFIERS,ENDLESS_MILESTONES} from '../data/endgame';
 
 const modes=Object.keys(DELVE_MODES) as DelveMode[];
-const headlines={dungeon:'暮灯尽头，守墓者静候',endless:'一层又一层，直到余火熄灭',daily:'星轨重合，今夜再赴旧约'};
+const headlines={dungeon:'暮灯尽头，守墓者静候',endless:'一层又一层，直到余火熄灭',daily:'星轨重合，今夜再赴旧约',bossrush:'六执誓者 · 终局连战'};
 
 const roomTypes={combat:'遭遇',elite:'精英',treasure:'烛匣',event:'祭坛',boss:'首领'} as const;
-const modeBrief={dungeon:'七间房里，三次择福。带着自己的组合去挑战守墓者。',endless:'先杀哪一个，决定下一波能借到哪一招。撤离不会丢掉已入袋的收获。',daily:'先看今日路线，再选打法。同一个日期，可以反复挑战自己的纪录。'};
+const modeBrief={dungeon:'七间房里，三次择福。清房后点燃余火柱，击败双煞必得史诗或神话。',endless:'先杀哪一个，决定下一波能借到哪一招。第 5/10/15/20/30 波领里程碑大奖。',daily:'先看今日路线，再选打法。同一个日期，可以反复挑战自己的纪录。',bossrush:'连续迎战全部六位执誓者！终局专属高难试炼，证明你的构筑。'};
 
 export function DelveMap({difficulty,setDifficulty,records}:{
  difficulty:Difficulty;setDifficulty:(value:Difficulty)=>void;records?:DelveRecords;
 }){
  const [mode,setMode]=useState<DelveMode>('dungeon');
+ const c=runtime.campaign,mods=c?.state.delveModifiers??[],rushOpen=c?.canEnterBossRush()??false;
  const daily=getDailyDelve(),today=records?.daily?.date===daily.date?records.daily:undefined;
  return <div className="world-layout delve-map">
   <div className="delve-menu">
-    <div className="delve-art" style={{backgroundImage:'linear-gradient(0deg,#090f19fa 0%,#090f19cb 24%,transparent 64%),url('+asset('vault/ui/'+mode+'.webp')+')'}}>
+    <div className="delve-art" style={{backgroundImage:'linear-gradient(0deg,#090f19fa 0%,#090f19cb 24%,transparent 64%),url('+asset('vault/ui/'+(mode==='bossrush'?'dungeon':mode)+'.webp')+')'}}>
       <span className="eyebrow">地窟远征　 /　{DELVE_MODES[mode].name}</span>
       <h2>{headlines[mode]}</h2>
       <p>{modeBrief[mode]}</p>
@@ -29,7 +31,7 @@ export function DelveMap({difficulty,setDifficulty,records}:{
       return <button key={id} className={id===mode?'selected':''} data-mode={id}
         aria-pressed={id===mode} onClick={()=>setMode(id)}>
         <b>{entry.name}</b><p>{entry.description}</p>
-        <small>{id==='daily'?daily.date:id==='endless'?'最高纪录　'+(records?.endlessBest??0)+' 波':'七间房　·　三位守墓者轮值'}</small>
+        <small>{id==='bossrush'?'结局后开启':id==='daily'?daily.date:id==='endless'?'最高纪录　'+(records?.endlessBest??0)+' 波':'七间房　·　三位守墓者轮值'}</small>
       </button>;
     })}</nav>
   </div>
@@ -44,20 +46,34 @@ export function DelveMap({difficulty,setDifficulty,records}:{
       <p aria-label="今日路线">{daily.layout.map(kind=>roomTypes[kind]).join(' › ')}</p>
       {daily.affixes.map(a=><p key={a.id}><b>{a.name}</b>　{a.description}</p>)}
       <div className="mission-note"><small>本地纪录 · 只计通关</small><b>{today?today.score+' 分 · '+Math.round(today.seconds)+' 秒':'今日尚未通关'}</b><p>每击倒一名非援兵 +{DELVE_BALANCE.dailyScore.kills}，最高连击每段 +{DELVE_BALANCE.dailyScore.combo}；每秒 −{DELVE_BALANCE.dailyScore.secondPenalty}，每点受伤 −{DELVE_BALANCE.dailyScore.damagePenalty}。</p></div>
+    </>:mode==='bossrush'?<>
+      <p>依次迎战赫尔、伊瑟尔、潮孀、霜骸王、噬日狮与无环之影。每场首领战皆按首领掉率掉落遗物与核心。</p>
+      {!rushOpen&&<p style={{color:'#fca5a5',fontSize:12}}>尚未解锁：需先击败全部 6 位主线执誓者（当前 {c?.state.defeated.length??0}/6）。</p>}
     </>:mode==='endless'?<>
       <p>第 3、6、9… 波遇精英，第 5、10、15… 波由首领镇守。清场后可深入，或从暂停菜单撤离。</p>
+      <div className="mission-note"><small>里程碑奖励（首次抵达领取）</small>{ENDLESS_MILESTONES.map(m=><div key={m.wave} style={{fontSize:11,color:(c?.state.endlessMilestones?.includes(m.wave))?'#4ade80':'#cbd5e1'}}>{(c?.state.endlessMilestones?.includes(m.wave))?'✓ ':'○ '}{m.label}</div>)}</div>
       <div className="mission-note"><small>可选目标 · 精英夺契</small><b>先单独斩杀，或独留到最后</b><p>认准头顶带两条金字词缀的精英。先斩优先借「陨星」，留后优先借「寒径」，仅在下一波生效；已拥有则换一招。没夺到也能进下一波。</p></div>
     </>:<>
       <p>第 1、3、5 房清场后三选一，赐福能组合并持续到本趟结束。第 7 房迎战守墓者。</p>
       <div className="mission-note"><small>地窟遗物</small><b>两件激活 · 四件强化</b><p>靠近烛匣或祭坛按交互键。回城后可以穿戴和强化遗物。</p></div>
     </>}
+    <div className="mission-note" style={{marginTop:8}}>
+     <small>秘境增幅印记（最多选 3 枚 · 当前 {mods.length}/3）</small>
+     <div style={{display:'grid',gap:4,marginTop:4}}>{DELVE_MODIFIERS.map(m=>{
+      const on=mods.includes(m.id);
+      return <label key={m.id} style={{display:'flex',gap:6,alignItems:'flex-start',fontSize:11,cursor:'pointer',color:on?'#fde68a':'#cbd5e1'}}>
+       <input type="checkbox" checked={on} disabled={!on&&mods.length>=3} onChange={()=>{c?.toggleDelveModifier(m.id);runtime.publish();}}/>
+       <span><b>{m.name}</b> · {m.summary}</span>
+      </label>;
+     })}</div>
+    </div>
    </div>
    <div className="dungeon-actions">
     <label className="field-label" htmlFor="delve-difficulty">远征难度{mode==='daily'?' · 每日固定':''}</label>
     <select id="delve-difficulty" disabled={mode==='daily'} value={mode==='daily'?'standard':difficulty}
       onChange={e=>setDifficulty(e.target.value as Difficulty)}>{Object.entries(content.difficulties).map(([id,v])=>
       <option key={id} value={id}>{v.name}</option>)}</select>
-    <button className="primary embark" id="enterDelve" onClick={()=>runtime.enterDelve(mode,difficulty)}>
+    <button className="primary embark" id="enterDelve" disabled={mode==='bossrush'&&!rushOpen} onClick={()=>runtime.enterDelve(mode,difficulty)}>
       踏入 {DELVE_MODES[mode].name} <span>→</span>
     </button>
    </div>

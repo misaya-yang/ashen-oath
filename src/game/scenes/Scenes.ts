@@ -24,6 +24,10 @@ import {CombatEffects} from '../vfx/CombatEffects';
 import {Soundscape} from '../audio/Soundscape';
 import {CollisionDebug} from '../debug/CollisionDebug';
 import {content,type RoomDefinition} from '../../data/content';
+import {gearName} from '../../domain/gear';
+import {roomBreakables,type RoomPropDef} from '../../data/roomProps';
+import {BOSS_BANTER} from '../../data/bossBanter';
+import {NPC_PROXIMITY_LINES} from '../../data/townLife';
 import type {Campaign} from '../../domain/Campaign';
 import type {CombatEvent,CombatSnapshot,EnemySpawn,VisualSettings} from '../../shared/types';
 
@@ -55,14 +59,14 @@ export class Results extends Phaser.Scene{
  constructor(){super('Results');}
  create(){releaseActorTextures(this);this.cameras.main.setBackgroundColor('#09111b');runtime.bindCombat(null);runtime.attachScene('Results',key=>this.scene.start(key));runtime.setScreen('results');}
 }
-interface Mark {interaction:Interaction;image?:Phaser.GameObjects.Image;ring?:Phaser.GameObjects.Ellipse;lantern?:Phaser.GameObjects.Graphics;label:Phaser.GameObjects.Text;foreground?:boolean;doorArt?:boolean;firstThreshold?:FirstRoomThreshold}
+interface Mark {interaction:Interaction;image?:Phaser.GameObjects.Image;baseScaleY?:number;greetAt?:number;bubble?:Phaser.GameObjects.Text;ring?:Phaser.GameObjects.Ellipse;lantern?:Phaser.GameObjects.Graphics;label:Phaser.GameObjects.Text;foreground?:boolean;doorArt?:boolean;firstThreshold?:FirstRoomThreshold}
 abstract class ExpeditionScene extends Phaser.Scene{
  protected campaign!:Campaign;protected sim!:CombatSystem;protected actors=new Map<string,ActorView>();
  protected back!:Backdrop;protected effects!:CombatEffects;protected audio!:Soundscape;
  protected mode:'town'|'dungeon'|'training';protected room:RoomDefinition|null=null;protected roomKey='';protected runId='';protected townId='';
  protected marks:Mark[]=[];protected tickDebt=0;protected sinceSave=0;protected age=0;protected changed=false;protected escort?:Phaser.GameObjects.Image;protected escortLabel?:Phaser.GameObjects.Text;
  private appliedSettings:VisualSettings|null=null;private settlementAge=0;
- private framing=new ExpeditionLens();private impactOffset={x:0,y:0,zoom:1};
+ private framing=new ExpeditionLens();private chargeZoom=0;private impactOffset={x:0,y:0,zoom:1};
  private prevPos=new Map<string,RenderCoords>();
  private readonly visibleActors=new Set<string>();
  private readonly interpolated:RenderCoords={x:0,y:0,z:0};
@@ -70,6 +74,8 @@ abstract class ExpeditionScene extends Phaser.Scene{
  private lampRoute?:{stop:string;trail:Phaser.GameObjects.Graphics};
  private lightTrace?:LightChainPractice;private lightTracePlate?:Phaser.GameObjects.Text;
  private debug!:CollisionDebug;
+ private breakables:Array<{def:RoomPropDef;gfx:Phaser.GameObjects.GameObject;shadow?:Phaser.GameObjects.Ellipse}>=[];
+ private pickups:Array<{x:number;y:number;reward:RoomPropDef['reward'];gfx:Phaser.GameObjects.Graphics|Phaser.GameObjects.Image;halo?:Phaser.GameObjects.Ellipse;age:number}>=[];
  private actorClass='';
  constructor(key:string,mode:'town'|'dungeon'|'training'){super(key);this.mode=mode;}
  preload(){
@@ -81,7 +87,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
   }
   this.actorClass=campaign.state.profession??campaign.state.classId;
   const enemies=this.mode==='training'?practiceSpawns():this.mode==='dungeon'?campaign.spawns():[];
-  preloadCombatActors(this,campaign.state.classId,enemies.map(spawn=>spawn.definition),
+  preloadCombatActors(this,campaign.state.classId,[...enemies,...(this.mode==='dungeon'?campaign.pillarSpawns():[])].map(spawn=>spawn.definition),
     this.mode==='dungeon'?campaign.currentRoom()?.sceneId:undefined,campaign.state.profession);
  }
  create(){
@@ -110,7 +116,8 @@ abstract class ExpeditionScene extends Phaser.Scene{
    this.lightTrace=new LightChainPractice();
    this.lightTracePlate=this.add.text(760,205,this.lightTrace.text(),{...textStyle,fontSize:'18px',align:'center',lineSpacing:5})
     .setOrigin(.5,0).setName('training:light-chain');
-  }else this.add.text(760,285,'演武场 · Esc 装配连段练习 · T 复位',{...textStyle,fontSize:'18px'}).setOrigin(.5);
+  }else this.add.text(610,142,'N 试招换技　·　U I O P 施放　·　T 复位　·　Esc 连段练习',
+    {...textStyle,fontSize:'17px'}).setOrigin(.5).setScrollFactor(0);
   runtime.bindCombat(this.sim);runtime.attachScene(this.sys.settings.key,key=>this.scene.start(key),{interact:()=>this.interact(),checkpoint:()=>this.checkpoint(),reset:()=>this.reset(),refresh:()=>this.refresh(),
    lightGuideRoute:stop=>this.lightGuideRoute(stop),
    bellLesson:()=>{
@@ -121,7 +128,21 @@ abstract class ExpeditionScene extends Phaser.Scene{
   this.syncActors(0);this.updateMarks();
   if(this.room?.chief){
    const boss=delve?enemies.find(s=>s.chief)?.definition as typeof content.bosses[string]|undefined:content.bosses[d?.boss||''];
-   if(boss)runtime.toast(boss.name+'：'+(boss.tell||boss.intro||'看清起势，找到破绽。'));
+   if(boss){
+    const banter=BOSS_BANTER[boss.id];
+    runtime.toast(boss.name+'：'+(banter?.intro||boss.tell||boss.intro||'看清起势，找到破绽。'));
+   }
+  }else if(this.mode==='dungeon'&&d&&!delve){
+   const echoes=(content.regions[d.region] as {echoes?:Array<{x:number;text:string}>}|undefined)?.echoes;
+   if(echoes?.length){
+    const idx=d.rooms.findIndex(r=>r.key===this.roomKey)%echoes.length;
+    const echo=echoes[Math.max(0,idx)];
+    if(echo?.text&&!c.state.lore.includes(echo.text)){
+     c.recordLoreEcho(echo.text);
+     // Screen-space text stays above the fight through lens zoom and impact shake.
+     runtime.toast(echo.text);
+    }
+   }
   }
   this.events.once(Phaser.Scenes.Events.SHUTDOWN,()=>this.release());
  }
@@ -130,7 +151,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
   if(town.id==='sanctuary'){
    const home=this.campaign.seventhLampHome(),keeper=town.peoplePositions.keeper;
    if(keeper){
-    const x=keeper.x-106,y=keeper.y-128;
+    const x=keeper.x+52,y=keeper.y-113;
     for(let i=0;i<7;i++){
      const xx=x+i*18,on=i<6||home;
      const lamp=this.add.image(xx,y,'prop:vault-votive').setDisplaySize(15,25).setDepth(1080);
@@ -138,6 +159,16 @@ abstract class ExpeditionScene extends Phaser.Scene{
     }
     this.add.text(x+54,y-24,home?'七盏窗灯都亮了':'第七盏窗灯未亮',{...textStyle,fontSize:'12px',color:home?'#ffd8a6':'#becad3'})
       .setOrigin(.5,1).setDepth(1081);
+    if(home){
+     const xh=this.add.image(keeper.x-62,keeper.y+2,'npc:wanderer').setOrigin(.5,1).setName('npc-body:xiaohe');
+     xh.setScale(98/xh.height).setDepth(1000+keeper.y+2);
+     const xl=this.add.text(keeper.x-62,keeper.y-106,'小禾 · 窗灯守望',{...textStyle,fontSize:'13px',color:'#fde68a'}).setOrigin(.5,0).setDepth(2000);
+     this.marks.push({interaction:{kind:'npc',id:'xiaohe',name:'小禾',x:keeper.x-62,y:keeper.y+2},image:xh,baseScaleY:xh.scaleY,label:xl});
+    }
+    if(this.campaign.state.ending){
+     const tint=this.campaign.state.ending==='rekindle'?0xf59e0b:0x60a5fa;
+     this.add.rectangle(0,0,town.width,720,tint,.08).setOrigin(0).setDepth(3200);
+    }
    }
   }
   const bodies:Record<string,string>={scribe:'keeper',pilot:'wanderer',standard:'knight'};
@@ -152,7 +183,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
     .setPosition(pos.x-image.displayWidth*.35,pos.y-image.displayHeight*.37)
     .fillStyle(0xfdb54d,.15).fillCircle(0,0,8).fillStyle(0xffbc50,.22).fillCircle(0,0,5)
     .fillStyle(0xffe29c,.7).fillEllipse(0,0,3,5).setDepth(image.depth+1):undefined;
-   this.marks.push({interaction:{kind:'npc',id,name,...pos},image,label,ring,lantern});
+   this.marks.push({interaction:{kind:'npc',id,name,...pos},image,baseScaleY:image.scaleY,label,ring,lantern});
   }
   for(const [kind,id,pos,name] of [['board','board',town.board,town.guild],['inn','inn',town.innSpot,town.inn],['gate','gate',town.gateSpot,town.gate]] as const){
    const prop=kind==='gate'?'prop:vault-portal-open':kind==='board'?'prop:vault-notice-board':'prop:grace';
@@ -193,10 +224,28 @@ abstract class ExpeditionScene extends Phaser.Scene{
    const prop=this.textures.exists('prop:'+obj.prop)?'prop:'+obj.prop:'prop:grace';const image=this.add.image(obj.x,obj.y,prop).setOrigin(.5,1);
    if(obj.prop==='vault-chest')image.setDisplaySize(94,72);
    else image.setScale(85/image.height);
+   if(obj.id.endsWith('-abyss'))image.setTint(0xffb668).setDisplaySize(90,112);
    image.setDepth(1000+obj.y);
    const label=this.add.text(obj.x,obj.y+22,obj.name,textStyle).setOrigin(.5).setDepth(2100);this.marks.push({interaction:{kind:'object',id:obj.id,name:obj.name,x:obj.x,y:obj.y},label,image,foreground:revealStoryForeground(room.sceneId,obj.id)});
   }
   if(room.escort){this.escort=this.add.image(run.escortX??room.escort.start,room.escort.y,'npc:wanderer').setOrigin(.5,1);this.escort.setScale(119/this.escort.height).setDepth(1000+room.escort.y);this.escortLabel=this.add.text(this.escort.x,this.escort.y-137,room.escort.name,{...textStyle,fontSize:'13px'}).setName('npc-label:escort').setOrigin(.5).setDepth(2100);}
+  for(const def of roomBreakables(run.id,room.key,width,!!room.chief)){
+   if(run.events[def.id])continue;
+   const shadow=this.add.ellipse(def.x,def.y+2,44,13,0x07060c,.68).setDepth(949+def.y);
+   const tex=def.kind==='crate'&&this.textures.exists('prop:vault-chest')?'prop:vault-chest':this.textures.exists('prop:vault-votive')?'prop:vault-votive':null;
+   let gfx:Phaser.GameObjects.GameObject;
+   if(tex){
+    const img=this.add.image(def.x,def.y,tex).setOrigin(.5,1).setDepth(950+def.y).setName('breakable:'+def.id);
+    if(def.kind==='crate')img.setDisplaySize(48,38).setTint(0xb59c82).setAlpha(.92);
+    else img.setDisplaySize(26,44).setTint(0xd8c3a5).setAlpha(.92);
+    gfx=img;
+   }else{
+    const g=this.add.graphics().setPosition(def.x,def.y).setDepth(950+def.y).setName('breakable:'+def.id);
+    g.fillStyle(0x4a3525,1).lineStyle(1.5,0x1f140d,1).fillRoundedRect(-14,-26,28,26,3).strokeRoundedRect(-14,-26,28,26,3);
+    gfx=g;
+   }
+   this.breakables.push({def,gfx,shadow});
+  }
  }
  private roomDoor(x:number,y:number,back:boolean):Phaser.GameObjects.Image{
   return this.add.image(x,y,'prop:vault-portal-locked').setOrigin(.5,1).setDisplaySize(90,98)
@@ -242,18 +291,56 @@ abstract class ExpeditionScene extends Phaser.Scene{
     if(needSocket)this.syncActors(0,this.settlementAge,visual,events,1);
     this.effects.consume(events);this.cues?.consume(events);this.debug.consume(events);
     this.audio.consume(events,this.campaign.state.settings,visual.player);
+    if(this.mode==='dungeon'&&this.breakables.length){
+     const p=visual.player;
+     const swinging=events.some(e=>e.actorId===p.uid&&(e.type==='hit'||(e.type==='action'&&(e.phase==='strike'||e.phase==='release'||e.phase==='finisher'))));
+     if(swinging){
+      for(let i=this.breakables.length-1;i>=0;i--){
+       const br=this.breakables[i];
+       if(Math.hypot(p.x-br.def.x,(p.y-br.def.y)*1.5)<125&&this.campaign.breakRoomProp(br.def.id)){
+        br.gfx.destroy();br.shadow?.destroy();this.breakables.splice(i,1);
+        const col=br.def.reward==='heal'?0x4ade80:br.def.reward==='energy'?0x38bdf8:0xfbbf24;
+        const halo=this.add.ellipse(br.def.x,br.def.y+2,28,10,col,.28).setDepth(952+br.def.y).setBlendMode?.(Phaser.BlendModes.ADD);
+        let orb:Phaser.GameObjects.Graphics|Phaser.GameObjects.Image;
+        if(this.textures.exists('spell:ink')){
+         orb=this.add.image(br.def.x,br.def.y-20,'spell:ink',0).setDisplaySize(30,30).setTint(col).setAlpha(.88).setDepth(1400+br.def.y).setBlendMode?.(Phaser.BlendModes.ADD);
+        }else{
+         const g=this.add.graphics().setPosition(br.def.x,br.def.y-20).setDepth(1400+br.def.y);
+         g.fillStyle(col,.22).fillCircle(0,0,15).fillStyle(col,.65).fillCircle(0,0,6);
+         orb=g;
+        }
+        this.pickups.push({x:br.def.x,y:br.def.y-20,reward:br.def.reward,gfx:orb,halo,age:0});
+       }
+      }
+     }
+    }
     for(let i=0;i<events.length;i++){
      const event=events[i];
-     if(event.type==='message'&&event.text&&event.kind!=='poise-break'&&event.kind!=='stagger')runtime.toast(event.text);
+     if(event.type==='message'&&event.text&&event.kind!=='ritual-break'&&event.kind!=='poise-break'&&event.kind!=='stagger')runtime.toast(event.text);
+     if(event.type==='phase'&&event.actorId){
+      const foe=visual.enemies.find(e=>e.uid===event.actorId);
+      const line=foe&&BOSS_BANTER[foe.definitionId]?.p2;
+      if(line)runtime.toast(foe.name+'：'+line);
+     }
     }
    }
    const relicCount=this.campaign.state.gear?.items.length??0;
+   const overflowCount=this.campaign.state.gear?.overflow?.length??0;
    runtime.handleCombat(events,1/60,intendedTravel,visual);
    const relics=this.campaign.state.gear?.items;
-   if(relics&&relics.length>relicCount)for(let i=relicCount;i<relics.length;i++){
-    const receipt=relics[i].id;
-    const drop=events.find(event=>event.type==='kill'&&receipt===JSON.stringify([this.runId,event.targetId]));
-    if(drop?.x!==undefined&&drop.y!==undefined)this.effects.showRelic(drop.x,drop.y);
+   const overflow=this.campaign.state.gear?.overflow;
+   const freshDrops=[
+    ...(relics&&relics.length>relicCount?relics.slice(relicCount):[]),
+    ...(overflow&&overflow.length>overflowCount?overflow.slice(overflowCount):[]),
+   ];
+   for(const item of freshDrops){
+    const drop=events.find(event=>event.type==='kill'&&item.id===JSON.stringify([this.runId,event.targetId]));
+    if(drop?.x!==undefined&&drop.y!==undefined){
+     this.effects.showRelic(drop.x,drop.y,item.rarity,gearName(item));
+     if(item.rarity==='epic'||item.rarity==='mythic'){
+      this.audio.consume([{type:'sound',id:0,time:this.age,kind:item.rarity==='mythic'?'loot-mythic':'loot-epic'}],this.campaign.state.settings,visual.player);
+     }
+    }
    }
    if(this.mode==='dungeon'&&!runtime.transitioning){const p=visual.player;this.campaign.advanceEscort(1/60,p.x,p.y,visual.enemies.some(e=>!e.dead&&Math.abs(e.x-p.x)<380));}
    this.audio.update(1/60,false);
@@ -275,7 +362,9 @@ abstract class ExpeditionScene extends Phaser.Scene{
   const pp=this.prevPos.get(player.uid);
   const interpX=pp&&Math.abs(player.x-pp.x)<140?pp.x+(player.x-pp.x)*alpha:player.x;
   const shot=this.framing.sample(this.sim.width,player,visual.enemies,frameDt,interpX);
-  camera.setZoom(shot.zoom*this.impactOffset.zoom).setScroll(shot.x+this.impactOffset.x,shot.y+this.impactOffset.y);
+  const focus=visual.player.action?.kind==='hold-release'&&!this.campaign.state.settings.reducedShake?(visual.player.charge??0):0;
+  this.chargeZoom+=(focus*.06-this.chargeZoom)*(1-Math.exp(-frameDt*(focus?12:25)));
+  camera.setZoom(shot.zoom*this.impactOffset.zoom*(1+this.chargeZoom)).setScroll(shot.x+this.impactOffset.x,shot.y+this.impactOffset.y);
   this.back.sync(shot.x,this.impactOffset.x,this.impactOffset.y,shot.y);
   if(this.escort&&this.room?.escort){this.escort.x=this.campaign.state.run?.escortX??this.room.escort.start;this.escortLabel?.setX(this.escort.x);this.escort.setTint(this.campaign.state.run?.events.escorted?0xc6e5d3:0xffffff);}
   this.updateMarks(Math.min(delta/1000,.05));
@@ -331,6 +420,13 @@ abstract class ExpeditionScene extends Phaser.Scene{
    let openedDesk=false;
    if(i.kind==='object'){
     visible=!this.campaign.state.run?.events[i.id];
+    if(i.id.endsWith('-abyss')){
+      const ready=visible&&this.campaign.roomClear();
+      mark.label.setVisible(visible);
+      mark.label.setText(!visible?'余火已散':ready?'E · 唤醒双煞 / 必出史诗+':'清房后点燃余火柱');
+      mark.label.setColor(ready?'#ffdb87':'#bfa787');
+      mark.image?.setVisible(visible);
+    }
     if(i.id==='bell_roll_note'){
      mark.label.setText(visible?i.name:'原页已取');
      // Same mark and art dimensions; taking the page changes the seal, not the footprint.
@@ -366,14 +462,35 @@ abstract class ExpeditionScene extends Phaser.Scene{
    }
    if(i.kind==='npc'){
     const q=Object.values(content.quests).find(q=>q.host===i.id&&q.town===this.townId&&['available','ready'].includes(this.campaign.missionStatus(q.id)));
-    const title=(q?(this.campaign.missionStatus(q.id)==='ready'?'✓ ':'! '):'')+i.name;
-    if(mark.label.text!==title)mark.label.setText(title);
+    const namesReady=i.id==='wanderer'&&!this.campaign.state.claims.names&&!!content.npcs.wanderer?.sideQuest?.requires.every(v=>this.campaign.state.defeated.includes(v));
+    const title=(q?(this.campaign.missionStatus(q.id)==='ready'?'✓ ':'! '):namesReady?'◆ ':'')+i.name;
+    if(mark.label.text!==title){mark.label.setText(title);if(namesReady)mark.label.setColor('#67e8f9');}
+    if(mark.image&&mark.baseScaleY){
+     mark.image.setScale(mark.image.scaleX,mark.baseScaleY*(1+.014*Math.sin(this.age*2.2+i.x*.02)));
+     mark.image.setFlipX(p.x<i.x-18);
+    }
+    const line=NPC_PROXIMITY_LINES[i.id];
+    if(this.mode==='town'&&line&&dist<155&&this.age>(mark.greetAt??-99)){
+     mark.greetAt=this.age+14;
+     mark.bubble?.destroy();
+     mark.bubble=this.add.text(i.x,i.y-(mark.image?.displayHeight||120)-30,line,{...textStyle,fontSize:'12px',color:'#fef3c7',backgroundColor:'rgba(15,23,42,0.75)',padding:{x:6,y:3}}).setOrigin(.5,1).setDepth(2300);
+     const ref=mark.bubble;this.time.delayedCall(2800,()=>{if(mark.bubble===ref){ref.destroy();mark.bubble=undefined;}});
+    }
    }
    if(this.mode==='town'&&(i.kind==='npc'||i.kind==='board'||i.kind==='inn'||i.kind==='gate')){
     const place=townNameplate(i,mark.image?.displayHeight||126,mark.label.width,mark.label.height,p);
     mark.label.setPosition(place.x,place.y);
+    if(mark.bubble)mark.bubble.setY(place.y-6);
    }
-   if(i.kind==='door'&&i.open&&!i.entryRequiresUse&&this.age>.6&&dist<43&&p.z<7&&!p.dead){this.enterDoor(i);return;}
+   if(i.kind==='door'&&i.open&&!i.entryRequiresUse&&this.age>.28&&dist<43&&p.z<7&&!p.dead){this.enterDoor(i);return;}
+  }
+  for(let i=this.pickups.length-1;i>=0;i--){
+   const pk=this.pickups[i];pk.age+=dt;
+   pk.gfx.setY(pk.y+Math.sin(pk.age*5.5)*4);
+   if(Math.hypot(p.x-pk.x,(p.y-pk.y)*1.4)<76&&!p.dead){
+    this.sim.grantPickup(pk.reward);
+    pk.gfx.destroy();pk.halo?.destroy();this.pickups.splice(i,1);
+   }
   }
   runtime.interaction(nearest);
  }
@@ -381,10 +498,12 @@ abstract class ExpeditionScene extends Phaser.Scene{
  interact(){
   if(runtime.paused||executionTarget(this.sim.player,this.sim.enemies))return;const i=runtime.getSnapshot().interaction;if(!i)return;
   if(this.lampRoute?.stop===i.id){this.lampRoute.trail.destroy();this.lampRoute=undefined;}
-  if(i.kind==='npc'||i.kind==='board'||i.kind==='inn')runtime.openPanel('dialogue',i.id);
+  if(i.kind==='npc'||i.kind==='board'||i.kind==='inn'){if(i.id==='xiaohe'){runtime.toast('小禾：“第七盏窗灯一直亮着，等你回来！”');return;}runtime.openPanel('dialogue',i.id);}
   else if(i.kind==='gate')runtime.openMap();
   else if(i.kind==='door'||i.kind==='back'){if(i.open)this.enterDoor(i);else runtime.toast('先清理敌人并完成房间目标，门才会亮起。');}
-  else if(i.kind==='object'){if(this.campaign.inspectObject(i.id,this.sim.player)){runtime.toast(this.room?.objects?.find(o=>o.id===i.id)?.message||'已经记下。');this.updateMarks();}else runtime.toast('先确保附近没有敌人。');}
+  else if(i.kind==='object'){if(this.campaign.inspectObject(i.id,this.sim.player)){
+    if(i.id.endsWith('-abyss'))this.sim.reinforce(this.campaign.spawns());
+    runtime.toast(this.room?.objects?.find(o=>o.id===i.id)?.message||'已经记下。');this.updateMarks();}else runtime.toast('先确保附近没有敌人。');}
  }
  checkpoint(){
   if(this.campaign!==runtime.campaign||this.mode==='training'||!this.sim)return;
@@ -396,7 +515,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
   if(this.actorClass!==(this.campaign.state.profession??this.campaign.state.classId)){runtime.navigate(this.sys.settings.key);return;}
   this.sim.setAutoExecute(!!this.campaign.state.settings.autoExecute);this.effects?.configure(this.campaign.state.settings);this.audio?.configure(this.campaign.state.settings);this.updateMarks();
  }
- protected release(){this.cues?.destroy();this.cues=undefined;this.fieldMarks?.destroy();this.fieldMarks=undefined;this.checkpoint();for(const a of this.actors.values())a.destroy();this.actors.clear();this.visibleActors.clear();this.prevPos.clear();this.effects?.destroy();this.debug?.destroy();this.audio?.destroy();this.back?.destroy();releaseRoomPaintings(this);this.sim?.dispose();if(runtime.combat===this.sim)runtime.bindCombat(null);this.lampRoute?.trail.destroy();this.lampRoute=undefined;this.marks=[];this.escort=undefined;this.escortLabel=undefined;this.lightTrace=undefined;this.lightTracePlate=undefined;}
+ protected release(){for(const b of this.breakables){b.gfx.destroy();b.shadow?.destroy();}this.breakables=[];for(const pk of this.pickups){pk.gfx.destroy();pk.halo?.destroy();}this.pickups=[];this.cues?.destroy();this.cues=undefined;this.fieldMarks?.destroy();this.fieldMarks=undefined;this.checkpoint();for(const a of this.actors.values())a.destroy();this.actors.clear();this.visibleActors.clear();this.prevPos.clear();this.effects?.destroy();this.debug?.destroy();this.audio?.destroy();this.back?.destroy();releaseRoomPaintings(this);this.sim?.dispose();if(runtime.combat===this.sim)runtime.bindCombat(null);this.lampRoute?.trail.destroy();this.lampRoute=undefined;this.marks=[];this.escort=undefined;this.escortLabel=undefined;this.lightTrace=undefined;this.lightTracePlate=undefined;}
 }
 export class Town extends ExpeditionScene{constructor(){super('Town','town');}}
 export class Dungeon extends ExpeditionScene{constructor(){super('Dungeon','dungeon');}}

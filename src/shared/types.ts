@@ -25,12 +25,17 @@ export interface SkillDefinition {
 export interface PlayerStats {
  maxHp: number; maxStamina: number; maxMana: number; attack: number; defense: number;
  speed: number; staminaRegen: number; manaRegen: number; poise: number;
+ critChance?: number; critDamage?: number; cdr?: number; elemDamage?: number;
 }
 export interface ArtWeave {lead:string;finish:string;style:'breath'|'return'}
 export interface PlayerLoadout {
  /** Already reflected in displayed attack; unstack it for the additive combat bucket. */
  gearDamageBonus?:number;
  artWeave?:ArtWeave;
+ skillRunes?:readonly string[];
+ uniqueEffects?:readonly string[];
+ assistJob?:ProfessionId;
+ mealBuff?:string;
  classId: ClassId; profession?: ProfessionId; level: number; stats: PlayerStats; skills: Record<string, number>;
  equipped: Array<string | null>; skillDefinitions: SkillDefinition[]; maxFlasks: number;
  weaponName: string; passives: Record<string, number>; setCounts?: Partial<Record<string, number>>;
@@ -179,6 +184,9 @@ export interface CombatSnapshot {
  /** Exact last samples of ordinary hostile waves on this simulation tick. Read by the warning renderer only, never included in live zones. */
  terminalEnemyRings?: readonly ZoneViewState[];
  hitstop: number; complete: boolean; training: boolean; objects: number;
+ chainWindow?: {skillId: string; remaining: number; segmentsLeft: number};
+ assistCooldown?: number;
+ trainingReport?: import('../game/combat/TrainingMeter').TrainingReport;
 }
 export type CombatInputKind = 'execute'|'light'|'heavy'|'heavy-release'|'heavy-cancel'|'jump'|'dodge'|'parry'|'heal'|'skill';
 /** Per-device edges retain arrival order and the chord at keydown, separate from held state. */
@@ -186,7 +194,7 @@ export interface CombatInputEdge {kind:CombatInputKind; x:number; y:number; slot
 /** A retired pad loses only its own buffered edges; held Heavy can have another source. */
 export interface PadInputLoss {epoch:number; heavy:'none'|'continued'|'lost'}
 export interface InputFrame {
- execute?:boolean;dodgeHeld?:boolean;
+ heldSlots?:number;execute?:boolean;dodgeHeld?:boolean;
  events?: readonly CombatInputEdge[];
  manualSkill?: string;
  padLost?: readonly PadInputLoss[];
@@ -210,11 +218,14 @@ export interface CombatCheckpoint {
  bloodMoon?: {remaining: number; cooldown: number; finisherUsed: boolean};
  enemies: Array<{uid: string; hp: number; x: number; y: number; phase: number; dead: boolean}>;
 }
-export interface CombatPort {
+ export interface CombatPort {
  readonly snapshot: CombatSnapshot;
  readonly auxiliaryArts?: readonly SkillDefinition[];
  clearInput?(): void;
  useConsumable?(effect: string, power: number): boolean;
+ useQuickConsumable?(effect: 'heal' | 'stamina', power: number): boolean;
+ trainingCommand?(cmd: 'reset-meter' | 'clear-cd' | 'fill-moon' | 'heal'): void;
+ triggerAssist?(): boolean;
  update(dt: number, input: InputFrame): void;
  drainEvents(): CombatEvent[];
  applyLoadout(loadout: PlayerLoadout): void;
@@ -231,5 +242,5 @@ export interface AIIntent {
  x: number; y: number; face?: Direction; state: string; attack?: EnemyAttackSpec;
  target?: {x: number; y: number};
 }
-export interface VisualSettings { autoExecute?:boolean; reducedShake: boolean; reducedFlash: boolean; effects: boolean; muted: boolean; damageNumbers?: boolean; dangerAssist?:boolean }
+export interface VisualSettings { autoExecute?:boolean; autoPot?:boolean; reducedShake: boolean; reducedFlash: boolean; effects: boolean; muted: boolean; damageNumbers?: boolean; dangerAssist?:boolean }
 export const EMPTY_INPUT: InputFrame = {x:0,y:0,light:false,lightPressed:false,heavy:false,heavyPressed:false,heavyReleased:false,jump:false,dodge:false,parry:false,heal:false,skill:null};

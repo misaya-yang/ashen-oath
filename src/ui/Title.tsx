@@ -43,9 +43,11 @@ export function Title({view,native=false}:{view:UiState;native?:boolean}){
         onClick={()=>setDifficulty(id as Difficulty)}><b>{d.name}</b><span>{id==='explore'?'更长预警，留心故事':id==='standard'?'读懂招式，连缀攻势':'紧密节奏，主动破局'}</span></button>)}</div>}
     {!practice&&<p className="muted">{quick?'独立地窟存档。途中任选赐福，可叠加到首领战。':'可在城镇切换职业，快捷栏分别保存。'}</p>}
     </div><footer>{warning&&<p className="muster-save-note" id="muster-save-note">{warning}</p>}<button type="button" onClick={closePicker}>{practice?'返回标题':'返回'}</button>
-      {!practice&&quick&&<div className="quick-vault-actions">
-        {hasQuick&&<button id="resumeVault" onClick={()=>runtime.continue(true)}>继续上次地窟存档</button>}
-        <button id="beginVault" aria-describedby={warning?'muster-save-note':undefined} className="primary" onClick={()=>enter(path)}>{hasQuick?'重新出战':'立即出战'}　→</button>
+      {!practice&&quick&&<div className="quick-vault-actions" style={{display:'flex',gap:6,flexWrap:'wrap'}}>
+        {view.hasSave&&<button id="beginMainVault" className="primary" onClick={()=>{const base=isProfession(path)?PROFESSIONS[path].baseClass:path,job=isProfession(path)?path:undefined;runtime.startMainVault(difficulty,job,base);}}>以主档进入地窟（留存成长） →</button>}
+        {view.hasSave&&hasQuick&&<button type="button" onClick={()=>runtime.mergeVaultIntoMain()}>合并独立档收获到主档</button>}
+        {hasQuick&&<button id="resumeVault" onClick={()=>runtime.continue(true)}>继续独立地窟档</button>}
+        <button id="beginVault" aria-describedby={warning?'muster-save-note':undefined} className={view.hasSave?'':'primary'} onClick={()=>enter(path)}>{hasQuick?'重置独立档出战':'独立档出战'}　→</button>
       </div>}
       {!practice&&!quick&&<button id="beginJourney" aria-describedby={warning?'muster-save-note':undefined} className="primary" onClick={()=>enter(path)}>踏入守火庭 →</button>}</footer>
   </section>:<div className="title-copy">
@@ -59,7 +61,7 @@ export function Title({view,native=false}:{view:UiState;native?:boolean}){
       <button id="continueGame" disabled={!view.hasSave} onClick={()=>runtime.continue()}>继续旅程</button>
       <button id="practiceGame" onClick={e=>{opener.current=e.currentTarget.id;setPractice(true);}}>进入演武场</button>
     </div>
-    <p className="title-footer">暮灯地窟 <small data-running-build={runningBuild}>· 构建 {runningBuild}</small></p>
+    <p className="title-footer">暮灯地窟 <small data-running-build={runningBuild}>· 构建 {runningBuild}</small> · <label style={{cursor:'pointer',textDecoration:'underline'}}>导入备份<input type="file" accept="application/json" style={{display:'none'}} onChange={e=>{const f=e.target.files?.[0];if(f)f.text().then(t=>runtime.importSave(t));}}/></label></p>
   </div>}
  </div>;
  return native?createPortal(screen,document.body):screen;

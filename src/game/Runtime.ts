@@ -9,6 +9,7 @@ import {PROFESSIONS,type ProfessionId} from '../data/professions';
 import type {DelveMode} from '../data/delves';
 import type {StoryItinerary} from '../data/expeditionSurvey';
 import {gearName} from '../domain/gear';
+import {parseSaveJson} from '../save/backup';
 import { content } from '../data/content';
 import type { CampaignState } from '../domain/types';
 import type { ClassId, CombatEvent, CombatPort, CombatSnapshot, Difficulty } from '../shared/types';
@@ -41,7 +42,7 @@ class Runtime {
  combat:CombatPort|null=null;
  readonly pause=new PauseReasons();
  sceneBridge:SceneBridge|null=null;
- sceneName='Boot';training=false;practiceDrill=false;practiceLightChain=false;transitioning=false;
+ sceneName='Boot';training=false;practiceDrill=false;practiceLightChain=false;transitioning=false;isVaultSession=false;
  private returnCampaign:Campaign|null=null;
  private practiceReturnPanel:{campaign:Campaign;skillId:string}|null=null;
  private unsubscribeCampaign:(()=>void)|null=null;
@@ -98,7 +99,7 @@ class Runtime {
  }
  private useCampaign(campaign:Campaign){this.unsubscribeCampaign?.();this.campaign=campaign;this.unsubscribeCampaign=campaign.subscribe(()=>{this.combat?.applyLoadout(campaign.getLoadout(this.training));this.publish();});this.publish();}
  start(classId:ClassId,difficulty:Difficulty,profession?:ProfessionId){
-  this.training=false;this.returnCampaign=null;
+  this.training=false;this.isVaultSession=false;this.returnCampaign=null;
   const campaign=Campaign.newGame(classId,difficulty);
   if(profession)campaign.switchProfession(profession);
   this.useCampaign(campaign);this.clearPanels();this.view.screen='play';this.navigate('Town');
@@ -107,9 +108,34 @@ class Runtime {
   if(this.transitioning||this.view.screen!=='title')return;
   const fresh=Campaign.newVaultGame(classId,difficulty,vaultStorage(),profession);
   if(!fresh)return;
-  this.training=false;this.returnCampaign=null;this.useCampaign(fresh);this.clearPanels();this.route();
+  this.training=false;this.isVaultSession=true;this.returnCampaign=null;this.useCampaign(fresh);this.clearPanels();this.route();
  }
- continue(vault=false){const saved=vault?Campaign.load(vaultStorage()):Campaign.load();if(!saved){this.toast('没有可继续的旅程。');return;}this.training=false;this.useCampaign(saved);this.clearPanels();this.route();}
+ startMainVault(difficulty:Difficulty,profession?:ProfessionId,baseClass?:ClassId){
+  if(this.transitioning||this.view.screen!=='title')return;
+  const main=Campaign.load();
+  if(!main){this.toast('未找到主线存档。');return;}
+  if(main.state.route==='town'){
+   if(profession)main.switchProfession(profession);
+   else if(baseClass)main.switchClass(baseClass);
+   main.enterDelve('dungeon',difficulty);
+  }
+  this.training=false;this.isVaultSession=false;this.returnCampaign=null;this.useCampaign(main);this.clearPanels();this.route();
+ }
+ mergeVaultIntoMain(){
+  const res=Campaign.mergeVaultIntoMain();
+  if(!res){this.toast('需要同时存在主线档与独立地窟档。');return;}
+  if(res.mergedItems===0&&res.mergedRunes===0&&!res.mergedBest)this.toast('独立地窟收获已合并过，无新增。');
+  else this.toast(`已合并至主档：${res.mergedItems} 件遗物 · ${res.mergedRunes} 烬魂${res.mergedBest?' · 更新无尽纪录':''}`);
+  this.publish();
+ }
+ continue(vault=false){const saved=vault?Campaign.load(vaultStorage()):Campaign.load();if(!saved){this.toast('没有可继续的旅程。');return;}this.training=false;this.isVaultSession=vault;this.useCampaign(saved);this.clearPanels();this.route();}
+ importSave(rawJson:string):boolean{
+  const parsed=parseSaveJson(rawJson);
+  if(!parsed){this.toast('存档文件无效或已损坏。');return false;}
+  if(this.campaign&&!this.training){if(!this.campaign.importSave(rawJson))return false;}
+  else{const next=new Campaign(parsed);next.save();this.useCampaign(next);}
+  this.training=false;this.view.hasSave=true;this.clearPanels();this.toast('存档已导入。');this.route();return true;
+ }
  route(){if(!this.campaign)return;const route=this.campaign.state.route;this.view.screen=route==='results'?'results':'play';this.navigate(route==='town'?'Town':route==='results'?'Results':'Dungeon');}
  navigate(key:string,throughDoor=false){
   if(this.transitioning)return;
@@ -127,6 +153,7 @@ class Runtime {
    if(dungeon&&(!content.dungeons[dungeon]||!this.campaign.canEnter(dungeon)))return;
    // The quest card picks this map view only. A run still needs embark and
    // closing the map leaves the tracked mission untouched.
+   this.view.toast=null;
    this.view.mapFocus=dungeon;this.view.screen='map';this.navigate('WorldMap');
   }else if(!dungeon)this.openPanel('route');
  }
@@ -162,7 +189,7 @@ class Runtime {
   this.openPanel('skills','retry-prep');return true;
  }
  returnTown(){if(this.canLeaveResults()&&this.campaign?.returnTown()){this.view.screen='play';this.navigate('Town');}}
- retry(){if(this.canLeaveResults()&&this.campaign?.retryRun()){this.view.screen='play';this.navigate('Dungeon');}}
+ retry(difficulty?:Difficulty,itinerary?:StoryItinerary){if(this.canLeaveResults()&&this.campaign?.retryRun(difficulty,itinerary)){this.view.screen='play';this.navigate('Dungeon');}}
  canFinishRootImprintTrial(){
   const panel=this.view.panels.at(-1);
   return this.sceneName==='Dungeon'&&this.view.screen==='play'&&!this.transitioning&&!this.training&&this.view.focused&&
@@ -297,7 +324,7 @@ class Runtime {
      c.state.profession&&PROFESSIONS[c.state.profession].skills.some(s=>s.id===move)))c.markTutorial('skill');
   }
   const before=c.state.level,taken=events.reduce((sum,event)=>sum+(event.type==='hit'&&event.targetId===player.uid?event.amount||0:0),0);
-  c.updateMetrics(dt,combo,taken);
+  c.updateMetrics(dt,combo,taken,battle.styleScore??0);
   const awaitingBlast=battle.field?.pendingBlast===true;
   let kills:{uid:string;definitionId?:string}[]|undefined;
   for(const event of events){
@@ -312,9 +339,12 @@ class Runtime {
   }
   if(kills){
    const prior=c.state.gear?.items.length??0;
+   const priorOver=c.state.gear?.overflow?.length??0;
    c.recordKills(kills,awaitingBlast);
    const items=c.state.gear?.items;
-   if(items&&items.length>prior)this.toast('拾获 '+(items.length>prior+1?(items.length-prior)+' 件遗物':gearName(items[prior]))+' · 行囊中查看');
+   const over=c.state.gear?.overflow;
+   if(over&&over.length>priorOver)this.toast('行囊已满 · '+gearName(over[over.length-1])+' 已暂存溢出箱');
+   else if(items&&items.length>prior)this.toast('拾获 '+(items.length>prior+1?(items.length-prior)+' 件遗物':gearName(items[prior]))+' · 行囊中查看');
   }
   if(!awaitingBlast&&!player.dead)c.resolveLastBlast();
   if(c.state.level>before){
@@ -322,6 +352,12 @@ class Runtime {
    const newArts=newWeaveMilestones(before,c.state.level);
    const next=newArts.length?' · '+newArts.join('、')+'（回城打开招式书）':c.state.profession?'，按 N 查看招式':'，按 N 学习新传承';
    this.toast('誓阶 '+before+' → '+c.state.level+' · 获得 '+(c.state.level-before)+' 悟点'+next);
+  }
+  if(c.state.settings.autoPot&&!player.dead&&player.hp>0&&player.hp<=player.maxHp*.25){
+   if(player.flasks>0&&!(player.cooldowns.heal>0))this.input?.trigger('heal');
+   else if((c.state.inventory.ember_vial||0)>0&&!(player.cooldowns.quickItem>0)){
+    c.useItem('ember_vial',(ef,pw)=>ef==='heal'&&(sim.useQuickConsumable?.('heal',pw)??false));
+   }
   }
   if(opportunityChanged||mirrorChanged||bossBeat||this.view.groundLesson!==groundLesson)this.publish(); // Read branches and boss commitments on their real beat, not the 90ms HUD throttle.
   // The Scene keeps the final hit and authored fall visible before changing view.
@@ -342,6 +378,16 @@ class Runtime {
   else if(command==='inventory')this.openPanel('inventory');else if(command==='skills')this.openPanel('skills');
   else if(command==='map'){if(this.view.screen==='map')this.closeMap();else this.openMap();}
   else if(command==='reset'&&this.training)this.sceneBridge?.reset?.();
+  else if(command==='quickItem'&&this.campaign&&this.combat&&!this.training){
+   const itemId=this.campaign.state.quickItem||'ember_vial';
+   const item=content.items[itemId];
+   if(item&&(this.campaign.state.inventory[itemId]||0)>0){
+    const ok=this.campaign.useItem(itemId,(ef,pw)=>(ef==='heal'||ef==='stamina')&&(this.combat?.useQuickConsumable?.(ef,pw)??false));
+    if(ok)this.toast('使用了 '+item.name);
+   }
+  }else if(command==='assist'&&this.combat){
+   if(!this.combat.triggerAssist?.())this.toast(this.campaign?.state.assistJob?'援护冷却中或当前不可释放':'可在教头处指定传火援护伙伴（按 H 召唤）');
+  }
  };
 }
 export const runtime=new Runtime();

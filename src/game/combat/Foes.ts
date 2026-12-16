@@ -59,7 +59,14 @@ export class Foes {
   private fallenCensers=new Set<ActorViewState>();
   constructor(private arena:Arena,private fx:Effects,private config:CombatConfig){
     this.director=new EnemyDirector(config.seed??1);
-    this.field=new EncounterField(arena,a=>this.interrupt(a),a=>this.defs.get(a.uid)?.damage??14);
+    this.field=new EncounterField(arena,a=>this.interrupt(a),a=>this.defs.get(a.uid)?.damage??14,
+      (boss,text)=>this.breakRite(boss,text),(x,y)=>{
+        const definition:EnemyDefinition={id:'votive',kind:'caster',name:'丧灯',visualId:'votive',scale:1,hp:1,speed:0,poise:999,
+          damage:0,xp:0,reward:0,range:0,color:'#fccf81',moves:[]};
+        const lamp=this.spawn({id:'votive-'+(++this.serial),x,y,pack:0,definition},true);
+        lamp.statuses.anchor=1;
+        return lamp;
+      });
     if(config.waves){
       this.waiting=[...config.enemies].sort((a,b)=>a.pack-b.pack);
       this.totalWaves=new Set(this.waiting.map(s=>s.pack)).size;this.nextWave(0);
@@ -80,13 +87,24 @@ export class Foes {
   get pendingWaves(){return this.waiting.length>0;}
   get betweenWaves(){return this.nextWaveAt!==undefined;}
   get encounter():CombatSnapshot['encounter']{
-    if(!this.config.waves)return undefined;
+    if(!this.config.waves||!this.totalWaves)return undefined;
     const nextIn=this.nextWaveAt===undefined?null:Math.max(0,this.nextWaveAt-this.time),pack=this.waiting[0]?.pack;
     const arrivals=nextIn!==null&&pack!==undefined?this.waiting.filter(s=>s.pack===pack).map(s=>({
       id:s.id,x:s.x,y:s.y,tier:s.definition.tier,elite:!!s.definition.elite,
     })):[];
     return {wave:Math.max(0,this.currentWave)+1,total:this.totalWaves,
       remaining:this.arena.enemies.filter(e=>!e.dead&&!e.statuses.temporary).length,nextIn,arrivals};
+  }
+  reinforce(group:readonly EnemySpawn[]){
+    if(this.config.waves&&group.some(s=>!this.defs.has(s.id))){
+      this.currentWave=this.totalWaves++;
+    }
+    for(const s of group){
+      if(this.defs.has(s.id))continue;
+      const a=this.spawn(s);
+      a.statuses.entering=a.invulnerable=WAVE_ENTER_SECONDS;
+      this.arena.emit('action',{...foot(a),actorId:a.uid,moveId:'encounter',kind:'reinforcement',phase:'enter',duration:WAVE_ENTER_SECONDS});
+    }
   }
   private spawn(s:EnemySpawn,temp=false){
     const a=actorBase(s.id,s.x,s.y),source=s.definition;
@@ -227,6 +245,7 @@ export class Foes {
         graph.transitionUntil=undefined;a.statuses.bossTransition=0;pose(a,'idle');
       }
       if(a.statuses.frozen>0&&!(a.statuses.bossCollapse>0)){a.aiState='冻僵';pose(a,'hurt');continue;}
+      if(a.statuses.channeling){pose(a,'ritual');continue;}
       if(a.statuses.shellCharge>0){pose(a,'windup');continue;}
       const m=this.attacks.get(a.uid);
       const reaction=a.statuses.bossCollapse>0||a.statuses.down>0?'knockdown':a.stagger>0?'hurt':a.statuses.stand>0?'rise':undefined;
@@ -747,6 +766,18 @@ export class Foes {
     if(!a.statuses.temporary)this.arena.emit('kill',{...foot(a),actorId:a.uid,targetId:a.uid,moveId:m.spec.id,kind:a.tier,
       data:{definitionId:a.definitionId,xp:def?.xp??0,runes:def?.reward??0,boss:false,elite:a.elite,selfDestruct:true}});
   }
+  private breakRite(a:ActorViewState,text:string,move='vault-rite'){
+      const p=this.arena.player;
+      const rule=combatBalance.defense.execution,duration=rule.bossWindow;
+      this.collapse(a,duration);
+      p.mana=Math.min(p.maxMana,p.mana+p.maxMana*rule.refill);
+      p.stamina=Math.min(p.maxStamina,p.stamina+p.maxStamina*rule.refill);
+      for(const id of this.arena.encounterSkills??this.config.player.skillDefinitions.map(skill=>skill.id)){
+        if(p.cooldowns[id]>0)p.cooldowns[id]=Math.max(0,p.cooldowns[id]-rule.refund);
+      }
+      this.arena.emit('action',{...foot(a),actorId:a.uid,moveId:move,phase:'opening',kind:'ritual',dir:a.dir,duration});
+      this.arena.emit('message',{...foot(a),actorId:a.uid,moveId:move,kind:'ritual-break',text});
+  }
   private ritual(a:ActorViewState,m:Attack){
     const s=m.spec,p=this.arena.player,pattern=ritualTimeline(s.mechanic??'root',m.start,m.target,this.arena.width,m.dir,this.footsteps,a.phase);
     let anchor:ActorViewState|undefined,echoHits=0;
@@ -764,15 +795,7 @@ export class Foes {
     const hit=this.enemyHit(a,m);
     const unravel=(text:string)=>{
       if(!m.active||a.dead||p.dead)return;
-      const rule=combatBalance.defense.execution,duration=rule.bossWindow;
-      this.collapse(a,duration);
-      p.mana=Math.min(p.maxMana,p.mana+p.maxMana*rule.refill);
-      p.stamina=Math.min(p.maxStamina,p.stamina+p.maxStamina*rule.refill);
-      for(const id of this.arena.encounterSkills??this.config.player.skillDefinitions.map(skill=>skill.id)){
-        if(p.cooldowns[id]>0)p.cooldowns[id]=Math.max(0,p.cooldowns[id]-rule.refund);
-      }
-      this.arena.emit('action',{...foot(a),actorId:a.uid,moveId:s.id,phase:'opening',kind:'ritual',dir:a.dir,duration});
-      this.arena.emit('message',{...foot(a),actorId:a.uid,moveId:s.id,kind:'ritual-break',text});
+      this.breakRite(a,text,s.id);
     };
     for(const beat of pattern){
       const at=s.windup+beat.at;

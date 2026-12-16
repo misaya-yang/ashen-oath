@@ -1,5 +1,6 @@
 import type {ClassId, CommandDirection, PlayerLoadout, ProfessionId, SkillDefinition} from '../shared/types';
 import type {BladeShape, Motion} from '../game/combat/motions';
+import {advancedSkillsFor, PROFESSION_PASSIVES} from './advancedArts';
 
 export type {CommandDirection, ProfessionId} from '../shared/types';
 type CommandSequence=readonly [CommandDirection,CommandDirection];
@@ -13,15 +14,15 @@ export const PROFESSION_RULES={
   reaction:{duration:3.5,steamRadius:114,steamDamage:.33,shatterPoise:48,arcRange:225,arcDamage:.48,arcPoise:.40,arcDepth:.55,height:100},
   stance:{range:145,pulse:.75,duration:5.25,damage:1.23,wardPulse:.03},
   shadow:{dashRange:230,stealth:2.55,backstab:.10,backstabCrit:.10,ambush:1.42,dodgeStealth:1.05,targetDepth:68,behindOffset:70,emptyStride:.55,echoSpeed:355,echoAcquire:330,echoReach:122,echoDepth:62,echoStopFraction:.42,echoStagger:.22},
-  fury:{maxDamage:.31,maxSpeed:.16,lifesteal:.055,comboScaling:.024,stanceDamage:1.25,stanceLifesteal:1.65,lifeCost:.14,vulnerability:1.32,lowHpFloor:.18,quakeAdvance:122,quakeHeight:45},
+  fury:{maxDamage:.31,maxSpeed:.16,lifesteal:.055,comboScaling:.013,stanceDamage:1.25,stanceLifesteal:1.65,lifeCost:.14,vulnerability:1.32,lowHpFloor:.18,quakeAdvance:122,quakeHeight:45},
   guardian:{parryWindow:.26,returnDamage:.82,returningShieldRadius:22,airborneTargetDepth:70,shieldCruiseZ:52,unarmedDamage:.68,unarmedPoise:.44,unarmedReach:.72,unarmedTravel:.78,withoutShieldGuard:.095,awakeningWardFraction:.32,awakeningWardTime:4.2},
   paladin:{finisher:1.14,parryHeal:.03,crossDelay:.13,crossDamage:[.56,.44],crossAngle:34},
   elementalist:{aimDepth:74,torsoRatio:.51,minimumAimZ:21,awakeningElements:['fire','frost','lightning','fire','arcane']},
   activeArts:{
     reachFallback:235,zoneTail:.25,depthScale:1.65,standardHeight:155,
-    follow:{delay:.19,height:150,share:.43,knock:50},
-    launchWake:{advance:146,ratio:.43,delay:.14,height:125,knock:38},
-    chargeWake:{advance:.87,delay:.19,ratio:.31},
+    follow:{delay:.19,height:150,share:.26,knock:50},
+    launchWake:{advance:146,ratio:.25,delay:.14,height:125,knock:38},
+    chargeWake:{advance:.87,delay:.19,ratio:.24},
     wardRupture:{ratio:.57,absorbThreshold:.07,delay:.09},
     quake:{step:108,falloff:[1,.76,.54],shares:[.78,.33,.25],interval:.16,tailKnock:91},
     collapse:{leadFraction:.62,share:.43,height:130,extraKnock:104,lightKnock:5,maxDisplacement:14},
@@ -95,7 +96,7 @@ function define(
   const contact=id==='guardian'?'shield':id==='priest'?'hammer':undefined;
   const skills=rows.map(([slug,label,description,effect,options],index):SkillDefinition=>({
     id:id+'_'+slug,name:label,classId:baseClass,description,effect,color,kind:'active',branch:name,
-    level:1,cost:0,maxRank:1,stamina:baseClass==='mage'?0:11,mana:baseClass==='mage'?10:0,
+    level:1,cost:0,maxRank:5,rankPower:.12,rankCooldown:.04,stamina:baseClass==='mage'?0:11,mana:baseClass==='mage'?10:0,
     cooldown:index===7?30:5,ultimate:index===7,icon:'vault/'+id+'-'+(index+1),...options
   }));
   skills.forEach((skill,index)=>skillPhases.set(skill.id,skillTimings[id][index]));
@@ -153,7 +154,7 @@ export const PROFESSIONS={
       ['awakening','幽影 · 无烛回廊','将整条战线拖入影刃杀阵。','ultimate',{power:6.1,poiseDamage:123,element:'arcane',stamina:22}]
     ]),
   guardian:define('guardian','铁壁守卫','四段重盾，格挡反击并投出独立飞盾。','swordsman','#ffe4a9',
-    {health:1.27,attack:.93,speed:.87,reduction:.23},
+    {health:1.27,attack:.99,speed:.87,reduction:.23},
     [
       ['抵垒','thrust',.075,102,.96,{poise:31,travel:16}],['门盾','back',.085,124,1.12,{poise:34}],
       ['撞钟','rise',.101,117,1.19,{launch:300,travel:32,poise:32}],
@@ -169,7 +170,7 @@ export const PROFESSIONS={
       ['awakening','圣盾 · 永固山门','展开护域，以五重盾墙压碎战线。','ultimate',{power:5.1,poiseDamage:195,stamina:21}]
     ]),
   priest:define('priest','狂怒祭司','四段链锤，大范围拉拽，低血量提高爆发。','swordsman','#fb785d',
-    {health:1.19,attack:1.08,speed:.91,reduction:.08},
+    {health:1.19,attack:.94,speed:.91,reduction:.08},
     [
       ['甩环','wheel',.086,142,.96,{poise:20,recovery:.17}],['倒链','back',.092,158,1.08,{travel:14,poise:23}],
       ['锤上','rise',.102,139,1.18,{launch:305,poise:26}],
@@ -206,17 +207,38 @@ export const PROFESSIONS={
     ])
 } satisfies Record<ProfessionId,Profession>;
 
-export function professionLoadout(base:PlayerLoadout,id:ProfessionId,equipped?:readonly (string|null)[]):PlayerLoadout {
+export function professionLoadout(base:PlayerLoadout,id:ProfessionId,equipped?:readonly (string|null)[],learned?:Readonly<Record<string,number>>,training=false):PlayerLoadout {
   const profession=PROFESSIONS[id],active=profession.skills.slice(0,4),ultimate=profession.skills[7];
-  const known=Object.fromEntries(profession.skills.map(s=>[s.id,1]));
+  const adv=advancedSkillsFor(id),passives=PROFESSION_PASSIVES[id];
+  const pool=[...profession.skills,...adv,...passives];
+  const known:Record<string,number>=Object.fromEntries(profession.skills.map(s=>[s.id,Math.max(1,learned?.[s.id]??1)]));
+  for(const s of adv)if(training||(learned?.[s.id]??0)>0)known[s.id]=training?Math.max(3,learned?.[s.id]??3):learned![s.id];
+  for(const s of passives)if((learned?.[s.id]??0)>0)known[s.id]=learned![s.id];
   const slots=equipped?.map((key,index)=>{
-    const art=profession.skills.find(s=>s.id===key);
-    return art&&!!art.ultimate===(index===4)?art.id:null;
+    const art=pool.find(s=>s.id===key);
+    return art&&art.kind==='active'&&!!art.ultimate===(index===4)?art.id:null;
   });
-  return {...base,classId:profession.baseClass,profession:id,skillDefinitions:[...base.skillDefinitions.filter(s=>s.kind==='passive'),...profession.skills],
+  const pMap:Record<string,number>={...base.passives};
+  let bonusHp=0,bonusStam=0,bonusMana=0;
+  for(const s of passives){
+    const r=known[s.id]||0;if(!r)continue;
+    const val=(s.bonus??0)*r;
+    if(s.effect==='vitality')bonusHp+=val;
+    else if(s.effect==='stamina')bonusStam+=val;
+    else if(s.effect==='mana')bonusMana+=val;
+    else pMap[s.effect]=(pMap[s.effect]||0)+val;
+  }
+  return {...base,classId:profession.baseClass,profession:id,skillDefinitions:[...pool],passives:pMap,
     equipped:slots?.length===5?slots:[...active.map(a=>a.id),ultimate.id],skills:{...base.skills,...known},
-    stats:{...base.stats,maxHp:Math.round(base.stats.maxHp*profession.stats.health),attack:base.stats.attack*profession.stats.attack,
-      speed:base.stats.speed*profession.stats.speed,defense:1-(1-base.stats.defense)*(1-profession.stats.reduction)}};
+    stats:{...base.stats,maxHp:Math.round((base.stats.maxHp+bonusHp)*profession.stats.health),
+      maxStamina:base.stats.maxStamina+bonusStam,maxMana:base.stats.maxMana+bonusMana,
+      attack:base.stats.attack*profession.stats.attack,
+      speed:base.stats.speed*profession.stats.speed,defense:1-(1-base.stats.defense)*(1-profession.stats.reduction),
+      poise:base.stats.poise+(pMap.poise||0),
+      critChance:(base.stats.critChance??0)+(pMap.critBonus||0),
+      critDamage:(base.stats.critDamage??0)+(pMap.critDamageBonus||0),
+      cdr:Math.min(.35,(base.stats.cdr??0)+(pMap.cdrBonus||0)),
+      elemDamage:(base.stats.elemDamage??0)+(pMap.elementPower||0)}};
 }
 
 export function manualProfessionSkill(profession:ProfessionId,directions:readonly CommandDirection[]):string|undefined {
@@ -238,7 +260,9 @@ const skillPose:Record<string,string>={
   plunge:'grave_dive',beam:'ember_lance','profession-cross':'ember_lance','profession-stance':'sword_altar',
   'profession-shadow':'sword_draw','profession-echo':'star_cage','profession-quake':'grave_dive',storm:'star_cage',fan:'needle_rain',thrust:'moon_thrust',
   ward:'orbit_ward',counter:'bell_counter','profession-shield':'returning_wave',meteor:'sun_fall',
-  'profession-fury':'sword_altar',spin:'silent_wheel',projectile:'ember_hook',ultimate:'oath_wake'
+  'profession-fury':'sword_altar',spin:'silent_wheel',projectile:'ember_hook',ultimate:'oath_wake',
+  'body-flurry':'ground_5','steerable-chain':'ashen_step','hold-release':'sword_heavy',
+  'body-grab':'moon_thrust','stance-counter':'bell_counter','air-plunge-combo':'grave_dive',
 };
 
 const visualMoves=new Map<string,string>();
@@ -250,5 +274,14 @@ for(const job of Object.keys(professionChargedArts) as (keyof typeof professionC
   visualMoves.set(job+'_charged',skillPose[professionChargedArts[job].effect]);
 /** Current rig animation and its collision sockets use the same authored track. */
 export function professionVisualMove(moveId:string):string {
-  return visualMoves.get(moveId)??moveId;
+  const direct=visualMoves.get(moveId);
+  if(direct)return direct;
+  if(moveId.endsWith('_ult2'))return moveId.startsWith('mage_')||moveId.startsWith('elementalist_')?'falling_sun':'oath_wake';
+  if(moveId.includes('_adv_')){
+    const caster=moveId.startsWith('mage_')||moveId.startsWith('elementalist_');
+    const path=moveId.split('_')[0] as keyof typeof PROFESSIONS;
+    const found=advancedSkillsFor(caster&&(path as string)==='mage'?'mage':(path as string)==='swordsman'?'swordsman':path).find(s=>s.id===moveId);
+    if(found)return caster?(elementalistPose[found.effect]??'storm_lance'):(skillPose[found.effect]??'sword_heavy');
+  }
+  return moveId;
 }

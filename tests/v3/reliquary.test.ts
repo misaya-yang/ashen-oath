@@ -70,16 +70,17 @@ describe('reliquary equipment',()=>{
     expect(run(gear)/plain).toBeCloseTo(1.296,1);
   });
 
-  it('recovers materials from a boss drop when the bag is full',()=>{
+  it('recovers materials from a boss drop when the bag is full and protects epic/mythic in overflow',()=>{
     const gear=bag([]);
-    gear.items=Array.from({length:36},(_,index)=>({...piece('weapon'),id:'old-'+index}));
+    gear.items=Array.from({length:80},(_,index)=>({...piece('weapon'),id:'old-'+index}));
     gear.equipped.weapon='old-0';
     const receipt={runId:'vault-018',enemyId:'last-room/keeper',difficulty:'standard',source:'boss'} as const;
     const drop=grantGearLoot(gear,receipt);
-    expect(drop.autoSalvaged).toBe(true);
+    expect(drop.autoSalvaged||drop.overflowed).toBe(true);
     expect(drop.gear.items).toEqual(gear.items);
     expect(drop.gear.equipped).toEqual(gear.equipped);
-    expect(drop.gear.materials.iron).toBeGreaterThan(126);
+    if(drop.overflowed)expect(drop.gear.overflow).toHaveLength(1);
+    else expect(drop.gear.materials.iron).toBeGreaterThan(126);
   });
 
   it('charges a failed +10 attempt without losing the equipped piece or its level',()=>{

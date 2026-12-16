@@ -1,16 +1,18 @@
 import {content} from '../data/content';
+import {advancedSkillsFor,findAdvancedOrPassive} from '../data/advancedArts';
 import type {ClassId} from '../shared/types';
 import {migrateSkillSlots} from './skillSlots';
 import type {SkillBook} from './types';
 
 export function prepareTrainingBook(book:SkillBook,classId:ClassId,from?:SkillBook|null){
-  const catalog=Object.values(content.skills).filter(s=>s.classId===classId);
-  // Keep learned ranks and bindings when arriving from town. The other arts
-  // remain available to rehearse in this independent practice book.
-  for(const skill of catalog)book.skills[skill.id]=from?.skills[skill.id]||1;
+  const catalog=[...Object.values(content.skills).filter(s=>s.classId===classId),...advancedSkillsFor(classId)];
+  for(const skill of catalog)book.skills[skill.id]=from?.skills[skill.id]||(skill.branch==='本体进阶'||skill.branch==='真誓二觉'?3:1);
   book.points=0;
   if(from){
-    book.equipped=from.equipped.map(id=>id&&from.skills[id]>0&&content.skills[id]?.classId===classId&&content.skills[id]?.kind==='active'?id:null);
+    book.equipped=from.equipped.map(id=>{
+      const def=id?content.skills[id]??findAdvancedOrPassive(id):undefined;
+      return id&&from.skills[id]>0&&def?.classId===classId&&def?.kind==='active'?id:null;
+    });
     return;
   }
   const starter=classId==='swordsman'

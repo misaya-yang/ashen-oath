@@ -1,7 +1,10 @@
 import {newWeaveMilestones} from '../data/artWeaveRules';
 import {KeepsakeReturnHint} from './TownKeepsake';
 import {gearName,gearFromRun} from '../domain/gear';
-import type {CSSProperties} from 'react';
+import {useState,type CSSProperties} from 'react';
+import type {StoryItinerary} from '../data/expeditionSurvey';
+import type {Difficulty} from '../shared/types';
+import {FlipCards} from './FlipCards';
 import {content} from '../data/content';
 import {runtime,type UiState} from '../game/Runtime';
 import {asset,num} from './components';
@@ -18,12 +21,17 @@ const choice:CSSProperties={display:'flex',flexDirection:'column',justifyContent
 const cue:CSSProperties={margin:'3px 0 8px',fontSize:11,lineHeight:1.55,color:'var(--muted)'};
 
 export function Results({view}:{view:UiState}){
- const r=view.campaign?.result,c=runtime.campaign;if(!r||!c)return null;
+ const r=view.campaign?.result,c=runtime.campaign;
+ const [itinerary,setItinerary]=useState<StoryItinerary>();
+ const [retryDiff,setRetryDiff]=useState<Difficulty|null>(null);
+ if(!r||!c)return null;
+ const routes=c.retryItineraries(),pickedRoute=itinerary??(c.state.run?.surveyEdition?'survey':routes[0]);
+ const pickedDiff=retryDiff??c.state.run?.difficulty??c.state.difficulty;
  const d=c.currentDungeon()!,q=content.quests[r.mission],won=r.reason==='victory',paths=resultRoutes(c,r);
  const witness=c.chapterWitness();
  const newArts=newWeaveMilestones(r.entryLevel,r.level);
  const trial=c.isRootImprintTrialReceipt();
- const recovered=r.delve?gearFromRun(c.state.gear,r.runId):[];
+ const recovered=gearFromRun(c.state.gear,r.runId);
  const vaultWin=won&&r.delve?.mode==='dungeon';
  const vaultRecord=vaultClearForResult(c.state,r);
  // A revisit only tells a new rescue if this run actually brought Xiaohe home.
@@ -35,7 +43,7 @@ export function Results({view}:{view:UiState}){
  const tested=trial?c.rootImprintTrialChoice():null,used=trial&&c.rootImprintTrialUsed();
  const trialOutcome=tested==='pursuit'?(used?'追灯印已追步。':'未记录追灯印追步，下次可试闪避后接轻击。')
   :tested==='counter'?(used?'折枝印已连中旁敌。':'未记录折枝印连中，下次可留着旁敌再招架反击。'):'';
- const background=asset(r.delve?'vault/ui/'+r.delve.mode+'.webp':'bg-'+d.region+'-hd.webp');
+ const background=asset(r.delve?'vault/ui/'+(r.delve.mode==='bossrush'?'dungeon':r.delve.mode)+'.webp':'bg-'+d.region+'-hd.webp');
  const reason=won?'远征完成':trial?'一房短试':r.reason==='death'?'战斗失败':'主动撤离';
  return <section className="results-screen full-panel" data-delve={r.delve?.mode} data-vault-records={vaultRecord?true:undefined} data-chapter-witness={witness?r.mission:undefined} style={{backgroundImage:`linear-gradient(90deg,rgba(9,14,23,.85),rgba(9,14,23,.93)),url(${background})`}} aria-label="远征结算">
   <div className="result-intro">
@@ -60,6 +68,7 @@ export function Results({view}:{view:UiState}){
      <div><small>誓阶成长</small><strong>{r.entryLevel} <i>→</i> {r.level}</strong><span>获得 {r.sp} 悟点</span>{newArts.length>0&&<small data-weave-earned>{newArts.join('；')}。回城打开招式书即可编排。</small>}</div>
     </div>
     {won&&d.id==='rootcourt'&&r.first?<RootImprintChoice/>:null}
+    {won&&!trial&&<FlipCards campaign={c} result={r}/>}
     <div className="result-stats">
      <span>{r.delve?.mode==='endless'?<>抵达波次 <b>{r.delve.wave}</b></>:<>探索房间 <b>{r.visited}/{r.totalRooms}</b></>}</span><span>最高连击 <b>{r.maxCombo}</b></span>
      <span>承受伤害 <b>{num(r.damageTaken)}</b></span>
@@ -77,9 +86,17 @@ export function Results({view}:{view:UiState}){
     <div style={choice}>
      <div id="result-retry-cue" data-result-retry-note>
       <strong>{paths.retry.title}</strong><p style={cue}>{paths.retry.detail}</p>
-      {paths.retryAllowed?<p style={cue}>{vaultWin?`本局难度 · ${paths.difficulty}`:<>同难度：{paths.difficulty} · 从入口开始{paths.firstTaken?' · 首通奖励不重发':''}</>}</p>:null}
+      {paths.retryAllowed&&routes.length>1&&<div className="retry-paths" role="group" aria-label="再战行程">
+       {routes.map(route=><button type="button" key={route} aria-pressed={route===pickedRoute}
+        onClick={()=>setItinerary(route)}>{route==='survey'?'沿途调查':'回程追猎'}</button>)}
+      </div>}
+      {paths.retryAllowed&&r.delve?.mode!=='daily'?<div style={{display:'flex',gap:4,alignItems:'center',margin:'4px 0',flexWrap:'wrap'}}>
+       <small style={{color:'var(--muted)',fontSize:11}}>难度：</small>
+       {(['explore','standard','challenge'] as Difficulty[]).map(diff=><button key={diff} type="button" className={pickedDiff===diff?'selected small':'small'}
+        style={{padding:'2px 7px',fontSize:11}} onClick={()=>setRetryDiff(diff)}>{content.difficulties[diff].name}</button>)}
+      </div>:null}
      </div>
-     <button id="retryDungeon" className={vaultWin?'primary result-route-button':'result-route-button'} aria-describedby="result-retry-cue" disabled={!paths.retryAllowed} onClick={()=>runtime.retry()}>{vaultWin?'再闯地窟':'再次挑战'}</button>
+     <button id="retryDungeon" className={vaultWin?'primary result-route-button':'result-route-button'} aria-describedby="result-retry-cue" disabled={!paths.retryAllowed} onClick={()=>runtime.retry(pickedDiff,pickedRoute)}>{vaultWin?'再闯地窟':'再次挑战'}</button>
     </div>
    </footer>
   </div>

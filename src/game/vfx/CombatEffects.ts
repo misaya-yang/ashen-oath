@@ -1,3 +1,4 @@
+import {drawBodyArt} from './bodyArtInk';
 import {PaintedEffects} from './PaintedEffects';
 import {SKILL_SPECTACLE,SkillSpectacle} from './SkillSpectacle';
 import {VAULT_BRUSH} from '../animation/vaultArt';
@@ -46,6 +47,7 @@ type Stamp={image:Phaser.GameObjects.Image;life:number;age:number;x:number;y:num
 type Arc={from:Pt;to:Pt;life:number;age:number;seed:number;color:number};
 type TrapBurst=Pt&{radius:number;age:number};
 type BladeRead=Pt&{ax:number;ay:number;time:number;dir:number;move:'sword_draw'|'sword_pivot'};
+type LootBeam={x:number;y:number;age:number;life:number;rarity:string;color:number;secondary:number;width:number;height:number;collected:boolean;text?:Phaser.GameObjects.Text};
 const bladeReadLife=.067;
 const trapBurstLife=.18;
 const colors:Record<string,number>={physical:0xd1ad7e,sword:0xa2e3c7,fire:0xf3974a,ice:0x9de8fa,frost:0x9de8fa,lightning:0xc2b2fc,arcane:0xc1a1ec};
@@ -133,6 +135,7 @@ export class CombatEffects{
   private returnBodies=new Map<number,{edge:Phaser.GameObjects.Graphics;grain:Phaser.GameObjects.Image}>();
   private bladeHistory:{move:string;elapsed:number;points:Array<Pt&{hx:number;hy:number}>}|undefined;
   private fields=new Map<number,Phaser.GameObjects.Image[]>();
+  private lootBeams:LootBeam[]=[];
   private trapBursts:TrapBurst[]=[];
   private iceBreaks?:Array<Pt&{time:number}>;
   private cleanEvade:{x:number;y:number;age:number;dir:number}|undefined;
@@ -209,10 +212,26 @@ export class CombatEffects{
     const image=this.image(frame).setDepth(depth);
     if(texture)image.setTexture(texture,frame);
     const f={image,x,y,w,h,life,age:0,dx:0,dy:0,growth:.30,alpha:.88,turn:0,angle:0,...opt};
-    image.setPosition(x,y).setDisplaySize(w,h).setRotation(f.angle).setAlpha(f.alpha);this.stamps.push(f);
+    if(!texture)image.setBlendMode?.(Phaser.BlendModes.ADD);
+    image.setPosition(x,y).setDisplaySize(w,h).setRotation(f.angle).setAlpha(!texture?Math.min(f.alpha,.72):f.alpha);this.stamps.push(f);
   }
-  showRelic(x:number,y:number):void{
+  showRelic(x:number,y:number,rarity='common',label?:string):void{
     this.stamp(0,x,y-27,36,29,.66,1837,{dy:-48,alpha:this.settings.reducedFlash?.80:1,growth:.08},'prop:vault-relic');
+    if(!this.settings.effects)return;
+    const spec=rarity==='mythic'?{color:0xfd8b9e,secondary:0xfde047,width:28,height:360,life:5.5}
+      :rarity==='epic'?{color:0xf5bc71,secondary:0xfffbeb,width:20,height:290,life:4.8}
+      :rarity==='rare'?{color:0xc19afa,secondary:0xede9fe,width:11,height:210,life:3.6}
+      :null;
+    if(!spec)return;
+    let text:Phaser.GameObjects.Text|undefined;
+    if(label&&(rarity==='epic'||rarity==='mythic')&&this.scene?.add?.text){
+      const hex=rarity==='mythic'?'#fda4af':'#fde68a';
+      text=this.scene.add.text(x,y-76,(rarity==='mythic'?'✦ ':'◆ ')+label,{
+        fontFamily:'"Noto Sans SC", "Microsoft YaHei", sans-serif',fontSize:rarity==='mythic'?'15px':'13px',
+        color:hex,stroke:'#140d16',strokeThickness:4,fontStyle:'bold',
+      }).setOrigin(.5).setDepth(2400);
+    }
+    this.lootBeams.push({x,y,age:0,rarity,collected:false,text,...spec});
   }
   consume(events:readonly CombatEvent[]):void{
     this.starterSword?.consume(events,()=>actorHand(this.scene,'player'));
@@ -290,7 +309,7 @@ export class CombatEffects{
         const list=this.steelContacts??=[];
         if(list.length>=9)list.shift();
         list.push(steel);
-        continue; // Don't bury an ordinary steel contact under the same skill bloom.
+        if(!this.settings.effects)continue; // Keep crisp sparks/flares flowing when effects are enabled!
       }
       if(this.settings.effects&&e.type==='hit'&&e.bladeSweep){
         if(this.dashContacts.length>=8)this.dashContacts.shift();
@@ -308,7 +327,7 @@ export class CombatEffects{
         }
         if(list.length>=7)list.shift();
         list.push(starter);
-        continue;
+        if(!this.settings.effects)continue;
       }
       const cross=mirrorCrossInk(e);if(cross)this.crossInk=cross;
       const sole=frostSolePrint(e);if(sole)this.frostSole=sole;
@@ -341,8 +360,8 @@ export class CombatEffects{
         const frost=tag==='ice'||tag==='frost',frame=e.type==='parry'||impact==='guard'?11:impact==='launch'?2:frost?5:tag==='lightning'?6:tag==='fire'?4:15;
         if(impact==='break'||impact==='slam'||e.data?.earnedBreak===true)
           this.stamp(12,x,y-5,impact==='slam'?106:66,25,.18,1250,{growth:.85,alpha:this.settings.reducedFlash?.25:.55});
-        this.stamp(frame,x,py,h?68:42,h?56:37,h?.23:.16,1831,{dx:dir*9,dy:-4,alpha:this.settings.reducedFlash?.48:.88,angle:tag==='fire'?-.68:0});
-        this.emit.explode(this.settings.reducedFlash?2:h?7:4,x,py);
+        this.stamp(frame,x,py,h?96:58,h?80:52,h?.26:.18,1831,{dx:dir*12,dy:-5,alpha:this.settings.reducedFlash?.52:.94,angle:tag==='fire'?-.68:0});
+        this.emit.explode(this.settings.reducedFlash?4:h?13:8,x,py);
       }else if(e.type==='projectile'&&e.phase==='arc'){
         if(painted)continue;
         // The starter chain already draws precisely these actual endpoints.
@@ -380,7 +399,7 @@ export class CombatEffects{
         if(e.kind==='rupture'&&e.actorId==='player'&&this.scene?.textures?.exists?.(CAST_AND_QUAKE_PAINT)){
           const radius=e.radius??84,soft=this.settings.reducedFlash?.54:.86;
           this.stamp(castAndQuakeFrames.fissure,x,y+1,radius*1.80,94,.35,920,
-            {growth:.17,alpha:soft,angle:.035*dir},CAST_AND_QUAKE_PAINT);
+            {growth:.17,alpha:soft*.47,angle:.035*dir},CAST_AND_QUAKE_PAINT);
           this.stamp(castAndQuakeFrames.dust,x,y-19,radius*1.26,107,.26,1280,
             {growth:.29,dy:-34,dx:14*dir,alpha:soft},CAST_AND_QUAKE_PAINT);
         }else if(e.kind==='detonation'&&e.radius){
@@ -607,9 +626,12 @@ export class CombatEffects{
       const texture=fireball?CAST_AND_QUAKE_PAINT:PROJECTILE_PAINT;
       const frame=fireball?castAndQuakeFrames.fireball:wave&&flight&&b.element==='fire'?projectileFrames.fire:paint.frame;
       if(item.im.texture.key!==texture||String(item.im.frame.name)!==String(frame))item.im.setTexture(texture,frame);
+      const glowElem=['fire','lightning','arcane','frost','ice'].includes(b.element);
       item.im.setOrigin(flight?.anchor??(fireball?.61:paint.anchor),.5).setPosition(x,y)
         .setDisplaySize((flight?.bodyWidth??paint.width)*scale,(flight?.bodyHeight??paint.height)*scale)
-        .setRotation(angle).setDepth(1000+b.y+.3).setVisible(true).setAlpha(quiet?.85:.97);
+        .setRotation(angle).setDepth(1000+b.y+.3).setVisible(true)
+        .setBlendMode?.(glowElem?Phaser.BlendModes.ADD:Phaser.BlendModes.NORMAL)
+        .setAlpha(quiet?.78:glowElem?.86:.95);
     }else item.im.setPosition(x,y).setDisplaySize(size,wave?size*1.30:blade?size*.53:orb?size:size*.71)
       .setRotation(angle+(mat===4?-.76:wave?-.10:0)).setDepth(1000+b.y+.3).setVisible(enemy||this.settings.effects).setAlpha(1);
     if(enemy)item.im.setTint(0xffb69f);
@@ -653,13 +675,23 @@ export class CombatEffects{
     const frame=this.latest,view=this.scene?.cameras?.main?.worldView;
     if(kind==='graph-crack'&&this.settings?.dangerAssist){this.warning.lineStyle(1.4,0xe3ae80,.63).strokeEllipse(z.x,z.y,z.radius*2,z.depth*2);return;}
     if(kind==='graph-crack'){
-      const u=cap(1-z.delay/.8),g=this.warning;
+      // Keep the warning in the ground plane. Splits begin at a dark seam
+      // and lose heat towards their ends instead of drawing seven identical spokes.
+      const g=this.ground,q=cap(1-z.delay/.8),hot=z.active?1:.4+.4*q;
+      const seed=z.x*.031+z.y*.073;
+      g.fillStyle(0x321d18,.15*hot).fillEllipse(z.x,z.y,z.radius*1.48,z.depth*1.47);
       for(let i=0;i<7;i++){
-        const a=(i+.2)*Math.PI*2/7,part=[.08,.32,.56,.86];
-        const pts=part.map((f,n)=>({x:z.x+Math.cos(a)*z.radius*f+Math.sin(a)*(n%2?8:-3),
-          y:z.y+Math.sin(a)*z.depth*f+Math.cos(a)*(n%2?-2:3)}));
-        light(g,pts,z.active?6:3.6,0x2f1c1b,.75);
-        light(g,pts,z.active?3:1.6,z.active?0xffc384:0xc17956,.57+.35*u);
+        const angle=i*tau/7+seed,extent=.65+.26*Math.cos(i*17+seed);
+        let x=z.x,y=z.y;
+        for(let n=1;n<=5;n++){
+          const a=angle+Math.sin(13.7*i+5*n+seed)*.16;
+          const r=n/5*extent,X=z.x+Math.cos(a)*z.radius*r,Y=z.y+Math.sin(a)*z.depth*r;
+          const fade=1-n*.136;
+          g.lineStyle(1+3*fade,0x211519,.68*fade).lineBetween(x,y,X,Y);
+          g.lineStyle(.6+1.2*fade,z.active?0xffc482:0xec925c,hot*fade).lineBetween(x,y-.8,X,Y-.8);
+          if(n===3)g.lineStyle(1,0x371e19,.38).lineBetween(x,y,x+Math.cos(a+.6)*22,y+Math.sin(a+.6)*14);
+          x=X;y=Y;
+        }
       }
       return;
     }
@@ -949,13 +981,13 @@ export class CombatEffects{
       if(this.scene?.textures?.exists?.(CAST_AND_QUAKE_PAINT)){
         const [crack]=this.motifs(z,[0]);
         if(crack.texture.key!==CAST_AND_QUAKE_PAINT)crack.setTexture(CAST_AND_QUAKE_PAINT,castAndQuakeFrames.fissure);
-        crack.setPosition(x,y-8).setDepth(942).setDisplaySize(front*2.15,front*1.24).setAlpha(a);
+        crack.setPosition(x,y-8).setDepth(942).setDisplaySize(front*2.15,front*.91).setAlpha(a*.38);
       }
       // Six short ground fissures, fixed in world coordinates: no screen flash.
       for(let i=0;i<6;i++){
         const angle=(i+.31)*tau/6,dx=Math.cos(angle),dy=Math.sin(angle)/1.65;
         light(g,[{x:x+dx*front*.30,y:y+dy*front*.30},{x:x+dx*front*.54-dy*5,y:y+dy*front*.54+dx*3},
-          {x:x+dx*front*.89,y:y+dy*front*.89}],1.3,0xffce9b,a*.72);
+          {x:x+dx*front*.89,y:y+dy*front*.89}],1.1,0xffce9b,a*.44);
       }
       return;
     }
@@ -1102,6 +1134,11 @@ export class CombatEffects{
     this.sampleTime=frame.time;this.latest=frame;this.ground.clear();this.ink.clear();this.trail.clear();this.warning.clear();this.beam?.setVisible(false);
     this.paintedEffects?.update(frame,visualDt,this.settings);
     this.skillSpectacle?.update(visualDt,this.settings);
+    if(this.settings.effects&&frame.player.action){
+      const hand=actorGeometry(this.scene,'player')?.inkSockets?.hand??actorHand(this.scene,'player');
+      const victim=frame.player.action.kind==='body-grab'?frame.enemies.find(e=>e.statuses.ensnared>0&&!e.dead):undefined;
+      drawBodyArt(this.ink,frame,this.settings.reducedFlash,hand,victim&&actorGeometry(this.scene,victim.uid)?.inkSockets?.hand);
+    }
     this.drawArrivals(frame);
     const shotIds=this.liveShots??=new Set<number>(),fieldIds=this.liveFields??=new Set<number>();
     shotIds.clear();fieldIds.clear();
@@ -1372,6 +1409,74 @@ export class CombatEffects{
         .setDisplaySize(s.w*k,s.h*k).setRotation(s.angle+s.turn*t).setAlpha(s.alpha*(1-t*t));
     }
     this.vfxPool?.updateAndRender(visualDt,this.ground,this.trail,this.settings.effects,this.settings.reducedFlash,this.settings.damageNumbers!==false);
+    // Grounded combat presence rings (grounds actors into the 2.5D plane so sprites never feel pasted on).
+    if(this.settings.effects&&!frame.player.dead){
+      const px=frame.player.x,py=frame.player.y,pulse=.5+.5*Math.sin(frame.time*5.2);
+      const glow=frame.player.statuses.weaponGlow||0;
+      this.ground.lineStyle(1.6,glow>=10?0xfb7185:glow>=7?0xfbbf24:0x7dd3fc,.22+.12*pulse).strokeEllipse(px,py+2,64,20);
+      if(glow>=7&&!this.settings.reducedFlash){
+        const gcol=glow>=10?0xf43f5e:0xf59e0b;
+        const inner=glow>=10?0xfde047:0xfef3c7;
+        this.ground.lineStyle(2.2,gcol,.34+.22*pulse).strokeEllipse(px,py+2,82,26);
+        this.trail.fillStyle(inner,.16+.12*pulse).fillCircle(px+frame.player.dir*18,py-frame.player.z-46,glow>=10?16:11);
+      }
+      if(frame.chainWindow&&frame.chainWindow.remaining>0){
+        const frac=cap(frame.chainWindow.remaining/.48);
+        this.ground.lineStyle(3.2,0xfbbf24,.88).beginPath().arc(px,py+2,44,-Math.PI*.5,-Math.PI*.5+tau*frac).strokePath();
+      }
+      for(const foe of frame.enemies){
+        if(foe.dead||(foe.statuses.entering||0)>0)continue;
+        if(foe.boss){
+          const p2=foe.phase>1,col=foe.statuses.bossCollapse>0?0xfde047:p2?0xf43f5e:0xf59e0b;
+          this.ground.lineStyle(2.4,col,.34+.20*pulse).strokeEllipse(foe.x,foe.y+4,156,48);
+          if(foe.statuses.bossCollapse>0)this.ground.lineStyle(1.6,0xffffff,.42+.28*pulse).strokeEllipse(foe.x,foe.y+4,184,58);
+        }else if(foe.elite||foe.tier==='elite'){
+          this.ground.lineStyle(1.8,0xfbbf24,.30+.16*pulse).strokeEllipse(foe.x,foe.y+3,86,28);
+        }
+      }
+      // Subtle drifting atmospheric embers/ash motes so every stage breathes.
+      const w=frame.width||1280;
+      for(let i=0;i<22;i++){
+        const seed=i*197.3;
+        const mx=((seed*1.7+frame.time*(18+(i%5)*7))%w);
+        const my=110+((seed*3.1-frame.time*(10+(i%4)*5))%490+490)%490;
+        const ma=(.14+.16*Math.sin(frame.time*2.6+i))*(i%3===0?.95:.65);
+        this.trail.fillStyle(i%4===0?0xfbbf24:i%3===0?0xfb923c:0xcbd5e1,ma).fillCircle(mx,my,i%5===0?2.1:1.3);
+      }
+      // On-ground loot drop pillars (DNF-style golden/pink beams with gentle magnet pull toward player).
+      for(let i=this.lootBeams.length-1;i>=0;i--){
+        const b=this.lootBeams[i];b.age+=dt;
+        const dist=Math.hypot(px-b.x,py-b.y);
+        if(!b.collected&&b.age>(b.rarity==='rare'?.55:1.06)&&dist<115)b.collected=true;
+        if(b.collected){
+          const step=Math.min(1,dt*10);
+          b.x+=(px-b.x)*step;b.y+=(py-28-b.y)*step;
+          if(Math.hypot(px-b.x,py-28-b.y)<18)b.age=b.life;
+        }
+        if(b.age>=b.life){b.text?.destroy();this.lootBeams.splice(i,1);continue;}
+        const fade=b.collected?1:b.age<.16?b.age/.16:b.age>b.life-.6?(b.life-b.age)/.6:1;
+        const shimmer=.8+.2*Math.sin(frame.time*9+i);
+        const a=fade*shimmer*(this.settings.reducedFlash?.55:.92);
+        const bw=b.collected?b.width*.45:b.width;
+        const bh=b.collected?48:b.height;
+        // Feather both sides and taper the crest. The brightest point stays on the drop.
+        for(let k=0;k<7;k++){
+          const r=bw*(1.45-k*.21),h=bh*(.70+k*.05);
+          this.trail.fillStyle(k<5?b.color:b.secondary,a*(.055+.028*k))
+            .fillTriangle(b.x-r,b.y,b.x+r,b.y,b.x,b.y-h);
+        }
+        for(let k=0;k<10&&!b.collected;k++){
+          const u=(k*.618+b.age*.69)%1,x=b.x+Math.sin(k*19+u)*bw*1.23,y=b.y-bh*u*.88;
+          this.trail.fillStyle(b.secondary,a*(1-u)).fillEllipse(x,y,2,5);
+        }
+        this.ground.lineStyle(2,b.secondary,a*.8).strokeEllipse(b.x,b.y+2,bw*2.6,bw*.85);
+        this.ground.fillStyle(b.color,a*.24).fillEllipse(b.x,b.y+2,bw*2.1,bw*.68);
+        if(b.text){
+          const nearHero=Math.abs(b.x-px)<120&&Math.abs(b.y-py)<135;
+          b.text.setPosition(b.x,b.y-(nearHero?163:114)-Math.sin(frame.time*4+i)*4).setAlpha(Math.min(1,fade*1.1));
+        }
+      }
+    }
     const overlay=this.impactOverlay;
     overlay?.clear();
     const flash=this.screenImpact;
@@ -1394,6 +1499,7 @@ export class CombatEffects{
     for(const im of this.arrivals)im.destroy();
     for(const item of this.shots.values())item.im.destroy();for(const items of this.fields.values())for(const im of items)im.destroy();
     for(const s of this.stamps)s.image.destroy();for(const im of this.free)im.destroy();
+    for(const b of this.lootBeams)b.text?.destroy();this.lootBeams.length=0;
     this.shots.clear();this.fields.clear();this.trapBursts.length=0;this.iceBreaks=undefined;this.cleanEvade=undefined;this.arrowClash=undefined;this.bladeHistory=undefined;this.free=[];this.stamps=[];this.arcs=[];this.latest=undefined;
     if(this.quad){
       // Phaser 4.2 releases the Shader object and keeps this per-quad vertex

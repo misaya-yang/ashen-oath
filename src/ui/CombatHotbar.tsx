@@ -2,9 +2,11 @@ import {memo,useRef,useLayoutEffect, type RefObject, type MouseEvent, type Point
 import {runtime,type UiState} from '../game/Runtime';
 import {BINDINGS,keyLabel,keyboardLabel,skillControls} from '../game/combat/bindings';
 import {content} from '../data/content';
+import {findAdvancedOrPassive} from '../data/advancedArts';
 import {auxiliaryStart} from '../data/auxiliaryArts';
 import {bloodMoonMove} from '../data/combatBalance';
 import {PROFESSIONS} from '../data/professions';
+import {ASSIST_SKILLS} from '../data/assistSkills';
 import {professionBar} from '../domain/professionBars';
 import type {SkillDefinition} from '../shared/types';
 import {Icon} from './components';
@@ -54,7 +56,9 @@ function SkillSlot({label,index,skill,shortfall,cooling,soft,opportunity,state,r
   if(!touchStarted.current||e.button!==0)return;
   // Match the direction/attack controls: the physical touch is the input
   // edge. Secondary fingers are intentional (e.g. moving + casting).
-  e.preventDefault();runtime.cast(index);
+  e.preventDefault();
+  e.currentTarget.setPointerCapture(e.pointerId);
+  runtime.input?.setKey('TouchSlot'+index,true);
  };
  const click=(e:MouseEvent<HTMLButtonElement>)=>{
   const native=e.nativeEvent as globalThis.PointerEvent & {sourceCapabilities?:{firesTouchEvents?:boolean}};
@@ -71,7 +75,8 @@ function SkillSlot({label,index,skill,shortfall,cooling,soft,opportunity,state,r
  const name=bloodMoon?bloodMoonMove.name:skill?.name;
  return <button ref={button} type="button" data-shortfall={shortfall||undefined} data-soft={soft||undefined} className={'hot-slot '+(skill||bloodMoon?'':'empty')} data-skill-state={bloodMoon?'blood-moon':state}
    data-opportunity={opportunity} data-combat-slot={index} data-combat-skill={skill?.id}
-   onPointerDown={fastTouch?down:undefined} onClick={click}
+   onPointerDown={fastTouch?down:undefined}
+   onLostPointerCapture={fastTouch?()=>runtime.input?.setKey('TouchSlot'+index,false):undefined} onClick={click}
    title={text??skill?.description??'学习传承后自由装配'} aria-description={text} aria-label={(touch?'':label+' ')+(name||'空技能槽')}>
    <ReadyPulse button={button} id={skill?.id} cooling={cooling}/>
    <SkillFace label={label} touch={touch} skill={skill} state={state} readoutLabel={readoutLabel} laneMark={laneMark} bloodMoon={bloodMoon}/>
@@ -83,7 +88,7 @@ export function CombatHotbar({view,touch=false}:{view:UiState;touch?:boolean}){
  const book=s.books[s.classId],inCombat=view.scene==='Dungeon'||view.scene==='Training',combatTouch=touch&&inCombat;
  const job=s.profession,bar=job?professionBar(s,job):book.equipped;
  const equipped=bar.slice(0,auxiliaryStart).map(id=>
-  job?PROFESSIONS[job].skills.find(skill=>skill.id===id)??null:id?content.skills[id]:null);
+  job?(PROFESSIONS[job].skills.find(skill=>skill.id===id)??(id?findAdvancedOrPassive(id)??null:null)):id?(content.skills[id]??findAdvancedOrPassive(id)??null):null);
  const auxiliary=inCombat?runtime.combat?.auxiliaryArts??[]:[];
  const prepare=(skill:SkillDefinition|null,index:number)=>{
   const control=skillControls[index],key=keyLabel(runtime.input?.keyboardFor(control)??BINDINGS[control][0]);
@@ -99,10 +104,11 @@ export function CombatHotbar({view,touch=false}:{view:UiState;touch?:boolean}){
  const direction=!reprise&&follow?.direction;
  const modifier=!direction?'':touch?{left:'←',right:'→'}[direction]:keyboardLabel(direction,runtime.input);
  const action=touch?(slot?.skill?.name??(follow?.control&&{light:'轻击',jump:'跳跃',dodge:'闪避'}[follow.control])):activeKey;
+ const chain=view.combat?.chainWindow;
  const renderSlot=({key,skill,index,hint}:ReturnType<typeof prepare>)=>{
    const bloodMoon=index===4&&view.combat?.bloodMoon?.finisherReady;
-   const opportunity=skill&&slot?.index===index?(reprise?'reprise':'follow'):undefined;
-   const readout=skill?skillReadout(skill,p,opportunity==='reprise'):null;
+   const opportunity=skill&&skill.id===chain?.skillId?'follow':skill&&slot?.index===index?(reprise?'reprise':'follow'):undefined;
+   const readout=skill?skillReadout(skill,p,opportunity==='reprise'||chain?.skillId===skill.id):null;
    const description=[readout?.description,hint?.description,skill?.description].filter(Boolean).join('；')||undefined;
    return <SkillSlot cooling={!!skill&&p.cooldowns[skill.id]>0} soft={s.settings?.reducedFlash}
      shortfall={!!skill&&p.statuses?.['shortfall:'+skill.id]>(view.combat?.time??0)} key={index} opportunity={opportunity} label={key} index={index} skill={skill} state={readout?.state}
@@ -110,11 +116,18 @@ export function CombatHotbar({view,touch=false}:{view:UiState;touch?:boolean}){
      touch={touch} fastTouch={combatTouch&&!!(skill||bloodMoon)} bloodMoon={bloodMoon}/>;
  };
  return <div className={'hotbar'+(touch?' touch-hotbar':'')+(secondaryBar.length?' has-auxiliary':'')}>
-  <button className="flask-slot" onClick={()=>runtime.heal()} aria-label="使用圣露瓶"><kbd>{keyLabel(runtime.input?.keyboardFor('heal')??'KeyQ')}</kbd><img src="assets/icon-flask.webp" alt=""/><b>{p.flasks} / {s.maxFlasks}</b></button><span className="hotbar-divider"/>
+  <button className="flask-slot" onClick={()=>runtime.heal()} aria-label="使用圣露瓶"><kbd>{keyLabel(runtime.input?.keyboardFor('heal')??'KeyQ')}</kbd><img src="assets/icon-flask.webp" alt=""/><b>{p.flasks} / {s.maxFlasks}</b></button>
+  {(s.inventory[s.quickItem||'ember_vial']||0)>0&&<button type="button" className="flask-slot quick-vial" aria-label="使用快捷药水" onClick={()=>runtime.input?.trigger('quickItem')} title="快捷药水 (R)"><kbd>R</kbd><span>药</span><b>×{s.inventory[s.quickItem||'ember_vial']}</b></button>}
+  <span className="hotbar-divider"/>
   {mainBar.map(renderSlot)}
+  {s.assistJob&&<button type="button" className="hot-slot assist-slot" aria-label="传火援护" onClick={()=>runtime.input?.trigger('assist')} disabled={(view.combat?.assistCooldown??0)>0} title={`传火援护 · ${ASSIST_SKILLS[s.assistJob].name} (H)`}  ><kbd>H</kbd><i aria-hidden="true">✦</i><span style={{fontSize:10,lineHeight:1.1}}>{(view.combat?.assistCooldown??0)>0?`${Math.ceil(view.combat!.assistCooldown!)}s`:touch?'援护':ASSIST_SKILLS[s.assistJob].name.slice(0,2)}</span></button>}
   {secondaryBar.length>0&&<div className="auxiliary-hotbar" role="group" aria-label="副栏招式">
     {!touch&&<span className="auxiliary-hotbar-label">副栏招式</span>}
     {secondaryBar.map(renderSlot)}
+  </div>}
+  {chain&&!action&&<div className="art-window" data-action-window="follow">
+   <b>连突 · 余 {chain.segmentsLeft} 段</b><strong>方向 ＋ {touch?'再按':all.find(item=>item.skill?.id===chain.skillId)?.key}</strong>
+   <small>{chain.remaining.toFixed(1)}s</small>
   </div>}
   {action&&(reprise||follow)&&<div className="art-window" data-action-window={reprise?'reprise':'follow'}>
     <b>{reprise?'精准闪避':follow?.name}</b>
@@ -122,6 +135,6 @@ export function CombatHotbar({view,touch=false}:{view:UiState;touch?:boolean}){
     {reprise&&<em>再放一次</em>}
     <small>{(Math.ceil((reprise??follow)!.remaining*10)/10).toFixed(1)}s</small>
   </div>}
-  {touchLane&&!action&&<span className="hotbar-lane-note" aria-hidden="true">{touchLane}</span>}
+  {touchLane&&!action&&!chain&&<span className="hotbar-lane-note" aria-hidden="true">{touchLane}</span>}
  </div>;
 }

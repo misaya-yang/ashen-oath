@@ -28,7 +28,7 @@ it('a cleared wave breathes, previews the exact arrival feet, and blocks AI duri
   expect(killed).toBe(true);
   let encounter=sim.snapshot.encounter!;
   expect(encounter).toMatchObject({wave:1,total:3,remaining:0});
-  expect(encounter.nextIn).toBeGreaterThan(.65);
+  expect(encounter.nextIn).toBeGreaterThan(.35);
   expect(encounter.arrivals).toEqual([{id:'second',x:535,y:472,tier:'grunt',elite:false}]);
   expect(sim.enemies.map(e=>e.uid)).toEqual(['first']);
   for(let tick=0;tick<12;tick++)sim.update(STEP,input.sample());

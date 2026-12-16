@@ -1,5 +1,6 @@
 import type {ActorViewState,PlayerLoadout,SkillDefinition,Vec3,ZoneViewState} from '../../shared/types';
 import {professionSkillTiming, PROFESSION_RULES} from '../../data/professions';
+import {isBodyArt} from '../../data/advancedArts';
 import {starterArtFootprints} from '../../data/auxiliaryArts';
 import {releaseProfessionArt} from './ProfessionCombat';
 import {shotVelocity,type Effects} from './Effects';
@@ -22,6 +23,13 @@ export const ashStepLane=(id:string,z:number,x:number,y:number)=>id==='ashen_ste
 export function skillMotion(s:SkillDefinition,book:PlayerLoadout,air:boolean,cutLane=0):Motion{
   const authored=book.profession?professionSkillTiming(s.id):undefined;
   if(s.ultimate)return castMotion(s.id,s.name,...(authored??[.10,1.1,.20] as const));
+  if(isBodyArt(s.effect)){
+    const bodyDur=s.effect==='steerable-chain'?.22:s.effect==='hold-release'?(s.duration??.65)+.14:s.effect==='body-grab'?.48:s.effect==='stance-counter'?(s.duration??.9):s.effect==='air-plunge-combo'?.60:(s.duration??.66);
+    const bm=castMotion(s.id,s.name,.04,bodyDur,.14);
+    bm.reach=s.range??180;bm.lane=56;bm.poise=s.poiseDamage??60;bm.power=s.power??2.5;
+    bm.heavyContact=s.effect!=='body-flurry';
+    return bm;
+  }
   const effect=s.effect,id=s.id,haste=1-clamp(passive(book,'castHaste'),0,.40);
   const heavy=['meteor','beam','profession-cross','ultimate','plunge'].includes(effect)||s.style==='meteor';
   const m=castMotion(id,s.name,effect==='blink'?.046:effect==='ward'?.07:heavy?.20:.102,.086,heavy?.25:.17);
@@ -48,6 +56,10 @@ export function skillMotion(s:SkillDefinition,book:PlayerLoadout,air:boolean,cut
   if(book.profession==='priest'&&m.blade)m.contact='hammer';
   if(s.style==='dive'||effect==='plunge'||effect==='profession-quake')m.landing=air;
   if(authored)[m.startup,m.active,m.recovery]=authored;
+  if(!book.profession){
+    if(id==='cinder_slash'||id==='sky_break')m.travel+=12;
+    if(id==='reed_wave'||id==='cinder_bolt'||id==='rime_bolt'||id==='spark_chain')m.travel=16;
+  }
   m.startup*=haste;m.recovery*=haste;
   return m;
 }
@@ -81,6 +93,7 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
   const pos=foot(p),x=a.target.x,y=a.target.y,stamp={owner:p,dir,element,color,move:s.id};
   const toWorld=(p:{x:number;z:number})=>({x:pos.x+dir*p.x,y:pos.y,z:pos.z+p.z});
   const emitter=()=>toWorld(releaseSocket(s.id));
+  if(isBodyArt(effect))return; // Executed tick-by-tick by BodyArtRunner in CombatSystem.
   if(book.profession&&releaseProfessionArt(arena,fx,a,s,hit,emitter))return;
   if(s.id==='mage_riposte'){
     // A real parry opening binds the retaliation to its attacker. A forward

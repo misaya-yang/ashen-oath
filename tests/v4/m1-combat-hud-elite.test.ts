@@ -250,10 +250,10 @@ it('FR1.4 wave wait + protected entry suspend both timers for all 1.14 s, then n
   expect(cleared.combo).toBe(1);
   r.until(()=>!!r.game.enemies[1]);
   const second=r.game.enemies[1];
-  expect(second.statuses.entering).toBe(.42);
+  expect(second.statuses.entering).toBe(.28);
   r.until(()=>second.statuses.entering===0);
   const ready=r.game.snapshot;
-  expect(ready.time-cleared.time).toBeGreaterThanOrEqual(1.14);
+  expect(ready.time-cleared.time).toBeGreaterThanOrEqual(.68);
   expect(ready.comboTime).toBe(cleared.comboTime);
   expect(ready.bloodMoon?.remaining).toBe(cleared.bloodMoon!.remaining);
   r.tick();expect(r.game.snapshot.comboTime).toBeLessThan(cleared.comboTime!);

@@ -1,15 +1,21 @@
 import {PROFESSIONS,type ProfessionId} from '../data/professions';
+import {advancedSkillsFor} from '../data/advancedArts';
 import type {CampaignState} from './types';
 
 export function isProfession(value:unknown):value is ProfessionId{
   return typeof value==='string'&&Object.hasOwn(PROFESSIONS,value);
 }
 
+export function professionSkillPool(id:ProfessionId){
+  return [...PROFESSIONS[id].skills,...advancedSkillsFor(id)];
+}
+
 // Legacy books stay intact when a character changes discipline. Only complete,
 // unique 4+1 layouts may enter a save or replace a known-good arrangement.
 export function validBar(id:ProfessionId,bar:unknown):bar is string[]{
+  const pool=professionSkillPool(id);
   return Array.isArray(bar)&&bar.length===5&&new Set(bar).size===5&&
-    bar.every((key,index)=>PROFESSIONS[id].skills.some(s=>s.id===key&&!!s.ultimate===(index===4)));
+    bar.every((key,index)=>pool.some(s=>s.id===key&&!!s.ultimate===(index===4)));
 }
 
 export function professionBar(state:CampaignState,id:ProfessionId):readonly string[]{
@@ -21,7 +27,7 @@ export function professionBar(state:CampaignState,id:ProfessionId):readonly stri
 
 export function bindProfessionSkill(state:CampaignState,key:string,slot:number):boolean{
   const id=state.profession;
-  if(!id||!Number.isInteger(slot)||slot<0||slot>=4)return false;
+  if(!id||!Number.isInteger(slot)||slot<0||slot>4)return false;
   const bar=[...professionBar(state,id)],previous=bar.indexOf(key);
   if(previous!==-1)bar[previous]=bar[slot];
   bar[slot]=key;

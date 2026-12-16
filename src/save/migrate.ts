@@ -1,6 +1,7 @@
 import {migrateSkillSlots} from '../domain/skillSlots';
 import {isProfession,validBar} from '../domain/professionBars';
 import {PROFESSIONS} from '../data/professions';
+import {findAdvancedOrPassive} from '../data/advancedArts';
 import {normalizeGear} from '../domain/gear';
 import {combatBalance} from '../data/combatBalance';
 import {HUNT_EDITION,storyRoute,unlockedHunt} from '../data/returnHunts';
@@ -30,7 +31,7 @@ function earned(raw:unknown):Earnings{const r=obj(raw);return {xp:integer(r.xp),
 function normalizeBook(id:ClassId,raw:Fields,buildData:unknown,fallbackPoints=2){
   const book=initialBook(id),learned=totals(raw.skills);
   for(const [key,rank] of Object.entries(learned)){
-    const s=content.skills[key];if(s?.classId===id)book.skills[key]=Math.min(rank,s.maxRank);
+    const s=content.skills[key]??findAdvancedOrPassive(key);if(s?.classId===id)book.skills[key]=Math.min(rank,s.maxRank);
   }
   const slots=(v:unknown)=>migrateSkillSlots(list(v),book.skills);
   const equipped=raw.equipped??raw.equippedSkills;if(Array.isArray(equipped))book.equipped=slots(equipped);
@@ -108,6 +109,40 @@ export function restoreCampaign(raw2:unknown,raw1:unknown):CampaignState|null{
       if(isProfession(job)&&validBar(job,layout))(st.professionBars??={})[job]=[...layout];
     }
     const gear=normalizeGear(o.gear);if(gear)st.gear=gear;
+    if(o.professionBooks&&typeof o.professionBooks==='object'){
+      const pb:Record<string,{skills:Record<string,number>;builds?:Array<string[]|null>}>={};
+      for(const [k,v] of Object.entries(obj(o.professionBooks))){
+        const entry=obj(v);
+        pb[k]={skills:totals(entry.skills)};
+      }
+      if(Object.keys(pb).length)st.professionBooks=pb;
+    }
+    if(integer(o.paragonLevel)>0)st.paragonLevel=integer(o.paragonLevel);
+    if(integer(o.paragonXp)>0)st.paragonXp=integer(o.paragonXp);
+    if(o.skillRunes&&typeof o.skillRunes==='object'){
+      const sr:Record<string,string[]>={};
+      for(const [k,v] of Object.entries(obj(o.skillRunes)))sr[k]=strings(v).slice(0,3);
+      if(Object.keys(sr).length)st.skillRunes=sr;
+    }
+    if(o.customAux&&typeof o.customAux==='object'){
+      const ca:Record<string,string[]>={};
+      for(const [k,v] of Object.entries(obj(o.customAux)))ca[k]=strings(v).slice(0,3);
+      if(Object.keys(ca).length)st.customAux=ca;
+    }
+    if(isProfession(o.assistJob))st.assistJob=o.assistJob;
+    if(Array.isArray(o.codex))st.codex=strings(o.codex);
+    if(integer(o.codexShards)>0)st.codexShards=integer(o.codexShards);
+    if(o.affinity&&typeof o.affinity==='object')st.affinity=totals(o.affinity);
+    if(o.bounties&&typeof o.bounties==='object'){
+      const bo=obj(o.bounties);
+      if(str(bo.date))st.bounties={date:str(bo.date),kills:totals(bo.kills),claimed:strings(bo.claimed)};
+    }
+    if(typeof o.mealBuff==='string'&&o.mealBuff)st.mealBuff=o.mealBuff;
+    if(Array.isArray(o.titles))st.titles=strings(o.titles);
+    if(typeof o.equippedTitle==='string'&&o.equippedTitle)st.equippedTitle=o.equippedTitle;
+    if(Array.isArray(o.endlessMilestones))st.endlessMilestones=list(o.endlessMilestones).map(n=>integer(n)).filter(n=>n>0);
+    if(typeof o.quickItem==='string'&&o.quickItem)st.quickItem=o.quickItem;
+    if(Array.isArray(o.delveModifiers))st.delveModifiers=strings(o.delveModifiers).slice(0,3);
   }
   if(legacy)st.runes+=integer(obj(o.bloodstain).runes);
   st.maxFlasks=bounded(integer(o.maxFlasks,3),1,7,3);
@@ -153,6 +188,7 @@ export function restoreCampaign(raw2:unknown,raw1:unknown):CampaignState|null{
   if(typeof settings.autoExecute==='boolean')st.settings.autoExecute=settings.autoExecute;
   if(typeof settings.dangerAssist==='boolean')st.settings.dangerAssist=settings.dangerAssist;
   if(typeof settings.damageNumbers==='boolean')st.settings.damageNumbers=settings.damageNumbers;
+  if(typeof settings.autoPot==='boolean')st.settings.autoPot=settings.autoPot;
   const rawRun=obj(legacy?j.run:o.run);st.run=readRun(st,rawRun,legacy);
   const delveRecords=!legacy?readDelveRecords(o.delveRecords):undefined;
   if(delveRecords)st.delveRecords=delveRecords;

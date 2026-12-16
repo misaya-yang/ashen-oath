@@ -100,6 +100,16 @@ export class SkillSpectacle {
       else layer.image.setTexture(SKILL_SPECTACLE,PAINT[backup[cel]]);
     }else layer.image.setTexture(SKILL_SPECTACLE,PAINT[cel]);
     layer.image.setDepth(depth).setFlipX(dir<0).setVisible(false);
+    // Keep foreground painted layers additive & translucent so enemies stay crisp under big elemental VFX.
+    if(depth>=aboveActors){
+      layer.image.setBlendMode?.('ADD');
+      layer.opacity=Math.min(layer.opacity,.62);
+    }else if(cel==='phoenix'||cel==='lightning'||cel==='stars'||cel==='meteor'||cel==='verdict'||cel==='arc'||cel==='shadowCut'){
+      layer.image.setBlendMode?.('ADD');
+      layer.opacity=Math.min(layer.opacity,.78);
+    }else{
+      layer.image.setBlendMode?.('NORMAL');
+    }
     layer.taper=cel==='lightning'&&height>width;
   }
 

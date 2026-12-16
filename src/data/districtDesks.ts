@@ -51,12 +51,15 @@ export const districts:Record<string,Record<string,LocalDesk>>={
    {title:'怎么打补给包',text:'药放顺手的一边，换下来的东西留在火边。准备好了再去埋旗雪沟，别见着军医才发现药没带。'}
   ])}
 };
-export const forgeSpecialties:Record<string,{kind:ForgeKind;name:string;detail:string}>={
- sanctuary:{kind:'weapon',name:'余火开锋',detail:'索恩先看刀口和杖芯。温锻提升当前职业的武器攻击力。'},
- greyharbor:{kind:'armor',name:'钟炉补甲',detail:'佟叔用听钟的手艺找裂。护甲加固提升防御。'},
- moonquay:{kind:'flask',name:'淡水调露',detail:'鹭砂在淡水炉边调和圣露，提高每次饮用的恢复量。'},
- frostwatch:{kind:'weapon',name:'哨火回锻',detail:'冬钉在背风炉修整兵刃，提升当前职业的武器攻击力。'}
+export const forgeSpecialties:Record<string,{kind:ForgeKind;name:string;detail:string;weaponDiscount?:number;armorDiscount?:number;flaskDiscount?:number;inheritDiscount?:number;rerollCaster?:boolean;pityMult?:number;perk:string}>={
+ sanctuary:{kind:'weapon',name:'余火开锋',detail:'索恩先看刀口和杖芯。温锻提升当前职业的武器攻击力。',weaponDiscount:.15,inheritDiscount:.30,perk:'武器强化与温锻 -15%，遗物继承 -30% 炉铁'},
+ greyharbor:{kind:'armor',name:'钟炉补甲',detail:'佟叔用听钟的手艺找裂。护甲加固提升防御。',armorDiscount:.15,perk:'防具强化与护甲加固 -15%'},
+ moonquay:{kind:'flask',name:'淡水调露',detail:'鹭砂在淡水炉边调和圣露，提高每次饮用的恢复量。',flaskDiscount:.20,rerollCaster:true,perk:'圣露调和 -20%，词条重铸偏重法系/星辉'},
+ frostwatch:{kind:'weapon',name:'哨火回锻',detail:'冬钉在背风炉修整兵刃，提升当前职业的武器攻击力。',pityMult:1.25,perk:'遗物强化失败保底进度 +25%'}
 };
+export function townForgeBonus(town:string){
+ return forgeSpecialties[town]??forgeSpecialties.sanctuary;
+}
 const hostArt:Record<string,{texture:string;path:string}>={scribe:{texture:'npc:scribe',path:'assets/world/gray-scribe.webp'},pilot:{texture:'npc:pilot',path:'assets/world/moon-pilot.webp'},standard:{texture:'npc:standard',path:'assets/world/snow-standard.webp'}};
 export function districtDesk(town:string,id:string):LocalDesk|undefined{return districts[town]?.[id];}
 export function townResidentName(town:string,id:string){return districtDesk(town,id)?.name??content.npcs[id]?.name??id;}

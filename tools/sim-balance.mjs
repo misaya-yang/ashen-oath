@@ -1,0 +1,82 @@
+// Compare equal-level builds through the same key sampler and fixed ticks as the game.
+import assert from 'node:assert/strict';
+import {createServer} from 'vite';
+const server=await createServer({configFile:false,logLevel:'error',server:{middlewareMode:true,watch:null,ws:false,hmr:false},appType:'custom',optimizeDeps:{noDiscovery:true}});
+try{
+  const load=name=>server.ssrLoadModule('/src/'+name+'.ts');
+  const {Campaign}=await load('domain/Campaign');
+  const {advancedSkillsFor}=await load('data/advancedArts');
+  const {content}=await load('data/content');
+  const {CombatSystem}=await load('game/combat/CombatSystem');
+  const {InputController}=await load('game/combat/bindings');
+  const level=25,paths=['swordsman','mage','paladin','assassin','guardian','priest','elementalist'];
+  const dungeon=Object.values(content.dungeons).filter(d=>d.boss&&!d.side)
+    .sort((a,b)=>Math.abs(a.level-level)-Math.abs(b.level-level))[0];
+  const boss=content.bosses[dungeon.boss];
+  const slots=['KeyU','KeyI','KeyO','KeyP'];
+  function loadout(path){
+    const job=!['swordsman','mage'].includes(path);
+    const c=Campaign.newGame(path==='mage'||path==='elementalist'?'mage':'swordsman','standard',null);
+    c.state.level=level;
+    if(job)assert(c.switchProfession(path));
+    c.state.books[c.state.classId].points=level+1;
+    for(const [i,s] of advancedSkillsFor(path).filter(s=>s.level<=level).entries()){
+      assert(job?c.learnProfessionSkill(s.id):c.learn(s.id),s.id);
+      assert(job?c.bindProfessionSkill(s.id,i):c.equipSkill(s.id,i),s.id);
+    }
+    return c.getLoadout();
+  }
+  function fight(path,seed,burst,live=false){
+    const player=loadout(path);
+    // Isolate rotation from AI variance. Keep boss body, guard and damage rules.
+    const definition=live?boss:{...boss,graph:undefined,moves:[],speed:0,phaseGate:false,
+      hp:burst?boss.hp:1000000,poise:burst?boss.poise:1000000};
+    const sim=new CombatSystem({player,seed,difficulty:'standard',width:1600,spawn:{x:630,y:445},
+      enemies:[{definition,id:'chief',pack:0,x:725,y:445}]});
+    const input=new InputController(new EventTarget()),p=sim.player,e=sim.enemies[0];
+    if(burst){e.poise=0;e.stagger=e.statuses.bossCollapse=e.statuses.opening=4.5;}
+    let next=0,until=0,held='',hits=0,frames=0;
+    const casts=new Set();
+    for(let i=0;i<(burst?270:1200);i++){
+      if(i>=until&&held){input.setKey(held,false);held='';}
+      const dx=e.x-p.x,turn=dx*p.dir<0;
+      if(live){
+        input.setKey('KeyS',e.y-p.y>18);input.setKey('KeyW',p.y-e.y>18);
+      }
+      input.setKey('KeyD',dx>100||turn&&dx>0);input.setKey('KeyA',dx< -100||turn&&dx<0);
+      if(i>=next&&!held&&!sim.snapshot.hitstop&&Math.abs(dx)<150){
+        const chain=sim.snapshot.chainWindow?.skillId;
+        const idx=slots.findIndex((_,j)=>chain?player.equipped[j]===chain:!(p.cooldowns[player.equipped[j]]>0));
+        const key=idx<0?'KeyJ':slots[idx];
+        if(!p.action||p.action.phase==='recovery'||chain&&p.action.elapsed>=.17){
+          input.setKey(key,true);held=key;
+          const art=idx<0?null:player.skillDefinitions.find(s=>s.id===player.equipped[idx]);
+          until=i+(art?.effect==='hold-release'?Math.ceil(60*art.duration)+3:1);
+          next=i+6;
+        }
+      }
+      sim.update(1/60,input.sample());frames++;
+      for(const ev of sim.drainEvents()){
+        if(ev.type==='action'&&ev.phase==='start'&&ev.actorId==='player')casts.add(ev.moveId);
+        if(ev.type==='hit'&&ev.targetId===e.uid)hits++;
+      }
+      if(live&&(e.dead||p.dead))break;
+    }
+    const damage=e.maxHp-e.hp;
+    assert(hits&&damage>0,path);
+    if(!burst&&!live)assert(slots.every((_,i)=>casts.has(player.equipped[i])),path+' '+[...casts]);
+    if(live)process.stdout.write(`${path.padEnd(14)} ${(frames/60).toFixed(2)}s | dealt ${damage} | received ${p.maxHp-p.hp} | ${hits} hits | ${e.dead?'win':p.dead?'loss':'timeout'}\n`);
+    input.dispose();sim.dispose();
+    return damage;
+  }
+  const seeds=[1,7,19,37,73];
+  const rows=paths.map(path=>({path,dps:seeds.reduce((n,s)=>n+fight(path,s,false),0)/seeds.length/20,
+    burst:Math.max(...seeds.map(s=>fight(path,s,true)))}));
+  const mean=rows.reduce((n,r)=>n+r.dps,0)/rows.length;
+  process.stdout.write(`Lv.${level} | Rank 1 U/I/O/P + J | 20s wall clock | 4.5s opening | ${boss.name} Lv.${dungeon.level} HP ${boss.hp}\n`);
+  for(const {path,dps,burst} of rows)process.stdout.write(`${path.padEnd(14)} ${dps.toFixed(1)} DPS ${(100*(dps/mean-1)).toFixed(1)}% | ${burst} (${(100*burst/boss.hp).toFixed(1)}%)\n`);
+  process.stdout.write('Live boss AI | seed 19 | same rotation with lane tracking | 20s cap\n');
+  for(const path of paths)fight(path,19,false,true);
+  assert(rows.every(r=>Math.abs(r.dps/mean-1)<=.15),'DPS spread > 15%');
+  assert(rows.every(r=>r.burst<=boss.hp*.55),'Opening damage > 55%');
+}finally{await server.close();}

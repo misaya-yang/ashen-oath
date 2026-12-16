@@ -17,7 +17,7 @@ export interface Arena {
   emit(type:CombatEvent['type'],data:Omit<CombatEvent,'type'|'id'|'time'>):void;
 }
 export interface Action {
-  manual?:boolean; executionFinale?:boolean; lastContact?:number; refundsOnHit?:boolean;
+  manual?:boolean; executionFinale?:boolean; cancelled?:boolean; lastContact?:number; refundsOnHit?:boolean;
   motion:Motion; age:number; startedAt:number; direction:Direction; start:Vec3; target:Vec3; hit:boolean; released:boolean;
   follow?:import('./ClassFollows').FollowResult;
   targetUid?:string; variant?:'compact'|'ember-trap'|'ash-step-depth'|'rime-fence'|'storm-lance-down'|'lamp-pursuit'|'lamp-pursuit-turn';

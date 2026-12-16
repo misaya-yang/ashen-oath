@@ -23,9 +23,33 @@ export interface BladeTrailSpec {
 }
 
 const SWORD_TRAILS: Record<string, BladeTrailSpec> = {
-  // Ground J uses the rendered hand and tip, below. A pre-baked crescent
-  // leaves its release point when the player moves, and the sixth one used
-  // to plant a crater even when nothing was struck.
+  // Blazing multi-layered tapered crescent ribbons for all 6 ground slashes.
+  ground_1: {
+    startAngleDeg: -125, endAngleDeg: 52, radiusX: 142, radiusY: 66, offsetX: 30, offsetY: -60,
+    thickness: 28, primaryColor: 0xffb86c, coreColor: 0xffffff, glowColor: 0xf97316, duration: 0.16,
+  },
+  ground_2: {
+    startAngleDeg: 112, endAngleDeg: -72, radiusX: 152, radiusY: 74, offsetX: 32, offsetY: -62,
+    thickness: 32, primaryColor: 0x38bdf8, coreColor: 0xffffff, glowColor: 0x818cf8, duration: 0.17,
+  },
+  ground_3: {
+    startAngleDeg: -14, endAngleDeg: 14, radiusX: 178, radiusY: 36, offsetX: 42, offsetY: -60,
+    thickness: 30, primaryColor: 0x60a5fa, coreColor: 0xffffff, glowColor: 0x38e8ff, duration: 0.17,
+    isThrust: true,
+  },
+  ground_4: {
+    startAngleDeg: 138, endAngleDeg: -102, radiusX: 162, radiusY: 128, offsetX: 34, offsetY: -78,
+    thickness: 38, primaryColor: 0xfbbf24, coreColor: 0xffffff, glowColor: 0xf97316, duration: 0.21,
+  },
+  ground_5: {
+    startAngleDeg: -156, endAngleDeg: 108, radiusX: 170, radiusY: 78, offsetX: 28, offsetY: -64,
+    thickness: 38, primaryColor: 0xfb7185, coreColor: 0xffffff, glowColor: 0xa855f7, duration: 0.20,
+  },
+  ground_6: {
+    startAngleDeg: -152, endAngleDeg: 88, radiusX: 198, radiusY: 130, offsetX: 40, offsetY: -70,
+    thickness: 52, primaryColor: 0xf43f5e, coreColor: 0xfef08a, glowColor: 0xf97316, duration: 0.28,
+    isSlam: true, isFlame: true,
+  },
   air_1: {
     startAngleDeg: -130, endAngleDeg: 55, radiusX: 128, radiusY: 68, offsetX: 24, offsetY: -56,
     thickness: 26, primaryColor: 0x38e8ff, coreColor: 0xffffff, glowColor: 0x6366f1, duration: 0.19,
@@ -60,11 +84,6 @@ const SWORD_TRAILS: Record<string, BladeTrailSpec> = {
   riposte: {
     startAngleDeg:-126,endAngleDeg:44,radiusX:103,radiusY:49,offsetX:31,offsetY:-57,
     thickness:15,primaryColor:0xefc57e,coreColor:0xffebc2,glowColor:0x87b2bd,duration:.14,
-  },
-  boss_execute: {
-    startAngleDeg: -155, endAngleDeg: 75, radiusX: 220, radiusY: 132, offsetX: 44, offsetY: -76,
-    thickness: 54, primaryColor: 0xfbbf24, coreColor: 0xffffff, glowColor: 0xf43f5e, duration: 0.34,
-    isSlam: true,
   },
   cinder_slash: {
     startAngleDeg: -145, endAngleDeg: 85, radiusX: 196, radiusY: 122, offsetX: 42, offsetY: -70,
@@ -177,6 +196,74 @@ const SWORD_TRAILS: Record<string, BladeTrailSpec> = {
     isSlam: true, isFlame: true,
   },
 };
+
+const JOB_PALETTE: Record<string, [number, number, number]> = {
+  paladin: [0xffc977, 0xffffff, 0xf97316],
+  assassin: [0xc084fc, 0xffffff, 0xf43f5e],
+  guardian: [0xfde68a, 0xffffff, 0x38bdf8],
+  priest: [0xfb7185, 0xfef08a, 0xea580c],
+  elementalist: [0x38e8ff, 0xffffff, 0xa855f7],
+  swordsman: [0xfb923c, 0xffffff, 0xf43f5e],
+  mage: [0x60a5fa, 0xffffff, 0xc084fc],
+};
+
+function resolveTrailSpec(moveId: string, kind?: string, element?: string, beat = 0): BladeTrailSpec | undefined {
+  const direct = SWORD_TRAILS[moveId];
+  if (direct) return direct;
+  const prefix = moveId.split('_')[0];
+  const [primary, core, glow] =
+    element === 'fire' ? [0xf97316, 0xfef08a, 0xf43f5e]
+    : element === 'frost' || element === 'ice' ? [0x38e8ff, 0xffffff, 0x3b82f6]
+    : element === 'lightning' ? [0xc084fc, 0xffffff, 0x38e8ff]
+    : JOB_PALETTE[prefix] ?? [0xfbbf24, 0xffffff, 0xf97316];
+  const normalMatch = moveId.match(/_normal_(\d+)$/);
+  if (normalMatch) {
+    const idx = Number(normalMatch[1]);
+    const reverse = idx % 2 === 0;
+    const heavy = (prefix === 'guardian' || prefix === 'priest') ? idx >= 4 : prefix === 'assassin' ? idx >= 5 : idx >= 6;
+    const reach = prefix === 'assassin' ? 132 : prefix === 'priest' ? 176 : 156;
+    if (heavy) {
+      return {
+        startAngleDeg: -152, endAngleDeg: 88, radiusX: reach + 34, radiusY: 122, offsetX: 38, offsetY: -68,
+        thickness: prefix === 'priest' || prefix === 'guardian' ? 54 : 46,
+        primaryColor: primary, coreColor: core, glowColor: glow, duration: 0.26, isSlam: true, isFlame: prefix === 'paladin' || prefix === 'priest',
+      };
+    }
+    return {
+      startAngleDeg: reverse ? 118 : -132, endAngleDeg: reverse ? -76 : 58,
+      radiusX: reach + idx * 6, radiusY: idx === 3 ? 118 : 74, offsetX: 32, offsetY: idx === 3 ? -76 : -62,
+      thickness: prefix === 'guardian' || prefix === 'priest' ? 40 : 30,
+      primaryColor: primary, coreColor: core, glowColor: glow, duration: 0.17,
+    };
+  }
+  if (kind === 'body-flurry') {
+    const reverse = beat % 2 === 1;
+    return {
+      startAngleDeg: reverse ? 135 : -142, endAngleDeg: reverse ? -85 : 68,
+      radiusX: 168 + (beat % 3) * 14, radiusY: 88 + (beat % 2) * 26, offsetX: 38, offsetY: -64,
+      thickness: 38 + Math.min(18, beat * 3), primaryColor: primary, coreColor: core, glowColor: glow, duration: 0.18,
+    };
+  }
+  if (kind === 'steerable-chain' || kind === 'dash') {
+    return {
+      startAngleDeg: -16, endAngleDeg: 16, radiusX: 235, radiusY: 48, offsetX: 52, offsetY: -62,
+      thickness: 44, primaryColor: primary, coreColor: core, glowColor: glow, duration: 0.22, isThrust: true,
+    };
+  }
+  if (kind === 'hold-release' || kind === 'air-plunge-combo' || kind === 'stance-counter') {
+    return {
+      startAngleDeg: -162, endAngleDeg: 96, radiusX: 245, radiusY: 146, offsetX: 46, offsetY: -72,
+      thickness: 58, primaryColor: primary, coreColor: core, glowColor: glow, duration: 0.32, isSlam: true, isFlame: element === 'fire',
+    };
+  }
+  if (kind === 'body-grab') {
+    return {
+      startAngleDeg: -145, endAngleDeg: 145, radiusX: 190, radiusY: 112, offsetX: 32, offsetY: -54,
+      thickness: 48, primaryColor: primary, coreColor: core, glowColor: glow, duration: 0.28, isSlam: true,
+    };
+  }
+  return undefined;
+}
 
 const SLICE_ANGLES: Record<string, number> = {
   ground_1: -18,
@@ -419,11 +506,32 @@ export class ImpactVfxPool {
       this.spawnFlare(edge,y-height,reducedFlash?36:53,0xffde9d,.105,-28*dir,true);
     }
 
-    // 2. Tapered Crescent Blade Trails & Mage Elemental Cast Bursts on strike/release!
-    if (effectsOn && e.actorId === 'player' && e.type === 'action' && (e.phase === 'strike' || e.phase === 'release') && e.moveId) {
-      // A caster's ranged execution already has a beam and a target flare.
-      const spec = e.kind==='beam'?undefined:SWORD_TRAILS[e.moveId];
-      if (spec) {
+    // 2. Tapered Crescent Blade Trails & Mage Elemental Cast Bursts on strike/release/volley!
+    if (effectsOn && e.actorId === 'player' && e.type === 'action' && (e.phase === 'strike' || e.phase === 'release' || e.phase === 'volley') && e.moveId) {
+      const beat = Number(e.data?.beat ?? 0);
+      const spec = e.kind === 'beam' || e.moveId === 'boss_execute' ? undefined : resolveTrailSpec(e.moveId, e.kind, e.element, beat);
+      if (e.moveId === 'boss_execute' && e.kind === 'execute') {
+        const tx = e.targetX ?? x + dir * 88;
+        const ty = e.targetY ?? y;
+        const tpy = ty - z - 74;
+        const finale = e.data?.finale === true;
+        this.dimmerAlpha = Math.max(this.dimmerAlpha, reducedFlash ? 0.28 : finale ? 0.58 : 0.46);
+        this.spawnSlice(tx, tpy, -34 * dir, finale ? 440 : 340, finale ? 38 : 28, 0xfbbf24, 0.30);
+        this.spawnSlice(tx, tpy, 38 * dir, finale ? 400 : 310, finale ? 34 : 24, 0xf43f5e, 0.28);
+        this.spawnFlare(tx, tpy, finale ? 138 : 106, 0xfef08a, 0.22, -18 * dir, true);
+        this.spawnRing(tx, ty, finale ? 290 : 230, 0xfbbf24, 0.44, true);
+        this.spawnFracture(tx, ty, finale ? 240 : 185, 0xf43f5e);
+        this.spawnSparks(tx, ty, 64, dir, reducedFlash ? 16 : finale ? 42 : 28, 0xfbbf24, 0xf43f5e);
+        this.spawnCallout(tx, tpy - 72, finale ? '压轴处决!' : '处决!', 0xfde047, finale ? 34 : 29);
+      }
+      if(e.kind==='air-plunge-combo'||e.kind==='body-grab'){
+        const hue=e.element==='frost'?0x7ce6ff:e.element==='fire'?0xff8147:0xffd58c;
+        this.spawnRing(x,y,196,hue,.34,true);
+        this.spawnFracture(x,y,167,hue);
+        this.spawnSparks(x,y,6,dir,reducedFlash?9:23,hue,0xffe0a0);
+      }else if(e.kind==='steerable-chain'){
+        this.spawnSlice(x+dir*96,py-51,dir*(beat%2?8:-8),267,16,0xded1ff,.19);
+      }else if (spec) {
         this.spawnTrail(x, y, z, dir, spec);
         if (spec.isFlame) {
           this.spawnEmbers(x + dir * 68, y, z + 46, dir, reducedFlash ? 8 : 20);
@@ -432,7 +540,7 @@ export class ImpactVfxPool {
           this.spawnRing(x + dir * 56, y, 175, spec.primaryColor, 0.36, true);
           this.spawnFracture(x + dir * 56, y, 145, spec.primaryColor);
         }
-      } else if (!paintProfessionCast && e.moveId!=='hearth_pillar' && e.element && ['fire', 'frost', 'ice', 'lightning', 'arcane'].includes(e.element)) {
+      } else if (e.moveId!=='hearth_pillar' && e.element && ['fire', 'frost', 'ice', 'lightning', 'arcane'].includes(e.element)) {
         // Mage spell cast muzzle flare, elemental ring, and sparks
         const isFire = e.element === 'fire';
         const isFrost = e.element === 'frost' || e.element === 'ice';
@@ -440,11 +548,37 @@ export class ImpactVfxPool {
         const colA = isFire ? 0xf97316 : isFrost ? 0x38e8ff : isBolt ? 0xc084fc : 0xe879f9;
         const colB = isFire ? 0xfef08a : isFrost ? 0xe0f2fe : 0x38e8ff;
         const isBigSpell = !['mage_spark', 'mage_twin', 'mage_orb', 'cinder_bolt', 'rime_bolt'].includes(e.moveId);
-        this.spawnFlare(x + dir * 44, py - 62, isBigSpell ? 64 : 42, colA, isBigSpell ? 0.14 : 0.10, -20 * dir);
-        this.spawnSparks(x + dir * 42, y, z + 58, dir, reducedFlash ? 5 : isBigSpell ? 14 : 8, colA, colB);
+        this.spawnFlare(x + dir * 44, py - 62, isBigSpell ? 72 : 46, colA, isBigSpell ? 0.16 : 0.11, -20 * dir);
+        this.spawnSparks(x + dir * 42, y, z + 58, dir, reducedFlash ? 6 : isBigSpell ? 16 : 9, colA, colB);
         if (isFire && isBigSpell) this.spawnEmbers(x + dir * 64, y, z + 44, dir, reducedFlash ? 6 : 16);
-        if (isBigSpell) {
-          this.spawnRing(x + dir * 40, y, 160, colA, 0.34, true);
+        if (isBigSpell && !paintProfessionCast) {
+          this.spawnRing(x + dir * 40, y, 165, colA, 0.34, true);
+        }
+      }
+    }
+
+    // 2a. Enemy & Boss Melee/Charge/Slam weapon cleave arcs (so sprites visually cleave the air instead of just tilting!)
+    if (effectsOn && e.actorId && e.actorId !== 'player' && e.type === 'action' && (e.phase === 'strike' || e.phase === 'active')) {
+      const k = e.kind ?? '';
+      if (k === 'melee' || k === 'combo' || k === 'charge' || k === 'slam' || k === 'sweep' || k === 'overhead' || k === 'lunge') {
+        const heavy = e.heavy === true || k === 'slam' || k === 'overhead' || e.data?.boss === true;
+        const col = e.data?.unparryable === true ? 0xf43f5e : heavy ? 0xf59e0b : 0xfb923c;
+        this.spawnTrail(x, y, z, dir, {
+          startAngleDeg: k === 'charge' || k === 'lunge' ? -18 : -140,
+          endAngleDeg: k === 'charge' || k === 'lunge' ? 18 : 74,
+          radiusX: heavy ? 175 : 118,
+          radiusY: k === 'charge' || k === 'lunge' ? 40 : heavy ? 112 : 68,
+          offsetX: heavy ? 34 : 20,
+          offsetY: heavy ? -84 : -58,
+          thickness: heavy ? 34 : 20,
+          primaryColor: col,
+          coreColor: 0xfff7ed,
+          glowColor: 0x991b1b,
+          duration: heavy ? 0.22 : 0.15,
+          isThrust: k === 'charge' || k === 'lunge',
+        });
+        if (k === 'slam' || k === 'overhead') {
+          this.spawnRing(x + dir * 52, y, heavy ? 148 : 96, col, 0.28, heavy);
         }
       }
     }
@@ -464,27 +598,25 @@ export class ImpactVfxPool {
         this.spawnSparks(x, y, 42, dir, reducedFlash ? 12 : 28, 0x38e8ff, 0xe879f9);
       } else if (e.phase === 'volley') {
         this.dimmerAlpha = Math.max(this.dimmerAlpha, reducedFlash ? 0.24 : 0.46);
-        if(paintProfessionCast)return;
         const beat = Number(e.data?.beat ?? 0);
         const angles = [-32, 26, -58, 44];
         this.spawnSlice(
           x + ((beat % 2 === 0 ? 1 : -1) * 48),
           py - 72 + ((beat % 3) - 1) * 24,
           angles[beat % angles.length],
-          360,
-          24,
+          paintProfessionCast ? 310 : 380,
+          paintProfessionCast ? 20 : 26,
           beat % 2 === 0 ? 0xe879f9 : 0x38e8ff,
           0.26
         );
         this.spawnRing(x, y, 260, 0x38e8ff, 0.34, false);
       } else if (e.phase === 'finisher') {
-        this.dimmerAlpha = reducedFlash ? 0.16 : 0.36;
-        if(paintProfessionCast)return;
-        this.spawnSlice(x, py - 78, -22, 520, 38, 0xe879f9, 0.36);
-        this.spawnSlice(x, py - 78, 28, 480, 34, 0x38e8ff, 0.34);
-        this.spawnRing(x, y, 390, 0xe879f9, 0.52, true);
-        this.spawnFracture(x, y, 290, 0xe879f9);
-        this.spawnSparks(x, y, 58, dir, reducedFlash ? 18 : 44, 0xe879f9, 0x38e8ff);
+        this.dimmerAlpha = reducedFlash ? 0.20 : 0.46;
+        this.spawnSlice(x, py - 78, -22, 540, 40, 0xe879f9, 0.38);
+        this.spawnSlice(x, py - 78, 28, 500, 36, 0x38e8ff, 0.36);
+        this.spawnRing(x, y, 400, 0xe879f9, 0.54, true);
+        this.spawnFracture(x, y, 300, 0xe879f9);
+        this.spawnSparks(x, y, 58, dir, reducedFlash ? 20 : 48, 0xe879f9, 0x38e8ff);
       }
     }
 
@@ -499,46 +631,48 @@ export class ImpactVfxPool {
       const isCrit = e.data?.crit === true;
       const fromPlayer = e.actorId === 'player';
 
-      if (effectsOn && e.data?.secondary !== true) {
+      const isSecondary = e.data?.secondary === true;
+      const isCounter = e.data?.counterHit === true;
+      if (effectsOn) {
         const matKey = blocked ? 'metal' : String(e.data?.material ?? 'flesh');
         const [matA, matB] = MATERIAL_COLORS[matKey] ?? [0x38e8ff, 0xffffff];
-        const primary = blocked ? 0x93c5fd : broken ? 0xfb923c : isCrit ? 0xfde047 : e.element === 'fire' ? 0xf97316 : e.element === 'lightning' ? 0xc084fc : e.element === 'frost' || e.element === 'ice' ? 0x38e8ff : matA;
-        const secondary = blocked ? 0xffffff : broken ? 0xfde047 : matB;
+        const primary = blocked ? 0x93c5fd : broken ? 0xfb923c : isCounter ? 0xff7b3b : isCrit ? 0xfde047 : e.element === 'fire' ? 0xf97316 : e.element === 'lightning' ? 0xc084fc : e.element === 'frost' || e.element === 'ice' ? 0x38e8ff : matA;
+        const secondary = blocked ? 0xffffff : broken || isCrit ? 0xfef08a : matB;
 
-        const baseCount = isFinisher ? 18 : isHeavy ? 12 : 7;
-        const count = reducedFlash ? Math.max(3, Math.round(baseCount * 0.5)) : baseCount;
+        const baseCount = isSecondary ? 6 : isFinisher ? 26 : isHeavy || isCrit || isCounter ? 17 : 11;
+        const count = reducedFlash ? Math.max(4, Math.round(baseCount * 0.55)) : baseCount;
         this.spawnSparks(x, y, z, blocked ? -dir : dir, count, primary, secondary);
 
         const moveAngle = (SLICE_ANGLES[e.moveId ?? ''] ?? -28) * dir;
+        const scaleMult = isSecondary ? 0.62 : 1;
         const flareRadius = Math.max(
-          34,
-          (feel?.sparkPx ? feel.sparkPx * 0.44 : isFinisher ? 74 : isHeavy ? 56 : 38) * (reducedFlash ? 0.72 : 1)
+          42 * scaleMult,
+          (feel?.sparkPx ? feel.sparkPx * 0.56 : isFinisher ? 96 : isHeavy || isCounter || isCrit ? 72 : 52) * scaleMult * (reducedFlash ? 0.72 : 1)
         );
         this.spawnFlare(
           x, py, flareRadius, primary,
-          isFinisher ? 0.14 : isHeavy ? 0.115 : 0.09,
+          isFinisher ? 0.17 : isHeavy || isCrit || isCounter ? 0.14 : 0.115,
           moveAngle
         );
 
         if (fromPlayer || isHeavy) {
           this.spawnSlice(
             x, py, moveAngle,
-            isFinisher ? 190 : isHeavy ? 142 : 98,
-            isFinisher ? 20 : isHeavy ? 15 : 10,
+            (isFinisher ? 235 : isHeavy || isCounter || isCrit ? 175 : 122) * scaleMult,
+            (isFinisher ? 24 : isHeavy || isCounter || isCrit ? 18 : 13) * scaleMult,
             primary,
-            isFinisher ? 0.16 : 0.11
+            isFinisher ? 0.19 : 0.135
           );
-          if (isFinisher || broken) {
-            // Cross X-slash for visceral finisher / break confirmation!
-            this.spawnSlice(x, py, moveAngle + 76, 162, 16, secondary, 0.14);
+          if ((isFinisher || broken || isCounter || isCrit) && !isSecondary) {
+            this.spawnSlice(x, py, moveAngle + 76, 185, 18, secondary, 0.16);
           }
         }
 
-        if (broken || feelKey === 'slam' || feelKey === 'finisher' || feelKey === 'ultimate') {
+        if ((broken || isCounter || isCrit || feelKey === 'slam' || feelKey === 'finisher' || feelKey === 'ultimate') && !isSecondary) {
           const groundY = e.targetY ?? y;
-          this.spawnRing(x, groundY, broken ? 190 : feelKey === 'finisher' ? 165 : 155, primary, 0.38, true);
+          this.spawnRing(x, groundY, broken ? 210 : feelKey === 'finisher' || feelKey === 'ultimate' ? 185 : 135, primary, 0.36, broken || isFinisher);
           if (feelKey === 'slam' || feelKey === 'finisher' || broken) {
-            this.spawnFracture(x, groundY, broken ? 175 : 145, primary);
+            this.spawnFracture(x, groundY, broken ? 190 : 155, primary);
           }
         }
       }
@@ -831,13 +965,28 @@ export class ImpactVfxPool {
       if (!f.active) continue;
       f.age += dt;
       if(f.age>=f.life||!effectsOn){f.active=false;f.paint?.setVisible(false);continue;}
-      const t=f.age/f.life,extent=f.radius*(1.25+.85*Math.min(1,t*7));
+      const t=f.age/f.life,extent=f.radius*(1.25+.85*Math.min(1,t*7)),fade=(1-t)*(1-t)*soft;
       f.paint?.setVisible(true).setPosition(f.x,f.y-3).setFlipX(f.seed%2===0)
         .setRotation((f.seed%3-1)*.14).setDisplaySize(extent,extent*.48)
-        .setAlpha((1-t)*(1-t)*soft*.89);
+        .setAlpha(fade*.31);
+      // Taper the ember core into the stone grain.
+      const rays = 7;
+      for (let r = 0; r < rays; r++) {
+        const ang = (r / rays) * Math.PI * 2 + (f.seed % 5) * 0.37;
+        const len = f.radius * (0.62 + ((r * 37 + f.seed) % 10) * 0.05) * Math.min(1, t * 8);
+        const mx = f.x + Math.cos(ang + 0.14) * len * 0.52;
+        const my = f.y + Math.sin(ang + 0.14) * len * 0.22;
+        const ex = f.x + Math.cos(ang) * len;
+        const ey = f.y + Math.sin(ang) * len * 0.42;
+        groundGfx.lineStyle(2.2, 0x211821, fade * 0.46);
+        groundGfx.lineBetween(f.x, f.y, mx, my);
+        groundGfx.lineBetween(mx, my, ex, ey);
+        groundGfx.lineStyle(1.05, f.color, fade * 0.42);
+        groundGfx.lineBetween(f.x, f.y, mx, my);
+      }
     }
 
-    // 2. Recycled ground dust follows the expanding contact wave.
+    // 2. Crisp ground shockwave ellipses + optional painted dust plume.
     for (let i = 0; i < MAX_RINGS; i++) {
       const r = this.rings[i];
       if (!r.active) continue;
@@ -846,11 +995,18 @@ export class ImpactVfxPool {
       const t = r.age / r.life;
       const ease = 1 - Math.pow(1 - t, 3);
       r.radius = 16 + (r.maxRadius - 16) * ease;
-      const alpha = (1 - t) * 0.90 * soft;
+      const alpha = Math.pow(1 - t, 1.2) * 0.92 * soft;
       if(r.plume){
         r.plume.setVisible(true).setPosition(r.x,r.y).setTint(r.color)
-          .setDisplaySize(r.radius*2.1,r.radius*(r.doubleRing?.63:.46))
-          .setAlpha(alpha*(r.doubleRing?.92:.69));
+          .setDisplaySize(r.radius*2.0,r.radius*(r.doubleRing?.60:.44))
+          .setAlpha(alpha*(r.doubleRing?.68:.48));
+      }
+      groundGfx.lineStyle(Math.max(1.8, (1 - t) * (r.doubleRing ? 6.2 : 3.8)), r.color, alpha * 0.92);
+      groundGfx.strokeEllipse(r.x, r.y, r.radius * 2, r.radius * 0.72);
+      if (r.doubleRing) {
+        const inner = r.radius * 0.68;
+        groundGfx.lineStyle(Math.max(1.2, (1 - t) * 2.8), 0xffffff, alpha * 0.78);
+        groundGfx.strokeEllipse(r.x, r.y, inner * 2, inner * 0.72);
       }
     }
 
@@ -1013,11 +1169,11 @@ export class ImpactVfxPool {
       const angle=spec.isThrust?0:tr.dir*((spec.startAngleDeg+spec.endAngleDeg)*.5*DEG2RAD+
         (reverse?-1:1)*(sweep-.52)*1.12);
       const height=spec.isThrust?spec.thickness*1.45:spec.radiusY*1.98;
-      tr.paint.setVisible(true).setFlip(tr.dir<0,!spec.isThrust&&reverse)
+      // Layer painted texture additively as soft texture accent — never suppress the crisp crescent ribbon below!
+      tr.paint.setVisible(true).setBlendMode?.(Phaser.BlendModes.ADD).setFlip(tr.dir<0,!spec.isThrust&&reverse)
         .setPosition(cx+tr.dir*reach*(spec.isThrust?.36+.18*sweep:.21),cy+(reverse?-1:1)*height*(sweep-.50)*.19)
         .setDisplaySize(reach*(spec.isThrust?1.34:1.83)*(.83+.23*sweep),height).setRotation(angle)
-        .setTint(spec.isFlame?0xff9955:spec.coreColor).setAlpha(Math.min(1,alpha*1.25));
-      return;
+        .setTint(spec.isFlame?0xff9955:spec.primaryColor).setAlpha(Math.min(.52,alpha*.46));
     }
     if (spec.isThrust) {
       const len = spec.radiusX * (0.65 + Math.min(1, t * 3.2) * 0.45);

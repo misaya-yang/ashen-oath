@@ -3,7 +3,7 @@ import {auxiliaryControls} from '../../data/auxiliaryArts';
 import {dialogTabStops} from '../../shared/dialogFocus';
 import { EMPTY_INPUT, type InputFrame, type CombatInputEdge, type PadInputLoss } from '../../shared/types';
 
-export type UiCommand='interact'|'inventory'|'skills'|'map'|'pause'|'reset';
+export type UiCommand='interact'|'inventory'|'skills'|'map'|'pause'|'reset'|'quickItem'|'assist';
 export const BINDINGS={
   left:['KeyA','PadLeft','TouchLeft'],right:['KeyD','PadRight','TouchRight'],up:['KeyW','PadUp','TouchUp'],down:['KeyS','PadDown','TouchDown'],
   light:['KeyJ','MouseLight','PadLight','TouchLight'],heavy:['MouseHeavy'],jump:['Space','PadJump','TouchJump'],
@@ -12,7 +12,7 @@ export const BINDINGS={
   slot3:['KeyP','PadSlot3','TouchSlot3'],slot4:['KeyG','PadSlot4','TouchSlot4'],
   slot5:['Digit1','PadSlot5','TouchSlot5'],slot6:['Digit2','PadSlot6','TouchSlot6'],slot7:['Digit3','PadSlot7','TouchSlot7'],
   interact:['KeyE','PadInteract','TouchInteract'],inventory:['KeyB'],skills:['KeyN'],map:['Tab','PadMap'],
-  pause:['Escape','PadPause'],reset:['KeyT']
+  pause:['Escape','PadPause'],reset:['KeyT'],quickItem:['KeyR'],assist:['KeyH','PadL3']
 } as const;
 export type Control=keyof typeof BINDINGS;
 export const skillControls=['slot0','slot1','slot2','slot3','slot4',...auxiliaryControls] as const;
@@ -25,7 +25,7 @@ export const keyLabel=(code:string)=>code.startsWith('Key')?code.slice(3):code.s
   ({Space:'空格',ShiftLeft:'左 Shift',ShiftRight:'右 Shift',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→'} as Record<string,string>)[code]??code;
 const isCommandDirection=(control:Control):control is CommandDirection=>
   control==='up'||control==='down'||control==='left'||control==='right';
-const ui=new Set<Control>(['interact','inventory','skills','map','pause','reset']);
+const ui=new Set<Control>(['interact','inventory','skills','map','pause','reset','quickItem','assist']);
 // These defaults move only when an existing player's explicit choice occupies
 // them. Awakening is never silently relocated to Space.
 const displaced:Partial<Record<KeyboardControl,readonly string[]>>={
@@ -349,7 +349,9 @@ export class InputController {
     // The tap latch preserves a quick release between samples, not a direction
     // when both sides are still held. Edge chords keep their own arrival order.
     const axis=(positive:boolean,negative:boolean,tap:number)=>positive||negative?Number(positive)-Number(negative):tap;
-    const frame={...this.edges,...(this.active('dodge')?{dodgeHeld:true}:{}),...(this.events.length?{events:this.events}:{}),...(this.padLost.length?{padLost:this.padLost}:{}),x:axis(right,left,this.tapX),
+    let heldSlots=0;
+    for(let i=0;i<skillControls.length;i++)if(this.active(skillControls[i]))heldSlots|=1<<i;
+    const frame={...this.edges,...(heldSlots?{heldSlots}:{}),...(this.active('dodge')?{dodgeHeld:true}:{}),...(this.events.length?{events:this.events}:{}),...(this.padLost.length?{padLost:this.padLost}:{}),x:axis(right,left,this.tapX),
       y:axis(down,up,this.tapY),running:!!this.keyboardRun||this.padRunAt!==undefined&&this.now()-this.padRunAt>=300,light:this.active('light'),heavy:this.active('heavy')};
     this.edges={...EMPTY_INPUT};this.events=[];this.padLost=[];this.tapX=this.tapY=this.nonPadTapX=this.nonPadTapY=0;return frame;
   }

@@ -301,7 +301,7 @@ export function professionAwakeningStrike(arena:Arena,fx:Effects,action:Action,h
   const element=mode==='convergence'?rules.elementalist.awakeningElements[beat]:hit.element;
   arena.emit('action',{x,y,z:0,actorId:player.uid,moveId:action.motion.id,kind:'awakening',
     phase:final?'finisher':'volley',radius:range,dir,color:action.spell?.color,element,
-    data:{beat,wallTick:tick,choreography:mode,depth}});
+    data:{beat,wallTick:tick,choreography:mode,depth,ult2:action.motion.id.endsWith('_ult2')}});
   let landed=false;
   for(const foe of arena.enemies){
     if(foe.dead||foe.z>book.maxAltitude||Math.abs(foe.y-y)>depth)continue;
@@ -309,7 +309,7 @@ export function professionAwakeningStrike(arena:Arena,fx:Effects,action:Action,h
     const circular=mode==='quake'||mode==='convergence';
     if(circular?Math.hypot(dx,dy*book.coordRadius)>range:Math.abs(dx)>range)continue;
     const hitDir=mode==='bulwark'||mode==='ambush'?dir:direction(dx,dir);
-    if(profile.pull&&!final&&!foe.boss){
+    if(profile.pull&&!final&&!foe.boss&&!foe.statuses.anchor){
       foe.x+=clamp(-dx,-profile.pull,profile.pull);
       foe.y+=clamp(-dy,-profile.pull/book.coordRadius,profile.pull/book.coordRadius);
     }

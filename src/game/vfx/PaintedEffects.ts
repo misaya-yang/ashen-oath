@@ -34,24 +34,25 @@ export class PaintedEffects {
     for(let i=0;i<16;i++)this.contacts.push(this.make(contactDepth,'vault:painted-contact'));
     for(let i=0;i<7;i++)this.slashes.push(this.make(slashDepth,'vault:moon-slash'));
     this.moon=scene.add.image(0,0,this.invocations?INVOCATIONS:VAULT_BRUSH,this.invocations?BLOOD_ECLIPSE:2).setName('vault:moon-aura')
-      .setDepth(1450).setOrigin(.5).setVisible(false).setDisplaySize(92,96);
+      .setDepth(1450).setOrigin(.5).setVisible(false).setDisplaySize(92,96).setBlendMode?.('ADD');
   }
 
   private make(depth:number,name:string):Brush {
-    const image=this.scene.add.image(0,0,VAULT_BRUSH,0).setName(name).setDepth(depth).setOrigin(.5).setVisible(false);
+    const image=this.scene.add.image(0,0,VAULT_BRUSH,0).setName(name).setDepth(depth).setOrigin(.5).setVisible(false).setBlendMode?.('ADD');
     return {image,age:0,life:0,alpha:0,w:0,h:0};
   }
 
   private set(brush:Brush,frame:number,x:number,y:number,w:number,h:number,angle:number,life:number,alpha:number,tint:number,screen=false,invocation=false):void {
     brush.age=0;
     brush.life=life;
-    brush.alpha=alpha;
+    const capAlpha=screen?alpha:invocation?Math.min(alpha,.56):Math.min(alpha,.62);
+    brush.alpha=capAlpha;
     brush.w=w;
     brush.h=h;
-    // All slots are recycled across contact, screen-space and world-space art.
+    // All slots are recycled across contact, screen-space and world-space art; ADD blends them as light instead of opaque stickers.
     brush.image.setTexture(invocation?INVOCATIONS:VAULT_BRUSH,frame)
       .setDepth(invocation?1290:screen?slashDepth:contactDepth).setPosition(x,y).setDisplaySize(w,h).setRotation(angle)
-      .setAlpha(alpha).setTint(tint).setFlipX(false).setScrollFactor(screen?0:1).setVisible(true);
+      .setBlendMode?.('ADD').setAlpha(capAlpha).setTint(tint).setFlipX(false).setScrollFactor(screen?0:1).setVisible(true);
   }
 
   consume(event:CombatEvent,frame:CombatSnapshot|undefined,settings:VisualSettings):boolean {

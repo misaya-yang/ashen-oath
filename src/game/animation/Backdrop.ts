@@ -27,7 +27,7 @@ const works={
 
 function contact(c:Ctx){
   c.save();c.translate(64,16);c.scale(64,16);const feather=c.createRadialGradient(0,0,0,0,0,1);
-  feather.addColorStop(0,'rgba(18,16,22,.66)');feather.addColorStop(.62,'rgba(21,19,23,.36)');feather.addColorStop(1,'rgba(25,20,23,0)');
+  feather.addColorStop(0,'rgba(6,5,10,.88)');feather.addColorStop(.52,'rgba(10,8,14,.58)');feather.addColorStop(.82,'rgba(14,11,18,.22)');feather.addColorStop(1,'rgba(18,14,20,0)');
   c.fillStyle=feather;c.fillRect(-1,-1,2,2);c.restore();
 }
 /** A single feathered mid-value strip counterweights the very busy painted roots and paving.

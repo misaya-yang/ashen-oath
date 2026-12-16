@@ -106,6 +106,12 @@ for(const job of Object.values(PROFESSIONS)){
   for(const [move,track] of Object.entries(commonTracks[id]))commonCasts.set(id+'/'+move,clip(track));
   heavy[id]=clip(score.charge);
   cast.set(id+'_charged',heavy[id]);
+  // Each pair is a contact and recovery cel. Borrow the discipline's registered
+  // sockets so a flurry re-cocks between hits and a throw follows its victim.
+  const blows=score.chain.flatMap(([,strike,follow])=>[strike,follow]);
+  const [draw,,end]=score.charge;
+  cast.set(id+'_ult2',clip([draw,blows.slice(0,8).concat(blows.slice(-2)),end]));
+
 }
 
 export function professionSocket(moveId:string):{x:number;z:number}|undefined {
@@ -118,7 +124,23 @@ export function skillVaultFrame(actor:ActorViewState):FrameModel|undefined {
   const job=actor.profession,action=actor.action;
   if(!job||!action||actor.dead||actor.stagger>0||actor.pose==='hurt'||actor.pose==='knockdown')return;
   if(actor.pose==='charge'&&!actor.statuses.shieldAway){
+    if(action.kind==='hold-release'&&job==='priest')return cells[job][[5,14,1,7][Math.floor(action.elapsed*13)%4]];
     return cells[job][scores[job].channel[(actor.charge??0)<.35?0:1]];
+  }
+  if(action.id.startsWith(job+'_adv_')&&!(actor.statuses.shieldAway>0)){
+    const poses=scores[job],frames=cells[job],t=action.elapsed;
+    if(action.kind==='body-grab'){
+      const [,strike,carry]=poses.chain[0];
+      return t<.13?frames[strike]:t<.25?frames[carry]:t<.34?heavy[job].draw:heavy[job].active[0];
+    }
+    if(action.kind==='air-plunge-combo')return actor.z>0?heavy[job].draw:t<.53?heavy[job].active[0]:heavy[job].settle;
+    if(action.kind==='stance-counter')return actor.statuses.counterFlash>0?heavy[job].active[0]:frames[poses.channel[0]];
+    if(action.kind==='steerable-chain')return frames[poses.chain[0][t<.11?1:2]];
+    if(action.kind==='body-flurry'){
+      const beat=actor.statuses.swingIndex??0,track=poses.chain[beat%poses.chain.length];
+      return t<.05?frames[track[0]]:frames[track[actor.statuses.bodyBeat>0?1:2]];
+    }
+    if(action.kind==='hold-release')return action.phase==='recovery'?heavy[job].settle:heavy[job].active[0];
   }
   const track=cast.get(action.id)??commonCasts.get(job+'/'+action.id)??(actor.pose==='heavy'||action.kind==='beam'?heavy[job]:undefined);
   if(!track||actor.statuses.shieldAway>0&&!track.detached)return;

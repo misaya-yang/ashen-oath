@@ -19,7 +19,7 @@ export class PaintedFlightWake {
   private readonly byId=new Map<number,Track>();
   private frame=0;
   constructor(scene:Phaser.Scene){
-    const sprite=()=>scene.add.image(0,0,PROJECTILE_PAINT,0).setDepth(1270).setName('skill:flight-wake').setVisible(false);
+    const sprite=()=>scene.add.image(0,0,PROJECTILE_PAINT,0).setDepth(1270).setName('skill:flight-wake').setVisible(false).setBlendMode?.('ADD');
     for(let i=0;i<TRACKS;i++){
       this.tracks.push({id:-1,seen:0,head:0,count:0,returning:false,x:new Float32Array(POINTS),y:new Float32Array(POINTS),
         near:sprite(),far:sprite()});

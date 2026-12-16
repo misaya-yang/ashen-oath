@@ -5,6 +5,7 @@ import {clamp} from './motions';
 const terrain={
   rootwarden:'thorns',bellsaint:'resonance',tidalwidow:'tide',
   frostking:'frost',sunbeast:'star',ringless:'rift',
+  'vault-castellan':'gate','vault-choirmaster':'bells','vault-beast':'quake',
 } as const;
 type Terrain=typeof terrain[keyof typeof terrain];
 type Shape=Terrain|'chain'|'shock'|'shell'|'cinder';
@@ -39,6 +40,7 @@ const inside=(m:FieldMark,p:Point)=>m.kind==='chain'
   : ((p.x-m.x)/m.rx)**2+((p.y-m.y)/m.ry)**2<=1;
 const BLAST_DELAY=1,SHELL_CHARGE=1.28;
 const attr:Record<Shape,[Element,number]>={
+  gate:['physical',1.35],bells:['arcane',1.1],quake:['physical',1.08],
   thorns:['physical',.52],tide:['ice',.46],resonance:['arcane',.75],frost:['ice',.4],
   star:['fire',1.08],rift:['arcane',.78],chain:['physical',.87],shock:['physical',.45],
   shell:['physical',1.48],cinder:['fire',1.8],
@@ -55,9 +57,12 @@ export class EncounterField {
   private state?:{source:Actor;kind:Terrain;since:number;next:number;beat:number;hurtAt:number};
   private now=0;
   private ice=0;
-  constructor(private arena:Arena, private interrupt:(a:Actor)=>void,private strength:(a:Actor)=>number){}
+  private rite?:{owner:Actor;beat:number;remaining:number;lamps:Actor[];avoided:number};
+
+  constructor(private arena:Arena, private interrupt:(a:Actor)=>void,private strength:(a:Actor)=>number,
+    private unravel:(a:Actor,text:string)=>void,private candle:(x:number,y:number)=>Actor){}
   reset(){
-    this.marks=[];this.bonds=[];this.dew=[];this.state=undefined;
+    this.endRite();this.marks=[];this.bonds=[];this.dew=[];this.state=undefined;
     this.ghost=undefined;this.target=undefined;this.ice=0;this.now=0;
   }
   admit(a:Actor){
@@ -198,14 +203,58 @@ export class EncounterField {
       }
     }
   }
+  private endRite(){
+    const r=this.rite;if(!r)return;
+    r.owner.statuses.channeling=0;
+    for(const lamp of r.lamps)if(!lamp.dead){lamp.dead=true;lamp.hp=0;pose(lamp,'dead');}
+    this.marks=this.marks.filter(m=>m.source!==r.owner);
+    this.rite=undefined;
+  }
+  private vaultRite(boss:Actor,kind:'gate'|'bells'|'quake',t:number,dt:number){
+    const state=this.state!,p=this.arena.player;
+    if(!this.rite){
+      if(t<state.next)return;
+      this.interrupt(boss);boss.statuses.channeling=1;
+      const lamps:Actor[]=[];
+      if(kind==='bells'){
+        const center=clamp(p.x,218,this.arena.width-218);
+        for(const offset of [-150,0,150])lamps.push(this.candle(center+offset,clamp(p.y,372,524)));
+      }
+      this.rite={owner:boss,lamps,beat:0,remaining:0,avoided:0};
+    }
+    const r=this.rite;
+    const finish=(success:boolean)=>{
+      this.endRite();state.next=t+8;
+      if(success)this.unravel(boss,'仪式瓦解！');
+    };
+    if(kind==='bells'&&r.lamps.every(l=>l.dead)){finish(true);return;}
+    r.remaining-=dt;
+    if(r.remaining>0)return;
+    if(r.beat){
+      const airborne=p.z>30||p.statuses.rebound>0;
+      const caught=kind==='gate'&&(p.statuses.guard>0||boss.x<68||boss.x>this.arena.width-68);
+      if(caught){finish(true);return;}
+      if(kind==='quake'&&airborne)r.avoided++;
+      else this.arena.hit(p,{attacker:boss,move:'vault-'+kind,amount:this.strength(boss)*attr[kind][1],
+        poise:10,dir:direction(p.x-boss.x),element:attr[kind][0],heavy:true,parryable:false});
+      if(r.beat===(kind==='gate'?1:3)){finish(kind==='quake'&&r.avoided===3);return;}
+    }
+    r.beat++;
+    const delay=r.remaining=kind==='gate'?1.46:kind==='bells'?1.65:1.08;
+    const cue=kind==='gate'?'铁门合围 · 合拢时招架':kind==='bells'?'三拍丧钟 · 击碎三盏灯':'坠棺地震 · 跳跃或受身';
+    this.add(boss,kind,{x:p.x,y:p.y},175,88,delay,.01,cue+(kind==='gate'?'':'  '+r.beat+'/3'));
+    this.arena.emit('action',{...foot(boss),actorId:boss.uid,moveId:'vault-'+kind,phase:'windup',kind:'ritual',duration:delay,text:cue});
+    this.arena.emit('sound',{...foot(boss),kind:'rite-pulse',amount:r.beat});
+  }
   private phase(boss:Actor,t:number,dt:number){
     const kind=terrain[boss.definitionId as keyof typeof terrain];if(!kind)return;
     if(this.state?.source!==boss)this.state={source:boss,kind,since:t,next:t,beat:0,hurtAt:0};
     const state=this.state,p=this.arena.player;
     if(boss.statuses.bossCollapse>0){
-      state.next=Number.isFinite(state.next)?Math.max(state.next,t+.75):t+.75;state.since+=dt;
+      this.endRite();state.next=Number.isFinite(state.next)?Math.max(state.next,t+.75):t+.75;state.since+=dt;
       this.marks=this.marks.filter(m=>m.source!==boss);return;
     }
+    if(kind==='gate'||kind==='bells'||kind==='quake'){this.vaultRite(boss,kind,t,dt);return;}
     if(t>=state.next){
       const beat=state.beat++;
       if(kind==='rift'){
@@ -252,6 +301,7 @@ export class EncounterField {
     if(m.kind==='shell'&&!m.spent&&!a.statuses.shellCharge&&age<m.delay-1e-6)return false;
     if(age>=m.delay+m.hold)return false;
     m.progress=clamp(age/m.delay,0,1);m.live=age+1e-6>=m.delay;
+    if(m.kind==='gate'||m.kind==='bells'||m.kind==='quake')return !m.live;
     if(m.kind==='star'&&!m.live&&m.progress>.32&&p.action?.phase==='active'&&
       !['dodge','guard','drink','parry','jump'].includes(p.pose)&&p.z<66&&Math.abs(p.y-m.y)<44&&
       (m.x-p.x)*p.dir>=-16&&(m.x-p.x)*p.dir<128){
@@ -290,6 +340,7 @@ export class EncounterField {
     if(elites.length||this.bonds.length)this.maintain(elites);
     for(const e of elites)this.tactics(e,time);
     const boss=this.arena.enemies.find(a=>a.boss&&a.phase===2&&ready(a)&&!a.statuses.bossTransition);
+    if(boss!==this.rite?.owner)this.endRite();
     if(boss)this.phase(boss,time,dt);else this.state=undefined;
     if(this.arena.player.statuses.iceSlide)this.arena.player.statuses.iceSlide=0;
     // Hits may spawn a fresh death ring during iteration. Never drop that child.

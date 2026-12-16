@@ -1,43 +1,123 @@
 import {ArtWeaveBook} from './ArtWeave';
 import {useState} from 'react';
 import {PROFESSIONS,PROFESSION_RULES,type ProfessionId} from '../data/professions';
+import {advancedSkillsFor,PROFESSION_PASSIVES,isBodyArt} from '../data/advancedArts';
 import {auxiliaryArts,auxiliaryStart} from '../data/auxiliaryArts';
 import {professionBar} from '../domain/professionBars';
 import {runtime} from '../game/Runtime';
 import {keyLabel,keyboardLabel,skillControls} from '../game/combat/bindings';
 import {Icon} from './components';
 import {portrait} from './ProfessionSelect';
+import {SkillRunesPanel} from './SkillRunesPanel';
 
 const glyph={up:'↑',left:'←',right:'→',down:'↓'};
 const bound=(index:number)=>keyboardLabel(skillControls[index],runtime.input);
+const EFFECT_TAG:Record<string,string>={
+  'body-flurry':'本体狂舞','steerable-chain':'控向连突','hold-release':'蓄力爆发',
+  'body-grab':'无敌抓投','stance-counter':'霸体防反','air-plunge-combo':'凌空猛砸',
+  ultimate:'真誓绝技',
+};
+
 export function ProfessionBook({id}:{id:ProfessionId}){
-  const c=runtime.campaign!,job=PROFESSIONS[id],keys=professionBar(c.state,id);
+  const c=runtime.campaign!,st=c.state,job=PROFESSIONS[id],keys=professionBar(st,id);
+  const adv=advancedSkillsFor(id),passives=PROFESSION_PASSIVES[id];
+  const allActives=[...job.skills,...adv];
+  const allPool=[...allActives,...passives];
   const extra=auxiliaryArts(c.getLoadout(runtime.training));
+  const [tab,setTab]=useState<'base'|'adv'|'passive'>('base');
   const [picked,setPicked]=useState(job.skills[0].id);
-  const skill=job.skills.find(s=>s.id===picked)??job.skills[0];
+  const [quickEquip,setQuickEquip]=useState<string|null>(null);
+  const skill=allPool.find(s=>s.id===picked)??job.skills[0];
   const light=keyLabel(runtime.input?.keyboardFor('light')??'KeyJ');
+  const sp=c.professionSp();
+
+  const rankOf=(artId:string)=>{
+    const isBase=job.skills.some(s=>s.id===artId);
+    const saved=st.professionBooks?.[id]?.skills[artId]??(isBase?1:0);
+    if(runtime.training&&adv.some(s=>s.id===artId))return Math.max(3,saved);
+    return saved;
+  };
+  const visible=tab==='base'?job.skills:tab==='adv'?adv:passives;
+  const curRank=rankOf(skill.id);
+  const needCost=curRank===0?skill.cost:1;
+  const canLearn=!runtime.training&&c.canLearnProfessionSkill(skill.id);
+  const effPower=(skill.power??0)*(1+(skill.rankPower??.12)*Math.max(0,curRank-1));
+
   return <div className="discipline-book">
-    <aside><img src={portrait(id)} alt=""/><h2>{job.name}</h2><p>{job.description}</p>
-      <h3>普攻 · {job.chain.length} 段</h3><p>{job.chain.map(strike=>strike.name).join(' → ')}</p>
-      <small>按顺序轻点并松开两个方向，再按 {light} 施放任一招式，伤害提高 {Math.round((PROFESSION_RULES.manualDamage-1)*100)}%。</small>
+    <aside>
+      <img src={portrait(id)} alt=""/>
+      <h2>{job.name}</h2>
+      <p>{job.description}</p>
+      <p style={{fontSize:12,color:'#f6d28b',margin:'6px 0'}}>可用悟点：<b>{sp}</b>{runtime.training?'（演武场全进阶技开放试招）':''}</p>
+      <h3>普攻 · {job.chain.length} 段</h3>
+      <p>{job.chain.map(strike=>strike.name).join(' → ')}</p>
+      <small style={{display:'block',marginBottom:8}}>生命 ×{job.stats.health} · 攻击 ×{job.stats.attack} · 移速 ×{job.stats.speed} · 减伤 +{Math.round(job.stats.reduction*100)}%</small>
+      <small>轻点两次方向再按 {light} 手搓释放，伤害 +{Math.round((PROFESSION_RULES.manualDamage-1)*100)}%、消耗 -10%。</small>
+      {!runtime.training&&st.route==='town'&&<button type="button" className="small" style={{marginTop:10}}
+        onClick={()=>runtime.act(()=>c.resetProfessionBook(),'已重修 '+job.name+'，悟点全额退还')}>免费重修本职</button>}
     </aside>
-    <section><ArtWeaveBook key={c.state.profession??c.state.classId} campaign={c}/><div className="discipline-list">{job.skills.map(art=>{
-      const main=keys.indexOf(art.id),aux=extra.findIndex(s=>s.id===art.id);
-      const slot=main>=0?main:aux>=0?auxiliaryStart+aux:-1;
-      return <button key={art.id} data-art={art.id} aria-pressed={art.id===skill.id}
-        onClick={()=>setPicked(art.id)} className={art.id===skill.id?'selected':''}>
-        <Icon id={art.icon!}/><span><b>{art.name}</b>
-          <small>{job.commands[art.id].map(dir=>glyph[dir]).join(' ')} + {light}　·　{art.cooldown} s</small></span>
-        {slot>=0&&<kbd data-aux={aux>=0||undefined}>{bound(slot)}</kbd>}
-      </button>;
-    })}</div>
-    <section className="discipline-detail"><h3>{skill.name} <small>消耗 {skill.mana?'星辉 '+skill.mana:'气力 '+skill.stamina}</small></h3>
-      <p>{skill.description}</p>
-      {extra.some(s=>s.id===picked)&&<p className="book-aux-note">副栏已就绪 · 可直接按 <kbd>{bound(auxiliaryStart+extra.findIndex(s=>s.id===picked))}</kbd> 施放</p>}
-      {skill.ultimate?<p>觉醒固定在 <kbd>{bound(4)}</kbd>。血月期间可用此键释放全屏绝斩。</p>:
-        <div className="discipline-slots"><span>装配至</span>{keys.slice(0,4).map((key,i)=>
-          <button type="button" key={i} data-bind-slot={i} disabled={key===skill.id}
-            onClick={()=>c.bindProfessionSkill(skill.id,i)}><kbd>{bound(i)}</kbd> {job.skills.find(a=>a.id===key)?.name}</button>)}</div>}
-    </section></section>
+    <section>
+      <ArtWeaveBook key={st.profession??st.classId} campaign={c}/>
+      <nav className="filter-tabs" style={{marginBottom:8}} aria-label="招式分页">
+        <button type="button" className={tab==='base'?'selected':''} onClick={()=>{setTab('base');setPicked(job.skills[0].id);}}>基础招式 ({job.skills.length})</button>
+        <button type="button" className={tab==='adv'?'selected':''} onClick={()=>{setTab('adv');setPicked(adv[0].id);}}>本体进阶 · 二觉 ({adv.length})</button>
+        <button type="button" className={tab==='passive'?'selected':''} onClick={()=>{setTab('passive');setPicked(passives[0].id);}}>专属被动 ({passives.length})</button>
+      </nav>
+      <div className="discipline-list">{visible.map(art=>{
+        const main=keys.indexOf(art.id),aux=extra.findIndex(s=>s.id===art.id);
+        const slot=main>=0?main:aux>=0?auxiliaryStart+aux:-1;
+        const r=rankOf(art.id);
+        const cmd=job.commands[art.id];
+        const tag=EFFECT_TAG[art.effect];
+        return <button key={art.id} data-art={art.id} aria-pressed={art.id===skill.id}
+          onClick={()=>setPicked(art.id)} className={art.id===skill.id?'selected':''}
+          style={{opacity:r>0?1:.62}}>
+          <Icon id={art.icon!}/>
+          <span>
+            <b>{art.name} {r>0?<small style={{color:'#fbbf24'}}>Lv.{r}/{art.maxRank}</small>:<small style={{color:'#94a3b8'}}>誓阶 {art.level} · {art.cost}悟点</small>}</b>
+            <small>{tag?`[${tag}] `:''}{cmd?cmd.map(dir=>glyph[dir]).join(' ')+' + '+light+' · ':''}{art.cooldown?art.cooldown+' s':'常驻'}</small>
+          </span>
+          {slot>=0&&<kbd data-aux={aux>=0||undefined}>{bound(slot)}</kbd>}
+        </button>;
+      })}</div>
+      <section className="discipline-detail">
+        <h3>
+          {skill.name}{' '}
+          {EFFECT_TAG[skill.effect]&&<small style={{color:'#fb923c',marginRight:6}}>[{EFFECT_TAG[skill.effect]}]</small>}
+          <small>{skill.kind==='passive'?'常驻被动':skill.mana?'星辉 '+skill.mana:'气力 '+skill.stamina}</small>
+        </h3>
+        <p>{skill.description}</p>
+        {skill.kind==='active'&&<p style={{fontSize:12,color:'#d8cbb4',margin:'4px 0'}}>
+          倍率 <b>{(effPower*100).toFixed(0)}%</b> · 破势 <b>{skill.poiseDamage??0}</b> · 段数 <b>{skill.hits??1}</b> · 冷却 <b>{skill.cooldown}s</b>
+          {isBodyArt(skill.effect)&&' · 强本体动作'}
+        </p>}
+        {!runtime.training&&curRank<skill.maxRank&&<div style={{margin:'8px 0'}}>
+          <button type="button" className="primary small" disabled={!canLearn} onClick={()=>{
+            if(c.learnProfessionSkill(skill.id)){
+              runtime.toast((curRank===0?'已领悟 ':'已升阶 ')+skill.name);
+              if(curRank===0&&skill.kind==='active')setQuickEquip(skill.id);
+              runtime.publish();
+            }
+          }}>{curRank===0?`领悟（${needCost} 悟点${st.level<skill.level?' · 需誓阶 '+skill.level:''}）`:`升至 Lv.${curRank+1}（1 悟点 · +12% 威力）`}</button>
+        </div>}
+        {quickEquip===skill.id&&skill.kind==='active'&&<div style={{padding:'6px 8px',margin:'6px 0',borderRadius:6,background:'rgba(251,191,36,.12)',border:'1px solid rgba(251,191,36,.45)'}}>
+          <small style={{color:'#fde68a',display:'block',marginBottom:4}}>一步直替：选择立刻装入的技能槽</small>
+          <div style={{display:'flex',gap:6,flexWrap:'wrap'}}>
+            {(skill.ultimate?[4]:[0,1,2,3]).map(i=><button key={i} type="button" className="small primary" onClick={()=>{
+              c.bindProfessionSkill(skill.id,i);setQuickEquip(null);runtime.publish();
+            }}><kbd>{bound(i)}</kbd> 替换 {allActives.find(a=>a.id===keys[i])?.name??''}</button>)}
+            <button type="button" className="small" onClick={()=>setQuickEquip(null)}>稍后</button>
+          </div>
+        </div>}
+        {curRank>0&&extra.some(s=>s.id===picked)&&<p className="book-aux-note">副栏已就绪 · 可直接按 <kbd>{bound(auxiliaryStart+extra.findIndex(s=>s.id===picked))}</kbd> 施放</p>}
+        {curRank>0&&skill.kind==='active'&&(skill.ultimate
+          ?<div className="discipline-slots"><span>觉醒槽</span><button type="button" disabled={keys[4]===skill.id}
+              onClick={()=>{c.bindProfessionSkill(skill.id,4);runtime.publish();}}><kbd>{bound(4)}</kbd> {keys[4]===skill.id?'已装备':'替换为 '+skill.name}</button></div>
+          :<div className="discipline-slots"><span>装配至</span>{keys.slice(0,4).map((key,i)=>
+              <button type="button" key={i} data-bind-slot={i} disabled={key===skill.id}
+                onClick={()=>{c.bindProfessionSkill(skill.id,i);runtime.publish();}}><kbd>{bound(i)}</kbd> {allActives.find(a=>a.id===key)?.name}</button>)}</div>)}
+      </section>
+      <SkillRunesPanel campaign={c} training={runtime.training}/>
+    </section>
   </div>;
 }

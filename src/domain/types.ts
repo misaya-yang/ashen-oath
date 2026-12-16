@@ -44,6 +44,7 @@ export interface Expedition {
   checkpoint: CombatCheckpoint | null;
   earned: Earnings;
   maxCombo: number;
+  peakStyle?: number;
   damageTaken: number;
   seconds: number;
 }
@@ -55,6 +56,7 @@ export interface RunResult extends Earnings {
   town: string;
   reason: ResultReason;
   grade: string;
+  secretMerchant?: boolean;
   first: boolean;
   bonusXP: number;
   bonusRunes: number;
@@ -63,15 +65,41 @@ export interface RunResult extends Earnings {
   visited: number;
   totalRooms: number;
   maxCombo: number;
+  peakStyle?: number;
   damageTaken: number;
   seconds: number;
   mission: string;
+}
+export interface ProfessionBookState {
+  skills: Record<string, number>;
+  builds?: Array<string[] | null>;
+}
+export interface BountyProgress {
+  date: string;
+  kills: Record<string, number>;
+  claimed: string[];
 }
 export interface CampaignState {
   delveRecords?:DelveRecords;
   vaultClearRecords?:VaultClearRecords;
   profession?:ProfessionId;
   professionBars?:Partial<Record<ProfessionId,string[]>>;
+  professionBooks?:Partial<Record<string,ProfessionBookState>>;
+  paragonLevel?:number;
+  paragonXp?:number;
+  skillRunes?:Partial<Record<string,string[]>>;
+  customAux?:Partial<Record<string,string[]>>;
+  assistJob?:ProfessionId;
+  codex?:string[];
+  codexShards?:number;
+  affinity?:Record<string,number>;
+  bounties?:BountyProgress;
+  mealBuff?:string|null;
+  titles?:string[];
+  equippedTitle?:string|null;
+  endlessMilestones?:number[];
+  quickItem?:string;
+  delveModifiers?:string[];
   version: 2;
   revision: number;
   classId: ClassId;

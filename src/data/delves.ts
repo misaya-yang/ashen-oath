@@ -1,6 +1,7 @@
 import {regionalReserve,rotations,type March} from './regionalEncounters';
 import type {Difficulty, EnemySpawn} from '../shared/types';
-import type {DungeonDefinition, RoomDefinition} from './content';
+import {content,type DungeonDefinition, type RoomDefinition} from './content';
+import {BOSS_RUSH_ORDER,DELVE_MODIFIERS} from './endgame';
 import {VAULT_AFFIX_PAIRS,VAULT_BOSSES,VAULT_CORE_ROLES,vaultBoss,vaultEnemy,type EnemyScale,type VaultRole} from './vaultEnemies';
 
 export const VAULT_ID='gloam-vault';
@@ -10,13 +11,15 @@ export const DELVE_MODES={
   dungeon:{name:'暮灯地窟',description:'七间房，三次选赐福。击破双词缀精英，挑战守墓首领。'},
   endless:{name:'无尽地窟',description:'每三波逢精英，每五波遇首领。抢先或留后击破精英，为下一波夺契。'},
   daily:{name:'每日挑战',description:'同一天采用相同的首领、房间顺序和双重词缀。以标准难度刷新本地纪录。'},
+  bossrush:{name:'六执誓者连战',description:'连续迎战全部六位主线执誓者！终局专属高难试炼，掉落大量史诗与神话遗物。'},
 } as const;
 
 export type DelveMode=keyof typeof DELVE_MODES;
 export type DelveRun=
   ({mode:'dungeon';seed:number;wave:1}
   | {mode:'endless';seed:number;wave:number;edict?:1}
-  | {mode:'daily';seed:number;wave:1;date:string})&{roster?:2|3|typeof CURRENT_DELVE_ROSTER};
+  | {mode:'daily';seed:number;wave:1;date:string}
+  | {mode:'bossrush';seed:number;wave:1})&{roster?:2|3|typeof CURRENT_DELVE_ROSTER};
 
 export interface DelveRecords {
   endlessBest:number;
@@ -108,7 +111,7 @@ export function newDelve(mode:DelveMode,serial:number,date?:string):DelveRun{
     return {mode,seed,wave:1,date:today,roster:CURRENT_DELVE_ROSTER};
   }
   const seed=hash(VAULT_ID+':'+serial);
-  return mode==='endless'?{mode,seed,wave:1,roster:CURRENT_DELVE_ROSTER,edict:1}:{mode,seed,wave:1,roster:CURRENT_DELVE_ROSTER};
+  return mode==='endless'?{mode,seed,wave:1,roster:CURRENT_DELVE_ROSTER,edict:1}:mode==='bossrush'?{mode,seed,wave:1}:{mode,seed,wave:1,roster:CURRENT_DELVE_ROSTER};
 }
 
 export function readDelve(raw:unknown):DelveRun|null{
@@ -120,7 +123,7 @@ export function readDelve(raw:unknown):DelveRun|null{
     return {mode:'daily',seed:daily.seed,date:daily.date,wave:1,...roster};
   }
   if(!('seed' in raw)||typeof raw.seed!=='number'||!Number.isSafeInteger(raw.seed)||raw.seed<0||raw.seed>0xffffffff)return null;
-  if(raw.mode==='dungeon')return {mode:'dungeon',seed:raw.seed,wave:1,...roster};
+  if(raw.mode==='dungeon'||raw.mode==='bossrush')return {mode:raw.mode,seed:raw.seed,wave:1,...roster};
   if(!('wave' in raw)||typeof raw.wave!=='number'||!Number.isSafeInteger(raw.wave)||raw.wave<1)return null;
   return {mode:'endless',seed:raw.seed,wave:raw.wave,...roster,...('edict' in raw&&raw.edict===1?{edict:1 as const}:{})};
 }
@@ -167,11 +170,43 @@ function endlessRoom(wave:number):VaultRoom{
   return vaultRoom(kind,'wave-'+wave,'wave-'+(wave+1),wave);
 }
 
-export function delveDungeon(run:DelveRun,origin:string):VaultDungeon{
+export function abyssGuardians(run:DelveRun,key:string,entryLevel:number,modifiers?:readonly string[]):EnemySpawn[]{
+  const scale=enemyScale(run,modifiers);
+  // Freeze scaling at departure. Levelling up mid-room never heals a survivor.
+  const growth=Math.max(0,Math.min(39,entryLevel-1));
+  scale.hp*=1+growth*.19;
+  scale.damage*=1+growth*.055;
+  return (['marauder','marksman'] as const).map((role,i)=>{
+    const body=vaultEnemy(role,scale,i?['snare_chain','cinder_martyr']:['rebound_shell','echo']);
+    return {id:key+'/abyss-'+i,definition:{...body,name:'余火 · '+body.name,hp:Math.round(body.hp*1.55)},
+      x:i?1360:867,y:i?480:411,pack:0,authoredMoves:true};
+  });
+}
+
+export function delveDungeon(run:DelveRun,origin:string,difficulty:Difficulty='standard'):VaultDungeon{
+  if(run.mode==='bossrush'){
+    const rooms:VaultRoom[]=BOSS_RUSH_ORDER.map((bossId,i)=>{
+      const def=content.bosses[bossId];
+      return {key:'rush-'+(i+1),vaultKind:'boss',sceneId:VAULT_ID,panorama:'apse',
+        name:`第 ${i+1} 战 · ${def?.name??bossId}`,width:DELVE_BALANCE.roomWidth,foes:[],
+        exits:i<BOSS_RUSH_ORDER.length-1?['rush-'+(i+2)]:[],chief:true,feature:'执誓者连战'};
+    });
+    return {id:VAULT_ID,name:DELVE_MODES.bossrush.name,region:'ringheart',town:origin,mission:'',level:30,chapter:6,side:true,
+      boss:BOSS_RUSH_ORDER[BOSS_RUSH_ORDER.length-1],hook:DELVE_MODES.bossrush.description,rooms,
+      bossXP:180,firstXP:450,firstItem:'',salvage:''};
+  }
   const daily=run.mode==='daily'?getDailyDelve(run.date):undefined;
   const layout=daily?.layout??DELVE_BALANCE.layout;
+  const abyss=draw(delveSceneSeed(run,'abyss'));
+  const pillarRoom=run.mode==='dungeon'&&abyss(100)<(difficulty==='challenge'?28:15)?[0,1,3,4,5][abyss(5)]:-1;
   const rooms=run.mode==='endless'?[endlessRoom(run.wave),endlessRoom(run.wave+1)]
-    :layout.map((kind,i)=>vaultRoom(kind,'vault-'+(i+1),i<layout.length-1?'vault-'+(i+2):undefined));
+    :layout.map((kind,i)=>{
+      const rm=vaultRoom(kind,'vault-'+(i+1),i<layout.length-1?'vault-'+(i+2):undefined);
+      if(i===pillarRoom){
+        rm.objects=[...(rm.objects??[]),{id:rm.key+'-abyss',name:'深渊余火柱 · 双煞守宝',prop:'vault-altar',x:1120,y:447,optional:true,message:'余火双煞现身 · 击败两者必出史诗或神话遗物！'}];
+      }
+      return rm;
+    });
   if(run.roster===CURRENT_DELVE_ROSTER){
     let battle=0;
     for(const [i,room] of rooms.entries()){
@@ -190,7 +225,7 @@ export function delveDungeon(run:DelveRun,origin:string):VaultDungeon{
     hook:DELVE_MODES[run.mode].description,rooms,bossXP:DELVE_BALANCE.bossXP,firstXP:DELVE_BALANCE.firstXP,firstItem:'',salvage:''};
 }
 
-function enemyScale(run:DelveRun):EnemyScale{
+function enemyScale(run:DelveRun,modifiers?:readonly string[]):EnemyScale{
   const scale:EnemyScale={hp:1,damage:1,speed:1};
   if(run.mode==='daily'){
     for(const affix of getDailyDelve(run.date).affixes){
@@ -199,6 +234,12 @@ function enemyScale(run:DelveRun):EnemyScale{
   }else if(run.mode==='endless'){
     scale.hp+=DELVE_BALANCE.endless.hpPerWave*(run.wave-1);
     scale.damage+=DELVE_BALANCE.endless.damagePerWave*(run.wave-1);
+  }
+  if(modifiers?.length){
+    for(const mid of modifiers){
+      const m=DELVE_MODIFIERS.find(d=>d.id===mid);if(!m)continue;
+      scale.hp*=m.hpMult;scale.damage*=m.dmgMult;scale.speed*=m.speedMult;
+    }
   }
   return scale;
 }
@@ -259,10 +300,17 @@ function denseSpawns(run:DelveRun,kind:'combat'|'elite',room:VaultRoom,rewarding
 }
 
 /** Stable, reward-bearing roster. Its IDs are also the deterministic loot keys. */
-export function delveSpawns(run:DelveRun,dungeon:VaultDungeon,room:RoomDefinition):EnemySpawn[]{
+export function delveSpawns(run:DelveRun,dungeon:VaultDungeon,room:RoomDefinition,modifiers?:readonly string[]):EnemySpawn[]{
+  const scale=enemyScale(run,modifiers);
+  if(run.mode==='bossrush'){
+    const idx=Number(room.key.slice('rush-'.length))-1;
+    const bossId=BOSS_RUSH_ORDER[idx];
+    const base=bossId?content.enemies[bossId]:undefined;
+    if(!base)return [];
+    return [{id:room.key+'/chief',definition:{...base,hp:Math.round(base.hp*scale.hp),damage:Math.round(base.damage*scale.damage)},x:DELVE_BALANCE.bossX,y:DELVE_BALANCE.bossY,pack:0,chief:true}];
+  }
   const kind=dungeon.rooms.find(candidate=>candidate.key===room.key)?.vaultKind;
   if(!kind||kind==='treasure'||kind==='event')return [];
-  const scale=enemyScale(run);
   if(kind==='boss'){
     const id=VAULT_BOSSES.find(key=>key===dungeon.boss);
     if(!id)return [];
@@ -272,10 +320,10 @@ export function delveSpawns(run:DelveRun,dungeon:VaultDungeon,room:RoomDefinitio
 }
 
 /** Resolve the actual encounter, keeping reinforcements separate from the reward roster. */
-export function deployDelve(run:DelveRun,dungeon:VaultDungeon,room:RoomDefinition):EnemySpawn[]{
-  const original=delveSpawns(run,dungeon,room);
+export function deployDelve(run:DelveRun,dungeon:VaultDungeon,room:RoomDefinition,modifiers?:readonly string[]):EnemySpawn[]{
+  const original=delveSpawns(run,dungeon,room,modifiers);
   const kind=dungeon.rooms.find(candidate=>candidate.key===room.key)?.vaultKind;
   if((run.roster!==3&&run.roster!==CURRENT_DELVE_ROSTER)||(kind!=='combat'&&kind!=='elite'))return original;
   const authored=dungeon.rooms.find(r=>r.key===room.key)!;
-  return denseSpawns(run,kind,authored,original,enemyScale(run));
+  return denseSpawns(run,kind,authored,original,enemyScale(run,modifiers));
 }

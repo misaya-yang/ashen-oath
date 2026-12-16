@@ -1,0 +1,42 @@
+.ui-root :is(.training-bench,.dungeon-minimap,.flip-rewards,.skill-runes-panel,.relic-codex) {
+  color:#f3e2c6;
+  background:linear-gradient(135deg,#32251bec,#15120fef 52%,#211b16ee);
+  border:1px solid #997449;
+  box-shadow:inset 0 0 0 2px #130f0cb0,inset 0 0 16px #120d07a6,0 4px 14px #0005;
+  border-radius:3px;
+}
+.flip-rewards,.skill-runes-panel,.relic-codex {padding:10px 12px;margin:10px 0}
+.flip-rewards button {box-shadow:inset 0 0 0 3px #17120db3,inset 0 0 0 4px #bf985733}
+.flip-rewards button:enabled:hover {border-color:#ffdb84;filter:brightness(1.23)}
+.workshop-tabs,.retry-paths {display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.retry-paths button {padding:4px 9px;font-size:12px}
+.retry-paths button[aria-pressed=true],.workshop-tabs .selected {color:#ffe4a0;border-color:#ca9a55;background:#49301b}
+.hotbar .assist-slot,.hotbar .quick-vial {display:grid;place-content:center;gap:2px;background:radial-gradient(ellipse,#543817,#15100c 78%);border:1px solid #be995d;color:#fce6ad}
+.hotbar .assist-slot i {font:24px/1 Georgia;color:#e9b55a;text-shadow:0 0 8px #f3bb48}
+.hotbar .quick-vial span {font:18px Ashen,serif;color:#f8c886}
+.touch-controls .touch-hotbar {max-width:calc(100vw - 10px);gap:2px;padding:3px}
+.touch-controls .touch-hotbar:has(.assist-slot):has(.quick-vial)>button {flex:0 0 min(44px,calc((100vw - 34px)/8));width:min(44px,calc((100vw - 34px)/8));min-width:0}
+.touch-controls .touch-hotbar .hot-slot.assist-slot {justify-content:center;gap:1px}
+.touch-controls .touch-hotbar .flask-slot.quick-vial::after {content:'药水'}
+.touch-controls .touch-hotbar .flask-slot:not(.quick-vial)::after {content:'圣露'}
+.touch-controls .touch-hotbar .quick-vial span {position:absolute;top:4px;left:6px;font-size:15px}
+.ui-root:has(.hud[data-battle]) .toast:not(.toast-menu) {top:117px;max-width:540px;font-size:13px;line-height:1.4;padding:5px 15px;background:#150f09de;color:#efddbf;border-color:#9376487a}
+.world-screen .delve-map .delve-menu nav {grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.world-screen .delve-menu nav button {padding:14px 12px}
+.world-screen .delve-menu nav b {font-size:18px}
+.world-screen .delve-menu nav p {line-height:1.5;font-size:12px}
+.delve-map .mission-note:has(input) {background:linear-gradient(150deg,#382917,#171410);border:1px solid #896c43;padding:10px}
+.delve-map .mission-note input {accent-color:#ecc27c}
+.reliquary.workshop-panel select {width:auto;flex:1 1 110px;min-width:0;background:#211b15;color:#e9d7ba;border-color:#795e42}
+.reliquary.workshop-panel .reliquary-list header h3 {flex:1 0 70%}
+.ui-root .hud:has(.dungeon-minimap) .vault-boons {top:103px;right:229px;gap:5px;max-width:310px;flex-wrap:wrap;justify-content:flex-end}
+.ui-root .hud:has(.dungeon-minimap) .vault-boons span {font-size:12px}
+.ui-root:has(.vault-boons) .toast:not(.toast-menu) {left:42%;max-width:435px}
+.hud .hotbar:has(.assist-slot):has(.quick-vial) {gap:11px}
+.hud .hotbar:has(.assist-slot):has(.quick-vial)::before,.hud .hotbar:has(.assist-slot):has(.quick-vial)::after {width:45px}
+.touch-controls .touch-hotbar .quick-vial span {font-size:13px;color:#f3c782}
+.portrait-notice .toast {
+ position:fixed;top:auto;bottom:calc(50dvh + 28.125vw + 12px);width:max-content;
+ max-width:calc(100vw - 30px);font:14px/1.45 system-ui,sans-serif;padding:9px 12px;
+ background:#211a14;color:#ffe7bd;border:1px solid #906e44;
+}

@@ -16,7 +16,7 @@ export const combatBalance = {
   awakening:{beats:[30,41,52,63,72],durationFrames:96},
   damage:{
     incoming:{explore:.68,standard:.88,challenge:1.13},
-    defenseCap:.70,
+    defenseCap:.65,
     poiseOnGuard:{phase:.25,heavy:1.20,normal:.67},
     opening:{health:1.35,poise:1.48},
     counter:{damage:.25,poise:1.30},back:{damage:.18,crit:.15},
