@@ -1,0 +1,166 @@
+# V4-POLISH 实玩报告
+
+2026-12-16 · 起始 HEAD `b7dcfe9` · 结束 HEAD `b7dcfe9`（沿用未提交的 V4-FULL 工作区） · 对照构建 `4UCdG713` · 验收构建 `game-D0vy2mfc.js`。未提交或推送。
+
+## 1. 本轮范围与结果
+
+| FR | 本轮状态 | 代码位置 | 验证 | 实机证据 |
+| --- | --- | --- | --- | --- |
+| 1.2、1.5 赫尔 | 已完成本轮目标 | src/game/vfx/CombatEffects.ts:677，src/game/vfx/ImpactVfxPool.ts | herl 压轴处决命中 264，executionFinale 为真 | [裂纹前后](compare-herl-cracks.jpg) · [处决前后](compare-herl-execute.jpg) |
+| 2.2 进阶与二觉 | 35 招均通过命中、落地、收招后移动测试。各招完整设计表仍有差距 | src/game/combat/bindings.ts:352，src/game/combat/BodyArts.ts:450，src/game/vfx/bodyArtInk.ts:7，src/game/animation/skillVaultArt.ts | polish.test.ts 的 7 × 5 实战输入、charge、steers、chain catches | [守卫](D0vy2mfc-guardian-1p.jpg) · [祭司](D0vy2mfc-priest-3p.jpg) · [刺客](D0vy2mfc-assassin-1o.jpg) · [魔导士](D0vy2mfc-elementalist-0hold.jpg) |
+| 2.3、2.6 引导 | 已完成本轮目标 | src/ui/HUD.tsx:103，src/game/combat/CombatSystem.ts:1895，src/game/scenes/Scenes.ts | first 输入 P/U/I/O，training 实测首击计时 | [拾炭小径](D0vy2mfc-first-start.jpg) · [试招和 DPS](D0vy2mfc-training-dps.jpg) |
+| 1.6、2.4、3.4 装备和界面 | 已完成本轮检查 | src/ui/App.tsx:27，src/ui/CombatHotbar.tsx，src/ui/polish.css | town 用 12 残页合成，背包 6→7。guardian-phone 打开技能书、滑到符文、触发援护 | [工坊](D0vy2mfc-town-gear.jpg) · [图鉴](D0vy2mfc-town-codex.jpg) · [合成后](D0vy2mfc-town-crafted.jpg) · [触屏](D0vy2mfc-guardian-phone-assist.jpg) |
+| 4.3、4.4 四城 | 已完成本轮目标 | src/game/audio/Soundscape.ts:828，src/game/scenes/Scenes.ts | 四个独立城市起点，接入原有音乐总线和静音控制 | [守火庭](D0vy2mfc-town-start.jpg) · [灰港](D0vy2mfc-greyharbor-walk.jpg) · [月港](D0vy2mfc-moonquay-walk.jpg) · [霜哨](D0vy2mfc-frostwatch-walk.jpg) |
+| 5.3、5.4 结算 | 已完成本轮目标 | src/domain/Campaign.ts:814，src/ui/Results.tsx:89 | results 免费翻一张，切沿途调查＋挑战，再战进入 Dungeon，surveyEdition=1，difficulty=challenge | [翻牌](D0vy2mfc-results-flip.jpg) · [选路](D0vy2mfc-results-route.jpg) · [进入新一局](D0vy2mfc-results-retry.jpg) |
+| 6.2 深渊 | 已完成余火柱与印记检查 | src/data/delves.ts:173，src/domain/Campaign.ts:465，src/game/combat/Foes.ts | saves a half-finished pillar fight，两种击杀次序均跨存档复验 | [召唤](D0vy2mfc-abyss-duel.jpg) · [金柱](D0vy2mfc-abyss-beam.jpg) · [三印出征](D0vy2mfc-town-marks.jpg) |
+| 6.3 地窟 P2 | 三场已验证 | src/game/combat/EncounterField.ts:213，src/game/combat/Foes.ts:769，src/game/scenes/EncounterMarks.ts | 三个 rewards its own ritual response 用例均含原地不操作的失败对照 | [铁门合围](D0vy2mfc-castellan-break.jpg) · [三拍丧钟](D0vy2mfc-choirmaster-break.jpg) · [坠棺地震](D0vy2mfc-beast-break.jpg) |
+| 6.4 平衡与测试 | 部分完成 | tools/sim-balance.mjs:29 | 七职业通过本轮两道数值检查，历史 v2 仍有失败 | [平衡实测](checks/balance.txt) · [逐项比对](checks/v2-diff.txt) |
+
+### 实玩中发现了什么
+
+- 赫尔起手的亮色蛛网来自跟踪裂纹预警。将预警移到脚下层，按分叉分段收细，保留危险区和起爆亮度变化。处决已有 X 斩，额外的大月牙在起手悬空，现只保留命中点的交叉斩、震波和火星。首房字幕也移出了会随推镜裁切的底栏。
+- 旧输入每帧只保留技能按下沿。现在每个槽独立跟踪按住状态，鼠标、方向键或其他技能不会替原槽保持蓄力。触屏按下捕获指针，松手解除。连突后续段可穿过冷却筛选，使用实际方向，热键栏显示剩余段数。前方直击原先把横向距离再次计入纵深，导致中距离抓空、后坐力射线打不中。修正后按横向范围、纵深和高度分别判断。
+- 抓取时按两端实际显示位置绘制锁链，松手背摔转身，落地清掉残留速度。蓄力压身、聚能、推镜、满蓄闪环和提示音，盾架与反击、突进轨迹、连打接触帧、跳砸落点均由战斗动作驱动。二觉使用职业动作帧与各自位移，去掉重复出招和重复齐射事件。命中复用原有材质采样，音效去重区分不同提示。
+- 初轮双煞被满级二觉一次清掉。现在按入场等级固定生命和伤害成长。普通地窟每趟至多一柱，探索/标准 15%，挑战 28%，由种子选房。清房靠近后按 E，生成「反震外壳＋回声」和「缚影锁链＋焚骸余爆」。最后一杀才发 180 烬魂和保底装备，现有稀有度抽取为 70% 史诗、30% 神话。录到 run-40 的稀有和史诗各一，未把这次金柱当作神话实拍。装备沿用现有背包、溢出和满容分解规则。
+- 锁墓堡主合拢时招架，丧诗领唱击破三盏可受击的灯，负棺巨兽连续三次跳过震波。全部触发真实 ritual-break，共用 4.5 秒虚弱、资源与冷却返还。保留仪式横幅，移除重复浮条。隔离小地图与赐福栏，四个远征模式同排。
+- 390×844 下原本对白压住首领提示，最终放入画布上方留白。八个主按钮从 x=12 到 x=378，各宽 44px，触屏援护实触后进入 25 秒冷却。1280×720 检查了 Q/R、U/I/O/P、G/H 以及副栏。仪式起手、处决和落地关键帧未见持续穿模、矩形贴片或漂浮。穿身突进、近身聚怪会短时交叠，重叠时保留主角轮廓。竖屏仍按原 16:9 画布居中，场景内小字比横屏小。
+
+### 七职业平衡口径
+
+旧脚本读源码正则并估算 DPS。现经 Vite 加载生产模块，使用 Campaign 装配、InputController 采样和 CombatSystem 每秒 60 次更新。Lv.25、默认装备、四招进阶各 1 级、J 补空档，无援护与二觉。五个种子做 20 秒高血量静止首领对照，4.5 秒按输入侧时钟计，爆发取五次最大值。另用原始 AI、血量和换相实打无王者，种子 19，允许纵深追击。没有 Lv.25 主线首领，选推荐 Lv.16 的最终主线首领 5650 HP 作参照，无法据此断言同级、满配或所有流派均衡。
+
+| 职业 | 20s DPS | 相对均值 | 4.5s 伤害 / 参照 HP | AI 战击杀时间 |
+| --- | ---: | ---: | ---: | ---: |
+| 巡烬剑士 | 634.1 | −12.7% | 3052 / 54.0% | 9.92s |
+| 星契法师 | 803.7 | +10.6% | 3048 / 53.9% | 10.22s |
+| 惩戒圣骑 | 740.2 | +1.9% | 3036 / 53.7% | 9.45s |
+| 幽影刺客 | 760.0 | +4.6% | 3040 / 53.8% | 10.63s |
+| 铁壁守卫 | 631.1 | −13.1% | 3031 / 53.6% | 9.52s |
+| 狂怒祭司 | 728.1 | +0.2% | 2846 / 50.4% | 9.98s |
+| 元素魔导士 | 787.6 | +8.4% | 2995 / 53.0% | 9.13s |
+
+改用战斗引擎后、数值调整前，守卫 −32.8%、祭司 +27.6%。调整了守卫与祭司的职业系数、旋锤分段占比、连击增益和部分进阶技倍率。输出见 checks/balance.txt。此次浏览器复核覆盖四个新职业，七职业横向对照在无渲染的战斗模块中进行。
+
+## 2. 命令结果
+
+四项指定检查全部通过。全量 npm test 退出 1，879 通过、731 失败、5 跳过。v2 基线以改动前本工作区的实际运行结果为准，旧报告记载的 722 不能代表这次起点。逐项比较两次 Vitest JSON 中的相对文件、完整测试名和状态，含重名条目在内共 1138 条，全部一致。由此确认未新增 A 类失败。已有失败没有作重新归类或豁免。见[比对摘要](checks/v2-diff.txt)。
+
+### `npm run typecheck`
+
+```text
+
+> ashen-oath@3.0.0-rc.1 typecheck
+> tsc --noEmit
+
+
+```
+
+### `npm test -- --reporter=dot tests/v4 tests/v3`
+
+```text
+> vitest run --reporter=dot tests/v4 tests/v3
+
+
+ RUN  v5.1.2 <项目根目录>
+
+·····························································································································································································································································································································································································································································································
+
+ Test Files  63 passed (63)
+      Tests  477 passed (477)
+   Start at  11:28:30
+   Duration  3.28s (tests 43%, import 32%, transform 23%, worker 1%)
+
+    Isolate  63 workers spawned · ~112ms startup each (spawn + environment, per file)
+             at least ~670ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+```
+
+### `npm run assets:check`
+
+```text
+
+> ashen-oath@3.0.0-rc.1 assets:check
+> node tools/check-assets.mjs
+
+已校验 415 个实际资源，167 张图集，1412 个载入帧。
+
+```
+
+### `npm run build`
+
+```text
+rendering chunks...
+computing gzip size...
+build/index.html                         0.70 kB │ gzip:   0.52 kB
+build/animation-preview.html             2.16 kB │ gzip:   1.24 kB
+build/app/charm-CRPgTIy2.webp           13.68 kB
+build/app/eclipse-o79otbjL.webp        342.48 kB
+build/app/invocations-BzjtN30w.webp    483.61 kB
+build/app/ashen-serif-BdC3oVHE.woff    821.08 kB
+build/app/crescendo-zhtft7JW.webp      973.71 kB
+build/app/game-LNWbDVFW.css            117.56 kB │ gzip:  27.59 kB
+build/app/motion-BmmdAFAH.js             5.17 kB │ gzip:   2.99 kB
+build/app/game-D0vy2mfc.js           1,317.66 kB │ gzip: 436.53 kB
+build/app/load-WQZVPi0A.js           1,814.65 kB │ gzip: 491.31 kB
+
+✓ built in 275ms
+
+```
+
+### `npm test`
+
+```text
+       |                                        ^
+     50|   description:'在地面只按住 W 或 S（也可用 ↑ 或 ↓），再按 C：缩短前冲换纵向位移，三刀只扫身体实际走过的线路'});
+     51|  // Do not add a third touch-group label to the compact layout. Its
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[637/637]⎯
+
+
+ Test Files  215 failed | 114 passed (329)
+      Tests  731 failed | 879 passed | 5 skipped (1615)
+   Start at  11:29:01
+   Duration  30.19s (tests 52%, import 43%, transform 4%, worker 1%)
+
+    Isolate  329 workers spawned · ~156ms startup each (spawn + environment, per file)
+             at least ~5.55s faster with isolate: false — reuses workers across files instead of one per file
+
+
+```
+
+## 3. 旧测试与存档登记
+
+| 文件 | 项目 | 本轮操作 | 期望或迁移 | 依据 |
+| --- | --- | --- | --- | --- |
+| tests/v2/ | A 类与其余历史测试 | 未改 | 逐项状态完全一致 | AGENTS.md |
+| tests/v3/、原有 tests/v4/ | B 类节奏和手感 | 本轮改写 0、删除 0 | 维持本轮起点的期望 | FR1、FR2 |
+| tests/v4/polish.test.ts | 35 招、方向与蓄力、背摔、3 场仪式、双煞 | 新增 42 项 | 用真实按键和固定步进验证战斗结果，奖励测试走 Campaign 和存读档 | FR2、FR6 |
+| src/domain/Campaign.ts | 余火柱 | 新增房间开战标记 | 旧已领奖事件不触发战斗。新进度复用 run.events 与 slain，读档仅生成存活者 | FR6.2 |
+
+进入本轮前已有三处未提交的测试改动，均保留原样。它们是 tests/v3/reliquary.test.ts 的背包容量和溢出预期、tests/v3/experience-flow.test.ts 的波次间隔、tests/v4/m1-combat-hud-elite.test.ts 的入场保护。原登记见 [V4-FULL](../V4-FULL/REPORT.md)。本轮未修改迁移代码、夹具或任何旧测试，未改变两把存档键。
+
+## 4. 验收方法与边界
+
+- 原入口 http://localhost:8080/，使用已存在的 Vite 生产预览和全新浏览器上下文，不读写玩家浏览器档。首房与结算使用旧档夹具构造入口。职业用合法技能书和 30 级装配，工坊入口预置 6 件遗物和 12 残页。余火柱从已清房存档开始，首领从 47% 血量检查点触发换相。以上准备在浏览器载入前完成。战斗中通过实际按键、触屏与 UI 操作，只读快照和事件。四城为分别载入，不代表连续通关。
+- 所有录屏使用 effects 开、减闪关、减震关、静音关。Playwright 通过 CDP 录制合成画面，复用 tests/v2/combat-browser.py 的 WebAudio 旁路采集，FFmpeg 按时间戳合并 H.264 与 AAC。可看[浏览器实测记录](checks/playwright.txt)及[媒体探测](checks/media.txt)。中间一次构建与录屏并发造成字体和图标 404，完成构建后重新检查均返回 200，重录魔导士。守卫首次 P 键落在倒地期间，改为起身后按键重录。交付的 18 段均无页面异常、控制台错误或 HTTP 失败。
+- 按发布要求已移除录屏、剪辑、一次性录制脚本、临时日志和冗余截图。保留逐帧拼图和关键截图，媒体统计为清理前的实测记录。短录屏可检查时序、破招与关卡切换，无法代替长周期留存观察。当前二觉复用既有职业动作和五拍时钟，未给每招重绘独立帧组。蓄力光束为单次直接命中加短尾迹，未完整实现 PRD 中持续 0.65 秒的可控扫射。地窟三场验证的是招架、击灯和跳震路径，撞墙与受身替代路径未逐一实拍。
+- 没有新增运行时依赖、游戏素材、按测试环境区分的战斗逻辑、跳过项或新存档槽。粒子与灯光使用已有贴图和运行时绘制，环境音床由 WebAudio 合成。未改两份 pelican 文件，未提交构建、缓存或浏览器存档。没有执行 Git 提交或推送。
+
+### 复核方式
+
+执行 `node tools/sim-balance.mjs` 复核平衡。执行 `npm test -- --reporter=dot tests/v4 tests/v3` 复核回归。双职业觉醒可通过原有 `tests/v2/combat-browser.py --awakening-frames` 重录，输出应指向仓库外临时目录。
+
+## 5. 关键帧与前后对照
+
+前后拼图每张按行从左到右阅读，金线以上为 4UCdG713，以下为 D0vy2mfc。每组截取视频连续 6 帧，25 fps，停顿时可能有重复帧。两次按键与敌人时序有差异，不按同一个模拟 tick 对齐。拼图取自清理前录制的对照构建与验收构建。
+
+| 内容 | 对照拼图 | 最终实拍 |
+| --- | --- | --- |
+| 赫尔蓄势、地表分叉 | [裂纹](compare-herl-cracks.jpg) | [近地裂纹](D0vy2mfc-herl-crack.jpg) |
+| 赫尔压轴 E | [处决](compare-herl-execute.jpg) | [命中](D0vy2mfc-herl-execute.jpg) |
+| 铁壁守卫 | [盾架](compare-guardian.jpg) | [蓄力](D0vy2mfc-guardian-0hold.jpg) · [技能书](D0vy2mfc-guardian-book.jpg) |
+| 狂怒祭司 | [背摔](compare-priest.jpg) | [锁链](D0vy2mfc-priest-0i.jpg) · [技能书](D0vy2mfc-priest-book.jpg) |
+| 幽影刺客 | [连突](compare-assassin.jpg) | [变向](D0vy2mfc-assassin-1o.jpg) |
+| 元素魔导士 | [蓄力光束](compare-elementalist.jpg) | [技能书](D0vy2mfc-elementalist-book.jpg) |
+| 触屏 | [赫尔战预警](D0vy2mfc-herl-phone-start.jpg) | [援护冷却](D0vy2mfc-guardian-phone-assist.jpg) · [印记](D0vy2mfc-guardian-phone-runes.jpg) |

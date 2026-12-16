@@ -1,0 +1,16 @@
+Lv.25 | Rank 1 U/I/O/P + J | 20s wall clock | 4.5s opening | 无王者·埃瑟 Lv.16 HP 5650
+swordsman      634.1 DPS -12.7% | 3052 (54.0%)
+mage           803.7 DPS 10.6% | 3048 (53.9%)
+paladin        740.2 DPS 1.9% | 3036 (53.7%)
+assassin       760.0 DPS 4.6% | 3040 (53.8%)
+guardian       631.1 DPS -13.1% | 3031 (53.6%)
+priest         728.1 DPS 0.2% | 2846 (50.4%)
+elementalist   787.6 DPS 8.4% | 2995 (53.0%)
+Live boss AI | seed 19 | same rotation with lane tracking | 20s cap
+swordsman      9.92s | dealt 5650 | received 32 | 31 hits | win
+mage           10.22s | dealt 5650 | received 32 | 33 hits | win
+paladin        9.45s | dealt 5650 | received 0 | 35 hits | win
+assassin       10.63s | dealt 5650 | received 0 | 39 hits | win
+guardian       9.52s | dealt 5650 | received 24 | 20 hits | win
+priest         9.98s | dealt 5650 | received 0 | 39 hits | win
+elementalist   9.13s | dealt 5650 | received 0 | 41 hits | win
