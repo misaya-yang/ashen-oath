@@ -34,7 +34,7 @@ const dashCuts=[{start:.005/.245-.00001,end:.24},{start:.095/.245-.00001,end:.65
 interface FrostState {layers:Map<number,number>;skillMark:number}
 interface Command {follow?:FollowChoice;reprise?:Action;kind:Intent;x:number;y:number;slot:number|null;manualSkill?:string;manualBloodMoon?:true;left:number;padEpoch?:number;released?:boolean;pressed?:boolean;lightPress?:number; sprint?:true;afterMirrorCatch?:Action;afterRearGuard?:ActorViewState}
 const pauseBuffs=new Set(['cleanStep','guard','guardCatch','riposte','dodgeDraw','wardTime','chase','armor','parryImprint','stealth','professionFury','professionBlessing','shadowVeil']);
-const temporaryTimers=['beamRelease','ensnared','fullFlash','fullRelease','counterFlash','bodySlam','bodyBeat','opening','cleanStep','burn','down','stand','guard','guardCatch','riposte','dodgeDraw','launchGuard','wardTime','staminaDelay','manaDelay','chase','turn','land','armor','breakGuard','guardRecoil','heavyRecoil','parryImprint','frontalBreak','skyLift','foregroundRead','bossCollapse','entering','stealth','professionFury','professionBlessing','reactionMarkTime','shadowVeil','pickupHaste'];
+const temporaryTimers=['castFade','ensnared','fullFlash','fullRelease','counterFlash','bodySlam','bodyBeat','opening','cleanStep','burn','down','stand','guard','guardCatch','riposte','dodgeDraw','launchGuard','wardTime','staminaDelay','manaDelay','chase','turn','land','armor','breakGuard','guardRecoil','heavyRecoil','parryImprint','frontalBreak','skyLift','foregroundRead','bossCollapse','entering','stealth','professionFury','professionBlessing','reactionMarkTime','shadowVeil','pickupHaste'];
 function makeArt(id:string,name:string,effect:string,element:string,details:Partial<SkillDefinition>):SkillDefinition{
   return {id,name,effect,element,classId:'mage',kind:'active',description:'',branch:'基础',level:1,cost:0,maxRank:1,...details};
 }
@@ -296,6 +296,7 @@ export class CombatSystem implements CombatPort,Arena {
       p.statuses.shadowVeil=p.statuses.veilSpent=p.statuses.shieldAway=0;
       p.statuses.stealth=p.statuses.professionFury=p.statuses.professionBlessing=p.statuses.marks=0;
       p.statuses.ward=p.statuses.wardTime=0;
+      p.statuses.bodyBeat=p.statuses.bodySlam=p.statuses.fullFlash=p.statuses.fullRelease=p.statuses.castFade=p.statuses.counterFlash=p.statuses.swingIndex=0;
       this.fx.clearOwner(p.uid);
       if(former.classId!==book.classId)p.mana=stats.maxMana;
     }
@@ -514,7 +515,8 @@ export class CombatSystem implements CombatPort,Arena {
         const replacesLight=kind==='light'&&e===lastLight&&f.light&&this.pending.at(-1)?.kind==='light';
         const priority=kind==='execute'||bloodMoonCut||kind==='skill'&&validSkill?.ultimate&&!(p.cooldowns[validSkill.id]>STEP)&&this.canAfford(validSkill);
         if(priority||replacesLight||this.pending.length<combatBalance.inputBufferCapacity){
-          const c:Command={kind,x:e.x,y:kind==='light'||kind==='heavy'||kind==='skill'&&validSkill?.effect!=='steerable-chain'?0:kind==='skill'?f.y:e.y,slot,manualSkill,
+          const c:Command={kind,x:e.x,y:kind==='light'||kind==='heavy'?0:kind==='skill'
+            ?validSkill?.style==='element-lanes'?(e.depth??(e.kind==='skill'?0:f.y)):validSkill?.effect==='steerable-chain'?f.y:0:e.y,slot,manualSkill,
             manualBloodMoon:manualBloodMoon?true:undefined,left:BUFFER,pressed:true,
             ...(sprintLight?{sprint:true}:{})};
           if(kind==='skill'||kind==='dodge')c.follow=this.classFollows.choose(this.time,p,kind==='dodge'?'dodge':validSkill?.id,e.x,c.y);
@@ -557,7 +559,7 @@ export class CombatSystem implements CombatPort,Arena {
       const rest=this.pending.filter(c=>!edges.includes(c.kind));
       const heldEscape=rest.filter(c=>c.kind==='dodge'||c.kind==='parry');
       const a=this.current,catchRead=this.mirrorDirection(f.x,0)&&a&&this.caughtMirrorCasts.has(a)?a:undefined;
-      const next=edges.map(kind=>({kind,x:f.x,y:kind==='light'||kind==='heavy'||kind==='skill'&&requestedSkill?.effect!=='steerable-chain'?0:f.y,slot:f.skill,manualSkill:kind==='skill'?f.manualSkill:undefined,left:BUFFER,released:f.heavyReleased,pressed:true,
+      const next=edges.map(kind=>({kind,x:f.x,y:kind==='light'||kind==='heavy'||kind==='skill'&&requestedSkill?.effect!=='steerable-chain'&&requestedSkill?.style!=='element-lanes'?0:f.y,slot:f.skill,manualSkill:kind==='skill'?f.manualSkill:undefined,left:BUFFER,released:f.heavyReleased,pressed:true,
         ...(kind==='light'?{lightPress:this.lightPress}:{}),
         ...(kind==='skill'?{reprise:this.repriseFor(requestedSkill)}:{}),
         ...(kind==='light'&&rearGuard?{afterRearGuard:rearGuard}:{}),
@@ -1105,7 +1107,9 @@ export class CombatSystem implements CombatPort,Arena {
       const chainFollow=!!s&&this.bodyArts.chain?.skillId===s.id&&this.bodyArts.chain.segmentsLeft>0&&this.bodyArts.chain.remaining>0;
       if(c.manualBloodMoon&&!c.manualSkill||!s||p.cooldowns[s.id]>0&&!replay&&!chainFollow)return;
       if(!canPayProfessionArt(p,s)){
-        this.emit('message',{...foot(p),actorId:p.uid,moveId:s.id,kind:'fury-cost',text:'生命不足 · 血誓未立'});
+        const shield=s.requiresShield===true;
+        this.emit('message',{...foot(p),actorId:p.uid,moveId:s.id,kind:shield?'shield-away':'fury-cost',
+          text:shield?'飞盾未归 · 先用徒手连击':'生命不足 · 血誓未立'});
         return;
       }
       const confirm=s.id==='cinder_slash'&&!!this.current&&this.groundedConfirmActions.has(this.current);
@@ -1445,7 +1449,7 @@ export class CombatSystem implements CombatPort,Arena {
       // Only the already-paid grounded confirmation upgrades this Q to heavy contact.
       // Expose that choice to the pose sampler; it doesn't add any contact or action.
       const variant=m.id==='cinder_slash'&&m.heavyContact?'cinder-confirm':a.variant;
-      p.action={id:m.id,name:m.name,kind:a.spell?.effect??m.family,phase,...(m.landing?{landsFromAir:true as const}:{}),...(variant?{variant}:{}),elapsed:a.age,duration,startup:m.startup,active:m.active,recovery:m.recovery,dir:a.direction,hit:a.hit,progress:clamp(a.age/duration,0,1)};
+      p.action={id:m.id,name:m.name,kind:a.spell?.effect??m.family,...(isBodyArt(a.spell?.effect)&&a.spell?.style?{style:a.spell.style}:{}),phase,...(m.landing?{landsFromAir:true as const}:{}),...(variant?{variant}:{}),elapsed:a.age,duration,startup:m.startup,active:m.active,recovery:m.recovery,dir:a.direction,hit:a.hit,progress:clamp(a.age/duration,0,1)};
       if(this.awakening?.action===a)p.action.awakeningTick=this.awakening.tick;
       const actionPose:ActorPose=m.family==='charge'?'charge':m.family==='heavy'?'heavy':m.id==='dodge'||m.id==='mage_blink'?'dodge':
         m.family==='defense'||a.spell?.effect==='ward'||a.spell?.effect==='counter'?'guard':
@@ -1467,7 +1471,9 @@ export class CombatSystem implements CombatPort,Arena {
       const a=this.begin(castMotion(s.id,s.name,charged?.112:.080,charged?.17:.075,charged?.20:.15),gather.direction,s);a.charge=amount;a.refundsOnHit=charged;return;
     }
     if(!this.pay('stamina',9)){this.end();return;}
-    if(!charged){const a=this.begin(forms.heavy,gather.direction);a.power=1+amount*.36;return;}
+    if(!charged||p.profession==='guardian'&&p.statuses.shieldAway>0){
+      const a=this.begin(forms.heavy,gather.direction);a.power=1+amount*.36;return;
+    }
     if(p.profession&&p.profession!=='elementalist'){
       const move=professionChargedArts[p.profession];
       const s=makeArt(p.profession+'_charged',move.name,move.effect,move.element,{...move,classId:'swordsman',color:PROFESSIONS[p.profession].color});
@@ -1731,6 +1737,7 @@ export class CombatSystem implements CombatPort,Arena {
     if(outgoing)Object.assign(contact,{counterHit,backAttack,crit,otg,shatter,shock,executionFinale:!!h.sourceAction?.executionFinale});
     if(ropeWard)contact.snowCord=true;
     if(h.sharedImpact)contact.sharedImpact=true;
+    if(h.attacker===p&&isBodyArt(h.sourceAction?.spell?.effect))contact.bodyArt=true;
     this.emit('hit',{...point,actorId:h.attacker.uid,targetId:target.uid,moveId:h.move,element:h.element,amount:actual,dir:h.dir,heavy:h.heavy,
       targetX:target.x,targetY:target.y,...(h.bladeSweep?{bladeSweep:h.bladeSweep}:{}),data:contact});
     h.onHit?.(target,point);

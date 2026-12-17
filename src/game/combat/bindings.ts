@@ -233,7 +233,7 @@ export class InputController {
     }
     this.remember(kind,slot);
     const running=kind==='light'&&x!==0?!!this.keyboardRun||this.padRunAt!==undefined&&this.now()-this.padRunAt>=300:undefined;
-    if(this.events.length<64)this.events.push({kind,x,y,slot,...(padEpoch===undefined?{}:{padEpoch}),
+    if(this.events.length<64)this.events.push({kind,x,y,slot,...(kind==='skill'?{depth}:{}),...(padEpoch===undefined?{}:{padEpoch}),
       ...(running===undefined?{}:{running}),...(manualDirections?{manualDirections}:{})});
   }
   setKey(code:string,pressed:boolean){

@@ -1,13 +1,18 @@
 import type Phaser from 'phaser';
-import type {CombatSnapshot} from '../../shared/types';
+import type {CombatSnapshot,VisualSettings} from '../../shared/types';
 import {isBodyArt,isSecondAwakening} from '../../data/advancedArts';
 
 type Point={x:number;y:number};
+type Sockets={hand:Point;tip:Point};
 const tau=Math.PI*2;
-export function drawBodyArt(g:Phaser.GameObjects.Graphics,frame:CombatSnapshot,soft:boolean,hand?:Point|null,lock?:Point){
+export function isBodyInkAction(action:CombatSnapshot['player']['action']):boolean{
+  return !!action&&(isBodyArt(action.kind)||isSecondAwakening(action.id)||action.kind==='charge');
+}
+export function drawBodyArt(g:Phaser.GameObjects.Graphics,frame:CombatSnapshot,settings:VisualSettings,sockets?:Sockets,lock?:Point){
   const p=frame.player,a=p.action;
-  if(!a||(!isBodyArt(a.kind)&&!isSecondAwakening(a.id)&&a.kind!=='charge'))return;
-  const s=p.statuses,d=p.dir,x=p.x,y=p.y-p.z,H=hand??{x:x+d*32,y:y-57};
+  if(!a||!isBodyInkAction(a))return;
+  const s=p.statuses,d=p.dir,x=p.x,y=p.y-p.z,H=sockets?.hand??{x:x+d*32,y:y-57},tip=sockets?.tip;
+  const soft=settings.reducedFlash||!settings.effects;
   const color=({guardian:0xffd266,paladin:0xffbc69,priest:0xff8055,assassin:0xc193ff,elementalist:0x66f6ff,
     mage:0x98bdff,swordsman:0xff8a7a})[p.profession??p.classId??'swordsman'];
   const alpha=soft?.57:1;
@@ -16,6 +21,7 @@ export function drawBodyArt(g:Phaser.GameObjects.Graphics,frame:CombatSnapshot,s
     g.lineStyle(w,c,f*alpha).lineBetween(u,v,X,Y);
   };
   if(a.kind==='charge'){
+    if(!settings.effects)return;
     const q=Math.max(0,Math.min(1,p.charge??0)),mage=p.classId==='mage';
     const pulse=q>=.999?Math.sin(a.elapsed*16)*2:0;
     const r=(mage?24:13)+6*q+pulse,bright=mage?0xdcfcff:0xffe6ad;
@@ -46,11 +52,35 @@ export function drawBodyArt(g:Phaser.GameObjects.Graphics,frame:CombatSnapshot,s
     const spent=a.elapsed<.05?0:1+(s.swingIndex??0);
     const colors=[0xff9853,0x87eaff,0xc7a0ff];
     for(let i=spent;i<3;i++){
-      const u=i*tau/3+a.elapsed*7.5;
-      const U=H.x+Math.cos(u)*34,V=H.y+Math.sin(u)*28;
-      ray(H.x,H.y,U,V,1,colors[i],.44);
-      g.fillStyle(colors[i],.3*alpha).fillCircle(U,V,9);
-      g.fillStyle(colors[i],alpha).fillCircle(U,V,5).fillStyle(0xfff7eb,alpha).fillCircle(U,V,2);
+      const lane=a.style==='element-lanes',u=i*tau/3+a.elapsed*7.5;
+      const U=lane?H.x+d*(15+i*9):H.x+Math.cos(u)*34,V=lane?H.y-20+i*15:H.y+Math.sin(u)*28;
+      const color=colors[i];
+      ray(H.x,H.y,U,V,1,color,.44);
+      if(lane){
+        g.fillStyle(color,.18*alpha).fillCircle(U,V,8);
+        ray(U-d*5,V+4,U+d*8,V,1.6,color,.91);
+        ray(U+d*8,V,U-d*5,V-4,1.6,color,.91);
+      }else{
+        g.fillStyle(color,.3*alpha).fillCircle(U,V,9);
+        g.fillStyle(color,alpha).fillCircle(U,V,5).fillStyle(0xfff7eb,alpha).fillCircle(U,V,2);
+      }
+    }
+  }else if(a.kind==='body-flurry'&&tip&&s.bodyBeat>0){
+    const q=Math.min(1,s.bodyBeat/.075),dx=tip.x-H.x,dy=tip.y-H.y,L=Math.hypot(dx,dy),role=p.profession;
+    if(L>3){
+      const nx=-dy/L,ny=dx/L;
+      // The bright sliver lives on the current painted weapon, not on a
+      // fixed 200 px decal in front of any profession's body.
+      const S={x:H.x+dx*.64,y:H.y+dy*.64},w=role==='guardian'?15:role==='priest'?12:role==='assassin'?5:8;
+      if(role==='guardian'||role==='priest'){
+        const U=tip.x+nx*w,V=tip.y+ny*w,W=tip.x-nx*w,Z=tip.y-ny*w;
+        ray(U,V,W,Z,role==='guardian'?2.7:3.3,color,q*.9);
+        ray(S.x,S.y,tip.x,tip.y,1.6,0xffe8b8,q*.8);
+      }else{
+        ray(S.x+nx*w,S.y+ny*w,tip.x,tip.y,1.6,0xffecbd,q);
+        ray(S.x,S.y,tip.x+dx*.24,tip.y+dy*.24,role==='assassin'?1.4:2,color,q*.8);
+        if(role==='assassin')ray(S.x-4*nx,S.y-4*ny,tip.x-5*nx,tip.y-5*ny,1.3,0xffdffe,q*.86);
+      }
     }
   }
   if(a.kind==='body-grab'){
@@ -60,6 +90,24 @@ export function drawBodyArt(g:Phaser.GameObjects.Graphics,frame:CombatSnapshot,s
       if(p.classId==='mage'){
         const c=0x9aecff,angle=a.elapsed*9;
         ray(H.x,H.y,X,Y,1,color,.67);
+        if(a.style==='crystal-lock'){
+          // Grounded, enclosing facets follow the actual trapped body. The
+          // only emission past the prison comes from its shatter receipt.
+          const feet=victim.y-victim.z,top=Y-54,scale=Math.max(0,Math.min(1,(a.elapsed-.06)*11)),w=28+scale*25;
+          const corners=[{x:X-w,y:Y+13},{x:X-w*.66,y:top+7},{x:X+w*.53,y:top},
+            {x:X+w,y:Y+9},{x:X+w*.50,y:feet+4},{x:X-w*.66,y:feet+2}];
+          g.fillStyle(0x326883,.18*alpha).beginPath().moveTo(corners[0].x,corners[0].y);
+          for(let i=1;i<corners.length;i++)g.lineTo(corners[i].x,corners[i].y);
+          g.closePath().fillPath();
+          for(let i=0;i<corners.length;i++){
+            const A=corners[i],B=corners[(i+1)%corners.length];
+            ray(A.x,A.y,B.x,B.y,1.65,i%2?0xc8fdff:0x7cddff,.87);
+          }
+          ray(X-w*.6,top+8,X+w*.56,feet+1,1.0,c,.53);
+          ray(X+w*.44,top,X-w*.64,feet,1.0,c,.53);
+          g.lineStyle(2,c,.72*alpha).strokeEllipse(victim.x,victim.y-2,w*2.3,22);
+          return;
+        }
         g.lineStyle(2,c,.78*alpha).strokeEllipse(victim.x,victim.y-2,102,24);
         for(let i=0;i<5;i++){
           const u=angle+tau*i/5,px=X+Math.cos(u)*42,py=Y+Math.sin(u)*15;
@@ -90,27 +138,24 @@ export function drawBodyArt(g:Phaser.GameObjects.Graphics,frame:CombatSnapshot,s
     }
   }
   if(a.kind==='hold-release'&&p.charge){
-    const q=p.charge;
-    for(let i=0;i<14;i++){
-      const t=(frame.time*2+i*.618)%1,b=i*2.4+frame.time*2,R=(1-t)*(88-q*32)+8;
+    const q=p.charge,rail=a.style==='rail-sweep';
+    if(rail){
+      // Three charges march through triangular rails at the hand.
+      for(let i=0;i<3;i++){
+        const u=(a.elapsed*2.2+i*.333)%1,X=H.x+d*(7+u*28),r=8+u*4;
+        ray(X-d*r,H.y-r,X+d*r,H.y,1.5,color,.71+q*.24);
+        ray(X+d*r,H.y,X-d*r,H.y+r,1.5,color,.71+q*.24);
+      }
+    }else if(settings.effects)for(let i=0;i<10;i++){
+      const t=(frame.time*2+i*.618)%1,b=i*2.4+frame.time*2,R=(1-t)*(78-q*32)+8;
       const u=Math.cos(b)*d,v=Math.sin(b)*.78;
-      ray(H.x+u*R,H.y+v*R,H.x+u*(R+12),H.y+v*(R+12),1.6,color,.32+t*.65);
+      ray(H.x+u*R,H.y+v*R,H.x+u*(R+9),H.y+v*(R+9),1.5,color,.32+t*.65);
     }
     g.fillStyle(color,.18*alpha).fillCircle(H.x,H.y,7+q*15).fillStyle(0xffedbe,.86*alpha).fillCircle(H.x,H.y,3+q*5);
     if(p.profession==='priest'){
       const b=a.elapsed*19;
       ray(x,y-49,x+Math.cos(b)*111,y-49+Math.sin(b)*39,3,0xffc190,.84);
       g.fillStyle(color,.85).fillCircle(x+Math.cos(b)*111,y-49+Math.sin(b)*39,10);
-    }
-  }
-  if(s.beamRelease>0){
-    const q=s.beamRelease/.22,reach=p.profession==='elementalist'?520:540;
-    const X=x+d*reach,Y=y-57;
-    ray(H.x,H.y,X,Y,10,color,q*.84);
-    ray(H.x,H.y,X,Y,3,0xfff9dc,q);
-    for(let i=0;i<7;i++){
-      const u=(i*.14+1-q)%1,v=Math.sin(i*4.1+q*5)*13;
-      ray(H.x+(X-H.x)*u,H.y*(1-u)+Y*u+v,H.x+(X-H.x)*u+40*d,H.y*(1-u)+Y*u+v*.6,1.6,color,q);
     }
   }
   if(s.fullFlash>0){
@@ -130,12 +175,23 @@ export function drawBodyArt(g:Phaser.GameObjects.Graphics,frame:CombatSnapshot,s
     }
   }
   if(a.kind==='steerable-chain'||a.kind==='air-plunge-combo'&&p.z>1){
-    for(let i=0;i<5;i++){
-      const h=y-28-i*11;
-      ray(x-d*12,h,x-d*(a.kind==='steerable-chain'?80+i*16:20+i*4),h+(a.kind==='steerable-chain'?3:p.vz<0?-78:41),1+i%3,color,.72);
+    const chain=a.kind==='steerable-chain',dx=p.x-p.previous.x,dy=p.y-p.z-(p.previous.y-p.previous.z);
+    // A vertical redirect draws behind the travelled path; not behind the
+    // character's last horizontal facing. No wake after stopping.
+    const len=Math.hypot(dx,dy);
+    if(len>1&&settings.effects){
+      const u=dx/len,v=dy/len;
+      for(let i=0;i<3;i++){
+        const h=y-37-i*13,X=x-u*12-v*i*5,Y=h-v*12+u*i*5;
+        ray(X,Y,X-u*(15+i*10)-v*i*3,Y-v*(15+i*10)+u*i*3,1+i*.5,color,.79);
+      }
+    }
+    if(chain&&frame.chainWindow?.skillId===a.id&&frame.chainWindow.segmentsLeft>0){
+      const t=frame.chainWindow.remaining/.48;
+      g.lineStyle(1.8,color,alpha*.82).beginPath().arc(x,p.y+2,21,-tau/4,tau*(t-.25)).strokePath();
     }
   }
-  if(isSecondAwakening(a.id)){
+  if(settings.effects&&isSecondAwakening(a.id)){
     const b=(a.awakeningTick??0)*.07;
     for(let i=0;i<7;i++){
       const u=b+i*tau/7,X=x+Math.cos(u)*116,Y=y-60+Math.sin(u)*47;

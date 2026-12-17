@@ -118,7 +118,7 @@ export class ActorView{
   private paintedFlex=1;
   private previousX:number;
   private previousY:number;
-  private hit?:{age:number;dir:number;feel:HitFeel};
+  private hit?:{age:number;dir:number;feel:HitFeel;body?:boolean};
   private playerRecoil=0;
   private tucked=false;
   private visualClock=0;
@@ -202,7 +202,7 @@ export class ActorView{
     for(const e of events??[]){
       if(e.type!=='hit'||e.data?.secondary===true)continue;
       if(e.targetId===a.uid){
-        const feel=feelOf(e);if(feel)this.hit={age:0,dir:e.dir??1,feel};
+        const feel=feelOf(e);if(feel)this.hit={age:0,dir:e.dir??1,feel,body:e.data?.bodyArt===true};
       }
       if(a.team==='player'&&e.actorId===a.uid&&e.bladeSweep){
         // Only a direct weapon contact recoils the player's body. An orb
@@ -461,13 +461,22 @@ export class ActorView{
         jiggleY-=4*Math.sin(Math.PI*a.action.progress);
         turn-=dir*.045*Math.sin(Math.PI*2*a.action.progress);
       }else if(a.classId==='mage'&&k==='body-flurry'){
-        turn+=dir*(a.statuses.bodyBeat||0)*.8;
+        turn+=a.action.style==='element-lanes'?dir*(a.statuses.bodyBeat||0)*-.4:dir*(a.statuses.bodyBeat||0)*.8;
+      }else if(a.classId==='mage'&&k==='hold-release'&&a.statuses.castFade>0){
+        const pulse=a.statuses.castFade/(a.action.style==='rail-sweep'?.15:.22);
+        jiggle-=dir*pulse*3;turn-=dir*pulse*.047;
       }else if(k==='hold-release'&&(a.charge??0)>0){
         sx*=1.08;sy*=.90;turn+=dir*(a.statuses.bodyBeat>0?.16:-.09);
       }else if(k==='steerable-chain')turn+=dir*.21*(1-a.action.progress);
       else if(k==='body-grab')turn+=dir*.19*Math.cos(a.action.elapsed*16);
       else if(k==='air-plunge-combo'&&a.z>0)turn+=dir*(a.vz>0?-.18:.25);
-      else if(a.statuses.bodyBeat>0)turn+=dir*a.statuses.bodyBeat*1.65;
+      else if(a.statuses.bodyBeat>0){
+        const beat=a.statuses.bodyBeat/.075,side=(a.statuses.swingIndex??0)%2?-1:1;
+        if(a.profession==='guardian'){sy*=1-.043*beat;sx*=1+.056*beat;turn+=dir*.052*beat;}
+        else if(a.profession==='priest'){sy*=1-.071*beat;turn+=dir*.105*beat;}
+        else if(a.profession==='assassin')turn+=dir*side*.084*beat;
+        else turn+=dir*side*beat*(a.profession==='paladin'?.125:.083);
+      }
       if(a.statuses.bodySlam>0){sy*=.9;sx*=1.08;turn+=dir*.14;}
     }else if(a.statuses.ensnared>0)turn-=dir*Math.min(.72,a.z*.006);
     this.sprite.setPosition(x+jiggle,y+jiggleY-(1-entry)*12).setScale(k*sx*(.95+.05*entry),k*sy*(.90+.10*entry));
@@ -490,11 +499,15 @@ export class ActorView{
       &&(a.action?.phase==='startup'||a.action?.phase==='active');
     const windupTell=a.team==='enemy'&&!a.dead&&!armour&&a.stagger<=0&&a.action?.phase==='startup';
     const parryFlash=a.team==='player'&&!a.dead&&a.statuses.guardCatch>0;
-    if(shouldFlash&&!weak){
+    if(shouldFlash&&!weak&&impact?.body){
+      // Preserve its stance/armor edges during a fast chain, instead of
+      // turning the target into a whole white silhouette for each contact.
+      this.sprite.setTint(0xfaf1df).setTintMode(Phaser.TintModes.MULTIPLY);
+    }else if(shouldFlash&&!weak){
       this.sprite.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
     }else if(afterGlint&&!weak){
       this.sprite.setTint(0xbae6fd).setTintMode(Phaser.TintModes.MULTIPLY);
-    }else if(!a.dead&&a.hitFlash>0){
+    }else if(!a.dead&&a.hitFlash>0&&!impact?.body){
       this.sprite.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
     }else if(armour){
       this.sprite.setTint(0xfdba74).setTintMode(Phaser.TintModes.MULTIPLY);
@@ -508,7 +521,7 @@ export class ActorView{
     }else{
       this.sprite.clearTint().setTintMode?.(Phaser.TintModes.MULTIPLY);
     }
-    this.whiteOutline(shouldFlash&&weak);
+    this.whiteOutline(shouldFlash&&(weak||impact?.body===true));
     const fighting=this.scene.registry.get('ash:inCombat')===true;
     this.combatOutline(!a.dead&&fighting&&!shouldFlash,armour,a.boss&&a.phase>1&&!a.dead);
     this.sampleGhosts(a,safeDt,rx,ry,rz);

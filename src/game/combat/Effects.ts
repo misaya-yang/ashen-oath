@@ -7,7 +7,7 @@ import {flightPoint,lanceArrowContact,type FlightSlice} from './lanceClash';
 
 export interface ShotOptions {
   kind:string; origin:Vec3; face:Direction; speed:number; range:number; radius:number; pierce?:number;
-  target?:ActorViewState; aim?:Vec3; cruiseZ?:number; pitchToAim?:true; spread?:number; homing?:boolean; returning?:boolean; recallOnly?:boolean; returnOnly?:boolean;
+  target?:ActorViewState; aim?:Vec3; cruiseZ?:number; pitchToAim?:true; spread?:number; homing?:boolean; retainForward?:true; returning?:boolean; recallOnly?:boolean; returnOnly?:boolean;
   splash?:number; returnDamage?:number; color?:string; manualLane?:true; hit:Hit; alreadyHit?:string;
   end?:()=>void;
   cover?:{targets:()=>ActorViewState[]; entry:(e:ActorViewState,from:Vec3,to:Vec3,r:number)=>number; contact:(e:ActorViewState,point:Vec3)=>void};
@@ -56,12 +56,15 @@ export class Effects {
       this.arena.hit(e,{...hit,dir:direction(e.x-x,hit.dir),point:{x:e.x,y:e.y,z:e.z+44}});
     }
   }
-  beam(origin:Vec3,dir:Direction,range:number,depth:number,hit:Hit,height=72){
+  beam(origin:Vec3,dir:Direction,range:number,depth:number,hit:Hit,height=72,endY=origin.y){
     const targets=hit.attacker.team==='player'?this.arena.enemies:[this.arena.player];
     for(const e of targets){
       const dx=(e.x-origin.x)*dir,z=origin.z+height,hull=body(e);
-      if(e.dead||dx< -hull.x||dx>range+hull.x||Math.abs(e.y-origin.y)>depth+(e.boss?10:0)||z<e.z-10||z>e.z+hull.height+10)continue;
-      this.arena.hit(e,{...hit,point:{x:origin.x+dir*clamp(dx-hull.x,0,range),y:clamp(e.y,origin.y-depth,origin.y+depth),z}});
+      const lane=origin.y+(endY-origin.y)*clamp(dx/Math.max(1,range),0,1);
+      if(e.dead||dx< -hull.x||dx>range+hull.x||Math.abs(e.y-lane)>depth+(e.boss?10:0)||z<e.z-10||z>e.z+hull.height+10)continue;
+      const contact=clamp(dx-hull.x,0,range);
+      const contactY=origin.y+(endY-origin.y)*contact/Math.max(1,range);
+      this.arena.hit(e,{...hit,point:{x:origin.x+dir*contact,y:clamp(e.y,contactY-depth,contactY+depth),z}});
     }
   }
   shoot(s:ShotOptions){
@@ -156,9 +159,16 @@ export class Effects {
     for(const shot of this.shots){
       if(shot.view.life<=0)continue;
       const s=shot.spec,b=shot.view,from=foot(b);
-      const target=shot.back?s.hit.attacker:(s.homing?(s.target&&!s.target.dead?s.target:this.nearest(s.hit.attacker,s.range,160,b,b.dir)):undefined);
+      let target=shot.back?s.hit.attacker:undefined;
+      if(s.homing&&!shot.back){
+        const focus=s.target;
+        const keep=focus&&!focus.dead&&(!s.retainForward||!shot.seen.has(focus.uid)&&(focus.x-b.x)*b.dir>=-4);
+        target=keep?focus:this.nearest(s.hit.attacker,s.range,160,b,b.dir,
+          s.retainForward?e=>!shot.seen.has(e.uid)&&(e.x-b.x)*b.dir>=-4:undefined);
+      }
       if(target){
-        const dx=target.x-b.x,dy=target.y-b.y,dz=target.z+(shot.back?68:52)-b.z,dist=Math.hypot(dx,dy,dz)||1;
+        const dx=(s.retainForward&&!shot.back)?b.dir*Math.max(14,(target.x-b.x)*b.dir):target.x-b.x;
+        const dy=target.y-b.y,dz=target.z+(shot.back?68:52)-b.z,dist=Math.hypot(dx,dy,dz)||1;
         b.vx=dx/dist*s.speed;b.vy=dy/dist*s.speed;shot.vz=dz/dist*s.speed;b.dir=direction(dx,b.dir);
         if(shot.back&&dist<=s.speed*dt+4)b.life=Math.min(b.life,dist/s.speed);
       }

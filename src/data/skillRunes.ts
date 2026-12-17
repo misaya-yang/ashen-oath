@@ -83,7 +83,7 @@ export const SKILL_RUNES: Record<PathId, readonly SkillRune[]> = {
     r('priest', 'blood_vow', '嗜血狂誓', '血誓狂化', '狂化持续七秒。暴伤 +22%、暴击 +5%。', {critDmgBonus: 0.22, critBonus: 0.05}, 'priest_rage', {duration:7}),
   ],
   elementalist: [
-    r('elementalist', 'tri_lash', '共鸣晶簇', '三相共鸣', '星弹命中向周围溅射。伤害 +15%、暴击 +6%。', {tacticalBonus: 0.15, critBonus: 0.06}, 'adv_1', {splash:90}),
+    r('elementalist', 'tri_lash', '共鸣晶簇', '三相共鸣', '直线术式命中向周围溅射。伤害 +15%、暴击 +6%。', {tacticalBonus: 0.15, critBonus: 0.06}, 'adv_1', {splash:90}),
     r('elementalist', 'frost_surf', '冰刃冲浪', '极寒冲浪步', '可转向滑行三次。移速 +9%、冷却 -7%。', {speedBonus: 0.09, cdrBonus: 0.07}, 'adv_2', {hits:3}),
     r('elementalist', 'rail_beam', '炽雷过载', '炽雷过载光束', '蓄力可移步。暴伤 +26%、破势 +12%。', {critDmgBonus: 0.26, poiseBonus: 0.12}, 'adv_3', {channelStride:.50}),
     r('elementalist', 'ice_grip', '爆裂冰棺', '冰棺爆裂握', '远距冰封并扩大震波。破势 +20%、伤害 +12%。', {poiseBonus: 0.20, tacticalBonus: 0.12}, 'adv_4', {range:370,radius:242}),

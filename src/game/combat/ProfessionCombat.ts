@@ -77,6 +77,7 @@ export function professionIncoming(player:ActorViewState):number{
 }
 
 export function canPayProfessionArt(player:ActorViewState,skill:SkillDefinition):boolean{
+  if(skill.requiresShield&&player.statuses.shieldAway>0)return false;
   return skill.effect!=='profession-fury'||player.hp-Math.ceil(player.maxHp*rules.fury.lifeCost)>=player.maxHp*rules.fury.lowHpFloor;
 }
 

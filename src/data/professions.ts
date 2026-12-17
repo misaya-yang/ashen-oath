@@ -160,14 +160,14 @@ export const PROFESSIONS={
       ['撞钟','rise',.101,117,1.19,{launch:300,travel:32,poise:32}],
       ['撞城','heavy',.155,150,1.61,{travel:27,poise:64,knock:185,slam:true,heavyContact:true}]
     ],[
-      ['crush','壁门震击','盾撞挑空，紧接着一阵前方冲击。','launch',{style:'launch-wake',element:'physical',power:1.50,range:141,radius:190,launch:326,poiseDamage:55,cooldown:4}],
+      ['crush','壁门震击','盾撞挑空，紧接着一阵前方冲击。','launch',{style:'launch-wake',element:'physical',power:1.50,range:141,radius:190,launch:326,poiseDamage:55,cooldown:4,requiresShield:true}],
       ['wall','刻光壁垒','护盾吸收重击后反震周围敌人，每次施法至多反震一次。','ward',{style:'ward-rupture',radius:204,power:1.30,poiseDamage:44,wardFraction:.28,duration:4,cooldown:7}],
-      ['ram','铁壁攻城','顶盾压过敌阵，霸体冲锋后再爆开一层冲击。','dash',{style:'charge-wake',element:'physical',power:1.66,superArmor:.68,distance:250,range:145,radius:180,poiseDamage:46}],
-      ['fault','盾根脉冲','三道地裂依次向前推进，后续冲击把敌人压出近身空间。','profession-fronts',{element:'physical',power:2.13,range:342,radius:172,hits:3,interval:.16,duration:.72,poiseDamage:48,cooldown:6}],
-      ['reflect','逆击圣壁','摆开攻架，格挡时打出反伤。','counter',{power:1.70,duration:.67,cooldown:6}],
-      ['boomerang','轮壁飞盾','脱手盾飞出后盾击变弱。回程可再次穿击，接盾恢复。','profession-shield',{power:2.30,range:480,speed:731,pierce:12,poiseDamage:54,cooldown:7}],
+      ['ram','铁壁攻城','顶盾压过敌阵，霸体冲锋后再爆开一层冲击。','dash',{style:'charge-wake',element:'physical',power:1.66,superArmor:.68,distance:250,range:145,radius:180,poiseDamage:46,requiresShield:true}],
+      ['fault','盾根脉冲','三道地裂依次向前推进，后续冲击把敌人压出近身空间。','profession-fronts',{element:'physical',power:2.13,range:342,radius:172,hits:3,interval:.16,duration:.72,poiseDamage:48,cooldown:6,requiresShield:true}],
+      ['reflect','逆击圣壁','摆开攻架，格挡时打出反伤。','counter',{power:1.70,duration:.67,cooldown:6,requiresShield:true}],
+      ['boomerang','轮壁飞盾','脱手盾飞出后盾击变弱。回程可再次穿击，接盾恢复。','profession-shield',{power:2.30,range:480,speed:731,pierce:12,poiseDamage:54,cooldown:7,requiresShield:true}],
       ['drop','天垒落印','落下一枚重盾，击退攻击点周围敌人。','meteor',{power:2.58,radius:176,range:364,hits:1,poiseDamage:60,cooldown:8}],
-      ['awakening','圣盾 · 永固山门','展开护域，以五重盾墙压碎战线。','ultimate',{power:5.1,poiseDamage:195,stamina:21}]
+      ['awakening','圣盾 · 永固山门','展开护域，以五重盾墙压碎战线。','ultimate',{power:5.1,poiseDamage:195,stamina:21,requiresShield:true}]
     ]),
   priest:define('priest','狂怒祭司','四段链锤，大范围拉拽，低血量提高爆发。','swordsman','#fb785d',
     {health:1.19,attack:.94,speed:.91,reduction:.08},

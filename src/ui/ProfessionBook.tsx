@@ -114,6 +114,7 @@ export function ProfessionBook({id}:{id:ProfessionId}){
             <button type="button" className="small" onClick={()=>setQuickEquip(null)}>稍后</button>
           </div>
         </div>}
+        {skill.requiresShield&&<p className="book-aux-note">需持盾 · 收回飞盾前只能用徒手攻击和非盾技。</p>}
         {curRank>0&&extra.some(s=>s.id===picked)&&<p className="book-aux-note">副栏已就绪 · 可直接按 <kbd>{bound(auxiliaryStart+extra.findIndex(s=>s.id===picked))}</kbd> 施放</p>}
         {curRank>0&&skill.kind==='active'&&(skill.ultimate
           ?<div className="discipline-slots"><span>觉醒槽</span><button type="button" disabled={keys[4]===skill.id}

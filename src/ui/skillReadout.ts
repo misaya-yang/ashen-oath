@@ -1,10 +1,11 @@
 import type {ActorViewState,SkillDefinition} from '../shared/types';
 import {skillCost} from '../game/combat/skillCost';
 
-type Vitals=Pick<ActorViewState,'cooldowns'|'stamina'|'mana'>;
+type Vitals=Pick<ActorViewState,'cooldowns'|'stamina'|'mana'>&Partial<Pick<ActorViewState,'statuses'>>;
 export function skillReadout(skill:SkillDefinition,player:Vitals,reprise=false){
  const {kind,amount}=skillCost(skill);
  const remaining=player.cooldowns[skill.id]??0;
+ if(skill.requiresShield&&(player.statuses?.shieldAway??0)>0)return {state:'equipment',label:'回盾',description:'飞盾未归 · 需持盾施展'} as const;
  if(reprise&&player[kind]>=amount)return {state:'reprise',label:'再施',description:'精准闪避 · 可再次施放，原冷却继续计时'} as const;
  if(remaining>0&&!reprise){
   // Never show '0.0' while the simulation still refuses the cast. Round away

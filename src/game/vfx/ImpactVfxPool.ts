@@ -495,6 +495,7 @@ export class ImpactVfxPool {
     const z = e.z ?? 0;
     const py = y - z;
     const dir = (e.dir ?? 1) >= 0 ? 1 : -1;
+    const connectedBody=e.data?.bodyArt===true;
 
     // 1. Callouts (Poise Break / Parry / Phase)
     if (e.type === 'message' && e.kind === 'poise-break') {
@@ -507,7 +508,7 @@ export class ImpactVfxPool {
     }
 
     // 2. Tapered Crescent Blade Trails & Mage Elemental Cast Bursts on strike/release/volley!
-    if (effectsOn && e.actorId === 'player' && e.type === 'action' && (e.phase === 'strike' || e.phase === 'release' || e.phase === 'volley') && e.moveId) {
+    if (effectsOn && !connectedBody && e.actorId === 'player' && e.type === 'action' && (e.phase === 'strike' || e.phase === 'release' || e.phase === 'volley') && e.moveId) {
       const beat = Number(e.data?.beat ?? 0);
       const caster=e.actorClass==='mage';
       const spec = caster || e.kind === 'beam' || e.moveId === 'boss_execute' ? undefined : resolveTrailSpec(e.moveId, e.kind, e.element, beat);
@@ -650,7 +651,7 @@ export class ImpactVfxPool {
 
       const isSecondary = e.data?.secondary === true;
       const isCounter = e.data?.counterHit === true;
-      if (effectsOn) {
+      if (effectsOn&&!connectedBody) {
         const matKey = blocked ? 'metal' : String(e.data?.material ?? 'flesh');
         const [matA, matB] = MATERIAL_COLORS[matKey] ?? [0x38e8ff, 0xffffff];
         const primary = blocked ? 0x93c5fd : broken ? 0xfb923c : isCounter ? 0xff7b3b : isCrit ? 0xfde047 : e.element === 'fire' ? 0xf97316 : e.element === 'lightning' ? 0xc084fc : e.element === 'frost' || e.element === 'ice' ? 0x38e8ff : e.actorClass==='mage'?0xd0afff:matA;

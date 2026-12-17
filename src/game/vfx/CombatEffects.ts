@@ -1,4 +1,5 @@
-import {drawBodyArt} from './bodyArtInk';
+import {drawBodyArt,isBodyInkAction} from './bodyArtInk';
+import {ContactBodyInk,drawBodyBeam,isBodyBeam} from './contactBodyInk';
 import {PaintedEffects} from './PaintedEffects';
 import {SKILL_SPECTACLE,SkillSpectacle} from './SkillSpectacle';
 import {VAULT_BRUSH} from '../animation/vaultArt';
@@ -141,6 +142,7 @@ export class CombatEffects{
   private cleanEvade:{x:number;y:number;age:number;dir:number}|undefined;
   private bladeRead:BladeRead|undefined;
   private arrowClash:{x:number;y:number;age:number;dir:number}|undefined;
+  private bodyInk?:ContactBodyInk;
   private stamps:Stamp[]=[];private arcs:Arc[]=[];private dashContacts:Array<{shape:BladeContactSweep;age:number}>=[];private free:Phaser.GameObjects.Image[]=[];
   private latest:CombatSnapshot|undefined;
   constructor(private scene:Phaser.Scene,private settings:VisualSettings,warmBeam=false){
@@ -189,7 +191,7 @@ export class CombatEffects{
       for(const {edge,grain} of this.returnBodies?.values()??[]){edge.destroy();this.release(grain);}this.returnBodies?.clear();
       for(const s of this.stamps)this.release(s.image);
       for(const images of this.fields.values())for(const im of images)this.release(im);
-      this.stamps=[];this.fields.clear();this.arcs=[];this.dashContacts=[];this.bladeHistory=undefined;
+      this.stamps=[];this.fields.clear();this.arcs=[];this.bodyInk?.clear();this.dashContacts=[];this.bladeHistory=undefined;
       this.vfxPool?.clearAll();
       this.paintedEffects?.clear();
       this.skillSpectacle?.clear();
@@ -240,7 +242,8 @@ export class CombatEffects{
     for(const e of events){
       const x=e.x??0,y=e.y??0,z=e.z??0,py=y-z,dir=e.dir??1,h=e.heavy===true,tag=e.element||'physical',col=colorOf(e.color,tag);
       this.vfxPool?.consume(e,this.settings.effects,this.settings.reducedFlash,this.settings.damageNumbers!==false,authoredCast);
-      const painted=drawnCarrierEvent(e)||this.skillSpectacle?.consume(e,this.latest?.width??1280,this.settings)===true||
+      const bodyReceipt=e.data?.bodyArt===true||(e.type==='action'&&e.phase==='strike'&&(e.kind==='gravity'||e.kind==='crystal-lock'));
+      const painted=(bodyReceipt&&(this.bodyInk??=new ContactBodyInk()).consume(e))||drawnCarrierEvent(e)||this.skillSpectacle?.consume(e,this.latest?.width??1280,this.settings)===true||
         this.paintedEffects?.consume(e,this.latest,this.settings)===true;
       if(e.type==='phase'&&this.settings.effects){
         const soft=this.settings.reducedFlash?.58:1;
@@ -906,6 +909,10 @@ export class CombatEffects{
     live.add(z.id);if(z.team==='enemy'){this.warningZone(z);return;}
     if(z.sourceMove==='hearth_pillar'&&z.kind==='pillar'){drawHearthField(this.ground,z,this.settings);return;}
     const g=this.ground,x=z.x,y=z.y,r=Math.max(9,z.radius),t=frame.time,c=colorOf(z.color,z.element),kind=z.kind;
+    if(isBodyBeam(z)){
+      const actor=actorGeometry(this.scene,z.owner);
+      drawBodyBeam(this.ink,z,this.settings,(actor?.inkSockets??actor)?.tip);return;
+    }
     if(isIceMirrorShell(z,frame.player)){
       drawIceMirrorShell(g,z,frame.player,t,this.mirrorCaughtAt,this.settings);return;
     }
@@ -1134,11 +1141,12 @@ export class CombatEffects{
     this.sampleTime=frame.time;this.latest=frame;this.ground.clear();this.ink.clear();this.trail.clear();this.warning.clear();this.beam?.setVisible(false);
     this.paintedEffects?.update(frame,visualDt,this.settings);
     this.skillSpectacle?.update(visualDt,this.settings);
-    if(this.settings.effects&&frame.player.action){
-      const hand=actorGeometry(this.scene,'player')?.inkSockets?.hand??actorHand(this.scene,'player');
+    if(frame.player.action&&isBodyInkAction(frame.player.action)){
+      const actor=actorGeometry(this.scene,'player'),sockets=actor?.inkSockets??actor;
       const victim=frame.player.action.kind==='body-grab'?frame.enemies.find(e=>e.statuses.ensnared>0&&!e.dead):undefined;
-      drawBodyArt(this.ink,frame,this.settings.reducedFlash,hand,victim&&actorGeometry(this.scene,victim.uid)?.inkSockets?.hand);
+      drawBodyArt(this.ink,frame,this.settings,sockets,victim&&actorGeometry(this.scene,victim.uid)?.inkSockets?.hand);
     }
+    this.bodyInk?.draw(this.ink,this.ground,dt,this.settings);
     this.drawArrivals(frame);
     const shotIds=this.liveShots??=new Set<number>(),fieldIds=this.liveFields??=new Set<number>();
     shotIds.clear();fieldIds.clear();
@@ -1500,7 +1508,7 @@ export class CombatEffects{
     for(const item of this.shots.values())item.im.destroy();for(const items of this.fields.values())for(const im of items)im.destroy();
     for(const s of this.stamps)s.image.destroy();for(const im of this.free)im.destroy();
     for(const b of this.lootBeams)b.text?.destroy();this.lootBeams.length=0;
-    this.shots.clear();this.fields.clear();this.trapBursts.length=0;this.iceBreaks=undefined;this.cleanEvade=undefined;this.arrowClash=undefined;this.bladeHistory=undefined;this.free=[];this.stamps=[];this.arcs=[];this.latest=undefined;
+    this.shots.clear();this.fields.clear();this.bodyInk?.clear();this.trapBursts.length=0;this.iceBreaks=undefined;this.cleanEvade=undefined;this.arrowClash=undefined;this.bladeHistory=undefined;this.free=[];this.stamps=[];this.arcs=[];this.latest=undefined;
     if(this.quad){
       // Phaser 4.2 releases the Shader object and keeps this per-quad vertex
       // buffer and VAOs in renderer registries. The compiled program is shared.

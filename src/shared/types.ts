@@ -15,7 +15,7 @@ export interface SkillDefinition {
  power?: number; stamina?: number; mana?: number; cooldown?: number; range?: number;
  radius?: number; width?: number; waveHeight?: number; duration?: number; delay?: number; interval?: number;
  launch?: number; distance?: number; speed?: number; hits?: number; pierce?: number | boolean;
- channelStride?: number; refreshDodge?: boolean;
+ channelStride?: number; refreshDodge?: boolean; requiresShield?: boolean;
  returning?: boolean; pull?: number; spread?: number; burn?: number; slow?: number; splash?: number;
  poiseDamage?: number; bonus?: number; regen?: number; invulnerable?: number; superArmor?: number;
  healFraction?: number; wardFraction?: number; airBonus?: number; rankPower?: number; rankCooldown?: number;
@@ -76,6 +76,8 @@ export interface ActionView {
  awakeningTick?: number;
  id: string; name: string; kind: string; phase: ActionPhase; landsFromAir?: true; unparryable?:true; variant?:'compact'|'ember-trap'|'cinder-confirm'|'cinder-side-settle'|'ash-step-depth'|'rime-fence'|'storm-lance-down'|'lamp-pursuit'|'lamp-pursuit-turn'; elapsed: number; duration: number;
  startup: number; active: number; recovery: number; dir: Direction; hit: boolean; progress: number; graphPose?:string; repeatInterval?:number;
+ /** A live cast's authored gesture; never persisted as a replacement skill ID. */
+ style?:string;
 }
 export interface ActorViewState extends Vec3 {
  enemyRole?:EnemyRole;
@@ -193,7 +195,7 @@ export interface CombatSnapshot {
 }
 export type CombatInputKind = 'execute'|'light'|'heavy'|'heavy-release'|'heavy-cancel'|'jump'|'dodge'|'parry'|'heal'|'skill';
 /** Per-device edges retain arrival order and the chord at keydown, separate from held state. */
-export interface CombatInputEdge {kind:CombatInputKind; x:number; y:number; slot:number|null; padEpoch?:number; running?:boolean; manualDirections?:readonly CommandDirection[]}
+export interface CombatInputEdge {kind:CombatInputKind; x:number; y:number; slot:number|null; depth?:number; padEpoch?:number; running?:boolean; manualDirections?:readonly CommandDirection[]}
 /** A retired pad loses only its own buffered edges; held Heavy can have another source. */
 export interface PadInputLoss {epoch:number; heavy:'none'|'continued'|'lost'}
 export interface InputFrame {
