@@ -149,3 +149,17 @@ it('a committed holy guard charge fires on a real hit before key release',()=>{
   expect(counts(idle)).toHaveLength(0);
   expect(caught.p.hp).toBeLessThan(caught.p.maxHp);
 });
+
+it('guardian advanced counter uses the actual shield lane, not a sword-wide rectangle',()=>{
+  const r=arena('guardian'),outside={...r.e,uid:'outside',x:r.e.x+25,y:r.e.y+63,statuses:{},cooldowns:{}};
+  r.sim.enemies.push(outside);
+  r.key('KeyP');r.tick(8);
+  const attack={attacker:r.e,move:'hand',amount:14,poise:3,element:'physical',dir:-1 as const};
+  r.p.invulnerable=0;
+  expect(r.sim.hit(r.p,attack)).toBe(false);
+  r.tick(17);
+  const hits=r.events.filter(e=>e.moveId==='guardian_adv_4'&&e.type==='hit');
+  expect(hits.map(e=>e.targetId)).toEqual([r.e.uid]);
+  expect(hits[0].z).toBe(62);
+  expect(outside.hp).toBe(outside.maxHp);
+});

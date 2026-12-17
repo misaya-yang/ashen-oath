@@ -568,10 +568,19 @@ export class BodyArtRunner {
     arena.emit('action', {...foot(p), actorId: p.uid, moveId: st.skill.id, phase: 'strike', kind: 'stance-counter', dir, heavy: true, element: st.skill.element,data:{bodyArt:true}});
     arena.emit('sound', {...foot(p), actorId: p.uid, kind: 'grab-slam'});
     const base = skillHit(arena, st.action, book);
-    this.strikeArc(arena, p, dir, st.skill.range ?? 220, 72, {
-      ...base, amount: base.amount * st.counterBoost, poise: base.poise * st.counterBoost,
-      heavy: true, slam: true, piercesGuard: true, knock: 165, secondary: false,
-    });
+    const impact={...base,amount:base.amount*st.counterBoost,poise:base.poise*st.counterBoost,
+      heavy:true,slam:false,piercesGuard:true,knock:165,secondary:false};
+    if(p.profession!=='guardian'){
+      this.strikeArc(arena,p,dir,st.skill.range??220,72,impact);
+      return;
+    }
+    const reach=st.skill.range??220;
+    const from={x:p.x+dir*23,y:p.y,z:p.z+62},to={x:p.x+dir*reach,y:p.y,z:p.z+62};
+    for(const foe of arena.enemies){
+      if(foe.dead)continue;
+      const t=shotEntry(from,to,foe,21);
+      if(Number.isFinite(t))arena.hit(foe,{...impact,dir,point:between(from,to,t)});
+    }
   }
 
   // End a planted impact on the near side. A chain dash can still cut through.
