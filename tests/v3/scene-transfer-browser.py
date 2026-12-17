@@ -61,6 +61,13 @@ async def failure_run(browser, url, native, mode, output):
         transfer=page.locator('[data-scene-transfer]'); status=transfer.get_by_role('status')
         assert await status.inner_text()=='正在进入守火庭'
         assert await transfer.get_by_role('progressbar').is_visible()
+        assert not await page.get_by_role('button',name='进入全屏').count()
+        if not native:
+            await page.wait_for_function("document.activeElement?.hasAttribute('data-scene-transfer')")
+            await page.keyboard.press('Tab')
+            assert await transfer.get_by_role('button',name='返回标题').evaluate('el=>el===document.activeElement')
+            await page.keyboard.press('Shift+Tab')
+            assert await transfer.get_by_role('button',name='返回标题').evaluate('el=>el===document.activeElement')
         assert await page.evaluate(SAVE)==old
         assert await page.locator('#stage').evaluate("e=>e.inert")
         pause=await page.evaluate("window.__ASHEN__.snapshot().paused")
@@ -103,6 +110,24 @@ async def failure_run(browser, url, native, mode, output):
         await ctx.close()
 
 
+async def disabled_webgl(pw,args):
+    browser=await pw.chromium.launch(executable_path=args.chromium,args=['--disable-webgl'])
+    page=await browser.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True)
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    await page.goto(args.url,wait_until='domcontentloaded')
+    alert=page.get_by_role('alert')
+    await alert.wait_for(timeout=60000)
+    assert 'WebGL' in await alert.inner_text()
+    retry=alert.get_by_role('button',name='重新读取')
+    assert (await retry.bounding_box())['height']>=44
+    await retry.tap()
+    await alert.wait_for(timeout=60000)
+    assert not errors,errors
+    await browser.close()
+    return {'mode':'disabled-webgl','touch':True,'noPageErrors':not errors}
+
+
 async def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--chromium',required=True)
@@ -118,6 +143,7 @@ async def main():
             print(item,flush=True)
             report.append(item)
         await browser.close()
+        report.append(await disabled_webgl(pw,args))
     (args.output/'receipt.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
 
 

@@ -33,7 +33,23 @@ function enableTileSpriteHardwareRepeat(game:Phaser.Game):void{
  };
 }
 
+function hasWebGL(){
+ try{
+  const probe=document.createElement('canvas');
+  const gl=probe.getContext('webgl')??probe.getContext('experimental-webgl') as WebGLRenderingContext|null;
+  if(!gl||gl.isContextLost())return false;
+  gl.getExtension('WEBGL_lose_context')?.loseContext();
+  return true;
+ }catch{return false;}
+}
+
 export const PhaserHost=memo(function PhaserHost(){const host=useRef<HTMLDivElement>(null);useEffect(()=>{
+ // Phaser's forced WebGL renderer would otherwise throw asynchronously and
+ // leave the opening screen stuck at zero with no recovery instructions.
+ if(!hasWebGL()){
+  runtime.fail('浏览器无法使用 WebGL。请开启浏览器硬件加速，或用支持 WebGL 的浏览器打开后重试。');
+  return;
+ }
  runtime.initialize();const game=new Phaser.Game({type:Phaser.WEBGL,parent:host.current!,width:1280,height:720,backgroundColor:'#080e16',transparent:false,
   // Keep linear sprite sampling. Full-frame MSAA is costly on software/low-power WebGL
   // while this sprite-based scene only needs it on the edges of procedural shapes.

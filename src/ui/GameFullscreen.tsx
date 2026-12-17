@@ -2,7 +2,7 @@ import {createPortal} from 'react-dom';
 import {useEffect,useState} from 'react';
 import './game-fullscreen.css';
 
-export function GameFullscreen(){
+export function GameFullscreen({blocked=false}:{blocked?:boolean}){
  const [supported]=useState(()=>document.fullscreenEnabled===true&&typeof document.documentElement.requestFullscreen==='function');
  const [active,setActive]=useState(()=>!!document.fullscreenElement);
  const [error,setError]=useState('');
@@ -11,7 +11,7 @@ export function GameFullscreen(){
   document.addEventListener('fullscreenchange',sync);
   return ()=>document.removeEventListener('fullscreenchange',sync);
  },[]);
- if(!supported)return null;
+ if(!supported||blocked)return null;
  const toggle=async()=>{
   setError('');
   try{
