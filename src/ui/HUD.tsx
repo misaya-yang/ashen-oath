@@ -69,7 +69,7 @@ export function HUD({view,nativeCombat=false}:{view:UiState;nativeCombat?:boolea
  const townGuide=!view.training&&view.scene==='Town'&&s.route==='town'&&content.towns[s.town].people.includes('ivra');
  const missionAction=mission==='ready'?'交付任务':'接取任务';
  const firstTown=!view.training&&view.scene==='Town'&&s.town==='sanctuary'&&q?.id==='q1'&&mission==='available';
- const inTownTask=runtime.isVaultSession?(nativeCombat?'暮灯整备营地 · 打开「舆图」再探地窟':'暮灯整备营地 · 按 Tab 再次深入地窟'):firstTown?(nativeCombat?'走到璃灯身边，点「交互」接委托':'走到璃灯身边，按 '+label('interact')+' 接委托'):!q?'向璃灯决定最后的誓言':mission==='active'?(nativeCombat?'打开「舆图」，选择 ':'按 Tab 选择 ')+content.dungeons[q.dungeon].name
+ const inTownTask=runtime.isVaultSession?(nativeCombat?'暮灯整备营地 · 打开「舆图」再探地窟':'暮灯整备营地 · 按 Tab 再次深入地窟'):firstTown?(nativeCombat?'走到璃灯身边，点「交互」接委托':'走到璃灯身边，按 '+label('interact')+' 接委托'):!q?'向璃灯决定最后的誓言':mission==='active'?'按 Tab 选择 '+content.dungeons[q.dungeon].name
   :q.town!==s.town?'舆图 → '+content.towns[q.town].name+' · 找'+contact+missionAction:'向 '+contact+' '+missionAction;
  const encounter=view.combat?.encounter,awaiting=encounter?.nextIn!==null&&encounter?.nextIn!==undefined;
  const huntFork=!!r?.exits.includes(HUNT_ROOM);

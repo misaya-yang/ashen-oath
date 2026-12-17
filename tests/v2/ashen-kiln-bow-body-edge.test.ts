@@ -110,7 +110,7 @@ function distance(a:ReturnType<typeof walk>,e:CombatEvent,t:number){
  const dx=e.x!-a.feet[t][0],dy=(e.y!-a.feet[t][1])*1.6;
  return {pan:Math.max(-.82,Math.min(.82,dx/190)),level:Math.max(.42,1/(1+Math.max(0,Math.hypot(dx,dy)-38)/220))};
 }
-it('横弓声音贴真实持弓与木扫：打空仍扫，挨11才有旧伤声，真箭不借这配方',()=>{
+it('横弓声音贴真实持弓与木扫：打空仍扫，挨11才有专用受伤声，真箭不借这配方',()=>{
  const a=walk([],240),miss=walk(backing,240);
  expect(a.cues(sweep,'windup')[0]).toMatchObject({type:'action',kind:'melee',tick:164});
  expect(a.cues(sweep,'strike')[0]).toMatchObject({type:'action',kind:'melee',tick:207});
@@ -128,7 +128,8 @@ it('横弓声音贴真实持弓与木扫：打空仍扫，挨11才有旧伤声�
   expect(r.at(92).f.some(v=>v[0]===4115)).toBe(true);
  }
  expect(a.hits).toEqual([[97,arrow,15],[207,sweep,11]]);
- expect(a.at(207).n.map(n=>n[0])).toEqual([984,1623,156]);
+ expect(a.at(207).n.map(n=>n[0])).toEqual([308,121]);
+ expect(a.at(207).f.map(n=>n[0])).toEqual([1935,735]);
  expect(miss.hits).toEqual([[97,arrow,15]]);
  expect(miss.at(207).n).toEqual([]);
 });

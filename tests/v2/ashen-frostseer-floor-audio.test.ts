@@ -104,12 +104,13 @@ it('真埋旗雪沟：杖结冰与锁点裂冰分声源，预警地圈先亮一�
  expect(rock).toMatchObject({freq:slab,to:117,pan:pan*.82});expect(rock.span).toBeCloseTo(.133,9);
 });
 
-it('走开仍真裂地，不冒充中招；还在原线吃33时，裂地让位原受伤声',()=>{
+it('走开仍真裂地，不冒充中招；还在原线吃33时，裂地让位专用受伤声',()=>{
  const a=route('stand'),b=route('cross');
  expect(a.hit).toMatchObject({t:193,targetId:'player',amount:33});
  expect(a.frames[192].p.hp-a.frames[193].p.hp).toBe(33);
- expect(a.at(193).map(v=>v.freq)).toEqual([splinter,slab,447,1100,114]);
- expect(a.at(193).find(v=>v.freq===1100)?.gain).toBe(.32);
+ expect(a.at(193).map(v=>v.freq)).toEqual([splinter,slab,735,308,121]);
+ expect(a.at(193).find(v=>v.freq===735)?.gain).toBe(.19*1.25);
+ expect(a.at(193).filter(v=>[735,308,121].includes(v.freq)).every(v=>v.pan===null)).toBe(true);
  expect(a.signs[1].gain).toBeLessThan(b.signs[1].gain*.55);
  expect(b.hit).toBeUndefined();expect(b.frames[193].p.hp).toBe(b.frames[192].p.hp);
  expect(b.at(193).map(v=>v.freq)).toEqual([splinter,slab]);

@@ -81,8 +81,8 @@ it('a guard that holds and the same guard visibly breaking use different voices,
         expect(hit.data?.blocked).toBe(true);
         expect(hit.data?.earnedBreak===true).toBe(breaks);
         expect(rendered.punches).toBe(0);
-        expect(rendered.tones).toContain(breaks?1549:1189);
-        expect(rendered.tones).not.toContain(breaks?1189:1549);
+        expect(rendered.tones).toContain(breaks?1549:1390);
+        expect(rendered.tones).not.toContain(breaks?1390:1549);
       }
       expect(received).toBe(1);
     }finally{sound.dispose();client.close();}

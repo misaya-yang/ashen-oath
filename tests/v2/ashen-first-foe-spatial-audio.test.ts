@@ -111,7 +111,7 @@ describe('首房柴刀和扑击直接从真脚点进声道，不把玩家中刀�
     expect(a.at(151).map(v=>v.freq)).toEqual([1285]);
     expect(a.clearedBeforeDisposal).toBe(true);
   });
-  it('同一双敌拍里 J 实际打中23，左右声都给中刀让位；反转事件不动混音',()=>{
+  it('同一双敌拍里 J 实际打中23，收弱挥击、保留前摇；反转事件不动混音',()=>{
     const approach:Edge[]=[...walk(71),[75,'KeyA',true],[76,'KeyA',false]];
     const base=run(approach,100),a=run([...approach,...tap(88,'KeyJ')],100);
     expect(a.eventLog.filter(e=>e.tick<88)).toEqual(base.eventLog.filter(e=>e.tick<88));
@@ -122,9 +122,10 @@ describe('首房柴刀和扑击直接从真脚点进声道，不把玩家中刀�
     const mixed=(f:number)=>a.at(91).find(v=>v.freq===f)!,cut=mixed(2920),grit=mixed(655);
     expect(cut.pan).toBeLessThan(-.29);expect(grit.pan).toBe(.82);
     expect(cut.gain).toBeCloseTo(.121*.76*.30*rangeGain(bone,packet.listener),8);
-    expect(grit.gain).toBeCloseTo(.085*.76*.30*rangeGain(hound,packet.listener),8);
-    for(const v of [cut,grit])expect(v.gain).toBeLessThan(base.at(91).find(o=>o.freq===v.freq)!.gain*.34);
-    expect(cut.gain+grit.gain).toBeLessThan(mixed(1805).gain*.22);
+    expect(grit.gain).toBeCloseTo(.085*.76*.56*rangeGain(hound,packet.listener),8);
+    expect(cut.gain/base.at(91).find(o=>o.freq===2920)!.gain).toBeCloseTo(.30,8);
+    expect(grit.gain/base.at(91).find(o=>o.freq===655)!.gain).toBeCloseTo(.56,8);
+    expect(mixed(1805).gain).toBeGreaterThan(cut.gain+grit.gain);
     expect(a.at(91).filter(v=>v.freq===1805||v.freq===187).map(v=>[v.freq,v.pan,v.gain]))
       .toEqual([[1805,null,.184],[187,null,.101]]);
     const alt=fakeContext(),sound=new Soundscape(alt.scene as never);
@@ -148,7 +149,7 @@ describe('首房柴刀和扑击直接从真脚点进声道，不把玩家中刀�
 });
 
 describe('追割从拖刀到蹬步，不复用站劈、犬扑或红框脉冲',()=>{
-  it('真首访原地劈→追割，拖地/出脚各挂真动作边，过八拍的实际伤口仍用原声',()=>{
+  it('真首访原地劈→追割，拖地/出脚各挂真动作边，过八拍的实际受伤才播放专用闷音',()=>{
     const a=run(chaseRoute,253,low,true,true);
     expect(a.eventLog.filter(chasing).map(e=>[e.tick,e.phase,e.actorId])).toEqual([
       [169,'windup','path/mob0'],[224,'strike','path/mob0']
@@ -165,7 +166,8 @@ describe('追割从拖刀到蹬步，不复用站劈、犬扑或红框脉冲',()
       expect(p.events.some(e=>e.type==='hit')).toBe(false);
     }
     expect(a.eventLog.find(e=>e.type==='hit'&&e.moveId==='ashbone-1')).toMatchObject({tick:232,targetId:'player',amount:12});
-    expect(a.at(232).map(v=>v.freq)).toEqual([984,1623,1730,156]);
+    expect(a.at(232).map(v=>v.freq)).toEqual([735,308,121]);
+    expect(a.at(232).map(v=>v.pan)).toEqual([null,null,null]);
     expect(a.clearedBeforeDisposal).toBe(true);
   });
   it('真走出轴、真打断前摇：有脚步不等于有伤口，无蹬步收据则不播',()=>{
@@ -178,12 +180,12 @@ describe('追割从拖刀到蹬步，不复用站劈、犬扑或红框脉冲',()
     expect(cueTape(dodge)).toEqual([[169,1070],[224,505]]);
     expect(dodge.eventLog.find(e=>e.moveId==='ashbone-1'&&e.phase==='opening')).toMatchObject({tick:255});
     expect(dodge.eventLog.filter(e=>e.moveId==='ashbone-1'&&e.type==='hit')).toEqual([]);
-    expect(dodge.at(232).map(v=>v.freq)).not.toContain(156);
+    expect(dodge.at(232).map(v=>v.freq)).not.toContain(308);
     expect(stop.eventLog.find(e=>e.type==='hit'&&e.moveId==='cinder_slash')).toMatchObject({tick:185,amount:53,targetId:'path/mob0',data:{impact:'break'}});
     expect(stop.eventLog.filter(chasing).map(e=>e.phase)).toEqual(['windup']);
     expect(cueTape(stop)).toEqual([[169,1070]]);
   });
-  it('同一真双敌拍遇上 F 实拦，两个右侧声都给中间命中让位；减闪和静音不变',()=>{
+  it('同一真双敌拍遇上 F 实拦，前摇比挥击保留更多，减闪和静音不变',()=>{
     const keys:Edge[]=[...walk(33),[50,'KeyA',true],[67,'KeyA',false],[0,'KeyW',true],[10,'KeyW',false]];
     const shot:Edge[]=[...keys,[223,'KeyD',true],...tap(223,'KeyF'),[223,'KeyD',false]];
     const a=run(keys,249,low,true,true),hit=run(shot,249,low,true,true);
@@ -199,7 +201,7 @@ describe('追割从拖刀到蹬步，不复用站劈、犬扑或红框脉冲',()
       expect([rush.pan,paws.pan]).toEqual([.82,.82]);
       const foreground=arm===hit?.30:1;
       expect(rush.gain).toBeCloseTo(.121*.76*foreground*rangeGain(e,packet.listener),8);
-      expect(paws.gain).toBeCloseTo(.085*.76*foreground*rangeGain(other,packet.listener),8);
+      expect(paws.gain).toBeCloseTo(.085*.76*(arm===hit?.56:1)*rangeGain(other,packet.listener),8);
     }
     expect(a.at(232).map(v=>v.freq)).toEqual([505,655]);
     expect(hit.at(232).map(v=>v.freq)).toEqual([505,655,447,1730,156]);

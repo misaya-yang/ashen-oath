@@ -319,7 +319,8 @@ export class Soundscape{
     }
     // Essential windups remain audible through the player's own impact.
     // Count authored simultaneous enemies, not every visual zone receipt.
-    const threatGain=(time:number)=>(playerContact?.has(time)?.56:1)*((routineOwners?.get(time)?.size??0)>1?.76:1);
+    const threatGain=(time:number,warning=false)=>
+      (playerContact?.has(time)?(warning?.56:.30):1)*((routineOwners?.get(time)?.size??0)>1?.76:1);
     for(const event of events){
       // The harmless eye must not consume the owner's same-tick pulse slot.
       if(tideEye(event))continue;
@@ -570,7 +571,7 @@ export class Soundscape{
           const [pan,level]=fromListener(e,listener);
           // Distinct attackers can speak together. The player's real contact
           // owns the foreground, regardless of event order. Do not pan it.
-          const gain=level*threatGain(e.time);
+          const gain=level*threatGain(e.time,e.phase==='windup');
           const cleaver=e.moveId==='ashbone-0';
           if(e.moveId==='ashbone-1'){
             // Steel caught in the grit, then the boot actually driving off.
@@ -878,7 +879,7 @@ export class Soundscape{
         // Authored voiceprints above take precedence. For the remainder, derive a
         // stable pitch/noise pair from the move, not the owner or frame number.
         let voice=1;for(const ch of e.moveId)voice=(Math.imul(voice,31)+ch.charCodeAt(0))>>>0;
-        const [pan,level]=fromListener(e,listener),gain=level*threatGain(e.time);
+        const [pan,level]=fromListener(e,listener),gain=level*threatGain(e.time,true);
         const note=165+voice%390;
         this.rustle(460+voice%1950,245+voice%490,.10,.068*gain,.86,pan);
         this.note(note,note*.76,.103,.044*gain,'triangle',.015);
