@@ -1,0 +1,4 @@
+.game-fullscreen-control{position:fixed;z-index:190;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));display:grid;justify-items:end;gap:5px;pointer-events:none}
+.game-fullscreen-control button{pointer-events:auto;min-height:36px;padding:4px 10px;border:1px solid #a98b5e;color:#f4e0ba;background:#0e1926eb;border-radius:4px;font-size:13px}
+.game-fullscreen-control button:focus-visible{outline:2px solid #ffe5b1;outline-offset:2px}
+.game-fullscreen-error{max-width:min(310px,85vw);padding:8px 12px;color:#f9e7c5;background:#1b1715;border:1px solid #a98b5e;border-radius:4px;font-size:13px}
