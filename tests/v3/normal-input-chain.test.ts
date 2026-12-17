@@ -80,13 +80,14 @@ it.each(cases)('$job uses one sprint opener per run and follows with its own nor
   const run=session(job);
   try{
     run.tap('KeyD');run.step(6);run.input.setKey('KeyD',true);
-    const opening=magic?[]:['sword_lunge'];
+    const sprint=job==='swordsman'?'sword_lunge':job+'_run_1';
+    const opening=magic?[]:[sprint];
     for(const _ of [...opening,...chain]){run.tap('KeyJ');run.step(18);}
     expect(run.moves()).toEqual([...opening,...chain]);
     run.input.setKey('KeyD',false);run.step(45);
     run.tap('KeyA');run.step(6);run.input.setKey('KeyA',true);
     run.tap('KeyJ');run.step(26);
-    expect(run.starts().at(-1)).toMatchObject({moveId:magic?chain[0]:'sword_lunge',dir:-1});
+    expect(run.starts().at(-1)).toMatchObject({moveId:magic?chain[0]:sprint,dir:-1});
   }finally{run.dispose();}
 });
 
@@ -141,7 +142,7 @@ it('a held sprint takes precedence over a recent double-direction command withou
     run.tap('KeyD');run.step(3);
     run.input.setKey('KeyD',true);
     run.tap('KeyJ');run.step(28);
-    expect(run.moves()).toEqual(['sword_lunge']);
+    expect(run.moves()).toEqual(['paladin_run_1']);
     expect(run.game.player.cooldowns.paladin_flame).toBeUndefined();
     expect(run.events.some(e=>e.kind==='manual-command')).toBe(false);
   }finally{run.dispose();}
@@ -171,6 +172,20 @@ it('keeps the sprint edge when the player releases direction before the next ren
     run.tap('KeyJ');
     run.input.setKey('KeyD',false);
     run.step(26);
-    expect(run.moves()).toEqual(['sword_lunge']);
+    expect(run.moves()).toEqual(['paladin_run_1']);
+  }finally{run.dispose();}
+});
+
+it.each(['paladin','assassin','guardian','priest'] as const)('%s uses the real weapon for an airborne J',job=>{
+  const run=session(job,true);
+  try{
+    run.tap('Space');run.step(1);
+    expect(run.game.player.z).toBeGreaterThan(0);
+    run.tap('KeyJ');run.step(25);
+    expect(run.moves()).toContain(job+'_air_1');
+    const strike=run.events.find(e=>e.moveId===job+'_air_1'&&e.phase==='strike');
+    expect(strike).toMatchObject({actorClass:job,element:job==='guardian'||job==='priest'?'physical':'sword'});
+    expect(strike?.z).toBeGreaterThan(0);
+    expect(run.events.some(e=>e.moveId==='air_1')).toBe(false);
   }finally{run.dispose();}
 });

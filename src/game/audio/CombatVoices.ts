@@ -108,7 +108,7 @@ const disciplineMotion:Readonly<Record<string,CombatCue>>={
 export function disciplineFoley(e:CombatEvent):CombatCue|undefined{
   if(e.type!=='action'||e.phase!=='strike'||e.actorId!=='player'||!e.moveId)return;
   if(e.moveId==='elementalist_normal_1')return {tones:[[431,304,.133,.074,'sine'],[977,801,.08,.046,'triangle',.033]]};
-  const job=/^([a-z]+)_(?:normal_\d+|short_charge)$/.exec(e.moveId)?.[1];
+  const job=/^([a-z]+)_(?:(?:normal|air|run)_\d+|short_charge)$/.exec(e.moveId)?.[1];
   if(!job)return;
   return Object.hasOwn(disciplineMotion,job)?disciplineMotion[job]:undefined;
 }
@@ -135,7 +135,7 @@ export function normalContactCue(e:CombatEvent):CombatCue|undefined{
      typeof e.amount!=='number'||!(e.amount>0)||!Number.isFinite(e.amount)||e.data?.secondary||
      e.data?.blocked||e.data?.impact==='guard'||e.data?.impact==='break'||e.data?.earnedBreak)return;
   if(e.shieldStroke)return shieldContacts[e.shieldStroke];
-  const hand=/^([a-z]+)_(?:normal_\d+|short_charge)$/.exec(e.moveId)?.[1];
+  const hand=/^([a-z]+)_(?:(?:normal|air|run)_\d+|short_charge)$/.exec(e.moveId)?.[1];
   if(!hand)return;
   if(hand==='elementalist')return e.element==='lightning'?lightning:e.element==='frost'||e.element==='ice'?ice:e.element==='fire'?fire:undefined;
   return Object.hasOwn(hands,hand)?hands[hand]:undefined;

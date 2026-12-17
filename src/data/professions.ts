@@ -113,6 +113,25 @@ function define(
   return {id,name,description,baseClass,color,stats,skills,commands:Object.fromEntries(skills.map((s,index)=>[s.id,sequences[index]])),chain,normalArts};
 }
 
+export const professionMovementArts={
+  paladin:{run:{normal:2,name:'越步贯印',travel:71},air:[
+    {normal:0,name:'离地截刃'},{normal:3,name:'上挑接誓'},{normal:5,name:'落刃封径'}]},
+  assassin:{run:{normal:1,name:'贴影突刺',travel:95},air:[
+    {normal:1,name:'腾身双刺'},{normal:3,name:'空翻交刃'},{normal:4,name:'踏影落刺'}]},
+  guardian:{run:{normal:0,name:'持盾顶进',travel:83},air:[
+    {normal:0,name:'空中盾顶'},{normal:2,name:'举盾顶抬'},{normal:3,name:'落盾镇地'}]},
+  priest:{run:{normal:1,name:'疾步荡钟',travel:64},air:[
+    {normal:0,name:'跃身绕钟'},{normal:2,name:'抽链吊钟'},{normal:3,name:'坠钟叩地'}]},
+} as const;
+
+export function professionMovementMove(job:keyof typeof professionMovementArts, kind:'run'|'air',stage=0):Motion {
+  const path=professionMovementArts[job],spec=kind==='run'?path.run:path.air[stage],base=PROFESSIONS[job].chain[spec.normal];
+  const drop=kind==='air'&&stage===2;
+  return {...base,id:job+'_'+kind+'_'+(stage+1),name:spec.name,travel:kind==='run'?path.run.travel:drop?base.travel:14,
+    launch:kind==='air'&&!drop?Math.max(135,base.launch??0)*.53:undefined,landing:drop||undefined,
+    slam:drop||undefined,heavyContact:drop||undefined,knock:kind==='run'?(job==='guardian'?87:57):drop?142:base.knock};
+}
+
 export const professionChargeProfiles={
   paladin:{name:'合誓收锋',weak:'圣刃贯印',full:'圣烬断潮',short:{id:'paladin_short_charge',name:'圣刃贯印',family:'heavy',blade:'thrust',startup:.139,active:.10,recovery:.228,reach:149,lane:31,travel:43,power:1.72,poise:55,knock:175,heavyContact:true}},
   assassin:{name:'敛息藏锋',weak:'近身交刃',full:'无烛散锋',short:{id:'assassin_short_charge',name:'近身交刃',family:'heavy',blade:'back',startup:.088,active:.104,recovery:.221,reach:122,lane:34,travel:39,power:1.78,poise:44,knock:93,heavyContact:true}},

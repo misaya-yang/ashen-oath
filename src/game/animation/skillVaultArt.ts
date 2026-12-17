@@ -1,4 +1,4 @@
-import {PROFESSIONS, professionChargeProfiles} from '../../data/professions';
+import {PROFESSIONS, professionChargeProfiles, professionMovementArts} from '../../data/professions';
 import {bloodMoonMove, combatBalance} from '../../data/combatBalance';
 import type {ActorViewState, ProfessionId} from '../../shared/types';
 import type {FrameModel} from './frameModel';
@@ -108,6 +108,14 @@ for(const job of Object.values(PROFESSIONS)){
   job.skills.forEach((move,i)=>cast.set(move.id,clip(score.arts[i],move.effect==='profession-shield')));
   for(const [move,track] of Object.entries(commonTracks[id]))commonCasts.set(id+'/'+move,clip(track));
   heavy[id]=clip(score.charge);
+  if(id!=='elementalist'){
+    const path=professionMovementArts[id];
+    for(const [move,index] of [[id+'_run_1',path.run.normal],...path.air.map(({normal},i)=>[id+'_air_'+(i+1),normal] as const)] as const){
+      const [draw,touch,follow,settle,load]=score.chain[index];
+      cast.set(move,{...clip([draw,[touch,follow],settle]),normal:true,load:load===undefined?undefined:frames[load]});
+      contactArt.set(move,{lead:contactSockets(frames[draw]),head:contactSockets(frames[touch]),follow:contactSockets(frames[follow])});
+    }
+  }
   if(id==='elementalist')cast.set('elementalist_prism',heavy[id]);
   cast.set(id+'_charged',id==='priest'?clip([score.chain[3][0],score.chain[3][1],score.chain[3][3]]):heavy[id]);
   const profile=professionChargeProfiles[id];

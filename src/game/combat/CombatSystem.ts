@@ -7,7 +7,7 @@ import {ClassFollows,type FollowChoice} from './ClassFollows';
 import {ArtWeaveRhythm} from './ArtWeave';
 import {bloodMoonMove,combatBalance} from '../../data/combatBalance';
 import {auxiliaryArts,auxiliaryStart,closeFollowArt} from '../../data/auxiliaryArts';
-import {manualProfessionSkill, professionChargeProfiles, professionChargedArts, PROFESSIONS, PROFESSION_RULES} from '../../data/professions';
+import {manualProfessionSkill, professionMovementMove, professionChargeProfiles, professionChargedArts, PROFESSIONS, PROFESSION_RULES} from '../../data/professions';
 import {isBodyArt, isSecondAwakening, LEGACY_SLOT_COMMANDS} from '../../data/advancedArts';
 import {ASSIST_COOLDOWN, ASSIST_SKILLS} from '../../data/assistSkills';
 import {BodyArtRunner} from './BodyArts';
@@ -712,7 +712,7 @@ export class CombatSystem implements CombatPort,Arena {
     if(this.time-hold.eligible+1e-6<(hold.air?.20:.30))return;
     this.lightHold=undefined;
     if(hold.air&&this.book.classId==='swordsman'){
-      if(p.z>1){this.begin(airChain[2],p.dir);this.dive();}
+      if(p.z>1){const job=p.profession;this.begin(job&&job!=='elementalist'?professionMovementMove(job,'air',2):airChain[2],p.dir);this.dive();}
       return;
     }
     this.startCharge(p.dir,true);
@@ -1081,10 +1081,11 @@ export class CombatSystem implements CombatPort,Arena {
           // cut. The original reverse-X escape keeps its broader scope.
           p.statuses.chase=0;this.chaseTarget=undefined;
         }
-        m=airChain[Math.min(2,this.aerial++)];
+        const stage=Math.min(2,this.aerial++);
+        m=p.profession&&p.profession!=='elementalist'?professionMovementMove(p.profession,'air',stage):airChain[stage];
       }
       else if(p.statuses.dodgeDraw>0){m=forms.draw;p.statuses.dodgeDraw=0;}
-      else if(runAttack){m=forms.lunge;this.runAttackUsed=true;this.chain=this.chainTime=0;}
+      else if(runAttack){m=p.profession&&p.profession!=='elementalist'?professionMovementMove(p.profession,'run'):forms.lunge;this.runAttackUsed=true;this.chain=this.chainTime=0;}
       else if(!this.chainTime&&c.x&&this.turnAge>0&&c.x!==this.facingBefore){m=forms.pivot;this.turnAge=0;}
       else {m=groundChain[this.chain];normal=true;}
       const a=normal?this.beginNormal(m,face,(this.chain+1)%groundChain.length):this.begin(m,face);

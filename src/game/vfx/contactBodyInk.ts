@@ -22,7 +22,7 @@ const roleFor=(e:CombatEvent):Role=>
  * Render this layer only from physical hit receipts or a completed target
  * lock. One world-space point is authoritative, not the screen center. */
 export function hasDisciplineNormal(id:string|undefined):boolean{
-  return !!id&&/^(?:paladin|assassin|priest)_(?:normal_\d+|short_charge)$/.test(id);
+  return !!id&&/^(?:paladin|assassin|priest)_(?:(?:normal|air|run)_\d+|short_charge)$/.test(id);
 }
 export class ContactBodyInk {
   private readonly particles:Ink[]=[];
