@@ -11,6 +11,7 @@ import {townNameplate} from './townLabels';
 import {FirstRoomThreshold} from './firstRoomThreshold';
 import {LightChainPractice,lightChainSpawns} from './lightChainPractice';
 import {runtime,type Interaction} from '../Runtime';
+import {isSwordTrimPage} from '../animation/swordTrim';
 import {CombatSystem} from '../combat';
 import {executionTarget} from '../combat/execution';
 import {CombatCues} from '../vfx/CombatCues';
@@ -82,6 +83,23 @@ abstract class ExpeditionScene extends Phaser.Scene{
  constructor(key:string,mode:'town'|'dungeon'|'training'){super(key);this.mode=mode;}
  preload(){
   const campaign=runtime.campaign;if(!campaign)return;
+  const scene=this.sys.settings.key,loader=this.load;
+  const report=(file:Phaser.Loader.File)=>{
+   // Packed sword atlases already have an independent, lossless retry path.
+   if(!isSwordTrimPage(file.key))runtime.transferFailure(scene,'无法读取场景资源，请返回标题后重试。');
+  };
+  const beforeDecode=(_key:string,_type:string,_loader:Phaser.Loader.LoaderPlugin,file:Phaser.Loader.File)=>{
+   if(isSwordTrimPage(file.key))return;
+   const original=file.onProcessError;
+   file.onProcessError=function(){report(this);original.call(this);};
+  };
+  const progress=(value:number)=>runtime.transferProgress(scene,value);
+  const detach=()=>{
+   loader.off('progress',progress);loader.off('loaderror',report);loader.off('addfile',beforeDecode);
+   loader.off('complete',detach);this.events.off('shutdown',detach);
+  };
+  loader.on('progress',progress);loader.on('loaderror',report);loader.on('addfile',beforeDecode);
+  loader.once('complete',detach);this.events.once('shutdown',detach);
   if(this.mode==='town'&&!this.textures.exists('npc:ivra'))this.load.image('npc:ivra',IVRA_ART);
   if(this.mode==='town')for(const id of campaign.currentTown().people){
    const desk=districtDesk(campaign.state.town,id),lead=districtHostArt(id),texture=desk?.texture??lead?.texture,path=desk?.portrait??lead?.path;
@@ -93,6 +111,16 @@ abstract class ExpeditionScene extends Phaser.Scene{
     this.mode==='dungeon'?campaign.currentRoom()?.sceneId:undefined,campaign.state.profession);
  }
  create(){
+  const scene=this.sys.settings.key;
+  // Phaser calls create even if some files failed; never attach a partial room.
+  if(runtime.hasTransferFailed(scene))return;
+  try{this.createArea();}
+  catch(error){
+   console.error('Could not start Ashen scene:',scene,error);
+   runtime.transferFailure(scene,'未能绘制场景，请返回标题后重试。');
+  }
+ }
+ private createArea(){
   this.campaign=runtime.campaign!;if(!this.campaign){this.scene.start('Title');return;}
   registerClips(this);
   const c=this.campaign,run=c.state.run;this.townId=c.state.town;this.runId=run?.id||'';this.roomKey=run?.room||'';this.room=this.mode==='dungeon'?c.currentRoom():null;
@@ -124,12 +152,6 @@ abstract class ExpeditionScene extends Phaser.Scene{
     .setOrigin(.5,0).setName('training:light-chain');
   }else this.add.text(610,142,'N 试招换技　·　U I O P 施放　·　T 复位　·　Esc 连段练习',
     {...textStyle,fontSize:'17px'}).setOrigin(.5).setScrollFactor(0);
-  runtime.bindCombat(this.sim);runtime.attachScene(this.sys.settings.key,key=>this.scene.start(key),{interact:()=>this.interact(),checkpoint:()=>this.checkpoint(),reset:()=>this.reset(),refresh:()=>this.refresh(),
-   lightGuideRoute:stop=>this.lightGuideRoute(stop),
-   bellLesson:()=>{
-    const instrument=new Soundscape(this);
-    return {ring:tone=>{instrument.configure(c.state.settings);instrument.ringBell(tone);},stop:()=>instrument.destroy()};
-   }});runtime.setScreen('play');
   this.registry.set('ash:inCombat',!town&&enemies.length>0);
   this.syncActors(0);this.updateMarks();
   if(this.room?.chief){
@@ -151,6 +173,12 @@ abstract class ExpeditionScene extends Phaser.Scene{
    }
   }
   this.events.once(Phaser.Scenes.Events.SHUTDOWN,()=>this.release());
+  runtime.bindCombat(this.sim);runtime.attachScene(this.sys.settings.key,key=>this.scene.start(key),{interact:()=>this.interact(),checkpoint:()=>this.checkpoint(),reset:()=>this.reset(),refresh:()=>this.refresh(),
+   lightGuideRoute:stop=>this.lightGuideRoute(stop),
+   bellLesson:()=>{
+    const instrument=new Soundscape(this);
+    return {ring:tone=>{instrument.configure(c.state.settings);instrument.ringBell(tone);},stop:()=>instrument.destroy()};
+   }});runtime.setScreen('play');
  }
  protected townMarks(){
   const town=this.campaign.currentTown();
@@ -258,7 +286,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
     .setFlipX(back).setDepth(920+y).setName(back?'prop:exit-back':'prop:exit-forward');
  }
  update(_time:number,delta:number){
-  if(!this.sim)return;const begun=performance.now();
+  if(!this.sim||runtime.hasTransferFailed(this.sys.settings.key))return;const begun=performance.now();
   // Campaign.setSettings replaces this object. A reference check avoids a
   // JSON serialization on every rendered frame without missing a real change.
   const settings=this.campaign.state.settings;if(settings!==this.appliedSettings){this.effects.configure(settings);this.audio.configure(settings);this.sim.setAutoExecute(!!settings.autoExecute);this.appliedSettings=settings;}

@@ -1,0 +1,18 @@
+/* Keep this at native viewport resolution above the stopped Phaser scene.
+   No backdrop-filter: loading assets should not trigger extra GPU compositing. */
+.scene-transfer {
+ position:fixed;inset:0;z-index:250;display:grid;place-items:center;overflow:auto;
+ padding:max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));
+ background:#0b1320f5;color:#f1e4c8;
+}
+.scene-transfer-card {
+ width:min(100%,420px);padding:clamp(18px,5vw,32px);
+ background:#131e28;border:1px solid #a78e635c;border-radius:8px;
+ box-shadow:0 14px 50px #0005;
+}
+.scene-transfer-card .eyebrow {margin:0 0 10px}
+.scene-transfer-card h2 {font:600 clamp(20px,5vw,28px)/1.25 Ashen,serif;margin:0;color:inherit}
+.scene-transfer-note {font-size:14px;line-height:1.6;color:#c4cad1;margin:12px 0}
+.scene-transfer-track {height:3px;margin:16px 0;background:#384757;border-radius:4px;overflow:hidden}
+.scene-transfer-track i {display:block;height:100%;background:#d9bd88}
+.scene-transfer-card button {min-height:44px;margin-top:4px;padding:8px 14px}

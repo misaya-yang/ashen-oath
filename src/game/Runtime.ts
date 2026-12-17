@@ -4,7 +4,7 @@ import {newWeaveMilestones} from '../data/artWeaveRules';
 import type {BellTone} from '../data/bellScore';
 import {migrateSkillSlots} from '../domain/skillSlots';
 import {prepareTrainingBook} from '../domain/trainingBook';
-import {vaultStorage} from '../save/storage';
+import {stageSave,vaultStorage} from '../save/storage';
 import { Campaign } from '../domain/Campaign';
 import {PROFESSIONS,type ProfessionId} from '../data/professions';
 import type {DelveMode} from '../data/delves';
@@ -20,10 +20,11 @@ export type PanelKind = 'pause'|'skills'|'inventory'|'gear'|'dialogue'|'journal'
 export interface Panel {id:number;kind:PanelKind;subject?:string}
 export interface Interaction {kind:'npc'|'board'|'inn'|'gate'|'object'|'door'|'back';id:string;name:string;x:number;y:number;open?:boolean;entryRequiresUse?:true}
 export type ImprintCue={id:'pursuit'|'counter';until:number};
+export interface SceneTransfer {scene:string;label:string;progress:number;error?:string}
 export interface UiState {
  revision:number;screen:'loading'|'title'|'play'|'map'|'results';campaign:CampaignState|null;mapFocus?:string;
  combat:CombatSnapshot|null;panels:Panel[];interaction:Interaction|null;training:boolean;
- imprintCue:ImprintCue|null;wardAbsorbUntil:number;mirrorSpentUntil?:number;mirrorSpentBranch?:'needle'|'fence';groundLesson?:CombatSnapshot['groundLesson'];loading:number;focused:boolean;message:string|null;toast:string|null;scene:string;hasSave:boolean;
+ transfer?:SceneTransfer;imprintCue:ImprintCue|null;wardAbsorbUntil:number;mirrorSpentUntil?:number;mirrorSpentBranch?:'needle'|'fence';groundLesson?:CombatSnapshot['groundLesson'];loading:number;focused:boolean;message:string|null;toast:string|null;scene:string;hasSave:boolean;
 }
 export interface SceneBridge {interact():void;checkpoint():void;reset?():void;refresh?():void;
  lightGuideRoute?(stop:string):boolean;
@@ -46,6 +47,8 @@ class Runtime {
  resultChime?:(kind:RewardChime)=>void;
  sceneName='Boot';training=false;practiceDrill=false;practiceLightChain=false;transitioning=false;isVaultSession=false;
  private returnCampaign:Campaign|null=null;
+ private pendingTitleSave?:{scene:string;commit:()=>void};
+ private transferTimer?:ReturnType<typeof setTimeout>;
  private practiceReturnPanel:{campaign:Campaign;skillId:string}|null=null;
  private unsubscribeCampaign:(()=>void)|null=null;
  private crossingRoom=false;
@@ -56,7 +59,7 @@ class Runtime {
  readonly timings:{frame:number[];update:number[];objects:number;peakObjects:number;transitions:number}={frame:[],update:[],objects:0,peakObjects:0,transitions:0};
  readonly combatLog:CombatEvent[]=[];
  initialize(){if(this.input)return;this.input=new InputController(window,this.command,()=>this.combat?.clearInput?.(),()=>this.combat?.snapshot.player.action?.id==='sword_charge');window.addEventListener('blur',this.onBlur);window.addEventListener('focus',this.onFocus);document.addEventListener('visibilitychange',this.onVisibility);this.view.hasSave=Campaign.hasSave();}
- dispose(){this.resultChime=undefined;this.input?.dispose();this.input=null;window.removeEventListener('blur',this.onBlur);window.removeEventListener('focus',this.onFocus);document.removeEventListener('visibilitychange',this.onVisibility);this.unsubscribeCampaign?.();if(this.toastTimer)clearTimeout(this.toastTimer);}
+ dispose(){this.resetTransfer();this.resultChime=undefined;this.input?.dispose();this.input=null;window.removeEventListener('blur',this.onBlur);window.removeEventListener('focus',this.onFocus);document.removeEventListener('visibilitychange',this.onVisibility);this.unsubscribeCampaign?.();if(this.toastTimer)clearTimeout(this.toastTimer);}
  subscribe=(fn:()=>void)=>{this.listeners.add(fn);return ()=>{this.listeners.delete(fn);};};
  getSnapshot=()=>this.view;
  get paused(){return this.pause.paused||this.transitioning;}
@@ -64,6 +67,11 @@ class Runtime {
  private onFocus=()=>{if(this.view.focused)return;this.view.focused=true;this.pause.remove('focus');this.input?.clear();this.publish();};
  private onVisibility=()=>{if(document.hidden)this.onBlur();else this.onFocus();};
  attachScene(name:string,navigation:(key:string)=>void,bridge:SceneBridge|null=null){
+  // Only the queued destination can release that navigation's input lock.
+  if(this.view.transfer&&this.view.transfer.scene!==name)return;
+  if(this.view.transfer?.error)return;
+  if(this.pendingTitleSave?.scene===name){this.pendingTitleSave.commit();this.pendingTitleSave=undefined;}
+  this.resetTransfer();
   this.sceneName=name;this.navigation=navigation;this.sceneBridge=bridge;this.transitioning=false;this.pause.remove('transition');
   if(this.crossingRoom&&name==='Dungeon')this.input?.clearRoomActions();else this.input?.clear();
   this.crossingRoom=false;
@@ -84,6 +92,27 @@ class Runtime {
   this.view.loading=value;this.publish();
  }
  fail(message:string){this.view.message=message;this.publish();}
+ private resetTransfer(){
+  clearTimeout(this.transferTimer);this.transferTimer=undefined;this.view.transfer=undefined;
+ }
+ transferProgress(scene:string,value:number){
+  const current=this.view.transfer,progress=Math.min(99,Math.round(value*100));
+  if(current?.scene!==scene||current.error||!Number.isFinite(progress)||progress<=current.progress)return;
+  this.view.transfer={...current,progress};this.publish();
+ }
+ transferFailure(scene:string,error:string){
+  const current=this.view.transfer;
+  if(current?.scene!==scene||current.error)return;
+  clearTimeout(this.transferTimer);this.transferTimer=undefined;
+  this.pendingTitleSave=undefined;this.view.transfer={...current,error};this.publish();
+ }
+ hasTransferFailed(scene:string){return this.view.transfer?.scene===scene&&!!this.view.transfer.error;}
+ private transferLabel(key:string){
+  if(key==='Town')return this.campaign?.currentTown().name??'城镇';
+  if(key==='Dungeon')return this.campaign?.currentRoom()?.name??'远征';
+  return ({WorldMap:'舆图',Results:'战报',Training:'演武场',Title:'标题'} as Record<string,string>)[key]??'下一场景';
+ }
+
  private firstGroundLesson(){
   const s=this.campaign?.state;
   return this.sceneName==='Dungeon'&&this.view.screen==='play'&&this.view.focused&&!this.view.panels.length&&!this.training&&
@@ -106,15 +135,18 @@ class Runtime {
  }
  private useCampaign(campaign:Campaign){this.unsubscribeCampaign?.();this.campaign=campaign;this.unsubscribeCampaign=campaign.subscribe(()=>{this.combat?.applyLoadout(campaign.getLoadout(this.training));this.publish();});this.publish();}
  start(classId:ClassId,difficulty:Difficulty,profession?:ProfessionId){
+  if(this.transitioning||this.view.screen!=='title')return;
   this.training=false;this.isVaultSession=false;this.returnCampaign=null;
-  const campaign=Campaign.newGame(classId,difficulty);
+  const gate=stageSave(),campaign=Campaign.newGame(classId,difficulty,gate.storage);
   if(profession)campaign.switchProfession(profession);
+  this.pendingTitleSave={scene:'Town',commit:()=>{gate.open();campaign.save();}};
   this.useCampaign(campaign);this.clearPanels();this.view.screen='play';this.navigate('Town');
  }
  startVault(classId:ClassId,difficulty:Difficulty,profession?:ProfessionId){
   if(this.transitioning||this.view.screen!=='title')return;
-  const fresh=Campaign.newVaultGame(classId,difficulty,vaultStorage(),profession);
+  const gate=stageSave(vaultStorage()),fresh=Campaign.newVaultGame(classId,difficulty,gate.storage,profession);
   if(!fresh)return;
+  this.pendingTitleSave={scene:'Dungeon',commit:()=>{gate.open();fresh.save();}};
   this.training=false;this.isVaultSession=true;this.returnCampaign=null;this.useCampaign(fresh);this.clearPanels();this.route();
  }
  startMainVault(difficulty:Difficulty,profession?:ProfessionId,baseClass?:ClassId){
@@ -135,7 +167,7 @@ class Runtime {
   else this.toast(`已合并至主档：${res.mergedItems} 件遗物 · ${res.mergedRunes} 烬魂${res.mergedBest?' · 更新无尽纪录':''}`);
   this.publish();
  }
- continue(vault=false){const saved=vault?Campaign.load(vaultStorage()):Campaign.load();if(!saved){this.toast('没有可继续的旅程。');return;}this.training=false;this.isVaultSession=vault;this.useCampaign(saved);this.clearPanels();this.route();}
+ continue(vault=false){if(this.transitioning)return;const saved=vault?Campaign.load(vaultStorage()):Campaign.load();if(!saved){this.toast('没有可继续的旅程。');return;}this.training=false;this.isVaultSession=vault;this.useCampaign(saved);this.clearPanels();this.route();}
  importSave(rawJson:string):boolean{
   const parsed=parseSaveJson(rawJson);
   if(!parsed){this.toast('存档文件无效或已损坏。');return false;}
@@ -150,6 +182,8 @@ class Runtime {
   this.sceneBridge?.checkpoint();
   if(key!=='WorldMap')this.view.mapFocus=undefined;
   this.transitioning=true;this.pause.add('transition');this.view.interaction=null;
+  this.view.transfer={scene:key,label:this.transferLabel(key),progress:0};
+  this.transferTimer=setTimeout(()=>this.transferFailure(key,'场景加载超时。返回标题后可重新尝试。'),20_000);
   this.clearPanels(throughDoor);this.timings.transitions++;this.navigation?.(key);this.publish();
  }
  quit(){this.sceneBridge?.checkpoint();if(this.training){if(this.returnCampaign)this.useCampaign(this.returnCampaign);else{this.unsubscribeCampaign?.();this.unsubscribeCampaign=null;this.campaign=null;}this.returnCampaign=null;this.training=false;this.practiceLightChain=false;}this.campaign?.save();this.clearPanels();this.view.hasSave=Campaign.hasSave();this.view.screen='title';this.navigate('Title');}
@@ -220,6 +254,7 @@ class Runtime {
  cast(slot:number){const control=skillControls[slot];if(control)this.input?.trigger(control);}
  heal(){this.input?.trigger('heal');}
  startTraining(classId:ClassId,lightChain=false,profession?:ProfessionId){
+  if(this.transitioning)return;
   this.sceneBridge?.checkpoint();this.returnCampaign=this.view.screen==='title'?null:this.campaign;
   const from=this.returnCampaign?.state.route==='town'&&this.returnCampaign.state.classId===classId?this.returnCampaign.currentBook():null;
   const practice=Campaign.newGame(classId,'standard',null),book=practice.currentBook();
@@ -382,7 +417,7 @@ class Runtime {
   this.timingCursor=(at+1)%3600;this.timings.objects=objects;this.timings.peakObjects=Math.max(this.timings.peakObjects,objects);
  }
  private command=(command:UiCommand)=>{
-  if(this.view.screen==='loading'||this.view.screen==='title')return;
+  if(this.transitioning||this.view.screen==='loading'||this.view.screen==='title')return;
   if(command==='pause'){
    if(this.view.panels.length)this.closePanel();else if(this.view.screen==='map')this.closeMap();else this.openPanel('pause');return;
   }
