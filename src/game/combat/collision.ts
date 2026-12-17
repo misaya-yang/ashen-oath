@@ -143,7 +143,7 @@ export function meleeContact(m:Motion,face:Direction,e:ActorViewState,from:Vec3,
       return {x:a.tipX+(b.tipX-a.tipX)*t,z:a.tipZ+(b.tipZ-a.tipZ)*t};
     };
     const p=(u:number,r:Vec3)=>{const s=sample(u);return {x:r.x+face*s.x,y:r.y,z:r.z+s.z};};
-    const bounds=body(e),r=m.heavyContact?16:12;
+    const bounds=body(e),r=m.heavyContact?16:m.blade==='wheel'?18:13;
     // Split a frame spanning the downstroke break so no diagonal cuts its corner.
     const steps=down&&start<.46&&end>.46?[start,.46,end]:[start,end];
     for(let i=1;i<steps.length;i++){

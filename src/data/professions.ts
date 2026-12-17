@@ -124,7 +124,7 @@ export const PROFESSIONS={
   paladin:define('paladin','惩戒圣骑','六段圣刃衔接，靠招架与终结技打出爆发。','swordsman','#ffc977',
     {health:1.08,attack:1.01,speed:1.00,reduction:.05},
     [
-      ['燃锋','cut',.065,118,.94],['回戒','back',.060,126,1.03],['贯印','thrust',.084,143,1.12,{travel:37}],
+      ['燃锋','cut',.065,118,.94,{travel:34}],['回戒','back',.060,126,1.03],['贯印','thrust',.084,143,1.12,{travel:37}],
       ['引烬','rise',.10,122,1.06,{launch:375}],['裁环','wheel',.082,146,1.20],
       ['断禁','heavy',.14,154,1.48,{travel:32,poise:45,knock:182,slam:true,heavyContact:true}]
     ],[
@@ -173,7 +173,7 @@ export const PROFESSIONS={
   priest:define('priest','狂怒祭司','四段链锤，大范围拉拽，低血量提高爆发。','swordsman','#fb785d',
     {health:1.19,attack:.94,speed:.91,reduction:.08},
     [
-      ['甩环','wheel',.086,142,.96,{poise:20,recovery:.17}],['倒链','back',.092,158,1.08,{travel:14,poise:23}],
+      ['甩环','wheel',.086,142,.96,{poise:20,recovery:.17,travel:26}],['倒链','back',.092,158,1.08,{travel:14,poise:23}],
       ['锤上','rise',.102,139,1.18,{launch:305,poise:26}],
       ['落砧','heavy',.183,174,1.61,{travel:20,poise:52,knock:192,slam:true,heavyContact:true}]
     ],[

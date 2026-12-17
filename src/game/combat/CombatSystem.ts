@@ -1260,7 +1260,8 @@ export class CombatSystem implements CombatPort,Arena {
     const bloodMoon=this.bloodMoonActive();
     const furySpeed=p.profession==='priest'?1+PROFESSION_RULES.fury.maxSpeed*(1-p.hp/p.maxHp):1;
     const haste=p.statuses.pickupHaste>0?1.18:1;
-    let speed=this.book.stats.speed*(1+this.style.speed)*furySpeed*haste*(frame.running?1.52:1)*(bloodMoon?BLOOD_MOON.moveSpeedMultiplier:1);
+    const debuff=p.statuses.slow>0?1-Math.min(.45,p.statuses.slowPower||0):1;
+    let speed=this.book.stats.speed*(1+this.style.speed)*furySpeed*haste*debuff*(frame.running?1.52:1)*(bloodMoon?BLOOD_MOON.moveSpeedMultiplier:1);
     if(a){
       const m=a.motion,before=a.age;
       const spedUp=bloodMoon&&!this.awakening&&a.spell?.effect!=='air-plunge-combo'&&(m.family==='light'||m.family==='heavy'||m.family==='cast');
@@ -1408,7 +1409,6 @@ export class CombatSystem implements CombatPort,Arena {
         const previous=Math.max(0,a.previousSweep),delta=a.age-before;
         const footAt=(fraction:number)=>between(p.previous,p,delta>0?clamp((m.startup+fraction*m.active-before)/delta,0,1):1);
         const hit=skillHit(this,a,this.book),dash=a.spell?.effect==='dash';
-        const daggerWake=a.spell?.style==='shadow-wake';
         if(m.id==='heel_break')hit.element='physical';
         const windows=dash?dashCuts:fullCut;
         for(const [beat,window] of windows.entries()){
@@ -1430,18 +1430,6 @@ export class CombatSystem implements CombatPort,Arena {
               knock:last?112:24,heavy:last}:{...hit,point:contact});
             if(!touched)continue;
             a.hitIds.add(key);
-            if(daggerWake&&!a.earnedWake&&!e.dead&&(e.stagger>0||this.foes.defs.get(e.uid)?.block===undefined)){
-              a.earnedWake=true;
-              const tune=PROFESSION_RULES.activeArts.launchWake,r=(a.spell?.radius??128)*.57;
-              // First clean contact earns one delayed backstrike in the
-              // actual pocket. A fresh dash or another target cannot create it.
-              const center={x:clamp(e.x+a.direction*28,38,this.width-38),y:e.y};
-              this.fx.zone({...center,owner:p,move:m.id,kind:'shadow-pinline',dir:a.direction,element:'arcane',
-                radius:r,depth:r/1.65,delay:tune.delay+.055,duration:tune.delay+.22,
-                pulse:()=>{if(!e.dead&&laneDistance(center,e)<=r&&e.z<184)this.hit(e,{...hit,dir:direction(e.x-center.x,a.direction===1?-1:1),
-                  amount:hit.amount*tune.ratio,poise:hit.poise*tune.ratio,launch:undefined,secondary:true,onHit:undefined,
-                  point:{x:e.x,y:e.y,z:e.z+57}});}});
-            }
             // Existing rise (and a fatal hit's cosmetic corpse drift) are not a new launch.
             if(m.launch&&!e.dead&&(e.statuses.juggles||0)>liftsBefore){
               if(p.profession==='paladin')this.classFollows.lift(this.time,a,e);
@@ -1859,6 +1847,17 @@ export class CombatSystem implements CombatPort,Arena {
           this.applyFrost(target,Math.min(target.boss?.15:.62,h.slow),!basicMagic);
         }
       }
+      if(h.sourceAction?.spell?.style==='shadow-wake'&&direct&&!shielded&&!target.dead&&!h.sourceAction.earnedWake){
+        h.sourceAction.earnedWake=true;
+        const tune=PROFESSION_RULES.activeArts.launchWake,r=(h.sourceAction.spell.radius??128)*.57;
+        // Only a clean front cut earns one backstrike at the physical contact pocket.
+        const center={x:clamp(target.x+h.dir*28,38,this.width-38),y:target.y};
+        this.fx.zone({...center,owner:p,move:h.move,kind:'shadow-pinline',dir:h.dir,element:'arcane',
+          radius:r,depth:r/1.65,delay:tune.delay+.055,duration:tune.delay+.22,
+          pulse:()=>{if(!target.dead&&laneDistance(center,target)<=r&&target.z<184)this.hit(target,{...h,
+            dir:direction(target.x-center.x,h.dir===1?-1:1),amount:h.amount*tune.ratio,poise:h.poise*tune.ratio,
+            launch:undefined,secondary:true,onHit:undefined,point:{x:target.x,y:target.y,z:target.z+57}});}});
+      }
       if(p.profession==='elementalist'&&!blocked&&h.attacker===p&&!h.secondary)reactToElement(this,this.fx,target,h);
       if(h.sourceAction?.follow?.kind==='ward-drive'&&!h.secondary&&(!blocked||brokePoise)&&!target.dead&&!target.boss&&!target.statuses.anchor&&target.stagger>0)
         target.vx=h.dir*Math.max(h.dir*target.vx,425);
@@ -1892,6 +1891,7 @@ export class CombatSystem implements CombatPort,Arena {
         if(action&&action.motion.id===h.move&&action.motion.blade&&this.book.classId==='swordsman'&&action.hitIds.size===0)p.statuses.swordQi=Math.min(3,(p.statuses.swordQi||0)+1);
       }
     }else{
+      if(h.slow&&!h.secondary)this.applyFrost(p,Math.min(.45,h.slow),false);
       p.statuses.stealth=p.statuses.shadowVeil=p.statuses.veilSpent=0;
       p.invulnerable=this.config.difficulty==='explore'?.58:.43;this.chain=this.chainTime=0;this.pending=[];
       if(!(p.statuses.armor>0)||h.heavy&&!this.bodyArts.isActive||p.hp<=0){

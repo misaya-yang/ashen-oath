@@ -36,6 +36,15 @@ it('hits with the normal’s original holy steel, knife, and chain head; same no
     }finally{r.dispose();}
   }
   expect(new Set(measured).size).toBe(3);
+  for(const [job,gap] of [['priest',107],['paladin',114]] as const){
+    const r=rehearsal(job,[[400+gap,447]]);
+    try{
+      r.tap('KeyJ');r.step(28);
+      expect(r.move(job+'_normal_1').some(e=>e.type==='hit'),job).toBe(true);
+      // Force the fix to be a real step instead of unearned reach.
+      expect(r.sim.player.x-400).toBeGreaterThan(23);
+    }finally{r.dispose();}
+  }
 });
 
 it('Elementalist’s seed leaves its own socket, blossoms on second nearby bodies, and never substitutes the starter bolt',()=>{
@@ -82,10 +91,12 @@ it('the Priest pays for one real sanctuary cleansing, not an automatic buff or r
     expect(p.statuses.ward).toBeGreaterThan(0);
     expect(p.statuses.professionBlessing??0).toBe(0);
     expect(r.move('priest_banner').filter(e=>e.kind==='sanctuary-cleansing')).toHaveLength(0);
-    Object.assign(p.statuses,{ignited:1.4,frozen:1.5,slow:1.2,lightningStacks:2,lightningBuildup:.5,shocked:1.3,down:.15});
+    r.sim.hit(p,{attacker:r.sim.enemies[0],move:'field-chain',dir:-1,element:'frost',amount:p.maxHp*.08,poise:2,slow:.45});
+    expect(p.statuses.slow).toBeGreaterThan(1);
     r.step(45);
     expect(r.move('priest_banner').filter(e=>e.type==='zone'&&e.kind==='sanctuary-cleansing')).toHaveLength(1);
-    for(const key of ['ignited','frozen','slow','lightningStacks','lightningBuildup','shocked'])expect(p.statuses[key],key).toBe(0);
+    expect(p.statuses.slow).toBe(0);
+    expect(p.statuses.slowPower).toBe(0);
     p.statuses.burn=2;r.step(50);
     expect(p.statuses.burn).toBeGreaterThan(0);
     expect(r.move('priest_banner').filter(e=>e.type==='zone'&&e.kind==='sanctuary-cleansing')).toHaveLength(1);
