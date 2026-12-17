@@ -19,7 +19,7 @@ JOBS = {
     'mage': ('mage', 'mage_spark', 'cinder_bolt', 'bolt', 'fire'),
     'paladin': ('swordsman', 'paladin_normal_1', 'paladin_rise', 'cut', None),
     'assassin': ('swordsman', 'assassin_normal_1', 'assassin_rise', 'cut', None),
-    'guardian': ('swordsman', 'guardian_normal_1', 'guardian_crush', 'thrust', None),
+    'guardian': ('swordsman', 'guardian_normal_1', 'guardian_crush', 'shield-drive', None),
     'priest': ('swordsman', 'priest_normal_1', 'priest_quake', 'wheel', None),
     'elementalist': ('mage', 'elementalist_normal_1', 'elementalist_orb', 'bolt', 'fire'),
 }
