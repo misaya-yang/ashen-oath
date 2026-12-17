@@ -14,3 +14,7 @@
 - 四个正反测试：原地会被命中、侧移正确不会；锁定坐标未跟随；赫尔只普通破绽；三尾王的特殊反击条件切实生效。
 - 完整套件：V3/V4 **568/568**；全量 **970 通过、731 已有失败、5 跳过**，与同一基线逐项身份比较无新增失败。类型与资源校验、构建均通过。
 - Air Chrome 生产入口：Explore 新档用真实控件打通全部七房，击败沃铎，掉落/结算存在，刷新保留战绩、重新出发连通，无资源/页面错误。主线赫尔旧档由键盘实际击杀，同样无页面错误。挑战片段另用固定二段档做画面门禁，不用通关脚本恰好碰出指定招式做证明。
+
+[Chrome 对照拼图](chrome-herl-comparison.webp)：同一二阶段入口 checkpoint 导入游戏，候选版两条路线分别用真实键盘走位或不动。新招在 5.68s 起势，6.83s 和 7.77s 落地；不动各吃 21 HP，步移这两拍都零伤，HUD 显示 1.1s「露出破绽 · 现在反击」。旧版同入口没有该招。看两个回放都没有控制台或资源错误。
+
+重新取证：`uv run --with playwright tests/v4/boss-ritual-browser.py --url http://localhost:8080 --chromium '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --out /tmp/ashen-boss-ritual`。
