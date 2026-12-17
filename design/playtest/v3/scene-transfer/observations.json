@@ -320,6 +320,12 @@
       "touch": true,
       "targetLoads": 1,
       "noPageErrors": true
+    },
+    {
+      "mode": "timeout",
+      "touch": false,
+      "targetLoads": 1,
+      "noPageErrors": true
     }
   ],
   "imageComparison": {
@@ -475,5 +481,12 @@
         "PSNR": 38.59
       }
     ]
+  },
+  "webkit": {
+    "build": "UXbxYuVn",
+    "engine": "WebKit MiniBrowser 2388",
+    "lastScene": "Town",
+    "paused": false,
+    "errors": []
   }
 }

@@ -23,6 +23,8 @@ async def failure_run(browser, url, native, mode, output):
         viewport={'width':390 if native else 1280,'height':844 if native else 720},
         has_touch=native, is_mobile=native, device_scale_factor=1, service_workers='block')
     page = await ctx.new_page()
+    if mode=='timeout':
+        await page.clock.install()
     errors = []
     page.on('pageerror',lambda e:errors.append(str(e)))
     await page.goto(url, wait_until='domcontentloaded')
@@ -65,10 +67,14 @@ async def failure_run(browser, url, native, mode, output):
         assert pause
         await page.wait_for_timeout(850) # Keep destination blocked long enough to prove the intermediate state.
         await page.screenshot(path=str(output/(mode+'-waiting.jpg')),type='jpeg',quality=74)
-        if mode in ('http','image'):
-            proceed.set()
+        if mode in ('http','image','timeout'):
+            if mode=='timeout':
+                await page.clock.fast_forward(20_500)
+            else:
+                proceed.set()
             alert=transfer.get_by_role('alert')
             await alert.wait_for(timeout=12000)
+            assert ('加载超时' if mode=='timeout' else '无法读取场景资源') in await alert.inner_text()
             assert '返回标题' in await alert.inner_text()
             assert await page.evaluate(SAVE)==old
             await page.screenshot(path=str(output/(mode+'-failed.jpg')),type='jpeg',quality=74)
@@ -107,7 +113,7 @@ async def main():
     async with async_playwright() as pw:
         browser=await pw.chromium.launch(executable_path=args.chromium,args=['--use-angle=metal','--enable-webgl','--ignore-gpu-blocklist'])
         report=[]
-        for native,mode in ((False,'continue'),(True,'http'),(False,'image'),(True,'cancel')):
+        for native,mode in ((False,'continue'),(True,'http'),(False,'image'),(True,'cancel'),(False,'timeout')):
             item=await failure_run(browser,args.url,native,mode,args.output)
             print(item,flush=True)
             report.append(item)
