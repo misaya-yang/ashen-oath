@@ -45,8 +45,29 @@ const practiceSpawns=():EnemySpawn[]=>runtime.practiceLightChain?lightChainSpawn
 ];
 export class Boot extends Phaser.Scene{
  constructor(){super('Boot');}
- preload(){runtime.attachScene('Boot',key=>this.scene.start(key));runtime.setScreen('loading');this.load.on('progress',(v:number)=>runtime.setLoading(v));this.load.on('loaderror',(file:Phaser.Loader.File)=>runtime.fail('无法读取资源：'+file.src+'。请检查项目资源是否完整。'));preloadVisuals(this);}
- create(){registerClips(this);runtime.setLoading(1);this.scene.start('Title');}
+ private bootFailed=false;
+ preload(){
+  runtime.attachScene('Boot',key=>this.scene.start(key));runtime.setScreen('loading');
+  const loader=this.load;
+  const fail=(message:string)=>{if(!this.bootFailed){this.bootFailed=true;runtime.fail(message);}};
+  const resourceFailed=()=>fail('启动资源未能加载，请检查网络后重新读取。');
+  const beforeDecode=(_key:string,_type:string,_loader:Phaser.Loader.LoaderPlugin,file:Phaser.Loader.File)=>{
+   // Image process errors do not emit Phaser's network-level loaderror.
+   const original=file.onProcessError;
+   file.onProcessError=function(){resourceFailed();original.call(this);};
+  };
+  const progress=(value:number)=>runtime.setLoading(value);
+  const timeout=window.setTimeout(()=>fail('启动资源长时间未响应，请检查网络后重新读取。'),20000);
+  const detach=()=>{
+   window.clearTimeout(timeout);
+   loader.off('progress',progress);loader.off('loaderror',resourceFailed);loader.off('addfile',beforeDecode);
+   loader.off('complete',detach);this.events.off('shutdown',detach);
+  };
+  loader.on('progress',progress);loader.on('loaderror',resourceFailed);loader.on('addfile',beforeDecode);
+  loader.once('complete',detach);this.events.once('shutdown',detach);
+  preloadVisuals(this);
+ }
+ create(){if(this.bootFailed)return;registerClips(this);runtime.setLoading(1);this.scene.start('Title');}
 }
 export class Title extends Phaser.Scene{
  private back?:Backdrop;
