@@ -210,6 +210,10 @@ export interface CombatConfig {
  boons?:readonly import('../data/vaultBoons').VaultBoon[];
  player: PlayerLoadout; enemies: EnemySpawn[]; width: number; difficulty: Difficulty;
  spawn?: {x: number; y: number}; training?: boolean; seed?: number; waves?:boolean;
+ /** Full room chart, including packs already settled in the campaign ledger. */
+ wavePacks?:readonly number[];
+ /** No living member saved for the next pack. Start with its warning, not a jump cut. */
+ announceOpeningPack?:boolean;
 }
 export interface CombatCheckpoint {
  critState?:number;

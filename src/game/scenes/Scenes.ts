@@ -28,6 +28,7 @@ import {gearName} from '../../domain/gear';
 import {roomBreakables,type RoomPropDef} from '../../data/roomProps';
 import {BOSS_BANTER} from '../../data/bossBanter';
 import {TownSpeech} from './townSpeech';
+import {xiaoheReply} from '../../domain/residentVoice';
 import type {Campaign} from '../../domain/Campaign';
 import type {CombatEvent,CombatSnapshot,EnemySpawn,VisualSettings} from '../../shared/types';
 
@@ -98,15 +99,19 @@ abstract class ExpeditionScene extends Phaser.Scene{
   this.appliedSettings=null;this.tickDebt=0;this.sinceSave=0;this.age=0;this.changed=false;this.settlementAge=0;this.framing=new ExpeditionLens();this.marks=[];this.actors=new Map();this.prevPos.clear();
   this.lightTrace=undefined;this.lightTracePlate=undefined;
   const town=this.mode==='town',training=this.mode==='training',d=c.currentDungeon(),width=town?c.currentTown().width:training?1520:this.room?.width||1280;
-  const enemies:EnemySpawn[]=training?practiceSpawns():town?[]:c.spawns();
+  const battle=this.mode==='dungeon'?c.roomBattle():undefined;
+  const enemies=training?practiceSpawns():battle?.enemies??[];
+  const checkpoint=this.mode==='dungeon'?c.checkpoint():null;
+  const announceOpeningPack=battle?.announceOpeningPack;
   const delve=this.mode==='dungeon'?run?.delve:undefined;
   const seed=delve?delveSceneSeed(delve,run!.room):c.state.runCounter+17;
   const roomTactic=this.mode==='dungeon'?c.currentRoomTactic():undefined;
   this.speech=town?new TownSpeech():undefined;
   this.fieldMarks=town?undefined:new FieldMarks(this);
   this.cues=town?undefined:new CombatCues(this);
-  this.sim=new CombatSystem({roomTactic,autoExecute:c.state.settings.autoExecute,player:c.getLoadout(training),boons:chosenBoons(run),enemies,width,difficulty:this.mode==='dungeon'?(run?.difficulty??c.state.difficulty):c.state.difficulty,spawn:town?c.state.townPosition:{x:176,y:445},training,waves:this.room?.waves,seed});
-  if(this.mode==='dungeon'&&c.checkpoint())this.sim.restore(c.checkpoint()!);
+  this.sim=new CombatSystem({roomTactic,autoExecute:c.state.settings.autoExecute,player:c.getLoadout(training),boons:chosenBoons(run),enemies,width,difficulty:this.mode==='dungeon'?(run?.difficulty??c.state.difficulty):c.state.difficulty,spawn:town?c.state.townPosition:{x:176,y:445},training,
+   waves:this.room?.waves||enemies.some(s=>s.wave)||undefined,seed,wavePacks:battle?.wavePacks,announceOpeningPack});
+  if(checkpoint)this.sim.restore(checkpoint);
   this.back=new Backdrop(this,town?c.currentTown().art:training?'sanctuary':d?.region||'ashwood',width,town?c.state.town:undefined,this.room?.sceneId,this.room?.panorama);
   this.effects=new CombatEffects(this,c.state.settings,c.state.classId==='mage');this.audio=new Soundscape(this);this.audio.setRegion(town?c.state.town:training?'sanctuary':d?.region||'ashwood',!!this.room?.chief);
   this.debug=new CollisionDebug(this);
@@ -504,7 +509,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
  interact(){
   if(runtime.paused||executionTarget(this.sim.player,this.sim.enemies))return;const i=runtime.getSnapshot().interaction;if(!i)return;
   if(this.lampRoute?.stop===i.id){this.lampRoute.trail.destroy();this.lampRoute=undefined;}
-  if(i.kind==='npc'||i.kind==='board'||i.kind==='inn'){if(i.id==='xiaohe'){runtime.toast('小禾：“第七盏窗灯一直亮着，等你回来！”');return;}runtime.openPanel('dialogue',i.id);}
+  if(i.kind==='npc'||i.kind==='board'||i.kind==='inn'){if(i.id==='xiaohe'){const line=xiaoheReply(this.campaign);if(line)runtime.toast('小禾：“'+line+'”');return;}runtime.openPanel('dialogue',i.id);}
   else if(i.kind==='gate')runtime.openMap();
   else if(i.kind==='door'||i.kind==='back'){if(i.open)this.enterDoor(i);else runtime.toast('先清理敌人并完成房间目标，门才会亮起。');}
   else if(i.kind==='object'){if(this.campaign.inspectObject(i.id,this.sim.player)){

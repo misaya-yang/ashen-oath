@@ -19,7 +19,7 @@ import {DELVE_MODIFIERS,ENDLESS_MILESTONES,findTitle,unlockedTitlesFor} from '..
 import {restoreCampaign} from '../save/migrate';
 import {combatBalance} from '../data/combatBalance';
 import {gradeRouteCovered,HUNT_CACHE,HUNT_EDITION,HUNT_ROOM,huntClaim,storyRoute,unlockedHunt} from '../data/returnHunts';
-import {surveyAtDeparture,SURVEY_EDITION,withExpeditionSurvey,type StoryItinerary} from '../data/expeditionSurvey';
+import {surveyAtDeparture,SURVEY_EDITION,SURVEY_EVIDENCE,SURVEY_ROOMS,withExpeditionSurvey,type StoryItinerary} from '../data/expeditionSurvey';
 import {PROFESSIONS,type ProfessionId} from '../data/professions';
 import {bindProfessionSkill,isProfession,repairProfessionBar} from './professionBars';
 import {batchSalvageGear,claimOverflowGear,craftCodexMythic,enhanceGear,equipGear,gearName,grantGearLoot,inheritGear,inscribeGear,rerollGearAffix,salvageCodexShards,salvageGear,toggleLockGear,unequipGear,type GearSetId,type GearSlot,type GearState} from './gear';
@@ -29,6 +29,7 @@ import {GEAR_RULES,type RelicOath} from '../data/gearConfig';
 import {acceptBoon,type VaultBoon} from '../data/vaultBoons';
 import {crossEdictGate,isEdictWave,recordEdictBeat} from '../data/delveEdicts';
 import {recordVaultClear} from './vaultClearRecords';
+import {wavePacks} from '../game/combat/encounterFlow';
 import {DELVE_BALANCE,VAULT_ID,isDelveReserveId,delveDifficulty,delveDungeon,abyssGuardians,deployDelve,isDelveMode,newDelve,scoreDelve,type DelveMode,type DelveRun,type VaultDungeon} from '../data/delves';
 
 const LAST_BLAST='last_cinder_pending';
@@ -408,7 +409,10 @@ export class Campaign {
       const existing=vault.rooms.get(r.key);
       if(existing)return existing;
       const spawns=deployDelve(vault.run,vault.dungeon,r,this.state.delveModifiers);
-      if(this.state.run?.events[r.key+'-duel'])spawns.push(...this.pillarSpawns());
+      if(this.state.run?.events[r.key+'-duel']){
+        const pack=1+Math.max(-1,...spawns.map(s=>s.pack));
+        spawns.push(...this.pillarSpawns().map(s=>({...s,pack,wave:true as const})));
+      }
       vault.rooms.set(r.key,spawns);
       return spawns;
     }
@@ -433,9 +437,18 @@ export class Campaign {
     }
     return list;
   }
-  spawns():EnemySpawn[]{
-    const run=this.state.run;if(!run)return [];
-    const slain=run.slain[run.room]||[];return this.allSpawns().filter(s=>!slain.includes(s.id));
+  private survivors(all:EnemySpawn[]){
+    const run=this.state.run,slain=run?.slain[run.room]??[];
+    return all.filter(s=>!slain.includes(s.id));
+  }
+  spawns():EnemySpawn[]{return this.survivors(this.allSpawns());}
+  roomBattle(){
+    const all=this.allSpawns(),enemies=this.survivors(all),packs=wavePacks(all),first=wavePacks(enemies)[0];
+    const saved=this.checkpoint()?.enemies;
+    const pendingDuel=first!==undefined&&enemies.some(e=>e.pack===first&&e.id.startsWith(this.state.run?.room+'/abyss-'));
+    const announceOpeningPack=first!==undefined&&(first!==packs[0]||pendingDuel)&&
+      !saved?.some(e=>!e.dead&&enemies.some(s=>s.pack===first&&s.id===e.uid));
+    return {enemies,wavePacks:packs,announceOpeningPack};
   }
   recordKill(uid:string,definitionId?:string):boolean{
     return this.recordKills([{uid,definitionId}])===1;
@@ -457,7 +470,7 @@ export class Campaign {
     if(!run||!d||!r||st.route!=='dungeon')return false;
     const spawns=this.allSpawns(),spawn=spawns.find(s=>s.id===uid);if(!spawn||definitionId&&spawn.definition.id!==definitionId)return false;
     const slain=run.slain[r.key]||(run.slain[r.key]=[]);if(slain.includes(uid))return false;
-    if(r.waves&&spawns.some(s=>s.pack<spawn.pack&&!slain.includes(s.id)))return false;
+    if((r.waves||spawn.wave)&&spawns.some(s=>s.pack<spawn.pack&&!slain.includes(s.id)))return false;
     slain.push(uid);st.kills++;const e=spawn.definition,bounty=e.boss?d.bossXP:e.xp;
     this.bumpBounty('kill_any',1);
     if(e.boss||e.elite)this.bumpBounty('kill_elite',1);
@@ -621,6 +634,10 @@ export class Campaign {
     const vaultRoom=this.currentVault()?.dungeon.rooms.find(room=>room.key===run.room);
     if(id.endsWith('-abyss')&&run.delve){
       if(!position||!Number.isFinite(position.x+position.y)||!this.roomClear())return false;
+    if(id===SURVEY_EVIDENCE&&run.room===SURVEY_ROOMS[1]&&run.surveyEdition===SURVEY_EDITION){
+      if(!position||!Number.isFinite(position.x+position.y))return false;
+      this.recordLoreEcho(o.message);
+    }
       // A separate flag keeps old already-paid pillars inert after migration.
       run.events[run.room+'-duel']=true;
       this.currentVault()?.rooms.delete(run.room);

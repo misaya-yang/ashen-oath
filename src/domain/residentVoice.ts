@@ -1,6 +1,8 @@
 import {content,type QuestDefinition} from '../data/content';
 import {districtFoes,REGIONAL_CHART,SOUNDING,withDistrictRoster} from '../data/districtRoster';
 import {NPC_PROXIMITY_LINES} from '../data/townLife';
+import {expeditionSurvey,surveyAtDeparture} from '../data/expeditionSurvey';
+import {CLOTH_WALKED,whiteClothDelivered,whiteClothEligible,whiteClothEpilogue} from '../data/whiteClothPassage';
 import type {Campaign} from './Campaign';
 import {keepsakeDesk} from './townKeepsakes';
 
@@ -86,4 +88,48 @@ export function scoutTopic(c:Campaign,id:string){
       return {title:'打听'+dungeon.name+'的敌情',text:room.name+'有'+foe.name+'。'+line};
     }
   }
+}
+
+const readings:Readonly<Record<string,string>>={
+  rootcourt:'十二响是西桥交灯的时辰。把铜牌反过来，小禾缝在白布上的两个结也是这个数。那孩子记的是一条回家路，不是雇主的账。',
+  sevenbridge:'这是我换灯油时抄的地址。守桥人借给他们一夜门灯，第二天他们又把路桩留给下一户。',
+  belltower:'东桥断了，西桥还在走人。这回看见船牌，才知道有人把没念到的名字送去沉月了，不是都留在这座钟下。',
+  waxarchive:'印筒做了两只，却没封死。好。我抄档不能替证人签名，连他们最后改口的地方也得留着。',
+  tidalwell:'这一笔我认得。回来的伤兵若被除籍，就领不到军粮。他们留了粮驳，才没叫盐闸替他们做主。',
+  lastferry:'原来阿满每夜都把船头朝北。渡客哪天不来，他还把座位留着。你替他护过船，这块牌该挂在有风的地方。',
+  bonepass:'两面旗不是两道命令。正面的士兵归队，背面的担架出山。那时有人想过：等活下来，才肯让我们说回哪儿。',
+  sunworks:'这不是停炉令，是借火凭据。炉砖记着借给谁；没说只许谁留火，更没许人把后来者都当成柴。',
+  axleworks:'最小那只手试的是里侧。我要把孔往下打半寸，手够不着门栓的人，也得能自己开门。',
+  hollowthrone:'同一批名字经过钟、船和军旗，终究没成一纸命令。最后那格空着，是因为落笔的人正在路上。',
+  unsigned:'木马我还认得。要还纸就连着图还。不逼他们把画擦了、换成我们爱看的字。',
+};
+
+export function surveyTopics(c:Campaign,id:string){
+  if(c.state.route!=='town')return [];
+  const local=Object.values(content.quests).filter(q=>q.town===c.state.town&&q.host===id);
+  const topics=local.flatMap(q=>{
+    const survey=expeditionSurvey(q.dungeon),reply=readings[q.dungeon];
+    if(!survey||!reply||!c.state.lore.includes(survey.evidence[2]))return [];
+    return [{title:'带回 · '+survey.evidence[0],text:reply}];
+  });
+  const next=nextJob(c,id);
+  if(!next||c.missionStatus(next.id)==='ready')return topics;
+  const route=surveyAtDeparture(next.dungeon,c.state.flags);
+  if(!route||c.state.lore.includes(route.evidence[2]))return topics;
+  const gate=content.dungeons[next.dungeon].rooms.find(r=>r.key===route.gate);
+  if(!gate)return topics;
+  return [...topics,{title:'问路 · '+route.approach.name,
+    text:'到'+gate.name+'走下门，经'+route.approach.name+'到'+route.landmark.name+
+      '。清场以后可以查'+route.evidence[0]+'。只赶委托的话，走中门，不耽误。'}];
+}
+
+export function xiaoheReply(c:Campaign):string{
+  const s=c.state;
+  if(!c.seventhLampHome())return '';
+  const ending=whiteClothEpilogue(s);
+  if(ending)return s.ending==='break'?'西桥灯不亮了也没事。钟梯的白布在，弦生能摸着走。':'夜班把布摸得发黑了。我拆了自己袖口上的一截，等他下来就换。';
+  if(s.flags[CLOTH_WALKED]===true)return '弦生来信了，说换班的人也会认那个结。下一条白布，我自己系上去。';
+  if(whiteClothDelivered(s))return '钟梯的布结要朝外，手一伸才摸得到。你要是经过，替我拉紧一点。';
+  if(whiteClothEligible(s))return '去灰港替我问问弦生：搬钟梯最下头那一级还松不松？我想把认台阶的办法告诉他。';
+  return '还记得树洞的白布吗？第七个结系在门把上。你走夜路的时候，也数到七就回家吧。';
 }

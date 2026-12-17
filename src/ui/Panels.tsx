@@ -1,5 +1,5 @@
 import {WhiteClothLetter} from './WhiteClothLetter';
-import {scoutTopic} from '../domain/residentVoice';
+import {scoutTopic,surveyTopics} from '../domain/residentVoice';
 import {TownKeepsake} from './TownKeepsake';
 import {useState,type CSSProperties} from 'react';
 import {Gear,WorkshopBanner} from './Gear';
@@ -191,7 +191,7 @@ function Dialogue({id,view}:{id:string;view:UiState}){
  const local=districtDesk(s.town,id);
  const scout=scoutTopic(c,id);
  const stories=local?.topics??n.dialogue?.topics.filter(t=>!t.requiresBoss||s.defeated.includes(t.requiresBoss))??[];
- const topics=scout?[...stories,scout]:stories;
+ const topics=[...stories,...(scout?[scout]:[]),...surveyTopics(c,id)];
  const chosen=s.flags['choice_'+id],reply=n.branches?.find(b=>b.id===chosen);
  const {greeting:chapterLine,destination}=c.chapterDialogue(id);
  const axle=id==='smith'&&s.town==='frostwatch'?c.missionStatus('gate_axle'):null;

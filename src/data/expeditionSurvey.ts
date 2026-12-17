@@ -3,6 +3,7 @@ import {SLING} from './districtRoster';
 
 export const SURVEY_EDITION=1 as const;
 export const SURVEY_ROOMS=['survey-approach','survey-landmark'] as const;
+export const SURVEY_EVIDENCE='survey-evidence';
 export type StoryItinerary='survey'|'hunt';
 
 type Formation=readonly (readonly [enemy:string,x:number,y:number])[];
@@ -171,7 +172,7 @@ export function withExpeditionSurvey(base:DungeonDefinition,edition?:typeof SURV
   });
   const approach=source(survey.approach,approachKey,1,landmarkKey,.31);
   const landmark=source(survey.landmark,landmarkKey,2,survey.onward,.34);
-  landmark.objects=[{id:'survey-evidence',name:evidenceName,prop,message,x:survey.landmark.width-328,y:408,optional:true}];
+  landmark.objects=[{id:SURVEY_EVIDENCE,name:evidenceName,prop,message,x:survey.landmark.width-328,y:408,optional:true}];
   landmark.forkHint='前门汇入'+onwardName+'。';
   const rooms=base.rooms.flatMap(room=>room.key===survey.gate?[
     {...room,exits:[...room.exits,approachKey],

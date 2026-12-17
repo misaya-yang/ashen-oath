@@ -4,7 +4,7 @@ import {committedReap,isReapingDouble,reapBeat,REAP_SWEEP} from '../ai/reapingBe
 import type {ActorPose,ActorViewState,CombatConfig,CombatSnapshot,Direction,EnemyAttackSpec,EnemyDefinition,EnemySpawn,Vec3,ZoneViewState} from '../../shared/types';
 import {pursuitRules} from '../../data/bossPursuit';
 import {tactics} from '../../data/regionalEncounters';
-import {WAVE_ENTER_SECONDS,WAVE_REST_SECONDS} from './encounterFlow';
+import {planArrivals,wavePacks,WAVE_ENTER_SECONDS,WAVE_REST_SECONDS} from './encounterFlow';
 import {content,type BossDefinition} from '../../data/content';
 import {EnemyDirector} from '../ai/EnemyDirector';
 import {attackForBeat,BossGraphBrain,nextGraphBeat,type BeatRead,type GraphBeat,type GraphMove} from '../ai/BossMoveGraph';
@@ -52,7 +52,8 @@ export class Foes {
   readonly defs=new Map<string,BossDefinition>();private attacks=new Map<string,Attack>();
   private director:EnemyDirector;private serial=0;private nextFootstep=0;private time=0;
   private waiting:EnemySpawn[]=[];
-  private currentWave=-1;private totalWaves=0;private nextWaveAt:number|undefined;
+  private currentPack?:number;private packs:number[]=[];
+  private nextWaveAt:number|undefined;private arrivals:readonly EnemySpawn[]=[];
   private graphFights=new Map<string,GraphFight>();
   private summons=new Map<string,{owner:ActorViewState;expires:number}>();
   private footsteps:Array<{x:number;y:number}>=[];
@@ -69,44 +70,48 @@ export class Foes {
       });
     if(config.waves){
       this.waiting=[...config.enemies].sort((a,b)=>a.pack-b.pack);
-      this.totalWaves=new Set(this.waiting.map(s=>s.pack)).size;this.nextWave(0);
+      this.packs=[...new Set([...config.wavePacks??[],...wavePacks(config.enemies)])].sort((a,b)=>a-b);
+      this.nextWave(0,!config.announceOpeningPack);
     }else for(const spawn of config.enemies)this.spawn(spawn);
   }
-  nextWave(time=this.time):number|undefined{
+  nextWave(time=this.time,opening=false):number|undefined{
     const pack=this.waiting[0]?.pack;
-    if(pack===undefined)return;
-    if(this.arena.enemies.some(e=>!e.dead&&!e.statuses.temporary)){this.nextWaveAt=undefined;return;}
-    if(this.currentWave>=0){
-      this.nextWaveAt??=time+WAVE_REST_SECONDS;
+    if(pack===undefined||this.field.pendingBlast)return;
+    if(this.arena.enemies.some(e=>!e.dead&&!e.statuses.temporary))return;
+    if(!opening){
+      if(this.nextWaveAt===undefined){
+        this.nextWaveAt=time+WAVE_REST_SECONDS;
+        this.arrivals=planArrivals(this.waiting.filter(s=>s.pack===pack),this.arena.player,this.arena.width);
+      }
       if(time+1e-6<this.nextWaveAt)return;
     }
-    this.nextWaveAt=undefined;this.currentWave=pack;
-    while(this.waiting[0]?.pack===pack)this.spawn(this.waiting.shift()!);
-    return pack;
+    const group=opening?this.waiting.filter(s=>s.pack===pack):this.arrivals;
+    this.waiting.splice(0,group.length);
+    this.arrivals=[];this.nextWaveAt=undefined;this.currentPack=pack;
+    for(const spawn of group)this.spawn(spawn,false,!opening);
+    return this.packs.indexOf(pack);
   }
   get pendingWaves(){return this.waiting.length>0;}
   get betweenWaves(){return this.nextWaveAt!==undefined;}
   get encounter():CombatSnapshot['encounter']{
-    if(!this.config.waves||!this.totalWaves)return undefined;
-    const nextIn=this.nextWaveAt===undefined?null:Math.max(0,this.nextWaveAt-this.time),pack=this.waiting[0]?.pack;
-    const arrivals=nextIn!==null&&pack!==undefined?this.waiting.filter(s=>s.pack===pack).map(s=>({
-      id:s.id,x:s.x,y:s.y,tier:s.definition.tier,elite:!!s.definition.elite,
-    })):[];
-    return {wave:Math.max(0,this.currentWave)+1,total:this.totalWaves,
-      remaining:this.arena.enemies.filter(e=>!e.dead&&!e.statuses.temporary).length,nextIn,arrivals};
+    if(!this.packs.length)return undefined;
+    const nextIn=this.nextWaveAt===undefined?null:Math.max(0,this.nextWaveAt-this.time);
+    const arrivals=this.arrivals.map(s=>({id:s.id,x:s.x,y:s.y,tier:s.definition.tier,elite:!!s.definition.elite}));
+    const upcoming=this.waiting[0];
+    const wave=this.currentPack!==undefined?this.packs.indexOf(this.currentPack)+1:upcoming?this.packs.indexOf(upcoming.pack):this.packs.length;
+    return {wave,total:this.packs.length,remaining:this.arena.enemies.filter(e=>!e.dead&&!e.statuses.temporary).length,nextIn,arrivals};
   }
   reinforce(group:readonly EnemySpawn[]){
-    if(this.config.waves&&group.some(s=>!this.defs.has(s.id))){
-      this.currentWave=this.totalWaves++;
-    }
-    for(const s of group){
-      if(this.defs.has(s.id))continue;
-      const a=this.spawn(s);
-      a.statuses.entering=a.invulnerable=WAVE_ENTER_SECONDS;
-      this.arena.emit('action',{...foot(a),actorId:a.uid,moveId:'encounter',kind:'reinforcement',phase:'enter',duration:WAVE_ENTER_SECONDS});
-    }
+    const present=new Set(this.waiting.map(s=>s.id));
+    const incoming=group.filter(s=>!this.defs.has(s.id)&&!present.has(s.id));
+    if(!incoming.length)return;
+    this.packs=[...new Set([...this.packs,...wavePacks(incoming)])].sort((a,b)=>a-b);
+    this.waiting=[...this.waiting,...incoming].sort((a,b)=>a.pack-b.pack);
+    // Interactive reinforcement can be called after the simulation cleared
+    // this room. Announce from the live clock rather than the creation clock.
+    this.nextWave();
   }
-  private spawn(s:EnemySpawn,temp=false){
+  private spawn(s:EnemySpawn,temp=false,arrival=false){
     const a=actorBase(s.id,s.x,s.y),source=s.definition;
     const adapt=this.config.waves&&!s.authoredMoves;
     const d=adapt&&source.tier==='grunt'?{...source,poise:Math.min(20,source.poise),
@@ -117,7 +122,8 @@ export class Foes {
       boss:!!d.boss,elite:!!d.elite||!!s.chief,tier:d.tier,enemyRole:d.kind,affixes:d.affixes,phaseName:d.phaseName,
       windupCue:d.windupCue,color:d.color,scale:d.scale||1,dir:-1,z:d.altitude||0});
     a.previous=foot(a);a.statuses.pack=s.pack;if(temp)a.statuses.temporary=1;
-    if(this.config.waves&&s.pack>0&&!temp){
+    if(arrival){
+      a.dir=direction(this.arena.player.x-a.x,-1);
       a.statuses.entering=a.invulnerable=WAVE_ENTER_SECONDS;
       this.arena.emit('action',{...foot(a),actorId:a.uid,moveId:'encounter',kind:'reinforcement',phase:'enter',duration:WAVE_ENTER_SECONDS});
     }
@@ -167,7 +173,7 @@ export class Foes {
     a.statuses.rootBound=0;a.action=null;
   }
   forget(uid:string){this.graphFights.delete(uid);this.summons.delete(uid);this.defs.delete(uid);this.attacks.delete(uid);this.director.forget(uid);}
-  reset(){this.field.reset();for(const a of this.attacks.values())a.active=false;this.attacks.clear();this.director.reset();this.footsteps=[];this.nextFootstep=0;this.nextWaveAt=undefined;this.fallenCensers.clear();this.graphFights.clear();
+  reset(){this.field.reset();for(const a of this.attacks.values())a.active=false;this.attacks.clear();this.director.reset();this.footsteps=[];this.nextFootstep=0;this.nextWaveAt=undefined;this.arrivals=[];this.fallenCensers.clear();this.graphFights.clear();
     this.summons.clear();for(const [id,d] of this.defs)if(d.graph)this.createGraph(id,d.graph); }
   noteGroundThrustKill(a:ActorViewState){
     if(!this.config.training&&a.definitionId==='censer'&&a.uid.startsWith('choir/'))
