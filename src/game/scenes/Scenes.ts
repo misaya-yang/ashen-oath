@@ -16,7 +16,7 @@ import {isOptionalRoomPainting} from '../animation/load';
 import {CombatSystem} from '../combat';
 import {executionTarget} from '../combat/execution';
 import {CombatCues} from '../vfx/CombatCues';
-import {ActorView,Backdrop,preloadVisuals,preloadCombatActors,releaseActorTextures,releaseRoomPaintings,registerClips} from '../animation';
+import {ActorView,Backdrop,preloadTitleVisuals,preloadCombatActors,releaseActorTextures,releaseRoomPaintings,registerClips} from '../animation';
 import type {RenderCoords} from '../animation/ActorView';
 import {foregroundImageCoversPlayer} from '../animation/ActorView';
 import {hookPullProgress} from '../animation/weaponGeometry';
@@ -66,7 +66,7 @@ export class Boot extends Phaser.Scene{
   };
   loader.on('progress',progress);loader.on('loaderror',resourceFailed);loader.on('addfile',beforeDecode);
   loader.once('complete',detach);this.events.once('shutdown',detach);
-  preloadVisuals(this);
+  preloadTitleVisuals(this);
  }
  create(){if(this.bootFailed)return;registerClips(this);runtime.setLoading(1);this.scene.start('Title');}
 }

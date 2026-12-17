@@ -92,6 +92,9 @@ function queue(scene:Phaser.Scene,keep:(key:string)=>boolean):void{
     scene.load.json(manifestKey,'assets/manifest-v2.json');
   }
 }
+const titleBackdropKeys=new Set(['bg:title','bg:sanctuary']);
+/** Title and the character picker do not need the expedition texture catalogue. */
+export function preloadTitleVisuals(scene:Phaser.Scene):void{queue(scene,key=>titleBackdropKeys.has(key));}
 export function preloadVisuals(scene:Phaser.Scene):void{queue(scene,key=>!isActorBound(key)&&!roomTextures.has(key));}
 function addRig(scene:Phaser.Scene,keys:Set<string>,id:string):void{
   if(id==='hero_sword'&&usesSwordTrim(scene)){
@@ -137,7 +140,7 @@ export function preloadCombatActors(scene:Phaser.Scene,job:ClassId,enemies:reado
     }
   };
   for(const d of enemies)visit(d);
-  releaseActorTextures(scene,keep);queue(scene,key=>keep.has(key)||roomKeep.has(key));
+  releaseActorTextures(scene,keep);queue(scene,key=>keep.has(key)||roomKeep.has(key)||(!isActorBound(key)&&!roomTextures.has(key)));
 }
 /** Preview selections use the same manifests and can also load an explicit comparison group. */
 export function preloadPreviewActors(scene:Phaser.Scene,roles:readonly string[]):void{
