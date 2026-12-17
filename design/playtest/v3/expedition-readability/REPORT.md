@@ -1,7 +1,7 @@
 # 远征可读性、结算保存和战斗音色复审
 
 起始提交：`72f4c4d`（`game-BOVC5xg5.js`）
-功能提交：`f60c960`（`game-DBpc7CGS.js`）、`d8caa21`、`85672e1`（`game-DH2bKtaW.js`）
+功能提交：`f60c960`（`game-DBpc7CGS.js`）、`d8caa21`、`85672e1`（`game-DH2bKtaW.js`）、`4e961bc`（`game-C6BdO3FO.js`）
 
 ## 1. FR 状态
 
@@ -20,7 +20,7 @@
 ```text
 npm run typecheck   -> tsc --noEmit，0 错误
 npm run assets:check -> 已校验 415 个实际资源，167 张图集，1412 个载入帧。
-npm run build -> ✓ 294 modules transformed; game-DH2bKtaW.js; ✓ built
+npm run build -> ✓ 294 modules transformed; game-C6BdO3FO.js; ✓ built
 npm test -- --maxWorkers=2 tests/v3 tests/v4 -> Test Files 68 passed; Tests 544 passed
 ```
 
@@ -40,6 +40,9 @@ python tests/v3/combat-voices-browser.py --chromium "$CHROMIUM" --build build --
 | 文件 | 测试 | 变更 | 原因 |
 |---|---|---|---|
 | `tests/v3/vault-browser.py` | 选择赐福、完成七房、重载/再开 | 按实战实际提供的牌而不是旧 6 张名单挑牌，并继续校验三张互异、未选历史、三次选择、共鸣、新 seed 和持久化。增加触控、历史分难度、密商和音量验证。 | 18 张牌按真实牌池抽出全新的合法选择，基线原脚本第一房 `StopIteration` 阻断后续验收。 |
+| `tests/v2/ashen-first-foe-spatial-audio.test.ts` | 柴刀蓄势与击中、多人双声道 | 微调前摇相对幅度 .30→.56，挥击仍为 .30；旧混合受伤 984/1623/1730/156 → 735/308/121。实际 12 伤、前后发生顺序、方向、静音、原有输入/位置断言保留。 | FR1.7 告警和真实受伤不可混成一声。 |
+| `tests/v2/ashen-frostseer-floor-audio.test.ts` | 实际吃 33 伤时的裂地与本人受伤 | 不改早亮一拍、不改裂地 2770/465 或命中 33；仅将其后的伤声换成 735/308/121 并精确检查音量、位于中央。 | FR1.7 冰裂和受伤分层。 |
+| `tests/v2/ashen-kiln-bow-body-edge.test.ts` | 横弓击空和真接触 | 真接触仍 11 伤、原先仍 15 箭伤，扬声器上仅在命中时添 735/308/121。横弓告警及击空的 .30/1.0 音量判断不变。 | FR1.7 接触证明不能由挥空冒领。 |
 | `tests/v3/combat-voices-browser.py` | 正式入口七职业觉醒、主音轨静音 | 改采浏览器真实 `AnalyserNode` 波形并保留原阶段、独有频率、非零响度、不削波/静音为零断言。可选 `--clips` 供本机听录音；不跟踪录像。 | 旧流程在完全静音时发布版 Chromium 可返回没可解码帧的 WebM，不能把它等同于静音验证。 |
 
 ## 4. 假设
