@@ -512,12 +512,14 @@ export class CombatSystem implements CombatPort,Arena {
         }
         // A held press takes the next light slot from a released tap. It
         // cannot charge the earlier tap or move ahead of a different command.
-        const replacesLight=kind==='light'&&e===lastLight&&f.light&&this.pending.at(-1)?.kind==='light';
+        const committedFinisher=this.current===this.normalAction&&this.current?.motion.heavyContact===true;
+        const replacesLight=kind==='light'&&e===lastLight&&(f.light||committedFinisher)&&this.pending.at(-1)?.kind==='light';
         const priority=kind==='execute'||bloodMoonCut||kind==='skill'&&validSkill?.ultimate&&!(p.cooldowns[validSkill.id]>STEP)&&this.canAfford(validSkill);
         if(priority||replacesLight||this.pending.length<combatBalance.inputBufferCapacity){
+          const normalBuffer=kind==='light'&&committedFinisher&&!this.current?.released ? .29 : BUFFER;
           const c:Command={kind,x:e.x,y:kind==='light'||kind==='heavy'?0:kind==='skill'
             ?validSkill?.style==='element-lanes'?(e.depth??(e.kind==='skill'?0:f.y)):validSkill?.effect==='steerable-chain'?f.y:0:e.y,slot,manualSkill,
-            manualBloodMoon:manualBloodMoon?true:undefined,left:BUFFER,pressed:true,
+            manualBloodMoon:manualBloodMoon?true:undefined,left:normalBuffer,pressed:true,
             ...(sprintLight?{sprint:true}:{})};
           if(kind==='skill'||kind==='dodge')c.follow=this.classFollows.choose(this.time,p,kind==='dodge'?'dodge':validSkill?.id,e.x,c.y);
           if(kind==='skill')c.reprise=this.repriseFor(validSkill);
@@ -874,12 +876,23 @@ export class CombatSystem implements CombatPort,Arena {
     }
     if(k==='light'&&m){
       if(m.motion.family==='charge')return false;
-      // A fresh tap can follow a whiff when its last contact frame has run.
-      // Holding for charge still uses the normal commitment window.
-      if(m===this.normalAction&&cmd?.pressed&&m.released&&!m.hit&&m.age+1e-6>=activeEnd(m.motion))return true;
+      if(m===this.normalAction&&m.released&&cmd?.pressed){
+        // Only a new press gets the normal-to-normal link. A held J still
+        // needs the authored recovery before beginning its charge clock.
+        if(m.spell){
+          // A ranged release can hit after the shooter begins recovering.
+          // The actual contact opens a quicker press, but never eats the
+          // visible throw and first two follow-through cels.
+          const broad=m.spell.effect==='orb',split=m.spell.effect==='fan';
+          const elapsed=m.age-m.motion.startup;
+          if(elapsed+1e-6>=(m.hit?(broad?.064:split?.054:.050):m.motion.active))return true;
+          return false;
+        }
+        if(!m.hit&&m.age+1e-6>=activeEnd(m.motion))return true;
+      }
     }
     if(k==='light'&&m&&this.book.classId==='mage'&&m.motion.family==='light'){
-      const recover=m.motion.id==='mage_orb'?.215:m.motion.id==='mage_twin'?.165:.133;
+      const recover=m.spell?.effect==='orb'?.215:m.spell?.effect==='fan'?.165:.133;
       if(m.age<m.motion.startup+recover)return false;
     }
     if(m&&(k==='dodge'||k==='parry')&&m.motion.family==='charge')return true;

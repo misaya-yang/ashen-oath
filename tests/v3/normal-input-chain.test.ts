@@ -189,3 +189,18 @@ it.each(['paladin','assassin','guardian','priest'] as const)('%s uses the real w
     expect(run.events.some(e=>e.moveId==='air_1')).toBe(false);
   }finally{run.dispose();}
 });
+
+it.each(['priest','guardian','swordsman'] as const)('%s keeps exactly one early J behind its physically committed final wind-up',job=>{
+  const c=cases.find(x=>x.job===job)!;
+  const run=session(job);
+  try{
+    for(let i=0;i<c.chain.length-1;i++){run.tap('KeyJ');run.step(18);}
+    run.tap('KeyJ');run.step();
+    expect(run.moves().at(-1)).toBe(c.chain.at(-1));
+    run.tap('KeyJ');run.step(2);run.tap('KeyJ');run.step(35);
+    expect(run.moves()).toEqual([...c.chain,c.chain[0]]);
+    expect(run.events.filter(e=>e.phase==='strike').map(e=>e.moveId)).toEqual(run.moves());
+    const heavy=run.events.find(e=>e.phase==='strike'&&e.moveId===c.chain.at(-1))!;
+    expect(run.starts().at(-1)!.frame).toBeGreaterThan(heavy.frame);
+  } finally{run.dispose();}
+});
