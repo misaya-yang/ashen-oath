@@ -20,7 +20,7 @@ with sync_playwright() as p:
   assert stage['x']>=0 and stage['y']>=0 and stage['right']<=dims[0]+1 and stage['bottom']<=dims[1]+1,stage
   field=page.locator('.game-fullscreen-overscan')
   assert field.is_visible() and field.bounding_box()=={'x':0,'y':0,'width':dims[0],'height':dims[1]}
-  assert 'town-greyharbor-stage.webp' in field.evaluate("(e)=>getComputedStyle(e).backgroundImage")
+  assert 'bg-sanctuary-hd.webp' in field.evaluate("(e)=>getComputedStyle(e).backgroundImage")
   if touch:
    pad=page.get_by_role('button',name='→')
    assert pad.bounding_box()['height']>=44
