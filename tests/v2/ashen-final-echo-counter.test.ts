@@ -17,11 +17,18 @@ function drive(distance:number,stay=false){
  const checkpoint=c.checkpoint()!;
  const s=new CombatSystem({player:c.getLoadout(),enemies:c.spawns(),width:c.currentRoom()!.width!,difficulty:c.state.difficulty,seed:c.state.runCounter+17});
  s.restore(checkpoint);
- const key=new InputController(new EventTarget() as Window);
+ // This fixture drives the real key interpreter in a tight loop. Reproduce
+ // the original fast retap cadence, independent of host load: elapsed input
+ // time and fixed-step combat time are different clocks. In particular a slow
+ // worker must not accidentally turn the scripted double tap into a walk.
+ let inputTime=0;
+ const inputWindow=Object.assign(new EventTarget(),{performance:{now:()=>inputTime}}) as unknown as Window;
+ const key=new InputController(inputWindow);
  const foe=s.enemies.find(e=>e.definitionId==='ringless')!,events:CombatEvent[]=[];
  let grip=new Set<string>(),waves:ZoneViewState[]|undefined,up:number|undefined,time=0,cracked=0;
  try{
   for(let i=0;i<1050;i++){
+   inputTime=i;
    const p=s.player,f=s.snapshot;
    const found=f.zones.filter(z=>z.owner===foe.uid&&z.kind==='ritual-circle'&&z.life>0);
    if(!waves&&found.length===3){
