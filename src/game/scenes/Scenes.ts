@@ -12,6 +12,7 @@ import {FirstRoomThreshold} from './firstRoomThreshold';
 import {LightChainPractice,lightChainSpawns} from './lightChainPractice';
 import {runtime,type Interaction} from '../Runtime';
 import {isSwordTrimPage} from '../animation/swordTrim';
+import {isOptionalRoomPainting} from '../animation/load';
 import {CombatSystem} from '../combat';
 import {executionTarget} from '../combat/execution';
 import {CombatCues} from '../vfx/CombatCues';
@@ -107,7 +108,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
   const scene=this.sys.settings.key,loader=this.load;
   const report=(file:Phaser.Loader.File)=>{
    // Packed sword atlases already have an independent, lossless retry path.
-   if(!isSwordTrimPage(file.key))runtime.transferFailure(scene,'无法读取场景资源，请返回标题后重试。');
+   if(!isSwordTrimPage(file.key)&&!isOptionalRoomPainting(file.key))runtime.transferFailure(scene,'无法读取场景资源，请返回标题后重试。');
   };
   const beforeDecode=(_key:string,_type:string,_loader:Phaser.Loader.LoaderPlugin,file:Phaser.Loader.File)=>{
    if(isSwordTrimPage(file.key))return;

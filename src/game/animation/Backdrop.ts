@@ -176,7 +176,8 @@ export class Backdrop{
     // Some texture packs may not contain decor; keep the loaded playfield intact.
     if(!probe?.source?.[0]?.image||!manager.createCanvas)return;
     const family=stageFamily(region);let seed=7;for(let i=0;i<name.length;i++)seed=(Math.imul(seed,31)+name.charCodeAt(i))>>>0;
-    const plane=this.plate('light:'+name,840,212,c=>paintStageLight(c,family,seed),'stage-depth:');
+    const baked='stage:light:'+name;
+    const plane=manager.exists(baked)?baked:this.plate('light:'+name,840,212,c=>paintStageLight(c,family,seed),'stage-depth:');
     if(plane)this.items.push(this.scene.add.image(0,348,plane).setName('stage:receiving-light').setOrigin(0).setDisplaySize(this.width,343).setDepth(-690));
     this.footInk=this.plate('foot',120,36,paintFootShade,'stage-depth:');
     for(const piece of apronPieces(family,this.width)){

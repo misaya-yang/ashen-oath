@@ -4098,6 +4098,16 @@
       "frames": 16
     },
     {
+      "key": "stage:light:d_rootcourt_path",
+      "path": "assets/world/rootcourt-path-light.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 92118,
+      "sha256": "ce0a27641767a733b0579561418f6e5247a164baedf3b6d84f6597a46bae9178",
+      "width": 840,
+      "height": 212
+    },
+    {
       "key": "vault:actors",
       "path": "assets/vault/actors.webp",
       "consumer": "phaser",

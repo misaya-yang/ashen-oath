@@ -203,6 +203,8 @@ function inventory(){
     assert.deepEqual([sheet.width,sheet.height],[cols*size,rows*size],'vault '+key+' sheet bounds');
     Object.assign(sheet,{frameWidth:size,frameHeight:size,frames});
   }
+  const receiver=add('phaser','stage:light:d_rootcourt_path','assets/world/rootcourt-path-light.webp','image');
+  assert.deepEqual([receiver.width,receiver.height],[840,212],'Rootcourt receiving light bounds');
   for(const role of ['swordsman','mage','paladin','assassin','guardian','priest','elementalist']){
     const sheet=add('phaser','role-ink:'+role,'assets/overhaul/role-ink/'+role+'.webp','spritesheet');
     assert.deepEqual([sheet.width,sheet.height],[768,512],role+' 职业笔触图集尺寸错误');

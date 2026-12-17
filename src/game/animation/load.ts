@@ -16,7 +16,9 @@ interface AssetList {files:LoadEntry[]}
 const manifestKey='ashen-v2-assets';
 const manifestPending=new WeakSet<Phaser.Loader.LoaderPlugin>();
 const trimPending=new WeakSet<Phaser.Loader.LoaderPlugin>();
-const roomTextures=new Set(Object.values(roomPaintings).flatMap(x=>[x.texture,...x.props??[]]));
+const firstReceiver='stage:light:d_rootcourt_path';
+export const isOptionalRoomPainting=(key:string)=>key===firstReceiver;
+const roomTextures=new Set([...Object.values(roomPaintings).flatMap(x=>[x.texture,...x.props??[]]),firstReceiver]);
 export function releaseRoomPaintings(scene:Phaser.Scene,keep:ReadonlySet<string>=new Set()){
   for(const key of roomTextures)if(!keep.has(key)&&scene.textures.exists(key))scene.textures.remove(key);
 }
@@ -111,6 +113,7 @@ export function releaseActorTextures(scene:Phaser.Scene,keep:ReadonlySet<string>
 export function preloadCombatActors(scene:Phaser.Scene,job:ClassId,enemies:readonly EnemyDefinition[],roomSceneId?:string,profession?:ProfessionId):void{
   const painting=roomSceneId?roomPaintings[roomSceneId]:undefined;
   const roomKeep=new Set(painting?[painting.texture,...painting.props??[]]:[]);
+  if(roomSceneId==='d_rootcourt_path')roomKeep.add(firstReceiver);
   releaseRoomPaintings(scene,roomKeep);
   const keep=new Set<string>(),visited=new Set<string>();
   keep.add('role-ink:'+(profession??job));
