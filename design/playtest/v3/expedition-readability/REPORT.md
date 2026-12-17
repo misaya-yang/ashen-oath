@@ -22,6 +22,8 @@ npm run typecheck   -> tsc --noEmit，0 错误
 npm run assets:check -> 已校验 415 个实际资源，167 张图集，1412 个载入帧。
 npm run build -> ✓ 294 modules transformed; game-C6BdO3FO.js; ✓ built
 npm test -- --maxWorkers=2 tests/v3 tests/v4 -> Test Files 68 passed; Tests 544 passed
+全量同命令比较（未跳过 v2）：72f4c4d 941 过、732 失败、5 跳过；本分支 946 过、731 失败、5 跳过。
+两处旧音效测试只改了名称和实际音色预期；按旧用例对应后无新增失败，4 个新测试通过、1 个旧失败修复。
 ```
 
 浏览器复验：
@@ -33,7 +35,7 @@ python tests/v3/endless-edicts-browser.py --chromium "$CHROMIUM" --url http://lo
 python tests/v3/combat-voices-browser.py --chromium "$CHROMIUM" --build build --output /tmp/ashen-voices.json
 ```
 
-[真实浏览器收据、主混音峰值与 DOM 像素](observations.json)。
+[真实浏览器收据、主混音峰值与 DOM 像素](observations.json)。兼容修订后在 `C6BdO3FO` 再次独立完成七房：52.1 秒、131 连、承伤 4；刷新后复查评级、密商与购买状态、难度各自纪录和菜单音量均通过。
 
 ## 3. 旧测试变更表
 
@@ -60,4 +62,4 @@ python tests/v3/combat-voices-browser.py --chromium "$CHROMIUM" --build build --
 
 - `portrait.jpg`，390×844 舆图及无尽撤离结算，`BOVC5xg5` → `DH2bKtaW`。
 - `landscape.jpg`，568×320 舆图及无尽撤离结算，`BOVC5xg5` → `DH2bKtaW`。
-- `vault.jpg`，`DBpc7CGS` 七房真实手机择福、胜利纪录，桌面出发与重开。
+- `vault.jpg`，`DH2bKtaW` 七房真实手机择福、胜利纪录；`DBpc7CGS` 桌面出发与重开。
