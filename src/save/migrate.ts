@@ -11,6 +11,7 @@ import {content} from '../data/content';
 import {freshState,initialBook,classIds,creditXP} from '../domain/progression';
 import type {CampaignState,Earnings,Expedition,MissionStatus,RunResult} from '../domain/types';
 import type {ClassId,CombatCheckpoint,Difficulty} from '../shared/types';
+import {hasSecretMerchant} from '../domain/flipRewards';
 import {readVaultClearRecords,recordVaultClear} from '../domain/vaultClearRecords';
 import {VAULT_ID,isDelveReserveId,delveDifficulty,delveDungeon,readDelve,readDelveRecords,scoreDelve} from '../data/delves';
 
@@ -87,14 +88,21 @@ function readRun(st:CampaignState,data:Fields,legacy:boolean):Expedition|null{
   return {...(hunt?{returnHuntEdition:hunt}:{}),...(survey?{surveyEdition:survey}:{}),...(delve?{delve}:{}),...(data.chapterWaves===true?{chapterWaves:true as const}:{}),...(data.chapterOneWaves===true?{chapterOneWaves:true as const}:{}),id:legacy?'legacy-'+integer(data.serial,1):str(data.id,'run-'+st.runCounter),dungeon:d.id,room:room.key,origin:d.town,difficulty:delve?delveDifficulty(delve.mode,difficulty(data.difficulty)):difficulty(data.difficulty),
     entryLevel:integer(data.entryLevel??data.level,st.level),path,visited:delve?.mode==='endless'?[room.key]:[...new Set([...keep(data.visited),room.key])],slain:kills,roomEnemies,events:truths(data.events),
     escortX:typeof data.escortX==='number'?data.escortX:null,checkpoint:checkpoint(data.checkpoint,room.key,legacy),earned:oldEarnings,
-    maxCombo:integer(data.maxCombo),damageTaken:num(data.damageTaken),seconds:num(data.seconds)};
+    maxCombo:integer(data.maxCombo),damageTaken:num(data.damageTaken),seconds:num(data.seconds),
+    ...(!legacy&&num(data.peakStyle)>0?{peakStyle:bounded(data.peakStyle,0,combatBalance.style.max,0)}:{})};
 }
 function readResult(st:CampaignState,data:Fields,legacy:boolean,death=false):RunResult{
   const r=st.run!,d=r.delve?delveDungeon(r.delve,r.origin):withExpeditionSurvey(storyRoute(content.dungeons[r.dungeon],r.returnHuntEdition),r.surveyEdition),
     reason=death?'death':data.reason==='death'||data.reason==='retreat'?data.reason:r.delve?.mode==='endless'?'retreat':'victory';
   const endless=r.delve?.mode==='endless'?r.delve.wave:undefined;
   const delveScore=r.delve?.mode==='daily'&&reason==='victory'?scoreDelve({...r,kills:Object.values(r.slain).reduce((total,room)=>total+room.filter(uid=>!isDelveReserveId(uid)).length,0)}):undefined;
-  return {...r.earned,drops:{...r.earned.drops},...(r.delve?{delve:r.delve,delveScore}:{}),runId:r.id,dungeon:d.id,town:r.origin,reason,grade:str(data.grade,reason==='victory'?'A':'败退'),
+  const grade=str(data.grade,reason==='victory'?'A':'败退');
+  const peakStyle=integer(bounded(data.peakStyle??r.peakStyle,0,combatBalance.style.max,0));
+  // Recover the same seeded merchant, not a fresh roll on each reload.
+  // A legacy receipt never had this feature; a retreat/death never earns it.
+  const merchant=!legacy&&reason==='victory'&&data.runId===r.id&&hasSecretMerchant(r.id,grade);
+  return {...r.earned,drops:{...r.earned.drops},...(r.delve?{delve:r.delve,delveScore}:{}),runId:r.id,dungeon:d.id,town:r.origin,reason,grade,
+    ...(peakStyle?{peakStyle}:{}),...(merchant?{secretMerchant:true}:{}),
     first:data.first===true,bonusXP:integer(data.bonusXP),bonusRunes:integer(data.bonusRunes),entryLevel:r.entryLevel,level:integer(data.level,st.level),
     visited:endless??r.visited.length,totalRooms:endless??d.rooms.length,maxCombo:r.maxCombo,damageTaken:r.damageTaken,seconds:r.seconds,mission:d.mission};
 }

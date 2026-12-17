@@ -69,7 +69,7 @@ export function HUD({view,nativeCombat=false}:{view:UiState;nativeCombat?:boolea
  const townGuide=!view.training&&view.scene==='Town'&&s.route==='town'&&content.towns[s.town].people.includes('ivra');
  const missionAction=mission==='ready'?'交付任务':'接取任务';
  const firstTown=!view.training&&view.scene==='Town'&&s.town==='sanctuary'&&q?.id==='q1'&&mission==='available';
- const inTownTask=runtime.isVaultSession?'暮灯整备营地 · 按 Tab 再次深入地窟':firstTown?(nativeCombat?'走到璃灯身边，点「交互」接委托':'走到璃灯身边，按 '+label('interact')+' 接委托'):!q?'向璃灯决定最后的誓言':mission==='active'?'按 Tab 选择 '+content.dungeons[q.dungeon].name
+ const inTownTask=runtime.isVaultSession?(nativeCombat?'暮灯整备营地 · 打开「舆图」再探地窟':'暮灯整备营地 · 按 Tab 再次深入地窟'):firstTown?(nativeCombat?'走到璃灯身边，点「交互」接委托':'走到璃灯身边，按 '+label('interact')+' 接委托'):!q?'向璃灯决定最后的誓言':mission==='active'?(nativeCombat?'打开「舆图」，选择 ':'按 Tab 选择 ')+content.dungeons[q.dungeon].name
   :q.town!==s.town?'舆图 → '+content.towns[q.town].name+' · 找'+contact+missionAction:'向 '+contact+' '+missionAction;
  const encounter=view.combat?.encounter,awaiting=encounter?.nextIn!==null&&encounter?.nextIn!==undefined;
  const huntFork=!!r?.exits.includes(HUNT_ROOM);
@@ -86,7 +86,7 @@ export function HUD({view,nativeCombat=false}:{view:UiState;nativeCombat?:boolea
    :firstClothLead?'去废弃炭窑找小禾的白布 · 走右侧光门'
    :r.key===HUNT_ROOM&&!s.run?.events[HUNT_CACHE]?'猎匣可取 · 也可直接进首领房'
    :surveyEvidence?(nativeCombat?'靠近'+surveyEvidence.name+'，点「交互」':'靠近'+surveyEvidence.name+'按 '+label('interact'))+'。'+(forkHint||'')
-   :r.objects?.some(o=>!s.run?.events[o.id])?'检查房内标记的物件 · 靠近按 '+label('interact')
+   :r.objects?.some(o=>!s.run?.events[o.id])?'检查房内标记的物件 · '+(nativeCombat?'靠近后点「交互」':'靠近按 '+label('interact'))
    :r.escort&&!s.run?.events.escorted?'跟在'+r.escort.name+'身边，护送到安全处'
    :forkHint||'门已开放 · 走入光门前进';
  const charge=view.panels.length?null:chargeReadout(p);
@@ -162,7 +162,7 @@ export function HUD({view,nativeCombat=false}:{view:UiState;nativeCombat?:boolea
   <section className="location-hud">
    {battle?<details className="goal-capsule"><summary><b>{place}</b><span>{objective}</span></summary>
      {locationTitle}{tutorial}{lessonTitle&&<small>下一步 · {lessonTitle}</small>}</details>:<>{locationTitle}{tutorial}</>}
-<nav><button onClick={()=>runtime.openMap()}>舆图 <kbd>Tab</kbd></button><button onClick={()=>runtime.openPanel('skills')}>传承 <kbd>{label('skills')}</kbd></button><button onClick={()=>runtime.openPanel('inventory')}>行囊 <kbd>{label('inventory')}</kbd></button>{!nativeCombat&&<button aria-label="暂停" onClick={()=>runtime.openPanel('pause')}>☰</button>}</nav>
+<nav><button onClick={()=>runtime.openMap()}>舆图 {!nativeCombat&&<kbd>Tab</kbd>}</button><button onClick={()=>runtime.openPanel('skills')}>传承 {!nativeCombat&&<kbd>{label('skills')}</kbd>}</button><button onClick={()=>runtime.openPanel('inventory')}>行囊 {!nativeCombat&&<kbd>{label('inventory')}</kbd>}</button>{!nativeCombat&&<button aria-label="暂停" onClick={()=>runtime.openPanel('pause')}>☰</button>}</nav>
    {townGuide&&<button type="button" className="ivra-hud-button" data-lamplighter-hud onClick={()=>{if(!runtime.transitioning)runtime.openPanel('dialogue','ivra');}}>问伊芙拉</button>}
    {rootTrial&&<button type="button" className="root-trial-exit" data-root-trial="hud" onClick={()=>runtime.retreat('root-imprint-trial')}>结束试印 · 保留收获</button>}</section>
    {battle&&!view.training&&d&&s.run&&<Minimap dungeon={d} run={s.run} clear={!remaining&&!awaiting&&!!runtime.campaign?.roomClear()}/>}

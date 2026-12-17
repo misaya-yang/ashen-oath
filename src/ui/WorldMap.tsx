@@ -14,7 +14,7 @@ const fieldIntel={
 };
 
 
-export function WorldMap({view}:{view:UiState}){
+export function WorldMap({view,native=false}:{view:UiState;native?:boolean}){
  const c=runtime.campaign!,state=view.campaign!;
  const [vault,setVault]=useState(false);
  const [selected,setSelected]=useState(()=>view.mapFocus||c.trackedMission()?.dungeon||'rootcourt');
@@ -35,12 +35,12 @@ export function WorldMap({view}:{view:UiState}){
   :q.requires&&c.missionStatus(q.requires)!=='complete'?'先完成并交付「'+content.quests[q.requires].title+'」。'
   :'前往'+content.towns[q.town].name+'，靠近'+host+'交谈接取。';
  return <section className="world-screen full-panel" aria-label="世界地图">
-  <header className="page-header"><div><span className="eyebrow">六枚破碎旧誓</span><h1>无王之境</h1><p>选择一条值得带回消息的路。Tab 浏览，Esc 返回。</p></div>
+  <header className="page-header"><div><span className="eyebrow">六枚破碎旧誓</span><h1>无王之境</h1><p>{native?'选择一条路，再确认出发。':'选择一条值得带回消息的路。Tab 浏览，Esc 返回。'}</p></div>
    <nav className="map-tabs" aria-label="远征路线">
     <button aria-pressed={!vault} onClick={()=>setVault(false)}>故事远征</button>
     <button id="showDelves" aria-pressed={vault} onClick={()=>setVault(true)}>地窟 · 无尽 · 每日</button>
-   </nav><button ref={closeButton} type="button" id="closeWorldMap" onClick={()=>runtime.closeMap()}>返回城镇 <kbd>Esc</kbd></button></header>
-  {vault?<DelveMap difficulty={difficulty} setDifficulty={setDifficulty} records={state.delveRecords}/>:<div className="world-layout">
+   </nav><button ref={closeButton} type="button" id="closeWorldMap" onClick={()=>runtime.closeMap()}>返回城镇 {!native&&<kbd>Esc</kbd>}</button></header>
+  {vault?<DelveMap difficulty={difficulty} setDifficulty={setDifficulty} records={state.delveRecords} native={native}/>:<div className="world-layout">
    <div className="world-route">
     <nav className="town-tabs" aria-label="驿路旅行">{Object.values(content.towns).map(t=><button key={t.id} data-town={t.id} className={t.id===state.town?'selected':''} disabled={!c.townUnlocked(t.id)} onClick={()=>runtime.travel(t.id)}><small>{c.townUnlocked(t.id)?t.district:'尚未接通驿路'}</small><b>{t.name}</b></button>)}</nav>
     <div className="regions-grid">{Object.values(content.regions).map((r,i)=><section className={'region-card '+(r.id===d.region?'selected':'')} key={r.id} style={{backgroundImage:`linear-gradient(90deg,rgba(12,16,24,.94),rgba(12,16,24,.3)),url(${asset('bg-'+r.id+'-hd.webp')})`}}>

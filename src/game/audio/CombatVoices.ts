@@ -11,6 +11,31 @@ type Wake=Readonly<{formation:CombatCue;volley:readonly CombatCue[];finisher:Com
 const fire:CombatCue={sweep:[530,1940,.135,.19,.81],tones:[[173,81,.12,.12,'triangle']]};
 const ice:CombatCue={tones:[[1613,1477,.15,.14,'sine'],[2689,2301,.082,.066,'sine',.028]]};
 const lightning:CombatCue={sweep:[3860,750,.044,.22,1.4],tones:[[786,141,.069,.091,'sawtooth']]};
+// Combat feedback is voiced by consequence. A wave that misses, or burn
+// damage without a second contact, must not sound like the player was struck.
+export const combatFeedback={
+  wound:{sweep:[735,220,.09,.19,1.17],tones:[[308,97,.108,.142,'triangle'],[121,51,.17,.119,'sine',.022]]},
+  dodge:{sweep:[1890,4500,.061,.108,1.44],tones:[[641,1240,.112,.069,'sine',.013]]},
+  guard:{sweep:[3095,1565,.055,.147,2.1],tones:[[1189,998,.106,.093,'triangle'],[1987,1836,.062,.058,'sine',.006]]},
+  shieldBreak:{sweep:[3730,650,.15,.22,1.7],tones:[[1549,537,.14,.12,'triangle'],[123,46,.24,.185,'sine',.023]]},
+  clearance:{sweep:[1125,390,.127,.082,1.17],tones:[[272,274,.32,.102,'triangle'],[408,411,.27,.089,'sine',.083]]},
+  arrival:{sweep:[380,162,.112,.075,.98],tones:[[207,178,.115,.072,'triangle'],[184,155,.106,.059,'triangle',.148]]},
+  arcane:{tones:[[587,553,.14,.068,'sine'],[880,850,.085,.044,'sine',.027]],sweep:[1370,560,.068,.071,1.3]},
+  fire,ice,lightning
+} satisfies Readonly<Record<string,CombatCue>>;
+
+export function contactPriority(e:CombatEvent){
+  if(e.data?.earnedBreak===true)return 4;
+  if(e.data?.secondary===true)return 0;
+  if(e.data?.impact==='break')return 3;
+  if(e.data?.blocked===true||e.data?.impact==='guard')return 1;
+  return 2;
+}
+
+export function spellContactCue(e:CombatEvent):CombatCue{
+  return e.element==='lightning'?lightning:e.element==='frost'||e.element==='ice'?ice:e.element==='fire'?fire:combatFeedback.arcane;
+}
+
 const awakenings:Readonly<Record<string,Wake>>={
   oath_wake:{ // Exposed steel: an upward draw, four alternating blade angles, a long cut.
     formation:{sweep:[910,3470,.24,.20,1.6],tones:[[707,1118,.28,.137,'triangle'],[1584,1662,.22,.056,'sine',.044]]},

@@ -3,25 +3,6 @@ import type {RunResult} from '../domain/types';
 import {EXTRA_FLIP_COST,rollFlipCards,secretMerchantOffers} from '../domain/flipRewards';
 import {runtime} from '../game/Runtime';
 
-function playFlipChime(gold:boolean){
-  try{
-    const Ctx=window.AudioContext||(window as unknown as {webkitAudioContext?:typeof AudioContext}).webkitAudioContext;
-    if(!Ctx)return;
-    const ctx=new Ctx();
-    const notes=gold?[523,659,784,1046]:[392,523];
-    notes.forEach((f,i)=>{
-      const osc=ctx.createOscillator(),g=ctx.createGain();
-      osc.type=gold?'triangle':'sine';
-      osc.frequency.value=f;
-      g.gain.setValueAtTime(0.08,ctx.currentTime+i*0.06);
-      g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+i*0.06+0.28);
-      osc.connect(g).connect(ctx.destination);
-      osc.start(ctx.currentTime+i*0.06);
-      osc.stop(ctx.currentTime+i*0.06+0.3);
-    });
-  }catch{ /* audio optional */ }
-}
-
 export function FlipCards({campaign,result}:{campaign:Campaign;result:RunResult}){
   if(result.reason!=='victory')return null;
   const st=campaign.state;
@@ -43,11 +24,11 @@ export function FlipCards({campaign,result}:{campaign:Campaign;result:RunResult}
       {cards.map(card=>{
         const opened=st.claims[`flip:${runId}:card:${card.index}`]===true;
         const disabled=opened||!canFlip;
-        return <button key={card.index} type="button" disabled={disabled}
+        return <button key={card.index} type="button" data-flip-card={card.index} disabled={disabled}
           onClick={()=>{
             const outcome=campaign.flipRewardCard(card.index);
             if(outcome){
-              if(!st.settings.muted)playFlipChime(outcome.card.gold);
+              runtime.resultChime?.(outcome.card.gold?'reward-gold':'reward');
               runtime.toast((outcome.card.gold?'★ 金卡大奖！':'翻牌获得：')+outcome.summary);
               runtime.publish();
             }
@@ -71,8 +52,8 @@ export function FlipCards({campaign,result}:{campaign:Campaign;result:RunResult}
       <div style={{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:6}}>
         {offers.map(o=>{
           const bought=st.claims[`secret:${runId}:${o.id}`]===true;
-          return <button key={o.id} type="button" disabled={bought||st.runes<o.price}
-            onClick={()=>{if(campaign.buySecretOffer(o.id)){runtime.toast('已购入：'+o.label);runtime.publish();}}}
+          return <button key={o.id} type="button" data-secret-offer={o.id} disabled={bought||st.runes<o.price}
+            onClick={()=>{if(campaign.buySecretOffer(o.id)){runtime.resultChime?.('reward');runtime.toast('已购入：'+o.label);runtime.publish();}}}
             style={{padding:'6px 8px',borderRadius:6,textAlign:'left',background:'rgba(46,16,101,.35)',border:'1px solid rgba(196,181,253,.4)',opacity:bought?.5:1}}>
             <b style={{display:'block',fontSize:12,color:'#ede9fe'}}>{o.label}</b>
             <small style={{display:'block',fontSize:10,color:'#cbd5e1'}}>{o.detail}</small>

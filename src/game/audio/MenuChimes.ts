@@ -1,10 +1,12 @@
 import {levelOf,volumePercent} from '../../shared/audioMix';
 import type {VisualSettings} from '../../shared/types';
 
-type Chime='confirm'|'back'|'choice'|'music'|'effects';
+export type RewardChime='reward'|'reward-gold';
+type Chime='confirm'|'back'|'choice'|'music'|'effects'|RewardChime;
 const phrases:Record<Chime,readonly number[]>={
  confirm:[293.66,440,587.33],back:[440,293.66],choice:[587.33,880],
  music:[220,329.63,440],effects:[659.25,987.77],
+ reward:[392,523.25], 'reward-gold':[523.25,659.25,783.99,1046.5],
 };
 
 // Pausing silences the playfield; menu sounds use the existing Phaser output
@@ -20,15 +22,16 @@ export function installMenuChimes(describe:()=>{ctx?:AudioContext;out?:AudioNode
   const now=ctx.currentTime;
   if(now-last<(preview===undefined?.055:.115))return;
   last=now;
-  const soft=kind==='music'||kind==='back'||kind==='confirm';
+  const reward=kind==='reward'||kind==='reward-gold';
+  const soft=kind==='music'||kind==='back'||kind==='confirm'||kind==='reward';
   phrases[kind].forEach((frequency,index)=>{
-   const start=now+index*(soft?.056:.018),end=start+(soft?.26:.095);
+   const start=now+index*(reward?.058:soft?.056:.018),end=start+(reward?.29:soft?.26:.095);
    const osc=ctx.createOscillator(),gain=ctx.createGain();
    osc.type=soft?'sine':'triangle';
    osc.frequency.setValueAtTime(frequency*1.01,start);
    osc.frequency.exponentialRampToValueAtTime(frequency,start+.035);
    gain.gain.setValueAtTime(0,start);
-   gain.gain.linearRampToValueAtTime((soft?.039:.029)*level/(1+index*.5),start+.006);
+   gain.gain.linearRampToValueAtTime((reward?.048:soft?.039:.029)*level/(1+index*.5),start+.006);
    gain.gain.exponentialRampToValueAtTime(.00001,end);
    osc.connect(gain);gain.connect(out??ctx.destination);
    playing.add(osc);
@@ -40,7 +43,9 @@ export function installMenuChimes(describe:()=>{ctx?:AudioContext;out?:AudioNode
   const target=event.target;
   if(!(target instanceof Element))return;
   const button=target.closest('button');
-  if(!button||button.disabled||!button.closest('.title-screen,.pause-content,.vault-draft,.world-screen'))return;
+  if(!button||button.disabled||!button.closest('.title-screen,.pause-content,.vault-draft,.touch-draft,.world-screen,.results-screen'))return;
+  // The result of a flip determines its sound; it is not a generic UI click.
+  if(button.closest('.flip-rewards'))return;
   // Do not sound a cue before a returning player chooses a profile:
   // story and vault can have independent mute preferences.
   if(button.closest('.title-screen[data-returning]'))return;
@@ -54,10 +59,10 @@ export function installMenuChimes(describe:()=>{ctx?:AudioContext;out?:AudioNode
  }
  document.addEventListener('click',click,true);
  document.addEventListener('change',change);
- return ()=>{
+ return {reward:(kind:RewardChime)=>sound(kind),dispose(){
   document.removeEventListener('click',click,true);
   document.removeEventListener('change',change);
   for(const osc of playing)osc.stop();
   playing.clear();
- };
+ }};
 }

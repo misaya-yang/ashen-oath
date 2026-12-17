@@ -1,7 +1,7 @@
 import {newWeaveMilestones} from '../data/artWeaveRules';
 import {KeepsakeReturnHint} from './TownKeepsake';
 import {gearName,gearFromRun} from '../domain/gear';
-import {useState,type CSSProperties} from 'react';
+import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import type {StoryItinerary} from '../data/expeditionSurvey';
 import type {Difficulty} from '../shared/types';
 import {FlipCards} from './FlipCards';
@@ -24,6 +24,10 @@ export function Results({view}:{view:UiState}){
  const r=view.campaign?.result,c=runtime.campaign;
  const [itinerary,setItinerary]=useState<StoryItinerary>();
  const [retryDiff,setRetryDiff]=useState<Difficulty|null>(null);
+ const heading=useRef<HTMLHeadingElement>(null);
+ useEffect(()=>{
+   if(view.scene==='Results'&&!view.panels.length&&document.activeElement===document.body)heading.current?.focus({preventScroll:true});
+ },[r?.runId,view.scene,view.panels.length]);
  if(!r||!c)return null;
  const routes=c.retryItineraries(),pickedRoute=itinerary??(c.state.run?.surveyEdition?'survey':routes[0]);
  const pickedDiff=retryDiff??c.state.run?.difficulty??c.state.difficulty;
@@ -48,7 +52,7 @@ export function Results({view}:{view:UiState}){
  return <section className="results-screen full-panel" data-delve={r.delve?.mode} data-vault-records={vaultRecord?true:undefined} data-chapter-witness={witness?r.mission:undefined} style={{backgroundImage:`linear-gradient(90deg,rgba(9,14,23,.85),rgba(9,14,23,.93)),url(${background})`}} aria-label="远征结算">
   <div className="result-intro">
    <span className="eyebrow">远征归来 · {r.delve?d.name:rootReplay?(freshRescue?'本趟救援':'缠根余响'):won?'带回一则消息':trial?'拾炭小径':'余火仍记得你'}</span>
-   <h1>{witness?.title??(rootReplay?(freshRescue?'第七盏窗灯亮了':'余响已清'):won?'灯还亮着':trial?'试印收尾':r.reason==='death'?'余火接住了你':'暂别这条路')}</h1>
+   <h1 ref={heading} tabIndex={-1}>{witness?.title??(rootReplay?(freshRescue?'第七盏窗灯亮了':'余响已清'):won?'灯还亮着':trial?'试印收尾':r.reason==='death'?'余火接住了你':'暂别这条路')}</h1>
    <p>{d.name} · {reason}</p>
    {!trial&&<span className="result-grade" data-outcome={r.reason}>{r.grade}</span>}
    {witness&&<p className="chapter-witness">{witness.detail}</p>}
@@ -92,7 +96,7 @@ export function Results({view}:{view:UiState}){
       </div>}
       {paths.retryAllowed&&r.delve?.mode!=='daily'?<div style={{display:'flex',gap:4,alignItems:'center',margin:'4px 0',flexWrap:'wrap'}}>
        <small style={{color:'var(--muted)',fontSize:11}}>难度：</small>
-       {(['explore','standard','challenge'] as Difficulty[]).map(diff=><button key={diff} type="button" className={pickedDiff===diff?'selected small':'small'}
+       {(['explore','standard','challenge'] as Difficulty[]).map(diff=><button key={diff} type="button" className={pickedDiff===diff?'selected small':'small'} aria-pressed={pickedDiff===diff}
         style={{padding:'2px 7px',fontSize:11}} onClick={()=>setRetryDiff(diff)}>{content.difficulties[diff].name}</button>)}
       </div>:null}
      </div>

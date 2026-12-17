@@ -10,6 +10,9 @@ parser.add_argument('--chromium', required=True)
 parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--frames-per-decision', type=int, default=5)
 parser.add_argument('--profession', default='elementalist')
+parser.add_argument('--touch',action='store_true',help='Use the native mobile map/debrief and choose boons by touch; keep the same combat input.')
+parser.add_argument('--viewport',default='1280x720',help='Viewport in CSS pixels, e.g. 390x844.')
+parser.add_argument('--departure-record',action='store_true',help='After confirmed victory/reload, return to town and verify pre-departure record before starting the next run.')
 parser.add_argument('--direct',action='store_true',help='Exercise the isolated title shortcut, choose three real blessings and reload the result.')
 parser.add_argument('--difficulty',choices=['explore','standard','challenge'],default='explore')
 parser.add_argument('--require-vault-art', action='store_true')
@@ -58,8 +61,28 @@ READ_REPLAY = """() => {
 
 
 def run(browser, receipt):
-    context = browser.new_context(viewport={'width': 1280, 'height': 720})
+    width,height=map(int,args.viewport.split('x'))
+    context = browser.new_context(viewport={'width':width,'height':height},has_touch=args.touch,is_mobile=args.touch)
     page = context.new_page()
+    page.add_init_script('''(() => {
+      const start=OscillatorNode.prototype.start;
+      let ids=new WeakMap(),next=0,rows=[];
+      OscillatorNode.prototype.start=function(...args){
+        let id=ids.get(this.context);
+        if(!id){id=++next;ids.set(this.context,id)}
+        rows.push([id,this.frequency.value,this.type]); return start.apply(this,args)
+      };
+      window.readTones=()=>rows.splice(0);
+    })();''')
+    def act(selector):
+        target=page.locator(selector)
+        if args.touch:target.tap()
+        else:target.click()
+
+    def target_size(target, minimum=44):
+        box=target.bounding_box()
+        assert box and box['width']>=minimum-.5 and box['height']>=minimum-.5,box
+        return [round(box['width'],1),round(box['height'],1)]
     page_errors, missing, console_warnings, encountered = [], [], [], set()
     receipt.update(pageErrors=page_errors, failedResponses=missing, consoleWarnings=console_warnings)
     page.on('pageerror', lambda error: page_errors.append(str(error)))
@@ -202,12 +225,25 @@ def run(browser, receipt):
             if offered and room not in taken:
                 assert len(set(offered))==3 and not set(taken.values()).intersection(offered),offered
                 screenshot(room+'-draft')
-                choice=next(id for id in ('storm','tide','cinder','rime','star','ward') if id in offered)
-                ix=offered.index(choice)
-                if room=='vault-3':
-                    page.locator('[data-boon="'+choice+'"]').click()
+                options=page.locator('[data-boon]')
+                paired=page.locator('[data-boon][data-resonance]')
+                # 18 current boons: pick a real pairing when offered, otherwise
+                # any offered card can be legal. Never alter the draft or save.
+                card=paired.first if paired.count() else options.first
+                choice=card.get_attribute('data-boon')
+                if args.touch:
+                    latest['touchBoons']=[target_size(options.nth(i)) for i in range(3)]
+                    if room=='vault-1':
+                        page.get_by_role('button',name='暂不选').tap()
+                        assert page.locator('[data-boon]').count()==0
+                        assert page.evaluate("()=>!Object.keys(window.__ASHEN__.snapshot().campaign.run.events).some(id=>id.startsWith('vault.boon.'))")
+                        page.get_by_role('button',name='余火赐福 · 尚未选择').tap()
+                        assert options.count()==3
+                    card.tap()
+                elif room=='vault-3':
+                    card.click()
                 else:
-                    page.keyboard.press(['KeyZ','KeyX','KeyC'][ix])
+                    page.keyboard.press(card.locator('kbd').inner_text())
                 page.clock.run_for(100)
                 assert page.locator('[data-boon]').count()==0 and page.locator('.vault-boons span').count()==len(taken)+1
                 taken[room]=choice
@@ -388,7 +424,54 @@ def run(browser, receipt):
     receipt['persistedPersonalRecord']=True
     retry=page.get_by_role('button',name='再闯地窟')
     assert retry.is_visible() and retry.is_enabled()
-    retry.click()
+    # Reloaded victory must keep the exact result plus the seeded shop and
+    # its claim ledger. A free flip still obeys the real effects slider.
+    if args.departure_record:
+        page.keyboard.press('Escape')
+        mute=page.locator('[data-mix=effectsVolume]')
+        mute.fill('0')
+        page.wait_for_function("window.__ASHEN__.snapshot().campaign.settings.effectsVolume===0")
+        page.get_by_role('button',name='关闭面板').click()
+        page.wait_for_function("window.__ASHEN__.snapshot().paused===false")
+        page.evaluate('readTones()')
+        act('[data-flip-card="0"]')
+        assert page.evaluate('readTones()')==[]
+        page.keyboard.press('Escape')
+        page.locator('[data-mix=effectsVolume]').fill('100')
+        page.wait_for_function("window.__ASHEN__.snapshot().campaign.settings.effectsVolume===100")
+        page.get_by_role('button',name='关闭面板').click()
+        page.wait_for_timeout(140)
+        page.evaluate('readTones()')
+        if receipt['result'].get('secretMerchant'):
+            act('[data-secret-offer=vial]')
+            merchant=page.locator('[data-secret-offer=vial]')
+            assert merchant.is_disabled() and '已售罄' in merchant.inner_text()
+            assert page.evaluate('readTones()'), 'Successful reward shares the unmuted Phaser output'
+        receipt['rewardAudio']={'effectsZeroVoices':0,'merchantRestored':bool(receipt['result'].get('secretMerchant'))}
+        assert page.evaluate("id=>window.__ASHEN__.snapshot().campaign.claims['flip:'+id+':free']===true",receipt['campaignRunId'])
+        win_state=page.evaluate(READ_REPLAY)
+    if args.touch:receipt['touchRetry']=target_size(retry)
+    if args.departure_record:
+        act('#returnTown')
+        page.wait_for_function("window.__ASHEN__.snapshot().scene==='Town'")
+        if args.touch:page.get_by_role('button',name='舆图',exact=True).tap()
+        else:page.keyboard.press('Tab')
+        act('#showDelves')
+        page.locator('[data-mode=dungeon]').wait_for()
+        page.locator('#delve-difficulty').select_option(args.difficulty)
+        destination=page.locator('[data-departure-record=recorded]')
+        assert destination.locator('dd').all_inner_texts()==[
+            f"{record['best']['tenths']//600}:{record['best']['tenths']//10%60:02d}.{record['best']['tenths']%10}",
+            str(record['best']['combo']),str(record['best']['damage'])]
+        screenshot('historic-record')
+        alternate='standard' if args.difficulty!='standard' else 'challenge'
+        page.locator('#delve-difficulty').select_option(alternate)
+        assert page.locator('[data-departure-record=new]').is_visible()
+        page.locator('#delve-difficulty').select_option(args.difficulty)
+        if args.touch:receipt['touchEmbark']=target_size(page.locator('#enterDelve'))
+        act('#enterDelve')
+    elif args.touch:retry.tap()
+    else:retry.click()
     page.wait_for_function("window.__ASHEN__.snapshot().scene==='Dungeon'")
     replay=page.evaluate(READ_REPLAY)
     assert replay['room']=='vault-1' and replay['result'] is None,replay
@@ -406,10 +489,10 @@ def run(browser, receipt):
     context.close()
 
 
-receipt={'viewport':[1280,720],'input':'public React controls and native keyboard, no save fixture'}
+receipt={'viewport':list(map(int,args.viewport.split('x'))),'input':'public React controls and native keyboard, no save fixture'}
 try:
     with sync_playwright() as pw:
-        browser=pw.chromium.launch(executable_path=args.chromium,args=['--enable-unsafe-swiftshader'])
+        browser=pw.chromium.launch(executable_path=args.chromium,args=['--use-angle=metal'])
         run(browser,receipt)
         browser.close()
 except BaseException as error:

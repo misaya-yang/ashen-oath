@@ -1,3 +1,4 @@
+import type {RewardChime} from './audio/MenuChimes';
 import {campaignWaybill} from '../domain/lamplighter';
 import {newWeaveMilestones} from '../data/artWeaveRules';
 import type {BellTone} from '../data/bellScore';
@@ -42,6 +43,7 @@ class Runtime {
  combat:CombatPort|null=null;
  readonly pause=new PauseReasons();
  sceneBridge:SceneBridge|null=null;
+ resultChime?:(kind:RewardChime)=>void;
  sceneName='Boot';training=false;practiceDrill=false;practiceLightChain=false;transitioning=false;isVaultSession=false;
  private returnCampaign:Campaign|null=null;
  private practiceReturnPanel:{campaign:Campaign;skillId:string}|null=null;
@@ -54,7 +56,7 @@ class Runtime {
  readonly timings:{frame:number[];update:number[];objects:number;peakObjects:number;transitions:number}={frame:[],update:[],objects:0,peakObjects:0,transitions:0};
  readonly combatLog:CombatEvent[]=[];
  initialize(){if(this.input)return;this.input=new InputController(window,this.command,()=>this.combat?.clearInput?.(),()=>this.combat?.snapshot.player.action?.id==='sword_charge');window.addEventListener('blur',this.onBlur);window.addEventListener('focus',this.onFocus);document.addEventListener('visibilitychange',this.onVisibility);this.view.hasSave=Campaign.hasSave();}
- dispose(){this.input?.dispose();this.input=null;window.removeEventListener('blur',this.onBlur);window.removeEventListener('focus',this.onFocus);document.removeEventListener('visibilitychange',this.onVisibility);this.unsubscribeCampaign?.();if(this.toastTimer)clearTimeout(this.toastTimer);}
+ dispose(){this.resultChime=undefined;this.input?.dispose();this.input=null;window.removeEventListener('blur',this.onBlur);window.removeEventListener('focus',this.onFocus);document.removeEventListener('visibilitychange',this.onVisibility);this.unsubscribeCampaign?.();if(this.toastTimer)clearTimeout(this.toastTimer);}
  subscribe=(fn:()=>void)=>{this.listeners.add(fn);return ()=>{this.listeners.delete(fn);};};
  getSnapshot=()=>this.view;
  get paused(){return this.pause.paused||this.transitioning;}

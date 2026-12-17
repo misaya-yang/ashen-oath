@@ -1,7 +1,7 @@
 import {levelOf} from '../../shared/audioMix';
 import type {BellTone} from '../../data/bellScore';
 import {ImpactSamples} from './ImpactSamples';
-import {awakeningCue,collapseCasts,normalContactCue,type CombatCue} from './CombatVoices';
+import {awakeningCue,collapseCasts,combatFeedback,contactPriority,normalContactCue,spellContactCue,type CombatCue} from './CombatVoices';
 import Phaser from 'phaser';
 import type { ActorViewState, CombatEvent, Vec3, VisualSettings } from '../../shared/types';
 
@@ -288,13 +288,14 @@ export class Soundscape{
   consume(events:readonly CombatEvent[],settings:VisualSettings,listener?:ListenerFoot):void{
     this.configure(settings);if(this.muted||this.sfxLevel===0||!this.ready()){this.skyAirborne=false;this.ashFoot=undefined;return;}
     const crest=events.find(e=>e.type==='parry'||e.type==='action'&&(e.kind==='blood-moon'||e.kind==='awakening'&&['formation','finisher'].includes(e.phase||''))||
-      e.type==='kill'&&e.data?.roomClear===true||
+      e.type==='clear'&&e.kind==='room_clear'||
       e.type==='hit'&&['break','finisher','ultimate'].includes(String(e.data?.feel??'')));
     if(crest)this.duckMusic(crest.type==='hit'?.43:.36,crest.type==='action'&&crest.phase==='formation'?.34:.16);
+    else if(events.some(e=>e.type==='sound'&&e.kind==='enemy-danger'||e.type==='hit'&&e.targetId==='player'&&!e.data?.secondary))this.duckMusic(.48,.19);
     // One mixed-contact sound per player/element is intentional, but the
     // order of enemy simulation must not hide a genuine guard break.
     const sameHit=(e:CombatEvent)=>e.time+':'+(e.phase||'')+':'+(e.element||'');
-    let playerBreaks:Map<string,CombatEvent>|undefined,tideFinals:Set<string>|undefined,swallowOutbound:Set<number>|undefined;
+    let bestContact:Map<string,CombatEvent>|undefined,tideFinals:Set<string>|undefined,swallowOutbound:Set<number>|undefined;
     let routineOwners:Map<number,Set<string>>|undefined,playerContact:Set<number>|undefined;
     for(const e of events){
       if(routineBeat(e)||kilnArrow(e)||frozenStarBeat(e)||censerPrayerBeat(e)||shadeRingBeat(e)||echoDescent(e)||herlKnotBirth(e)||herlGroundSurge(e)){
@@ -310,11 +311,15 @@ export class Soundscape{
         tideFinals??=new Set();tideFinals.add(tideBeat(e));
       }else if(committedSwallow(e)&&e.phase==='release'){
         swallowOutbound??=new Set();swallowOutbound.add(e.time);
-      }else if(e.type==='hit'&&e.actorId==='player'&&(e.data?.impact==='break'||e.data?.earnedBreak===true)){
-        const key=sameHit(e);playerBreaks??=new Map();if(!playerBreaks.has(key))playerBreaks.set(key,e);
+      }else if(e.type==='hit'&&e.actorId==='player'&&!e.data?.sharedImpact){
+        const key=sameHit(e);bestContact??=new Map();
+        const previous=bestContact.get(key);
+        if(!previous||contactPriority(e)>contactPriority(previous))bestContact.set(key,e);
       }
     }
-    const threatGain=(time:number)=>(playerContact?.has(time)?.30:1)*((routineOwners?.get(time)?.size??0)>1?.76:1);
+    // Essential windups remain audible through the player's own impact.
+    // Count authored simultaneous enemies, not every visual zone receipt.
+    const threatGain=(time:number)=>(playerContact?.has(time)?.56:1)*((routineOwners?.get(time)?.size??0)>1?.76:1);
     for(const event of events){
       // The harmless eye must not consume the owner's same-tick pulse slot.
       if(tideEye(event))continue;
@@ -353,14 +358,18 @@ export class Soundscape{
       // but let the committed blade flight alone describe its harmless exit.
       if(swallowOutbound?.has(event.time)&&event.type==='zone'&&event.phase==='pulse'
         &&event.actorId==='player'&&event.moveId==='swallow_blades'&&event.kind==='blades')continue;
-      const e=event.type==='hit'&&event.actorId==='player'?(playerBreaks?.get(sameHit(event))??event):event;
+      const e=event;
+      const wound=e.type==='hit'&&e.targetId==='player'&&!e.data?.secondary&&(e.amount??0)>0;
+      if(e.type==='hit'){
+        if(e.data?.secondary||e.data?.sharedImpact)continue;
+        if(e.actorId==='player'&&bestContact?.get(sameHit(e))!==e)continue;
+      }
       const wireArrow=wireArrowContact(e);
-      const lastKill=e.type==='kill'&&e.data?.roomClear===true;
       const wake=awakeningCue(e);
       // Slow intro/hit-stop may leave two separately emitted beat receipts at
       // nearly the same simulation time. A replay of the same beat stays silent.
-      const kind=e.type==='sound'?e.kind:wake?'awakening:'+e.moveId+':'+String(e.data?.beat??''):wireArrow?'arrow-wire':lastKill?'clearance':e.kind==='blood-moon'?'blood-moon':'';
-      const key=e.type+':'+(e.phase||'')+':'+(e.element||'')+':'+(e.actorId||'')+':'+kind;
+      const kind=e.type==='sound'||e.type==='message'?e.kind:wake?'awakening:'+e.moveId+':'+String(e.data?.beat??''):wireArrow?'arrow-wire':e.kind==='blood-moon'?'blood-moon':'';
+      const key=wound?'hero-wound':e.type+':'+(e.phase||'')+':'+(e.element||'')+':'+(e.actorId||'')+':'+kind;
       if(e.time-(this.last.get(key)??-9)<.033)continue;
       this.last.set(key,e.time);
       // One physical blade release, one voice; its original wind-cut note
@@ -411,18 +420,25 @@ export class Soundscape{
         }
         continue;
       }
-      // One dedicated finisher cue serves the entire simultaneous strike.
-      if(e.type==='hit'&&e.data?.sharedImpact===true)continue;
       if(wake){
         // This is a release, not a remote hit. Actual target materials and
         // breaks still use the separate hit below, even on the same step.
         this.playCue(wake,e.moveId==='assassin_awakening'?(e.dir??0)*.52:0);
         continue;
       }
-      if(e.type==='hit'){
-        if(e.actorId==='player'&&e.data?.secondary!==true){
+      if(wound){
+        this.playCue(combatFeedback.wound,0,e.heavy?1.25:1);
+      }else if(e.type==='hit'){
+        const [pan,level]=fromListener(e,listener);
+        if(e.actorId==='player'){
+          const blocked=e.data?.blocked===true||e.data?.impact==='guard';
+          if(blocked){
+            // A shield stopping the blow is not the same as it buckling.
+            // Neither branch borrows the generic flesh wound or kill cue.
+            this.playCue(e.data?.earnedBreak?combatFeedback.shieldBreak:combatFeedback.guard,pan,level);
+            continue;
+          }
           const feel=String(e.data?.feel??(e.heavy?'heavy':'light'));
-          const blocked=e.data?.blocked===true;
           const isBreak=e.data?.impact==='break'||e.data?.earnedBreak===true||feel==='break';
           const isCrit=e.data?.crit===true||isBreak||feel==='finisher'||feel==='ultimate';
           if(e.data?.counterHit){
@@ -437,8 +453,7 @@ export class Soundscape{
           this.playImpactPunch(feel,blocked,isCrit,isBreak,castByMage(e,listener)?e:undefined);
         }
         const bodyContact=e.actorId==='player'&&!castByMage(e,listener)&&e.moveId?.includes('_adv_');
-        if((authoredSword||bodyContact)&&e.data?.secondary!==true){
-          const [pan,level]=fromListener(e,listener);
+        if(authoredSword||bodyContact){
           const material=e.data?.blocked?'metal':String(e.data?.material??'flesh');
           const weight=bodyContact&&e.heavy===true||e.data?.feel==='break'||e.data?.feel==='finisher'||e.data?.earnedBreak===true;
           if(this.samples?.strike(material,weight,pan,level))continue;
@@ -459,8 +474,11 @@ export class Soundscape{
         const catchVoice=bodyBlade&&e.moveId&&Object.hasOwn(groundCatch,e.moveId)?groundCatch[e.moveId]:undefined;
         const hand=normalContactCue(e);
         if(hand){
-          const [pan,level]=fromListener(e,listener);
           this.playCue(hand,pan,level);
+        }else if(castByMage(e,listener)){
+          // A fire/ice/arcane body catch never falls through to the cutting
+          // Foley used by blade, hammer and fists. Guard and break stay legible.
+          this.playCue(spellContactCue(e),pan,level*.7);
         }else if(catchVoice){
           this.rustle(...catchVoice.scrape);this.note(...catchVoice.body);
         }else if(bodyBlade&&e.moveId==='ground_3'){
@@ -478,8 +496,10 @@ export class Soundscape{
           const heavy=e.heavy?.19:.115;this.rustle(e.heavy?1100:1730,e.heavy?190:470,heavy,e.heavy?.32:.23);
           this.note(e.heavy?114:156,e.heavy?35:61,heavy,.14);
         }
-        if(e.element==='frost'||e.element==='ice')this.note(1800,1420,.12,.036,'sine');
-        else if(e.element==='lightning')this.note(910,204,.08,.046,'sawtooth');
+        if(!castByMage(e,listener)){
+          if(e.element==='frost'||e.element==='ice')this.note(1800,1420,.12,.036,'sine');
+          else if(e.element==='lightning')this.note(910,204,.08,.046,'sawtooth');
+        }
       }else if(e.type==='parry'){this.note(1320,1385,.38,.14,'sine');this.note(1980,2060,.34,.085,'sine',.012);this.note(2640,2750,.28,.05,'sine',.024);this.rustle(4900,1900,.085,.23);}
       else if(e.type==='action'&&e.actorId==='player'&&e.phase==='ward-absorb'&&e.kind==='ward'&&e.moveId==='ward'
         &&e.targetId&&e.targetId!=='player'&&typeof e.amount==='number'&&Number.isFinite(e.amount)&&e.amount>0){
@@ -497,12 +517,17 @@ export class Soundscape{
           this.rustle(1650,550,.086,.15);this.note(510,295,.102,.068,'triangle');
         }
       }
+      else if(e.type==='clear'&&e.kind==='room_clear'){
+        // A blood-moon finisher or last-foe death ring may not carry roomClear
+        // on its kill event. Only the live encounter's clear signal closes it.
+        this.playCue(combatFeedback.clearance);
+      }
+      else if(e.type==='message'&&e.kind==='encounter-wave'){
+        this.playCue(combatFeedback.arrival);
+      }
       else if(e.type==='kill'||e.type==='player-death'){
         if(e.type==='player-death')this.skyAirborne=false;
-        if(lastKill){
-          this.note(94,31,.29,.18,'sine');
-          this.rustle(1536,340,.12,.10);
-        }else this.note(e.type==='kill'?130:212,31,e.type==='kill'?.20:.7,.08);
+        if(e.data?.roomClear!==true)this.note(e.type==='kill'?130:212,31,e.type==='kill'?.20:.7,.08);
       }
       else if(e.type==='action'&&e.phase==='intercept'&&e.kind==='bolt-cover'){
         // The arrow has actually hit a cleaver: short wooden snap followed by steel.
@@ -586,8 +611,7 @@ export class Soundscape{
         this.skyAirborne=false;
       }
       else if(e.type==='action'&&e.actorId==='player'&&e.phase==='evade'&&(e.moveId==='dodge'||e.moveId==='mage_blink')){
-        this.rustle(1270,2460,.073,.068);
-        this.note(670,925,.080,.036,'triangle',.008);
+        this.playCue(combatFeedback.dodge);
       }
       else if(e.type==='action'&&e.actorId==='player'&&e.moveId==='cinder_slash'&&e.phase==='confirm'){
         // The compact blade click tells a grounded J->Q link from a plain Q.
@@ -770,7 +794,18 @@ export class Soundscape{
         // lightning touched anything. A real first arc needs no extra swish.
         if(!events.some(a=>a.time===e.time&&a.id>e.id&&realSparkArc(a)))this.rustle(940,355,.057,.067,1.19);
       }
-      else if(e.type==='zone'&&e.kind==='detonation'&&e.phase==='burst'){
+      else if(castByMage(e,listener)&&e.type==='zone'&&e.phase==='mark'&&e.kind==='rail-arc'){
+        // Real emitted discharges, never a metronomic replay of the first
+        // cast. The mage's single prism beam keeps its own sustained envelope.
+        this.rustle(4615,1290,.064,.147,1.42);
+        this.note(816,271,.092,.071,'triangle',.009);
+      }else if(castByMage(e,listener)&&e.type==='action'&&e.phase==='strike'&&e.kind==='gravity'){
+        this.rustle(975,184,.19,.114,.90);
+        this.note(337,187,.24,.087,'sine');
+      }else if(castByMage(e,listener)&&e.type==='action'&&e.phase==='strike'&&e.kind==='crystal-lock'){
+        this.rustle(3430,1150,.092,.112,1.56);
+        this.note(1511,1287,.18,.094,'sine');
+      }else if(e.type==='zone'&&e.kind==='detonation'&&e.phase==='burst'){
         const [pan,level]=fromListener(e,listener);
         this.rustle(1240,165,.19,.24*level,.92,pan);
         this.note(120,32,.22,.17*level,'sine');
@@ -835,10 +870,10 @@ export class Soundscape{
           this.note(2*f,2.01*f,.38,.035,'sine',.11+i*.068);
         });
       }else if(e.type==='sound'&&e.kind==='enemy-danger'){
-        const [,level]=fromListener(e,listener);
+        const [pan,level]=fromListener(e,listener);
         this.note(246,117,.13,.135*level,'sawtooth');
         this.note(669,451,.12,.093*level,'square',.043);
-        this.rustle(1540,650,.15,.09*level,1.6);
+        this.rustle(1540,650,.15,.09*level,1.6,pan);
       }else if(e.type==='action'&&e.phase==='windup'&&e.actorId&&e.actorId!=='player'&&e.moveId){
         // Authored voiceprints above take precedence. For the remainder, derive a
         // stable pitch/noise pair from the move, not the owner or frame number.
