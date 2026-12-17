@@ -1,5 +1,5 @@
 import {drawBodyArt,isBodyInkAction} from './bodyArtInk';
-import {ContactBodyInk,drawBodyBeam,isBodyBeam} from './contactBodyInk';
+import {ContactBodyInk,drawBodyBeam,isBodyBeam,hasDisciplineNormal} from './contactBodyInk';
 import {PaintedEffects} from './PaintedEffects';
 import {SKILL_SPECTACLE,SkillSpectacle} from './SkillSpectacle';
 import {VAULT_BRUSH} from '../animation/vaultArt';
@@ -242,7 +242,7 @@ export class CombatEffects{
     for(const e of events){
       const x=e.x??0,y=e.y??0,z=e.z??0,py=y-z,dir=e.dir??1,h=e.heavy===true,tag=e.element||'physical',col=colorOf(e.color,tag);
       this.vfxPool?.consume(e,this.settings.effects,this.settings.reducedFlash,this.settings.damageNumbers!==false,authoredCast);
-      const bodyReceipt=!!e.shieldStroke||e.data?.bodyArt===true||(e.type==='action'&&e.phase==='strike'&&(e.kind==='gravity'||e.kind==='crystal-lock'));
+      const bodyReceipt=hasDisciplineNormal(e.moveId)||!!e.shieldStroke||e.data?.bodyArt===true||(e.type==='action'&&e.phase==='strike'&&(e.kind==='gravity'||e.kind==='crystal-lock'));
       const painted=(bodyReceipt&&(this.bodyInk??=new ContactBodyInk()).consume(e))||drawnCarrierEvent(e)||this.skillSpectacle?.consume(e,this.latest?.width??1280,this.settings)===true||
         this.paintedEffects?.consume(e,this.latest,this.settings)===true;
       if(e.type==='phase'&&this.settings.effects){
@@ -520,6 +520,21 @@ export class CombatEffects{
       // flight. No forecast, no turn-back trail, no mark left after a hit.
       if(b.kind==='wave'&&b.element==='sword'){this.drawManualFlight(b,true);return;}
       if(b.kind==='bolt'&&b.element==='fire'){this.drawManualFlight(b,false);return;}
+    }
+    if(b.team==='player'&&b.sourceMove==='elementalist_normal_1'){
+      // A rotating seed has readable dark glass and live glowing embers;
+      // don't draw the starter Mage's straight fire-bolt decal.
+      const x=b.x,y=b.y-b.z,age=b.duration-b.life,r=b.radius*.70,angle=age*9+b.dir*.2,g=this.ink;
+      const p=(i:number,f=1)=>({x:x+Math.cos(angle+i*tau/6)*r*f,y:y+Math.sin(angle+i*tau/6)*r*f});
+      const alpha=this.settings.reducedFlash?.74:.94;
+      g.fillStyle(0x5f2922,alpha).lineStyle(1.7,0xffb25d,alpha);
+      polygon(g,[p(0),p(1),p(2),p(3),p(4),p(5)],true);
+      g.fillStyle(0xfff3cc,alpha).fillCircle(x,y,2.8);
+      if(this.settings.effects)for(let i=0;i<3;i++){
+        const a=p(2*i,.39),z=p(2*i+1,.85);
+        light(g,[a,z],1.35,0xffcf81,alpha*.82);
+      }
+      return;
     }
     if(b.kind==='shield'&&this.scene.textures.exists('vault:flying-shield')){
       live.add(b.id);
@@ -916,6 +931,25 @@ export class CombatEffects{
     if(isIceMirrorShell(z,frame.player)){
       drawIceMirrorShell(g,z,frame.player,t,this.mirrorCaughtAt,this.settings);return;
     }
+    if(kind==='shield-pressure'){
+      const front=cap(x+z.dir*r*z.progress,38,frame.width-38),d=z.dir;
+      const alpha=(z.active?.90:.42)*(this.settings.reducedFlash?.64:1);
+      light(g,[{x:front-d*18,y:y-z.depth},{x:front,y:y-z.depth*.67},{x:front,y:y+z.depth*.67},
+        {x:front-d*18,y:y+z.depth}],3.5,0x211f2a,alpha*.9);
+      light(g,[{x:front-d*18,y:y-z.depth},{x:front,y:y-z.depth*.67},{x:front,y:y+z.depth*.67},
+        {x:front-d*18,y:y+z.depth}],1.8,0xffd68d,alpha);
+      if(z.active&&this.settings.effects)
+        for(let i=0;i<3;i++)light(g,[{x:front-d*(16+i*6),y:y+(i-1)*16},{x:front-d*4,y:y+(i-1)*16}],
+          1.1,0xffe6c7,alpha*.45);
+      return;
+    }
+    if(kind==='shadow-pinline'){
+      const alpha=(z.active?1-z.progress:.60)*(this.settings.reducedFlash?.73:1);
+      const g2=this.ink,d=z.dir;
+      light(g,[{x:x+d*15,y:y-13},{x:x,y:y},{x:x-d*15,y:y+13}],1.65,0xb58cd9,alpha*.84);
+      if(z.active)light(g2,[{x:x+d*25,y:y-77},{x:x+d*3,y:y-51},{x:x-d*13,y:y-47}],2.7,0xdcbafd,alpha);
+      return;
+    }
     if(kind==='ice-fence'){
       // The pale line is the actual fixed crossing wall, even on low
       // effects. The facets grow upwards from it, never across its ends.
@@ -1102,6 +1136,28 @@ export class CombatEffects{
     this.ink.fillStyle(0x9ed7e9,.13*alpha);
     polygon(this.ink,[corner,top,bottom,heel]);
     light(this.ink,[corner,top,bottom,heel],2.35,0xffecc6,alpha);
+  }
+  private drawDisciplineNormal(a:ActorViewState):void{
+    const act=a.action;
+    if(!act||act.phase!=='active'||!hasDisciplineNormal(act.id))return;
+    const rig=actorGeometry(this.scene,a.uid),hand=rig?.inkSockets?.hand??rig?.hand,tip=rig?.inkSockets?.tip??rig?.tip;
+    if(!hand||!tip)return;
+    const ink=this.ink,alpha=(1-cap((act.elapsed-act.startup)/act.active))*(this.settings.reducedFlash?.58:.86);
+    const dx=tip.x-hand.x,dy=tip.y-hand.y,d=Math.hypot(dx,dy)||1,nx=-dy/d,ny=dx/d;
+    if(a.profession==='priest'){
+      // Short chain links and a weighted head, not a cutting wake.
+      for(let i=1;i<=4;i++){
+        const u=i/5,x=hand.x+dx*u,y=hand.y+dy*u;
+        ink.lineStyle(1.25,0xf9bf7b,alpha*.77).strokeCircle(x,y,i%2===0?2.5:1.6);
+      }
+      light(ink,[{x:tip.x-9*nx,y:tip.y-9*ny},{x:tip.x+9*nx,y:tip.y+9*ny}],3.0,0xffd497,alpha);
+      return;
+    }
+    const paladin=a.profession==='paladin';
+    const start={x:tip.x-dx*(paladin?.32:.23),y:tip.y-dy*(paladin?.32:.23)};
+    light(ink,[start,tip],paladin?3.0:1.6,paladin?0xffb85d:0xbfa6f2,alpha*.53);
+    light(ink,[start,tip],paladin?1.55:1.05,paladin?0xffedbd:0xfcf0ff,alpha);
+    if(!paladin)light(ink,[{x:start.x+3*nx,y:start.y+3*ny},{x:tip.x+3*nx,y:tip.y+3*ny}],1.0,0x9e6ce7,alpha*.39);
   }
   private drawBlade(a:ActorViewState):void{
     const act=a.action,motion=a.classId!=='mage'&&act?bladeForMove(act.id):undefined;
@@ -1378,6 +1434,7 @@ export class CombatEffects{
     }
     if(this.settings.effects){
       this.drawShield(frame.player);
+      this.drawDisciplineNormal(frame.player);
       this.drawBlade(frame.player);
       const project=(p:{x:number;y:number;z:number})=>({x:p.x,y:p.y-p.z});
       for(let i=this.dashContacts.length-1;i>=0;i--){

@@ -14,10 +14,11 @@ export interface Arena {
   readonly encounterSkills?:Iterable<string>;
   readonly player:ActorViewState; readonly enemies:ActorViewState[]; readonly width:number;
   hit(target:ActorViewState,hit:Hit):boolean;
+  cleanse?(target:ActorViewState):boolean;
   emit(type:CombatEvent['type'],data:Omit<CombatEvent,'type'|'id'|'time'>):void;
 }
 export interface Action {
-  manual?:boolean; executionFinale?:boolean; cancelled?:boolean; lastContact?:number; refundsOnHit?:boolean;
+  manual?:boolean; earnedWake?:true; executionFinale?:boolean; cancelled?:boolean; lastContact?:number; refundsOnHit?:boolean;
   motion:Motion; age:number; startedAt:number; direction:Direction; start:Vec3; target:Vec3; hit:boolean; released:boolean;
   follow?:import('./ClassFollows').FollowResult;
   targetUid?:string; variant?:'compact'|'ember-trap'|'ash-step-depth'|'rime-fence'|'storm-lance-down'|'lamp-pursuit'|'lamp-pursuit-turn';

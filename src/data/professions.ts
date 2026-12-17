@@ -128,7 +128,7 @@ export const PROFESSIONS={
       ['引烬','rise',.10,122,1.06,{launch:375}],['裁环','wheel',.082,146,1.20],
       ['断禁','heavy',.14,154,1.48,{travel:32,poise:45,knock:182,slam:true,heavyContact:true}]
     ],[
-      ['rise','举誓裂刃','圣刃挑空，刃势随后扫到更前方。','launch',{style:'launch-wake',power:1.54,launch:420,range:142,radius:178}],
+      ['rise','举誓裂刃','圣刃挑空，未近身时仍可用前方圣光接应；随后可将燃誓裂波接向空中。','launch',{style:'launch-wake',element:'fire',power:1.54,launch:420,range:142,radius:178}],
       ['flame','燃誓裂波','斩出贯穿圣火，首个受击点延迟爆燃。','wave',{style:'impact-wake',power:1.36,element:'fire',range:559,speed:760,pierce:8,burn:2.1,radius:157,cooldown:4}],
       ['vortex','裁罪轮','先聚拢杂兵，随后以收束爆发推开敌人。','profession-collapse',{style:'near-center',element:'fire',power:2.30,radius:220,pull:275,hits:4,interval:.19,duration:.90,cooldown:7}],
       ['charge','破令冲锋','以连斩突入，身后留下迟发圣焰。','dash',{style:'charge-wake',element:'fire',power:1.46,range:154,distance:230,radius:150,poiseDamage:38,cooldown:5}],
@@ -144,7 +144,7 @@ export const PROFESSIONS={
       ['反刺','back',.060,110,.92],['残月','wheel',.057,125,1.09],
       ['影尾','back',.068,134,1.24,{travel:26,poise:21,knock:73}]
     ],[
-      ['rise','影牙挑空','挑空近敌，延迟影刃会切入后排。','launch',{style:'launch-wake',element:'arcane',power:1.28,range:132,radius:151,launch:410,cooldown:4}],
+      ['rise','影牙挑空','近身挑空后在同一敌人身后结成影刺；首刀斩空则无追击。','launch',{style:'shadow-wake',element:'arcane',power:1.28,range:132,radius:151,launch:410,cooldown:4}],
       ['backstab','无烛背袭','潜行越过目标，从背后出刃，留下一道延迟回切。潜行持续到时限或受击。','profession-shadow',{style:'impact-wake',power:1.85,range:292,radius:131,poiseDamage:28,cooldown:6}],
       ['lotus','暗刃重莲','暗刃连绞将目标卷入中心，末段交叉斩击。','profession-collapse',{style:'near-center',element:'arcane',power:2.28,radius:190,pull:320,hits:6,interval:.105,duration:.78,cooldown:6}],
       ['decoy','遗影连斩','派出遗影追逐敌人，协同攻击，至多连击四次。','profession-echo',{power:1.93,element:'arcane',style:'shadow-echo',radius:153,range:390,hits:4,delay:.21,interval:.42,duration:2.1,cooldown:7}],
@@ -161,7 +161,7 @@ export const PROFESSIONS={
       ['撞钟','rise',.101,113,1.19,{shieldStroke:'lift',launch:300,travel:27,poise:32}],
       ['撞城','heavy',.155,138,1.61,{shieldStroke:'drop',travel:23,poise:64,knock:185,slam:true,heavyContact:true}]
     ],[
-      ['crush','壁门震击','盾撞挑空，紧接着一阵前方冲击。','launch',{style:'launch-wake',element:'physical',power:1.50,range:141,radius:190,launch:326,poiseDamage:55,cooldown:4,requiresShield:true}],
+      ['crush','壁门震击','以盾沿撞起近敌，同时在低位推出贴地盾波。','launch',{style:'shield-wake',element:'physical',power:1.50,range:141,radius:190,launch:326,poiseDamage:55,cooldown:4,requiresShield:true}],
       ['wall','刻光壁垒','护盾吸收重击后反震周围敌人，每次施法至多反震一次。','ward',{style:'ward-rupture',radius:204,power:1.30,poiseDamage:44,wardFraction:.28,duration:4,cooldown:7}],
       ['ram','铁壁攻城','顶盾压过敌阵，霸体冲锋后再爆开一层冲击。','dash',{style:'charge-wake',element:'physical',power:1.66,superArmor:.68,distance:250,range:145,radius:180,poiseDamage:46,requiresShield:true}],
       ['fault','盾根脉冲','三道地裂依次向前推进，后续冲击把敌人压出近身空间。','profession-fronts',{element:'physical',power:2.13,range:342,radius:172,hits:3,interval:.16,duration:.72,poiseDamage:48,cooldown:6,requiresShield:true}],
@@ -180,7 +180,7 @@ export const PROFESSIONS={
       ['quake','裂殿之锤','重锤击倒近敌，地裂继续向前分两段推进。','profession-quake',{style:'quake-fronts',element:'physical',power:1.85,radius:172,poiseDamage:48,cooldown:5}],
       ['hook','狱链回拽','射出炽热铁链，贯穿并把同线远敌拖入锤距。','projectile',{style:'hook',element:'fire',power:1.45,range:498,pierce:3,pull:176,speed:855,cooldown:5}],
       ['shoulder','狂怒肩撞','霸体撞开近敌，落步在前方引发第二道冲击。','dash',{style:'charge-wake',element:'fire',power:1.52,range:131,distance:188,radius:155,superArmor:.64,poiseDamage:48,cooldown:5}],
-      ['banner','焚铭战旗','战旗先震退周围敌人，站在附近持续获得增伤与护盾。','profession-stance',{style:'banner-impact',radius:197,power:1.23,duration:6,cooldown:8}],
+      ['banner','焚铭战旗','插旗震开围攻者；站在圣域内获得护持，归坛净除一次灼烧、冻缚或感电。','profession-stance',{style:'banner-sanctuary',radius:197,power:1.23,duration:6,cooldown:8}],
       ['meteor','陨锤跳劈','砸向落点，短暂震开围攻者。','meteor',{power:2.25,range:390,radius:163,poiseDamage:57,cooldown:7}],
       ['rage','血誓狂化','支付生命进入狂化，攻击和嗜血更强，期间也承受更多伤害。','profession-fury',{power:1.25,duration:5.25,cooldown:8}],
       ['spin','血辙连环','旋挥链锤，边移动边清扫身边敌人。','spin',{power:2.34,hits:5,interval:.125,duration:.69,radius:169,poiseDamage:39,cooldown:7}],
@@ -189,7 +189,7 @@ export const PROFESSIONS={
   elementalist:define('elementalist','元素魔导士','四段交错咏唱，以火、冰、雷触发反应。','mage','#a8c2ff',
     {health:.92,attack:1.00,speed:1.03,reduction:.04},
     [
-      ['焰种','cut',.065,410,.73],['霜弦','back',.074,470,.65],
+      ['焰种','cut',.078,410,.73],['霜弦','back',.074,470,.65],
       ['引雷','thrust',.079,500,.92],['星引','wheel',.091,460,1.10]
     ],[
       ['orb','熔辉陨球','火球撞击飞溅，原爆点再延迟爆燃。','orb',{style:'impact-wake',power:1.42,element:'fire',range:650,speed:515,splash:145,radius:196,burn:2.2,cooldown:4}],
@@ -201,7 +201,7 @@ export const PROFESSIONS={
       ['blink','闪雷迁步','闪现到前方，并以落点雷环拒敌。','blink',{power:1.47,element:'lightning',distance:185,radius:113,invulnerable:.22,cooldown:5}],
       ['awakening','元素 · 晦星聚变','合并冷热与雷光，形成五重战场爆发。','ultimate',{power:5.75,poiseDamage:136,element:'lightning',mana:28,range:485}]
     ],[
-      {effect:'bolt',element:'fire',range:475,speed:805,burn:1.4},
+      {effect:'orb',element:'fire',range:475,speed:595,width:17,splash:68,burn:1.4},
       {effect:'fan',element:'frost',range:515,speed:770,hits:2,spread:.072,slow:.18},
       {effect:'bolt',element:'lightning',range:545,speed:945,pierce:3},
       {effect:'orb',element:'arcane',range:520,speed:525,splash:85}

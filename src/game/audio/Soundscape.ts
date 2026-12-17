@@ -1,7 +1,7 @@
 import {levelOf} from '../../shared/audioMix';
 import type {BellTone} from '../../data/bellScore';
 import {ImpactSamples} from './ImpactSamples';
-import {awakeningCue,collapseCasts,combatFeedback,contactPriority,normalContactCue,shieldFoley,spellContactCue,type CombatCue} from './CombatVoices';
+import {awakeningCue,collapseCasts,combatFeedback,contactPriority,disciplineFoley,normalContactCue,shieldFoley,spellContactCue,type CombatCue} from './CombatVoices';
 import Phaser from 'phaser';
 import type { ActorViewState, CombatEvent, Vec3, VisualSettings } from '../../shared/types';
 
@@ -376,6 +376,14 @@ export class Soundscape{
       // One physical blade release, one voice; its original wind-cut note
       // (and the distinct manually steered variant) belongs to the projectile below.
       if(e.actorId==='player'&&e.moveId==='reed_wave'&&e.type==='action'&&e.phase==='strike')continue;
+      if(e.actorId==='player'&&e.type==='zone'){
+        if(e.kind==='sanctuary-cleansing'&&e.phase==='burst'){
+          this.note(658,713,.24,.073,'sine');this.note(929,997,.27,.049,'sine',.071);continue;
+        }
+        if(e.kind==='shadow-pinline'&&e.phase==='pulse'){
+          this.rustle(1540,266,.081,.10,1.34);continue;
+        }
+      }
       if(e.actorId==='player'&&e.moveId==='hearth_pillar'){
         if(e.type==='action'&&e.phase==='start'){this.rustle(428,1255,.092,.072,.83);continue;}
         if(e.type==='action'&&e.phase==='strike')continue;
@@ -385,8 +393,8 @@ export class Soundscape{
           continue;
         }
       }
-      const shield=shieldFoley(e);
-      if(shield){this.playCue(shield);continue;}
+      const weaponVoice=shieldFoley(e)??disciplineFoley(e);
+      if(weaponVoice){this.playCue(weaponVoice);continue;}
       const authoredSword=e.actorId==='player'&&!!e.moveId&&(/^ground_[1-6]$/.test(e.moveId)||e.moveId==='sword_heavy');
       if(e.actorId==='player'&&e.type==='action'&&e.phase==='strike'&&e.moveId){
         if(e.kind==='profession-collapse'&&Object.hasOwn(collapseCasts,e.moveId)){

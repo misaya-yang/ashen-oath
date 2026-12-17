@@ -102,6 +102,22 @@ export function releaseProfessionArt(arena:Arena,fx:Effects,action:Action,skill:
   if(skill.style==='launch-wake'&&action.follow?.kind!=='ward-drive'){
     area(ground(arts.launchWake.advance),'pillar',skill.radius!,arts.launchWake.delay,arts.launchWake.height,
       arts.launchWake.ratio,{launch:undefined,knock:arts.launchWake.knock,secondary:true});
+  }else if(skill.style==='shield-wake'&&action.follow?.kind!=='ward-drive'){
+    const tune=arts.launchWake,reach=skill.radius??155,from=ground(52);
+    const impact={...hit,amount:hit.amount*tune.ratio,poise:hit.poise*tune.ratio,launch:undefined,
+      knock:tune.knock,secondary:true,onHit:undefined};
+    const touched=new Set<string>();
+    // This is a traveling low front, not a full circle that arrives at once.
+    // It does not hit lifted foes and never applies a second direct rebound.
+    fx.zone({...stamp,...from,kind:'shield-pressure',radius:reach,depth:28,delay:.07,duration:.41,count:0,
+      every:(_dt,u)=>{
+        const x=Math.min(arena.width-38,Math.max(38,from.x+dir*reach*u));
+        for(const foe of arena.enemies){
+          const along=(foe.x-x)*dir,box=body(foe);
+          if(foe.dead||touched.has(foe.uid)||foe.z>34||Math.abs(foe.y-from.y)>28+box.y||along>box.x+16||along< -box.x-16)continue;
+          if(arena.hit(foe,{...impact,point:{x:Math.max(foe.x-box.x,Math.min(foe.x+box.x,x)),y:foe.y,z:foe.z+23}}))touched.add(foe.uid);
+        }
+      }});
   }else if(skill.style==='charge-wake'){
     area(ground((skill.distance??action.motion.travel)*arts.chargeWake.advance),'rupture',skill.radius!,
       arts.chargeWake.delay,arts.standardHeight,arts.chargeWake.ratio,{secondary:true});
@@ -272,14 +288,22 @@ export function releaseProfessionArt(arena:Arena,fx:Effects,action:Action,skill:
       return true;
     case 'profession-stance': {
       const duration=skill.duration??rules.stance.duration,radius=skill.radius??rules.stance.range,interval=rules.stance.pulse;
-      if(skill.style==='banner-impact'){
+      const sanctuary=skill.style==='banner-sanctuary';
+      let cleansed=false;
+      if(sanctuary){
         area(origin,'ring',radius,arts.follow.delay,arts.launchWake.height,arts.launchWake.ratio,{knock:arts.collapse.extraKnock});
       }
       fx.zone({...stamp,kind:'ward',painting:p.profession==='priest'?'priest-banner':'paladin-banner',x:origin.x,y:origin.y,radius,depth:radius/1.65,delay:0,duration,
         count:Math.floor(duration/interval),interval,cancel:()=>p.dead,
         pulse:()=>{
           if(laneDistance(p,origin)>radius)return;
-          p.statuses.professionBlessing=interval;
+          if(!sanctuary)p.statuses.professionBlessing=interval;
+          if(sanctuary&&!cleansed&&arena.cleanse?.(p)){
+            cleansed=true;
+            arena.emit('zone',{...foot(p),actorId:p.uid,moveId:skill.id,kind:'sanctuary-cleansing',phase:'burst',
+              radius:66,element:'physical',color:'#f7db9f'});
+            arena.emit('message',{...foot(p),actorId:p.uid,moveId:skill.id,kind:'sanctuary-cleansing',text:'归坛 · 净除'});
+          }
           p.statuses.ward=Math.max(p.statuses.ward||0,p.maxHp*rules.stance.wardPulse);
           p.statuses.wardTime=Math.max(p.statuses.wardTime||0,interval);
         }});

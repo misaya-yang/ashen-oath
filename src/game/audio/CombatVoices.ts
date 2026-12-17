@@ -100,6 +100,19 @@ const hands:Readonly<Record<string,CombatCue>>={
   guardian:{sweep:[833,293,.086,.187,1.23],tones:[[253,114,.104,.126,'triangle']]},
   priest:{sweep:[1535,329,.107,.165,1.79],tones:[[467,147,.136,.116,'triangle',.024]]},
 };
+const disciplineMotion:Readonly<Record<string,CombatCue>>={
+  paladin:{sweep:[1490,2320,.078,.093,1.31],tones:[[731,664,.113,.035,'sine']]},
+  assassin:{sweep:[2760,965,.046,.074,1.57]},
+  priest:{sweep:[980,420,.109,.104,1.32],tones:[[464,282,.091,.039,'triangle',.019]]},
+};
+export function disciplineFoley(e:CombatEvent):CombatCue|undefined{
+  if(e.type!=='action'||e.phase!=='strike'||e.actorId!=='player'||!e.moveId)return;
+  if(e.moveId==='elementalist_normal_1')return {tones:[[431,304,.133,.074,'sine'],[977,801,.08,.046,'triangle',.033]]};
+  const split=e.moveId.indexOf('_normal_');
+  if(split<0)return;
+  const job=e.moveId.slice(0,split);
+  return Object.hasOwn(disciplineMotion,job)?disciplineMotion[job]:undefined;
+}
 const shieldContacts:Readonly<Record<ShieldStroke,CombatCue>>={
   drive:{sweep:[695,219,.076,.147,1.23],tones:[[284,104,.11,.13,'triangle']]},
   brace:{sweep:[985,345,.076,.12,1.65],tones:[[432,348,.12,.118,'triangle'],[893,821,.10,.049,'sine',.018]]},

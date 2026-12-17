@@ -50,7 +50,7 @@ class Cast:
 # Slot G is displayed separately for jobs that begin with a learned awakening.
 OPENING = {
     'elementalist': ('elementalist_awakening', 'mana', (
-        Cast('elementalist_normal_1', 'bolt', receipts=(projectile('bolt'),), role='normal'),
+        Cast('elementalist_normal_1', 'orb', receipts=(projectile('orb'),), role='normal'),
         Cast('elementalist_orb', 'orb', 10, 4, (projectile('orb'), zone('burst'))),
         Cast('elementalist_spike', 'profession-fronts', 10, 6, (zone('pillar', 3),)),
         Cast('elementalist_thunder', 'chain', 10, 6, (projectile('chain', phase='arc'), zone('burst'))),
@@ -91,15 +91,15 @@ OPENING = {
         Cast('priest_shoulder', 'dash', 11, 5, (Receipt('action', 'volley', 'dash', 3), zone('rupture')),
              role='movement', travel=90),
         Cast('priest_banner', 'profession-stance', 11, 8, (zone('ring'), zone('ward')),
-             role='damage-and-support', statuses=('professionBlessing', 'ward')),
+             role='damage-and-support', statuses=('ward',)),
         Cast('priest_meteor', 'meteor', 11, 7, (zone('meteor'),)),
         Cast('priest_rage', 'profession-fury', 11, 8, (zone('rage', phase='burst'),),
              role='support', statuses=('professionFury',), life_cost=True),
         Cast('priest_spin', 'spin', 11, 7, (zone('spin', 4),)),
     )),
     'guardian': ('guardian_awakening', 'stamina', (
-        Cast('guardian_normal_1', 'thrust', role='normal'),
-        Cast('guardian_crush', 'launch', 11, 4, (zone('pillar'),), launches=True),
+        Cast('guardian_normal_1', 'shield-drive', role='normal'),
+        Cast('guardian_crush', 'launch', 11, 4, (zone('shield-pressure', phase='mark'),), launches=True),
         Cast('guardian_wall', 'ward', 11, 7, (zone('ward', phase='mark'), zone('ward-receipt', phase='mark')),
              role='reactive', statuses=('ward', 'wardTime')),
         Cast('guardian_ram', 'dash', 11, 5, (Receipt('action', 'volley', 'dash', 3), zone('rupture')),
@@ -112,7 +112,7 @@ OPENING = {
     )),
     'assassin': ('assassin_awakening', 'stamina', (
         Cast('assassin_normal_1', 'cut', role='normal'),
-        Cast('assassin_rise', 'launch', 11, 4, (zone('pillar'),), launches=True),
+        Cast('assassin_rise', 'launch', 11, 4, (zone('shadow-pinline'),), launches=True),
         Cast('assassin_backstab', 'profession-shadow', 11, 6, (Receipt('action', 'blink', None), zone('burst')),
              role='movement', statuses=('stealth',), travel=45),
         Cast('assassin_lotus', 'profession-collapse', 11, 6, (zone('vortex'), zone('burst'))),

@@ -2,6 +2,7 @@ import {PROFESSION_RULES} from '../../data/professions';
 import {guardReaction} from '../animation/guardReaction';
 import type {ActorViewState,BladeContactSweep,Vec3,Direction,ShieldStroke} from '../../shared/types';
 import {bladeKeys,bladeSample} from '../animation/weaponGeometry';
+import {disciplineFollowFrame,professionContactFrames} from '../animation/skillVaultArt';
 import type {BladeShape,Motion} from './motions';
 
 type Blade=ReturnType<typeof bladeSample>;
@@ -129,6 +130,44 @@ export function meleeContact(m:Motion,face:Direction,e:ActorViewState,from:Vec3,
     if(!Number.isFinite(t))return null;
     const base=from.z+(to.z-from.z)*t;
     return {x:a+(b-a)*t,y:e.y,z:Math.max(base,Math.min(e.z+hull.height*.52,base+m.waveHeight))};
+  }
+  const local=m.id.includes('_normal_')?professionContactFrames(m.id):undefined;
+  if(local&&m.contact==='hammer'){
+    // The head and the near side of the hanging chain are separate from a
+    // sword. In a downstroke, begin at the hovering iron and sweep to the floor.
+    const down=m.blade==='heavy';
+    const sample=(u:number)=>{
+      const a=down?(u<.46?local.lead:local.head):local.head;
+      const b=down?(u<.46?local.head:local.follow):local.follow;
+      const t=down?(u<.46?u/.46:(u-.46)/.54):Math.max(0,(u-disciplineFollowFrame)/(1-disciplineFollowFrame));
+      return {x:a.tipX+(b.tipX-a.tipX)*t,z:a.tipZ+(b.tipZ-a.tipZ)*t};
+    };
+    const p=(u:number,r:Vec3)=>{const s=sample(u);return {x:r.x+face*s.x,y:r.y,z:r.z+s.z};};
+    const bounds=body(e),r=m.heavyContact?16:12;
+    // Split a frame spanning the downstroke break so no diagonal cuts its corner.
+    const steps=down&&start<.46&&end>.46?[start,.46,end]:[start,end];
+    for(let i=1;i<steps.length;i++){
+      const root=(u:number)=>end>start?between(from,to,(u-start)/(end-start)):to;
+      const a=p(steps[i-1],root(steps[i-1])),b=p(steps[i],root(steps[i]));
+      const f=entry([a.x,a.y,a.z],[b.x,b.y,b.z],
+        [e.x-bounds.x-r,e.y-lane,e.z-r],[e.x+bounds.x+r,e.y+lane,e.z+bounds.height+r]);
+      if(Number.isFinite(f)){
+        const q=between(a,b,f);
+        return {x:Math.max(e.x-bounds.x,Math.min(e.x+bounds.x,q.x)),y:q.y,z:Math.max(e.z,Math.min(e.z+bounds.height,q.z))};
+      }
+    }
+    return null;
+  }
+  if(local){
+    // Knives and holy steel land at their own hip/shoulder angles. Never fall
+    // back to the Swordsman's generic blade sampler for a promoted normal.
+    const hinge=disciplineFollowFrame;
+    if(end<hinge)return sweptBlade(local.head,local.head,from,to,face,e,lane,witness);
+    if(start>=hinge)return sweptBlade(start===hinge?local.head:local.follow,local.follow,from,to,face,e,lane,witness);
+    const split=between(from,to,(hinge-start)/(end-start));
+    return sweptBlade(local.head,local.head,from,split,face,e,lane,witness)
+      ??sweptBlade(local.head,local.follow,split,split,face,e,lane,witness)
+      ??sweptBlade(local.follow,local.follow,split,to,face,e,lane,witness);
   }
   if(m.contact){
     const profile=PROFESSION_RULES.contact[m.contact];

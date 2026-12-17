@@ -21,15 +21,18 @@ const roleFor=(e:CombatEvent):Role=>
 /** Broad swing art used to duplicate a generic crescent, even on a shield.
  * Render this layer only from physical hit receipts or a completed target
  * lock. One world-space point is authoritative, not the screen center. */
+export function hasDisciplineNormal(id:string|undefined):boolean{
+  return !!id&&(id.startsWith('paladin_normal_')||id.startsWith('assassin_normal_')||id.startsWith('priest_normal_'));
+}
 export class ContactBodyInk {
   private readonly particles:Ink[]=[];
   clear(){this.particles.length=0;}
   consume(e:CombatEvent):boolean {
     const handBreak=(e.kind==='crystal-lock'||e.kind==='gravity')&&e.type==='action'&&e.phase==='strike';
-    const bodyHit=e.type==='hit'&&(e.data?.bodyArt===true||!!e.shieldStroke);
+    const bodyHit=e.type==='hit'&&(e.data?.bodyArt===true||!!e.shieldStroke||hasDisciplineNormal(e.moveId));
     // Even whiffs should not paint a full-size hitspark; the live hand
     // silhouette and authored movement already tell that an action started.
-    const bodyCast=e.type==='action'&&(e.data?.bodyArt===true||!!e.shieldStroke);
+    const bodyCast=e.type==='action'&&(e.data?.bodyArt===true||!!e.shieldStroke||hasDisciplineNormal(e.moveId));
     if(e.actorId!=='player'||!(bodyHit||handBreak||bodyCast))return false;
     if(!(handBreak||bodyHit)||e.data?.secondary===true||e.x===undefined||e.y===undefined)return true;
     if(bodyHit&&((e.amount??0)<=0||e.data?.sharedImpact===true))return true;

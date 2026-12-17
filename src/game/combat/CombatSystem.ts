@@ -19,7 +19,7 @@ import type {ActorViewState,ActorPose,BladeContactSweep,CombatCheckpoint,CombatC
 import {EMPTY_INPUT} from '../../shared/types';
 import {activeEnd,airChain,canCancel,castMotion,CHARGE_SECONDS,clamp,forms,groundChain,lengthOf,rootAt,type Intent,type Motion} from './motions';
 import {actorBase,direction,foot,pose,type Action,type Arena,type Hit} from './model';
-import {between,body,meleeContact,downstrokeCommit} from './collision';
+import {between,body,meleeContact,downstrokeCommit,laneDistance} from './collision';
 import {Effects} from './Effects';
 import {Foes} from './Foes';
 import {VaultBoons} from './VaultBoons';
@@ -1408,6 +1408,7 @@ export class CombatSystem implements CombatPort,Arena {
         const previous=Math.max(0,a.previousSweep),delta=a.age-before;
         const footAt=(fraction:number)=>between(p.previous,p,delta>0?clamp((m.startup+fraction*m.active-before)/delta,0,1):1);
         const hit=skillHit(this,a,this.book),dash=a.spell?.effect==='dash';
+        const daggerWake=a.spell?.style==='shadow-wake';
         if(m.id==='heel_break')hit.element='physical';
         const windows=dash?dashCuts:fullCut;
         for(const [beat,window] of windows.entries()){
@@ -1429,6 +1430,18 @@ export class CombatSystem implements CombatPort,Arena {
               knock:last?112:24,heavy:last}:{...hit,point:contact});
             if(!touched)continue;
             a.hitIds.add(key);
+            if(daggerWake&&!a.earnedWake&&!e.dead&&(e.stagger>0||this.foes.defs.get(e.uid)?.block===undefined)){
+              a.earnedWake=true;
+              const tune=PROFESSION_RULES.activeArts.launchWake,r=(a.spell?.radius??128)*.57;
+              // First clean contact earns one delayed backstrike in the
+              // actual pocket. A fresh dash or another target cannot create it.
+              const center={x:clamp(e.x+a.direction*28,38,this.width-38),y:e.y};
+              this.fx.zone({...center,owner:p,move:m.id,kind:'shadow-pinline',dir:a.direction,element:'arcane',
+                radius:r,depth:r/1.65,delay:tune.delay+.055,duration:tune.delay+.22,
+                pulse:()=>{if(!e.dead&&laneDistance(center,e)<=r&&e.z<184)this.hit(e,{...hit,dir:direction(e.x-center.x,a.direction===1?-1:1),
+                  amount:hit.amount*tune.ratio,poise:hit.poise*tune.ratio,launch:undefined,secondary:true,onHit:undefined,
+                  point:{x:e.x,y:e.y,z:e.z+57}});}});
+            }
             // Existing rise (and a fatal hit's cosmetic corpse drift) are not a new launch.
             if(m.launch&&!e.dead&&(e.statuses.juggles||0)>liftsBefore){
               if(p.profession==='paladin')this.classFollows.lift(this.time,a,e);
@@ -1491,6 +1504,19 @@ export class CombatSystem implements CombatPort,Arena {
       pierce:2+qi,power:1.42+amount*.85+qi*.18,poiseDamage:36+amount*18,color:'#8addca'});
     const m=castMotion(s.id,s.name,.105,.09,.20);m.family='heavy';m.travel=16;
     const a=this.begin(m,gather.direction,s);a.charge=amount;a.refundsOnHit=charged;
+  }
+  cleanse(target:ActorViewState):boolean{
+    if(target!==this.player||target.dead)return false;
+    const curse=['burn','ignited','igniteNext','slow','slowPower','frozen','shocked','shockDelay','frostBuildup','fireBuildup','lightningBuildup',
+      'fireStacks','frostStacks','lightningStacks','skillFrost','skillFrostTime','fanWingFrost','ensnared'] as const;
+    let removed=false;
+    for(const key of curse){
+      if(!(target.statuses[key]>0))continue;
+      target.statuses[key]=0;removed=true;
+    }
+    if(this.burns.delete(target.uid))removed=true;
+    if(this.frost.delete(target))removed=true;
+    return removed;
   }
   private applyFrost(target:ActorViewState,strength:number,skill:boolean){
     let frost=this.frost.get(target);

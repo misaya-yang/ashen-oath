@@ -1,3 +1,4 @@
+import {hasDisciplineNormal} from './contactBodyInk';
 import {impactLabelFactory,colorImpactLabel,type ImpactLabel} from './impactNumberFont';
 import Phaser from 'phaser';
 import {CAST_AND_QUAKE_PAINT,castAndQuakeFrames} from './paintedProjectiles';
@@ -495,7 +496,7 @@ export class ImpactVfxPool {
     const z = e.z ?? 0;
     const py = y - z;
     const dir = (e.dir ?? 1) >= 0 ? 1 : -1;
-    const connectedBody=e.data?.bodyArt===true||!!e.shieldStroke;
+    const connectedBody=e.data?.bodyArt===true||!!e.shieldStroke||hasDisciplineNormal(e.moveId);
 
     // 1. Callouts (Poise Break / Parry / Phase)
     if (e.type === 'message' && e.kind === 'poise-break') {

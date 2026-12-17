@@ -10,8 +10,8 @@ import {professionSocket} from '../animation/skillVaultArt';
 const TRI_ELEMENTS: readonly Element[] = ['fire', 'frost', 'lightning'];
 const crystalline=(skill:SkillDefinition)=>skill.style==='crystal-lock';
 const holdingTime=(skill:SkillDefinition)=>crystalline(skill)?.42:.28;
-const readCastSocket=(p:ActorViewState,dir:Direction,stage:'star'|'beam'|'lane'):Vec3=>{
-  const fields=stage==='lane'?professionSocket('elementalist_normal_1'):
+const readCastSocket=(p:ActorViewState,dir:Direction,stage:'star'|'beam'|'lane'|'rail'):Vec3=>{
+  const fields=stage==='lane'||stage==='rail'?professionSocket(stage==='rail'?'elementalist_adv_3':'elementalist_normal_1'):
     stage==='beam'?mageReleaseSocket('mage_prism','compact'):mageReleaseSocket('mage_spark','compact');
   return {x:p.x+dir*(fields?.x??39),y:p.y,z:p.z+(fields?.z??61)};
 };
@@ -381,7 +381,7 @@ export class BodyArtRunner {
         if(rail)stream.depthAim=clamp(stream.depthAim+moveY*dt*3.3,-1,1);
         while(stream.beat<n&&st.elapsed+1e-6>=stream.at+stream.beat*interval){
           const first=stream.beat===0,final=++stream.beat===n,split=rail?(final?.54:(.46/Math.max(1,n-1))):1;
-          const origin=readCastSocket(p,dir,rail?'lane':'beam');
+          const origin=readCastSocket(p,dir,rail?'rail':'beam');
           // Height/endpoint belong to the released pulse, not the caster's
           // later pose. Damage and the visible path share these two anchors.
           const range=Math.min(st.skill.range??520,Math.max(1,(dir>0?arena.width-18-origin.x:origin.x-18)));

@@ -17,7 +17,7 @@ interface Score {
 const scores: Record<ProfessionId,Score> = {
   paladin:{
     // Short cut, cross-body reverse, low thrust, rising cut, wheel, downstroke.
-    chain:[[7,0,9,7],[0,1,13,6],[7,2,10,0],[9,3,14,7],[1,4,10,0],[14,5,9,7,6]],
+    chain:[[7,0,9,7],[1,10,13,6],[7,2,10,0],[9,3,14,7],[1,4,10,0],[14,5,9,7,6]],
     arts:[[9,8,3],[6,9,0],[1,[10,4],7],[7,[11,2,11],5],[8,12,5],[6,[13,15],0],[7,14,7],
       [14,[15,15,3,1,4,13,3,15,5,12],7]],
     charge:[6,9,5],channel:[7,6],
@@ -38,14 +38,14 @@ const scores: Record<ProfessionId,Score> = {
   },
   priest:{
     // Circle the censer, pull it back low, lift from the knees, then drive down.
-    chain:[[4,14,0,7],[7,0,1,4],[0,2,11,7],[15,3,8,0,6]],
+    chain:[[4,14,0,7],[7,0,1,4],[0,2,11,7],[15,3,8,0]],
     arts:[[6,8,3],[7,9,1],[5,[10,10,4],7],[4,11,7],[6,12,8],[4,13,7],
       [7,[5,14,1,5,14,1,5,14,1,5],4],[6,[15,15,12,3,6,8,15,12,3,8],7]],
     charge:[6,8,3],channel:[7,6],
   },
   elementalist:{
     // Palm spark, two-finger frost, high lightning release, open-hand star.
-    chain:[[6,1,7,0],[0,2,0,4],[4,3,2,0],[6,7,5,0]],
+    chain:[[6,0,8,4],[0,2,0,4],[4,3,2,0],[6,7,5,0]],
     arts:[[6,8,1],[4,9,0],[2,10,7],[6,11,7],[0,12,4],[4,13,1],[5,14,0],
       [6,[15,15,8,9,10,11,12,15,11,7],6]],
     charge:[6,13,1],channel:[0,6],
@@ -86,6 +86,8 @@ const cast=new Map<string,Clip>();
 const commonCasts=new Map<string,Clip>();
 const cells={} as Record<ProfessionId,FrameModel[]>;
 const heavy={} as Record<ProfessionId,Clip>;
+const contactArt=new Map<string,{lead:ReturnType<typeof contactSockets>;head:ReturnType<typeof contactSockets>;follow:ReturnType<typeof contactSockets>} >();
+export const disciplineFollowFrame=.52;
 for(const job of Object.values(PROFESSIONS)){
   const id=job.id,score=scores[id];
   // Tuples register foot, visible pixel height, display height, hand and tip.
@@ -101,6 +103,7 @@ for(const job of Object.values(PROFESSIONS)){
   job.chain.forEach((move,i)=>{
     const [draw,contact,follow,settle,load]=score.chain[i];
     cast.set(move.id,{...clip([draw,[contact,follow],settle]),normal:true,load:load===undefined?undefined:frames[load]});
+    contactArt.set(move.id,{lead:contactSockets(frames[draw]),head:contactSockets(frames[contact]),follow:contactSockets(frames[follow])});
   });
   job.skills.forEach((move,i)=>cast.set(move.id,clip(score.arts[i],move.effect==='profession-shield')));
   for(const [move,track] of Object.entries(commonTracks[id]))commonCasts.set(id+'/'+move,clip(track));
@@ -114,8 +117,16 @@ for(const job of Object.values(PROFESSIONS)){
 
 }
 
+export function professionContactFrames(moveId:string){
+  return contactArt.get(moveId);
+}
+function contactSockets(f:FrameModel){
+  return {handX:(f.hand[0]-f.origin[0])*f.scale,handZ:(f.origin[1]-f.hand[1])*f.scale,
+    tipX:(f.tip[0]-f.origin[0])*f.scale,tipZ:(f.origin[1]-f.tip[1])*f.scale};
+}
+
 export function professionSocket(moveId:string):{x:number;z:number}|undefined {
-  const frame=cast.get(moveId)?.active[0];
+  const frame=moveId==='elementalist_adv_3'?cells.elementalist[1]:cast.get(moveId)?.active[0];
   if(!frame)return;
   return {x:(frame.emit[0]-frame.origin[0])*frame.scale,z:(frame.origin[1]-frame.emit[1])*frame.scale};
 }
@@ -137,7 +148,7 @@ export function skillVaultFrame(actor:ActorViewState):FrameModel|undefined {
       }
       if(action.kind==='body-grab')return frames[t<.09?6:t<.28?12:t<.38?15:9];
       if(action.kind==='steerable-chain')return frames[t<.15?14:5];
-      if(action.kind==='hold-release')return frames[action.phase==='recovery'?1:13];
+      if(action.kind==='hold-release')return frames[action.phase==='recovery'?6:action.elapsed>=.20&&actor.charge===0?1:13];
     }
     if(action.kind==='body-grab'){
       const [,strike,carry]=poses.chain[0];
@@ -177,7 +188,11 @@ export function skillVaultFrame(actor:ActorViewState):FrameModel|undefined {
     }
     // The first active frame is the authored contact (and cast emitter).
     // The outgoing cel is visible before a light-to-light link can open.
-    if(action.phase!=='recovery')return sinceContact<Math.min(.043,action.active*.6)?track.active[0]:track.active[1];
+    if(action.phase!=='recovery'){
+      const u=sinceContact/Math.max(.001,action.active);
+      if(job==='priest'&&action.id==='priest_normal_4'&&u<.30)return track.draw;
+      return u<disciplineFollowFrame?track.active[0]:track.active[1];
+    }
     return sinceContact-action.active<.034?track.active[1]:track.settle;
   }
   if(action.phase==='startup')return track.draw;

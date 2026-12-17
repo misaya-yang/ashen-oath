@@ -22,10 +22,10 @@ const strikes:Readonly<Record<string,Cue>>={
   air_3:['rupture','cut',149],sword_heavy:['arc','cut',185],
   ashen_step:['tide','rush',166],grave_dive:['rupture','cut',191],root_shatter:['rupture','cut',184],
   silent_wheel:['tide','cut',186],sun_fall:['verdict','rise',214],sword_comet:['arc','cut',170],
-  aux_heel_quake:['rupture','cut',192],paladin_normal_6:['arc','cut',182],paladin_charge:['phoenix','rush',176],
-  assassin_normal_5:['shadowCut','cut',152],assassin_flurry:['shadowCut','rush',147],
+  aux_heel_quake:['rupture','cut',192],paladin_charge:['phoenix','rush',176],
+  assassin_flurry:['shadowCut','rush',147],
   guardian_ram:['shield','rush',159],
-  priest_normal_4:['rupture','cut',174],priest_shoulder:['phoenix','rush',150],
+  priest_shoulder:['phoenix','rush',150],
   elementalist_normal_4:['stars','muzzle',132],
 };
 const fields:Readonly<Record<string,Cel>>={
@@ -419,6 +419,11 @@ export class SkillSpectacle {
       return true;
     }
     if(event.type==='zone'&&(event.phase==='pulse'||event.phase==='burst')){
+      if(event.kind==='sanctuary-cleansing'){
+        this.add('verdict',x,y-33,52,83,.26,.68,dir,aboveActors,0,0,-18,.13);
+        return true;
+      }
+      if(event.kind==='shadow-pinline'||event.kind==='shield-pressure')return true;
       const reaction=event.kind==='shatter'||event.kind==='steam';
       if(profile?.arrival&&!reaction&&this.terrain(event,profile,x,event.kind==='burst'?y:ground,dir))return true;
       if(event.kind==='rupture'&&heavyQuakes.has(id)){
