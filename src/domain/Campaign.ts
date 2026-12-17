@@ -843,15 +843,30 @@ export class Campaign {
     if(surveyAtDeparture(r.dungeon,this.state.flags))paths.push('survey');
     return paths;
   }
-  retryRun(difficulty?:Difficulty,itinerary?:StoryItinerary):boolean{
+  vaultReplayScouts(difficulty:Difficulty){
+    const st=this.state,r=st.run;
+    if(st.route!=='results'||r?.delve?.mode!=='dungeon'||st.result?.reason!=='victory')return [];
+    const next=this.prepareDelve('dungeon');
+    if(next.mode!=='dungeon')return [];
+    const base=next.patrol??0;
+    return ([base,(base+1)%3] as const).map(value=>{
+      const patrol=value as 0|1|2;
+      const route=delveDungeon({...next,patrol},r.origin,difficulty);
+      const watch=route.rooms.find(room=>room.march);
+      return {patrol,title:watch?.name??'披铁守庭',hint:watch?.feature??''};
+    });
+  }
+  retryRun(difficulty?:Difficulty,itinerary?:StoryItinerary,patrol?:0|1|2):boolean{
     const run=this.state.run;
     const nextDiff=difficulty??run?.difficulty;
     if(!run||this.state.route!=='results'||!this.canEnter(run.dungeon)||!nextDiff||!content.difficulties[nextDiff])return false;
     if(itinerary&&!this.retryItineraries().includes(itinerary))return false;
+    if(patrol!==undefined&&!this.vaultReplayScouts(nextDiff).some(choice=>choice.patrol===patrol))return false;
     // Validate before clearing the result, and save only the new run.
     this.arriveAtExpeditionOrigin(run);
     if(run.delve){
-      const next=run.delve.mode==='daily'?run.delve:this.prepareDelve(run.delve.mode);
+      const prepared=run.delve.mode==='daily'?run.delve:this.prepareDelve(run.delve.mode);
+      const next=prepared.mode==='dungeon'&&patrol!==undefined?{...prepared,patrol}:prepared;
       return this.startExpedition(delveDungeon(next,run.origin,nextDiff),delveDifficulty(next.mode,nextDiff),next);
     }
     return this.startExpedition(content.dungeons[run.dungeon],nextDiff,undefined,itinerary??(run.surveyEdition?'survey':undefined));

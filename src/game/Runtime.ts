@@ -230,7 +230,7 @@ class Runtime {
   this.openPanel('skills','retry-prep');return true;
  }
  returnTown(){if(this.canLeaveResults()&&this.campaign?.returnTown()){this.view.screen='play';this.navigate('Town');}}
- retry(difficulty?:Difficulty,itinerary?:StoryItinerary){if(this.canLeaveResults()&&this.campaign?.retryRun(difficulty,itinerary)){this.view.screen='play';this.navigate('Dungeon');}}
+ retry(difficulty?:Difficulty,itinerary?:StoryItinerary,patrol?:0|1|2){if(this.canLeaveResults()&&this.campaign?.retryRun(difficulty,itinerary,patrol)){this.view.screen='play';this.navigate('Dungeon');}}
  canFinishRootImprintTrial(){
   const panel=this.view.panels.at(-1);
   return this.sceneName==='Dungeon'&&this.view.screen==='play'&&!this.transitioning&&!this.training&&this.view.focused&&

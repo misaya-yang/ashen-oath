@@ -137,3 +137,26 @@ it('returns a rescued first-expedition hero to the Keeper, not Xiaohe’s reply'
  const distance=(x:number,y:number)=>Math.hypot(p.x-x,1.32*(p.y-y));
  expect(distance(keeper.x,keeper.y)).toBeLessThan(distance(keeper.x-62,keeper.y+2));
 });
+
+it('offers two distinct known guards on the second outing without changing its seed or paying twice',()=>{
+ const source=Campaign.newGame('swordsman','standard',null);
+ expect(source.enterDelve('dungeon')).toBe(true);
+ settleVault(source);
+ const old=structuredClone(source.state);
+ const previews=source.vaultReplayScouts('standard');
+ expect(new Set(previews.map(p=>p.title)).size).toBe(2);
+ expect(previews.every(p=>p.hint.length>0)).toBe(true);
+ expect(source.state).toEqual(old);
+ const routes=previews.map(choice=>{
+  const c=new Campaign(structuredClone(old),null);
+  expect(c.retryRun('standard',undefined,choice.patrol)).toBe(true);
+  const current=c.state.run!.delve!;
+  expect(current).toMatchObject({patrol:choice.patrol});
+  expect(c.currentDungeon()!.rooms[1].name).toEqual(choice.title);
+  expect(c.state.runes).toEqual(old.runes);
+  expect(c.state.run!.earned).toEqual({xp:0,runes:0,sp:0,drops:{}});
+  expect(readDelve(current)).toEqual(current);
+  return current.seed;
+ });
+ expect(routes[0]).toBe(routes[1]);
+});

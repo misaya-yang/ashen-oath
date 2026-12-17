@@ -17,6 +17,7 @@ parser.add_argument('--direct',action='store_true',help='Exercise the isolated t
 parser.add_argument('--difficulty',choices=['explore','standard','challenge'],default='explore')
 parser.add_argument('--require-vault-art', action='store_true')
 parser.add_argument('--expected-build')
+parser.add_argument('--scouted-replay',type=int,choices=[0,1])
 parser.add_argument('--enemy-stress', action='store_true')
 parser.add_argument('--require-specialist-art', action='store_true')
 parser.add_argument('--restart-before-entry', type=int, choices=(0,1,2), default=0,
@@ -482,10 +483,27 @@ def run(browser, receipt):
         page.locator('#delve-difficulty').select_option(args.difficulty)
         if args.touch:receipt['touchEmbark']=target_size(page.locator('#enterDelve'))
         act('#enterDelve')
+    elif args.scouted_replay is not None:
+        scouts=page.locator('[data-vault-replay-patrol]')
+        assert scouts.count()==2
+        choices=[scouts.nth(i).inner_text() for i in range(2)]
+        assert len(set(choices))==2
+        opt=scouts.nth(args.scouted_replay)
+        patrol=int(opt.get_attribute('data-vault-replay-patrol'))
+        if args.touch:opt.tap()
+        else:opt.click()
+        assert opt.get_attribute('aria-pressed')=='true'
+        assert page.locator('[data-vault-replay-hint]').inner_text()
+        receipt['scout']={'titles':choices,'chosen':patrol,'title':choices[args.scouted_replay]}
+        screenshot('scout-choice')
+        if args.touch:retry.tap()
+        else:retry.click()
     elif args.touch:retry.tap()
     else:retry.click()
     page.wait_for_function("window.__ASHEN__.snapshot().scene==='Dungeon'")
     replay=page.evaluate(READ_REPLAY)
+    if args.scouted_replay is not None:
+        assert page.evaluate("window.__ASHEN__.snapshot().campaign.run.delve.patrol")==receipt['scout']['chosen']
     assert replay['room']=='vault-1' and replay['result'] is None,replay
     assert replay['id']!=win_state['id'] and replay['seed']!=win_state['seed'],replay
     for key in ('difficulty','profession','rewards','records'):

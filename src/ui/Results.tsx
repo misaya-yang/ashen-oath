@@ -23,6 +23,7 @@ const cue:CSSProperties={margin:'3px 0 8px',fontSize:11,lineHeight:1.55,color:'v
 export function Results({view}:{view:UiState}){
  const r=view.campaign?.result,c=runtime.campaign;
  const [itinerary,setItinerary]=useState<StoryItinerary>();
+ const [patrol,setPatrol]=useState<0|1|2>();
  const [retryDiff,setRetryDiff]=useState<Difficulty|null>(null);
  const heading=useRef<HTMLHeadingElement>(null);
  useEffect(()=>{
@@ -41,6 +42,8 @@ export function Results({view}:{view:UiState}){
  const trial=c.isRootImprintTrialReceipt();
  const recovered=gearFromRun(c.state.gear,r.runId);
  const vaultWin=won&&r.delve?.mode==='dungeon';
+ const scouts=vaultWin&&paths.retryAllowed?c.vaultReplayScouts(pickedDiff):[];
+ const activeScout=scouts.find(s=>s.patrol===patrol)??scouts[0];
  const vaultRecord=vaultClearForResult(c.state,r);
  // A revisit only tells a new rescue if this run actually brought Xiaohe home.
  const rootReplay=won&&d.id==='rootcourt'&&!r.first;
@@ -94,6 +97,10 @@ export function Results({view}:{view:UiState}){
     <div style={choice}>
      <div id="result-retry-cue" data-result-retry-note>
       <strong>{paths.retry.title}</strong><p style={cue}>{paths.retry.detail}</p>
+      {scouts.length>0&&<div className="retry-paths" role="group" aria-label="下趟守军路线">
+       {scouts.map(s=><button key={s.patrol} type="button" data-vault-replay-patrol={s.patrol} aria-pressed={activeScout?.patrol===s.patrol} onClick={()=>setPatrol(s.patrol)}>{s.title}</button>)}
+      </div>}
+      {activeScout&&<p data-vault-replay-hint style={cue}>{activeScout.hint}</p>}
       {paths.retryAllowed&&routes.length>1&&<div className="retry-paths" role="group" aria-label="再战行程">
        {routes.map(route=><button type="button" key={route} aria-pressed={route===pickedRoute}
         onClick={()=>setItinerary(route)}>{route==='survey'?'沿途调查':'回程追猎'}</button>)}
@@ -104,7 +111,7 @@ export function Results({view}:{view:UiState}){
        </select>
       </label>:null}
      </div>
-     <button id="retryDungeon" className={vaultWin?'primary result-route-button':'result-route-button'} aria-describedby="result-retry-cue" disabled={!paths.retryAllowed} onClick={()=>runtime.retry(pickedDiff,pickedRoute)}>{vaultWin?'再闯地窟':'再次挑战'}</button>
+     <button id="retryDungeon" className={vaultWin?'primary result-route-button':'result-route-button'} aria-describedby="result-retry-cue" disabled={!paths.retryAllowed} onClick={()=>runtime.retry(pickedDiff,pickedRoute,activeScout?.patrol)}>{vaultWin?'再闯地窟':'再次挑战'}</button>
     </div>
    </footer>
   </div>
