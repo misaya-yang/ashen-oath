@@ -1,6 +1,6 @@
 // Cast notes belong to the attack, never the target: an empty cast still has a
 // release, while contact, guard and break have their own simulation receipts.
-import type {CombatEvent} from '../../shared/types';
+import type {CombatEvent,ShieldStroke} from '../../shared/types';
 type Tone=readonly [from:number,to:number,seconds:number,gain:number,wave:OscillatorType,delay?:number];
 type Sweep=readonly [from:number,to:number,seconds:number,gain:number,quality:number];
 export type CombatCue=Readonly<{tones?:readonly Tone[];sweep?:Sweep}>;
@@ -100,10 +100,29 @@ const hands:Readonly<Record<string,CombatCue>>={
   guardian:{sweep:[833,293,.086,.187,1.23],tones:[[253,114,.104,.126,'triangle']]},
   priest:{sweep:[1535,329,.107,.165,1.79],tones:[[467,147,.136,.116,'triangle',.024]]},
 };
+const shieldContacts:Readonly<Record<ShieldStroke,CombatCue>>={
+  drive:{sweep:[695,219,.076,.147,1.23],tones:[[284,104,.11,.13,'triangle']]},
+  brace:{sweep:[985,345,.076,.12,1.65],tones:[[432,348,.12,.118,'triangle'],[893,821,.10,.049,'sine',.018]]},
+  lift:{sweep:[480,1080,.079,.099,1.2],tones:[[258,519,.105,.106,'triangle']]},
+  drop:{sweep:[485,145,.145,.168,1.31],tones:[[182,58,.167,.143,'triangle']]},
+  fist:{sweep:[375,180,.061,.10,1.07],tones:[[206,83,.074,.075,'sine']]},
+};
+const shieldMotion:Readonly<Record<ShieldStroke,CombatCue>>={
+  drive:{sweep:[740,370,.079,.055,1.2]},
+  brace:{sweep:[583,461,.057,.064,1.10]},
+  lift:{sweep:[375,645,.094,.065,1.30]},
+  drop:{sweep:[475,181,.12,.067,1.35]},
+  fist:{sweep:[590,339,.060,.042,1.10]},
+};
+export function shieldFoley(e:CombatEvent):CombatCue|undefined{
+  return e.actorId==='player'&&e.type==='action'&&e.phase==='strike'&&e.shieldStroke
+    ?shieldMotion[e.shieldStroke]:undefined;
+}
 export function normalContactCue(e:CombatEvent):CombatCue|undefined{
   if(e.type!=='hit'||e.actorId!=='player'||!e.moveId||!e.targetId||e.targetId==='player'||
      typeof e.amount!=='number'||!(e.amount>0)||!Number.isFinite(e.amount)||e.data?.secondary||
      e.data?.blocked||e.data?.impact==='guard'||e.data?.impact==='break'||e.data?.earnedBreak)return;
+  if(e.shieldStroke)return shieldContacts[e.shieldStroke];
   const split=e.moveId.indexOf('_normal_');
   if(split===-1)return;
   const hand=e.moveId.slice(0,split);

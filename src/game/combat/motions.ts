@@ -1,3 +1,5 @@
+import type {ShieldStroke} from '../../shared/types';
+
 export type Intent = 'execute' | 'light' | 'heavy' | 'skill' | 'jump' | 'dodge' | 'parry' | 'drink';
 export const CHARGE_SECONDS=.82, CHARGED_RATIO=.40/CHARGE_SECONDS, CHARGE_BRANCH_SECONDS=.08;
 export type MotionFamily = 'light' | 'heavy' | 'cast' | 'defense' | 'drink' | 'charge';
@@ -8,7 +10,7 @@ export interface Motion {
   startup: number; active: number; recovery: number;
   reach: number; lane: number; travel: number; power: number; poise: number; knock: number;
   waveHeight?:number;
-  blade?: BladeShape; contact?:'shield'|'hammer'; unarmed?:true; launch?: number; slam?: boolean; landing?: boolean; heavyContact?: boolean;
+  blade?: BladeShape; shieldStroke?:ShieldStroke; contact?:'shield'|'hammer'; unarmed?:true; launch?: number; slam?: boolean; landing?: boolean; heavyContact?: boolean;
 }
 const authored = (id: string, name: string, blade: BladeShape, startup: number, active: number,
   recovery: number, reach: number, lane: number, travel: number, power: number, poise: number, knock: number,
@@ -48,10 +50,10 @@ export function rootAt(m:Motion,elapsed:number,windBack=0):number{
   if(!m.travel)return 0;
   // The short A/D+I thrust carries its blade through the advance, rather
   // than spending its reach walking past a close target before steel is live.
-  const press=m.id==='sword_lunge'?.32:m.id==='moon_thrust'||m.id==='ashen_step'?.08:m.blade==='thrust'?.82:m.blade==='heavy'?.26:.58;
+  const press=m.shieldStroke==='drive'?.40:m.shieldStroke==='brace'?.12:m.shieldStroke==='lift'?.24:m.shieldStroke==='drop'?.10:m.shieldStroke==='fist'?.26:m.id==='sword_lunge'?.32:m.id==='moon_thrust'||m.id==='ashen_step'?.08:m.blade==='thrust'?.82:m.blade==='heavy'?.26:.58;
   if(elapsed<m.startup){
     const t=clamp(elapsed/Math.max(.001,m.startup),0,1);
-    const ordinary=m.travel*(press*t*t-(m.blade==='heavy'?.09:0)*Math.sin(t*Math.PI));
+    const ordinary=m.travel*(press*t*t-(m.blade==='heavy'||m.shieldStroke==='drop'?.09:0)*Math.sin(t*Math.PI));
     if(!windBack)return ordinary;
     const u=t<.42?t/.42:(1-t)/.58;
     // Load the heel before the downstroke. The added offset is gone before

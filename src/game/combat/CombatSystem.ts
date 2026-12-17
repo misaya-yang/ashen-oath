@@ -941,9 +941,14 @@ export class CombatSystem implements CombatPort,Arena {
       const weapon=p.profession==='guardian'?'shield':p.profession==='priest'?'hammer':undefined;
       if(weapon)m={...m,contact:weapon};
     }
-    if(m.contact==='shield'&&p.statuses.shieldAway>0){
-      const guardian=PROFESSION_RULES.guardian;
-      m={...m,unarmed:true,reach:m.reach*guardian.unarmedReach,travel:m.travel*guardian.unarmedTravel};
+    if(m.contact==='shield'&&!m.waveHeight){
+      const shieldStroke=m.shieldStroke??(m.blade==='rise'?'lift':m.blade==='heavy'||m.blade==='fall'?'drop':'drive');
+      m={...m,blade:undefined,shieldStroke};
+      if(p.statuses.shieldAway>0){
+        const guardian=PROFESSION_RULES.guardian;
+        m={...m,shieldStroke:'fist',unarmed:true,reach:m.reach*guardian.unarmedReach,travel:m.travel*guardian.unarmedTravel,
+          launch:undefined,slam:undefined,heavyContact:undefined};
+      }
     }
     const a:Action={motion:m,age:0,startedAt:this.time,direction:dir,start:foot(p),target:target?foot(target):{x:clamp(p.x+dir*Math.min(spell?.range??m.reach,240),38,this.width-38),y:p.y,z:0},
       ...(wasCancelled?{cancelled:true}:{}),hit:false,released:false,beat:0,hitIds:new Set(),previousSweep:-1,charge:0,releaseRequested:false,spell,rank:spell?this.book.skills[spell.id]||1:1,
@@ -951,7 +956,7 @@ export class CombatSystem implements CombatPort,Arena {
     this.current=a;
     if(this.config.training)this.castNames.set(m.id,m.name);
     this.emit('action',{...foot(p),actorId:p.uid,moveId:m.id,kind:m.family,phase:'start',dir,text:m.name,duration:lengthOf(m),
-      targetX:a.target.x,targetY:a.target.y,element:spell?.element??(p.classId==='mage'?'arcane':'sword'),data:{startup:m.startup,active:m.active,recovery:m.recovery}});
+      targetX:a.target.x,targetY:a.target.y,shieldStroke:m.shieldStroke,element:spell?.element??(p.classId==='mage'?'arcane':p.profession==='guardian'?'physical':'sword'),data:{startup:m.startup,active:m.active,recovery:m.recovery}});
     return a;
   }
   private beginNormal(m:Motion,dir:Direction,nextStage:number,art?:SkillDefinition){
@@ -1276,7 +1281,7 @@ export class CombatSystem implements CombatPort,Arena {
       // Real horizontal input still commits to a drive-through, as do all other thrusts.
       const checkedStep=m.id==='ground_3'&&(!mx||a.chargeY!==0);
       const plantedMoon=m.id==='moon_thrust'&&a.start.z<=1&&a.chargeY>0&&!a.chargeX;
-      if(advance>0&&p.z<1&&m.blade&&(m.blade!=='thrust'||checkedStep||plantedMoon)&&m.id!=='sword_draw'){
+      if(advance>0&&p.z<1&&(m.shieldStroke||m.blade&&(m.blade!=='thrust'||checkedStep||plantedMoon))&&m.id!=='sword_draw'){
         // A planted cut finishes at the near side of a solid body. A lunge,
         // dodge, deliberate walk or lane change can still cross through it.
         for(const e of this.enemies){
@@ -1320,7 +1325,7 @@ export class CombatSystem implements CombatPort,Arena {
         p.y=clamp(p.y+Math.sign(a.chargeY)*42*(step(a.age)-step(before)),332,566);
       }
       if(a.age>=end&&this.turn&&this.turn!==p.dir){p.dir=this.turn;p.statuses.turn=.09;this.turn=0;}
-      speed*=m.family==='charge'?(this.book.classId==='mage'?.42:.21):m.blade?(a.age<end?.19:.47):
+      speed*=m.family==='charge'?(this.book.classId==='mage'?.42:.21):m.blade||m.shieldStroke?(a.age<end?.19:.47):
         m.family==='defense'||m.family==='drink'?.10:m.id==='meridian'||m.id==='sun_needle'||m.id==='falling_sun'?.18:this.book.classId==='mage'?.64:.38;
       if(m.id==='dodge'){
         const dx=a.chargeX,dy=a.chargeY,n=Math.hypot(dx,dy)||1;
@@ -1357,12 +1362,12 @@ export class CombatSystem implements CombatPort,Arena {
       }
       // The chain now paints contact on its first active frame. The separate
       // neutral heavy still has its own overhead commitment key.
-      const strikeAge=m.startup+m.active*downstrokeCommit(m.id);
+      const strikeAge=m.startup+m.active*(m.shieldStroke?0:downstrokeCommit(m.id));
       const due=a.age+.000001>=strikeAge&&(!m.landing||p.z<=0);
       if(due&&!a.released&&m.family!=='charge'){
         a.released=true;
-        if(!isBodyArt(a.spell?.effect)&&!(m.id==='boss_execute'&&a.spell))this.emit('action',{...foot(p),actorId:p.uid,moveId:m.id,phase:'strike',kind:a.spell?.effect??m.blade??m.family,
-          dir:a.direction,targetX:a.target.x,targetY:a.target.y,element:a.spell?.element??(p.classId==='mage'?'arcane':'sword'),heavy:m.family==='heavy'||m.heavyContact});
+        if(!isBodyArt(a.spell?.effect)&&!(m.id==='boss_execute'&&a.spell))this.emit('action',{...foot(p),actorId:p.uid,moveId:m.id,phase:'strike',kind:a.spell?.effect??(m.shieldStroke?'shield-'+m.shieldStroke:m.blade??m.family),
+          dir:a.direction,targetX:a.target.x,targetY:a.target.y,shieldStroke:m.shieldStroke,element:a.spell?.element??(p.classId==='mage'?'arcane':p.profession==='guardian'?'physical':'sword'),heavy:m.family==='heavy'||m.heavyContact});
         if(m.family==='drink'){
           if(p.flasks>0&&p.hp<p.maxHp){this.foes.notePlayer('heal',this.time);p.flasks--;const gain=Math.min(p.maxHp-p.hp,p.maxHp*(.60+(this.book.passives.flaskBonus||0)));p.hp+=gain;p.cooldowns.heal=.82;
             p.invulnerable=Math.max(p.invulnerable,.15);
@@ -1398,7 +1403,7 @@ export class CombatSystem implements CombatPort,Arena {
           if(wall){if(p.statuses.ward>priorWard)this.classFollows.openWard(this.time,a.spell.duration??4);else this.classFollows.retireWard();}
         }
       }
-      if(a.released&&(m.blade||a.spell?.effect==='dash')&&a.previousSweep<1){
+      if(a.released&&(m.blade||m.shieldStroke||a.spell?.effect==='dash')&&a.previousSweep<1){
         const progress=clamp((a.age-m.startup)/Math.max(.001,m.active),0,1);
         const previous=Math.max(0,a.previousSweep),delta=a.age-before;
         const footAt=(fraction:number)=>between(p.previous,p,delta>0?clamp((m.startup+fraction*m.active-before)/delta,0,1):1);
@@ -1449,11 +1454,11 @@ export class CombatSystem implements CombatPort,Arena {
       // Only the already-paid grounded confirmation upgrades this Q to heavy contact.
       // Expose that choice to the pose sampler; it doesn't add any contact or action.
       const variant=m.id==='cinder_slash'&&m.heavyContact?'cinder-confirm':a.variant;
-      p.action={id:m.id,name:m.name,kind:a.spell?.effect??m.family,...(isBodyArt(a.spell?.effect)&&a.spell?.style?{style:a.spell.style}:{}),phase,...(m.landing?{landsFromAir:true as const}:{}),...(variant?{variant}:{}),elapsed:a.age,duration,startup:m.startup,active:m.active,recovery:m.recovery,dir:a.direction,hit:a.hit,progress:clamp(a.age/duration,0,1)};
+      p.action={id:m.id,name:m.name,kind:a.spell?.effect??(m.shieldStroke?'shield-'+m.shieldStroke:m.family),...(m.shieldStroke?{shieldStroke:m.shieldStroke}:{}),...(isBodyArt(a.spell?.effect)&&a.spell?.style?{style:a.spell.style}:{}),phase,...(m.landing?{landsFromAir:true as const}:{}),...(variant?{variant}:{}),elapsed:a.age,duration,startup:m.startup,active:m.active,recovery:m.recovery,dir:a.direction,hit:a.hit,progress:clamp(a.age/duration,0,1)};
       if(this.awakening?.action===a)p.action.awakeningTick=this.awakening.tick;
       const actionPose:ActorPose=m.family==='charge'?'charge':m.family==='heavy'?'heavy':m.id==='dodge'||m.id==='mage_blink'?'dodge':
         m.family==='defense'||a.spell?.effect==='ward'||a.spell?.effect==='counter'?'guard':
-        this.book.classId==='mage'||m.family==='drink'?'cast':m.family==='cast'&&!m.blade?'cast':'attack';
+        this.book.classId==='mage'||m.family==='drink'?'cast':m.family==='cast'&&!m.blade&&!m.shieldStroke?'cast':'attack';
       pose(p,actionPose);
       if(a.age>=duration&&(!m.landing||a.released))this.end();
     }else{
@@ -1739,7 +1744,7 @@ export class CombatSystem implements CombatPort,Arena {
     if(h.sharedImpact)contact.sharedImpact=true;
     if(h.attacker===p&&isBodyArt(h.sourceAction?.spell?.effect))contact.bodyArt=true;
     this.emit('hit',{...point,actorId:h.attacker.uid,targetId:target.uid,moveId:h.move,element:h.element,amount:actual,dir:h.dir,heavy:h.heavy,
-      targetX:target.x,targetY:target.y,...(h.bladeSweep?{bladeSweep:h.bladeSweep}:{}),data:contact});
+      targetX:target.x,targetY:target.y,shieldStroke:!h.secondary&&h.attacker===p?h.sourceAction?.motion.shieldStroke:undefined,...(h.bladeSweep?{bladeSweep:h.bladeSweep}:{}),data:contact});
     h.onHit?.(target,point);
     if(enemy&&!target.statuses.anchor&&!h.secondary){
       if(blocked)target.statuses.guardRecoil=.075;

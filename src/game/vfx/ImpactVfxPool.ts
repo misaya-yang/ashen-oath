@@ -495,7 +495,7 @@ export class ImpactVfxPool {
     const z = e.z ?? 0;
     const py = y - z;
     const dir = (e.dir ?? 1) >= 0 ? 1 : -1;
-    const connectedBody=e.data?.bodyArt===true;
+    const connectedBody=e.data?.bodyArt===true||!!e.shieldStroke;
 
     // 1. Callouts (Poise Break / Parry / Phase)
     if (e.type === 'message' && e.kind === 'poise-break') {

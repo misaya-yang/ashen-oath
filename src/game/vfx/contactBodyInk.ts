@@ -1,11 +1,11 @@
 import type Phaser from 'phaser';
-import type {CombatEvent,Direction,VisualSettings,ZoneViewState} from '../../shared/types';
+import type {CombatEvent,Direction,ShieldStroke,VisualSettings,ZoneViewState} from '../../shared/types';
 
 type Pen=Phaser.GameObjects.Graphics;
-type Role='edge'|'lance'|'dagger'|'shield'|'hammer'|'spell'|'gravity'|'crystal';
+type Role='edge'|'lance'|'dagger'|'shield'|'fist'|'hammer'|'spell'|'gravity'|'crystal';
 interface Ink {
   x:number;y:number;floor:number;dir:Direction;role:Role;
-  age:number;life:number;seed:number;color:number;heavy:boolean;guard:boolean;radius:number;
+  age:number;life:number;seed:number;color:number;heavy:boolean;guard:boolean;radius:number;stroke?:ShieldStroke;
 }
 const palette:Record<string,number>={sword:0xd6e8cf,physical:0xffd493,fire:0xff9d5d,
   frost:0xa8f1ff,lightning:0xe5b1ff,arcane:0xc5b8ff};
@@ -15,7 +15,7 @@ const light=(g:Pen,x:number,y:number,X:number,Y:number,w:number,c:number,a:numbe
 };
 const roleFor=(e:CombatEvent):Role=>
   e.kind==='gravity'?'gravity':e.kind==='crystal-lock'?'crystal':e.actorClass==='mage'?'spell':
-  e.moveId?.startsWith('guardian_')?'shield':e.moveId?.startsWith('priest_')?'hammer':
+  e.shieldStroke==='fist'?'fist':e.shieldStroke||e.moveId?.startsWith('guardian_')?'shield':e.moveId?.startsWith('priest_')?'hammer':
   e.moveId?.startsWith('assassin_')?'dagger':e.moveId?.startsWith('paladin_')?'lance':'edge';
 
 /** Broad swing art used to duplicate a generic crescent, even on a shield.
@@ -26,10 +26,10 @@ export class ContactBodyInk {
   clear(){this.particles.length=0;}
   consume(e:CombatEvent):boolean {
     const handBreak=(e.kind==='crystal-lock'||e.kind==='gravity')&&e.type==='action'&&e.phase==='strike';
-    const bodyHit=e.type==='hit'&&e.data?.bodyArt===true;
+    const bodyHit=e.type==='hit'&&(e.data?.bodyArt===true||!!e.shieldStroke);
     // Even whiffs should not paint a full-size hitspark; the live hand
     // silhouette and authored movement already tell that an action started.
-    const bodyCast=e.type==='action'&&e.data?.bodyArt===true;
+    const bodyCast=e.type==='action'&&(e.data?.bodyArt===true||!!e.shieldStroke);
     if(e.actorId!=='player'||!(bodyHit||handBreak||bodyCast))return false;
     if(!(handBreak||bodyHit)||e.data?.secondary===true||e.x===undefined||e.y===undefined)return true;
     if(bodyHit&&((e.amount??0)<=0||e.data?.sharedImpact===true))return true;
@@ -38,7 +38,7 @@ export class ContactBodyInk {
     if(this.particles.length>=26)this.particles.shift();
     this.particles.push({x:e.x,y:e.y-(e.z??0),floor:e.y,dir:e.dir??1,
       role,age:0,life:handBreak?.26:heavy?.19:.12,seed:e.id,
-      color:palette[e.element??'physical']??palette.physical,heavy,guard:e.data?.blocked===true,radius:e.radius??85});
+      color:palette[e.element??'physical']??palette.physical,heavy,guard:e.data?.blocked===true,radius:e.radius??85,stroke:e.shieldStroke});
     return true;
   }
   draw(air:Pen,ground:Pen,dt:number,settings:VisualSettings):void {
@@ -70,13 +70,31 @@ export class ContactBodyInk {
       // A grounded hammer jolt and rectangular shield compression are
       // readable shapes; neither masquerades as the swordsman's slash.
       if(role==='shield'){
-        const w=4+u*21*r,h=(17+u*16)*r;
-        for(let i=0;i<2;i++){
-          const front=x+d*u*(12+i*10)*r,col=i===0?0xfff1cb:c;
-          light(air,front-d*w,y-h,front,y-h*.65,2.0,col,alpha);
-          light(air,front,y-h*.65,front,y+h*.65,2.0,col,alpha);
-          light(air,front,y+h*.65,front-d*w,y+h,2.0,col,alpha);
+        const stroke=p.stroke??'brace',rise=stroke==='lift',slam=stroke==='drop';
+        const w=(5+u*(stroke==='brace'?14:9))*r,h=(15+u*9)*r;
+        const center=y+(rise?-u*36:slam?u*15:0);
+        for(let i=0;i<(show?2:1);i++){
+          const front=x+d*u*(stroke==='drive'?23:11+i*8)*r+i*d*6,col=p.guard?0xbde9ff:i===0?0xfff1cb:c;
+          const hinge=(rise?.43:slam?-.20:.12)*d;
+          const fade=alpha*(i?.55:1);
+          light(air,front-d*w,center-h,front+hinge*h,center-h*.67,2.2,col,fade);
+          light(air,front+hinge*h,center-h*.67,front-hinge*h,center+h*.67,2.7,col,fade);
+          light(air,front-hinge*h,center+h*.67,front-d*w,center+h,1.9,col,fade);
         }
+        if((slam||stroke==='brace')&&show){
+          const z=(10+u*(slam?37:22))*r,floor=p.floor;
+          const left=x-z,right=x+z,tip=floor+z*.22;
+          light(ground,left,floor,left+z*.60,tip,2,c,alpha*.71);
+          light(ground,left+z*.60,tip,right-z*.60,tip,2,c,alpha*.71);
+          light(ground,right-z*.60,tip,right,floor,2,c,alpha*.71);
+          if(slam){
+            light(ground,x+d*z*.36,floor,x+d*z*.74,tip-3,1.4,0xffe0a9,alpha*.55);
+            light(ground,x-d*z*.09,floor,x-d*z*.62,tip-5,1.4,0xffe0a9,alpha*.50);
+          }
+        }
+      }else if(role==='fist'){
+        air.fillStyle(c,alpha*.68).fillCircle(x+d*5*u,y-1,2+u*3);
+        light(air,x-d*5,y+2,x+d*(9+16*u),y-2,1.7,c,alpha*.73);
       }else if(role==='hammer'){
         const height=(24+u*24)*r,w=(12+u*28)*r;
         light(air,x-w,y-4,x+w,y-4,2.5,c,alpha);
@@ -101,7 +119,7 @@ export class ContactBodyInk {
         light(air,x-d*length*.35,y-length*vs*.35,x+d*length*.50,y+length*vs*.50,1.3,0xfff6d5,alpha);
       }
       if(!show)continue;
-      const count=settings.reducedFlash?3:p.heavy?7:4;
+      const count=role==='fist'?2:settings.reducedFlash?3:p.heavy?7:4;
       for(let i=0;i<count;i++){
         const a=(p.seed%997)*.681+i*2.04,v=(19+(i*23%51))*u*r,dx=Math.cos(a),dy=Math.sin(a);
         const X=x+(dx*.78+d*.28)*v,Y=y+dy*v*.54+14*u*u;

@@ -242,7 +242,7 @@ export class CombatEffects{
     for(const e of events){
       const x=e.x??0,y=e.y??0,z=e.z??0,py=y-z,dir=e.dir??1,h=e.heavy===true,tag=e.element||'physical',col=colorOf(e.color,tag);
       this.vfxPool?.consume(e,this.settings.effects,this.settings.reducedFlash,this.settings.damageNumbers!==false,authoredCast);
-      const bodyReceipt=e.data?.bodyArt===true||(e.type==='action'&&e.phase==='strike'&&(e.kind==='gravity'||e.kind==='crystal-lock'));
+      const bodyReceipt=!!e.shieldStroke||e.data?.bodyArt===true||(e.type==='action'&&e.phase==='strike'&&(e.kind==='gravity'||e.kind==='crystal-lock'));
       const painted=(bodyReceipt&&(this.bodyInk??=new ContactBodyInk()).consume(e))||drawnCarrierEvent(e)||this.skillSpectacle?.consume(e,this.latest?.width??1280,this.settings)===true||
         this.paintedEffects?.consume(e,this.latest,this.settings)===true;
       if(e.type==='phase'&&this.settings.effects){
@@ -1088,10 +1088,25 @@ export class CombatEffects{
       b.age+=dt;
     }
   }
+  private drawShield(a:ActorViewState):void{
+    const act=a.action,stroke=act?.shieldStroke;
+    if(!act||!stroke||stroke==='fist'||act.phase!=='active'||a.statuses.shieldAway>0)return;
+    const rig=actorGeometry(this.scene,a.uid),tip=rig?.inkSockets?.tip??rig?.tip;
+    if(!tip)return;
+    const t=cap((act.elapsed-act.startup)/act.active),alpha=(1-t)*.78*(this.settings.reducedFlash?.68:1);
+    const tilt=stroke==='lift'?-.54:stroke==='drop'?.47:stroke==='brace'?.15:0;
+    const h=stroke==='drop'?20:27,d=act.dir,front=tip.x+d*3,y=tip.y;
+    // A bevel stays on the shield itself; it is not a free-floating arc.
+    const corner={x:front-d*(7+tilt*h),y:y-h*.59},top={x:front-d*tilt*h,y:y-h*.37},
+      bottom={x:front+d*tilt*h,y:y+h*.43},heel={x:front+d*(tilt*h-6),y:y+h*.61};
+    this.ink.fillStyle(0x9ed7e9,.13*alpha);
+    polygon(this.ink,[corner,top,bottom,heel]);
+    light(this.ink,[corner,top,bottom,heel],2.35,0xffecc6,alpha);
+  }
   private drawBlade(a:ActorViewState):void{
     const act=a.action,motion=a.classId!=='mage'&&act?bladeForMove(act.id):undefined;
     const normal=act&&normalBladeStyle(act.id);
-    if(!act||act.id==='heel_break'||!motion?.blade||(act.phase!=='active'&&!(normal&&act.phase==='startup'))){this.bladeHistory=undefined;return;}
+    if(!act||act.shieldStroke||act.id==='heel_break'||!motion?.blade||(act.phase!=='active'&&!(normal&&act.phase==='startup'))){this.bladeHistory=undefined;return;}
     const drawn=normal&&actorGeometry(this.scene,a.uid)?.inkSockets;
     const hand=drawn?{x:drawn.hand.x,y:drawn.hand.y,tipX:drawn.tip.x,tipY:drawn.tip.y}:actorHand(this.scene,a.uid);
     if(!hand){this.bladeHistory=undefined;return;}
@@ -1362,6 +1377,7 @@ export class CombatEffects{
       }
     }
     if(this.settings.effects){
+      this.drawShield(frame.player);
       this.drawBlade(frame.player);
       const project=(p:{x:number;y:number;z:number})=>({x:p.x,y:p.y-p.z});
       for(let i=this.dashContacts.length-1;i>=0;i--){

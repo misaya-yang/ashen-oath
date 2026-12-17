@@ -67,7 +67,7 @@ export function skillMotion(s:SkillDefinition,book:PlayerLoadout,air:boolean,cut
 export function skillHit(arena:Arena,a:Action,book:PlayerLoadout):Hit{
   const s=a.spell,rank=Math.max(0,a.rank-1),id=a.motion.id;
   const power=(s?.power??a.motion.power)*(1+(s?.rankPower??.22)*rank);
-  const element=s?.element??(book.classId==='mage'?'arcane':'sword');
+  const element=s?.element??(book.classId==='mage'?'arcane':a.motion.shieldStroke?'physical':'sword');
   const wave=s?.effect==='wave'||id==='sword_crescent';
   const p=arena.player;
   const unarmed=a.motion.unarmed,drive=a.follow?.kind==='ward-drive';
@@ -139,7 +139,7 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
         }
       }});
   }
-  if(a.motion.blade)return; // A launcher moves the player only after actual blade contact.
+  if(a.motion.blade||a.motion.shieldStroke)return; // A body launcher must earn the actual contact.
   if(effect==='dash')return;
   if(effect==='heal'){const amount=p.maxHp*((s.healFraction??.28)+(a.rank-1)*.04);p.hp=Math.min(p.maxHp,p.hp+amount);p.invulnerable=Math.max(p.invulnerable,.17);
     arena.emit('heal',{actorId:p.uid,moveId:s.id,amount,x:p.x,y:p.y});return;}

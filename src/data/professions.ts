@@ -101,7 +101,7 @@ function define(
   }));
   skills.forEach((skill,index)=>skillPhases.set(skill.id,skillTimings[id][index]));
   const chain=strikes.map(([name,blade,startup,reach,power,options],i):Motion=>({
-    id:id+'_normal_'+(i+1),name,blade:normalRows.length?undefined:blade,family:'light',startup,reach,power,
+    id:id+'_normal_'+(i+1),name,blade:normalRows.length||options?.shieldStroke?undefined:blade,family:'light',startup,reach,power,
     active:PROFESSION_RULES.normal.active,recovery:PROFESSION_RULES.normal.recovery,
     lane:PROFESSION_RULES.normal.lane,contact,travel:normalRows.length?0:PROFESSION_RULES.normal.travel,
     poise:PROFESSION_RULES.normal.poise,knock:PROFESSION_RULES.normal.knock,...options
@@ -156,9 +156,10 @@ export const PROFESSIONS={
   guardian:define('guardian','铁壁守卫','四段重盾，格挡反击并投出独立飞盾。','swordsman','#ffe4a9',
     {health:1.27,attack:.99,speed:.87,reduction:.23},
     [
-      ['抵垒','thrust',.075,102,.96,{poise:31,travel:16}],['门盾','back',.085,124,1.12,{poise:34}],
-      ['撞钟','rise',.101,117,1.19,{launch:300,travel:32,poise:32}],
-      ['撞城','heavy',.155,150,1.61,{travel:27,poise:64,knock:185,slam:true,heavyContact:true}]
+      ['抵垒','thrust',.075,102,.96,{shieldStroke:'drive',poise:31,travel:20}],
+      ['门盾','back',.085,104,1.12,{shieldStroke:'brace',poise:39,travel:10}],
+      ['撞钟','rise',.101,113,1.19,{shieldStroke:'lift',launch:300,travel:27,poise:32}],
+      ['撞城','heavy',.155,138,1.61,{shieldStroke:'drop',travel:23,poise:64,knock:185,slam:true,heavyContact:true}]
     ],[
       ['crush','壁门震击','盾撞挑空，紧接着一阵前方冲击。','launch',{style:'launch-wake',element:'physical',power:1.50,range:141,radius:190,launch:326,poiseDamage:55,cooldown:4,requiresShield:true}],
       ['wall','刻光壁垒','护盾吸收重击后反震周围敌人，每次施法至多反震一次。','ward',{style:'ward-rupture',radius:204,power:1.30,poiseDamage:44,wardFraction:.28,duration:4,cooldown:7}],

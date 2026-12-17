@@ -1,7 +1,7 @@
 import {levelOf} from '../../shared/audioMix';
 import type {BellTone} from '../../data/bellScore';
 import {ImpactSamples} from './ImpactSamples';
-import {awakeningCue,collapseCasts,combatFeedback,contactPriority,normalContactCue,spellContactCue,type CombatCue} from './CombatVoices';
+import {awakeningCue,collapseCasts,combatFeedback,contactPriority,normalContactCue,shieldFoley,spellContactCue,type CombatCue} from './CombatVoices';
 import Phaser from 'phaser';
 import type { ActorViewState, CombatEvent, Vec3, VisualSettings } from '../../shared/types';
 
@@ -385,6 +385,8 @@ export class Soundscape{
           continue;
         }
       }
+      const shield=shieldFoley(e);
+      if(shield){this.playCue(shield);continue;}
       const authoredSword=e.actorId==='player'&&!!e.moveId&&(/^ground_[1-6]$/.test(e.moveId)||e.moveId==='sword_heavy');
       if(e.actorId==='player'&&e.type==='action'&&e.phase==='strike'&&e.moveId){
         if(e.kind==='profession-collapse'&&Object.hasOwn(collapseCasts,e.moveId)){

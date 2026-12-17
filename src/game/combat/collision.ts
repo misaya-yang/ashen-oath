@@ -1,6 +1,6 @@
 import {PROFESSION_RULES} from '../../data/professions';
 import {guardReaction} from '../animation/guardReaction';
-import type {ActorViewState,BladeContactSweep,Vec3,Direction} from '../../shared/types';
+import type {ActorViewState,BladeContactSweep,Vec3,Direction,ShieldStroke} from '../../shared/types';
 import {bladeKeys,bladeSample} from '../animation/weaponGeometry';
 import type {BladeShape,Motion} from './motions';
 
@@ -85,7 +85,37 @@ function sweptBlade(a:Blade,b:Blade,rootA:Vec3,rootB:Vec3,face:Direction,e:Actor
   }
   return null;
 }
+// The leading shield face, not a sword segment. Distances are fractions of
+// authored reach; depth is actual plate half-width in the arena coordinate.
+const shieldFaces:Record<ShieldStroke,{
+  x0:number;x1:number;z0:number;z1:number;thickness:number;depth:number;halfHeight:number;
+}>={
+  drive:{x0:.39,x1:.95,z0:55,z1:58,thickness:12,depth:12,halfHeight:22},
+  brace:{x0:.50,x1:.87,z0:69,z1:70,thickness:10,depth:19,halfHeight:23},
+  lift: {x0:.62,x1:.95,z0:65,z1:122,thickness:11,depth:11,halfHeight:17},
+  drop: {x0:.23,x1:.92,z0:112,z1:24,thickness:14,depth:17,halfHeight:18},
+  fist: {x0:.49,x1:.95,z0:63,z1:67,thickness:7,depth:6,halfHeight:9},
+};
+function shieldSweep(stroke:ShieldStroke,m:Motion,face:Direction,e:ActorViewState,from:Vec3,to:Vec3,lo:number,hi:number):Vec3|null{
+  const h=body(e),q=shieldFaces[stroke];
+  const w=h.x+q.thickness,d=h.y+q.depth;
+  if(e.y<Math.min(from.y,to.y)-d||e.y>Math.max(from.y,to.y)+d)return null;
+  const point=(r:Vec3,u:number)=>({
+    x:r.x+face*m.reach*(q.x0+(q.x1-q.x0)*u),
+    y:r.y,z:r.z+q.z0+(q.z1-q.z0)*u,
+  });
+  const a=point(from,lo),b=point(to,hi);
+  const f=entry([a.x,a.y,a.z],[b.x,b.y,b.z],
+    [e.x-w,e.y-d,e.z-q.halfHeight],[e.x+w,e.y+d,e.z+h.height+q.halfHeight]);
+  if(!Number.isFinite(f))return null;
+  const center=between(a,b,f);
+  // The spark attaches to the impacted body (not to the floor or the hilt).
+  return {x:Math.max(e.x-h.x,Math.min(e.x+h.x,center.x+face*q.thickness)),
+    y:Math.max(e.y-h.y,Math.min(e.y+h.y,center.y)),
+    z:Math.max(e.z,Math.min(e.z+h.height,center.z))};
+}
 export function meleeContact(m:Motion,face:Direction,e:ActorViewState,from:Vec3,to:Vec3,start:number,end:number,witness?:(s:BladeContactSweep)=>void):Vec3|null{
+  if(m.shieldStroke)return shieldSweep(m.shieldStroke,m,face,e,from,to,start,end);
   if(!m.blade&&m.id!=='ashen_step')return null;
   const lane=m.lane+(e.boss?12:0);
   if(e.y<Math.min(from.y,to.y)-lane||e.y>Math.max(from.y,to.y)+lane)return null;

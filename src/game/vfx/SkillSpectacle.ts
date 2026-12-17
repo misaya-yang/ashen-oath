@@ -24,7 +24,7 @@ const strikes:Readonly<Record<string,Cue>>={
   silent_wheel:['tide','cut',186],sun_fall:['verdict','rise',214],sword_comet:['arc','cut',170],
   aux_heel_quake:['rupture','cut',192],paladin_normal_6:['arc','cut',182],paladin_charge:['phoenix','rush',176],
   assassin_normal_5:['shadowCut','cut',152],assassin_flurry:['shadowCut','rush',147],
-  guardian_normal_4:['shield','cut',161],guardian_ram:['shield','rush',159],
+  guardian_ram:['shield','rush',159],
   priest_normal_4:['rupture','cut',174],priest_shoulder:['phoenix','rush',150],
   elementalist_normal_4:['stars','muzzle',132],
 };

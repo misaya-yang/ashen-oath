@@ -7,6 +7,7 @@ export type Difficulty = 'explore' | 'standard' | 'challenge';
 export type Direction = -1 | 1;
 export type Element = 'sword' | 'fire' | 'ice' | 'lightning' | 'arcane' | 'physical' | string;
 export interface Vec3 { x: number; y: number; z: number }
+export type ShieldStroke = 'drive' | 'brace' | 'lift' | 'drop' | 'fist';
 export type ActionPhase = 'startup' | 'active' | 'recovery';
 export type ActorPose = 'idle' | 'walk' | 'run' | 'turn' | 'jump' | 'air' | 'land' | 'attack' | 'heavy' | 'charge' | 'cast' | 'guard' | 'dodge' | 'hurt' | 'knockdown' | 'rise' | 'dead' | 'windup' | 'recover' | 'ritual';
 export interface SkillDefinition {
@@ -78,6 +79,7 @@ export interface ActionView {
  startup: number; active: number; recovery: number; dir: Direction; hit: boolean; progress: number; graphPose?:string; repeatInterval?:number;
  /** A live cast's authored gesture; never persisted as a replacement skill ID. */
  style?:string;
+ shieldStroke?:ShieldStroke;
 }
 export interface ActorViewState extends Vec3 {
  enemyRole?:EnemyRole;
@@ -153,6 +155,7 @@ export interface CombatEvent extends Partial<Vec3> {
  kind?: string; amount?: number; dir?: Direction; element?: Element; color?: string; heavy?: boolean;
  text?: string; duration?: number; radius?: number; width?: number; targetX?: number; targetY?: number;
  bladeSweep?: BladeContactSweep;
+ shieldStroke?:ShieldStroke;
  data?: Record<string, number | string | boolean>;
 }
 export interface EncounterArrival {

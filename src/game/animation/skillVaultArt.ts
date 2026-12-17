@@ -31,7 +31,7 @@ const scores: Record<ProfessionId,Score> = {
   },
   guardian:{
     // Shield straight ahead, across the body, up into the target, down to the floor.
-    chain:[[0,1,7,5],[4,12,6,7],[5,2,14,0],[14,3,11,5,8]],
+    chain:[[0,1,10,5],[4,12,7,0],[5,2,8,0],[14,3,11,5,8]],
     arts:[[5,8,2],[4,9,5],[7,[10,1,10],3],[2,11,5],[7,[4,12,4],7],[6,13,13],[5,14,3],
       [4,[15,15,14,2,8,1,15,14,3,11],5]],
     charge:[5,14,3],channel:[4,5],
@@ -156,7 +156,7 @@ export function skillVaultFrame(actor:ActorViewState):FrameModel|undefined {
     if(action.kind==='hold-release')return action.phase==='recovery'?heavy[job].settle:heavy[job].active[0];
   }
   const track=cast.get(action.id)??commonCasts.get(job+'/'+action.id)??(actor.pose==='heavy'||action.kind==='beam'?heavy[job]:undefined);
-  if(!track||actor.statuses.shieldAway>0&&!track.detached)return;
+  if(!track||actor.statuses.shieldAway>0&&!track.detached||action.shieldStroke==='fist')return;
   if(action.awakeningTick!==undefined){
     const tick=action.awakeningTick,{beats,durationFrames}=combatBalance.awakening;
     if(tick<beats[0])return track.draw;
