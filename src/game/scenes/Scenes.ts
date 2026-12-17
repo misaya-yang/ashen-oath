@@ -95,7 +95,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
   this.campaign=runtime.campaign!;if(!this.campaign){this.scene.start('Title');return;}
   registerClips(this);
   const c=this.campaign,run=c.state.run;this.townId=c.state.town;this.runId=run?.id||'';this.roomKey=run?.room||'';this.room=this.mode==='dungeon'?c.currentRoom():null;
-  this.tickDebt=0;this.sinceSave=0;this.age=0;this.changed=false;this.settlementAge=0;this.framing=new ExpeditionLens();this.marks=[];this.actors=new Map();this.prevPos.clear();
+  this.appliedSettings=null;this.tickDebt=0;this.sinceSave=0;this.age=0;this.changed=false;this.settlementAge=0;this.framing=new ExpeditionLens();this.marks=[];this.actors=new Map();this.prevPos.clear();
   this.lightTrace=undefined;this.lightTracePlate=undefined;
   const town=this.mode==='town',training=this.mode==='training',d=c.currentDungeon(),width=town?c.currentTown().width:training?1520:this.room?.width||1280;
   const enemies:EnemySpawn[]=training?practiceSpawns():town?[]:c.spawns();
@@ -255,6 +255,9 @@ abstract class ExpeditionScene extends Phaser.Scene{
  }
  update(_time:number,delta:number){
   if(!this.sim)return;const begun=performance.now();
+  // Campaign.setSettings replaces this object. A reference check avoids a
+  // JSON serialization on every rendered frame without missing a real change.
+  const settings=this.campaign.state.settings;if(settings!==this.appliedSettings){this.effects.configure(settings);this.audio.configure(settings);this.sim.setAutoExecute(!!settings.autoExecute);this.appliedSettings=settings;}
   if(runtime.paused){runtime.input?.pollGamepad();this.tickDebt=0;this.audio.update(0,true);return;}
   if(this.mode==='dungeon'&&this.campaign.state.route==='results'){
    runtime.input?.clear();const dt=Math.min(delta/1000,.05);this.settlementAge+=dt;const visual=this.sim.snapshot;this.syncActors(dt,this.settlementAge,visual);this.effects.sync(visual,0);runtime.interaction(null);
@@ -262,6 +265,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
   }
   const frameDt=Math.min(Math.max(delta/1000,0),.05);
   this.tickDebt=displayTickBudget(this.tickDebt,delta);
+  let presentation:CombatSnapshot|undefined;
   while(this.tickDebt>=1&&!runtime.transitioning){
    this.tickDebt-=1;const frame=runtime.input!.sample();if(runtime.paused)break;
    // Record pre-step actor coordinates so high-refresh displays interpolate smoothly instead of juddering.
@@ -283,6 +287,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
    if(this.lightTrace?.consume(events))this.lightTracePlate?.setText(this.lightTrace.text());
    this.settlementAge=this.mode==='training'&&this.sim.player.dead?Math.min(.78,this.settlementAge+1/60):0;
    const visual=this.sim.snapshot;
+   const beforePublish=runtime.getSnapshot();
    if(events.length){
     // Only refresh hand/tip sockets mid-loop when an event actually needs live weapon/hit coordinates.
     let needSocket=false;
@@ -331,25 +336,30 @@ abstract class ExpeditionScene extends Phaser.Scene{
    runtime.handleCombat(events,1/60,intendedTravel,visual);
    const relics=this.campaign.state.gear?.items;
    const overflow=this.campaign.state.gear?.overflow;
-   const freshDrops=[
-    ...(relics&&relics.length>relicCount?relics.slice(relicCount):[]),
-    ...(overflow&&overflow.length>overflowCount?overflow.slice(overflowCount):[]),
-   ];
-   for(const item of freshDrops){
-    const drop=events.find(event=>event.type==='kill'&&item.id===JSON.stringify([this.runId,event.targetId]));
-    if(drop?.x!==undefined&&drop.y!==undefined){
-     this.effects.showRelic(drop.x,drop.y,item.rarity,gearName(item));
-     if(item.rarity==='epic'||item.rarity==='mythic'){
-      this.audio.consume([{type:'sound',id:0,time:this.age,kind:item.rarity==='mythic'?'loot-mythic':'loot-epic'}],this.campaign.state.settings,visual.player);
+   if((relics?.length??0)>relicCount||(overflow?.length??0)>overflowCount){
+    const freshDrops=[
+     ...(relics&&relics.length>relicCount?relics.slice(relicCount):[]),
+     ...(overflow&&overflow.length>overflowCount?overflow.slice(overflowCount):[]),
+    ];
+    for(const item of freshDrops){
+     const drop=events.find(event=>event.type==='kill'&&item.id===JSON.stringify([this.runId,event.targetId]));
+     if(drop?.x!==undefined&&drop.y!==undefined){
+      this.effects.showRelic(drop.x,drop.y,item.rarity,gearName(item));
+      if(item.rarity==='epic'||item.rarity==='mythic'){
+       this.audio.consume([{type:'sound',id:0,time:this.age,kind:item.rarity==='mythic'?'loot-mythic':'loot-epic'}],this.campaign.state.settings,visual.player);
+      }
      }
     }
    }
    if(this.mode==='dungeon'&&!runtime.transitioning){const p=visual.player;this.campaign.advanceEscort(1/60,p.x,p.y,visual.enemies.some(e=>!e.dead&&Math.abs(e.x-p.x)<380));}
+   // A pickup, room transition or changed loadout can invalidate the frame.
+   // With no events or publications, reuse the same read-only view for paint.
+   presentation=events.length||runtime.getSnapshot()!==beforePublish?undefined:visual;
    this.audio.update(1/60,false);
    if(this.mode==='dungeon'&&this.campaign.state.route==='results')break;
   }
   if(runtime.transitioning)return;
-  const visual=this.sim.snapshot;
+  const visual=presentation??this.sim.snapshot;
   const fighting=this.mode!=='town'&&!visual.player.dead&&!visual.complete&&visual.enemies.some(a=>!a.dead);
   if(this.registry.get('ash:inCombat')!==fighting)this.registry.set('ash:inCombat',fighting);
   this.back.setCombat(fighting,frameDt,!!visual.awakening&&visual.awakening.age<.5);
@@ -371,9 +381,6 @@ abstract class ExpeditionScene extends Phaser.Scene{
   if(this.escort&&this.room?.escort){this.escort.x=this.campaign.state.run?.escortX??this.room.escort.start;this.escortLabel?.setX(this.escort.x);this.escort.setTint(this.campaign.state.run?.events.escorted?0xc6e5d3:0xffffff);}
   this.updateMarks(Math.min(delta/1000,.05));
   if(this.sinceSave>4){this.checkpoint();this.sinceSave=0;}
-  // Campaign.setSettings replaces this object. A reference check avoids a
-  // JSON serialization on every rendered frame without missing a real change.
-  const settings=this.campaign.state.settings;if(settings!==this.appliedSettings){this.effects.configure(settings);this.audio.configure(settings);this.sim.setAutoExecute(!!settings.autoExecute);this.appliedSettings=settings;}
   runtime.publishFrame(performance.now());runtime.metric(this.game.loop.rawDelta,performance.now()-begun,this.children.length);
  }
  protected syncActors(dt:number,presentationAge=0,visual:CombatSnapshot=this.sim.snapshot,events?:readonly CombatEvent[],alpha=1){

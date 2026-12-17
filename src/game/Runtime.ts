@@ -75,7 +75,12 @@ class Runtime {
  bindCombat(combat:CombatPort|null){this.combat=combat;this.view.imprintCue=null;this.clearWardCues();this.publish();}
  setScreen(screen:UiState['screen']){this.view.screen=screen;if(screen!=='play')this.clearWardCues();this.publish();}
  private clearWardCues(){this.view.wardAbsorbUntil=0;this.view.mirrorSpentUntil=0;this.view.mirrorSpentBranch=undefined;}
- setLoading(value:number){this.view.loading=value;this.publish();}
+ setLoading(value:number){
+  // The loader reports once per file, while the label shows whole percents.
+  const percent=Math.round(value*100);
+  if(value!==1&&percent===Math.round(this.view.loading*100))return;
+  this.view.loading=value;this.publish();
+ }
  fail(message:string){this.view.message=message;this.publish();}
  private firstGroundLesson(){
   const s=this.campaign?.state;

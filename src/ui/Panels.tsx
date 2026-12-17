@@ -4,7 +4,8 @@ import {TownKeepsake} from './TownKeepsake';
 import {useState,type CSSProperties} from 'react';
 import {Gear,WorkshopBanner} from './Gear';
 import {ProfessionBook} from './ProfessionBook';
-import {ProfessionSelect} from './ProfessionSelect';
+import {VolumeControl} from './VolumeControl';
+import {ProfessionSelect,bust} from './ProfessionSelect';
 import {isProfession} from '../domain/professionBars';
 import {PROFESSIONS} from '../data/professions';
 import {content} from '../data/content';
@@ -72,7 +73,40 @@ function Pause({view}:{view:UiState}){
  const pauseNote=run?'保存回标题：续当前房间；结束远征：经验、烬魂、物品照留，重试从入口开始。'+consequence:'时间停在此刻。关闭界面后，旅途继续。';
  const rootTrial=runtime.canFinishRootImprintTrial();
  const lightChain=!c.state.profession&&c.state.classId==='swordsman'&&(view.training||c.state.route==='town');
- return <div className="pause-content"><p className="muted" style={run?{fontSize:16,lineHeight:1.5}:undefined}>{pauseNote}</p><button className="primary" onClick={()=>runtime.closePanel()}>继续旅途 <kbd>Esc</kbd></button>{rootTrial&&<button type="button" className="root-trial-exit" data-root-trial="pause" onClick={()=>runtime.retreat('root-imprint-trial')}>结束试印 · 保留收获</button>}<div className="menu-grid"><button onClick={()=>runtime.openPanel('journal')}>委托手记</button><button onClick={()=>runtime.openPanel('lore')}>世界与人物</button><button onClick={()=>runtime.openPanel('help')}>操作与连招</button><button onClick={()=>runtime.openPanel('skills')}>技能传承</button></div><fieldset className="settings"><legend>视听</legend><SkillEffectsSettings campaign={c} preview={view.training}/>{([['reducedShake','减轻镜头震动'],['reducedFlash','减轻闪光'],['muted','静音'],['autoExecute','轻击自动处决'],['autoPot','濒危自动喝药']] as const).map(([id,label])=><label key={id}><input type="checkbox" checked={view.campaign!.settings[id]===true} onChange={e=>c.setSettings({[id]:e.target.checked})}/>{label}</label>)}<label><input type="checkbox" checked={view.campaign!.settings.damageNumbers!==false} onChange={e=>c.setSettings({damageNumbers:e.target.checked})}/>显示伤害数字</label><label><input type="checkbox" checked={view.campaign!.settings.dangerAssist===true} onChange={e=>c.setSettings({dangerAssist:e.target.checked})}/>危险提示辅助</label></fieldset><KeyboardSettings/>{view.training?<div className="menu-grid"><button onClick={()=>runtime.equipPracticeDrill()}>装配连段练习</button><button onClick={()=>runtime.leaveTraining()}>离开演武场</button></div>:view.campaign?.route==='dungeon'?<button onClick={()=>runtime.retreat()}>结束远征 · 保留已获物品</button>:<button onClick={()=>runtime.startTraining(c.state.classId,false,c.state.profession)}>前往独立演武场</button>}{lightChain&&<button type="button" data-light-chain-practice="" onClick={()=>runtime.startLightChainPractice()}>检验六段轻击</button>}<button className="text-button" onClick={()=>runtime.quit()}>保存并返回标题</button><div style={{display:'flex',gap:8,marginTop:4}}><button type="button" className="text-button" onClick={()=>{downloadSaveFile(c.state);runtime.toast('已导出存档 JSON');}}>导出存档备份</button><label className="text-button" style={{cursor:'pointer'}}>导入存档备份<input type="file" accept="application/json" style={{display:'none'}} onChange={e=>{const f=e.target.files?.[0];if(f)f.text().then(t=>runtime.importSave(t));}}/></label></div><small className="muted" data-pause-build={runningBuild}>当前构建 {runningBuild}</small></div>;
+ const s=c.state;
+ const name=s.profession?PROFESSIONS[s.profession].name:content.classes[s.classId].name;
+ return <div className="pause-content">
+  <div className="pause-travel">
+   <div className="pause-seal">
+    <img src={bust(s.profession??s.classId)} alt=""/>
+    <div><strong>{name}</strong><small>誓阶 {s.level}　·　{view.training?'独立演武场':run?'远征途中':'城镇休整'}</small></div>
+   </div>
+   <p className="pause-note">{pauseNote}</p>
+   <button className="primary" onClick={()=>runtime.closePanel()}>继续旅途 <kbd>Esc</kbd></button>{rootTrial&&<button type="button" className="root-trial-exit" data-root-trial="pause" onClick={()=>runtime.retreat('root-imprint-trial')}>结束试印 · 保留收获</button>}<div className="menu-grid"><button onClick={()=>runtime.openPanel('journal')}>委托手记</button>
+    <button onClick={()=>runtime.openPanel('lore')}>世界与人物</button>
+    <button onClick={()=>runtime.openPanel('help')}>操作与连招</button>
+    <button onClick={()=>runtime.openPanel('skills')}>技能传承</button></div>
+   {view.training?<div className="menu-grid"><button onClick={()=>runtime.equipPracticeDrill()}>装配连段练习</button>
+    <button onClick={()=>runtime.leaveTraining()}>离开演武场</button></div>:view.campaign?.route==='dungeon'?<button onClick={()=>runtime.retreat()}>结束远征 · 保留已获物品</button>:<button onClick={()=>runtime.startTraining(c.state.classId,false,c.state.profession)}>前往独立演武场</button>}{lightChain&&<button type="button" data-light-chain-practice="" onClick={()=>runtime.startLightChainPractice()}>检验六段轻击</button>}<button className="text-button" onClick={()=>runtime.quit()}>保存并返回标题</button>
+   <div className="pause-backup"><button type="button" className="text-button" onClick={()=>{downloadSaveFile(c.state);runtime.toast('已导出存档 JSON');}}>导出存档备份</button><label className="text-button backup-entry">导入存档备份<input type="file" accept="application/json" aria-label="导入存档备份" onChange={e=>{const f=e.target.files?.[0];if(f)f.text().then(t=>runtime.importSave(t));}}/></label></div>
+   <small className="muted" data-pause-build={runningBuild}>当前构建 {runningBuild}</small>
+  </div>
+  <div className="pause-options">
+   <fieldset className="pause-mix" data-muted={s.settings.muted}>
+    <legend>声音</legend>
+    <label className="mute-all"><input type="checkbox" checked={s.settings.muted} onChange={e=>c.setSettings({muted:e.target.checked})}/>静音</label>
+    <VolumeControl campaign={c} channel="musicVolume" label="配乐音量"/>
+    <VolumeControl campaign={c} channel="effectsVolume" label="音效音量"/>
+   </fieldset>
+   <fieldset className="settings"><legend>视听与战斗</legend>
+    <SkillEffectsSettings campaign={c} preview={view.training}/>{([['reducedShake','减轻镜头震动'],['reducedFlash','减轻闪光'],['autoExecute','轻击自动处决'],['autoPot','濒危自动喝药']] as const).map(([id,label])=>
+    <label key={id}><input type="checkbox" checked={view.campaign!.settings[id]===true} onChange={e=>c.setSettings({[id]:e.target.checked})}/>{label}</label>)}
+    <label><input type="checkbox" checked={view.campaign!.settings.damageNumbers!==false} onChange={e=>c.setSettings({damageNumbers:e.target.checked})}/>显示伤害数字</label>
+    <label><input type="checkbox" checked={view.campaign!.settings.dangerAssist===true} onChange={e=>c.setSettings({dangerAssist:e.target.checked})}/>危险提示辅助</label>
+   </fieldset>
+   <KeyboardSettings/>
+  </div>
+ </div>;
 }
 function Inventory({view}:{view:UiState}){
  const c=runtime.campaign!,s=view.campaign!,b=c.currentBook(),load=c.getLoadout(view.training);

@@ -84,7 +84,7 @@ export class InputController {
       if(event.code==='Escape'&&!event.repeat&&!event.defaultPrevented)this.setKey(event.code,true);
       return;
     }
-    const closeSetting=event.code==='Escape'&&node?.matches?.('input[type="checkbox"]')&&node.closest?.('[role="dialog"]');
+    const closeSetting=event.code==='Escape'&&node?.matches?.('input[type="checkbox"],input[type="range"]')&&node.closest?.('[role="dialog"]');
     if(!closeSetting&&(node?.isContentEditable||node?.matches?.('input,textarea,select')))return;
     if(event.code==='Tab'){
       const doc=this.target.document;

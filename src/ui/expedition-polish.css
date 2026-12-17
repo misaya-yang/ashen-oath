@@ -1,0 +1,170 @@
+/* Native portals live outside the scaled 16:9 stage. Recompose the same
+   landscape for the phone rather than floating the title over letterboxing. */
+.title-screen.title-native:has(> .title-copy){
+ background:
+  linear-gradient(90deg,#070d16e8 0%,#070d1696 36%,transparent 72%),
+  #090e16 url('/assets/vault/ui/eclipse.webp') center 48% / cover no-repeat;
+}
+.title-screen.title-native .title-copy{
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ min-height:100%;margin:0 auto 0 clamp(0px,3vw,56px);
+ padding:16px max(14px,env(safe-area-inset-left));
+}
+.title-screen.title-native .title-actions{max-width:100%;gap:7px}
+.title-screen.title-native .title-copy h1{font-size:clamp(42px,13vmin,76px);margin:0 0 8px}
+.title-screen.title-native .title-copy h1 span{font-size:clamp(15px,4vmin,24px);margin-top:6px}
+.title-screen.title-native .title-actions button{height:44px;font-size:17px}
+.title-screen.title-native .title-actions #quickVault{height:61px}
+.title-screen.title-native .title-copy .title-story{margin:8px auto 16px}
+.title-screen.title-native .title-copy .title-footer{margin-top:11px;line-height:1.4;letter-spacing:.3px}
+@media(orientation:portrait){
+ .title-screen.title-native:has(> .title-copy){
+  background:
+   linear-gradient(0deg,#080d15 0%,#080d15ed 31%,#0b1019b8 45%,#0b101905 72%),
+   #090e16 url('/assets/vault/ui/eclipse.webp') 78% top / auto 70% no-repeat;
+ }
+ .title-screen.title-native .title-copy{
+  max-width:100%;margin:auto;justify-content:flex-end;padding-block:20px max(5dvh,env(safe-area-inset-bottom));
+ }
+ .title-screen.title-native .title-copy h1{font-size:clamp(48px,9dvh,84px)}
+ .title-screen.title-native .title-copy .title-story{margin:11px 0 22px;color:#f2e5ce;text-shadow:0 2px 6px #000}
+ .title-screen.title-native .title-copy .title-footer{margin-top:21px}
+ .title-screen.title-native .title-actions{gap:10px}
+ .title-screen.title-native .title-actions button{height:49px}
+ .title-screen.title-native .title-actions #quickVault{height:70px}
+}
+@media(orientation:landscape) and (max-height:475px){
+ .title-screen.title-native .title-copy{width:46%;max-width:390px;min-width:min(315px,100%);margin-left:1.8vw;padding-block:8px}
+ .title-screen.title-native .title-copy h1{font-size:clamp(33px,11vmin,52px);margin:0}
+ .title-screen.title-native .title-copy .title-story{font-size:12px;line-height:1.35;margin:7px 0 12px}
+ .title-screen.title-native .title-actions{gap:5px}
+ .title-screen.title-native .title-actions #quickVault{height:56px}
+ .title-screen.title-native .title-copy .title-footer{margin-top:8px}
+}
+@media(orientation:landscape) and (max-height:361px){
+ .title-screen.title-native .title-copy .title-story{display:none}
+ .title-screen.title-native .title-copy h1{margin-bottom:8px}
+ .title-screen.title-native .title-copy h1 span{margin-top:1px;font-size:13px}
+}
+
+.backup-entry{cursor:pointer;position:relative;display:inline-block}
+.title-footer .backup-entry{text-decoration:underline}
+.backup-entry input[type=file]{opacity:0;cursor:pointer;position:absolute;inset:0;width:100%;height:100%}
+.backup-entry:focus-within{outline:2px solid #ffe6b0;outline-offset:3px}
+
+/* Pause is a field desk, not a vertical stack of unrelated buttons. */
+.modal:has(.pause-content){
+ width:936px;max-height:660px;
+ background:radial-gradient(ellipse at top left,#3a3331aa,transparent 45%),linear-gradient(120deg,#121c28,#0d131d 70%);
+ border-color:#937746;box-shadow:0 22px 70px #0009,inset 0 0 0 4px #10151c,inset 0 0 0 5px #95764b63;
+}
+.modal:has(.pause-content) .modal-heading{
+ padding:11px 24px;border-bottom:1px solid #a386534a;
+ background:linear-gradient(90deg,#87653e24,transparent);
+}
+.modal:has(.pause-content) .modal-heading h2{color:#f1dbaa;letter-spacing:4px}
+.modal:has(.pause-content) .modal-body{padding:18px 26px 22px;scrollbar-gutter:stable}
+.modal .pause-content{
+ display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);align-items:start;gap:28px;
+ font-variant-numeric:tabular-nums;color:#f0e7d8;
+}
+.pause-travel,.pause-options{display:flex;min-width:0;flex-direction:column;gap:10px}
+.pause-seal{display:flex;align-items:center;gap:14px}
+.pause-seal img{
+ width:67px;height:67px;object-fit:cover;object-position:50% 20%;background:#151a22;
+ border:1px solid #c19452;border-radius:50%;box-shadow:0 0 0 3px #0d121a,0 0 0 4px #b996594d;
+ margin:4px;
+}
+.pause-seal strong{font:600 21px/1.3 Ashen,serif;letter-spacing:2px;color:#ffe5b3}
+.pause-seal small{display:block;font-size:13px;margin-top:4px;color:#afa89e}
+.pause-content .pause-note{font-size:14px;line-height:1.6;color:#bfcbcf;margin:1px 0 4px}
+.pause-content .pause-travel button{min-height:43px;letter-spacing:.6px;border-radius:2px;line-height:1.4}
+.pause-content .pause-travel .menu-grid{gap:8px}
+.pause-content .pause-travel > .primary{
+ min-height:50px;font-size:18px;background:linear-gradient(112deg,#b08c56,#ebd5a1 44%,#d4ad72);
+ border-color:#edcf96;color:#191916;box-shadow:inset 0 0 0 2px #6f523959;
+}
+.pause-content .pause-travel > .primary:hover{background:#f1d9ac}
+.pause-backup{display:flex;align-items:center;justify-content:center;gap:10px;border-top:1px solid #c3a36638}
+.pause-content .pause-backup .text-button{font-size:13px;line-height:1.25;padding:8px;color:#c1b69f}
+.pause-content .pause-backup .text-button:hover{color:#ffe5b3}
+.pause-content [data-pause-build]{align-self:center;font-size:11px;letter-spacing:1px;color:#97a2ae}
+.pause-content fieldset{margin:0;min-width:0;border:1px solid #c6a6753d;padding:10px 16px 14px;background:#050b1236}
+.pause-content fieldset legend{font:600 16px/1.5 Ashen,serif;color:#efd59f;letter-spacing:2px;padding:0 8px}
+.pause-content .settings{gap:9px 12px;font-size:14px}
+.pause-content .settings small{font-size:13px}
+.pause-content .settings label,.pause-content .mute-all{
+ display:flex;align-items:center;gap:9px;min-height:31px;cursor:pointer;font-size:14px;
+}
+.pause-content input[type=checkbox]{accent-color:#e9c587;width:16px;height:16px;margin:0}
+.pause-mix{display:grid;gap:6px;position:relative}
+.pause-mix .mute-all{position:absolute;right:20px;top:-25px;background:#101720;padding:0 7px;color:#e9d6b7}
+.mix-control{display:grid;align-items:center;grid-template-columns:70px minmax(30px,1fr) 45px;gap:12px;min-height:34px;font-size:14px}
+.mix-control output{text-align:right;color:#f3cf8a;font:500 15px/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.mix-control input{
+ appearance:none;cursor:pointer;width:100%;height:28px;margin:0;
+ background:linear-gradient(to right,#bb9150,#ffe4a5 var(--volume),#354151 var(--volume)) 0 center/100% 4px no-repeat;
+}
+.mix-control input::-webkit-slider-thumb{appearance:none;width:14px;height:14px;transform:rotate(45deg);background:#f8d994;border:2px solid #4d423b;box-shadow:0 0 0 1px #d5b879}
+.mix-control input::-moz-range-thumb{width:11px;height:11px;border-radius:0;transform:rotate(45deg);background:#f8d994;border:2px solid #4d423b;box-shadow:0 0 0 1px #d5b879}
+.pause-mix[data-muted=true] .mix-control{opacity:.7}
+.pause-content .keyboard-settings{font-size:14px}
+.pause-content .keyboard-settings summary{cursor:pointer;line-height:2;color:#e3ceaa}
+.pause-content :is(button,summary,input):focus-visible{outline:2px solid #ffe6b0;outline-offset:2px}
+.native-pause{position:fixed;z-index:20;inset:0;--paper:#f1e5c9}
+.native-pause .modal-scrim{position:absolute;inset:0}
+.native-pause .modal:has(.pause-content){border:none;width:100%;height:100%;max-height:100%;max-width:100%}
+.native-pause .modal:has(.pause-content) .modal-heading{
+ padding:4px max(12px,env(safe-area-inset-right)) 4px max(12px,env(safe-area-inset-left));
+}
+.native-pause .modal-heading h2{font-size:18px}
+.native-pause .modal :is(button,.mute-all,.settings label,.mix-control,.mix-control input,.keyboard-settings summary){min-height:44px}
+.native-pause .modal:has(.pause-content) .modal-body{
+ padding:10px max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+}
+.native-pause .pause-content{gap:16px}
+.native-pause .pause-content .pause-options{gap:8px}
+.native-pause .pause-content fieldset{padding:8px 12px}
+.native-pause .pause-mix .mute-all{top:-34px}
+.native-pause .pause-content .settings{gap:5px 8px}
+.native-pause .pause-content .settings label{font-size:13px;gap:6px}
+.native-pause .pause-seal img{width:46px;height:46px}
+.native-pause .pause-seal strong{font-size:17px}
+.native-pause .pause-note{font-size:13px}
+.native-pause .pause-content .pause-backup{gap:3px}
+@media(max-width:665px){
+ .native-pause .pause-content{grid-template-columns:minmax(0,1fr)}
+ .native-pause .pause-content .pause-options{margin-top:8px}
+}
+
+/* Repaint only the changed slot. No post-processing on the entire key row. */
+.hud .hotbar{filter:none;text-shadow:0 2px 3px #040508}
+.hud .hotbar .hot-slot:not(:hover),.hud .hotbar .flask-slot:not(:hover){
+ box-shadow:inset 0 0 0 1px #36281a,0 0 0 2px #130c07,0 3px 5px #060606ad;
+}
+.hot-slot .cooldown-arc{
+ position:absolute;pointer-events:none;z-index:1;inset:5px;border-radius:50%;
+ background:conic-gradient(#ffeaab,#e4ac56 var(--cooling),#181e27da var(--cooling));
+ mask:radial-gradient(closest-side,transparent 87%,black 91%,black 98%,transparent 100%);
+}
+.hud .hotbar .hot-slot[data-skill-state=cooldown] .skill-icon{opacity:.68}
+.hud .hotbar .hot-slot[data-skill-state=cooldown] .slot-readout{
+ background:radial-gradient(ellipse closest-side,#090e19fc 65%,#090e19b8 90%,transparent);
+ color:#fff2d2;border:0;padding:9px 7px;text-shadow:0 1px 3px #000,0 0 4px #000;font-size:18px;
+}
+.hud .hotbar .auxiliary-hotbar .hot-slot[data-skill-state=cooldown] .slot-readout{font-size:15px}
+.hud .hotbar .slot-readout small{font-size:9px;color:#e6d5b1}
+.touch-hotbar .hot-slot .cooldown-arc{inset:1px}
+.ui-root .hud .dungeon-minimap{
+ background:linear-gradient(110deg,#0d131bd9,#131920e8);
+ border:1px solid #c8ab735e;box-shadow:inset 0 0 0 2px #0c1119ad,0 2px 10px #08090a36;
+}
+.route-caption{
+ display:flex;align-items:center;justify-content:center;gap:10px;line-height:1.4;
+ color:#edddbd;font-size:11px;font-variant-numeric:tabular-nums;
+}
+.route-caption span + span{color:#dcc397;font-weight:500}
+.route-caption span + [data-route-clear=true]{color:#92e4c9}
+.touch-controls .touch-pad .touch-pause{
+ grid-row:1;grid-column:3;border-color:#ab9875;background:#171b21cd;color:#e8d3a2;
+}

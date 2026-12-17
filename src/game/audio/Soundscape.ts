@@ -1,3 +1,4 @@
+import {levelOf} from '../../shared/audioMix';
 import type {BellTone} from '../../data/bellScore';
 import {ImpactSamples} from './ImpactSamples';
 import {awakeningCue,collapseCasts,normalContactCue,type CombatCue} from './CombatVoices';
@@ -85,7 +86,7 @@ const wireArrowContact=(e:CombatEvent)=>e.type==='action'&&e.phase==='intercept'
   &&e.actorId==='player'&&e.moveId==='spark_chain'&&e.element==='lightning'&&!!e.targetId&&e.targetId!=='player'
   &&typeof e.data?.arrow==='number'&&Number.isSafeInteger(e.data.arrow)&&e.data.arrow>0
   &&Number.isFinite(e.x)&&Number.isFinite(e.y)&&Number.isFinite(e.z);
-type ListenerFoot=Readonly<Pick<Vec3,'x'|'y'>&Partial<Pick<ActorViewState,'z'|'action'>>>;
+type ListenerFoot=Readonly<Pick<Vec3,'x'|'y'>&Partial<Pick<ActorViewState,'z'|'action'|'classId'>>>;
 function fromListener(e:Readonly<Partial<Vec3>>,listener?:ListenerFoot):readonly [pan:number,level:number]{
   if(!listener||e.x===undefined||e.y===undefined)return [0,1];
   const dx=e.x-listener.x,dy=e.y-listener.y;
@@ -93,7 +94,26 @@ function fromListener(e:Readonly<Partial<Vec3>>,listener?:ListenerFoot):readonly
   const range=Math.hypot(dx,dy*1.6);
   return [Math.max(-.82,Math.min(.82,dx/190)),Math.max(.42,1/(1+Math.max(0,range-38)/220))];
 }
+const noiseBank=new WeakMap<AudioContext,AudioBuffer>();
+function roomNoise(ctx:AudioContext):AudioBuffer{
+    const cached=noiseBank.get(ctx);
+    if(cached)return cached;
+    const buffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.40),ctx.sampleRate);
+    const out=buffer.getChannelData(0);let seed=12345;
+    for(let i=0;i<out.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;out[i]=seed/2147483648-1;}
+    noiseBank.set(ctx,buffer);
+    return buffer;
+}
+
+// The listener is also the controlled actor. Older replay events lack the
+// actorClass tag; never apply a player's timbre to enemy or ambient cues.
+function castByMage(e:CombatEvent&{actorClass?:ActorViewState['classId']},listener?:ListenerFoot):boolean{
+  return e.actorId==='player'&&(e.actorClass??listener?.classId)==='mage';
+}
+
 export class Soundscape{
+  private sfxLevel=1;
+  private musicLevel=1;
   private samples?:ImpactSamples;
   private ctx:AudioContext|undefined;private bus:GainNode|undefined;private musicBus:GainNode|undefined;
   private limiter:DynamicsCompressorNode|undefined;private musicVoice=false;private duckUntil=0;private noise:AudioBuffer|undefined;
@@ -118,15 +138,15 @@ export class Soundscape{
       this.limiter.ratio.value=4;this.limiter.attack.value=.003;this.limiter.release.value=.18;
       this.bus.connect(this.limiter);this.limiter.connect(output);
     }else this.bus.connect(output);
-    this.musicBus=ctx.createGain();this.musicBus.gain.value=.74;this.musicBus.connect(this.bus);
-    this.samples=new ImpactSamples(ctx,this.bus);
-    this.noise=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.40),ctx.sampleRate);
-    const out=this.noise.getChannelData(0);let seed=12345;
-    for(let i=0;i<out.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;out[i]=seed/2147483648-1;}
+    this.musicBus=ctx.createGain();this.musicBus.gain.value=.74*this.musicLevel;this.musicBus.connect(this.bus);
+    this.samples=new ImpactSamples(ctx,this.bus,()=>this.sfxLevel);
+    this.noise=roomNoise(ctx);
     return true;
   }
   private note(freq:number,to:number,seconds:number,gain:number,wave:OscillatorType='triangle',delay=0):void{
     const ctx=this.ctx;if(!ctx||!this.bus)return;
+    if(!this.musicVoice)gain*=this.sfxLevel;
+    if(gain<=0)return;
     const at=ctx.currentTime+delay,osc=ctx.createOscillator(),amp=ctx.createGain();
     osc.type=wave;osc.frequency.setValueAtTime(freq,at);osc.frequency.exponentialRampToValueAtTime(Math.max(18,to),at+seconds);
     amp.gain.setValueAtTime(.0001,at);amp.gain.exponentialRampToValueAtTime(gain,at+Math.min(.017,seconds*.12));
@@ -149,10 +169,11 @@ export class Soundscape{
     const ctx=this.ctx,gain=this.musicBus?.gain;if(!ctx||!gain)return;
     const now=ctx.currentTime,until=now+hold;if(until<this.duckUntil)return;
     this.duckUntil=until;gain.cancelScheduledValues?.(now);
-    gain.setTargetAtTime(depth,now,.012);gain.setTargetAtTime(.74,until,.09);
+    gain.setTargetAtTime(depth*this.musicLevel,now,.012);gain.setTargetAtTime(.74*this.musicLevel,until,.09);
   }
   private rustle(freq:number,to:number,length:number,volume:number,quality=.68,pan=0):void{
-    const ctx=this.ctx;if(!ctx||!this.bus||!this.noise)return;
+    volume*=this.sfxLevel;
+    const ctx=this.ctx;if(!ctx||!this.bus||!this.noise||volume<=0)return;
     const at=ctx.currentTime,src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),amp=ctx.createGain();
     src.buffer=this.noise;filter.type='bandpass';filter.Q.value=quality;filter.frequency.setValueAtTime(freq,at);
     filter.frequency.exponentialRampToValueAtTime(Math.max(32,to),at+length);amp.gain.setValueAtTime(volume,at);
@@ -189,6 +210,17 @@ export class Soundscape{
     }
   }
   configure(settings:VisualSettings):void{
+    this.sfxLevel=levelOf(settings,'effectsVolume');
+    const music=levelOf(settings,'musicVolume');
+    if(this.musicLevel!==music){
+      this.musicLevel=music;
+      if(this.musicBus&&this.ctx){
+        const now=this.ctx.currentTime;
+        this.musicBus.gain.cancelScheduledValues?.(now);
+        this.musicBus.gain.setTargetAtTime(.74*music,now,.025);
+        this.duckUntil=0;
+      }
+    }
     if(this.muted===settings.muted)return;
     this.muted=settings.muted;
     if(this.muted){this.skyAirborne=false;this.ashFoot=undefined;}
@@ -213,7 +245,7 @@ export class Soundscape{
     this.note((aerial?1720:1420)*pitch,(aerial?780:590)*pitch,.105,heavy?.045:.032,aerial?'sine':'triangle');
   }
   /** Shadow-Blade-grade layered impact punch: sub-bass thump + flesh-slice transient + blade snap + break shatter. */
-  private playImpactPunch(feel:string,blocked:boolean,isCrit:boolean,isBreak:boolean):void{
+  private playImpactPunch(feel:string,blocked:boolean,isCrit:boolean,isBreak:boolean,spell?:CombatEvent):void{
     const ctx=this.ctx;if(!ctx||!this.bus)return;
     const now=ctx.currentTime;
     const isFinisher=feel==='finisher'||feel==='ultimate'||isBreak;
@@ -231,11 +263,17 @@ export class Soundscape{
     }
     // 1. Punchy low-end sub-bass chest thump
     this.note(isFinisher?168:isHeavy?195:225,34,isFinisher?.23:isHeavy?.15:.09,isFinisher?.36:isHeavy?.28:.18,'sine');
-    // 2. Crisp flesh-slice / air-tear transient noise burst (makes hits feel razor-sharp)
-    this.rustle(isHeavy?1150:1780,isHeavy?320:620,isHeavy?.115:.065,isHeavy?.24:.15,1.35);
-    // 3. Crisp transient blade-cut snap on exact contact frame
-    if(isHeavy||isCrit){
-      this.note(isFinisher?1850:1480,240,.038,isFinisher?.13:.095,'triangle');
+    if(spell){
+      // A pitched after-image is distinct from the dry blade transient.
+      // The short low thump and armor-breaking cue remain shared.
+      const ice=spell.element==='ice'||spell.element==='frost';
+      const base=ice?1174.66:spell.element==='lightning'?880:spell.element==='fire'?293.66:587.33;
+      this.note(base*1.045,base,isHeavy?.26:.14,isHeavy?.068:.049,'sine',.008);
+      this.note(base*1.5,base*1.497,ice?.28:.15,.025,'sine',.032);
+      this.rustle(ice?3410:1270,ice?2070:180,isHeavy?.13:.079,isHeavy?.14:.095,1.5);
+    }else{
+      this.rustle(isHeavy?1150:1780,isHeavy?320:620,isHeavy?.115:.065,isHeavy?.24:.15,1.35);
+      if(isHeavy||isCrit)this.note(isFinisher?1850:1480,240,.038,isFinisher?.13:.095,'triangle');
     }
     // 4. Poise break glass/armor shatter + heavy resonance
     if(isBreak){
@@ -248,7 +286,7 @@ export class Soundscape{
     }
   }
   consume(events:readonly CombatEvent[],settings:VisualSettings,listener?:ListenerFoot):void{
-    this.configure(settings);if(this.muted||!this.ready()){this.skyAirborne=false;this.ashFoot=undefined;return;}
+    this.configure(settings);if(this.muted||this.sfxLevel===0||!this.ready()){this.skyAirborne=false;this.ashFoot=undefined;return;}
     const crest=events.find(e=>e.type==='parry'||e.type==='action'&&(e.kind==='blood-moon'||e.kind==='awakening'&&['formation','finisher'].includes(e.phase||''))||
       e.type==='kill'&&e.data?.roomClear===true||
       e.type==='hit'&&['break','finisher','ultimate'].includes(String(e.data?.feel??'')));
@@ -367,7 +405,7 @@ export class Soundscape{
         }else if(e.phase==='finisher'){
           const contacts=events.filter(hit=>hit.type==='hit'&&hit.actorId===e.actorId&&hit.moveId===e.moveId
             &&hit.time===e.time&&hit.targetId&&(hit.amount??0)>0&&hit.data?.sharedImpact===true);
-          if(contacts.length)this.playImpactPunch('ultimate',false,true,contacts.some(hit=>hit.data?.impact==='break'));
+          if(contacts.length)this.playImpactPunch('ultimate',false,true,contacts.some(hit=>hit.data?.impact==='break'),castByMage(e,listener)?e:undefined);
           this.rustle(2860,180,.34,.31,1.2);
           if(contacts.length)this.note(81,25,.48,.28,'sine',.025);
         }
@@ -396,9 +434,9 @@ export class Soundscape{
             this.note(3970,3050,.09,.04,'sine');
             this.note(2350,1820,.19,.047,'triangle',.032);
           }
-          this.playImpactPunch(feel,blocked,isCrit,isBreak);
+          this.playImpactPunch(feel,blocked,isCrit,isBreak,castByMage(e,listener)?e:undefined);
         }
-        const bodyContact=e.actorId==='player'&&e.moveId?.includes('_adv_');
+        const bodyContact=e.actorId==='player'&&!castByMage(e,listener)&&e.moveId?.includes('_adv_');
         if((authoredSword||bodyContact)&&e.data?.secondary!==true){
           const [pan,level]=fromListener(e,listener);
           const material=e.data?.blocked?'metal':String(e.data?.material??'flesh');
@@ -765,7 +803,11 @@ export class Soundscape{
         this.rustle(1665,548,.111,caught?.079:.129,1.48);
       }else if(e.type==='action'&&e.moveId!=='ember_hook'&&['active','release','strike'].includes(e.phase||'')){
         const finish=e.heavy;
-        this.rustle(finish?1900:3400,finish?440:1110,finish?.19:.10,finish?.15:.10);
+        if(castByMage(e,listener)){
+          const base=e.element==='fire'?220:e.element==='lightning'?440:329.63;
+          this.note(base*.69,base,finish?.18:.098,finish?.059:.041,'sine');
+          this.rustle(415,finish?2960:1980,finish?.136:.071,finish?.087:.059,1.1);
+        }else this.rustle(finish?1900:3400,finish?440:1110,finish?.19:.10,finish?.15:.10);
       }else if(e.type==='sound'&&e.kind==='rite-pulse'){
         this.ringBell(e.amount===3?'high':'low');
       }else if(e.type==='sound'&&e.kind==='charge-rise'){
@@ -823,6 +865,7 @@ export class Soundscape{
     this.remaining-=dt;if(this.remaining>0)return;
     const [root,beat,scale]=themes[this.region]||themes.sanctuary;
     this.remaining=beat*(this.boss?.75:1);const i=this.step++,f=root*Math.pow(2,scale[i%scale.length]/12);
+    if(this.musicLevel===0)return;
     if(i%4===0&&!this.boss){
       // Overlapping, slowly swelling partials under the plucked town theme.
       const bed:Record<string,[number,number,number]>={

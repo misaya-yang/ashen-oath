@@ -1,3 +1,4 @@
+import {installMenuChimes} from './audio/MenuChimes';
 import {memo,useEffect,useRef} from 'react';
 import Phaser from 'phaser';
 import {Boot,Title,Town,WorldMapScene,Dungeon,Results,Training} from './scenes/Scenes';
@@ -37,6 +38,10 @@ export const PhaserHost=memo(function PhaserHost(){const host=useRef<HTMLDivElem
   render:{antialias:true,pixelArt:false,roundPixels:false,mipmapFilter:'LINEAR_MIPMAP_LINEAR',powerPreference:'high-performance',maxTextures:4},scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH,width:1280,height:720},
   fps:{target:60,smoothStep:false},audio:{disableWebAudio:false},scene:[Boot,Title,Town,WorldMapScene,Dungeon,Results,Training],
   callbacks:{postBoot(game){stabilizeQuadBatch(game);enableTileSpriteHardwareRepeat(game);game.canvas?.addEventListener('webglcontextlost',e=>e.preventDefault());}}});
+ const stopChimes=installMenuChimes(()=>{
+  const manager=game.sound as Phaser.Sound.WebAudioSoundManager;
+  return {ctx:manager?.context,out:manager?.destination,settings:runtime.campaign?.state.settings};
+ });
  const unlock=()=>{const context=(game.sound as Phaser.Sound.WebAudioSoundManager)?.context;if(context?.state==='suspended')void context.resume();};
  window.addEventListener('pointerdown',unlock);window.addEventListener('keydown',unlock);
  const quantile=(v:number[],q:number)=>{if(!v.length)return 0;const sorted=[...v].sort((a,b)=>a-b);return Math.round(sorted[Math.floor((sorted.length-1)*q)]*100)/100;};
@@ -75,5 +80,5 @@ export const PhaserHost=memo(function PhaserHost(){const host=useRef<HTMLDivElem
   audio:()=>{const ctx=(game.sound as Phaser.Sound.WebAudioSoundManager).context;return {state:ctx?.state,sampleRate:ctx?.sampleRate,currentTime:ctx?.currentTime};},
   events:()=>structuredClone(runtime.combatLog),scenes:()=>game.scene.getScenes(true).map(s=>({key:s.sys.settings.key,children:s.children.length,listeners:s.events.eventNames().length}))};
  Object.defineProperty(window,'__ASHEN__',{value:Object.freeze(diagnostic),configurable:true,writable:false});
- return ()=>{window.removeEventListener('pointerdown',unlock);window.removeEventListener('keydown',unlock);game.destroy(true);runtime.dispose();delete(window as unknown as Record<string,unknown>).__ASHEN__;};
+ return ()=>{stopChimes();window.removeEventListener('pointerdown',unlock);window.removeEventListener('keydown',unlock);game.destroy(true);runtime.dispose();delete(window as unknown as Record<string,unknown>).__ASHEN__;};
  },[]);return <div ref={host} id="phaser-game" aria-label="烬誓游戏画面"/>;});

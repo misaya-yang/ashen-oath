@@ -242,5 +242,5 @@ export interface AIIntent {
  x: number; y: number; face?: Direction; state: string; attack?: EnemyAttackSpec;
  target?: {x: number; y: number};
 }
-export interface VisualSettings { autoExecute?:boolean; autoPot?:boolean; reducedShake: boolean; reducedFlash: boolean; effects: boolean; muted: boolean; damageNumbers?: boolean; dangerAssist?:boolean }
+export interface VisualSettings { musicVolume?:number; effectsVolume?:number; autoExecute?:boolean; autoPot?:boolean; reducedShake: boolean; reducedFlash: boolean; effects: boolean; muted: boolean; damageNumbers?: boolean; dangerAssist?:boolean }
 export const EMPTY_INPUT: InputFrame = {x:0,y:0,light:false,lightPressed:false,heavy:false,heavyPressed:false,heavyReleased:false,jump:false,dodge:false,parry:false,heal:false,skill:null};

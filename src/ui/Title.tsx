@@ -28,7 +28,7 @@ export function Title({view,native=false}:{view:UiState;native?:boolean}){
    else runtime.start(base,difficulty,job);
  }
  const warning=practice?null:quick&&hasQuick?'重新出战将替换上次地窟进度':!quick&&view.hasSave?'踏入守火庭将替换当前正式档':null;
- const screen=<div className={'title-screen'+(native?' title-native':'')}>
+ const screen=<div className={'title-screen'+(native?' title-native':'')} data-returning={view.hasSave||hasQuick||undefined}>
   <div className="title-vignette"/>
   {practice||creation?<section className="character-select path-select" aria-labelledby={practice?'practice-title':'journey-title'}
     onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();closePicker();}}}>
@@ -61,7 +61,7 @@ export function Title({view,native=false}:{view:UiState;native?:boolean}){
       <button id="continueGame" disabled={!view.hasSave} onClick={()=>runtime.continue()}>继续旅程</button>
       <button id="practiceGame" onClick={e=>{opener.current=e.currentTarget.id;setPractice(true);}}>进入演武场</button>
     </div>
-    <p className="title-footer">暮灯地窟 <small data-running-build={runningBuild}>· 构建 {runningBuild}</small> · <label style={{cursor:'pointer',textDecoration:'underline'}}>导入备份<input type="file" accept="application/json" style={{display:'none'}} onChange={e=>{const f=e.target.files?.[0];if(f)f.text().then(t=>runtime.importSave(t));}}/></label></p>
+    <p className="title-footer">暮灯地窟 <small data-running-build={runningBuild}>· 构建 {runningBuild}</small> · <label className="backup-entry">导入备份<input type="file" accept="application/json" aria-label="导入备份" onChange={e=>{const f=e.target.files?.[0];if(f)f.text().then(t=>runtime.importSave(t));}}/></label></p>
   </div>}
  </div>;
  return native?createPortal(screen,document.body):screen;

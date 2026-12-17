@@ -1,3 +1,4 @@
+import {volumePercent} from '../shared/audioMix';
 import {migrateSkillSlots} from '../domain/skillSlots';
 import {isProfession,validBar} from '../domain/professionBars';
 import {PROFESSIONS} from '../data/professions';
@@ -184,7 +185,13 @@ export function restoreCampaign(raw2:unknown,raw1:unknown):CampaignState|null{
   st.runCounter=integer(legacy?j.serial:o.runCounter);st.trackedQuest=str(legacy?j.tracked:o.trackedQuest)||null;
   st.lore=strings(o.lore);st.tutorial=strings(o.tutorial);st.kills=integer(o.kills);st.deaths=integer(o.deaths);st.playtime=num(o.playtime);
   st.ending=content.endings[str(o.ending)]?str(o.ending):null;
-  const settings=obj(o.settings);for(const key of Object.keys(st.settings) as Array<keyof typeof st.settings>)if(typeof settings[key]==='boolean')st.settings[key]=settings[key] as boolean;
+  const settings=obj(o.settings);
+  for(const key of ['reducedShake','reducedFlash','effects','muted'] as const){
+    if(typeof settings[key]==='boolean')st.settings[key]=settings[key];
+  }
+  for(const key of ['musicVolume','effectsVolume'] as const){
+    if(typeof settings[key]==='number'&&Number.isFinite(settings[key]))st.settings[key]=volumePercent(settings[key]);
+  }
   if(typeof settings.autoExecute==='boolean')st.settings.autoExecute=settings.autoExecute;
   if(typeof settings.dangerAssist==='boolean')st.settings.dangerAssist=settings.dangerAssist;
   if(typeof settings.damageNumbers==='boolean')st.settings.damageNumbers=settings.damageNumbers;

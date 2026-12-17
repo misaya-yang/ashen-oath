@@ -14,7 +14,7 @@ import {skillReadout,skillLaneHint,touchLaneSummary} from './skillReadout';
 import './auxiliary-hotbar.css';
 
 type SlotProps={
- shortfall?:boolean;cooling?:boolean;soft?:boolean;
+ shortfall?:boolean;cooling?:number;soft?:boolean;
  label:string;index:number;skill:SkillDefinition|null;state?:NonNullable<ReturnType<typeof skillReadout>>['state'];
  opportunity?:'reprise'|'follow';readoutLabel?:string;description?:string;laneMark?:string;touch:boolean;fastTouch:boolean;bloodMoon?:boolean;
 };
@@ -25,8 +25,10 @@ type SlotProps={
 const SkillFace=memo(function SkillFace({label,skill,state,readoutLabel,laneMark,bloodMoon,touch}:Pick<SlotProps,
  'label'|'skill'|'state'|'readoutLabel'|'laneMark'|'bloodMoon'|'touch'>){
  const name=bloodMoon?bloodMoonMove.name:skill?.name;
- return <>   {!touch&&<kbd>{label}</kbd>}{laneMark&&!bloodMoon&&<span className="slot-lane-mark" aria-hidden="true">{laneMark}</span>}
+ return <>
+   {!touch&&<kbd>{label}</kbd>}{laneMark&&!bloodMoon&&<span className="slot-lane-mark" aria-hidden="true">{laneMark}</span>}
    {bloodMoon?<span className="blood-moon-icon" aria-hidden="true"/>:skill?<Icon id={skill.icon||skill.id}/>:<span className="empty-glyph">◇</span>}
+
    {readoutLabel&&!bloodMoon&&<span className="slot-readout" aria-hidden="true"><b>{readoutLabel}</b>{state==='cooldown'&&<small>秒</small>}</span>}
    {touch&&<span className="touch-art-label" aria-hidden="true">{bloodMoon?'绝斩':skill?.ultimate?'觉醒':name??'空槽'}</span>}
    <span className="slot-title"><b>{name||'空槽'}</b>{skill&&!bloodMoon&&<small data-skill-role={skill.role||undefined}>{skill.ultimate?'觉醒':skill.role||skill.branch}</small>}</span>
@@ -48,7 +50,19 @@ function ReadyPulse({button,id,cooling}:{button:RefObject<HTMLButtonElement|null
  return null;
 }
 
-function SkillSlot({label,index,skill,shortfall,cooling,soft,opportunity,state,readoutLabel,description,laneMark,touch,fastTouch,bloodMoon}:SlotProps){
+// Trace the remaining time of this cast. Refunds and speed
+// boosts shrink the arc at the same moment the simulation updates the label.
+// No wall clock: the ring is still on pause, hit-stop and background tabs.
+function CooldownArc({seconds,visible}:{seconds:number;visible:boolean}){
+ const arc=useRef<HTMLSpanElement>(null),peak=useRef(seconds);
+ useLayoutEffect(()=>{
+   peak.current=Math.max(peak.current,seconds);
+   arc.current?.style.setProperty('--cooling',(seconds/peak.current*360).toFixed(1)+'deg');
+ },[seconds]);
+ return <span className="cooldown-arc" hidden={!visible} ref={arc} aria-hidden="true"/>;
+}
+
+const SkillSlot=memo(function SkillSlot({label,index,skill,shortfall,cooling,soft,opportunity,state,readoutLabel,description,laneMark,touch,fastTouch,bloodMoon}:SlotProps){
  const touchStarted=useRef(false);
  const button=useRef<HTMLButtonElement>(null);
  const down=(e:PointerEvent<HTMLButtonElement>)=>{
@@ -78,10 +92,11 @@ function SkillSlot({label,index,skill,shortfall,cooling,soft,opportunity,state,r
    onPointerDown={fastTouch?down:undefined}
    onLostPointerCapture={fastTouch?()=>runtime.input?.setKey('TouchSlot'+index,false):undefined} onClick={click}
    title={text??skill?.description??'学习传承后自由装配'} aria-description={text} aria-label={(touch?'':label+' ')+(name||'空技能槽')}>
-   <ReadyPulse button={button} id={skill?.id} cooling={cooling}/>
+   {!!cooling&&<CooldownArc key={skill?.id} seconds={cooling} visible={state==='cooldown'&&!bloodMoon}/>}
+   <ReadyPulse button={button} id={skill?.id} cooling={!!cooling}/>
    <SkillFace label={label} touch={touch} skill={skill} state={state} readoutLabel={readoutLabel} laneMark={laneMark} bloodMoon={bloodMoon}/>
  </button>;
-}
+});
 
 export function CombatHotbar({view,touch=false}:{view:UiState;touch?:boolean}){
  const s=view.campaign,p=view.combat?.player;if(!s||!p)return null;
@@ -110,7 +125,7 @@ export function CombatHotbar({view,touch=false}:{view:UiState;touch?:boolean}){
    const opportunity=skill&&skill.id===chain?.skillId?'follow':skill&&slot?.index===index?(reprise?'reprise':'follow'):undefined;
    const readout=skill?skillReadout(skill,p,opportunity==='reprise'||chain?.skillId===skill.id):null;
    const description=[readout?.description,hint?.description,skill?.description].filter(Boolean).join('；')||undefined;
-   return <SkillSlot cooling={!!skill&&p.cooldowns[skill.id]>0} soft={s.settings?.reducedFlash}
+   return <SkillSlot cooling={skill?Math.max(0,Math.ceil((p.cooldowns[skill.id]??0)*10-1e-8))/10:0} soft={s.settings?.reducedFlash}
      shortfall={!!skill&&p.statuses?.['shortfall:'+skill.id]>(view.combat?.time??0)} key={index} opportunity={opportunity} label={key} index={index} skill={skill} state={readout?.state}
      readoutLabel={readout?.label} description={description} laneMark={hint?.mark}
      touch={touch} fastTouch={combatTouch&&!!(skill||bloodMoon)} bloodMoon={bloodMoon}/>;

@@ -21,11 +21,13 @@ function load(ctx:AudioContext){
 export class ImpactSamples{
   private readonly samples:Map<Group,AudioBuffer[]>;
   private active=new Map<Group,Set<AudioBufferSourceNode>>();
-  constructor(private ctx:AudioContext,private bus:GainNode){
+  constructor(private ctx:AudioContext,private bus:GainNode,private readonly level:()=>number=()=>1){
     this.samples=load(ctx);
   }
   has(group:Group){return (this.samples.get(group)?.length??0)===3;}
   play(group:Group,volume:number,pan:number){
+    volume*=this.level();
+    if(volume<=0)return true;
     const clips=this.samples.get(group);
     if(!clips?.length)return false;
     let active=this.active.get(group);
