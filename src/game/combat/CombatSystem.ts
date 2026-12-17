@@ -7,7 +7,7 @@ import {ClassFollows,type FollowChoice} from './ClassFollows';
 import {ArtWeaveRhythm} from './ArtWeave';
 import {bloodMoonMove,combatBalance} from '../../data/combatBalance';
 import {auxiliaryArts,auxiliaryStart,closeFollowArt} from '../../data/auxiliaryArts';
-import {manualProfessionSkill, professionChargedArts, PROFESSIONS, PROFESSION_RULES} from '../../data/professions';
+import {manualProfessionSkill, professionChargeProfiles, professionChargedArts, PROFESSIONS, PROFESSION_RULES} from '../../data/professions';
 import {isBodyArt, isSecondAwakening, LEGACY_SLOT_COMMANDS} from '../../data/advancedArts';
 import {ASSIST_COOLDOWN, ASSIST_SKILLS} from '../../data/assistSkills';
 import {BodyArtRunner} from './BodyArts';
@@ -133,7 +133,7 @@ export class CombatSystem implements CombatPort,Arena {
       assistCooldown:Math.max(0,this.player.cooldowns.assist||0),
       hitstop:this.freezeFrames*STEP,complete:this.complete,training:!!this.config.training,objects:1+this.enemies.filter(e=>!e.dead).length+projectiles.length+zones.length};
   }
-  emit(type:CombatEvent['type'],data:Omit<CombatEvent,'type'|'id'|'time'>){this.events.push({...data,actorClass:data.actorId===this.player.uid?this.book.classId:undefined,type,id:++this.serial,time:this.time});}
+  emit(type:CombatEvent['type'],data:Omit<CombatEvent,'type'|'id'|'time'>){this.events.push({...data,actorClass:data.actorId===this.player.uid?(this.book.profession??this.book.classId):undefined,type,id:++this.serial,time:this.time});}
   drainEvents(){const result=this.events;this.events=[];return result;}
   clearInput(){
     this.intent={...EMPTY_INPUT};this.pending=[];this.lightHold=undefined;this.heldCharge=undefined;this.turn=0;this.turnAge=0;this.lastInputX=0;this.facingBefore=this.player.dir;
@@ -721,8 +721,10 @@ export class CombatSystem implements CombatPort,Arena {
     const p=this.player,mage=this.book.classId==='mage';
     if(mage&&p.mana<6){this.resourceTip('mana');return;}
     if(!mage&&p.stamina<9){this.resourceTip('stamina');return;}
-    const m=castMotion(mage?'mage_charge':'sword_charge',mage?'合棱凝光':'抱锋',0,1.15,.03);m.family='charge';
+    const job=p.profession, profile=job&&professionChargeProfiles[job];
+    const m=castMotion(job?job+'_gather':mage?'mage_charge':'sword_charge',profile?.name??(mage?'合棱凝光':'抱锋'),0,1.15,.03);m.family='charge';
     const a=this.begin(m,dir);a.releaseRequested=released;
+    if(job)this.emit('sound',{...foot(p),actorId:p.uid,moveId:m.id,kind:'charge-rise',duration:CHARGE_SECONDS});
     if(fromLight)this.heldCharge=a;
   }
   private updateRebound(dt:number){
@@ -956,7 +958,7 @@ export class CombatSystem implements CombatPort,Arena {
     this.current=a;
     if(this.config.training)this.castNames.set(m.id,m.name);
     this.emit('action',{...foot(p),actorId:p.uid,moveId:m.id,kind:m.family,phase:'start',dir,text:m.name,duration:lengthOf(m),
-      targetX:a.target.x,targetY:a.target.y,shieldStroke:m.shieldStroke,element:spell?.element??(p.classId==='mage'?'arcane':p.profession==='guardian'?'physical':'sword'),data:{startup:m.startup,active:m.active,recovery:m.recovery}});
+      targetX:a.target.x,targetY:a.target.y,shieldStroke:m.shieldStroke,element:spell?.element??(p.classId==='mage'?'arcane':p.profession==='guardian'||m.contact==='hammer'?'physical':'sword'),data:{startup:m.startup,active:m.active,recovery:m.recovery}});
     return a;
   }
   private beginNormal(m:Motion,dir:Direction,nextStage:number,art?:SkillDefinition){
@@ -1340,6 +1342,8 @@ export class CombatSystem implements CombatPort,Arena {
           p.dir=a.direction=direction(mx,a.direction);
         const cap=this.book.classId==='mage'?clamp((p.mana-6)/8,0,1):1;
         a.charge=clamp(a.age/CHARGE_SECONDS,0,cap);p.charge=a.charge;
+        if(p.profession&&before<CHARGE_SECONDS&&a.age>=CHARGE_SECONDS&&cap>=1)
+          this.emit('sound',{...foot(p),actorId:p.uid,moveId:m.id,kind:'charge-full'});
         if(a.releaseRequested||a.age>=1.10){this.unleash(a);return;}
       }
       if(this.awakening||isBodyArt(a.spell?.effect)&&a.age<end)speed=0;
@@ -1368,7 +1372,7 @@ export class CombatSystem implements CombatPort,Arena {
       if(due&&!a.released&&m.family!=='charge'){
         a.released=true;
         if(!isBodyArt(a.spell?.effect)&&!(m.id==='boss_execute'&&a.spell))this.emit('action',{...foot(p),actorId:p.uid,moveId:m.id,phase:'strike',kind:a.spell?.effect??(m.shieldStroke?'shield-'+m.shieldStroke:m.blade??m.family),
-          dir:a.direction,targetX:a.target.x,targetY:a.target.y,shieldStroke:m.shieldStroke,element:a.spell?.element??(p.classId==='mage'?'arcane':p.profession==='guardian'?'physical':'sword'),heavy:m.family==='heavy'||m.heavyContact});
+          dir:a.direction,targetX:a.target.x,targetY:a.target.y,shieldStroke:m.shieldStroke,element:a.spell?.element??(p.classId==='mage'?'arcane':p.profession==='guardian'||m.contact==='hammer'?'physical':'sword'),heavy:m.family==='heavy'||m.heavyContact});
         if(m.family==='drink'){
           if(p.flasks>0&&p.hp<p.maxHp){this.foes.notePlayer('heal',this.time);p.flasks--;const gain=Math.min(p.maxHp-p.hp,p.maxHp*(.60+(this.book.passives.flaskBonus||0)));p.hp+=gain;p.cooldowns.heal=.82;
             p.invulnerable=Math.max(p.invulnerable,.15);
@@ -1473,12 +1477,22 @@ export class CombatSystem implements CombatPort,Arena {
     const charged=gather.age+1e-6>=.82&&(!mage||amount>=1-1e-6);
     if(this.book.classId==='mage'){
       if(!this.pay('mana',6+Math.floor(amount*8))){this.end();return;}
+      if(p.profession==='elementalist'){
+        const s=makeArt('elementalist_prism',charged?'三相雷锋':'折霜双矢','fan',charged?'lightning':'frost',
+          {range:charged?680:360,speed:charged?1000:760,width:charged?16:12,hits:charged?3:2,
+            spread:charged?.091:.065,pierce:charged?3:1,power:charged?2.04:1.03+amount*.80,
+            poiseDamage:charged?57:21,slow:charged?undefined:.16});
+        const a=this.begin(castMotion(s.id,s.name,charged?.123:.088,.106,.22),gather.direction,s);
+        a.charge=amount;a.refundsOnHit=charged;return;
+      }
       const s=makeArt('mage_prism',charged?'星棱贯日':'棱光','beam','lightning',{range:335+amount*410,width:charged?52:28,power:1.05+amount*1.96,poiseDamage:23+amount*38,hits:charged?3:1});
       const a=this.begin(castMotion(s.id,s.name,charged?.112:.080,charged?.17:.075,charged?.20:.15),gather.direction,s);a.charge=amount;a.refundsOnHit=charged;return;
     }
     if(!this.pay('stamina',9)){this.end();return;}
     if(!charged||p.profession==='guardian'&&p.statuses.shieldAway>0){
-      const a=this.begin(forms.heavy,gather.direction);a.power=1+amount*.36;return;
+      const job=p.profession;
+      const a=this.begin(job&&job!=='elementalist'?professionChargeProfiles[job].short:forms.heavy,gather.direction);
+      a.power=1+amount*.36;return;
     }
     if(p.profession&&p.profession!=='elementalist'){
       const move=professionChargedArts[p.profession];

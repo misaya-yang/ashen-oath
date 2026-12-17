@@ -511,7 +511,7 @@ export class ImpactVfxPool {
     // 2. Tapered Crescent Blade Trails & Mage Elemental Cast Bursts on strike/release/volley!
     if (effectsOn && !connectedBody && e.actorId === 'player' && e.type === 'action' && (e.phase === 'strike' || e.phase === 'release' || e.phase === 'volley') && e.moveId) {
       const beat = Number(e.data?.beat ?? 0);
-      const caster=e.actorClass==='mage';
+      const caster=(e.actorClass==='mage'||e.actorClass==='elementalist');
       const spec = caster || e.kind === 'beam' || e.moveId === 'boss_execute' ? undefined : resolveTrailSpec(e.moveId, e.kind, e.element, beat);
       if (caster&&e.moveId==='boss_execute'&&e.kind==='beam') {
         const tx=e.targetX??x+dir*88,ty=e.targetY??y,finale=e.data?.finale===true;
@@ -612,7 +612,7 @@ export class ImpactVfxPool {
         this.dimmerAlpha = Math.max(this.dimmerAlpha, reducedFlash ? 0.24 : 0.46);
         const beat = Number(e.data?.beat ?? 0);
         const angles = [-32, 26, -58, 44];
-        if(e.actorClass==='mage'){
+        if((e.actorClass==='mage'||e.actorClass==='elementalist')){
           const hue=e.element==='fire'?0xff9555:e.element==='frost'?0x80d9ff:0xc8afff;
           this.spawnFlare(x+Math.sin(beat*2.4)*68,py-70+Math.cos(beat*2.4)*36,84,hue,.19,beat*34);
         }else this.spawnSlice(
@@ -627,7 +627,7 @@ export class ImpactVfxPool {
         this.spawnRing(x, y, 260, 0x38e8ff, 0.34, false);
       } else if (e.phase === 'finisher') {
         this.dimmerAlpha = reducedFlash ? 0.20 : 0.46;
-        if(e.actorClass==='mage'){
+        if((e.actorClass==='mage'||e.actorClass==='elementalist')){
           this.spawnFlare(x,py-84,144,0x9befff,.28,0,true);
         }else{
           this.spawnSlice(x, py - 78, -22, 540, 40, 0xe879f9, 0.38);
@@ -655,7 +655,7 @@ export class ImpactVfxPool {
       if (effectsOn&&!connectedBody) {
         const matKey = blocked ? 'metal' : String(e.data?.material ?? 'flesh');
         const [matA, matB] = MATERIAL_COLORS[matKey] ?? [0x38e8ff, 0xffffff];
-        const primary = blocked ? 0x93c5fd : broken ? 0xfb923c : isCounter ? 0xff7b3b : isCrit ? 0xfde047 : e.element === 'fire' ? 0xf97316 : e.element === 'lightning' ? 0xc084fc : e.element === 'frost' || e.element === 'ice' ? 0x38e8ff : e.actorClass==='mage'?0xd0afff:matA;
+        const primary = blocked ? 0x93c5fd : broken ? 0xfb923c : isCounter ? 0xff7b3b : isCrit ? 0xfde047 : e.element === 'fire' ? 0xf97316 : e.element === 'lightning' ? 0xc084fc : e.element === 'frost' || e.element === 'ice' ? 0x38e8ff : (e.actorClass==='mage'||e.actorClass==='elementalist')?0xd0afff:matA;
         const secondary = blocked ? 0xffffff : broken || isCrit ? 0xfef08a : matB;
 
         const baseCount = isSecondary ? 6 : isFinisher ? 26 : isHeavy || isCrit || isCounter ? 17 : 11;
@@ -674,7 +674,7 @@ export class ImpactVfxPool {
           moveAngle
         );
 
-        if ((fromPlayer || isHeavy)&&e.actorClass!=='mage') {
+        if ((fromPlayer || isHeavy)&&(e.actorClass!=='mage'&&e.actorClass!=='elementalist')) {
           this.spawnSlice(
             x, py, moveAngle,
             (isFinisher ? 235 : isHeavy || isCounter || isCrit ? 175 : 122) * scaleMult,

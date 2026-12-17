@@ -59,7 +59,7 @@ export class PaintedEffects {
     if(!settings.effects)return false;
     const alpha=settings.reducedFlash?.45:1;
     const moon=event.type==='action'&&event.kind==='blood-moon';
-    const caster=event.actorClass==='mage';
+    const caster=(event.actorClass==='mage'||event.actorClass==='elementalist');
     if(moon&&event.phase==='finisher'){
       const {width,height}=this.scene.cameras.main;
       if(this.invocations)this.set(this.contacts[this.cursor++%this.contacts.length],BLOOD_ECLIPSE,

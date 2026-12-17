@@ -113,11 +113,19 @@ function define(
   return {id,name,description,baseClass,color,stats,skills,commands:Object.fromEntries(skills.map((s,index)=>[s.id,sequences[index]])),chain,normalArts};
 }
 
+export const professionChargeProfiles={
+  paladin:{name:'合誓收锋',weak:'圣刃贯印',full:'圣烬断潮',short:{id:'paladin_short_charge',name:'圣刃贯印',family:'heavy',blade:'thrust',startup:.139,active:.10,recovery:.228,reach:149,lane:31,travel:43,power:1.72,poise:55,knock:175,heavyContact:true}},
+  assassin:{name:'敛息藏锋',weak:'近身交刃',full:'无烛散锋',short:{id:'assassin_short_charge',name:'近身交刃',family:'heavy',blade:'back',startup:.088,active:.104,recovery:.221,reach:122,lane:34,travel:39,power:1.78,poise:44,knock:93,heavyContact:true}},
+  guardian:{name:'沉肩立盾',weak:'铁壁撞击',full:'城门正断',short:{id:'guardian_short_charge',name:'铁壁撞击',family:'heavy',shieldStroke:'drive',contact:'shield',startup:.132,active:.115,recovery:.224,reach:117,lane:34,travel:56,power:1.82,poise:67,knock:191,heavyContact:true}},
+  priest:{name:'持链聚响',weak:'坠钟重锤',full:'坠钟地裂',short:{id:'priest_short_charge',name:'坠钟重锤',family:'heavy',blade:'heavy',contact:'hammer',startup:.175,active:.14,recovery:.207,reach:138,lane:41,travel:26,power:1.90,poise:61,knock:163,heavyContact:true}},
+  elementalist:{name:'引式聚棱',weak:'折霜双矢',full:'三相雷锋'},
+} satisfies Record<ProfessionId,{name:string;weak:string;full:string;short?:Motion}>;
+
 export const professionChargedArts={
   paladin:{name:'圣烬断潮',effect:'wave',element:'fire',range:635,speed:755,pierce:8,power:2.39,poiseDamage:60,burn:2.60},
   assassin:{name:'无烛散锋',effect:'fan',element:'arcane',range:460,speed:850,pierce:2,power:2.08,poiseDamage:44,hits:4,spread:.085},
   guardian:{name:'城门正断',effect:'launch',element:'physical',range:166,launch:215,power:2.43,poiseDamage:85},
-  priest:{name:'坠钟地裂',effect:'profession-quake',element:'fire',range:175,radius:186,power:2.76,poiseDamage:77},
+  priest:{name:'坠钟地裂',effect:'profession-quake',element:'physical',range:175,radius:186,power:2.76,poiseDamage:77},
 } satisfies Record<Exclude<ProfessionId,'elementalist'>,Partial<SkillDefinition>>;
 
 export const PROFESSIONS={

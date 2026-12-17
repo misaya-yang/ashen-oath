@@ -2,6 +2,7 @@ import {PROFESSION_RULES} from '../../data/professions';
 import type {ActorViewState, SkillDefinition, Vec3} from '../../shared/types';
 import type {Effects} from './Effects';
 import {body,shotGroundExtents} from './collision';
+import {professionSocket} from '../animation/skillVaultArt';
 import {laneDistance} from './groundGeometry';
 import {direction, foot, type Action, type Arena, type Hit} from './model';
 import {clamp} from './motions';
@@ -266,7 +267,8 @@ export function releaseProfessionArt(arena:Arena,fx:Effects,action:Action,skill:
         fx.radial(at.x,at.y,radius,rules.fury.quakeHeight,{...hit,amount:hit.amount*1.18,poise:hit.poise*1.65,heavy:true,slam:true});
         return true;
       }
-      const range=skill.range??rules.fury.quakeAdvance,x=clamp(origin.x+dir*range,38,arena.width-38),radius=skill.radius!;
+      const socket=skill.id==='priest_charged'?professionSocket(skill.id):undefined;
+      const range=socket?.x??skill.range??rules.fury.quakeAdvance,x=clamp(origin.x+dir*range,38,arena.width-38),radius=skill.radius!;
       arena.emit('zone',{x,y:origin.y,z:0,actorId:p.uid,moveId:skill.id,phase:'burst',
         kind:'rupture',radius,color,element,dir});
       const advance=skill.style==='quake-fronts',profile=arts.quake;

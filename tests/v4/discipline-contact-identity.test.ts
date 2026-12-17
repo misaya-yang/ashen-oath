@@ -28,7 +28,7 @@ it('hits with the normal’s original holy steel, knife, and chain head; same no
       r.tap('KeyJ');r.step(39);
       const strike=r.move(id).find(e=>e.phase==='strike')!,hit=r.move(id).find(e=>e.type==='hit')!;
       expect(hit,job).toBeDefined();
-      expect(strike.element).toBe('sword');
+      expect(strike.element).toBe(job==='priest'?'physical':'sword');
       expect(hit.z).toBeGreaterThan(25);
       expect(hit.z).toBeLessThanOrEqual(99);
       expect(hit.x).toBeGreaterThan(439);

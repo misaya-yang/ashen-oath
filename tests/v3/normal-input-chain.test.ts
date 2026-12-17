@@ -94,7 +94,9 @@ it.each(cases)('$job charges only a held light and resolves its release even if 
   const run=session(job);
   try{
     run.input.setKey('KeyJ',true);run.step(64);
-    const charge=magic?'mage_charge':'sword_charge',release=magic?'mage_prism':'sword_heavy';
+    const original=job==='mage'||job==='swordsman';
+    const charge=original?(magic?'mage_charge':'sword_charge'):job+'_gather';
+    const release=job==='elementalist'?'elementalist_prism':original?(magic?'mage_prism':'sword_heavy'):job+'_short_charge';
     expect(run.moves()).toEqual([chain[0],charge]);
     run.input.setKey('KeyJ',false);run.input.setKey('KeyJ',true);run.step();
     expect(run.moves()).toEqual([chain[0],charge,release]);

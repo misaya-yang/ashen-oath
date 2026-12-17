@@ -131,7 +131,7 @@ export function meleeContact(m:Motion,face:Direction,e:ActorViewState,from:Vec3,
     const base=from.z+(to.z-from.z)*t;
     return {x:a+(b-a)*t,y:e.y,z:Math.max(base,Math.min(e.z+hull.height*.52,base+m.waveHeight))};
   }
-  const local=m.id.includes('_normal_')?professionContactFrames(m.id):undefined;
+  const local=professionContactFrames(m.id);
   if(local&&m.contact==='hammer'){
     // The head and the near side of the hanging chain are separate from a
     // sword. In a downstroke, begin at the hovering iron and sweep to the floor.

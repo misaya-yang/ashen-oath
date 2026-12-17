@@ -67,10 +67,10 @@ for(const job of ['mage','elementalist'] as const){
     if(job==='elementalist')c.switchProfession(job);else c.switchClass('mage');
     const a=practice(job,'',[210],quiet,c);
     a.key('KeyJ');a.tick(75);a.key('KeyJ',false);a.tick(80);
-    expect(a.events.some(e=>e.moveId==='mage_charge'&&e.phase==='start'&&e.element==='arcane')).toBe(true);
-    expect(a.hits('mage_prism').length).toBeGreaterThan(0);
+    expect(a.events.some(e=>e.moveId===(job==='mage'?'mage_charge':'elementalist_gather')&&e.phase==='start'&&e.element==='arcane')).toBe(true);
+    expect(a.hits(job==='mage'?'mage_prism':'elementalist_prism').length).toBeGreaterThan(0);
     expect(a.events.some(e=>e.type==='projectile'&&e.phase==='release')).toBe(true);
-    expect(a.events.filter(e=>e.actorId==='player'&&(e.actorClass!=='mage'||e.element==='sword'||e.kind==='cut'))).toEqual([]);
+    expect(a.events.filter(e=>e.actorId==='player'&&(e.actorClass!==job||e.element==='sword'||e.kind==='cut'))).toEqual([]);
     expect(a.p.x).toBe(500);
   });
 

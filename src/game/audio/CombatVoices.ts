@@ -108,9 +108,8 @@ const disciplineMotion:Readonly<Record<string,CombatCue>>={
 export function disciplineFoley(e:CombatEvent):CombatCue|undefined{
   if(e.type!=='action'||e.phase!=='strike'||e.actorId!=='player'||!e.moveId)return;
   if(e.moveId==='elementalist_normal_1')return {tones:[[431,304,.133,.074,'sine'],[977,801,.08,.046,'triangle',.033]]};
-  const split=e.moveId.indexOf('_normal_');
-  if(split<0)return;
-  const job=e.moveId.slice(0,split);
+  const job=/^([a-z]+)_(?:normal_\d+|short_charge)$/.exec(e.moveId)?.[1];
+  if(!job)return;
   return Object.hasOwn(disciplineMotion,job)?disciplineMotion[job]:undefined;
 }
 const shieldContacts:Readonly<Record<ShieldStroke,CombatCue>>={
@@ -136,9 +135,26 @@ export function normalContactCue(e:CombatEvent):CombatCue|undefined{
      typeof e.amount!=='number'||!(e.amount>0)||!Number.isFinite(e.amount)||e.data?.secondary||
      e.data?.blocked||e.data?.impact==='guard'||e.data?.impact==='break'||e.data?.earnedBreak)return;
   if(e.shieldStroke)return shieldContacts[e.shieldStroke];
-  const split=e.moveId.indexOf('_normal_');
-  if(split===-1)return;
-  const hand=e.moveId.slice(0,split);
+  const hand=/^([a-z]+)_(?:normal_\d+|short_charge)$/.exec(e.moveId)?.[1];
+  if(!hand)return;
   if(hand==='elementalist')return e.element==='lightning'?lightning:e.element==='frost'||e.element==='ice'?ice:e.element==='fire'?fire:undefined;
   return Object.hasOwn(hands,hand)?hands[hand]:undefined;
+}
+
+const chargeVoices:Readonly<Record<string,readonly [CombatCue,CombatCue]>>={
+  paladin:[{tones:[[213,316,.34,.061,'triangle'],[428,552,.29,.041,'sine',.11]]},
+    {tones:[[552,670,.12,.068,'triangle'],[820,1050,.18,.042,'sine',.04]]}],
+  priest:[{sweep:[735,426,.23,.078,1.18],tones:[[97,156,.37,.087,'triangle']]},
+    {sweep:[890,317,.18,.08,1.43],tones:[[156,107,.34,.105,'sine'],[317,292,.20,.062,'triangle']]}],
+  guardian:[{sweep:[1040,540,.28,.07,1.24],tones:[[141,175,.30,.069,'triangle']]},
+    {sweep:[940,254,.13,.09,1.65],tones:[[286,136,.19,.075,'triangle']]}],
+  assassin:[{sweep:[2950,1840,.24,.07,1.7]},
+    {sweep:[3630,990,.083,.10,1.72],tones:[[598,629,.10,.047,'sine']]}],
+  elementalist:[{tones:[[293,440,.37,.062,'sine'],[422,586,.28,.049,'sine',.15]]},
+    {tones:[[440,770,.19,.09,'sine'],[662,1050,.17,.051,'triangle',.06]]}],
+};
+export function professionChargeCue(event:CombatEvent):CombatCue|undefined{
+  if(event.actorId!=='player'||event.type!=='sound'||!event.moveId?.endsWith('_gather')||!event.actorClass)return;
+  const voices=Object.hasOwn(chargeVoices,event.actorClass)?chargeVoices[event.actorClass]:undefined;
+  return event.kind==='charge-rise'?voices?.[0]:event.kind==='charge-full'?voices?.[1]:undefined;
 }

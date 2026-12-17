@@ -1,7 +1,7 @@
 import {levelOf} from '../../shared/audioMix';
 import type {BellTone} from '../../data/bellScore';
 import {ImpactSamples} from './ImpactSamples';
-import {awakeningCue,collapseCasts,combatFeedback,contactPriority,disciplineFoley,normalContactCue,shieldFoley,spellContactCue,type CombatCue} from './CombatVoices';
+import {awakeningCue,collapseCasts,combatFeedback,contactPriority,disciplineFoley,normalContactCue,professionChargeCue,shieldFoley,spellContactCue,type CombatCue} from './CombatVoices';
 import Phaser from 'phaser';
 import type { ActorViewState, CombatEvent, Vec3, VisualSettings } from '../../shared/types';
 
@@ -107,8 +107,8 @@ function roomNoise(ctx:AudioContext):AudioBuffer{
 
 // The listener is also the controlled actor. Older replay events lack the
 // actorClass tag; never apply a player's timbre to enemy or ambient cues.
-function castByMage(e:CombatEvent&{actorClass?:ActorViewState['classId']},listener?:ListenerFoot):boolean{
-  return e.actorId==='player'&&(e.actorClass??listener?.classId)==='mage';
+function castByMage(e:CombatEvent,listener?:ListenerFoot):boolean{
+  return e.actorId==='player'&&['mage','elementalist'].includes(e.actorClass??listener?.classId??'');
 }
 
 export class Soundscape{
@@ -393,6 +393,8 @@ export class Soundscape{
           continue;
         }
       }
+      const chargeVoice=professionChargeCue(e);
+      if(chargeVoice){this.playCue(chargeVoice);continue;}
       const weaponVoice=shieldFoley(e)??disciplineFoley(e);
       if(weaponVoice){this.playCue(weaponVoice);continue;}
       const authoredSword=e.actorId==='player'&&!!e.moveId&&(/^ground_[1-6]$/.test(e.moveId)||e.moveId==='sword_heavy');

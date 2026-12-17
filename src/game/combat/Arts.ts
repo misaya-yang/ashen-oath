@@ -67,7 +67,7 @@ export function skillMotion(s:SkillDefinition,book:PlayerLoadout,air:boolean,cut
 export function skillHit(arena:Arena,a:Action,book:PlayerLoadout):Hit{
   const s=a.spell,rank=Math.max(0,a.rank-1),id=a.motion.id;
   const power=(s?.power??a.motion.power)*(1+(s?.rankPower??.22)*rank);
-  const element=s?.element??(book.classId==='mage'?'arcane':a.motion.shieldStroke?'physical':'sword');
+  const element=s?.element??(book.classId==='mage'?'arcane':a.motion.shieldStroke||a.motion.contact==='hammer'?'physical':'sword');
   const wave=s?.effect==='wave'||id==='sword_crescent';
   const p=arena.player;
   const unarmed=a.motion.unarmed,drive=a.follow?.kind==='ward-drive';
@@ -78,7 +78,7 @@ export function skillHit(arena:Arena,a:Action,book:PlayerLoadout):Hit{
     dir:a.direction,poise:(s?.poiseDamage??a.motion.poise??28)*(1+.12*rank)*book.stats.poise*poiseScale*(drive?1.65:1),
     knock:a.motion.knock||36,launch:drive?undefined:s?.launch??a.motion.launch,slam:a.motion.slam,
     heavy:a.motion.family==='heavy'||a.motion.heavyContact||s?.effect==='ultimate'||s?.effect==='meteor'||s?.style==='rupture'||s?.style==='meteor',burn:s?.burn,slow:s?.slow,
-    piercesGuard:id===forms.heavy.id||s?.effect==='thrust'||s?.style==='rupture',onHit:()=>{a.hit=true;}};
+    piercesGuard:id===forms.heavy.id||id.endsWith('_short_charge')&&p.profession!=='assassin'||s?.effect==='thrust'||s?.style==='rupture',onHit:()=>{a.hit=true;}};
 }
 export function showWardShell(fx:Effects,p:ActorViewState,s:SkillDefinition,dir=p.dir){
   const element=s.element??(s.classId==='mage'?'arcane':'sword');

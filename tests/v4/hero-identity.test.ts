@@ -209,5 +209,6 @@ it('shield-stance follow-ups and charged swings cannot impersonate the shield af
   expect(a.p.cooldowns.guardian_ram??0).toBe(0);
   a.key('KeyJ');a.tick(62);a.key('KeyJ',false);a.tick(30);
   expect(a.events.some(e=>e.moveId==='guardian_charged')).toBe(false);
-  expect(a.events.some(e=>e.moveId==='sword_heavy'&&e.phase==='strike')).toBe(true);
+  expect(a.events.find(e=>e.moveId==='guardian_short_charge'&&e.phase==='strike')).toMatchObject({actorClass:'guardian',element:'physical',shieldStroke:a.p.statuses.shieldAway?'fist':'drive'});
+  expect(a.events.some(e=>e.moveId==='sword_heavy')).toBe(false);
 });

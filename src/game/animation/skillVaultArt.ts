@@ -1,4 +1,4 @@
-import {PROFESSIONS} from '../../data/professions';
+import {PROFESSIONS, professionChargeProfiles} from '../../data/professions';
 import {bloodMoonMove, combatBalance} from '../../data/combatBalance';
 import type {ActorViewState, ProfessionId} from '../../shared/types';
 import type {FrameModel} from './frameModel';
@@ -108,7 +108,16 @@ for(const job of Object.values(PROFESSIONS)){
   job.skills.forEach((move,i)=>cast.set(move.id,clip(score.arts[i],move.effect==='profession-shield')));
   for(const [move,track] of Object.entries(commonTracks[id]))commonCasts.set(id+'/'+move,clip(track));
   heavy[id]=clip(score.charge);
-  cast.set(id+'_charged',heavy[id]);
+  if(id==='elementalist')cast.set('elementalist_prism',heavy[id]);
+  cast.set(id+'_charged',id==='priest'?clip([score.chain[3][0],score.chain[3][1],score.chain[3][3]]):heavy[id]);
+  const profile=professionChargeProfiles[id];
+  if('short' in profile){
+    const i={paladin:2,assassin:1,guardian:0,priest:3,elementalist:0}[id];
+    const [draw,touch,follow,settle,load]=score.chain[i];
+    const track:Clip={...clip([draw,[touch,follow],settle]),normal:true,load:load===undefined?undefined:frames[load]};
+    cast.set(profile.short.id,track);
+    contactArt.set(profile.short.id,{lead:contactSockets(frames[draw]),head:contactSockets(frames[touch]),follow:contactSockets(frames[follow])});
+  }
   // Each pair is a contact and recovery cel. Borrow the discipline's registered
   // sockets so a flurry re-cocks between hits and a throw follows its victim.
   const blows=score.chain.flatMap(([,strike,follow])=>[strike,follow]);

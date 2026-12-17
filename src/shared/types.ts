@@ -149,7 +149,7 @@ export interface BladeSegment {hand:Vec3;tip:Vec3}
 export interface BladeContactSweep {from:BladeSegment;contact:BladeSegment;to:BladeSegment}
 export interface CombatEvent extends Partial<Vec3> {
  /** Originating hero, including their delayed projectiles and reaction damage. */
- actorClass?: ClassId;
+ actorClass?: ClassId|ProfessionId;
  type: 'action' | 'hit' | 'kill' | 'player-death' | 'projectile' | 'zone' | 'phase' | 'sound' | 'shake' | 'heal' | 'message' | 'parry' | 'land' | 'combo' | 'clear';
  id: number; time: number; actorId?: string; targetId?: string; moveId?: string; phase?: string;
  kind?: string; amount?: number; dir?: Direction; element?: Element; color?: string; heavy?: boolean;

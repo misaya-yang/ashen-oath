@@ -14,7 +14,7 @@ const light=(g:Pen,x:number,y:number,X:number,Y:number,w:number,c:number,a:numbe
   g.lineStyle(w,c,a).lineBetween(x,y,X,Y);
 };
 const roleFor=(e:CombatEvent):Role=>
-  e.kind==='gravity'?'gravity':e.kind==='crystal-lock'?'crystal':e.actorClass==='mage'?'spell':
+  e.kind==='gravity'?'gravity':e.kind==='crystal-lock'?'crystal':(e.actorClass==='mage'||e.actorClass==='elementalist')?'spell':
   e.shieldStroke==='fist'?'fist':e.shieldStroke||e.moveId?.startsWith('guardian_')?'shield':e.moveId?.startsWith('priest_')?'hammer':
   e.moveId?.startsWith('assassin_')?'dagger':e.moveId?.startsWith('paladin_')?'lance':'edge';
 
@@ -22,7 +22,7 @@ const roleFor=(e:CombatEvent):Role=>
  * Render this layer only from physical hit receipts or a completed target
  * lock. One world-space point is authoritative, not the screen center. */
 export function hasDisciplineNormal(id:string|undefined):boolean{
-  return !!id&&(id.startsWith('paladin_normal_')||id.startsWith('assassin_normal_')||id.startsWith('priest_normal_'));
+  return !!id&&/^(?:paladin|assassin|priest)_(?:normal_\d+|short_charge)$/.test(id);
 }
 export class ContactBodyInk {
   private readonly particles:Ink[]=[];
