@@ -1,3 +1,4 @@
+import {screenedLine,seekGap} from './shootingLane';
 import {tactics} from '../../data/regionalEncounters';
 import {content} from '../../data/content';
 import {isLaneRush,laneRushETA,planLaneRush} from './charges';
@@ -9,6 +10,7 @@ interface Tactics {
   seed:number; watched:Point; posture:'free'|'casting'|'guarding'|'air'; lookedAt:number; nextLook:number; stillTime:number; decideAt:number;
   ready:Record<string,number>; recent:string[]; side:Direction; lane:Direction; flank:boolean;
   phase:number; rushShownThisPhase:boolean; nextRite:number; attacks:number; retreatUntil:number; direction:Direction; turnAt:number; turning?:Direction; vestryDiveShown?:true; saltScreen?:number;
+  gap?:{until:number;y:number|null};
   // One attempt to cross the lane after an actual bow shot. Never track the
   // player's new y mid-step or keep stepping just because they stand close.
   crossTo?:{until:number;y:number};lead?:Point;
@@ -36,7 +38,7 @@ export class EnemyDirector {
   interrupt(uid:string){
     this.committed.delete(uid);
     const t=this.memory.get(uid);
-    if(t){t.decideAt=0;t.retreatUntil=0;t.crossTo=undefined;t.bowLoose=undefined;t.bowCross=undefined;}
+    if(t){t.decideAt=0;t.retreatUntil=0;t.gap=undefined;t.crossTo=undefined;t.bowLoose=undefined;t.bowCross=undefined;}
   }
   /** Perception advances during a commitment, but cannot retarget an announced move. */
   observe(o:AIObservation):Tactics{
@@ -68,17 +70,38 @@ export class EnemyDirector {
   }
   private flankSlot(o:AIObservation,d:EnemyDefinition,t:Tactics){
     const {self,allies,width}=o,p=t.watched;
-    if(d.boss||d.kind==='shield'||backline(d)){t.side=sign(self.x-p.x);return;}
+    if(d.boss||d.kind==='shield'||backline(d)){t.side=sign(self.x-p.x);return false;}
     const side=sign(self.x-p.x);
-    const front=allies.find(e=>e!==self&&!e.dead&&!e.statuses?.anchor&&(e.enemyRole??e.visualId)!=='ranged'&&(e.enemyRole??e.visualId)!=='caster'&&
-      sign(e.x-p.x)===side&&distance(e,p)+36<distance(self,p)&&Math.abs(e.x-p.x)<232);
-    const space=side>0?p.x-40:width-40-p.x;
-    if(!t.flank&&front&&space>132&&Math.abs(self.x-p.x)<390){
+    // Walking fighters need a single rear slot. Diving / charging fighters
+    // use their own committed routes; count them once they actually land.
+    const foot=d.kind==='melee',gap=distance(self,p),space=side>0?p.x-40:width-40-p.x;
+    let front=false,reserved=false,alone=true,yieldToAlly=false;
+    for(const e of allies){
+      if(e===self||e.dead||e.statuses?.anchor)continue;
+      alone=false;
+      const role=e.enemyRole??e.visualId;
+      if(role==='ranged'||role==='caster')continue;
+      const sameSide=sign(e.x-p.x)===side,range=Math.abs(e.x-p.x);
+      if(sameSide&&range<232&&distance(e,p)+36<gap)front=true;
+      if(!foot)continue;
+      // The back row stands a half step deeper while a closer fighter
+      // commits. Keep the silhouette clear; don't block a ready attack.
+      if(sameSide&&role==='melee'&&range<195&&Math.abs(self.x-e.x)<82&&
+        (range+3<Math.abs(self.x-p.x)||Math.abs(self.x-e.x)<=3&&self.uid>e.uid)&&
+        e.stagger<=0&&(!e.action||e.action.phase==='startup'))yieldToAlly=true;
+      const plan=this.memory.get(e.uid);
+      if((!sameSide&&range<228)||
+        (role==='melee'&&plan?.flank&&plan.side!==side&&!e.action&&e.stagger<=0)){
+        reserved=true;
+      }
+    }
+    if(t.flank&&(alone||space<85&&side!==t.side||foot&&(side===t.side||reserved||!front&&gap>224)))t.flank=false;
+    if(!t.flank&&!reserved&&front&&space>132&&Math.abs(self.x-p.x)<390){
       t.flank=true;t.side=sign(-side);
       t.lane=p.y<390?1:p.y>509?-1:t.lane;
-    }else if(t.flank&&(space<85&&side!==t.side||!allies.some(e=>e!==self&&!e.dead&&!e.statuses?.anchor))){
-      t.flank=false;t.side=side;
-    }else if(!t.flank)t.side=side;
+    }
+    if(!t.flank)t.side=side;
+    return reserved&&yieldToAlly;
   }
   decide(o:AIObservation,d:EnemyDefinition):AIIntent{
     const {self,player,allies,time}=o,t=this.observe(o);
@@ -156,8 +179,10 @@ export class EnemyDirector {
     const otherRitual=supportCaster&&allies.some(a=>a!==self&&!a.dead&&a.action?.kind==='summon'&&
       (a.action.phase==='startup'||a.action.phase==='active'));
     const follow=d.moves[1]?.id,contract=contractElites.has(d.id),ranged=backline(d);
-    const screened=ranged&&allies.some(a=>a!==self&&!a.dead&&!a.statuses?.anchor&&(a.x-self.x)*face>8&&
-      (a.x-self.x)*face<Math.min(ax,165)&&Math.abs(a.y-(self.y+dy*(a.x-self.x)/(dx||1)))<21);
+    const archer=ranged&&d.moves.some(m=>m.kind==='bolt');
+    const level=ranged&&!archer&&d.moves.some(m=>m.kind==='beam');
+    const screened=ranged&&screenedLine(o,t.watched,level);
+    if(!screened)t.gap=undefined;
     // A companion about to cross an announced rush yields along its normal,
     // before the two silhouettes meet. The attacker keeps its marked route.
     if(!self.boss){
@@ -276,6 +301,8 @@ export class EnemyDirector {
         }
         if(m.id==='cinderbow-0')t.bowLoose={until:end+m.recovery+2.0,face};
         if(vestry&&m.id==='moth-0')t.vestryDiveShown=true;
+        if(d.kind==='melee')t.flank=false;
+        t.gap=undefined;
         t.direction=face;t.ready[m.id]=time+m.cooldown;
         t.decideAt=end+m.recovery+.11+random(t)*.20;t.retreatUntil=end+m.recovery+(ranged?.46:.18);
         if(m.id==='rootwarden-2')t.rushShownThisPhase=true;
@@ -297,7 +324,7 @@ export class EnemyDirector {
     // existing turn lock holds the stance; it adds no new attack timer.
     if(self.uid==='path/mob1'&&d.id==='thornhound'&&t.turning&&t.recent.at(-1)==='thornhound-0'&&ax<108&&ay<40)
       return {x:0,y:0,face:t.direction,state:'观察'};
-    this.flankSlot(o,d,t);
+    const reserve=this.flankSlot(o,d,t);
     const crossing=t.flank&&sign(self.x-t.watched.x)!==t.side;
     const retreat=time<t.retreatUntil&&!self.boss;
     let state=ranged?'换射位':waiting?'侧翼换位':'接近';
@@ -332,6 +359,18 @@ export class EnemyDirector {
         aimX=bound(t.watched.x+side*preferred+shift.x,51,o.width-51);
         aimY=bound(t.watched.y+shift.y+(waiting?lane*tactics.interceptDepth:0),338,560);
         state=role==='hunter'?'抢背追击':'封住去路';
+      }
+    }
+    if(reserve&&!retreat){
+      aimX=bound(t.watched.x+t.side*(preferred+65),51,o.width-51);
+      aimY=bound(t.watched.y+lane*42,338,560);state='错步接应';
+    }
+    if(screened&&!retreat&&(level||archer)&&ax>=(d.tactics?.withdrawInside??138)){
+      if(!t.gap||t.gap.until<=time)t.gap={until:time+.68,y:seekGap(o,t.watched,lane,level)};
+      if(t.gap.y!==null){
+        aimY=t.gap.y;aimX=self.x;state='错肩换线';
+      }else{
+        aimX=bound(self.x+face*68,51,o.width-51);state='跟进找空隙';
       }
     }
     // Ease into a formation slot and walk tangentially around a committed ally.

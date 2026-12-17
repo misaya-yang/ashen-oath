@@ -762,6 +762,24 @@ export class Foes {
   private detonate(a:ActorViewState,m:Attack,radius:number){
     const def=this.defs.get(a.uid),origin=m.target;
     this.arena.emit('zone',{...origin,actorId:a.uid,moveId:m.spec.id,kind:'detonation',phase:'burst',radius,element:'fire',color:m.spec.color??a.color});
+    // The ignition circle is fixed when the pot plants. Walking a pursuing
+    // pack through it buys a punish, not a free kill or a chain reaction.
+    const duration=.82*content.difficulties[this.config.difficulty].recovery;
+    const reach=slamWarningAxes(radius).x;
+    let shaken=0;
+    for(const other of this.arena.enemies){
+      if(other===a||other.dead||other.boss||other.elite||other.tier!=='grunt'||other.invulnerable>0||
+        other.z>(m.spec.detonation?.height??88)||laneDistance(other,origin)>reach||
+        other.statuses.anchor||other.statuses.down>0||other.statuses.stand>0||other.statuses.frozen>0||
+        other.statuses.channeling||other.statuses.shellCharge>0||this.attacks.get(other.uid)?.spec.detonation)continue;
+      this.interrupt(other);
+      other.stagger=Math.max(other.stagger,duration);
+      other.statuses.opening=Math.max(other.statuses.opening||0,duration);
+      other.hitFlash=Math.max(other.hitFlash,.07);
+      pose(other,'hurt');shaken++;
+      this.arena.emit('action',{...foot(other),actorId:other.uid,moveId:m.spec.id,phase:'opening',kind:'detonation',dir:other.dir,duration});
+    }
+    if(shaken)this.arena.emit('message',{...origin,actorId:a.uid,moveId:m.spec.id,text:'借火破阵 · '+shaken+' 名敌人失衡'});
     this.dismiss(a);
     if(!a.statuses.temporary)this.arena.emit('kill',{...foot(a),actorId:a.uid,targetId:a.uid,moveId:m.spec.id,kind:a.tier,
       data:{definitionId:a.definitionId,xp:def?.xp??0,runes:def?.reward??0,boss:false,elite:a.elite,selfDestruct:true}});

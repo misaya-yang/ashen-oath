@@ -1,4 +1,5 @@
 import {WhiteClothLetter} from './WhiteClothLetter';
+import {scoutTopic} from '../domain/residentVoice';
 import {TownKeepsake} from './TownKeepsake';
 import {useState,type CSSProperties} from 'react';
 import {Gear,WorkshopBanner} from './Gear';
@@ -141,7 +142,7 @@ function QuestCard({id,host,view}:{id:string;host?:string;view:UiState}){
  </article>;
 }
 function Dialogue({id,view}:{id:string;view:UiState}){
- const c=runtime.campaign!,s=view.campaign!,n=content.npcs[id];const [topic,setTopic]=useState<{index:number;greeting:string}|null>(null);
+ const c=runtime.campaign!,s=view.campaign!,n=content.npcs[id];const [topic,setTopic]=useState<{title:string;greeting:string}|null>(null);
  const qs=Object.values(content.quests).filter(q=>q.town===s.town&&(id==='board'?q.side:q.host===id)&&c.missionStatus(q.id)!=='locked');
  if(id==='ivra')return <Lamplighter/>;
  if(id==='inn'){
@@ -154,7 +155,9 @@ function Dialogue({id,view}:{id:string;view:UiState}){
  }
  if(!n)return null;
  const local=districtDesk(s.town,id);
- const topics=local?.topics??n.dialogue?.topics.filter(t=>!t.requiresBoss||s.defeated.includes(t.requiresBoss))??[];
+ const scout=scoutTopic(c,id);
+ const stories=local?.topics??n.dialogue?.topics.filter(t=>!t.requiresBoss||s.defeated.includes(t.requiresBoss))??[];
+ const topics=scout?[...stories,scout]:stories;
  const chosen=s.flags['choice_'+id],reply=n.branches?.find(b=>b.id===chosen);
  const {greeting:chapterLine,destination}=c.chapterDialogue(id);
  const axle=id==='smith'&&s.town==='frostwatch'?c.missionStatus('gate_axle'):null;
@@ -162,7 +165,7 @@ function Dialogue({id,view}:{id:string;view:UiState}){
   :axle==='complete'?'下山门试过三回，谁从里面都能推了。索恩那张图我记得，下次换我给他寄东西。':null;
  const profLine=!chapterLine&&(id==='keeper'||id==='mentor')&&s.profession?PROFESSION_GREETINGS[id][s.profession]:undefined;
  const greeting=chapterLine||axleLine||profLine||local?.greeting||n.classDialogues?.[s.classId]?.greeting||n.dialogue.greeting;
- const selected=topic?.greeting===greeting?topic.index:-1;
+ const selected=topic?.greeting===greeting?topics.findIndex(t=>t.title===topic.title):-1;
  const main=c.nextMainQuest();
  if(main)qs.sort((a,b)=>Number(b.id===main.id)-Number(a.id===main.id));
  const forge=id==='smith'?forgeSpecialties[s.town]:undefined;
@@ -172,7 +175,7 @@ function Dialogue({id,view}:{id:string;view:UiState}){
    <span className="eyebrow">{local?.tag??n.title}</span><h2>{local?.name??n.name}</h2>
    <p className="spoken">“{selected>=0?topics[selected]?.text:greeting}”</p>
    {!local&&reply&&<p className="reply">{reply.response}</p>}
-   <div className="topic-list">{topics.map((t,i)=><button key={t.title} className={selected===i?'selected':''} onClick={()=>setTopic({index:i,greeting})}>{t.title}</button>)}</div>
+   <div className="topic-list">{topics.map((t,i)=><button key={t.title} data-scout-topic={t===scout?'':undefined} className={selected===i?'selected':''} onClick={()=>setTopic(selected===i?null:{title:t.title,greeting})}>{t.title}</button>)}</div>
    {id==='scribe'&&s.town==='greyharbor'&&view.focused&&view.panels.at(-1)?.kind==='dialogue'&&<BellLesson/>}
    <div className="npc-services">
     {destination&&<button className="primary" data-chapter-travel={destination.id} onClick={()=>runtime.followChapter(destination.id)}>前往{content.towns[destination.town].name} · 找{townResidentName(destination.town,destination.host)}</button>}

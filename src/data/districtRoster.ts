@@ -10,7 +10,7 @@ shade.moves=shade.moves.map(m=>({...m,damage:8}));
  * attacks, field rules and expedition bounties are separate from Vault mode. */
 export const districtFoes:Record<Crew,EnemyDefinition>={
  ember_pot:{...pot,id:'ember_pot',name:'背瓮炭鬼',tier:'grunt',hp:72,xp:34,reward:34,
-  description:'看它埋脚点燃陶瓮。离开火圈，或先打断它；自爆不需要玩家补刀。',
+  description:'点火后不能挪动。打断它，或把追兵引进火圈再撤开。炸开的陶片能让附近小卒失衡。',
   moves:[{...pot.moves[0],id:'ember_pot-fuse',name:'引炭破瓮',windup:1.04,damage:20,radius:94},
    {id:'ember_pot-knock',name:'陶肩磕撞',kind:'melee',windup:.62,active:.14,recovery:.82,cooldown:2.8,range:66,depth:28,damage:11}]},
  wick_choirmaster:{...caller,id:'wick_choirmaster',name:'续芯司铃',hp:106,poise:20,xp:43,reward:37,tier:'ranged',

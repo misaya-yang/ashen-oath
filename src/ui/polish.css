@@ -20,6 +20,8 @@
 .touch-controls .touch-hotbar .flask-slot.quick-vial::after {content:'药水'}
 .touch-controls .touch-hotbar .flask-slot:not(.quick-vial)::after {content:'圣露'}
 .touch-controls .touch-hotbar .quick-vial span {position:absolute;top:4px;left:6px;font-size:15px}
+/* Keep the town receipt out of the resident's speech and nameplate. */
+.ui-root:has(.hud:not([data-battle])) .toast:not(.toast-menu) {top:24px;max-width:482px;line-height:1.5;padding:8px 16px}
 .ui-root:has(.hud[data-battle]) .toast:not(.toast-menu) {top:117px;max-width:540px;font-size:13px;line-height:1.4;padding:5px 15px;background:#150f09de;color:#efddbf;border-color:#9376487a}
 .world-screen .delve-map .delve-menu nav {grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .world-screen .delve-menu nav button {padding:14px 12px}
