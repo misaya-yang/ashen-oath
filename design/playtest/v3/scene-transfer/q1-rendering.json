@@ -1,0 +1,700 @@
+{
+  "metal": {
+    "renderer": {
+      "phaser": "4.2.1",
+      "type": 2,
+      "webgl": true,
+      "maxTextureSize": 16384,
+      "maxTextures": 4,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+    },
+    "build": "UXbxYuVn",
+    "quest": "active",
+    "room": "path",
+    "enemies": 3,
+    "errors": [],
+    "runs": [
+      {
+        "phase": "q1 underway / Town",
+        "move": [
+          282,
+          945.5
+        ],
+        "rAF": 174,
+        "fps": 60.0,
+        "p95": 16.7,
+        "p99": 16.8,
+        "gt25ms": 0
+      },
+      {
+        "phase": "q1 underway / Town after warm-up",
+        "move": [
+          945.5,
+          282
+        ],
+        "rAF": 173,
+        "fps": 60.0,
+        "p95": 16.7,
+        "p99": 16.8,
+        "gt25ms": 0
+      },
+      {
+        "phase": "q1 live first room / Dungeon",
+        "move": [
+          176,
+          553.5
+        ],
+        "rAF": 140,
+        "fps": 60.0,
+        "p95": 16.7,
+        "p99": 16.8,
+        "gt25ms": 0
+      },
+      {
+        "phase": "q1 live first room / Dungeon after warm-up",
+        "move": [
+          553.5,
+          251.8
+        ],
+        "rAF": 137,
+        "fps": 60.0,
+        "p95": 16.7,
+        "p99": 16.8,
+        "gt25ms": 0
+      }
+    ],
+    "trace": [
+      {
+        "n": "longTask",
+        "at": 96.70000000298023,
+        "cost": 143
+      },
+      {
+        "n": "shader",
+        "at": 950.3000000044703,
+        "cost": 2.100000001490116,
+        "name": [
+          "#define SHADER_NAME STANDARD__TexCoordOut_4TexCount_GetTexture4_Tint__VERTEX",
+          "#define SHADER_NAME STANDARD__TexCoordOut_4TexCount_GetTexture4_Tint__FRAGMENT"
+        ]
+      },
+      {
+        "n": "longTask",
+        "at": 1615.5,
+        "cost": 88
+      },
+      {
+        "n": "q1 underway / Town",
+        "at": 2195.3000000044703
+      },
+      {
+        "n": "q1 underway / Town end",
+        "at": 5111.20000000298
+      },
+      {
+        "n": "q1 underway / Town after warm-up",
+        "at": 5112.60000000149
+      },
+      {
+        "n": "q1 underway / Town after warm-up end",
+        "at": 8018.80000000447
+      },
+      {
+        "n": "texImage2D",
+        "at": 8223.10000000149,
+        "cost": 78.60000000149012,
+        "dim": [
+          840,
+          212
+        ]
+      },
+      {
+        "n": "longTask",
+        "at": 8175.70000000298,
+        "cost": 132
+      },
+      {
+        "n": "q1 live first room / Dungeon",
+        "at": 8313.30000000447
+      },
+      {
+        "n": "q1 live first room / Dungeon end",
+        "at": 10671.70000000298
+      },
+      {
+        "n": "q1 live first room / Dungeon after warm-up",
+        "at": 10672.70000000298
+      },
+      {
+        "n": "q1 live first room / Dungeon after warm-up end",
+        "at": 12985.30000000447
+      }
+    ]
+  },
+  "swift": {
+    "renderer": {
+      "phaser": "4.2.1",
+      "type": 2,
+      "webgl": true,
+      "maxTextureSize": 8192,
+      "maxTextures": 4,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "build": "UXbxYuVn",
+    "quest": "active",
+    "room": "path",
+    "enemies": 3,
+    "errors": [],
+    "runs": [
+      {
+        "phase": "q1 underway / Town",
+        "move": [
+          282,
+          915.0
+        ],
+        "rAF": 154,
+        "fps": 54.04,
+        "p95": 16.8,
+        "p99": 33.3,
+        "gt25ms": 4
+      },
+      {
+        "phase": "q1 underway / Town after warm-up",
+        "move": [
+          915.0,
+          251.5
+        ],
+        "rAF": 140,
+        "fps": 48.28,
+        "p95": 33.4,
+        "p99": 50.1,
+        "gt25ms": 29
+      },
+      {
+        "phase": "q1 live first room / Dungeon",
+        "move": [
+          176,
+          456.4
+        ],
+        "rAF": 53,
+        "fps": 22.72,
+        "p95": 50,
+        "p99": 100,
+        "gt25ms": 40
+      },
+      {
+        "phase": "q1 live first room / Dungeon after warm-up",
+        "move": [
+          456.4,
+          81.6
+        ],
+        "rAF": 72,
+        "fps": 31.53,
+        "p95": 50,
+        "p99": 50.1,
+        "gt25ms": 57
+      }
+    ],
+    "trace": [
+      {
+        "n": "longTask",
+        "at": 31.700000002980232,
+        "cost": 1197
+      },
+      {
+        "n": "longTask",
+        "at": 1244.6000000014901,
+        "cost": 146
+      },
+      {
+        "n": "shader",
+        "at": 2113,
+        "cost": 5,
+        "name": [
+          "#define SHADER_NAME FLAT___VERTEX",
+          "#define SHADER_NAME FLAT___FRAGMENT"
+        ]
+      },
+      {
+        "n": "texImage2D",
+        "at": 3840.7000000029802,
+        "cost": 163.5,
+        "dim": [
+          512,
+          512
+        ]
+      },
+      {
+        "n": "shader",
+        "at": 4049.2000000029802,
+        "cost": 183.19999999552965,
+        "name": [
+          "#define SHADER_NAME TILESPRITE__OutFrame_TexCoordOut_1TexCount_GetTexture1_Tint__VERTEX",
+          "#define SHADER_NAME TILESPRITE__OutFrame_TexCoordOut_1TexCount_GetTexture1_Tint__FRAGMENT"
+        ]
+      },
+      {
+        "n": "longTask",
+        "at": 3770,
+        "cost": 262
+      },
+      {
+        "n": "longTask",
+        "at": 4032.10000000149,
+        "cost": 203
+      },
+      {
+        "n": "q1 underway / Town",
+        "at": 6956.5
+      },
+      {
+        "n": "q1 underway / Town end",
+        "at": 9888.79999999702
+      },
+      {
+        "n": "q1 underway / Town after warm-up",
+        "at": 9889.89999999851
+      },
+      {
+        "n": "q1 underway / Town after warm-up end",
+        "at": 12804.79999999702
+      },
+      {
+        "n": "texImage2D",
+        "at": 13548.89999999851,
+        "cost": 93,
+        "dim": [
+          1536,
+          512
+        ]
+      },
+      {
+        "n": "longTask",
+        "at": 13548.79999999702,
+        "cost": 93
+      },
+      {
+        "n": "texImage2D",
+        "at": 13773.79999999702,
+        "cost": 92.40000000596046,
+        "dim": [
+          840,
+          212
+        ]
+      },
+      {
+        "n": "longTask",
+        "at": 13717.39999999851,
+        "cost": 155
+      },
+      {
+        "n": "q1 live first room / Dungeon",
+        "at": 13882.39999999851
+      },
+      {
+        "n": "q1 live first room / Dungeon end",
+        "at": 16265.39999999851
+      },
+      {
+        "n": "q1 live first room / Dungeon after warm-up",
+        "at": 16266.39999999851
+      },
+      {
+        "n": "q1 live first room / Dungeon after warm-up end",
+        "at": 18584.29999999702
+      }
+    ]
+  },
+  "arms": {
+    "objective-ab-old1": {
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "build": "BF5Aaasi",
+      "quest": "active",
+      "room": "path",
+      "enemies": 3,
+      "errors": [],
+      "runs": [
+        {
+          "phase": "q1 underway / Town",
+          "move": [
+            282,
+            888.3
+          ],
+          "rAF": 82,
+          "fps": 28.28,
+          "p95": 33.4,
+          "p99": 50,
+          "gt25ms": 72
+        },
+        {
+          "phase": "q1 underway / Town after warm-up",
+          "move": [
+            888.3,
+            224.8
+          ],
+          "rAF": 85,
+          "fps": 29.82,
+          "p95": 50.1,
+          "p99": 50.1,
+          "gt25ms": 74
+        },
+        {
+          "phase": "q1 live first room / Dungeon",
+          "move": [
+            176,
+            473.7
+          ],
+          "rAF": 39,
+          "fps": 16.71,
+          "p95": 66.7,
+          "p99": 550,
+          "gt25ms": 37
+        },
+        {
+          "phase": "q1 live first room / Dungeon after warm-up",
+          "move": [
+            473.7,
+            96.2
+          ],
+          "rAF": 50,
+          "fps": 21.74,
+          "p95": 50.1,
+          "p99": 66.7,
+          "gt25ms": 50
+        }
+      ]
+    },
+    "objective-ab-new1": {
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "build": "UXbxYuVn",
+      "quest": "active",
+      "room": "path",
+      "enemies": 3,
+      "errors": [],
+      "runs": [
+        {
+          "phase": "q1 underway / Town",
+          "move": [
+            282,
+            789.2
+          ],
+          "rAF": 94,
+          "fps": 35.25,
+          "p95": 50,
+          "p99": 133.4,
+          "gt25ms": 18
+        },
+        {
+          "phase": "q1 underway / Town after warm-up",
+          "move": [
+            789.2,
+            121.8
+          ],
+          "rAF": 171,
+          "fps": 58.97,
+          "p95": 16.8,
+          "p99": 33.3,
+          "gt25ms": 3
+        },
+        {
+          "phase": "q1 live first room / Dungeon",
+          "move": [
+            176,
+            480.7
+          ],
+          "rAF": 73,
+          "fps": 31.29,
+          "p95": 33.4,
+          "p99": 66.6,
+          "gt25ms": 34
+        },
+        {
+          "phase": "q1 live first room / Dungeon after warm-up",
+          "move": [
+            480.7,
+            358.9
+          ],
+          "rAF": 45,
+          "fps": 19.85,
+          "p95": 66.7,
+          "p99": 683.3,
+          "gt25ms": 32
+        }
+      ]
+    },
+    "objective-ab-new2": {
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "build": "UXbxYuVn",
+      "quest": "active",
+      "room": "path",
+      "enemies": 3,
+      "errors": [],
+      "runs": [
+        {
+          "phase": "q1 underway / Town",
+          "move": [
+            282,
+            899.8
+          ],
+          "rAF": 131,
+          "fps": 45.17,
+          "p95": 33.4,
+          "p99": 116.7,
+          "gt25ms": 21
+        },
+        {
+          "phase": "q1 underway / Town after warm-up",
+          "move": [
+            899.8,
+            236.2
+          ],
+          "rAF": 154,
+          "fps": 53.41,
+          "p95": 33.3,
+          "p99": 33.4,
+          "gt25ms": 18
+        },
+        {
+          "phase": "q1 live first room / Dungeon",
+          "move": [
+            176,
+            486.1
+          ],
+          "rAF": 58,
+          "fps": 25.04,
+          "p95": 66.6,
+          "p99": 66.7,
+          "gt25ms": 40
+        },
+        {
+          "phase": "q1 live first room / Dungeon after warm-up",
+          "move": [
+            486.1,
+            338.0
+          ],
+          "rAF": 46,
+          "fps": 20.45,
+          "p95": 66.7,
+          "p99": 633.3,
+          "gt25ms": 39
+        }
+      ]
+    },
+    "objective-soft730": {
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "build": "DHo4HsSx",
+      "quest": "active",
+      "room": "path",
+      "enemies": 3,
+      "errors": [],
+      "runs": [
+        {
+          "phase": "q1 underway / Town",
+          "move": [
+            282,
+            911.2
+          ],
+          "rAF": 145,
+          "fps": 50.88,
+          "p95": 33.3,
+          "p99": 66.6,
+          "gt25ms": 8
+        },
+        {
+          "phase": "q1 underway / Town after warm-up",
+          "move": [
+            911.2,
+            259.1
+          ],
+          "rAF": 126,
+          "fps": 44.21,
+          "p95": 33.4,
+          "p99": 66.7,
+          "gt25ms": 35
+        },
+        {
+          "phase": "q1 live first room / Dungeon",
+          "move": [
+            176,
+            394.4
+          ],
+          "rAF": 43,
+          "fps": 18.17,
+          "p95": 83.4,
+          "p99": 1050.0,
+          "gt25ms": 26
+        },
+        {
+          "phase": "q1 live first room / Dungeon after warm-up",
+          "move": [
+            394.4,
+            38.5
+          ],
+          "rAF": 44,
+          "fps": 19.41,
+          "p95": 100,
+          "p99": 133.3,
+          "gt25ms": 40
+        }
+      ]
+    },
+    "objective-nocontour": {
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "build": "Dxl5yEVO",
+      "quest": "active",
+      "room": "path",
+      "enemies": 3,
+      "errors": [],
+      "runs": [
+        {
+          "phase": "q1 underway / Town",
+          "move": [
+            282,
+            747.2
+          ],
+          "rAF": 63,
+          "fps": 25.2,
+          "p95": 50,
+          "p99": 150.1,
+          "gt25ms": 44
+        },
+        {
+          "phase": "q1 underway / Town after warm-up",
+          "move": [
+            747.2,
+            83.7
+          ],
+          "rAF": 94,
+          "fps": 32.6,
+          "p95": 50,
+          "p99": 66.6,
+          "gt25ms": 67
+        },
+        {
+          "phase": "q1 live first room / Dungeon",
+          "move": [
+            176,
+            387.4
+          ],
+          "rAF": 31,
+          "fps": 13.38,
+          "p95": 83.3,
+          "p99": 1083.3,
+          "gt25ms": 29
+        },
+        {
+          "phase": "q1 live first room / Dungeon after warm-up",
+          "move": [
+            387.4,
+            136.3
+          ],
+          "rAF": 38,
+          "fps": 16.52,
+          "p95": 66.7,
+          "p99": 816.6,
+          "gt25ms": 35
+        }
+      ]
+    },
+    "objective-batchveil": {
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "build": "2dtfq1hJ",
+      "quest": "active",
+      "room": "path",
+      "enemies": 3,
+      "errors": [],
+      "runs": [
+        {
+          "phase": "q1 underway / Town",
+          "move": [
+            282,
+            896.0
+          ],
+          "rAF": 143,
+          "fps": 54.65,
+          "p95": 33.3,
+          "p99": 33.4,
+          "gt25ms": 14
+        },
+        {
+          "phase": "q1 underway / Town after warm-up",
+          "move": [
+            896.0,
+            240.1
+          ],
+          "rAF": 141,
+          "fps": 48.35,
+          "p95": 33.4,
+          "p99": 50,
+          "gt25ms": 32
+        },
+        {
+          "phase": "q1 live first room / Dungeon",
+          "move": [
+            176,
+            434.9
+          ],
+          "rAF": 44,
+          "fps": 18.72,
+          "p95": 66.6,
+          "p99": 816.6,
+          "gt25ms": 39
+        },
+        {
+          "phase": "q1 live first room / Dungeon after warm-up",
+          "move": [
+            434.9,
+            60.0
+          ],
+          "rAF": 60,
+          "fps": 26.28,
+          "p95": 50.1,
+          "p99": 50.1,
+          "gt25ms": 60
+        }
+      ]
+    }
+  }
+}
