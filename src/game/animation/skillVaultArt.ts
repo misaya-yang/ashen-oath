@@ -124,18 +124,31 @@ export function skillVaultFrame(actor:ActorViewState):FrameModel|undefined {
   const job=actor.profession,action=actor.action;
   if(!job||!action||actor.dead||actor.stagger>0||actor.pose==='hurt'||actor.pose==='knockdown')return;
   if(actor.pose==='charge'&&!actor.statuses.shieldAway){
+    if(job==='elementalist')return cells[job][(actor.charge??0)<.4?6:(actor.charge??0)<.96?10:15];
     if(action.kind==='hold-release'&&job==='priest')return cells[job][[5,14,1,7][Math.floor(action.elapsed*13)%4]];
     return cells[job][scores[job].channel[(actor.charge??0)<.35?0:1]];
   }
   if(action.id.startsWith(job+'_adv_')&&!(actor.statuses.shieldAway>0)){
     const poses=scores[job],frames=cells[job],t=action.elapsed;
+    if(job==='elementalist'){
+      if(action.kind==='body-flurry'){
+        const beat=(actor.statuses.swingIndex??0)%3;
+        return frames[t<.05?6:actor.statuses.bodyBeat>0?8+beat:1+beat];
+      }
+      if(action.kind==='body-grab')return frames[t<.09?6:t<.28?12:t<.38?15:9];
+      if(action.kind==='steerable-chain')return frames[t<.15?14:5];
+      if(action.kind==='hold-release')return frames[action.phase==='recovery'?1:13];
+    }
     if(action.kind==='body-grab'){
       const [,strike,carry]=poses.chain[0];
       return t<.13?frames[strike]:t<.25?frames[carry]:t<.34?heavy[job].draw:heavy[job].active[0];
     }
     if(action.kind==='air-plunge-combo')return actor.z>0?heavy[job].draw:t<.53?heavy[job].active[0]:heavy[job].settle;
     if(action.kind==='stance-counter')return actor.statuses.counterFlash>0?heavy[job].active[0]:frames[poses.channel[0]];
-    if(action.kind==='steerable-chain')return frames[poses.chain[0][t<.11?1:2]];
+    if(action.kind==='steerable-chain'){
+      const track=poses.chain[(actor.statuses.swingIndex??0)%poses.chain.length];
+      return frames[track[t<.11?1:2]];
+    }
     if(action.kind==='body-flurry'){
       const beat=actor.statuses.swingIndex??0,track=poses.chain[beat%poses.chain.length];
       return t<.05?frames[track[0]]:frames[track[actor.statuses.bodyBeat>0?1:2]];

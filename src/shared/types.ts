@@ -15,6 +15,7 @@ export interface SkillDefinition {
  power?: number; stamina?: number; mana?: number; cooldown?: number; range?: number;
  radius?: number; width?: number; waveHeight?: number; duration?: number; delay?: number; interval?: number;
  launch?: number; distance?: number; speed?: number; hits?: number; pierce?: number | boolean;
+ channelStride?: number; refreshDodge?: boolean;
  returning?: boolean; pull?: number; spread?: number; burn?: number; slow?: number; splash?: number;
  poiseDamage?: number; bonus?: number; regen?: number; invulnerable?: number; superArmor?: number;
  healFraction?: number; wardFraction?: number; airBonus?: number; rankPower?: number; rankCooldown?: number;
@@ -143,6 +144,8 @@ export interface ZoneViewState {
 export interface BladeSegment {hand:Vec3;tip:Vec3}
 export interface BladeContactSweep {from:BladeSegment;contact:BladeSegment;to:BladeSegment}
 export interface CombatEvent extends Partial<Vec3> {
+ /** Originating hero, including their delayed projectiles and reaction damage. */
+ actorClass?: ClassId;
  type: 'action' | 'hit' | 'kill' | 'player-death' | 'projectile' | 'zone' | 'phase' | 'sound' | 'shake' | 'heal' | 'message' | 'parry' | 'land' | 'combo' | 'clear';
  id: number; time: number; actorId?: string; targetId?: string; moveId?: string; phase?: string;
  kind?: string; amount?: number; dir?: Direction; element?: Element; color?: string; heavy?: boolean;

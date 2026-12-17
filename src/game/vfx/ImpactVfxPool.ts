@@ -509,8 +509,16 @@ export class ImpactVfxPool {
     // 2. Tapered Crescent Blade Trails & Mage Elemental Cast Bursts on strike/release/volley!
     if (effectsOn && e.actorId === 'player' && e.type === 'action' && (e.phase === 'strike' || e.phase === 'release' || e.phase === 'volley') && e.moveId) {
       const beat = Number(e.data?.beat ?? 0);
-      const spec = e.kind === 'beam' || e.moveId === 'boss_execute' ? undefined : resolveTrailSpec(e.moveId, e.kind, e.element, beat);
-      if (e.moveId === 'boss_execute' && e.kind === 'execute') {
+      const caster=e.actorClass==='mage';
+      const spec = caster || e.kind === 'beam' || e.moveId === 'boss_execute' ? undefined : resolveTrailSpec(e.moveId, e.kind, e.element, beat);
+      if (caster&&e.moveId==='boss_execute'&&e.kind==='beam') {
+        const tx=e.targetX??x+dir*88,ty=e.targetY??y,finale=e.data?.finale===true;
+        this.dimmerAlpha=Math.max(this.dimmerAlpha,reducedFlash?.24:finale?.5:.37);
+        this.spawnFlare(tx,ty-70,finale?122:96,0x8df6ff,.22,0,true);
+        this.spawnRing(tx,ty,finale?276:210,0x8de8ff,.45,true);
+        this.spawnSparks(tx,ty,65,dir,reducedFlash?9:22,0x98f4ff,0xbea1fa);
+        this.spawnCallout(tx,ty-147,finale?'压轴处决!':'星锁破誓!',0x9befff,finale?34:28);
+      } else if (!caster&&e.moveId === 'boss_execute' && e.kind === 'execute') {
         const tx = e.targetX ?? x + dir * 88;
         const ty = e.targetY ?? y;
         const tpy = ty - z - 74;
@@ -529,6 +537,8 @@ export class ImpactVfxPool {
         this.spawnRing(x,y,196,hue,.34,true);
         this.spawnFracture(x,y,167,hue);
         this.spawnSparks(x,y,6,dir,reducedFlash?9:23,hue,0xffe0a0);
+      }else if(caster&&e.kind==='steerable-chain'){
+        this.spawnRing(x,y,105,e.element==='frost'?0x7ce6ff:0xbbacff,.24,false);
       }else if(e.kind==='steerable-chain'){
         this.spawnSlice(x+dir*96,py-51,dir*(beat%2?8:-8),267,16,0xded1ff,.19);
       }else if (spec) {
@@ -547,7 +557,7 @@ export class ImpactVfxPool {
         const isBolt = e.element === 'lightning';
         const colA = isFire ? 0xf97316 : isFrost ? 0x38e8ff : isBolt ? 0xc084fc : 0xe879f9;
         const colB = isFire ? 0xfef08a : isFrost ? 0xe0f2fe : 0x38e8ff;
-        const isBigSpell = !['mage_spark', 'mage_twin', 'mage_orb', 'cinder_bolt', 'rime_bolt'].includes(e.moveId);
+        const isBigSpell = e.kind!=='bolt'&&!e.moveId.startsWith('elementalist_normal_')&&!['mage_spark', 'mage_twin', 'mage_orb', 'cinder_bolt', 'rime_bolt'].includes(e.moveId);
         this.spawnFlare(x + dir * 44, py - 62, isBigSpell ? 72 : 46, colA, isBigSpell ? 0.16 : 0.11, -20 * dir);
         this.spawnSparks(x + dir * 42, y, z + 58, dir, reducedFlash ? 6 : isBigSpell ? 16 : 9, colA, colB);
         if (isFire && isBigSpell) this.spawnEmbers(x + dir * 64, y, z + 44, dir, reducedFlash ? 6 : 16);
@@ -600,7 +610,10 @@ export class ImpactVfxPool {
         this.dimmerAlpha = Math.max(this.dimmerAlpha, reducedFlash ? 0.24 : 0.46);
         const beat = Number(e.data?.beat ?? 0);
         const angles = [-32, 26, -58, 44];
-        this.spawnSlice(
+        if(e.actorClass==='mage'){
+          const hue=e.element==='fire'?0xff9555:e.element==='frost'?0x80d9ff:0xc8afff;
+          this.spawnFlare(x+Math.sin(beat*2.4)*68,py-70+Math.cos(beat*2.4)*36,84,hue,.19,beat*34);
+        }else this.spawnSlice(
           x + ((beat % 2 === 0 ? 1 : -1) * 48),
           py - 72 + ((beat % 3) - 1) * 24,
           angles[beat % angles.length],
@@ -612,8 +625,12 @@ export class ImpactVfxPool {
         this.spawnRing(x, y, 260, 0x38e8ff, 0.34, false);
       } else if (e.phase === 'finisher') {
         this.dimmerAlpha = reducedFlash ? 0.20 : 0.46;
-        this.spawnSlice(x, py - 78, -22, 540, 40, 0xe879f9, 0.38);
-        this.spawnSlice(x, py - 78, 28, 500, 36, 0x38e8ff, 0.36);
+        if(e.actorClass==='mage'){
+          this.spawnFlare(x,py-84,144,0x9befff,.28,0,true);
+        }else{
+          this.spawnSlice(x, py - 78, -22, 540, 40, 0xe879f9, 0.38);
+          this.spawnSlice(x, py - 78, 28, 500, 36, 0x38e8ff, 0.36);
+        }
         this.spawnRing(x, y, 400, 0xe879f9, 0.54, true);
         this.spawnFracture(x, y, 300, 0xe879f9);
         this.spawnSparks(x, y, 58, dir, reducedFlash ? 20 : 48, 0xe879f9, 0x38e8ff);
@@ -636,7 +653,7 @@ export class ImpactVfxPool {
       if (effectsOn) {
         const matKey = blocked ? 'metal' : String(e.data?.material ?? 'flesh');
         const [matA, matB] = MATERIAL_COLORS[matKey] ?? [0x38e8ff, 0xffffff];
-        const primary = blocked ? 0x93c5fd : broken ? 0xfb923c : isCounter ? 0xff7b3b : isCrit ? 0xfde047 : e.element === 'fire' ? 0xf97316 : e.element === 'lightning' ? 0xc084fc : e.element === 'frost' || e.element === 'ice' ? 0x38e8ff : matA;
+        const primary = blocked ? 0x93c5fd : broken ? 0xfb923c : isCounter ? 0xff7b3b : isCrit ? 0xfde047 : e.element === 'fire' ? 0xf97316 : e.element === 'lightning' ? 0xc084fc : e.element === 'frost' || e.element === 'ice' ? 0x38e8ff : e.actorClass==='mage'?0xd0afff:matA;
         const secondary = blocked ? 0xffffff : broken || isCrit ? 0xfef08a : matB;
 
         const baseCount = isSecondary ? 6 : isFinisher ? 26 : isHeavy || isCrit || isCounter ? 17 : 11;
@@ -655,7 +672,7 @@ export class ImpactVfxPool {
           moveAngle
         );
 
-        if (fromPlayer || isHeavy) {
+        if ((fromPlayer || isHeavy)&&e.actorClass!=='mage') {
           this.spawnSlice(
             x, py, moveAngle,
             (isFinisher ? 235 : isHeavy || isCounter || isCrit ? 175 : 122) * scaleMult,

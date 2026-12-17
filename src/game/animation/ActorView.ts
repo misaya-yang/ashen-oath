@@ -453,7 +453,16 @@ export class ActorView{
     if(beat){jiggle+=beat.x;jiggleY+=beat.y;}
     if(a.team==='player'&&a.action){
       const k=a.action.kind;
-      if(k==='hold-release'&&(a.charge??0)>0){
+      if(a.classId==='mage'&&k==='charge'){
+        const q=a.charge??0;
+        jiggleY-=q*(5+Math.sin(a.action.elapsed*8)*2);
+        turn-=dir*q*.065;
+      }else if(a.classId==='mage'&&k==='body-grab'){
+        jiggleY-=4*Math.sin(Math.PI*a.action.progress);
+        turn-=dir*.045*Math.sin(Math.PI*2*a.action.progress);
+      }else if(a.classId==='mage'&&k==='body-flurry'){
+        turn+=dir*(a.statuses.bodyBeat||0)*.8;
+      }else if(k==='hold-release'&&(a.charge??0)>0){
         sx*=1.08;sy*=.90;turn+=dir*(a.statuses.bodyBeat>0?.16:-.09);
       }else if(k==='steerable-chain')turn+=dir*.21*(1-a.action.progress);
       else if(k==='body-grab')turn+=dir*.19*Math.cos(a.action.elapsed*16);
@@ -466,7 +475,7 @@ export class ActorView{
     if(this.spriteRotation!==visualTurn){this.sprite.setRotation(visualTurn);this.spriteRotation=visualTurn;}
     // Ink follows the final sprite (including mirrored lean and impact squash).
     // Keep authored sockets above immutable for physics, aim and diagnostics.
-    if(beat||stroke||a.statuses.ensnared>0||a.action?.kind==='body-grab'||a.action?.kind==='hold-release'||a.action?.id==='reed_wave'||a.action?.id==='hearth_pillar'){
+    if(beat||stroke||a.statuses.ensnared>0||a.action?.kind==='charge'||a.action?.kind==='body-flurry'||a.action?.kind==='body-grab'||a.action?.kind==='hold-release'||a.action?.id==='reed_wave'||a.action?.id==='hearth_pillar'){
       const g=poses.get(this.scene)!.get(this.uid)!,cs=Math.cos(visualTurn),sn=Math.sin(visualTurn);
       const display=(point:Point):XY=>{
         const lx=sign*(point[0]-ax)*this.sprite.scaleX,ly=(point[1]-ay)*this.sprite.scaleY;

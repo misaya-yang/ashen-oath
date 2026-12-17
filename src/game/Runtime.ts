@@ -224,11 +224,17 @@ class Runtime {
   const job=profession??(from?this.returnCampaign?.state.profession:undefined);
   if(job){
    practice.switchProfession(job);
-   if(from)practice.state.professionBars=structuredClone(this.returnCampaign?.state.professionBars);
+   if(from){
+    practice.state.professionBars=structuredClone(this.returnCampaign?.state.professionBars);
+    practice.state.professionBooks=structuredClone(this.returnCampaign?.state.professionBooks);
+   }
   }
   // Practice is a real rehearsal of the current presentation, not a forced
   // graphics/audio reset. The scalar copy remains independent of the save.
-  if(this.returnCampaign)practice.state.settings={...this.returnCampaign.state.settings};
+  if(this.returnCampaign){
+   practice.state.settings={...this.returnCampaign.state.settings};
+   practice.state.skillRunes=structuredClone(this.returnCampaign.state.skillRunes);
+  }
   prepareTrainingBook(book,classId,from);
   this.training=true;this.practiceDrill=false;this.practiceLightChain=lightChain&&classId==='swordsman';this.useCampaign(practice);this.clearPanels();this.view.screen='play';this.navigate('Training');
  }

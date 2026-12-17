@@ -25,6 +25,11 @@ export function mageClip(a:ActorViewState):string{
   if(a.action?.id==='ice_mirror')return 'mirror-shell';
   if(a.action?.id==='storm_lance')return 'storm-lance';
   if(a.action?.id==='ember_orb')return a.action.variant==='ember-trap'?'ember-bank':'ember-lob';
+  if(a.action?.kind==='body-flurry')return a.action.elapsed<.05?'charge':['firebolt','frost','chain'][(a.statuses.swingIndex??0)%3];
+  if(a.action?.kind==='hold-release')return a.pose==='charge'?'charge':'beam';
+  if(a.action?.kind==='body-grab')return a.action.elapsed<.29?'field':'iceburst';
+  if(a.action?.kind==='steerable-chain')return 'dodge';
+  if(a.action?.id==='boss_execute')return 'chain';
   if(a.action)return mageMoveClips[auxiliaryVisualMove(professionVisualMove(a.action.id))]??poseClips[a.pose]??'bolt';
   if(a.statuses.guardCatch>0&&(a.pose==='idle'||a.pose==='guard'))return 'guard';
   return a.z>3&&a.pose!=='jump'?'air':poseClips[a.pose]??'idle';

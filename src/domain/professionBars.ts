@@ -25,6 +25,21 @@ export function professionBar(state:CampaignState,id:ProfessionId):readonly stri
   return [...skills.filter(s=>!s.ultimate).slice(0,4),skills.find(s=>s.ultimate)!].map(s=>s.id);
 }
 
+// Respec only the missing slots. Preserve rearranged base skills and use
+// another learned base action (or the first awakening) instead of a dead key.
+export function repairProfessionBar(state:CampaignState,id:ProfessionId):void{
+  const layout=state.professionBars?.[id];
+  if(!layout)return;
+  const base=PROFESSIONS[id].skills;
+  const known=state.professionBooks?.[id]?.skills;
+  const advanced=advancedSkillsFor(id);
+  layout.forEach((key,index)=>{
+    if((known?.[key]??0)>0||!advanced.some(s=>s.id===key))return;
+    const fallback=base.find(s=>!!s.ultimate===(index===4)&&!layout.includes(s.id));
+    if(fallback)layout[index]=fallback.id;
+  });
+}
+
 export function bindProfessionSkill(state:CampaignState,key:string,slot:number):boolean{
   const id=state.profession;
   if(!id||!Number.isInteger(slot)||slot<0||slot>4)return false;

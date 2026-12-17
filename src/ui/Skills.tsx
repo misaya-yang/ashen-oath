@@ -4,7 +4,8 @@ import {keyboardLabel,skillControls} from '../game/combat/bindings';
 import {acceptsSkill} from '../domain/skillSlots';
 import {useEffect,useRef,useState} from 'react';
 import {content} from '../data/content';
-import {advancedSkillsFor,findAdvancedOrPassive} from '../data/advancedArts';
+import {LEGACY_SLOT_COMMANDS} from '../data/advancedArts';
+import {findSkillRune} from '../data/skillRunes';
 import {runtime} from '../game/Runtime';
 import {Icon,Notice} from './components';
 import {BookResetFooter} from './BookResetFooter';
@@ -13,9 +14,9 @@ import {boundSkillKey,liveSkillCooldown,mageRelayBindings,boundSkillKeys} from '
 
 export function Skills({retryPrep=false}:{retryPrep?:boolean}={}){
  const c=runtime.campaign!,s=c.state,b=c.currentBook(),mage=s.classId==='mage';
- const keys=boundSkillKeys(runtime.input),extra=auxiliaryArts(c.getLoadout(runtime.training));
- const all=[...Object.values(content.skills).filter(v=>v.classId===s.classId),...advancedSkillsFor(s.classId)];
- const lookup=(id:string)=>content.skills[id]??findAdvancedOrPassive(id);
+ const loadout=c.getLoadout(runtime.training),keys=boundSkillKeys(runtime.input),extra=auxiliaryArts(loadout);
+ const all=loadout.skillDefinitions;
+ const lookup=(id:string)=>all.find(v=>v.id===id);
  const [filter,setFilter]=useState('全部'),[selected,setSelected]=useState(()=>{
   const panel=runtime.getSnapshot().panels.at(-1),asked=panel?.kind==='skills'&&panel.subject?lookup(panel.subject):null;
   return asked?.classId===s.classId?asked.id:all.find(v=>!b.skills[v.id]&&c.canLearn(v.id))?.id||all[0].id;
@@ -23,7 +24,10 @@ export function Skills({retryPrep=false}:{retryPrep?:boolean}={}){
  const [slotIntent,setSlotIntent]=useState<number|null>(null),confirmSlot=useRef<HTMLButtonElement>(null);
  const slotButtons=useRef<Array<HTMLButtonElement|null>>([]),returnFocus=useRef<number|null>(null);
  const skill=lookup(selected)?.classId===s.classId?lookup(selected)!:all[0];
- const rank=b.skills[skill.id]||0,bound=boundSkillKey(b,skill.id,runtime.input),cooldown=liveSkillCooldown(skill,rank,c.getLoadout(runtime.training).passives);
+ const rank=b.skills[skill.id]||0,bound=boundSkillKey(b,skill.id,runtime.input),cooldown=liveSkillCooldown(skill,rank,loadout.passives,loadout.stats.cdr);
+ const rune=loadout.skillRunes?.map(findSkillRune).find(r=>r?.moveId===skill.id);
+ const sequence=LEGACY_SLOT_COMMANDS[b.equipped.indexOf(skill.id)];
+ const glyph={up:'↑',left:'←',right:'→',down:'↓'};
  const list=all.filter(v=>filter==='全部'||filter==='已习得'&&b.skills[v.id]||filter==='可领悟'&&c.canLearn(v.id)||filter==='被动'&&v.kind==='passive'||v.branch===filter);
  const filters=['全部','本体进阶','真誓二觉',...content.classes[s.classId].branches,'被动','已习得','可领悟'];
  const relay=mage?mageRelayBindings(b,runtime.input):null;
@@ -88,8 +92,10 @@ export function Skills({retryPrep=false}:{retryPrep?:boolean}={}){
     <div className="skill-grid" style={relay?{maxHeight:300}:undefined}>{list.map(v=><button key={v.id} data-skill={v.id} className={'skill-card '+(v.id===skill.id?'selected ':'')+(!b.skills[v.id]&&!c.canLearn(v.id)?'locked':'')} onClick={()=>setSelected(v.id)}><Icon id={v.icon??v.id}/><div><small>{v.branch} · {v.kind==='passive'?'被动':v.role||'本体'}</small><b>{v.name}</b><span>{b.skills[v.id]?'◆'.repeat(Math.min(5,b.skills[v.id])):c.canLearn(v.id)?'可领悟':'Lv.'+v.level}</span></div></button>)}</div>
    </section>
    <aside className="skill-detail">
-    <div className="detail-hero"><Icon id={skill.icon??skill.id}/><small>{skill.branch} · {skill.role||'被动传承'}</small><h3>{skill.name}</h3><b>{rank} / {skill.maxRank} 阶{bound?' · '+bound+' 槽':''}</b></div>
+    <div className="detail-hero"><Icon id={skill.icon??skill.id}/><small>{skill.branch} · {skill.role||(skill.kind==='active'?'主动招式':'被动传承')}</small><h3>{skill.name}</h3><b>{rank} / {skill.maxRank} 阶{bound?' · '+bound+' 槽':''}</b></div>
     <p>{skill.description}</p>
+    {rune&&<small style={{color:'#f6d28b'}}>印记 · {rune.name}：{rune.summary.split('。')[0]}</small>}
+    {sequence&&<small style={{display:'block'}}>手搓 {sequence.map(d=>glyph[d]).join(' ')} 松开方向再按 {keyboardLabel('light',runtime.input)} · 伤害 +10%，消耗 -10%</small>}
     <dl className="detail-stats">
      <div><dt>{mage?'基础星辉':'基础气力'}</dt><dd>{cooldown===null?'—':mage?skill.mana??12:skill.stamina??15}</dd></div>
      <div><dt>{rank>0?'当前冷却':'初阶冷却'}</dt><dd>{cooldown===null?'—':cooldown.toFixed(1)+' 秒'}</dd></div>
@@ -102,7 +108,7 @@ export function Skills({retryPrep=false}:{retryPrep?:boolean}={}){
      :<button className="primary learn-button" ref={learnSlot!==null&&canConfirm?confirmSlot:null}
        data-learn={skill.id} data-learn-slot={learnSlot===null?undefined:targetKey??undefined} disabled={!canConfirm}
        onClick={learn}>{runtime.training?'演武中已开放':rank>=skill.maxRank?'传承圆满':
-        (rank?'升至 '+(rank+1)+' 阶':targetKey?'领悟并装入 '+targetKey:newActive?'领悟（暂不装槽）':'领悟')+' · '+skill.cost+' 悟点'}</button>}
+        (rank?'升至 '+(rank+1)+' 阶':targetKey?'领悟并装入 '+targetKey:newActive?'领悟（暂不装槽）':'领悟')+' · '+(rank?1:skill.cost)+' 悟点'}</button>}
     {rank>0&&skill.kind==='active'?<div className="equip-keys" role="group" aria-label="装配技能至指定槽">
      <small role={intendedKey?'status':undefined}>{intendedKey?intendedKey+' 槽待装：选好招式，再点 '+intendedKey+' 确认。':bound?bound+' 槽已装 · 有招则互换':'未装槽 · 有招则卸下原招'}</small>
      <div>{keys.map((key,i)=>{

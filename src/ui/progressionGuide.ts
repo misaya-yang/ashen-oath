@@ -1,3 +1,4 @@
+import {skillCooldown} from '../domain/skillCooldown';
 import {content} from '../data/content';
 import {currentLoadout,ROOT_IMPRINTS,selectedRootImprint} from '../domain/progression';
 import type {CampaignState,RootImprintId,SkillBook} from '../domain/types';
@@ -17,10 +18,8 @@ export function mageRelayBindings(book:Pick<SkillBook,'equipped'|'skills'>,input
  return (['rime_bolt','spark_chain'] as const).map(id=>({id,name:content.skills[id].name,key:boundSkillKey(book,id,input),learned:book.skills[id]>0}));
 }
 
-export function liveSkillCooldown(skill:SkillDefinition,rank:number,passives:PlayerLoadout['passives']):number|null{
- if(skill.kind!=='active')return null;
- const blink=skill.effect==='blink'?1-Math.min(.48,Math.max(0,passives.blinkHaste??0)):1;
- return Math.max(.4,(skill.cooldown??4)*(1-(skill.rankCooldown??.06)*Math.max(0,rank-1))*blink);
+export function liveSkillCooldown(skill:SkillDefinition,rank:number,passives:PlayerLoadout['passives'],cdr=0):number|null{
+ return skill.kind==='active'?skillCooldown(skill,rank,passives,cdr):null;
 }
 
 export function rootImprintTactic(id:RootImprintId,classId:ClassId,input?:InputController|null):string{

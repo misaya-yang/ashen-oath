@@ -46,16 +46,21 @@ export function creditSP(state:CampaignState,amount:number,earned?:Earnings){
   if(earned)earned.sp+=amount;
 }
 export const PARAGON_XP_STEP=3500;
-export function totalEarnedSP(st:CampaignState):number{
+// First purchase uses the listed price. All subsequent ranks cost one
+// point, including upgrades to a skill granted with the starter book.
+export function baseSpentSP(st:CampaignState):number{
   const b=st.books[st.classId];
   let spent=0;
   const fresh=initialBook(st.classId);
   for(const [id,rank] of Object.entries(b.skills)){
     const base=fresh.skills[id]||0;
     const def=content.skills[id]??advancedSkillsFor(st.classId).find(s=>s.id===id);
-    if(rank>base)spent+=(rank-base)*(def?.cost||1);
+    if(def&&rank>base)spent+=base?rank-base:def.cost+rank-1;
   }
-  return b.points+spent;
+  return spent;
+}
+export function totalEarnedSP(st:CampaignState):number{
+  return st.books[st.classId].points+baseSpentSP(st);
 }
 export function professionSpentSP(st:CampaignState):number{
   const job=st.profession;if(!job)return 0;
@@ -66,7 +71,7 @@ export function professionSpentSP(st:CampaignState):number{
     const a=adv.find(s=>s.id===id);
     if(a){spent+=rank>0?a.cost+(rank-1):0;continue;}
     const p=pas.find(s=>s.id===id);
-    if(p){spent+=rank*p.cost;continue;}
+    if(p){spent+=rank>0?p.cost+rank-1:0;continue;}
     if(rank>1)spent+=rank-1;
   }
   return spent;
@@ -133,15 +138,17 @@ export function currentLoadout(st:CampaignState,training=false):PlayerLoadout{
       maxMana:id==='mage'?100+(st.level-1)*2+(passives.mana||0):0,attack:(25+3.5*(st.level-1)+5*st.forge.weapon+(weapon.attack||0))*pAtkMult,
       defense:Math.min(.65,(2*st.forge.armor+(armor.defense||0))/100),speed:263,staminaRegen:34*(1+(!job?((skills.long_breath||0)*.07):0)),
       manaRegen:id==='mage'?6.4:0,poise:1+(passives.poise||0)+(weapon.poiseBonus||0),
-      critChance:pCrit,critDamage:0,cdr:0,elemDamage:passives.elementPower||0}};
+      critChance:pCrit,critDamage:0,cdr:0,elemDamage:0}};
   const learnedJob=job?st.professionBooks?.[job]?.skills:undefined;
   const built=applyGear(job?professionLoadout(base,job,st.professionBars?.[job],learnedJob,training):base,st.gear);
   // Apply equipped skill runes (up to unlocked slots at Lv.12/20/30).
   const runeCap=unlockedRuneSlots(st.level,training);
-  const equippedRunes=(st.skillRunes?.[job??id]??[]).slice(0,runeCap);
+  const equippedRunes=[...new Set(st.skillRunes?.[job??id]??[])]
+    .filter(rid=>findSkillRune(rid)?.path===(job??id)).slice(0,runeCap);
   let rTact=0,rCdr=0,rCrit=0,rCritD=0,rPoise=0,rSpeed=0;
   for(const rid of equippedRunes){
     const rn=findSkillRune(rid);if(!rn)continue;
+    built.skillDefinitions=built.skillDefinitions.map(s=>s.id===rn.moveId?{...s,...rn.form}:s);
     if(rn.tacticalBonus)rTact+=rn.tacticalBonus;
     if(rn.cdrBonus)rCdr+=rn.cdrBonus;
     if(rn.critBonus)rCrit+=rn.critBonus;

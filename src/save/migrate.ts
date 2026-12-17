@@ -1,6 +1,6 @@
 import {volumePercent} from '../shared/audioMix';
 import {migrateSkillSlots} from '../domain/skillSlots';
-import {isProfession,validBar} from '../domain/professionBars';
+import {isProfession,repairProfessionBar,validBar} from '../domain/professionBars';
 import {PROFESSIONS} from '../data/professions';
 import {findAdvancedOrPassive} from '../data/advancedArts';
 import {normalizeGear} from '../domain/gear';
@@ -118,6 +118,7 @@ export function restoreCampaign(raw2:unknown,raw1:unknown):CampaignState|null{
       }
       if(Object.keys(pb).length)st.professionBooks=pb;
     }
+    for(const job of Object.keys(st.professionBars??{}))if(isProfession(job))repairProfessionBar(st,job);
     if(integer(o.paragonLevel)>0)st.paragonLevel=integer(o.paragonLevel);
     if(integer(o.paragonXp)>0)st.paragonXp=integer(o.paragonXp);
     if(o.skillRunes&&typeof o.skillRunes==='object'){

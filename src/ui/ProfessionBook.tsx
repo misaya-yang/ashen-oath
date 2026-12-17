@@ -3,6 +3,8 @@ import {useState} from 'react';
 import {PROFESSIONS,PROFESSION_RULES,type ProfessionId} from '../data/professions';
 import {advancedSkillsFor,PROFESSION_PASSIVES,isBodyArt} from '../data/advancedArts';
 import {auxiliaryArts,auxiliaryStart} from '../data/auxiliaryArts';
+import {findSkillRune} from '../data/skillRunes';
+import {liveSkillCooldown} from './progressionGuide';
 import {professionBar} from '../domain/professionBars';
 import {runtime} from '../game/Runtime';
 import {keyLabel,keyboardLabel,skillControls} from '../game/combat/bindings';
@@ -22,12 +24,13 @@ export function ProfessionBook({id}:{id:ProfessionId}){
   const c=runtime.campaign!,st=c.state,job=PROFESSIONS[id],keys=professionBar(st,id);
   const adv=advancedSkillsFor(id),passives=PROFESSION_PASSIVES[id];
   const allActives=[...job.skills,...adv];
-  const allPool=[...allActives,...passives];
-  const extra=auxiliaryArts(c.getLoadout(runtime.training));
+  const loadout=c.getLoadout(runtime.training),extra=auxiliaryArts(loadout);
+  const tags=job.baseClass==='mage'?{...EFFECT_TAG,'body-flurry':'星弹连射','body-grab':'隔空拘束','hold-release':'蓄力贯穿'}:EFFECT_TAG;
   const [tab,setTab]=useState<'base'|'adv'|'passive'>('base');
   const [picked,setPicked]=useState(job.skills[0].id);
   const [quickEquip,setQuickEquip]=useState<string|null>(null);
-  const skill=allPool.find(s=>s.id===picked)??job.skills[0];
+  const skill=loadout.skillDefinitions.find(s=>s.id===picked)??job.skills[0];
+  const rune=loadout.skillRunes?.map(findSkillRune).find(r=>r?.moveId===skill.id);
   const light=keyLabel(runtime.input?.keyboardFor('light')??'KeyJ');
   const sp=c.professionSp();
 
@@ -38,6 +41,7 @@ export function ProfessionBook({id}:{id:ProfessionId}){
     return saved;
   };
   const visible=tab==='base'?job.skills:tab==='adv'?adv:passives;
+  const cooldown=(art:typeof skill)=>liveSkillCooldown(art,rankOf(art.id),loadout.passives,loadout.stats.cdr)?.toFixed(1);
   const curRank=rankOf(skill.id);
   const needCost=curRank===0?skill.cost:1;
   const canLearn=!runtime.training&&c.canLearnProfessionSkill(skill.id);
@@ -68,14 +72,14 @@ export function ProfessionBook({id}:{id:ProfessionId}){
         const slot=main>=0?main:aux>=0?auxiliaryStart+aux:-1;
         const r=rankOf(art.id);
         const cmd=job.commands[art.id];
-        const tag=EFFECT_TAG[art.effect];
+        const tag=tags[art.effect];
         return <button key={art.id} data-art={art.id} aria-pressed={art.id===skill.id}
           onClick={()=>setPicked(art.id)} className={art.id===skill.id?'selected':''}
           style={{opacity:r>0?1:.62}}>
           <Icon id={art.icon!}/>
           <span>
             <b>{art.name} {r>0?<small style={{color:'#fbbf24'}}>Lv.{r}/{art.maxRank}</small>:<small style={{color:'#94a3b8'}}>誓阶 {art.level} · {art.cost}悟点</small>}</b>
-            <small>{tag?`[${tag}] `:''}{cmd?cmd.map(dir=>glyph[dir]).join(' ')+' + '+light+' · ':''}{art.cooldown?art.cooldown+' s':'常驻'}</small>
+            <small>{tag?`[${tag}] `:''}{cmd?cmd.map(dir=>glyph[dir]).join(' ')+' + '+light+' · ':''}{art.cooldown?cooldown(art)+' s':'常驻'}</small>
           </span>
           {slot>=0&&<kbd data-aux={aux>=0||undefined}>{bound(slot)}</kbd>}
         </button>;
@@ -83,13 +87,14 @@ export function ProfessionBook({id}:{id:ProfessionId}){
       <section className="discipline-detail">
         <h3>
           {skill.name}{' '}
-          {EFFECT_TAG[skill.effect]&&<small style={{color:'#fb923c',marginRight:6}}>[{EFFECT_TAG[skill.effect]}]</small>}
+          {tags[skill.effect]&&<small style={{color:'#fb923c',marginRight:6}}>[{tags[skill.effect]}]</small>}
           <small>{skill.kind==='passive'?'常驻被动':skill.mana?'星辉 '+skill.mana:'气力 '+skill.stamina}</small>
         </h3>
         <p>{skill.description}</p>
+        {rune&&<small style={{color:'#f6d28b'}}>印记 · {rune.name}：{rune.summary.split('。')[0]}</small>}
         {skill.kind==='active'&&<p style={{fontSize:12,color:'#d8cbb4',margin:'4px 0'}}>
-          倍率 <b>{(effPower*100).toFixed(0)}%</b> · 破势 <b>{skill.poiseDamage??0}</b> · 段数 <b>{skill.hits??1}</b> · 冷却 <b>{skill.cooldown}s</b>
-          {isBodyArt(skill.effect)&&' · 强本体动作'}
+          倍率 <b>{(effPower*100).toFixed(0)}%</b> · 破势 <b>{skill.poiseDamage??0}</b> · 段数 <b>{skill.hits??1}</b> · 冷却 <b>{cooldown(skill)}s</b>
+          {isBodyArt(skill.effect)&&' · 可操控'}
         </p>}
         {!runtime.training&&curRank<skill.maxRank&&<div style={{margin:'8px 0'}}>
           <button type="button" className="primary small" disabled={!canLearn} onClick={()=>{
@@ -98,7 +103,7 @@ export function ProfessionBook({id}:{id:ProfessionId}){
               if(curRank===0&&skill.kind==='active')setQuickEquip(skill.id);
               runtime.publish();
             }
-          }}>{curRank===0?`领悟（${needCost} 悟点${st.level<skill.level?' · 需誓阶 '+skill.level:''}）`:`升至 Lv.${curRank+1}（1 悟点 · +12% 威力）`}</button>
+          }}>{curRank===0?`领悟（${needCost} 悟点${st.level<skill.level?' · 需誓阶 '+skill.level:''}）`:`升至 Lv.${curRank+1}（1 悟点${skill.kind==='active'?' · 基础倍率 +12%':''}）`}</button>
         </div>}
         {quickEquip===skill.id&&skill.kind==='active'&&<div style={{padding:'6px 8px',margin:'6px 0',borderRadius:6,background:'rgba(251,191,36,.12)',border:'1px solid rgba(251,191,36,.45)'}}>
           <small style={{color:'#fde68a',display:'block',marginBottom:4}}>一步直替：选择立刻装入的技能槽</small>

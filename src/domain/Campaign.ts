@@ -10,7 +10,7 @@ import type {ArtWeave} from '../shared/types';
 import {content,type ChapterLine,type DungeonDefinition,type QuestDefinition} from '../data/content';
 import type {ClassId,Difficulty,CombatCheckpoint,EnemySpawn,VisualSettings} from '../shared/types';
 import type {CampaignState,Expedition,ForgeKind,MissionStatus,ResultReason,RootImprintId,RootImprintOption,RunResult} from './types';
-import {classIds,creditItem,creditRunes,creditSP,creditXP,currentLoadout,earnedRootImprint,freshState,initialBook,professionAvailableSP,professionSpentSP,ROOT_IMPRINTS,selectedRootImprint,xpNeeded} from './progression';
+import {baseSpentSP,classIds,creditItem,creditRunes,creditSP,creditXP,currentLoadout,earnedRootImprint,freshState,initialBook,professionAvailableSP,professionSpentSP,ROOT_IMPRINTS,selectedRootImprint,xpNeeded} from './progression';
 import {advancedSkillsFor,findAdvancedOrPassive,PROFESSION_PASSIVES,type PathId} from '../data/advancedArts';
 import {findSkillRune,unlockedRuneSlots} from '../data/skillRunes';
 import {exportSaveJson,parseSaveJson} from '../save/backup';
@@ -21,7 +21,7 @@ import {combatBalance} from '../data/combatBalance';
 import {gradeRouteCovered,HUNT_CACHE,HUNT_EDITION,HUNT_ROOM,huntClaim,storyRoute,unlockedHunt} from '../data/returnHunts';
 import {surveyAtDeparture,SURVEY_EDITION,withExpeditionSurvey,type StoryItinerary} from '../data/expeditionSurvey';
 import {PROFESSIONS,type ProfessionId} from '../data/professions';
-import {bindProfessionSkill,isProfession} from './professionBars';
+import {bindProfessionSkill,isProfession,repairProfessionBar} from './professionBars';
 import {batchSalvageGear,claimOverflowGear,craftCodexMythic,enhanceGear,equipGear,gearName,grantGearLoot,inheritGear,inscribeGear,rerollGearAffix,salvageCodexShards,salvageGear,toggleLockGear,unequipGear,type GearSetId,type GearSlot,type GearState} from './gear';
 import {EXTRA_FLIP_COST,hasSecretMerchant,rollFlipCards,secretMerchantOffers,type FlipCardDef} from './flipRewards';
 import {AFFINITY_GIFTS,DAILY_BOUNTIES,findTownMeal,REGIONAL_PACKS,todayKey,type DailyBounty} from '../data/townLife';
@@ -882,6 +882,7 @@ export class Campaign {
     const books={...(this.state.professionBooks??{})};
     books[job]={skills:{},builds:books[job]?.builds};
     this.state.professionBooks=books;
+    repairProfessionBar(this.state,job);
     this.commit();return true;
   }
   equipSkill(id:string|null,slot:number):boolean{
@@ -895,15 +896,7 @@ export class Campaign {
     if(save)b.builds[slot]=[...b.equipped];else{const saved=b.builds[slot];if(!saved)return false;b.equipped=migrateSkillSlots(saved,b.skills);}
     this.commit();return true;
   }
-  bookResetRefund():number{
-    const b=this.currentBook(),fresh=initialBook(this.state.classId);
-    return Object.entries(b.skills).reduce((n,[id,rank])=>{
-      const base=fresh.skills[id]||0;if(rank<=base)return n;
-      const def=content.skills[id]??findAdvancedOrPassive(id);
-      if(!content.skills[id]&&def)return n+def.cost+Math.max(0,rank-1);
-      return n+(rank-base)*(def?.cost||1);
-    },0);
-  }
+  bookResetRefund():number{return baseSpentSP(this.state);}
   canResetBook(retryRunId?:string):boolean{
     const {route,run,result,clears}=this.state;
     if(retryRunId===undefined)return route==='town';
@@ -991,11 +984,11 @@ export class Campaign {
     const codex=new Set(st.codex??[]);codex.add('u:'+uniqueEffectId);codex.add('s:'+setId);st.codex=[...codex];
     this.commit();return true;
   }
-  toggleSkillRune(runeId:string):boolean{
+  toggleSkillRune(runeId:string,training=false):boolean{
     const st=this.state,rune=findSkillRune(runeId);
     const path:PathId=st.profession??st.classId;
     if(!rune||rune.path!==path)return false;
-    const cap=unlockedRuneSlots(st.level);
+    const cap=unlockedRuneSlots(st.level,training);
     const cur=[...(st.skillRunes?.[path]??[])];
     const idx=cur.indexOf(runeId);
     if(idx>=0){cur.splice(idx,1);}

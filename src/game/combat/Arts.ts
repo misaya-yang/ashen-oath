@@ -23,14 +23,15 @@ export const ashStepLane=(id:string,z:number,x:number,y:number)=>id==='ashen_ste
 export function skillMotion(s:SkillDefinition,book:PlayerLoadout,air:boolean,cutLane=0):Motion{
   const authored=book.profession?professionSkillTiming(s.id):undefined;
   if(s.ultimate)return castMotion(s.id,s.name,...(authored??[.10,1.1,.20] as const));
+  const haste=1-clamp(passive(book,'castHaste'),0,.40);
   if(isBodyArt(s.effect)){
     const bodyDur=s.effect==='steerable-chain'?.22:s.effect==='hold-release'?(s.duration??.65)+.14:s.effect==='body-grab'?.48:s.effect==='stance-counter'?(s.duration??.9):s.effect==='air-plunge-combo'?.60:(s.duration??.66);
-    const bm=castMotion(s.id,s.name,.04,bodyDur,.14);
+    const bm=castMotion(s.id,s.name,.04*haste,bodyDur,.14*haste);
     bm.reach=s.range??180;bm.lane=56;bm.poise=s.poiseDamage??60;bm.power=s.power??2.5;
     bm.heavyContact=s.effect!=='body-flurry';
     return bm;
   }
-  const effect=s.effect,id=s.id,haste=1-clamp(passive(book,'castHaste'),0,.40);
+  const effect=s.effect,id=s.id;
   const heavy=['meteor','beam','profession-cross','ultimate','plunge'].includes(effect)||s.style==='meteor';
   const m=castMotion(id,s.name,effect==='blink'?.046:effect==='ward'?.07:heavy?.20:.102,.086,heavy?.25:.17);
   m.reach=s.range??170;m.lane=s.width??(book.classId==='swordsman'&&['slash','launch','thrust','dash'].includes(effect)?44:35);m.poise=s.poiseDamage??34;m.power=s.power??1;
@@ -68,12 +69,12 @@ export function skillHit(arena:Arena,a:Action,book:PlayerLoadout):Hit{
   const power=(s?.power??a.motion.power)*(1+(s?.rankPower??.22)*rank);
   const element=s?.element??(book.classId==='mage'?'arcane':'sword');
   const wave=s?.effect==='wave'||id==='sword_crescent';
-  const p=arena.player,bonus=element==='fire'?passive(book,'elementPower'):0;
+  const p=arena.player;
   const unarmed=a.motion.unarmed,drive=a.follow?.kind==='ward-drive';
   const damageScale=unarmed?PROFESSION_RULES.guardian.unarmedDamage:1;
   const poiseScale=unarmed?PROFESSION_RULES.guardian.unarmedPoise:1;
   return {attacker:p,sourceAction:a,move:id,element,amount:book.stats.attack*power*a.power*damageScale,
-    tacticalBonus:bonus+(wave?passive(book,'wavePower'):0),
+    tacticalBonus:wave?passive(book,'wavePower'):0,
     dir:a.direction,poise:(s?.poiseDamage??a.motion.poise??28)*(1+.12*rank)*book.stats.poise*poiseScale*(drive?1.65:1),
     knock:a.motion.knock||36,launch:drive?undefined:s?.launch??a.motion.launch,slam:a.motion.slam,
     heavy:a.motion.family==='heavy'||a.motion.heavyContact||s?.effect==='ultimate'||s?.effect==='meteor'||s?.style==='rupture'||s?.style==='meteor',burn:s?.burn,slow:s?.slow,

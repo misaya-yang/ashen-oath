@@ -3,6 +3,7 @@ import {direction, foot, type Action, type Arena, type Hit} from './model';
 import {clamp} from './motions';
 import {isBodyArt, type BodyArtEffect} from '../../data/advancedArts';
 import {skillHit} from './Arts';
+import type {Effects} from './Effects';
 
 const TRI_ELEMENTS: readonly Element[] = ['fire', 'frost', 'lightning'];
 
@@ -20,6 +21,7 @@ interface BodyState {
   grabUid?: string;
   grabSlammed?: boolean;
   plungeSlammed?: boolean;
+  recoil?: {start:number;distance:number;duration:number};
   hitUids: Set<string>;
 }
 
@@ -122,14 +124,15 @@ export class BodyArtRunner {
         this.chain.remaining = 0.48;
       }
       p.statuses.armor = Math.max(p.statuses.armor || 0, 0.24);
-      action.chargeX = inputX || dir;
+      action.chargeX = inputX || (inputY ? 0 : dir);
       action.chargeY = inputY;
       this.active.beat = chainIndex;
+      p.statuses.swingIndex = chainIndex;
       arena.emit('action', {
         ...foot(p), actorId: p.uid, moveId: skill.id, phase: 'volley', kind: 'steerable-chain',
         dir, element: skill.element, heavy: chainIndex >= maxSegs - 1, data: {beat: chainIndex},
       });
-      arena.emit('sound', {...foot(p), actorId: p.uid, kind: 'flurry-beat', data: {beat: chainIndex, final: chainIndex >= maxSegs - 1}});
+      if(p.classId!=='mage')arena.emit('sound', {...foot(p), actorId: p.uid, kind: 'flurry-beat', data: {beat: chainIndex, final: chainIndex >= maxSegs - 1}});
     } else if (effect === 'hold-release') {
       p.statuses.armor = Math.max(p.statuses.armor || 0, skill.duration ?? 0.65);
       p.pose = 'charge';
@@ -173,7 +176,7 @@ export class BodyArtRunner {
     return false;
   }
 
-  update(arena: Arena, book: PlayerLoadout, dt: number, currentAction: Action | undefined, moveX: number, moveY: number, skillHeld: boolean): void {
+  update(arena: Arena, book: PlayerLoadout, dt: number, currentAction: Action | undefined, moveX: number, moveY: number, skillHeld: boolean, fx: Effects): void {
     if (this.chain && (!this.active || this.active.skill.id !== this.chain.skillId)) {
       this.chain.remaining -= dt;
       if (this.chain.remaining <= 0) this.chain = undefined;
@@ -184,9 +187,19 @@ export class BodyArtRunner {
       this.active = undefined;
       return;
     }
-    st.elapsed += dt;
+    // Share the motion clock: a blood moon used to cut off the tail of a
+    // flurry (or the entire release) by speeding only the character up.
+    const previous=st.elapsed;
+    st.elapsed=st.action.age+dt;
+    dt=st.elapsed-previous;
     const p = arena.player;
     const dir = st.action.direction;
+    const caster=book.classId==='mage';
+    if(st.recoil){
+      const {start,duration,distance}=st.recoil;
+      const travel=(t:number)=>1-(1-clamp((t-start)/duration,0,1))**2;
+      p.x=clamp(p.x-dir*distance*(travel(st.elapsed)-travel(previous)),38,arena.width-38);
+    }
 
     if (st.effect === 'body-flurry') {
       const interval = (st.skill.duration ?? 0.65) / st.totalBeats;
@@ -194,24 +207,50 @@ export class BodyArtRunner {
         const idx = st.beat++;
         const final = idx === st.totalBeats - 1;
         const stepDist = (st.skill.distance ?? 100) / st.totalBeats * (final ? 1.55 : 0.9);
-        this.advance(arena,dir,stepDist);
-        p.pose = final ? 'heavy' : (idx % 2 === 0 ? 'attack' : 'cast');
+        const casting = st.skill.style === 'tri-element';
+        if (!casting) this.advance(arena,dir,stepDist);
+        p.pose = casting ? 'cast' : final ? 'heavy' : (idx % 2 === 0 ? 'attack' : 'cast');
         p.poseTime = 0;
         p.statuses.swingIndex=idx;
         p.statuses.bodyBeat=.075;
-        this.snapLane(arena, st.skill.range ?? 175);
-        const elem = st.skill.style === 'tri-element' ? TRI_ELEMENTS[idx % 3] : (st.skill.element ?? 'sword');
+        if (!casting) this.snapLane(arena, st.skill.range ?? 175);
+        const elem = casting ? TRI_ELEMENTS[idx % 3] : (st.skill.element ?? 'sword');
         arena.emit('action', {
-          ...foot(p), actorId: p.uid, moveId: st.skill.id, phase: 'volley', kind: 'body-flurry',
+          ...foot(p), actorId: p.uid, moveId: st.skill.id, phase: 'volley', kind: casting ? 'bolt' : 'body-flurry',
           dir, element: elem, heavy: final, data: {beat: idx, final},
         });
-        arena.emit('sound', {...foot(p), actorId: p.uid, kind: 'flurry-beat', data: {beat: idx, final}});
+        if (!casting) arena.emit('sound', {...foot(p), actorId: p.uid, kind: 'flurry-beat', data: {beat: idx, final}});
         const base = skillHit(arena, st.action, book);
         const share = final ? (0.34 / Math.max(1, st.totalBeats === 3 ? 0.8 : 1)) : (0.66 / Math.max(1, st.totalBeats - 1));
+        if (casting) {
+          // Re-aim each bead, not the caster. Unreleased beads can be
+          // cancelled; a bead already in flight retains its own impact.
+          const range=st.skill.range??510;
+          const target=fx.nearest(p,range,64,p,dir);
+          const muzzle=target?clamp((target.x-p.x)*dir-12,0,39):39;
+          fx.shoot({
+            kind:'bolt',face:dir,origin:{x:p.x+dir*muzzle,y:p.y,z:p.z+61},
+            range,speed:st.skill.speed??880,radius:12,target,
+            pierce:Number(st.skill.pierce??(final?3:1)),splash:st.skill.splash,
+            hit:{...base,element:elem,amount:base.amount*(final?.42:.29),poise:base.poise*(final?.50:.25),
+              heavy:final,knock:final?85:14,slow:elem==='frost'?.60:undefined,secondary:false}
+          });
+          continue;
+        }
+        if (!final && st.skill.pull) {
+          const reach = st.skill.range ?? 175;
+          for (const foe of arena.enemies) {
+            const gap = (foe.x - p.x) * dir;
+            if (foe.dead || foe.boss || foe.elite || foe.statuses.anchor || foe.invulnerable > 0 ||
+                gap < 0 || gap > reach + st.skill.pull || Math.abs(foe.y - p.y) > 78 || foe.z > 110) continue;
+            foe.x -= dir * clamp(gap - 60, 0, st.skill.pull);
+            foe.y += clamp(p.y - foe.y, -10, 10);
+          }
+        }
         this.strikeArc(arena, p, dir, st.skill.range ?? 175, 58, {
           ...base, element: elem, amount: base.amount * share, poise: base.poise * (final ? 0.45 : 0.6 / Math.max(1, st.totalBeats - 1)),
-          heavy: final, secondary: false, knock: final ? 115 : 22, slam: final,
-          launch: final && st.totalBeats >= 7 ? 210 : undefined,
+          heavy: final, secondary: false, knock: final ? 115 : 22, slam: final && !st.skill.launch,
+          launch: final ? st.skill.launch ?? (st.totalBeats >= 7 ? 210 : undefined) : undefined,
         });
       }
       if (st.elapsed >= st.duration) this.active = undefined;
@@ -220,9 +259,10 @@ export class BodyArtRunner {
 
     if (st.effect === 'steerable-chain') {
       const dashDur = 0.17;
-      if (st.elapsed <= dashDur) {
-        const vx = (st.action.chargeX || dir);
+      if (previous < dashDur) {
         const vy = st.action.chargeY || 0;
+        const vx = st.action.chargeX || (vy ? 0 : dir);
+        dt = Math.min(st.elapsed,dashDur)-previous;
         const norm = Math.hypot(vx, vy) || 1;
         const speed = (st.skill.distance ?? 210) / dashDur;
         p.x = clamp(p.x + (vx / norm) * speed * dt, 38, arena.width - 38);
@@ -235,17 +275,25 @@ export class BodyArtRunner {
           if (Math.hypot(foe.x - p.x, (foe.y - p.y) * 1.45) <= (st.skill.range ?? 165) * 0.68 && Math.abs(foe.z - p.z) <= 95) {
             st.hitUids.add(foe.uid);
             const share = (final ? 1.25 : 0.9) / maxSegs;
-            if (st.skill.pull && !foe.boss) {
+            if (st.skill.pull && !foe.boss && !foe.statuses.anchor) {
               foe.x = clamp(foe.x + (p.x + dir * 48 - foe.x) * 0.52, 42, arena.width - 42);
             }
-            const shatterBonus = final && st.skill.style === 'snap-shatter' && (foe.statuses.freeze > 0 || foe.statuses.slow > 0) ? 1.4 : 1;
-            arena.hit(foe, {
+            const glacial=st.skill.style==='snap-shatter';
+            const shatterBonus = final && glacial && (foe.statuses.frozen > 0 || foe.statuses.slow > 0) ? 1.4 : 1;
+            const landed=arena.hit(foe, {
               ...base, amount: base.amount * share * shatterBonus, poise: base.poise / maxSegs,
               heavy: final, launch: final ? st.skill.launch : undefined, secondary: false,
             });
+            if(landed&&glacial&&!final&&!foe.dead&&!foe.boss&&!foe.statuses.anchor)
+              foe.statuses.frozen=Math.max(foe.statuses.frozen||0,.70);
           }
         }
-      } else {
+        if(st.elapsed>=dashDur&&final&&caster&&st.skill.pull){
+          st.recoil={start:st.elapsed,duration:.14,distance:92};
+          arena.emit('action',{...foot(p),actorId:p.uid,moveId:st.skill.id,phase:'strike',kind:'nova',dir,element:st.skill.element,heavy:true});
+          this.strikeRadius(arena,p.x,p.y,st.skill.pull,{...base,amount:base.amount*.22,poise:base.poise*.22,heavy:true,knock:62});
+        }
+      } else if(!st.recoil||st.elapsed>=st.recoil.start+st.recoil.duration){
         this.active = undefined;
       }
       return;
@@ -253,11 +301,14 @@ export class BodyArtRunner {
 
     if (st.effect === 'hold-release') {
       const maxHold = st.skill.duration ?? 0.65;
-      if (st.skill.style === 'spin-move' && !st.released) {
-        if (moveX || moveY) {
-          p.x = clamp(p.x + moveX * book.stats.speed * 0.78 * dt, 38, arena.width - 38);
-          p.y = clamp(p.y + moveY * book.stats.speed * 0.56 * dt, 332, 566);
-        }
+      const spin = st.skill.style === 'spin-move';
+      const stride = spin ? 0.78 : st.skill.channelStride;
+      if (stride && !st.released && (moveX || moveY)) {
+        const step = book.stats.speed * stride * dt / Math.max(1,Math.hypot(moveX, moveY));
+        p.x = clamp(p.x + moveX * step, 38, arena.width - 38);
+        p.y = clamp(p.y + moveY * step * 0.72, 332, 566);
+      }
+      if (spin && !st.released) {
         const spinInterval = 0.16;
         while (st.elapsed >= 0.06 + st.beat * spinInterval && st.elapsed < maxHold) {
           p.statuses.bodyBeat=.10;
@@ -288,23 +339,25 @@ export class BodyArtRunner {
           const dist = st.skill.distance ?? 120;
           if (st.skill.style === 'recoil') {
             p.statuses.beamRelease=.22;
-            p.x = clamp(p.x - dir * dist, 38, arena.width - 38);
+            st.recoil={start:st.elapsed,duration:.16,distance:dist};
           } else {
             this.advance(arena,dir,dist);
           }
-          p.pose = 'heavy';
+          p.pose = caster?'cast':'heavy';
           p.poseTime = 0;
           arena.emit('shake', {...foot(p), actorId: p.uid, dir, amount: st.fullCharged ? 11 : 7, duration: 0.18});
           arena.emit('action', {
             ...foot(p), actorId: p.uid, moveId: st.skill.id, phase: 'strike', kind: 'hold-release',
             dir, element: st.skill.element, heavy: true, data: {full: st.fullCharged},
           });
-          arena.emit('sound', {...foot(p), actorId: p.uid, kind: 'grab-slam'});
+          if(!caster)arena.emit('sound', {...foot(p), actorId: p.uid, kind: 'grab-slam'});
           const base = skillHit(arena, st.action, book);
-          this.strikeArc(arena, p, dir, st.skill.range ?? 300, 68, {
-            ...base, amount: base.amount * mult, poise: base.poise * mult, heavy: true, slam: true,
-            piercesGuard: st.fullCharged || st.skill.guardBreak, knock: 145, secondary: false,
-          });
+          const hit={...base,amount:base.amount*mult,poise:base.poise*mult,heavy:true,slam:!caster,
+            piercesGuard:st.fullCharged||st.skill.guardBreak,knock:145,secondary:false};
+          if(st.skill.style==='recoil'){
+            // Project from the release position, before the first recoil step.
+            fx.beam(foot(p),dir,st.skill.range??520,st.fullCharged?65:43,hit,57);
+          }else this.strikeArc(arena,p,dir,st.skill.range??300,68,hit);
         }
       } else if (st.elapsed >= st.duration) {
         this.active = undefined;
@@ -317,20 +370,22 @@ export class BodyArtRunner {
         st.released = true;
         const reach = st.skill.range ?? 160;
         const target = arena.enemies
-          .filter(e => !e.dead && !e.statuses.anchor && (e.x - p.x) * dir >= -24 && (e.x - p.x) * dir <= reach && Math.abs(e.y-p.y)<=54 && e.z <= 95)
+          .filter(e => !e.dead && !e.statuses.anchor && !(e.invulnerable>0) && (e.x - p.x) * dir >= -24 && (e.x - p.x) * dir <= reach && Math.abs(e.y-p.y)<=54 && e.z <= 95)
           .sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0];
         if (target) {
-          arena.emit('sound', {...foot(p), actorId: p.uid, kind: 'grab-lock'});
+          if(!caster)arena.emit('sound', {...foot(p), actorId: p.uid, kind: 'grab-lock'});
           if (target.boss) {
             // Convert boss grab into a high-poise guard-crushing strike so it never feels wasted.
             p.invulnerable = Math.max(p.invulnerable, 0.36);
-            p.x = clamp(target.x - dir * 96, 38, arena.width - 38);
+            if(!caster)p.x = clamp(target.x - dir * 96, 38, arena.width - 38);
             const base = skillHit(arena, st.action, book);
-            arena.emit('action', {...foot(p), actorId: p.uid, moveId: st.skill.id, phase: 'strike', kind: 'body-grab', dir, heavy: true});
-            arena.hit(target, {...base, amount: base.amount * 1.05, poise: base.poise * 1.65, heavy: true, piercesGuard: true, slam: true});
+            arena.emit('action', {...foot(caster?target:p), actorId: p.uid, moveId: st.skill.id, phase: 'strike', kind: 'body-grab', dir, heavy: true, element:st.skill.element});
+            const landed=arena.hit(target, {...base, amount: base.amount * 1.05, poise: base.poise * 1.65, heavy: true, piercesGuard: true, slam: true});
+            if(landed&&st.skill.refreshDodge)p.cooldowns.dodge=0;
             st.grabSlammed = true;
           } else {
             st.grabUid = target.uid;
+            if(caster)st.action.target=foot(target);
             p.invulnerable = Math.max(p.invulnerable, 0.58);
             target.action = null;
             target.stagger = Math.max(target.stagger, 0.55);
@@ -362,6 +417,9 @@ export class BodyArtRunner {
           victim.y = p.y;
         } else if (st.skill.style === 'backstab') {
           victim.z = 8;
+        } else if(caster){
+          // Levitate in the target's lane, not on the caster's fist.
+          victim.z=st.action.target.z*(1-t)+Math.sin(t*Math.PI)*97;
         } else {
           victim.x = clamp(p.x + dir * 66, 42, arena.width - 42);
           victim.y = p.y;
@@ -373,16 +431,17 @@ export class BodyArtRunner {
           victim.statuses.ensnared=0;
           if(st.skill.style==='back-slam')p.dir=st.action.direction=direction(victim.x-p.x,dir);
           const wallHit = st.skill.style === 'push-wall' && (victim.x <= 56 || victim.x >= arena.width - 56);
-          p.statuses.bodySlam=.18;
+          if(!caster)p.statuses.bodySlam=.18;
           const slamX = victim.x;
           const slamY = victim.y;
           arena.emit('action', {x: slamX, y: slamY, z: 0, actorId: p.uid, moveId: st.skill.id, phase: 'strike', kind: 'body-grab', dir, heavy: true, element: st.skill.element});
-          arena.emit('sound', {x: slamX, y: slamY, z: 0, actorId: p.uid, kind: 'grab-slam'});
+          if(!caster)arena.emit('sound', {x: slamX, y: slamY, z: 0, actorId: p.uid, kind: 'grab-slam'});
           const base = skillHit(arena, st.action, book);
-          arena.hit(victim, {
+          const landed=arena.hit(victim, {
             ...base, amount: base.amount * (wallHit ? 1.25 : 1), poise: base.poise + (wallHit ? 40 : 0),
             heavy: true, slam: true, piercesGuard: true, knock: 120, dir:p.dir,
           });
+          if(landed&&st.skill.refreshDodge)p.cooldowns.dodge=0;
           this.strikeRadius(arena, slamX, slamY, st.skill.radius ?? 165, {
             ...base, amount: base.amount * 0.58, poise: base.poise * 0.65, heavy: true, slam: true, secondary: false,
           }, victim.uid);

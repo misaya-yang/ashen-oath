@@ -251,7 +251,7 @@ export class CombatEffects{
       if(e.actorId==='player'&&e.type==='action'&&this.settings.effects){
         const softness=this.settings.reducedFlash?.63:1;
         if(!painted&&e.kind==='awakening'&&(e.phase==='volley'||e.phase==='finisher')){
-          const final=e.phase==='finisher',mage=e.moveId==='falling_sun',r=e.radius??414,beat=Number(e.data?.beat??0);
+          const final=e.phase==='finisher',mage=e.actorClass==='mage'||e.moveId==='falling_sun',r=e.radius??414,beat=Number(e.data?.beat??0);
           if(mage){
             for(let i=0;i<(final?5:4);i++){
               const x0=x+((i+(beat%3)*.18)/4-.49)*r*1.88;
@@ -357,7 +357,7 @@ export class CombatEffects{
       if(e.type==='hit'||e.type==='parry'){
         if(painted)continue;
         const impact=e.data?.impact;
-        const frost=tag==='ice'||tag==='frost',frame=e.type==='parry'||impact==='guard'?11:impact==='launch'?2:frost?5:tag==='lightning'?6:tag==='fire'?4:15;
+        const frost=tag==='ice'||tag==='frost',frame=e.type==='parry'||impact==='guard'?11:impact==='launch'&&e.actorClass!=='mage'?2:frost?5:tag==='lightning'?6:tag==='fire'?4:15;
         if(impact==='break'||impact==='slam'||e.data?.earnedBreak===true)
           this.stamp(12,x,y-5,impact==='slam'?106:66,25,.18,1250,{growth:.85,alpha:this.settings.reducedFlash?.25:.55});
         this.stamp(frame,x,py,h?96:58,h?80:52,h?.26:.18,1831,{dx:dir*12,dy:-5,alpha:this.settings.reducedFlash?.52:.94,angle:tag==='fire'?-.68:0});
@@ -413,8 +413,8 @@ export class CombatEffects{
         if(e.actorId==='player'&&e.phase==='ward-absorb'&&e.kind==='ward'&&e.moveId==='ward')
           this.stamp(5,x,py-48,51,49,.14,1831,{growth:.18,alpha:this.settings.reducedFlash?.29:.52});
         else if(e.phase==='formation')this.stamp(1,cx,cy-122,195,156,.50,1030,{growth:.25,dy:-13,alpha:.77});
-        else if(e.phase==='volley'&&e.kind!=='dash')this.stamp(2,x,py-67,136,59,.20,1700,{angle:e.id%2?1.0:2.05,dx:dir*18,dy:38,growth:.07});
-        else if(e.phase==='finisher'){
+        else if(e.phase==='volley'&&e.kind!=='dash'&&e.actorClass!=='mage')this.stamp(2,x,py-67,136,59,.20,1700,{angle:e.id%2?1.0:2.05,dx:dir*18,dy:38,growth:.07});
+        else if(e.phase==='finisher'&&e.actorClass!=='mage'){
           this.stamp(2,x-51*dir,y-102,245,90,.36,1710,{angle:dir===1?1.07:2.07,dx:dir*39,dy:71,growth:.22});
           this.stamp(15,x,y-10,112,54,.31,1050,{growth:1.03});
         }else if(e.phase==='shockwave')this.stamp(12,x,y-8,197,63,.35,1030,{growth:1.1,alpha:.73});
@@ -1082,7 +1082,7 @@ export class CombatEffects{
     }
   }
   private drawBlade(a:ActorViewState):void{
-    const act=a.action,motion=act&&bladeForMove(act.id);
+    const act=a.action,motion=a.classId!=='mage'&&act?bladeForMove(act.id):undefined;
     const normal=act&&normalBladeStyle(act.id);
     if(!act||act.id==='heel_break'||!motion?.blade||(act.phase!=='active'&&!(normal&&act.phase==='startup'))){this.bladeHistory=undefined;return;}
     const drawn=normal&&actorGeometry(this.scene,a.uid)?.inkSockets;
@@ -1387,7 +1387,7 @@ export class CombatEffects{
     }
     if(this.settings.effects){
       const p=frame.player,hand=actorHand(this.scene,p.uid);
-      if(hand&&p.pose==='charge'){
+      if(hand&&p.pose==='charge'&&p.action?.kind!=='charge'){
         const q=cap(p.charge||0),r=(p.classId==='mage'?19:12)-q*5,c=p.classId==='mage'?0xbfa7f6:0xd6bc7b;
         for(let i=0;i<3;i++){
           const a=frame.time*(p.classId==='mage'?5:-4)+i*tau/3;

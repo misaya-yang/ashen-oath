@@ -59,10 +59,21 @@ export class PaintedEffects {
     if(!settings.effects)return false;
     const alpha=settings.reducedFlash?.45:1;
     const moon=event.type==='action'&&event.kind==='blood-moon';
+    const caster=event.actorClass==='mage';
     if(moon&&event.phase==='finisher'){
       const {width,height}=this.scene.cameras.main;
       if(this.invocations)this.set(this.contacts[this.cursor++%this.contacts.length],BLOOD_ECLIPSE,
         width*.52,height*.43,height*.75,height*.75,-.2,.55,.84*alpha,0xffffff,true,true);
+      if(caster){
+        // A ring of stars contracts around the eclipse instead of seven crossing cuts.
+        for(let i=0;i<6;i++){
+          const a=i*Math.PI/3-.23;
+          this.set(this.slashes[i],this.invocations?4:3,width*(.52+Math.cos(a)*.245),
+            height*(.43+Math.sin(a)*.24),height*.29,height*.24,a,.27+i*.028,.55*alpha,
+            i%2?0xafcaff:0xffc9ee,true,this.invocations);
+        }
+        return true;
+      }
       for(let i=0;i<finisherSlashes.length;i++){
         const [x,y,w,angle]=finisherSlashes[i];
         this.set(this.slashes[i],2,width*x,height*y,width*w,height*.18,angle,.29+i*.025,.85*alpha,0xffffff,true);
@@ -80,7 +91,8 @@ export class PaintedEffects {
     const paintedElement=elementaryTint[event.element??''];
     const tint=paintedElement??0xffffff;
     if(moon){
-      this.set(brush,2,x,y-58,166,140,-.22,.42,.85*alpha,0xffffff);
+      if(caster)this.set(brush,this.invocations?4:3,x,y-58,170,144,-.28,.42,.85*alpha,0xfacaff,false,this.invocations);
+      else this.set(brush,2,x,y-58,166,140,-.22,.42,.85*alpha,0xffffff);
       return true;
     }
     const dir=event.dir??1;
@@ -101,13 +113,13 @@ export class PaintedEffects {
         });
         return true;
       }
-      this.set(brush,colored,x,y-75,w,final?142:97,dir*(beat%2?.14:-.28),final?.37:.25,alpha*.84,
+      this.set(brush,caster?3:colored,x,y-75,caster?w*.5:w,final?142:97,dir*(beat%2?.14:-.28),final?.37:.25,alpha*.84,
         paintedElement??titleTint);
       brush.image.setFlipX(dir<0);
       if(final)this.set(this.contacts[this.cursor++%this.contacts.length],3,x,y-71,225,170,0,.22,.54*alpha,tint);
       return true;
     }
-    const sweep=event.actorId==='player'&&event.data?.blocked!==true;
+    const sweep=event.actorId==='player'&&!caster&&event.data?.blocked!==true;
     const frameIndex=sweep?(paintedElement?1:0):3;
     const size=large?152:92;
     this.set(brush,frameIndex,x,y,size,sweep?size*.60:size*.78,dir*(sweep?-.26:.12),large?.19:.13,
