@@ -120,7 +120,7 @@ def fight_probe(page, output, job, touch):
     trace=page.evaluate("""() => window.__ASHEN__.events().filter(e=>e.actorId==='player'&&
         ['action','projectile','zone','hit'].includes(e.type)).map(e=>
         ({type:e.type,id:e.moveId,kind:e.kind,phase:e.phase,element:e.element,actorClass:e.actorClass,target:e.targetId,hasBlade:!!e.bladeSweep}))""")
-    assert all(e.get('actorClass')==base for e in trace),(job,'foreign base actorClass',trace)
+    assert all(e.get('actorClass')==job for e in trace),(job,'foreign role provenance',trace)
     assert any(e['id']==normal and e['type']=='action' for e in trace),(job,normal,trace)
     assert any(e['id']==slot0 and e['type']=='action' for e in trace),(job,slot0,trace)
     normal_rows=[e for e in trace if e['id']==normal]
