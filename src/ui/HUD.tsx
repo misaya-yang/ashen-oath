@@ -69,7 +69,7 @@ export function HUD({view,nativeCombat=false}:{view:UiState;nativeCombat?:boolea
  const townGuide=!view.training&&view.scene==='Town'&&s.route==='town'&&content.towns[s.town].people.includes('ivra');
  const missionAction=mission==='ready'?'交付任务':'接取任务';
  const firstTown=!view.training&&view.scene==='Town'&&s.town==='sanctuary'&&q?.id==='q1'&&mission==='available';
- const inTownTask=runtime.isVaultSession?(nativeCombat?'暮灯整备营地 · 打开「舆图」再探地窟':'暮灯整备营地 · 按 Tab 再次深入地窟'):firstTown?(nativeCombat?'走到璃灯身边，点「交互」接委托':'走到璃灯身边，按 '+label('interact')+' 接委托'):!q?'向璃灯决定最后的誓言':mission==='active'?'按 Tab 选择 '+content.dungeons[q.dungeon].name
+ const inTownTask=runtime.isVaultSession?(nativeCombat?'暮灯整备营地 · 打开「舆图」再探地窟':'暮灯整备营地 · 按 Tab 再次深入地窟'):firstTown?(nativeCombat?'走到璃灯身边，点「交互」接委托':'走到璃灯身边，按 '+label('interact')+' 接委托'):!q?'向璃灯决定最后的誓言':mission==='active'?(nativeCombat?'点「舆图」选择 ':'按 Tab 选择 ')+content.dungeons[q.dungeon].name
   :q.town!==s.town?'舆图 → '+content.towns[q.town].name+' · 找'+contact+missionAction:'向 '+contact+' '+missionAction;
  const encounter=view.combat?.encounter,awaiting=encounter?.nextIn!==null&&encounter?.nextIn!==undefined;
  const huntFork=!!r?.exits.includes(HUNT_ROOM);
@@ -194,7 +194,7 @@ export function HUD({view,nativeCombat=false}:{view:UiState;nativeCombat?:boolea
   </section>}
   {execute&&!execute.boss&&<div className="interact-hint" role="status"><b>{execute.name.split(' · ')[0]} · {executeHint} · {seconds(execute.statuses.bossCollapse)}</b></div>}
   {view.training&&view.combat?.trainingReport&&<TrainingBench report={view.combat.trainingReport}/>}
-  {view.interaction&&<div className="interact-hint">{r?.sceneId==='d_waxarchive_stack'&&view.interaction.kind==='door'&&view.interaction.open===false?<small>未开放</small>:<kbd>{view.interaction.kind==='door'?view.interaction.entryRequiresUse?(nativeCombat?'交互':label('interact')):'→':label('interact')}</kbd>}<b>{view.interaction.name}</b></div>}
+  {view.interaction&&<div className="interact-hint">{r?.sceneId==='d_waxarchive_stack'&&view.interaction.kind==='door'&&view.interaction.open===false?<small>未开放</small>:<kbd>{view.interaction.kind==='door'?view.interaction.entryRequiresUse?(nativeCombat?'交互':label('interact')):'→':nativeCombat?'交互':label('interact')}</kbd>}<b>{view.interaction.name}</b></div>}
   {!nativeCombat&&<div className="control-hints field-controls" aria-label="战斗操作">
    {lessonTitle&&!battle&&<strong className="lesson-next">下一步 · {lessonTitle}</strong>}
    <div className="field-actions"><span className="evasion" data-recovering={p.cooldowns.dodge>0||p.stamina<combatBalance.defense.dodgeCost||undefined}><kbd>{label('dodge')}</kbd>{p.stamina<combatBalance.defense.dodgeCost?'缺气':'闪避'}</span><span><kbd>{label('jump')}</kbd>跳跃</span><span data-recovering={p.cooldowns.parry>0||p.stamina<combatBalance.defense.parryCost||undefined}><kbd>{label('parry')}</kbd>{p.stamina<combatBalance.defense.parryCost?'缺气':'防御'}</span></div>
