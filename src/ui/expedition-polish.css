@@ -168,3 +168,26 @@
 .touch-controls .touch-pad .touch-pause{
  grid-row:1;grid-column:3;border-color:#ab9875;background:#171b21cd;color:#e8d3a2;
 }
+
+/* A scaled desktop dialogue made the first quest controls ~11 CSS px on a
+   portrait phone. Keep the dialogue, choices and close affordance native. */
+.native-dialogue {position:fixed;z-index:20;inset:0}
+.native-dialogue .modal-scrim {backdrop-filter:none}
+.native-dialogue .modal {
+ width:100%;height:100%;max-height:100%;border:0;border-radius:0;
+}
+.native-dialogue .modal-heading {
+ padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));
+}
+.native-dialogue .modal-heading h2 {font-size:18px}
+.native-dialogue .modal-body {padding:12px max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.native-dialogue button {min-width:44px;min-height:44px}
+.native-dialogue .dialogue-layout {grid-template-columns:minmax(200px,.8fr) minmax(0,1fr);gap:16px}
+.native-dialogue .dialogue-quests {max-height:none;overflow:visible}
+.native-dialogue .spoken {min-height:0}
+@media(orientation:portrait) {
+ .native-dialogue .dialogue-layout {grid-template-columns:minmax(0,1fr);gap:14px}
+ .native-dialogue .dialogue-layout aside {border-right:0;padding-right:0}
+ .native-dialogue .dialogue-quests {grid-row:1}
+}
+:fullscreen .native-dialogue .modal-heading {padding-right:calc(102px + env(safe-area-inset-right))}

@@ -22,16 +22,29 @@ with sync_playwright() as p:
   assert field.is_visible() and field.bounding_box()=={'x':0,'y':0,'width':dims[0],'height':dims[1]}
   assert 'bg-sanctuary-hd.webp' in field.evaluate("(e)=>getComputedStyle(e).backgroundImage")
   if touch:
-   pad=page.get_by_role('button',name='→')
-   assert pad.bounding_box()['height']>=44
-   assert page.get_by_role('button',name='退出全屏').bounding_box()['height']>=44
-   # Pointer capture must continue to reach the real movement controls.
-   before=page.evaluate("window.__ASHEN__.snapshot().combat.player.x")
-   box=pad.bounding_box()
+   interact=page.get_by_role('button',name='交互')
+   assert interact.bounding_box()['height']>=44
+   assert page.locator('.interact-hint kbd').inner_text()=='交互'
    cdp=page.context.new_cdp_session(page)
-   cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':box['x']+box['width']/2,'y':box['y']+box['height']/2}]})
-   page.wait_for_timeout(240)
-   cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+   def hold(button, milliseconds):
+    box=button.bounding_box()
+    cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':box['x']+box['width']/2,'y':box['y']+box['height']/2}]})
+    page.wait_for_timeout(milliseconds)
+    cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+   hold(interact,100)
+   dialogue=page.get_by_role('dialog')
+   dialogue.wait_for(timeout=6000)
+   print(dims,'opened dialogue',flush=True)
+   accept=dialogue.locator('[data-accept=q1]')
+   assert accept.bounding_box()['height']>=44
+   assert page.get_by_role('button',name='退出全屏').bounding_box()['height']>=44
+   accept.tap()
+   dialogue.get_by_role('button',name='关闭面板').tap()
+   page.wait_for_function("window.__ASHEN__.snapshot().campaign.quests.q1==='active'")
+   assert '点「舆图」选择' in page.locator('.location-hud').inner_text()
+   # Real Chromium touch reaches the movement handler, including in landscape.
+   before=page.evaluate("window.__ASHEN__.snapshot().combat.player.x")
+   hold(page.get_by_role('button',name='→'),240)
    assert page.evaluate("window.__ASHEN__.snapshot().combat.player.x")>before
   print(dims,'town',size(),flush=True)
   page.get_by_role('button',name='退出全屏').click();page.wait_for_function('!document.fullscreenElement')
