@@ -59,7 +59,12 @@
 .native-expedition .results-screen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:start;gap:16px}
 .native-expedition .result-intro{min-width:0;line-height:1.4}
 .native-expedition .result-intro h1{font-size:25px;letter-spacing:1px;margin:8px 0}
-.native-expedition .result-intro h1:focus:not(:focus-visible){outline:none}
+.results-screen .result-intro h1:focus{outline:none}
+/* The heading is a navigation announcement, not an interactive focus target. */
+.retry-difficulty{display:flex;align-items:center;gap:6px;margin-block:4px;color:var(--muted);font-size:11px}
+.retry-difficulty select{padding:4px 7px;border:1px solid #a9916280;background:#1d2026;color:#f5e5c4}
+.native-expedition .retry-difficulty{font-size:12px}
+.native-expedition .retry-difficulty select{min-width:74px}
 .native-expedition .result-intro>p{font-size:14px;margin:5px 0}
 .native-expedition .result-intro .result-grade{font-size:59px;line-height:1;margin:6px 0}
 .native-expedition .result-intro .result-message{font-size:13px;line-height:1.45}
@@ -96,7 +101,9 @@
  .native-expedition :is(.world-layout,.results-screen.full-panel){grid-template-columns:minmax(0,1fr)}
  .native-expedition .world-screen .dungeon-scroll{overflow:visible}
  .native-expedition .delve-menu{display:grid;grid-template-rows:auto auto}
- .native-expedition .dungeon-actions{position:sticky;bottom:0;background:#171b21;padding:6px 0 4px;z-index:2}
+ .native-expedition:has(.delve-map) .world-screen{display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+ .native-expedition .delve-map{grid-template-rows:auto minmax(0,1fr)}
+ .native-expedition .delve-map .dungeon-scroll{overflow:auto}
  .native-expedition .world-route{display:grid;max-height:min(260px,40dvh);overflow:auto}
  .native-expedition .result-intro h1{font-size:28px}
 
@@ -142,4 +149,11 @@
 }
 @media(orientation:landscape){
  .touch-draft:not([data-open]){bottom:calc(4px + env(safe-area-inset-bottom));right:max(8px,env(safe-area-inset-right))}
+}
+
+@media(orientation:landscape) and (max-height:400px){
+ .native-expedition .page-header{grid-template-columns:minmax(0,1fr)  minmax(228px,2fr) auto;align-items:center;gap:8px}
+ .native-expedition #closeWorldMap{grid-column:3}
+ .native-expedition .page-header .map-tabs{grid-row:1;grid-column:2}
+ .native-expedition .delve-art{min-height:67px}
 }

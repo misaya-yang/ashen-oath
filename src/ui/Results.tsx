@@ -94,11 +94,11 @@ export function Results({view}:{view:UiState}){
        {routes.map(route=><button type="button" key={route} aria-pressed={route===pickedRoute}
         onClick={()=>setItinerary(route)}>{route==='survey'?'沿途调查':'回程追猎'}</button>)}
       </div>}
-      {paths.retryAllowed&&r.delve?.mode!=='daily'?<div style={{display:'flex',gap:4,alignItems:'center',margin:'4px 0',flexWrap:'wrap'}}>
-       <small style={{color:'var(--muted)',fontSize:11}}>难度：</small>
-       {(['explore','standard','challenge'] as Difficulty[]).map(diff=><button key={diff} type="button" className={pickedDiff===diff?'selected small':'small'} aria-pressed={pickedDiff===diff}
-        style={{padding:'2px 7px',fontSize:11}} onClick={()=>setRetryDiff(diff)}>{content.difficulties[diff].name}</button>)}
-      </div>:null}
+      {paths.retryAllowed&&r.delve?.mode!=='daily'?<label className="retry-difficulty" htmlFor="retryDifficulty">
+       <span>下趟难度</span><select id="retryDifficulty" value={pickedDiff} onChange={event=>setRetryDiff(event.target.value as Difficulty)}>
+        {Object.entries(content.difficulties).map(([difficulty,option])=><option key={difficulty} value={difficulty}>{option.name}</option>)}
+       </select>
+      </label>:null}
      </div>
      <button id="retryDungeon" className={vaultWin?'primary result-route-button':'result-route-button'} aria-describedby="result-retry-cue" disabled={!paths.retryAllowed} onClick={()=>runtime.retry(pickedDiff,pickedRoute)}>{vaultWin?'再闯地窟':'再次挑战'}</button>
     </div>
