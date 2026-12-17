@@ -126,7 +126,10 @@ function contactSockets(f:FrameModel){
 }
 
 export function professionSocket(moveId:string):{x:number;z:number}|undefined {
-  const frame=moveId==='elementalist_adv_3'?cells.elementalist[1]:cast.get(moveId)?.active[0];
+  // Independent emitters for the three-lane advanced salvo and held rail.
+  // Redrawing the regular fire seed must not shift either combat ray.
+  const frame=moveId==='elementalist_adv_3'?cells.elementalist[1]:
+    moveId==='elementalist_adv_1'?cells.elementalist[0]:cast.get(moveId)?.active[0];
   if(!frame)return;
   return {x:(frame.emit[0]-frame.origin[0])*frame.scale,z:(frame.origin[1]-frame.emit[1])*frame.scale};
 }

@@ -13,7 +13,7 @@ const TRI_ELEMENTS: readonly Element[] = ['fire', 'frost', 'lightning'];
 const crystalline=(skill:SkillDefinition)=>skill.style==='crystal-lock';
 const holdingTime=(skill:SkillDefinition)=>crystalline(skill)?.42:.28;
 const readCastSocket=(p:ActorViewState,dir:Direction,stage:'star'|'beam'|'lane'|'rail'):Vec3=>{
-  const fields=stage==='lane'||stage==='rail'?professionSocket(stage==='rail'?'elementalist_adv_3':'elementalist_normal_1'):
+  const fields=stage==='lane'||stage==='rail'?professionSocket(stage==='rail'?'elementalist_adv_3':'elementalist_adv_1'):
     stage==='beam'?mageReleaseSocket('mage_prism','compact'):mageReleaseSocket('mage_spark','compact');
   return {x:p.x+dir*(fields?.x??39),y:p.y,z:p.z+(fields?.z??61)};
 };
