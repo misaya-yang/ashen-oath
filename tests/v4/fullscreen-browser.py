@@ -19,7 +19,10 @@ with sync_playwright() as p:
   stage=size()['stage']
   assert stage['x']>=0 and stage['y']>=0 and stage['right']<=dims[0]+1 and stage['bottom']<=dims[1]+1,stage
   field=page.locator('.game-fullscreen-overscan')
-  assert field.is_visible() and field.bounding_box()=={'x':0,'y':0,'width':dims[0],'height':dims[1]}
+  if dims==(1280,720):
+   assert not field.is_visible()
+  else:
+   assert field.is_visible() and field.bounding_box()=={'x':0,'y':0,'width':dims[0],'height':dims[1]}
   assert 'bg-sanctuary-hd.webp' in field.evaluate("(e)=>getComputedStyle(e).backgroundImage")
   if touch:
    interact=page.get_by_role('button',name='交互')
@@ -48,5 +51,6 @@ with sync_playwright() as p:
    assert page.evaluate("window.__ASHEN__.snapshot().combat.player.x")>before
   print(dims,'town',size(),flush=True)
   page.get_by_role('button',name='退出全屏').click();page.wait_for_function('!document.fullscreenElement')
-  field.wait_for(state="detached")
+  if dims!=(1280,720):
+   assert field.is_visible()  # Windowed gameplay also fills the surround.
   page.close()
