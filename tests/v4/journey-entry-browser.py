@@ -105,8 +105,11 @@ def fight_probe(page, output, job, touch):
         walk(page,target,30)
     assert sample(page)['player']['hp']>0
     if touch:page.get_by_role('button',name='轻击 / 按住蓄力',exact=True).tap()
-    else:page.keyboard.press('KeyJ')
-    page.clock.run_for(125)
+    else:
+        page.keyboard.down('KeyJ')
+        page.clock.run_for(40)
+        page.keyboard.up('KeyJ')
+    page.clock.run_for(125 if touch else 85)
     pose=page.evaluate("""()=>window.__ASHEN__.art().find(a=>a.uid==='player')?.sprite??null""")
     page.screenshot(path=output/'light.jpg',type='jpeg',quality=76)
     page.clock.run_for(365)
