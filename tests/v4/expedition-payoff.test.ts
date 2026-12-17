@@ -123,3 +123,17 @@ it('on the exact same seed, the shifted chart changes reserve roles but not any 
   const daily=newDelve('daily',31,'2026-12-17');
   expect(nextVaultPatrol(daily,9)).toBe(daily);
 });
+
+it('returns a rescued first-expedition hero to the Keeper, not Xiaohe’s reply',()=>{
+ const c=Campaign.newGame('swordsman','explore',null);
+ const keeper=c.currentTown().peoplePositions.keeper;
+ c.setTownPosition(keeper.x,keeper.y);
+ expect(c.acceptQuest('q1','keeper')).toBe(true);
+ expect(c.enterDungeon('rootcourt')).toBe(true);
+ c.state.flags.seventhLampHome=true;
+ expect(c.finishRun('retreat')).toBeTruthy();
+ expect(c.returnTown()).toBe(true);
+ const p=c.state.townPosition;
+ const distance=(x:number,y:number)=>Math.hypot(p.x-x,1.32*(p.y-y));
+ expect(distance(keeper.x,keeper.y)).toBeLessThan(distance(keeper.x-62,keeper.y+2));
+});

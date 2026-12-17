@@ -775,7 +775,10 @@ export class Campaign {
   private arriveAtExpeditionOrigin(r:Expedition){
     const st=this.state,d=content.dungeons[r.dungeon],town=content.towns[r.origin],quest=d&&content.quests[d.mission];
     const pos=quest?town.peoplePositions[quest.host]??town.spawn:town.spawn;
-    st.town=r.origin;st.townPosition={x:pos.x-(quest?48:0),y:pos.y};
+    // After the rescue, Xiaohe stands just left of the Keeper. The old
+    // return point was closer to the child than to the quest hand-in.
+    const deskOffset=quest?.id===lampQuest&&this.seventhLampHome()?16:48;
+    st.town=r.origin;st.townPosition={x:pos.x-(quest?deskOffset:0),y:pos.y};
     if(!st.visitedTowns.includes(st.town))st.visitedTowns.push(st.town);
   }
   returnTown():boolean{
