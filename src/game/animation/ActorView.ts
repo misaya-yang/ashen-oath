@@ -20,7 +20,7 @@ import {SwordSkyBreakLandingLink} from './skyBreakLandingLink';
 import { frostStepLanding, IceMirrorBody, mageClip, MAGE_HEIGHT, samplePaintedMage, sparkChainLinked, type FrostStepLanding } from './mageRig';
 import { sampleTownSword } from './townSword';
 import {EMPTY_GUARDIAN,VAULT_ACTORS,VAULT_BOSS_POSES,VAULT_ENEMY_ROLES,VAULT_MOVEMENT,emptyGuardianFrame,professionPoseMotion,vaultFrame,vaultRunSupport} from './vaultArt';
-import {skillVaultFrame} from './skillVaultArt';
+import {professionContactFrames,skillVaultFrame} from './skillVaultArt';
 import {WAVE_ENTER_SECONDS} from '../combat/encounterFlow';
 
 const clamp = (v:number, min=0, max=1) => Math.max(min,Math.min(max,v));
@@ -202,9 +202,13 @@ export class ActorView{
     for(const e of events??[]){
       if(e.type!=='hit'||e.data?.secondary===true)continue;
       if(e.targetId===a.uid){
-        const feel=feelOf(e);if(feel)this.hit={age:0,dir:e.dir??1,feel,body:e.data?.bodyArt===true};
+        const feel=feelOf(e);
+        // Keep the body readable on a shield, chain head or short trained weapon
+        // impact; the local contact flash owns the color, not a flat white fill.
+        const body=e.data?.bodyArt===true||!!e.shieldStroke||e.actorId==='player'&&!!e.moveId&&!!professionContactFrames(e.moveId);
+        if(feel)this.hit={age:0,dir:e.dir??1,feel,body};
       }
-      if(a.team==='player'&&e.actorId===a.uid&&e.bladeSweep){
+      if(a.team==='player'&&e.actorId===a.uid&&(e.bladeSweep||e.shieldStroke&&e.shieldStroke!=='fist')){
         // Only a direct weapon contact recoils the player's body. An orb
         // reaching its target can occur after the caster starts moving again.
         this.playerRecoil=0.082;
@@ -484,7 +488,7 @@ export class ActorView{
     if(this.spriteRotation!==visualTurn){this.sprite.setRotation(visualTurn);this.spriteRotation=visualTurn;}
     // Ink follows the final sprite (including mirrored lean and impact squash).
     // Keep authored sockets above immutable for physics, aim and diagnostics.
-    if(beat||stroke||a.statuses.ensnared>0||a.action?.kind==='charge'||a.action?.kind==='body-flurry'||a.action?.kind==='body-grab'||a.action?.kind==='hold-release'||a.action?.id==='reed_wave'||a.action?.id==='hearth_pillar'){
+    if(beat||stroke||a.action?.shieldStroke||a.action&&professionContactFrames(a.action.id)||a.statuses.ensnared>0||a.action?.kind==='charge'||a.action?.kind==='body-flurry'||a.action?.kind==='body-grab'||a.action?.kind==='hold-release'||a.action?.id==='reed_wave'||a.action?.id==='hearth_pillar'){
       const g=poses.get(this.scene)!.get(this.uid)!,cs=Math.cos(visualTurn),sn=Math.sin(visualTurn);
       const display=(point:Point):XY=>{
         const lx=sign*(point[0]-ax)*this.sprite.scaleX,ly=(point[1]-ay)*this.sprite.scaleY;
