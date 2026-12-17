@@ -5,6 +5,8 @@ import {isBodyArt, type BodyArtEffect} from '../../data/advancedArts';
 import {skillHit} from './Arts';
 import type {Effects} from './Effects';
 import {mageReleaseSocket} from '../animation/mageRig';
+import {chainHammerPath} from './chainHammer';
+import {body,shotEntry,between} from './collision';
 import {professionSocket} from '../animation/skillVaultArt';
 
 const TRI_ELEMENTS: readonly Element[] = ['fire', 'frost', 'lightning'];
@@ -329,10 +331,11 @@ export class BodyArtRunner {
         while (st.elapsed >= 0.06 + st.beat * spinInterval && st.elapsed < maxHold) {
           p.statuses.bodyBeat=.10;
           const idx = st.beat++;
+          p.statuses.swingIndex=idx;
           arena.emit('action', {...foot(p), actorId: p.uid, moveId: st.skill.id, phase: 'volley', kind: 'body-flurry', dir: idx % 2 === 0 ? 1 : -1, element: st.skill.element, data: {beat: idx,bodyArt:true}});
-          arena.emit('sound', {...foot(p), actorId: p.uid, kind: 'flurry-beat', data: {beat: idx}});
+          arena.emit('sound', {...foot(p), actorId: p.uid, kind: 'chain-hammer', data: {beat: idx}});
           const base = skillHit(arena, st.action, book);
-          this.strikeRadius(arena, p.x, p.y, st.skill.range ?? 195, {...base, amount: base.amount * 0.11, poise: base.poise * 0.16, secondary: false, knock: 16});
+          this.chainSweep(arena,p,dir,idx,st.skill.range??195,{...base,amount:base.amount*.11,poise:base.poise*.16,heavy:false,secondary:false,knock:16});
         }
       }
       if (!st.released) {
@@ -363,16 +366,21 @@ export class BodyArtRunner {
           p.pose = caster?'cast':'heavy';
           p.poseTime = 0;
           // Anticipation is not impact; a whiff has recoil but no heavy screen hit.
-          if(!beam)arena.emit('shake', {...foot(p), actorId: p.uid, dir, amount: st.fullCharged ? 11 : 7, duration: 0.18});
+          if(!beam&&!spin)arena.emit('shake', {...foot(p), actorId: p.uid, dir, amount: st.fullCharged ? 11 : 7, duration: 0.18});
           arena.emit('action', {
             ...foot(p), actorId: p.uid, moveId: st.skill.id, phase: 'strike', kind: 'hold-release',
             dir, element: st.skill.element, heavy: true, data: {full: st.fullCharged,bodyArt:true},
           });
-          if(!caster)arena.emit('sound', {...foot(p), actorId: p.uid, kind: 'grab-slam'});
+          if(!caster&&!spin)arena.emit('sound', {...foot(p), actorId: p.uid, kind: 'grab-slam'});
           const base = skillHit(arena, st.action, book);
           const hit={...base,amount:base.amount*mult,poise:base.poise*mult,heavy:true,slam:!caster,
             piercesGuard:st.fullCharged||st.skill.guardBreak,knock:145,secondary:false};
           if(beam)st.release={at:st.elapsed,hit,beat:0,depthAim:rail?moveY*.25:0};
+          else if(spin){
+            p.statuses.bodySlam=.12;
+            arena.emit('sound',{...foot(p),actorId:p.uid,kind:'chain-hammer',data:{release:true}});
+            this.chainSweep(arena,p,dir,0,st.skill.range??195,{...hit,launch:undefined},true);
+          }
           else this.strikeArc(arena,p,dir,st.skill.range??300,68,hit);
         }
       }
@@ -581,6 +589,25 @@ export class BodyArtRunner {
       .filter(e => !e.dead && (e.x - p.x) * p.dir >= -20 && (e.x - p.x) * p.dir <= range && Math.abs(e.y - p.y) <= 58)
       .sort((a, b) => Math.abs(a.y - p.y) - Math.abs(b.y - p.y))[0];
     if (near) p.y = clamp(p.y + clamp(near.y - p.y, -14, 14), 332, 566);
+  }
+
+  private chainSweep(arena:Arena,p:ActorViewState,face:Direction,beat:number,reach:number,hit:Hit,release=false){
+    // The spinning weight passes one side at a time. On release it commits
+    // to a low forward sweep; the chain itself is not a full radius hitbox.
+    const side:Direction=beat%2===0?face:face===1?-1:1;
+    const points=chainHammerPath(p,side,reach,release);
+    for(const foe of arena.enemies){
+      if(foe.dead||(foe.x-p.x)*side< -12)continue;
+      for(let i=1;i<points.length;i++){
+        const a=points[i-1],b=points[i],t=shotEntry(a,b,foe,release?22:19);
+        if(!Number.isFinite(t))continue;
+        const q=between(a,b,t),h=body(foe);
+        arena.hit(foe,{...hit,dir:side,point:{
+          x:clamp(q.x,foe.x-h.x,foe.x+h.x),y:clamp(q.y,foe.y-h.y,foe.y+h.y),z:clamp(q.z,foe.z,foe.z+h.height),
+        }});
+        break;
+      }
+    }
   }
 
   private strikeArc(arena: Arena, p: ActorViewState, dir: Direction, range: number, depth: number, hit: Hit): void {

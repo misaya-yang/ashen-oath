@@ -1,3 +1,4 @@
+import {chainHammerPath} from '../combat/chainHammer';
 import type Phaser from 'phaser';
 import type {CombatSnapshot,VisualSettings} from '../../shared/types';
 import {isBodyArt,isSecondAwakening} from '../../data/advancedArts';
@@ -45,6 +46,23 @@ export function drawBodyArt(g:Phaser.GameObjects.Graphics,frame:CombatSnapshot,s
       const edge=10+q*22;
       ray(X-d*edge,Y+edge*.32,X+d*edge,Y-edge*.32,1.1,bright,.86);
     }
+    return;
+  }
+  if(a.style==='spin-move'){
+    const release=s.bodySlam>0,window=release?.12:.10,life=release?s.bodySlam:s.bodyBeat;
+    if(!life)return;
+    const side=release||(s.swingIndex??0)%2===0?d:d===1?-1:1;
+    const points=chainHammerPath(p,side,195,release);
+    const u=Math.max(0,Math.min(2.999,(1-life/window)*3)),i=Math.floor(u),f=u-i;
+    const A=points[i],B=points[i+1];
+    const X=A.x+(B.x-A.x)*f,Y=A.y-A.z+(B.y-B.z-A.y+A.z)*f;
+    ray(H.x,H.y,X,Y,1.25,0xe1a672,.54);
+    for(let j=1;j<=4;j++){
+      const t=j/5;
+      g.lineStyle(1.3,0xe1a672,.57*alpha).strokeCircle(H.x+(X-H.x)*t,H.y+(Y-H.y)*t,2);
+    }
+    g.fillStyle(0x532e25,.93*alpha).fillRect(X-7,Y-5,14,10);
+    ray(X-7,Y-5,X+7,Y-5,2,0xffd7a0,.93);
     return;
   }
   if(a.kind==='body-flurry'&&p.classId==='mage'){

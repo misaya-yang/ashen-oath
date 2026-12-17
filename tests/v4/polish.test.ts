@@ -117,3 +117,21 @@ it('saves a half-finished pillar fight and pays once on the second kill, in eith
     expect(JSON.stringify(paid.state)).toBe(state);
   }
 });
+
+it('the priest swings one chain side each beat and does not shake the camera on a whiff',()=>{
+  const r=arena('priest',quiet,89);
+  const left=r.sim.enemies[0];left.x=r.p.x-89;
+  const right={...left,uid:'right',x:r.p.x+89,statuses:{},cooldowns:{}};
+  r.sim.enemies.push(right);
+  r.key('KeyU');r.tick(49);r.key('KeyU',false);r.tick(65);
+  const hits=r.events.filter(e=>e.moveId==='priest_adv_1'&&e.type==='hit');
+  expect(hits.length).toBeGreaterThan(2);
+  const first=hits.find(e=>!e.heavy)!;
+  expect(first.targetId).toBe('right');
+  expect(hits.some(e=>e.targetId===left.uid&&e.time>first.time)).toBe(true);
+  expect(hits.filter(e=>e.heavy).map(e=>e.targetId)).toEqual(['right']);
+  const whiff=arena('priest',quiet,800);
+  whiff.tap('KeyU');whiff.tick(75);
+  expect(whiff.events.some(e=>e.kind==='chain-hammer'&&e.data?.release===true)).toBe(true);
+  expect(whiff.events.some(e=>e.type==='hit'||e.type==='shake')).toBe(false);
+});

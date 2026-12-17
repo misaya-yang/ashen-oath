@@ -874,6 +874,10 @@ export class Soundscape{
         this.note(148,35,.38,.23,'sine');this.ringBell('high');
       }else if(e.type==='sound'&&e.kind==='charge-full'){
         this.note(880,1760,.16,.11,'sine');this.note(1320,1980,.14,.07,'triangle',.03);
+      }else if(e.type==='sound'&&e.kind==='chain-hammer'){
+        const release=e.data?.release===true,step=Number(e.data?.beat??0);
+        this.rustle(release?1090:1230+step*58,release?271:646,.093,release?.15:.082,1.32);
+        this.note(release?192:397,release?68:330,release?.15:.062,release?.09:.049,'triangle');
       }else if(e.type==='sound'&&e.kind==='flurry-beat'){
         const step=Number(e.data?.beat??0),mult=Math.pow(1.045,Math.min(10,step));
         this.rustle(2800*mult,950*mult,.085,.12);
