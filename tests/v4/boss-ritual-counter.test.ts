@@ -5,15 +5,15 @@ import {Campaign} from '../../src/domain/Campaign';
 import {CombatSystem} from '../../src/game/combat/CombatSystem';
 import type {FieldMark} from '../../src/game/combat/EncounterField';
 import {fieldBossWarning} from '../../src/ui/bossReadout';
-import {EMPTY_INPUT,type CombatEvent,type InputFrame} from '../../src/shared/types';
+import {EMPTY_INPUT,type CombatEvent,type Difficulty,type InputFrame} from '../../src/shared/types';
 
 const step=1/60,scale={hp:1,damage:1,speed:1};
 const bossId='chief/chief';
-function encounter(id:'rootwarden'|VaultBoss, health=.47){
- const player=Campaign.newGame('swordsman','explore',null).getLoadout();
+function encounter(id:'rootwarden'|VaultBoss, health=.47,difficulty:Difficulty='standard'){
+ const player=Campaign.newGame('swordsman',difficulty,null).getLoadout();
  player.stats.maxHp=450;
  const definition=id==='rootwarden'?content.bosses.rootwarden:vaultBoss(id,scale);
- const sim=new CombatSystem({player,width:1480,difficulty:'explore',seed:151,spawn:{x:580,y:450},
+ const sim=new CombatSystem({player,width:1480,difficulty,seed:151,spawn:{x:580,y:450},
   enemies:[{id:bossId,x:763,y:451,definition,pack:0,chief:true,authoredMoves:true}]});
  sim.enemies[0].hp=definition.hp*health;
  return sim;
@@ -131,4 +131,24 @@ it('The Beast’s three fixed earthquake bands do not follow the player or grant
   expect(evaded.some(e=>opening(e,'vault-rite'))).toBe(true);
   expect(caught.some(e=>opening(e,'vault-rite'))).toBe(false);
  }finally{escape.dispose();still.dispose();}
+});
+
+
+it('Difficulty changes cadence, not danger footprint or boss HP',()=>{
+ const runs=(['explore','standard','challenge'] as const).map(d=>encounter('vault-castellan',.47,d));
+ try{
+  const timing=runs.map(sim=>{
+   const start=advance(sim,()=>!!active(sim,'gate')).find(e=>e.moveId==='vault-gate'&&e.phase==='windup')!;
+   const mark=active(sim,'gate')!;
+   const evade=advance(sim,()=>!active(sim,'gate'),()=>({y:1}),162);
+   expect(evade.some(e=>damage(e,'vault-gate'))).toBe(false);
+   const again=advance(sim,()=>!!active(sim,'gate'),wait,900).find(e=>e.moveId==='vault-gate'&&e.phase==='windup')!;
+   return {tell:start.duration!,repeat:again.time-start.time-start.duration!,width:mark.rx,depth:mark.ry,hp:sim.enemies[0].maxHp};
+  });
+  expect(timing[0].tell).toBeGreaterThan(timing[1].tell);
+  expect(timing[1].tell).toBeGreaterThan(timing[2].tell);
+  expect(timing[0].repeat).toBeGreaterThan(timing[1].repeat);
+  expect(timing[1].repeat).toBeGreaterThan(timing[2].repeat);
+  expect(new Set(timing.map(t=>[t.width,t.depth,t.hp].join(':'))).size).toBe(1);
+ }finally{runs.forEach(sim=>sim.dispose());}
 });

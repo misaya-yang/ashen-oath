@@ -1,4 +1,4 @@
-import type {ActorViewState as Actor,Element,EnemyAffix} from '../../shared/types';
+import type {ActorViewState as Actor,Difficulty,Element,EnemyAffix} from '../../shared/types';
 import {direction,foot,pose,type Arena} from './model';
 import {clamp} from './motions';
 
@@ -10,6 +10,9 @@ const terrain={
 type Terrain=typeof terrain[keyof typeof terrain];
 type Shape=Terrain|'sunder'|'chain'|'shock'|'shell'|'cinder';
 type RiteKind='gate'|'bells'|'quake'|'sunder';
+const riteDifficulty:Record<Difficulty,{tell:number;repeat:number}>={
+  explore:{tell:1.16,repeat:9.5},standard:{tell:1,repeat:8},challenge:{tell:.90,repeat:6.2},
+};
 const isRite=(kind:Shape):kind is RiteKind=>kind==='gate'||kind==='bells'||kind==='quake'||kind==='sunder';
 type Point={x:number;y:number};
 export interface FieldMark extends Point {
@@ -65,7 +68,7 @@ export class EncounterField {
   constructor(private arena:Arena, private interrupt:(a:Actor)=>void,private strength:(a:Actor)=>number,
     private unravel:(a:Actor,text:string)=>void,private candle:(x:number,y:number)=>Actor,
     private opening:(a:Actor,move:string,text:string,duration:number)=>void,
-    private hasCommittedBeat:(a:Actor)=>boolean){}
+    private hasCommittedBeat:(a:Actor)=>boolean,private difficulty:Difficulty){}
   reset(){
     this.endRite();this.marks=[];this.bonds=[];this.dew=[];this.state=undefined;
     this.ghost=undefined;this.target=undefined;this.ice=0;this.now=0;
@@ -220,6 +223,7 @@ export class EncounterField {
   private bossRite(boss:Actor,kind:RiteKind,t:number){
     const state=this.state!,p=this.arena.player,root=kind==='sunder';
     const id=root?'herl-sunder':'vault-'+kind,total=kind==='gate'?1:root?2:3;
+    const pace=riteDifficulty[this.difficulty];
     if(!this.rite){
       if(t<(root?state.challengeAt??Infinity:state.next))return;
       if(root&&(boss.action||boss.stagger>0||this.hasCommittedBeat(boss)))return;
@@ -236,10 +240,10 @@ export class EncounterField {
     const finish=(success:boolean)=>{
       this.endRite(true);
       if(root){
-        state.challengeAt=t+7.8;
+        state.challengeAt=t+pace.repeat-.2;
         if(success)this.opening(boss,id,'双裂已空 · 赫尔露出破绽',1.08);
       }else{
-        state.next=t+8;
+        state.next=t+pace.repeat;
         if(success)this.unravel(boss,'仪式瓦解！');
       }
     };
@@ -267,7 +271,8 @@ export class EncounterField {
     while(kind==='bells'&&r.lamps[r.beat-1].dead&&r.beat<total)r.beat++;
     // A lamp destroyed before its beat neither marks the floor nor sounds.
     if(kind==='bells'&&r.lamps[r.beat-1].dead){finish(false);return;}
-    const duration=kind==='gate'?1.46:kind==='bells'?1.55:kind==='quake'?[1.16,.91,1.30][r.beat-1]:r.beat===1?1.15:.93;
+    const rhythm=kind==='gate'?1.46:kind==='bells'?1.55:kind==='quake'?[1.16,.91,1.30][r.beat-1]:r.beat===1?1.15:.93;
+    const duration=Math.max(.82,rhythm*pace.tell);
     const spot=kind==='bells'?r.lamps[r.beat-1]:p;
     // These coordinates remain fixed for the whole tell. The floor drawing
     // and the hit above use the same ellipse or band.

@@ -67,7 +67,7 @@ export class Foes {
         const lamp=this.spawn({id:'votive-'+(++this.serial),x,y,pack:0,definition},true);
         lamp.statuses.anchor=1;
         return lamp;
-      },(boss,move,text,duration)=>this.openRite(boss,move,text,duration),boss=>!!this.graphFights.get(boss.uid)?.queued);
+      },(boss,move,text,duration)=>this.openRite(boss,move,text,duration),boss=>!!this.graphFights.get(boss.uid)?.queued,config.difficulty);
     if(config.waves){
       this.waiting=[...config.enemies].sort((a,b)=>a.pack-b.pack);
       this.packs=[...new Set([...config.wavePacks??[],...wavePacks(config.enemies)])].sort((a,b)=>a-b);
