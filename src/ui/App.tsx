@@ -52,7 +52,7 @@ export function App(){const view=useSyncExternalStore(runtime.subscribe,runtime.
  const nativeScreen=coarse&&(view.screen==='map'||view.screen==='results');
  const blocked=!!(view.transfer||view.message);
  const notice=view.toast&&<div className={'toast'+(view.screen!=='play'||view.panels.length?' toast-menu':'')} role="status">{view.toast}</div>;
- return <><GameFullscreen blocked={blocked}/><main id="stage" ref={stage} inert={blocked}><PhaserHost/><div className="ui-root" style={{transform:`scale(${scale})`,'--stage-scale':scale} as CSSProperties}>
+ return <><GameFullscreen blocked={blocked} scene={view.scene} town={view.campaign?.town} dungeon={view.campaign?.run?.dungeon}/><main id="stage" ref={stage} inert={blocked}><PhaserHost/><div className="ui-root" style={{transform:`scale(${scale})`,'--stage-scale':scale} as CSSProperties}>
   {!blocked&&<>{view.screen==='loading'?<div className="loading-screen"><span className="eyebrow">烬誓 · 无王之环</span><h1>替无名者，留一盏灯。</h1><div className="load-track"><i style={{width:view.loading*100+'%'}}/></div><p>点燃余火　{Math.round(view.loading*100)}%</p></div>:view.screen==='title'?<Title view={view} native={coarse}/>:view.screen==='map'?(coarse?createPortal(<div className="native-expedition"><WorldMap view={view} native/>{!view.panels.length&&notice}</div>,document.body):<WorldMap view={view}/>)
    :view.screen==='results'?(coarse?createPortal(<div className="native-expedition"><Results view={view}/>{!view.panels.length&&notice}</div>,document.body):<Results view={view}/>):view.combat&&view.campaign?<HUD view={view} nativeCombat={coarse}/>:null}
   {coarse&&!view.message&&(['skills','pause'].includes(view.panels.at(-1)?.kind??'')||view.screen==='results'&&view.panels.length>0)?createPortal(
