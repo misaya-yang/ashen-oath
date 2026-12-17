@@ -26,7 +26,12 @@
 .ui-root .hud:has(.vault-draft) .combo-counter{top:315px}
 .ui-root .hud:has(.vault-draft) .blood-moon-hud{top:17px}
 .ui-root .hud:has(.vault-draft) .encounter-hud{display:none}
-.ui-root:has(.vault-draft) .toast{top:auto;bottom:144px;padding:5px 17px;font:14px Ashen,serif}
+/* Both vertical insets would stretch this receipt over the three choices.
+   Override the regular HUD toast; keep the receipt below the draft. */
+.ui-root:has(.hud .vault-draft) > .toast[role="status"]:not(.toast-menu){
+ top:auto;bottom:144px;left:50%;height:auto;width:max-content;max-width:460px;
+ padding:6px 17px;font:14px/1.45 Ashen,serif;
+}
 .hud .vault-draft{top:151px;z-index:6;width:824px}
 .vault-draft .draft-choices button{border-color:color-mix(in srgb,var(--hue) 65%,#897765)}
 .ui-root:has(.vault-draft) .vault-boons{top:117px}

@@ -224,6 +224,18 @@ def run(browser, receipt):
             offered=page.locator('[data-boon]').evaluate_all("els=>els.map(e=>e.dataset.boon)")
             if offered and room not in taken:
                 assert len(set(offered))==3 and not set(taken.values()).intersection(offered),offered
+                if room=='vault-3' and not args.touch:
+                    chest=page.get_by_role('status').filter(has_text='烛匣已开')
+                    assert chest.count()==1,'The opened chest receipt should be visible with the boon choices'
+                    latest['chestReceipt']=chest.evaluate('''toast=>{
+                        const r=toast.getBoundingClientRect();
+                        const cards=Array.from(document.querySelectorAll('.vault-draft [data-boon]'));
+                        return {height:r.height, overlaps:cards.some(card=>{
+                            const a=card.getBoundingClientRect();
+                            return r.left<a.right&&r.right>a.left&&r.top<a.bottom&&r.bottom>a.top;
+                        })};
+                    }''')
+                    assert latest['chestReceipt']['height']<=44 and not latest['chestReceipt']['overlaps'],latest['chestReceipt']
                 screenshot(room+'-draft')
                 options=page.locator('[data-boon]')
                 paired=page.locator('[data-boon][data-resonance]')
