@@ -939,6 +939,13 @@ export class CombatSystem implements CombatPort,Arena {
     const front=aimSide&&spell?.id==='hearth_pillar'?
       this.fx.nearest(p,reach,depth,p,dir,e=>(e.x-p.x)*dir>=0):undefined;
     const target=front??this.fx.nearest(p,reach,depth);
+    if(target&&p.profession&&m.id===p.profession+'_run_1'&&(p.profession==='assassin'||p.profession==='paladin')
+        &&Math.abs(target.y-p.y)<=m.lane){
+      // Continuing a real sprint cannot put the committed blade behind a nearby
+      // foe before it becomes live. Space the planted boot, not the hitbox.
+      const gap=(target.x-p.x)*dir;
+      if(gap>=0)m={...m,travel:Math.min(m.travel,Math.max(0,gap-(p.profession==='paladin'?66:53)))};
+    }
     if(m.blade&&!m.contact){
       const weapon=p.profession==='guardian'?'shield':p.profession==='priest'?'hammer':undefined;
       if(weapon)m={...m,contact:weapon};
