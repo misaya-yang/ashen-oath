@@ -99,10 +99,26 @@ def desktop(browser):
     arc = page.locator('.cooldown-arc').first
     arc.wait_for()
     angle = "() => document.querySelector('.cooldown-arc')?.style.getPropertyValue('--cooling')"
-    first = page.evaluate(angle)
-    page.wait_for_timeout(282)
-    second = page.evaluate(angle)
-    assert float(first[:-3]) > float(second[:-3]) > 0, (first,second)
+    # Count actual combat time, not time spent loading shaders, in hitstop,
+    # or sharing the GPU with another process. Check the same cast and both
+    # representations of its remaining cooldown.
+    sample = """() => {
+      const game = window.__ASHEN__.snapshot().combat;
+      const ring = document.querySelector('.cooldown-arc');
+      const slot = ring.parentElement;
+      const move = slot.dataset.combatSkill;
+      return {move, time: game.time, seconds: game.player.cooldowns[move],
+              label: Number(slot.querySelector('.slot-readout b').textContent),
+              angle: parseFloat(ring.style.getPropertyValue('--cooling'))};
+    }"""
+    first = page.evaluate(sample)
+    page.wait_for_function("t => window.__ASHEN__.snapshot().combat.time >= t + 0.4",arg=first['time'],timeout=5000)
+    second = page.evaluate(sample)
+    assert first['move'] == second['move'], (first,second)
+    assert first['seconds'] > second['seconds'] > 0, (first,second)
+    assert first['angle'] > second['angle'] > 0, (first,second)
+    assert abs(second['angle']-first['angle']*second['label']/first['label']) < .11, (first,second)
+    report['cooldown'] = [first,second]
     pause(page,True)
     paused = page.evaluate(angle)
     shot(page,'training-pause')
