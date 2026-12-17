@@ -30,7 +30,7 @@ import {acceptBoon,type VaultBoon} from '../data/vaultBoons';
 import {crossEdictGate,isEdictWave,recordEdictBeat} from '../data/delveEdicts';
 import {recordVaultClear} from './vaultClearRecords';
 import {wavePacks} from '../game/combat/encounterFlow';
-import {DELVE_BALANCE,VAULT_ID,isDelveReserveId,delveDifficulty,delveDungeon,abyssGuardians,deployDelve,isDelveMode,newDelve,scoreDelve,type DelveMode,type DelveRun,type VaultDungeon} from '../data/delves';
+import {DELVE_BALANCE,VAULT_ID,isDelveReserveId,delveDifficulty,delveDungeon,abyssGuardians,deployDelve,isDelveMode,newDelve,nextVaultPatrol,scoreDelve,type DelveMode,type DelveRun,type VaultDungeon} from '../data/delves';
 
 const LAST_BLAST='last_cinder_pending';
 const lampQuest='q1',lampDungeon='rootcourt',lampRoom='hollow';
@@ -362,8 +362,11 @@ export class Campaign {
   enterDelve(mode:DelveMode,difficulty:Difficulty=this.state.difficulty):boolean{
     if(this.state.route!=='town'||!isDelveMode(mode)||!content.difficulties[difficulty])return false;
     if(mode==='bossrush'&&!this.canEnterBossRush())return false;
-    const run=newDelve(mode,this.state.runCounter+1);
+    const run=this.prepareDelve(mode);
     return this.startExpedition(delveDungeon(run,this.state.town,difficulty),delveDifficulty(mode,difficulty),run);
+  }
+  private prepareDelve(mode:DelveMode){
+    return nextVaultPatrol(newDelve(mode,this.state.runCounter+1),this.state.vaultPatrolClears??0);
   }
   toggleDelveModifier(id:string):boolean{
     if(!DELVE_MODIFIERS.some(m=>m.id===id))return false;
@@ -631,13 +634,13 @@ export class Campaign {
       creditItem(this.state,content.dungeons[run.dungeon].salvage,this.state.claims[key]?1:2,run.earned);
       this.state.claims[key]=true;
     }
-    const vaultRoom=this.currentVault()?.dungeon.rooms.find(room=>room.key===run.room);
-    if(id.endsWith('-abyss')&&run.delve){
-      if(!position||!Number.isFinite(position.x+position.y)||!this.roomClear())return false;
     if(id===SURVEY_EVIDENCE&&run.room===SURVEY_ROOMS[1]&&run.surveyEdition===SURVEY_EDITION){
       if(!position||!Number.isFinite(position.x+position.y))return false;
       this.recordLoreEcho(o.message);
     }
+    const vaultRoom=this.currentVault()?.dungeon.rooms.find(room=>room.key===run.room);
+    if(id.endsWith('-abyss')&&run.delve){
+      if(!position||!Number.isFinite(position.x+position.y)||!this.roomClear())return false;
       // A separate flag keeps old already-paid pillars inert after migration.
       run.events[run.room+'-duel']=true;
       this.currentVault()?.rooms.delete(run.room);
@@ -745,6 +748,7 @@ export class Campaign {
     const daily=delve.mode==='daily'&&victory?delve:undefined;
     const delveScore=daily?scoreDelve({...r,kills:Object.values(r.slain).reduce((total,room)=>total+room.filter(uid=>!isDelveReserveId(uid)).length,0)}):undefined;
     if(victory){
+      if(delve.mode==='dungeon')st.vaultPatrolClears=(st.vaultPatrolClears??0)+1;
       if(first)st.claims['first:'+d.id]=true;
       st.clears[d.id]=(st.clears[d.id]||0)+1;
       creditXP(st,bonusXP,r.earned);
@@ -844,7 +848,7 @@ export class Campaign {
     // Validate before clearing the result, and save only the new run.
     this.arriveAtExpeditionOrigin(run);
     if(run.delve){
-      const next=run.delve.mode==='daily'?run.delve:newDelve(run.delve.mode,this.state.runCounter+1);
+      const next=run.delve.mode==='daily'?run.delve:this.prepareDelve(run.delve.mode);
       return this.startExpedition(delveDungeon(next,run.origin,nextDiff),delveDifficulty(next.mode,nextDiff),next);
     }
     return this.startExpedition(content.dungeons[run.dungeon],nextDiff,undefined,itinerary??(run.surveyEdition?'survey':undefined));

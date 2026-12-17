@@ -75,6 +75,7 @@ export class Foes {
     }else for(const spawn of config.enemies)this.spawn(spawn);
   }
   nextWave(time=this.time,opening=false):number|undefined{
+    this.time=time;
     const pack=this.waiting[0]?.pack;
     if(pack===undefined||this.field.pendingBlast)return;
     if(this.arena.enemies.some(e=>!e.dead&&!e.statuses.temporary))return;

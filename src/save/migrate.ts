@@ -199,6 +199,7 @@ export function restoreCampaign(raw2:unknown,raw1:unknown):CampaignState|null{
   if(typeof settings.autoPot==='boolean')st.settings.autoPot=settings.autoPot;
   const rawRun=obj(legacy?j.run:o.run);st.run=readRun(st,rawRun,legacy);
   const delveRecords=!legacy?readDelveRecords(o.delveRecords):undefined;
+  if(integer(o.vaultPatrolClears)>0)st.vaultPatrolClears=integer(o.vaultPatrolClears);
   if(delveRecords)st.delveRecords=delveRecords;
   const vaultClearRecords=v2?readVaultClearRecords(o.vaultClearRecords):undefined;
   if(vaultClearRecords)st.vaultClearRecords=vaultClearRecords;

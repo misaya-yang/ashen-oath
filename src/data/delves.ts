@@ -8,7 +8,7 @@ export const VAULT_ID='gloam-vault';
 export const CURRENT_DELVE_ROSTER=4;
 
 export const DELVE_MODES={
-  dungeon:{name:'暮灯地窟',description:'七间房，三次选赐福。击破双词缀精英，挑战守墓首领。'},
+  dungeon:{name:'暮灯地窟',description:'七间房，三次选赐福。击破双词缀精英；通关后，守军按趟换班。'},
   endless:{name:'无尽地窟',description:'每三波逢精英，每五波遇首领。抢先或留后击破精英，为下一波夺契。'},
   daily:{name:'每日挑战',description:'同一天采用相同的首领、房间顺序和双重词缀。以标准难度刷新本地纪录。'},
   bossrush:{name:'六执誓者连战',description:'连续迎战全部六位主线执誓者！终局专属高难试炼，掉落大量史诗与神话遗物。'},
@@ -16,7 +16,7 @@ export const DELVE_MODES={
 
 export type DelveMode=keyof typeof DELVE_MODES;
 export type DelveRun=
-  ({mode:'dungeon';seed:number;wave:1}
+  ({mode:'dungeon';seed:number;wave:1;patrol?:0|1|2}
   | {mode:'endless';seed:number;wave:number;edict?:1}
   | {mode:'daily';seed:number;wave:1;date:string}
   | {mode:'bossrush';seed:number;wave:1})&{roster?:2|3|typeof CURRENT_DELVE_ROSTER};
@@ -114,6 +114,14 @@ export function newDelve(mode:DelveMode,serial:number,date?:string):DelveRun{
   return mode==='endless'?{mode,seed,wave:1,roster:CURRENT_DELVE_ROSTER,edict:1}:mode==='bossrush'?{mode,seed,wave:1}:{mode,seed,wave:1,roster:CURRENT_DELVE_ROSTER};
 }
 
+export function nextVaultPatrol(run:DelveRun,completed:number):DelveRun{
+  if(run.mode!=='dungeon'||completed<1)return run;
+  // Shift once for each successful trip. An early retreat doesn't shuffle
+  // the patrol a player just scouted; the daily and older saves stay fixed.
+  const patrol=([0,1,2] as const)[completed%3];
+  return {...run,patrol};
+}
+
 export function readDelve(raw:unknown):DelveRun|null{
   if(!raw||typeof raw!=='object'||!('mode' in raw)||!isDelveMode(raw.mode))return null;
   const roster:Pick<DelveRun,'roster'>='roster' in raw&&(raw.roster===2||raw.roster===3||raw.roster===CURRENT_DELVE_ROSTER)?{roster:raw.roster}:{};
@@ -123,7 +131,11 @@ export function readDelve(raw:unknown):DelveRun|null{
     return {mode:'daily',seed:daily.seed,date:daily.date,wave:1,...roster};
   }
   if(!('seed' in raw)||typeof raw.seed!=='number'||!Number.isSafeInteger(raw.seed)||raw.seed<0||raw.seed>0xffffffff)return null;
-  if(raw.mode==='dungeon'||raw.mode==='bossrush')return {mode:raw.mode,seed:raw.seed,wave:1,...roster};
+  if(raw.mode==='dungeon'){
+    const patrol='patrol' in raw&&(raw.patrol===0||raw.patrol===1||raw.patrol===2)?raw.patrol:undefined;
+    return {mode:raw.mode,seed:raw.seed,wave:1,...roster,...(patrol!==undefined?{patrol}:{})};
+  }
+  if(raw.mode==='bossrush')return {mode:raw.mode,seed:raw.seed,wave:1,...roster};
   if(!('wave' in raw)||typeof raw.wave!=='number'||!Number.isSafeInteger(raw.wave)||raw.wave<1)return null;
   return {mode:'endless',seed:raw.seed,wave:raw.wave,...roster,...('edict' in raw&&raw.edict===1?{edict:1 as const}:{})};
 }
@@ -214,7 +226,8 @@ export function delveDungeon(run:DelveRun,origin:string,difficulty:Difficulty='s
       if(!room.waves)continue;
       const n=run.mode==='endless'?run.wave+i-1:battle++;
       if(n===0)continue;
-      const rotation=rotations[(n-1)%rotations.length];
+      const shift=run.mode==='dungeon'?run.patrol??0:0;
+      const rotation=rotations[(n-1+shift)%rotations.length];
       room.march=rotation;room.panorama=rotation.panorama;
       room.name=(run.mode==='endless'?'第 '+(run.wave+i)+' 波 · ':'')+rotation.name;
       room.feature=rotation.hint;

@@ -94,7 +94,7 @@ export class CombatSystem implements CombatPort,Arena {
     this.critState=(config.seed??1)>>>0;
     this.autoExecute=!!config.autoExecute;
     if(config.boons?.length)this.boons=new VaultBoons(config.boons);
-    if(config.waves===undefined&&config.enemies.some(member=>member.wave))this.config=config={...config,waves:true};
+    if(!config.waves&&config.enemies.some(member=>member.wave))this.config=config={...config,waves:true};
     this.width=Math.max(160,config.width);this.book=config.player;
     this.player=actorBase('player',config.spawn?.x??125,config.spawn?.y??453);
     Object.assign(this.player,{team:'player',classId:this.book.classId,name:this.book.classId==='mage'?'星契法师':'巡烬剑士',

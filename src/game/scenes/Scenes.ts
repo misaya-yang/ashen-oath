@@ -102,7 +102,6 @@ abstract class ExpeditionScene extends Phaser.Scene{
   const battle=this.mode==='dungeon'?c.roomBattle():undefined;
   const enemies=training?practiceSpawns():battle?.enemies??[];
   const checkpoint=this.mode==='dungeon'?c.checkpoint():null;
-  const announceOpeningPack=battle?.announceOpeningPack;
   const delve=this.mode==='dungeon'?run?.delve:undefined;
   const seed=delve?delveSceneSeed(delve,run!.room):c.state.runCounter+17;
   const roomTactic=this.mode==='dungeon'?c.currentRoomTactic():undefined;
@@ -110,7 +109,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
   this.fieldMarks=town?undefined:new FieldMarks(this);
   this.cues=town?undefined:new CombatCues(this);
   this.sim=new CombatSystem({roomTactic,autoExecute:c.state.settings.autoExecute,player:c.getLoadout(training),boons:chosenBoons(run),enemies,width,difficulty:this.mode==='dungeon'?(run?.difficulty??c.state.difficulty):c.state.difficulty,spawn:town?c.state.townPosition:{x:176,y:445},training,
-   waves:this.room?.waves||enemies.some(s=>s.wave)||undefined,seed,wavePacks:battle?.wavePacks,announceOpeningPack});
+   waves:this.room?.waves,seed,wavePacks:battle?.wavePacks,announceOpeningPack:battle?.announceOpeningPack});
   if(checkpoint)this.sim.restore(checkpoint);
   this.back=new Backdrop(this,town?c.currentTown().art:training?'sanctuary':d?.region||'ashwood',width,town?c.state.town:undefined,this.room?.sceneId,this.room?.panorama);
   this.effects=new CombatEffects(this,c.state.settings,c.state.classId==='mage');this.audio=new Soundscape(this);this.audio.setRegion(town?c.state.town:training?'sanctuary':d?.region||'ashwood',!!this.room?.chief);

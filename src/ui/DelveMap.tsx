@@ -54,7 +54,7 @@ export function DelveMap({difficulty,setDifficulty,records}:{
       <div className="mission-note"><small>里程碑奖励（首次抵达领取）</small>{ENDLESS_MILESTONES.map(m=><div key={m.wave} style={{fontSize:11,color:(c?.state.endlessMilestones?.includes(m.wave))?'#4ade80':'#cbd5e1'}}>{(c?.state.endlessMilestones?.includes(m.wave))?'✓ ':'○ '}{m.label}</div>)}</div>
       <div className="mission-note"><small>可选目标 · 精英夺契</small><b>先单独斩杀，或独留到最后</b><p>认准头顶带两条金字词缀的精英。先斩优先借「陨星」，留后优先借「寒径」，仅在下一波生效；已拥有则换一招。没夺到也能进下一波。</p></div>
     </>:<>
-      <p>第 1、3、5 房清场后三选一，赐福能组合并持续到本趟结束。第 7 房迎战守墓者。</p>
+      <p>第 1、3、5 房清场后三选一，赐福能组合并持续到本趟结束。第 7 房迎战守墓者。首次通关后，钟盾、双潮、熔角会交换站位顺序。</p>
       <div className="mission-note"><small>地窟遗物</small><b>两件激活 · 四件强化</b><p>靠近烛匣或祭坛按交互键。回城后可以穿戴和强化遗物。</p></div>
     </>}
     <div className="mission-note" style={{marginTop:8}}>
