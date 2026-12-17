@@ -1,0 +1,2350 @@
+{
+  "before": [
+    {
+      "build": "D0vy2mfc",
+      "environment": "149.0.7827.55",
+      "startEnemies": 8,
+      "samples": 370,
+      "fps": 60.0,
+      "p95": 18.2,
+      "p99": 18.6,
+      "max": 18.8,
+      "over20": 0,
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 16384,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+      },
+      "performance": {
+        "frameP50": 16.7,
+        "frameP95": 18.2,
+        "updateP50": 0.8,
+        "updateP95": 2.4,
+        "objects": 293,
+        "peakObjects": 335,
+        "transitions": 3,
+        "samples": 396
+      },
+      "damageEvents": 24,
+      "cast": [
+        "guardian_wall",
+        "guardian_normal_1",
+        "guardian_normal_2",
+        "guardian_normal_3",
+        "guardian_crush",
+        "guardian_ram",
+        "guardian_fault",
+        "guardian_awakening",
+        "guardian_normal_1",
+        "dodge",
+        "guardian_normal_2"
+      ],
+      "remaining": 1,
+      "errors": []
+    },
+    {
+      "build": "D0vy2mfc",
+      "environment": "149.0.7827.55",
+      "startEnemies": 8,
+      "samples": 368,
+      "fps": 60.0,
+      "p95": 18.1,
+      "p99": 18.6,
+      "max": 18.7,
+      "over20": 0,
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 16384,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+      },
+      "performance": {
+        "frameP50": 16.7,
+        "frameP95": 18.1,
+        "updateP50": 0.8,
+        "updateP95": 2.1,
+        "objects": 292,
+        "peakObjects": 334,
+        "transitions": 3,
+        "samples": 393
+      },
+      "damageEvents": 24,
+      "cast": [
+        "guardian_wall",
+        "guardian_normal_1",
+        "guardian_normal_2",
+        "guardian_normal_3",
+        "guardian_crush",
+        "guardian_ram",
+        "guardian_fault",
+        "guardian_awakening",
+        "guardian_normal_1",
+        "dodge",
+        "guardian_normal_2"
+      ],
+      "remaining": 1,
+      "errors": []
+    },
+    {
+      "build": "D0vy2mfc",
+      "environment": "149.0.7827.55",
+      "startEnemies": 8,
+      "samples": 369,
+      "fps": 59.99,
+      "p95": 18.3,
+      "p99": 18.6,
+      "max": 18.7,
+      "over20": 0,
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 16384,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+      },
+      "performance": {
+        "frameP50": 16.7,
+        "frameP95": 18.3,
+        "updateP50": 0.6,
+        "updateP95": 1.9,
+        "objects": 293,
+        "peakObjects": 335,
+        "transitions": 3,
+        "samples": 395
+      },
+      "damageEvents": 24,
+      "cast": [
+        "guardian_wall",
+        "guardian_normal_1",
+        "guardian_normal_2",
+        "guardian_normal_3",
+        "guardian_crush",
+        "guardian_ram",
+        "guardian_fault",
+        "guardian_awakening",
+        "guardian_normal_1",
+        "dodge",
+        "guardian_normal_2"
+      ],
+      "remaining": 1,
+      "errors": []
+    }
+  ],
+  "after": [
+    {
+      "build": "BNKMpB6B",
+      "environment": "149.0.7827.55",
+      "startEnemies": 8,
+      "samples": 369,
+      "fps": 59.98,
+      "p95": 18.1,
+      "p99": 18.5,
+      "max": 18.7,
+      "over20": 0,
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 16384,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+      },
+      "performance": {
+        "frameP50": 16.7,
+        "frameP95": 18.1,
+        "updateP50": 0.8,
+        "updateP95": 1.9,
+        "objects": 292,
+        "peakObjects": 334,
+        "transitions": 3,
+        "samples": 393
+      },
+      "damageEvents": 24,
+      "cast": [
+        "guardian_wall",
+        "guardian_normal_1",
+        "guardian_normal_2",
+        "guardian_normal_3",
+        "guardian_crush",
+        "guardian_ram",
+        "guardian_fault",
+        "guardian_awakening",
+        "guardian_normal_1",
+        "dodge",
+        "guardian_normal_2"
+      ],
+      "remaining": 1,
+      "errors": []
+    },
+    {
+      "build": "BNKMpB6B",
+      "environment": "149.0.7827.55",
+      "startEnemies": 8,
+      "samples": 369,
+      "fps": 60.0,
+      "p95": 17.9,
+      "p99": 18.5,
+      "max": 18.7,
+      "over20": 0,
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 16384,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+      },
+      "performance": {
+        "frameP50": 16.7,
+        "frameP95": 17.8,
+        "updateP50": 0.8,
+        "updateP95": 2.3,
+        "objects": 292,
+        "peakObjects": 334,
+        "transitions": 3,
+        "samples": 393
+      },
+      "damageEvents": 24,
+      "cast": [
+        "guardian_wall",
+        "guardian_normal_1",
+        "guardian_normal_2",
+        "guardian_normal_3",
+        "guardian_crush",
+        "guardian_ram",
+        "guardian_fault",
+        "guardian_awakening",
+        "guardian_normal_1",
+        "dodge",
+        "guardian_normal_2"
+      ],
+      "remaining": 1,
+      "errors": []
+    },
+    {
+      "build": "BNKMpB6B",
+      "environment": "149.0.7827.55",
+      "startEnemies": 8,
+      "samples": 369,
+      "fps": 60.02,
+      "p95": 18.4,
+      "p99": 18.7,
+      "max": 18.7,
+      "over20": 0,
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 16384,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+      },
+      "performance": {
+        "frameP50": 16.7,
+        "frameP95": 18.4,
+        "updateP50": 0.8,
+        "updateP95": 2.2,
+        "objects": 292,
+        "peakObjects": 334,
+        "transitions": 3,
+        "samples": 394
+      },
+      "damageEvents": 24,
+      "cast": [
+        "guardian_wall",
+        "guardian_normal_1",
+        "guardian_normal_2",
+        "guardian_normal_3",
+        "guardian_crush",
+        "guardian_ram",
+        "guardian_fault",
+        "guardian_awakening",
+        "guardian_normal_1",
+        "dodge",
+        "guardian_normal_2"
+      ],
+      "remaining": 1,
+      "errors": []
+    }
+  ],
+  "mix": {
+    "errors": [],
+    "browser": "149.0.7827.55",
+    "menu": 0.027035443112254143,
+    "zero": 0,
+    "preview50": 0.006906701717525721,
+    "preview100": 0.027456995099782944,
+    "muted": 0,
+    "effects": 0.1571672111749649,
+    "music": 0.02404625713825226,
+    "saveReloadAndTrainingIsolation": true,
+    "portraitOrLandscape844": [
+      844,
+      844,
+      337,
+      489
+    ],
+    "portraitOrLandscape390": [
+      390,
+      390,
+      791,
+      964
+    ],
+    "portraitOrLandscape568": [
+      568,
+      568,
+      267,
+      943
+    ],
+    "portraitOrLandscape320": [
+      320,
+      320,
+      515,
+      982
+    ]
+  },
+  "controls": {
+    "after": [
+      {
+        "viewport": [
+          1280,
+          720
+        ],
+        "touch": false,
+        "slot": {
+          "x": 371,
+          "y": 601,
+          "width": 65,
+          "height": 65
+        },
+        "visibleCooldown": "冷却 3.6 秒；送出贯穿敌列的长剑潮，沿途把两侧杂兵牵向潮心。可接挑月或震击。",
+        "errors": []
+      },
+      {
+        "viewport": [
+          1280,
+          720
+        ],
+        "touch": false,
+        "action": "spike_eruption",
+        "phase": "startup",
+        "time": 0.3333333333333333,
+        "text": "根刺破土 · 危招 · Shift 闪避"
+      },
+      {
+        "viewport": [
+          568,
+          320
+        ],
+        "touch": true,
+        "slot": {
+          "x": 120.5,
+          "y": 265,
+          "width": 44,
+          "height": 44
+        },
+        "visibleCooldown": "冷却 3.7 秒；送出贯穿敌列的长剑潮，沿途把两侧杂兵牵向潮心。可接挑月或震击。",
+        "errors": []
+      },
+      {
+        "viewport": [
+          568,
+          320
+        ],
+        "touch": true,
+        "action": "spike_eruption",
+        "phase": "startup",
+        "time": 0.35,
+        "text": "根刺破土 · 危招 · 闪避"
+      },
+      {
+        "viewport": [
+          320,
+          568
+        ],
+        "touch": true,
+        "slot": {
+          "x": 69,
+          "y": 513,
+          "width": 44,
+          "height": 44
+        },
+        "visibleCooldown": "冷却 3.6 秒；送出贯穿敌列的长剑潮，沿途把两侧杂兵牵向潮心。可接挑月或震击。",
+        "errors": []
+      },
+      {
+        "viewport": [
+          320,
+          568
+        ],
+        "touch": true,
+        "action": "spike_eruption",
+        "phase": "startup",
+        "time": 0.3333333333333333,
+        "text": "根刺破土 · 危招 · 闪避"
+      }
+    ]
+  },
+  "awakening": {
+    "before": {
+      "entry": "game-D0vy2mfc.js",
+      "sha256": "993e5dc08ee1dd01d59d49bdf2977fa984bddfef85da2a8f44a311c3aa90a127",
+      "browser": "149.0.7827.55",
+      "spell": "falling_sun",
+      "phases": [
+        "formation",
+        "volley",
+        "volley",
+        "volley",
+        "volley",
+        "finisher",
+        "dissolve"
+      ],
+      "errors": [],
+      "frames": [
+        {
+          "index": 0,
+          "time": 0.24999999999999997,
+          "age": null,
+          "stop": 0,
+          "combo": 0,
+          "hp": [
+            100,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 14,
+          "time": 0.3,
+          "age": 0.21666666666666667,
+          "stop": 0,
+          "combo": 0,
+          "hp": [
+            100,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 26,
+          "time": 0.3333333333333333,
+          "age": 0.4,
+          "stop": 0,
+          "combo": 0,
+          "hp": [
+            100,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 33,
+          "time": 0.3833333333333333,
+          "age": 0.5166666666666666,
+          "stop": 0,
+          "combo": 1,
+          "hp": [
+            69,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 46,
+          "time": 0.5833333333333335,
+          "age": 0.7166666666666667,
+          "stop": 0,
+          "combo": 2,
+          "hp": [
+            38,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 59,
+          "time": 0.8000000000000008,
+          "age": 0.9333333333333333,
+          "stop": 0,
+          "combo": 3,
+          "hp": [
+            7,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 72,
+          "time": 1.0000000000000013,
+          "age": 1.1333333333333333,
+          "stop": 0,
+          "combo": 4,
+          "hp": [
+            0,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 73,
+          "time": 1.016666666666668,
+          "age": 1.15,
+          "stop": 0,
+          "combo": 4,
+          "hp": [
+            0,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 74,
+          "time": 1.0333333333333345,
+          "age": 1.1666666666666667,
+          "stop": 0,
+          "combo": 4,
+          "hp": [
+            0,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 75,
+          "time": 1.0500000000000012,
+          "age": 1.1833333333333333,
+          "stop": 0,
+          "combo": 4,
+          "hp": [
+            0,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 76,
+          "time": 1.0666666666666678,
+          "age": 1.2,
+          "stop": 0,
+          "combo": 4,
+          "hp": [
+            0,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 77,
+          "time": 1.0833333333333344,
+          "age": 1.2166666666666666,
+          "stop": 0,
+          "combo": 4,
+          "hp": [
+            0,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 78,
+          "time": 1.100000000000001,
+          "age": 1.2333333333333334,
+          "stop": 0,
+          "combo": 4,
+          "hp": [
+            0,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 79,
+          "time": 1.1166666666666676,
+          "age": 1.25,
+          "stop": 0,
+          "combo": 4,
+          "hp": [
+            0,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 93,
+          "time": 1.35,
+          "age": 1.4833333333333334,
+          "stop": 0,
+          "combo": 4,
+          "hp": [
+            0,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 104,
+          "time": 1.5166666666666662,
+          "age": null,
+          "stop": 0,
+          "combo": 4,
+          "hp": [
+            0,
+            245,
+            75
+          ]
+        }
+      ]
+    },
+    "after5": {
+      "entry": "game-BNKMpB6B.js",
+      "sha256": "6249b545f3035b54fd0779240a8329de88f7e0fbb12cc7fe98f5d2ef9778317f",
+      "browser": "149.0.7827.55",
+      "spell": "falling_sun",
+      "phases": [
+        "formation",
+        "volley",
+        "volley",
+        "volley",
+        "volley",
+        "finisher",
+        "dissolve"
+      ],
+      "errors": [],
+      "frames": [
+        {
+          "index": 0,
+          "time": 0.24999999999999997,
+          "age": null,
+          "stop": 0,
+          "combo": 0,
+          "hp": [
+            100,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 14,
+          "time": 0.3,
+          "age": 0.2,
+          "stop": 0,
+          "combo": 0,
+          "hp": [
+            100,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 26,
+          "time": 0.3333333333333333,
+          "age": 0.4,
+          "stop": 0,
+          "combo": 0,
+          "hp": [
+            100,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 33,
+          "time": 0.3833333333333333,
+          "age": 0.5166666666666666,
+          "stop": 0,
+          "combo": 1,
+          "hp": [
+            69,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 46,
+          "time": 0.5833333333333335,
+          "age": 0.7166666666666667,
+          "stop": 0,
+          "combo": 2,
+          "hp": [
+            38,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 59,
+          "time": 0.8000000000000008,
+          "age": 0.9333333333333333,
+          "stop": 0,
+          "combo": 3,
+          "hp": [
+            7,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 72,
+          "time": 1.0000000000000013,
+          "age": 1.1333333333333333,
+          "stop": 0,
+          "combo": 4,
+          "hp": [
+            0,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 73,
+          "time": 1.016666666666668,
+          "age": 1.15,
+          "stop": 0,
+          "combo": 4,
+          "hp": [
+            0,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 74,
+          "time": 1.0333333333333345,
+          "age": 1.1666666666666667,
+          "stop": 0,
+          "combo": 4,
+          "hp": [
+            0,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 75,
+          "time": 1.0500000000000012,
+          "age": 1.1833333333333333,
+          "stop": 0,
+          "combo": 4,
+          "hp": [
+            0,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 76,
+          "time": 1.0666666666666678,
+          "age": 1.2,
+          "stop": 0,
+          "combo": 4,
+          "hp": [
+            0,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 77,
+          "time": 1.0833333333333344,
+          "age": 1.2166666666666666,
+          "stop": 0,
+          "combo": 4,
+          "hp": [
+            0,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 78,
+          "time": 1.100000000000001,
+          "age": 1.2333333333333334,
+          "stop": 0,
+          "combo": 4,
+          "hp": [
+            0,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 79,
+          "time": 1.1166666666666676,
+          "age": 1.25,
+          "stop": 0,
+          "combo": 4,
+          "hp": [
+            0,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 93,
+          "time": 1.3333333333333335,
+          "age": 1.4666666666666666,
+          "stop": 0,
+          "combo": 4,
+          "hp": [
+            0,
+            245,
+            75
+          ]
+        },
+        {
+          "index": 104,
+          "time": 1.5166666666666662,
+          "age": null,
+          "stop": 0,
+          "combo": 4,
+          "hp": [
+            0,
+            245,
+            75
+          ]
+        }
+      ]
+    }
+  },
+  "voices": {
+    "build": "BNKMpB6B",
+    "jobs": {
+      "swordsman": {
+        "move": "oath_wake",
+        "realReceipts": [
+          [
+            "formation",
+            null,
+            null
+          ],
+          [
+            "volley",
+            0,
+            "sword"
+          ],
+          [
+            "volley",
+            1,
+            "sword"
+          ],
+          [
+            "volley",
+            2,
+            "sword"
+          ],
+          [
+            "volley",
+            3,
+            "sword"
+          ],
+          [
+            "finisher",
+            4,
+            "sword"
+          ],
+          [
+            "dissolve",
+            null,
+            null
+          ]
+        ],
+        "masterOpusDecoded": {
+          "duration": 1.86,
+          "pcmRate": 48000,
+          "channels": 2,
+          "peak": 0.1894230842590332,
+          "rms": 0.020418634344982145,
+          "clipped": 0
+        },
+        "oscillatorStarts": [
+          [
+            73,
+            "sine"
+          ],
+          [
+            110,
+            "sine"
+          ],
+          [
+            294,
+            "sine"
+          ],
+          [
+            73,
+            "sine"
+          ],
+          [
+            110,
+            "sine"
+          ],
+          [
+            294,
+            "sine"
+          ],
+          [
+            707,
+            "triangle"
+          ],
+          [
+            1584,
+            "sine"
+          ],
+          [
+            1241,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            1057,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            440,
+            "sine"
+          ],
+          [
+            1241,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            1057,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            130,
+            "triangle"
+          ],
+          [
+            1337,
+            "triangle"
+          ],
+          [
+            307,
+            "sine"
+          ],
+          [
+            523,
+            "sine"
+          ]
+        ],
+        "pageErrors": []
+      },
+      "mage": {
+        "move": "falling_sun",
+        "realReceipts": [
+          [
+            "formation",
+            null,
+            null
+          ],
+          [
+            "volley",
+            0,
+            "fire"
+          ],
+          [
+            "volley",
+            1,
+            "fire"
+          ],
+          [
+            "volley",
+            2,
+            "fire"
+          ],
+          [
+            "volley",
+            3,
+            "fire"
+          ],
+          [
+            "finisher",
+            4,
+            "fire"
+          ],
+          [
+            "dissolve",
+            null,
+            null
+          ]
+        ],
+        "masterOpusDecoded": {
+          "duration": 1.86,
+          "pcmRate": 48000,
+          "channels": 2,
+          "peak": 0.29262790083885193,
+          "rms": 0.030324261046465448,
+          "clipped": 0
+        },
+        "oscillatorStarts": [
+          [
+            237,
+            "sine"
+          ],
+          [
+            73,
+            "sine"
+          ],
+          [
+            110,
+            "sine"
+          ],
+          [
+            294,
+            "sine"
+          ],
+          [
+            73,
+            "sine"
+          ],
+          [
+            110,
+            "sine"
+          ],
+          [
+            294,
+            "sine"
+          ],
+          [
+            867,
+            "sine"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            322,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            152,
+            "sine"
+          ],
+          [
+            867,
+            "sine"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            142,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            440,
+            "sine"
+          ],
+          [
+            867,
+            "sine"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            322,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            867,
+            "sine"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            322,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            130,
+            "triangle"
+          ],
+          [
+            732,
+            "sine"
+          ],
+          [
+            199,
+            "triangle"
+          ],
+          [
+            523,
+            "sine"
+          ]
+        ],
+        "pageErrors": []
+      },
+      "paladin": {
+        "move": "paladin_awakening",
+        "realReceipts": [
+          [
+            "formation",
+            null,
+            null
+          ],
+          [
+            "volley",
+            0,
+            "fire"
+          ],
+          [
+            "volley",
+            1,
+            "fire"
+          ],
+          [
+            "volley",
+            2,
+            "fire"
+          ],
+          [
+            "volley",
+            3,
+            "fire"
+          ],
+          [
+            "finisher",
+            4,
+            "fire"
+          ],
+          [
+            "dissolve",
+            null,
+            null
+          ]
+        ],
+        "masterOpusDecoded": {
+          "duration": 1.86,
+          "pcmRate": 48000,
+          "channels": 2,
+          "peak": 0.5579234957695007,
+          "rms": 0.036870897617272094,
+          "clipped": 0
+        },
+        "oscillatorStarts": [
+          [
+            371,
+            "sine"
+          ],
+          [
+            1007,
+            "sine"
+          ],
+          [
+            556,
+            "sine"
+          ],
+          [
+            1433,
+            "sine"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            743,
+            "sine"
+          ],
+          [
+            1987,
+            "sine"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            142,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            440,
+            "sine"
+          ],
+          [
+            556,
+            "sine"
+          ],
+          [
+            1433,
+            "sine"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            743,
+            "sine"
+          ],
+          [
+            1987,
+            "sine"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            278,
+            "sine"
+          ],
+          [
+            759,
+            "sine"
+          ],
+          [
+            168,
+            "sine"
+          ],
+          [
+            1850,
+            "triangle"
+          ],
+          [
+            1720,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            114,
+            "triangle"
+          ],
+          [
+            130,
+            "triangle"
+          ],
+          [
+            523,
+            "sine"
+          ]
+        ],
+        "pageErrors": []
+      },
+      "assassin": {
+        "move": "assassin_awakening",
+        "realReceipts": [
+          [
+            "formation",
+            null,
+            null
+          ],
+          [
+            "volley",
+            0,
+            "arcane"
+          ],
+          [
+            "volley",
+            1,
+            "arcane"
+          ],
+          [
+            "volley",
+            2,
+            "arcane"
+          ],
+          [
+            "volley",
+            3,
+            "arcane"
+          ],
+          [
+            "finisher",
+            4,
+            "arcane"
+          ],
+          [
+            "dissolve",
+            null,
+            null
+          ]
+        ],
+        "masterOpusDecoded": {
+          "duration": 1.86,
+          "pcmRate": 48000,
+          "channels": 2,
+          "peak": 0.4340006113052368,
+          "rms": 0.02800222127105219,
+          "clipped": 0
+        },
+        "oscillatorStarts": [
+          [
+            2231,
+            "triangle"
+          ],
+          [
+            73,
+            "sine"
+          ],
+          [
+            110,
+            "sine"
+          ],
+          [
+            294,
+            "sine"
+          ],
+          [
+            73,
+            "sine"
+          ],
+          [
+            110,
+            "sine"
+          ],
+          [
+            294,
+            "sine"
+          ],
+          [
+            1921,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            1921,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            440,
+            "sine"
+          ],
+          [
+            1921,
+            "triangle"
+          ],
+          [
+            1921,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            142,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            2447,
+            "triangle"
+          ],
+          [
+            1549,
+            "triangle"
+          ],
+          [
+            168,
+            "sine"
+          ],
+          [
+            1850,
+            "triangle"
+          ],
+          [
+            1720,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            114,
+            "triangle"
+          ],
+          [
+            130,
+            "triangle"
+          ],
+          [
+            523,
+            "sine"
+          ]
+        ],
+        "pageErrors": []
+      },
+      "guardian": {
+        "move": "guardian_awakening",
+        "realReceipts": [
+          [
+            "formation",
+            null,
+            null
+          ],
+          [
+            "volley",
+            0,
+            "sword"
+          ],
+          [
+            "volley",
+            1,
+            "sword"
+          ],
+          [
+            "volley",
+            2,
+            "sword"
+          ],
+          [
+            "volley",
+            3,
+            "sword"
+          ],
+          [
+            "finisher",
+            4,
+            "sword"
+          ],
+          [
+            "dissolve",
+            null,
+            null
+          ]
+        ],
+        "masterOpusDecoded": {
+          "duration": 1.86,
+          "pcmRate": 48000,
+          "channels": 2,
+          "peak": 0.5183561444282532,
+          "rms": 0.031183423579921266,
+          "clipped": 0
+        },
+        "oscillatorStarts": [
+          [
+            302,
+            "triangle"
+          ],
+          [
+            231,
+            "triangle"
+          ],
+          [
+            73,
+            "sine"
+          ],
+          [
+            110,
+            "sine"
+          ],
+          [
+            294,
+            "sine"
+          ],
+          [
+            73,
+            "sine"
+          ],
+          [
+            110,
+            "sine"
+          ],
+          [
+            294,
+            "sine"
+          ],
+          [
+            255,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            255,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            142,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            440,
+            "sine"
+          ],
+          [
+            255,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            255,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            296,
+            "triangle"
+          ],
+          [
+            167,
+            "sine"
+          ],
+          [
+            168,
+            "sine"
+          ],
+          [
+            1850,
+            "triangle"
+          ],
+          [
+            1720,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            114,
+            "triangle"
+          ],
+          [
+            130,
+            "triangle"
+          ],
+          [
+            790,
+            "sine"
+          ],
+          [
+            523,
+            "sine"
+          ]
+        ],
+        "pageErrors": []
+      },
+      "priest": {
+        "move": "priest_awakening",
+        "realReceipts": [
+          [
+            "formation",
+            null,
+            null
+          ],
+          [
+            "volley",
+            0,
+            "fire"
+          ],
+          [
+            "volley",
+            1,
+            "fire"
+          ],
+          [
+            "volley",
+            2,
+            "fire"
+          ],
+          [
+            "volley",
+            3,
+            "fire"
+          ],
+          [
+            "finisher",
+            4,
+            "fire"
+          ],
+          [
+            "dissolve",
+            null,
+            null
+          ]
+        ],
+        "masterOpusDecoded": {
+          "duration": 1.86,
+          "pcmRate": 48000,
+          "channels": 2,
+          "peak": 0.5535441637039185,
+          "rms": 0.03243844513984341,
+          "clipped": 0
+        },
+        "oscillatorStarts": [
+          [
+            1171,
+            "triangle"
+          ],
+          [
+            859,
+            "triangle"
+          ],
+          [
+            73,
+            "sine"
+          ],
+          [
+            110,
+            "sine"
+          ],
+          [
+            294,
+            "sine"
+          ],
+          [
+            73,
+            "sine"
+          ],
+          [
+            110,
+            "sine"
+          ],
+          [
+            294,
+            "sine"
+          ],
+          [
+            392,
+            "triangle"
+          ],
+          [
+            549,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            440,
+            "sine"
+          ],
+          [
+            392,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            142,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            549,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            406,
+            "triangle"
+          ],
+          [
+            249,
+            "sine"
+          ],
+          [
+            168,
+            "sine"
+          ],
+          [
+            1850,
+            "triangle"
+          ],
+          [
+            1720,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            322,
+            "triangle"
+          ],
+          [
+            114,
+            "triangle"
+          ],
+          [
+            130,
+            "triangle"
+          ],
+          [
+            523,
+            "sine"
+          ]
+        ],
+        "pageErrors": []
+      },
+      "elementalist": {
+        "move": "elementalist_awakening",
+        "realReceipts": [
+          [
+            "formation",
+            null,
+            null
+          ],
+          [
+            "volley",
+            0,
+            "fire"
+          ],
+          [
+            "volley",
+            1,
+            "frost"
+          ],
+          [
+            "volley",
+            2,
+            "lightning"
+          ],
+          [
+            "volley",
+            3,
+            "fire"
+          ],
+          [
+            "finisher",
+            4,
+            "arcane"
+          ],
+          [
+            "dissolve",
+            null,
+            null
+          ]
+        ],
+        "masterOpusDecoded": {
+          "duration": 1.86,
+          "pcmRate": 48000,
+          "channels": 2,
+          "peak": 0.3393888473510742,
+          "rms": 0.033893192090596255,
+          "clipped": 0
+        },
+        "oscillatorStarts": [
+          [
+            417,
+            "sine"
+          ],
+          [
+            1247,
+            "triangle"
+          ],
+          [
+            73,
+            "sine"
+          ],
+          [
+            110,
+            "sine"
+          ],
+          [
+            294,
+            "sine"
+          ],
+          [
+            73,
+            "sine"
+          ],
+          [
+            110,
+            "sine"
+          ],
+          [
+            294,
+            "sine"
+          ],
+          [
+            173,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            304,
+            "sine"
+          ],
+          [
+            1613,
+            "sine"
+          ],
+          [
+            2689,
+            "sine"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            142,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            1800,
+            "sine"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            440,
+            "sine"
+          ],
+          [
+            786,
+            "sawtooth"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            910,
+            "sawtooth"
+          ],
+          [
+            173,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            640,
+            "sawtooth"
+          ],
+          [
+            984,
+            "sine"
+          ],
+          [
+            1623,
+            "sine"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            910,
+            "sawtooth"
+          ],
+          [
+            831,
+            "sine"
+          ],
+          [
+            313,
+            "triangle"
+          ],
+          [
+            168,
+            "sine"
+          ],
+          [
+            614,
+            "sine"
+          ],
+          [
+            881,
+            "sine"
+          ],
+          [
+            142,
+            "sine"
+          ],
+          [
+            1080,
+            "sawtooth"
+          ],
+          [
+            1680,
+            "sawtooth"
+          ],
+          [
+            2420,
+            "sawtooth"
+          ],
+          [
+            984,
+            "sine"
+          ],
+          [
+            1623,
+            "sine"
+          ],
+          [
+            142,
+            "triangle"
+          ],
+          [
+            114,
+            "triangle"
+          ],
+          [
+            130,
+            "triangle"
+          ],
+          [
+            523,
+            "sine"
+          ]
+        ],
+        "pageErrors": []
+      }
+    },
+    "browser": "149.0.7827.55"
+  },
+  "guardianReplay": {
+    "build": "BNKMpB6B",
+    "jobs": {
+      "guardian": {
+        "move": "guardian_awakening",
+        "realReceipts": [
+          [
+            "formation",
+            null,
+            null
+          ],
+          [
+            "volley",
+            0,
+            "sword"
+          ],
+          [
+            "volley",
+            1,
+            "sword"
+          ],
+          [
+            "volley",
+            2,
+            "sword"
+          ],
+          [
+            "volley",
+            3,
+            "sword"
+          ],
+          [
+            "finisher",
+            4,
+            "sword"
+          ],
+          [
+            "dissolve",
+            null,
+            null
+          ]
+        ],
+        "masterOpusDecoded": {
+          "duration": 1.86,
+          "pcmRate": 48000,
+          "channels": 2,
+          "peak": 0.5044676661491394,
+          "rms": 0.031155774387880225,
+          "clipped": 0
+        },
+        "oscillatorStarts": [
+          [
+            302,
+            "triangle"
+          ],
+          [
+            231,
+            "triangle"
+          ],
+          [
+            73,
+            "sine"
+          ],
+          [
+            110,
+            "sine"
+          ],
+          [
+            294,
+            "sine"
+          ],
+          [
+            73,
+            "sine"
+          ],
+          [
+            110,
+            "sine"
+          ],
+          [
+            294,
+            "sine"
+          ],
+          [
+            255,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            255,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            142,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            440,
+            "sine"
+          ],
+          [
+            255,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            255,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            156,
+            "triangle"
+          ],
+          [
+            296,
+            "triangle"
+          ],
+          [
+            167,
+            "sine"
+          ],
+          [
+            168,
+            "sine"
+          ],
+          [
+            1850,
+            "triangle"
+          ],
+          [
+            1720,
+            "triangle"
+          ],
+          [
+            447,
+            "triangle"
+          ],
+          [
+            114,
+            "triangle"
+          ],
+          [
+            130,
+            "triangle"
+          ],
+          [
+            790,
+            "sine"
+          ],
+          [
+            523,
+            "sine"
+          ]
+        ],
+        "pageErrors": []
+      },
+      "guardian_muted": {
+        "move": "guardian_awakening",
+        "realReceipts": [
+          [
+            "formation",
+            null,
+            null
+          ],
+          [
+            "volley",
+            0,
+            "sword"
+          ],
+          [
+            "volley",
+            1,
+            "sword"
+          ],
+          [
+            "volley",
+            2,
+            "sword"
+          ],
+          [
+            "volley",
+            3,
+            "sword"
+          ],
+          [
+            "finisher",
+            4,
+            "sword"
+          ],
+          [
+            "dissolve",
+            null,
+            null
+          ]
+        ],
+        "masterOpusDecoded": {
+          "duration": 1.86,
+          "pcmRate": 48000,
+          "channels": 2,
+          "peak": 2.0345869483764863e-34,
+          "rms": 2.0344874721313605e-34,
+          "clipped": 0
+        },
+        "oscillatorStarts": [],
+        "pageErrors": []
+      }
+    },
+    "browser": "149.0.7827.55"
+  },
+  "integration": {
+    "errors": [],
+    "browser": "149.0.7827.55",
+    "menu": 0.027705738320946693,
+    "cooldown": [
+      {
+        "move": "hearth_pillar",
+        "time": 0.5833333333333335,
+        "seconds": 6.733333333333333,
+        "label": 6.8,
+        "angle": 360
+      },
+      {
+        "move": "hearth_pillar",
+        "time": 0.9833333333333347,
+        "seconds": 6.333333333333335,
+        "label": 6.4,
+        "angle": 338.8
+      }
+    ],
+    "zero": 0,
+    "preview50": 0.006906701717525721,
+    "preview100": 0.027456995099782944,
+    "muted": 0,
+    "effects": 0.1571672111749649,
+    "music": 0.07013192772865295,
+    "saveReloadAndTrainingIsolation": true,
+    "portraitOrLandscape844": [
+      844,
+      844,
+      337,
+      489
+    ],
+    "portraitOrLandscape390": [
+      390,
+      390,
+      791,
+      964
+    ],
+    "portraitOrLandscape568": [
+      568,
+      568,
+      267,
+      943
+    ],
+    "portraitOrLandscape320": [
+      320,
+      320,
+      515,
+      982
+    ]
+  }
+}
