@@ -22,7 +22,7 @@ import {xpNeeded} from '../domain/progression';
 import {num} from './components';
 import {CombatHotbar} from './CombatHotbar';
 import {chargeReadout} from './chargeReadout';
-import {bellDirectionReadout,bossSignal,bossWindowSeconds,tideDirectionReadout} from './bossReadout';
+import {bellDirectionReadout,bossSignal,bossWindowSeconds,tideDirectionReadout,fieldBossWarning} from './bossReadout';
 import {boundSkillKey} from './progressionGuide';
 const PlayerMedal=memo(function PlayerMedal({path,level}:{path:PathId;level:number}){
  return <div className="level-medallion">
@@ -119,9 +119,10 @@ export function HUD({view,nativeCombat=false}:{view:UiState;nativeCombat?:boolea
 
  const bellText=bossReading&&bellDirectionReadout(boss,view.combat?.zones??[]);
  const tideText=bossReading&&tideDirectionReadout(boss,view.combat?.zones??[]);
+ const fieldWarning=bossReading&&fieldBossWarning(boss.uid,view.combat?.field?.marks??[]);
  const phaseTwo=boss?.phaseName??(boss&&content.bosses[boss.definitionId]?.phaseName);
  const signal=bossReading&&bossSignal(boss,{phaseTwo,collapse:executionOpening(boss),inRange:execute===boss,
-   executeHint,dodgeHint,direction:bellText||tideText||null,parryHint:guardHint});
+   executeHint,dodgeHint,direction:bellText||tideText||null,danger:fieldWarning||null,parryHint:guardHint});
  const bossTime=boss&&signal?bossWindowSeconds(boss,signal.kind):0;
  const wardHud=s.classId==='mage'&&!s.profession&&!p.dead&&view.focused&&!view.panels.length&&(view.scene==='Dungeon'||view.scene==='Training');
  const wardAmount=wardHud&&p.statuses.wardTime>0&&Number.isFinite(p.statuses.ward)?Math.max(0,p.statuses.ward):0;

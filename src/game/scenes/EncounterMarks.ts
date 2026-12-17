@@ -4,7 +4,7 @@ import type {FieldMark} from '../combat/EncounterField';
 
 type Ink=Phaser.GameObjects.Graphics;
 const tint:Record<FieldMark['kind'],number>={
-  gate:0xffac62,bells:0xffde88,quake:0xff795b,thorns:0xe79a74,resonance:0xf7ce89,tide:0x71f7ee,frost:0xbbebff,star:0xffb45c,rift:0xd5a2ff,
+  gate:0xffac62,bells:0xffde88,quake:0xff795b,sunder:0xf4a278,thorns:0xe79a74,resonance:0xf7ce89,tide:0x71f7ee,frost:0xbbebff,star:0xffb45c,rift:0xd5a2ff,
   cinder:0xff7052,shell:0xffb24c,shock:0xff8273,chain:0xcab6ff,
 };
 const tau=Math.PI*2;
@@ -98,37 +98,63 @@ export class EncounterMarks {
     const g=this.floor.clear(),l=this.line.clear(),soft=!!this.scene.registry.get('ash:reducedFlash');
     this.dirty=true;
     for(const m of field.marks){
-      if(m.kind==='gate'||m.kind==='bells'||m.kind==='quake'){
-        const x=player.x,y=player.y,q=m.progress,c=tint[m.kind];
-        if(m.kind==='gate'){
-          for(const sign of [-1,1]){
-            const X=x+sign*(38+172*(1-q));
-            for(let i=0;i<4;i++){
-              const u=X+sign*i*12;
-              l.lineStyle(5,0x211b22,.72).lineBetween(u,y+9,u,y-106);
-              l.lineStyle(1.8,c,.85).lineBetween(u,y+9,u,y-106);gem(l,u,y-109,9,c);
-            }
-          }
-        }else if(m.kind==='bells'){
-          for(const a of enemies)if(!a.dead&&a.visualId==='votive'){
-            g.lineStyle(2,c,.78).strokeEllipse(a.x,a.y,64,23);
-            gem(l,a.x,a.y-82+Math.sin(t*7)*4,9,c);
-          }
-        }else{
-          for(const sign of [-1,1]){
-            const Y=y+sign*(1-q)*120;
-            for(let u=x-680;u<x+680;u+=24)g.lineStyle(1+q*3,c,.76).lineBetween(u,Y,u+19,Y+Math.sin(u+t*7)*4);
+      if(m.kind==='sunder'||m.kind==='quake'){
+        const {x,y,rx,ry,progress:q,live}=m,c=tint[m.kind],flash=soft?.75:1;
+        const left=Math.max(x-rx,player.x-780),right=Math.min(x+rx,player.x+780);
+        const visibleWidth=right-left;
+        g.fillStyle(c,flash*(live?.24:.08+q*.065)).fillRect(left,y-ry,visibleWidth,ry*2);
+        for(const sign of [-1,1]){
+          const edge=y+sign*ry;
+          g.lineStyle(5,0x28141e,.84).lineBetween(left,edge,right,edge);
+          g.lineStyle(1.6,c,.9).lineBetween(left,edge,right,edge);
+        }
+        let prior=y;
+        for(let u=left;u<right;u+=27){
+          const n=Math.cos(u*.194+(m.beat??1)*2.1),next=y+n*ry*.34;
+          g.lineStyle(live?3.2:1.35,c,flash*(live?.94:.62)).lineBetween(u,prior,Math.min(right,u+27),next);prior=next;
+          if(live&&Math.round(u/27)%3===0){
+            const h=ry*(.50+.42*Math.abs(n));
+            l.fillStyle(0x291921,.90).fillTriangle(u-8,y+6,u+n*8,y-h,u+12,y+7);
+            l.lineStyle(2,c,flash*.91).lineBetween(u-8,y+6,u+n*8,y-h).lineBetween(u+n*8,y-h,u+12,y+7);
           }
         }
-        g.lineStyle(3,c,.94).lineBetween(x-96,y+26,x-96+192*q,y+26);
+        g.lineStyle(3,live?0xffedd8:c,flash*.88)
+          .lineBetween(player.x-82,y+ry+8,player.x-82+164*q,y+ry+8);
+      }else if(m.kind==='gate'||m.kind==='bells'){
+        seal(g,l,m,t,soft);
+        const {x,y,rx,ry,progress:q,live}=m,c=tint[m.kind];
+        if(m.kind==='gate'){
+          // Moving bars indicate the timing, not a wider collision footprint.
+          for(const sign of [-1,1]){
+            const shutter=x+sign*rx*(.18+.82*(1-q));
+            const available=ry*Math.sqrt(Math.max(0,1-((shutter-x)/rx)**2));
+            for(let i=0;i<4;i++){
+              const py=y+(i-1.5)*available*.50;
+              l.lineStyle(6,0x2a1922,.95).lineBetween(shutter,py,shutter,py-83);
+              l.lineStyle(2,c,soft?.72:.91).lineBetween(shutter,py,shutter,py-83);
+              gem(l,shutter,py-84,6,0xffdcad);
+            }
+          }
+        }else{
+          const lamp=enemies.find(a=>!a.dead&&a.visualId==='votive'&&a.x===x&&a.y===y);
+          if(lamp){
+            const h=86+(live?8:Math.sin(t*6)*4);
+            l.lineStyle(2,c,.85).lineBetween(x,y-31,x,y-h);
+            gem(l,x,y-h,9,0xfff1c1);
+            g.lineStyle(2,c,.83).strokeEllipse(x,y,64,23);
+          }
+        }
+        g.lineStyle(3,c,.94).lineBetween(x-rx*.60,y+ry+8,x+rx*.60*(2*q-1),y+ry+8);
       }else seal(g,l,m,t,soft);
     }
-    const head=field.marks.find(m=>m.guest||m.kind==='star'&&!m.live);
+    const head=field.marks.find(m=>m.guest&&!m.live||m.kind==='star'&&!m.live);
     if(head){
       const caption=head.guest??'击破星核 · 反噬';
       if(this.legend.text!==caption)this.legend.setText(caption);
-      const rite=['gate','bells','quake'].includes(head.kind);
-      this.legend.setPosition(Math.max(136,Math.min(width-136,rite?player.x:head.x)),rite?player.y-143:head.y-47).setVisible(true);
+      const wide=head.kind==='quake'||head.kind==='sunder';
+      const anchored=head.kind==='gate'||head.kind==='bells';
+      this.legend.setPosition(Math.max(136,Math.min(width-136,wide?player.x:head.x)),
+        wide?player.y-143:head.y-(anchored?119:47)).setVisible(true);
     }else this.legend.setVisible(false);
     if(field.terrain==='frost'){
       const left=player.x-680;

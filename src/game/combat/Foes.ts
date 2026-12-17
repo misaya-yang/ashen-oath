@@ -67,7 +67,7 @@ export class Foes {
         const lamp=this.spawn({id:'votive-'+(++this.serial),x,y,pack:0,definition},true);
         lamp.statuses.anchor=1;
         return lamp;
-      });
+      },(boss,move,text,duration)=>this.openRite(boss,move,text,duration),boss=>!!this.graphFights.get(boss.uid)?.queued);
     if(config.waves){
       this.waiting=[...config.enemies].sort((a,b)=>a.pack-b.pack);
       this.packs=[...new Set([...config.wavePacks??[],...wavePacks(config.enemies)])].sort((a,b)=>a-b);
@@ -790,6 +790,12 @@ export class Foes {
     this.dismiss(a);
     if(!a.statuses.temporary)this.arena.emit('kill',{...foot(a),actorId:a.uid,targetId:a.uid,moveId:m.spec.id,kind:a.tier,
       data:{definitionId:a.definitionId,xp:def?.xp??0,runes:def?.reward??0,boss:false,elite:a.elite,selfDestruct:true}});
+  }
+  private openRite(a:ActorViewState,move:string,text:string,duration:number){
+    // A well-read hazard earns a punish, not a full execution or refill.
+    this.interrupt(a);a.stagger=Math.max(a.stagger,duration);a.statuses.opening=a.stagger;pose(a,'hurt');
+    this.arena.emit('action',{...foot(a),actorId:a.uid,moveId:move,phase:'opening',kind:'ritual',dir:a.dir,duration});
+    this.arena.emit('message',{...foot(a),actorId:a.uid,moveId:move,kind:'ritual-opening',text});
   }
   private breakRite(a:ActorViewState,text:string,move='vault-rite'){
       const p=this.arena.player;

@@ -105,21 +105,21 @@ export function vaultEnemy(role:VaultRole, scale:EnemyScale, affixes?:readonly [
 
 const BOSSES={
   'vault-castellan':{
-    name:'锁墓堡主 · 沃铎',phaseName:'锁链脱铆',tell:'举盾压步是连招起手。离开锁链的回扫，再近身破势。',
+    name:'锁墓堡主 · 沃铎',phaseName:'锁链脱铆',tell:'举盾是连招起手。锁链脱铆后，走出铁门椭圆，或等门合拢的一刻招架破势。',
     hp:575,damage:24,poise:73,speed:156,range:218,xp:75,reward:87,scale:1.22,color:'#cca483',material:'metal',
     firstChain:'墓门连锁',secondChain:'铆钉断环',delay:'铜闩落锁',rush:'撞关',signature:'锁墓钟摆',phaseMove:'镣铐断裂',
     poses:['brace','return','overhead'] as const,alternate:['sweep','lift','return'] as const,
     timing:[.62,.43,.59] as const,travel:282,signatureKind:'ring',phaseKind:'slam',
   },
   'vault-choirmaster':{
-    name:'丧诗领唱 · 烬伊',phaseName:'空龛复调',tell:'提灯吟唱会选定落点。留意下一盏灯的光，走出重叠区域。',
+    name:'丧诗领唱 · 烬伊',phaseName:'空龛复调',tell:'亮灯即下个危险圈。击碎亮灯可消一拍，清完三灯可让领唱崩解。',
     hp:495,damage:22,poise:63,speed:181,range:202,xp:72,reward:85,scale:1.14,color:'#a3c6cc',material:'spirit',
     firstChain:'盏影复唱',secondChain:'挽歌回拍',delay:'叹息休止',rush:'灭灯换位',signature:'灰词裂笺',phaseMove:'三盏齐鸣',
     poses:['lift','sweep','snare'] as const,alternate:['root-cast','return','crown'] as const,
     timing:[.55,.39,.51] as const,travel:318,signatureKind:'slam',phaseKind:'bolt',reinforcement:'marauder',
   },
   'vault-beast':{
-    name:'负棺巨兽 · 钉脊',phaseName:'铁棺开裂',tell:'前爪撑地便会跃扑。等扑击收势，再从侧面打断它。',
+    name:'负棺巨兽 · 钉脊',phaseName:'铁棺开裂',tell:'前爪撑地便会跃扑。开棺后三道裂地落点逐拍锁定，跳起或走出警戒带。',
     hp:680,damage:26,poise:79,speed:197,range:225,xp:80,reward:94,scale:1.24,color:'#cb9292',material:'flesh',
     firstChain:'棺链啮合',secondChain:'背匣扫庭',delay:'驻足咬杀',rush:'推棺直扑',signature:'沉棺践踏',phaseMove:'开匣震荡',
     poses:['lunge','lift','overhead'] as const,alternate:['brace','sweep','return'] as const,

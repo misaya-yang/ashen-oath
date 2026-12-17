@@ -846,8 +846,18 @@ export class Soundscape{
           this.note(base*.69,base,finish?.18:.098,finish?.059:.041,'sine');
           this.rustle(415,finish?2960:1980,finish?.136:.071,finish?.087:.059,1.1);
         }else this.rustle(finish?1900:3400,finish?440:1110,finish?.19:.10,finish?.15:.10);
-      }else if(e.type==='sound'&&e.kind==='rite-pulse'){
-        this.ringBell(e.amount===3?'high':'low');
+      }else if(e.type==='sound'&&(e.kind==='rite-pulse'||e.kind==='rite-impact')){
+        const beat=e.amount??1,[pan,level]=fromListener(e,listener),impact=e.kind==='rite-impact';
+        if(e.moveId==='vault-bells')this.ringBell(beat===2?'high':'low');
+        else if(impact){
+          const metal=e.moveId==='vault-gate';
+          this.rustle(metal?1890:820,metal?420:160,.18,.145*level,1.12,pan);
+          this.note(metal?106:61,metal?33:25,.24,.12*level,'triangle');
+        }else{
+          const metal=e.moveId==='vault-gate',pitch=metal?104:72+beat*22;
+          this.rustle(metal?680:495,metal?1830:1330,.18,.063*level,.98,pan);
+          this.note(pitch,pitch*1.32,.22,.081*level,'triangle');
+        }
       }else if(e.type==='sound'&&e.kind==='charge-rise'){
         const span=e.duration??.65;
         this.note(105,378,span,.083,'triangle');

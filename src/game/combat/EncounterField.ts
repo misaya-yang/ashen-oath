@@ -8,12 +8,15 @@ const terrain={
   'vault-castellan':'gate','vault-choirmaster':'bells','vault-beast':'quake',
 } as const;
 type Terrain=typeof terrain[keyof typeof terrain];
-type Shape=Terrain|'chain'|'shock'|'shell'|'cinder';
+type Shape=Terrain|'sunder'|'chain'|'shock'|'shell'|'cinder';
+type RiteKind='gate'|'bells'|'quake'|'sunder';
+const isRite=(kind:Shape):kind is RiteKind=>kind==='gate'||kind==='bells'||kind==='quake'||kind==='sunder';
 type Point={x:number;y:number};
 export interface FieldMark extends Point {
   kind:Shape; owner:string; rx:number; ry:number;
   /** Wind-up reaches one on the first harmful tick. */
   progress:number; live:boolean; element:Element; guest?:string; turned?:boolean;
+  beat?:number; total?:number; spent?:boolean;
 }
 interface LifeMark extends FieldMark {source:Actor; start:number; delay:number; hold:number; ratio:number; spent:boolean}
 type Bond={owner:string;to:string;kind:'tether_twin'|'aegis_aura'};
@@ -40,7 +43,7 @@ const inside=(m:FieldMark,p:Point)=>m.kind==='chain'
   : ((p.x-m.x)/m.rx)**2+((p.y-m.y)/m.ry)**2<=1;
 const BLAST_DELAY=1,SHELL_CHARGE=1.28;
 const attr:Record<Shape,[Element,number]>={
-  gate:['physical',1.35],bells:['arcane',1.1],quake:['physical',1.08],
+  gate:['physical',1.35],bells:['arcane',1.1],quake:['physical',1.08],sunder:['physical',.91],
   thorns:['physical',.52],tide:['ice',.46],resonance:['arcane',.75],frost:['ice',.4],
   star:['fire',1.08],rift:['arcane',.78],chain:['physical',.87],shock:['physical',.45],
   shell:['physical',1.48],cinder:['fire',1.8],
@@ -54,13 +57,15 @@ export class EncounterField {
   private dew:Dew[]=[];
   private target?:FieldSnapshot['target'];
   private ghost?:Ghost;
-  private state?:{source:Actor;kind:Terrain;since:number;next:number;beat:number;hurtAt:number};
+  private state?:{source:Actor;kind:Terrain;since:number;next:number;beat:number;hurtAt:number;challengeAt?:number};
   private now=0;
   private ice=0;
-  private rite?:{owner:Actor;beat:number;remaining:number;lamps:Actor[];avoided:number};
+  private rite?:{owner:Actor;kind:RiteKind;beat:number;next:number;lamps:Actor[];avoided:number;mark?:LifeMark};
 
   constructor(private arena:Arena, private interrupt:(a:Actor)=>void,private strength:(a:Actor)=>number,
-    private unravel:(a:Actor,text:string)=>void,private candle:(x:number,y:number)=>Actor){}
+    private unravel:(a:Actor,text:string)=>void,private candle:(x:number,y:number)=>Actor,
+    private opening:(a:Actor,move:string,text:string,duration:number)=>void,
+    private hasCommittedBeat:(a:Actor)=>boolean){}
   reset(){
     this.endRite();this.marks=[];this.bonds=[];this.dew=[];this.state=undefined;
     this.ghost=undefined;this.target=undefined;this.ice=0;this.now=0;
@@ -72,7 +77,7 @@ export class EncounterField {
   get view():FieldSnapshot|undefined{
     if(!this.state&&!this.target&&!this.ghost&&!this.marks.length&&!this.dew.length&&!this.bonds.length)return;
     return {terrain:this.state?.kind,pendingBlast:this.pendingBlast,target:this.target,ghost:this.ghost,bonds:this.bonds,dew:this.dew,
-      marks:this.marks.map(({kind,owner,x,y,rx,ry,progress,live,element,guest,turned})=>({kind,owner,x,y,rx,ry,progress,live,element,guest,turned}))};
+      marks:this.marks.map(({kind,owner,x,y,rx,ry,progress,live,element,guest,turned,beat,total,spent})=>({kind,owner,x,y,rx,ry,progress,live,element,guest,turned,beat,total,spent}))};
   }
   private get time(){return this.arena.encounterTime??this.now;}
   private message(a:Actor,kind:string,text:string){
@@ -203,58 +208,94 @@ export class EncounterField {
       }
     }
   }
-  private endRite(){
+  private endRite(completed=false){
     const r=this.rite;if(!r)return;
     r.owner.statuses.channeling=0;
     for(const lamp of r.lamps)if(!lamp.dead){lamp.dead=true;lamp.hp=0;pose(lamp,'dead');}
-    this.marks=this.marks.filter(m=>m.source!==r.owner);
+    // The Warden's existing outer thorns are not part of his sunder.
+    // Keep resolved impact ink briefly, but never leave an armed mark behind.
+    this.marks=this.marks.filter(m=>m.source!==r.owner||m.kind!==r.kind||completed&&m.spent);
     this.rite=undefined;
   }
-  private vaultRite(boss:Actor,kind:'gate'|'bells'|'quake',t:number,dt:number){
-    const state=this.state!,p=this.arena.player;
+  private bossRite(boss:Actor,kind:RiteKind,t:number){
+    const state=this.state!,p=this.arena.player,root=kind==='sunder';
+    const id=root?'herl-sunder':'vault-'+kind,total=kind==='gate'?1:root?2:3;
     if(!this.rite){
-      if(t<state.next)return;
-      this.interrupt(boss);boss.statuses.channeling=1;
+      if(t<(root?state.challengeAt??Infinity:state.next))return;
+      if(root&&(boss.action||boss.stagger>0||this.hasCommittedBeat(boss)))return;
+      this.interrupt(boss);boss.statuses.channeling=1;boss.vx=boss.vy=0;
       const lamps:Actor[]=[];
       if(kind==='bells'){
         const center=clamp(p.x,218,this.arena.width-218);
         for(const offset of [-150,0,150])lamps.push(this.candle(center+offset,clamp(p.y,372,524)));
       }
-      this.rite={owner:boss,lamps,beat:0,remaining:0,avoided:0};
+      this.rite={owner:boss,kind,lamps,beat:0,next:t,avoided:0};
     }
     const r=this.rite;
+    if(p.dead){this.endRite();return;}
     const finish=(success:boolean)=>{
-      this.endRite();state.next=t+8;
-      if(success)this.unravel(boss,'仪式瓦解！');
+      this.endRite(true);
+      if(root){
+        state.challengeAt=t+7.8;
+        if(success)this.opening(boss,id,'双裂已空 · 赫尔露出破绽',1.08);
+      }else{
+        state.next=t+8;
+        if(success)this.unravel(boss,'仪式瓦解！');
+      }
     };
     if(kind==='bells'&&r.lamps.every(l=>l.dead)){finish(true);return;}
-    r.remaining-=dt;
-    if(r.remaining>0)return;
-    if(r.beat){
-      const airborne=p.z>30||p.statuses.rebound>0;
-      const caught=kind==='gate'&&(p.statuses.guard>0||boss.x<68||boss.x>this.arena.width-68);
+    const silenced=kind==='bells'&&r.beat>0&&r.lamps[r.beat-1].dead;
+    if(t+1e-7<r.next&&!silenced)return;
+    const mark=r.mark;
+    if(silenced&&mark)this.marks=this.marks.filter(m=>m!==mark);
+    if(mark&&!silenced){
+      mark.spent=true;
+      const band=kind==='sunder'||kind==='quake';
+      const occupied=band?Math.abs(p.x-mark.x)<=mark.rx&&Math.abs(p.y-mark.y)<=mark.ry:inside(mark,p);
+      const airborne=p.z>(root?48:30)||kind==='quake'&&p.statuses.rebound>0;
+      const caught=kind==='gate'&&occupied&&p.statuses.guard>0;
+      this.arena.emit('action',{...foot(boss),actorId:boss.uid,moveId:id,phase:'strike',kind:'ritual',text:mark.guest,
+        targetX:mark.x,targetY:mark.y,data:{beat:r.beat,total}});
+      this.arena.emit('sound',{x:mark.x,y:mark.y,actorId:boss.uid,moveId:id,kind:'rite-impact',amount:r.beat});
       if(caught){finish(true);return;}
-      if(kind==='quake'&&airborne)r.avoided++;
-      else this.arena.hit(p,{attacker:boss,move:'vault-'+kind,amount:this.strength(boss)*attr[kind][1],
+      if(!occupied||band&&airborne)r.avoided++;
+      else this.arena.hit(p,{attacker:boss,move:id,amount:this.strength(boss)*attr[kind][1],
         poise:10,dir:direction(p.x-boss.x),element:attr[kind][0],heavy:true,parryable:false});
-      if(r.beat===(kind==='gate'?1:3)){finish(kind==='quake'&&r.avoided===3);return;}
     }
+    if(r.beat===total){finish((kind==='quake'||root)&&r.avoided===total);return;}
     r.beat++;
-    const delay=r.remaining=kind==='gate'?1.46:kind==='bells'?1.65:1.08;
-    const cue=kind==='gate'?'铁门合围 · 合拢时招架':kind==='bells'?'三拍丧钟 · 击碎三盏灯':'坠棺地震 · 跳跃或受身';
-    this.add(boss,kind,{x:p.x,y:p.y},175,88,delay,.01,cue+(kind==='gate'?'':'  '+r.beat+'/3'));
-    this.arena.emit('action',{...foot(boss),actorId:boss.uid,moveId:'vault-'+kind,phase:'windup',kind:'ritual',duration:delay,text:cue});
-    this.arena.emit('sound',{...foot(boss),kind:'rite-pulse',amount:r.beat});
+    while(kind==='bells'&&r.lamps[r.beat-1].dead&&r.beat<total)r.beat++;
+    // A lamp destroyed before its beat neither marks the floor nor sounds.
+    if(kind==='bells'&&r.lamps[r.beat-1].dead){finish(false);return;}
+    const duration=kind==='gate'?1.46:kind==='bells'?1.55:kind==='quake'?[1.16,.91,1.30][r.beat-1]:r.beat===1?1.15:.93;
+    const spot=kind==='bells'?r.lamps[r.beat-1]:p;
+    // These coordinates remain fixed for the whole tell. The floor drawing
+    // and the hit above use the same ellipse or band.
+    const x=kind==='quake'||root?this.arena.width/2:spot.x;
+    const y=root?clamp(spot.y,368,530):spot.y;
+    const rx=kind==='gate'?149:kind==='bells'?125:this.arena.width/2;
+    const ry=kind==='gate'?61:kind==='bells'?53:kind==='quake'?84:34;
+    const cue=kind==='gate'?'铁门合围 · 移出门框，或合拢时招架':
+      kind==='bells'?'三拍丧钟 · 击碎亮灯，或离开灯圈':
+      kind==='quake'?'震棺三拍 · 跳越或离开裂地':
+      r.beat===1?'双裂穿庭 · 走出裂地或跳过':'回根断层 · 避开第二道';
+    const next=this.add(boss,kind,{x,y},rx,ry,duration,.25,cue+(total>1?'  '+r.beat+'/'+total:''));
+    next.beat=r.beat;next.total=total;r.mark=next;r.next=t+duration;
+    this.arena.emit('action',{...foot(boss),actorId:boss.uid,moveId:id,phase:'windup',kind:'ritual',duration,
+      text:next.guest,targetX:x,targetY:y,data:{beat:r.beat,total}});
+    this.arena.emit('sound',{...foot(boss),actorId:boss.uid,moveId:id,kind:'rite-pulse',amount:r.beat});
   }
   private phase(boss:Actor,t:number,dt:number){
     const kind=terrain[boss.definitionId as keyof typeof terrain];if(!kind)return;
-    if(this.state?.source!==boss)this.state={source:boss,kind,since:t,next:t,beat:0,hurtAt:0};
+    if(this.state?.source!==boss)this.state={source:boss,kind,since:t,next:t,beat:0,hurtAt:0,challengeAt:kind==='thorns'?t+2.45:undefined};
     const state=this.state,p=this.arena.player;
     if(boss.statuses.bossCollapse>0){
       this.endRite();state.next=Number.isFinite(state.next)?Math.max(state.next,t+.75):t+.75;state.since+=dt;
+      if(state.challengeAt!==undefined)state.challengeAt=Math.max(state.challengeAt,t+.75);
       this.marks=this.marks.filter(m=>m.source!==boss);return;
     }
-    if(kind==='gate'||kind==='bells'||kind==='quake'){this.vaultRite(boss,kind,t,dt);return;}
+    if(isRite(kind)){this.bossRite(boss,kind,t);return;}
+    if(kind==='thorns')this.bossRite(boss,'sunder',t);
     if(t>=state.next){
       const beat=state.beat++;
       if(kind==='rift'){
@@ -301,7 +342,7 @@ export class EncounterField {
     if(m.kind==='shell'&&!m.spent&&!a.statuses.shellCharge&&age<m.delay-1e-6)return false;
     if(age>=m.delay+m.hold)return false;
     m.progress=clamp(age/m.delay,0,1);m.live=age+1e-6>=m.delay;
-    if(m.kind==='gate'||m.kind==='bells'||m.kind==='quake')return !m.live;
+    if(isRite(m.kind))return true;
     if(m.kind==='star'&&!m.live&&m.progress>.32&&p.action?.phase==='active'&&
       !['dodge','guard','drink','parry','jump'].includes(p.pose)&&p.z<66&&Math.abs(p.y-m.y)<44&&
       (m.x-p.x)*p.dir>=-16&&(m.x-p.x)*p.dir<128){
@@ -339,7 +380,7 @@ export class EncounterField {
     const elites=this.arena.enemies.filter(e=>elite(e)&&ready(e));
     if(elites.length||this.bonds.length)this.maintain(elites);
     for(const e of elites)this.tactics(e,time);
-    const boss=this.arena.enemies.find(a=>a.boss&&a.phase===2&&ready(a)&&!a.statuses.bossTransition);
+    const boss=!this.arena.player.dead?this.arena.enemies.find(a=>a.boss&&a.phase===2&&ready(a)&&!a.statuses.bossTransition):undefined;
     if(boss!==this.rite?.owner)this.endRite();
     if(boss)this.phase(boss,time,dt);else this.state=undefined;
     if(this.arena.player.statuses.iceSlide)this.arena.player.statuses.iceSlide=0;

@@ -1,6 +1,7 @@
 import type {ActorViewState,ZoneViewState} from '../shared/types';
 import {combatBalance} from '../data/combatBalance';
 import {awaitingBellTail,currentBellDanger} from '../game/vfx/bellWarning';
+import type {FieldMark} from '../game/combat/EncounterField';
 
 type ReadableBoss=Pick<ActorViewState,'phase'|'stagger'|'statuses'>&Partial<Pick<ActorViewState,'action'|'pose'|'definitionId'>>;
 type BossCue='idle'|'transition'|'windup'|'danger'|'opening'|'approach'|'execute';
@@ -79,6 +80,12 @@ export function tideDirectionReadout(boss:Pick<ActorViewState,'definitionId'|'ui
  if(lead)return lead.delay>0&&lead.delay<=1.65?'潮印 · 先离开浪区':null;
  const eye=own.find(z=>z.tideCue==='eye');
  return eye&&eye.delay>0&&eye.delay<=1.65?'回到青眼中心 · 争取反击':null;
+}
+
+/** The exact armed floor mark, not the boss's animation progress. */
+export function fieldBossWarning(uid:string,marks:readonly FieldMark[]):string|null{
+ const armed=marks.find(m=>m.owner===uid&&!m.spent&&m.total!==undefined);
+ return armed?.guest??null;
 }
 
 const lives=['#d54a48','#e6893c','#d8b54b','#42b795','#ad78dc'] as const;
