@@ -204,3 +204,18 @@ it.each(['priest','guardian','swordsman'] as const)('%s keeps exactly one early 
     expect(run.starts().at(-1)!.frame).toBeGreaterThan(heavy.frame);
   } finally{run.dispose();}
 });
+
+it.each(['mage','elementalist'] as const)('%s links a fresh J after its real projectile contact without cutting the release',job=>{
+  const run=session(job,true),chain=cases.find(x=>x.job===job)!.chain;
+  try{
+    run.tap('KeyJ');run.step(2);
+    run.tap('KeyJ');run.step(19);
+    const hit=run.events.find(e=>e.type==='hit'&&e.moveId===chain[0])!;
+    const release=run.events.find(e=>e.type==='projectile'&&e.phase==='release'&&e.moveId===chain[0])!;
+    expect(release).toBeDefined();
+    expect(hit).toBeDefined();
+    expect(run.moves()).toEqual(chain.slice(0,2));
+    expect(run.starts()[1].frame).toBeGreaterThan(release.frame);
+    expect(run.events.filter(e=>e.type==='projectile'&&e.phase==='release'&&e.moveId===chain[0])).toHaveLength(1);
+  }finally{run.dispose();}
+});
