@@ -135,3 +135,17 @@ it('the priest swings one chain side each beat and does not shake the camera on 
   expect(whiff.events.some(e=>e.kind==='chain-hammer'&&e.data?.release===true)).toBe(true);
   expect(whiff.events.some(e=>e.type==='hit'||e.type==='shake')).toBe(false);
 });
+
+it('a committed holy guard charge fires on a real hit before key release',()=>{
+  const caught=arena('paladin'),idle=arena('paladin');
+  for(const r of [caught,idle]){r.key('KeyO');r.tick(7);}
+  const incoming={attacker:caught.e,move:'hand',amount:14,poise:3,element:'physical',dir:-1 as const};
+  caught.p.invulnerable=0;
+  expect(caught.sim.hit(caught.p,incoming)).toBe(true);
+  caught.tick(8);idle.tick(8);
+  const counts=(r:typeof caught)=>r.events.filter(e=>e.moveId==='paladin_adv_3'&&e.phase==='strike');
+  expect(counts(caught)).toHaveLength(1);
+  expect(counts(caught)[0].data?.full).toBe(true);
+  expect(counts(idle)).toHaveLength(0);
+  expect(caught.p.hp).toBeLessThan(caught.p.maxHp);
+});

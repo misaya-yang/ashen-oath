@@ -29,6 +29,7 @@ interface BodyState {
   released: boolean;
   fullCharged: boolean;
   counterBoost: number;
+  counterRelease?: true;
   grabUid?: string;
   focusUid?: string;
   release?: {at:number;hit:Hit;beat:number;depthAim:number};
@@ -178,8 +179,9 @@ export class BodyArtRunner {
       return true;
     }
     if (st.effect === 'hold-release' && st.skill.style === 'counter-charge') {
-      if(st.fullCharged)return false;
+      if(st.counterRelease)return false;
       st.fullCharged = true;
+      st.counterRelease=true;
       p.statuses.fullFlash=.16;
       st.counterBoost = 1.35;
       p.charge = 1;
@@ -348,7 +350,7 @@ export class BodyArtRunner {
           arena.emit('sound', {...foot(p), actorId: p.uid, kind: 'charge-full'});
         }
         const minHold = st.skill.style === 'spin-move' ? 0.28 : 0.20;
-        if (st.elapsed >= maxHold || (!skillHeld && st.elapsed >= minHold)) {
+        if (st.counterRelease || st.elapsed >= maxHold || (!skillHeld && st.elapsed >= minHold)) {
           st.released = true;
           p.charge = 0;
           if(st.fullCharged)p.statuses.fullRelease=.17;
