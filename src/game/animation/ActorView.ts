@@ -1,3 +1,4 @@
+import {foeImpactRead,receivedImpact} from './foeImpactRead';
 import {graphGesture} from './graphGesture';
 import {VAULT_AFFIXES} from '../../data/vaultEnemies';
 import {paintFootShade} from './stageDepth';
@@ -118,7 +119,7 @@ export class ActorView{
   private paintedFlex=1;
   private previousX:number;
   private previousY:number;
-  private hit?:{age:number;dir:number;feel:HitFeel;body?:boolean};
+  private hit?:{age:number;dir:number;feel:HitFeel;body?:boolean;read:ReturnType<typeof receivedImpact>};
   private playerRecoil=0;
   private tucked=false;
   private visualClock=0;
@@ -206,7 +207,7 @@ export class ActorView{
         // Keep the body readable on a shield, chain head or short trained weapon
         // impact; the local contact flash owns the color, not a flat white fill.
         const body=e.data?.bodyArt===true||!!e.shieldStroke||e.actorId==='player'&&!!e.moveId&&!!professionContactFrames(e.moveId);
-        if(feel)this.hit={age:0,dir:e.dir??1,feel,body};
+        if(feel)this.hit={age:0,dir:e.dir??1,feel,body,read:receivedImpact(feel,e.data?.impact,e.data?.earnedBreak===true)};
       }
       if(a.team==='player'&&e.actorId===a.uid&&(e.bladeSweep||e.shieldStroke&&e.shieldStroke!=='fist')){
         // Only a direct weapon contact recoils the player's body. An orb
@@ -440,18 +441,14 @@ export class ActorView{
       sx=1+wave;sy=1-wave+.035;
     }
     if(impact&&!a.dead){
-      const amount=impact.feel.targetShakePx*(a.boss?hitFeelRules.bossTargetShakeScale:1);
-      const decay=Math.max(0,1-impactAge/.145);
-      // High-frequency crisp vibration even during hitstop freeze frames!
-      jiggle=amount*impact.dir*Math.sin(this.visualClock*165)*decay;
-      if(amount>=8)jiggleY=Math.cos(this.visualClock*195)*2.4*decay;
-      const squash=Math.max(0,1-impactAge/.085);
-      if(squash>0&&a.team==='enemy'){
-        const amp=a.boss?(amount>=10?.06:.03):contact?.13:.095;
-        sx*=1+squash*amp;
-        sy*=1-squash*amp;
-        if(!a.elite&&!a.boss&&a.pose==='hurt')turn=impact.dir*(.20*squash);
-        else if(a.elite||a.boss)turn+=impact.dir*(a.boss?.045:.09)*squash;
+      if(a.team==='enemy'){
+        const mass=a.boss?.45:a.elite||a.tier==='elite'?.71:1;
+        const push=foeImpactRead(impact.read,impactAge,mass,impact.dir);
+        jiggle=push.x;jiggleY=push.y;sx*=push.scaleX;sy*=push.scaleY;turn+=push.roll;
+      }else{
+        const amount=impact.feel.targetShakePx,decay=Math.max(0,1-impactAge/.145);
+        jiggle=amount*impact.dir*Math.sin(this.visualClock*165)*decay;
+        if(amount>=8)jiggleY=Math.cos(this.visualClock*195)*2.4*decay;
       }
     }
     if(beat){jiggle+=beat.x;jiggleY+=beat.y;}
@@ -503,7 +500,7 @@ export class ActorView{
       &&(a.action?.phase==='startup'||a.action?.phase==='active');
     const windupTell=a.team==='enemy'&&!a.dead&&!armour&&a.stagger<=0&&a.action?.phase==='startup';
     const parryFlash=a.team==='player'&&!a.dead&&a.statuses.guardCatch>0;
-    if(shouldFlash&&!weak&&impact?.body){
+    if(shouldFlash&&!weak&&(impact?.body||a.team==='enemy'&&impact?.read!=='break')){
       // Preserve its stance/armor edges during a fast chain, instead of
       // turning the target into a whole white silhouette for each contact.
       this.sprite.setTint(0xfaf1df).setTintMode(Phaser.TintModes.MULTIPLY);
@@ -525,7 +522,7 @@ export class ActorView{
     }else{
       this.sprite.clearTint().setTintMode?.(Phaser.TintModes.MULTIPLY);
     }
-    this.whiteOutline(shouldFlash&&(weak||impact?.body===true));
+    this.whiteOutline(shouldFlash&&(weak||impact?.body===true||a.team==='enemy'&&impact?.read!=='break'));
     const fighting=this.scene.registry.get('ash:inCombat')===true;
     this.combatOutline(!a.dead&&fighting&&!shouldFlash,armour,a.boss&&a.phase>1&&!a.dead);
     this.sampleGhosts(a,safeDt,rx,ry,rz);
