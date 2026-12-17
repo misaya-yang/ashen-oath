@@ -35,7 +35,9 @@ function enableTileSpriteHardwareRepeat(game:Phaser.Game):void{
 
 export const PhaserHost=memo(function PhaserHost(){const host=useRef<HTMLDivElement>(null);useEffect(()=>{
  runtime.initialize();const game=new Phaser.Game({type:Phaser.WEBGL,parent:host.current!,width:1280,height:720,backgroundColor:'#080e16',transparent:false,
-  render:{antialias:true,pixelArt:false,roundPixels:false,mipmapFilter:'LINEAR_MIPMAP_LINEAR',powerPreference:'high-performance',maxTextures:4},scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH,width:1280,height:720},
+  // Keep linear sprite sampling. Full-frame MSAA is costly on software/low-power WebGL
+  // while this sprite-based scene only needs it on the edges of procedural shapes.
+  render:{antialias:true,antialiasGL:false,pixelArt:false,roundPixels:false,mipmapFilter:'LINEAR_MIPMAP_LINEAR',powerPreference:'high-performance',maxTextures:4},scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH,width:1280,height:720},
   fps:{target:60,smoothStep:false},audio:{disableWebAudio:false},scene:[Boot,Title,Town,WorldMapScene,Dungeon,Results,Training],
   callbacks:{postBoot(game){stabilizeQuadBatch(game);enableTileSpriteHardwareRepeat(game);game.canvas?.addEventListener('webglcontextlost',e=>e.preventDefault());}}});
  const chimes=installMenuChimes(()=>{
