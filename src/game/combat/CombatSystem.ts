@@ -928,7 +928,7 @@ export class CombatSystem implements CombatPort,Arena {
       }
       if(nearest){
         p.dir=dir=direction(nearest.x-p.x,dir);
-        p.y=clamp(p.y+clamp(nearest.y-p.y,-16,16),332,566);
+        if(p.profession!=='priest')p.y=clamp(p.y+clamp(nearest.y-p.y,-16,16),332,566);
         // The snap happens before the blade exists. Don't sweep the space
         // the preparatory alignment just skipped.
         p.previous.y=p.y;
@@ -1081,7 +1081,12 @@ export class CombatSystem implements CombatPort,Arena {
       const runAttack=!mage&&p.z<=1&&(c.sprint||this.intent.running&&c.x===this.intent.x)&&c.x&&!this.runAttackUsed;
       if(profession&&(mage||p.z<=1&&!runAttack)){
         const index=this.chain%profession.chain.length;
-        const a=this.beginNormal(profession.chain[index],face,index+1,profession.normalArts?.[index]);
+        const move=profession.chain[index];
+        const planted=p.profession==='priest'&&!c.x&&!this.intent.x&&!this.intent.y;
+        const a=this.beginNormal(move,face,index+1,profession.normalArts?.[index]);
+        // Match the actual input edge: movement resumes only while direction
+        // is held, but a neutral J never spends a hidden forward step.
+        if(planted)a.motion={...a.motion,travel:0};
         if(p.statuses.cleanStep>0){a.power=PROFESSION_RULES.normal.cleanStepDamage;p.statuses.cleanStep=0;}
         return;
       }
@@ -1431,7 +1436,7 @@ export class CombatSystem implements CombatPort,Arena {
       }
       if(a.released&&(m.blade||m.shieldStroke||a.spell?.effect==='dash')&&a.previousSweep<1){
         const progress=clamp((a.age-m.startup)/Math.max(.001,m.active),0,1);
-        const previous=Math.max(0,a.previousSweep),delta=a.age-before;
+        const previous=Math.max(m.id==='priest_normal_4'&&a.previousSweep<0?downstrokeCommit(m.id)*.55:0,a.previousSweep),delta=a.age-before;
         const footAt=(fraction:number)=>between(p.previous,p,delta>0?clamp((m.startup+fraction*m.active-before)/delta,0,1):1);
         const hit=skillHit(this,a,this.book),dash=a.spell?.effect==='dash';
         if(m.id==='heel_break')hit.element='physical';
@@ -1785,7 +1790,11 @@ export class CombatSystem implements CombatPort,Arena {
     const feelKey=broke&&hitFeel.break.stopFrames>=hitFeel[base].stopFrames?'break':base;
     const feel=hitFeel[feelKey];
     const finisherDown=swordBody&&!target.elite&&!target.boss&&h.move==='ground_6';
-    const kick=h.dir*knockbackVelocity(finisherDown?(hitFeel.finisher.knockbackPx??0):(feel.knockbackPx??0),STEP,!!target.elite);
+    // The Priest turns the second chain pass inward and lifts almost in place.
+    // Carry the actual body into the falling hammer's own pocket, not forward.
+    const chainPull=impact!=='guard'&&h.move==='priest_normal_2'&&!target.boss&&!target.elite&&!(target.statuses.anchor>0);
+    const rise=impact!=='guard'&&h.move==='priest_normal_3';
+    const kick=h.dir*knockbackVelocity(chainPull?-13:rise?2:finisherDown?(hitFeel.finisher.knockbackPx??0):(feel.knockbackPx??0),STEP,!!target.elite);
     const point=h.point??{x:target.x,y:target.y,z:target.z+57};
     const contact:NonNullable<CombatEvent['data']>={secondary:!!h.secondary,targetVisual:target.visualId,opening,blocked,impact,feel:feelKey,material:def?.material??'flesh'};
     if(outgoing)Object.assign(contact,{counterHit,backAttack,crit,otg,shatter,shock,executionFinale:!!h.sourceAction?.executionFinale});

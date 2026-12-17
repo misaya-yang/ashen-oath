@@ -29,7 +29,7 @@ function session(profession:ProfessionId,foeX=370,attack=120,foeType='ashbone'){
 describe('profession combat',()=>{
   it.each([['paladin',6],['assassin',5],['guardian',4],['priest',4],['elementalist',4]] as const)(
     '%s attacks through its own chain and loops to the opener', (profession,length)=>{
-      const run=session(profession);
+      const run=session(profession,profession==='priest'?343:370);
       try{
         for(let i=0;i<=length;i++){run.tap('KeyJ');run.step(21);}
         const starts=run.events.filter(e=>e.actorId==='player'&&e.phase==='start').map(e=>e.moveId);

@@ -38,7 +38,7 @@ const scores: Record<ProfessionId,Score> = {
   },
   priest:{
     // Circle the censer, pull it back low, lift from the knees, then drive down.
-    chain:[[4,14,0,7],[7,0,1,4],[0,2,11,7],[15,3,8,0]],
+    chain:[[4,14,0,7,0],[7,0,1,4,7],[0,2,11,7,1],[6,3,8,0,15]],
     arts:[[6,8,3],[7,9,1],[5,[10,10,4],7],[4,11,7],[6,12,8],[4,13,7],
       [7,[5,14,1,5,14,1,5,14,1,5],4],[6,[15,15,12,3,6,8,15,12,3,8],7]],
     charge:[6,8,3],channel:[7,6],
@@ -88,6 +88,7 @@ const cells={} as Record<ProfessionId,FrameModel[]>;
 const heavy={} as Record<ProfessionId,Clip>;
 const contactArt=new Map<string,{lead:ReturnType<typeof contactSockets>;head:ReturnType<typeof contactSockets>;follow:ReturnType<typeof contactSockets>} >();
 export const disciplineFollowFrame=.52;
+export const priestHammerDropContact=.34;
 for(const job of Object.values(PROFESSIONS)){
   const id=job.id,score=scores[id];
   // Tuples register foot, visible pixel height, display height, hand and tip.
@@ -103,7 +104,7 @@ for(const job of Object.values(PROFESSIONS)){
   job.chain.forEach((move,i)=>{
     const [draw,contact,follow,settle,load]=score.chain[i];
     cast.set(move.id,{...clip([draw,[contact,follow],settle]),normal:true,load:load===undefined?undefined:frames[load]});
-    contactArt.set(move.id,{lead:contactSockets(frames[draw]),head:contactSockets(frames[contact]),follow:contactSockets(frames[follow])});
+    contactArt.set(move.id,{lead:contactSockets(frames[move.id==='priest_normal_4'?load??draw:draw]),head:contactSockets(frames[contact]),follow:contactSockets(frames[follow])});
   });
   job.skills.forEach((move,i)=>cast.set(move.id,clip(score.arts[i],move.effect==='profession-shield')));
   for(const [move,track] of Object.entries(commonTracks[id]))commonCasts.set(id+'/'+move,clip(track));
@@ -210,7 +211,8 @@ export function skillVaultFrame(actor:ActorViewState):FrameModel|undefined {
     // The outgoing cel is visible before a light-to-light link can open.
     if(action.phase!=='recovery'){
       const u=sinceContact/Math.max(.001,action.active);
-      if(job==='priest'&&action.id==='priest_normal_4'&&u<.30)return track.draw;
+      if(job==='priest'&&action.id==='priest_normal_4'&&u<priestHammerDropContact)return track.load??track.draw;
+      if(job==='priest'&&action.id==='priest_normal_4')return u<.73?track.active[0]:track.active[1];
       return u<disciplineFollowFrame?track.active[0]:track.active[1];
     }
     return sinceContact-action.active<.034?track.active[1]:track.settle;

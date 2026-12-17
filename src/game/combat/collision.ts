@@ -2,14 +2,14 @@ import {PROFESSION_RULES} from '../../data/professions';
 import {guardReaction} from '../animation/guardReaction';
 import type {ActorViewState,BladeContactSweep,Vec3,Direction,ShieldStroke} from '../../shared/types';
 import {bladeKeys,bladeSample} from '../animation/weaponGeometry';
-import {disciplineFollowFrame,professionContactFrames} from '../animation/skillVaultArt';
+import {disciplineFollowFrame,priestHammerDropContact,professionContactFrames} from '../animation/skillVaultArt';
 import type {BladeShape,Motion} from './motions';
 
 type Blade=ReturnType<typeof bladeSample>;
 // The first authored sample holds the overhead load; the next key cuts.
 // Sharing a rig (e.g. riposte) does not make another move use this gate.
 const neutralHeavyCut=bladeKeys('sword_heavy')[1];
-export const downstrokeCommit=(id:string)=>id==='sword_heavy'?neutralHeavyCut:0;
+export const downstrokeCommit=(id:string)=>id==='sword_heavy'?neutralHeavyCut:id==='priest_normal_4'?priestHammerDropContact:0;
 const legacyMoves:Record<BladeShape,string>={cut:'ground_1',back:'ground_2',thrust:'ground_3',rise:'ground_4',wheel:'ground_5',heavy:'sword_heavy',fall:'air_3'};
 /** Legacy preview entry point. Live combat asks for the move's painted pose by id. */
 export function bladeTrace(shape:BladeShape,_reach:number,t:number){return bladeSample(legacyMoves[shape],t);}
@@ -135,17 +135,18 @@ export function meleeContact(m:Motion,face:Direction,e:ActorViewState,from:Vec3,
   if(local&&m.contact==='hammer'){
     // The head and the near side of the hanging chain are separate from a
     // sword. In a downstroke, begin at the hovering iron and sweep to the floor.
-    const down=m.blade==='heavy';
+    const down=m.blade==='heavy',drop=m.id==='priest_normal_4';
+    const hinge=drop?priestHammerDropContact:.46;
     const sample=(u:number)=>{
-      const a=down?(u<.46?local.lead:local.head):local.head;
-      const b=down?(u<.46?local.head:local.follow):local.follow;
-      const t=down?(u<.46?u/.46:(u-.46)/.54):Math.max(0,(u-disciplineFollowFrame)/(1-disciplineFollowFrame));
+      const a=down?(u<hinge?local.lead:local.head):local.head;
+      const b=down?(u<hinge?local.head:local.follow):local.follow;
+      const t=down?(u<hinge?u/hinge:(u-hinge)/(1-hinge)):Math.max(0,(u-disciplineFollowFrame)/(1-disciplineFollowFrame));
       return {x:a.tipX+(b.tipX-a.tipX)*t,z:a.tipZ+(b.tipZ-a.tipZ)*t};
     };
     const p=(u:number,r:Vec3)=>{const s=sample(u);return {x:r.x+face*s.x,y:r.y,z:r.z+s.z};};
     const bounds=body(e),r=m.heavyContact?16:m.blade==='wheel'?18:13;
     // Split a frame spanning the downstroke break so no diagonal cuts its corner.
-    const steps=down&&start<.46&&end>.46?[start,.46,end]:[start,end];
+    const steps=down&&start<hinge&&end>hinge?[start,hinge,end]:[start,end];
     for(let i=1;i<steps.length;i++){
       const root=(u:number)=>end>start?between(from,to,(u-start)/(end-start)):to;
       const a=p(steps[i-1],root(steps[i-1])),b=p(steps[i],root(steps[i]));

@@ -39,9 +39,10 @@ it('hits with the normal’s original holy steel, knife, and chain head; same no
   for(const [job,gap] of [['priest',107],['paladin',114]] as const){
     const r=rehearsal(job,[[400+gap,447]]);
     try{
+      if(job==='priest')r.input.setKey('KeyD',true);
       r.tap('KeyJ');r.step(28);
+      if(job==='priest')r.input.setKey('KeyD',false);
       expect(r.move(job+'_normal_1').some(e=>e.type==='hit'),job).toBe(true);
-      // Force the fix to be a real step instead of unearned reach.
       expect(r.sim.player.x-400).toBeGreaterThan(23);
     }finally{r.dispose();}
   }
@@ -100,5 +101,18 @@ it('the Priest pays for one real sanctuary cleansing, not an automatic buff or r
     p.statuses.burn=2;r.step(50);
     expect(p.statuses.burn).toBeGreaterThan(0);
     expect(r.move('priest_banner').filter(e=>e.type==='zone'&&e.kind==='sanctuary-cleansing')).toHaveLength(1);
+  }finally{r.dispose();}
+});
+
+it('priest keeps both feet planted across four neutral presses but still moves under input',()=>{
+  const r=rehearsal('priest',[[463,447]]);
+  try{
+    for(let i=0;i<4;i++){r.tap('KeyJ');r.step(21);}
+    const starts=r.events.filter(e=>e.type==='action'&&e.phase==='start'&&e.moveId?.startsWith('priest_normal_'));
+    expect(starts.map(e=>e.x)).toEqual([400,400,400,400]);
+    expect(r.sim.player.x).toBe(400);
+    expect(r.events.some(e=>e.type==='hit'&&e.moveId==='priest_normal_1')).toBe(true);
+    r.input.setKey('KeyA',true);r.tap('KeyJ');r.step(20);r.input.setKey('KeyA',false);
+    expect(r.sim.player.x).toBeLessThan(385);
   }finally{r.dispose();}
 });

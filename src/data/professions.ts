@@ -201,7 +201,7 @@ export const PROFESSIONS={
     {health:1.19,attack:.94,speed:.91,reduction:.08},
     [
       ['甩环','wheel',.086,142,.96,{poise:20,recovery:.17,travel:26}],['倒链','back',.092,158,1.08,{travel:14,poise:23}],
-      ['锤上','rise',.102,139,1.18,{launch:305,poise:26}],
+      ['锤上','rise',.102,139,1.18,{launch:202,poise:26}],
       ['落砧','heavy',.183,174,1.61,{travel:20,poise:52,knock:192,slam:true,heavyContact:true}]
     ],[
       ['quake','裂殿之锤','重锤击倒近敌，地裂继续向前分两段推进。','profession-quake',{style:'quake-fronts',element:'physical',power:1.85,radius:172,poiseDamage:48,cooldown:5}],
