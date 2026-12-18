@@ -15,6 +15,7 @@ import {resultRoutes} from './resultRoutes';
 import {vaultClearForResult,vaultClearMetrics} from '../domain/vaultClearRecords';
 import {VaultClearSheet,vaultClearTime} from './VaultClearSheet';
 import './chapter-witness.css';
+import {rescuedThisRun} from '../domain/homecoming';
 import {vaultEnding} from './journeyStory';
 
 const column:CSSProperties={display:'flex',flexDirection:'column',overflow:'hidden'};
@@ -41,6 +42,7 @@ export function Results({view}:{view:UiState}){
  const pickedDiff=retryDiff??c.state.run?.difficulty??c.state.difficulty;
  const d=c.currentDungeon()!,q=content.quests[r.mission],won=r.reason==='victory',paths=resultRoutes(c,r);
  const witness=c.chapterWitness();
+ const rescue=won&&c.state.run&&rescuedThisRun(c.state.run);
  const ending=won?vaultEnding(c.state.run,d.boss):undefined;
  const newArts=newWeaveMilestones(r.entryLevel,r.level);
  const trial=c.isRootImprintTrialReceipt();
@@ -72,6 +74,7 @@ export function Results({view}:{view:UiState}){
    {!trial&&<span className="result-grade" data-outcome={r.reason}>{r.grade}</span>}
    {witness&&<p className="chapter-witness">{witness.detail}</p>}
    <p className="result-message">{r.delve?<>{r.delve.mode==='endless'?'已抵达第 '+r.delve.wave+' 波。':r.delveScore!==undefined?'每日积分 '+r.delveScore+'。':''}本次带回 {recovered.length} 件遗物。{c.state.run?.events.autoSalvaged?'行囊装满后，额外遗物已分解为材料。':'强化材料已收入行囊。'}</>:rootReplay?replayMessage:won?(c.questText(q.id)||q.report):trial?<>这趟只打了拾炭小径，收获照留，不计再次通关。<br/><span data-root-trial-record={used?'used':'unused'}>{trialOutcome}</span></>:'已获得的经验、烬魂与物品全部保留。回城整备或重开远征，由你决定。'}</p>
+   {rescue&&<p className="passage-answered" data-safe-return={rescue.id}>{rescue.outcome}</p>}
    <KeepsakeReturnHint state={c.state} result={r}/>
    {spoils}
    {vaultRecord&&<VaultClearSheet state={c.state} result={r} record={vaultRecord}/>}

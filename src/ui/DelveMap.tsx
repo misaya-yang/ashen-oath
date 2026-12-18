@@ -1,3 +1,5 @@
+import {MapOrder} from './Homecoming';
+import {VAULT_ID} from '../data/delves';
 import {useState} from 'react';
 import {content} from '../data/content';
 import {DELVE_BALANCE,DELVE_MODES,getDailyDelve,type DelveMode,type DelveRecords} from '../data/delves';
@@ -73,6 +75,7 @@ export function DelveMap({difficulty,setDifficulty,records,native=false}:{
       </div>
       <div className="mission-note"><small>地窟遗物</small><b>两件激活 · 四件强化</b><p>靠近烛匣或祭坛{native?'点「交互」':'按交互键'}。回城后可以穿戴和强化遗物。</p></div>
     </>}
+    {c&&<MapOrder s={c.state} dungeon={VAULT_ID} mode={mode}/>}
     <div className="mission-note" style={{marginTop:8}}>
      <small>秘境增幅印记（最多选 3 枚 · 当前 {mods.length}/3）</small>
      <div className="delve-modifiers">{DELVE_MODIFIERS.map(m=>{

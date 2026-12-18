@@ -5,6 +5,7 @@ import {XIAOHE_CHARM_ID} from '../data/prologue';
 import {expeditionSurvey,surveyAtDeparture} from '../data/expeditionSurvey';
 import {CLOTH_WALKED,whiteClothDelivered,whiteClothEligible,whiteClothEpilogue} from '../data/whiteClothPassage';
 import type {Campaign} from './Campaign';
+import {CREW,sentKey,homeKey,townPassage,homeGuests,incomingWord} from './homecoming';
 import {keepsakeDesk} from './townKeepsakes';
 
 const homeCalls:Record<string,string>={
@@ -39,8 +40,11 @@ function nextJob(c:Campaign,host:string){
 
 /** The nearby speaker is the same desk E will open. A request to hand over a
  * keepsake is never made if it is spent, the reward won't fit or we are too far. */
-export function residentCall(c:Campaign,id:string){
+export function residentCall(c:Campaign,id:string,vault=false){
   const s=c.state,job=s.profession??s.classId;
+  const visitor=townPassage(s,vault);
+  if(visitor?.id==='vault'&&id==='keeper')return s.flags[homeKey(visitor)]?'岑石把最后一块铜牌也翻过来了。':'去钟架边看看，岑石还有人没等到。';
+  if(id===CREW)return visitor?s.flags[homeKey(visitor)]?'他们到家了，过来看看。':s.flags[sentKey(visitor)]?'说好了，我在前面等你。':visitor.arrival:'听见归营钟了吗？';
   if(id==='xiaohe'){
     if(c.seventhLampHome())return '七盏窗灯都亮啦！夜里终于不怕黑了。';
     if((s.affinity?.xiaohe||0)>=7)return '只要你在守火庭，我就什么都不怕！';
@@ -52,10 +56,14 @@ export function residentCall(c:Campaign,id:string){
   if(report){
     if(report.id==='q1')return c.seventhLampHome()?'第七盏灯亮了！根誓印呢？':'根誓印带回来了？';
     if(report.id==='q2'&&c.bellRollRecovered())return '原页也在？快给我看看。';
+    if(incomingWord(s,report.id))return '我听见了，跟你回来的还有脚步声。';
+    if(visitor?.id===report.id)return '回来就好，我等你说说路上的事。';
     return '「'+report.title+'」有消息了？';
   }
   const desk=keepsakeDesk(s,id);
   if(desk?.canGive)return '那枚'+content.items[desk.e.material].name+'，能让我看看吗？';
+  const arrival=homeGuests(s).find(g=>g.desk===id);
+  if(arrival)return arrival.call;
   if(id==='mentor')return coachCalls[job];
   const q=nextJob(c,id);
   if(q){

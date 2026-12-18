@@ -1,5 +1,6 @@
 import './polish.css';
 import {createPortal} from 'react-dom';
+import {HomecomingCall,signalObjective} from './Homecoming';
 import {roomEvidence} from './journeyStory';
 import {Ailments,BossHealth,BuffReadout,TargetReadout} from './EncounterReadout';
 import {memo,useEffect,useLayoutEffect,useRef,useState} from 'react';
@@ -268,7 +269,7 @@ export function HUD({view,nativeCombat=false,storyAbove=false}:{view:UiState;nat
  const lessonTitle=nextLesson?.id==='move'&&r?'移动并调整站位':nextLesson?.id==='result'&&r?(r.chief?'击败首领，带回誓印':'清场后进入下一间'):nextLesson?.title;
  const battle=view.scene==='Dungeon'||view.scene==='Training';
  const low=battle&&!p.dead&&p.maxHp>0&&p.hp<p.maxHp*.25;
- const objective=learnedJ??trialHint??(firstSkills.length?'开局 · '+firstSkills.map(a=>a.key+' '+a.use).join(' / '):task);
+ const objective=signalObjective(s,nativeCombat)??learnedJ??trialHint??(firstSkills.length?'开局 · '+firstSkills.map(a=>a.key+' '+a.use).join(' / '):task);
  const tutorial=<p>{learnedJ?<span data-first-light={view.groundLesson}>{learnedJ}</span>:firstSkills.length>0?<span className="opening-read" data-opening-read={s.classId}>
    <strong>开局招式</strong>
    {firstSkills.map(({id,key,use})=><span data-opening-skill={id} key={id}>
@@ -279,6 +280,7 @@ export function HUD({view,nativeCombat=false,storyAbove=false}:{view:UiState;nat
  const canForge=!battle&&!!runtime.campaign&&s.runes>=runtime.campaign.forgeCost('weapon');
  const locationTitle=<div className="location-title"><small>{d?.name||content.towns[s.town].district}</small><h2>{place}</h2></div>;
  return <div className="hud" data-battle={battle||undefined} data-low-health={low||undefined} data-soft-flash={s.settings.reducedFlash||undefined}>
+  {townGuide&&<HomecomingCall view={view} above={storyAbove}/>}
   {low&&<div className="danger-vignette" aria-label="生命低于四分之一"/>}
   {battle&&view.combat&&!boss&&<TargetReadout combat={view.combat}/>}
   <VaultDraft view={view} native={nativeCombat}/>

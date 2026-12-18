@@ -1,3 +1,4 @@
+import {MapOrder} from './Homecoming';
 import {DelveMap} from './DelveMap';
 import {useEffect,useRef,useState} from 'react';
 import {content} from '../data/content';
@@ -52,7 +53,7 @@ export function WorldMap({view,native=false}:{view:UiState;native?:boolean}){
     <div className="dungeon-scroll">
     <img className="region-art" src={asset('bg-'+d.region+'-hd.webp')} alt={region.name}/>
     <span className="eyebrow">{region.act} / {d.side?'支线远征':'主线远征'}</span>
-    <h2>{d.name}</h2>
+    <h2>{d.name}</h2><MapOrder s={state} dungeon={d.id}/>
     {brief?<div className="mission-note" aria-label="支路近况"><b>{brief.title}</b><p>{brief.detail}</p></div>:<p>{d.hook}</p>}
     <dl><div><dt>推荐誓阶</dt><dd>Lv.{d.level}</dd></div><div><dt>房间</dt><dd>{d.rooms.length} 间{itinerary==='hunt'?' ＋ 1 间追猎':survey?' ＋ 2 间调查支路':d.rooms.some(r=>r.optional)?' · 可选支路':' · 事件与战斗'}</dd></div><div><dt>驻地</dt><dd>{content.towns[d.town].name}</dd></div><div><dt>首次寻获</dt><dd>{content.items[d.firstItem]?.name}{state.claims['first:'+d.id]?'（已领）':''}</dd></div></dl>
     {itinerary==='hunt'&&hunt&&huntGate&&<div className="mission-note" aria-label="回程追猎"><small>回程追猎 · 可选</small><b>{hunt.title}</b><p>在{huntGate.name}走下门。{hunt.cue}</p><p>清敌后拆匣取{content.items[d.salvage].name} ×{state.claims[huntClaim(d.id)]?1:2}，或直接进首领房。</p></div>}

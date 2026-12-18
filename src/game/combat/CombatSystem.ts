@@ -1,3 +1,4 @@
+import type {Relief} from '../../domain/homecoming';
 import {awakeningMotion} from './AwakeningMotion';
 import {skillCooldown} from '../../domain/skillCooldown';
 import {StyleRank} from './StyleRank';
@@ -237,6 +238,36 @@ export class CombatSystem implements CombatPort,Arena {
     p.stamina+=gain;p.cooldowns.quickItem=1.5;
     this.emit('message',{...foot(p),actorId:p.uid,kind:'pickup',text:'速服绿叶 · 气力 +'+gain});
     return true;
+  }
+  // A signal is spent by the expedition before this effect runs. It changes
+  // the current fight without creating kills, items or cooldown resets.
+  supportCrew(aid:Relief,x:number,y:number){
+    const p=this.player;
+    const caught:ActorViewState[]=[];
+    if(p.dead||this.stopped)return caught;
+    if(aid==='triage'){
+      const amount=Math.min(p.maxHp-p.hp,Math.round(p.maxHp*.2));
+      p.hp+=amount;
+      if(amount)this.emit('heal',{...foot(p),actorId:p.uid,amount,text:'战地救护 +'+amount});
+    }else if(aid==='rally'){
+      p.statuses.ward=Math.max(p.statuses.ward||0,Math.round(p.maxHp*.26));
+      p.statuses.wardTime=Math.max(p.statuses.wardTime||0,6);
+    }else for(const foe of this.enemies){
+      if(foe.dead||foe.boss||foe.statuses.anchor||foe.invulnerable>0||foe.statuses.bossCollapse>0)continue;
+      const distance=Math.hypot(foe.x-x,(foe.y-y)*1.45);
+      if(distance>(aid==='haul'?500:375))continue;
+      this.foes.interrupt(foe);pose(foe,'hurt');
+      foe.stagger=Math.max(foe.stagger,aid==='peal'?1.75:.87);
+      if(aid==='haul'){
+        // The fixed-step drag dissipates this impulse over the haul.
+        // A follow-up can launch or strike the target while it is moving.
+        caught.push(foe);
+        foe.vx=(x-foe.x)*5.55;foe.vy=(y-foe.y)*5.55;
+      }else if(aid==='vent'&&!foe.elite)foe.vz=490;
+      else if(aid==='light')foe.vx=direction(foe.x-x,p.dir)*640;
+    }
+    if(aid!=='rally'&&aid!=='triage')this.emit('shake',{x,y,z:0,actorId:p.uid,amount:aid==='vent'?6:3,duration:.14});
+    return caught;
   }
   grantPickup(kind:'heal'|'energy'|'haste'):void{
     const p=this.player;if(p.dead)return;

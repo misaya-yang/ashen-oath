@@ -287,7 +287,7 @@ class Runtime {
    c.state.run?.id!==r.runId||c.state.run.dungeon!==r.dungeon||!c.canEnter(r.dungeon))return false;
   this.openPanel('skills','retry-prep');return true;
  }
- returnTown(){if(this.canLeaveResults()&&this.campaign?.returnTown()){this.view.screen='play';this.navigate('Town');}}
+ returnTown(){if(this.canLeaveResults()&&this.campaign?.returnTown()){this.view.toast=null;this.view.screen='play';this.navigate('Town');}}
  retry(difficulty?:Difficulty,itinerary?:StoryItinerary,patrol?:0|1|2){if(this.canLeaveResults()&&this.campaign?.retryRun(difficulty,itinerary,patrol)){this.view.screen='play';this.navigate('Dungeon');}}
  canFinishRootImprintTrial(){
   const panel=this.view.panels.at(-1);
@@ -300,7 +300,10 @@ class Runtime {
   const result=kind?this.campaign?.finishRootImprintTrial():this.campaign?.finishRun('retreat');
   if(result){this.view.screen='results';this.navigate('Results');}
  }
- openPanel(kind:PanelKind,subject?:string){this.sceneBridge?.checkpoint();this.presentPanel(kind,subject);}
+ openPanel(kind:PanelKind,subject?:string){
+  if(kind==='dialogue')this.view.toast=null;
+  this.sceneBridge?.checkpoint();this.presentPanel(kind,subject);
+ }
  private presentPanel(kind:PanelKind,subject?:string){this.clearWardCues();const panel={id:++this.panelSerial,kind,subject};this.view.panels.push(panel);this.pause.add('panel:'+panel.id);this.input?.clear();this.publish();}
  closePanel(){const old=this.view.panels.pop();if(old)this.pause.remove('panel:'+old.id);this.input?.clear();this.publish();}
  clearPanels(throughDoor=false){

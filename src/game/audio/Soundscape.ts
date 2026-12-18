@@ -1,3 +1,4 @@
+import type {Relief} from '../../domain/homecoming';
 import {levelOf} from '../../shared/audioMix';
 import type {BellTone} from '../../data/bellScore';
 import {ImpactSamples} from './ImpactSamples';
@@ -186,6 +187,24 @@ export class Soundscape{
       this.rustle(2100,260,.28,.26,1.1);
       this.note(148,46,.32,.20,'triangle');
       [523.25,659.25,783.99,1046.5].forEach((f,i)=>this.note(f,f*1.005,.52,.075,'sine',.10+i*.065));
+    }
+  }
+  crewCue(aid:Relief):void{
+    if(this.muted||this.sfxLevel<=0||!this.ready())return;
+    if(aid==='peal'||aid==='light'){
+      this.ringBell(aid==='peal'?'high':'low');
+      this.note(563,558,.44,.083,'sine',.18);
+      this.note(840,831,.46,.055,'sine',.25);
+    }else if(aid==='haul'){
+      this.rustle(390,1650,.24,.11,1.6);
+      for(let i=0;i<4;i++)this.note(547+i*80,177,.068,.092,'triangle',i*.051);
+      this.note(122,51,.18,.14,'sine',.21);
+    }else if(aid==='vent'){
+      this.rustle(4520,1030,.48,.17,.91);
+      this.note(82,35,.19,.17,'triangle');
+    }else{
+      const chord=aid==='triage'?[330,494,659]:[196,392,588];
+      chord.forEach((pitch,i)=>this.note(pitch,pitch*1.01,.41,.075,'sine',.053*i));
     }
   }
   ringBell(tone:BellTone):void{

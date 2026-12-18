@@ -3,6 +3,7 @@ import {districtCombat,flankingReserve,marchingChief} from '../data/regionalEnco
 import {districtFoes,withDistrictRoster,REGIONAL_CHART,SLING,SOUNDING,CARE,FIELD_MED,ROPE_COPY,type DistrictService} from '../data/districtRoster';
 import {districtStation,townForgeBonus} from '../data/districtDesks';
 import {CLOTH_CHART,CLOTH_WORD,CLOTH_WALKED,whiteClothBrief,whiteClothDelivered,whiteClothEligible,whiteClothEpilogue,withWhiteClothStair} from '../data/whiteClothPassage';
+import {crewPosition,signalPosition,fieldKey,fieldTask,homeKey,rescuedThisRun,sentKey,errandAtPost,workOrders} from './homecoming';
 import {giveKeepsake} from './townKeepsakes';
 import {acceptsSkill,migrateSkillSlots} from './skillSlots';
 import {setArtWeave} from './artWeave';
@@ -220,6 +221,32 @@ export class Campaign {
   seventhLampRescuedInRun():boolean{
     const r=this.state.run;return r?.dungeon===lampDungeon&&!!r.events[lampObject]&&!!r.events.escorted;
   }
+  dispatchCrew(id:string,vault=false):boolean{
+    const s=this.state,p=errandAtPost(s,id,vault),pos=s.townPosition;
+    if(s.route!=='town'||!p?.target||s.flags[sentKey(p)]||s.flags[homeKey(p)]||
+      !(Math.hypot(pos.x-crewPosition.x,(pos.y-crewPosition.y)*1.35)<=115))return false;
+    s.flags[sentKey(p)]=true;this.commit();return true;
+  }
+  fulfillOrder(desk:string,id:string):boolean{
+    const s=this.state;
+    if(s.route!=='town'||!s.gear)return false;
+    const q=workOrders(s,desk).find(order=>order.id===id);
+    const pos=this.currentTown().peoplePositions[desk],m=s.gear.materials;
+    if(!pos||!q||q.locked||q.claimed||!(m[q.stock]>=q.amount)||
+        !(Math.hypot(pos.x-s.townPosition.x,(pos.y-s.townPosition.y)*1.35)<=125)||
+        !creditRunes(s,-q.cost))return false;
+    s.claims[q.id]=true;
+    s.gear={...s.gear,materials:{...m,[q.stock]:m[q.stock]-q.amount}};
+    s.codexShards=(s.codexShards??0)+1;
+    this.commit();return true;
+  }
+  signalCrew(position:{x:number;y:number;hp:number}){
+    const s=this.state,r=s.run,p=fieldTask(s,r);
+    if(!r||s.route!=='dungeon'||!p||r.events[fieldKey(p)]||r.events[LAST_BLAST]||!(position.hp>0)||
+       !(Math.hypot(position.x-signalPosition.x,(position.y-signalPosition.y)*1.5)<=115))return;
+    // Record only the signal here. A retreat never brings the missing people home.
+    r.events[fieldKey(p)]=true;this.commit();return p;
+  }
   currentRoomTactic(){const r=this.state.run;return r?chartedTactic(r.dungeon,r.room,r.events):undefined;}
   currentRoom(){
     const d=this.currentDungeon();
@@ -370,6 +397,9 @@ export class Campaign {
   travelTown(id:string):boolean{
     if(this.state.route!=='town'||!this.townUnlocked(id))return false;
     this.state.town=id;this.state.townPosition={...content.towns[id].spawn};
+    if(id==='sanctuary'&&(this.seventhLampHome()||this.state.flags.prologueRescued)){
+      this.state.townPosition.x=this.currentTown().peoplePositions.keeper.x+60;
+    }
     if(!this.state.visitedTowns.includes(id))this.state.visitedTowns.push(id);this.commit();return true;
   }
   atQuestDesk(q:QuestDefinition,_delivery=false,host?:string):boolean{
@@ -853,6 +883,8 @@ export class Campaign {
       bonusRunes=victory?Math.round(d.firstXP*(first?.65:.33)):0;
     if(victory){
       if(st.claims['settled:'+r.id])return st.result;
+      const rescued=rescuedThisRun(r);
+      if(rescued&&st.flags[sentKey(rescued)]===true)st.flags[homeKey(rescued)]=true;
       st.claims['settled:'+r.id]=true;st.clears[d.id]=(st.clears[d.id]||0)+1;
       creditXP(st,bonusXP,r.earned);creditRunes(st,bonusRunes,r.earned);
       if(first){st.claims['first:'+d.id]=true;creditItem(st,d.firstItem,1,r.earned);}
@@ -883,6 +915,8 @@ export class Campaign {
     const daily=delve.mode==='daily'&&victory?delve:undefined;
     const delveScore=daily?scoreDelve({...r,kills:Object.values(r.slain).reduce((total,room)=>total+room.filter(uid=>!isDelveReserveId(uid)).length,0)}):undefined;
     if(victory){
+      const rescued=rescuedThisRun(r);
+      if(rescued&&st.flags[sentKey(rescued)]===true)st.flags[homeKey(rescued)]=true;
       if(delve.mode==='dungeon')st.vaultPatrolClears=(st.vaultPatrolClears??0)+1;
       if(first)st.claims['first:'+d.id]=true;
       st.clears[d.id]=(st.clears[d.id]||0)+1;
@@ -912,7 +946,7 @@ export class Campaign {
     const pos=quest?town.peoplePositions[quest.host]??town.spawn:town.spawn;
     // After the rescue, Xiaohe stands just left of the Keeper. The old
     // return point was closer to the child than to the quest hand-in.
-    const deskOffset=quest?.id===lampQuest&&this.seventhLampHome()?16:48;
+    const deskOffset=r.origin==='sanctuary'&&quest?.host==='keeper'&&(this.seventhLampHome()||st.flags.prologueRescued)?-60:48;
     st.town=r.origin;st.townPosition={x:pos.x-(quest?deskOffset:0),y:pos.y};
     if(!st.visitedTowns.includes(st.town))st.visitedTowns.push(st.town);
   }

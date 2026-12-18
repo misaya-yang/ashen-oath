@@ -1,4 +1,6 @@
 import type {CampaignState,Expedition} from '../domain/types';
+import {fieldPassage,fieldKey,roomName} from '../domain/homecoming';
+import {content} from '../data/content';
 import {draftedBoons,partnerOf,VAULT_BOONS} from '../data/vaultBoons';
 
 // Read the actual route, not the room's position in the chapter. A detour may
@@ -78,6 +80,11 @@ export function roomEvidence(s:CampaignState,boss?:string):Evidence|undefined{
    case 'vault-6':return clue('提灯人的喊声',captor.warning);
   }
   return;
+ }
+ const errand=fieldPassage(s,dungeon);
+ const here=content.dungeons[dungeon]?.rooms.find(r=>r.key===room);
+ if(errand&&here?.exits.includes(errand.room)&&!events[fieldKey(errand)]){
+  return clue(errand.title,errand.speaker+'在'+roomName(errand)+'等你。跟着「接应」门牌走，'+errand.action+'。');
  }
  if(dungeon==='rootcourt'){
   if(s.flags.seventhLampHome)return;

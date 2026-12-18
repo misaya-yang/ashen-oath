@@ -87,6 +87,7 @@ function inventory(){
   }
   for(const id of ['grave','root','column','waterside','grace','fence'])scalar('prop:'+id,'prop-'+id+'.png');
   for(const id of ['cage','desk','banner','wheel'])scalar('prop:'+id,'world/prop-'+id+'.webp');
+  scalar("prop:return-light","world/return-light.webp");
   const sealDesk=scalar('prop:lead-seal-desk','world/lead-seal-desk.webp');
   const openDesk=scalar('prop:lead-seal-desk-open','world/lead-seal-desk-open.webp');
   assert.deepEqual([openDesk.width,openDesk.height],[sealDesk.width,sealDesk.height],'铅封工作台开闭尺寸必须一致');

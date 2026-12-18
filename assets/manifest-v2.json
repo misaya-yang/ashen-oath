@@ -4043,6 +4043,16 @@
       "height": 282
     },
     {
+      "key": "prop:return-light",
+      "path": "assets/world/return-light.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 205106,
+      "sha256": "2c55097157bc49456e755806435a009fd6780baf4d10366c6d015eaa7f308747",
+      "width": 800,
+      "height": 800
+    },
+    {
       "key": "prop:root",
       "path": "assets/prop-root.png",
       "consumer": "phaser",

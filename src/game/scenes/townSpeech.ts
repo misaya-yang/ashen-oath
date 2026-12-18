@@ -7,6 +7,7 @@ type Speaker={interaction:{id:string};label:{x:number;y:number}};
  * can still get a reply while the player remains at the same window. When the
  * player idles away from every NPC, a nearby resident occasionally speaks. */
 export class TownSpeech {
+  constructor(private vault=false){}
   private speaker?:Speaker;
   private revision=-1;
   private since=0;
@@ -32,7 +33,7 @@ export class TownSpeech {
         const visible=candidates.filter(s=>s.label.x>left+70&&s.label.x<right-70);
         const pool=visible.length?visible:candidates;
         const pick=pool[this.ambientIndex++%pool.length];
-        const line=residentCall(c,pick.interaction.id);
+        const line=residentCall(c,pick.interaction.id,this.vault);
         this.lastAmbient=now;
         if(line){
           this.speaker=pick;this.ambientMode=true;this.line=line;this.since=now;
@@ -45,7 +46,7 @@ export class TownSpeech {
       if(now-this.since<.15)return;
       if(this.revision!==c.state.revision){
         this.revision=c.state.revision;
-        const line=residentCall(c,this.speaker.interaction.id);
+        const line=residentCall(c,this.speaker.interaction.id,this.vault);
         if(line!==this.line){
           this.clear();this.line=line;this.since=now-.15;
           if(line)this.plate=this.draw(scene,line);
