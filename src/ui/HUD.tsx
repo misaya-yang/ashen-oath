@@ -195,6 +195,7 @@ export function HUD({view,nativeCombat=false,storyAbove=false}:{view:UiState;nat
  const inTownTask=runtime.isVaultSession?(nativeCombat?'暮灯整备营地 · 打开「舆图」再探地窟':'暮灯整备营地 · 按 Tab 再次深入地窟'):firstTown?(nativeCombat?'走到璃灯身边，点「交互」接委托':'走到璃灯身边，按 '+label('interact')+' 接委托'):!q?'向璃灯决定最后的誓言':mission==='active'?(nativeCombat?'点「舆图」选择 ':'按 Tab 选择 ')+content.dungeons[q.dungeon].name
   :q.town!==s.town?'舆图 → '+content.towns[q.town].name+' · 找'+contact+missionAction:'向 '+contact+' '+missionAction;
  const encounter=view.combat?.encounter,awaiting=encounter?.nextIn!==null&&encounter?.nextIn!==undefined;
+ const roomClear=!!r&&!remaining&&!awaiting&&!!runtime.campaign?.roomClear();
  const huntFork=!!r?.exits.includes(HUNT_ROOM);
  const surveyFork=!!r?.exits.includes(SURVEY_ROOMS[0]);
  const surveying=!!r&&isSurveyRoom(r.key);
@@ -279,7 +280,7 @@ export function HUD({view,nativeCombat=false,storyAbove=false}:{view:UiState;nat
  const availSp=s.profession?runtime.campaign?.professionSp()??0:book.points;
  const canForge=!battle&&!!runtime.campaign&&s.runes>=runtime.campaign.forgeCost('weapon');
  const locationTitle=<div className="location-title"><small>{d?.name||content.towns[s.town].district}</small><h2>{place}</h2></div>;
- return <div className="hud" data-battle={battle||undefined} data-low-health={low||undefined} data-soft-flash={s.settings.reducedFlash||undefined}>
+ return <div className="hud" data-battle={battle||undefined} data-exits={roomClear&&!!r?.exits.length||undefined} data-low-health={low||undefined} data-soft-flash={s.settings.reducedFlash||undefined}>
   {townGuide&&<HomecomingCall view={view} above={storyAbove}/>}
   {low&&<div className="danger-vignette" aria-label="生命低于四分之一"/>}
   {battle&&view.combat&&!boss&&<TargetReadout combat={view.combat}/>}
@@ -294,11 +295,11 @@ export function HUD({view,nativeCombat=false,storyAbove=false}:{view:UiState;nat
    {townGuide&&<button type="button" className="ivra-hud-button" data-lamplighter-hud onClick={()=>{if(!runtime.transitioning)runtime.openPanel('dialogue','ivra');}}>问伊芙拉</button>}
    {rootTrial&&<button type="button" className="root-trial-exit" data-root-trial="hud" onClick={()=>runtime.retreat('root-imprint-trial')}>结束试印 · 保留收获</button>}
    {r?.sceneId===PROLOGUE_SCENE_ID&&view.prologueStep===undefined&&<button type="button" className="prologue-skip-btn" data-prologue-skip onClick={()=>runtime.finishPrologue(false)}>跳过序章 → 守火庭</button>}</section>
-   {battle&&!view.training&&d&&s.run&&<Minimap dungeon={d} run={s.run} clear={!remaining&&!awaiting&&!!runtime.campaign?.roomClear()}/>}
+   {battle&&!view.training&&d&&s.run&&<Minimap dungeon={d} run={s.run} clear={roomClear}/>}
    <DungeonBanners
      inDungeon={battle&&!view.training&&!!r&&!!s.run}
      roomKey={s.run?`${s.run.id}:${s.run.room}`:''}
-     clear={!remaining&&!awaiting&&!!runtime.campaign?.roomClear()}
+     clear={roomClear}
      storyAbove={storyAbove} storyTitle={story?.title} storyLine={story?.line}
      isChief={!!r?.chief}
      hasExits={(r?.exits.length??0)>0}

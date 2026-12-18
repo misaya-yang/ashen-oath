@@ -892,3 +892,11 @@ body>.room-evidence strong::before,body>.room-evidence strong::after{width:28px}
  .room-evidence span{font-size:22px}
 }
 @media(prefers-reduced-motion:reduce){.hud .room-evidence{animation:none}}
+
+/* Keep both exit signs readable while the previous combo ticks down. */
+.ui-root .hud[data-battle][data-exits]:not(:has(.vault-draft)) .combo-counter{
+ left:36px;right:auto;top:169px;transform-origin:top left;scale:.78;
+}
+.ui-root:has(.hud[data-battle] .room-evidence):has(.interact-hint):not(:has(.vault-draft)) > .toast[role="status"]:not(.toast-menu){
+ bottom:211px;top:auto;
+}
