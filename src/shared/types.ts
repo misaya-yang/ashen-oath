@@ -57,6 +57,8 @@ export type EnemyMaterial = 'flesh' | 'bone' | 'wood' | 'metal' | 'spirit';
 export type EnemyRole = 'melee' | 'shield' | 'ranged' | 'caster' | 'charger' | 'flier' | 'boss';
 export type EnemyAffix = 'plated' | 'rabid' | 'swift' | 'echo' | 'aegis_aura' | 'snare_chain' | 'rebound_shell' | 'cinder_martyr' | 'tether_twin';
 export interface EnemyDefinition {
+ drilled?:boolean;
+ command?:'ashes'|'bond'|'iron';
  formationRole?:'vanguard'|'outrider'|'skirmisher'|'hunter'|'interceptor';
  windupCue?:'powder'|'lantern'|'shield'|'rush'|'boss';
  affixes?:readonly [EnemyAffix,EnemyAffix];
@@ -84,6 +86,7 @@ export interface ActionView {
 export interface ActorViewState extends Vec3 {
  enemyRole?:EnemyRole;
  windupCue?:EnemyDefinition['windupCue'];
+ command?:EnemyDefinition['command'];
  affixes?:EnemyDefinition['affixes'];
  phaseName?:string;
  uid: string; definitionId: string; visualId: string; team: 'player' | 'enemy'; classId?: ClassId; profession?: ProfessionId;

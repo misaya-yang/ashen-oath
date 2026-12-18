@@ -1,3 +1,7 @@
+import {linkFor} from '../data/links';
+import {HUNTS} from '../data/hunts';
+import {GEAR_SET_IDS} from '../data/gearConfig';
+import {setNameplate} from '../domain/attunement';
 import './polish.css';
 import {createPortal} from 'react-dom';
 import {HomecomingCall,signalObjective} from './Homecoming';
@@ -176,17 +180,23 @@ export function HUD({view,nativeCombat=false,storyAbove=false}:{view:UiState;nat
  const status=p.statuses;
  const seconds=(v:number)=>(Math.ceil(v*10)/10).toFixed(1)+' s';
  const risk=status.shieldAway>0||status.professionFury>0;
+ const link=linkFor(s.profession??s.classId);
+ const hunt=s.run?.delve?.mode==='dungeon'?s.run.delve.hunt:undefined;
  const combatStatus=p.dead?null:
    status.riposte>0?(nativeCombat?'轻击反击':label('light')+' 反击')+' · '+seconds(status.riposte):
    status.shieldAway>0?'飞盾在外 · 徒手':
    status.professionFury>0?'狂化 '+seconds(status.professionFury)+' · 承伤 +'+Math.round((PROFESSION_RULES.fury.vulnerability-1)*100)+'%':
+   status.linkWindow>0&&status.linkCount===2&&link?link.name+' · 接技能':
+   status.setPulse>0?setNameplate[GEAR_SET_IDS[status.setIndex]].title:
+   status.hearthWindow>0&&status.hearthStacks>0?'炉火 '+status.hearthStacks+' / 3':
+   status.pairPulse>0?'双契回能':
    status.stealth>0?(status.veilSpent?'潜行':'潜行 · 伏击就绪')+' '+seconds(status.stealth):
    status.professionBlessing>0?'誓旗庇护':
    s.profession&&status.wardTime>0&&status.ward>0?'护盾 '+Math.ceil(status.ward)+' · '+seconds(status.wardTime):null;
  const d=runtime.campaign?.currentDungeon(),r=runtime.campaign?.currentRoom(),q=runtime.campaign?.trackedMission(),book=s.books[s.classId];
  const remaining=view.combat?.enemies.filter(e=>!e.dead).length||0;
  const story=!remaining&&!view.training&&r&&!r.chief&&r.exits.length?roomEvidence(s,d?.boss):undefined;
- const place=view.training?'试剑庭':r?.name||(runtime.isVaultSession?'暮灯整备营地':content.towns[s.town].name);
+ const place=hunt&&r?HUNTS[hunt.rule].title+' '+hunt.tier+' · '+r.name:view.training?'试剑庭':r?.name||(runtime.isVaultSession?'暮灯整备营地':content.towns[s.town].name);
  const firstClothLead=!s.profession&&d?.id==='rootcourt'&&r?.key==='path'&&s.quests.q1==='active'&&!s.clears.rootcourt;
  const mission=q?runtime.campaign?.missionStatus(q.id):null,contact=q?townResidentName(q.town,q.host):'';
  const townGuide=!view.training&&view.scene==='Town'&&s.route==='town'&&content.towns[s.town].people.includes('ivra');

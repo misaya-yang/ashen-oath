@@ -3,6 +3,7 @@ import {migrateSkillSlots} from '../domain/skillSlots';
 import {isProfession,repairProfessionBar,validBar} from '../domain/professionBars';
 import {PROFESSIONS} from '../data/professions';
 import {findAdvancedOrPassive} from '../data/advancedArts';
+import {MAX_HUNT} from '../data/hunts';
 import {normalizeGear} from '../domain/gear';
 import {combatBalance} from '../data/combatBalance';
 import {HUNT_EDITION,storyRoute,unlockedHunt} from '../data/returnHunts';
@@ -209,10 +210,16 @@ export function restoreCampaign(raw2:unknown,raw1:unknown):CampaignState|null{
   if(typeof settings.autoPot==='boolean')st.settings.autoPot=settings.autoPot;
   const rawRun=obj(legacy?j.run:o.run);st.run=readRun(st,rawRun,legacy);
   const delveRecords=!legacy?readDelveRecords(o.delveRecords):undefined;
+  if(v2&&integer(o.huntBest)>0)st.huntBest=Math.min(MAX_HUNT,integer(o.huntBest));
+  if(v2&&integer(o.huntSeals)>0)st.huntSeals=Math.min(99999,integer(o.huntSeals));
   if(integer(o.vaultPatrolClears)>0)st.vaultPatrolClears=integer(o.vaultPatrolClears);
   if(delveRecords)st.delveRecords=delveRecords;
   const vaultClearRecords=v2?readVaultClearRecords(o.vaultClearRecords):undefined;
   if(vaultClearRecords)st.vaultClearRecords=vaultClearRecords;
+  if(v2&&o.huntRecords)for(let tier=1;tier<=MAX_HUNT;tier++){
+    const records=readVaultClearRecords(obj(o.huntRecords)[tier]);
+    if(records)(st.huntRecords??={})[tier]=records;
+  }
   if(st.run){
     st.route='dungeon';const result=obj(legacy?rawRun.settlement:o.result);
     if(Object.keys(result).length||rawRun.retry===true||st.run.checkpoint?.player.hp===0){

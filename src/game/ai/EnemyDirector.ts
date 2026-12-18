@@ -170,7 +170,11 @@ export class EnemyDirector {
     const sameTier=(tier==='grunt'||tier==='elite')?allies.filter(e=>e!==self&&!e.dead&&e.tier===tier&&
       (e.action?.phase==='startup'||e.action?.phase==='active')).length:0;
     const atTierCap=tier==='grunt'?sameTier>=2:tier==='elite'?sameTier>=1:false;
-    const waiting=behindCleaver||atTierCap||active.length>=tempo.attackLimit||time-this.lastAttack<tempo.spacing;
+    // A fresh company can cover a swing with a delayed ranged attack.
+    // Keep the impact separation test below and never shorten an active tell.
+    const pressure=d.drilled&&t.stillTime>.48;
+    const waiting=behindCleaver||atTierCap||active.length>=tempo.attackLimit+(pressure?1:0)||
+      time-this.lastAttack<tempo.spacing*(d.drilled?.71:1);
     // A summon prepares a new body and never deals immediate damage. In a
     // dense room the front line can otherwise fill every attack slot before
     // the summoner acts. Allow one visible ritual, with the field cap still
@@ -240,12 +244,12 @@ export class EnemyDirector {
     });
     // Keep a gap between actual arrivals. A bow released far away may land on
     // the same beat as a much later sword tell.
-    if(choices.length&&!t.turning&&time>=t.decideAt&&(!self.boss||!active.length)){
-      const gap=o.difficulty==='challenge'?.22:.37;
+    if(choices.length&&!t.turning&&time>=t.decideAt-(d.drilled&&!t.attacks?.14:0)&&(!self.boss||!active.length)){
+      const gap=o.difficulty==='challenge'?.22:d.drilled?.29:.37;
       const vestry=self.uid.startsWith('vestry/')&&(d.id==='moth'||d.id==='bellsentinel');
       const weighted=choices.map(raw=>{
-        const baseWindup=raw.windup*tempo.windup*(self.phase===2?.94:1),bounds=raw.windupBounds;
-        const m={...raw,windup:bounds?bound(baseWindup,bounds[0],bounds[1]):Math.max(.43,baseWindup),recovery:raw.recovery*tempo.recovery};
+        const baseWindup=raw.windup*tempo.windup*(pressure?.9:1)*(self.phase===2?.94:1),bounds=raw.windupBounds;
+        const m={...raw,windup:bounds?bound(baseWindup,bounds[0],bounds[1]):Math.max(.43,baseWindup),recovery:raw.recovery*tempo.recovery*(d.drilled?.85:1)};
         if(m.kind==='ritual'&&m.mechanic==='root'){m.active=3.56;m.recovery=.94*tempo.recovery;}
         const speed=m.speed??520;
         const rush=m.kind==='charge'&&(m.laneRush||isLaneRush(m.id))?planLaneRush(self,t.watched,o.width,face,m):undefined;

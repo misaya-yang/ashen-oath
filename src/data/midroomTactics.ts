@@ -3,7 +3,9 @@
 export const MIDROOM_CHART='chartedFieldTacticsI';
 export type MidroomTactic='salt-sluice'|'snow-cord';
 export function chartedTactic(dungeon:string,room:string,events:Record<string,boolean>):MidroomTactic|undefined{
- if(!events[MIDROOM_CHART])return;
+ return events[MIDROOM_CHART]?fieldTactic(dungeon,room):undefined;
+}
+export function fieldTactic(dungeon:string,room:string):MidroomTactic|undefined{
  if(dungeon==='tidalwell'&&room==='sluice')return 'salt-sluice';
  if(dungeon==='bonepass'&&room==='trench')return 'snow-cord';
 }

@@ -1,3 +1,4 @@
+import type {Hunt} from '../data/hunts';
 import type {RewardChime} from './audio/MenuChimes';
 import {PROLOGUE_DUNGEON_ID,PROLOGUE_RESCUE_DIALOGUE} from '../data/prologue';
 import {campaignWaybill} from '../domain/lamplighter';
@@ -220,8 +221,8 @@ class Runtime {
  mergeVaultIntoMain(){
   const res=Campaign.mergeVaultIntoMain();
   if(!res){this.toast('需要同时存在主线档与独立地窟档。');return;}
-  if(res.mergedItems===0&&res.mergedRunes===0&&!res.mergedBest)this.toast('独立地窟收获已合并过，无新增。');
-  else this.toast(`已合并至主档：${res.mergedItems} 件遗物 · ${res.mergedRunes} 烬魂${res.mergedBest?' · 更新无尽纪录':''}`);
+  if(res.mergedItems===0&&res.mergedRunes===0&&!res.mergedBest&&!res.mergedSeals&&!res.mergedMaterials)this.toast('独立地窟收获已合并过，无新增。');
+  else this.toast(`已合并至主档：${res.mergedItems} 件遗物 · ${res.mergedRunes} 烬魂 · ${res.mergedMaterials} 材料 · ${res.mergedSeals} 猎印${res.mergedBest?' · 更新无尽纪录':''}`);
   this.publish();
  }
  continue(vault=false){if(this.transitioning)return;const saved=vault?Campaign.load(vaultStorage()):Campaign.load();if(!saved){this.toast('没有可继续的旅程。');return;}this.training=false;this.isVaultSession=vault;this.useCampaign(saved);this.clearPanels();this.route();}
@@ -260,8 +261,8 @@ class Runtime {
  private canLeaveWorldMap(){return !this.transitioning&&this.sceneName==='WorldMap'&&this.view.screen==='map';}
  closeMap(){if(!this.canLeaveWorldMap())return;this.view.screen='play';this.navigate('Town');}
  enterDungeon(id:string,difficulty:Difficulty,itinerary?:StoryItinerary){if(!this.canLeaveWorldMap())return;if(this.campaign?.enterDungeon(id,difficulty,itinerary)){this.view.screen='play';this.navigate('Dungeon');}else this.toast('请先向委托人接取这项任务。');}
- enterDelve(mode:DelveMode,difficulty:Difficulty){
-  if(!this.canLeaveWorldMap()||!this.campaign?.enterDelve(mode,difficulty))return;
+ enterDelve(mode:DelveMode,difficulty:Difficulty,hunt?:Hunt){
+  if(!this.canLeaveWorldMap()||!this.campaign?.enterDelve(mode,difficulty,hunt))return;
   this.view.screen='play';this.navigate('Dungeon');
  }
  travel(id:string){if(this.canLeaveWorldMap()&&this.campaign?.travelTown(id)){this.view.screen='play';this.navigate('Town');}}
@@ -288,7 +289,7 @@ class Runtime {
   this.openPanel('skills','retry-prep');return true;
  }
  returnTown(){if(this.canLeaveResults()&&this.campaign?.returnTown()){this.view.toast=null;this.view.screen='play';this.navigate('Town');}}
- retry(difficulty?:Difficulty,itinerary?:StoryItinerary,patrol?:0|1|2){if(this.canLeaveResults()&&this.campaign?.retryRun(difficulty,itinerary,patrol)){this.view.screen='play';this.navigate('Dungeon');}}
+ retry(difficulty?:Difficulty,itinerary?:StoryItinerary,patrol?:0|1|2,hunt?:Hunt|null){if(this.canLeaveResults()&&this.campaign?.retryRun(difficulty,itinerary,patrol,hunt)){this.view.screen='play';this.navigate('Dungeon');}}
  canFinishRootImprintTrial(){
   const panel=this.view.panels.at(-1);
   return this.sceneName==='Dungeon'&&this.view.screen==='play'&&!this.transitioning&&!this.training&&this.view.focused&&

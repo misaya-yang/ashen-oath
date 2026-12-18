@@ -1,3 +1,5 @@
+import {BuildForge} from './BuildForge';
+import type {Campaign} from '../domain/Campaign';
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import {
   GEAR_ENHANCEMENT, GEAR_MATERIAL_LABELS, GEAR_MATERIALS, GEAR_RARITIES, GEAR_RARITY_CONFIG, GEAR_RULES,
@@ -15,6 +17,7 @@ import { DELVE_MODES } from '../data/delves';
 import './gear.css';
 
 interface GearProps {
+  campaign?:Campaign;
   gear:GearState|undefined;
   editable:boolean;
   caster?:boolean;
@@ -103,10 +106,11 @@ function ItemDetail(props:Omit<GearProps,'gear'>&{gear:GearState;item:GearItem})
   const deltas:Partial<GearStats>={};
   if(compare)for(const key of GEAR_STAT_KEYS)deltas[key]=compare.stats[key]-active.stats[key];
   const unique=findUniqueEffect(item.uniqueEffectId);
-  const donors=gear.items.filter(p=>p.id!==item.id&&p.slot===item.slot&&p.level>item.level);
+  const donors=gear.items.filter(p=>!p.locked&&p.id!==item.id&&p.slot===item.slot&&p.level>item.level);
   const [donorId,setDonorId]=useState('');
   const shards=salvageCodexShards(item);
-  const valuable=shards>0||item.level>0||pity>0||gear.oath?.id===item.id;
+  const pages=Object.entries(gear.pages??{}).filter(([,page])=>page.equipped[item.slot]===item.id).map(([id])=>id);
+  const valuable=pages.length>0||shards>0||item.level>0||pity>0||gear.oath?.id===item.id;
   const [pendingSalvage,setPendingSalvage]=useState<GearItem>();
   const confirm=valuable&&pendingSalvage===item&&!equipped&&!item.locked;
   useEffect(()=>setPendingSalvage(undefined),[item,equipped]);
@@ -164,7 +168,7 @@ function ItemDetail(props:Omit<GearProps,'gear'>&{gear:GearState;item:GearItem})
         洗练词条 ({GEAR_RULES.rerollDustCost} 铭尘)
       </button>}
     </div>
-    {confirm&&<p className="salvage-warning" role="status">将永久拆解「{gearName(item)}」{item.level?' +'+item.level:''}，强化、保底和契铭不会转移。</p>}
+    {confirm&&<p className="salvage-warning" role="status">将永久拆解「{gearName(item)}」{item.level?' +'+item.level:''}，强化、保底和契铭不会转移。{pages.length>0&&'同时移除战装方案 '+pages.join('、')}</p>}
     {equipped?null:<small>分解可得 {spend(salvageValue(item))}{shards>0?` · 铭录残页 ${shards}`:''}</small>}
     {step&&cost?<div className="reliquary-forge">
       <p style={{margin:'4px 0'}}>{spend(cost)}{disc>0?`（本城 -${Math.round(disc*100)}%）`:''} · 成功率 {pity>=100?100:Math.round(step.chance*100)}%</p>
@@ -182,7 +186,7 @@ function ItemDetail(props:Omit<GearProps,'gear'>&{gear:GearState;item:GearItem})
         {donors.map(d=><option key={d.id} value={d.id}>从 {gearName(d)} +{d.level} 继承</option>)}
       </select>
       <button type="button" className="small" disabled={!editable||gear.materials.iron<Math.ceil(GEAR_RULES.inheritIronCost*.7)}
-        onClick={()=>onInherit(donorId||donors[0].id,item.id)}>继承强化（{GEAR_RULES.inheritIronCost} 炉铁起）</button>
+        onClick={()=>onInherit(donorId||donors[0].id,item.id)}>继承强化（{GEAR_RULES.inheritIronCost} 炉铁起）</button><small>转出件归零，双方保底重置。</small>
     </div>}
     <RelicOaths gear={gear} item={item} editable={editable} onInscribe={onInscribe}/>
   </article>;
@@ -190,7 +194,7 @@ function ItemDetail(props:Omit<GearProps,'gear'>&{gear:GearState;item:GearItem})
 
 export function Gear(props:GearProps){
   const {gear,editable,codex=[],codexShards=0,forgePerk,onEquipBest,onBatchSalvage,onClaimOverflow,onCraftCodex}=props;
-  const [tab,setTab]=useState<'bag'|'codex'>('bag');
+  const [tab,setTab]=useState<'bag'|'codex'|'build'>('bag');
   const [slotFilter,setSlotFilter]=useState<'all'|GearSlot>('all');
   const [rarityFilter,setRarityFilter]=useState<'all'|GearRarity>('all');
   const [sortBy,setSortBy]=useState<'rarity'|'level'>('rarity');
@@ -223,15 +227,16 @@ export function Gear(props:GearProps){
     </WorkshopBanner>
     <div className="workshop-tabs">
       <button type="button" className={tab==='bag'?'selected small':'small'} onClick={()=>setTab('bag')}>遗物行囊 ({gear?.items.length??0}/{GEAR_RULES.capacity})</button>
+      {props.campaign&&<button type="button" className={tab==='build'?'selected small':'small'} data-build-tab onClick={()=>setTab('build')}>套装与精炼 · 猎印 {props.campaign.state.huntSeals??0}</button>}
       {onCraftCodex&&<button type="button" className={tab==='codex'?'selected small':'small'} onClick={()=>setTab('codex')}>图鉴定向合成（残页 {codexShards}/{GEAR_RULES.codexCraftShards}）</button>}
-      {editable&&(gear?.items.length??0)>0&&(onEquipBest||onBatchSalvage)&&<div style={{marginLeft:'auto',display:'flex',gap:6,flexWrap:'wrap'}}>
-        {onEquipBest&&<button type="button" className="small primary" data-equip-best onClick={onEquipBest}>一键最佳</button>}
+      {tab==='bag'&&editable&&(gear?.items.length??0)>0&&(onEquipBest||onBatchSalvage)&&<div style={{marginLeft:'auto',display:'flex',gap:6,flexWrap:'wrap'}}>
+        {onEquipBest&&<button type="button" className="small primary" data-equip-best onClick={onEquipBest} title="按单件评分，可能拆散套装">单件择优</button>}
         {onBatchSalvage&&<button type="button" className="small" disabled={!plan.ids.size} onClick={()=>onBatchSalvage('rare')}>分解闲置 · {plan.ids.size} 件</button>}
       </div>}
     </div>
     {editable&&onBatchSalvage&&tab==='bag'&&!!gear?.items.length&&<div className="salvage-preview">
       <b>{plan.ids.size?'可回收 '+spend(plan.gain):'暂无可批量分解的遗物'}</b>
-      <span>仅收稀有及以下。保留已装备、同部位推荐、锁定、强化、保底与刻铭遗物。</span>
+      <span>仅收稀有及以下。保留已装备、同部位推荐、锁定、强化、配装方案、保底与刻铭遗物。</span>
     </div>}
     {overflow.length>0&&<div style={{padding:'6px 8px',margin:'6px 0',borderRadius:6,background:'rgba(251,191,36,.12)',border:'1px solid rgba(251,191,36,.4)'}}>
       <small style={{color:'#fde68a'}}>溢出暂存箱（史诗/神话防丢失，{overflow.length}/{GEAR_RULES.overflowCapacity}）：</small>
@@ -240,7 +245,7 @@ export function Gear(props:GearProps){
           onClick={()=>onClaimOverflow?.(it.id)}>领取 {gearName(it)}</button>)}
       </div>
     </div>}
-    {tab==='codex'&&onCraftCodex?<section className="relic-codex">
+    {tab==='build'&&props.campaign?<BuildForge campaign={props.campaign} selected={selected?.id}/>:tab==='codex'&&onCraftCodex?<section className="relic-codex">
       <h4>神话图鉴定向合成</h4>
       <p style={{fontSize:12,color:'#cbd5e1'}}>分解史诗获 1 残页、神话获 3 残页。集齐 {GEAR_RULES.codexCraftShards} 枚铭录残页，可自选部位、套装与专属特效，铸造一件 4 词条神话遗物。</p>
       <div style={{display:'flex',gap:8,flexWrap:'wrap',margin:'8px 0'}}>

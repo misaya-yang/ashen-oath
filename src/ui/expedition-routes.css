@@ -157,3 +157,17 @@
  .native-expedition .page-header .map-tabs{grid-row:1;grid-column:2}
  .native-expedition .delve-art{min-height:67px}
 }
+
+/* A fixed fullscreen affordance shares this row on both route tabs. */
+body:has(.game-fullscreen-control) .native-expedition #closeWorldMap {margin-inline-end:78px}
+body:has(.game-fullscreen-control button[aria-pressed=true]) .native-expedition #closeWorldMap {margin-inline-end:108px}
+.results-screen .vault-clear-metrics>div[data-record-metric] {
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:start;
+ gap:3px;min-width:0;line-height:1.35
+}
+.results-screen .vault-clear-metrics>div[data-record-metric] dd{margin:0}
+.results-screen .vault-clear-metrics>div[data-record-metric] .vault-clear-change{font:12px/1.4 system-ui,sans-serif}
+@media(max-width:520px){
+ .native-expedition .vault-clear-metrics>div+div{padding-left:6px}
+ .native-expedition .vault-clear-metrics dd:not(.vault-clear-change){font-size:18px;white-space:nowrap}
+}

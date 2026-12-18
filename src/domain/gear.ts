@@ -22,7 +22,14 @@ export interface GearItem {
   locked?:boolean;
 }
 
+export const CLOSET=['I','II','III'] as const;
+export type PageId=typeof CLOSET[number];
+export interface GearPage {
+  equipped:Partial<Record<GearSlot,string>>;
+  oath?:{id:string;kind:RelicOath};
+}
 export interface GearState {
+  pages?:Partial<Record<PageId,GearPage>>;
   version:1;
   items:GearItem[];
   overflow?:GearItem[];
@@ -40,6 +47,8 @@ export interface GearLootContext {
   caster?:boolean;
   rarityBoost?:number;
   guaranteedEpic?:boolean;
+  guaranteedMythic?:boolean;
+  quarry?:GearSetId;
 }
 
 const emptyMaterials = ():GearMaterials => ({iron:0,dust:0,cores:0});
@@ -115,12 +124,25 @@ export function normalizeGear(raw:unknown):GearState|undefined {
     if(typeof v==='number'&&Number.isFinite(v)&&v>0&&items.some(i=>i.id===k))pity[k]=Math.min(100,Math.floor(v));
   }
   if(Object.keys(pity).length)clean.pity=pity;
+  for(const id of CLOSET){
+    const page=record(record(gear.pages)[id]),refs=record(page.equipped);
+    const valid:GearPage={equipped:{}};
+    for(const slot of GEAR_SLOTS){
+      const ref=refs[slot];
+      if(typeof ref==='string'&&items.some(it=>it.id===ref&&it.slot===slot))valid.equipped[slot]=ref;
+    }
+    if(!Object.keys(valid.equipped).length||Object.keys(refs).length!==Object.keys(valid.equipped).length)continue;
+    const seal=record(page.oath);
+    if(typeof seal.id==='string'&&isMember(RELIC_OATH_IDS,seal.kind)&&Object.values(valid.equipped).includes(seal.id)
+       &&items.some(it=>it.id===seal.id&&it.level>0))valid.oath={id:seal.id,kind:seal.kind};
+    (clean.pages??={})[id]=valid;
+  }
   return clean;
 }
 
 export function gearName(item:GearItem):string {
   const unique=findUniqueEffect(item.uniqueEffectId);
-  if(unique&&item.rarity==='mythic')return unique.name+' · '+GEAR_SLOT_CONFIG[item.slot].name;
+  if(unique&&item.rarity==='mythic')return (item.setId?GEAR_SETS[item.setId].name+' · ':'')+unique.name+' · '+GEAR_SLOT_CONFIG[item.slot].name;
   const prefix=item.setId?GEAR_SETS[item.setId].name:GEAR_RARITY_CONFIG[item.rarity].label;
   return prefix+' · '+GEAR_SLOT_CONFIG[item.slot].name;
 }
@@ -314,11 +336,18 @@ export function grantGearLoot(state:GearState|undefined,context:GearLootContext)
   const drop=GEAR_DROP_SOURCES[source];
   const materials=drop.materials;
   let nextMaterials=addMaterials(gear.materials,materials);
-  if(!guaranteedEpic&&random()>=drop.chance)return {gear:{...gear,materials:nextMaterials},item:undefined,materials,autoSalvaged:false,overflowed:false};
-  const rarity=rollRarity(difficulty,source,random,rarityBoost??1,!!guaranteedEpic);
-  const slot=GEAR_SLOTS[Math.floor(random()*GEAR_SLOTS.length)];
+  if(!guaranteedEpic&&!context.guaranteedMythic&&random()>=drop.chance)return {gear:{...gear,materials:nextMaterials},item:undefined,materials,autoSalvaged:false,overflowed:false};
+  const rarity=context.guaranteedMythic?'mythic':rollRarity(difficulty,source,random,rarityBoost??1,!!guaranteedEpic);
+  const quarry=context.quarry;
+  // Count the unclaimed chest too. Complete four distinct epic-grade slots
+  // before dropping duplicate slots, then rotate through the entire set.
+  const owned=quarry?new Set([...gear.items,...gear.overflow??[]]
+    .filter(g=>g.setId===quarry&&(g.rarity==='epic'||g.rarity==='mythic')).map(g=>g.slot)):null;
+  const missing=owned?GEAR_SLOTS.filter(slot=>!owned.has(slot)):[];
+  const pool=missing.length?missing:GEAR_SLOTS;
+  const slot=pool[Math.floor(random()*pool.length)];
   const item:GearItem={id,slot,rarity,roll:random(),level:0};
-  if(GEAR_RARITY_CONFIG[rarity].set)item.setId=GEAR_SET_IDS[Math.floor(random()*GEAR_SET_IDS.length)];
+  if(GEAR_RARITY_CONFIG[rarity].set)item.setId=quarry??GEAR_SET_IDS[Math.floor(random()*GEAR_SET_IDS.length)];
   const affixes=rollAffixes(rarity,random,caster);
   if(affixes)item.affixes=affixes;
   if(rarity==='mythic'||(rarity==='epic'&&random()<.40)){
@@ -418,6 +447,7 @@ export function salvageGear(gear:GearState|undefined,id:string):GearState|null {
   if(!gear||!item||item.locked||gear.equipped[item.slot]===id)return null;
   const next:GearState={...gear,items:gear.items.filter(piece=>piece.id!==id),materials:addMaterials(gear.materials,salvageValue(item))};
   if(next.oath?.id===id)delete next.oath;
+  if(next.pages)next.pages=Object.fromEntries(Object.entries(next.pages).filter(([,page])=>!Object.values(page.equipped).includes(id)));
   if(next.pity?.[id]){const p={...next.pity};delete p[id];next.pity=Object.keys(p).length?p:undefined;}
   return next;
 }
@@ -438,8 +468,9 @@ export function quickSalvagePlan(gear:GearState|undefined,limit:SalvageLimit,cas
     // Protect the same upgrade the adjacent "equip best" action recommends,
     // even when the slot is empty. Explicit single-item salvage stays available.
     const best=equipBestGear(gear,caster).gear.equipped;
+    const saved=new Set(Object.values(gear.pages??{}).flatMap(page=>Object.values(page.equipped)));
     for(const it of gear.items){
-      if(it.locked||it.level>0||gear.pity?.[it.id]||gear.oath?.id===it.id||
+      if(saved.has(it.id)||it.locked||it.level>0||gear.pity?.[it.id]||gear.oath?.id===it.id||
         gear.equipped[it.slot]===it.id||best[it.slot]===it.id||ids.has(it.id))continue;
       const rank=GEAR_RARITIES.indexOf(it.rarity);
       if(rank<0||rank>cap)continue;
@@ -509,11 +540,20 @@ export function enhanceGear(
 export function inheritGear(gear:GearState|undefined,fromId:string,toId:string,discount=0):GearState|null {
   if(!gear||fromId===toId)return null;
   const from=gear.items.find(p=>p.id===fromId),to=gear.items.find(p=>p.id===toId);
-  if(!from||!to||from.slot!==to.slot||from.level<=to.level)return null;
+  if(!from||!to||from.slot!==to.slot||from.level<=to.level||from.locked)return null;
   const ironCost=Math.max(1,Math.ceil(GEAR_RULES.inheritIronCost*(1-discount)));
   if(gear.materials.iron<ironCost)return null;
   const items=gear.items.map(p=>p.id===fromId?{...p,level:0}:p.id===toId?{...p,level:from.level}:p);
-  return {...gear,items,materials:{...gear.materials,iron:gear.materials.iron-ironCost}};
+  // Pity belongs to a specific enhancement step, not a transferable coupon.
+  const next={...gear,items,materials:{...gear.materials,iron:gear.materials.iron-ironCost}};
+  if(next.pity){
+    const left={...next.pity};delete left[fromId];delete left[toId];
+    next.pity=Object.keys(left).length?left:undefined;
+  }
+  if(next.oath?.id===fromId)delete next.oath;
+  if(gear.pages)next.pages=Object.fromEntries(Object.entries(gear.pages).map(([key,p])=>
+    [key,p.oath?.id===fromId?{equipped:p.equipped}:p]));
+  return next;
 }
 
 export function rerollGearAffix(gear:GearState|undefined,id:string,casterBias=false,random:()=>number=Math.random):GearState|null {
@@ -528,7 +568,7 @@ export function rerollGearAffix(gear:GearState|undefined,id:string,casterBias=fa
 
 export function craftCodexMythic(gear:GearState|undefined,slot:GearSlot,uniqueEffectId:string,setId:GearSetId,serial:number):{gear:GearState;item:GearItem}|null {
   const base:GearState=gear??{version:1,items:[],equipped:{},materials:emptyMaterials()};
-  if(base.items.length>=GEAR_RULES.capacity||!findUniqueEffect(uniqueEffectId))return null;
+  if(base.items.length>=GEAR_RULES.capacity||!findUniqueEffect(uniqueEffectId)||!GEAR_SLOTS.includes(slot)||!GEAR_SET_IDS.includes(setId))return null;
   const id=`codex:${serial}:${slot}:${uniqueEffectId}`;
   const random=seededRandom(id);
   const item:GearItem={id,slot,rarity:'mythic',setId,uniqueEffectId,roll:.82,level:0,affixes:rollAffixes('mythic',random,setId==='astral')};

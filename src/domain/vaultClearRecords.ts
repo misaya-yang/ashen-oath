@@ -52,21 +52,26 @@ export function recordVaultClear(state:CampaignState,result:RunResult):void{
     result.visited!==result.totalRooms||!Number.isFinite(result.seconds)||result.seconds<=0)return;
   const bestOfRun=readMetrics(vaultClearMetrics(result));
   if(!bestOfRun)return;
-  const id=career(state),history=state.vaultClearRecords?.[id],previousBest=history?.[run.difficulty]?.best;
+  const tier=run.delve.hunt?.tier;
+  const records=tier?state.huntRecords?.[tier]:state.vaultClearRecords;
+  const id=career(state),history=records?.[id],previousBest=history?.[run.difficulty]?.best;
   const best=previousBest?{
     tenths:Math.min(bestOfRun.tenths,previousBest.tenths),
     combo:Math.max(bestOfRun.combo,previousBest.combo),
     damage:Math.min(bestOfRun.damage,previousBest.damage),
   }:bestOfRun;
-  state.vaultClearRecords={...state.vaultClearRecords,[id]:{...history,[run.difficulty]:{
+  const updated={...records,[id]:{...history,[run.difficulty]:{
     runId:run.id,best,...(previousBest?{previousBest}:{}),
   }}};
+  if(tier)(state.huntRecords??={})[tier]=updated;
+  else state.vaultClearRecords=updated;
 }
 
 export function vaultClearForResult(state:CampaignState,result:RunResult){
   const run=state.run;
   if(!run||run.id!==result.runId||result.delve?.mode!=='dungeon'||result.reason!=='victory')return;
-  const record=state.vaultClearRecords?.[career(state)]?.[run.difficulty];
+  const tier=result.delve.hunt?.tier;
+  const record=(tier?state.huntRecords?.[tier]:state.vaultClearRecords)?.[career(state)]?.[run.difficulty];
   if(record?.runId===result.runId)return record;
 }
 

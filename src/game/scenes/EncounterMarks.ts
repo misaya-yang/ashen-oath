@@ -4,7 +4,7 @@ import type {FieldMark} from '../combat/EncounterField';
 
 type Ink=Phaser.GameObjects.Graphics;
 const tint:Record<FieldMark['kind'],number>={
-  reprisal:0xff744d,gate:0xffac62,bells:0xffde88,quake:0xff795b,sunder:0xf4a278,thorns:0xe79a74,resonance:0xf7ce89,tide:0x71f7ee,frost:0xbbebff,star:0xffb45c,rift:0xd5a2ff,
+  order:0xf09c51,reprisal:0xff744d,gate:0xffac62,bells:0xffde88,quake:0xff795b,sunder:0xf4a278,thorns:0xe79a74,resonance:0xf7ce89,tide:0x71f7ee,frost:0xbbebff,star:0xffb45c,rift:0xd5a2ff,
   cinder:0xff7052,shell:0xffb24c,shock:0xff8273,chain:0xcab6ff,
 };
 const tau=Math.PI*2;
@@ -44,7 +44,7 @@ function bars(g:Ink,m:FieldMark,color:number,t:number){
 }
 function seal(g:Ink,l:Ink,m:FieldMark,t:number,soft:boolean){
   const {x,y,rx,ry,progress:q}=m;
-  const c=m.turned?0x95ffcf:m.element==='ice'?0x9ee4ff:tint[m.kind];
+  const c=m.turned?0x95ffcf:m.kind==='order'&&m.element==='arcane'?0xea9aff:m.element==='ice'?0x9ee4ff:tint[m.kind];
   if(m.kind==='tide'||m.kind==='thorns'||m.kind==='chain'||m.kind==='frost'){
     bars(g,m,c,t);return;
   }
@@ -57,7 +57,13 @@ function seal(g:Ink,l:Ink,m:FieldMark,t:number,soft:boolean){
     g.lineStyle(i%3?1.5:3,c,.84).lineBetween(px,py,px-dx*11,py-dy*7);
     if(i%3===0)gem(g,px,py,4,0xffedc3);
   }
-  if(m.kind==='reprisal'){
+  if(m.kind==='order'){
+    for(const side of [-1,1]){
+      const u=x+side*rx*(1-q),v=y-7;
+      g.lineStyle(3,c,.88).lineBetween(u+side*17,v-10,u,v).lineBetween(u,v,u+side*17,v+10);
+      if(m.live&&!m.turned)l.fillStyle(c,soft?.4:.78).fillTriangle(x-8,y,x+8,y,x+side*36,y-68);
+    }
+  }else if(m.kind==='reprisal'){
     for(let i=0;i<6;i++){
       const angle=i*tau/6,dx=Math.cos(angle),dy=Math.sin(angle);
       const u=x+rx*dx*(1-.44*q),v=y+ry*dy*(1-.44*q);
@@ -165,7 +171,7 @@ export class EncounterMarks {
       const caption=head.guest??'击破星核 · 反噬';
       if(this.legend.text!==caption)this.legend.setText(caption);
       const wide=head.kind==='quake'||head.kind==='sunder';
-      const anchored=head.kind==='gate'||head.kind==='bells'||head.kind==='reprisal';
+      const anchored=head.kind==='gate'||head.kind==='bells'||head.kind==='reprisal'||head.kind==='order';
       this.legend.setPosition(Math.max(136,Math.min(width-136,wide?player.x:head.x)),
         wide?player.y-143:head.y-(anchored?119:47)).setVisible(true);
     }else this.legend.setVisible(false);

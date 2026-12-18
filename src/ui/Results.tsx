@@ -1,3 +1,5 @@
+import {HuntReceipt,HuntRetry} from './Hunt';
+import type {Hunt} from '../data/hunts';
 import {newWeaveMilestones} from '../data/artWeaveRules';
 import {KeepsakeReturnHint} from './TownKeepsake';
 import {GEAR_RARITY_CONFIG} from '../data/gearConfig';
@@ -26,6 +28,7 @@ const cue:CSSProperties={margin:'3px 0 8px',fontSize:11,lineHeight:1.55,color:'v
 
 export function Results({view}:{view:UiState}){
  const r=view.campaign?.result,c=runtime.campaign;
+ const [hunt,setHunt]=useState<Hunt|undefined>(()=>r?.delve?.mode==='dungeon'?r.delve.hunt:undefined);
  const [itinerary,setItinerary]=useState<StoryItinerary>();
  const [patrol,setPatrol]=useState<0|1|2>();
  const [retryDiff,setRetryDiff]=useState<Difficulty|null>(null);
@@ -85,6 +88,8 @@ export function Results({view}:{view:UiState}){
     {paths.retryAllowed&&<button type="button" id="retrySkills" aria-haspopup="dialog" onClick={()=>runtime.prepareRetrySkills()}>整备招式</button>}
    </div></header>
    <div className="result-body" style={details}>
+    <HuntReceipt state={c.state}/>
+    {r.delve?.mode==='dungeon'&&pickedDiff!=='explore'&&<HuntRetry difficulty={pickedDiff} state={c.state} choice={hunt} onChange={setHunt}/>}
     <div className="reward-grid">
      <div><small>经验</small><strong>+{num(r.xp)}</strong><span>含结算奖励 {r.bonusXP}</span></div>
      <div><small>烬魂</small><strong>+{num(r.runes)}</strong><span>含结算奖励 {r.bonusRunes}</span></div>
@@ -124,7 +129,7 @@ export function Results({view}:{view:UiState}){
        </select>
       </label>:null}
      </div>
-     <button id="retryDungeon" className={vaultWin?'primary result-route-button':'result-route-button'} aria-describedby="result-retry-cue" disabled={!paths.retryAllowed} onClick={()=>runtime.retry(pickedDiff,pickedRoute,activeScout?.patrol)}>{vaultWin?'再闯地窟':'再次挑战'}</button>
+     <button id="retryDungeon" className={vaultWin?'primary result-route-button':'result-route-button'} aria-describedby="result-retry-cue" disabled={!paths.retryAllowed} onClick={()=>runtime.retry(pickedDiff,pickedRoute,activeScout?.patrol,pickedDiff==='explore'?null:hunt??null)}>{hunt&&pickedDiff!=='explore'?'再战 · 深度 '+hunt.tier:vaultWin?'再闯地窟':'再次挑战'}</button>
     </div>
    </footer>
   </div>

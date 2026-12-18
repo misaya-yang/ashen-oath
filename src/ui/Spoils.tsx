@@ -14,7 +14,9 @@ export function Spoils({campaign,items}:{campaign:Campaign;items:GearItem[]}){
  const gear=campaign.state.gear;
  if(!gear||!items.length)return null;
  const score=(piece:GearItem)=>gearPower(piece,campaign.state.classId==='mage');
- const sorted=[...items].sort((a,b)=>GEAR_RARITIES.indexOf(b.rarity)-GEAR_RARITIES.indexOf(a.rarity)||score(b)-score(a));
+ const delve=campaign.state.run?.delve,quarry=delve?.mode==='dungeon'?delve.hunt?.set:undefined;
+ const sought=(piece:GearItem)=>quarry&&piece.setId===quarry?1:0;
+ const sorted=[...items].sort((a,b)=>sought(b)-sought(a)||GEAR_RARITIES.indexOf(b.rarity)-GEAR_RARITIES.indexOf(a.rarity)||score(b)-score(a));
  const item=sorted.find(piece=>piece.id===selection)??sorted[0];
  const equipped=gear.items.find(piece=>piece.id===gear.equipped[item.slot]);
  const worn=equipped===item,undo=swaps[item.id];

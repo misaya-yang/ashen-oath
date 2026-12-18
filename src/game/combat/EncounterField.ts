@@ -8,7 +8,7 @@ const terrain={
   'vault-castellan':'gate','vault-choirmaster':'bells','vault-beast':'quake',
 } as const;
 type Terrain=typeof terrain[keyof typeof terrain];
-type Shape=Terrain|'reprisal'|'sunder'|'chain'|'shock'|'shell'|'cinder';
+type Shape=Terrain|'order'|'reprisal'|'sunder'|'chain'|'shock'|'shell'|'cinder';
 type RiteKind='gate'|'bells'|'quake'|'sunder';
 const riteDifficulty:Record<Difficulty,{tell:number;repeat:number}>={
   explore:{tell:1.16,repeat:9.5},standard:{tell:1,repeat:8},challenge:{tell:.90,repeat:6.2},
@@ -46,7 +46,7 @@ const inside=(m:FieldMark,p:Point)=>m.kind==='chain'
   : ((p.x-m.x)/m.rx)**2+((p.y-m.y)/m.ry)**2<=1;
 const BLAST_DELAY=1,SHELL_CHARGE=1.28;
 const attr:Record<Shape,[Element,number]>={
-  reprisal:['physical',1.24],gate:['physical',1.35],bells:['arcane',1.1],quake:['physical',1.08],sunder:['physical',.91],
+  order:['physical',1.42],reprisal:['physical',1.24],gate:['physical',1.35],bells:['arcane',1.1],quake:['physical',1.08],sunder:['physical',.91],
   thorns:['physical',.52],tide:['ice',.46],resonance:['arcane',.75],frost:['ice',.4],
   star:['fire',1.08],rift:['arcane',.78],chain:['physical',.87],shock:['physical',.45],
   shell:['physical',1.48],cinder:['fire',1.8],
@@ -150,6 +150,8 @@ export class EncounterField {
       if(a.enemyRole==='caster'||a.enemyRole==='ranged')blast.element='ice';
       this.message(a,'cinder-warn',blast.element==='ice'?'余爆 · 离开冰环':'余爆 · 离开火环');
     }
+    // A promoted reserve has a tactical role, never a second supply payout.
+    if(a.command)return;
     this.dew.push({x:a.x,y:a.y,owner:a.uid,born:this.time});
     const cds=this.arena.player.cooldowns;
     for(const id of this.arena.encounterSkills??[])if(cds[id]>0)cds[id]=Math.max(0,cds[id]-1.5);
@@ -205,6 +207,22 @@ export class EncounterField {
   }
   private tactics(a:Actor,t:number){
     const s=a.statuses,p=this.arena.player;
+    if(a.command&&!p.dead){
+      s.orderAt??=t+.36;
+      if(t>=s.orderAt&&!s.opening&&!s.bossCollapse&&!s.frozen&&!s.shellCharge){
+        s.orderAt=t+5.3;
+        const hard=this.difficulty==='challenge',delay=hard?.82:1.02;
+        // Stamp the player's position now. A captain killed or broken in
+        // the meantime loses the order. Later movement never steers the mark.
+        if(a.command==='ashes'){
+          for(const i of [-1,0,1])this.add(a,'order',{x:clamp(p.x+145*i,32,this.arena.width-32),y:p.y},
+            86,39,delay+Math.abs(i)*.21,.21,i?undefined:'飞火 · 纵移出阵').element='fire';
+        }else if(a.command==='bond'){
+          this.add(a,'order',p,143,54,delay+.19,.21,'束阵 · 断紫线或离开').element='arcane';
+        }else this.add(a,'order',p,105,71,delay,.21,'重锤 · 跳起或招架');
+        this.arena.emit('sound',{...foot(a),actorId:a.uid,kind:'rite-pulse',amount:1});
+      }
+    }
     if(s.shellCharge>0){
       const left=Math.max(0,s.shellUntil-t);
       if(!a.action||a.action.id!=='shell'||a.stagger>0||s.frozen>0||!left){
@@ -370,6 +388,16 @@ export class EncounterField {
     if(m.kind==='shell'&&!m.spent&&!a.statuses.shellCharge&&age<m.delay-1e-6)return false;
     if(age>=m.delay+m.hold){m.spent=true;return false;}
     m.progress=clamp(age/m.delay,0,1);m.live=age+1e-6>=m.delay;
+    if(m.kind==='order'){
+      if(p.dead||a.statuses.opening>0||a.statuses.bossCollapse>0||a.statuses.frozen>0)return false;
+      if(!m.live||m.spent)return true;
+      m.spent=true;
+      if(m.guest)this.arena.emit('sound',{x:m.x,y:m.y,actorId:a.uid,kind:'rite-impact',amount:1});
+      if(!inside(m,p)||p.z>38){m.turned=true;return true;}
+      this.arena.hit(p,{attacker:a,move:'field-order',amount:this.strength(a)*m.ratio,poise:7,dir:direction(p.x-a.x),
+        element:m.element,parryable:m.element==='physical',heavy:true,knock:125});
+      return true;
+    }
     if(m.kind==='reprisal'){
       if(p.dead||a.phase!==1||a.statuses.bossCollapse>0||a.statuses.opening>0){m.spent=true;return false;}
       if(!m.live||m.spent)return true;

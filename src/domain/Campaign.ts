@@ -1,4 +1,5 @@
-import {MIDROOM_CHART,chartedTactic} from '../data/midroomTactics';
+import {crownProgress,orderFlag,orders,readHunt,sealYield,unlockedTier,type Hunt} from '../data/hunts';
+import {MIDROOM_CHART,chartedTactic,fieldTactic} from '../data/midroomTactics';
 import {districtCombat,flankingReserve,marchingChief} from '../data/regionalEncounters';
 import {districtFoes,withDistrictRoster,REGIONAL_CHART,SLING,SOUNDING,CARE,FIELD_MED,ROPE_COPY,type DistrictService} from '../data/districtRoster';
 import {districtStation,townForgeBonus} from '../data/districtDesks';
@@ -23,6 +24,8 @@ import {gradeRouteCovered,HUNT_CACHE,HUNT_EDITION,HUNT_ROOM,huntClaim,storyRoute
 import {surveyAtDeparture,SURVEY_EDITION,SURVEY_EVIDENCE,SURVEY_ROOMS,withExpeditionSurvey,type StoryItinerary} from '../data/expeditionSurvey';
 import {PROFESSIONS,type ProfessionId} from '../data/professions';
 import {bindProfessionSkill,isProfession,repairProfessionBar} from './professionBars';
+import {CLOSET,gearPower,type PageId} from './gear';
+import {smeltingCost,temperPlan,type Temper} from './attunement';
 import {batchSalvageGear,claimOverflowGear,craftCodexMythic,enhanceGear,equipBestGear,equipGear,gearFromRun,gearName,grantGearLoot,inheritGear,inscribeGear,rerollGearAffix,salvageCodexShards,salvageGear,toggleLockGear,unequipGear,type GearSetId,type GearSlot,type GearState} from './gear';
 import {EXTRA_FLIP_COST,hasSecretMerchant,rollFlipCards,secretMerchantOffers,type FlipCardDef} from './flipRewards';
 import {AFFINITY_GIFTS,DAILY_BOUNTIES,findTownMeal,REGIONAL_PACKS,todayKey,type DailyBounty} from '../data/townLife';
@@ -98,6 +101,7 @@ export class Campaign {
   }
   static newVaultGame(classId:ClassId,difficulty:Difficulty,storage:SaveStorage|null,profession?:ProfessionId):Campaign|null{
     const previous=restoreCampaign(readRaw(storage,SAVE_KEY),null),state=freshState(classId,difficulty);
+    if(previous?.huntRecords)state.huntRecords=previous.huntRecords;
     if(previous?.vaultClearRecords)state.vaultClearRecords=previous.vaultClearRecords;
     if(isProfession(profession)&&PROFESSIONS[profession].baseClass===classId)state.profession=profession;
     grantStarterBodyArts(state,false);
@@ -119,11 +123,20 @@ export class Campaign {
     return g;
   }
   static hasSave(storage:SaveStorage|null=browserStorage()):boolean{return !!restoreCampaign(readRaw(storage,SAVE_KEY),readRaw(storage,LEGACY_KEY));}
-  static mergeVaultIntoMain(mainStore:SaveStorage|null=browserStorage(),vStore:SaveStorage|null=vaultStorage(mainStore)):{mergedItems:number;mergedRunes:number;mergedBest:boolean}|null{
+  static mergeVaultIntoMain(mainStore:SaveStorage|null=browserStorage(),vStore:SaveStorage|null=vaultStorage(mainStore)):{mergedItems:number;mergedRunes:number;mergedSeals:number;mergedMaterials:number;mergedBest:boolean}|null{
     const main=Campaign.load(mainStore),vault=Campaign.load(vStore);
     if(!main||!vault)return null;
-    const tag=`vault-merge:${vault.state.revision}:${vault.state.runCounter}`;
-    if(main.state.claims[tag])return {mergedItems:0,mergedRunes:0,mergedBest:false};
+    const tag='vault-merge:balance';
+    // A settings change or a new room changes revision, but neither earns
+    // the whole vault balance again. Keep the watermark on the receiving save.
+    const oldReceipt=Object.keys(main.state.claims).some(k=>k.startsWith('vault-merge:'));
+    const transfer=(kind:string,total:number,room=Number.MAX_SAFE_INTEGER)=>{
+      const key='vault.paid.'+kind,last=Number(main.state.flags[key]??(oldReceipt&&!main.state.claims[tag]?total:0));
+      const paid=Number.isSafeInteger(last)&&last>=0?last:0;
+      const delta=Math.min(Math.max(0,total-paid),Math.max(0,room));
+      main.state.flags[key]=String(paid+delta);
+      return delta;
+    };
     let mergedItems=0,mergedRunes=0,mergedBest=false;
     const mg=main.state.gear??{version:1,items:[],equipped:{},materials:{iron:0,dust:0,cores:0}};
     const seen=new Set([...mg.items.map(i=>i.id),...(mg.overflow??[]).map(i=>i.id)]);
@@ -132,17 +145,26 @@ export class Campaign {
       const nextItems=[...mg.items],nextOver=[...(mg.overflow??[])];
       for(const it of [...vg.items,...(vg.overflow??[])]){
         const mid='v:'+it.id;
-        if(seen.has(it.id)||seen.has(mid))continue;
+        const imported='vault.item.'+it.id;
+        if(seen.has(mid)){main.state.claims[imported]=true;continue;}
+        if(seen.has(it.id)||main.state.claims[imported])continue;
         seen.add(mid);
         if(nextItems.length<GEAR_RULES.capacity){nextItems.push({...it,id:mid});mergedItems++;}
         else if(nextOver.length<GEAR_RULES.overflowCapacity){nextOver.push({...it,id:mid});mergedItems++;}
+        else continue;
+        main.state.claims[imported]=true;
       }
       main.state.gear={...mg,items:nextItems,...(nextOver.length?{overflow:nextOver}:{}),
-        materials:{iron:Math.min(GEAR_RULES.maxMaterials,mg.materials.iron+vg.materials.iron),
-          dust:Math.min(GEAR_RULES.maxMaterials,mg.materials.dust+vg.materials.dust),
-          cores:Math.min(GEAR_RULES.maxMaterials,mg.materials.cores+vg.materials.cores)}};
+        materials:{iron:mg.materials.iron+transfer('iron',vg.materials.iron,GEAR_RULES.maxMaterials-mg.materials.iron),
+          dust:mg.materials.dust+transfer('dust',vg.materials.dust,GEAR_RULES.maxMaterials-mg.materials.dust),
+          cores:mg.materials.cores+transfer('cores',vg.materials.cores,GEAR_RULES.maxMaterials-mg.materials.cores)}};
     }
-    if(vault.state.runes>0){mergedRunes=vault.state.runes;creditRunes(main.state,mergedRunes);}
+    mergedRunes=transfer('runes',vault.state.runes);
+    if(mergedRunes)creditRunes(main.state,mergedRunes);
+    if(vault.state.huntBest)main.state.huntBest=Math.max(main.state.huntBest??0,vault.state.huntBest);
+    if(vault.state.vaultPatrolClears)main.state.vaultPatrolClears=Math.max(main.state.vaultPatrolClears??0,vault.state.vaultPatrolClears);
+    const seals=transfer('seals',vault.state.huntSeals??0,99999-(main.state.huntSeals??0));
+    if(seals)main.state.huntSeals=(main.state.huntSeals??0)+seals;
     if(vault.state.codex?.length){main.state.codex=[...new Set([...(main.state.codex??[]),...vault.state.codex])];}
     if(vault.state.delveRecords){
       const mb=main.state.delveRecords?.endlessBest??0,vb=vault.state.delveRecords.endlessBest;
@@ -150,7 +172,9 @@ export class Campaign {
     }
     main.state.claims[tag]=true;
     main.commit();
-    return {mergedItems,mergedRunes,mergedBest};
+    const m=main.state.gear?.materials;
+    const mergedMaterials=m?m.iron+m.dust+m.cores-mg.materials.iron-mg.materials.dust-mg.materials.cores:0;
+    return {mergedItems,mergedRunes,mergedSeals:seals,mergedMaterials,mergedBest};
   }
   snapshot=():CampaignState=>this.state;
   subscribe=(listener:()=>void):(()=>void)=>{this.listeners.add(listener);return ()=>{this.listeners.delete(listener);};};
@@ -475,10 +499,15 @@ export class Campaign {
     return this.startExpedition(content.dungeons[id],difficulty,undefined,itinerary);
   }
   canEnterBossRush():boolean{return !!this.state.ending||this.state.defeated.length>=6;}
-  enterDelve(mode:DelveMode,difficulty:Difficulty=this.state.difficulty):boolean{
+  enterDelve(mode:DelveMode,difficulty:Difficulty=this.state.difficulty,hunt?:Hunt):boolean{
     if(this.state.route!=='town'||!isDelveMode(mode)||!content.difficulties[difficulty])return false;
     if(mode==='bossrush'&&!this.canEnterBossRush())return false;
     const run=this.prepareDelve(mode);
+    if(hunt){
+      const checked=readHunt(hunt);
+      if(!checked||run.mode!=='dungeon'||difficulty==='explore'||checked.tier>unlockedTier(this.state))return false;
+      run.hunt=checked;
+    }
     return this.startExpedition(delveDungeon(run,this.state.town,difficulty),delveDifficulty(mode,difficulty),run);
   }
   private prepareDelve(mode:DelveMode){
@@ -506,6 +535,7 @@ export class Campaign {
     st.difficulty=difficulty;st.runCounter++;st.result=null;st.route='dungeon';st.run={id:'run-'+st.runCounter,dungeon:d.id,room,origin:d.town,difficulty,
       ...(hunt?{returnHuntEdition:HUNT_EDITION}:{}),...(survey?{surveyEdition:SURVEY_EDITION}:{}),
       ...(delve?{delve}:d.chapter===1?{chapterOneWaves:true as const}:{chapterWaves:true as const}),entryLevel:st.level,path:[room],visited:[room],slain:{},roomEnemies:{},events:{},escortX:null,checkpoint:null,earned:{xp:0,runes:0,sp:0,drops:{}},maxCombo:0,damageTaken:0,seconds:0};
+    if(difficulty!=='explore'&&(delve?.mode==='dungeon'||!delve&&d.chapter>1&&(difficulty==='challenge'||st.clears[d.id])))st.run.events.rankedCompanies=true;
     if(!delve){
       if(d.id!==PROLOGUE_DUNGEON_ID)st.run.events.marchingReserves=true;
       st.run.events[REGIONAL_CHART]=true;
@@ -528,9 +558,14 @@ export class Campaign {
     if(vault){
       const existing=vault.rooms.get(r.key);
       if(existing)return existing;
-      const spawns=deployDelve(vault.run,vault.dungeon,r,this.state.delveModifiers);
       const run=this.state.run!;
+      const spawns=deployDelve(vault.run,vault.dungeon,r,this.state.delveModifiers,
+        run.events.rankedCompanies?{difficulty:run.difficulty,level:run.entryLevel}:undefined);
       if(vault.run.roster===CURRENT_DELVE_ROSTER){
+        if(run.events.rankedCompanies)for(const spawn of spawns){
+          const d=spawn.definition;
+          if(!d.boss)spawn.definition={...d,drilled:true};
+        }
         for(const spawn of spawns)if(spawn.definition.boss){
           // Locked at departure. Equipping a reward never scales the opponent.
           const foe=spawn.definition,delta=Math.max(0,run.entryLevel-1);
@@ -539,9 +574,10 @@ export class Campaign {
           // An intact doorway can withstand the saved opening burst. Once
           // the seal breaks, a focused counter should earn an execution.
           const guarded=vault.run.mode==='dungeon'&&run.difficulty!=='explore';
-          const poise=guarded?8.8:run.difficulty==='explore'?2:3.45;
+          const stage=vault.run.mode==='dungeon'?vault.run.hunt?.tier??0:0;
+          const poise=guarded?8.8+stage*1.2:run.difficulty==='explore'?2:3.45;
           spawn.definition={...foe,hp:Math.round(foe.hp*strength*climb),poise:Math.round(foe.poise*poise),
-            ...(guarded?{reprisal:true,phaseAt:.60,phaseTwoPoise:Math.round(foe.poise*4.8)}:{})};
+            ...(guarded?{reprisal:true,phaseAt:.60,phaseTwoPoise:Math.round(foe.poise*(4.8+stage*.85))}:{})};
         }
       }
       if(this.state.run?.events[r.key+'-duel']){
@@ -592,6 +628,17 @@ export class Campaign {
       }
       list.sort((a,b)=>a.pack-b.pack);
     }
+    // Keep the original lane approach where a timed field order already
+    // dictates the encounter. An early interception can bypass the hazard.
+    if(run.events.rankedCompanies&&!fieldTactic(d.id,r.key)){
+      for(const member of list){
+        const foe=member.definition;
+        const step=run.difficulty==='challenge'?1.24:1.1;
+        const weight=step+Math.min(.5,Math.max(0,run.entryLevel-d.level)*.035);
+        member.definition={...foe,drilled:true,hp:Math.round(foe.hp*weight),speed:foe.speed*1.07,
+          damage:Math.round(foe.damage*step),moves:foe.moves.map(move=>({...move,damage:Math.round(move.damage*step)}))};
+      }
+    }
     if(r.chief){
       const source=content.enemies[d.boss||d.elite||''];
       // A saved expedition keeps its original encounter contract until the next departure.
@@ -638,14 +685,20 @@ export class Campaign {
     if((r.waves||spawn.wave)&&spawns.some(s=>s.pack<spawn.pack&&!slain.includes(s.id)))return false;
     slain.push(uid);st.kills++;const e=spawn.definition,bounty=e.boss?d.bossXP:e.xp;
     this.bumpBounty('kill_any',1);
-    if(e.boss||e.elite)this.bumpBounty('kill_elite',1);
     const reserve=isDelveReserveId(uid);
+    if(!reserve&&(e.boss||e.elite))this.bumpBounty('kill_elite',1);
     const lastGuardian=!!run.events[r.key+'-duel']&&uid.startsWith(r.key+'/abyss-')&&spawns.every(s=>slain.includes(s.id));
-    if(lastGuardian)creditRunes(st,180,run.earned);
+    if(lastGuardian){
+      creditRunes(st,180,run.earned);
+      if(run.delve?.mode==='dungeon'&&run.delve.hunt)run.events.huntDuel=true;
+    }
     if(!reserve&&(run.delve||e.boss||e.elite)){
       const rarityBoost=1+Math.min(.6,(st.paragonLevel??0)*.01)+(run.delve?(st.delveModifiers?.length??0)*.35:0)+(st.mealBuff?.includes('loot')?.25:0);
+      const hunt=e.boss&&run.delve?.mode==='dungeon'?run.delve.hunt:undefined;
+      const crown=hunt&&crownProgress(st.flags,hunt,run.difficulty).completes;
+      const quarry=hunt?.set;
       const loot=grantGearLoot(st.gear,{runId:run.id,enemyId:uid,difficulty:run.difficulty,
-        guaranteedEpic:lastGuardian,source:e.boss?'boss':e.elite?'elite':'ordinary',caster:st.classId==='mage',rarityBoost});
+        guaranteedMythic:crown,guaranteedEpic:lastGuardian||!!quarry,quarry,source:e.boss?'boss':e.elite?'elite':'ordinary',caster:st.classId==='mage',rarityBoost});
       st.gear=loot.gear;
       if(loot.item){
         const codex=new Set(st.codex??[]);
@@ -653,7 +706,10 @@ export class Campaign {
         if(loot.item.setId)codex.add('s:'+loot.item.setId);
         st.codex=[...codex];
       }
-      if(loot.autoSalvaged)run.events.autoSalvaged=true;
+      if(loot.autoSalvaged){
+        run.events.autoSalvaged=true;
+        if(loot.item)st.codexShards=(st.codexShards??0)+salvageCodexShards(loot.item);
+      }
     }
     const difficulty=combatBalance.killXP[run.difficulty];
     // Allocate integer rewards by cumulative boundaries so rounding each
@@ -917,6 +973,16 @@ export class Campaign {
     if(victory){
       const rescued=rescuedThisRun(r);
       if(rescued&&st.flags[sentKey(rescued)]===true)st.flags[homeKey(rescued)]=true;
+      if(delve.mode==='dungeon'&&delve.hunt){
+        const hunt=delve.hunt;
+        const cycle=crownProgress(st.flags,hunt,r.difficulty);
+        if(cycle.completes){
+          for(const rule of orders)delete st.flags[orderFlag(rule)];
+          r.events.huntCrown=true;
+        }else if(cycle.earns)st.flags[orderFlag(hunt.rule)]=true;
+        st.huntBest=Math.max(st.huntBest??0,hunt.tier);
+        st.huntSeals=Math.min(99999,(st.huntSeals??0)+sealYield(hunt.tier)+(r.events.huntDuel?1:0));
+      }
       if(delve.mode==='dungeon')st.vaultPatrolClears=(st.vaultPatrolClears??0)+1;
       if(first)st.claims['first:'+d.id]=true;
       st.clears[d.id]=(st.clears[d.id]||0)+1;
@@ -1025,17 +1091,22 @@ export class Campaign {
       return {patrol,title:watch?.name??'披铁守庭',hint:watch?.feature??''};
     });
   }
-  retryRun(difficulty?:Difficulty,itinerary?:StoryItinerary,patrol?:0|1|2):boolean{
+  retryRun(difficulty?:Difficulty,itinerary?:StoryItinerary,patrol?:0|1|2,hunt?:Hunt|null):boolean{
     const run=this.state.run;
     const nextDiff=difficulty??run?.difficulty;
     if(!run||this.state.route!=='results'||!this.canEnter(run.dungeon)||!nextDiff||!content.difficulties[nextDiff])return false;
     if(itinerary&&!this.retryItineraries().includes(itinerary))return false;
     if(patrol!==undefined&&!this.vaultReplayScouts(nextDiff).some(choice=>choice.patrol===patrol))return false;
+    const prior=run.delve?.mode==='dungeon'?run.delve.hunt:undefined;
+    const choice=hunt===undefined&&nextDiff!=='explore'?prior:hunt;
+    const checked=readHunt(choice);
+    if(choice&&(!checked||run.delve?.mode!=='dungeon'||nextDiff==='explore'||checked.tier>unlockedTier(this.state)))return false;
     // Validate before clearing the result, and save only the new run.
     this.arriveAtExpeditionOrigin(run);
     if(run.delve){
       const prepared=run.delve.mode==='daily'?run.delve:this.prepareDelve(run.delve.mode);
       const next=prepared.mode==='dungeon'&&patrol!==undefined?{...prepared,patrol}:prepared;
+      if(checked&&next.mode==='dungeon')next.hunt=checked;
       return this.startExpedition(delveDungeon(next,run.origin,nextDiff),delveDifficulty(next.mode,nextDiff),next);
     }
     return this.startExpedition(content.dungeons[run.dungeon],nextDiff,undefined,itinerary??(run.surveyEdition?'survey':undefined));
@@ -1154,6 +1225,51 @@ export class Campaign {
       if(!restored)return false;
       now.gear=restored;this.commit();return true;
     };
+  }
+  wearSet(set:GearSetId):boolean{
+    const g=this.state.gear;if(!g)return false;
+    const score=(it:GearState['items'][number])=>gearPower(it,this.state.classId==='mage');
+    const best=new Map<GearSlot,GearState['items'][number]>();
+    for(const it of g.items){
+      if(it.setId!==set)continue;
+      const prev=best.get(it.slot);
+      if(!prev||score(it)>score(prev)||score(it)===score(prev)&&it.id===g.equipped[it.slot])best.set(it.slot,it);
+    }
+    const equipped={...g.equipped};let changed=false;
+    for(const [slot,it] of best)if(equipped[slot]!==it.id){equipped[slot]=it.id;changed=true;}
+    return changed&&this.replaceGear({...g,equipped});
+  }
+  saveOutfit(id:PageId):boolean{
+    const g=this.state.gear;
+    if(!g||!CLOSET.includes(id)||!Object.keys(g.equipped).length)return false;
+    const oath=g.oath&&Object.values(g.equipped).includes(g.oath.id)?{...g.oath}:undefined;
+    return this.replaceGear({...g,pages:{...g.pages,[id]:{equipped:{...g.equipped},oath}}});
+  }
+  changeOutfit(id:PageId):boolean{
+    const g=this.state.gear,page=g?.pages?.[id];
+    if(!g||!CLOSET.includes(id)||!page||
+      Object.entries(page.equipped).some(([slot,key])=>!g.items.some(i=>i.slot===slot&&i.id===key)))return false;
+    return this.replaceGear({...g,equipped:{...page.equipped},oath:page.oath&&{...page.oath}});
+  }
+  smeltCore():boolean{
+    const s=this.state,g=s.gear;
+    if(!g||s.route!=='town'||g.materials.cores>=GEAR_RULES.maxMaterials||
+        g.materials.iron<smeltingCost.iron||!creditRunes(s,-smeltingCost.runes))return false;
+    const m=g.materials;
+    s.gear={...g,materials:{...m,iron:m.iron-smeltingCost.iron,cores:m.cores+1}};
+    this.commit();return true;
+  }
+  temperRelic(id:string,choice:Temper):boolean{
+    const st=this.state,gear=st.gear;
+    if(!gear||st.route!=='town')return false;
+    const it=gear.items.find(x=>x.id===id);if(!it)return false;
+    const plan=temperPlan(it,choice,st.codex??[]);
+    if(!plan)return false;
+    const {seals,iron,dust,cores,runes,item}=plan,m=gear.materials;
+    if((st.huntSeals??0)<seals||m.iron<iron||m.dust<dust||m.cores<cores||!creditRunes(st,-runes))return false;
+    st.huntSeals=(st.huntSeals??0)-seals;
+    st.gear={...gear,items:gear.items.map(x=>x===it?item:x),materials:{iron:m.iron-iron,dust:m.dust-dust,cores:m.cores-cores}};
+    this.commit();return true;
   }
   equipBestRelics():number{
     if(this.state.route!=='town'||!this.state.gear)return 0;

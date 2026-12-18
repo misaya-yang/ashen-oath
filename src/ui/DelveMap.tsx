@@ -1,3 +1,5 @@
+import {HuntPicker} from './Hunt';
+import type {Hunt} from '../data/hunts';
 import {MapOrder} from './Homecoming';
 import {VAULT_ID} from '../data/delves';
 import {useState} from 'react';
@@ -20,11 +22,13 @@ const modeBrief={dungeon:'七间房里，三次择福。清房后点燃余火柱
 export function DelveMap({difficulty,setDifficulty,records,native=false}:{
  difficulty:Difficulty;setDifficulty:(value:Difficulty)=>void;records?:DelveRecords;native?:boolean;
 }){
+ const [hunt,setHunt]=useState<Hunt>();
  const [mode,setMode]=useState<DelveMode>('dungeon');
  const c=runtime.campaign,mods=c?.state.delveModifiers??[],rushOpen=c?.canEnterBossRush()??false;
  const daily=getDailyDelve(),today=records?.daily?.date===daily.date?records.daily:undefined;
  const state=c?.state,career=state&&(state.profession??state.classId);
- const record=career?state?.vaultClearRecords?.[career]?.[difficulty]?.best:undefined;
+ const tier=mode==='dungeon'&&difficulty!=='explore'?hunt?.tier:undefined;
+ const record=career?(tier?state?.huntRecords?.[tier]:state?.vaultClearRecords)?.[career]?.[difficulty]?.best:undefined;
  const veteran=state?.profession?PROFESSIONS[state.profession].name:state?content.classes[state.classId].name:'';
  const earned=state?.endlessMilestones??[];
  const nextMilestone=ENDLESS_MILESTONES.find(goal=>!earned.includes(goal.wave));
@@ -50,6 +54,8 @@ export function DelveMap({difficulty,setDifficulty,records,native=false}:{
      <img src={asset('reliquary/weapon.webp')} alt=""/><img src={asset('reliquary/coat.webp')} alt=""/><img src={asset('reliquary/charm.webp')} alt=""/>
     </div>
     <span className="eyebrow">远征准备</span><h2>{DELVE_MODES[mode].name}</h2>
+    {mode==='dungeon'&&difficulty==='explore'&&<p className="hunt-picker">通关后，可切到标准或挑战难度签猎契、追索套装。</p>}
+    {mode==='dungeon'&&state&&difficulty!=='explore'&&<HuntPicker difficulty={difficulty} state={state} choice={hunt} onChange={setHunt}/>}
     {mode==='daily'?<>
       <p><b>今日守墓者　{VAULT_PRESETS.bosses[daily.boss].name}</b></p>
       <p aria-label="今日路线">{daily.layout.map(kind=>roomTypes[kind]).join(' › ')}</p>
@@ -66,12 +72,12 @@ export function DelveMap({difficulty,setDifficulty,records,native=false}:{
     </>:<>
       <p>第 1、3、5 房清场后三选一，赐福能组合并持续到本趟结束。第 7 房迎战守墓者。首次通关后，钟盾、双潮、熔角会交换站位顺序。</p>
       <div className="mission-note delve-bests" data-departure-record={record?'recorded':'new'}>
-       <small>个人纪录 · {veteran} · {content.difficulties[difficulty].name}</small>
+       <small>个人纪录{tier?' · 深度 '+tier:''} · {veteran} · {content.difficulties[difficulty].name}</small>
        {record?<dl aria-label="当前职业与难度的最佳纪录">
         <div><dt>最快</dt><dd>{vaultClearTime(record.tenths)}</dd></div>
         <div><dt>连击</dt><dd>{record.combo}</dd></div>
         <div><dt>最少受伤</dt><dd>{record.damage}</dd></div>
-       </dl>:<p>这个职业和难度尚未通关。完成七间房后记录用时、最高连击与最少受伤。</p>}
+       </dl>:<p>{tier?'这个深度尚未通关。':'这个职业和难度尚未通关。'}完成七间房后记录用时、最高连击与最少受伤。</p>}
       </div>
       <div className="mission-note"><small>地窟遗物</small><b>两件激活 · 四件强化</b><p>靠近烛匣或祭坛{native?'点「交互」':'按交互键'}。回城后可以穿戴和强化遗物。</p></div>
     </>}
@@ -92,8 +98,8 @@ export function DelveMap({difficulty,setDifficulty,records,native=false}:{
     <select id="delve-difficulty" disabled={mode==='daily'} value={mode==='daily'?'standard':difficulty}
       onChange={e=>setDifficulty(e.target.value as Difficulty)}>{Object.entries(content.difficulties).map(([id,v])=>
       <option key={id} value={id}>{v.name}</option>)}</select>
-    <button type="button" className="primary embark" id="enterDelve" disabled={mode==='bossrush'&&!rushOpen} onClick={()=>runtime.enterDelve(mode,difficulty)}>
-      踏入 {DELVE_MODES[mode].name} <span>→</span>
+    <button type="button" className="primary embark" id="enterDelve" disabled={mode==='bossrush'&&!rushOpen} onClick={()=>runtime.enterDelve(mode,difficulty,mode==='dungeon'&&difficulty!=='explore'?hunt:undefined)}>
+      {hunt&&mode==='dungeon'&&difficulty!=='explore'?'签契 · 深度 '+hunt.tier:'踏入 '+DELVE_MODES[mode].name} <span>→</span>
     </button>
    </div>
   </aside>

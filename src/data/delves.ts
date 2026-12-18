@@ -1,3 +1,4 @@
+import {fieldStrength,huntLeaders,readHunt,type Hunt} from './hunts';
 import {regionalReserve,flankingReserve,rotations,type March} from './regionalEncounters';
 import type {Difficulty, EnemySpawn} from '../shared/types';
 import {content,type DungeonDefinition, type RoomDefinition} from './content';
@@ -16,7 +17,7 @@ export const DELVE_MODES={
 
 export type DelveMode=keyof typeof DELVE_MODES;
 export type DelveRun=
-  ({mode:'dungeon';seed:number;wave:1;patrol?:0|1|2}
+  ({mode:'dungeon';seed:number;wave:1;patrol?:0|1|2;hunt?:Hunt}
   | {mode:'endless';seed:number;wave:number;edict?:1}
   | {mode:'daily';seed:number;wave:1;date:string}
   | {mode:'bossrush';seed:number;wave:1})&{roster?:2|3|4|typeof CURRENT_DELVE_ROSTER};
@@ -133,7 +134,8 @@ export function readDelve(raw:unknown):DelveRun|null{
   if(!('seed' in raw)||typeof raw.seed!=='number'||!Number.isSafeInteger(raw.seed)||raw.seed<0||raw.seed>0xffffffff)return null;
   if(raw.mode==='dungeon'){
     const patrol='patrol' in raw&&(raw.patrol===0||raw.patrol===1||raw.patrol===2)?raw.patrol:undefined;
-    return {mode:raw.mode,seed:raw.seed,wave:1,...roster,...(patrol!==undefined?{patrol}:{})};
+    const hunt='hunt' in raw&&roster.roster===CURRENT_DELVE_ROSTER?readHunt(raw.hunt):undefined;
+    return {mode:raw.mode,seed:raw.seed,wave:1,...roster,...(hunt?{hunt}:{}),...(patrol!==undefined?{patrol}:{})};
   }
   if(raw.mode==='bossrush')return {mode:raw.mode,seed:raw.seed,wave:1,...roster};
   if(!('wave' in raw)||typeof raw.wave!=='number'||!Number.isSafeInteger(raw.wave)||raw.wave<1)return null;
@@ -186,6 +188,10 @@ export function abyssGuardians(run:DelveRun,key:string,entryLevel:number,modifie
   const scale=enemyScale(run,modifiers);
   // Freeze scaling at departure. Levelling up mid-room never heals a survivor.
   const growth=Math.max(0,Math.min(39,entryLevel-1));
+  if(run.mode==='dungeon'&&run.hunt){
+    scale.hp*=1+run.hunt.tier*.18;
+    scale.damage*=1+run.hunt.tier*.095;
+  }
   scale.hp*=1+growth*.19;
   scale.damage*=1+growth*.055;
   return (['marauder','marksman'] as const).map((role,i)=>{
@@ -210,7 +216,8 @@ export function delveDungeon(run:DelveRun,origin:string,difficulty:Difficulty='s
   const daily=run.mode==='daily'?getDailyDelve(run.date):undefined;
   const layout=daily?.layout??DELVE_BALANCE.layout;
   const abyss=draw(delveSceneSeed(run,'abyss'));
-  const pillarRoom=run.mode==='dungeon'&&abyss(100)<(difficulty==='challenge'?28:15)?[0,1,3,4,5][abyss(5)]:-1;
+  const pillarRoom=run.mode==='dungeon'&&run.hunt?[1,3,5][abyss(3)]:
+    run.mode==='dungeon'&&abyss(100)<(difficulty==='challenge'?28:15)?[0,1,3,4,5][abyss(5)]:-1;
   const rooms=run.mode==='endless'?[endlessRoom(run.wave),endlessRoom(run.wave+1)]
     :layout.map((kind,i)=>{
       const rm=vaultRoom(kind,'vault-'+(i+1),i<layout.length-1?'vault-'+(i+2):undefined);
@@ -319,8 +326,7 @@ function denseSpawns(run:DelveRun,kind:'combat'|'elite',room:VaultRoom,rewarding
 }
 
 /** Stable, reward-bearing roster. Its IDs are also the deterministic loot keys. */
-export function delveSpawns(run:DelveRun,dungeon:VaultDungeon,room:RoomDefinition,modifiers?:readonly string[]):EnemySpawn[]{
-  const scale=enemyScale(run,modifiers);
+export function delveSpawns(run:DelveRun,dungeon:VaultDungeon,room:RoomDefinition,modifiers?:readonly string[],scale=enemyScale(run,modifiers)):EnemySpawn[]{
   if(run.mode==='bossrush'){
     const idx=Number(room.key.slice('rush-'.length))-1;
     const bossId=BOSS_RUSH_ORDER[idx];
@@ -339,10 +345,24 @@ export function delveSpawns(run:DelveRun,dungeon:VaultDungeon,room:RoomDefinitio
 }
 
 /** Resolve the actual encounter, keeping reinforcements separate from the reward roster. */
-export function deployDelve(run:DelveRun,dungeon:VaultDungeon,room:RoomDefinition,modifiers?:readonly string[]):EnemySpawn[]{
-  const original=delveSpawns(run,dungeon,room,modifiers);
+export function deployDelve(run:DelveRun,dungeon:VaultDungeon,room:RoomDefinition,modifiers?:readonly string[],
+  departure?:{difficulty:Difficulty;level:number}):EnemySpawn[]{
+  const scale=enemyScale(run,modifiers);
+  const hunt=run.mode==='dungeon'?run.hunt:undefined;
+  if(departure&&run.mode==='dungeon'&&departure.difficulty!=='explore'){
+    const tier=hunt?.tier??0;
+    const pressure=fieldStrength(departure.difficulty,departure.level,tier);
+    // Construct the actual moves with this scale so their damage and the
+    // advertised stats agree. Boss health already has a separate level curve.
+    scale.hp*=room.chief?1+.19*tier:pressure.hp;
+    scale.damage*=pressure.damage;
+    scale.speed*=pressure.speed;
+  }
+  const original=delveSpawns(run,dungeon,room,modifiers,scale);
   const kind=dungeon.rooms.find(candidate=>candidate.key===room.key)?.vaultKind;
   if((run.roster!==3&&run.roster!==4&&run.roster!==CURRENT_DELVE_ROSTER)||(kind!=='combat'&&kind!=='elite'))return original;
   const authored=dungeon.rooms.find(r=>r.key===room.key)!;
-  return denseSpawns(run,kind,authored,original,enemyScale(run,modifiers));
+  const squad=denseSpawns(run,kind,authored,original,scale);
+  if(hunt)huntLeaders(squad,hunt,isDelveReserveId);
+  return squad;
 }

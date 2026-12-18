@@ -120,7 +120,7 @@ export class Foes {
       adapt&&source.tier==='elite'?{...source,moves:source.moves.map((m,i)=>!i&&m.kind==='melee'?
         {...m,kind:'combo' as const,hits:2,interval:.39,active:.55,recovery:.79}:m)}:source;
     Object.assign(a,{name:d.name,definitionId:d.id,visualId:d.visualId,hp:d.hp,maxHp:d.hp,poise:d.poise,maxPoise:d.poise,
-      boss:!!d.boss,elite:!!d.elite||!!s.chief,tier:d.tier,enemyRole:d.kind,affixes:d.affixes,phaseName:d.phaseName,
+      command:d.command,boss:!!d.boss,elite:!!d.elite||!!s.chief,tier:d.tier,enemyRole:d.kind,affixes:d.affixes,phaseName:d.phaseName,
       windupCue:d.windupCue,color:d.color,scale:d.scale||1,dir:-1,z:d.altitude||0});
     a.previous=foot(a);a.statuses.pack=s.pack;if(temp)a.statuses.temporary=1;
     if(arrival){

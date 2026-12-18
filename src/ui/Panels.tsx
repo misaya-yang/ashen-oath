@@ -42,7 +42,7 @@ function PanelBody({panel,view}:{panel:Panel;view:UiState}){
  if(panel.kind==='gear'){
   const c=runtime.campaign!;
   const perk=townForgeBonus(c.state.town).perk;
-  return <Modal title="契印遗物工坊" wide><Gear gear={c.state.gear} editable={c.state.route==='town'} caster={c.state.classId==='mage'}
+  return <Modal title="契印遗物工坊" wide><Gear campaign={c} gear={c.state.gear} editable={c.state.route==='town'} caster={c.state.classId==='mage'}
     codex={c.state.codex} codexShards={c.state.codexShards} forgePerk={perk}
     discountFor={slot=>c.relicEnhanceDiscount(slot)}
     onEquip={id=>runtime.act(()=>c.equipRelic(id),'遗物已装备')}
@@ -53,7 +53,7 @@ function PanelBody({panel,view}:{panel:Panel;view:UiState}){
     onEquipBest={()=>{
       const n=c.equipBestRelics();
       if(n>0){runtime.act(()=>true,`已一键换装 ${n} 件更强遗物`);runtime.resultChime?.('reward');}
-      else runtime.toast('当前已穿戴最优遗物');
+      else runtime.toast('未发现单件评分更高的遗物');
     }}
     onBatchSalvage={max=>{
      const before=c.state.gear?.materials,n=c.batchSalvageRelics(max),after=c.state.gear?.materials;
@@ -397,7 +397,7 @@ function Help({view}:{view:UiState}){
     {routeKeys.map(({key,label},i)=><p key={label+i} data-route-action={label}>{key?<kbd>{key}</kbd>:<span>未装配</span>} · {label}</p>)}
    </div>}
    {!job&&hero==='swordsman'&&<p>先走到够得着的距离并对齐脚下纵深，{light} 命中再接招。第四刀实际挑起后按 {jump} 追跳，点按 {light} 空连；按住 {light} 结束空连并下劈。</p>}
-   {!job&&hero==='mage'&&needle&&spark&&<p>{needle} 凝霜针先留霜标，再接 {spark} 叩星电可跨更远一跳。普攻冰弹只减速，不能替代这个霜标。</p>}
+   {!job&&hero==='mage'&&needle&&spark&&<p>{needle} 凝霜针先留霜标，再接 {spark} 叩星电可跨更远一跳。普攻两次命中后接普通技能可回蓝并减速，不能替代霜标。</p>}
    <p>弓手已经放箭，就向上或向下换道，再上前。不要用同一套招式硬顶敌人的起手；首领仪式另有具体提示。</p>
   </div>
   <section className="journey-lessons">

@@ -82,8 +82,11 @@ export interface BountyProgress {
 export interface CampaignState {
   /** Ordinary Vault clears only; a daily or six-boss success cannot turn the guard roster. */
   vaultPatrolClears?: number;
+  huntBest?:number;
+  huntSeals?:number;
   delveRecords?:DelveRecords;
   vaultClearRecords?:VaultClearRecords;
+  huntRecords?:Record<number,VaultClearRecords>;
   profession?:ProfessionId;
   professionBars?:Partial<Record<ProfessionId,string[]>>;
   professionBooks?:Partial<Record<string,ProfessionBookState>>;

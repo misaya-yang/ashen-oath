@@ -1,0 +1,18 @@
+.hunt-picker,.hunt-receipt,.hunt-retry>button{
+ color:#f6e1bd;border:1px solid #aa7e446b;border-radius:2px;
+ background:linear-gradient(115deg,#452a16bd,#1e1713eb 56%,#121319f5);
+}
+.hunt-picker{padding:12px;margin:10px 0;text-align:left}
+.hunt-picker label,.hunt-receipt,.hunt-retry>button{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.hunt-picker label{font:18px Ashen,serif;letter-spacing:.05em;margin:0 0 7px}
+.hunt-picker small{color:#ffcd82;font:14px/1.5 Ashen,serif}
+.hunt-picker select{width:100%;min-height:38px;border:1px solid #bc95546b;background:#151318;color:#fbe8c6;padding:6px 9px;font-size:15px}
+.hunt-rules{display:grid;grid-template-columns:repeat(3,1fr);margin:9px 0;gap:5px}
+.hunt-rules button{padding:6px 1px;font:16px/1.55 Ashen,serif;min-width:0;color:#e1cfb5;border-radius:2px;background:#211c1a}
+.hunt-rules button[aria-pressed=true]{background:linear-gradient(#8b5129,#583017);border-color:#e3b676;color:#fff1d4;box-shadow:inset 0 -2px #edbd77}
+.hunt-picker p{font-size:14px;line-height:1.6;color:#d8cdbd;margin:8px 0}
+.hunt-picker p:last-child{margin-bottom:0}
+.hunt-receipt,.hunt-retry>button{font-size:15px;padding:9px 12px;margin:8px 0;width:100%}
+.hunt-receipt span{color:#ffcf7c}
+.hunt-retry>button{justify-content:center}
+@media(pointer:coarse){.hunt-rules button,.hunt-picker select,.hunt-retry>button{min-height:44px}}

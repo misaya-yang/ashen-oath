@@ -29,7 +29,7 @@ export function VaultClearSheet({state,result,record}:{state:CampaignState;resul
   return <section className="vault-clear-sheet" aria-labelledby="vault-clear-title">
     <div className="vault-clear-heading">
       <h2 id="vault-clear-title">个人纪录</h2>
-      <span>{career} · {difficulty}</span>
+      <span>{career} · {difficulty}{result.delve?.mode==='dungeon'&&result.delve.hunt?' · 深度 '+result.delve.hunt.tier:''}</span>
     </div>
     <dl className="vault-clear-metrics" aria-label={previousBest?'本局与此前最佳战绩':'首份战绩'}>
       {metrics.map(({key,label,format,better,worse,difference})=>{
