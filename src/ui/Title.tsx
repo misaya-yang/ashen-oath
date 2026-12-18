@@ -1,5 +1,6 @@
-import {createPortal,preload} from 'react-dom';
-import {useLayoutEffect,useRef,useState} from 'react';
+import {createPortal} from 'react-dom';
+import {warmCombatSheets} from '../game/animation/combatWarmup';
+import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {runtime,type UiState} from '../game/Runtime';
 import {content} from '../data/content';
 import {PROFESSIONS} from '../data/professions';
@@ -17,9 +18,11 @@ export function Title({view,native=false}:{view:UiState;native?:boolean}){
  const [path,setPath]=useState<PathId>('elementalist'),[difficulty,setDifficulty]=useState<Difficulty>('standard');
  const opener=useRef<string|null>(null),firstChoice=useRef<HTMLButtonElement>(null);
  const closePicker=()=>{setPractice(false);setCreation(false);setPrologue(false);};
- if((quick||prologue||practice)&&!(navigator as Navigator&{connection?:{saveData?:boolean}}).connection?.saveData){
-   for(const url of runtime.combatPreloads)preload(url,{as:'fetch',crossOrigin:'anonymous',fetchPriority:'low'});
- }
+ const combatChoice=quick||prologue||practice;
+ useEffect(()=>{
+   if(combatChoice&&!(navigator as Navigator&{connection?:{saveData?:boolean}}).connection?.saveData)
+     warmCombatSheets(runtime.combatPreloads);
+ },[combatChoice]);
  useLayoutEffect(()=>{
    if(practice||creation)firstChoice.current?.focus({preventScroll:true});
    else if(opener.current){document.getElementById(opener.current)?.focus({preventScroll:true});opener.current=null;}

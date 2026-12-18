@@ -157,7 +157,10 @@ export class Backdrop{
       const px=index*385+65+55*Math.cos(hash),py=384+5*Math.sin(hash),height=62+19*Math.cos(hash*.48);
       if(footing)this.items.push(scene.add.image(px,py-2,footing).setDisplaySize(height*.94,11)
         .setDepth(-731).setScrollFactor(.50,1));
-      const prop=scene.add.image(px,py,'prop:'+props[biome][index%2]).setOrigin(.5,1).setDepth(-730).setScrollFactor(.50,1).setAlpha(.80);
+      // Ignore loose chips and root tendrils beneath the solid base.
+      const propId=props[biome][index%2];
+      const base=propId==='column'?.86:propId==='root'?.81:.97;
+      const prop=scene.add.image(px,py,'prop:'+propId).setOrigin(.5,base).setDepth(-730).setScrollFactor(.50,1).setAlpha(.80);
       prop.setScale(height/prop.height).setFlipX(index%2===1);this.items.push(prop);
     }
   }

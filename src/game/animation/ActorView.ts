@@ -1,4 +1,5 @@
 import {foeImpactRead,receivedImpact} from './foeImpactRead';
+import {regionalFrame} from './regionalFrames';
 import {graphGesture} from './graphGesture';
 import {VAULT_AFFIXES} from '../../data/vaultEnemies';
 import {paintFootShade} from './stageDepth';
@@ -200,6 +201,11 @@ export class ActorView{
       if(textures?.exists(empty.key))return empty;
       // The exact no-shield idle cel is shared by both shield-away packs.
       if(textures?.exists(EMPTY_GUARDIAN))return emptyGuardianFrame({...actor,pose:'idle',action:null},phase);
+    }
+    // The regional sheets also ship on story routes without the Vault atlas.
+    if(actor.team==='enemy'&&actor.visualId?.startsWith('actor:')&&textures?.exists(actor.visualId)){
+      const regional=regionalFrame(actor,phase);
+      if(regional)return regional;
     }
     if(textures?.exists(VAULT_ACTORS)){
       return vaultFrame(actor,phase,textures.exists(VAULT_MOVEMENT),textures.exists(VAULT_ENEMY_ROLES),actor.boss&&textures.exists(VAULT_BOSS_POSES));

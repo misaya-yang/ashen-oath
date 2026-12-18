@@ -1,3 +1,4 @@
+import {takeCombatSheet} from './combatWarmup';
 import {registerRegionalFrames} from './regionalFrames';
 import Phaser from 'phaser';
 import type { ClassId, EnemyDefinition, ProfessionId } from '../../shared/types';
@@ -53,7 +54,11 @@ function queueOriginal(scene:Phaser.Scene,data:AssetList,keep:(key:string)=>bool
   for(const e of data.files){
     if(e.consumer!=='phaser'||!keep(e.key)||scene.textures.exists(e.key))continue;
     if(e.kind==='spritesheet'&&e.frameWidth&&e.frameHeight&&e.frames){
-      scene.load.spritesheet(e.key,e.delivery??e.path,{frameWidth:e.frameWidth,frameHeight:e.frameHeight,endFrame:e.frames-1});
+      const path=e.delivery??e.path,config={frameWidth:e.frameWidth,frameHeight:e.frameHeight,endFrame:e.frames-1};
+      const image=takeCombatSheet(path);
+      if(image&&Math.floor(image.naturalWidth/e.frameWidth)*Math.floor(image.naturalHeight/e.frameHeight)>=e.frames&&
+        scene.textures.addSpriteSheet(e.key,image,config))continue;
+      scene.load.spritesheet(e.key,path,config);
     }else scene.load.image(e.key,e.delivery??e.path);
   }
 }
