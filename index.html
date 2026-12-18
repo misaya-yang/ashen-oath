@@ -1,5 +1,32 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#0b1420"/><link rel="icon" href="/assets/reliquary/charm.webp" type="image/webp"/><title>烬誓：无王之环</title><meta name="description" content="在余火与王誓之间，带每一个名字回家。七种职业，穿越哥特地窟的横版动作角色扮演游戏。"/>
+<style>
+  html{background:#090c12;color-scheme:dark}
+  .passage-start{color:#fff1d2;font-family:serif}
+  #launch-retry{display:none;position:fixed;top:6vh;right:6vw;align-items:center;gap:14px;font:15px/1.5 serif;color:#f2dcc0}
+  #launch-retry a{color:#ffcf86;text-decoration:none;border:1px solid #be9b66;padding:11px 15px}
+  [data-launch] #launch-retry{display:flex}
+  [data-launch="failed"] .passage-start .passage-foot{display:none}
+  [data-launch="slow"] #launch-retry span{display:none}
+  [data-launch="unstyled"] .passage-start{position:fixed;inset:0;display:grid;align-items:center;padding:7vw}
+  [data-launch="unstyled"] .passage-foot{display:none}
+</style>
+<script>
+  // This fallback must survive a failed module graph or stylesheet.
+  (() => {
+    const root = document.documentElement;
+    const failed = event => {
+      const tag = event.target;
+      if (tag instanceof HTMLLinkElement && tag.rel === 'stylesheet') root.dataset.launch = 'unstyled';
+      if (tag instanceof HTMLScriptElement && tag.type === 'module' && root.dataset.launch !== 'unstyled') root.dataset.launch = 'failed';
+    };
+    window.addEventListener('error', failed, true);
+    window.addEventListener('load', () => window.removeEventListener('error', failed, true), {once:true});
+    setTimeout(() => {
+      if (document.getElementById('launch-retry') && !root.dataset.launch) root.dataset.launch = 'slow';
+    }, 12000);
+  })();
+</script>
 <link rel="preload" as="image" href="/assets/title-hd.webp" fetchpriority="high"/>
 <link rel="preload" as="image" href="/assets/vault/ui/eclipse.webp" fetchpriority="low"/>
 <link rel="stylesheet" href="/src/ui/scene-transfer.css"/>
@@ -7,5 +34,6 @@
   <div class="passage passage-start" role="status">
     <div class="passage-copy"><div class="passage-region">无王之环</div><h2>烬誓</h2></div>
     <div class="passage-foot"><div class="passage-line pending"></div><p>点燃余火</p></div>
+    <div id="launch-retry"><span>启动资源未载入</span><a href="">重新读取</a></div>
   </div>
 </div><script type="module" src="/src/main.tsx"></script></body></html>

@@ -6,6 +6,26 @@ from time import monotonic
 from playwright.sync_api import sync_playwright
 
 
+def retry_before_boot(browser, url, asset):
+    context = browser.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True)
+    try:
+        page = context.new_page()
+        page.set_default_timeout(15000)
+        target = '**/app/' + asset
+        page.route(target, lambda route: route.abort('failed'))
+        page.goto(url, wait_until='domcontentloaded')
+        button = page.get_by_role('link', name='重新读取')
+        button.wait_for()
+        assert button.bounding_box()['height'] >= 44
+        page.unroute(target)
+        button.tap()
+        page.locator('#quickVault').wait_for()
+        assert page.evaluate("!localStorage.getItem('ashen_oath_v2') && !localStorage.getItem('ashen_oath_v2_vault')")
+        print('recovered', asset, flush=True)
+    finally:
+        context.close()
+
+
 def measure(browser, url, job, journey, phone, throttle):
     view = {'width': 390, 'height': 844} if phone else {'width': 1280, 'height': 720}
     context = browser.new_context(viewport=view, has_touch=phone, is_mobile=phone)
@@ -74,12 +94,16 @@ if __name__ == '__main__':
     parser.add_argument('--chromium', required=True, type=Path, help='Playwright chrome-headless-shell')
     parser.add_argument('--url', default='http://localhost:8080/')
     parser.add_argument('--unthrottled', action='store_true')
+    parser.add_argument('--check-retry', action='store_true', help='Interrupt each production entry bundle before boot')
     args = parser.parse_args()
     if args.chromium.resolve().stem != 'chrome-headless-shell':
         parser.error('Pass the dedicated Playwright chrome-headless-shell executable.')
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=args.chromium, headless=True)
         try:
+            if args.check_retry:
+                for asset in ['game-*.js', 'load-*.js', 'game-*.css']:
+                    retry_before_boot(browser, args.url, asset)
             for case in [('swordsman', False, False), ('guardian', False, True),
                          ('swordsman', True, False), ('elementalist', False, False)]:
                 measure(browser, args.url, *case, not args.unthrottled)
