@@ -257,3 +257,9 @@ Canvas 粒子覆盖剑弧、火星、冲击环、弹反星芒、治疗微光、�
 ## 2026-12-18 · 序章灯童「小禾」立绘
 
 `assets/world/xiaohe-girl.webp`（`npc:xiaohe`，`226×600` RGBA WebP）为本项目内置 Nano Banana 原创生成的独立透明全身像，替换原先借用的 `npc:wanderer` 占位形象，用于序章「林径劫灯」、缠根庭院「拾炭小径」劫持演出、「藏灯树洞」营救与「守火庭」窗灯归来。详见 [来源与许可](../LICENSES/xiaohe-girl.md)。
+
+## 2026-12-18 · 加载画面与网页传输
+
+- 过场使用已有的 `assets/title-hd.webp` 原画，竖屏重新取景。徽记与进度光点由 SVG 和 CSS 绘制，不增加视频、音频和第三方依赖。
+- 为剑士与法师、首段敌人、赫尔、地窟角色与技能特效、地面装饰等 106 张原图制作等尺寸 WebP 传输副本。原图共 67,176,540 字节，副本共 13,631,880 字节。有损压缩颜色与部分透明度。帧数、格子、武器锚点、遮挡采样来源与判定不变。传输图路径含源哈希前 12 位，关联及许可见 [传输图登记](../LICENSES/delivery-webp.md)。
+- 源图更新后可运行 `node tools/pack-delivery.mjs` 重新编码，再运行 `node tools/check-assets.mjs --write` 和 `npm run assets:check`。发布使用仓库中已经校验的副本。

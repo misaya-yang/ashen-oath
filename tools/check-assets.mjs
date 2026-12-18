@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
+import {deliveryFor} from './pack-delivery.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const file = name => readFileSync(resolve(root, name));
@@ -284,6 +285,16 @@ function inventory(){
       assert.equal(file(path).toString('ascii',0,4),'OggS');
       add('webaudio','sfx:'+group+':'+n,path,'audio');
     }
+  }
+  // Keep all authoring checks and visibility hashes on the originals. A change
+  // to a source invalidates the transport filename, even with --write.
+  for(const original of [...manifest.files]){
+    const delivery=deliveryFor(original);
+    if(!delivery)continue;
+    const copy=add('transport','transport:'+original.key,delivery.path);
+    assert.deepEqual([copy.width,copy.height],[original.width,original.height],original.key+' 传输图尺寸不匹配');
+    assert(copy.bytes<original.bytes,original.key+' 传输图未减小');
+    original.delivery=copy.path;
   }
   manifest.files.sort((a,b)=>a.key<b.key?-1:a.key>b.key?1:0);
   return manifest;

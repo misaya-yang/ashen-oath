@@ -181,7 +181,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "charger",
-      "action": "attack"
+      "action": "attack",
+      "delivery": "assets/sprites_v2/charger/processed/stream/attack-6e6f0d7d45b5.webp"
     },
     {
       "key": "actor:charger:cast",
@@ -196,7 +197,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "charger",
-      "action": "cast"
+      "action": "cast",
+      "delivery": "assets/sprites_v2/charger/processed/stream/cast-1dff251199dc.webp"
     },
     {
       "key": "actor:charger:down",
@@ -211,7 +213,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "charger",
-      "action": "down"
+      "action": "down",
+      "delivery": "assets/sprites_v2/charger/processed/stream/down-f7ed5b97b1be.webp"
     },
     {
       "key": "actor:charger:hurt",
@@ -226,7 +229,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "charger",
-      "action": "hurt"
+      "action": "hurt",
+      "delivery": "assets/sprites_v2/charger/processed/stream/hurt-674f6f01afcd.webp"
     },
     {
       "key": "actor:charger:idle",
@@ -241,7 +245,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "charger",
-      "action": "idle"
+      "action": "idle",
+      "delivery": "assets/sprites_v2/charger/processed/stream/idle-846c23f79dbf.webp"
     },
     {
       "key": "actor:charger:walk",
@@ -256,7 +261,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "charger",
-      "action": "walk"
+      "action": "walk",
+      "delivery": "assets/sprites_v2/charger/processed/stream/walk-44387ad52653.webp"
     },
     {
       "key": "actor:discipline:assassin",
@@ -841,7 +847,8 @@
       "bytes": 2364112,
       "sha256": "79301fe9fa75fc0b4c17e07636de35c7a83b6c7afbbe325fa4147de9cf73a8dd",
       "width": 2032,
-      "height": 1344
+      "height": 1344,
+      "delivery": "assets/sprites_v2/hero_sword/trim-v1/stream/sword-cells-0-79301fe9fa75.webp"
     },
     {
       "key": "actor:hero_sword_atlas:trim-v1-1",
@@ -851,7 +858,8 @@
       "bytes": 2369971,
       "sha256": "60f8cab5bc0e752ee75044dd3bc308b567a7a9e6583698733a4c49fc8274bbdf",
       "width": 2046,
-      "height": 1337
+      "height": 1337,
+      "delivery": "assets/sprites_v2/hero_sword/trim-v1/stream/sword-cells-1-60f8cab5bc0e.webp"
     },
     {
       "key": "actor:hero_sword_atlas:trim-v1-2",
@@ -861,7 +869,8 @@
       "bytes": 2366578,
       "sha256": "afd4ae33c2f9cb4086846658a1e327779f90ed7dbe726b2804deca9a9ce09b9e",
       "width": 1996,
-      "height": 1338
+      "height": 1338,
+      "delivery": "assets/sprites_v2/hero_sword/trim-v1/stream/sword-cells-2-afd4ae33c2f9.webp"
     },
     {
       "key": "actor:hero_sword_atlas:trim-v1-3",
@@ -871,7 +880,8 @@
       "bytes": 2395454,
       "sha256": "2abde6b330ca061845eff8b6b6fee6b3def4d96e8234bbab5fb77fe532f33034",
       "width": 1979,
-      "height": 1342
+      "height": 1342,
+      "delivery": "assets/sprites_v2/hero_sword/trim-v1/stream/sword-cells-3-2abde6b330ca.webp"
     },
     {
       "key": "actor:mage:beam",
@@ -886,7 +896,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "mage",
-      "action": "beam"
+      "action": "beam",
+      "delivery": "assets/sprites_v2/mage/processed/stream/beam-01b50ae67c7a.webp"
     },
     {
       "key": "actor:mage:chain",
@@ -901,7 +912,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "mage",
-      "action": "chain"
+      "action": "chain",
+      "delivery": "assets/sprites_v2/mage/processed/stream/chain-e24e4be304b4.webp"
     },
     {
       "key": "actor:mage:charge",
@@ -916,7 +928,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "mage",
-      "action": "charge"
+      "action": "charge",
+      "delivery": "assets/sprites_v2/mage/processed/stream/charge-e989d94f89cb.webp"
     },
     {
       "key": "actor:mage:dodge",
@@ -931,7 +944,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "mage",
-      "action": "dodge"
+      "action": "dodge",
+      "delivery": "assets/sprites_v2/mage/processed/stream/dodge-e71518843d57.webp"
     },
     {
       "key": "actor:mage:down",
@@ -946,7 +960,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "mage",
-      "action": "down"
+      "action": "down",
+      "delivery": "assets/sprites_v2/mage/processed/stream/down-d24775223240.webp"
     },
     {
       "key": "actor:mage:drink",
@@ -961,7 +976,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "mage",
-      "action": "drink"
+      "action": "drink",
+      "delivery": "assets/sprites_v2/mage/processed/stream/drink-40fef09647dd.webp"
     },
     {
       "key": "actor:mage:field",
@@ -976,7 +992,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "mage",
-      "action": "field"
+      "action": "field",
+      "delivery": "assets/sprites_v2/mage/processed/stream/field-5ae5bea3a5fa.webp"
     },
     {
       "key": "actor:mage:firebolt",
@@ -991,7 +1008,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "mage",
-      "action": "firebolt"
+      "action": "firebolt",
+      "delivery": "assets/sprites_v2/mage/processed/stream/firebolt-748019932823.webp"
     },
     {
       "key": "actor:mage:frost",
@@ -1006,7 +1024,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "mage",
-      "action": "frost"
+      "action": "frost",
+      "delivery": "assets/sprites_v2/mage/processed/stream/frost-19dfee547b38.webp"
     },
     {
       "key": "actor:mage:getup",
@@ -1021,7 +1040,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "mage",
-      "action": "getup"
+      "action": "getup",
+      "delivery": "assets/sprites_v2/mage/processed/stream/getup-cd0e06c2aa24.webp"
     },
     {
       "key": "actor:mage:guard",
@@ -1036,7 +1056,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "mage",
-      "action": "guard"
+      "action": "guard",
+      "delivery": "assets/sprites_v2/mage/processed/stream/guard-c8891a8b90f9.webp"
     },
     {
       "key": "actor:mage:hurt",
@@ -1051,7 +1072,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "mage",
-      "action": "hurt"
+      "action": "hurt",
+      "delivery": "assets/sprites_v2/mage/processed/stream/hurt-7d0517e35920.webp"
     },
     {
       "key": "actor:mage:iceburst",
@@ -1066,7 +1088,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "mage",
-      "action": "iceburst"
+      "action": "iceburst",
+      "delivery": "assets/sprites_v2/mage/processed/stream/iceburst-789642127be5.webp"
     },
     {
       "key": "actor:mage:idle",
@@ -1081,7 +1104,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "mage",
-      "action": "idle"
+      "action": "idle",
+      "delivery": "assets/sprites_v2/mage/processed/stream/idle-799b70b1552b.webp"
     },
     {
       "key": "actor:mage:jump",
@@ -1096,7 +1120,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "mage",
-      "action": "jump"
+      "action": "jump",
+      "delivery": "assets/sprites_v2/mage/processed/stream/jump-d15499da3a3a.webp"
     },
     {
       "key": "actor:mage:land",
@@ -1111,7 +1136,8 @@
       "frameHeight": 512,
       "frames": 4,
       "character": "mage",
-      "action": "land"
+      "action": "land",
+      "delivery": "assets/sprites_v2/mage/processed/stream/land-db233565089e.webp"
     },
     {
       "key": "actor:mage:meteor",
@@ -1126,7 +1152,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "mage",
-      "action": "meteor"
+      "action": "meteor",
+      "delivery": "assets/sprites_v2/mage/processed/stream/meteor-7da5f9eecb9a.webp"
     },
     {
       "key": "actor:mage:pillar",
@@ -1141,7 +1168,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "mage",
-      "action": "pillar"
+      "action": "pillar",
+      "delivery": "assets/sprites_v2/mage/processed/stream/pillar-d8304194b121.webp"
     },
     {
       "key": "actor:mage:run",
@@ -1156,7 +1184,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "mage",
-      "action": "run"
+      "action": "run",
+      "delivery": "assets/sprites_v2/mage/processed/stream/run-c147bbc96f21.webp"
     },
     {
       "key": "actor:mage:turn",
@@ -1171,7 +1200,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "mage",
-      "action": "turn"
+      "action": "turn",
+      "delivery": "assets/sprites_v2/mage/processed/stream/turn-d7bce073996f.webp"
     },
     {
       "key": "actor:mage:ward",
@@ -1186,7 +1216,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "mage",
-      "action": "ward"
+      "action": "ward",
+      "delivery": "assets/sprites_v2/mage/processed/stream/ward-5a7ecf32c82b.webp"
     },
     {
       "key": "actor:melee:attack",
@@ -1201,7 +1232,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "melee",
-      "action": "attack"
+      "action": "attack",
+      "delivery": "assets/sprites_v2/melee/processed/stream/attack-667b91ce9491.webp"
     },
     {
       "key": "actor:melee:cast",
@@ -1216,7 +1248,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "melee",
-      "action": "cast"
+      "action": "cast",
+      "delivery": "assets/sprites_v2/melee/processed/stream/cast-48a6c5062e16.webp"
     },
     {
       "key": "actor:melee:down",
@@ -1231,7 +1264,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "melee",
-      "action": "down"
+      "action": "down",
+      "delivery": "assets/sprites_v2/melee/processed/stream/down-f769d8b064fd.webp"
     },
     {
       "key": "actor:melee:hurt",
@@ -1246,7 +1280,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "melee",
-      "action": "hurt"
+      "action": "hurt",
+      "delivery": "assets/sprites_v2/melee/processed/stream/hurt-0302bb26ae46.webp"
     },
     {
       "key": "actor:melee:idle",
@@ -1261,7 +1296,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "melee",
-      "action": "idle"
+      "action": "idle",
+      "delivery": "assets/sprites_v2/melee/processed/stream/idle-fed7e6daa9be.webp"
     },
     {
       "key": "actor:melee:walk",
@@ -1276,7 +1312,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "melee",
-      "action": "walk"
+      "action": "walk",
+      "delivery": "assets/sprites_v2/melee/processed/stream/walk-2892c9a078f1.webp"
     },
     {
       "key": "actor:oracle-march",
@@ -1317,7 +1354,8 @@
       "frameHeight": 512,
       "frames": 4,
       "character": "ranged",
-      "action": "attack"
+      "action": "attack",
+      "delivery": "assets/sprites_v2/ranged/processed/stream/attack-4e59ba46913d.webp"
     },
     {
       "key": "actor:ranged:cast",
@@ -1332,7 +1370,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "ranged",
-      "action": "cast"
+      "action": "cast",
+      "delivery": "assets/sprites_v2/ranged/processed/stream/cast-766103a43b8d.webp"
     },
     {
       "key": "actor:ranged:down",
@@ -1347,7 +1386,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "ranged",
-      "action": "down"
+      "action": "down",
+      "delivery": "assets/sprites_v2/ranged/processed/stream/down-1e918191b9c2.webp"
     },
     {
       "key": "actor:ranged:hurt",
@@ -1362,7 +1402,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "ranged",
-      "action": "hurt"
+      "action": "hurt",
+      "delivery": "assets/sprites_v2/ranged/processed/stream/hurt-3de067252551.webp"
     },
     {
       "key": "actor:ranged:idle",
@@ -1377,7 +1418,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "ranged",
-      "action": "idle"
+      "action": "idle",
+      "delivery": "assets/sprites_v2/ranged/processed/stream/idle-c3bdb9b88234.webp"
     },
     {
       "key": "actor:ranged:walk",
@@ -1392,7 +1434,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "ranged",
-      "action": "walk"
+      "action": "walk",
+      "delivery": "assets/sprites_v2/ranged/processed/stream/walk-e0d5ec4b1bb2.webp"
     },
     {
       "key": "actor:rootnode:cast",
@@ -1452,7 +1495,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "rootwarden",
-      "action": "attack"
+      "action": "attack",
+      "delivery": "assets/sprites_v2/rootwarden/processed/stream/attack-8d7e64137920.webp"
     },
     {
       "key": "actor:rootwarden:cast",
@@ -1467,7 +1511,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "rootwarden",
-      "action": "cast"
+      "action": "cast",
+      "delivery": "assets/sprites_v2/rootwarden/processed/stream/cast-5d94cbb6da37.webp"
     },
     {
       "key": "actor:rootwarden:charge",
@@ -1482,7 +1527,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "rootwarden",
-      "action": "charge"
+      "action": "charge",
+      "delivery": "assets/sprites_v2/rootwarden/processed/stream/charge-18053e7e609a.webp"
     },
     {
       "key": "actor:rootwarden:down",
@@ -1497,7 +1543,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "rootwarden",
-      "action": "down"
+      "action": "down",
+      "delivery": "assets/sprites_v2/rootwarden/processed/stream/down-4266874964f7.webp"
     },
     {
       "key": "actor:rootwarden:hurt",
@@ -1512,7 +1559,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "rootwarden",
-      "action": "hurt"
+      "action": "hurt",
+      "delivery": "assets/sprites_v2/rootwarden/processed/stream/hurt-b66544014736.webp"
     },
     {
       "key": "actor:rootwarden:idle",
@@ -1527,7 +1575,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "rootwarden",
-      "action": "idle"
+      "action": "idle",
+      "delivery": "assets/sprites_v2/rootwarden/processed/stream/idle-15180db383d0.webp"
     },
     {
       "key": "actor:rootwarden:nova",
@@ -1542,7 +1591,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "rootwarden",
-      "action": "nova"
+      "action": "nova",
+      "delivery": "assets/sprites_v2/rootwarden/processed/stream/nova-ccc366c1528c.webp"
     },
     {
       "key": "actor:rootwarden:slam",
@@ -1557,7 +1607,8 @@
       "frameHeight": 512,
       "frames": 4,
       "character": "rootwarden",
-      "action": "slam"
+      "action": "slam",
+      "delivery": "assets/sprites_v2/rootwarden/processed/stream/slam-97d45b899c52.webp"
     },
     {
       "key": "actor:rootwarden:walk",
@@ -1572,7 +1623,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "rootwarden",
-      "action": "walk"
+      "action": "walk",
+      "delivery": "assets/sprites_v2/rootwarden/processed/stream/walk-2f450f773be3.webp"
     },
     {
       "key": "actor:sentinel-march",
@@ -1600,7 +1652,8 @@
       "frameHeight": 512,
       "frames": 4,
       "character": "shield",
-      "action": "attack"
+      "action": "attack",
+      "delivery": "assets/sprites_v2/shield/processed/stream/attack-211cec79d16e.webp"
     },
     {
       "key": "actor:shield:cast",
@@ -1615,7 +1668,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "shield",
-      "action": "cast"
+      "action": "cast",
+      "delivery": "assets/sprites_v2/shield/processed/stream/cast-8988dd166619.webp"
     },
     {
       "key": "actor:shield:down",
@@ -1630,7 +1684,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "shield",
-      "action": "down"
+      "action": "down",
+      "delivery": "assets/sprites_v2/shield/processed/stream/down-58e56f57764e.webp"
     },
     {
       "key": "actor:shield:guard_crumple_v22",
@@ -1645,7 +1700,8 @@
       "frameHeight": 512,
       "frames": 4,
       "character": "shield",
-      "action": "guard_crumple_v22"
+      "action": "guard_crumple_v22",
+      "delivery": "assets/sprites_v2/shield/processed/stream/guard_crumple_v22-56dbab9f31d2.webp"
     },
     {
       "key": "actor:shield:guard_getup_v22",
@@ -1660,7 +1716,8 @@
       "frameHeight": 512,
       "frames": 4,
       "character": "shield",
-      "action": "guard_getup_v22"
+      "action": "guard_getup_v22",
+      "delivery": "assets/sprites_v2/shield/processed/stream/guard_getup_v22-e7a945786066.webp"
     },
     {
       "key": "actor:shield:hurt",
@@ -1675,7 +1732,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "shield",
-      "action": "hurt"
+      "action": "hurt",
+      "delivery": "assets/sprites_v2/shield/processed/stream/hurt-8726a4f4701e.webp"
     },
     {
       "key": "actor:shield:idle",
@@ -1690,7 +1748,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "shield",
-      "action": "idle"
+      "action": "idle",
+      "delivery": "assets/sprites_v2/shield/processed/stream/idle-798871e29060.webp"
     },
     {
       "key": "actor:shield:walk",
@@ -1705,7 +1764,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "shield",
-      "action": "walk"
+      "action": "walk",
+      "delivery": "assets/sprites_v2/shield/processed/stream/walk-0917d41a3b40.webp"
     },
     {
       "key": "actor:toll_sawyer:attack",
@@ -1720,7 +1780,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "toll_sawyer",
-      "action": "attack"
+      "action": "attack",
+      "delivery": "assets/sprites_v2/toll_sawyer/processed/stream/attack-7104b205dbc6.webp"
     },
     {
       "key": "actor:toll_sawyer:cast",
@@ -1735,7 +1796,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "toll_sawyer",
-      "action": "cast"
+      "action": "cast",
+      "delivery": "assets/sprites_v2/toll_sawyer/processed/stream/cast-7ac7eea48281.webp"
     },
     {
       "key": "actor:toll_sawyer:down",
@@ -1750,7 +1812,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "toll_sawyer",
-      "action": "down"
+      "action": "down",
+      "delivery": "assets/sprites_v2/toll_sawyer/processed/stream/down-d705ba37225c.webp"
     },
     {
       "key": "actor:toll_sawyer:hurt",
@@ -1765,7 +1828,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "toll_sawyer",
-      "action": "hurt"
+      "action": "hurt",
+      "delivery": "assets/sprites_v2/toll_sawyer/processed/stream/hurt-683cf22a60a7.webp"
     },
     {
       "key": "actor:toll_sawyer:idle",
@@ -1780,7 +1844,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "toll_sawyer",
-      "action": "idle"
+      "action": "idle",
+      "delivery": "assets/sprites_v2/toll_sawyer/processed/stream/idle-fbc0aa44b88a.webp"
     },
     {
       "key": "actor:toll_sawyer:walk",
@@ -1795,7 +1860,8 @@
       "frameHeight": 512,
       "frames": 3,
       "character": "toll_sawyer",
-      "action": "walk"
+      "action": "walk",
+      "delivery": "assets/sprites_v2/toll_sawyer/processed/stream/walk-55cd3292c0e5.webp"
     },
     {
       "key": "actor:v3_hero_sword:air_1",
@@ -1810,7 +1876,8 @@
       "frameHeight": 354,
       "frames": 8,
       "character": "hero_sword",
-      "action": "air_1"
+      "action": "air_1",
+      "delivery": "assets/sprites_v3/packed/hero_sword/stream/air_1-0dcc7e3732d5.webp"
     },
     {
       "key": "actor:v3_hero_sword:air_2",
@@ -1825,7 +1892,8 @@
       "frameHeight": 376,
       "frames": 8,
       "character": "hero_sword",
-      "action": "air_2"
+      "action": "air_2",
+      "delivery": "assets/sprites_v3/packed/hero_sword/stream/air_2-814b92e30fb6.webp"
     },
     {
       "key": "actor:v3_hero_sword:air_3",
@@ -1840,7 +1908,8 @@
       "frameHeight": 371,
       "frames": 6,
       "character": "hero_sword",
-      "action": "air_3"
+      "action": "air_3",
+      "delivery": "assets/sprites_v3/packed/hero_sword/stream/air_3-6bf402086c81.webp"
     },
     {
       "key": "actor:v3_hero_sword:ground_1",
@@ -1855,7 +1924,8 @@
       "frameHeight": 393,
       "frames": 8,
       "character": "hero_sword",
-      "action": "ground_1"
+      "action": "ground_1",
+      "delivery": "assets/sprites_v3/packed/hero_sword/stream/ground_1-449c6b3d3bfb.webp"
     },
     {
       "key": "actor:v3_hero_sword:ground_2",
@@ -1870,7 +1940,8 @@
       "frameHeight": 451,
       "frames": 8,
       "character": "hero_sword",
-      "action": "ground_2"
+      "action": "ground_2",
+      "delivery": "assets/sprites_v3/packed/hero_sword/stream/ground_2-bffe00f54786.webp"
     },
     {
       "key": "actor:v3_hero_sword:ground_3",
@@ -1885,7 +1956,8 @@
       "frameHeight": 451,
       "frames": 8,
       "character": "hero_sword",
-      "action": "ground_3"
+      "action": "ground_3",
+      "delivery": "assets/sprites_v3/packed/hero_sword/stream/ground_3-582c5496bc6b.webp"
     },
     {
       "key": "actor:v3_hero_sword:ground_4",
@@ -1900,7 +1972,8 @@
       "frameHeight": 450,
       "frames": 8,
       "character": "hero_sword",
-      "action": "ground_4"
+      "action": "ground_4",
+      "delivery": "assets/sprites_v3/packed/hero_sword/stream/ground_4-771611cb3156.webp"
     },
     {
       "key": "actor:v3_hero_sword:ground_5",
@@ -1915,7 +1988,8 @@
       "frameHeight": 399,
       "frames": 8,
       "character": "hero_sword",
-      "action": "ground_5"
+      "action": "ground_5",
+      "delivery": "assets/sprites_v3/packed/hero_sword/stream/ground_5-e5029b6d636b.webp"
     },
     {
       "key": "actor:v3_hero_sword:ground_6",
@@ -1930,7 +2004,8 @@
       "frameHeight": 413,
       "frames": 8,
       "character": "hero_sword",
-      "action": "ground_6"
+      "action": "ground_6",
+      "delivery": "assets/sprites_v3/packed/hero_sword/stream/ground_6-e438921604b8.webp"
     },
     {
       "key": "actor:v3_hero_sword:hurt_high",
@@ -1945,7 +2020,8 @@
       "frameHeight": 425,
       "frames": 4,
       "character": "hero_sword",
-      "action": "hurt_high"
+      "action": "hurt_high",
+      "delivery": "assets/sprites_v3/packed/hero_sword/stream/hurt_high-aa0e89b35011.webp"
     },
     {
       "key": "actor:v3_hero_sword:hurt_low",
@@ -1960,7 +2036,8 @@
       "frameHeight": 399,
       "frames": 4,
       "character": "hero_sword",
-      "action": "hurt_low"
+      "action": "hurt_low",
+      "delivery": "assets/sprites_v3/packed/hero_sword/stream/hurt_low-fcbf5c4ca86b.webp"
     },
     {
       "key": "actor:v3_hero_sword:knockdown",
@@ -1975,7 +2052,8 @@
       "frameHeight": 80,
       "frames": 2,
       "character": "hero_sword",
-      "action": "knockdown"
+      "action": "knockdown",
+      "delivery": "assets/sprites_v3/packed/hero_sword/stream/knockdown-ccb65fdf7890.webp"
     },
     {
       "key": "actor:v3_hero_sword:sword_charge",
@@ -1990,7 +2068,8 @@
       "frameHeight": 586,
       "frames": 4,
       "character": "hero_sword",
-      "action": "sword_charge"
+      "action": "sword_charge",
+      "delivery": "assets/sprites_v3/packed/hero_sword/stream/sword_charge-fe9ef01f7359.webp"
     },
     {
       "key": "actor:v3_hero_sword:sword_heavy",
@@ -2005,7 +2084,8 @@
       "frameHeight": 363,
       "frames": 6,
       "character": "hero_sword",
-      "action": "sword_heavy"
+      "action": "sword_heavy",
+      "delivery": "assets/sprites_v3/packed/hero_sword/stream/sword_heavy-ab1d3c27cf08.webp"
     },
     {
       "key": "actor:v3_hero_sword:sword_lunge",
@@ -2020,7 +2100,8 @@
       "frameHeight": 360,
       "frames": 6,
       "character": "hero_sword",
-      "action": "sword_lunge"
+      "action": "sword_lunge",
+      "delivery": "assets/sprites_v3/packed/hero_sword/stream/sword_lunge-4d68edbfac39.webp"
     },
     {
       "key": "actor:v3_rootwarden:armor_charge",
@@ -2035,7 +2116,8 @@
       "frameHeight": 384,
       "frames": 5,
       "character": "rootwarden",
-      "action": "armor_charge"
+      "action": "armor_charge",
+      "delivery": "assets/sprites_v3/packed/rootwarden/stream/armor_charge-f6246af70ea4.webp"
     },
     {
       "key": "actor:v3_rootwarden:break",
@@ -2050,7 +2132,8 @@
       "frameHeight": 417,
       "frames": 8,
       "character": "rootwarden",
-      "action": "break"
+      "action": "break",
+      "delivery": "assets/sprites_v3/packed/rootwarden/stream/break-62e7888c681e.webp"
     },
     {
       "key": "actor:v3_rootwarden:chop_triple",
@@ -2065,7 +2148,8 @@
       "frameHeight": 454,
       "frames": 8,
       "character": "rootwarden",
-      "action": "chop_triple"
+      "action": "chop_triple",
+      "delivery": "assets/sprites_v3/packed/rootwarden/stream/chop_triple-b80b3de97856.webp"
     },
     {
       "key": "actor:v3_rootwarden:grab",
@@ -2080,7 +2164,8 @@
       "frameHeight": 452,
       "frames": 8,
       "character": "rootwarden",
-      "action": "grab"
+      "action": "grab",
+      "delivery": "assets/sprites_v3/packed/rootwarden/stream/grab-aeebf51c2471.webp"
     },
     {
       "key": "actor:v3_rootwarden:hungry_roots",
@@ -2095,7 +2180,8 @@
       "frameHeight": 423,
       "frames": 8,
       "character": "rootwarden",
-      "action": "hungry_roots"
+      "action": "hungry_roots",
+      "delivery": "assets/sprites_v3/packed/rootwarden/stream/hungry_roots-157ade3f4eba.webp"
     },
     {
       "key": "actor:v3_rootwarden:hurt",
@@ -2110,7 +2196,8 @@
       "frameHeight": 410,
       "frames": 8,
       "character": "rootwarden",
-      "action": "hurt"
+      "action": "hurt",
+      "delivery": "assets/sprites_v3/packed/rootwarden/stream/hurt-1182aa999575.webp"
     },
     {
       "key": "actor:v3_rootwarden:phase_roar",
@@ -2125,7 +2212,8 @@
       "frameHeight": 411,
       "frames": 3,
       "character": "rootwarden",
-      "action": "phase_roar"
+      "action": "phase_roar",
+      "delivery": "assets/sprites_v3/packed/rootwarden/stream/phase_roar-67bbedd68677.webp"
     },
     {
       "key": "actor:v3_rootwarden:root_flail",
@@ -2140,7 +2228,8 @@
       "frameHeight": 419,
       "frames": 9,
       "character": "rootwarden",
-      "action": "root_flail"
+      "action": "root_flail",
+      "delivery": "assets/sprites_v3/packed/rootwarden/stream/root_flail-751d5d836aed.webp"
     },
     {
       "key": "actor:v3_rootwarden:root_lunge",
@@ -2155,7 +2244,8 @@
       "frameHeight": 451,
       "frames": 8,
       "character": "rootwarden",
-      "action": "root_lunge"
+      "action": "root_lunge",
+      "delivery": "assets/sprites_v3/packed/rootwarden/stream/root_lunge-992c91045b8a.webp"
     },
     {
       "key": "actor:v3_rootwarden:spike_eruption",
@@ -2170,7 +2260,8 @@
       "frameHeight": 452,
       "frames": 8,
       "character": "rootwarden",
-      "action": "spike_eruption"
+      "action": "spike_eruption",
+      "delivery": "assets/sprites_v3/packed/rootwarden/stream/spike_eruption-465faf180d2a.webp"
     },
     {
       "key": "actor:v3_rootwarden:thorn_crown",
@@ -2185,7 +2276,8 @@
       "frameHeight": 451,
       "frames": 8,
       "character": "rootwarden",
-      "action": "thorn_crown"
+      "action": "thorn_crown",
+      "delivery": "assets/sprites_v3/packed/rootwarden/stream/thorn_crown-2e32739ede01.webp"
     },
     {
       "key": "bg:ashwood",
@@ -2949,7 +3041,8 @@
       "bytes": 368374,
       "sha256": "5b7e54adcd24409b6685fdf4a25ab5fc3e9b21a3da0f35e7ba48ebd10ccf0cbf",
       "width": 497,
-      "height": 492
+      "height": 492,
+      "delivery": "assets/stream/prop-column-5b7e54adcd24.webp"
     },
     {
       "key": "prop:desk",
@@ -2969,7 +3062,8 @@
       "bytes": 380479,
       "sha256": "73485140f7b99e27ec3c8b5599c1f5fb3875d13128c4ecc8b9f161819fb6dc25",
       "width": 512,
-      "height": 457
+      "height": 457,
+      "delivery": "assets/stream/prop-fence-73485140f7b9.webp"
     },
     {
       "key": "prop:grace",
@@ -2979,7 +3073,8 @@
       "bytes": 332303,
       "sha256": "83a66a540ec20751781dc0a89c350ebb6bd85d7eec08b54066e5dcb75879dfb4",
       "width": 480,
-      "height": 459
+      "height": 459,
+      "delivery": "assets/stream/prop-grace-83a66a540ec2.webp"
     },
     {
       "key": "prop:grave",
@@ -2989,7 +3084,8 @@
       "bytes": 352751,
       "sha256": "eeb23349c0e47c7bf51a670a89ebe064b096e1e25dc5d12798b8cf582610680b",
       "width": 498,
-      "height": 412
+      "height": 412,
+      "delivery": "assets/stream/prop-grave-eeb23349c0e4.webp"
     },
     {
       "key": "prop:lead-seal-desk",
@@ -3019,7 +3115,8 @@
       "bytes": 297309,
       "sha256": "e12fd8fd8d29847f0b229da0a31451c8238128690534b942a3e6cbeb0b482838",
       "width": 508,
-      "height": 430
+      "height": 430,
+      "delivery": "assets/stream/prop-root-e12fd8fd8d29.webp"
     },
     {
       "key": "prop:survey-arch",
@@ -3119,7 +3216,8 @@
       "bytes": 348078,
       "sha256": "d56a8b7e68cc5c48249db9dc9acf2379a4c5fbacde6c56ce4657ec6152afe11e",
       "width": 505,
-      "height": 398
+      "height": 398,
+      "delivery": "assets/stream/prop-waterside-d56a8b7e68cc.webp"
     },
     {
       "key": "prop:wheel",
@@ -4105,7 +4203,8 @@
       "height": 1024,
       "frameWidth": 256,
       "frameHeight": 256,
-      "frames": 16
+      "frames": 16,
+      "delivery": "assets/spells/stream/materials-d0a54e5ab619.webp"
     },
     {
       "key": "stage:light:d_rootcourt_path",
@@ -4118,6 +4217,1066 @@
       "height": 212
     },
     {
+      "key": "transport:actor:charger:attack",
+      "path": "assets/sprites_v2/charger/processed/stream/attack-6e6f0d7d45b5.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 51800,
+      "sha256": "5683246a5954e5ca614406da71602bdedf7b319366002b65cf913c1a758c4df6",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:charger:cast",
+      "path": "assets/sprites_v2/charger/processed/stream/cast-1dff251199dc.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 60824,
+      "sha256": "87ed177e34f99e01ab897d408d801eeb872b773959508aab4e1cac2e6dc7b644",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:charger:down",
+      "path": "assets/sprites_v2/charger/processed/stream/down-f7ed5b97b1be.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 50480,
+      "sha256": "bd8e4731f976dcfd97dc68f0a623843648037a413febc4dd8ab90a0cc0129f4d",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:charger:hurt",
+      "path": "assets/sprites_v2/charger/processed/stream/hurt-674f6f01afcd.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 62030,
+      "sha256": "b74c4206c08f7f924a7d0d9effc86af9b45b16f344eead557004141380ec6495",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:charger:idle",
+      "path": "assets/sprites_v2/charger/processed/stream/idle-846c23f79dbf.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 60288,
+      "sha256": "c72094c3cba0e078276341407f1e44d941afff82e4b9f760101a544c0ff1c9dd",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:charger:walk",
+      "path": "assets/sprites_v2/charger/processed/stream/walk-44387ad52653.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 56204,
+      "sha256": "522975d370931af99992ee063233417708ef9ef0f06fc5ec604303464a8f446c",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:hero_sword_atlas:trim-v1-0",
+      "path": "assets/sprites_v2/hero_sword/trim-v1/stream/sword-cells-0-79301fe9fa75.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 404704,
+      "sha256": "2577ab5f96816fdd66181ec816f24c3d08bd92c0222c5ebe4b53c31b2a499e72",
+      "width": 2032,
+      "height": 1344
+    },
+    {
+      "key": "transport:actor:hero_sword_atlas:trim-v1-1",
+      "path": "assets/sprites_v2/hero_sword/trim-v1/stream/sword-cells-1-60f8cab5bc0e.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 386862,
+      "sha256": "00fd3cdaec479d77c74d35c3dc9de14516d8b0a634921b9dffa481b9bf1d1d5f",
+      "width": 2046,
+      "height": 1337
+    },
+    {
+      "key": "transport:actor:hero_sword_atlas:trim-v1-2",
+      "path": "assets/sprites_v2/hero_sword/trim-v1/stream/sword-cells-2-afd4ae33c2f9.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 388752,
+      "sha256": "b68909d347b8b9c7d78ee0c2c38c2b6cfc97669ce38543f79a0cf494cdc5530a",
+      "width": 1996,
+      "height": 1338
+    },
+    {
+      "key": "transport:actor:hero_sword_atlas:trim-v1-3",
+      "path": "assets/sprites_v2/hero_sword/trim-v1/stream/sword-cells-3-2abde6b330ca.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 397536,
+      "sha256": "03d7a06878718452c564866d57b94d373ecc42bae11493457267e9818c3d5b88",
+      "width": 1979,
+      "height": 1342
+    },
+    {
+      "key": "transport:actor:mage:beam",
+      "path": "assets/sprites_v2/mage/processed/stream/beam-01b50ae67c7a.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 44832,
+      "sha256": "dbb123df65e3f216d1164b7667eb5d3a8630f3d1757ef369118a09e915e965f5",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:mage:chain",
+      "path": "assets/sprites_v2/mage/processed/stream/chain-e24e4be304b4.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 54224,
+      "sha256": "b34cb96026b2c945928775a2c781577b3a9118d9e518399337147a904526b15f",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:mage:charge",
+      "path": "assets/sprites_v2/mage/processed/stream/charge-e989d94f89cb.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 54716,
+      "sha256": "d807c4b6d81dbb6d33f7e3810c276cbb3754043eed3e89716ee79e36960ab1b5",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:mage:dodge",
+      "path": "assets/sprites_v2/mage/processed/stream/dodge-e71518843d57.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 48202,
+      "sha256": "6cc32c5ee0a47a83464801f5cb6897f0e220df121b6012d116580bac759cadc2",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:mage:down",
+      "path": "assets/sprites_v2/mage/processed/stream/down-d24775223240.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 48076,
+      "sha256": "4f3cac6ee051af81520a279480729cc1413c9c0302860ba45d1a212e2dc3f283",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:mage:drink",
+      "path": "assets/sprites_v2/mage/processed/stream/drink-40fef09647dd.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 58238,
+      "sha256": "22ab69a55e132764fedf38716f74f2e81b94f92e81f503dd99252ff6f62b68a3",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:mage:field",
+      "path": "assets/sprites_v2/mage/processed/stream/field-5ae5bea3a5fa.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 47748,
+      "sha256": "6b4336f77ff94e907df4a2e386fa275a851a4ff165b8bbcd7e34a17e25b5fa02",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:mage:firebolt",
+      "path": "assets/sprites_v2/mage/processed/stream/firebolt-748019932823.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 52672,
+      "sha256": "87f94608a09e2081fd8fb0df6695887a1433454615af85c42eb6afd72794b425",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:mage:frost",
+      "path": "assets/sprites_v2/mage/processed/stream/frost-19dfee547b38.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 52728,
+      "sha256": "0a9465671e1ff879f098dc427e98079a1a2163fdf688c4eb6042b7548e4bc07b",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:mage:getup",
+      "path": "assets/sprites_v2/mage/processed/stream/getup-cd0e06c2aa24.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 49396,
+      "sha256": "fff9436c62d95ddb7a2afcb16e8c8d486782a163702eb2533d9202763bd8ddd2",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:mage:guard",
+      "path": "assets/sprites_v2/mage/processed/stream/guard-c8891a8b90f9.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 58942,
+      "sha256": "ac22c2954b8a5afad9239b3312b1e90034e31f25cf0da60ead966b9cd5a54bfa",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:mage:hurt",
+      "path": "assets/sprites_v2/mage/processed/stream/hurt-7d0517e35920.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 57806,
+      "sha256": "0c5056fb987df2be49c0f409ab7960ce870e6fedf97cfc4098a6c1a268b977a9",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:mage:iceburst",
+      "path": "assets/sprites_v2/mage/processed/stream/iceburst-789642127be5.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 51888,
+      "sha256": "73dc12a50e78b6f9d9aa4369b23ea4baec85c72e3ad71df8eb269c184a517f03",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:mage:idle",
+      "path": "assets/sprites_v2/mage/processed/stream/idle-799b70b1552b.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 55108,
+      "sha256": "4c3f5fe4f9a96c87d29f402d06fc22a3542eb3daa268345213ea169ef5ffa94b",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:mage:jump",
+      "path": "assets/sprites_v2/mage/processed/stream/jump-d15499da3a3a.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 53088,
+      "sha256": "6400d5ff72d59b3f51d046a7798f0aadbbab1ad0a31ad68d0f24a5a3c35c4be9",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:mage:land",
+      "path": "assets/sprites_v2/mage/processed/stream/land-db233565089e.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 72896,
+      "sha256": "fa8f9c669a43d01209c7f45aa9913f94cfca993ebbcaaeb33e5b582b7439f251",
+      "width": 2048,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:mage:meteor",
+      "path": "assets/sprites_v2/mage/processed/stream/meteor-7da5f9eecb9a.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 50332,
+      "sha256": "e7d89a3ea5f7db542dd2ba99226ae9240730b28f4d9fd14ad1642e7fc59b4d23",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:mage:pillar",
+      "path": "assets/sprites_v2/mage/processed/stream/pillar-d8304194b121.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 47504,
+      "sha256": "dd05e0ead4fd9f8e3373e1bbf24fa4d97cb6cf08793af88a936a9012a0737b55",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:mage:run",
+      "path": "assets/sprites_v2/mage/processed/stream/run-c147bbc96f21.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 56340,
+      "sha256": "165d9f32dd74dfb981c4042bfda425578fc394300807548ef06429467589ed39",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:mage:turn",
+      "path": "assets/sprites_v2/mage/processed/stream/turn-d7bce073996f.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 54260,
+      "sha256": "41810447318aaf5f3c532a55a08bbbec06b73cfcf9ab0d4284d1ac79890bd575",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:mage:ward",
+      "path": "assets/sprites_v2/mage/processed/stream/ward-5a7ecf32c82b.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 52086,
+      "sha256": "178c8e13f88e1cd871c055a32a4eeb6039b9a6b04835e101c0db6d48b2b4e549",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:melee:attack",
+      "path": "assets/sprites_v2/melee/processed/stream/attack-667b91ce9491.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 66544,
+      "sha256": "b4918c78562028e42befe8eb24b40a1d065709628f158587c12fd980b8abe941",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:melee:cast",
+      "path": "assets/sprites_v2/melee/processed/stream/cast-48a6c5062e16.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 68756,
+      "sha256": "03ae6a2952a3edd50664f012112546a68590ca3dc4cda5f0e2b1799248d49541",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:melee:down",
+      "path": "assets/sprites_v2/melee/processed/stream/down-f769d8b064fd.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 55664,
+      "sha256": "f1466bb32f8e0bd60aac193b20087e418e009df5b3c8cef1e606064fccc3b261",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:melee:hurt",
+      "path": "assets/sprites_v2/melee/processed/stream/hurt-0302bb26ae46.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 71272,
+      "sha256": "f99e10c07cfb81caa58b83412dca91d953268f663c9a6ff87c0ed211e6d42a4d",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:melee:idle",
+      "path": "assets/sprites_v2/melee/processed/stream/idle-fed7e6daa9be.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 65058,
+      "sha256": "cfdbd0c1998fc17cedc670e6b5e66028682b96bd4b22d70ea85cf6c70071755f",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:melee:walk",
+      "path": "assets/sprites_v2/melee/processed/stream/walk-2892c9a078f1.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 60308,
+      "sha256": "0b64c8878d5083015786edc72d6e57cb27c2f05d51c17e257bd3a12bd2f88abc",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:ranged:attack",
+      "path": "assets/sprites_v2/ranged/processed/stream/attack-4e59ba46913d.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 91872,
+      "sha256": "e94773362f2401016056106850667283e0b30b46721fab040f6dce7e53a1405d",
+      "width": 2048,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:ranged:cast",
+      "path": "assets/sprites_v2/ranged/processed/stream/cast-766103a43b8d.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 70264,
+      "sha256": "a5546afeace1c90fa5e1283df883735302e60b0f23bdfcc5be1489e3e4adaea5",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:ranged:down",
+      "path": "assets/sprites_v2/ranged/processed/stream/down-1e918191b9c2.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 55940,
+      "sha256": "b39bb74d0d32ef6de82ef021460161a0a2f7898cd92b97e1ab62279228e7ff15",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:ranged:hurt",
+      "path": "assets/sprites_v2/ranged/processed/stream/hurt-3de067252551.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 72292,
+      "sha256": "3958bdecf7f4e3c3e759dbf1d454856da8092ecf157a1fad710d9f26dc501f25",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:ranged:idle",
+      "path": "assets/sprites_v2/ranged/processed/stream/idle-c3bdb9b88234.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 68360,
+      "sha256": "4340b0b3301d71c5f8aa0e5f54145ff6f1caa86d4943dd360e0443e11e608bc2",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:ranged:walk",
+      "path": "assets/sprites_v2/ranged/processed/stream/walk-e0d5ec4b1bb2.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 67430,
+      "sha256": "4a788562e6f19053e64997bb08c2d470aaa3b487e42bccba176956f3a707764b",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:rootwarden:attack",
+      "path": "assets/sprites_v2/rootwarden/processed/stream/attack-8d7e64137920.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 99414,
+      "sha256": "ca63f31da72f50d725678444d4172b45a09c72da436856784064257659d54278",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:rootwarden:cast",
+      "path": "assets/sprites_v2/rootwarden/processed/stream/cast-5d94cbb6da37.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 99804,
+      "sha256": "c90e7787cbe2e7c3eb06912234516d056c96705ab02e567795d7e5002dbf123c",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:rootwarden:charge",
+      "path": "assets/sprites_v2/rootwarden/processed/stream/charge-18053e7e609a.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 78516,
+      "sha256": "f5dbb73a8a182fd7b2e5082e39b9bebe7a22d3819f19ef17f615bb877ca39dc4",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:rootwarden:down",
+      "path": "assets/sprites_v2/rootwarden/processed/stream/down-4266874964f7.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 79226,
+      "sha256": "6dc6c2401991fc9e0cc0cd1b97204b3340b5a0fcf130a5a5e70c47881ed84261",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:rootwarden:hurt",
+      "path": "assets/sprites_v2/rootwarden/processed/stream/hurt-b66544014736.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 98604,
+      "sha256": "2ea981bb1ca3aefc7b55122d6027769c233a791b7574a840c05ee8cd144541f6",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:rootwarden:idle",
+      "path": "assets/sprites_v2/rootwarden/processed/stream/idle-15180db383d0.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 103202,
+      "sha256": "c9c7c387f1ed842fd681d9b59850a46131ef630053ec2c394a61db13c3e99291",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:rootwarden:nova",
+      "path": "assets/sprites_v2/rootwarden/processed/stream/nova-ccc366c1528c.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 90254,
+      "sha256": "fea43837cfc95b647bd636f6713ff754621aafd9cee6e0eb2bf7e84f2b8387d7",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:rootwarden:slam",
+      "path": "assets/sprites_v2/rootwarden/processed/stream/slam-97d45b899c52.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 110126,
+      "sha256": "b8abdd0cd41cef4e8a7fcf9b07daedff8313e92efa2ae48b91832d59baa6211d",
+      "width": 2048,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:rootwarden:walk",
+      "path": "assets/sprites_v2/rootwarden/processed/stream/walk-2f450f773be3.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 91880,
+      "sha256": "c6ca944d38da4a174cf5cefa4e194606e46e86c0b39bb77e4177a80bbe4e7f07",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:shield:attack",
+      "path": "assets/sprites_v2/shield/processed/stream/attack-211cec79d16e.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 110926,
+      "sha256": "8d61fc4c4ba2d9cbfbe369edb6f5d5e007a1a8538f4a7a49971fdc882886bd09",
+      "width": 2048,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:shield:cast",
+      "path": "assets/sprites_v2/shield/processed/stream/cast-8988dd166619.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 76158,
+      "sha256": "af05fabec7b125b66fe06bd7986a6e85e7e0a70ee1f5c3bcb882281f33517f82",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:shield:down",
+      "path": "assets/sprites_v2/shield/processed/stream/down-58e56f57764e.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 63580,
+      "sha256": "f2cf8ea2408dd8aa65b706edf2c86fbb15aa793be69a0a195f43babe676222ef",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:shield:guard_crumple_v22",
+      "path": "assets/sprites_v2/shield/processed/stream/guard_crumple_v22-56dbab9f31d2.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 103976,
+      "sha256": "8eb0c603c247fe12ad452e8e13639d89a3cf79ca9594dcdb106490bb7a48c480",
+      "width": 2048,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:shield:guard_getup_v22",
+      "path": "assets/sprites_v2/shield/processed/stream/guard_getup_v22-e7a945786066.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 96350,
+      "sha256": "55b5e8a5a764b6eef708d7dc73e33294cee772f2fdae69d2d8926d5e2ba2abc7",
+      "width": 2048,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:shield:hurt",
+      "path": "assets/sprites_v2/shield/processed/stream/hurt-8726a4f4701e.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 75290,
+      "sha256": "c1b29300ae76fbf0aa366c05c280cd1d378d16630ea81833ef41b858e6436a65",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:shield:idle",
+      "path": "assets/sprites_v2/shield/processed/stream/idle-798871e29060.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 87466,
+      "sha256": "fcc2e2e1408805a33fe46816cd5ce192438e67ca670e136195ade9b544830fb5",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:shield:walk",
+      "path": "assets/sprites_v2/shield/processed/stream/walk-0917d41a3b40.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 72746,
+      "sha256": "e981d13515be63bef84820560e9f69404bf2255aa3e26807c49f64c210036cdd",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:toll_sawyer:attack",
+      "path": "assets/sprites_v2/toll_sawyer/processed/stream/attack-7104b205dbc6.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 64914,
+      "sha256": "eae4d12fb579b8c60d947e773382a4c3fd4cb3a9e58b7f3be89b1755a8acf3f1",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:toll_sawyer:cast",
+      "path": "assets/sprites_v2/toll_sawyer/processed/stream/cast-7ac7eea48281.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 63048,
+      "sha256": "666d1f41a27b6f7fa9b9ba2370296f8550389e806f8d6c31150b344c65c8fc73",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:toll_sawyer:down",
+      "path": "assets/sprites_v2/toll_sawyer/processed/stream/down-d705ba37225c.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 51278,
+      "sha256": "e92d4d1b327de2e32dfea31c1d86ae00bc7c903e05b7d7e161a79b3e9315c808",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:toll_sawyer:hurt",
+      "path": "assets/sprites_v2/toll_sawyer/processed/stream/hurt-683cf22a60a7.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 64170,
+      "sha256": "301d72686a948117baf15ad0ec3399506869c709cbdf0041523569f2ae4cd7cc",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:toll_sawyer:idle",
+      "path": "assets/sprites_v2/toll_sawyer/processed/stream/idle-fbc0aa44b88a.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 70346,
+      "sha256": "2ba3f2d584499067b153213c3dc3ad9e4df1a0c2ba849287b455d5afa6652244",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:toll_sawyer:walk",
+      "path": "assets/sprites_v2/toll_sawyer/processed/stream/walk-55cd3292c0e5.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 66178,
+      "sha256": "f9e0e32542b42c0c1c894329eaccbb231115088142480c68c6251243f12f377b",
+      "width": 1536,
+      "height": 512
+    },
+    {
+      "key": "transport:actor:v3_hero_sword:air_1",
+      "path": "assets/sprites_v3/packed/hero_sword/stream/air_1-0dcc7e3732d5.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 92742,
+      "sha256": "14dd8a4549c575a952fd8a3574ba9a9cc1d2cdf4ec7894b762436530399729dc",
+      "width": 1648,
+      "height": 708
+    },
+    {
+      "key": "transport:actor:v3_hero_sword:air_2",
+      "path": "assets/sprites_v3/packed/hero_sword/stream/air_2-814b92e30fb6.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 120348,
+      "sha256": "c87f10bbe8046167a0e9d47f78f0e21ec4dfb392f20bea59ddbce94de71559e1",
+      "width": 1808,
+      "height": 752
+    },
+    {
+      "key": "transport:actor:v3_hero_sword:air_3",
+      "path": "assets/sprites_v3/packed/hero_sword/stream/air_3-6bf402086c81.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 73920,
+      "sha256": "e4ec0a3fa994a1337661687fa74ad5e5e0f396327fb7695fa71426513f8f8e2b",
+      "width": 2060,
+      "height": 742
+    },
+    {
+      "key": "transport:actor:v3_hero_sword:ground_1",
+      "path": "assets/sprites_v3/packed/hero_sword/stream/ground_1-449c6b3d3bfb.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 117426,
+      "sha256": "546a156b27a4338f45d359ccf86d2196cb3bfaf065519684d53880c5824aadb0",
+      "width": 1720,
+      "height": 786
+    },
+    {
+      "key": "transport:actor:v3_hero_sword:ground_2",
+      "path": "assets/sprites_v3/packed/hero_sword/stream/ground_2-bffe00f54786.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 321470,
+      "sha256": "d527abff645cebd8cb7395455ce5a98515261114f2b282de2eb49aa75ecaafdf",
+      "width": 1976,
+      "height": 902
+    },
+    {
+      "key": "transport:actor:v3_hero_sword:ground_3",
+      "path": "assets/sprites_v3/packed/hero_sword/stream/ground_3-582c5496bc6b.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 205714,
+      "sha256": "f1f7fa03e2d982b33535ade5a05ed89a9175633d7435af9dfbd2dfec8400dd28",
+      "width": 2312,
+      "height": 902
+    },
+    {
+      "key": "transport:actor:v3_hero_sword:ground_4",
+      "path": "assets/sprites_v3/packed/hero_sword/stream/ground_4-771611cb3156.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 166918,
+      "sha256": "77442acd2aac0525b1e967eb8f23dd5f6640e0c9a46a14f3a85dc471a72230eb",
+      "width": 1968,
+      "height": 900
+    },
+    {
+      "key": "transport:actor:v3_hero_sword:ground_5",
+      "path": "assets/sprites_v3/packed/hero_sword/stream/ground_5-e5029b6d636b.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 127924,
+      "sha256": "3646841c181791c4765ec5c281a54e90797f7cb6c8ed919e5f23fb41b67c149f",
+      "width": 1864,
+      "height": 798
+    },
+    {
+      "key": "transport:actor:v3_hero_sword:ground_6",
+      "path": "assets/sprites_v3/packed/hero_sword/stream/ground_6-e438921604b8.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 166072,
+      "sha256": "413f94404bb6fef2635c883ecb607802f44097c4752838596756f69b92f691c7",
+      "width": 2520,
+      "height": 826
+    },
+    {
+      "key": "transport:actor:v3_hero_sword:hurt_high",
+      "path": "assets/sprites_v3/packed/hero_sword/stream/hurt_high-aa0e89b35011.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 70948,
+      "sha256": "47e42fc55b33da73ec304bb54ef8c4ecc1826f04778a7631ca8bbf6620a63aca",
+      "width": 1336,
+      "height": 425
+    },
+    {
+      "key": "transport:actor:v3_hero_sword:hurt_low",
+      "path": "assets/sprites_v3/packed/hero_sword/stream/hurt_low-fcbf5c4ca86b.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 64106,
+      "sha256": "17ef7b123206b22dcee7e2f694ae7c12924e4f23cfbb85b959a73b0023629576",
+      "width": 1096,
+      "height": 399
+    },
+    {
+      "key": "transport:actor:v3_hero_sword:knockdown",
+      "path": "assets/sprites_v3/packed/hero_sword/stream/knockdown-ccb65fdf7890.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 12430,
+      "sha256": "3411fa6baf228948eb52a5840db7bdd579140b9ab696afc9e370fd6390ca5fc2",
+      "width": 780,
+      "height": 80
+    },
+    {
+      "key": "transport:actor:v3_hero_sword:sword_charge",
+      "path": "assets/sprites_v3/packed/hero_sword/stream/sword_charge-fe9ef01f7359.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 108830,
+      "sha256": "35bf249a9b6c020d1c01f9913e6fecedc08c77b4c535cbd5153e05584b38536c",
+      "width": 2084,
+      "height": 586
+    },
+    {
+      "key": "transport:actor:v3_hero_sword:sword_heavy",
+      "path": "assets/sprites_v3/packed/hero_sword/stream/sword_heavy-ab1d3c27cf08.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 90766,
+      "sha256": "82934faa45467e0823156b34d8f6558127c77618bb44942f2b8719f0cf8f2048",
+      "width": 2400,
+      "height": 726
+    },
+    {
+      "key": "transport:actor:v3_hero_sword:sword_lunge",
+      "path": "assets/sprites_v3/packed/hero_sword/stream/sword_lunge-4d68edbfac39.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 72012,
+      "sha256": "dbee7d31dd973931c1ad55b6b5d08272f55a91d8b382fbbad98071dcffd53464",
+      "width": 2296,
+      "height": 720
+    },
+    {
+      "key": "transport:actor:v3_rootwarden:armor_charge",
+      "path": "assets/sprites_v3/packed/rootwarden/stream/armor_charge-f6246af70ea4.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 164128,
+      "sha256": "0c5df10ccfd0cb16eafe228a32610787a52560d6d20b4b5606162936c04494f3",
+      "width": 2408,
+      "height": 768
+    },
+    {
+      "key": "transport:actor:v3_rootwarden:break",
+      "path": "assets/sprites_v3/packed/rootwarden/stream/break-62e7888c681e.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 265094,
+      "sha256": "0a942aed28e560cf69a58e8186d8294fd53c329b7122ab19f2ca9dad0b3f15cb",
+      "width": 2632,
+      "height": 834
+    },
+    {
+      "key": "transport:actor:v3_rootwarden:chop_triple",
+      "path": "assets/sprites_v3/packed/rootwarden/stream/chop_triple-b80b3de97856.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 407838,
+      "sha256": "c650281fcaa2c5909caa4fa184bea8922bcec6f8db32eed6bd5905a3de6f5c7c",
+      "width": 3076,
+      "height": 908
+    },
+    {
+      "key": "transport:actor:v3_rootwarden:grab",
+      "path": "assets/sprites_v3/packed/rootwarden/stream/grab-aeebf51c2471.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 306652,
+      "sha256": "cb89fc63c57d398da9c823d601afe803cf218e2f70dfd977f4601ffc088ee2f2",
+      "width": 1928,
+      "height": 904
+    },
+    {
+      "key": "transport:actor:v3_rootwarden:hungry_roots",
+      "path": "assets/sprites_v3/packed/rootwarden/stream/hungry_roots-157ade3f4eba.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 255724,
+      "sha256": "3d7846209c22a7d2a5d085acc18924cdd5a051f5d59ffe2a8fdc2199ed5b849e",
+      "width": 1548,
+      "height": 846
+    },
+    {
+      "key": "transport:actor:v3_rootwarden:hurt",
+      "path": "assets/sprites_v3/packed/rootwarden/stream/hurt-1182aa999575.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 346110,
+      "sha256": "46475db3995eaf4d7ea0c769be2c2337cf703dfefa2ab8b6eca05a4450273e28",
+      "width": 1696,
+      "height": 820
+    },
+    {
+      "key": "transport:actor:v3_rootwarden:phase_roar",
+      "path": "assets/sprites_v3/packed/rootwarden/stream/phase_roar-67bbedd68677.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 119042,
+      "sha256": "73950f34d8ba5da4571a28a2f3363e6f6d9fd642948ab38f60f4d5ed830112b4",
+      "width": 1317,
+      "height": 411
+    },
+    {
+      "key": "transport:actor:v3_rootwarden:root_flail",
+      "path": "assets/sprites_v3/packed/rootwarden/stream/root_flail-751d5d836aed.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 281078,
+      "sha256": "4a7afaedcdc4e080ca62c04964e22bd4cf5e09cf640893fb6df0aa2d86a84dee",
+      "width": 2604,
+      "height": 1257
+    },
+    {
+      "key": "transport:actor:v3_rootwarden:root_lunge",
+      "path": "assets/sprites_v3/packed/rootwarden/stream/root_lunge-992c91045b8a.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 573514,
+      "sha256": "6d59a6cc5b2c1b3dc685aac68d753129b3ab279683583817d74f9abbc8e75bfd",
+      "width": 2168,
+      "height": 902
+    },
+    {
+      "key": "transport:actor:v3_rootwarden:spike_eruption",
+      "path": "assets/sprites_v3/packed/rootwarden/stream/spike_eruption-465faf180d2a.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 306160,
+      "sha256": "43a56c888a31b8dbe42325d0918e3d360fe15fc3d213de60368cf8cbe4c24735",
+      "width": 2372,
+      "height": 904
+    },
+    {
+      "key": "transport:actor:v3_rootwarden:thorn_crown",
+      "path": "assets/sprites_v3/packed/rootwarden/stream/thorn_crown-2e32739ede01.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 346668,
+      "sha256": "6e4d2f00dadd9cddc133abedd0ade8635413981618444c4ac4e463aefd9c124a",
+      "width": 1812,
+      "height": 902
+    },
+    {
+      "key": "transport:prop:column",
+      "path": "assets/stream/prop-column-5b7e54adcd24.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 44982,
+      "sha256": "42b4528d66da5eef05e04d964c2b31dc3682fb5dd5d37776318fefd242f4de68",
+      "width": 497,
+      "height": 492
+    },
+    {
+      "key": "transport:prop:fence",
+      "path": "assets/stream/prop-fence-73485140f7b9.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 78446,
+      "sha256": "030f49dbeac1ba9e611d931f17a2558723e805e3f82d5ac096b0330980a101a4",
+      "width": 512,
+      "height": 457
+    },
+    {
+      "key": "transport:prop:grace",
+      "path": "assets/stream/prop-grace-83a66a540ec2.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 51754,
+      "sha256": "f795aaed1f1735f698abd3abe1c260ca0d46fc516c80082507607025461b7d3a",
+      "width": 480,
+      "height": 459
+    },
+    {
+      "key": "transport:prop:grave",
+      "path": "assets/stream/prop-grave-eeb23349c0e4.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 53648,
+      "sha256": "c0a3456e2b6676b22a21f8b7e803cfaf93574eb3195c748ed886f449be80b00f",
+      "width": 498,
+      "height": 412
+    },
+    {
+      "key": "transport:prop:root",
+      "path": "assets/stream/prop-root-e12fd8fd8d29.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 55606,
+      "sha256": "7dbbae95b7fdcc5a2e8e9cd17296c41a083d93064692c0d2b6f143afcea55e0c",
+      "width": 508,
+      "height": 430
+    },
+    {
+      "key": "transport:prop:waterside",
+      "path": "assets/stream/prop-waterside-d56a8b7e68cc.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 62412,
+      "sha256": "b5de674d990ff825627f9616dced02c6ad16db5dd9b36c8b1cc7d5ea26ceee98",
+      "width": 505,
+      "height": 398
+    },
+    {
+      "key": "transport:spell:ink",
+      "path": "assets/spells/stream/materials-d0a54e5ab619.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 330416,
+      "sha256": "89bc7ab0dd1e1ecafd74ba936052dcdf720c6da39ef6996c7499608c0ee4e273",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "key": "transport:vault:actors",
+      "path": "assets/vault/stream/actors-b1f228f52313.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 428396,
+      "sha256": "9e1ad7c6c6d04fe5e67e41f955117fb24a2c7a7ca54ad3db6dce8c5f4aa32d8b",
+      "width": 2048,
+      "height": 1536
+    },
+    {
+      "key": "transport:vault:apparitions",
+      "path": "assets/vault/stream/apparitions-acadfde3a5d3.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 277348,
+      "sha256": "2183f8df8446675f5bec76caf1e40469a7c6f963fb9026b16091ade325fe1e3c",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "key": "transport:vault:confluence",
+      "path": "assets/vault/stream/confluence-6f92fb5b1fda.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 237806,
+      "sha256": "2d87c1b6be4fd6d37abb9231a988c9c992dfe4123c2f8c95d3c52af2ebad62ab",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "key": "transport:vault:crescendo",
+      "path": "assets/vault/stream/crescendo-4ea0afff5c2a.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 402368,
+      "sha256": "a4f011ae53b3cf3ae77db608f407bfe8638fcacff44b96079fdef854d6101840",
+      "width": 1536,
+      "height": 1152
+    },
+    {
+      "key": "transport:vault:invocations",
+      "path": "assets/vault/stream/invocations-38c26d25234e.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 185680,
+      "sha256": "fd53eda2a284af5ff4a39b648e1667b77426dba1b927f3815982e876d71dc554",
+      "width": 1152,
+      "height": 768
+    },
+    {
+      "key": "transport:vault:movement",
+      "path": "assets/vault/stream/movement-07d42bef634e.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 334182,
+      "sha256": "73ce12be9525f063e2456ae41a706aa8f729eba7d40aa24178d6c3eb8e515547",
+      "width": 1280,
+      "height": 2048
+    },
+    {
+      "key": "transport:vault:omens",
+      "path": "assets/vault/stream/omens-4da9dfce0b6d.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 133428,
+      "sha256": "13dc8c321c301beb8d48bbd97522865fb4d249cbf045186eb6c540992a5dba63",
+      "width": 1152,
+      "height": 768
+    },
+    {
       "key": "vault:actors",
       "path": "assets/vault/actors.webp",
       "consumer": "phaser",
@@ -4128,7 +5287,8 @@
       "height": 1536,
       "frameWidth": 256,
       "frameHeight": 256,
-      "frames": 44
+      "frames": 44,
+      "delivery": "assets/vault/stream/actors-b1f228f52313.webp"
     },
     {
       "key": "vault:apparitions",
@@ -4141,7 +5301,8 @@
       "height": 1024,
       "frameWidth": 512,
       "frameHeight": 512,
-      "frames": 6
+      "frames": 6,
+      "delivery": "assets/vault/stream/apparitions-acadfde3a5d3.webp"
     },
     {
       "key": "vault:apse",
@@ -4303,7 +5464,8 @@
       "height": 1024,
       "frameWidth": 512,
       "frameHeight": 512,
-      "frames": 6
+      "frames": 6,
+      "delivery": "assets/vault/stream/confluence-6f92fb5b1fda.webp"
     },
     {
       "key": "vault:cover",
@@ -4326,7 +5488,8 @@
       "height": 1152,
       "frameWidth": 384,
       "frameHeight": 384,
-      "frames": 12
+      "frames": 12,
+      "delivery": "assets/vault/stream/crescendo-4ea0afff5c2a.webp"
     },
     {
       "key": "vault:enemy-roles",
@@ -4408,7 +5571,8 @@
       "height": 768,
       "frameWidth": 384,
       "frameHeight": 384,
-      "frames": 6
+      "frames": 6,
+      "delivery": "assets/vault/stream/invocations-38c26d25234e.webp"
     },
     {
       "key": "vault:lagoon",
@@ -4441,7 +5605,8 @@
       "height": 2048,
       "frameWidth": 256,
       "frameHeight": 256,
-      "frames": 40
+      "frames": 40,
+      "delivery": "assets/vault/stream/movement-07d42bef634e.webp"
     },
     {
       "key": "vault:nave",
@@ -4464,7 +5629,8 @@
       "height": 768,
       "frameWidth": 384,
       "frameHeight": 384,
-      "frames": 6
+      "frames": 6,
+      "delivery": "assets/vault/stream/omens-4da9dfce0b6d.webp"
     },
     {
       "key": "vault:paladin-banner",
