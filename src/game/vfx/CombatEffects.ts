@@ -434,6 +434,10 @@ export class CombatEffects{
       const x=e.x??0,y=e.y??0,z=e.z??0,py=y-z,dir=e.dir??1,h=e.heavy===true,tag=e.element||'physical',col=colorOf(e.color,tag);
       if(this.settings.effects)this.strikes?.consume(this.scene,e,this.latest);
       this.vfxPool?.consume(e,this.settings.effects,this.settings.reducedFlash,this.settings.damageNumbers!==false,authoredCast);
+      const inflected=e.type==='hit'&&e.actorId==='player'&&(!!e.data?.link||e.data?.normalStage!==undefined&&
+        (e.actorClass==='mage'||e.actorClass==='elementalist'));
+      if(inflected&&!hasDisciplineNormal(e.moveId)&&!e.shieldStroke&&!e.data?.bodyArt)
+        (this.bodyInk??=new ContactBodyInk()).consume(e);
       const bodyReceipt=hasDisciplineNormal(e.moveId)||!!e.shieldStroke||e.data?.bodyArt===true||(e.type==='action'&&e.phase==='strike'&&(e.kind==='gravity'||e.kind==='crystal-lock'));
       const painted=(bodyReceipt&&(this.bodyInk??=new ContactBodyInk()).consume(e))||drawnCarrierEvent(e)||this.skillSpectacle?.consume(e,this.latest?.width??1280,this.settings)===true||
         this.paintedEffects?.consume(e,this.latest,this.settings)===true;
@@ -1699,6 +1703,17 @@ export class CombatEffects{
     }
     if(this.settings.effects){
       const p=frame.player,hand=actorHand(this.scene,p.uid);
+      if(hand&&p.statuses.linkWindow>0&&p.statuses.linkCount>0&&!p.dead){
+        const tip=actorGeometry(this.scene,p.uid)?.inkSockets?.emit??{x:hand.tipX,y:hand.tipY};
+        const ready=p.statuses.linkCount===2,r=ready?10:6;
+        const color=p.profession==='assassin'?0xd19aff:p.classId==='mage'?0x86e1ff:0xffbc56;
+        const strength=(this.settings.reducedFlash?.55:.88)*cap(p.statuses.linkWindow*4);
+        for(let i=0;i<p.statuses.linkCount;i++){
+          const a=frame.time*4+i*Math.PI,dx=Math.cos(a)*r,dy=Math.sin(a)*r;
+          this.ink.lineStyle(1.5,color,strength).beginPath().arc(tip.x,tip.y,r,a-.98,a).strokePath();
+          this.ink.fillStyle(0xffedcc,strength).fillCircle(tip.x+dx,tip.y+dy,2.3);
+        }
+      }
       if(hand&&p.profession&&p.pose==='charge'&&p.action?.id.endsWith('_gather')){
         const q=cap(p.charge||0),tip=actorGeometry(this.scene,p.uid)?.inkSockets?.emit??{x:hand.tipX,y:hand.tipY};
         this.ink.lineStyle(1.1,p.profession==='priest'?0xfdc780:p.profession==='guardian'?0xe4d8ac:p.profession==='paladin'?0xfcc975:p.profession==='assassin'?0xd1b3ff:0xc4e9ff,.26+.57*q);

@@ -418,6 +418,19 @@ export class Soundscape{
       if(swallowOutbound?.has(event.time)&&event.type==='zone'&&event.phase==='pulse'
         &&event.actorId==='player'&&event.moveId==='swallow_blades'&&event.kind==='blades')continue;
       const e=event;
+      if(e.type==='hit'&&e.actorId==='player'&&e.data?.link){
+        if(e.actorClass==='priest'||e.actorClass==='guardian'){
+          this.note(e.actorClass==='priest'?138:176,45,.22,.13,'sine');
+          this.note(e.actorClass==='priest'?372:553,228,.18,.052,'triangle',.035);
+        }else if(e.actorClass==='assassin'){
+          this.note(1510,508,.075,.047,'triangle');
+          this.note(1140,335,.085,.046,'triangle',.052);
+        }else{
+          const f=e.actorClass==='mage'?659:784;
+          this.note(f,f*1.48,.128,.059,'sine');
+          this.note(f*1.5,f*2,.16,.04,'sine',.066);
+        }
+      }
       const wound=e.type==='hit'&&e.targetId==='player'&&!e.data?.secondary&&(e.amount??0)>0;
       if(e.type==='hit'){
         if(e.data?.secondary&&e.data.awakeningBeat===undefined||e.data?.sharedImpact)continue;
@@ -431,6 +444,18 @@ export class Soundscape{
       const key=wound?'hero-wound':e.type+':'+(e.phase||'')+':'+(e.element||'')+':'+(e.actorId||'')+':'+kind;
       if(e.time-(this.last.get(key)??-9)<.033)continue;
       this.last.set(key,e.time);
+      if(e.type==='hit'&&e.actorId==='player'&&(e.data?.link||e.data?.normalStage!==undefined)&&!e.data?.blocked){
+        const [pan,level]=fromListener(e,listener);
+        const metal=e.actorClass==='guardian'||e.actorClass==='priest';
+        if(metal||e.actorClass==='assassin'){
+          // Keep the cut or shield's own voice over the weight of the victim.
+          this.samples?.strike(String(e.data.material??'flesh'),metal&&(!!e.data.link||!!e.heavy),pan,level*(metal?.74:.52));
+          if(metal)this.samples?.play('metal',level*(e.actorClass==='priest'?.23:.32),pan);
+          else if(e.data.link)this.samples?.play('swing',.31*level,-pan);
+        }else if(castByMage(e,listener)){
+          this.samples?.play(e.data.link?'weight':'spirit',(e.data.link?.45:.22)*level,pan);
+        }
+      }
       // One physical blade release, one voice; its original wind-cut note
       // (and the distinct manually steered variant) belongs to the projectile below.
       if(e.actorId==='player'&&e.moveId==='reed_wave'&&e.type==='action'&&e.phase==='strike')continue;

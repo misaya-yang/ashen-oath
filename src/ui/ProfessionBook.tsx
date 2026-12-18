@@ -1,3 +1,4 @@
+import {linkFor} from '../data/links';
 import {ArtWeaveBook} from './ArtWeave';
 import {useState} from 'react';
 import {PROFESSIONS,PROFESSION_RULES,type ProfessionId} from '../data/professions';
@@ -56,6 +57,7 @@ export function ProfessionBook({id}:{id:ProfessionId}){
       <h3>普攻 · {job.chain.length} 段</h3>
       <p>{job.chain.map(strike=>strike.name).join(' → ')}</p>
       <small style={{display:'block',marginBottom:8}}>生命 ×{job.stats.health} · 攻击 ×{job.stats.attack} · 移速 ×{job.stats.speed} · 减伤 +{Math.round(job.stats.reduction*100)}%</small>
+      {linkFor(id)&&<p style={{color:'#ffe0a0'}}>{linkFor(id)!.name} · 普攻两次命中后，2.6 秒内接普通技能。{linkFor(id)!.detail}</p>}
       <small>轻点两次方向再按 {light} 手搓释放，伤害 +{Math.round((PROFESSION_RULES.manualDamage-1)*100)}%、消耗 -10%。</small>
       {!runtime.training&&st.route==='town'&&<button type="button" className="small" style={{marginTop:10}}
         onClick={()=>runtime.act(()=>c.resetProfessionBook(),'已重修 '+job.name+'，悟点全额退还')}>免费重修本职</button>}

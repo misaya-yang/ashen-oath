@@ -380,6 +380,7 @@ interface PooledDamageText extends DamageNumberValue {
 }
 
 interface PooledCallout {
+  caption?: string;
   label: ImpactLabel;
   active: boolean;
   x: number;
@@ -1002,6 +1003,9 @@ export class ImpactVfxPool {
 
   private spawnCallout(x: number, y: number, text: string, color: number, fontSize: number): void {
     if (!this.callouts.length) return;
+    // One label per contact cluster. Damage still belongs to individual hits.
+    if (this.callouts.some(other => other.active && other.caption === text && other.age < .42 &&
+        Math.abs(other.x - x) < 118 && Math.abs(other.y - y) < 170)) return;
     let slot = this.callouts[0];
     for (let i = 0; i < this.callouts.length; i++) {
       if (!this.callouts[i].active) { slot = this.callouts[i]; break; }
@@ -1023,6 +1027,7 @@ export class ImpactVfxPool {
       if (tier % 2 === 1) cx += (tier === 1 ? -18 : 18);
     }
     cy = Math.max(96, cy);
+    slot.caption = text;
     slot.active = true;
     slot.x = cx;
     slot.y = cy;

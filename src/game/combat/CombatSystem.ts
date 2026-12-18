@@ -1,3 +1,5 @@
+import {ContactLinks,buildKey} from './ContactLinks';
+import {GEAR_SET_IDS} from '../../data/gearConfig';
 import type {Relief} from '../../domain/homecoming';
 import {awakeningMotion} from './AwakeningMotion';
 import {skillCooldown} from '../../domain/skillCooldown';
@@ -36,7 +38,7 @@ const dashCuts=[{start:.005/.245-.00001,end:.24},{start:.095/.245-.00001,end:.65
 interface FrostState {layers:Map<number,number>;skillMark:number}
 interface Command {follow?:FollowChoice;reprise?:Action;kind:Intent;x:number;y:number;slot:number|null;manualSkill?:string;manualBloodMoon?:true;left:number;padEpoch?:number;released?:boolean;pressed?:boolean;lightPress?:number; sprint?:true;afterMirrorCatch?:Action;afterRearGuard?:ActorViewState}
 const pauseBuffs=new Set(['cleanStep','guard','guardCatch','riposte','dodgeDraw','wardTime','chase','armor','parryImprint','stealth','professionFury','professionBlessing','shadowVeil']);
-const temporaryTimers=['castFade','ensnared','fullFlash','fullRelease','counterFlash','bodySlam','bodyBeat','opening','cleanStep','burn','down','stand','guard','guardCatch','riposte','dodgeDraw','launchGuard','wardTime','staminaDelay','manaDelay','chase','turn','land','armor','breakGuard','guardRecoil','heavyRecoil','parryImprint','frontalBreak','skyLift','foregroundRead','bossCollapse','entering','stealth','professionFury','professionBlessing','reactionMarkTime','shadowVeil','pickupHaste','wallBounced'];
+const temporaryTimers=['linkWindow','setPulse','pairPulse','hearthWindow','castFade','ensnared','fullFlash','fullRelease','counterFlash','bodySlam','bodyBeat','opening','cleanStep','burn','down','stand','guard','guardCatch','riposte','dodgeDraw','launchGuard','wardTime','staminaDelay','manaDelay','chase','turn','land','armor','breakGuard','guardRecoil','heavyRecoil','parryImprint','frontalBreak','skyLift','foregroundRead','bossCollapse','entering','stealth','professionFury','professionBlessing','reactionMarkTime','shadowVeil','pickupHaste','wallBounced'];
 function makeArt(id:string,name:string,effect:string,element:string,details:Partial<SkillDefinition>):SkillDefinition{
   return {id,name,effect,element,classId:'mage',kind:'active',description:'',branch:'基础',level:1,cost:0,maxRank:1,...details};
 }
@@ -65,6 +67,7 @@ export class CombatSystem implements CombatPort,Arena {
   private critState:number;
   private autoExecute=false;
   setAutoExecute(value:boolean){this.autoExecute=value;}
+  private links=new ContactLinks();
   private readonly weaveRhythm=new ArtWeaveRhythm();
   private readonly classFollows=new ClassFollows();
   private readonly bodyArts=new BodyArtRunner();
@@ -324,6 +327,7 @@ export class CombatSystem implements CombatPort,Arena {
     // Only a real oath-level increase grants the newly earned capacity immediately.
     const former=this.book;
     const identityChanged=former.classId!==book.classId||former.profession!==book.profession;
+    if(identityChanged||buildKey(former)!==buildKey(book))this.clearLinks();
     const oldWeave=former.artWeave,newWeave=book.artWeave;
     if(identityChanged||oldWeave?.lead!==newWeave?.lead||oldWeave?.finish!==newWeave?.finish||oldWeave?.style!==newWeave?.style)this.weaveRhythm.clear();
     const leveled=book.level>former.level&&!identityChanged;
@@ -971,6 +975,8 @@ export class CombatSystem implements CombatPort,Arena {
       // Finish the cutting pass before reversing. Never cancel the
       // return sweep half way through the group.
       if(m.recast?.kind==='return-slash'&&m.age<activeEnd(m.motion))return false;
+      if(m===this.normalAction&&m.lastContact!==undefined&&p.statuses.linkCount===2&&p.statuses.linkWindow>0&&
+        m.age>=m.motion.startup+Math.min(.065,m.motion.active))return true;
       const branch=cmd&&this.recastFor(this.skillFor(cmd.slot,cmd.manualSkill));
       if(branch?.kind==='return-slash'&&branch.skillId===m.motion.id&&m.spell?.effect==='dash')
         return m.age+1e-6>=m.motion.startup+.12;
@@ -1060,8 +1066,17 @@ export class CombatSystem implements CombatPort,Arena {
     return a;
   }
   private beginNormal(m:Motion,dir:Direction,nextStage:number,art?:SkillDefinition){
+    const p=this.player;
+    // A reaching stroke closes space until the shield rim or paired blades
+    // can connect. Keep close-range follow-ups on the near side.
+    if(p.z<=1&&(p.profession==='assassin'||p.profession==='guardian')&&m.travel>0){
+      const knife=p.profession==='assassin',travel=m.travel+(knife?12:10);
+      const foe=this.fx.nearest(p,m.reach+travel,m.lane,p,dir,e=>(e.x-p.x)*dir>=0);
+      if(foe)m={...m,travel:Math.min(travel,Math.max(0,(foe.x-p.x)*dir-(knife?46:54)))};
+    }
     const action=this.begin(m,dir,art);
     const finalStage=this.player.profession?PROFESSIONS[this.player.profession].chain.length:this.book.classId==='mage'?mageNormals.length:0;
+    action.normalStage=nextStage;
     action.refundsOnHit=nextStage===finalStage;
     this.normalAction=action;
     this.chain=nextStage;
@@ -1309,7 +1324,7 @@ export class CombatSystem implements CombatPort,Arena {
       if(p.profession==='assassin'&&!(p.statuses.shadowVeil>0)){
         p.statuses.veilSpent=0;p.statuses.stealth=PROFESSION_RULES.shadow.dodgeStealth;
       }
-      p.invulnerable=Math.max(p.invulnerable,DEFENSE.dodgeImmunity);p.cooldowns.dodge=mage?.65:.52;if(!mage)p.statuses.dodgeDraw=.57;return;
+      p.invulnerable=Math.max(p.invulnerable,DEFENSE.dodgeImmunity);this.links.dodge(this.time);p.cooldowns.dodge=mage?.65:.52;if(!mage)p.statuses.dodgeDraw=.57;return;
     }
     if(c.kind==='parry'){
       if(!this.pay('stamina',DEFENSE.parryCost))return;
@@ -1693,7 +1708,7 @@ export class CombatSystem implements CombatPort,Arena {
     if(target.invulnerable>0){
       const dodge=this.current;
       if(!enemy&&!h.secondary&&dodge&&['dodge','mage_blink'].includes(dodge.motion.id)&&dodge.age<=DEFENSE.perfectDodgeWindow&&!dodge.hit){
-        dodge.hit=true;this.evadeTarget=h.attacker;p.statuses.cleanStep=.54;p.stamina=Math.min(p.maxStamina,p.stamina+6);this.style.bonus(50);
+        this.links.perfect(this.time);dodge.hit=true;this.evadeTarget=h.attacker;p.statuses.cleanStep=.54;p.stamina=Math.min(p.maxStamina,p.stamina+6);this.style.bonus(50);
         if(this.lastArt?.released&&this.lastArt.spell&&p.cooldowns[this.lastArt.spell.id]>0)
           this.repriseUntil=this.time+DEFENSE.repriseWindow;
         this.emit('action',{...foot(p),actorId:p.uid,targetId:h.attacker.uid,moveId:dodge.motion.id,phase:'evade',dir:p.dir});
@@ -1703,7 +1718,7 @@ export class CombatSystem implements CombatPort,Arena {
     if(!enemy&&this.bodyArts.onPlayerStruck(this,this.book))return false;
     if(!enemy&&p.statuses.guard>0&&h.parryable!==false&&(h.attacker.x-p.x)*p.dir>=-48){
       if(p.profession==='paladin')p.hp=Math.min(p.maxHp,p.hp+p.maxHp*PROFESSION_RULES.paladin.parryHeal);
-      const counter=p.statuses.counter||0;p.statuses.guard=0;p.statuses.counter=0;p.invulnerable=DEFENSE.parryImmunity;p.statuses.riposte=DEFENSE.parryOpening;this.riposteTarget=h.attacker;this.riposteRecoil=undefined;
+      this.links.perfect(this.time);const counter=p.statuses.counter||0;p.statuses.guard=0;p.statuses.counter=0;p.invulnerable=DEFENSE.parryImmunity;p.statuses.riposte=DEFENSE.parryOpening;this.riposteTarget=h.attacker;this.riposteRecoil=undefined;
       this.riposteFromMageWard=this.current?.motion.id==='mage_ward';
       this.riposteRearCatch=this.current?.motion.id==='parry'&&(
         h.move==='thornhound-0'&&h.attacker.definitionId==='thornhound'||
@@ -1832,6 +1847,14 @@ export class CombatSystem implements CombatPort,Arena {
       damage=this.foes.field.absorb(target,damage);
       if(counterHit&&target.statuses.shellCharge>0)poiseDamage=Math.max(poiseDamage,target.poise);
     }
+    const accent=direct&&!shielded&&target.hp>floor?this.links.land(this,this.time,this.book,this.library,target,h,
+      {paid:paidSkill,back:backAttack,counter:counterHit,crit}):undefined;
+    if(accent){
+      poiseDamage+=accent.poise;
+      if(accent.power)damage+=accent.power*Math.min(this.book.stats.attack*2,h.amount/(1+(this.book.gearDamageBonus??0)));
+      if(accent.burn||accent.slow)h={...h,burn:Math.max(h.burn||0,accent.burn||0),slow:Math.max(h.slow||0,accent.slow||0)};
+      if(accent.set){p.statuses.setPulse=.82;p.statuses.setIndex=GEAR_SET_IDS.indexOf(accent.set);}
+    }
     const actual=Math.min(target.hp-floor,Math.max(1,Math.round(damage)));
     if(actual<=0)return false;
     target.hp-=actual;
@@ -1895,6 +1918,9 @@ export class CombatSystem implements CombatPort,Arena {
     const point=h.point??{x:target.x,y:target.y,z:target.z+57};
     const contact:NonNullable<CombatEvent['data']>={secondary:!!h.secondary,targetVisual:target.visualId,opening,blocked,impact,feel:feelKey,material:def?.material??'flesh'};
     if(outgoing)Object.assign(contact,{counterHit,backAttack,crit,otg,shatter,shock,executionFinale:!!h.sourceAction?.executionFinale});
+    if(accent?.link)contact.link=accent.link;
+    if(accent?.set)contact.resonance=accent.set;
+    if(direct&&h.sourceAction?.normalStage!==undefined)contact.normalStage=h.sourceAction.normalStage;
     if(volley)contact.awakeningBeat=this.awakening?.beat??0;
     if(rush)contact.rush=true;
     if(ropeWard)contact.snowCord=true;
@@ -2074,6 +2100,13 @@ export class CombatSystem implements CombatPort,Arena {
       }
       if(p.hp<=0){p.dead=true;p.hp=0;this.recast=undefined;pose(p,'dead');this.emit('player-death',{...foot(p),actorId:p.uid,targetId:h.attacker.uid});}
     }
+    if(accent?.arc){
+      const other=accent.arc,point={...foot(other),z:other.z+48};
+      if(this.hit(other,{attacker:p,dir:direction(other.x-target.x,h.dir),point,move:h.move,amount:this.book.stats.attack*.68,
+          element:'lightning',poise:8,knock:24,secondary:true}))
+        this.emit('projectile',{...foot(target),z:target.z+48,actorId:p.uid,targetId:other.uid,targetX:other.x,targetY:other.y,
+          phase:'arc',kind:'fork',element:'lightning',color:'#b3d8ff',data:{targetZ:point.z}});
+    }
     const imprint=this.parryImprintSource;
     // The real fan may contact a neighbor first. Only a direct hit of the
     // enemy caught by the parry, on its own J response, spends this imprint.
@@ -2112,13 +2145,13 @@ export class CombatSystem implements CombatPort,Arena {
       const specialStop=rush&&!repeats?9:h.attacker===p&&h.heavy&&action?.spell?.effect==='stance-counter'?10:
         h.attacker===p&&h.heavy&&action?.spell?.effect==='hold-release'&&p.statuses.fullRelease>0?11:
         repeats&&h.heavy&&isBodyArt(action?.spell?.effect)?hitFeel.slam.stopFrames:0;
-      const requestedStop=Math.max(contactStop,clearanceStop,specialStop);
+      const requestedStop=Math.max(contactStop,clearanceStop,specialStop,accent?.link?(accent.poise>=30?8:5):0);
       this.freezeFrames=Math.max(this.freezeFrames,requestedStop);
       if((!repeats||majorBreak)&&enemy&&h.attacker===p)this.afterImpactSlow(timeline);
       if(roomClimax)this.afterImpactSlow(hitFeel.room_clear);
       const firstArt=enemy&&!blocked&&!h.secondary&&!repeats&&
         ['cinder_slash','sky_break','ashen_step','reed_wave','cinder_bolt','rime_bolt','spark_chain','rime_step'].includes(h.move);
-      this.emit('shake',{...point,actorId:h.attacker.uid,dir:h.dir,amount:firstArt?Math.max(7,feel.cameraPx+2):feel.cameraPx,duration:feel.cameraRecoveryMs/1000,
+      this.emit('shake',{...point,actorId:h.attacker.uid,dir:h.dir,amount:accent?.link?Math.max(accent.poise>=30?9:6,feel.cameraPx):firstArt?Math.max(7,feel.cameraPx+2):feel.cameraPx,duration:feel.cameraRecoveryMs/1000,
         data:{feel:feelKey,cameraToward:p.x>=point.x?1:-1,...(crit?{crit:true}:{}),...(broke?{earnedBreak:true}:{}),...(roomClimax?{roomClear:true}:{}),...(h.move==='boss_execute'?{execution:true}:{})}});
     }
     return true;
@@ -2193,7 +2226,13 @@ export class CombatSystem implements CombatPort,Arena {
       this.fx.radial(center(62),p.y,168,175,{...hit,poise:60*this.book.stats.poise,launch:355,knock:158});
     }
   }
+  private clearLinks(){
+    this.links=new ContactLinks();
+    const s=this.player.statuses;
+    s.linkWindow=s.linkCount=s.setPulse=s.pairPulse=s.hearthWindow=0;
+  }
   restore(c:CombatCheckpoint){
+    this.clearLinks();
     this.lastArt=undefined;this.repriseUntil=0;this.recast=undefined;
     this.weaveRhythm.clear();
     if(!c?.player||!Array.isArray(c.enemies))return;

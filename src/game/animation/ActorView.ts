@@ -234,8 +234,8 @@ export class ActorView{
         const directMelee=e.bladeSweep||(e.shieldStroke&&e.shieldStroke!=='fist')||e.data?.bodyArt===true||
           (a.classId!=='mage'&&!['reed_wave','returning_wave','shore_break','swallow_blades','needle_rain','ember_hook','ember_lance','paladin_flame','assassin_fan','guardian_boomerang','priest_hook','counter'].includes(e.moveId??''));
         if(directMelee){
-          this.playerRecoil=e.heavy||e.data?.crit||e.data?.earnedBreak?0.105:0.082;
-          this.playerRecoilHeavy=!!(e.heavy||e.data?.crit||e.data?.earnedBreak);
+          this.playerRecoil=e.heavy||e.data?.link||e.data?.crit||e.data?.earnedBreak?0.105:0.082;
+          this.playerRecoilHeavy=!!(e.heavy||e.data?.link||e.data?.crit||e.data?.earnedBreak);
         }
       }
     }
@@ -552,13 +552,14 @@ export class ActorView{
     const parryFlash=a.team==='player'&&!a.dead&&a.statuses.guardCatch>0;
     let tintColor=-1,tintMode=Phaser.TintModes.MULTIPLY;
     if(shouldFlash&&!weak){
-      // Crisp full-body hit-flash pops every connected strike (exaggeration > realism).
-      tintColor=impact?.body&&impact?.read==='tap'?0xfff2d6:0xffffff;
-      if(!impact?.body||impact.read!=='tap'||impactAge<1/60)tintMode=Phaser.TintModes.FILL;
+      // Keep the authored silhouettes and enemy tells legible through volleys.
+      const hard=impact.read!=='tap'&&impactAge<1/60;
+      tintColor=hard?0xfff2de:impact.body?0xb2794f:0x88869b;
+      tintMode=hard?Phaser.TintModes.FILL:Phaser.TintModes.SCREEN;
     }else if(afterGlint&&!weak){
       tintColor=0xd8f3ff;
     }else if(!weak&&!impact&&!a.dead&&a.hitFlash>0){
-      tintColor=0xffffff;tintMode=Phaser.TintModes.FILL;
+      tintColor=0x928177;tintMode=Phaser.TintModes.SCREEN;
     }else if(armour){
       tintColor=0xfdba74;
     }else if(windupTell){

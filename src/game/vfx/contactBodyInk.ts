@@ -5,7 +5,7 @@ type Pen=Phaser.GameObjects.Graphics;
 type Role='edge'|'lance'|'dagger'|'shield'|'fist'|'hammer'|'spell'|'gravity'|'crystal';
 interface Ink {
   x:number;y:number;floor:number;dir:Direction;role:Role;
-  age:number;life:number;seed:number;color:number;heavy:boolean;guard:boolean;radius:number;stroke?:ShieldStroke;
+  enhanced:boolean;stage:number;age:number;life:number;seed:number;color:number;heavy:boolean;guard:boolean;radius:number;stroke?:ShieldStroke;
 }
 const palette:Record<string,number>={sword:0xd6e8cf,physical:0xffd493,fire:0xff9d5d,
   frost:0xa8f1ff,lightning:0xe5b1ff,arcane:0xc5b8ff};
@@ -29,7 +29,8 @@ export class ContactBodyInk {
   clear(){this.particles.length=0;}
   consume(e:CombatEvent):boolean {
     const handBreak=(e.kind==='crystal-lock'||e.kind==='gravity')&&e.type==='action'&&e.phase==='strike';
-    const bodyHit=e.type==='hit'&&(e.data?.bodyArt===true||!!e.shieldStroke||hasDisciplineNormal(e.moveId));
+    const enhanced=!!e.data?.link;
+    const bodyHit=e.type==='hit'&&(enhanced||e.data?.normalStage!==undefined||e.data?.bodyArt===true||!!e.shieldStroke||hasDisciplineNormal(e.moveId));
     // Even whiffs should not paint a full-size hitspark; the live hand
     // silhouette and authored movement already tell that an action started.
     const bodyCast=e.type==='action'&&(e.data?.bodyArt===true||!!e.shieldStroke||hasDisciplineNormal(e.moveId));
@@ -37,10 +38,11 @@ export class ContactBodyInk {
     if(!(handBreak||bodyHit)||e.data?.secondary===true||e.x===undefined||e.y===undefined)return true;
     if(bodyHit&&((e.amount??0)<=0||e.data?.sharedImpact===true))return true;
     const heavy=e.heavy===true||e.data?.impact==='break'||e.data?.impact==='slam';
-    const role=roleFor(e);
+    const role=enhanced&&e.actorClass==='assassin'?'dagger':enhanced&&e.actorClass==='priest'?'hammer':
+      enhanced&&e.actorClass==='guardian'?'shield':roleFor(e);
     if(this.particles.length>=26)this.particles.shift();
     this.particles.push({x:e.x,y:e.y-(e.z??0),floor:e.y,dir:e.dir??1,
-      role,age:0,life:handBreak?.26:heavy?.19:.12,seed:e.id,
+      role,enhanced,stage:Number(e.data?.normalStage??0),age:0,life:handBreak?.26:enhanced?.24:heavy?.19:role==='lance'?.12:.165,seed:e.id,
       color:palette[e.element??'physical']??palette.physical,heavy,guard:e.data?.blocked===true,radius:e.radius??85,stroke:e.shieldStroke});
     return true;
   }
@@ -50,7 +52,7 @@ export class ContactBodyInk {
       p.age+=dt;
       if(p.age>=p.life){this.particles.splice(j,1);continue;}
       const u=clamp(p.age/p.life),decay=(1-u)**1.5,alpha=decay*(settings.reducedFlash?.53:.94);
-      const {x,y,dir:d,role}=p,c=p.guard?0xabcfff:p.color,r=p.heavy?1.45:1;
+      const {x,y,dir:d,role}=p,c=p.guard?0xabcfff:p.color,r=p.enhanced?1.52:p.heavy?1.45:1;
       if(role==='gravity'||role==='crystal'){
         const spread=p.radius*(.18+u*.82),depth=spread*.60;
         const n=role==='crystal'?9:7;
@@ -72,6 +74,11 @@ export class ContactBodyInk {
       const show=settings.effects;
       // Bold, weapon-specific impact silhouettes (exaggeration > realism) so blunt
       // shields, hammers, daggers and lances each hit like a truck without sharing a sword arc.
+      if(p.enhanced&&show){
+        const w=(22+67*u);
+        ground.lineStyle(2.3,c,alpha*.88).strokeEllipse(x,p.floor,w*2.6,w*.66);
+        ground.lineStyle(1.25,0xffedd2,alpha*.85).strokeEllipse(x,p.floor,w*2.25,w*.52);
+      }
       if(role==='shield'){
         const stroke=p.stroke??'brace',rise=stroke==='lift',slam=stroke==='drop';
         const w=(11+u*(stroke==='brace'?28:18))*r,h=(28+u*20)*r;
@@ -99,17 +106,39 @@ export class ContactBodyInk {
         air.fillStyle(c,alpha*.80).fillCircle(x+d*8*u,y-1,4+u*5);
         light(air,x-d*10,y+3,x+d*(18+28*u),y-3,3.2,c,alpha*.88);
       }else if(role==='hammer'){
-        const height=(42+u*44)*r,w=(26+u*48)*r;
+        const height=(38+u*40)*r,w=(24+u*48)*r;
+        if(show){
+          for(const side of [-1,1])for(let k=0;k<3;k++){
+            const dx=side*(25+k*15)*(u+.35)*r;
+            const dy=(26+k*11)*Math.sin(u*2.9)*r;
+            light(air,x+dx,p.floor-dy,x+dx+side*6,p.floor-dy-9,3+k,0xe48740,alpha*.94);
+          }
+        }
         light(air,x-w,y-4,x+w,y-4,5.4,c,alpha);
         light(air,x-d*w*.5,y-4,x-d*w*.78,y-height,4.8,0xffebb0,alpha);
         light(air,x+d*w*.54,y-4,x+d*w*.35,y-height*.85,4.2,c,alpha);
         if(show)ground.lineStyle(p.heavy?3.8:2.4,c,alpha*(p.heavy?.88:.62)).strokeEllipse(x,p.floor,w*3.4,w*.86);
       }else if(role==='dagger'){
+        const slope=p.stage%2?.54:-.47;
+        for(const side of [-1,1]){
+          const dist=(14+u*42)*r;
+          const l=x-d*dist,h=y+side*slope*dist+side*5;
+          light(air,l,h,x+d*dist,y-side*dist*slope,5.8,0xaa65f1,alpha*.67);
+          light(air,l,h,x+d*dist,y-side*dist*slope,1.9,0xfff7fe,alpha);
+        }
         const offset=d*(10+22*u);
         light(air,x-offset-24*d*r,y+18*r,x-offset+26*d*r,y-10*r,3.4,c,alpha);
         light(air,x+offset-26*d*r,y+10*r,x+offset+28*d*r,y-22*r,3.2,0xfff2ff,alpha);
       }else if(role==='spell'){
         const v=(13+u*28)*r;
+        for(let side=0;side<3;side++){
+          const a=side*2*Math.PI/3+p.stage+u*.8;
+          const dx=Math.cos(a),dy=Math.sin(a);
+          const len=(18+u*23)*r;
+          const X=x+dx*len,Y=y+dy*len;
+          light(air,X-dy*6,Y+dx*6,X+dx*19,Y+dy*19,2,c,alpha);
+          light(air,X+dy*6,Y-dx*6,X+dx*19,Y+dy*19,1.3,0xfff7ee,alpha);
+        }
         for(let i=0;i<4;i++){
           const a=i*Math.PI/2+Math.PI/4,dx=Math.cos(a),dy=Math.sin(a);
           const lx=x+dx*v,ly=y+dy*v;
