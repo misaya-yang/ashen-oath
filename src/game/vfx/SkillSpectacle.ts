@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import {secondAwakeningFamily} from '../../data/advancedArts';
 import {apparitions,apparitionsKey,finalFigures,skillProfile,type Apparition,type Signature} from './skillChoreography';
 import type {CombatEvent, Direction, VisualSettings} from '../../shared/types';
 
@@ -104,7 +105,7 @@ export class SkillSpectacle {
     if(depth>=aboveActors){
       layer.image.setBlendMode?.('ADD');
       layer.opacity=Math.min(layer.opacity,.62);
-    }else if(cel==='phoenix'||cel==='lightning'||cel==='stars'||cel==='meteor'||cel==='verdict'||cel==='arc'||cel==='shadowCut'){
+    }else if(!wake&&(cel==='phoenix'||cel==='lightning'||cel==='stars'||cel==='meteor'||cel==='verdict'||cel==='arc'||cel==='shadowCut')){
       layer.image.setBlendMode?.('ADD');
       layer.opacity=Math.min(layer.opacity,.78);
     }else{
@@ -311,7 +312,9 @@ export class SkillSpectacle {
   }
 
   private awakening(event:CombatEvent,x:number,y:number,dir:Direction,width:number):boolean{
-    const colors=awakenings[event.moveId??''];
+    const second=secondAwakeningFamily[event.moveId??''];
+    const family=second??event.moveId??'';
+    const colors=awakenings[family];
     if(!colors)return false;
     const [primary,secondary,last,elements]=colors;
     const f=event.phase;
@@ -329,7 +332,7 @@ export class SkillSpectacle {
       const tall=vertical.has(volleyCel);
       const nx=at(x+(tall?side*r*.31:0));
       const w=r*(tall?1.08:1.74),h=tall?389:Math.max(239,w/2.22);
-      const role=volleyInk(event.moveId??'',beat,event.element);
+      const role=volleyInk(family,beat,event.element);
       if(role&&this.loaded(role.cell)){
         // A broad, softer perimeter keeps an awakening world-scale. The
         // authoritative gesture sits at the real strike; still only two layers.
@@ -345,20 +348,27 @@ export class SkillSpectacle {
       }
       return true;
     }
-    const image=finalFigures[event.moveId??''];
+    const image=finalFigures[family];
+    if(second){
+      // The second oath closes in from both sides instead of repeating the centre burst.
+      for(const sign of [-1,1] as const){
+        this.add(primary,at(x+sign*r*.65),y-154,r*.78,265,.37,.70,sign,behindActors,
+          sign*.52,-sign*r*.57,84,-.42,0,-sign*.57,true);
+      }
+    }
     if(image){
       const size=clamp(r*1.84,566,835);
-      this.add(image,x,y-174,size,435,.69,.93,dir,behindActors,0,0,-45,.16,.027,0,true);
+      this.add(image,x,y-174,size,435,.69,.67,dir,behindActors,0,0,-45,.16,.027,0,true);
     }
     const tall=vertical.has(last);
     const w=r*(tall?1.14:1.81),h=tall?394:Math.max(238,w/2.45);
-    this.add(last,x,y-h*.39,w,h,.49,.92,dir,behindActors,-.12*dir,0,-12,.14,0,.10,true);
+    this.add(last,x,y-h*.39,w,h,.49,.55,dir,behindActors,-.12*dir,0,-12,.14,0,.10,true);
     for(let side=-1;side<=1;side+=2){
       const cel=side<0?primary:secondary,to=at(x+side*r*.52),rise=vertical.has(cel);
-      this.add(cel,to,y-(rise?135:91),r*(rise?.83:1.16),rise?310:150,.39,.80,dir,behindActors,side*.18,
+      this.add(cel,to,y-(rise?135:91),r*(rise?.83:1.16),rise?310:150,.39,.48,dir,behindActors,side*.18,
         side*26,-24,.22,.035+(.025*side),0,true);
     }
-    this.add(secondary,x,y-121,r*1.28,Math.max(161,r*.48),.27,.51,dir,aboveActors,-.27*dir,dir*25,9,.28,.045,-.12,true);
+    this.add(secondary,x,y-121,r*1.28,Math.max(161,r*.48),.27,.26,dir,behindActors,-.27*dir,dir*25,9,.28,.045,-.12,true);
     return true;
   }
 

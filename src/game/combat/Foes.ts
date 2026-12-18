@@ -226,7 +226,9 @@ export class Foes {
       if(!unseen)this.director.observe(observation);
       if(def.boss&&a.phase===1&&!a.statuses.finishBurst&&a.hp/a.maxHp<(def.phaseAt??.5)){
         if(graph&&def.graph){
-          a.phase=2;this.interrupt(a);if(!(a.statuses.bossCollapse>0))a.poise=a.maxPoise;
+          a.phase=2;this.interrupt(a);
+          a.maxPoise=def.phaseTwoPoise??a.maxPoise;
+          if(!(a.statuses.bossCollapse>0))a.poise=a.maxPoise;
           if(def.phaseGate){
             a.z=0;a.vx=0;a.vy=0;a.vz=0;
             if(!(a.statuses.bossCollapse>0)){a.stagger=0;a.statuses.opening=0;}

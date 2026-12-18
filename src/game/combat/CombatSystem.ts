@@ -1,3 +1,4 @@
+import {awakeningMotion} from './AwakeningMotion';
 import {skillCooldown} from '../../domain/skillCooldown';
 import {StyleRank} from './StyleRank';
 import {advanceBuildup,inflict} from './StatusBuildup';
@@ -352,15 +353,14 @@ export class CombatSystem implements CombatPort,Arena {
     const clock=combatBalance.awakening.beats;
     // The cinematic retains its wall-clock duration, but the landing pose
     // must hold through the whole final impact freeze.
-    const finalFrame=clock[clock.length-1];
-    if(p.action&&this.current===action)p.action.awakeningTick=
-      this.freezeFrames>0&&cast.tick>finalFrame?finalFrame:cast.tick;
+    if(p.action&&this.current===action&&!this.freezeFrames)p.action.awakeningTick=cast.tick;
     if(cast.tick>=combatBalance.awakening.durationFrames){
       this.awakening=undefined;
       if(this.current===action)this.end();
       this.emit('action',{...foot(p),actorId:p.uid,moveId:action.motion.id,kind:'awakening',phase:'dissolve'});
       return false;
     }
+    if(!this.freezeFrames&&cast.tick<=clock[clock.length-1])awakeningMotion(this,action,cast.tick,isSecondAwakening(action.motion.id));
     p.invulnerable=Math.max(p.invulnerable,STEP*2);
     if(cast.beat<clock.length&&cast.tick>=clock[cast.beat]){
       const final=cast.beat===clock.length-1,mage=this.book.classId==='mage',id=action.motion.id;
@@ -373,21 +373,8 @@ export class CombatSystem implements CombatPort,Arena {
           t.x=clamp(t.x+(cx-t.x)*.28,42,this.width-42);
           t.y=clamp(t.y+(cy-t.y)*.28,332,566);
         }
-        const n=cast.beat,side=n%2===0?-1:1;
-        const offset=job==='guardian'?-145+n*58:job==='priest'||job==='paladin'?-66:
-          mage?-96+n*16:side*(job==='assassin'?144:108);
-        p.x=clamp(cx+action.direction*offset,48,this.width-48);
-        p.dir=offset>0?direction(-action.direction):action.direction;
-        p.statuses.bodyBeat=.15;
-        if(mage||job==='priest'||job==='paladin'){
-          p.z=mage?68+n*16:job==='priest'?48+n*17:n*35;
-          p.vz=100;
-        }
       }
-      if(final&&isSecondAwakening(id)){
-        p.z=p.vz=0;p.dir=action.direction;p.statuses.bodySlam=.22;
-        p.x=clamp(cx-action.direction*84,42,this.width-42);
-      }
+      p.statuses.swingIndex=cast.beat;p.statuses.bodyBeat=final?.098:.074;
       if(!job)this.emit('action',{x:cx,y:cy,z:0,actorId:p.uid,moveId:id,kind:'awakening',phase:final?'finisher':'volley',
         radius,dir:action.direction,element:hit.element??(mage?'fire':'sword'),data:{beat:cast.beat,wallTick:cast.tick,ult2:isSecondAwakening(id)}});
       if(final&&job==='guardian'&&action.spell){
@@ -404,6 +391,13 @@ export class CombatSystem implements CombatPort,Arena {
       }
       // All beats of one awakening form a single strike at the phase boundary.
       if(final)for(const enemy of this.enemies)delete enemy.statuses.finishBurst;
+      if(landed&&!final){
+        // One physical accent per volley, independent of target count or elemental procs.
+        const stop=[2,2,3,4][cast.beat];
+        this.freezeFrames=Math.max(this.freezeFrames,stop+1);
+        this.emit('shake',{...foot(p),actorId:p.uid,moveId:id,dir:p.dir,amount:4+cast.beat,duration:.09,
+          data:{feel:cast.beat<2?'light':'light_mid',volley:cast.beat}});
+      }
       if(final&&landed){
         this.freezeFrames=Math.max(this.freezeFrames,hitFeel.ultimate.stopFrames+1); // This update consumes the first FROZEN tick.
       }
@@ -816,7 +810,7 @@ export class CombatSystem implements CombatPort,Arena {
     if(followsParry)recoil.velocity=a.vx;
     // The downstroke owns its whole arc, including the landing event.
     const kind=a===this.player&&this.current&&!this.current.released?this.current.recast?.kind:undefined;
-    if(kind==='slam'||kind==='quake-slam')return;
+    if(kind==='slam'||kind==='quake-slam'||a===this.player&&this.awakening)return;
     if(a.z>0||a.vz>0){
       const grav=a.team==='player'?1270:((a.stagger>0||a.statuses.juggles>0)&&a.vz<=0?880:1180);
       a.vz-=grav*dt;a.z+=a.vz*dt;
@@ -1549,7 +1543,7 @@ export class CombatSystem implements CombatPort,Arena {
       // Expose that choice to the pose sampler; it doesn't add any contact or action.
       const variant=m.id==='cinder_slash'&&m.heavyContact?'cinder-confirm':a.variant;
       p.action={id:m.id,name:m.name,kind:a.spell?.effect??(m.shieldStroke?'shield-'+m.shieldStroke:m.family),...(m.shieldStroke?{shieldStroke:m.shieldStroke}:{}),...(isBodyArt(a.spell?.effect)&&a.spell?.style?{style:a.spell.style}:{}),phase,...(m.landing?{landsFromAir:true as const}:{}),...(variant?{variant}:{}),elapsed:a.age,duration,startup:m.startup,active:m.active,recovery:m.recovery,dir:a.direction,hit:a.hit,progress:clamp(a.age/duration,0,1)};
-      if(this.awakening?.action===a)p.action.awakeningTick=this.awakening.tick;
+      if(this.awakening?.action===a){p.action.awakeningTick=this.awakening.tick;p.action.dir=p.dir;}
       const actionPose:ActorPose=m.family==='charge'?'charge':m.family==='heavy'?'heavy':m.id==='dodge'||m.id==='mage_blink'?'dodge':
         m.family==='defense'||a.spell?.effect==='ward'||a.spell?.effect==='counter'?'guard':
         this.book.classId==='mage'||m.family==='drink'?'cast':m.family==='cast'&&!m.blade&&!m.shieldStroke?'cast':'attack';
@@ -1849,7 +1843,9 @@ export class CombatSystem implements CombatPort,Arena {
     target.hitFlash=blocked?.018:h.heavy?.080:.048;
     // Keep the base strike eligible when F10 shortens the break pause. The
     // gameplay event classification does not depend on these tuning values.
-    const base=impactLevel(h.move,blocked?'guard':physicalImpact,enemy);
+    const rush=direct&&!blocked&&(h.move==='guardian_ram'||h.move==='priest_shoulder');
+    const volley=outgoing&&h.secondary&&h.sourceAction?.spell?.ultimate&&h.move===h.sourceAction.motion.id;
+    const base=rush?'heavy':impactLevel(h.move,blocked?'guard':physicalImpact,enemy);
     const broke=exhausted&&(!blocked||target.hp>0);
     const feelKey=broke&&hitFeel.break.stopFrames>=hitFeel[base].stopFrames?'break':base;
     const feel=hitFeel[feelKey];
@@ -1858,10 +1854,12 @@ export class CombatSystem implements CombatPort,Arena {
     // Carry the actual body into the falling hammer's own pocket, not forward.
     const chainPull=impact!=='guard'&&h.move==='priest_normal_2'&&!target.boss&&!target.elite&&!(target.statuses.anchor>0);
     const rise=impact!=='guard'&&h.move==='priest_normal_3';
-    const kick=h.dir*knockbackVelocity(chainPull?-13:rise?2:finisherDown?(hitFeel.finisher.knockbackPx??0):(feel.knockbackPx??0),STEP,!!target.elite);
+    const kick=h.dir*knockbackVelocity(rush?(h.move==='guardian_ram'?126:95):chainPull?-13:rise?2:finisherDown?(hitFeel.finisher.knockbackPx??0):(feel.knockbackPx??0),STEP,!!target.elite);
     const point=h.point??{x:target.x,y:target.y,z:target.z+57};
     const contact:NonNullable<CombatEvent['data']>={secondary:!!h.secondary,targetVisual:target.visualId,opening,blocked,impact,feel:feelKey,material:def?.material??'flesh'};
     if(outgoing)Object.assign(contact,{counterHit,backAttack,crit,otg,shatter,shock,executionFinale:!!h.sourceAction?.executionFinale});
+    if(volley)contact.awakeningBeat=this.awakening?.beat??0;
+    if(rush)contact.rush=true;
     if(ropeWard)contact.snowCord=true;
     if(h.sharedImpact)contact.sharedImpact=true;
     if(h.attacker===p&&isBodyArt(h.sourceAction?.spell?.effect))contact.bodyArt=true;
@@ -1875,6 +1873,15 @@ export class CombatSystem implements CombatPort,Arena {
     }
     if(enemy){
       let brokePoise=false;
+      if(volley&&target.hp>0&&!target.boss&&!target.elite&&!target.statuses.anchor&&!blocked){
+        // Keep the next strike in reach. Do not use the juggle allowance or trigger on-hit rewards.
+        target.stagger=Math.max(target.stagger,.14);
+        this.foes.interrupt(target);pose(target,'hurt');
+        const brace=p.profession==='guardian';
+        target.vx=brace?h.dir*360:clamp((h.sourceAction!.start.x+h.sourceAction!.direction*132-target.x)*2,-152,152);
+        if(p.profession==='priest'||p.profession==='paladin'||!p.profession&&p.classId==='swordsman')
+          target.vz=Math.max(target.vz,105);
+      }
       if(target.hp<=0){
         target.dead=true;target.hp=0;this.foes.interrupt(target);pose(target,'dead');
         if(!target.boss&&!target.statuses.anchor){
@@ -2065,7 +2072,7 @@ export class CombatSystem implements CombatPort,Arena {
       const contactStop=repeats?Math.max(hitFeelRules.repeatStopFrames,majorBreak?hitFeel.break.stopFrames:0):timeline.stopFrames;
       const clearanceStop=roomClear?hitFeel.room_clear.stopFrames:0;
       const roomClimax=clearanceStop>contactStop;
-      const specialStop=h.attacker===p&&h.heavy&&action?.spell?.effect==='stance-counter'?10:
+      const specialStop=rush&&!repeats?9:h.attacker===p&&h.heavy&&action?.spell?.effect==='stance-counter'?10:
         h.attacker===p&&h.heavy&&action?.spell?.effect==='hold-release'&&p.statuses.fullRelease>0?11:
         repeats&&h.heavy&&isBodyArt(action?.spell?.effect)?hitFeel.slam.stopFrames:0;
       const requestedStop=Math.max(contactStop,clearanceStop,specialStop);
@@ -2180,6 +2187,8 @@ export class CombatSystem implements CombatPort,Arena {
       this.events=[]; // Rebuild the shell's representation, not a new cast/receipt.
     }
     for(const e of this.enemies){const s=c.enemies.find(v=>v.uid===e.uid);if(!s)continue;
+      const def=this.foes.defs.get(e.uid);
+      if(def?.phaseTwoPoise)e.maxPoise=s.phase===2?def.phaseTwoPoise:def.poise;
       Object.assign(e,{hp:clamp(s.hp,0,e.maxHp),x:clamp(s.x,38,this.width-38),y:clamp(s.y,332,566),phase:s.phase===2?2:1,
         dead:!!s.dead||s.hp<=0,z:this.foes.defs.get(e.uid)?.altitude||0,vx:0,vy:0,vz:0,action:null,stagger:0,poseTime:0,
         poise:e.maxPoise,cooldowns:{},statuses:{pack:e.statuses.pack||0},invulnerable:0,hitFlash:0});e.previous=foot(e);pose(e,e.dead?'dead':'idle');}

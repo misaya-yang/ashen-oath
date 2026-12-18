@@ -67,7 +67,7 @@ export interface EnemyDefinition {
  id: string; name: string; kind: EnemyRole; visualId: string; hp: number; damage: number; speed: number;
  range: number; poise: number; xp: number; reward: number; scale: number; color: string;
  material?: EnemyMaterial; tier?:EnemyTier; elite?: boolean; boss?: boolean; block?: number; altitude?: number; description?: string;
- phaseAt?: number; phaseGate?:true; phaseName?: string; intro?: string; defeat?: string; lore?: string;
+ phaseAt?: number; phaseTwoPoise?:number; phaseGate?:true; phaseName?: string; intro?: string; defeat?: string; lore?: string;
  moves: EnemyAttackSpec[]; signature?: string;
 }
 export interface EnemySpawn { id: string; definition: EnemyDefinition; x: number; y: number; pack: number; chief?: boolean; wave?: true; authoredMoves?: true }

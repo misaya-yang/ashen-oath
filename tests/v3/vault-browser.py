@@ -40,7 +40,7 @@ READ = """() => {
 }"""
 SKILLS = ('KeyU', 'KeyI', 'KeyO', 'KeyP', 'KeyG')
 OBJECTS = {'vault-3': 'vault-3-chest', 'vault-5': 'vault-5-altar'}
-EXPECTED_WAVES = {'vault-1': (8, 17), 'vault-2': (8, 18), 'vault-4': (9, 19), 'vault-6': (8, 18)}
+EXPECTED_WAVES = {'vault-1': (10, 22), 'vault-2': (10, 23), 'vault-4': (12, 25), 'vault-6': (10, 23)}
 DEFAULT_SLOTS = {
     'elementalist': ['elementalist_orb', 'elementalist_spike', 'elementalist_thunder', 'elementalist_well', 'elementalist_awakening'],
 }

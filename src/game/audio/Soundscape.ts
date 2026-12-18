@@ -401,7 +401,7 @@ export class Soundscape{
       const e=event;
       const wound=e.type==='hit'&&e.targetId==='player'&&!e.data?.secondary&&(e.amount??0)>0;
       if(e.type==='hit'){
-        if(e.data?.secondary||e.data?.sharedImpact)continue;
+        if(e.data?.secondary&&e.data.awakeningBeat===undefined||e.data?.sharedImpact)continue;
         if(e.actorId==='player'&&bestContact?.get(sameHit(e))!==e)continue;
       }
       const wireArrow=wireArrowContact(e);
@@ -475,13 +475,36 @@ export class Soundscape{
       if(wake){
         // This is a release, not a remote hit. Actual target materials and
         // breaks still use the separate hit below, even on the same step.
-        this.playCue(wake,e.moveId==='assassin_awakening'?(e.dir??0)*.52:0);
+        this.playCue(wake,e.actorClass==='assassin'?(e.dir??0)*.52:0,e.data?.ult2?1.16:1);
         continue;
       }
       if(wound){
         this.playCue(combatFeedback.wound,0,e.heavy?1.25:1);
       }else if(e.type==='hit'){
         const [pan,level]=fromListener(e,listener);
+        if(e.data?.awakeningBeat!==undefined||e.data?.rush){
+          const rush=!!e.data.rush,beat=Number(e.data.awakeningBeat??0);
+          if(rush)this.note(145,37,.105,.16,'triangle');
+          else{
+            this.samples?.strike(String(e.data.material??'flesh'),beat===3,pan,level*.52);
+            // Give the transient room to clear before the weapon rings out.
+            if(e.actorClass==='paladin'){
+              const hz=[370,466,554,740][beat];
+              this.note(hz,hz*.99,.35,.135,'sine',.042);
+              this.note(hz*2.72,hz*2.67,.21,.058,'sine',.052);
+            }else if(e.actorClass==='priest'){
+              this.rustle(1380,146,.25,.35,.71,pan);
+              this.note(114,42,.24,.18,'triangle',.027);
+              this.note(1272,805,.084,.065,'triangle',.093);
+            }else if(e.actorClass==='guardian'){
+              this.note(203,67,.17,.175,'triangle');
+              this.note(818,642,.093,.083,'triangle',.054);
+            }else if(e.actorClass==='assassin'||e.actorClass==='swordsman'){
+              this.rustle(3840,675,e.actorClass==='assassin'?.09:.18,.31,1.25,pan);
+            }else this.note(395+beat*67,167,.18,.09,'sine',.029);
+            continue;
+          }
+        }
         if(e.actorId==='player'){
           const blocked=e.data?.blocked===true||e.data?.impact==='guard';
           if(blocked){

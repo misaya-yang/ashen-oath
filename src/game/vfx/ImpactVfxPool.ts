@@ -629,10 +629,12 @@ export class ImpactVfxPool {
 
     // 3. Awakening cinematic slashes, arena dimmer & finisher fracture/shockwave
     if (effectsOn && e.actorId === 'player' && e.type === 'action' && e.kind === 'awakening') {
+      const [edge,core,glow]=JOB_PALETTE[e.actorClass??'swordsman'];
+      const blunt=e.actorClass==='guardian'||e.actorClass==='priest';
       if (e.phase === 'formation') {
         this.dimmerAlpha = reducedFlash ? 0.25 : 0.48;
-        if(!paintProfessionCast)this.spawnRing(x, y, 320, 0xe879f9, 0.55, true);
-        this.spawnSparks(x, y, 42, dir, reducedFlash ? 12 : 28, 0x38e8ff, 0xe879f9);
+        if(!paintProfessionCast)this.spawnRing(x, y, 320, edge, 0.55, true);
+        this.spawnSparks(x, y, 42, dir, reducedFlash ? 12 : 28, glow, edge);
       } else if (e.phase === 'volley') {
         this.dimmerAlpha = Math.max(this.dimmerAlpha, reducedFlash ? 0.24 : 0.46);
         const beat = Number(e.data?.beat ?? 0);
@@ -640,27 +642,29 @@ export class ImpactVfxPool {
         if((e.actorClass==='mage'||e.actorClass==='elementalist')){
           const hue=e.element==='fire'?0xff9555:e.element==='frost'?0x80d9ff:0xc8afff;
           this.spawnFlare(x+Math.sin(beat*2.4)*68,py-70+Math.cos(beat*2.4)*36,84,hue,.19,beat*34);
+         }else if(blunt){
+          this.spawnSparks(x,y,12,dir,reducedFlash?5:13,edge,core);
         }else this.spawnSlice(
           x + ((beat % 2 === 0 ? 1 : -1) * 48),
           py - 72 + ((beat % 3) - 1) * 24,
           angles[beat % angles.length],
           paintProfessionCast ? 310 : 380,
           paintProfessionCast ? 20 : 26,
-          beat % 2 === 0 ? 0xe879f9 : 0x38e8ff,
+          beat % 2 === 0 ? edge : glow,
           0.26
         );
-        this.spawnRing(x, y, 260, 0x38e8ff, 0.34, false);
+        this.spawnRing(x, y, 260, glow, 0.34, false);
       } else if (e.phase === 'finisher') {
         this.dimmerAlpha = reducedFlash ? 0.20 : 0.46;
         if((e.actorClass==='mage'||e.actorClass==='elementalist')){
           this.spawnFlare(x,py-84,144,0x9befff,.28,0,true);
-        }else{
-          this.spawnSlice(x, py - 78, -22, 540, 40, 0xe879f9, 0.38);
-          this.spawnSlice(x, py - 78, 28, 500, 36, 0x38e8ff, 0.36);
+        }else if(!blunt){
+          this.spawnSlice(x, py - 78, -22, 428, 27, edge, 0.38);
+          this.spawnSlice(x, py - 78, 28, 395, 22, glow, 0.36);
         }
-        this.spawnRing(x, y, 400, 0xe879f9, 0.54, true);
-        this.spawnFracture(x, y, 300, 0xe879f9);
-        this.spawnSparks(x, y, 58, dir, reducedFlash ? 20 : 48, 0xe879f9, 0x38e8ff);
+        this.spawnRing(x, y, 400, edge, 0.54, true);
+        this.spawnFracture(x, y, 300, edge);
+        this.spawnSparks(x, y, 58, dir, reducedFlash ? 20 : 48, edge, glow);
       }
     }
 
@@ -699,7 +703,7 @@ export class ImpactVfxPool {
           moveAngle
         );
 
-        const bluntNormal = !!e.shieldStroke || !!e.moveId?.startsWith('priest_normal_');
+        const bluntNormal = (e.actorClass==='guardian'||e.actorClass==='priest')&&(isFinisher||!!e.data?.rush)||!!e.shieldStroke || !!e.moveId?.startsWith('priest_normal_');
         if ((fromPlayer || isHeavy) && !bluntNormal && (e.actorClass!=='mage'&&e.actorClass!=='elementalist')) {
           this.spawnSlice(
             x, py, moveAngle,

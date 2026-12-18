@@ -1,5 +1,6 @@
 // Cast notes belong to the attack, never the target: an empty cast still has a
 // release, while contact, guard and break have their own simulation receipts.
+import {secondAwakeningFamily} from '../../data/advancedArts';
 import type {CombatEvent,ShieldStroke} from '../../shared/types';
 type Tone=readonly [from:number,to:number,seconds:number,gain:number,wave:OscillatorType,delay?:number];
 type Sweep=readonly [from:number,to:number,seconds:number,gain:number,quality:number];
@@ -76,11 +77,13 @@ const awakenings:Readonly<Record<string,Wake>>={
   },
 };
 export function awakeningCue(e:CombatEvent):CombatCue|undefined{
-  if(e.type!=='action'||e.actorId!=='player'||e.kind!=='awakening'||!e.moveId||!Object.hasOwn(awakenings,e.moveId))return;
-  const voice=awakenings[e.moveId];
+  if(e.type!=='action'||e.actorId!=='player'||e.kind!=='awakening'||!e.moveId)return;
+  const id=secondAwakeningFamily[e.moveId]??e.moveId;
+  if(!Object.hasOwn(awakenings,id))return;
+  const voice=awakenings[id];
   if(e.phase==='formation'||e.phase==='finisher')return voice[e.phase];
   if(e.phase!=='volley')return;
-  if(e.moveId==='elementalist_awakening')return e.element==='lightning'?lightning:e.element==='frost'||e.element==='ice'?ice:fire;
+  if(id==='elementalist_awakening')return e.element==='lightning'?lightning:e.element==='frost'||e.element==='ice'?ice:fire;
   const beat=e.data?.beat;
   return voice.volley[typeof beat==='number'&&Number.isInteger(beat)&&beat>=0?beat%voice.volley.length:0];
 }

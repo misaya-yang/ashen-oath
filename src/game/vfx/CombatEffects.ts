@@ -1,3 +1,4 @@
+import {StrikeTrails} from './StrikeTrails';
 import {drawBodyArt,isBodyInkAction} from './bodyArtInk';
 import {ContactBodyInk,drawBodyBeam,isBodyBeam,hasDisciplineNormal} from './contactBodyInk';
 import {PaintedEffects} from './PaintedEffects';
@@ -184,6 +185,7 @@ export class CombatEffects{
   private impactOverlay?:Phaser.GameObjects.Graphics;
   private steelContacts?:SteelContact[];
   private starterContacts?:StarterSwordContact[];
+  private strikes=new StrikeTrails();
   private depthDash=new DepthDashTail();
   private quietStep?:QuietFrostStep;
   private crossInk?:MirrorCrossInk;
@@ -302,7 +304,7 @@ export class CombatEffects{
       for(const {edge,grain} of this.returnBodies?.values()??[]){edge.destroy();this.release(grain);}this.returnBodies?.clear();
       for(const s of this.stamps)this.release(s.image);
       for(const images of this.fields.values())for(const im of images)this.release(im);
-      this.stamps=[];this.fields.clear();this.arcs=[];this.bodyInk?.clear();this.dashContacts=[];this.bladeHistory=undefined;
+      this.stamps=[];this.fields.clear();this.arcs=[];this.bodyInk?.clear();this.strikes?.clear();this.dashContacts=[];this.bladeHistory=undefined;
       this.vfxPool?.clearAll();
       this.paintedEffects?.clear();
       this.skillSpectacle?.clear();
@@ -430,6 +432,7 @@ export class CombatEffects{
     const authoredCast=!!this.latest?.player.profession&&this.scene?.textures?.exists?.(PROJECTILE_PAINT)===true;
     for(const e of events){
       const x=e.x??0,y=e.y??0,z=e.z??0,py=y-z,dir=e.dir??1,h=e.heavy===true,tag=e.element||'physical',col=colorOf(e.color,tag);
+      if(this.settings.effects)this.strikes?.consume(this.scene,e,this.latest);
       this.vfxPool?.consume(e,this.settings.effects,this.settings.reducedFlash,this.settings.damageNumbers!==false,authoredCast);
       const bodyReceipt=hasDisciplineNormal(e.moveId)||!!e.shieldStroke||e.data?.bodyArt===true||(e.type==='action'&&e.phase==='strike'&&(e.kind==='gravity'||e.kind==='crystal-lock'));
       const painted=(bodyReceipt&&(this.bodyInk??=new ContactBodyInk()).consume(e))||drawnCarrierEvent(e)||this.skillSpectacle?.consume(e,this.latest?.width??1280,this.settings)===true||
@@ -1445,6 +1448,7 @@ export class CombatEffects{
       drawBodyArt(this.ink,frame,this.settings,sockets,victim&&actorGeometry(this.scene,victim.uid)?.inkSockets?.hand);
     }
     this.bodyInk?.draw(this.ink,this.ground,dt,this.settings);
+    if(this.settings.effects)this.strikes?.draw(this.scene,this.ink,this.ground,frame,visualDt,this.settings.reducedFlash);
     this.drawArrivals(frame);
     const shotIds=this.liveShots??=new Set<number>(),fieldIds=this.liveFields??=new Set<number>();
     shotIds.clear();fieldIds.clear();
@@ -1966,7 +1970,7 @@ export class CombatEffects{
     for(const item of this.shots.values())item.im.destroy();for(const items of this.fields.values())for(const im of items)im.destroy();
     for(const s of this.stamps)s.image.destroy();for(const im of this.free)im.destroy();
     for(const b of this.lootBeams)b.text?.destroy();this.lootBeams.length=0;
-    this.shots.clear();this.fields.clear();this.bodyInk?.clear();this.trapBursts.length=0;this.iceBreaks=undefined;this.cleanEvade=undefined;this.arrowClash=undefined;this.bladeHistory=undefined;this.free=[];this.stamps=[];this.arcs=[];this.latest=undefined;
+    this.shots.clear();this.fields.clear();this.bodyInk?.clear();this.strikes?.clear();this.trapBursts.length=0;this.iceBreaks=undefined;this.cleanEvade=undefined;this.arrowClash=undefined;this.bladeHistory=undefined;this.free=[];this.stamps=[];this.arcs=[];this.latest=undefined;
     if(this.quad){
       // Phaser 4.2 releases the Shader object and keeps this per-quad vertex
       // buffer and VAOs in renderer registries. The compiled program is shared.

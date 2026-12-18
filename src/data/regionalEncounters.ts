@@ -41,3 +41,23 @@ export function regionalReserve(key:Specialist,scale:EnemyScale):EnemyDefinition
   return {...body,...profiles[key],name:spec.name,id:spec.id,xp:0,reward:0,
     speed:spec.speed*scale.speed,range:spec.range,moves:spec.moves.map(m=>({...m,damage:body.damage}))};
 }
+
+// A second rank acts on different timings from the ordinary grave guard.
+// The bodies already have complete attack, hit, walk and defeat sheets.
+export function flankingReserve(index:number,scale:EnemyScale):EnemyDefinition{
+  const body=vaultEnemy((['marauder','marksman','acolyte'] as const)[index%3],scale);
+  const base={...body,xp:0,reward:0};
+  const damage=Math.round(body.damage*.76);
+  if(index%3===0)return {...base,id:'vault-twin-hook',name:'断绳双钩卫',visualId:'enemy:melee',speed:148*scale.speed,
+    range:130,moves:[{id:'twin-hook',name:'绞索双切',kind:'combo',range:130,depth:38,windup:.52,
+      active:.46,interval:.29,hits:2,damage,recovery:.82,cooldown:2.6}]};
+  if(index%3===1)return {...base,id:'vault-shard-bow',name:'碎灯弓手',visualId:'enemy:ranged',speed:117*scale.speed,
+    range:448,tactics:{standOff:302,withdrawInside:150,laneOffset:36},
+    moves:[{id:'shard-flight',name:'碎灯散射',kind:'bolt',range:448,depth:44,windup:.74,
+      active:.11,recovery:.71,cooldown:3.2,speed:344,projectiles:3,spread:.36,damage}]};
+  return {...base,id:'vault-dirge',name:'葬烛司祭',visualId:'enemy:caster',range:418,
+    moves:[{id:'cold-censer',name:'冷烛坠地',kind:'slam',range:418,depth:62,windup:.89,
+      active:.12,recovery:.78,cooldown:3.25,radius:100,damage:body.damage,targeted:true},
+      {id:'wick-burst',name:'熄灯环',kind:'ring',range:173,depth:75,windup:.76,
+      active:.15,recovery:.82,cooldown:4,radius:148,damage}]};
+}

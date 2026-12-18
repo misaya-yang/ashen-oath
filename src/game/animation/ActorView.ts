@@ -32,7 +32,9 @@ const groundBody:Record<string, readonly [number,number,number]>={
   ground_4:[.094,-.093,.058],ground_5:[-.093,.083,.052],ground_6:[-.134,.102,.085],
 };
 const lightOutlineOffsets=[[1,1],[-1,-1]] as const;
+const awakeningCuts=['ground_2','ground_4','air_2','air_3','sword_heavy'];
 const GHOST_MOVES=new Set([
+  'oath_wake','falling_sun',
   'dodge','ashen_step','sword_lunge','sky_break','moon_thrust','grave_dive','sword_comet',
   'rime_step','storm_step','mage_blink','ground_4','ground_5','ground_6','cinder_slash',
   'boss_execute','paladin_rise','paladin_flame','paladin_vortex','paladin_charge','paladin_fall',
@@ -214,12 +216,12 @@ export class ActorView{
     const safeDt=Math.max(0,Math.min(.05,dt));
     this.visualClock+=safeDt;
     for(const e of events??[]){
-      if(e.type!=='hit'||e.data?.secondary===true)continue;
+      if(e.type!=='hit'||e.data?.secondary===true&&e.data.awakeningBeat===undefined)continue;
       if(e.targetId===a.uid){
         const feel=feelOf(e);
         // Keep the body readable on a shield, chain head or short trained weapon
         // impact; the local contact flash owns the color, not a flat white fill.
-        const body=e.data?.bodyArt===true||!!e.shieldStroke||e.actorId==='player'&&!!e.moveId&&!!professionContactFrames(e.moveId);
+        const body=e.data?.bodyArt===true||e.data?.rush===true||e.data?.awakeningBeat!==undefined||!!e.shieldStroke||e.actorId==='player'&&!!e.moveId&&!!professionContactFrames(e.moveId);
         if(feel)this.hit={age:0,dir:e.dir??1,feel,body,read:receivedImpact(feel,e.data?.impact,e.data?.earnedBreak===true)};
       }
       if(a.team==='player'&&e.actorId===a.uid){
@@ -304,7 +306,11 @@ export class ActorView{
       }else{
         const landing=presentationAge<=0?this.skyLandingLink.sample(source,events):undefined;
         const handoff=presentationAge<=0?(this.swordSettlement.sample(source)??this.cinderCommitment.sample(source)):undefined;
-        const v3=(a.dead||a.pose==='knockdown')&&a.poseTime>=.28?
+        const tick=a.action?.awakeningTick;
+        const index=tick===undefined?-1:tick<36?0:tick<47?1:tick<58?2:tick<68?3:4;
+        const v3=tick!==undefined&&tick>=18?curatedProgressPose('hero_sword',awakeningCuts[index],
+          clamp(.48+(tick-[30,41,52,63,72][index])/(index===4?23:11)),a.z>0):
+          (a.dead||a.pose==='knockdown')&&a.poseTime>=.28?
           curatedProgressPose('hero_sword','knockdown',(a.poseTime-.28)/.18,a.z>0):
           a.pose==='hurt'?curatedProgressPose('hero_sword',a.statuses.heavyRecoil>0?'hurt_high':'hurt_low',a.poseTime/.24,a.z>0):
           a.action?.id==='sword_charge'?curatedProgressPose('hero_sword','sword_charge',a.action.elapsed/1.10,a.z>0):
@@ -486,7 +492,13 @@ export class ActorView{
     if(beat){jiggle+=beat.x;jiggleY+=beat.y;}
     if(a.team==='player'&&a.action){
       const k=a.action.kind;
-      if(a.classId==='mage'&&k==='charge'){
+      if(a.action.id==='guardian_ram'||a.action.id==='priest_shoulder'){
+        const push=a.action.phase==='startup'?-Math.sin(Math.PI*a.action.elapsed/a.action.startup):a.action.phase==='active'?1:.23;
+        turn+=dir*push*.19;sy*=1-Math.abs(push)*.07;sx*=1+Math.abs(push)*.045;
+      }else if(a.action.id==='priest_quake'||a.action.id==='guardian_fault'){
+        const wind=a.action.phase==='startup';
+        turn+=dir*(wind?-.14:.14);sy*=wind?1.035:.91;
+      }else if(a.classId==='mage'&&k==='charge'){
         const q=a.charge??0;
         jiggleY-=q*(5+Math.sin(a.action.elapsed*8)*2);
         turn-=dir*q*.065;
@@ -536,10 +548,10 @@ export class ActorView{
     if(shouldFlash&&!weak){
       // Crisp full-body hit-flash pops every connected strike (exaggeration > realism).
       tintColor=impact?.body&&impact?.read==='tap'?0xfff2d6:0xffffff;
-      tintMode=Phaser.TintModes.FILL;
+      if(!impact?.body||impact.read!=='tap'||impactAge<1/60)tintMode=Phaser.TintModes.FILL;
     }else if(afterGlint&&!weak){
       tintColor=0xd8f3ff;
-    }else if(!a.dead&&a.hitFlash>0){
+    }else if(!weak&&!impact&&!a.dead&&a.hitFlash>0){
       tintColor=0xffffff;tintMode=Phaser.TintModes.FILL;
     }else if(armour){
       tintColor=0xfdba74;

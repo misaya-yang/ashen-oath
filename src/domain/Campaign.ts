@@ -1,5 +1,5 @@
 import {MIDROOM_CHART,chartedTactic} from '../data/midroomTactics';
-import {districtCombat} from '../data/regionalEncounters';
+import {districtCombat,flankingReserve} from '../data/regionalEncounters';
 import {districtFoes,withDistrictRoster,REGIONAL_CHART,SLING,SOUNDING,CARE,FIELD_MED,ROPE_COPY,type DistrictService} from '../data/districtRoster';
 import {districtStation,townForgeBonus} from '../data/districtDesks';
 import {CLOTH_CHART,CLOTH_WORD,CLOTH_WALKED,whiteClothBrief,whiteClothDelivered,whiteClothEligible,whiteClothEpilogue,withWhiteClothStair} from '../data/whiteClothPassage';
@@ -30,10 +30,10 @@ import {acceptBoon,type VaultBoon} from '../data/vaultBoons';
 import {crossEdictGate,isEdictWave,recordEdictBeat} from '../data/delveEdicts';
 import {recordVaultClear} from './vaultClearRecords';
 import {wavePacks} from '../game/combat/encounterFlow';
-import {DELVE_BALANCE,VAULT_ID,isDelveReserveId,delveDifficulty,delveDungeon,abyssGuardians,deployDelve,isDelveMode,newDelve,nextVaultPatrol,scoreDelve,type DelveMode,type DelveRun,type VaultDungeon} from '../data/delves';
+import {CURRENT_DELVE_ROSTER,DELVE_BALANCE,VAULT_ID,isDelveReserveId,delveDifficulty,delveDungeon,abyssGuardians,deployDelve,isDelveMode,newDelve,nextVaultPatrol,scoreDelve,type DelveMode,type DelveRun,type VaultDungeon} from '../data/delves';
 import {PROLOGUE_CAGE_ID,PROLOGUE_DUNGEON,PROLOGUE_DUNGEON_ID,PROLOGUE_FOE_NAMES,XIAOHE_CHARM_ID} from '../data/prologue';
 
-function grantStarterBodyArts(state:CampaignState,isPrologue=false){
+export function grantStarterBodyArts(state:CampaignState,isPrologue=false){
   if(state.profession&&isProfession(state.profession)){
     const job=state.profession,arts=advancedSkillsFor(job),base=PROFESSIONS[job].skills;
     const adv1=arts[0],adv2=arts[1];
@@ -477,6 +477,7 @@ export class Campaign {
       ...(hunt?{returnHuntEdition:HUNT_EDITION}:{}),...(survey?{surveyEdition:SURVEY_EDITION}:{}),
       ...(delve?{delve}:d.chapter===1?{chapterOneWaves:true as const}:{chapterWaves:true as const}),entryLevel:st.level,path:[room],visited:[room],slain:{},roomEnemies:{},events:{},escortX:null,checkpoint:null,earned:{xp:0,runes:0,sp:0,drops:{}},maxCombo:0,damageTaken:0,seconds:0};
     if(!delve){
+      if(d.id!==PROLOGUE_DUNGEON_ID)st.run.events.marchingReserves=true;
       st.run.events[REGIONAL_CHART]=true;
       if(d.id==='tidalwell'||d.id==='bonepass')st.run.events[MIDROOM_CHART]=true;
       if(d.id==='waxarchive'&&st.flags[SLING]===true)st.run.events[SLING]=true;
@@ -498,6 +499,21 @@ export class Campaign {
       const existing=vault.rooms.get(r.key);
       if(existing)return existing;
       const spawns=deployDelve(vault.run,vault.dungeon,r,this.state.delveModifiers);
+      const run=this.state.run!;
+      if(vault.run.roster===CURRENT_DELVE_ROSTER){
+        for(const spawn of spawns)if(spawn.definition.boss){
+          // Locked at departure. Equipping a reward never scales the opponent.
+          const foe=spawn.definition,delta=Math.max(0,run.entryLevel-1);
+          const climb=1+Math.min(delta,30)*.099;
+          const strength=run.difficulty==='explore'?1.95:run.difficulty==='challenge'?4.25:3.25;
+          // An intact doorway can withstand the saved opening burst. Once
+          // the seal breaks, a focused counter should earn an execution.
+          const guarded=vault.run.mode==='dungeon'&&run.difficulty!=='explore';
+          const poise=guarded?8.8:run.difficulty==='explore'?2:3.45;
+          spawn.definition={...foe,hp:Math.round(foe.hp*strength*climb),poise:Math.round(foe.poise*poise),
+            ...(guarded?{phaseAt:.60,phaseTwoPoise:Math.round(foe.poise*4.8)}:{})};
+        }
+      }
       if(this.state.run?.events[r.key+'-duel']){
         const pack=1+Math.max(-1,...spawns.map(s=>s.pack));
         spawns.push(...this.pillarSpawns().map(s=>({...s,pack,wave:true as const})));
@@ -529,11 +545,31 @@ export class Campaign {
       return {id:r.key+'/mob'+i,definition:deployment?{...body,...deployment}:body,x:foe.x,y:foe.y,pack:foe.pack,
         ...(r.waves?{wave:true as const}:{}),...(authored?{authoredMoves:true as const}:{})};
     });
+    const run=this.state.run!;
+    if(run.events.marchingReserves&&!r.chief&&list.length>=3&&!run.surveyEdition&&!run.returnHuntEdition){
+      const originals=list.slice(),count=Math.round(originals.length*.3);
+      const packs=[...new Set(originals.map(f=>f.pack))].reverse();
+      for(let i=0;i<count;i++){
+        const pack=packs[i%packs.length],group=list.filter(f=>f.pack===pack);
+        const level=Math.min(20,d.level-1);
+        const definition=flankingReserve((r.key.charCodeAt(0)+i+d.chapter)%3,
+          {hp:1+level*.17,damage:1+level*.09,speed:1});
+        const x0=Math.min((r.width??1280)-120,Math.max(...group.map(f=>f.x))+96);
+        const at=[395,501,448,373,528].flatMap(y=>[0,-86,-172].map(dx=>({x:x0+dx,y})))
+          .find(p=>group.every(g=>Math.hypot(p.x-g.x,(p.y-g.y)*1.65)>74));
+        if(at)list.push({id:r.key+'/reserve'+pack+'-'+i,pack,...at,definition,
+          ...(r.waves?{wave:true as const}:{}),authoredMoves:true});
+      }
+      list.sort((a,b)=>a.pack-b.pack);
+    }
     if(r.chief){
       const source=content.enemies[d.boss||d.elite||''];
       // A saved expedition keeps its original encounter contract until the next departure.
       const definition=d.chapter>1&&d.boss&&!this.state.run?.chapterWaves?{...source,graph:undefined}:source;
-      list.push({id:r.key+'/chief',definition,x:d.boss?925:792,y:448,pack:0,chief:true});
+      const extra=run.events.marchingReserves&&definition.boss?
+        (run.difficulty==='explore'?1.08:run.difficulty==='challenge'?1.75:1.36)+Math.max(0,run.entryLevel-d.level)*.046:1;
+      list.push({id:r.key+'/chief',definition:extra===1?definition:{...definition,hp:Math.round(definition.hp*extra),
+        poise:Math.round(definition.poise*Math.min(extra,1.35))},x:d.boss?925:792,y:448,pack:0,chief:true});
     }
     return list;
   }
@@ -574,7 +610,7 @@ export class Campaign {
     slain.push(uid);st.kills++;const e=spawn.definition,bounty=e.boss?d.bossXP:e.xp;
     this.bumpBounty('kill_any',1);
     if(e.boss||e.elite)this.bumpBounty('kill_elite',1);
-    const reserve=!!run.delve&&isDelveReserveId(uid);
+    const reserve=isDelveReserveId(uid);
     const lastGuardian=!!run.events[r.key+'-duel']&&uid.startsWith(r.key+'/abyss-')&&spawns.every(s=>slain.includes(s.id));
     if(lastGuardian)creditRunes(st,180,run.earned);
     if(!reserve&&(run.delve||e.boss||e.elite)){
@@ -599,9 +635,10 @@ export class Campaign {
     };
     if(!reserve)creditXP(st,r.rewardScale?cumulative('xp',r.rewardScale.xp*difficulty):Math.max(1,Math.floor(bounty*difficulty)),run.earned);
     if(!reserve)creditRunes(st,r.rewardScale?cumulative('reward',r.rewardScale.runes):e.reward,run.earned);
-    const eliteDrop=e.elite||spawn.chief,secondDrop=slain.length===2;
+    const paidKills=run.delve?0:slain.filter(id=>!isDelveReserveId(id)).length;
+    const eliteDrop=e.elite||spawn.chief,secondDrop=!reserve&&paidKills===2;
     if(r.rewardScale&&!r.reinforcements){
-      if(slain.length===Math.min(2,spawns.length))creditItem(st,d.salvage,1,run.earned);
+      if(!reserve&&paidKills===Math.min(2,spawns.filter(o=>!isDelveReserveId(o.id)).length))creditItem(st,d.salvage,1,run.earned);
       return true;
     }
     const reinforcement=r.waves&&r.reinforcements&&spawn.pack>0;

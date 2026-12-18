@@ -57,6 +57,14 @@ export function skillMotion(s:SkillDefinition,book:PlayerLoadout,air:boolean,cut
   if(book.profession==='priest'&&m.blade)m.contact='hammer';
   if(s.style==='dive'||effect==='plunge'||effect==='profession-quake')m.landing=air;
   if(authored)[m.startup,m.active,m.recovery]=authored;
+  if(!air&&book.profession){
+    // Root motion precedes weapon sampling. A shield stays planted while bracing.
+    if(id==='paladin_rise')m.travel=60;
+    if(id==='assassin_rise')m.travel=78;
+    if(id==='priest_quake'||id==='guardian_fault')m.travel=43;
+    if(id==='priest_spin')m.travel=86;
+    if(id==='paladin_flame')m.travel=24;
+  }
   if(!book.profession){
     if(id==='cinder_slash'||id==='sky_break')m.travel+=12;
     if(id==='reed_wave'||id==='cinder_bolt'||id==='rime_bolt'||id==='spark_chain')m.travel=16;

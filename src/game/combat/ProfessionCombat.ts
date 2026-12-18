@@ -89,6 +89,9 @@ export function professionLeech(player:ActorViewState):number{
 
 export function releaseProfessionArt(arena:Arena,fx:Effects,action:Action,skill:SkillDefinition,hit:Hit,emitter:()=>Vec3):boolean{
   const p=arena.player,dir=action.direction,element=hit.element,origin=foot(p),color=skill.color;
+  // The hero drives into the first fracture. The rest of the wave still
+  // travels from the original plant, including when the step is blocked.
+  if(skill.id==='priest_quake'||skill.id==='guardian_fault')origin.x=action.start.x;
   const stamp={owner:p,dir,element,color,move:skill.id};
   const arts=rules.activeArts;
   const ground=(advance:number,y=origin.y)=>({x:clamp(origin.x+dir*advance,38,arena.width-38),y,z:0});

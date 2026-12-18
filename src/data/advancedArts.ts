@@ -18,7 +18,23 @@ export const BODY_ART_EFFECTS = new Set<string>([
   'air-plunge-combo',
 ]);
 
+// Both awakenings use the same weapon family. Keep the real move id on
+// combat events so damage, unlocks and cooldowns stay independent.
+export const secondAwakeningFamily:Readonly<Record<string,string>>={
+  swordsman_ult2:'oath_wake',mage_ult2:'falling_sun',paladin_ult2:'paladin_awakening',
+  assassin_ult2:'assassin_awakening',guardian_ult2:'guardian_awakening',
+  priest_ult2:'priest_awakening',elementalist_ult2:'elementalist_awakening',
+};
+
 export const isBodyArt = (effect?: string): effect is BodyArtEffect => !!effect && BODY_ART_EFFECTS.has(effect);
+
+// Keep the starter's two advanced skills distinguishable from the basic bar.
+const starterIcons:Record<PathId,readonly [string,string]>={
+  swordsman:['clear_edge','ninefold_sky'],mage:['glass_orbit','storm_step'],
+  paladin:['sword_altar','sun_needle'],assassin:['needle_rain','silent_wheel'],
+  guardian:['iron_vow','root_shatter'],priest:['furnace_bloom','ember_hook'],
+  elementalist:['arc_gate','glacier_fan'],
+};
 
 export const PROFESSION_WEAPON_NAMES: Record<ProfessionId, string> = {
   paladin: '誓印巨刃',
@@ -75,11 +91,11 @@ const adv = (
     mana: caster ? (ultimate ? 30 : 14) : 0,
     cooldown: ultimate ? 30 : 7,
     ultimate,
-    icon: path === 'swordsman'
+    icon: slug==='adv_1'?starterIcons[path][0]:slug==='adv_2'?starterIcons[path][1]:path === 'swordsman'
       ? (ultimate ? 'oath_wake' : 'cinder_slash')
       : path === 'mage'
         ? (ultimate ? 'falling_sun' : 'spark_chain')
-        : `vault/${path}-${ultimate ? 8 : slug === 'adv_1' ? 1 : slug === 'adv_2' ? 4 : slug === 'adv_3' ? 5 : 6}`,
+        : `vault/${path}-${ultimate ? 8 : slug === 'adv_3' ? 5 : 6}`,
     ...opts,
   };
 };
