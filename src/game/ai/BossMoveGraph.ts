@@ -22,7 +22,7 @@ export interface GraphMove {
 }
 export interface BossGraph {
   transition:number; executeTime:number; moves:readonly GraphMove[];
-  pursuit?:boolean;
+  pursuit?:boolean; openWithRite?:boolean;
   phaseTwo?:{damage:number;speed:number};
   liveness?:{approach:number;maxBeats:number;afterInterrupt:number;afterBeat:number};
 }
@@ -41,6 +41,7 @@ export class BossGraphBrain {
   private cursor:number; private cooling=new Map<string,number>();private lastMove='';private heal=-Infinity;
   private dodges:number[]=[];
   private spacing=0;
+  private secondStance=false;
   observeRange(distance:number,dt:number){
     this.spacing=distance>pursuitRules.far?this.spacing+dt:0;
   }
@@ -73,8 +74,13 @@ export class BossGraphBrain {
     this.cursor=(Math.imul(1664525,this.cursor)+1013904223)>>>0;
     let lottery=this.cursor/4294967296*pool.reduce((v,m)=>v+m.weight,0);
     const counter=ready.find(m=>m.reacts==='outreach');
-    const move=heal||delay||counter||pool.find(m=>(lottery-=m.weight)<=0)||pool[0];
+    // Respect range, cooldown, minimum time and responses to the player's
+    // actual actions. Never force an unavailable ritual or queue it twice.
+    const rite=phase===2&&this.graph.openWithRite&&!this.secondStance&&
+      ready.find(m=>m.beats.some(b=>b.id===m.starts&&b.attack==='ritual'));
+    const move=heal||delay||counter||rite||pool.find(m=>(lottery-=m.weight)<=0)||pool[0];
     const beat=move.beats.find(b=>b.id===move.starts);if(!beat)return;
+    if(phase===2)this.secondStance=true;
     if(move.reacts==='outreach')this.spacing=0;
     this.cooling.set(move.id,time+(move.reacts==='outreach'&&phase===2?pursuitRules.phaseTwoInterval:move.cooldown));this.lastMove=move.id;
     if(heal)this.heal=-Infinity;

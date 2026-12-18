@@ -84,7 +84,7 @@ export function tideDirectionReadout(boss:Pick<ActorViewState,'definitionId'|'ui
 
 /** The exact armed floor mark, not the boss's animation progress. */
 export function fieldBossWarning(uid:string,marks:readonly FieldMark[]):string|null{
- const armed=marks.find(m=>m.owner===uid&&!m.spent&&m.total!==undefined);
+ const armed=marks.find(m=>m.owner===uid&&!m.spent&&(m.total!==undefined||m.kind==='reprisal'));
  return armed?.guest??null;
 }
 

@@ -933,7 +933,16 @@ export class Soundscape{
         }else this.rustle(finish?1900:3400,finish?440:1110,finish?.19:.10,finish?.15:.10);
       }else if(e.type==='sound'&&(e.kind==='rite-pulse'||e.kind==='rite-impact')){
         const beat=e.amount??1,[pan,level]=fromListener(e,listener),impact=e.kind==='rite-impact';
-        if(e.moveId==='vault-bells')this.ringBell(beat===2?'high':'low');
+        if(e.moveId==='reprisal'){
+          if(impact){
+            this.rustle(1260,196,.16,.12*level,1.1,pan);
+            this.note(113,34,.19,.13*level,'triangle');
+          }else{
+            // A rising double note is distinct from the three low quake beats.
+            this.note(257,387,.18,.096*level,'triangle');
+            this.note(389,581,.17,.084*level,'sine',.095);
+          }
+        }else if(e.moveId==='vault-bells')this.ringBell(beat===2?'high':'low');
         else if(impact){
           const metal=e.moveId==='vault-gate';
           this.rustle(metal?1890:820,metal?420:160,.18,.145*level,1.12,pan);

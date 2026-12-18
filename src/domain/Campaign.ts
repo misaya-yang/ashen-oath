@@ -1,5 +1,5 @@
 import {MIDROOM_CHART,chartedTactic} from '../data/midroomTactics';
-import {districtCombat,flankingReserve} from '../data/regionalEncounters';
+import {districtCombat,flankingReserve,marchingChief} from '../data/regionalEncounters';
 import {districtFoes,withDistrictRoster,REGIONAL_CHART,SLING,SOUNDING,CARE,FIELD_MED,ROPE_COPY,type DistrictService} from '../data/districtRoster';
 import {districtStation,townForgeBonus} from '../data/districtDesks';
 import {CLOTH_CHART,CLOTH_WORD,CLOTH_WALKED,whiteClothBrief,whiteClothDelivered,whiteClothEligible,whiteClothEpilogue,withWhiteClothStair} from '../data/whiteClothPassage';
@@ -511,7 +511,7 @@ export class Campaign {
           const guarded=vault.run.mode==='dungeon'&&run.difficulty!=='explore';
           const poise=guarded?8.8:run.difficulty==='explore'?2:3.45;
           spawn.definition={...foe,hp:Math.round(foe.hp*strength*climb),poise:Math.round(foe.poise*poise),
-            ...(guarded?{phaseAt:.60,phaseTwoPoise:Math.round(foe.poise*4.8)}:{})};
+            ...(guarded?{reprisal:true,phaseAt:.60,phaseTwoPoise:Math.round(foe.poise*4.8)}:{})};
         }
       }
       if(this.state.run?.events[r.key+'-duel']){
@@ -566,10 +566,9 @@ export class Campaign {
       const source=content.enemies[d.boss||d.elite||''];
       // A saved expedition keeps its original encounter contract until the next departure.
       const definition=d.chapter>1&&d.boss&&!this.state.run?.chapterWaves?{...source,graph:undefined}:source;
-      const extra=run.events.marchingReserves&&definition.boss?
-        (run.difficulty==='explore'?1.08:run.difficulty==='challenge'?1.75:1.36)+Math.max(0,run.entryLevel-d.level)*.046:1;
-      list.push({id:r.key+'/chief',definition:extra===1?definition:{...definition,hp:Math.round(definition.hp*extra),
-        poise:Math.round(definition.poise*Math.min(extra,1.35))},x:d.boss?925:792,y:448,pack:0,chief:true});
+      const chief=run.events.marchingReserves&&definition.boss?
+        marchingChief(definition,run.difficulty,run.entryLevel-d.level):definition;
+      list.push({id:r.key+'/chief',definition:chief,x:d.boss?925:792,y:448,pack:0,chief:true});
     }
     return list;
   }

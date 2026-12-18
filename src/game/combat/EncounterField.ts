@@ -8,7 +8,7 @@ const terrain={
   'vault-castellan':'gate','vault-choirmaster':'bells','vault-beast':'quake',
 } as const;
 type Terrain=typeof terrain[keyof typeof terrain];
-type Shape=Terrain|'sunder'|'chain'|'shock'|'shell'|'cinder';
+type Shape=Terrain|'reprisal'|'sunder'|'chain'|'shock'|'shell'|'cinder';
 type RiteKind='gate'|'bells'|'quake'|'sunder';
 const riteDifficulty:Record<Difficulty,{tell:number;repeat:number}>={
   explore:{tell:1.16,repeat:9.5},standard:{tell:1,repeat:8},challenge:{tell:.90,repeat:6.2},
@@ -46,7 +46,7 @@ const inside=(m:FieldMark,p:Point)=>m.kind==='chain'
   : ((p.x-m.x)/m.rx)**2+((p.y-m.y)/m.ry)**2<=1;
 const BLAST_DELAY=1,SHELL_CHARGE=1.28;
 const attr:Record<Shape,[Element,number]>={
-  gate:['physical',1.35],bells:['arcane',1.1],quake:['physical',1.08],sunder:['physical',.91],
+  reprisal:['physical',1.24],gate:['physical',1.35],bells:['arcane',1.1],quake:['physical',1.08],sunder:['physical',.91],
   thorns:['physical',.52],tide:['ice',.46],resonance:['arcane',.75],frost:['ice',.4],
   star:['fire',1.08],rift:['arcane',.78],chain:['physical',.87],shock:['physical',.45],
   shell:['physical',1.48],cinder:['fire',1.8],
@@ -62,6 +62,7 @@ export class EncounterField {
   private ghost?:Ghost;
   private state?:{source:Actor;kind:Terrain;since:number;next:number;beat:number;hurtAt:number;challengeAt?:number};
   private now=0;
+  private pressure=new WeakMap<Actor,{since:number;loss:number;readyAt:number;mark?:LifeMark}>();
   private ice=0;
   private rite?:{owner:Actor;kind:RiteKind;beat:number;next:number;lamps:Actor[];avoided:number;mark?:LifeMark};
 
@@ -70,7 +71,7 @@ export class EncounterField {
     private opening:(a:Actor,move:string,text:string,duration:number)=>void,
     private hasCommittedBeat:(a:Actor)=>boolean,private difficulty:Difficulty){}
   reset(){
-    this.endRite();this.marks=[];this.bonds=[];this.dew=[];this.state=undefined;
+    this.pressure=new WeakMap();this.endRite();this.marks=[];this.bonds=[];this.dew=[];this.state=undefined;
     this.ghost=undefined;this.target=undefined;this.ice=0;this.now=0;
   }
   admit(a:Actor){
@@ -91,6 +92,28 @@ export class EncounterField {
     const m:LifeMark={kind,source:a,owner:a.uid,x:at.x,y:at.y,rx,ry,start:this.time,delay,hold,
       element,ratio,live:false,progress:0,spent:false,guest};
     this.marks.push(m);return m;
+  }
+  // The strike that procs the tell always lands at full strength. A real
+  // break, parry, phase change or death disarms it even on the same tick.
+  brace(a:Actor){
+    if(a.statuses.bossCollapse>0||a.statuses.opening>0)return false;
+    if(this.rite?.owner===a)return this.rite.kind!=='sunder';
+    return this.pressure.get(a)?.mark?.spent===false&&a.phase===1;
+  }
+  pressureHit(a:Actor,loss:number){
+    if(a.phase!==1||a.hp<=0||a.statuses.opening>0||a.stagger>0||this.difficulty==='explore')return;
+    const t=this.time;
+    let stack=this.pressure.get(a);
+    if(!stack||t>=stack.readyAt&&t-stack.since>1.2){
+      stack={since:t,loss:0,readyAt:t};this.pressure.set(a,stack);
+    }
+    if(t<stack.readyAt)return;
+    stack.loss+=loss;
+    if(stack.loss<a.maxHp*.115||a.action?.kind==='ritual')return;
+    const hard=this.difficulty==='challenge';
+    stack.readyAt=t+(hard?4.2:6);
+    stack.mark=this.add(a,'reprisal',this.arena.player,108,50,hard?.79:.97,.21,'架势反震 · 出圈或跳起');
+    this.arena.emit('sound',{...foot(a),actorId:a.uid,moveId:'reprisal',kind:'rite-pulse',amount:1});
   }
   absorb(a:Actor,damage:number){
     if(a.boss){
@@ -345,8 +368,22 @@ export class EncounterField {
     const p=this.arena.player,a=m.source,age=t-m.start;
     if(m.kind!=='cinder'&&!ready(a))return false;
     if(m.kind==='shell'&&!m.spent&&!a.statuses.shellCharge&&age<m.delay-1e-6)return false;
-    if(age>=m.delay+m.hold)return false;
+    if(age>=m.delay+m.hold){m.spent=true;return false;}
     m.progress=clamp(age/m.delay,0,1);m.live=age+1e-6>=m.delay;
+    if(m.kind==='reprisal'){
+      if(p.dead||a.phase!==1||a.statuses.bossCollapse>0||a.statuses.opening>0){m.spent=true;return false;}
+      if(!m.live||m.spent)return true;
+      m.spent=true;
+      this.arena.emit('sound',{x:m.x,y:m.y,actorId:a.uid,moveId:'reprisal',kind:'rite-impact',amount:1});
+      if(!inside(m,p)||p.z>37){
+        m.turned=true;
+        this.opening(a,'reprisal','反震落空 · 追击',.72);
+      }else{
+        this.arena.hit(p,{attacker:a,move:'field-reprisal',amount:this.strength(a)*m.ratio,poise:8,
+          dir:direction(p.x-a.x),element:m.element,parryable:true,heavy:true,knock:175});
+      }
+      return true;
+    }
     if(isRite(m.kind))return true;
     if(m.kind==='star'&&!m.live&&m.progress>.32&&p.action?.phase==='active'&&
       !['dodge','guard','drink','parry','jump'].includes(p.pose)&&p.z<66&&Math.abs(p.y-m.y)<44&&

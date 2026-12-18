@@ -1795,6 +1795,9 @@ export class CombatSystem implements CombatPort,Arena {
     const ropeWard=enemy&&h.attacker===p?this.roomPressure?.protection(target)??0:0;
     if(ropeWard)damage*=1-ropeWard;
     if(outgoing){
+      if(def?.reprisal&&this.foes.field.brace(target)){
+        damage*=.52;poiseDamage*=.22;
+      }
       damage=this.foes.field.absorb(target,damage);
       if(counterHit&&target.statuses.shellCharge>0)poiseDamage=Math.max(poiseDamage,target.poise);
     }
@@ -1803,7 +1806,10 @@ export class CombatSystem implements CombatPort,Arena {
     target.hp-=actual;
     if(phaseGate&&burst&&target.hp<=threshold&&this.awakening?.action===h.sourceAction&&h.sourceAction?.spell?.ultimate)
       target.statuses.finishBurst=1;
-    if(outgoing)this.foes.field.struck(target,!!h.secondary);
+    if(outgoing){
+      this.foes.field.struck(target,!!h.secondary);
+      if(def?.reprisal&&target.hp>threshold)this.foes.field.pressureHit(target,actual);
+    }
     if(shatter)target.statuses.frozen=0;
     if(shock)target.statuses.shockDelay=buildup.lightning.icd;
     // Contact with a shield is still a timed cancel; only unblocked hits earn bonus refunds.

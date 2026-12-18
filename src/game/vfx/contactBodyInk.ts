@@ -142,7 +142,24 @@ export function drawBodyBeam(g:Pen,z:ZoneViewState,settings:VisualSettings,tip?:
   if(span<1)return;
   const nx=-dy/span,ny=dx/span,rail=z.kind==='rail-arc',color=rail?0xd29aff:0x9dcaff;
   const at=(t:number,offset=0)=>({x:from.x+dx*t+nx*offset,y:from.y+dy*t+ny*offset});
-  const width=(rail?11:19)*(.58+.42*a);
+  const width=(rail?13:22)*(.58+.42*a);
+  if(settings.effects){
+    const fade=alpha*(settings.reducedFlash?.48:1);
+    const head=at(.05),tail=at(.95);
+    light(g,head.x,head.y,tail.x,tail.y,width*1.42,color,.12*fade);
+    // Rail fire runs along two broken conductors. The mage's single
+    // discharge sheds a broad spiral and leaves the centreline clear.
+    for(const sign of [-1,1]){
+      for(let i=0;i<9;i++){
+        const t=(i+1-a)/10,u=t+(rail?.061:.098);
+        const edge=(q:number)=>width*sign*(rail?.77:Math.sin(q*10+6*a)*.85);
+        const A=at(t,edge(t)),B=at(u,edge(u));
+        light(g,A.x,A.y,B.x,B.y,rail?2.5:2,rail&&sign===1?0x66eeff:color,.86*fade);
+      }
+    }
+    g.fillStyle(color,fade*.19).fillCircle(from.x,from.y,width*1.16);
+    g.fillStyle(0xf4fdff,fade*.85).fillCircle(from.x,from.y,width*.38);
+  }
   light(g,from.x,from.y,to.x,to.y,width*.95,0x262341,alpha*.65);
   light(g,from.x,from.y,to.x,to.y,width*.48,color,alpha*.72);
   light(g,from.x,from.y,to.x,to.y,width*.17,0xf3f3ff,alpha);

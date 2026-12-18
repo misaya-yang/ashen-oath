@@ -4,7 +4,7 @@ import type {FieldMark} from '../combat/EncounterField';
 
 type Ink=Phaser.GameObjects.Graphics;
 const tint:Record<FieldMark['kind'],number>={
-  gate:0xffac62,bells:0xffde88,quake:0xff795b,sunder:0xf4a278,thorns:0xe79a74,resonance:0xf7ce89,tide:0x71f7ee,frost:0xbbebff,star:0xffb45c,rift:0xd5a2ff,
+  reprisal:0xff744d,gate:0xffac62,bells:0xffde88,quake:0xff795b,sunder:0xf4a278,thorns:0xe79a74,resonance:0xf7ce89,tide:0x71f7ee,frost:0xbbebff,star:0xffb45c,rift:0xd5a2ff,
   cinder:0xff7052,shell:0xffb24c,shock:0xff8273,chain:0xcab6ff,
 };
 const tau=Math.PI*2;
@@ -57,7 +57,20 @@ function seal(g:Ink,l:Ink,m:FieldMark,t:number,soft:boolean){
     g.lineStyle(i%3?1.5:3,c,.84).lineBetween(px,py,px-dx*11,py-dy*7);
     if(i%3===0)gem(g,px,py,4,0xffedc3);
   }
-  if(m.kind==='rift'){
+  if(m.kind==='reprisal'){
+    for(let i=0;i<6;i++){
+      const angle=i*tau/6,dx=Math.cos(angle),dy=Math.sin(angle);
+      const u=x+rx*dx*(1-.44*q),v=y+ry*dy*(1-.44*q);
+      if(!m.live){
+        g.lineStyle(3,c,.9).lineBetween(u+dx*18,v+dy*9,u,v);
+        gem(g,u,v,7,0xffe7af);
+      }else{
+        const h=i%2?49:73;
+        l.fillStyle(c,soft?.42:.74).fillTriangle(u-9,v,u+9,v,u+dx*14,v-h);
+        l.lineStyle(2,0xffeac0,.88).lineBetween(u,v,u+dx*14,v-h);
+      }
+    }
+  }else if(m.kind==='rift'){
     l.lineStyle(3,c,.7).beginPath().moveTo(x+8,y-111).lineTo(x-11,y-62).lineTo(x+1,y-46).lineTo(x-3,y).strokePath();
     l.fillStyle(0x281a43,.95).fillTriangle(x+5,y-104,x-8,y-32,x+15,y-51);
   }else if(m.kind==='star'&&!m.live){
@@ -152,7 +165,7 @@ export class EncounterMarks {
       const caption=head.guest??'击破星核 · 反噬';
       if(this.legend.text!==caption)this.legend.setText(caption);
       const wide=head.kind==='quake'||head.kind==='sunder';
-      const anchored=head.kind==='gate'||head.kind==='bells';
+      const anchored=head.kind==='gate'||head.kind==='bells'||head.kind==='reprisal';
       this.legend.setPosition(Math.max(136,Math.min(width-136,wide?player.x:head.x)),
         wide?player.y-143:head.y-(anchored?119:47)).setVisible(true);
     }else this.legend.setVisible(false);

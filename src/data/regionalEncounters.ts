@@ -1,4 +1,5 @@
-import type {EnemyDefinition} from '../shared/types';
+import type {BossDefinition} from './content';
+import type {Difficulty,EnemyDefinition} from '../shared/types';
 import {vaultEnemy,type EnemyScale} from './vaultEnemies';
 
 type Profile=Pick<EnemyDefinition,'formationRole'|'tactics'|'visualId'|'windupCue'>;
@@ -60,4 +61,18 @@ export function flankingReserve(index:number,scale:EnemyScale):EnemyDefinition{
       active:.12,recovery:.78,cooldown:3.25,radius:100,damage:body.damage,targeted:true},
       {id:'wick-burst',name:'熄灯环',kind:'ring',range:173,depth:75,windup:.76,
       active:.15,recovery:.82,cooldown:4,radius:148,damage}]};
+}
+
+// Scale once from the departure level, never from mid-run equipment changes.
+export function marchingChief(foe:BossDefinition,difficulty:Difficulty,levelGap:number):BossDefinition{
+  const factor=(difficulty==='explore'?1.08:difficulty==='challenge'?1.75:1.36)+Math.max(0,levelGap)*.046;
+  // Enter the second stance while the bar is still contested. Once there,
+  // breaking the lighter stance is easier. An earned collapse still carries.
+  const stance=difficulty==='explore'||!foe.graph?{}:{
+    reprisal:true,phaseAt:difficulty==='challenge'?.62:.58,
+    phaseTwoPoise:Math.round(foe.poise*(difficulty==='challenge'?1.16:1)),
+    graph:{...foe.graph,openWithRite:true},
+  };
+  return {...foe,...stance,hp:Math.round(foe.hp*factor),
+    poise:Math.round(foe.poise*Math.min(factor,1.35))};
 }
