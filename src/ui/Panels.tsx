@@ -53,7 +53,13 @@ function PanelBody({panel,view}:{panel:Panel;view:UiState}){
       if(n>0){runtime.act(()=>true,`已一键换装 ${n} 件更强遗物`);runtime.resultChime?.('reward');}
       else runtime.toast('当前已穿戴最优遗物');
     }}
-    onBatchSalvage={max=>{const n=c.batchSalvageRelics(max);runtime.toast(n>0?`已批量分解 ${n} 件遗物`:'没有可分解的未锁定低品级遗物');runtime.publish();}}
+    onBatchSalvage={max=>{
+     const before=c.state.gear?.materials,n=c.batchSalvageRelics(max),after=c.state.gear?.materials;
+     if(n>0&&before&&after){
+      runtime.resultChime?.('reward');
+      runtime.toast(`分解 ${n} 件 · 炉铁 +${after.iron-before.iron} · 铭尘 +${after.dust-before.dust}`);
+     }
+    }}
     onClaimOverflow={id=>runtime.act(()=>c.claimOverflowRelic(id),'已从溢出箱领取')}
     onInherit={(fromId,toId)=>runtime.act(()=>c.inheritRelic(fromId,toId),'强化等级已继承')}
     onReroll={id=>runtime.act(()=>c.rerollRelic(id),'副词条已重铸')}

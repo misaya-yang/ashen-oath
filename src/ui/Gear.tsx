@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import {
   GEAR_ENHANCEMENT, GEAR_MATERIAL_LABELS, GEAR_MATERIALS, GEAR_RARITIES, GEAR_RARITY_CONFIG, GEAR_RULES,
   GEAR_SET_IDS, GEAR_SETS, GEAR_SLOT_CONFIG, GEAR_SLOTS, GEAR_STAT_KEYS, GEAR_STAT_LABELS,
@@ -8,7 +8,7 @@ import {
 import { GEAR_UNIQUE_EFFECTS, findUniqueEffect } from '../data/gearEffects';
 import {
   canEnhanceGear, enhanceCost, equipGear, gearBonuses, gearName, gearPower, itemGearStats, oathRelic, oathTier,
-  salvageCodexShards, salvageValue, type GearItem, type GearState,
+  quickSalvagePlan, salvageCodexShards, salvageValue, type GearItem, type GearState,
 } from '../domain/gear';
 import { asset } from './components';
 import { DELVE_MODES } from '../data/delves';
@@ -106,6 +106,10 @@ function ItemDetail(props:Omit<GearProps,'gear'>&{gear:GearState;item:GearItem})
   const donors=gear.items.filter(p=>p.id!==item.id&&p.slot===item.slot&&p.level>item.level);
   const [donorId,setDonorId]=useState('');
   const shards=salvageCodexShards(item);
+  const valuable=shards>0||item.level>0||pity>0||gear.oath?.id===item.id;
+  const [pendingSalvage,setPendingSalvage]=useState<GearItem>();
+  const confirm=valuable&&pendingSalvage===item&&!equipped&&!item.locked;
+  useEffect(()=>setPendingSalvage(undefined),[item,equipped]);
   const canReroll=RARITY_SUBSTAT_COUNT[item.rarity]>0&&gear.materials.dust>=GEAR_RULES.rerollDustCost;
   const prevRef=useRef({id:item.id,level:item.level,pity});
   const fxTimer=useRef<number|undefined>(undefined);
@@ -148,7 +152,11 @@ function ItemDetail(props:Omit<GearProps,'gear'>&{gear:GearState;item:GearItem})
       {equipped?<button type="button" disabled={!editable} onClick={()=>onUnequip(item.slot)}>卸下</button>
         :<button type="button" className="primary" disabled={!editable} onClick={()=>onEquip(item.id)}>装备</button>}
       {onToggleLock&&<button type="button" disabled={!editable} onClick={()=>onToggleLock(item.id)}>{item.locked?'解锁':'锁定'}</button>}
-      <button type="button" disabled={!editable||equipped||!!item.locked} onClick={()=>onSalvage(item.id)}>分解</button>
+      <button type="button" disabled={!editable||equipped||!!item.locked} onClick={()=>{
+        if(valuable&&!confirm){setPendingSalvage(item);return;}
+        setPendingSalvage(undefined);onSalvage(item.id);
+      }}>{confirm?'确认分解此件':'分解'}</button>
+      {confirm&&<button type="button" onClick={()=>setPendingSalvage(undefined)}>保留</button>}
       <button type="button" disabled={!editable||!canEnhanceGear(gear,item,disc)} onClick={()=>onEnhance(item.id)}>
         {step?(pity>=100?'保底强化 +':'强化至 +')+(item.level+1):'强化已满'}
       </button>
@@ -156,6 +164,7 @@ function ItemDetail(props:Omit<GearProps,'gear'>&{gear:GearState;item:GearItem})
         洗练词条 ({GEAR_RULES.rerollDustCost} 铭尘)
       </button>}
     </div>
+    {confirm&&<p className="salvage-warning" role="status">将永久拆解「{gearName(item)}」{item.level?' +'+item.level:''}，强化、保底和契铭不会转移。</p>}
     {equipped?null:<small>分解可得 {spend(salvageValue(item))}{shards>0?` · 铭录残页 ${shards}`:''}</small>}
     {step&&cost?<div className="reliquary-forge">
       <p style={{margin:'4px 0'}}>{spend(cost)}{disc>0?`（本城 -${Math.round(disc*100)}%）`:''} · 成功率 {pity>=100?100:Math.round(step.chance*100)}%</p>
@@ -196,6 +205,7 @@ export function Gear(props:GearProps){
   const selected=gear?.items.find(item=>item.id===selectedId)??visible[0]??gear?.items[0];
   const sets=gearBonuses(gear).counts,bound=oathRelic(gear);
   const overflow=gear?.overflow??[];
+  const plan=useMemo(()=>quickSalvagePlan(gear,'rare',props.caster),[gear,props.caster]);
 
   return <section className="reliquary workshop-panel" aria-label="遗物装备">
     <WorkshopBanner>
@@ -216,9 +226,13 @@ export function Gear(props:GearProps){
       {onCraftCodex&&<button type="button" className={tab==='codex'?'selected small':'small'} onClick={()=>setTab('codex')}>图鉴定向合成（残页 {codexShards}/{GEAR_RULES.codexCraftShards}）</button>}
       {editable&&(gear?.items.length??0)>0&&(onEquipBest||onBatchSalvage)&&<div style={{marginLeft:'auto',display:'flex',gap:6,flexWrap:'wrap'}}>
         {onEquipBest&&<button type="button" className="small primary" data-equip-best onClick={onEquipBest}>一键最佳</button>}
-        {onBatchSalvage&&<button type="button" className="small" onClick={()=>onBatchSalvage('rare')}>一键分解 ≤ 稀有（跳过锁定）</button>}
+        {onBatchSalvage&&<button type="button" className="small" disabled={!plan.ids.size} onClick={()=>onBatchSalvage('rare')}>分解闲置 · {plan.ids.size} 件</button>}
       </div>}
     </div>
+    {editable&&onBatchSalvage&&tab==='bag'&&!!gear?.items.length&&<div className="salvage-preview">
+      <b>{plan.ids.size?'可回收 '+spend(plan.gain):'暂无可批量分解的遗物'}</b>
+      <span>仅收稀有及以下。保留已装备、同部位推荐、锁定、强化、保底与刻铭遗物。</span>
+    </div>}
     {overflow.length>0&&<div style={{padding:'6px 8px',margin:'6px 0',borderRadius:6,background:'rgba(251,191,36,.12)',border:'1px solid rgba(251,191,36,.4)'}}>
       <small style={{color:'#fde68a'}}>溢出暂存箱（史诗/神话防丢失，{overflow.length}/{GEAR_RULES.overflowCapacity}）：</small>
       <div style={{display:'flex',gap:6,flexWrap:'wrap',marginTop:4}}>

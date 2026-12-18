@@ -367,3 +367,35 @@
 .reliquary-oaths footer button { padding: 3px 7px; font-size: 12px; }
 .workshop-panel .oath-status { color: #f3d49c; }
 @media (max-width: 560px) { .oath-choices { grid-template-columns: 1fr; } }
+
+/* Full viewport in touch menus. Keep the list and detail on the same scroll. */
+.native-dialogue .modal.wide:has(> .modal-body > .workshop-panel) {
+ width: 100%; height: 100%; max-height: 100%; border: 0;
+}
+.native-dialogue .modal:has(> .modal-body > .workshop-panel) > .modal-heading {
+ padding: max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));
+}
+.native-dialogue .modal:has(> .modal-body > .workshop-panel) > .modal-body {
+ padding: 12px max(12px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+}
+.native-dialogue .workshop-panel { grid-template-columns: minmax(0,1fr); }
+.native-dialogue .workshop-panel :is(button,select) { min-height: 44px; max-width: 100%; }
+.native-dialogue .workshop-panel select { font-size: 16px; }
+@media (max-width: 730px) {
+ .native-dialogue :is(.inventory-workshop .inventory-layout,.reliquary-grid,.journal-list) { grid-template-columns: minmax(0,1fr); }
+ .native-dialogue .workshop-banner { padding: 12px; }
+ .native-dialogue .workshop-banner h3 { font-size: 23px; }
+ .native-dialogue .reliquary-equipped { gap: 5px; }
+ .native-dialogue .reliquary-equipped button { flex-direction: column; gap: 1px; min-width: 0; font-size: 14px; }
+ .native-dialogue .reliquary-equipped img { width: 37px; height: 37px; }
+ .native-dialogue .workshop-tabs > :is(button,div),.native-dialogue .workshop-tabs > div > button { flex: 1 1 auto; }
+ .native-dialogue .workshop-tabs > div { width: 100%; }
+ .native-dialogue .reliquary-list ul { max-height: 22dvh; }
+ .native-dialogue .inventory-contents .filter-tabs,.native-dialogue .item-list article { flex-wrap: wrap; }
+ .native-dialogue .inventory-contents .item-list { max-height: none; }
+ .native-dialogue .inventory-workshop .item-actions { flex-wrap: wrap; }
+}
+.salvage-preview{display:flex;align-items:baseline;justify-content:space-between;gap:5px 12px;flex-wrap:wrap;color:var(--forge-dim);font-size:13px;line-height:1.55}
+.salvage-preview b{color:var(--forge-gold);font-weight:500}
+.salvage-warning{margin:8px 0;color:#ffc398;font-size:15px}
+.native-dialogue .salvage-preview{font-size:14px}

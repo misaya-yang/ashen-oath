@@ -429,17 +429,31 @@ export function toggleLockGear(gear:GearState|undefined,id:string):GearState|nul
   return {...gear,items:gear.items.map(p=>p.id===id?{...p,locked:!p.locked||undefined}:p)};
 }
 
-export function batchSalvageGear(gear:GearState|undefined,maxRarity:'common'|'uncommon'|'rare'):{gear:GearState;count:number;shards:number} {
-  if(!gear)return {gear:{version:1,items:[],equipped:{},materials:emptyMaterials()},count:0,shards:0};
-  const order:Record<GearRarity,number>={common:0,uncommon:1,rare:2,epic:3,mythic:4};
-  const cap=order[maxRarity];
-  let cur=gear,count=0,shards=0;
-  for(const item of gear.items){
-    if(item.locked||gear.equipped[item.slot]===item.id||order[item.rarity]>cap)continue;
-    const next=salvageGear(cur,item.id);
-    if(next){cur=next;count++;shards+=salvageCodexShards(item);}
+type SalvageLimit='common'|'uncommon'|'rare';
+export function quickSalvagePlan(gear:GearState|undefined,limit:SalvageLimit,caster=false){
+  const ids=new Set<string>();
+  let gain=emptyMaterials();
+  const cap=(['common','uncommon','rare'] as const).indexOf(limit);
+  if(gear&&cap>=0){
+    // Protect the same upgrade the adjacent "equip best" action recommends,
+    // even when the slot is empty. Explicit single-item salvage stays available.
+    const best=equipBestGear(gear,caster).gear.equipped;
+    for(const it of gear.items){
+      if(it.locked||it.level>0||gear.pity?.[it.id]||gear.oath?.id===it.id||
+        gear.equipped[it.slot]===it.id||best[it.slot]===it.id||ids.has(it.id))continue;
+      const rank=GEAR_RARITIES.indexOf(it.rarity);
+      if(rank<0||rank>cap)continue;
+      ids.add(it.id);gain=addMaterials(gain,salvageValue(it));
+    }
   }
-  return {gear:cur,count,shards};
+  return {ids,gain};
+}
+export function batchSalvageGear(gear:GearState|undefined,maxRarity:SalvageLimit,caster=false):{gear:GearState;count:number;shards:number} {
+  if(!gear)return {gear:{version:1,items:[],equipped:{},materials:emptyMaterials()},count:0,shards:0};
+  const {ids,gain}=quickSalvagePlan(gear,maxRarity,caster);
+  if(!ids.size)return {gear,count:0,shards:0};
+  return {gear:{...gear,items:gear.items.filter(it=>!ids.has(it.id)),materials:addMaterials(gear.materials,gain)},
+    count:ids.size,shards:0};
 }
 
 export function claimOverflowGear(gear:GearState|undefined,id:string):GearState|null {

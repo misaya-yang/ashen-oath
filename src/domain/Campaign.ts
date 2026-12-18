@@ -1133,17 +1133,16 @@ export class Campaign {
   salvageRelic(id:string){
     const prev=this.state.gear?.items.find(p=>p.id===id);
     if(!prev)return false;
-    const ok=this.replaceGear(salvageGear(this.state.gear,id));
-    if(ok){
-      const shards=salvageCodexShards(prev);
-      if(shards>0){this.state.codexShards=(this.state.codexShards??0)+shards;this.commit();}
-    }
-    return ok;
+    const gear=salvageGear(this.state.gear,id);
+    if(!gear||this.state.route!=='town')return false;
+    const shards=salvageCodexShards(prev);
+    if(shards)this.state.codexShards=(this.state.codexShards??0)+shards;
+    this.state.gear=gear;this.commit();return true;
   }
   toggleLockRelic(id:string){return this.replaceGear(toggleLockGear(this.state.gear,id));}
   batchSalvageRelics(maxRarity:'common'|'uncommon'|'rare'='rare'):number{
     if(this.state.route!=='town')return 0;
-    const res=batchSalvageGear(this.state.gear,maxRarity);
+    const res=batchSalvageGear(this.state.gear,maxRarity,this.state.classId==='mage');
     if(res.count<=0)return 0;
     this.state.gear=res.gear;
     if(res.shards>0)this.state.codexShards=(this.state.codexShards??0)+res.shards;
