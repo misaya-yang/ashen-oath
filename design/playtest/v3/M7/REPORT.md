@@ -48,9 +48,9 @@
 
 ### 6. 实玩对照
 
-![法师觉醒三段实机演出](mage-awakening-BQM5RmY0.webp)
+[法师觉醒三段实机演出](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M7/mage-awakening-BQM5RmY0.webp)
 
-![法师从灰港出发并清完三波](greyharbor-CDE0Jgsc.webp)
+[法师从灰港出发并清完三波](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M7/greyharbor-CDE0Jgsc.webp)
 
 赫尔换相与连枷前两拍的旧、新画面以及钟室的前后时间轴，分别见 [M6 报告](../M6/REPORT.md) 和 [钟谱实战](../bell-score/REPORT.md)。复测入口为 `tests/v3/m4-herl-browser.py`、`tests/v3/m5-awakening-browser.py`、`tests/v3/m7-greyharbor-browser.py` 与 `tests/v3/chapter-handoffs-browser.py`。
 
@@ -66,11 +66,11 @@
 
 | FR / 体验项 | 状态 | 证据：代码位置（文件:行） | 证据：测试名 | 证据：截图或数据路径 | 部分完成时缺什么 |
 |---|---|---|---|---|---|
-| 清波换气、下一波信息与真实入场点 | 已完成 | `src/game/combat/encounterFlow.ts:1-8`；`src/game/combat/Foes.ts:60-98,159`；`src/game/combat/CombatSystem.ts:63-65,323-326`；`src/game/vfx/CombatEffects.ts:825-846` | `a cleared wave breathes, previews the exact arrival feet, and blocks AI during materialization`；正式首房 Chrome 驱动 | [预告](wave-preview-DFu4KlMd.jpg)、[第二波](wave2-DFu4KlMd.jpg)、[前后对照](wave-cadence-Bv220kWB-to-DFu4KlMd.jpg)、[战役结果](campaign-DFu4KlMd.json) | 无；预告是援军落点，不冒充攻击红圈 |
-| 援军显形与 AI 延迟 | 已完成 | `src/game/combat/CombatSystem.ts:19`；`src/game/animation/ActorView.ts:194-240`；`src/game/combat/Foes.ts:92-93,159` | 同一波次行为测试验证入场后 12 tick 无攻击动作，aiState 为“入场” | [第二波显形](wave2-DFu4KlMd.jpg) | 无 |
-| 技能名称、用途标签与现行教学 | 已完成 | `src/ui/CombatHotbar.tsx:35`；`src/ui/styles.css:160-166`；`src/ui/HUD.tsx:23-40,72-76`；`src/game/scenes/lightChainPractice.ts:24` | `tests/v3/m3-first-encounter-browser.py` 读取“援军将入”和“下一波 2 / 2 波”；旧提示驱动的改键见第 3 节 | [技能栏前后对照](hotbar-Bv220kWB-to-DFu4KlMd.jpg) | 无 |
-| 同招同目标多段伤害数字合并 | 已完成 | `src/game/vfx/damageNumberModel.ts:1-18`；`src/game/vfx/CombatEffects.ts:217-237,1167-1172` | `damage merging is bounded to .20s and does not assume age-sorted targets`；`real alternating ultimate hits keep one running number per target and move without losing damage` | [觉醒前后对照](awakening-Bv220kWB-to-DFu4KlMd.jpg)、[事件汇总](awakening-comparison.json) | 无；`ultimate_final` 保留独立终结样式 |
-| 音乐、命中音效与高潮层次 | 已完成 | `src/game/audio/Soundscape.ts:83-130,168-173,622-637` | `audio crests duck only music and route the real master through a gentle limiter` | [浏览器音频状态](audio-DFu4KlMd.json)、[ffprobe / astats](audio-stats-DFu4KlMd.txt) | 无；只压音乐，不压低命中声 |
+| 清波换气、下一波信息与真实入场点 | 已完成 | `src/game/combat/encounterFlow.ts:1-8`；`src/game/combat/Foes.ts:60-98,159`；`src/game/combat/CombatSystem.ts:63-65,323-326`；`src/game/vfx/CombatEffects.ts:825-846` | `a cleared wave breathes, previews the exact arrival feet, and blocks AI during materialization`；正式首房 Chrome 驱动 | [预告](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M7/wave-preview-DFu4KlMd.jpg)、[第二波](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M7/wave2-DFu4KlMd.jpg)、[前后对照](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M7/wave-cadence-Bv220kWB-to-DFu4KlMd.jpg)、[战役结果](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M7/campaign-DFu4KlMd.json) | 无；预告是援军落点，不冒充攻击红圈 |
+| 援军显形与 AI 延迟 | 已完成 | `src/game/combat/CombatSystem.ts:19`；`src/game/animation/ActorView.ts:194-240`；`src/game/combat/Foes.ts:92-93,159` | 同一波次行为测试验证入场后 12 tick 无攻击动作，aiState 为“入场” | [第二波显形](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M7/wave2-DFu4KlMd.jpg) | 无 |
+| 技能名称、用途标签与现行教学 | 已完成 | `src/ui/CombatHotbar.tsx:35`；`src/ui/styles.css:160-166`；`src/ui/HUD.tsx:23-40,72-76`；`src/game/scenes/lightChainPractice.ts:24` | `tests/v3/m3-first-encounter-browser.py` 读取“援军将入”和“下一波 2 / 2 波”；旧提示驱动的改键见第 3 节 | [技能栏前后对照](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M7/hotbar-Bv220kWB-to-DFu4KlMd.jpg) | 无 |
+| 同招同目标多段伤害数字合并 | 已完成 | `src/game/vfx/damageNumberModel.ts:1-18`；`src/game/vfx/CombatEffects.ts:217-237,1167-1172` | `damage merging is bounded to .20s and does not assume age-sorted targets`；`real alternating ultimate hits keep one running number per target and move without losing damage` | [觉醒前后对照](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M7/awakening-Bv220kWB-to-DFu4KlMd.jpg)、[事件汇总](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M7/awakening-comparison.json) | 无；`ultimate_final` 保留独立终结样式 |
+| 音乐、命中音效与高潮层次 | 已完成 | `src/game/audio/Soundscape.ts:83-130,168-173,622-637` | `audio crests duck only music and route the real master through a gentle limiter` | [浏览器音频状态](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M7/audio-DFu4KlMd.json)、[ffprobe / astats](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M7/audio-stats-DFu4KlMd.txt) | 无；只压音乐，不压低命中声 |
 
 #### 实机结果摘要
 
@@ -181,7 +181,7 @@ uv run --with playwright --with pillow python work/reference-optimization/m0-exp
   --lanes near --moves ground_1,ground_2
 ```
 
-两版起点均为 `x=355.716666…, y=445`，目标均为 `drill-center`，J1/J2 接触均从 4 帧停顿衰减到 0。17 ms 外部采样存在一个 tick 左右的相位差，个别采样会跳过中间读数，因此不声称两版每个浏览器采样读数完全相同；精确 J1/J6 停顿由上述 v3 模拟验收断言。完整逐帧读数在 [traces.json](traces.json)。
+两版起点均为 `x=355.716666…, y=445`，目标均为 `drill-center`，J1/J2 接触均从 4 帧停顿衰减到 0。17 ms 外部采样存在一个 tick 左右的相位差，个别采样会跳过中间读数，因此不声称两版每个浏览器采样读数完全相同；精确 J1/J6 停顿由上述 v3 模拟验收断言。完整逐帧读数在 [traces.json](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M7/traces.json)。
 
 #### 音频捕获
 
@@ -242,10 +242,10 @@ uv run --with playwright --with pillow python work/reference-optimization/m0-exp
 
 | 路径 | 招式 / 场景 | 构建 |
 |---|---|---|
-| [ground_1-Bv220kWB-to-DFu4KlMd.webp](ground_1-Bv220kWB-to-DFu4KlMd.webp) | J1 真接触后连续 5 个外部采样帧，上旧下新 | `Bv220kWB → DFu4KlMd` |
-| [ground_2-Bv220kWB-to-DFu4KlMd.webp](ground_2-Bv220kWB-to-DFu4KlMd.webp) | J2 真接触后连续 5 个外部采样帧，上旧下新 | `Bv220kWB → DFu4KlMd` |
-| [awakening-Bv220kWB-to-DFu4KlMd.jpg](awakening-Bv220kWB-to-DFu4KlMd.jpg) | 剑士觉醒 `oath_wake` 四段数字：每目标 31×4 → 124 | `Bv220kWB → DFu4KlMd` |
-| [wave-cadence-Bv220kWB-to-DFu4KlMd.jpg](wave-cadence-Bv220kWB-to-DFu4KlMd.jpg) | 第一章首房：立即出第二波 → 下一波信息、脚下符文预告 | `Bv220kWB → DFu4KlMd` |
-| [hotbar-Bv220kWB-to-DFu4KlMd.jpg](hotbar-Bv220kWB-to-DFu4KlMd.jpg) | U/I/O/P/空格：技能名 → 技能名与用途双层标签 | `Bv220kWB → DFu4KlMd` |
+| [ground_1-Bv220kWB-to-DFu4KlMd.webp](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M7/ground_1-Bv220kWB-to-DFu4KlMd.webp) | J1 真接触后连续 5 个外部采样帧，上旧下新 | `Bv220kWB → DFu4KlMd` |
+| [ground_2-Bv220kWB-to-DFu4KlMd.webp](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M7/ground_2-Bv220kWB-to-DFu4KlMd.webp) | J2 真接触后连续 5 个外部采样帧，上旧下新 | `Bv220kWB → DFu4KlMd` |
+| [awakening-Bv220kWB-to-DFu4KlMd.jpg](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M7/awakening-Bv220kWB-to-DFu4KlMd.jpg) | 剑士觉醒 `oath_wake` 四段数字：每目标 31×4 → 124 | `Bv220kWB → DFu4KlMd` |
+| [wave-cadence-Bv220kWB-to-DFu4KlMd.jpg](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M7/wave-cadence-Bv220kWB-to-DFu4KlMd.jpg) | 第一章首房：立即出第二波 → 下一波信息、脚下符文预告 | `Bv220kWB → DFu4KlMd` |
+| [hotbar-Bv220kWB-to-DFu4KlMd.jpg](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M7/hotbar-Bv220kWB-to-DFu4KlMd.jpg) | U/I/O/P/空格：技能名 → 技能名与用途双层标签 | `Bv220kWB → DFu4KlMd` |
 
-另附改后单帧：[援军预告](wave-preview-DFu4KlMd.jpg)、[第二波显形](wave2-DFu4KlMd.jpg)、[首房清场](path-clear-DFu4KlMd.jpg)。所有报告图片均为 JPEG/WebP 且小于 2 MB；未提交录像或浏览器缓存。
+另附改后单帧：[援军预告](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M7/wave-preview-DFu4KlMd.jpg)、[第二波显形](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M7/wave2-DFu4KlMd.jpg)、[首房清场](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M7/path-clear-DFu4KlMd.jpg)。所有报告图片均为 JPEG/WebP 且小于 2 MB；未提交录像或浏览器缓存。

@@ -15,7 +15,7 @@
 **反例。** 不看地面一直横走的同档剑士会被真推退；与自己相比，不是“别人替他掉血”。另以同一法师、同种子、同按键向冲锋手固定进攻：2.217 秒命中同一个目标的同一支双弦冰矢，原遭遇 29 伤，连线时只有 17 伤。这是一次匹配的命中，不是平均 DPS。
 
 **原生对照。** 另开临时 Chrome（1280×720），前后两版都用原始存档在城里打开地图。没有传送、改坐标、跳波或补发结算。
-- [盐闸前后与过潮](water-contact.jpg)：同一帧（1.433 秒）、同一玩家位置 (357.03,445)；法师看到后道上水后进前道 y≈504，获得真实 dry 判定。两版都从上一间逐波进入盐闸，清掉 7+7 个原敌，获得 490 XP、490 烬魂、1 悟点、2 盐珠。
-- [雪沟前后与断线](snow-contact.jpg)：两版进入时都站 (176,445)，采图时间相差一帧；本次原生键盘路线把两只怪拉出了范围。两版都清掉 8 个原敌，获得 305 XP、305 烬魂、1 旗钉。模拟器的剑士贴祭者是另一条已验证路线，两者没有混写。
-- 原生 4 次均无页面错误。[完整实收记录](receipts.json) 有未修改存档的 SHA-256、两版关卡快照、六条模拟路线、伤害和推退对照。图片不作全游戏 FPS 测试。
+- [盐闸前后与过潮](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/midroom-field-orders/water-contact.jpg)：同一帧（1.433 秒）、同一玩家位置 (357.03,445)；法师看到后道上水后进前道 y≈504，获得真实 dry 判定。两版都从上一间逐波进入盐闸，清掉 7+7 个原敌，获得 490 XP、490 烬魂、1 悟点、2 盐珠。
+- [雪沟前后与断线](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/midroom-field-orders/snow-contact.jpg)：两版进入时都站 (176,445)，采图时间相差一帧；本次原生键盘路线把两只怪拉出了范围。两版都清掉 8 个原敌，获得 305 XP、305 烬魂、1 旗钉。模拟器的剑士贴祭者是另一条已验证路线，两者没有混写。
+- 原生 4 次均无页面错误。[完整实收记录](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/midroom-field-orders/receipts.json) 有未修改存档的 SHA-256、两版关卡快照、六条模拟路线、伤害和推退对照。图片不作全游戏 FPS 测试。
 - `npx vitest run tests/v3/midroom-tactics.test.ts`：7 个针对测试，3 个职业各完整清两间；额外覆盖不应对、同弹命中、旧远征、恢复时不突然冲水。原生：`uv run --with playwright python tests/v3/midroom-roads-browser.py --url http://127.0.0.1:5358 --out /tmp/midrooms`；在原版地址加 `--control` 做对照。

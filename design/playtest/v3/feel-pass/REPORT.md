@@ -4,7 +4,7 @@
 
 **实测结果**　用独立的 Chrome 上下文从空白存档开始，三次完整七房远征均进入第二阶段、获 S 并通过结算读档。另一路实战推进到无尽第九波，在 11 名敌人和 1 名召唤援兵同时在场时释放觉醒。检查使用键盘、游戏界面、实际渲染帧和只读战斗记录。没有修改个人档或向游戏写入角色数值。没有真人盲测。
 
-[七职业动作](movement.webp) · [满蓄与受击](charges.webp) · [23 段普攻](chains.webp) · [40 招](disciplines.webp) · [觉醒对照](awakening.webp) · [血月](moon.jpg) · [第九波](crowd.jpg) · [首领破势](execution.jpg) · [二阶段](phase2.jpg) · [结算](result.jpg)
+[七职业动作](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/movement.webp) · [满蓄与受击](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/charges.webp) · [23 段普攻](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/chains.webp) · [40 招](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/disciplines.webp) · [觉醒对照](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/awakening.webp) · [血月](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/moon.jpg) · [第九波](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/crowd.jpg) · [首领破势](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/execution.jpg) · [二阶段](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/phase2.jpg) · [结算](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/result.jpg)
 
 ## 1. FR 状态
 
@@ -12,12 +12,12 @@
 
 | 范围 | 状态 | 实现证据 | 检查与实机证据 | 边界 |
 |---|---|---|---|---|
-| 动作与比例 · FR2.1、FR2.2、FR6.2 | 已完成 | `src/game/animation/ActorView.ts:202`、`vaultArt.ts:169`、`skillVaultArt.ts:81` | [七职业移动](movement.webp)、[蓄力与受击](charges.webp)、[按键及脚点记录](charge-receipts.json) | 针对录像中能复现的异常，未测全部装备与极端刷新率组合。 |
-| 职业差异 · FR3.1、FR3.3 | 已完成 | `src/data/professions.ts:37`、`src/game/combat/ProfessionCombat.ts:90`、`skillVaultArt.ts:16` | `professions.test.ts`、`feel-contacts.test.ts`、[起效帧](releases.json)、[飞盾](shield.webp) | 共用部分准备和收势动作，起效姿势、作用范围和效果按招式采样。 |
-| 道具与特效 · FR1.5、FR3.1 | 已完成 | `src/game/vfx/CombatEffects.ts:198`、`ImpactVfxPool.ts:875`、`PaintedEffects.ts:58`、`src/game/scenes/Scenes.ts:135` | [门、箱、祭坛、冰与雷](props.webp)、[火球与地裂](cast.webp)、[血月起手](moon-ready.jpg) | 保留有战术含义的有效范围、仪式边界和可选辅助轮廓。 |
-| 弹反、闪避和处决 · FR1.1、FR5.4、FR5.5 | 已完成 | `src/game/combat/execution.ts:4`、`CombatSystem.ts:1127`、`src/game/vfx/enemyTellPresentation.ts:24`、`src/ui/HUD.tsx:60` | `defense-readability.test.ts`、[赫尔前后对照](defense.webp)、[战斗记录](defense.json) | 红闪表示不可招架，默认没有近身攻击地面红圈。 |
-| 怪物分工与首领恢复 · FR5.1、FR5.4、FR5.7 | 已完成 | `src/data/vaultEnemies.ts:9`、`src/game/combat/Foes.ts:114、184、577`、`src/game/ai/EnemyDirector.ts:246` | `vault-enemy-pressure.test.ts`、[招魂师](summoner.jpg)、[爆瓮](detonation.jpg)、下表三局 | 覆盖指定中断、转阶段与追击路径，有限回放无法证明所有状态组合都能恢复。 |
-| 帧时与回收 · FR7.2、FR7.3 | 部分完成 | `ActorView.ts:67`、`Scenes.ts:248`、`src/game/animation/occlusion.ts:14`、`CombatEffects.ts:141` | [绘制批次](batches.json)、[12 敌觉醒](simultaneous.json)、[驻留和帧时](performance.json) | 本机目标场景通过，长期运行和其他设备仍需独立验证。 |
+| 动作与比例 · FR2.1、FR2.2、FR6.2 | 已完成 | `src/game/animation/ActorView.ts:202`、`vaultArt.ts:169`、`skillVaultArt.ts:81` | [七职业移动](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/movement.webp)、[蓄力与受击](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/charges.webp)、[按键及脚点记录](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/charge-receipts.json) | 针对录像中能复现的异常，未测全部装备与极端刷新率组合。 |
+| 职业差异 · FR3.1、FR3.3 | 已完成 | `src/data/professions.ts:37`、`src/game/combat/ProfessionCombat.ts:90`、`skillVaultArt.ts:16` | `professions.test.ts`、`feel-contacts.test.ts`、[起效帧](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/releases.json)、[飞盾](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/shield.webp) | 共用部分准备和收势动作，起效姿势、作用范围和效果按招式采样。 |
+| 道具与特效 · FR1.5、FR3.1 | 已完成 | `src/game/vfx/CombatEffects.ts:198`、`ImpactVfxPool.ts:875`、`PaintedEffects.ts:58`、`src/game/scenes/Scenes.ts:135` | [门、箱、祭坛、冰与雷](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/props.webp)、[火球与地裂](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/cast.webp)、[血月起手](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/moon-ready.jpg) | 保留有战术含义的有效范围、仪式边界和可选辅助轮廓。 |
+| 弹反、闪避和处决 · FR1.1、FR5.4、FR5.5 | 已完成 | `src/game/combat/execution.ts:4`、`CombatSystem.ts:1127`、`src/game/vfx/enemyTellPresentation.ts:24`、`src/ui/HUD.tsx:60` | `defense-readability.test.ts`、[赫尔前后对照](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/defense.webp)、[战斗记录](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/defense.json) | 红闪表示不可招架，默认没有近身攻击地面红圈。 |
+| 怪物分工与首领恢复 · FR5.1、FR5.4、FR5.7 | 已完成 | `src/data/vaultEnemies.ts:9`、`src/game/combat/Foes.ts:114、184、577`、`src/game/ai/EnemyDirector.ts:246` | `vault-enemy-pressure.test.ts`、[招魂师](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/summoner.jpg)、[爆瓮](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/detonation.jpg)、下表三局 | 覆盖指定中断、转阶段与追击路径，有限回放无法证明所有状态组合都能恢复。 |
+| 帧时与回收 · FR7.2、FR7.3 | 部分完成 | `ActorView.ts:67`、`Scenes.ts:248`、`src/game/animation/occlusion.ts:14`、`CombatEffects.ts:141` | [绘制批次](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/batches.json)、[12 敌觉醒](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/simultaneous.json)、[驻留和帧时](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/performance.json) | 本机目标场景通过，长期运行和其他设备仍需独立验证。 |
 
 ### 动作和职业
 
@@ -35,9 +35,9 @@
 
 | 地窟回执 | 房间 | 评级 | 模拟时长（秒） | 最高连击 | 遗物 | 处决命中 |
 |---|---|---|---|---|---|---|
-| [锁墓堡主 · 沃铎](dungeon-0.json) | 7 / 7 | S | 60.68 | 54 | 7 | 2 |
-| [丧诗领唱 · 烬伊](dungeon-1.json) | 7 / 7 | S | 68.88 | 44 | 6 | 0 |
-| [负棺巨兽 · 钉脊](dungeon-2.json) | 7 / 7 | S | 64.90 | 38 | 5 | 0 |
+| [锁墓堡主 · 沃铎](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/dungeon-0.json) | 7 / 7 | S | 60.68 | 54 | 7 | 2 |
+| [丧诗领唱 · 烬伊](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/dungeon-1.json) | 7 / 7 | S | 68.88 | 44 | 6 | 0 |
+| [负棺巨兽 · 钉脊](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/dungeon-2.json) | 7 / 7 | S | 64.90 | 38 | 5 | 0 |
 
 三局均为元素魔导士、探索难度。使用游戏内撤离再战轮换首领，分别从空档开始，没有注入存档。各局均检查招魂师和爆瓮的起手纹理、召唤和自爆事件、首领转阶段、死亡和结算重载。各局页面错误、控制台警告和请求失败均为零。为对齐招式，这组三局采用虚拟时钟，不参与帧率统计。
 
@@ -56,8 +56,8 @@ Chrome 158.0.8127.108，Phaser 4.2.1，ANGLE Metal / Apple M4，1280 × 720。�
 | 其中 12 敌与觉醒重叠 | 41 | 60.00 | 16.8 | 16.8 | 0 |
 | 四次血月终结技 | 373 | 60.00 | 16.8 | 16.8 | 0 |
 
-- [首次无尽第九波](before-crowd.json) 出现 12 敌同屏 57.56 FPS，118 个帧间隔中 5 个超过 20 毫秒。额外五轮诊断发现图形与精灵交替提交，纹理读回计数为零。将逐角色独立椭圆和矩形改成一次生成的柔边脚影与可合批血条。五轮 [WebGL 采样](batches.json) 的绘制调用中位数从 33 降到 8，最高从 39 降到 13。改后 808 个十二敌帧间隔均在 16.8 毫秒内。各次进场由实际战斗取得，敌人动作、命中数量和可用技能会变化，数据不代表严格相同的输入轨迹。
-- [常规复测](crowd.json) 与 [十二敌觉醒复测](simultaneous.json) 使用实际打到第九波的进度。在第八波清场后等技能自然冷却，进入新浏览器上下文，读取同一次游戏的未修改内存档。新页面没有安装虚拟时钟。11 名原生敌人与一名召唤援兵全部有可见精灵，横坐标范围 520–1133。觉醒和十二敌同时存在 41 帧，单次模拟更新最多击杀 5 只。详见 [对应帧](simultaneous-frames.json) 与 [实机画面](simultaneous.jpg)。
+- [首次无尽第九波](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/before-crowd.json) 出现 12 敌同屏 57.56 FPS，118 个帧间隔中 5 个超过 20 毫秒。额外五轮诊断发现图形与精灵交替提交，纹理读回计数为零。将逐角色独立椭圆和矩形改成一次生成的柔边脚影与可合批血条。五轮 [WebGL 采样](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/batches.json) 的绘制调用中位数从 33 降到 8，最高从 39 降到 13。改后 808 个十二敌帧间隔均在 16.8 毫秒内。各次进场由实际战斗取得，敌人动作、命中数量和可用技能会变化，数据不代表严格相同的输入轨迹。
+- [常规复测](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/crowd.json) 与 [十二敌觉醒复测](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/simultaneous.json) 使用实际打到第九波的进度。在第八波清场后等技能自然冷却，进入新浏览器上下文，读取同一次游戏的未修改内存档。新页面没有安装虚拟时钟。11 名原生敌人与一名召唤援兵全部有可见精灵，横坐标范围 520–1133。觉醒和十二敌同时存在 41 帧，单次模拟更新最多击杀 5 只。详见 [对应帧](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/simultaneous-frames.json) 与 [实机画面](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/simultaneous.jpg)。
 - 首波测量中，空房与混战期间均未发现重复创建 Canvas 渐变、非零阴影模糊写入或纹理读回。角色插值与集合原地复用，遮挡视图按帧缓存。Phaser 的 maxParticles 统计空闲粒子和活跃粒子，达到总量上限后可能阻止复用。现预留 80 个粒子并限制同时活跃数量。
 - 星契法师以实际连击触发血月后点按技能栏，四次均触发全场终结。另做 24 次元素魔导士觉醒和场景重进，重进时纹理数固定为 146，场景子对象 144，事件类型 10，无残留弹体或区域。浏览器监听器在 535–535 之间。主动回收后的 JS 堆从 11.86 MB 到 14.87 MB，战斗记录从 0 条增长到 512 条上限。此结果无法排除长时间缓慢增长。
 
@@ -140,7 +140,7 @@ build/app/load-CUCFH0_F.js           1,739.06 kB │ gzip: 460.59 kB
 
 使用 `node tools/check-assets.mjs --write` 更新清单，随后执行 `tools/bake_visibility.py` 并加 `--verify` 复核。21 份旧遮挡表不变，140 个绘画资源条目覆盖 701 帧。生产 JS 未检出 `installHitFeelPanel`、`目标抖动（px）` 或 `镜头推（px）`。最终入口使用 [localhost:8080](http://localhost:8080/)。
 
-首轮 493 通过、750 失败、5 跳过。本轮 526 通过、750 失败、5 跳过。按文件、测试全名和重名序号比对，原有 1,248 项结果变化为零。新增的 33 项均通过。[逐项差异](test-delta.json) 列出了新增项和状态差异。全量套件仍失败。
+首轮 493 通过、750 失败、5 跳过。本轮 526 通过、750 失败、5 跳过。按文件、测试全名和重名序号比对，原有 1,248 项结果变化为零。新增的 33 项均通过。[逐项差异](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/test-delta.json) 列出了新增项和状态差异。全量套件仍失败。
 
 ## 3. 旧测试变更表
 
@@ -164,7 +164,7 @@ build/app/load-CUCFH0_F.js           1,739.06 kB │ gzip: 460.59 kB
 | 敌人追击和收势 | `src/data/vaultEnemies.ts` 的 tactics、missRecovery、liveness、summoned。 |
 | 体型与步幅 | `src/game/animation/discipline-frames.json`、`vaultArt.ts` 的 cyclePx、`skillVaultArt.ts` 的 scores。 |
 
-本轮新增 21 张 WebP，共 4,069,886 字节，原 346 个清单资源摘要不变。[逐文件尺寸、帧数与摘要](assets.json) 覆盖五张职业图集、移动、无盾、首领、两名新敌人、投射物、施法、觉醒和八张道具。参见 [美术总表](../../../ART_AND_AUDIO.md)、[招式和首领](../../../../LICENSES/vault-discipline-art.md)、[移动与敌人](../../../../LICENSES/vault-motion-and-enemies.md)、[徒手](../../../../LICENSES/vault-guardian-empty.md)、[道具和弹体](../../../../LICENSES/vault-props-and-projectiles.md)。
+本轮新增 21 张 WebP，共 4,069,886 字节，原 346 个清单资源摘要不变。[逐文件尺寸、帧数与摘要](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/assets.json) 覆盖五张职业图集、移动、无盾、首领、两名新敌人、投射物、施法、觉醒和八张道具。参见 [美术总表](../../../ART_AND_AUDIO.md)、[招式和首领](../../../../LICENSES/vault-discipline-art.md)、[移动与敌人](../../../../LICENSES/vault-motion-and-enemies.md)、[徒手](../../../../LICENSES/vault-guardian-empty.md)、[道具和弹体](../../../../LICENSES/vault-props-and-projectiles.md)。
 
 ## 5. 已知问题与未完成项
 
@@ -176,13 +176,13 @@ build/app/load-CUCFH0_F.js           1,739.06 kB │ gzip: 460.59 kB
 
 | 画面 | 构建与方法 |
 |---|---|
-| [剑士觉醒](swordsman.jpg)、[法师觉醒](mage.jpg)、[采样时间与事件](awakening-frames.json) | BM47T1Cl → Op9n0PWO。`tests/v2/combat-browser.py --awakening-frames`，每组上半改前、下半改后，各 16 帧。 |
-| [七职业满蓄与受击](charges.webp)、[按键回执](charge-receipts.json) | BM47T1Cl → Op9n0PWO。`tests/v3/charge-recoil-browser.py`，同一像素比例，真正扣血后采集受击姿势。 |
-| [职业技能](disciplines.webp)、[普攻](chains.webp)、[觉醒](awakening.webp) | BM47T1Cl → Op9n0PWO。`tests/v3/profession-motion-browser.py`，实按 WW、DD、SD、SS、AA、DS、AW、WS 再接 J。 |
-| [跑动、跳跃、落地、闪避和格挡](movement.webp)、[投盾后跑动及拳击](shield.webp)、[脱手回执](shield.json) | BM47T1Cl → Bh2yXGXX，投盾为后者单独时序。 |
-| [弹反、崩解、处决和闪避](defense.webp)、[赫尔实机事件](defense.json) | BM47T1Cl → Bh2yXGXX。 |
-| [场景和冰雷](props.webp)、[火球与砸地](cast.webp) | 道具 BM47T1Cl → CjuNIywo，起手修复 BO5XRfqy → CjuNIywo。 |
-| [血月就绪](moon-ready.jpg)、[全场绝斩](moon.jpg)、[回执](moon-capture.json) | Op9n0PWO，`tests/v3/blood-moon-browser.py --record`，录像取帧不计入性能统计。 |
-| [优化前第九波](before-crowd.jpg)、[合批后](crowd.jpg)、[十二敌同屏](pack.jpg) | BsYj2EmU → Op9n0PWO，`tests/v3/endless-crowd-browser.py`。场景、技能冷却和攻击时机随实战变化。 |
+| [剑士觉醒](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/swordsman.jpg)、[法师觉醒](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/mage.jpg)、[采样时间与事件](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/awakening-frames.json) | BM47T1Cl → Op9n0PWO。`tests/v2/combat-browser.py --awakening-frames`，每组上半改前、下半改后，各 16 帧。 |
+| [七职业满蓄与受击](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/charges.webp)、[按键回执](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/charge-receipts.json) | BM47T1Cl → Op9n0PWO。`tests/v3/charge-recoil-browser.py`，同一像素比例，真正扣血后采集受击姿势。 |
+| [职业技能](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/disciplines.webp)、[普攻](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/chains.webp)、[觉醒](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/awakening.webp) | BM47T1Cl → Op9n0PWO。`tests/v3/profession-motion-browser.py`，实按 WW、DD、SD、SS、AA、DS、AW、WS 再接 J。 |
+| [跑动、跳跃、落地、闪避和格挡](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/movement.webp)、[投盾后跑动及拳击](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/shield.webp)、[脱手回执](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/shield.json) | BM47T1Cl → Bh2yXGXX，投盾为后者单独时序。 |
+| [弹反、崩解、处决和闪避](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/defense.webp)、[赫尔实机事件](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/defense.json) | BM47T1Cl → Bh2yXGXX。 |
+| [场景和冰雷](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/props.webp)、[火球与砸地](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/cast.webp) | 道具 BM47T1Cl → CjuNIywo，起手修复 BO5XRfqy → CjuNIywo。 |
+| [血月就绪](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/moon-ready.jpg)、[全场绝斩](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/moon.jpg)、[回执](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/moon-capture.json) | Op9n0PWO，`tests/v3/blood-moon-browser.py --record`，录像取帧不计入性能统计。 |
+| [优化前第九波](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/before-crowd.jpg)、[合批后](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/crowd.jpg)、[十二敌同屏](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/feel-pass/pack.jpg) | BsYj2EmU → Op9n0PWO，`tests/v3/endless-crowd-browser.py`。场景、技能冷却和攻击时机随实战变化。 |
 
 回放原始材料在本地 `work/feel-pass/`，包括 `before/`、`final/after/`、`final/verified-moves/`、`final/record/frames/` 和 `final/ultimate-crowd/`。报告目录只保留精简回执与低于 2 MB 的截图和拼图。

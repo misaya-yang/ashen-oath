@@ -18,7 +18,7 @@
 
 ## 实机与回归证据
 
-- 临时构建 `ViNeg-_9`，Chrome 新建隔离上下文；不用存档夹具，不调用隐藏战斗推进接口，不读玩家浏览器。以元素师从普通战役的新游戏进入地窟，首房第 8 次击杀时记录已带回一件可强化的真实掉落和 3 炉铁。撤离→回城→按 B→地窟遗物→装备→强化到 +1→饮烬→改刻回梭→重载普通存档→卸下休眠→重装生效→抹去。整个浏览器测试没有 pageerror。详见 [浏览器回执](browser.json)、[工坊实际截图](workshop.png)。
+- 临时构建 `ViNeg-_9`，Chrome 新建隔离上下文；不用存档夹具，不调用隐藏战斗推进接口，不读玩家浏览器。以元素师从普通战役的新游戏进入地窟，首房第 8 次击杀时记录已带回一件可强化的真实掉落和 3 炉铁。撤离→回城→按 B→地窟遗物→装备→强化到 +1→饮烬→改刻回梭→重载普通存档→卸下休眠→重装生效→抹去。整个浏览器测试没有 pageerror。详见 [浏览器回执](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/full-progression/equipment/browser.json)、[工坊实际截图](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/full-progression/equipment/workshop.png)。
 - 实测工坊：饮烬将上限 208 变成 183；切到回梭上限回到 208，**当前 HP 仍为 183**，气力上限由 110 变成 93。同一个物品 ID、单一绑定与铭种在存档重开后仍一致。
 - 独立模拟：真实 J 横扫一次触及 3 个敌人只按首个有效命中回血；格挡／空挥回血为零；剩余 3 HP 的敌人只返 0.15 HP；法师灯芯火点燃跳伤不再返血。J 命中接 U，比同一连段无铭正好多 8 气力，J 被挡时不多返。另测七角色负担和分档、非法/遗留数据、城外拒绝刻铭、换铭不补残血、伤残检查点读档、休眠时分解。
 - 8 个关联测试文件共 **49/49** 通过（relic-oaths、reliquary、m2-controls、blood-moon、experience-flow、profession-save、vault-boons、vault-delves），TypeScript 全项目类型检查通过，Vite 临时目录构建通过。未据此宣称全套历史测试通过或人工打分达到某值。

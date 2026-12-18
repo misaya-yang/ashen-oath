@@ -10,6 +10,6 @@
 
 ## 证据
 - 专项 7 条通过；加 M2 共 19 条。覆盖实击波次、两处救援与奖励保护、12 人压力的模拟时钟满 30 秒、显示策略、旧档、显式分类；不重跑旧手感全量。
-- Air 原生 Chrome 候选 `BjoyPkQu`（随后加声音，见最后记录）：真实从新旅程用 E 接任务，清完两波 6 敌，220 HP、70 XP、70 烬魂、1 炭屑，无网页或资源报错。实图 [第一波](path-wave1-BjoyPkQu.jpg)、[第二波](path-wave2-BjoyPkQu.jpg)、[清房](path-clear-BjoyPkQu.jpg)，逐步原始档 `work/v3/m3-native-1644/0`。
-- 独立负载夹具只替换首房 12 个同波敌，在真实 Chrome/Apple M4 Metal 跑同一 Phaser 代码及全部特效；12 只仍在场，141 个真实 rAF，平均 16.78 ms（约 59.58 fps），P95 16.80 ms；第 95 百分位单步更新 2.00 ms。不是正式关卡或发布物。[原始读数](performance-ywOlE_tY.json)。
+- Air 原生 Chrome 候选 `BjoyPkQu`（随后加声音，见最后记录）：真实从新旅程用 E 接任务，清完两波 6 敌，220 HP、70 XP、70 烬魂、1 炭屑，无网页或资源报错。实图 [第一波](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M3/path-wave1-BjoyPkQu.jpg)、[第二波](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M3/path-wave2-BjoyPkQu.jpg)、[清房](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M3/path-clear-BjoyPkQu.jpg)，逐步原始档 `work/v3/m3-native-1644/0`。
+- 独立负载夹具只替换首房 12 个同波敌，在真实 Chrome/Apple M4 Metal 跑同一 Phaser 代码及全部特效；12 只仍在场，141 个真实 rAF，平均 16.78 ms（约 59.58 fps），P95 16.80 ms；第 95 百分位单步更新 2.00 ms。不是正式关卡或发布物。[原始读数](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M3/performance-ywOlE_tY.json)。
 - M3 补完：精英回斩使用同一实碰撞拍（间隔 0.39 秒，动画重放），普通敌在标准难度仍不超出 0.6 秒实际前摇。8 条 M3 专项全过。原有特殊场地机制不改判定，首领专属司令信号开始由 M4 接管。

@@ -1,6 +1,6 @@
 # 战斗 HUD：同帧前后对照
 
-看 [同窗口对照图](combat-hud-before-after.jpg)；[逐项结果](result.json)。两组桌面同为 1280×720、同一职业和实际按键，首领图使用同一真实存档的房间入口。前后「根刺破土」均为游戏时钟 0.317 秒的同一招启动；演武 U 技能同帧剩余 3.6 秒。色板以外的字与图标同样传达操作。局部放大是原始游戏帧裁剪，不是设计稿。
+看 [同窗口对照图](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/agy-wave2/ui/combat-hud-before-after.jpg)；[逐项结果](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/agy-wave2/ui/result.json)。两组桌面同为 1280×720、同一职业和实际按键，首领图使用同一真实存档的房间入口。前后「根刺破土」均为游戏时钟 0.317 秒的同一招启动；演武 U 技能同帧剩余 3.6 秒。色板以外的字与图标同样传达操作。局部放大是原始游戏帧裁剪，不是设计稿。
 
 - 首领名、誓相和双条常驻；招式以独立标记提示。危招有三角形和「闪避」动作；破架区分已经够到与尚需靠近。赫尔撞墙跪地提示只读实际冲锋收招，不冒用处决。
 - 技能冷却显示游戏时钟的准确余秒，不估算满冷却进度。无需新增计时器和全屏动画；玩家/首领量表使用 transform、静态头像和技能内层缓存。此处不将 Chrome 虚拟时钟当成 FPS；真实帧时间由独立性能报告给出。

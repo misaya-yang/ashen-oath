@@ -8,15 +8,15 @@
 
 | FR | 状态 | 代码位置 | 测试名或驱动 | 截图及记录 | 部分完成时缺什么 |
 |---|---|---|---|---|---|
-| 首行调查、回访与旧档 | 已完成 | src/data/expeditionSurvey.ts:23、158，src/domain/Campaign.ts:325，src/save/migrate.ts:67，src/ui/WorldMap.tsx:57 | expedition-survey.test.ts 的 opens a two-room investigation 及 preserves the original direct payout，return-hunts-browser.py | [11 趟路径](captures/passages.json) · [青门与金门](captures/fork.jpg) · [六幕](captures/six-scenes.jpg) · [委托](captures/contracts.jpg) | — |
-| 章节交付与结局 | 已完成 | src/data/world-content.json:2808–3140，src/domain/Campaign.ts:241，src/ui/Results.tsx | chapter-handoffs.test.ts、chapter-handoffs-browser.py | [首胜证词](captures/route.jpg) · [跨章与两结局](captures/chapters.json) | — |
-| 城镇、引导和当地委托 | 已完成 | src/data/districtDesks.ts:19，src/domain/lamplighter.ts:79，src/ui/Panels.tsx:139，src/ui/Lamplighter.tsx:16 | ivra-campaign-guide.test.ts 的 a recovered original and an issued dressing，district-roads-browser.py、ivra-roadwatch-browser.py | [引灯人](captures/town-guide.jpg) · [铁匠](captures/workshops.jpg) · [实玩记录](captures/ivra.json) · [驻地服务](captures/district-services.json) | — |
-| FR2.5、FR4.1–4.2 输入、反打和追击 | 已完成 | src/game/combat/CombatSystem.ts:94、385、595、644、1277，src/game/combat/ClassFollows.ts:46，src/ui/CombatHotbar.tsx:77 | second-wind.test.ts、class-follows.test.ts、class-follows-browser.py | [六职业追击提示](captures/follow-cues.jpg) · [触发与实付](captures/follow-throughs.json) | — |
-| 技能动作及接触点 | 已完成 | src/game/animation/weaponGeometry.ts:106、221，src/data/professions.ts:150，src/game/combat/CombatSystem.ts:1036 | second-wind.test.ts 的 the three passing cuts，skill-scale-browser.py | [刺客](captures/shadow-cross.jpg) · [拾烬索](captures/hook.jpg) · [挑空](captures/rise.jpg) · [近战量测](captures/melee.json) | — |
-| FR4.5 选角、改键和触控界面 | 已完成 | src/ui/JourneyPaths.tsx:86，src/domain/trainingBook.ts，src/ui/muster.css | field-manual-browser.py、combat-route-guide.test.ts | [选角](captures/muster.jpg) · [小屏](captures/phone.jpg) · [装配记录](captures/muster.json) | — |
-| FR5 敌人分工与首领追击 | 已完成 | src/data/regionalEncounters.ts:12，src/game/ai/EnemyDirector.ts:317，src/game/ai/BossMoveGraph.ts:59，src/game/combat/Foes.ts:230，src/ui/bossReadout.ts:27 | region-tactics.test.ts 每位首领独立演算，boss-hud-encounter.test.ts、combat-hud-browser.py | [三位首领的两阶段](captures/chiefs.jpg) · [敌群](captures/vault.jpg) · [首领条](captures/field.jpg) | — |
-| 赐福组合、战绩与再闯 | 已完成 | src/data/vaultBoons.ts:20，src/game/combat/VaultBoons.ts:48，src/game/vfx/SkillSpectacle.ts:397，src/domain/vaultClearRecords.ts:49，src/ui/VaultClearSheet.tsx:24 | second-wind.test.ts 的 two storm pulses 及 frost counters，vault-clear-records.test.ts、vault-browser.py | [雷鳐](captures/storm.jpg) · [胜利](captures/victory.jpg) · [再闯](captures/retry.jpg) | — |
-| 多怪与连续施法性能 | 部分完成 | src/game/animation/load.ts:112，src/game/animation/regionalFrames.ts，src/game/vfx/SkillSpectacle.ts:360 | vault-performance-browser.py、endless-crowd-browser.py、m9-performance-browser.py | [第九波](captures/crowd.jpg) · [逐帧记录](captures/crowd.json) | 未做多小时内存耐久和低端真机普测 |
+| 首行调查、回访与旧档 | 已完成 | src/data/expeditionSurvey.ts:23、158，src/domain/Campaign.ts:325，src/save/migrate.ts:67，src/ui/WorldMap.tsx:57 | expedition-survey.test.ts 的 opens a two-room investigation 及 preserves the original direct payout，return-hunts-browser.py | [11 趟路径](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/passages.json) · [青门与金门](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/fork.jpg) · [六幕](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/six-scenes.jpg) · [委托](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/contracts.jpg) | — |
+| 章节交付与结局 | 已完成 | src/data/world-content.json:2808–3140，src/domain/Campaign.ts:241，src/ui/Results.tsx | chapter-handoffs.test.ts、chapter-handoffs-browser.py | [首胜证词](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/route.jpg) · [跨章与两结局](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/chapters.json) | — |
+| 城镇、引导和当地委托 | 已完成 | src/data/districtDesks.ts:19，src/domain/lamplighter.ts:79，src/ui/Panels.tsx:139，src/ui/Lamplighter.tsx:16 | ivra-campaign-guide.test.ts 的 a recovered original and an issued dressing，district-roads-browser.py、ivra-roadwatch-browser.py | [引灯人](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/town-guide.jpg) · [铁匠](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/workshops.jpg) · [实玩记录](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/ivra.json) · [驻地服务](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/district-services.json) | — |
+| FR2.5、FR4.1–4.2 输入、反打和追击 | 已完成 | src/game/combat/CombatSystem.ts:94、385、595、644、1277，src/game/combat/ClassFollows.ts:46，src/ui/CombatHotbar.tsx:77 | second-wind.test.ts、class-follows.test.ts、class-follows-browser.py | [六职业追击提示](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/follow-cues.jpg) · [触发与实付](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/follow-throughs.json) | — |
+| 技能动作及接触点 | 已完成 | src/game/animation/weaponGeometry.ts:106、221，src/data/professions.ts:150，src/game/combat/CombatSystem.ts:1036 | second-wind.test.ts 的 the three passing cuts，skill-scale-browser.py | [刺客](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/shadow-cross.jpg) · [拾烬索](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/hook.jpg) · [挑空](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/rise.jpg) · [近战量测](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/melee.json) | — |
+| FR4.5 选角、改键和触控界面 | 已完成 | src/ui/JourneyPaths.tsx:86，src/domain/trainingBook.ts，src/ui/muster.css | field-manual-browser.py、combat-route-guide.test.ts | [选角](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/muster.jpg) · [小屏](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/phone.jpg) · [装配记录](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/muster.json) | — |
+| FR5 敌人分工与首领追击 | 已完成 | src/data/regionalEncounters.ts:12，src/game/ai/EnemyDirector.ts:317，src/game/ai/BossMoveGraph.ts:59，src/game/combat/Foes.ts:230，src/ui/bossReadout.ts:27 | region-tactics.test.ts 每位首领独立演算，boss-hud-encounter.test.ts、combat-hud-browser.py | [三位首领的两阶段](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/chiefs.jpg) · [敌群](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/vault.jpg) · [首领条](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/field.jpg) | — |
+| 赐福组合、战绩与再闯 | 已完成 | src/data/vaultBoons.ts:20，src/game/combat/VaultBoons.ts:48，src/game/vfx/SkillSpectacle.ts:397，src/domain/vaultClearRecords.ts:49，src/ui/VaultClearSheet.tsx:24 | second-wind.test.ts 的 two storm pulses 及 frost counters，vault-clear-records.test.ts、vault-browser.py | [雷鳐](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/storm.jpg) · [胜利](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/victory.jpg) · [再闯](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/retry.jpg) | — |
+| 多怪与连续施法性能 | 部分完成 | src/game/animation/load.ts:112，src/game/animation/regionalFrames.ts，src/game/vfx/SkillSpectacle.ts:360 | vault-performance-browser.py、endless-crowd-browser.py、m9-performance-browser.py | [第九波](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/crowd.jpg) · [逐帧记录](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/crowd.json) | 未做多小时内存耐久和低端真机普测 |
 
 ### 实测复盘
 
@@ -33,10 +33,10 @@
 
 | 版本与首领 | 种子 | 秒 | 最高连击 | 受伤 | 记录 |
 |---|---:|---:|---:|---:|---|
-| DuZB28fI · 锁墓堡主 | 3308167789 | 53.12 | 104 | 0 | [实测](captures/victory-0.json) |
-| DuZB28fI · 丧诗领唱 | 3257834932 | 52.93 | 95 | 0 | [实测](captures/victory-1.json) |
-| DuZB28fI · 负棺巨兽 | 3274612551 | 52.30 | 110 | 19 | [实测](captures/victory-2.json) |
-| DbH0ryCD · 负棺巨兽复测 | 3274612551 | 52.78 | 85 | 0 | [实测](captures/victory-hot.json) |
+| DuZB28fI · 锁墓堡主 | 3308167789 | 53.12 | 104 | 0 | [实测](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/victory-0.json) |
+| DuZB28fI · 丧诗领唱 | 3257834932 | 52.93 | 95 | 0 | [实测](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/victory-1.json) |
+| DuZB28fI · 负棺巨兽 | 3274612551 | 52.30 | 110 | 19 | [实测](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/victory-2.json) |
+| DbH0ryCD · 负棺巨兽复测 | 3274612551 | 52.78 | 85 | 0 | [实测](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/victory-hot.json) |
 
 ### 资源和调参
 
@@ -58,17 +58,17 @@ Chrome 158，Apple M4，ANGLE Metal，1280 × 720。间隔来自浏览器 reques
 
 | 构建 · 场景 | 有效间隔数 | 平均 FPS | P99 毫秒 | 最大毫秒 | 超过 20 毫秒 |
 |---|---:|---:|---:|---:|---:|
-| [DbH0ryCD · 无尽首波](captures/endless-perf.json) | 370 | 60.00 | 16.8 | 16.8 | 0 |
-| [DbH0ryCD · 无尽第九波全段](captures/crowd.json) | 325 | 60.00 | 16.8 | 16.8 | 0 |
-| [DbH0ryCD · 同屏十二敌](captures/crowd.json) | 43 | 60.01 | 16.8 | 16.8 | 0 |
-| [DbH0ryCD · 玩家觉醒与十二敌同屏](captures/crowd.json) | 41 | 60.00 | 16.8 | 16.8 | 0 |
-| [DuZB28fI · 法师跑动及连续施法](captures/perf-drill-mage.json) | 1354 | 60.00 | 16.8 | 16.8 | 0 |
-| [DuZB28fI · 首章剑士清场](captures/perf-wave-swordsman.json) | 151 | 60.00 | 16.8 | 16.8 | 0 |
-| [DuZB28fI · 赫尔战](captures/perf-boss.json) | 682 | 60.00 | 16.8 | 16.8 | 0 |
+| [DbH0ryCD · 无尽首波](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/endless-perf.json) | 370 | 60.00 | 16.8 | 16.8 | 0 |
+| [DbH0ryCD · 无尽第九波全段](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/crowd.json) | 325 | 60.00 | 16.8 | 16.8 | 0 |
+| [DbH0ryCD · 同屏十二敌](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/crowd.json) | 43 | 60.01 | 16.8 | 16.8 | 0 |
+| [DbH0ryCD · 玩家觉醒与十二敌同屏](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/crowd.json) | 41 | 60.00 | 16.8 | 16.8 | 0 |
+| [DuZB28fI · 法师跑动及连续施法](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/perf-drill-mage.json) | 1354 | 60.00 | 16.8 | 16.8 | 0 |
+| [DuZB28fI · 首章剑士清场](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/perf-wave-swordsman.json) | 151 | 60.00 | 16.8 | 16.8 | 0 |
+| [DuZB28fI · 赫尔战](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/perf-boss.json) | 682 | 60.00 | 16.8 | 16.8 | 0 |
 
 第九波由正常按键打至第八波后继续，记录 12 个实绘敌人、首领后的增援与觉醒。同屏十二敌与觉醒时段是第九波的子区间。三份 M9 性能夹具以 3 秒预热后剩余可战时间为准，剑士清场样本只有 151 个间隔。演武样本包括跑动和冷却允许的施法，无充能作弊。
 
-七个职业的实机检查共 57 例，包含七套首击、49 个主动技能及圣骑近身补例。[逐招回执](captures/skills.json)保留贴图与帧号、目标数、资源与冷却，辅助技的正确结果可能是零伤害。每职业的 J 首击和七个主动技能在这些样本中有八种不同的活动期绘制序列。部分招式仍共用单张素材。
+七个职业的实机检查共 57 例，包含七套首击、49 个主动技能及圣骑近身补例。[逐招回执](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/skills.json)保留贴图与帧号、目标数、资源与冷却，辅助技的正确结果可能是零伤害。每职业的 J 首击和七个主动技能在这些样本中有八种不同的活动期绘制序列。部分招式仍共用单张素材。
 
 ## 2. 命令结果
 
@@ -160,7 +160,7 @@ build/app/load-yQeINQbg.js           1,760.99 kB │ gzip: 469.82 kB
 | tests/v3/skill-scale-browser.py | 七职业逐键及圣骑成对试验 | 加强 | 除了动作还核实槽位、真实效果、扣费、冷却、绘制、受击目标和位移。刺客 1 的最低位移从 90 提高至 195，圣骑远近采用实测间距。保留原六个采图点 | FR2.5、FR4.1、FR4.5 |
 | tests/v3 下的 field-manual、vault、chapter-handoffs、district-roads、return-hunts 浏览器驱动及 chapter-handoffs.test.ts | 选角、重开、驻地和路径 | 追加 | 保留原流程与断言，增加新功能检查。门切换要等场景和角色实际就绪，再检查新房。无测试删除 | FR4.5，PRD 第 10 节 A |
 
-全量原先 756 通过、723 失败、5 跳过。按文件、完整测试名与同名序号逐条对照，原有 1484 项状态变化 0、删除 0。新增 38 项全通过。全部现存失败位于 tests/v2，未逐项断定为可废弃。见 [比较结果](captures/test-difference.json)。没有修改旧档、经济、资源、任务或焦点的受保护期望。
+全量原先 756 通过、723 失败、5 跳过。按文件、完整测试名与同名序号逐条对照，原有 1484 项状态变化 0、删除 0。新增 38 项全通过。全部现存失败位于 tests/v2，未逐项断定为可废弃。见 [比较结果](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/test-difference.json)。没有修改旧档、经济、资源、任务或焦点的受保护期望。
 
 ## 4. 假设
 
@@ -180,12 +180,12 @@ build/app/load-yQeINQbg.js           1,760.99 kB │ gzip: 469.82 kB
 
 | 拼图 | 对应招式与取样方式 | 构建 |
 |---|---|---|
-| 巡烬剑士 [改前](captures/swordsman-before.jpg) · [改后](captures/swordsman-release.jpg) | oath_wake，tests/v2/combat-browser.py，逐行 0、14、26、33、46、59、72–79、93、104 帧 | Bf5Nygll → DbH0ryCD |
-| 星契法师 [改前](captures/mage-before.jpg) · [改后](captures/mage-release.jpg) | falling_sun，同一套 16 帧窗口。两职业觉醒原有分段保留 | Bf5Nygll → DbH0ryCD |
-| [幻潮连步](captures/shadow-cross.jpg) | 上两行改前，下两行改后。按键后 150、250、383、517、717、950 ms，老版未达到穿行位移门槛 | Bf5Nygll → DbH0ryCD |
-| [圣骑举誓裂刃的远近对照](captures/rise.jpg) | 上两行远端余波，下两行近身挑空。与幻潮连步相同的六个时点 | DbH0ryCD |
-| [拾烬索](captures/hook.jpg) · [青苇剑波](captures/wave.jpg) · [逐帧帧号](captures/sword-drawings.json) | 上两行改前，下两行改后。前者前探、收索，后者仍有挥斩出波 | Bf5Nygll → DuZB28fI |
-| [盾卫卸盾横推](captures/follow-guardian.jpg) | 上改前下改后，跟招起手后 0、133、300 ms | Bf5Nygll → DuZB28fI |
-| [四城引导](captures/town-guide.jpg) · [选角与对战](captures/field.jpg) · [竖屏检查](captures/phone.jpg) · [青门及首胜](captures/route.jpg) | 新旅程、三城实玩保存点、桌面与触屏 | DuZB28fI |
+| 巡烬剑士 [改前](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/swordsman-before.jpg) · [改后](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/swordsman-release.jpg) | oath_wake，tests/v2/combat-browser.py，逐行 0、14、26、33、46、59、72–79、93、104 帧 | Bf5Nygll → DbH0ryCD |
+| 星契法师 [改前](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/mage-before.jpg) · [改后](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/mage-release.jpg) | falling_sun，同一套 16 帧窗口。两职业觉醒原有分段保留 | Bf5Nygll → DbH0ryCD |
+| [幻潮连步](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/shadow-cross.jpg) | 上两行改前，下两行改后。按键后 150、250、383、517、717、950 ms，老版未达到穿行位移门槛 | Bf5Nygll → DbH0ryCD |
+| [圣骑举誓裂刃的远近对照](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/rise.jpg) | 上两行远端余波，下两行近身挑空。与幻潮连步相同的六个时点 | DbH0ryCD |
+| [拾烬索](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/hook.jpg) · [青苇剑波](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/wave.jpg) · [逐帧帧号](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/sword-drawings.json) | 上两行改前，下两行改后。前者前探、收索，后者仍有挥斩出波 | Bf5Nygll → DuZB28fI |
+| [盾卫卸盾横推](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/follow-guardian.jpg) | 上改前下改后，跟招起手后 0、133、300 ms | Bf5Nygll → DuZB28fI |
+| [四城引导](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/town-guide.jpg) · [选角与对战](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/field.jpg) · [竖屏检查](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/phone.jpg) · [青门及首胜](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/route.jpg) | 新旅程、三城实玩保存点、桌面与触屏 | DuZB28fI |
 
-DuZB28fI 是已发布的第 2 版。DbH0ryCD 是第 3 版，仅对幻潮连步的移动及技能说明作了运行时变更。第 3 版重跑 57 个技能案例、[第一幕调查](captures/first-expedition.json)、七房、觉醒逐帧和无尽压力。原始回放记录保留在本地 work/moonrise 目录，未打入站点。
+DuZB28fI 是已发布的第 2 版。DbH0ryCD 是第 3 版，仅对幻潮连步的移动及技能说明作了运行时变更。第 3 版重跑 57 个技能案例、[第一幕调查](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/first-expedition.json)、七房、觉醒逐帧和无尽压力。原始回放记录保留在本地 work/moonrise 目录，未打入站点。

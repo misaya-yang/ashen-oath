@@ -13,12 +13,12 @@
 
 - `npm run typecheck`、`npm run assets:check`（244 资源 / 112 图集 / 942 帧）、独立生产构建、`git diff --check` 通过。
 - `tests/v3/m1-hit-feel.test.ts` 八项通过，十项 FR 的多段条目采用共享的真实 V 回放专项，已在最新源码单独通过。未重跑不相关的旧套件。
-- 最新构建实际 Chrome，同一演武场骨兵、同站位的 [J1 对照](ground_1-DT5h7qdJ-to-BKsH-iev.webp)、[J4 对照](ground_4-DT5h7qdJ-to-BKsH-iev.webp)；前轮构建的较近脚位造成 J4 空挥，实际把同一输入组的起始 x 改为 342.57 后弄清两个真实分开：J1 的 4 帧不变，J4 实际造成破势 12 帧。不是外加模拟伤害。原始数据 `work/v3/m1-capture-1628/traces.json`。
+- 最新构建实际 Chrome，同一演武场骨兵、同站位的 [J1 对照](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M1/ground_1-DT5h7qdJ-to-BKsH-iev.webp)、[J4 对照](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M1/ground_4-DT5h7qdJ-to-BKsH-iev.webp)；前轮构建的较近脚位造成 J4 空挥，实际把同一输入组的起始 x 改为 342.57 后弄清两个真实分开：J1 的 4 帧不变，J4 实际造成破势 12 帧。不是外加模拟伤害。原始数据 `work/v3/m1-capture-1628/traces.json`。
 - 实 Chrome WebAudio（没有代替真实发声过程）：24 个 Ogg 全部解码，22 个已解码采样通过真实 AudioBufferSourceNode 播放，频率比在 0.9501–1.0442，证明未走全合成回退；没有声明已人工听完整母带。证据 `work/v3/m1-capture-1628/actual-samples-near.json`。
 
 ### 实机结束检查
 
-最新候选 `BKsH-iev` 的 J1/J2/J3/J4/J6 同机配对在 `work/v3/m1-portfolio-1629/traces.json`。全招录制的统一 x342.57 未命中 J5，未冒充，因此只用 x355.72 对同一骨兵补了 [J5 真配对](ground_5-DT5h7qdJ-to-BKsH-iev.webp)，见 `work/v3/m1-j5-1629/traces.json`。同一 M1 构建在真正首房用键盘完成清房、进灰窑和重载，两个原 ID、220 HP、70 XP/70 烬魂/1 炭屑各一次，q1 仍 active；原存档文件未接触。结果 `work/v3/m1-live-room-1629/0/result.json`。
+最新候选 `BKsH-iev` 的 J1/J2/J3/J4/J6 同机配对在 `work/v3/m1-portfolio-1629/traces.json`。全招录制的统一 x342.57 未命中 J5，未冒充，因此只用 x355.72 对同一骨兵补了 [J5 真配对](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M1/ground_5-DT5h7qdJ-to-BKsH-iev.webp)，见 `work/v3/m1-j5-1629/traces.json`。同一 M1 构建在真正首房用键盘完成清房、进灰窑和重载，两个原 ID、220 HP、70 XP/70 烬魂/1 炭屑各一次，q1 仍 active；原存档文件未接触。结果 `work/v3/m1-live-room-1629/0/result.json`。
 
 用户要求的 M1 施工与逐项实证可作为进入 M2 的候选基线，非发布验收。收到改变路线后旧测试仅保留当前隔离候选记录，不要求重录已验相同回档。尚未量化 12 敌同屏性能（FR7.3 不在 M1 明确范围）；也不代替最终人手手感评价。
 

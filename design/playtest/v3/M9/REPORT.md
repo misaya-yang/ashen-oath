@@ -34,7 +34,7 @@
 
 改前 shader 记录含 `TEXTURE_COUNT=1,2,3,4,5,6,7,8,9,10,11,12`；其中 12 的 `LINK_STATUS` 为 **668.3ms**，11 为 **296.1ms**。最终炭窑记录只出现固定 `STANDARD … 4TexCount …`，不再出现 5–16 的战斗内变体；其他既有单纹理 / TileSprite / 剑士原画布 program 仍走原路径。
 
-原始数据：`work/reference-optimization/cold-before-wave-mage/result.json`、`m9-final-wave/result.json`、`m9-final-long/result.json`、`cold-after-wave-mage-repeat/result.json`、`cold-after-drill-swordsman/result.json`、`cold-after-drill-mage/result.json`、`cold-after-boss/result.json`。关键摘要另存于 [performance-summary.json](performance-summary.json)。平均 FPS 不单独作为结论；P99 会漏掉少于 1% 的巨大离群帧，因此同时列出 max 和 Long Task。
+原始数据：`work/reference-optimization/cold-before-wave-mage/result.json`、`m9-final-wave/result.json`、`m9-final-long/result.json`、`cold-after-wave-mage-repeat/result.json`、`cold-after-drill-swordsman/result.json`、`cold-after-drill-mage/result.json`、`cold-after-boss/result.json`。关键摘要另存于 [performance-summary.json](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M9/performance-summary.json)。平均 FPS 不单独作为结论；P99 会漏掉少于 1% 的巨大离群帧，因此同时列出 max 和 Long Task。
 
 ## 2. 命令结果（每条命令输出的最后 15 行）
 
@@ -146,8 +146,8 @@ drill-mage long: frames=4455, seconds=74.247, fps=60.0024, p95=16.8,
 
 | 路径 | 招式 / 场景 | 构建 |
 |---|---|---|
-| [ground_3-BDL9R5D5.webp](ground_3-BDL9R5D5.webp) | J3 startup / active / recovery，上旧下新 | `BhIA0E6N → BDL9R5D5` |
-| [ground_6-BDL9R5D5.webp](ground_6-BDL9R5D5.webp) | J6 与破势，上旧下新 | `BhIA0E6N → BDL9R5D5` |
+| [ground_3-BDL9R5D5.webp](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M9/ground_3-BDL9R5D5.webp) | J3 startup / active / recovery，上旧下新 | `BhIA0E6N → BDL9R5D5` |
+| [ground_6-BDL9R5D5.webp](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M9/ground_6-BDL9R5D5.webp) | J6 与破势，上旧下新 | `BhIA0E6N → BDL9R5D5` |
 
 两张拼图由 `tests/v3/m6-sprites-browser.py` 使用相同真实六次 J 输入生成；脚本断言两版命中列表相同。性能提升以本节前面的帧间隔和 shader 数据证明，不用静态截图伪装帧率证据。
 
@@ -157,4 +157,4 @@ drill-mage long: frames=4455, seconds=74.247, fps=60.0024, p95=16.8,
 
 首章两波 Chrome 回归保持 6 击杀、70 XP、70 烬魂和原掉落；赫尔为 `victory`，法师星印与真实处决也通过。V3 为 13 文件、73 / 73 通过；完整套件为 731 失败 / 475 通过 / 5 跳过，与 67f4925 独立 worktree 基线按具体失败名称比较，新增和消失均为 0。类型检查、资源检查（270 资源 / 138 图集 / 1119 帧）与生产构建通过。
 
-原始摘要：[integration-Ct4Zzz4K.json](integration-Ct4Zzz4K.json)。这一小节是整合后的最终复核；上文 `BDL9R5D5` 和 744 个失败均保留为整合前的历史测量，不混作同一构建。
+原始摘要：[integration-Ct4Zzz4K.json](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M9/integration-Ct4Zzz4K.json)。这一小节是整合后的最终复核；上文 `BDL9R5D5` 和 744 个失败均保留为整合前的历史测量，不混作同一构建。

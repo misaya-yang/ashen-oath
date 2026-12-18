@@ -17,7 +17,7 @@ Air 原生 Chrome，分别加载修改前后的本地生产构建；使用仓库
 | 起势后 1.817s 的同一击 J | 30，普通收招加成 | 33，命中事件明确标记 opening，无处决 |
 | 整段 | 玩家 219 血、无网页错误 | 玩家 219 血、无网页错误 |
 
-[前后五帧并排：起势、冲出、接触、破绽、反击](sequence.jpg) · [1.300 秒局部大图](impact-pair.jpg) · [构建指纹、逐帧状态与伤害事件](evidence.json)
+[前后五帧并排：起势、冲出、接触、破绽、反击](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/agy-boss-wall/sequence.jpg) · [1.300 秒局部大图](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/agy-boss-wall/impact-pair.jpg) · [构建指纹、逐帧状态与伤害事件](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/agy-boss-wall/evidence.json)
 
 ## 回归
 

@@ -2,7 +2,7 @@
 
 Choose from seven fighting styles in this Chinese-language, side-scrolling action RPG. Enter the seven-room Vault directly, explore the six-act story, or practise in the arena. The Vault shortcut and story use separate local save slots on the same browser origin.
 
-![Three frames of the mage awakening skill in the training arena](design/playtest/v3/M7/mage-awakening-BQM5RmY0.webp)
+[Three frames of the mage awakening skill in the training arena](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M7/mage-awakening-BQM5RmY0.webp)
 
 ## Play from source
 

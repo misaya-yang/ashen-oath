@@ -1,8 +1,0 @@
-{
-  "server": "GameAssetServer",
-  "requestQueue": 64,
-  "method": "isolated loopback GET + manifest SHA-256",
-  "clients": 24,
-  "total": 152,
-  "passed": 152
-}

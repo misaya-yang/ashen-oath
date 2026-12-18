@@ -6,4 +6,4 @@ Production replay `tests/v4/normal-response-browser.py`: two normal start.py ins
 
 All 28 new-profile chains (7 paths × hit / whiff × before / after) completed with no renderer or HTTP errors. Candidate kept both taps on all 14 paths/conditions and the subsequent hold entered the correct charge. Ratios are trial receipts, not an estimate of live-player drop frequency. Mage contact: baseline lost the second J in this setup, candidate started it 166.7 ms after first start; Mage whiff: 166.7 ms both builds. All first-hit results retained the corresponding weapon/material trace.
 
-![Paired live canvas frames](chain-frames.jpg)
+[Paired live canvas frames](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/normal-response-1217/chain-frames.jpg)

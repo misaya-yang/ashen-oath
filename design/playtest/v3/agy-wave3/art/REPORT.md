@@ -12,7 +12,7 @@
 |狂怒祭司|狱链回拽 / I|向前挥出的链节，真实弹道与回拽判定未改|
 |元素魔导士|冰墓棱阵 / I|真实命中处起冰晶，觉醒属性随实际分段变化|
 
-- [普通技同时间 A/B](ordinary-A-B.webp) / [觉醒同时间 A/B](awakening-A-B.webp)：每行一个职业，先对照初段，再对照后段。每对都用相同输入、取样时点和裁切坐标。另采中段并记录图集、画格、相机坐标与透明度，见 [Chrome 实测记录](live-role-ink.json)。
+- [普通技同时间 A/B](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/agy-wave3/art/ordinary-A-B.webp) / [觉醒同时间 A/B](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/agy-wave3/art/awakening-A-B.webp)：每行一个职业，先对照初段，再对照后段。每对都用相同输入、取样时点和裁切坐标。另采中段并记录图集、画格、相机坐标与透明度，见 [Chrome 实测记录](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/agy-wave3/art/live-role-ink.json)。
 - 改前 `C3vcnv4D`，校验候选 `CFh_SygT`，Chrome 158.0.8127.108（WebGL/Metal，1280×720）。七职业 × 两版本＝14 次独立演武场会话；每次一个普通技与一次完整觉醒。所有场次资源请求、页面异常均无错误；觉醒均收到“成形、四次分段、终结、消散”。不读写用户默认端口的存档。
 - 第二个视觉原型保留了水龙，以及觉醒的大范围淡笔外轮廓；第一版直接用小写意图取代整层，回看后发现会压掉旧版场面，因此没有采用。七职业各自上屏的主画格不同，位置来自实际战斗事件，没有增加觉醒的笔触层数或新增全屏闪白。
 - 七张紧凑表总计 974,110 字节，每次只请求当前职业的一张（89,720–162,180 字节，768×512，基础 RGBA 1.50 MiB，不含 mipmap 等）；标题页零请求。请求与驻留键在每次实机记录中均核对。新旧笔触池均为固定 40 个对象。额外 3 条单测覆盖护盾定位、属性分段、缺图回退与弱闪/关闭特效；资源校验与类型检查通过。

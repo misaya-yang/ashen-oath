@@ -13,6 +13,6 @@
 - 跨历史版本对照美术、音效、帧耗时的脚本会先读取当版界面显示的觉醒键，确保旧包真的用空格、新包真的用 G。旧、新两包守卫均实放到觉醒收势，静音采样也为零。专门验新默认键的七职业和防误触测试仍直接发送 G，不从界面推断正确答案。
 - 本轮是改键与提示修正，没有宣称提升 FPS。热路径使用预先解析好的键表，不在游戏帧内复制按键数组。
 
-[输入与觉醒事件](receipt.json) · [逐条回归](regression.json) · [遗窟 HUD](vault-controls.jpg) · [战斗手札](controls-handbook.jpg)
+[输入与觉醒事件](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/sakura-round2/controls/receipt.json) · [逐条回归](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/sakura-round2/controls/regression.json) · [遗窟 HUD](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/sakura-round2/controls/vault-controls.jpg) · [战斗手札](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/sakura-round2/controls/controls-handbook.jpg)
 
 复核：运行 `npm run build`，在本机回环地址启动本构建，然后用 `tests/v3/deliberate-controls-browser.py --url <本地地址> --chromium <Chrome 可执行文件> --output <临时目录>`。脚本使用自己的浏览器配置，不操作现有会话。

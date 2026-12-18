@@ -72,5 +72,5 @@ python tests/v3/chapter-handoffs-browser.py --url http://localhost:8080 --chromi
 
 ## 6. 实机证据
 
-- 同一份游戏存档、相同机位、持续按 D 进入废弃炭窑。以各自进房后的首个观测点为起点，依次记录 0、134、268、402 ms。旧版四次横坐标均为 176，新版为 180.38、219.83、254.90、289.97。两排使用相同裁切范围。[换房连续画面](door-Bv220kWB-to-qtOlCAnu.webp)
-- 两份首章存档都交回根誓印。走直路时璃灯提到缺的那声钟；救回小禾时，她请玩家把第七盏灯亮起的消息捎给弦生。[首章直路](keeper-direct-qtOlCAnu.webp) · [带小禾回家](keeper-rescued-qtOlCAnu.webp)
+- 同一份游戏存档、相同机位、持续按 D 进入废弃炭窑。以各自进房后的首个观测点为起点，依次记录 0、134、268、402 ms。旧版四次横坐标均为 176，新版为 180.38、219.83、254.90、289.97。两排使用相同裁切范围。[换房连续画面](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/chapter-handoffs/door-Bv220kWB-to-qtOlCAnu.webp)
+- 两份首章存档都交回根誓印。走直路时璃灯提到缺的那声钟；救回小禾时，她请玩家把第七盏灯亮起的消息捎给弦生。[首章直路](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/chapter-handoffs/keeper-direct-qtOlCAnu.webp) · [带小禾回家](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/chapter-handoffs/keeper-rescued-qtOlCAnu.webp)

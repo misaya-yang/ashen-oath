@@ -11,7 +11,7 @@
 | 狂怒祭司 | 回拽命中且敌人拉近，按住下落锤，舍掉远端余震，换近处破架。 |
 | 元素魔导士 | 冰棱实际留冰，再接跳雷，先击这个目标并碎冰，少一次传递。 |
 
-[六条整合浏览器回执](six-native-routes.json)：来自全新隔离 Chrome，标题页进入实际遗窟，正常按键；未读取用户存档。出战手札和暂停帮助显示实际槽位，换键后也更新。
+[六条整合浏览器回执](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/r3-integrated/six-native-routes.json)：来自全新隔离 Chrome，标题页进入实际遗窟，正常按键；未读取用户存档。出战手札和暂停帮助显示实际槽位，换键后也更新。
 
 ## 命中节奏
 
@@ -19,4 +19,4 @@
 
 在 60 Hz 试验没有观察到显著 FPS 提升，不报告吞吐或 DPS；按录像帧率、肉眼手感、操作延迟三件事区分。
 
-整合生产构建：337/337 V3；旧 V2 与 96f0bc4 的失败用例逐名比对无新增失败。保留几何、受伤和投掷模拟时刻的断言；三个旧夹具的录制帧号随两帧硬停缩短做显式修订。[V2 对照](legacy-delta.json) · [七职业原生主动槽和觉醒](seven-jobs.json) · [逐职业改前改后](../sakura-round3/professions/REPORT.md) · [命中节奏测量](../r3-hit-pacing/REPORT.md)。
+整合生产构建：337/337 V3；旧 V2 与 96f0bc4 的失败用例逐名比对无新增失败。保留几何、受伤和投掷模拟时刻的断言；三个旧夹具的录制帧号随两帧硬停缩短做显式修订。[V2 对照](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/r3-integrated/legacy-delta.json) · [七职业原生主动槽和觉醒](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/r3-integrated/seven-jobs.json) · [逐职业改前改后](../sakura-round3/professions/REPORT.md) · [命中节奏测量](../r3-hit-pacing/REPORT.md)。

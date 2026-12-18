@@ -143,7 +143,7 @@ work/v3/m0-build/app/load-BCMHP_BX.js           1,688.59 kB │ gzip: 446.56 kB
 
 **实际修复**：旧受击画格用 36 px/s 上限判断「轻触」，导致接入 FR1.1 的更强轻击推力后，真正轻触的肩部/前爪画格不再出现。现在沿用已有的重击、格挡分类，而非套用旧速度上限；仍区分朝后的重折与轻触。无新招式、无 M1 美术/音效改动。四路真档分别验证骸骨 J2、荆犬 J2 与各自 J6，帧图与数字都有额外断言。未改敌人 AI 或存档和奖励逻辑。
 
-**Native Chrome 两版首房**：使用新建隔离档，实际走到持灯人身边按 G 接 q1，Tab 打开地图且焦点落在返回键，进拾炭小径；打开暂停，400 ms 内固定步时间不变；用键盘战斗、清两敌，走门进灰窑后重载并点“继续旅程”。基线 C117UeNM 与候选 CCzv-nwM 都以 220 HP 清房，重载均恢复灰窑、相同两个已击杀 ID、q1 仍 active、70 XP/70 烬魂/1 炭屑，没有重复发放；浏览器异常和 HTTP 失败均为零。证据：[两版首房/灰窑画面](first-room-C117UeNM-to-CCzv-nwM.webp)、测试 tests/v3/m0-first-room-browser.py；原始结果 work/v3/m0-first-room-1522/{0,1}/result.json。六段浏览器配图也录了此构建，详细数据 work/v3/m0-capture-1522/traces.json。
+**Native Chrome 两版首房**：使用新建隔离档，实际走到持灯人身边按 G 接 q1，Tab 打开地图且焦点落在返回键，进拾炭小径；打开暂停，400 ms 内固定步时间不变；用键盘战斗、清两敌，走门进灰窑后重载并点“继续旅程”。基线 C117UeNM 与候选 CCzv-nwM 都以 220 HP 清房，重载均恢复灰窑、相同两个已击杀 ID、q1 仍 active、70 XP/70 烬魂/1 炭屑，没有重复发放；浏览器异常和 HTTP 失败均为零。证据：[两版首房/灰窑画面](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M0/first-room-C117UeNM-to-CCzv-nwM.webp)、测试 tests/v3/m0-first-room-browser.py；原始结果 work/v3/m0-first-room-1522/{0,1}/result.json。六段浏览器配图也录了此构建，详细数据 work/v3/m0-capture-1522/traces.json。
 
 **当时 953 通过、186 失败、5 既有跳过（1144 项）**，比上一次少 24 项失败；typecheck、资源检查、生产构建通过。仍未通过 M0 总门禁，未推送也未覆盖试玩。
 
@@ -188,12 +188,12 @@ work/v3/m0-build/app/load-BCMHP_BX.js           1,688.59 kB │ gzip: 446.56 kB
 
 | 招式 | 文件（旧 `C117UeNM` → 新 `CCzv-nwM`） | 站位 / 目标 |
 |---|---|---|
-| ground_1 | [ground_1-C117UeNM-to-CCzv-nwM.webp](ground_1-C117UeNM-to-CCzv-nwM.webp) | near / drill-center |
-| ground_2 | [ground_2-C117UeNM-to-CCzv-nwM.webp](ground_2-C117UeNM-to-CCzv-nwM.webp) | near / drill-center |
-| ground_3 | [ground_3-C117UeNM-to-CCzv-nwM.webp](ground_3-C117UeNM-to-CCzv-nwM.webp) | near / drill-center |
-| ground_4 | [ground_4-C117UeNM-to-CCzv-nwM.webp](ground_4-C117UeNM-to-CCzv-nwM.webp) | near / drill-center |
-| ground_5 | [ground_5-C117UeNM-to-CCzv-nwM.webp](ground_5-C117UeNM-to-CCzv-nwM.webp) | near / drill-center |
-| ground_6 | [ground_6-C117UeNM-to-CCzv-nwM.webp](ground_6-C117UeNM-to-CCzv-nwM.webp) | far / drill-center |
+| ground_1 | [ground_1-C117UeNM-to-CCzv-nwM.webp](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M0/ground_1-C117UeNM-to-CCzv-nwM.webp) | near / drill-center |
+| ground_2 | [ground_2-C117UeNM-to-CCzv-nwM.webp](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M0/ground_2-C117UeNM-to-CCzv-nwM.webp) | near / drill-center |
+| ground_3 | [ground_3-C117UeNM-to-CCzv-nwM.webp](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M0/ground_3-C117UeNM-to-CCzv-nwM.webp) | near / drill-center |
+| ground_4 | [ground_4-C117UeNM-to-CCzv-nwM.webp](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M0/ground_4-C117UeNM-to-CCzv-nwM.webp) | near / drill-center |
+| ground_5 | [ground_5-C117UeNM-to-CCzv-nwM.webp](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M0/ground_5-C117UeNM-to-CCzv-nwM.webp) | near / drill-center |
+| ground_6 | [ground_6-C117UeNM-to-CCzv-nwM.webp](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M0/ground_6-C117UeNM-to-CCzv-nwM.webp) | far / drill-center |
 
 
 ## 11. 15:56–16:06 UTC 接力：真实破势选择、63 项回放恢复、候选重录
@@ -209,7 +209,7 @@ work/v3/m0-build/app/load-BCMHP_BX.js           1,688.59 kB │ gzip: 446.56 kB
 - 折枝反击/首访追空/终战：仍要求受无关攻击、重新装备后实际击中原 A 才可折枝；被截断后普通 B 没有旧折枝。原证首房二次真挑才换追跳，空挥不抢，空中碰到新敌也不改原目标。终战贴近两真镜后第二镜给 1.7 秒，站住仍吃51+51；另增原 44 距离的边缘对照，第一次和第二次不提前开窗、仅第三个真反噬。
 - 其他已恢复的实质：犬原地踩实、侧步等咬空再重斩59；J3 主动穿身与中立不穿、并保留原距离恰好接触30的分路；中立重刀基准47、赫尔提前一拍61/晚一拍53；R 三次斩击、R 对空、旧声音与命中链接仍一致；白骨与双刀/蛾夹击、回旋三刃 24/21/27 对盾边三挡、雷链真霜碎远跳仍超 175 px、两支真弓只有被截的那支中止、冷却组过早无效和反向针击错目标、满血无效饮药枝与正常付费，翼霜与火柱借地火，潮眼真相位取消等。
 
-**Air Native Chrome 配对**：基线 `C117UeNM` vs 本轮运行 `DT5h7qdJ`。两版都从独立新档经持灯人接 q1、实测 Tab 地图焦点、Escape 挂起 400 ms 固定模拟时钟、键盘清首房、进灰窑并重载。都为 220 HP、两个同 ID 敌人、q1 active、70 XP / 70 烬魂 / 1 炭屑，不重复发放。证实 [两版首房和灰窑](first-room-C117UeNM-to-DT5h7qdJ.webp)；原记录 `work/v3/m0-first-room-1605/{0,1}/result.json`。六个原生对照：[J1](ground_1-C117UeNM-to-DT5h7qdJ.webp)、[J2](ground_2-C117UeNM-to-DT5h7qdJ.webp)、[J3](ground_3-C117UeNM-to-DT5h7qdJ.webp)、[J4](ground_4-C117UeNM-to-DT5h7qdJ.webp)、[J5](ground_5-C117UeNM-to-DT5h7qdJ.webp)、[J6](ground_6-C117UeNM-to-DT5h7qdJ.webp)；配对原始数据 `work/v3/m0-capture-1605/traces.json`。实机的 J6 是破势接触12帧，普通 J6 的9帧仍由真实键盘独立通过。
+**Air Native Chrome 配对**：基线 `C117UeNM` vs 本轮运行 `DT5h7qdJ`。两版都从独立新档经持灯人接 q1、实测 Tab 地图焦点、Escape 挂起 400 ms 固定模拟时钟、键盘清首房、进灰窑并重载。都为 220 HP、两个同 ID 敌人、q1 active、70 XP / 70 烬魂 / 1 炭屑，不重复发放。证实 [两版首房和灰窑](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M0/first-room-C117UeNM-to-DT5h7qdJ.webp)；原记录 `work/v3/m0-first-room-1605/{0,1}/result.json`。六个原生对照：[J1](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M0/ground_1-C117UeNM-to-DT5h7qdJ.webp)、[J2](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M0/ground_2-C117UeNM-to-DT5h7qdJ.webp)、[J3](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M0/ground_3-C117UeNM-to-DT5h7qdJ.webp)、[J4](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M0/ground_4-C117UeNM-to-DT5h7qdJ.webp)、[J5](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M0/ground_5-C117UeNM-to-DT5h7qdJ.webp)、[J6](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M0/ground_6-C117UeNM-to-DT5h7qdJ.webp)；配对原始数据 `work/v3/m0-capture-1605/traces.json`。实机的 J6 是破势接触12帧，普通 J6 的9帧仍由真实键盘独立通过。
 
 **接力重点**：先查 `ashen-moon-thrust-hold-lane` 远潮眼分支现在无命中，勿把空挥写成成功；同时以只读方式比对三组 `ashen-frost-mark-expiry` 的印记到期边界与 R 实际长跳；镜系四个文件先用同输入分别记录真施法/法力/笼中落点再消除重复诊断。确定“缺正常能力”就修实现，而不是放宽验收。M1 演出时钟还未开工。
 

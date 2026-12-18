@@ -13,9 +13,9 @@
 | 祭司职业定位 | 狂怒武器保持拉近、砸地、以风险换输出；战旗不再借圣骑增伤，保留护持并解除一次真实异常。只有站回坛内时才清；后续受击仍生效。 | 首房 P 命中 3 个目标、护盾生效；故意让敌方链击穿过护盾后，固定步验证减速真实存在，坛内清掉且没有重复免疫。 |
 | 实际画面去贴图 | 盾、链锤、圣刃、双匕撤掉通用大月牙；着点短光贴随物理与实际武器；有区分的出手/接触音。最后追加避免整身白闪盖掉敌我轮廓。 | 下附同招同阶段的新旧截图；没有使用测试专用分支或添加版权外素材。音源调用逐分支测试，未做人耳盲听。 |
 
-![盾四段在真实生产画面中的前后差异](shield-four-contacts.jpg)
+[盾四段在真实生产画面中的前后差异](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/journey-profession-1217/shield-four-contacts.jpg)
 
-![七职业均实测，这四个职业是显著变化的首击](seven-opening-contacts.jpg)
+[七职业均实测，这四个职业是显著变化的首击](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/journey-profession-1217/seven-opening-contacts.jpg)
 
 ## 验证命令、范围和结果
 

@@ -6,8 +6,8 @@
 - FR1.1：恢复原设计命中停顿和击退，J1 4 帧 / 14px，J6 9 帧 / 70px，独立后续命中 2 帧，破势 12 帧，清房 14 帧。招架、终结技与清房的慢动作在硬停顿后接续。M0/M1 用固定数值验证，不读取实现表来给断言算答案。
 - 命中判定：锤和盾沿用近战纵深而非射弹深度；短距离锤落点不再漏掉贴身小怪，实输入测试同时验证背面和线外不打中。未替换全部职业攻击动画或统一重做全部技能判定。
 - FR3.3 接入：复用 AGY 的 7 张觉醒立绘，两个基础职业在实际浏览器中完成出场、四段、最终击、退出；最终击停 15 帧，并保持落地接触姿势。同目录 `awakening.json` 与两张 intro 图。
-- 实际 Chrome 的同位置、同 J1 输入帧对照：停顿 **2 → 4** [拼图](ground_1-BeH25hMU-to-Duq2KqZs.webp)，[原始帧读数](j1-fixed-input.json)。
-- 从标题开始用键盘打通第一房的两波共六敌，真实进入灰窑，刷新后恢复同房间、六个击杀及同一份奖励（70 经验、70 烬魂、1 炭屑，不重复发放），满血清房。验证使用隔离浏览器数据。[实机收据](first-room.json)。
+- 实际 Chrome 的同位置、同 J1 输入帧对照：停顿 **2 → 4** [拼图](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/agy-takeover/ground_1-BeH25hMU-to-Duq2KqZs.webp)，[原始帧读数](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/agy-takeover/j1-fixed-input.json)。
+- 从标题开始用键盘打通第一房的两波共六敌，真实进入灰窑，刷新后恢复同房间、六个击杀及同一份奖励（70 经验、70 烬魂、1 炭屑，不重复发放），满血清房。验证使用隔离浏览器数据。[实机收据](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/agy-takeover/first-room.json)。
 
 ## 2. 检查
 TypeScript、生产构建、380 个实际资产清单和 `git diff --check` 通过。V3 224/224。全套旧测试未达到全绿：接手基线 750 个失败，本轮 732 个，按 Vitest 的具名失败列表无新增。完整计数及各命令末尾见旁边的 `*-tail.txt`。本地默认地址已核对实际返回新构建。

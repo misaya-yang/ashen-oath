@@ -17,4 +17,4 @@
 
 生产构建 BQM5RmY0 的赫尔实战通关，换相读取 actor:v3_rootwarden:phase_roar，连枷开场与回扫均读取 actor:v3_rootwarden:root_flail。清场结算为 victory，页面错误 0。下图左侧为仓库保存的旧版换相，同一首领房后续构建的实测画面列在右侧。
 
-![赫尔换相与连枷的实战姿势](herl-DtBm0enO-B4QKskEb.webp)
+[赫尔换相与连枷的实战姿势](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M6/herl-DtBm0enO-B4QKskEb.webp)

@@ -21,4 +21,4 @@
 
 ## 4. 逐帧对照
 
-![两版第二阶段钟谱的实战对照](bell-qtOlCAnu-BYVF_11S.webp)
+[两版第二阶段钟谱的实战对照](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/bell-score/bell-qtOlCAnu-BYVF_11S.webp)

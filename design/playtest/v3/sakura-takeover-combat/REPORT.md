@@ -19,7 +19,7 @@ Air，独立临时 Chrome headless profile，原生 WebGL / ANGLE Metal Apple M4
 | 法师走入射程后 U 引炉柱 | 100.0 → 100.0 ms | 416.7 → 416.7 ms | 前排 100→25 HP 并浮空；后排及远处未命中。 |
 | 剑士背向敌人连按六次 J | 各段均经过起手 / 攻击 / 收势 | 无 | 每段至少两个已渲染有效帧，六段全无玩家命中、全无 hitstop。 |
 
-记录：[真实浏览器回执](browser-receipt.json)；同输入按帧对照：[水刃](swordsman-AB.webp) / [火柱](mage-AB.webp) / [六段普通攻击](chain-AB.webp)；[1:1 实战接触近景](contact-detail-AB.webp)。
+记录：[真实浏览器回执](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/sakura-takeover-combat/browser-receipt.json)；同输入按帧对照：[水刃](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/sakura-takeover-combat/swordsman-AB.webp) / [火柱](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/sakura-takeover-combat/mage-AB.webp) / [六段普通攻击](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/sakura-takeover-combat/chain-AB.webp)；[1:1 实战接触近景](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/sakura-takeover-combat/contact-detail-AB.webp)。
 上行是改前，下行是改后。拼图时间是按键后的显示时间；表中时间是模拟时间，命中停帧时两者不同。
 
 ## 核验与复现

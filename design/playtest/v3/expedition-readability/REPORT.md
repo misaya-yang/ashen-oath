@@ -11,7 +11,7 @@
 | FR3.1 技能音色 | 已完成本次修订 | 同上 | 法术接触保留火、霜、雷、奥术泛音，移除通用重刀受击尾。七个职业真实释放觉醒，主音轨峰值 0.191–0.583，无削波，守护静音 0；由 `tests/v3/combat-voices-browser.py` 直接采样，不依赖 WebM。职业模块将发出的雷束脉冲、压场与晶锁以事件配置消费，分支不伪造击中。 |
 | 远征复玩与保存 | 已完成本次修订 | `src/save/migrate.ts`、`src/ui/DelveMap.tsx`、`src/ui/Results.tsx`、`src/ui/FlipCards.tsx`、`src/game/audio/MenuChimes.ts` | 实走七间、确实选齐三枚赐福、打出共鸣、领取结果；桌面 46.0 秒、最高 136 连、0 伤。重新加载并从原档继续，SSS、密商和其购买状态不丢，翻牌在音效 0 不发声，恢复后购买可闻。城镇出发前能对照当前职业和难度的记录，另一难度不会串；重开换 seed 与 run ID、保留已获得物品，主线档逐字一致。 |
 | 无尽与每日 | 已完成本次修订 | `src/ui/DelveMap.tsx` | 同一正常入口先读每日七间布局，难度锁定，切换无尽后按自己的目标走。实走至第 5 波，第 3 波独留精英，观测第 4 波寒径、第 5 波消失，未触碰独立存档。 |
-| 移动端择福与再闯 | 已完成本次修订 | `src/ui/App.tsx`、`VaultDraft.tsx`、`expedition-routes.css` | [竖屏对照](portrait.jpg) · [横屏对照](landscape.jpg) · [完整七房与择福](vault.jpg)。390×844 实走：52.0 秒、147 连、承伤 11；战斗部分使用键盘，择福/结算/舆图用触摸。原 390×844 的出发、再闯分别只有约 16、12 CSS px 高，改后和另外三种尺寸一致均 44 px。首次「暂不选」不消耗，重新打开可正常选择，不锁住出口。 |
+| 移动端择福与再闯 | 已完成本次修订 | `src/ui/App.tsx`、`VaultDraft.tsx`、`expedition-routes.css` | [竖屏对照](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/expedition-readability/portrait.jpg) · [横屏对照](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/expedition-readability/landscape.jpg) · [完整七房与择福](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/expedition-readability/vault.jpg)。390×844 实走：52.0 秒、147 连、承伤 11；战斗部分使用键盘，择福/结算/舆图用触摸。原 390×844 的出发、再闯分别只有约 16、12 CSS px 高，改后和另外三种尺寸一致均 44 px。首次「暂不选」不消耗，重新打开可正常选择，不锁住出口。 |
 
 ## 2. 命令结果
 
@@ -35,7 +35,7 @@ python tests/v3/endless-edicts-browser.py --chromium "$CHROMIUM" --url http://lo
 python tests/v3/combat-voices-browser.py --chromium "$CHROMIUM" --build build --output /tmp/ashen-voices.json
 ```
 
-[真实浏览器收据、主混音峰值与 DOM 像素](observations.json)。兼容修订后在 `C6BdO3FO` 再次独立完成七房：52.1 秒、131 连、承伤 4；刷新后复查评级、密商与购买状态、难度各自纪录和菜单音量均通过。
+[真实浏览器收据、主混音峰值与 DOM 像素](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/expedition-readability/observations.json)。兼容修订后在 `C6BdO3FO` 再次独立完成七房：52.1 秒、131 连、承伤 4；刷新后复查评级、密商与购买状态、难度各自纪录和菜单音量均通过。
 
 ## 3. 旧测试变更表
 

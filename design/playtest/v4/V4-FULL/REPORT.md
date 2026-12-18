@@ -26,13 +26,13 @@
 
 ## 3. 改前 / 改后实机截图证据与视觉回归修复
 
-- [4UCdG713-herl-execution.jpg](../../../../design/playtest/v4/V4-FULL/4UCdG713-herl-execution.jpg)（对比改前 `design/playtest/v4/V4-M1/8xj9p94S-herl-execution.jpg`）：
+- [4UCdG713-herl-execution.jpg](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v4/V4-FULL/4UCdG713-herl-execution.jpg)（对比改前 `design/playtest/v4/V4-M1/8xj9p94S-herl-execution.jpg`）：
   - 处决站位拉回 `±88px`，彻底消除主角插入赫尔胸腔穿模；受击瞬间触发高对比纯白闪白剪影。
   - 首轮截图暴露 `hitFlash` 期间 4 向 `combatOutline` 放大了 `rootwarden` 打包图集 1px 边缘形成淡粉矩形框；已在 [ActorView.ts](../../../../src/game/animation/ActorView.ts) 受击闪白时关闭轮廓并下调 P2 红边透明度，二轮截图矩形框完全消失。
-  - （注：`first-rootcourt-chief-thorn.raw.json` 历史夹具本身配置了 `effects: false, reducedFlash: true`，故赫尔夹具帧关闭了粒子与脚底光环；同批另补拍 `effects: true` 帧 [4UCdG713-fx-herl-slash.jpg](../../../../design/playtest/v4/V4-FULL/4UCdG713-fx-herl-slash.jpg)。）
-- [4UCdG713-elite-paired.jpg](../../../../design/playtest/v4/V4-FULL/4UCdG713-elite-paired.jpg)：
+  - （注：`first-rootcourt-chief-thorn.raw.json` 历史夹具本身配置了 `effects: false, reducedFlash: true`，故赫尔夹具帧关闭了粒子与脚底光环；同批另补拍 `effects: true` 帧 [4UCdG713-fx-herl-slash.jpg](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v4/V4-FULL/4UCdG713-fx-herl-slash.jpg)。）
+- [4UCdG713-elite-paired.jpg](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v4/V4-FULL/4UCdG713-elite-paired.jpg)：
   - 双词缀精英（`反震外壳 · 焚骸余爆`）受击闪白 + 金色霸体描边 + 刀光火花 + 脚底站位环 + 飘浮余烬 + 右上角实时节点小地图（`2/5 间`）。
-- [4UCdG713-herl-combo.jpg](../../../../design/playtest/v4/V4-FULL/4UCdG713-herl-combo.jpg)：
+- [4UCdG713-herl-combo.jpg](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v4/V4-FULL/4UCdG713-herl-combo.jpg)：
   - 首轮截图暴露小地图 `top: 78` 轻微压到导航栏底边，且可破坏箱子为纯色棕方块；已分别调整至 `top: 102` 与替换为既有手绘 `prop:vault-chest` / `prop:vault-votive` 贴图及加色发光 `spell:ink` 拾取灵珠。
   - 赫尔二阶段切换时触发非阻塞台词播报（`“够了！把你的名字也绑进年轮里吧！”`）。
 

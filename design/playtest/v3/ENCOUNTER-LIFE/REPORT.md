@@ -8,10 +8,10 @@
 
 | FR | 状态 | 证据：代码位置（文件:行） | 证据：测试名 | 证据：截图或录像路径 | 部分完成时缺什么 |
 | --- | --- | --- | --- | --- | --- |
-| FR5.3 近战包抄与轮替 | 已完成 | src/game/ai/EnemyDirector.ts:71–104, 327–367 | pack-counterplay：同侧三人只让一个绕背，队友占据另一侧后有人守正面 | [首房逐帧](formation.webp) | — |
+| FR5.3 近战包抄与轮替 | 已完成 | src/game/ai/EnemyDirector.ts:71–104, 327–367 | pack-counterplay：同侧三人只让一个绕背，队友占据另一侧后有人守正面 | [首房逐帧](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/ENCOUNTER-LIFE/formation.webp) | — |
 | FR5.3/5.5 弩手换线且留出反应时间 | 已完成 | src/game/ai/shootingLane.ts:10–48；src/game/ai/EnemyDirector.ts:181–185, 230, 368–375 | pack-counterplay：弩手不再往斜挡弩线的盾后挤（两侧；180 帧内出箭，前摇 >0.4 秒，挪开后未命中） | 此项用战斗事件和命中判定验收，非首房截图 | — |
-| FR5.1/5.7 爆瓮反制，不额外送击杀 | 已完成 | src/game/combat/Foes.ts:762–785；src/data/districtRoster.ts:13 | pack-counterplay：点燃后撤出，借陶瓮撬开盾；爆瓮只影响圈内普通敌人 | [炭窑](kiln.webp)；教学见 [驻地第 5 行](residents.webp) | — |
-| 驻地迎语、询问敌情 | 已完成 | src/domain/residentVoice.ts:39,65；src/game/scenes/townSpeech.ts:8；src/game/scenes/Scenes.ts:454–494；src/ui/Panels.tsx:158–178 | resident-voice：首访/接取/交还；跟随追踪和转职；旧档四镇的房间和敌人实核 | [驻地对照](residents.webp) | — |
+| FR5.1/5.7 爆瓮反制，不额外送击杀 | 已完成 | src/game/combat/Foes.ts:762–785；src/data/districtRoster.ts:13 | pack-counterplay：点燃后撤出，借陶瓮撬开盾；爆瓮只影响圈内普通敌人 | [炭窑](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/ENCOUNTER-LIFE/kiln.webp)；教学见 [驻地第 5 行](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/ENCOUNTER-LIFE/residents.webp) | — |
+| 驻地迎语、询问敌情 | 已完成 | src/domain/residentVoice.ts:39,65；src/game/scenes/townSpeech.ts:8；src/game/scenes/Scenes.ts:454–494；src/ui/Panels.tsx:158–178 | resident-voice：首访/接取/交还；跟随追踪和转职；旧档四镇的房间和敌人实核 | [驻地对照](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/ENCOUNTER-LIFE/residents.webp) | — |
 
 **首房对照。** 新法师从主菜单出生，镜头下的站位、职业和难度一致，不给战斗输入。1.77 秒，旧版两个步卒都选了绕背；新版一人让出冲锋线，另一人绕行。2.37 秒，法师均在 (146,445)，荆犬均在 (122,426)。旧版两个步卒的脚点是 (254,400)、(234,369)，新版是 (233,436)、(284,398)，横向间距从 20 增至 51。现在前者起手、后者错步接应。此为一组同步截帧，不是全局均值。
 
@@ -103,7 +103,7 @@ build/app/load-BRb3TRa3.js           1,814.67 kB │ gzip: 491.33 kB
 
 以下图均左为 4c90c04 的 game-D0vy2mfc.js，右为 f13af0b 的 game-DLNHRFeo.js。原图来自独立 Chrome 159.0.8154.59 上的 1280×720 页面；拼图仅裁剪、缩放、标行号和压缩。
 
-1. [formation.webp](formation.webp)：缠根庭院首房，荆犬冲锋与双步卒。按战斗时钟 1.30、1.77、2.10、2.37、2.52、2.77、3.22 秒采样。
-2. [residents.webp](residents.webp)：依次为首访、接取后、走到铁匠、走到教头、对话附页（旧版无此话题，对照默认对话）。前两张拼图用 start.py --no-browser --port 8897 运行各版生产包，隔离常用地址的存档；新旅程 → 法师 → E → 询问敌情（新版） → 接 q1 → Esc → D 2.58 秒 → D 0.835 秒 → Tab → 缠根庭院 → 进入。战斗只读取页面公开快照、无状态写入。两版页面异常和 HTTP 4xx/5xx 均为 0。
-3. [awakening.webp](awakening.webp)：用仓库 tests/v2/combat-browser.py --job mage --awakening-frames 分别指向两份生产构建，在演武场记录 falling_sun 的 14、59、72–79、93 帧。两版均通过原脚本招式顺序、受击扣血和页面异常断言；这是演武场回归，不用于证明战役敌人行为。序号为脚本截图步数，起始帧有微小偏差。
-4. [kiln.webp](kiln.webp)：废弃炭窑第二波，两版各取引燃、爆裂两帧。旧版荆犬在圈外，新版在圈内；图仅展示两个真实战况，不是同站位机制对照。等站位的隔离复验见 pack-counterplay.test.ts:55,74。
+1. [formation.webp](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/ENCOUNTER-LIFE/formation.webp)：缠根庭院首房，荆犬冲锋与双步卒。按战斗时钟 1.30、1.77、2.10、2.37、2.52、2.77、3.22 秒采样。
+2. [residents.webp](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/ENCOUNTER-LIFE/residents.webp)：依次为首访、接取后、走到铁匠、走到教头、对话附页（旧版无此话题，对照默认对话）。前两张拼图用 start.py --no-browser --port 8897 运行各版生产包，隔离常用地址的存档；新旅程 → 法师 → E → 询问敌情（新版） → 接 q1 → Esc → D 2.58 秒 → D 0.835 秒 → Tab → 缠根庭院 → 进入。战斗只读取页面公开快照、无状态写入。两版页面异常和 HTTP 4xx/5xx 均为 0。
+3. [awakening.webp](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/ENCOUNTER-LIFE/awakening.webp)：用仓库 tests/v2/combat-browser.py --job mage --awakening-frames 分别指向两份生产构建，在演武场记录 falling_sun 的 14、59、72–79、93 帧。两版均通过原脚本招式顺序、受击扣血和页面异常断言；这是演武场回归，不用于证明战役敌人行为。序号为脚本截图步数，起始帧有微小偏差。
+4. [kiln.webp](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/ENCOUNTER-LIFE/kiln.webp)：废弃炭窑第二波，两版各取引燃、爆裂两帧。旧版荆犬在圈外，新版在圈内；图仅展示两个真实战况，不是同站位机制对照。等站位的隔离复验见 pack-counterplay.test.ts:55,74。

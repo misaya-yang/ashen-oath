@@ -8,4 +8,4 @@
 - 独立战斗测试拆开确认：真实命中能更早接 J，挥空和未破的盾不能；既无新飞剑，也无地面持续伤害。
 - 生产构建和资源检查通过，V3 329/329；与前版逐项比较，V2 无新增失败。
 
-[动作记录](replay.json) · [近身画面](close-frame.jpg)。回放只读游戏状态；不使用玩家真实存档。
+[动作记录](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/sword-close-follow/replay.json) · [近身画面](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/sword-close-follow/close-frame.jpg)。回放只读游戏状态；不使用玩家真实存档。

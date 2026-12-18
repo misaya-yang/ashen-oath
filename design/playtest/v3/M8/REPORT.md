@@ -8,11 +8,11 @@
 
 | FR / 体验项 | 状态 | 证据：代码位置 | 证据：测试名 | 证据：截图或数据路径 | 部分完成时缺什么 |
 |---|---|---|---|---|---|
-| 法师普攻依次集火 / 霜 / 雷星印 | 已完成 | `src/game/combat/CombatSystem.ts:58-68,1140-1147`；`src/ui/HUD.tsx:62-66` | `mage normals publish their actual fire, frost and lightning marks, then inject all three into the paid cast` | [星印前后 HUD](mage-marks-DFu4KlMd-to-BDL9R5D5.jpg)、[数据](mage-marks-BDL9R5D5.json) | 无；HUD 只读真实 `mageMarks`，不是按截图假填 |
-| 满印注入与受击中断返还 | 已完成 | `src/game/combat/CombatSystem.ts:637-639,691-702` | 同一测试验证真实付费施法消耗三印、未释放时被中断返还三印 | [注入实际装配“引炉柱”](mage-infusion-BDL9R5D5.jpg) | 无；不同存档的已装技能名来自真实装配，不写死“灯芯火” |
-| 双职业共享赚取的 Boss 处决窗口 | 已完成（赫尔） | `src/game/combat/CombatSystem.ts:484-494,819-827`；`src/game/vfx/CombatEffects.ts:218-230` | `both classes use the same earned boss window but keep their own real execution presentation` | [法师实机](mage-execution-BDL9R5D5.jpg)、[剑士实机](sword-execution-BDL9R5D5.jpg)、[法师事件](mage-execution-BDL9R5D5.json) | 其他 Boss 未逐一做处决专项实机 |
-| Boss 当前起势招式与换相优先级 | 部分完成 | `src/ui/bossReadout.ts:4-12`；`src/game/Runtime.ts:204-210,250` | `boss readout names the actual transition and committed startup without hiding a real opening`；赫尔 Chrome 逐招断言 | [起势前后](boss-startup-DFu4KlMd-to-BDL9R5D5.jpg)、[换相前后](boss-transition-DFu4KlMd-to-BDL9R5D5.jpg) | 赫尔已完整验证；其他 Boss 的专属方向提示仍优先，未逐一重拍 |
-| 破势改为世界坐标的短反馈 | 已完成 | `src/game/combat/CombatSystem.ts:1091-1094`；`src/game/vfx/CombatEffects.ts:186-194,1195-1199`；`src/game/scenes/Scenes.ts:163` | 双职业破势事件测试；赫尔浏览器断言中央 toast 不再重复“架势崩解” | [赫尔破势与处决](sword-execution-BDL9R5D5.jpg)；普通怪物见 M9 的 J6 拼图 | 无 |
+| 法师普攻依次集火 / 霜 / 雷星印 | 已完成 | `src/game/combat/CombatSystem.ts:58-68,1140-1147`；`src/ui/HUD.tsx:62-66` | `mage normals publish their actual fire, frost and lightning marks, then inject all three into the paid cast` | [星印前后 HUD](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M8/mage-marks-DFu4KlMd-to-BDL9R5D5.jpg)、[数据](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M8/mage-marks-BDL9R5D5.json) | 无；HUD 只读真实 `mageMarks`，不是按截图假填 |
+| 满印注入与受击中断返还 | 已完成 | `src/game/combat/CombatSystem.ts:637-639,691-702` | 同一测试验证真实付费施法消耗三印、未释放时被中断返还三印 | [注入实际装配“引炉柱”](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M8/mage-infusion-BDL9R5D5.jpg) | 无；不同存档的已装技能名来自真实装配，不写死“灯芯火” |
+| 双职业共享赚取的 Boss 处决窗口 | 已完成（赫尔） | `src/game/combat/CombatSystem.ts:484-494,819-827`；`src/game/vfx/CombatEffects.ts:218-230` | `both classes use the same earned boss window but keep their own real execution presentation` | [法师实机](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M8/mage-execution-BDL9R5D5.jpg)、[剑士实机](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M8/sword-execution-BDL9R5D5.jpg)、[法师事件](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M8/mage-execution-BDL9R5D5.json) | 其他 Boss 未逐一做处决专项实机 |
+| Boss 当前起势招式与换相优先级 | 部分完成 | `src/ui/bossReadout.ts:4-12`；`src/game/Runtime.ts:204-210,250` | `boss readout names the actual transition and committed startup without hiding a real opening`；赫尔 Chrome 逐招断言 | [起势前后](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M8/boss-startup-DFu4KlMd-to-BDL9R5D5.jpg)、[换相前后](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M8/boss-transition-DFu4KlMd-to-BDL9R5D5.jpg) | 赫尔已完整验证；其他 Boss 的专属方向提示仍优先，未逐一重拍 |
+| 破势改为世界坐标的短反馈 | 已完成 | `src/game/combat/CombatSystem.ts:1091-1094`；`src/game/vfx/CombatEffects.ts:186-194,1195-1199`；`src/game/scenes/Scenes.ts:163` | 双职业破势事件测试；赫尔浏览器断言中央 toast 不再重复“架势崩解” | [赫尔破势与处决](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M8/sword-execution-BDL9R5D5.jpg)；普通怪物见 M9 的 J6 拼图 | 无 |
 
 ### 实机结果摘要
 
@@ -128,12 +128,12 @@ M7 的键位、波次与手感测试变更登记在 M7 报告；M9 没有旧测�
 
 | 路径 | 招式 / 场景 | 构建 |
 |---|---|---|
-| [mage-marks-DFu4KlMd-to-BDL9R5D5.jpg](mage-marks-DFu4KlMd-to-BDL9R5D5.jpg) | 法师 HUD：无元素读数 → 火 / 霜 / 雷满印 | `DFu4KlMd → BDL9R5D5` |
-| [boss-startup-DFu4KlMd-to-BDL9R5D5.jpg](boss-startup-DFu4KlMd-to-BDL9R5D5.jpg) | 赫尔“断木三连”起势：第一誓相 → 当前招式名 | `DFu4KlMd → BDL9R5D5` |
-| [boss-transition-DFu4KlMd-to-BDL9R5D5.jpg](boss-transition-DFu4KlMd-to-BDL9R5D5.jpg) | 赫尔换相读数 | `DFu4KlMd → BDL9R5D5` |
-| [mage-infusion-BDL9R5D5.jpg](mage-infusion-BDL9R5D5.jpg) | 满印注入实际装配“引炉柱” | `BDL9R5D5` |
-| [mage-execution-BDL9R5D5.jpg](mage-execution-BDL9R5D5.jpg) | 法师“星锁破誓”真实命中 | `BDL9R5D5` |
-| [sword-execution-BDL9R5D5.jpg](sword-execution-BDL9R5D5.jpg) | 剑士“破誓处决”真实命中 | `BDL9R5D5` |
+| [mage-marks-DFu4KlMd-to-BDL9R5D5.jpg](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M8/mage-marks-DFu4KlMd-to-BDL9R5D5.jpg) | 法师 HUD：无元素读数 → 火 / 霜 / 雷满印 | `DFu4KlMd → BDL9R5D5` |
+| [boss-startup-DFu4KlMd-to-BDL9R5D5.jpg](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M8/boss-startup-DFu4KlMd-to-BDL9R5D5.jpg) | 赫尔“断木三连”起势：第一誓相 → 当前招式名 | `DFu4KlMd → BDL9R5D5` |
+| [boss-transition-DFu4KlMd-to-BDL9R5D5.jpg](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M8/boss-transition-DFu4KlMd-to-BDL9R5D5.jpg) | 赫尔换相读数 | `DFu4KlMd → BDL9R5D5` |
+| [mage-infusion-BDL9R5D5.jpg](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M8/mage-infusion-BDL9R5D5.jpg) | 满印注入实际装配“引炉柱” | `BDL9R5D5` |
+| [mage-execution-BDL9R5D5.jpg](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M8/mage-execution-BDL9R5D5.jpg) | 法师“星锁破誓”真实命中 | `BDL9R5D5` |
+| [sword-execution-BDL9R5D5.jpg](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M8/sword-execution-BDL9R5D5.jpg) | 剑士“破誓处决”真实命中 | `BDL9R5D5` |
 
 所有报告图片均为 JPEG 且小于 2 MB；原始浏览器事件与性能日志保留在本地 `work/reference-optimization/`，不提交浏览器存档、缓存或录像。
 
@@ -141,7 +141,7 @@ M7 的键位、波次与手感测试变更登记在 M7 报告；M9 没有旧测�
 
 最终整合构建为 `Ct4Zzz4K`。法师星印仍依次得到火 / 霜 / 雷，并注入真实装配的“引炉柱”；法师赫尔路线在真实破势后先进入 144 范围再按 J，33.65 秒开始“星锁破誓”，33.783 秒以 `beam / lightning` 命中 254。剑士赫尔路线为 `victory`，覆盖两阶段、起势、破势、处决及新增动作资源；三者均无页面错误。
 
-- [最终法师处决截图](mage-execution-Ct4Zzz4K.jpg)与[完整事件记录](mage-execution-Ct4Zzz4K.json)
-- [整合浏览器与性能摘要](../M9/integration-Ct4Zzz4K.json)
+- [最终法师处决截图](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M8/mage-execution-Ct4Zzz4K.jpg)与[完整事件记录](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M8/mage-execution-Ct4Zzz4K.json)
+- [整合浏览器与性能摘要](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/M9/integration-Ct4Zzz4K.json)
 - 初次整合后的法师自动路线曾因破势后距离过远而未处决；最终只修正本地浏览器驱动的接近与输入优先级，没有改 Boss 血量、破势状态或处决判定。
 - 最终完整套件为 731 失败 / 475 通过 / 5 跳过；与 `origin/main` 的 67f4925 基线按具体测试名比较，新增失败为 0。旧段的 744 失败是整合前历史结果。

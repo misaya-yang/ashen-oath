@@ -26,7 +26,7 @@
 
 ## 画面未降级的实拍对照
 
-[守卫移动前后逐帧对照（上改前、下改后）](walk-frames.webp)。同一普通 D 键输入在 +64、128、192、256、320 ms 采样，180×166 角色画面裁剪全部五对 RGB 像素完全相同。为对齐动作使用受控时钟，**这项只核验画面，不能用来算 FPS**。原始像素 SHA 与角色/精灵位置在 measurements.json；重现脚本为 tests/v3/actor-pose-parity-browser.py。
+[守卫移动前后逐帧对照（上改前、下改后）](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/agy-frame-pacing/walk-frames.webp)。同一普通 D 键输入在 +64、128、192、256、320 ms 采样，180×166 角色画面裁剪全部五对 RGB 像素完全相同。为对齐动作使用受控时钟，**这项只核验画面，不能用来算 FPS**。原始像素 SHA 与角色/精灵位置在 measurements.json；重现脚本为 tests/v3/actor-pose-parity-browser.py。
 
 ## 改动与约束
 
@@ -35,4 +35,4 @@
 - 模拟时钟测试（不是 FPS 实测）：88 ms 对应 5 步 + 28% 插值，下一次 12 ms 恰好再走 1 步；长停顿也不突破五步上限。60/90/120/144 Hz 的规则回放，各十秒均为 600 个逻辑步。120/144 Hz 未作硬件实测。
 - 在两套独立工作树运行了完整 v2：均为 401 通过、732 失败、5 跳过；按文件名、测试名、状态和异常首行逐项比较，无新增、消失或变化的失败。旧套件**不是全绿**。显示时钟及 M9 精确检查 8/8 通过。
 
-[逐轮数据、构建 SHA、排序计数及无效预跑说明](measurements.json)。重现时先为两个构建提供相同 assets，自各自根 URL 启动。普通帧率用 `tests/v3/vault-performance-browser.py --chromium <Chrome路径> --url <构建URL> --output <目录>`；单独统计排序用 `tests/v3/actor-depth-browser.py --chromium <Chrome路径> --url <构建URL> --output <文件.json>`。后者仅通过 CDP 找到真实显示列表，包装后转调原方法；不写入战斗状态。
+[逐轮数据、构建 SHA、排序计数及无效预跑说明](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/agy-frame-pacing/measurements.json)。重现时先为两个构建提供相同 assets，自各自根 URL 启动。普通帧率用 `tests/v3/vault-performance-browser.py --chromium <Chrome路径> --url <构建URL> --output <目录>`；单独统计排序用 `tests/v3/actor-depth-browser.py --chromium <Chrome路径> --url <构建URL> --output <文件.json>`。后者仅通过 CDP 找到真实显示列表，包装后转调原方法；不写入战斗状态。

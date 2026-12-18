@@ -25,8 +25,8 @@
 
 额外的独立逐格测试解码真实美术透明度：3,200 个输入组合覆盖双向朝向、小数缩放、同一帧换原点和高度，以及 0 / 28% / 38% / 100% 四档阈值。原有食音蛾实录遮挡两项也通过。TypeScript、387 项实际素材校验通过；当时的整套 v3 为 263/263 通过。
 
-[实际 7 帧角色周边画面对照（上改前、下改后）](overlap-frames.webp)：推门前冻结时钟，实际用 D、I 和 J 行走与攻击，固定时钟仅用于对齐截图，不计 FPS。七组的模拟时间、主角位置、遮住主角的人数一致（0、0、1、2、2、1、3）；四组 256×180 RGB 逐像素一致，三组并不完全相同，不能称整帧逐像素一致。另做一次[同一旧构建 A/A 自身复测](pose-reference-repeat.json)，恰好是相同的三组也不完全相同。[改前改后逐张像素 SHA 与差异](pose-parity.json)。
+[实际 7 帧角色周边画面对照（上改前、下改后）](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/agy-wave3/smooth/overlap-frames.webp)：推门前冻结时钟，实际用 D、I 和 J 行走与攻击，固定时钟仅用于对齐截图，不计 FPS。七组的模拟时间、主角位置、遮住主角的人数一致（0、0、1、2、2、1、3）；四组 256×180 RGB 逐像素一致，三组并不完全相同，不能称整帧逐像素一致。另做一次[同一旧构建 A/A 自身复测](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/agy-wave3/smooth/pose-reference-repeat.json)，恰好是相同的三组也不完全相同。[改前改后逐张像素 SHA 与差异](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/agy-wave3/smooth/pose-parity.json)。
 
-[四轮完整帧率与 12 轮回放数据](measurements.json)；[实际姿势输入，gzip JSON](native-pairs.json.gz)。构建哈希及测试外壳分开记录；集成版本的 JS 文件名会不同。
+[四轮完整帧率与 12 轮回放数据](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/agy-wave3/smooth/measurements.json)；[实际姿势输入，gzip JSON](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/agy-wave3/smooth/native-pairs.json.gz)。构建哈希及测试外壳分开记录；集成版本的 JS 文件名会不同。
 
 复测：从 `c557138` 导出旧 `occlusion.ts`，在同一目录放相同 `visibility-data.json`；用项目内 `rolldown {输入.ts} -f iife --platform browser --minify -n oldMask -o old.js`，新文件以 `newMask` 编译。运行 `tests/v3/occlusion-crowd-browser.py --chromium <Chrome> --url <冻结构建> --before-js <old.js> --after-js <new.js> --reuse-corpus <native-pairs.json.gz> --output <目录>` 可重放；去掉 `--reuse-corpus` 即重新实战采样。逐帧截图使用 `tests/v3/occlusion-parity-browser.py --chromium <Chrome> --before <A> --after <B> --output <目录>`。

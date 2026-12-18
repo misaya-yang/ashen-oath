@@ -4,7 +4,7 @@
 
 修复 `04d1bce`：实心活怪不再为遮挡让出透明度，遮到玩家只显示**玩家**的原有轮廓。首领深度遮挡的加强剪影仍在。出生和死亡淡出、技能主动隐身仍走各自的路径。战斗模拟、判定、掉落和存档未改。
 
-[三组相同输入时刻的 Chrome 原生实拍](live-overlap-AB.webp) · [实际渲染器采样](live-overlap.json)
+[三组相同输入时刻的 Chrome 原生实拍](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/round2-solid-foes/live-overlap-AB.webp) · [实际渲染器采样](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/round2-solid-foes/live-overlap.json)
 
 - 干净页面新建守卫→无尽第一波。两版同一串键盘输入，在 5.7 秒中各取 **95 帧、706 个存活且非进场/非隐身的敌人样本**。
 - 修前最低 alpha **0.47**、**76/706** 低于 0.8；修后 **706/706 全是 1**。玩家剪影 35 帧→80 帧。旧版进场/死亡/隐身不计入分母，不把它们当 bug。

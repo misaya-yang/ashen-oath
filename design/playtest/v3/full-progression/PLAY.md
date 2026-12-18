@@ -15,6 +15,6 @@
 
 ## 合并版验收
 
-Air 的 localhost:8080 已核对提供 `GJFezpIq`；已保留旧构建的哈希资源，未改用旧存档键，未部署网络。最终合并版从实际入口通过 [七职业演武](../agy-wave3/jobs-integration.json)、[新旅程首房两波及重载](first-room-integration.json)、[第 1 章旧档交信至第 2 章侧梯与双重载](story-integrated.json)。各专项为 [关卡](stages/REPORT.md)、[等级](level/REPORT.md)、[装备](equipment/REPORT.md)、[模式](modes/REPORT.md)、[NPC](npc/REPORT.md)；音画帧节奏分别有 [音效](../agy-wave3/audio/REPORT.md)、[美术](../agy-wave3/art/REPORT.md)、[流畅性](../agy-wave3/smooth/REPORT.md) 证据。
+Air 的 localhost:8080 已核对提供 `GJFezpIq`；已保留旧构建的哈希资源，未改用旧存档键，未部署网络。最终合并版从实际入口通过 [七职业演武](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/agy-wave3/jobs-integration.json)、[新旅程首房两波及重载](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/full-progression/first-room-integration.json)、[第 1 章旧档交信至第 2 章侧梯与双重载](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/full-progression/story-integrated.json)。各专项为 [关卡](stages/REPORT.md)、[等级](level/REPORT.md)、[装备](equipment/REPORT.md)、[模式](modes/REPORT.md)、[NPC](npc/REPORT.md)；音画帧节奏分别有 [音效](../agy-wave3/audio/REPORT.md)、[美术](../agy-wave3/art/REPORT.md)、[流畅性](../agy-wave3/smooth/REPORT.md) 证据。
 
 V3 305/305；类型、387 个素材及构建通过。全套 v2 仍为原来的 732 个失败，逐用例无新增，不把它称为全套通过。没有声称完整人手通关六章或人工手感达分。

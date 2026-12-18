@@ -1,8 +1,0 @@
-
- RUN  v5.1.2 <project>
-
-
- Test Files  31 passed (31)
-      Tests  233 passed (233)
-   Start at  20:49:37
-   Duration  844ms (tests 48%, import 34%, transform 16%, worker 2%)

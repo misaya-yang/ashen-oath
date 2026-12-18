@@ -10,8 +10,8 @@
 | 沉月水都 · 量潮人竹湾 | 找织沫承接原任务；按选择改靠北泊。首波实为鱼叉手 + 分潮叉手，后援仍见盐盾。叉手同时拉出 2 条预警，实际弹速为 (−254,−68.19)/(−254,+43.57)；不是换名字或重复播放贴图。 |
 | 霜骸边境 · 军医绒枝 | 另访当地旗手，进入山口前壕；清掉霜尸/冲锋者/祭者后实走到包扎点解开白布，库存 0→1 凝烬药，再次按 E 不增。 |
 
-- [三城新面孔](local-residents.jpg) / [三处街景](local-streets.jpg) / [三种现场结果](field-orders.jpg)。
-- 每次存档输入 SHA-256、遇敌、奖励和异常统计见 [灰港](rope.json)、[水都](sounding.json)、[边境](care.json)。三次均为 0 页面异常。截图不作 FPS 或全章通关证明。
+- [三城新面孔](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/district-roads/local-residents.jpg) / [三处街景](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/district-roads/local-streets.jpg) / [三种现场结果](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/district-roads/field-orders.jpg)。
+- 每次存档输入 SHA-256、遇敌、奖励和异常统计见 [灰港](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/district-roads/rope.json)、[水都](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/district-roads/sounding.json)、[边境](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/district-roads/care.json)。三次均为 0 页面异常。截图不作 FPS 或全章通关证明。
 - 四个编制与服务测试覆盖 12 房、同档重开、前后编组经济不变、奖励领取约束。旧测试 30 个普通怪物的常量更新成 34，并显式检查四个名单成员，保留原非 Boss 分类判定。
 - 分开用真实战斗模拟器锁住另外两种对策：炭鬼引爆后向后跑，实测爆心不挪、半径 94、玩家无伤、只清房一次；钉旗盾卒的同一首剑打正面触发格挡，打未转过身的背面不格挡、伤害大于正面的 4 倍。
 - 初次霜骸交互回归发现提示半径与后端交互椭圆不同：边上提示已出现，按 E 却够不着。对齐判定并补“伤药已取”，重跑取药通过。

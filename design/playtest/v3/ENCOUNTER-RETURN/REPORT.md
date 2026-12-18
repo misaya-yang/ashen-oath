@@ -31,4 +31,4 @@ Chrome headless 1280×720，正式本地入口的处理器，独立存档，生�
 
 ## 6. 改前改后拼图
 
-[波次恢复与 NPC 同路径对照](wave-and-witness.webp)；[原生事件与奖励摘要](native.json)。可以用 `uv run --with playwright tests/v4/encounter-return-browser.py --chromium "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --out /tmp/encounter-return <baseline build> <candidate build>` 复现。
+[波次恢复与 NPC 同路径对照](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/ENCOUNTER-RETURN/wave-and-witness.webp)；[原生事件与奖励摘要](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/ENCOUNTER-RETURN/native.json)。可以用 `uv run --with playwright tests/v4/encounter-return-browser.py --chromium "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --out /tmp/encounter-return <baseline build> <candidate build>` 复现。

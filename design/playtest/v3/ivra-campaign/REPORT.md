@@ -28,7 +28,7 @@
 
 ## 5. 实机复核
 
-整合构建 DuZB28fI 已用隔离的 Chrome 上下文完成 [新档实走](../moonrise/captures/ivra.json)、[灰港、沉月、霜境与当地服务](../moonrise/captures/district-services.json)、[首胜交付及驿路](../moonrise/captures/chapters.json)。见 [沿途调查验收](../moonrise/REPORT.md)。下列步骤可供复查。
+整合构建 DuZB28fI 已用隔离的 Chrome 上下文完成 [新档实走](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/ivra.json)、[灰港、沉月、霜境与当地服务](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/district-services.json)、[首胜交付及驿路](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/chapters.json)。见 [沿途调查验收](../moonrise/REPORT.md)。下列步骤可供复查。
 
 1. 新旅程接近守火庭左侧的伊芙拉，或者点击「问伊芙拉」，选择照路去见璃灯，确认路签从玩家所在处画到璃灯脚下。
 2. 载入第一章真实首胜收据，回城后确认伊芙拉提示交付，实际交给璃灯后可从引导选择去灰港。到灰港确认弦生路线与佟叔的锻造、吊索菜单。
@@ -36,4 +36,4 @@
 
 ## 6. 逐帧拼图
 
-模块涉及城镇交互、对话、美术和既有功能入口。[实机关卡引导](../moonrise/captures/town-guide.jpg) · [驻地居民与铁匠](../moonrise/captures/workshops.jpg)。战斗动作见整合报告第 6 节。
+模块涉及城镇交互、对话、美术和既有功能入口。[实机关卡引导](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/town-guide.jpg) · [驻地居民与铁匠](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/moonrise/captures/workshops.jpg)。战斗动作见整合报告第 6 节。

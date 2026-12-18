@@ -19,10 +19,10 @@
 
 ## 证据与复跑
 
-- [桌面名册前后](muster-comparison.webp)：同一角色、同一入口；左旧右新。
-- [触屏前后](touch-comparison.webp)：320×568 选人、568×320 战斗栏；左右截自各自真实页面。
-- [竖屏换飞盾](touch-book.webp)：实际职业书，已装入主栏第一格。
-- [按角色和尺寸的观察记录](observations.json) 包含技能 ID、实际改键、存档来回、危招与冷却。
+- [桌面名册前后](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/sakura-takeover/ui/muster-comparison.webp)：同一角色、同一入口；左旧右新。
+- [触屏前后](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/sakura-takeover/ui/touch-comparison.webp)：320×568 选人、568×320 战斗栏；左右截自各自真实页面。
+- [竖屏换飞盾](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/sakura-takeover/ui/touch-book.webp)：实际职业书，已装入主栏第一格。
+- [按角色和尺寸的观察记录](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/sakura-takeover/ui/observations.json) 包含技能 ID、实际改键、存档来回、危招与冷却。
 - 原始脚本：`tests/v3/field-manual-browser.py`、`tests/v3/combat-hud-browser.py`。使用本机 Chrome 独立 headless 临时 profile；不打开玩家的 Chrome、不读 8080 存档。
 - 锁定构建：改前 `9347ccd`，`game-GJFezpIq.js` / `game-IBCnRLsE.css`；改后 `a985a74`，`game-bm3hZ5vl.js` / `game-CmRbmugl.css`。已有项目画像与图标原样复用，没有增加游戏素材或依赖。
 
