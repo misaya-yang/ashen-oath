@@ -58,13 +58,19 @@ export class Boot extends Phaser.Scene{
    const original=file.onProcessError;
    file.onProcessError=function(){resourceFailed();original.call(this);};
   };
-  const progress=(value:number)=>runtime.setLoading(value);
-  const timeout=window.setTimeout(()=>fail('启动资源长时间未响应，请检查网络后重新读取。'),20000);
+  let timeout:number;
+  const activity=()=>{
+   window.clearTimeout(timeout);
+   if(!this.bootFailed)timeout=window.setTimeout(()=>fail('启动资源长时间未响应，请检查网络后重新读取。'),20_000);
+  };
+  const progress=(value:number)=>{activity();runtime.setLoading(value);};
   const detach=()=>{
    window.clearTimeout(timeout);
+   loader.off('fileprogress',activity);
    loader.off('progress',progress);loader.off('loaderror',resourceFailed);loader.off('addfile',beforeDecode);
    loader.off('complete',detach);this.events.off('shutdown',detach);
   };
+  activity();loader.on('fileprogress',activity);
   loader.on('progress',progress);loader.on('loaderror',resourceFailed);loader.on('addfile',beforeDecode);
   loader.once('complete',detach);this.events.once('shutdown',detach);
   preloadTitleVisuals(this);
@@ -119,11 +125,14 @@ abstract class ExpeditionScene extends Phaser.Scene{
    const original=file.onProcessError;
    file.onProcessError=function(){report(this);original.call(this);};
   };
+  const activity=()=>runtime.transferActivity(scene);
   const progress=(value:number)=>runtime.transferProgress(scene,value);
   const detach=()=>{
+   loader.off('fileprogress',activity);
    loader.off('progress',progress);loader.off('loaderror',report);loader.off('addfile',beforeDecode);
    loader.off('complete',detach);this.events.off('shutdown',detach);
   };
+  loader.on('fileprogress',activity);
   loader.on('progress',progress);loader.on('loaderror',report);loader.on('addfile',beforeDecode);
   loader.once('complete',detach);this.events.once('shutdown',detach);
   const townBodies:Record<string,string>={scribe:'keeper',pilot:'wanderer',standard:'knight'};

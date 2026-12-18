@@ -96,9 +96,17 @@ class Runtime {
  private resetTransfer(){
   clearTimeout(this.transferTimer);this.transferTimer=undefined;this.view.transfer=undefined;
  }
+ // A cold scene can take longer than 20 s. Only time out a stalled download.
+ transferActivity(scene:string){
+  const current=this.view.transfer;
+  if(current?.scene!==scene||current.error)return;
+  clearTimeout(this.transferTimer);
+  this.transferTimer=setTimeout(()=>this.transferFailure(scene,'场景加载超时。返回标题后可重新尝试。'),20_000);
+ }
  transferProgress(scene:string,value:number){
   const current=this.view.transfer,progress=Math.min(99,Math.round(value*100));
   if(current?.scene!==scene||current.error||!Number.isFinite(progress)||progress<=current.progress)return;
+  this.transferActivity(scene);
   this.view.transfer={...current,progress};this.publish();
  }
  transferFailure(scene:string,error:string){
@@ -222,7 +230,7 @@ class Runtime {
   this.transitioning=true;this.pause.add('transition');this.view.interaction=null;
   if(this.view.prologueStep!==undefined){this.pause.remove('prologue');this.view.prologueStep=undefined;}
   this.view.transfer={scene:key,label:this.transferLabel(key),progress:0};
-  this.transferTimer=setTimeout(()=>this.transferFailure(key,'场景加载超时。返回标题后可重新尝试。'),20_000);
+  this.transferActivity(key);
   this.clearPanels(throughDoor);this.timings.transitions++;this.navigation?.(key);this.publish();
  }
  quit(){this.sceneBridge?.checkpoint();if(this.training){if(this.returnCampaign)this.useCampaign(this.returnCampaign);else{this.unsubscribeCampaign?.();this.unsubscribeCampaign=null;this.campaign=null;}this.returnCampaign=null;this.training=false;this.practiceLightChain=false;}this.campaign?.save();this.clearPanels();this.view.hasSave=Campaign.hasSave();this.view.screen='title';this.navigate('Title');}

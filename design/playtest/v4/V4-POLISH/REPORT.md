@@ -164,3 +164,13 @@ build/app/load-WQZVPi0A.js           1,814.65 kB │ gzip: 491.31 kB
 | 幽影刺客 | [连突](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v4/V4-POLISH/compare-assassin.jpg) | [变向](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v4/V4-POLISH/D0vy2mfc-assassin-1o.jpg) |
 | 元素魔导士 | [蓄力光束](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v4/V4-POLISH/compare-elementalist.jpg) | [技能书](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v4/V4-POLISH/D0vy2mfc-elementalist-book.jpg) |
 | 触屏 | [赫尔战预警](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v4/V4-POLISH/D0vy2mfc-herl-phone-start.jpg) | [援护冷却](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v4/V4-POLISH/D0vy2mfc-guardian-phone-assist.jpg) · [印记](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v4/V4-POLISH/D0vy2mfc-guardian-phone-runes.jpg) |
+
+## 2026-12-18 发布补验
+
+本次战斗、结算、七职业平衡和 B 类采集调整见[连招与再战记录](../V4-CHAIN/REPORT.md)。按要求已清理录屏、截图、逐帧图片、临时浏览器数据和测试输出，保留文字记录与正式回归测试。
+
+Sites 第 12 版冷启动实测，序章进入第 18 至 21 秒浏览器已完成的资源请求数从 42 增到 46，但原有整场 20 秒超时会中止加载。启动和转场现按下载活动计时，连续 20 秒没有进展仍提示失败。没有改战斗参数、存档键或写入时机。
+
+- 独立 Playwright 无头程序加载本地正式构建 `game-1BX068N6.js`。将序章两张贴图分别延后 13 和 26 秒，26.22 秒进入林径劫灯，D 前进后连按两次 U，命中两次各 33，WebGL 和音频运行正常。
+- 单独卡住最后一张贴图，20.64 秒显示超时。新档未落盘，点击返回标题成功。两次均无页面异常。
+- 增加两项转场回归，验证慢速载入、跨场进度、超时后迟到的场景通知和旧存档保护，未改现有 A、B 类断言。类型检查、417 项资产检查、构建和 v3/v4 共 624 项通过。v2 与开工前逐项一致，396 通过、737 失败、5 跳过。
