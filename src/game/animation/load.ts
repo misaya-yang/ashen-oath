@@ -11,9 +11,33 @@ import {prepareSwordTrimRaster} from './swordTrimRaster';
 
 export interface Atlas {layout:number[];grips:number[][];tips:number[][]}
 export const motions:Readonly<Record<string,Atlas>>=motionData;
-interface LoadEntry {consumer:string;key:string;path:string;kind:string;frameWidth?:number;frameHeight?:number;frames?:number}
+interface LoadEntry {consumer:string;key:string;path:string;bytes:number;delivery?:string;kind:string;frameWidth?:number;frameHeight?:number;frames?:number}
 interface AssetList {files:LoadEntry[]}
 const manifestKey='ashen-v2-assets';
+/** The boot manifest is already resident before any expedition. Count bytes
+ * received, including partial atlas downloads, not one vote per file. */
+export function sceneDownload(scene:Phaser.Scene,report:(fraction:number)=>void){
+  const manifest=scene.cache.json.get(manifestKey) as AssetList;
+  const sizes=new Map(manifest.files.map(f=>[f.path,f.bytes]));
+  const files=new Map<Phaser.Loader.File,{size:number;received:number}>();
+  let total=0,received=0;
+  const add=(_key:string,_type:string,_loader:Phaser.Loader.LoaderPlugin,file:Phaser.Loader.File)=>{
+    const size=sizes.get(String(file.url))??1;
+    files.set(file,{size,received:0});total+=size;
+  };
+  const update=(file:Phaser.Loader.File,fraction:number)=>{
+    const item=files.get(file);
+    if(!item||!Number.isFinite(fraction))return;
+    const next=Math.min(1,fraction)*item.size;
+    if(next<=item.received)return;
+    received+=next-item.received;item.received=next;
+    report(received/total);
+  };
+  const finish=(file:Phaser.Loader.File)=>update(file,1);
+  const loader=scene.load;
+  loader.on('addfile',add);loader.on('fileprogress',update);loader.on('load',finish);
+  return ()=>{loader.off('addfile',add);loader.off('fileprogress',update);loader.off('load',finish);};
+}
 const manifestPending=new WeakSet<Phaser.Loader.LoaderPlugin>();
 const trimPending=new WeakSet<Phaser.Loader.LoaderPlugin>();
 const firstReceiver='stage:light:d_rootcourt_path';
@@ -29,8 +53,8 @@ function queueOriginal(scene:Phaser.Scene,data:AssetList,keep:(key:string)=>bool
   for(const e of data.files){
     if(e.consumer!=='phaser'||!keep(e.key)||scene.textures.exists(e.key))continue;
     if(e.kind==='spritesheet'&&e.frameWidth&&e.frameHeight&&e.frames){
-      scene.load.spritesheet(e.key,e.path,{frameWidth:e.frameWidth,frameHeight:e.frameHeight,endFrame:e.frames-1});
-    }else scene.load.image(e.key,e.path);
+      scene.load.spritesheet(e.key,e.delivery??e.path,{frameWidth:e.frameWidth,frameHeight:e.frameHeight,endFrame:e.frames-1});
+    }else scene.load.image(e.key,e.delivery??e.path);
   }
 }
 function queueSwordTrim(scene:Phaser.Scene,data:AssetList):void{
@@ -73,7 +97,10 @@ function queueSwordTrim(scene:Phaser.Scene,data:AssetList):void{
   // Add/ProcessError hooks must already be attached when atlas queues each ImageFile.
   loader.once('complete',clear);scene.events.once('shutdown',clear);
   loader.on('loaderror',onError);loader.on('addfile',onAdd);
-  for(const page of pages)loader.atlas(page.key,page.image,page.atlas);
+  for(const page of pages){
+    const copy=data.files.find(f=>f.key===page.key)?.delivery;
+    loader.atlas(page.key,copy??page.image,page.atlas);
+  }
 }
 function queue(scene:Phaser.Scene,keep:(key:string)=>boolean):void{
   const files=(data:AssetList)=>{
@@ -92,7 +119,7 @@ function queue(scene:Phaser.Scene,keep:(key:string)=>boolean):void{
     scene.load.json(manifestKey,'assets/manifest-v2.json');
   }
 }
-const titleBackdropKeys=new Set(['bg:title','bg:sanctuary']);
+const titleBackdropKeys=new Set(['bg:sanctuary']);
 /** Title and the character picker do not need the expedition texture catalogue. */
 export function preloadTitleVisuals(scene:Phaser.Scene):void{queue(scene,key=>titleBackdropKeys.has(key));}
 export function preloadVisuals(scene:Phaser.Scene):void{queue(scene,key=>!isActorBound(key)&&!roomTextures.has(key));}
@@ -122,10 +149,8 @@ export interface SceneTextureScope {
   props?:readonly string[];
   includeConfluence?:boolean;
 }
-const CORE_PROPS=new Set([
-  'prop:root','prop:column','prop:grave','prop:fence','prop:waterside','prop:banner',
-  'prop:grace','prop:vault-portal-open','prop:vault-notice-board','prop:vault-votive',
-]);
+const CORE_PROPS=['prop:vault-portal-open','prop:vault-votive'];
+const SURFACE_PROPS=['prop:root','prop:column','prop:grave','prop:fence','prop:waterside','prop:banner','prop:grace'];
 const COMBAT_ONLY_PROPS=new Set([
   'prop:vault-portal-locked','prop:vault-chest','prop:vault-chest-open','prop:vault-relic','prop:survey-arch',
 ]);
@@ -133,6 +158,13 @@ const COMBAT_VFX_VAULT=[
   'vault:brush','vault:omens','vault:projectiles','vault:cast-and-quake',
   'vault:crescendo','vault:apparitions','vault:invocations',
 ] as const;
+/** Warm only the sheets used by every class on a combat route. */
+export function combatPreloads(scene:Phaser.Scene){
+  const manifest=scene.cache.json.get(manifestKey) as AssetList;
+  const wanted=new Set<string>(['spell:ink',...COMBAT_VFX_VAULT]);
+  return manifest.files.filter(f=>wanted.has(f.key)&&!scene.textures.exists(f.key))
+    .map(f=>f.delivery??f.path);
+}
 const VAULT_SCENERY_BASE=['vault:paving','vault:arch','vault:reliquary','vault:gargoyle','vault:pier'] as const;
 const VAULT_BOSS_IDS=new Set(['vault-castellan','vault-choirmaster','vault-beast']);
 const VAULT_SPECIALIST_IDS=new Set(['vault-summoner','vault-bombardier']);
@@ -197,8 +229,13 @@ export function preloadCombatActors(scene:Phaser.Scene,job:ClassId,enemies:reado
   for(const key of roomKeep)keep.add(key);
   if(roomSceneId===VAULT_ROOM){
     keep.add(scope.panorama?'vault:'+scope.panorama:'vault:nave');
-    for(const key of VAULT_SCENERY_BASE)keep.add(key);
+    for(const key of VAULT_SCENERY_BASE){
+      if(scope.panorama&&(key==='vault:arch'||key==='vault:reliquary'))continue;
+      keep.add(key);
+    }
   }else{
+    for(const key of SURFACE_PROPS)keep.add(key);
+    if(!combat)keep.add('prop:vault-notice-board');
     if(scope.regionKey&&!painting)keep.add('bg:'+scope.regionKey);
     if(scope.floorKey&&!painting&&!['greyharbor','moonquay','frostwatch'].includes(scope.regionKey??''))keep.add('floor:'+scope.floorKey);
   }

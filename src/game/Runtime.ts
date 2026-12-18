@@ -1,5 +1,5 @@
 import type {RewardChime} from './audio/MenuChimes';
-import {PROLOGUE_RESCUE_DIALOGUE} from '../data/prologue';
+import {PROLOGUE_DUNGEON_ID,PROLOGUE_RESCUE_DIALOGUE} from '../data/prologue';
 import {campaignWaybill} from '../domain/lamplighter';
 import {newWeaveMilestones} from '../data/artWeaveRules';
 import type {BellTone} from '../data/bellScore';
@@ -21,7 +21,7 @@ export type PanelKind = 'pause'|'skills'|'inventory'|'gear'|'dialogue'|'journal'
 export interface Panel {id:number;kind:PanelKind;subject?:string}
 export interface Interaction {kind:'npc'|'board'|'inn'|'gate'|'object'|'door'|'back';id:string;name:string;x:number;y:number;open?:boolean;entryRequiresUse?:true}
 export type ImprintCue={id:'pursuit'|'counter';until:number};
-export interface SceneTransfer {scene:string;label:string;progress:number;error?:string}
+export interface SceneTransfer {scene:string;label:string;progress:number;region?:string;room?:string;error?:string}
 export interface UiState {
  revision:number;screen:'loading'|'title'|'play'|'map'|'results';campaign:CampaignState|null;mapFocus?:string;
  combat:CombatSnapshot|null;panels:Panel[];interaction:Interaction|null;training:boolean;prologueStep?:number;
@@ -45,6 +45,7 @@ class Runtime {
  combat:CombatPort|null=null;
  readonly pause=new PauseReasons();
  sceneBridge:SceneBridge|null=null;
+ combatPreloads:readonly string[]=[];
  resultChime?:(kind:RewardChime)=>void;
  sceneName='Boot';training=false;practiceDrill=false;practiceLightChain=false;transitioning=false;isVaultSession=false;
  private returnCampaign:Campaign|null=null;
@@ -120,6 +121,16 @@ class Runtime {
   if(key==='Town')return this.campaign?.currentTown().name??'城镇';
   if(key==='Dungeon')return this.campaign?.currentRoom()?.name??'远征';
   return ({WorldMap:'舆图',Results:'战报',Training:'演武场',Title:'标题'} as Record<string,string>)[key]??'下一场景';
+ }
+ private transferRoute(key:string){
+  if(key!=='Dungeon'||!this.campaign)return;
+  const run=this.campaign.state.run,dungeon=this.campaign.currentDungeon();
+  if(!dungeon||!run)return;
+  if(run.delve&&run.delve.mode!=='endless'){
+   const index=dungeon.rooms.findIndex(room=>room.key===run.room);
+   if(index>=0)return {region:dungeon.name,room:`${index+1} / ${dungeon.rooms.length}`};
+  }
+  return {region:run.dungeon===PROLOGUE_DUNGEON_ID?'序章':dungeon.name};
  }
 
  private firstGroundLesson(){
@@ -229,7 +240,7 @@ class Runtime {
   if(key!=='WorldMap')this.view.mapFocus=undefined;
   this.transitioning=true;this.pause.add('transition');this.view.interaction=null;
   if(this.view.prologueStep!==undefined){this.pause.remove('prologue');this.view.prologueStep=undefined;}
-  this.view.transfer={scene:key,label:this.transferLabel(key),progress:0};
+  this.view.transfer={scene:key,label:this.transferLabel(key),progress:0,...this.transferRoute(key)};
   this.transferActivity(key);
   this.clearPanels(throughDoor);this.timings.transitions++;this.navigation?.(key);this.publish();
  }

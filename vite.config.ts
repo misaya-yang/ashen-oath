@@ -19,7 +19,15 @@ function projectAssets(): Plugin {
   res.setHeader('Content-Type', mimes[extname(file)] || 'application/octet-stream');
   res.setHeader('Cache-Control', 'no-cache'); createReadStream(file).pipe(res);
  };
- return { name:'ashen-canonical-assets', configureServer(server){server.middlewares.use(serve);}, configurePreviewServer(server){server.middlewares.use(serve);} };
+ return { name:'ashen-canonical-assets',
+   transformIndexHtml(_html,ctx){
+     if(!ctx.filename.endsWith('/index.html'))return;
+     // Keep the canonical URLs used by Phaser XHR in both preview and Sites.
+     return [{
+       tag:'link',attrs:{rel:'preload',as:'fetch',crossorigin:'anonymous',href:'assets/manifest-v2.json'},injectTo:'head',
+     }];
+   },
+   configureServer(server){server.middlewares.use(serve);}, configurePreviewServer(server){server.middlewares.use(serve);} };
 }
 export default defineConfig({ plugins:[react(),projectAssets()], base:'./', publicDir:false,
  build:{outDir:'build',assetsDir:'app',sourcemap:false,chunkSizeWarningLimit:2000,rollupOptions:{input:{game:'index.html',motion:'animation-preview.html'}}},

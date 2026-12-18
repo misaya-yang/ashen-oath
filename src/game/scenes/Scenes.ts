@@ -12,7 +12,7 @@ import {FirstRoomThreshold} from './firstRoomThreshold';
 import {LightChainPractice,lightChainSpawns} from './lightChainPractice';
 import {runtime,type Interaction} from '../Runtime';
 import {isSwordTrimPage} from '../animation/swordTrim';
-import {isOptionalRoomPainting} from '../animation/load';
+import {combatPreloads,isOptionalRoomPainting,sceneDownload} from '../animation/load';
 import {CombatSystem} from '../combat';
 import {executionTarget} from '../combat/execution';
 import {CombatCues} from '../vfx/CombatCues';
@@ -78,9 +78,13 @@ export class Boot extends Phaser.Scene{
  create(){if(this.bootFailed)return;registerClips(this);runtime.setLoading(1);this.scene.start('Title');}
 }
 export class Title extends Phaser.Scene{
- private back?:Backdrop;
  constructor(){super('Title');}
- create(){releaseActorTextures(this);this.back=new Backdrop(this,'sanctuary',1280);this.add.rectangle(0,0,1280,720,0x08111a,.32).setOrigin(0);runtime.bindCombat(null);runtime.attachScene('Title',key=>this.scene.start(key));runtime.setScreen('title');this.events.once(Phaser.Scenes.Events.SHUTDOWN,()=>this.back?.destroy());}
+ // The opaque title painting and the travel illustration are rendered by the UI.
+ create(){
+  releaseActorTextures(this);this.cameras.main.setBackgroundColor('#09111b');
+  runtime.combatPreloads=combatPreloads(this);
+  runtime.bindCombat(null);runtime.attachScene('Title',key=>this.scene.start(key));runtime.setScreen('title');
+ }
 }
 export class WorldMapScene extends Phaser.Scene{
  constructor(){super('WorldMap');}
@@ -126,14 +130,14 @@ abstract class ExpeditionScene extends Phaser.Scene{
    file.onProcessError=function(){report(this);original.call(this);};
   };
   const activity=()=>runtime.transferActivity(scene);
-  const progress=(value:number)=>runtime.transferProgress(scene,value);
+  const stopMeasuring=sceneDownload(this,value=>runtime.transferProgress(scene,value));
   const detach=()=>{
-   loader.off('fileprogress',activity);
-   loader.off('progress',progress);loader.off('loaderror',report);loader.off('addfile',beforeDecode);
+   stopMeasuring();loader.off('fileprogress',activity);loader.off('load',activity);
+   loader.off('loaderror',report);loader.off('addfile',beforeDecode);
    loader.off('complete',detach);this.events.off('shutdown',detach);
   };
-  loader.on('fileprogress',activity);
-  loader.on('progress',progress);loader.on('loaderror',report);loader.on('addfile',beforeDecode);
+  loader.on('fileprogress',activity);loader.on('load',activity);
+  loader.on('loaderror',report);loader.on('addfile',beforeDecode);
   loader.once('complete',detach);this.events.once('shutdown',detach);
   const townBodies:Record<string,string>={scribe:'keeper',pilot:'wanderer',standard:'knight'};
   const scopeNpcs:string[]=[];
