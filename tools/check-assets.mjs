@@ -4,6 +4,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import {deliveryFor} from './pack-delivery.mjs';
+import {musterCopy} from './pack-muster.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const file = name => readFileSync(resolve(root, name));
@@ -289,6 +290,12 @@ function inventory(){
   // Keep all authoring checks and visibility hashes on the originals. A change
   // to a source invalidates the transport filename, even with --write.
   for(const original of [...manifest.files]){
+    const preview=musterCopy(original);
+    if(preview){
+      const thumb=add('ui','muster:'+original.key,preview.path);
+      assert.deepEqual([thumb.width,thumb.height],[preview.width,preview.height],original.key+' 选角预览尺寸不匹配');
+      thumb.sourceSha256=original.sha256;
+    }
     const delivery=deliveryFor(original);
     if(!delivery)continue;
     const copy=add('transport','transport:'+original.key,delivery.path);

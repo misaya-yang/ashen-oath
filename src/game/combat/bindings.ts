@@ -16,7 +16,7 @@ export const BINDINGS={
 } as const;
 export type Control=keyof typeof BINDINGS;
 export const skillControls=['slot0','slot1','slot2','slot3','slot4',...auxiliaryControls] as const;
-export const remappable=['left','right','up','down','light','jump','dodge','parry','heal',...skillControls,'interact','inventory','skills','reset'] as const;
+export const remappable=['left','right','up','down','light','jump','dodge','parry','heal',...skillControls,'interact','inventory','skills','reset','quickItem','assist'] as const;
 export type KeyboardControl=typeof remappable[number];
 const storageKey='ashen_oath_controls_v3';
 const keyboardCode=(code:string)=>/^(Key[A-Z]|Digit[0-9]|ShiftLeft|ShiftRight|Space|Arrow(Up|Down|Left|Right)|Enter|Backspace)$/.test(code);
@@ -193,9 +193,13 @@ export class InputController {
     const used=this.reverse.get(code);
     // Right Shift is a convenience alias, not an exclusive reservation. A
     // player may bind it separately without losing their left-side dodge.
-    if(used&&used!==c&&!(code==='ShiftRight'&&this.pairedShift&&used==='dodge'))return false;
+    // A legacy H/R binding takes priority over a newly added utility default.
+    // Swap into the vacated key, but never silently move an explicit choice.
+    const swap=(used==='assist'||used==='quickItem')&&used!==c&&!this.override[used]?used:undefined;
+    if(used&&used!==c&&!swap&&!(code==='ShiftRight'&&this.pairedShift&&used==='dodge'))return false;
     if(persist)this.clear();
     const next={...this.override};
+    if(swap)next[swap]=this.keyboardFor(c);
     // Keep explicitly chosen defaults, too. Otherwise a later migration
     // could silently change a player's deliberate choice.
     next[c]=code;this.restoreKeyboard(next);

@@ -131,12 +131,13 @@ export function CombatHotbar({view,touch=false}:{view:UiState;touch?:boolean}){
      readoutLabel={isFreeRecast?'二段':readout?.label} description={description} laneMark={hint?.mark}
      touch={touch} fastTouch={combatTouch&&!!(skill||bloodMoon)} bloodMoon={bloodMoon}/>;
  };
+ const vial=keyboardLabel('quickItem',runtime.input),support=keyboardLabel('assist',runtime.input);
  return <div className={'hotbar'+(touch?' touch-hotbar':'')+(secondaryBar.length?' has-auxiliary':'')}>
   <button className="flask-slot" onClick={()=>runtime.heal()} aria-label="使用圣露瓶"><kbd>{keyLabel(runtime.input?.keyboardFor('heal')??'KeyQ')}</kbd><img src="assets/icon-flask.webp" alt=""/><b>{p.flasks} / {s.maxFlasks}</b></button>
-  {(s.inventory[s.quickItem||'ember_vial']||0)>0&&<button type="button" className="flask-slot quick-vial" aria-label="使用快捷药水" onClick={()=>runtime.input?.trigger('quickItem')} title="快捷药水 (R)"><kbd>R</kbd><img className="vial-icon" src="assets/icon-flask.webp" alt=""/><b>×{s.inventory[s.quickItem||'ember_vial']}</b></button>}
+  {(s.inventory[s.quickItem||'ember_vial']||0)>0&&<button type="button" className="flask-slot quick-vial" aria-label="使用快捷药水" onClick={()=>runtime.input?.trigger('quickItem')} title={'快捷药水 ('+vial+')'}><kbd>{vial}</kbd><img className="vial-icon" src="assets/icon-flask.webp" alt=""/><b>×{s.inventory[s.quickItem||'ember_vial']}</b></button>}
   <span className="hotbar-divider"/>
   {mainBar.map(renderSlot)}
-  {s.assistJob&&<button type="button" className="hot-slot assist-slot" aria-label="传火援护" onClick={()=>runtime.input?.trigger('assist')} disabled={(view.combat?.assistCooldown??0)>0} title={`传火援护 · ${ASSIST_SKILLS[s.assistJob].name} (H)`}  ><kbd>H</kbd><i aria-hidden="true">✦</i><span style={{fontSize:10,lineHeight:1.1}}>{(view.combat?.assistCooldown??0)>0?`${Math.ceil(view.combat!.assistCooldown!)}s`:touch?'援护':ASSIST_SKILLS[s.assistJob].name.slice(0,2)}</span></button>}
+  {s.assistJob&&<button type="button" className="hot-slot assist-slot" aria-label="传火援护" onClick={()=>runtime.input?.trigger('assist')} disabled={(view.combat?.assistCooldown??0)>0} title={`传火援护 · ${ASSIST_SKILLS[s.assistJob].name} (${support})`}><kbd>{support}</kbd><i aria-hidden="true">✦</i><span style={{fontSize:10,lineHeight:1.1}}>{(view.combat?.assistCooldown??0)>0?`${Math.ceil(view.combat!.assistCooldown!)}s`:touch?'援护':ASSIST_SKILLS[s.assistJob].name.slice(0,2)}</span></button>}
   {secondaryBar.length>0&&<div className="auxiliary-hotbar" role="group" aria-label="副栏招式">
     {!touch&&<span className="auxiliary-hotbar-label">副栏招式</span>}
     {secondaryBar.map(renderSlot)}

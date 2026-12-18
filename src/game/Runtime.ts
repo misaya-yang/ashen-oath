@@ -492,7 +492,7 @@ class Runtime {
     if(ok)this.toast('使用了 '+item.name);
    }
   }else if(command==='assist'&&this.combat){
-   if(!this.combat.triggerAssist?.())this.toast(this.campaign?.state.assistJob?'援护冷却中或当前不可释放':'可在教头处指定传火援护伙伴（按 H 召唤）');
+   if(!this.combat.triggerAssist?.())this.toast(this.campaign?.state.assistJob?'援护冷却中或当前不可释放':'可在教头处指定传火援护伙伴（按 '+keyboardLabel('assist',this.input)+' 召唤）');
   }
  };
 }

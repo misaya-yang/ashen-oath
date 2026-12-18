@@ -16,6 +16,9 @@
 @media(pointer:coarse) {
  .game-fullscreen-control button {min-height:44px;min-width:44px}
 }
+@media(pointer:coarse) and (orientation:landscape) {
+ body:has(.touch-controls):has(.hud[data-battle]) .game-fullscreen-control{top:max(65px,20vh);right:max(8px,env(safe-area-inset-right))}
+}
 
 /* Apply the same artwork to the entire game shell in windowed/embedded and
    fullscreen layouts. Avoid a heavy shadow swallowing the first 150 px. */

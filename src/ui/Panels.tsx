@@ -277,7 +277,7 @@ function Dialogue({id,view}:{id:string;view:UiState}){
     {destination&&<button className="primary" data-chapter-travel={destination.id} onClick={()=>runtime.followChapter(destination.id)}>前往{content.towns[destination.town].name} · 找{townResidentName(destination.town,destination.host)}</button>}
     {n.shop&&<button onClick={()=>runtime.openPanel('shop',id)}>{id==='smith'?'锻造与装备':'交易'}</button>}
     {id==='smith'&&<button className="primary" onClick={()=>runtime.openPanel('gear')}>打开契印锻造工坊</button>}
-    {id==='mentor'&&<><button onClick={()=>runtime.openPanel('skills')}>研习传承</button><button onClick={()=>runtime.openPanel('classes')}>切换职业</button><button onClick={()=>runtime.startTraining(s.classId,false,s.profession)}>独立演武场</button><div style={{width:'100%',marginTop:6,fontSize:12}}><label style={{color:'#fde68a',display:'block',marginBottom:2}}>传火援护伙伴（战中按 H，25s 冷却）</label><select value={s.assistJob??''} onChange={e=>runtime.act(()=>c.setAssistJob((e.target.value||null) as ProfessionId|null),e.target.value?'已指定援护伙伴':'已解除援护')} style={{width:'100%',fontSize:12,padding:'4px 6px'}}><option value="">暂不指定</option>{(Object.keys(ASSIST_SKILLS) as ProfessionId[]).filter(j=>j!==s.profession).map(j=><option key={j} value={j}>{PROFESSIONS[j].name} · {ASSIST_SKILLS[j].name}</option>)}</select></div></>}
+    {id==='mentor'&&<><button onClick={()=>runtime.openPanel('skills')}>研习传承</button><button onClick={()=>runtime.openPanel('classes')}>切换职业</button><button onClick={()=>runtime.startTraining(s.classId,false,s.profession)}>独立演武场</button><div style={{width:'100%',marginTop:6,fontSize:12}}><label style={{color:'#fde68a',display:'block',marginBottom:2}}>传火援护伙伴（战中按 {keyboardLabel('assist',runtime.input)}，25s 冷却）</label><select value={s.assistJob??''} onChange={e=>runtime.act(()=>c.setAssistJob((e.target.value||null) as ProfessionId|null),e.target.value?'已指定援护伙伴':'已解除援护')} style={{width:'100%',fontSize:12,padding:'4px 6px'}}><option value="">暂不指定</option>{(Object.keys(ASSIST_SKILLS) as ProfessionId[]).filter(j=>j!==s.profession).map(j=><option key={j} value={j}>{PROFESSIONS[j].name} · {ASSIST_SKILLS[j].name}</option>)}</select></div></>}
     {id==='keeper'&&<button onClick={()=>runtime.openPanel('lore')}>无王之书</button>}
     {id==='keeper'&&c.missionStatus('q6')==='complete'&&<button className="primary" onClick={()=>runtime.openPanel('ending')}>{s.ending?'回看结局':'走向环心'}</button>}
     {id==='wanderer'&&<button disabled={!!s.claims.names||!n.sideQuest?.requires.every(v=>s.defeated.includes(v))} onClick={()=>runtime.act(()=>c.claimNames(),'那些名字被留在了册页上。')}>交还寻名册</button>}
@@ -323,9 +323,9 @@ function Ending({view}:{view:UiState}){
 }
 function Classes({view}:{view:UiState}){
  const c=runtime.campaign!,s=view.campaign!;
- return <><ProfessionSelect selected={s.profession??s.classId} onSelect={id=>{
+ return <ProfessionSelect selected={s.profession??s.classId} onSelect={id=>{
   if(isProfession(id)?c.switchProfession(id):c.switchClass(id))runtime.route();
- }}/><p className="muted">新职业独立保存快捷栏。原有两套传承与武器都会保留。</p></>;
+ }}/>;
 }
 function Route({view}:{view:UiState}){
  const c=runtime.campaign!,d=c.currentDungeon(),run=view.campaign?.run;if(!d||!run)return <p>城镇中可按 Tab 选择远征。</p>;

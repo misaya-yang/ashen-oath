@@ -263,3 +263,9 @@ Canvas 粒子覆盖剑弧、火星、冲击环、弹反星芒、治疗微光、�
 - 过场使用已有的 `assets/title-hd.webp` 原画，竖屏重新取景。徽记与进度光点由 SVG 和 CSS 绘制，不增加视频、音频和第三方依赖。
 - 为剑士与法师、首段敌人、赫尔、地窟角色与技能特效、地面装饰等 106 张原图制作等尺寸 WebP 传输副本。原图共 67,176,540 字节，副本共 13,631,880 字节。有损压缩颜色与部分透明度。帧数、格子、武器锚点、遮挡采样来源与判定不变。传输图路径含源哈希前 12 位，关联及许可见 [传输图登记](../LICENSES/delivery-webp.md)。
 - 源图更新后可运行 `node tools/pack-delivery.mjs` 重新编码，再运行 `node tools/check-assets.mjs --write` 和 `npm run assets:check`。发布使用仓库中已经校验的副本。
+
+## 2026-12-18 · 出战与归灯
+
+选人页复用七职业觉醒画和半身像。85 张小图共 179,092 字节，预览先随程序显示，选中后再渐入对应的大图。含 7 张 352×176 预览、7 张 136×136 小像与 71 张 64×64 技能图标。原图、映射与许可见 [选人预览登记](../LICENSES/muster-previews.md)。更新源图时依次运行 `node tools/pack-muster.mjs`、`node tools/check-assets.mjs --write` 和 `npm run assets:check`。
+
+七枚徽记为原创 SVG。武器尾迹、锁链、仪式与回程门边的灯由 Phaser 实时绘制。命中时以已有材质采样为底，用 Web Audio 合成铜音、链锤低频、盾板回声和刃风。无新增音频文件。
