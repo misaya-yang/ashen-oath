@@ -24,6 +24,8 @@ export function PathRoster({selected,first,onSelect,onPreview,practice=false}:{
  selected:PathId;first?:Ref<HTMLButtonElement>;onSelect:(id:PathId)=>void;
  onPreview?:(id:PathId)=>void;practice?:boolean;
 }){
+ // The roster opens under the launch click. A stationary pointer entering
+ // a newly mounted card must not override keyboard focus.
  return <div className="muster-list" role="group" aria-label="七种战斗流派" onKeyDown={event=>{
   const i=pickerPaths.indexOf((event.target as HTMLElement).closest('button')?.dataset.path as PathId);
   if(i<0)return;
@@ -38,7 +40,7 @@ export function PathRoster({selected,first,onSelect,onPreview,practice=false}:{
     data-class={practice?undefined:id} data-practice-class={practice?id:undefined}
     ref={id===(practice?'swordsman':selected)?first:undefined} aria-label={name(id)}
     aria-pressed={practice?undefined:id===selected} data-previewed={practice&&id===selected||undefined}
-    onPointerEnter={onPreview?event=>{if(event.pointerType!=='touch')onPreview(id);}:undefined}
+    onPointerMove={onPreview&&id!==selected?event=>{if(event.pointerType!=='touch')onPreview(id);}:undefined}
     onFocus={onPreview?()=>onPreview(id):undefined} onClick={()=>onSelect(id)}>
     <span><img src={preview('face-'+id)} alt="" draggable={false}/></span>
     <b>{name(id)}</b>
