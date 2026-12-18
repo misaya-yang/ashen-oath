@@ -2,7 +2,10 @@ import {useEffect,useLayoutEffect,useRef,type ReactNode,type KeyboardEvent} from
 import {runtime} from '../game/Runtime';
 import {dialogTabStops} from '../shared/dialogFocus';
 export const asset=(path:string)=>'assets/'+path;
-export function Icon({id,label}:{id:string;label?:string}){return <img className="skill-icon" src={asset('skills/'+id+'.webp')} alt={label||''} draggable={false}/>;}
+const previews=import.meta.glob<string>('/assets/muster/*.webp',{eager:true,query:'?inline',import:'default'});
+export const preview=(key:string)=>previews['/assets/muster/'+key+'.webp'];
+const previewIcon=(id:string)=>preview('art-'+id.split('/').pop())??asset('skills/'+id+'.webp');
+export function Icon({id,label}:{id:string;label?:string}){return <img className="skill-icon" src={previewIcon(id)} alt={label||''} draggable={false}/>;}
 export function Modal({title,kicker,children,wide=false}:{title:string;kicker?:string;children:ReactNode;wide?:boolean}){
  const ref=useRef<HTMLElement>(null),entered=useRef(false);
  useEffect(()=>{const previous=document.activeElement as HTMLElement|null;ref.current?.focus();entered.current=true;return()=>{entered.current=false;if(previous?.isConnected)queueMicrotask(()=>previous.focus());};},[]);

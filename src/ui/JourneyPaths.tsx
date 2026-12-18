@@ -10,7 +10,8 @@ import {keyboardLabel,skillControls} from '../game/combat/bindings';
 import {skillCost} from '../game/combat/skillCost';
 import {runtime} from '../game/Runtime';
 import type {SkillDefinition} from '../shared/types';
-import {pickerPaths,PathRoster,PathPortrait,previewIcon,type PathId} from './ProfessionSelect';
+import {pickerPaths,PathRoster,PathPortrait,type PathId} from './ProfessionSelect';
+import {Icon} from './components';
 import {combatRouteGuide,routeGuideKeys} from './combatRouteGuide';
 
 // Recommend two opening decisions while leaving the complete bar visible.
@@ -94,7 +95,7 @@ function ArtPreview({moves,defaultSlot,native,entry}:{moves:PreviewArt[];default
     data-muster-art={move.art.id} data-muster-slot={move.slot} data-awaken={move.slot===4||undefined}
     data-starting-art={move.recommendation?move.art.id:undefined} data-locked={move.locked||undefined}
     title={move.art.name} onClick={()=>pick(move.slot)}>
-    <img className="skill-icon" src={previewIcon(move.art.icon??move.art.id)} alt="" draggable={false}/>
+    <Icon id={move.art.icon??move.art.id}/>
     <span className="muster-art-label"><b>{move.art.name}</b><small>{move.locked?'待习觉醒':move.recommendation??slotName(move)}</small></span>
     {!native&&<kbd>{slotKey(move.slot)}</kbd>}
    </button>)}

@@ -3,16 +3,13 @@ import {content} from '../data/content';
 import {PROFESSIONS,type ProfessionId} from '../data/professions';
 import {isProfession} from '../domain/professionBars';
 import type {ClassId} from '../shared/types';
-import {asset} from './components';
+import {asset,preview} from './components';
 
 export type PathId=ClassId|ProfessionId;
 export const portrait=(id:PathId)=>asset(id==='swordsman'?'sprites_v2/hero_sword/ui/select.webp':
   id==='mage'?'characters/mage-select.webp':'vault/portraits/'+id+'.webp');
 export const bust=(id:PathId)=>asset('vault/busts/'+id+'.webp');
 export const pickerPaths=['swordsman','mage','paladin','assassin','guardian','priest','elementalist'] as const;
-const previews=import.meta.glob<string>('/assets/muster/*.webp',{eager:true,query:'?inline',import:'default'});
-const preview=(key:string)=>previews['/assets/muster/'+key+'.webp'];
-export const previewIcon=(id:string)=>preview('art-'+id.split('/').pop())??asset('skills/'+id+'.webp');
 const name=(id:PathId)=>isProfession(id)?PROFESSIONS[id].name:content.classes[id].name;
 
 export function PathPortrait({id}:{id:PathId}){

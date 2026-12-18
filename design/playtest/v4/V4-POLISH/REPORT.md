@@ -233,3 +233,9 @@ Sites 第 14 版首次公网空缓存检查在主菜单出现前超时，未捕�
 B 类改动仅两处。`tests/v3/surge-roster.test.ts` 更新普通、每日及无尽的新阵容期望，并对第 4 版保留旧阵容断言。`tests/v3/vault-browser.py` 更新 1、2、4、6 房两波累计人数为 10/22、10/23、12/25、10/23。保留奖励、存档与重载检查。新增 `tests/v4/awakening-contact.test.ts` 和 `tests/v4/chapter-signals.test.ts` 共 13 例，覆盖命中和挥空、位移、冲撞、转相恢复、三灯选择和按键冲突。未修改或跳过 A 类测试。
 
 临时证据根为 `/tmp/oath-picker.l1JaDfEb`。选人 `release-startPrologue-*.jpg`，地窟 `complete/vault-*-evidence.jpg`、`complete/{flip-claimed,camp,gear,modifier}.jpg`、`full-touch/result.jpg`，赫尔 `m1/DkfFdBFk-herl-*.jpg`，转阶段 `phases/vault-*.jpg`，回执 `complete/receipt.json` 的 SHA-256 前 16 位为 `eb9ddf57d557eb89`。按后续清理要求，截图、视频、临时存档与构建副本均在验看后删除，不作为可访问附件。保留正式回归脚本及文字记录。
+
+### 公网首房补验
+
+第 16 版空缓存桌面会话从打开页面到出现标题为 19.9 秒，另一独立触屏会话为 4.73 秒。桌面从确认职业到首房为 3.60 秒，圣骑 O 已在 10 名首波敌人中生效，但首招截图里有多处热键图标仍在等待原图。最后一轮将 71 张已打包的招式预览接到共享图标组件，覆盖选人、战斗栏和技能书，未打包的后续技能依然取原图。
+
+补丁构建 `game-C12d3Ywg.js`。在无头浏览器阻断 `assets/skills/**` 后实测七种独立地窟新角色。剑士、法师各 7 个已装备按钮，其余各 8 个，共 54 个都解码为 64 像素的内置图标。桌面首招已能看清整排圣骑技能，390×844 盾卫预览也正常。补丁未改战斗、房间逻辑和判定。重跑类型、清单、构建和 637 项 v3/v4 通过，完整 v2 状态与同一基线逐项一致。本次解决的是进房后部分图标延迟出现，公网冷启动仍受网络影响。
