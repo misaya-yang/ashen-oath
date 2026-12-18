@@ -2,7 +2,7 @@ import {FieldMarks} from './pressureMarks';
 import {ExpeditionLens} from '../rendering/expeditionLens';
 import Phaser from 'phaser';
 import {displayTickBudget} from '../rendering/framePacing';
-import {chosenBoons} from '../../data/vaultBoons';
+import {chosenBoons,draftedBoons,VAULT_BOONS} from '../../data/vaultBoons';
 import {delveSceneSeed} from '../../data/delves';
 import {districtDesk,districtHostArt} from '../../data/districtDesks';
 import {IVRA_ART,lampDestination} from '../../domain/lamplighter';
@@ -310,8 +310,23 @@ abstract class ExpeditionScene extends Phaser.Scene{
   this.lampRoute={stop,trail:chalkRoute(this,{x:player.x,y:player.y},end,stop)};
   return true;
  }
+ // The lamps left on earlier floors light the way back at each return arch.
+ private returnLights(run:NonNullable<Campaign['state']['run']>){
+  if(run.delve?.mode!=='dungeon'||run.path.length<2)return;
+  const lights=draftedBoons(run);
+  if(!lights.length)return;
+  const g=this.add.graphics().setDepth(1330).setName('vault:return-lamps');
+  for(const [n,id] of lights.entries()){
+   const x=39+n*24,y=437+Math.sin(n*2)*6,col=parseInt(VAULT_BOONS[id].color.slice(1),16);
+   g.fillStyle(0x140e09,.86).fillEllipse(x,y,23,8).fillRoundedRect(x-7,y-22,14,21,3);
+   g.lineStyle(1,0xba8f57,.95).strokeRoundedRect(x-7,y-22,14,21,3).strokeCircle(x,y-24,3);
+   g.fillStyle(col,.24).fillCircle(x,y-11,17).fillStyle(col,.88).fillEllipse(x,y-11,10,17);
+   g.fillStyle(0xfff4bf,1).fillEllipse(x,y-10,4,10);
+  }
+ }
  protected roomMarks(){
   const room=this.room!,run=this.campaign.state.run!,d=this.campaign.currentDungeon()!,width=this.sim.width;
+  this.returnLights(run);
   for(const [i,key] of room.exits.entries()){
    const target=d.rooms.find(v=>v.key===key)!,x=width-103,y=room.exitHeights?.[key]??(room.exits.length===1?449:i===0?381:519);
    const doorName=room.exitLabels?.[key]??target.name;
@@ -321,7 +336,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
      {...textStyle,fontSize:'14px',align:'center',...(inquiry?{color:'#a2fff5'}:{})}).setOrigin(.5).setDepth(2100);
    const image=this.roomDoor(x,y,false);
    if(inquiry)image.setDisplaySize(68,78);
-   const firstThreshold=room.sceneId==='d_rootcourt_path'&&key==='kiln'?new FirstRoomThreshold():undefined;
+   const firstThreshold=new FirstRoomThreshold();
    this.marks.push({interaction:{kind:'door',id:key,name:doorName,x,y,open:false},image,label,firstThreshold,doorArt:true});
   }
   if(run.path.length>1){

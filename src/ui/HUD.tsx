@@ -1,4 +1,6 @@
 import './polish.css';
+import {createPortal} from 'react-dom';
+import {roomEvidence} from './journeyStory';
 import {Ailments,BossHealth,BuffReadout,TargetReadout} from './EncounterReadout';
 import {memo,useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {meterReading} from './hudMeters';
@@ -70,9 +72,9 @@ const ExpRibbon=memo(function ExpRibbon({level,xp,paragonXp}:{level:number;xp:nu
   <i style={{transform:'scaleX('+frac+')'}}/>
  </div>;
 });
-const DungeonBanners=memo(function DungeonBanners({inDungeon,roomKey,clear,isChief,hasExits,hasPanels,bossUid,bossName,bossLine}:{
+const DungeonBanners=memo(function DungeonBanners({inDungeon,roomKey,clear,isChief,hasExits,hasPanels,storyAbove,storyTitle,storyLine,bossUid,bossName,bossLine}:{
  inDungeon:boolean;roomKey:string;clear:boolean;isChief:boolean;hasExits:boolean;hasPanels:boolean;
- bossUid?:string;bossName?:string;bossLine?:string;
+ storyAbove?:boolean;storyTitle?:string;storyLine?:string;bossUid?:string;bossName?:string;bossLine?:string;
 }){
  const prevClear=useRef({roomKey,clear});
  const seenBoss=useRef<string|undefined>(undefined);
@@ -115,12 +117,16 @@ const DungeonBanners=memo(function DungeonBanners({inDungeon,roomKey,clear,isChi
    bossTimer.current=window.setTimeout(()=>{bossTimer.current=undefined;setBossBanner(null);},1900);
   }
  },[inDungeon,bossUid,bossName,bossLine]);
+ const evidence=inDungeon&&clear&&!isChief&&hasExits&&!hasPanels&&storyLine?<aside key={roomKey} className="room-evidence" aria-live="polite">
+   <strong>{storyTitle}</strong><span>{storyLine}</span>
+  </aside>:null;
  return <>
+  {storyAbove&&evidence?createPortal(evidence,document.body):evidence}
   {inDungeon&&clear&&!clearBanner&&!isChief&&hasExits&&!hasPanels&&<div className="dnf-go" data-dnf-go aria-hidden="true">
    <span className="dnf-go-row"><b>GO</b><i>▶</i></span>
    <small>前进</small>
   </div>}
-  {clearBanner&&<div key={clearBanner.id} className={'dnf-clear-banner'+(clearBanner.chief?' is-chief':'')} data-dnf-clear aria-hidden="true">
+  {clearBanner&&!storyLine&&<div key={clearBanner.id} className={'dnf-clear-banner'+(clearBanner.chief?' is-chief':'')} data-dnf-clear aria-hidden="true">
    <div className="dnf-clear-slab">
     <small>{clearBanner.chief?'BOSS DEFEATED':'STAGE CLEAR'}</small>
     <b>{clearBanner.chief?'首领击破':'区域肃清'}</b>
@@ -162,7 +168,7 @@ const PrologueDialogue=memo(function PrologueDialogue({step}:{step:number}){
   </div>
  </div>;
 });
-export function HUD({view,nativeCombat=false}:{view:UiState;nativeCombat?:boolean}){
+export function HUD({view,nativeCombat=false,storyAbove=false}:{view:UiState;nativeCombat?:boolean;storyAbove?:boolean}){
  const label=(c:KeyboardControl)=>keyboardLabel(c,runtime.input);
  const s=view.campaign,p=view.combat?.player;if(!s||!p)return null;
  const oath=view.combat?.awakening;
@@ -178,6 +184,7 @@ export function HUD({view,nativeCombat=false}:{view:UiState;nativeCombat?:boolea
    s.profession&&status.wardTime>0&&status.ward>0?'护盾 '+Math.ceil(status.ward)+' · '+seconds(status.wardTime):null;
  const d=runtime.campaign?.currentDungeon(),r=runtime.campaign?.currentRoom(),q=runtime.campaign?.trackedMission(),book=s.books[s.classId];
  const remaining=view.combat?.enemies.filter(e=>!e.dead).length||0;
+ const story=!remaining&&!view.training&&r&&!r.chief&&r.exits.length?roomEvidence(s,d?.boss):undefined;
  const place=view.training?'试剑庭':r?.name||(runtime.isVaultSession?'暮灯整备营地':content.towns[s.town].name);
  const firstClothLead=!s.profession&&d?.id==='rootcourt'&&r?.key==='path'&&s.quests.q1==='active'&&!s.clears.rootcourt;
  const mission=q?runtime.campaign?.missionStatus(q.id):null,contact=q?townResidentName(q.town,q.host):'';
@@ -290,6 +297,7 @@ export function HUD({view,nativeCombat=false}:{view:UiState;nativeCombat?:boolea
      inDungeon={battle&&!view.training&&!!r&&!!s.run}
      roomKey={s.run?`${s.run.id}:${s.run.room}`:''}
      clear={!remaining&&!awaiting&&!!runtime.campaign?.roomClear()}
+     storyAbove={storyAbove} storyTitle={story?.title} storyLine={story?.line}
      isChief={!!r?.chief}
      hasExits={(r?.exits.length??0)>0}
      hasPanels={view.panels.length>0}
@@ -302,7 +310,7 @@ export function HUD({view,nativeCombat=false}:{view:UiState;nativeCombat?:boolea
    <div className="encounter-pips" aria-hidden="true">{Array.from({length:encounter.total},(_,i)=>{const shown=Math.min(encounter.total,encounter.wave+(encounter.nextIn!==null?1:0));return <i key={i} data-complete={i<shown-1||undefined} data-current={i===shown-1||undefined}/>;})}</div>
   </section>}
   {!!view.combat?.combo&&view.combat.combo>1&&<ComboCounter combo={view.combat.combo} damage={view.combat.comboDamage} rank={view.combat.styleRank} score={view.combat.styleScore} time={view.combat.comboTime} windowSec={view.combat.comboWindow}/>}
-  {oath&&oath.age<.66&&<div className={'awakening-intro '+s.classId+(isSecondAwakening(oath.id)?' is-ult2':'')} data-awakening={oath.id} aria-hidden="true">
+  {oath&&oath.age<.36&&<div className={'awakening-intro '+s.classId+(isSecondAwakening(oath.id)?' is-ult2':'')} data-awakening={oath.id} aria-hidden="true">
     <img className="awakening-cut-in" src={`./assets/overhaul/cutin-${s.profession??s.classId}.webp`} alt=""
       onError={e=>{const fallback=portrait(s.profession??s.classId);if(e.currentTarget.dataset.fallback)return;e.currentTarget.dataset.fallback='1';e.currentTarget.src=fallback;}}/>
     <span className="awakening-sub">{isSecondAwakening(oath.id)?'真誓 · 二觉觉醒':'誓约 · 觉醒解放'}</span>

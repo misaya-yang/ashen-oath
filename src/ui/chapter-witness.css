@@ -19,3 +19,5 @@
   color: #e1d1b4;
   font: 15px/1.85 Ashen, serif;
 }
+.vault-epilogue{display:block;max-width:27em;line-height:1.55;color:#ead3a3;text-wrap:balance}
+.results-screen:has(.vault-epilogue) .result-intro h1{font-size:34px;letter-spacing:.05em}

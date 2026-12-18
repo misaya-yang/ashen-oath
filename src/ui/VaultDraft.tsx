@@ -22,10 +22,15 @@ function choose(id:VaultBoon){
   runtime.toast(linked?'共鸣 · '+pair.name+'　'+pair.description:'获得赐福 · '+VAULT_BOONS[id].name+'　下间生效');
 }
 
-function BoonOffer({signature,native,taken}:{signature:string;native:boolean;taken:readonly VaultBoon[]}){
+const lampCalls:Record<string,string>={
+ 'vault-1':'有人困在地底了。留一盏灯，给他们认路。',
+ 'vault-3':'烛匣里有张旧图，第二盏灯标在这里。',
+ 'vault-5':'“看见了！再点一盏，我们跟着你走！”',
+};
+function BoonOffer({signature,native,taken,story}:{signature:string;native:boolean;taken:readonly VaultBoon[];story?:string}){
   const options=useMemo(()=>signature.split(',') as VaultBoon[],[signature]);
   const [open,setOpen]=useState(true);
-  const fixedKeys=[BINDINGS.quickItem[0],BINDINGS.assist[0],BINDINGS.pause[0],BINDINGS.map[0]];
+  const fixedKeys=[BINDINGS.pause[0],BINDINGS.map[0]];
   const reserved=new Set<string>([...fixedKeys,...remappable.map(c=>runtime.input?.keyboardFor(c)??BINDINGS[c][0])]);
   const keys=[...'ZXCVFGHMYRT4567890'].map(c=>(/\d/.test(c)?'Digit':'Key')+c).filter(code=>!reserved.has(code)).slice(0,options.length);
   const shortcut=keys.join(',');
@@ -55,13 +60,13 @@ function BoonOffer({signature,native,taken}:{signature:string;native:boolean;tak
     </button>;
   });
   if(native)return createPortal(<aside className="touch-draft" data-open={open||undefined} aria-label="选择本局赐福">
-    {open?<><header><div><strong>余火赐福</strong><p>任选一枚 · 下间生效</p></div>
+    {open?<><header><div><strong>余火赐福</strong><p>{story??'任选一枚 · 下间生效'}</p></div>
       <button type="button" onClick={()=>setOpen(false)}>暂不选</button></header>
       <div className="draft-choices">{buttons}</div></>
     :<button type="button" className="touch-draft-return" onClick={()=>setOpen(true)}>余火赐福 · 尚未选择</button>}
    </aside>,document.body);
   return <section aria-label="选择本局赐福" className="vault-draft">
-    <div className="draft-heading"><b>余火赐福</b><span>择一带入下一间　·　本次远征有效</span></div>
+    <div className="draft-heading"><b>余火赐福</b><span>{story&&story+'　·　'}择一带入下一间　·　本次远征有效</span></div>
     <div className="draft-choices">{buttons}</div>
   </section>;
 }
@@ -95,6 +100,6 @@ export function VaultDraft({view,native}:{view:UiState;native:boolean}){
     {pairs.map(pair=><b key={pair.name} className="pair-mark" title={pair.description} style={{color:pair.color}}>
       <i style={spirit(pair)}/>{pair.name}</b>)}
   </aside>}
-    {options.length>0&&<BoonOffer key={run.id+':'+run.room} taken={taken} signature={options.join(',')} native={native}/>}
+    {options.length>0&&<BoonOffer key={run.id+':'+run.room} story={run.delve.mode==='dungeon'?lampCalls[run.room]:undefined} taken={taken} signature={options.join(',')} native={native}/>}
   </>;
 }

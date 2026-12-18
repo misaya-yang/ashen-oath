@@ -159,7 +159,7 @@
   100% { opacity: 0; transform: translateX(12%) scale(1.02); }
 }
 
-/* 4. Upgraded Awakening Cut-In (0.66s, speed lines + beams + ult2 tint) */
+/* 4. Upgraded Awakening Cut-In (0.36s, speed lines + beams + ult2 tint) */
 .hud .awakening-intro::before {
   inset: 22% -4% 20%;
   background: linear-gradient(100deg, rgba(10, 12, 24, 0.92), rgba(114, 34, 24, 0.88) 48%, rgba(202, 138, 4, 0.42) 74%, transparent 94%);
@@ -192,17 +192,17 @@
     rgba(253, 224, 71, 0.1) 44px 46px
   );
   transform: skewY(-5deg);
-  animation: oath-speed 0.66s linear both;
+  animation: oath-speed 0.36s linear both;
   pointer-events: none;
 }
 .hud .awakening-intro img {
   filter: none;
-  animation: oath-slide-v4 0.66s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: oath-slide-v4 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .hud .awakening-intro b {
   top: 43%;
   left: 41%;
-  animation: oath-title-v4 0.66s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: oath-title-v4 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .hud .awakening-intro .awakening-sub {
   position: absolute;
@@ -214,7 +214,7 @@
   letter-spacing: 0.38em;
   color: #fde68a;
   text-shadow: 0 2px 10px #000, 0 0 14px rgba(251, 191, 36, 0.72);
-  animation: oath-title-v4 0.66s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: oath-title-v4 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .hud .awakening-intro.is-ult2 .awakening-sub {
   color: #f5d0fe;
@@ -518,28 +518,27 @@
   gap: 2px;
   height: 58px;
   padding: 6px 28px;
-  background: linear-gradient(96deg, #9a3412, #d97706 52%, #f59e0b);
-  border-color: #fef08a;
-  color: #fffbeb;
-  box-shadow: 0 6px 22px rgba(217, 119, 6, 0.48), inset 0 1px 0 rgba(254, 249, 195, 0.55);
+  background: linear-gradient(112deg,#a5733f,#edd099 33%,#f6deb0 52%,#c59249);
+  color: #2a1a0a;
+  border-color: #e2bd80;
+  box-shadow: inset 0 0 0 3px #845831, 0 0 20px #d890351c;
 }
 .title-screen .title-actions #startPrologue::before,
 .title-screen .title-actions #startPrologue::after {
   top: 50%;
   transform: translateY(-50%) rotate(45deg);
-  border-color: #fef08a;
+  border-color: #895926;
 }
 .title-screen .title-actions #startPrologue b {
   font: 700 20px/1.15 Ashen, serif;
   letter-spacing: 3px;
-  color: #fffbeb;
-  text-shadow: 0 1px 4px rgba(67, 20, 7, 0.85);
+  color: #2a1a0a;
   white-space: nowrap;
 }
 .title-screen .title-actions #startPrologue small {
   font: 11px/1.2 Ashen, serif;
   letter-spacing: 1.5px;
-  color: #fef3c7;
+  color: #68441e;
   max-width: none;
   white-space: nowrap;
 }
@@ -562,15 +561,6 @@
   font: 11px/1.2 Ashen, serif;
   letter-spacing: 1.5px;
   color: #cbd5e1;
-}
-.title-screen button.dnf-prologue-btn {
-  background: linear-gradient(96deg, #b45309, #ea580c 55%, #f59e0b);
-  border-color: #fef08a;
-  color: #fffbeb;
-  box-shadow: 0 6px 22px rgba(234, 88, 12, 0.48);
-}
-.title-screen button.dnf-prologue-btn small {
-  color: #fef3c7;
 }
 .hud .prologue-skip-btn {
   margin-top: 6px;
@@ -867,3 +857,38 @@
     animation: none;
   }
 }
+
+/* Leave the floor, exits and loot visible until the player actually moves on. */
+.room-evidence{
+ position:absolute;top:21%;left:50%;transform:translateX(-50%);width:660px;
+ pointer-events:none;text-align:center;z-index:5;color:#f9ecd2;
+ background:linear-gradient(90deg,transparent,#0b101bec 17%,#0a0e17ef 80%,transparent);
+ padding:10px 63px 15px;text-shadow:0 2px 4px #000;
+ animation:discover-line .2s ease-out
+}
+.room-evidence strong{display:flex;align-items:center;justify-content:center;gap:15px;color:#f2c482;letter-spacing:.14em;font:21px Ashen,serif}
+.room-evidence strong::before,.room-evidence strong::after{content:'';width:72px;height:1px;background:linear-gradient(90deg,transparent,#d8aa6c)}
+.room-evidence strong::after{transform:rotate(180deg)}
+.room-evidence span{display:block;font:18px/1.55 Ashen,serif;margin-top:5px;text-wrap:balance}
+.hud:has(.room-evidence) .encounter-hud,.hud:has(.vault-draft) .room-evidence,body:has(.touch-draft[data-open]) .room-evidence{display:none}
+@keyframes discover-line{from{opacity:.7;translate:0 5px}}
+.ui-root:has(.hud[data-battle] .room-evidence) > .toast[role="status"]:not(.toast-menu){
+ top:auto;bottom:148px;left:50%;max-width:450px;
+}
+.ui-root .hud:has(.room-evidence) .blood-moon-hud{top:17px}
+body>.room-evidence{
+ position:fixed;top:auto;bottom:calc(50dvh + 28.125vw + 84px);width:min(99vw,480px);
+ padding:9px 7vw;background:linear-gradient(90deg,transparent,#090d15e8 12% 88%,transparent);
+}
+body>.room-evidence strong{font-size:17px}
+body>.room-evidence span{font-size:14px}
+body>.room-evidence strong::before,body>.room-evidence strong::after{width:28px}
+@media(orientation:portrait) and (max-height:620px){
+ body>.room-evidence{bottom:calc(50dvh + 28.125vw + 52px);padding:5px 5vw}
+ body>.room-evidence span{font-size:12px}
+}
+@media(pointer:coarse) and (orientation:landscape){
+ .hud .room-evidence{width:730px;padding-block:6px;top:21.5%}
+ .room-evidence span{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){.hud .room-evidence{animation:none}}
