@@ -36,13 +36,16 @@ export class ImpactCamera{
         this.kickY=axis.y;
       }
       if(size>this.shakeIntensity*0.7){
-        this.shakeIntensity=Math.min(13,size);
-        this.shakeDuration=Math.max(0.11,Math.min(0.22,e.duration??0.14));
+        this.shakeIntensity=Math.min(17,size);
+        this.shakeDuration=Math.max(0.11,Math.min(0.24,e.duration??0.15));
         this.shakeTimer=this.shakeDuration;
       }
     }
-    const zoom=Math.max(feel?.zoom??1,e.data?.roomClear===true?hitFeel.room_clear.zoom:1,
-      e.data?.execution===true?hitFeel.ultimate.zoom:1);
+    const fk=String(e.data?.feel??'');
+    const punchZoom=fk==='slam'?1.038:fk==='heavy'?1.032:fk==='launch'?1.028:fk==='light_mid'?1.012:1;
+    const critZoom=e.data?.crit===true?0.014:0;
+    const zoom=Math.min(hitFeel.ultimate.zoom,Math.max(feel?.zoom??1,punchZoom+critZoom,e.data?.roomClear===true?hitFeel.room_clear.zoom:1,
+      e.data?.execution===true?hitFeel.ultimate.zoom:1));
     if(!reduced&&zoom>1&&(!this.lens||zoom>=this.lens.amount)){
       this.lens={amount:zoom,rise:0,release:0,thaw:false};
     }
@@ -65,11 +68,10 @@ export class ImpactCamera{
     if(this.shakeTimer>0){
       this.shakePhase+=safeDt*145;
       const decay=this.shakeTimer/Math.max(0.01,this.shakeDuration);
-      const amp=this.shakeIntensity*decay*decay*0.42*scale;
-      // Only add micro-rumble on medium+ impacts so light hits stay laser-clean directional kicks
-      if(this.shakeIntensity>=5&&!reduced){
+      const amp=this.shakeIntensity*decay*decay*0.56*scale;
+      if(this.shakeIntensity>=3&&!reduced){
         x+=Math.sin(this.shakePhase)*amp;
-        y+=Math.cos(this.shakePhase*1.31)*amp*0.65;
+        y+=Math.cos(this.shakePhase*1.31)*amp*0.68;
       }
       this.shakeTimer=Math.max(0,this.shakeTimer-safeDt);
       if(this.shakeTimer<=0)this.shakeIntensity=0;

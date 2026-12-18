@@ -54,7 +54,7 @@ export class Backdrop{
   private breathing?:{image:Phaser.GameObjects.Image;p:typeof livingScenery[string];sourceW:number;sourceH:number;last:number};
   private floorBaseY=318;
   private plates:string[]=[];
-  private combatVeil?:Phaser.GameObjects.Rectangle;
+  private combatVeil?:Phaser.GameObjects.Image|Phaser.GameObjects.Rectangle;
   constructor(private readonly scene:Phaser.Scene,regionId:string,private readonly width:number,townId?:string,roomSceneId?:string,panorama?:RoomDefinition['panorama']){
     const key=townId&&backgrounds[townId]?townId:backgrounds[regionId]?regionId:'sanctuary';
     const title=scene.sys.settings.key==='Title',city=['greyharbor','moonquay','frostwatch'].includes(key);
@@ -71,11 +71,12 @@ export class Backdrop{
       if(painting.foreground)this.foreground(key,roomSceneId!);
       return;
     }
-    if(roomSceneId===VAULT_ROOM&&scene.textures.exists(VAULT_NAVE)){
+    const vaultFarKey=panorama?'vault:'+panorama:VAULT_NAVE;
+    if(roomSceneId===VAULT_ROOM&&(scene.textures.exists(vaultFarKey)||scene.textures.exists(VAULT_NAVE))){
       // A full-width texture used to cross 562 px while the camera travelled
       // just 294 px. Keep the distant layer slower than the .59 arch layer.
       this.farTravel=.34;
-      const far=panorama?'vault:'+panorama:VAULT_NAVE;
+      const far=scene.textures.exists(vaultFarKey)?vaultFarKey:VAULT_NAVE;
       this.sky=scene.add.image(0,0,far).setName('vault:far-nave')
         .setOrigin(0).setDisplaySize(1890,436).setScrollFactor(0).setDepth(-1000);
       this.skyBaseY=-22;
@@ -225,18 +226,33 @@ export class Backdrop{
       .setName('bell-cloister:rear-paving').setOrigin(0).setDepth(-699).setScrollFactor(0));
     return true;
   }
+  private static readonly sharedPlateLru=new WeakMap<Phaser.Textures.TextureManager,string[]>();
   private plate(name:string,w:number,h:number,paint:(c:Ctx)=>void,namespace='rootcourt-plate:'):string|undefined{
     const key=namespace+name,manager=this.scene.textures;
+    const persistent=name==='foot'||name==='verge'||name==='contact'||name.startsWith('breath:')||name.startsWith('light:');
     if(manager.exists(key))return key;
     const skin=manager.createCanvas(key,w,h);if(!skin)return;
-    paint(skin.getContext());skin.refresh();this.plates.push(key);return key;
+    paint(skin.getContext());skin.refresh();
+    if(persistent&&name.startsWith('light:')){
+      let lru=Backdrop.sharedPlateLru.get(manager);
+      if(!lru){lru=[];Backdrop.sharedPlateLru.set(manager,lru);}
+      lru.push(key);
+      while(lru.length>6){const old=lru.shift()!;if(old!==key&&manager.exists(old))manager.remove(old);}
+    }else if(!persistent){
+      this.plates.push(key);
+    }
+    return key;
   }
   setCombat(fighting:boolean,dt:number,intro=false){
     if(!fighting&&!intro&&!this.combatVeil)return;
-    const veil=this.combatVeil??(this.combatVeil=this.scene.add.rectangle(0,0,1380,820,0x14151a)
-      .setOrigin(0).setPosition(-50,-50).setScrollFactor(0).setDepth(-685).setAlpha(0).setName('bg:combat-veil'));
+    const veil=this.combatVeil??(this.combatVeil=typeof this.scene.add?.image==='function'&&this.scene.textures?.exists?.('__WHITE')
+      ?this.scene.add.image(-50,-50,'__WHITE').setDisplaySize(1380,820).setTint(0x14151a).setOrigin(0).setScrollFactor(0).setDepth(-685).setAlpha(0).setName('bg:combat-veil')
+      :this.scene.add.rectangle(0,0,1380,820,0x14151a).setOrigin(0).setPosition(-50,-50).setScrollFactor(0).setDepth(-685).setAlpha(0).setName('bg:combat-veil'));
     const goal=intro?.65:fighting?.22:0,alpha=intro?goal:veil.alpha+(goal-veil.alpha)*(1-Math.exp(-Math.max(0,dt)*11));
-    veil.setAlpha(Math.abs(alpha-goal)<.003?goal:alpha);
+    const next=Math.abs(alpha-goal)<.003?goal:alpha;
+    veil.setAlpha(next);
+    const show=next>0.003;
+    if(veil.visible!==show)veil.setVisible(show);
   }
   sync(cameraX:number,offsetX=0,offsetY=0,cameraY=0):void{
     if(this.sky.scrollFactorX===1)return; // Attached to world coordinates, not the screen.

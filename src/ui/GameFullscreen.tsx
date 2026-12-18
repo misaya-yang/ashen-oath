@@ -1,10 +1,10 @@
 import {createPortal} from 'react-dom';
-import {useEffect,useState,type CSSProperties} from 'react';
+import {memo,useEffect,useState,type CSSProperties} from 'react';
 import type {UiState} from '../game/Runtime';
 import {content} from '../data/content';
 import './game-fullscreen.css';
 
-export function GameFullscreen({blocked=false,scene,town,dungeon}:{blocked?:boolean;scene:UiState['scene'];town?:string;dungeon?:string}){
+export const GameFullscreen=memo(function GameFullscreen({blocked=false,scene,town,dungeon}:{blocked?:boolean;scene:UiState['scene'];town?:string;dungeon?:string}){
  const townBackdrop=town==='moonquay'||town==='frostwatch'||town==='greyharbor'?town:null;
  const dungeonRegion=dungeon&&content.dungeons[dungeon]?.region||'ashwood';
  const art=scene==='Town'&&townBackdrop?'/assets/world/town-'+townBackdrop+'-stage.webp':
@@ -35,4 +35,4 @@ export function GameFullscreen({blocked=false,scene,town,dungeon}:{blocked?:bool
    title={active?'退出全屏':'进入全屏'}>{active?'退出全屏':'全屏'} <span aria-hidden="true">{active?'⤢':'⛶'}</span></button>
   {error&&<span className="game-fullscreen-error" role="status">{error}</span>}
  </div>}</>,document.body);
-}
+});

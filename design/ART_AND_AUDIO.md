@@ -253,3 +253,7 @@ Canvas 粒子覆盖剑弧、火星、冲击环、弹反星芒、治疗微光、�
 六幕主线调查第二室分别使用 `assets/world/survey-{rootcourt,belltower,tidalwell,bonepass,sunworks,hollowthrone}.webp`。从送灯铜牌、浸水船牌到终章留空的誓座，每间的视线焦点都位于可行走地面上方。按房加载和释放，登记在 `roomPaintings.ts`。内置 OpenAI Image Gen 原创输出，完整来源与使用说明见 [调查场景登记](../LICENSES/survey-rooms.md)。
 
 调查支路另配独立的青色提灯门 `assets/world/survey-arch.webp`，透明底，开启后显示。原有金色门继续标识直行路线。来源和许可见同页登记。
+
+## 2026-12-18 · 序章灯童「小禾」立绘
+
+`assets/world/xiaohe-girl.webp`（`npc:xiaohe`，`226×600` RGBA WebP）为本项目内置 Nano Banana 原创生成的独立透明全身像，替换原先借用的 `npc:wanderer` 占位形象，用于序章「林径劫灯」、缠根庭院「拾炭小径」劫持演出、「藏灯树洞」营救与「守火庭」窗灯归来。详见 [来源与许可](../LICENSES/xiaohe-girl.md)。

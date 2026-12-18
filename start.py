@@ -44,7 +44,9 @@ class GameRequestHandler(SimpleHTTPRequestHandler):
         return str(target)
 
     def end_headers(self):
-        self.send_header('Cache-Control', 'no-cache')
+        route = urlsplit(self.path).path
+        cache = 'public, max-age=31536000, immutable' if route.startswith('/app/') else 'no-cache'
+        self.send_header('Cache-Control', cache)
         self.send_header('X-Content-Type-Options', 'nosniff')
         super().end_headers()
 

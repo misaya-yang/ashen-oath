@@ -32,6 +32,14 @@ const groundBody:Record<string, readonly [number,number,number]>={
   ground_4:[.094,-.093,.058],ground_5:[-.093,.083,.052],ground_6:[-.134,.102,.085],
 };
 const lightOutlineOffsets=[[1,1],[-1,-1]] as const;
+const GHOST_MOVES=new Set([
+  'dodge','ashen_step','sword_lunge','sky_break','moon_thrust','grave_dive','sword_comet',
+  'rime_step','storm_step','mage_blink','ground_4','ground_5','ground_6','cinder_slash',
+  'boss_execute','paladin_rise','paladin_flame','paladin_vortex','paladin_charge','paladin_fall',
+  'assassin_rise','assassin_lotus','assassin_flurry','assassin_backstab','assassin_cross',
+  'guardian_crush','guardian_ram','guardian_drop','priest_quake','priest_shoulder','priest_meteor',
+  'priest_spin','elementalist_blink',
+]);
 export function heroClip(a: ActorViewState): string {return a.classId === 'mage' ? mageClip(a) : swordClip(a);}
 type XY={x:number;y:number};
 export interface RenderCoords {x:number;y:number;z:number}
@@ -104,8 +112,11 @@ export class ActorView{
   private readonly shadow:Phaser.GameObjects.Ellipse|Phaser.GameObjects.Image;
   private readonly health?:Phaser.GameObjects.Graphics;
   private readonly hpBg?:Meter;
+  private readonly hpTrail?:Meter;
   private readonly hpFill?:Meter;
   private readonly poiseFill?:Meter;
+  private displayedHp=1;
+  private lastTintKey=-2;
   private readonly body:BodySample={atlas:'',frame:0,layout:[],originX:0,originY:0,scale:1,x:0,y:0,dir:1};
   private readonly uid:string;
   private stride=0;
@@ -121,6 +132,7 @@ export class ActorView{
   private previousY:number;
   private hit?:{age:number;dir:number;feel:HitFeel;body?:boolean;read:ReturnType<typeof receivedImpact>};
   private playerRecoil=0;
+  private playerRecoilHeavy=false;
   private tucked=false;
   private visualClock=0;
   private silhouette?:Phaser.GameObjects.Sprite;
@@ -152,8 +164,9 @@ export class ActorView{
     this.shadow=contactShadow(scene,state.x,state.y).setName('shadow:'+state.uid).setDepth(986);
     if(state.team==='enemy'&&!state.boss){
       if(typeof scene.add?.rectangle==='function'){
-        const w=state.elite?60:44;
-        this.hpBg=meter(scene,w+2,7,0x090b12,.88);
+        const w=state.elite?68:48;
+        this.hpBg=meter(scene,w+4,8,0x090b12,.92);
+        this.hpTrail=meter(scene,w,5,0xfef3c7,.92).setOrigin(0,.5);
         this.hpFill=meter(scene,w,5,state.elite?0xf43f5e:0xe11d48).setOrigin(0,.5);
         if(state.affixes?.length){
           const affixes=state.affixes.map(key=>VAULT_AFFIXES[key].name).join(' · ');
@@ -209,10 +222,13 @@ export class ActorView{
         const body=e.data?.bodyArt===true||!!e.shieldStroke||e.actorId==='player'&&!!e.moveId&&!!professionContactFrames(e.moveId);
         if(feel)this.hit={age:0,dir:e.dir??1,feel,body,read:receivedImpact(feel,e.data?.impact,e.data?.earnedBreak===true)};
       }
-      if(a.team==='player'&&e.actorId===a.uid&&(e.bladeSweep||e.shieldStroke&&e.shieldStroke!=='fist')){
-        // Only a direct weapon contact recoils the player's body. An orb
-        // reaching its target can occur after the caster starts moving again.
-        this.playerRecoil=0.082;
+      if(a.team==='player'&&e.actorId===a.uid){
+        const directMelee=e.bladeSweep||(e.shieldStroke&&e.shieldStroke!=='fist')||e.data?.bodyArt===true||
+          (a.classId!=='mage'&&!['reed_wave','returning_wave','shore_break','swallow_blades','needle_rain','ember_hook','ember_lance','paladin_flame','assassin_fan','guardian_boomerang','priest_hook','counter'].includes(e.moveId??''));
+        if(directMelee){
+          this.playerRecoil=e.heavy||e.data?.crit||e.data?.earnedBreak?0.105:0.082;
+          this.playerRecoilHeavy=!!(e.heavy||e.data?.crit||e.data?.earnedBreak);
+        }
       }
     }
     const impact=this.hit,impactAge=impact?.age??Infinity;
@@ -345,7 +361,7 @@ export class ActorView{
     this.deeplyObscuresHero=false;
     if(a.team==='player')playerBodies.set(this.scene,this.body);
     else if(player&&!player.dead&&!a.dead){
-      const hero=playerBodies.get(this.scene),covered=!!hero&&depth>=(hero.depth??1000+player.y)&&coversPlayer(hero,this.body);
+      const hero=playerBodies.get(this.scene),covered=!!hero&&depth>=(hero.depth??1000+player.y)&&coversPlayer(hero,this.body,.08);
       // A live opponent must keep its material during recovery and pursuit as well.
       // When it actually conceals us, draw the hero's existing silhouette, not a ghost enemy.
       this.obscuresHero=covered;
@@ -415,9 +431,11 @@ export class ActorView{
     }
     if(a.team==='player'&&!a.dead){
       if(this.playerRecoil>0){
-        const r=clamp(this.playerRecoil/0.082);
-        sx*=1+r*(motion?.032:.075);
-        sy*=1-r*(motion?.028:.065);
+        const heavy=this.playerRecoilHeavy;
+        const r=clamp(this.playerRecoil/(heavy?0.105:0.082));
+        sx*=1+r*(heavy?0.105:motion?0.064:0.078);
+        sy*=1-r*(heavy?0.092:motion?0.056:0.068);
+        jiggle+=dir*r*(heavy?7.2:3.8);
       }
       if(!motion&&(a.action?.id==='dodge'||a.action?.id==='ashen_step'||a.action?.id==='sword_lunge')){
         turn+=.14*dir;
@@ -444,12 +462,26 @@ export class ActorView{
       if(a.team==='enemy'){
         const mass=a.boss?.45:a.elite||a.tier==='elite'?.71:1;
         const push=foeImpactRead(impact.read,impactAge,mass,impact.dir);
-        jiggle=push.x;jiggleY=push.y;sx*=push.scaleX;sy*=push.scaleY;turn+=push.roll;
+        // Rapid alternating hitstop vibration makes frozen contacts read like solid impact instead of lag.
+        const stopSpan=Math.max(.065,impact.feel.stopFrames/60+.045);
+        const buzzDecay=Math.max(0,1-impactAge/stopSpan);
+        const buzzAmp=impact.feel.targetShakePx*(impact.read==='break'?1.28:impact.read==='heavy'?1.18:1.05)*mass*buzzDecay;
+        const buzz=buzzAmp>0.25?buzzAmp*Math.sin(this.visualClock*260):0;
+        jiggle=push.x+buzz;
+        jiggleY=push.y+(buzzAmp>=4.5?Math.cos(this.visualClock*310)*buzzAmp*.26:0);
+        const leanDecay=Math.max(0,1-impactAge/.16);
+        const lean=impact.dir*(impact.read==='break'?.19:impact.read==='heavy'?.14:.08)*mass*leanDecay;
+        sx*=push.scaleX;sy*=push.scaleY;turn+=push.roll+lean;
       }else{
         const amount=impact.feel.targetShakePx,decay=Math.max(0,1-impactAge/.145);
         jiggle=amount*impact.dir*Math.sin(this.visualClock*165)*decay;
         if(amount>=8)jiggleY=Math.cos(this.visualClock*195)*2.4*decay;
       }
+    }
+    if(a.team==='enemy'&&!a.dead&&!a.boss&&a.z>14&&(a.pose==='hurt'||a.pose==='knockdown'||a.stagger>0)){
+      const jugDir=impact?.dir??-dir;
+      const vzTilt=clamp(a.vz/520,-1,1);
+      turn+=jugDir*(.18+.16*vzTilt);
     }
     if(beat){jiggle+=beat.x;jiggleY+=beat.y;}
     if(a.team==='player'&&a.action){
@@ -500,53 +532,70 @@ export class ActorView{
       &&(a.action?.phase==='startup'||a.action?.phase==='active');
     const windupTell=a.team==='enemy'&&!a.dead&&!armour&&a.stagger<=0&&a.action?.phase==='startup';
     const parryFlash=a.team==='player'&&!a.dead&&a.statuses.guardCatch>0;
-    if(shouldFlash&&!weak&&(impact?.body||a.team==='enemy'&&impact?.read!=='break')){
-      // Preserve its stance/armor edges during a fast chain, instead of
-      // turning the target into a whole white silhouette for each contact.
-      this.sprite.setTint(0xfaf1df).setTintMode(Phaser.TintModes.MULTIPLY);
-    }else if(shouldFlash&&!weak){
-      this.sprite.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
+    let tintColor=-1,tintMode=Phaser.TintModes.MULTIPLY;
+    if(shouldFlash&&!weak){
+      // Crisp full-body hit-flash pops every connected strike (exaggeration > realism).
+      tintColor=impact?.body&&impact?.read==='tap'?0xfff2d6:0xffffff;
+      tintMode=Phaser.TintModes.FILL;
     }else if(afterGlint&&!weak){
-      this.sprite.setTint(0xbae6fd).setTintMode(Phaser.TintModes.MULTIPLY);
-    }else if(!a.dead&&a.hitFlash>0&&!impact?.body){
-      this.sprite.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
+      tintColor=0xd8f3ff;
+    }else if(!a.dead&&a.hitFlash>0){
+      tintColor=0xffffff;tintMode=Phaser.TintModes.FILL;
     }else if(armour){
-      this.sprite.setTint(0xfdba74).setTintMode(Phaser.TintModes.MULTIPLY);
+      tintColor=0xfdba74;
     }else if(windupTell){
       const committed=a.action?.unparryable&&a.action.startup-a.action.elapsed<=.15;
-      this.sprite.setTint(committed?0xfca5a5:0xe7d5b4).setTintMode(Phaser.TintModes.MULTIPLY);
+      tintColor=committed?0xfca5a5:0xe7d5b4;
     }else if(illustrated&&a.boss&&a.phase>1&&!a.dead){
-      this.sprite.setTint(0xffac92).setTintMode(Phaser.TintModes.MULTIPLY);
+      tintColor=0xffac92;
     }else if(parryFlash){
-      this.sprite.setTint(0xfef08a).setTintMode(Phaser.TintModes.MULTIPLY);
-    }else{
-      this.sprite.clearTint().setTintMode?.(Phaser.TintModes.MULTIPLY);
+      tintColor=0xfef08a;
     }
-    this.whiteOutline(shouldFlash&&(weak||impact?.body===true||a.team==='enemy'&&impact?.read!=='break'));
+    const tintKey=tintColor<0?-1:tintColor+(tintMode<<24);
+    if(this.lastTintKey!==tintKey){
+      this.lastTintKey=tintKey;
+      if(tintColor<0)this.sprite.clearTint().setTintMode?.(Phaser.TintModes.MULTIPLY);
+      else this.sprite.setTint(tintColor).setTintMode(tintMode);
+    }
+    this.whiteOutline(shouldFlash&&weak);
     const fighting=this.scene.registry.get('ash:inCombat')===true;
-    this.combatOutline(!a.dead&&fighting&&!shouldFlash,armour,a.boss&&a.phase>1&&!a.dead);
-    this.sampleGhosts(a,safeDt,rx,ry,rz);
+    // Skip redundant 4x black outline overdraw on ordinary mobs (already ink-outlined in art);
+    // keep crisp backing on the player plus elite super-armor & boss P2 for clear figure-ground pop.
+    const wantEdge=!a.dead&&fighting&&!shouldFlash&&(a.team==='player'||armour||(a.boss&&a.phase>1));
+    this.combatOutline(wantEdge,armour,a.boss&&a.phase>1&&!a.dead);
+    this.sampleGhosts(a,safeDt,rx,ry-rz);
     this.shadow.setPosition(rx,ry+3).setScale((a.boss?2.55:a.elite?1.32:1.15)*clamp(1-rz/440,.28,1),(a.boss?1.9:1.18)*clamp(1-rz/440,.45,1)).setAlpha((a.dead?.22:.82)*entry);
     if(this.hpBg&&this.hpFill){
       const show=!a.dead&&!(a.statuses.entering>0)&&(a.hp<a.maxHp||a.elite);
       if(show){
-        const barW=a.elite?60:44,by=y-m.layout[4]*k-8;
-        if(this.affixLabel)setChangedDepth(this.affixLabel,depth+.25).setPosition(rx,by-6).setVisible(true);
+        const barW=a.elite?68:48,by=y-m.layout[4]*k-8,ratio=clamp(a.hp/Math.max(1,a.maxHp));
+        if(ratio>this.displayedHp)this.displayedHp=ratio;
+        else if(safeDt>0)this.displayedHp=Math.max(ratio,this.displayedHp-(this.displayedHp-ratio)*(1-Math.exp(-safeDt*6.5)));
+        if(this.affixLabel)setChangedDepth(this.affixLabel,depth+.25).setPosition(rx,by-7).setVisible(true);
         setChangedDepth(this.hpBg,depth+.2).setPosition(rx,by).setVisible(true);
+        if(this.hpTrail){
+          const trailShow=this.displayedHp>ratio+.015;
+          if(trailShow){
+            setChangedDepth(this.hpTrail,depth+.205).setPosition(rx-barW/2,by).setVisible(true);
+            this.hpTrail.displayWidth=Math.max(0,barW*this.displayedHp);
+          }else if(this.hpTrail.visible)this.hpTrail.setVisible(false);
+        }
         setChangedDepth(this.hpFill,depth+.21).setPosition(rx-barW/2,by).setVisible(true);
-        this.hpFill.displayWidth=Math.max(0,barW*clamp(a.hp/Math.max(1,a.maxHp)));
+        this.hpFill.displayWidth=Math.max(0,barW*ratio);
         if(this.poiseFill){
           const showPoise=a.maxPoise>0&&!(a.statuses.breakGuard>0);
           if(showPoise){
             setChangedDepth(this.poiseFill,depth+.21).setPosition(rx-barW/2,by+5).setVisible(true);
             this.poiseFill.displayWidth=Math.max(0,barW*clamp(a.poise/Math.max(1,a.maxPoise)));
-          }else this.poiseFill.setVisible(false);
+          }else if(this.poiseFill.visible)this.poiseFill.setVisible(false);
         }
       }else{
-        this.affixLabel?.setVisible(false);
-        this.hpBg.setVisible(false);
-        this.hpFill.setVisible(false);
-        this.poiseFill?.setVisible(false);
+        if(this.affixLabel?.visible)this.affixLabel.setVisible(false);
+        if(this.hpBg.visible)this.hpBg.setVisible(false);
+        if(this.hpTrail?.visible)this.hpTrail.setVisible(false);
+        if(this.hpFill.visible)this.hpFill.setVisible(false);
+        if(this.poiseFill?.visible)this.poiseFill.setVisible(false);
+        this.displayedHp=1;
       }
     }else if(this.health){
       const bar=setChangedDepth(this.health,depth+.2).clear();
@@ -563,35 +612,37 @@ export class ActorView{
     copy.setOrigin(s.originX,s.originY).setFlipX(s.flipX)
       .setScale(s.scaleX,s.scaleY).setRotation(s.rotation).setPosition(s.x+dx,s.y+dy);
   }
-  private sampleGhosts(a:ActorViewState,dt:number,rx:number,ry:number,rz:number){
+  private sampleGhosts(a:ActorViewState,dt:number,rx:number,ry:number){
     if(a.team!=='player')return;
     const allowed=this.scene.registry.get('ash:combatEffects')!==false;
     for(const item of this.dashGhosts){
       item.age+=dt;item.sprite.setVisible(allowed&&item.age<.22);
-      if(item.age<.22)item.sprite.setAlpha(.46*(1-item.age/.22));
+      if(item.age<.22)item.sprite.setAlpha(.52*(1-item.age/.22)**2);
     }
     const move=a.action;
-    const ghostMoves=['dodge','ashen_step','sword_lunge','sky_break','moon_thrust','grave_dive','sword_comet','rime_step','storm_step','mage_blink','ground_6','boss_execute','paladin_charge','paladin_fall','assassin_flurry','assassin_backstab','guardian_ram','priest_shoulder','elementalist_blink'];
-    const isDynamicGhost=!!move&&(ghostMoves.includes(move.id)||move.id.includes('_adv_')||move.id.includes('_ult2')||move.id.endsWith('_awakening'));
+    const isDynamicGhost=!!move&&(GHOST_MOVES.has(move.id)||move.id.includes('_adv_')||move.id.includes('_ult2')||move.id.endsWith('_awakening')||move.id.endsWith('_recast')||['body-flurry','steerable-chain','hold-release','body-grab','air-plunge-combo','dash','plunge'].includes(move.kind??''));
     if(!allowed||a.dead||!isDynamicGhost){this.dashMotion=undefined;return;}
     let trace=this.dashMotion;
     if(!trace||trace.id!==move.id||move.elapsed<trace.elapsed)
       trace=this.dashMotion={id:move.id,elapsed:move.elapsed,lastX:rx,lastY:ry,emitted:0};
     trace.elapsed=move.elapsed;
-    if(trace.emitted>=5||Math.hypot(rx-trace.lastX,ry-trace.lastY)<14)return;
+    if(trace.emitted>=6||Math.hypot(rx-trace.lastX,ry-trace.lastY)<23)return;
     trace.lastX=rx;trace.lastY=ry;trace.emitted++;
-    const ghostColor=move.id==='ashen_step'||move.id==='grave_dive'?0xf43f5e:move.id==='storm_step'?0xc084fc:0x38bdf8;
+    const role=a.profession??a.classId;
+    const ghostColor=move.id==='ashen_step'||move.id==='grave_dive'||role==='swordsman'?0xfb7185:role==='paladin'?0xfbbf24:role==='guardian'?0xfde68a:role==='priest'?0xf97316:role==='assassin'||move.id==='storm_step'?0xc084fc:0x38bdf8;
     let slot=this.dashGhosts.find(v=>v.age>=.22);
     if(!slot){
       if(this.dashGhosts.length>=6)slot=this.dashGhosts.reduce((p,q)=>p.age>q.age?p:q);
       else{
         slot={sprite:this.scene.add.sprite(0,0,this.sprite.texture.key,this.sprite.frame.name)
-          .setTint(ghostColor).setTintMode(Phaser.TintModes.FILL).setName('impact:afterimage'),age:0};
+          // Preserve the lit folds and weapon edge in the trail instead of
+          // stacking opaque flat silhouettes over the previous pose.
+          .setTintMode(Phaser.TintModes.MULTIPLY).setBlendMode(Phaser.BlendModes.ADD).setName('impact:afterimage'),age:0};
         this.dashGhosts.push(slot);
       }
     }
     slot.age=0;this.matchSprite(slot.sprite);
-    slot.sprite.setTint(ghostColor).setPosition(rx,ry-rz).setDepth(this.sprite.depth-.3).setVisible(true).setAlpha(.46);
+    slot.sprite.setTint(ghostColor).setDepth(this.sprite.depth-.3).setVisible(true).setAlpha(.52);
   }
   private combatOutline(visible:boolean,gold:boolean,crimson=false){
     const count=4;
@@ -603,25 +654,31 @@ export class ActorView{
       }
       this.fightEdge=current;
     }
-    const offsets=outlineOffsets;
-    for(const [i,edge] of (this.fightEdge??[]).entries()){
-      const active=visible&&i<count;
-      edge.setVisible?.(active);
+    const list=this.fightEdge;if(!list)return;
+    const d=gold?2.5:crimson?2.1:1.6,tint=gold?0xf59e0b:crimson?0xf43f5e:0x0c0a12;
+    const alpha=(gold?.88:crimson?.58:.78)*this.sprite.alpha;
+    const edgeDepth=this.sprite.depth-.13;
+    for(let i=0;i<list.length;i++){
+      const edge=list[i],active=visible&&i<count;
+      if(edge.visible!==active)edge.setVisible?.(active);
       if(!active)continue;
-      const d=gold?2.5:crimson?2.1:1.6,offs=offsets[i];
+      const offs=outlineOffsets[i];
       this.matchSprite(edge,offs[0]*d,offs[1]*d);
-      setChangedDepth(edge,this.sprite.depth-.13).setTint(gold?0xf59e0b:crimson?0xf43f5e:0x0c0a12).setAlpha((gold?.88:crimson?.58:.78)*this.sprite.alpha);
+      setChangedDepth(edge,edgeDepth).setTint(tint).setAlpha(alpha);
     }
   }
   private whiteOutline(visible:boolean){
     if(visible&&!this.outline){
-      this.outline=Array.from({length:4},()=>this.scene.add.sprite(0,0,this.sprite.texture.key,this.sprite.frame.name)
+      this.outline=lightOutlineOffsets.map(()=>this.scene.add.sprite(0,0,this.sprite.texture.key,this.sprite.frame.name)
         .setTint(0xffffff).setTintMode(Phaser.TintModes.FILL).setAlpha(hitFeelRules.reducedFlashOpacity));
     }
-    this.outline?.forEach((s,i)=>{
-      s.setVisible(visible);
-      if(visible){const d=outlineOffsets[i];this.matchSprite(s,d[0]*2,d[1]*2);setChangedDepth(s,this.sprite.depth-.15);}
-    });
+    const list=this.outline;if(!list)return;
+    const edgeDepth=this.sprite.depth-.15;
+    for(let i=0;i<list.length;i++){
+      const s=list[i];
+      if(s.visible!==visible)s.setVisible(visible);
+      if(visible){const d=lightOutlineOffsets[i];this.matchSprite(s,d[0]*2,d[1]*2);setChangedDepth(s,edgeDepth);}
+    }
   }
   revealHero(visible:boolean,behindBoss=false){
     if(visible&&!this.silhouette){
@@ -642,9 +699,9 @@ export class ActorView{
         bindSwordTrimRaster(this.silhouette,packed);
         // Preserve the hand, weapon and face when the opaque body ahead
         // takes up most of the screen around the player.
-        this.silhouette.setTint(behindBoss?0xc6e9ff:0xe6e9fa)
+        this.silhouette.setTint(behindBoss?0xc6e9ff:0xc8f0ff)
           .setTintMode(behindBoss?Phaser.TintModes.MULTIPLY:Phaser.TintModes.FILL)
-          .setAlpha(behindBoss?.9:.24);
+          .setAlpha(behindBoss?.9:.36);
       }
     }
     for(let i=0;i<(this.silhouetteEdges?.length??0);i++){
@@ -666,7 +723,7 @@ export class ActorView{
   destroy():void{
     if(playerBodies.get(this.scene)===this.body)playerBodies.delete(this.scene);
     poses.get(this.scene)?.delete(this.uid);
-    this.sprite.destroy();this.shadow.destroy();this.health?.destroy();this.affixLabel?.destroy();this.hpBg?.destroy();this.hpFill?.destroy();this.poiseFill?.destroy();
+    this.sprite.destroy();this.shadow.destroy();this.health?.destroy();this.affixLabel?.destroy();this.hpBg?.destroy();this.hpTrail?.destroy();this.hpFill?.destroy();this.poiseFill?.destroy();
     this.silhouette?.destroy();for(const edge of this.silhouetteEdges??[])edge.destroy();
     for(const s of this.outline??[])s.destroy();for(const s of this.fightEdge??[])s.destroy();for(const item of this.dashGhosts)item.sprite.destroy();
   }

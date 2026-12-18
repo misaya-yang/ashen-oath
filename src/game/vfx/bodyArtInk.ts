@@ -89,15 +89,15 @@ export function drawBodyArt(g:Phaser.GameObjects.Graphics,frame:CombatSnapshot,s
       const nx=-dy/L,ny=dx/L;
       // The bright sliver lives on the current painted weapon, not on a
       // fixed 200 px decal in front of any profession's body.
-      const S={x:H.x+dx*.64,y:H.y+dy*.64},w=role==='guardian'?15:role==='priest'?12:role==='assassin'?5:8;
+      const S={x:H.x+dx*.48,y:H.y+dy*.48},w=role==='guardian'?22:role==='priest'?18:role==='assassin'?9:13;
       if(role==='guardian'||role==='priest'){
         const U=tip.x+nx*w,V=tip.y+ny*w,W=tip.x-nx*w,Z=tip.y-ny*w;
-        ray(U,V,W,Z,role==='guardian'?2.7:3.3,color,q*.9);
-        ray(S.x,S.y,tip.x,tip.y,1.6,0xffe8b8,q*.8);
+        ray(U,V,W,Z,role==='guardian'?3.8:4.4,color,q*.96);
+        ray(S.x,S.y,tip.x,tip.y,2.4,0xffe8b8,q*.9);
       }else{
-        ray(S.x+nx*w,S.y+ny*w,tip.x,tip.y,1.6,0xffecbd,q);
-        ray(S.x,S.y,tip.x+dx*.24,tip.y+dy*.24,role==='assassin'?1.4:2,color,q*.8);
-        if(role==='assassin')ray(S.x-4*nx,S.y-4*ny,tip.x-5*nx,tip.y-5*ny,1.3,0xffdffe,q*.86);
+        ray(S.x+nx*w,S.y+ny*w,tip.x,tip.y,2.4,0xffecbd,q);
+        ray(S.x,S.y,tip.x+dx*.32,tip.y+dy*.32,role==='assassin'?2.0:2.8,color,q*.9);
+        if(role==='assassin')ray(S.x-6*nx,S.y-6*ny,tip.x-7*nx,tip.y-7*ny,1.9,0xffdffe,q*.92);
       }
     }
   }
@@ -169,7 +169,21 @@ export function drawBodyArt(g:Phaser.GameObjects.Graphics,frame:CombatSnapshot,s
       const u=Math.cos(b)*d,v=Math.sin(b)*.78;
       ray(H.x+u*R,H.y+v*R,H.x+u*(R+9),H.y+v*(R+9),1.5,color,.32+t*.65);
     }
-    g.fillStyle(color,.18*alpha).fillCircle(H.x,H.y,7+q*15).fillStyle(0xffedbe,.86*alpha).fillCircle(H.x,H.y,3+q*5);
+    g.fillStyle(color,.24*alpha).fillCircle(H.x,H.y,9+q*18).fillStyle(0xffedbe,.92*alpha).fillCircle(H.x,H.y,4+q*6);
+    if(settings.effects&&!rail){
+      const gr=34+q*38;
+      g.lineStyle(2,color,(.28+q*.42)*alpha).strokeEllipse(x,y+2,gr*1.75,gr*.44);
+      if(q>=.25){
+        for(let i=-1;i<=1;i++){
+          const ly=y-54+i*19,span=36+q*56;
+          ray(x-d*(18+span),ly,x-d*10,ly+i*3,1.8+q*1.2,i===0?0xfff3c4:color,.42+q*.45);
+        }
+      }
+    }
+    if(q>=.85&&settings.effects){
+      const pulse=1+.12*Math.sin(frame.time*26);
+      g.lineStyle(2.8,0xfde047,.94*alpha).strokeCircle(H.x,H.y,30*pulse);
+    }
     if(p.profession==='priest'){
       const b=a.elapsed*19;
       ray(x,y-49,x+Math.cos(b)*111,y-49+Math.sin(b)*39,3,0xffc190,.84);

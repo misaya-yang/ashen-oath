@@ -91,6 +91,7 @@ function inventory(){
   for(const id of ['charcoal-kiln','charcoal-camp'])scalar('prop:'+id,'world/'+id+'.webp');
   for(const id of ['keeper','smith','mentor','merchant','wanderer','knight'])scalar('npc:'+id,'npcbody-'+id+'.png');
   scalar('npc:ivra','world/ivra-lamplighter.webp');
+  scalar('npc:xiaohe','world/xiaohe-girl.webp');
   for(const id of ['harbor-trader','harbor-coach','moon-smith','moon-coach','frost-smith','frost-trader'])
     scalar('npc:'+id,'world/'+id+'.webp');
   for(const [id,art] of Object.entries({

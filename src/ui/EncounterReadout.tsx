@@ -1,23 +1,33 @@
+import {useLayoutEffect,useRef} from 'react';
 import type {ActorViewState as Actor,CombatSnapshot} from '../shared/types';
 import {VAULT_AFFIXES} from '../data/vaultEnemies';
 import {PROFESSION_RULES} from '../data/professions';
 import {bossLayers} from './bossReadout';
+import {num} from './components';
 import {meterReading} from './hudMeters';
 
 const stretch=(fraction:number)=>({transform:'scaleX('+fraction+')'});
 export function BossHealth({boss,combat}:{boss:Actor;combat:CombatSnapshot}){
  const layers=bossLayers(boss,combat.time,combat.field?.ghost);
  const {now,max}=meterReading(boss.hp,boss.maxHp);
+ const badge=useRef<HTMLElement>(null),prevLayers=useRef(layers.remaining);
+ useLayoutEffect(()=>{
+  if(layers.remaining<prevLayers.current){
+   badge.current?.animate?.([{transform:'scale(1.48)',color:'#ffffff'},{transform:'scale(1)'}],{duration:220,easing:'cubic-bezier(.2,1.4,.4,1)'});
+  }
+  prevLayers.current=layers.remaining;
+ },[layers.remaining]);
  return <div className="boss-lives" data-boss-layers={layers.total} data-boss-remaining={layers.remaining}>
    <div className="bar health hud-meter" role="meter" aria-label="首领生命" aria-valuemin={0} aria-valuemax={max} aria-valuenow={now}
      style={{backgroundColor:layers.under}}>
      {layers.white>layers.fill+1e-6&&<i className="lost-life" data-ghost={layers.delayed?'hold':'drain'} style={stretch(layers.white)}/>}
      <i className="current-life" style={{...stretch(layers.fill),backgroundColor:layers.color}}/>
+     <span className="boss-hp-num" aria-hidden="true">{num(now)} / {num(max)}</span>
      <span className="life-track" aria-hidden="true">
        <i className="life-history" style={stretch(layers.trail)}/><i style={stretch(layers.health)}/>
      </span>
    </div>
-   <b aria-label={'剩余 '+layers.remaining+' 管，共 '+layers.total+' 管'}>×{layers.remaining}</b>
+   <b ref={badge} aria-label={'剩余 '+layers.remaining+' 管，共 '+layers.total+' 管'}>×{layers.remaining}</b>
  </div>;
 }
 

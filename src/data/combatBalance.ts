@@ -1,5 +1,5 @@
 export const combatBalance = {
-  inputBufferSeconds: 0.15,
+  inputBufferSeconds: 0.20,
   inputBufferCapacity: 12,
   cancelFraction:.10,preciseCancel:.15,finisherRefund:.5,doorCarry:3,
   depthAssist:{forward:180,tolerance:52,step:20},
@@ -11,7 +11,7 @@ export const combatBalance = {
     speed:[0,0,0,0,.05,.08,.10],cooldown:[0,0,0,0,.06,.12,.18],damage:[0,0,0,0,.02,.04,.06],
     max:1000,topCrit:.08,decay:85,repeat:[72,36,18,9,4]},
   wellLead:{reachY:62,neighbourRange:262},
-  comboTimeoutSeconds: 1.4,
+  comboTimeoutSeconds: 2.8,
   comboGrades: {A:10,S:20,SS:28},
   awakening:{beats:[30,41,52,63,72],durationFrames:96},
   damage:{
@@ -25,7 +25,7 @@ export const combatBalance = {
   },
   killXP:{explore:1,standard:1,challenge:1.12},
   defense:{
-    dodgeCost:17,parryCost:10,repriseWindow:2,
+    dodgeCost:11,parryCost:6,repriseWindow:2,
     parryWindow:.24,parryOpening:.58,parryImmunity:.21,
     parryStagger:{grunt:.42,elite:.48,boss:.55},dodgeImmunity:.215,perfectDodgeWindow:.17,
     counter:{startup:.065,active:.085,recovery:.16,power:1.45,poise:29},

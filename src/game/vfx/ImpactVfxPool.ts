@@ -217,6 +217,12 @@ function resolveTrailSpec(moveId: string, kind?: string, element?: string, beat 
     : element === 'frost' || element === 'ice' ? [0x38e8ff, 0xffffff, 0x3b82f6]
     : element === 'lightning' ? [0xc084fc, 0xffffff, 0x38e8ff]
     : JOB_PALETTE[prefix] ?? [0xfbbf24, 0xffffff, 0xf97316];
+  if (moveId.endsWith('_recast')) {
+    return {
+      startAngleDeg: 66, endAngleDeg: -93, radiusX: 178, radiusY: 114, offsetX: 34, offsetY: -64,
+      thickness: 32, primaryColor: primary, coreColor: core, glowColor: glow, duration: 0.19,
+    };
+  }
   const normalMatch = moveId.match(/_normal_(\d+)$/);
   if (normalMatch) {
     const idx = Number(normalMatch[1]);
@@ -367,6 +373,7 @@ interface PooledDamageText extends DamageNumberValue {
   active: boolean;
   x: number;
   y: number;
+  vx: number;
   vy: number;
   dir: number;
   life: number;
@@ -459,7 +466,7 @@ export class ImpactVfxPool {
         label.setDepth?.(2150);
         label.setVisible?.(false);
         this.damageTexts.push({
-          label, active: false, x: 0, y: 0, vy: -95, dir: 1, age: 0, life: 0.64,
+          label, active: false, x: 0, y: 0, vx: 0, vy: -95, dir: 1, age: 0, life: 0.64,
           targetId: '', moveId: '', amount: 0,
         });
       }
@@ -496,7 +503,7 @@ export class ImpactVfxPool {
     const z = e.z ?? 0;
     const py = y - z;
     const dir = (e.dir ?? 1) >= 0 ? 1 : -1;
-    const connectedBody=e.data?.bodyArt===true||!!e.shieldStroke||hasDisciplineNormal(e.moveId);
+    const disciplineNormal=!!e.shieldStroke||hasDisciplineNormal(e.moveId);
 
     // 1. Callouts (Poise Break / Parry / Phase)
     if (e.type === 'message' && e.kind === 'poise-break') {
@@ -506,10 +513,23 @@ export class ImpactVfxPool {
       const edge=x+dir*29, height=z+52;
       if(effectsOn)this.spawnSparks(edge,y,height,dir,reducedFlash?7:13,0xffde9d,0x85dfff);
       this.spawnFlare(edge,y-height,reducedFlash?36:53,0xffde9d,.105,-28*dir,true);
+    } else if (e.actorId === 'player' && e.type === 'action' && e.phase === 'recast') {
+      if (effectsOn) {
+        this.spawnRing(x, y, 104, 0xfbbf24, 0.17, false);
+        this.spawnFlare(x + dir * 32, py - 58, reducedFlash ? 52 : 82, 0xfde047, 0.16, -24 * dir);
+        this.spawnSparks(x, y, z + 52, dir, reducedFlash ? 7 : 15, 0xfde047, 0xf43f5e);
+      }
+      if (showDamageNumbers) this.spawnCallout(x - dir * 36, py - 140, '二段!', 0xfde047, 23);
+    } else if (e.actorId === 'player' && e.type === 'action' && e.phase === 'cancel' && e.data?.softCancel) {
+      if (effectsOn) {
+        this.spawnRing(x, y, 128, 0xfde047, 0.24, true);
+        this.spawnSparks(x, y, z + 52, dir, reducedFlash ? 5 : 10, 0xfde047, 0x38e8ff);
+      }
+      if (showDamageNumbers) this.spawnCallout(x - dir * 36, py - 134, '柔化!', 0xfde047, 22);
     }
 
     // 2. Tapered Crescent Blade Trails & Mage Elemental Cast Bursts on strike/release/volley!
-    if (effectsOn && !connectedBody && e.actorId === 'player' && e.type === 'action' && (e.phase === 'strike' || e.phase === 'release' || e.phase === 'volley') && e.moveId) {
+    if (effectsOn && !disciplineNormal && e.actorId === 'player' && e.type === 'action' && (e.phase === 'strike' || e.phase === 'release' || e.phase === 'volley') && e.moveId) {
       const beat = Number(e.data?.beat ?? 0);
       const caster=(e.actorClass==='mage'||e.actorClass==='elementalist');
       const spec = caster || e.kind === 'beam' || e.moveId === 'boss_execute' ? undefined : resolveTrailSpec(e.moveId, e.kind, e.element, beat);
@@ -534,7 +554,12 @@ export class ImpactVfxPool {
         this.spawnSparks(tx, ty, 64, dir, reducedFlash ? 16 : finale ? 42 : 28, 0xfbbf24, 0xf43f5e);
         this.spawnCallout(tx, tpy - 72, finale ? '压轴处决!' : '处决!', 0xfde047, finale ? 34 : 29);
       }
-      if(e.kind==='air-plunge-combo'||e.kind==='body-grab'){
+      if(e.moveId==='cinder_slash_recast'){
+        // Two short intersecting edges at the end of the step.
+        this.spawnSlice(x+dir*92,py-59,32*dir,207,20,0xff893d,.14);
+        this.spawnSlice(x+dir*92,py-59,-37*dir,244,16,0xffe89d,.18);
+        this.spawnEmbers(x+dir*84,y,z+46,dir,reducedFlash?6:13);
+      }else if(e.kind==='air-plunge-combo'||e.kind==='body-grab'){
         const hue=e.element==='frost'?0x7ce6ff:e.element==='fire'?0xff8147:0xffd58c;
         this.spawnRing(x,y,196,hue,.34,true);
         this.spawnFracture(x,y,167,hue);
@@ -652,46 +677,51 @@ export class ImpactVfxPool {
 
       const isSecondary = e.data?.secondary === true;
       const isCounter = e.data?.counterHit === true;
-      if (effectsOn&&!connectedBody) {
+      if (effectsOn) {
         const matKey = blocked ? 'metal' : String(e.data?.material ?? 'flesh');
         const [matA, matB] = MATERIAL_COLORS[matKey] ?? [0x38e8ff, 0xffffff];
         const primary = blocked ? 0x93c5fd : broken ? 0xfb923c : isCounter ? 0xff7b3b : isCrit ? 0xfde047 : e.element === 'fire' ? 0xf97316 : e.element === 'lightning' ? 0xc084fc : e.element === 'frost' || e.element === 'ice' ? 0x38e8ff : (e.actorClass==='mage'||e.actorClass==='elementalist')?0xd0afff:matA;
         const secondary = blocked ? 0xffffff : broken || isCrit ? 0xfef08a : matB;
 
-        const baseCount = isSecondary ? 6 : isFinisher ? 26 : isHeavy || isCrit || isCounter ? 17 : 11;
+        const baseCount = isSecondary ? 6 : isFinisher ? 26 : isHeavy || isCrit || isCounter ? 17 : 12;
         const count = reducedFlash ? Math.max(4, Math.round(baseCount * 0.55)) : baseCount;
         this.spawnSparks(x, y, z, blocked ? -dir : dir, count, primary, secondary);
 
         const moveAngle = (SLICE_ANGLES[e.moveId ?? ''] ?? -28) * dir;
         const scaleMult = isSecondary ? 0.62 : 1;
         const flareRadius = Math.max(
-          42 * scaleMult,
-          (feel?.sparkPx ? feel.sparkPx * 0.56 : isFinisher ? 96 : isHeavy || isCounter || isCrit ? 72 : 52) * scaleMult * (reducedFlash ? 0.72 : 1)
+          38 * scaleMult,
+          (feel?.sparkPx ? feel.sparkPx * (isHeavy || isCrit || isCounter ? 0.56 : 0.44) : isFinisher ? 96 : isHeavy || isCounter || isCrit ? 70 : 44) * scaleMult * (reducedFlash ? 0.72 : 1)
         );
         this.spawnFlare(
           x, py, flareRadius, primary,
-          isFinisher ? 0.17 : isHeavy || isCrit || isCounter ? 0.14 : 0.115,
+          isFinisher ? 0.17 : isHeavy || isCrit || isCounter ? 0.14 : 0.12,
           moveAngle
         );
 
-        if ((fromPlayer || isHeavy)&&(e.actorClass!=='mage'&&e.actorClass!=='elementalist')) {
+        const bluntNormal = !!e.shieldStroke || !!e.moveId?.startsWith('priest_normal_');
+        if ((fromPlayer || isHeavy) && !bluntNormal && (e.actorClass!=='mage'&&e.actorClass!=='elementalist')) {
           this.spawnSlice(
             x, py, moveAngle,
-            (isFinisher ? 235 : isHeavy || isCounter || isCrit ? 175 : 122) * scaleMult,
-            (isFinisher ? 24 : isHeavy || isCounter || isCrit ? 18 : 13) * scaleMult,
+            (isFinisher ? 245 : isHeavy || isCounter || isCrit ? 185 : 132) * scaleMult,
+            (isFinisher ? 26 : isHeavy || isCounter || isCrit ? 19 : 14) * scaleMult,
             primary,
-            isFinisher ? 0.19 : 0.135
+            isFinisher ? 0.19 : 0.14
           );
           if ((isFinisher || broken || isCounter || isCrit) && !isSecondary) {
-            this.spawnSlice(x, py, moveAngle + 76, 185, 18, secondary, 0.16);
+            this.spawnSlice(x, py, moveAngle + 76, 195, 19, secondary, 0.16);
           }
         }
 
-        if ((broken || isCounter || isCrit || feelKey === 'slam' || feelKey === 'finisher' || feelKey === 'ultimate') && !isSecondary) {
+        const isRecastHit = typeof e.moveId === 'string' && e.moveId.endsWith('_recast');
+        if ((!isRecastHit || broken) && (broken || isCounter || isCrit || feelKey === 'slam' || feelKey === 'finisher' || feelKey === 'ultimate' || (bluntNormal && isHeavy)) && !isSecondary) {
           const groundY = e.targetY ?? y;
-          this.spawnRing(x, groundY, broken ? 210 : feelKey === 'finisher' || feelKey === 'ultimate' ? 185 : 135, primary, 0.36, broken || isFinisher);
+          this.spawnRing(x, groundY, broken ? 215 : feelKey === 'finisher' || feelKey === 'ultimate' ? 190 : 142, primary, 0.36, broken || isFinisher);
           if (feelKey === 'slam' || feelKey === 'finisher' || broken) {
             this.spawnFracture(x, groundY, broken ? 190 : 155, primary);
+          }
+          if ((isCrit && isHeavy) || broken) {
+            this.spawnSparks(x + dir * 10, groundY, Math.max(24, z + 38), dir, reducedFlash ? 6 : 13, 0xfef08a, primary);
           }
         }
       }
@@ -701,8 +731,8 @@ export class ImpactVfxPool {
         const tag = e.data?.shatter ? '碎冰' : e.data?.buildup === 'fire' ? '烈焚'
           : e.data?.buildup === 'frost' ? '冻僵' : e.data?.buildup === 'lightning' ? '感电' : '';
         const double = e.data?.counterHit && e.data?.backAttack;
-        if (e.data?.counterHit) this.spawnCallout(x - (double ? 33 : 0), py - 64, '破隙', 0xff9750, 24 * 1.18);
-        if (e.data?.backAttack) this.spawnCallout(x + (double ? 33 : 0), py - 64, '袭背', 0xffdaa1, 24);
+        if (e.data?.counterHit) this.spawnCallout(x - (double ? 40 : 0), py - 74, '破隙', 0xff9750, 24 * 1.18);
+        if (e.data?.backAttack) this.spawnCallout(x + (double ? 40 : 0), py - 74, '袭背', 0xffdaa1, 24);
         if (tag) this.spawnCallout(x, py - (broken ? 124 : 97), tag, tag === '烈焚' ? 0xff8443 : tag === '感电' ? 0xe3b8ff : 0x93eaff, 23);
       }
     }
@@ -710,18 +740,38 @@ export class ImpactVfxPool {
     // 5. Enemy Kill Burst & Boss Phase Ring
     if (effectsOn && e.type === 'kill') {
       const col = e.element === 'fire' ? 0xf97316 : e.element === 'frost' ? 0x38e8ff : 0xa855f7;
-      this.spawnSparks(x, y, z + 42, dir, reducedFlash ? 8 : 18, col, 0xfde047);
-      if (e.data?.boss || e.data?.elite) {
-        this.spawnRing(x, y, e.data?.boss ? 320 : 185, 0xfbbf24, 0.52, true);
+      this.spawnSparks(x, y, z + 42, dir, reducedFlash ? 10 : 22, col, 0xfde047);
+      this.spawnFlare(x, py - 46, reducedFlash ? 48 : 74, 0xfde047, 0.15, 22 * dir);
+      this.spawnRing(x, y, e.data?.boss ? 320 : e.data?.elite ? 195 : 108, e.data?.boss || e.data?.elite ? 0xfbbf24 : col, e.data?.boss ? 0.52 : 0.28, !!(e.data?.boss || e.data?.elite));
+      if (e.data?.roomClear) {
+        this.spawnRing(x, y, 360, 0xfbbf24, 0.58, true);
+        this.spawnSparks(x, y, z + 48, dir, reducedFlash ? 14 : 32, 0xfde047, 0xf43f5e);
       }
     }
     if (effectsOn && e.type === 'phase') {
       this.spawnRing(x, y, 275, 0xf43f5e, 0.54, true);
       this.spawnFracture(x, y, 210, 0xf43f5e);
     }
-    if (effectsOn && e.type === 'land') {
-      this.spawnRing(x, y, 58, 0xd6c9b4, 0.20, false);
+    if (e.type === 'land') {
+      if (e.kind === 'wall-bounce') {
+        if (effectsOn) {
+          this.spawnRing(x, y, 112, 0xfb923c, 0.26, false);
+          this.spawnSparks(x, y, z + 48, dir, reducedFlash ? 6 : 14, 0xfb923c, 0xfef08a);
+        }
+        if (showDamageNumbers) this.spawnCallout(x + dir * 24, py - 94, '撞墙!', 0xfb923c, 26);
+      } else if (effectsOn) {
+        this.spawnRing(x, y, 58, 0xd6c9b4, 0.20, false);
+      }
     }
+  }
+
+  public burstAt(x: number, y: number, colorA: number, colorB: number, radius: number, sparks: number, effectsOn: boolean, reducedFlash: boolean): void {
+    if (!effectsOn) return;
+    this.spawnRing(x, y, radius, colorA, 0.52, true);
+    this.spawnRing(x, y, radius * 0.68, colorB, 0.36, false);
+    this.spawnFlare(x, y - 58, reducedFlash ? 54 : 88, colorA, 0.22, 0);
+    this.spawnSparks(x, y, 42, 1, reducedFlash ? Math.ceil(sparks * 0.5) : sparks, colorA, colorB);
+    this.spawnSparks(x, y, 42, -1, reducedFlash ? Math.ceil(sparks * 0.5) : sparks, colorB, 0xffffff);
   }
 
   private spawnTrail(x: number, y: number, z: number, dir: number, spec: BladeTrailSpec): void {
@@ -874,9 +924,9 @@ export class ImpactVfxPool {
       existing.amount += e.amount!;
       existing.age = 0;
       existing.vy = -105;
-      const text = isCrit || broken ? `${existing.amount}!` : String(existing.amount);
+      const text = isCrit ? `✦${existing.amount}!` : broken ? `${existing.amount}!` : String(existing.amount);
       existing.label.setText?.(text);
-      existing.label.setScale?.(1.32);
+      existing.label.setScale?.(1.38);
       if (broken || isCrit) {
         existing.label.setFontSize?.(broken ? 34 : 30);
         colorImpactLabel(existing.label,broken?0xfb923c:0xfde047);
@@ -898,9 +948,19 @@ export class ImpactVfxPool {
     slot.moveId = e.moveId ?? '';
     slot.amount = e.amount!;
 
-    const content = blocked ? `格挡 ${e.amount}` : (isCrit || broken) ? `${e.amount}!` : String(e.amount);
-    const color = blocked ? 0x93c5fd : broken ? 0xfb923c : isCrit ? 0xfde047 : 0xf8fafc;
-    const fontSize = blocked ? 19 : broken ? 34 : isCrit ? 30 : 24;
+    const isCounter = e.data?.counterHit === true;
+    const isBack = e.data?.backAttack === true;
+    const content = blocked ? `格挡 ${e.amount}` : isCrit ? `✦${e.amount}!` : broken ? `${e.amount}!` : String(e.amount);
+    const color = blocked ? 0x93c5fd
+      : broken ? 0xfb923c
+      : isCrit ? 0xfde047
+      : isCounter ? 0xff7b3b
+      : isBack ? 0x7dd3fc
+      : e.element === 'fire' ? 0xfb923c
+      : (e.element === 'frost' || e.element === 'ice') ? 0x67e8f9
+      : e.element === 'lightning' ? 0xd8b4fe
+      : 0xf8fafc;
+    const fontSize = blocked ? 19 : broken ? 36 : isCrit ? 33 : isCounter ? 28 : 25;
     slot.label.setText?.(content);
     colorImpactLabel(slot.label,color);
     slot.label.setFontSize?.(fontSize);
@@ -908,12 +968,17 @@ export class ImpactVfxPool {
     // their original label, even when several targets occupy the same lane.
     const halfWidth = (slot.label.width || 46) * .63;
     let best = Infinity;
+    let chosenSide = 0;
     for (let i = 0; i < 15; i++) {
       const row = Math.floor(i / 3), side = i % 3;
       const cx = x + (side === 0 ? 0 : (side === 1 ? dir : -dir) * (halfWidth + 37));
       const cy = y - row * 43;
       if (row && cy < 130) break;
       let cost = row * 3 + side * 2;
+      for (const label of this.callouts) {
+        if (label.active && label.age < label.life * .72 && Math.abs(label.x - cx) < halfWidth + 39
+          && Math.abs(label.y - cy) < 42) cost += 28;
+      }
       for (let j = 0; j < this.activeDamageList.length; j++) {
         const other = this.activeDamageList[j];
         if (other === slot || other.age > other.life * .82) continue;
@@ -921,12 +986,13 @@ export class ImpactVfxPool {
         const height = (fontSize + (other.label.height || 34)) * .57 + 5 - Math.abs(other.y - cy);
         if (overlap > 0 && height > 0) cost += 30 + overlap * height;
       }
-      if (cost < best) { best = cost; slot.x = cx; slot.y = cy; }
+      if (cost < best) { best = cost; slot.x = cx; slot.y = cy; chosenSide = side; }
       if (best < (row + 1) * 3 && side === 2 || best === 0) break;
     }
+    slot.vx = chosenSide === 0 ? dir * (10 + Math.random() * 14) : (chosenSide === 1 ? dir : -dir) * (26 + Math.random() * 14);
     slot.label.setPosition?.(slot.x, slot.y);
     slot.label.setAlpha?.(1);
-    slot.label.setScale?.(isCrit || broken ? 1.36 : 1.24);
+    slot.label.setScale?.(isCrit || broken ? 1.56 : 1.36);
     slot.label.setVisible?.(true);
   }
 
@@ -937,18 +1003,34 @@ export class ImpactVfxPool {
       if (!this.callouts[i].active) { slot = this.callouts[i]; break; }
       if (this.callouts[i].age > slot.age) slot = this.callouts[i];
     }
+    // Stagger overlapping callouts (e.g. 柔化 / 二段 / 破隙 / 袭背) into clean vertical tiers.
+    let cx = x, cy = y;
+    for (let tier = 0; tier < 5; tier++) {
+      let crowded = false;
+      for (let i = 0; i < this.callouts.length; i++) {
+        const other = this.callouts[i];
+        if (!other.active || other === slot || other.age > other.life * 0.72) continue;
+        if (Math.abs(other.x - cx) < 72 && Math.abs(other.y - cy) < 30) { crowded = true; break; }
+      }
+      if (!crowded) crowded = this.activeDamageList.some(n => n.active && n.age < n.life * .72
+        && Math.abs(n.x - cx) < 68 && Math.abs(n.y - cy) < 39);
+      if (!crowded) break;
+      cy -= 31;
+      if (tier % 2 === 1) cx += (tier === 1 ? -18 : 18);
+    }
+    cy = Math.max(96, cy);
     slot.active = true;
-    slot.x = x;
-    slot.y = y;
-    slot.vy = -56;
+    slot.x = cx;
+    slot.y = cy;
+    slot.vy = -52;
     slot.age = 0;
-    slot.life = 0.80;
+    slot.life = text === '二段!' || text === '柔化!' ? .46 : .82;
     slot.label.setText?.(text);
     colorImpactLabel(slot.label,color);
     slot.label.setFontSize?.(fontSize);
-    slot.label.setPosition?.(x, y);
+    slot.label.setPosition?.(cx, cy);
     slot.label.setAlpha?.(1);
-    slot.label.setScale?.(1.30);
+    slot.label.setScale?.(1.42);
     slot.label.setVisible?.(true);
   }
 
@@ -988,20 +1070,22 @@ export class ImpactVfxPool {
       f.paint?.setVisible(true).setPosition(f.x,f.y-3).setFlipX(f.seed%2===0)
         .setRotation((f.seed%3-1)*.14).setDisplaySize(extent,extent*.48)
         .setAlpha(fade*.31);
-      // Taper the ember core into the stone grain.
-      const rays = 7;
+      // Batch dark stone fissures (1 lineStyle) then ember core segments (1 lineStyle) to cut Graphics commands 7x.
+      const rays = 7, grow = Math.min(1, t * 8);
+      groundGfx.lineStyle(2.2, 0x211821, fade * 0.46);
       for (let r = 0; r < rays; r++) {
         const ang = (r / rays) * Math.PI * 2 + (f.seed % 5) * 0.37;
-        const len = f.radius * (0.62 + ((r * 37 + f.seed) % 10) * 0.05) * Math.min(1, t * 8);
+        const len = f.radius * (0.62 + ((r * 37 + f.seed) % 10) * 0.05) * grow;
         const mx = f.x + Math.cos(ang + 0.14) * len * 0.52;
         const my = f.y + Math.sin(ang + 0.14) * len * 0.22;
-        const ex = f.x + Math.cos(ang) * len;
-        const ey = f.y + Math.sin(ang) * len * 0.42;
-        groundGfx.lineStyle(2.2, 0x211821, fade * 0.46);
         groundGfx.lineBetween(f.x, f.y, mx, my);
-        groundGfx.lineBetween(mx, my, ex, ey);
-        groundGfx.lineStyle(1.05, f.color, fade * 0.42);
-        groundGfx.lineBetween(f.x, f.y, mx, my);
+        groundGfx.lineBetween(mx, my, f.x + Math.cos(ang) * len, f.y + Math.sin(ang) * len * 0.42);
+      }
+      groundGfx.lineStyle(1.05, f.color, fade * 0.42);
+      for (let r = 0; r < rays; r++) {
+        const ang = (r / rays) * Math.PI * 2 + (f.seed % 5) * 0.37;
+        const len = f.radius * (0.62 + ((r * 37 + f.seed) % 10) * 0.05) * grow;
+        groundGfx.lineBetween(f.x, f.y, f.x + Math.cos(ang + 0.14) * len * 0.52, f.y + Math.sin(ang + 0.14) * len * 0.22);
       }
     }
 
@@ -1020,11 +1104,11 @@ export class ImpactVfxPool {
           .setDisplaySize(r.radius*2.0,r.radius*(r.doubleRing?.60:.44))
           .setAlpha(alpha*(r.doubleRing?.68:.48));
       }
-      groundGfx.lineStyle(Math.max(1.8, (1 - t) * (r.doubleRing ? 6.2 : 3.8)), r.color, alpha * 0.92);
+      groundGfx.lineStyle(Math.max(1.4, (1 - t) * (r.doubleRing ? 4.0 : 2.6)), r.color, alpha * 0.68);
       groundGfx.strokeEllipse(r.x, r.y, r.radius * 2, r.radius * 0.72);
       if (r.doubleRing) {
         const inner = r.radius * 0.68;
-        groundGfx.lineStyle(Math.max(1.2, (1 - t) * 2.8), 0xffffff, alpha * 0.78);
+        groundGfx.lineStyle(Math.max(1.0, (1 - t) * 1.9), 0xffffff, alpha * 0.56);
         groundGfx.strokeEllipse(r.x, r.y, inner * 2, inner * 0.72);
       }
     }
@@ -1149,11 +1233,12 @@ export class ImpactVfxPool {
       }
       d.vy += 155 * dt;
       d.y += d.vy * dt;
-      d.x += d.dir * 16 * dt;
+      d.x += d.vx * dt;
+      d.vx *= Math.max(0, 1 - dt * 1.8);
       const p = d.age / d.life;
       d.label.setPosition?.(d.x, d.y);
       d.label.setAlpha?.(p < 0.62 ? 1 : 1 - (p - 0.62) / 0.38);
-      d.label.setScale?.(1 + Math.max(0, 1 - p * 4.5) * 0.32);
+      d.label.setScale?.(1 + Math.max(0, 1 - p * 4.5) * 0.36);
     }
 
     // 8. Pooled Combat Callouts
@@ -1171,7 +1256,7 @@ export class ImpactVfxPool {
       const p = c.age / c.life;
       c.label.setPosition?.(c.x, c.y);
       c.label.setAlpha?.(p < 0.65 ? 1 : 1 - (p - 0.65) / 0.35);
-      c.label.setScale?.(1 + Math.max(0, 1 - p * 5) * 0.28);
+      c.label.setScale?.(1 + Math.max(0, 1 - p * 5) * 0.42);
     }
   }
 
@@ -1235,7 +1320,7 @@ export class ImpactVfxPool {
     const aStart = (spec.startAngleDeg + (spec.endAngleDeg - spec.startAngleDeg) * tailProgress) * DEG2RAD;
     const aEnd = (spec.startAngleDeg + (spec.endAngleDeg - spec.startAngleDeg) * sweepProgress) * DEG2RAD;
 
-    const segments = 14;
+    const segments = 12;
     for (let s = 0; s <= segments; s++) {
       const f = s / segments;
       const ang = aStart + (aEnd - aStart) * f;
@@ -1250,13 +1335,14 @@ export class ImpactVfxPool {
       this.innerY[s] = cy + sinA * Math.max(8, spec.radiusY - thick * 0.85);
     }
 
-    g.fillStyle(spec.glowColor, alpha * 0.42);
-    this.fillRibbon(g, segments);
+    // Expanded outer glow + luminous translucent core rendered as direct triangle strips (zero polygon triangulation).
+    g.fillStyle(spec.glowColor, alpha * 0.24);
+    this.fillRibbon(g, segments, 1.48);
 
-    g.fillStyle(spec.primaryColor, alpha * 0.86);
-    this.fillRibbon(g, segments);
+    g.fillStyle(spec.primaryColor, alpha * 0.56);
+    this.fillRibbon(g, segments, 1);
 
-    g.lineStyle(Math.max(2.2, spec.thickness * 0.22), spec.coreColor, alpha * 0.98);
+    g.lineStyle(Math.max(1.8, spec.thickness * 0.14), spec.coreColor, alpha * 0.88);
     g.beginPath();
     for (let s = 0; s <= segments; s++) {
       if (s === 0) g.moveTo(this.outerX[s], this.outerY[s]);
@@ -1265,17 +1351,23 @@ export class ImpactVfxPool {
     g.strokePath();
   }
 
-  private fillRibbon(g: Phaser.GameObjects.Graphics, segments: number): void {
-    g.beginPath();
-    g.moveTo(this.outerX[0], this.outerY[0]);
-    for (let i = 1; i <= segments; i++) {
-      g.lineTo(this.outerX[i], this.outerY[i]);
+  private fillRibbon(g: Phaser.GameObjects.Graphics, segments: number, expand = 1): void {
+    const ox = this.outerX, oy = this.outerY, ix = this.innerX, iy = this.innerY;
+    const half = expand * 0.5;
+    for (let i = 0; i < segments; i++) {
+      let ax0 = ox[i], ay0 = oy[i], bx0 = ix[i], by0 = iy[i];
+      let ax1 = ox[i + 1], ay1 = oy[i + 1], bx1 = ix[i + 1], by1 = iy[i + 1];
+      if (expand !== 1) {
+        const mx0 = (ax0 + bx0) * 0.5, my0 = (ay0 + by0) * 0.5;
+        const mx1 = (ax1 + bx1) * 0.5, my1 = (ay1 + by1) * 0.5;
+        ax0 = mx0 + (ox[i] - ix[i]) * half; ay0 = my0 + (oy[i] - iy[i]) * half;
+        bx0 = mx0 - (ox[i] - ix[i]) * half; by0 = my0 - (oy[i] - iy[i]) * half;
+        ax1 = mx1 + (ox[i + 1] - ix[i + 1]) * half; ay1 = my1 + (oy[i + 1] - iy[i + 1]) * half;
+        bx1 = mx1 - (ox[i + 1] - ix[i + 1]) * half; by1 = my1 - (oy[i + 1] - iy[i + 1]) * half;
+      }
+      g.fillTriangle(ax0, ay0, ax1, ay1, bx0, by0);
+      g.fillTriangle(bx0, by0, ax1, ay1, bx1, by1);
     }
-    for (let i = segments; i >= 0; i--) {
-      g.lineTo(this.innerX[i], this.innerY[i]);
-    }
-    g.closePath();
-    g.fillPath();
   }
 
   public destroy(): void {

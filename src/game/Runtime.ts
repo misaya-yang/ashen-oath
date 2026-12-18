@@ -1,4 +1,5 @@
 import type {RewardChime} from './audio/MenuChimes';
+import {PROLOGUE_RESCUE_DIALOGUE} from '../data/prologue';
 import {campaignWaybill} from '../domain/lamplighter';
 import {newWeaveMilestones} from '../data/artWeaveRules';
 import type {BellTone} from '../data/bellScore';
@@ -23,7 +24,7 @@ export type ImprintCue={id:'pursuit'|'counter';until:number};
 export interface SceneTransfer {scene:string;label:string;progress:number;error?:string}
 export interface UiState {
  revision:number;screen:'loading'|'title'|'play'|'map'|'results';campaign:CampaignState|null;mapFocus?:string;
- combat:CombatSnapshot|null;panels:Panel[];interaction:Interaction|null;training:boolean;
+ combat:CombatSnapshot|null;panels:Panel[];interaction:Interaction|null;training:boolean;prologueStep?:number;
  transfer?:SceneTransfer;imprintCue:ImprintCue|null;wardAbsorbUntil:number;mirrorSpentUntil?:number;mirrorSpentBranch?:'needle'|'fence';groundLesson?:CombatSnapshot['groundLesson'];loading:number;focused:boolean;message:string|null;toast:string|null;scene:string;hasSave:boolean;
 }
 export interface SceneBridge {interact():void;checkpoint():void;reset?():void;refresh?():void;
@@ -124,7 +125,11 @@ class Runtime {
   this.view={...this.view,revision:++this.serial,campaign:this.campaign?.state||null,combat,training:this.training,scene:this.sceneName,panels:[...this.view.panels],groundLesson};
   for(const fn of this.listeners)fn();
  }
- publishFrame(now:number){if(now-this.publishTime>90){this.publishTime=now;this.publish();}}
+ publishFrame(now:number,urgent=false){
+  const inBattle=this.sceneName==='Dungeon'||this.sceneName==='Training';
+  const interval=urgent?45:inBattle?72:160;
+  if(now-this.publishTime>=interval){this.publishTime=now;this.publish();}
+ }
  toast(text:string){if(this.toastTimer)clearTimeout(this.toastTimer);this.view.toast=text;this.publish();this.toastTimer=setTimeout(()=>{this.view.toast=null;this.publish();},4200);}
  interaction(value:Interaction|null){
   const old=this.view.interaction;
@@ -140,7 +145,40 @@ class Runtime {
   const gate=stageSave(),campaign=Campaign.newGame(classId,difficulty,gate.storage);
   if(profession)campaign.switchProfession(profession);
   this.pendingTitleSave={scene:'Town',commit:()=>{gate.open();campaign.save();}};
-  this.useCampaign(campaign);this.clearPanels();this.view.screen='play';this.navigate('Town');
+  this.useCampaign(campaign);this.clearPanels();this.view.prologueStep=undefined;this.pause.remove('prologue');this.view.screen='play';this.navigate('Town');
+ }
+ startPrologue(classId:ClassId,difficulty:Difficulty,profession?:ProfessionId){
+  if(this.transitioning||this.view.screen!=='title')return;
+  this.training=false;this.isVaultSession=false;this.returnCampaign=null;
+  const gate=stageSave(),campaign=Campaign.newPrologueGame(classId,difficulty,gate.storage,profession);
+  this.pendingTitleSave={scene:'Dungeon',commit:()=>{gate.open();campaign.save();}};
+  this.useCampaign(campaign);this.clearPanels();this.view.prologueStep=undefined;this.pause.remove('prologue');this.view.screen='play';this.navigate('Dungeon');
+ }
+ openPrologueDialogue(){
+  if(this.view.prologueStep!==undefined||!this.campaign?.prologueCageOpen())return;
+  this.pause.add('prologue');
+  this.view.prologueStep=0;
+  this.publish();
+ }
+ advancePrologueDialogue(){
+  const cur=this.view.prologueStep;
+  if(cur===undefined)return;
+  if(cur+1<PROLOGUE_RESCUE_DIALOGUE.length){
+   this.view.prologueStep=cur+1;
+   if(cur+1===1)this.resultChime?.('reward-gold');
+   else this.resultChime?.('reward');
+   this.publish();
+   return;
+  }
+  this.finishPrologue(true);
+ }
+ finishPrologue(rewarded=true){
+  if(rewarded&&!this.campaign?.prologueCageOpen())return;
+  if(!this.campaign?.completePrologueRescue(rewarded))return;
+  if(this.view.prologueStep!==undefined)this.pause.remove('prologue');
+  this.view.prologueStep=undefined;
+  if(rewarded)this.toast('获得「暖灯护符」、200 烬魂与伤药 ×2！前往守火庭找璃灯。');
+  this.navigate('Town',true);
  }
  startVault(classId:ClassId,difficulty:Difficulty,profession?:ProfessionId){
   if(this.transitioning||this.view.screen!=='title')return;
@@ -182,6 +220,7 @@ class Runtime {
   this.sceneBridge?.checkpoint();
   if(key!=='WorldMap')this.view.mapFocus=undefined;
   this.transitioning=true;this.pause.add('transition');this.view.interaction=null;
+  if(this.view.prologueStep!==undefined){this.pause.remove('prologue');this.view.prologueStep=undefined;}
   this.view.transfer={scene:key,label:this.transferLabel(key),progress:0};
   this.transferTimer=setTimeout(()=>this.transferFailure(key,'场景加载超时。返回标题后可重新尝试。'),20_000);
   this.clearPanels(throughDoor);this.timings.transitions++;this.navigation?.(key);this.publish();

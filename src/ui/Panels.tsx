@@ -1,5 +1,6 @@
 import {WhiteClothLetter} from './WhiteClothLetter';
-import {scoutTopic,surveyTopics} from '../domain/residentVoice';
+import {scoutTopic,surveyTopics,xiaoheReply} from '../domain/residentVoice';
+import {XIAOHE_ART,XIAOHE_CHARM_ID,XIAOHE_TOPICS} from '../data/prologue';
 import {TownKeepsake} from './TownKeepsake';
 import {useState,type CSSProperties} from 'react';
 import {Gear,WorkshopBanner} from './Gear';
@@ -18,7 +19,7 @@ import {Skills} from './Skills';
 import {SkillEffectsSettings} from './SkillEffectsSettings';
 import {districtDesk,forgeSpecialties,townForgeBonus,townResidentName} from '../data/districtDesks';
 import {downloadSaveFile} from '../save/backup';
-import {AFFINITY_GIFTS,affinityLevel,PROFESSION_GREETINGS,REGIONAL_PACKS,stanceTally,TOWN_MEALS,findTownMeal} from '../data/townLife';
+import {AFFINITY_GIFTS,AFFINITY_THRESHOLDS,affinityLevel,PROFESSION_GREETINGS,REGIONAL_PACKS,stanceTally,TOWN_MEALS,findTownMeal} from '../data/townLife';
 import {ASSIST_SKILLS} from '../data/assistSkills';
 import {ACHIEVEMENT_TITLES} from '../data/endgame';
 import type {ProfessionId} from '../data/professions';
@@ -39,7 +40,7 @@ function PanelBody({panel,view}:{panel:Panel;view:UiState}){
  if(panel.kind==='gear'){
   const c=runtime.campaign!;
   const perk=townForgeBonus(c.state.town).perk;
-  return <Modal title="契印遗物工坊" wide><Gear gear={c.state.gear} editable={c.state.route==='town'}
+  return <Modal title="契印遗物工坊" wide><Gear gear={c.state.gear} editable={c.state.route==='town'} caster={c.state.classId==='mage'}
     codex={c.state.codex} codexShards={c.state.codexShards} forgePerk={perk}
     discountFor={slot=>c.relicEnhanceDiscount(slot)}
     onEquip={id=>runtime.act(()=>c.equipRelic(id),'遗物已装备')}
@@ -47,6 +48,11 @@ function PanelBody({panel,view}:{panel:Panel;view:UiState}){
     onInscribe={(id,kind)=>runtime.act(()=>c.inscribeRelic(id,kind),kind?'新契铭已生效':'契铭已抹去')}
     onSalvage={id=>runtime.act(()=>c.salvageRelic(id),'已分解为强化材料')}
     onToggleLock={id=>runtime.act(()=>c.toggleLockRelic(id))}
+    onEquipBest={()=>{
+      const n=c.equipBestRelics();
+      if(n>0){runtime.act(()=>true,`已一键换装 ${n} 件更强遗物`);runtime.resultChime?.('reward');}
+      else runtime.toast('当前已穿戴最优遗物');
+    }}
     onBatchSalvage={max=>{const n=c.batchSalvageRelics(max);runtime.toast(n>0?`已批量分解 ${n} 件遗物`:'没有可分解的未锁定低品级遗物');runtime.publish();}}
     onClaimOverflow={id=>runtime.act(()=>c.claimOverflowRelic(id),'已从溢出箱领取')}
     onInherit={(fromId,toId)=>runtime.act(()=>c.inheritRelic(fromId,toId),'强化等级已继承')}
@@ -54,13 +60,16 @@ function PanelBody({panel,view}:{panel:Panel;view:UiState}){
     onCraftCodex={(slot,uid,setId)=>runtime.act(()=>c.craftMythicFromCodex(slot,uid,setId),'神话遗物已铸成！')}
     onEnhance={id=>{
       const result=c.enhanceRelic(id);
-      runtime.toast(result===null?'材料不足或已达上限':result?'强化成功':'强化未成功，保留当前等级并累计保底');
+      if(result===null){runtime.toast('材料不足或已达上限');return;}
+      runtime.resultChime?.(result?'enhance-ok':'enhance-fail');
+      if(result)runtime.act(()=>true,'强化成功');
+      else{runtime.toast('强化未成功，保留当前等级并累计保底');runtime.publish();}
     }}/></Modal>;
  }
  if(panel.kind==='skills'&&view.campaign?.profession)
   return <Modal title="职业招式" wide><ProfessionBook id={view.campaign.profession}/></Modal>;
  if(panel.kind==='skills')return <Modal title={panel.subject==='retry-prep'?'重试前整备':'技能传承'} wide><Skills retryPrep={panel.subject==='retry-prep'}/></Modal>;
- const title={pause:'火光稍歇',inventory:'行囊与装备',dialogue:panel.subject==='board'?'公会委托':districtDesk(view.campaign?.town??'',panel.subject??'')?.name||content.npcs[panel.subject||'']?.name||'城镇',journal:'旅途手记',shop:'整备与交易',help:'行路须知',lore:'无王之书',ending:'环心的选择',route:'本次远征',classes:'切换职业','confirm-new':'新的旅程'}[panel.kind];
+ const title={pause:'火光稍歇',inventory:'行囊与装备',dialogue:panel.subject==='board'?'公会委托':panel.subject==='xiaohe'?'小禾 · 巡夜灯童':districtDesk(view.campaign?.town??'',panel.subject??'')?.name||content.npcs[panel.subject||'']?.name||'城镇',journal:'旅途手记',shop:'整备与交易',help:'行路须知',lore:'无王之书',ending:'环心的选择',route:'本次远征',classes:'切换职业','confirm-new':'新的旅程'}[panel.kind];
  return <Modal title={title} wide={['inventory','dialogue','journal','lore','shop','route','ending','classes'].includes(panel.kind)}>
   {panel.kind==='pause'?<Pause view={view}/>:panel.kind==='inventory'?<Inventory view={view}/>:panel.kind==='dialogue'?<Dialogue id={panel.subject||'keeper'} view={view}/>:panel.kind==='shop'?<Shop id={panel.subject||'merchant'} view={view}/>:panel.kind==='journal'?<Journal view={view}/>:panel.kind==='help'?<Help view={view}/>:panel.kind==='lore'?<Lore view={view}/>:panel.kind==='ending'?<Ending view={view}/>:panel.kind==='route'?<Route view={view}/>:panel.kind==='classes'?<Classes view={view}/>:null}
  </Modal>;
@@ -68,7 +77,7 @@ function PanelBody({panel,view}:{panel:Panel;view:UiState}){
 function Pause({view}:{view:UiState}){
  const c=runtime.campaign!;
  const run=!view.training&&view.campaign?.route==='dungeon'?view.campaign.run:null;
- const consequence=run?.dungeon==='rootcourt'&&run.events.seventh_lamp_rescue&&!c.seventhLampHome()?'小禾尚未归家，重开要重新护送。'
+ const consequence=run?.dungeon==='rootcourt'&&run.events.seventh_lamp_rescue&&!c.seventhLampHome()?(c.state.flags.prologueRescued?'窗灯尚未送回，重开要重新护灯。':'小禾尚未归家，重开要重新护送。')
   :run?.dungeon==='belltower'&&c.bellRollRecovered()?'第十三响原页已入行囊，重开仍在。':'';
  const pauseNote=run?'保存回标题：续当前房间；结束远征：经验、烬魂、物品照留，重试从入口开始。'+consequence:'时间停在此刻。关闭界面后，旅途继续。';
  const rootTrial=runtime.canFinishRootImprintTrial();
@@ -175,6 +184,23 @@ function QuestCard({id,host,view}:{id:string;host?:string;view:UiState}){
  {routeAtDesk&&<button type="button" className="small" data-quest-route={id} aria-label={'查看「'+q.title+'」的远征'} onClick={()=>runtime.openMap(q.dungeon)}>查看远征</button>}
  </article>;
 }
+function AffinityCard({id,view}:{id:string;view:UiState}){
+ const c=runtime.campaign!,s=view.campaign!;
+ const pts=s.affinity?.[id]||0,lv=affinityLevel(pts);
+ const floor=AFFINITY_THRESHOLDS[lv-1]??0,ceil=AFFINITY_THRESHOLDS[lv]??AFFINITY_THRESHOLDS[AFFINITY_THRESHOLDS.length-1];
+ const maxed=lv>=AFFINITY_THRESHOLDS.length,pct=maxed?100:Math.max(0,Math.min(100,((pts-floor)/Math.max(1,ceil-floor))*100));
+ return <div className="affinity-card">
+  <div className="affinity-head"><strong>羁绊 Lv.{lv}</strong><span>{maxed?`挚友 · ${pts}`:`${pts} / ${ceil}`}</span></div>
+  <div className="affinity-bar" aria-hidden="true"><i style={{width:pct+'%'}}/></div>
+  <div className="affinity-gifts">{AFFINITY_GIFTS.map(g=><button key={g.itemId} type="button" className="small" disabled={(s.inventory[g.itemId]||0)<1} onClick={()=>runtime.act(()=>c.giftNpc(id,g.itemId),`赠予 ${g.label}，羁绊 +${g.points}`)}>赠 {g.label} ({s.inventory[g.itemId]||0})</button>)}</div>
+ </div>;
+}
+function npcPortraitSrc(id:string,localPortrait?:string):string{
+ if(id==='xiaohe')return XIAOHE_ART;
+ if(localPortrait)return localPortrait;
+ const bodies:Record<string,string>={scribe:'keeper',pilot:'wanderer',standard:'knight'};
+ return 'assets/npcbody-'+(bodies[id]||id)+'.png';
+}
 function Dialogue({id,view}:{id:string;view:UiState}){
  const c=runtime.campaign!,s=view.campaign!,n=content.npcs[id];const [topic,setTopic]=useState<{title:string;greeting:string}|null>(null);
  const qs=Object.values(content.quests).filter(q=>q.town===s.town&&(id==='board'?q.side:q.host===id)&&c.missionStatus(q.id)!=='locked');
@@ -187,6 +213,37 @@ function Dialogue({id,view}:{id:string;view:UiState}){
   const bounties=c.bountyStatus();
   return <div className="quest-list"><p className="muted">{c.currentTown().guild} · 失物、归途与未了的承诺。支线亦可直接在此交付。</p><section style={{padding:'8px 10px',marginBottom:8,borderRadius:8,background:'rgba(15,23,42,.55)',border:'1px solid rgba(245,188,113,.3)'}}><h3 style={{margin:'0 0 6px',fontSize:14,color:'#fde68a'}}>今日悬赏（每日刷新）</h3><div style={{display:'grid',gap:6}}>{bounties.map(({def,count,claimed})=>{const done=count>=def.goal;return <div key={def.id} style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:8,fontSize:12}}><span><b>{def.title}</b>（{Math.min(count,def.goal)}/{def.goal}）<br/><small style={{color:'#cbd5e1'}}>{def.runes} 烬魂 · {def.xp} 经验 · 炉铁×{def.iron}{def.dust?` 铭尘×${def.dust}`:''}{def.cores?` 核心×${def.cores}`:''}</small></span><button type="button" className={done&&!claimed?'primary small':'small'} disabled={!done||claimed} onClick={()=>runtime.act(()=>c.claimBounty(def.id),'已领取悬赏报酬！')}>{claimed?'已领取':done?'领取':'进行中'}</button></div>;})}</div></section>{qs.map(q=><QuestCard key={q.id} id={q.id} host="board" view={view}/>)}{!qs.length&&<p>暂时没有新的委托。先听听驻地负责人的消息。</p>}</div>;
  }
+ if(id==='xiaohe'){
+  const home=c.seventhLampHome(),worn=s.gear?.equipped?.charm===XIAOHE_CHARM_ID;
+  const greeting=xiaoheReply(c)||(worn?'你真的戴着我编的「暖灯护符」呀！在守火庭待着好安心——你要去缠根庭院时，一定记得先找索恩大叔磨磨兵器哦！':'呼……回到守火庭终于暖和起来了！谢谢你把我从铁笼里救出来，第七盏窗灯就拜托你了！');
+  const sel=topic?.greeting===greeting?XIAOHE_TOPICS.findIndex(t=>t.title===topic.title):-1;
+  return <div className="dialogue-layout" data-dialogue-npc="xiaohe">
+   <aside>
+    <div className="dialogue-head">
+     <div className="dialogue-portrait"><img src={XIAOHE_ART} alt="小禾"/></div>
+     <div className="dialogue-id"><span className="eyebrow">守火庭 · 巡夜灯童</span><h2>小禾</h2></div>
+    </div>
+    <p className="spoken">“{sel>=0?XIAOHE_TOPICS[sel].text:greeting}”</p>
+    <div className="topic-list">{XIAOHE_TOPICS.map((t,i)=><button key={t.title} className={sel===i?'selected':''} onClick={()=>setTopic(sel===i?null:{title:t.title,greeting})}>{t.title}</button>)}</div>
+    <AffinityCard id="xiaohe" view={view}/>
+   </aside>
+   <section className="dialogue-quests">
+    <article className="xiaohe-status-card">
+     <span className="eyebrow">窗灯记事</span>
+     <h3>{home?'七盏窗灯已全部点亮':'小禾平安归来 · 第七盏待寻'}</h3>
+     <p>{home?'树洞里的白布已经带着第七盏窗灯回家了。小禾每晚都会守在璃灯身旁替远行的人留一束光。':'虽然小禾已经被救回守火庭，但第七盏窗灯与赫尔的根誓仍在缠根庭院深处。走炭窑下门，护送窗灯后击败赫尔，就能重新点亮它。'}</p>
+     <div className="xiaohe-badges">
+      <span data-active={worn||undefined}>{worn?'✦ 已佩戴暖灯护符':'◇ 暖灯护符已入行囊'}</span>
+      <span data-active={home||undefined}>{home?'✦ 第七盏窗灯已亮':'◇ 缠根庭院待探'}</span>
+     </div>
+     <div className="npc-services">
+      {c.canEnter('rootcourt')&&<button type="button" className="primary" onClick={()=>runtime.openMap('rootcourt')}>查看远征 · 缠根庭院</button>}
+      <button type="button" onClick={()=>runtime.openPanel('gear')}>前往契印锻造工坊</button>
+     </div>
+    </article>
+   </section>
+  </div>;
+ }
  if(!n)return null;
  const local=districtDesk(s.town,id);
  const scout=scoutTopic(c,id);
@@ -198,7 +255,9 @@ function Dialogue({id,view}:{id:string;view:UiState}){
  const axleLine=axle==='ready'?'这一对没裂，把领料簿也翻开吧。新轴交给我，村里的人已经在外头等了。'
   :axle==='complete'?'下山门试过三回，谁从里面都能推了。索恩那张图我记得，下次换我给他寄东西。':null;
  const profLine=!chapterLine&&(id==='keeper'||id==='mentor')&&s.profession?PROFESSION_GREETINGS[id][s.profession]:undefined;
- const greeting=chapterLine||axleLine||profLine||local?.greeting||n.classDialogues?.[s.classId]?.greeting||n.dialogue.greeting;
+ const rescuedKeeperLine=id==='keeper'&&s.flags.prologueRescued===true&&!c.seventhLampHome()&&c.missionStatus('q1')==='active'
+  ?'谢谢你把小禾平安带回守火庭，她终于肯捧着热茶喘口气了。只是第七盏窗灯还留在缠根庭院深处——炭窑下边那条路，顺着她系下的白布去看看吧。':undefined;
+ const greeting=rescuedKeeperLine||chapterLine||axleLine||profLine||local?.greeting||n.classDialogues?.[s.classId]?.greeting||n.dialogue.greeting;
  const selected=topic?.greeting===greeting?topics.findIndex(t=>t.title===topic.title):-1;
  const main=c.nextMainQuest();
  if(main)qs.sort((a,b)=>Number(b.id===main.id)-Number(a.id===main.id));
@@ -206,7 +265,10 @@ function Dialogue({id,view}:{id:string;view:UiState}){
  const vista=s.town==='sanctuary'?'bg-sanctuary-hd':'world/town-'+s.town+'-stage';
  return <div className="dialogue-layout">
   <aside>
-   <span className="eyebrow">{local?.tag??n.title}</span><h2>{local?.name??n.name}</h2>
+   <div className="dialogue-head">
+    <div className="dialogue-portrait"><img src={npcPortraitSrc(id,local?.portrait)} alt={local?.name??n.name} onError={e=>{e.currentTarget.parentElement?.setAttribute('hidden','');}}/></div>
+    <div className="dialogue-id"><span className="eyebrow">{local?.tag??n.title}</span><h2>{local?.name??n.name}</h2></div>
+   </div>
    <p className="spoken">“{selected>=0?topics[selected]?.text:greeting}”</p>
    {!local&&reply&&<p className="reply">{reply.response}</p>}
    <div className="topic-list">{topics.map((t,i)=><button key={t.title} data-scout-topic={t===scout?'':undefined} className={selected===i?'selected':''} onClick={()=>setTopic(selected===i?null:{title:t.title,greeting})}>{t.title}</button>)}</div>
@@ -220,11 +282,7 @@ function Dialogue({id,view}:{id:string;view:UiState}){
     {id==='keeper'&&c.missionStatus('q6')==='complete'&&<button className="primary" onClick={()=>runtime.openPanel('ending')}>{s.ending?'回看结局':'走向环心'}</button>}
     {id==='wanderer'&&<button disabled={!!s.claims.names||!n.sideQuest?.requires.every(v=>s.defeated.includes(v))} onClick={()=>runtime.act(()=>c.claimNames(),'那些名字被留在了册页上。')}>交还寻名册</button>}
    </div>
-   <div style={{marginTop:10,paddingTop:8,borderTop:'1px solid rgba(255,255,255,.12)',fontSize:12}}>
-    <span style={{color:'#fde68a'}}>羁绊 Lv.{affinityLevel(s.affinity?.[id])}</span>
-    <span style={{color:'#94a3b8',marginLeft:6}}>（{s.affinity?.[id]||0}）</span>
-    <div style={{display:'flex',gap:4,flexWrap:'wrap',marginTop:4}}>{AFFINITY_GIFTS.map(g=><button key={g.itemId} type="button" className="small" style={{fontSize:11,padding:'2px 6px'}} disabled={(s.inventory[g.itemId]||0)<1} onClick={()=>runtime.act(()=>c.giftNpc(id,g.itemId),`赠予 ${g.label}，羁绊 +${g.points}`)}>赠 {g.label} ({s.inventory[g.itemId]||0})</button>)}</div>
-   </div>
+   <AffinityCard id={id} view={view}/>
   </aside>
   <section className="dialogue-quests" data-resident-town={local||forge?s.town:undefined}
     style={local||forge?{'--vista':'url("/assets/'+vista+'.webp")'} as CSSProperties:undefined}>

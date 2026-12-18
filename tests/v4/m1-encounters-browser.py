@@ -81,9 +81,21 @@ def play(browser,scene):
         f=v['combat']
         p=f['player']
         boss=next((e for e in f['enemies'] if e['boss'] or e['elite'] or e.get('tier')=='elite'),None)
-        if not boss or p['dead'] or boss['dead']:
+        if not boss or p['dead']:
             break
         a=boss.get('action') or {}
+        # A lethal execution and its kill can arrive in one fixed step.
+        # Check the actual contact before ending observation on a dead boss.
+        if scene=='herl':
+            executions=page.evaluate('window.__ASHEN__.events().filter(e=>e.moveId==="boss_execute"&&e.type==="hit")')
+            if executions and executions[-1]['data'].get('executionFinale'):
+                hit=executions[-1]
+                assert hit['targetId']==boss['uid'] and hit['amount']>0,hit
+                capture('execution',damage=hit['amount'])
+                if 'combo' in receipt:
+                    break
+        if boss['dead']:
+            break
         state=boss['statuses']
         down=state.get('bossCollapse',0)
         dx,dy=boss['x']-p['x'],boss['y']-p['y']
@@ -127,11 +139,6 @@ def play(browser,scene):
                 if '压轴' in page.locator('.boss-hud').text_content():
                     capture('finale',remaining=down)
                 page.keyboard.press('KeyE')
-            executions=page.evaluate('window.__ASHEN__.events().filter(e=>e.moveId==="boss_execute"&&e.type==="hit")')
-            if executions and executions[-1]['data'].get('executionFinale'):
-                capture('execution',damage=executions[-1]['amount'])
-                if 'combo' in receipt:
-                    break
         wanted=set()
         if abs(dx)>(132 if scene=='rise' else 67) or dx*p['dir']<0:
             wanted.add('KeyD' if dx>0 else 'KeyA')

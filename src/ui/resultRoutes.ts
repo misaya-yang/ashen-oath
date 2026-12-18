@@ -34,6 +34,7 @@ export function resultRoutes(c:Campaign,r:RunResult):ResultRoutes{
   if(imprint)retry={title:'试'+imprint.name,detail:rescued
    ?'拾炭小径有双怪同阵；树洞只剩伏兵，不再护送。'
    :'拾炭小径有双怪同阵；炭窑下门仍可去救小禾。'};
+  else if(!rescued&&c.state.flags.prologueRescued)retry={title:'取回第七盏窗灯',detail:'炭窑下门通藏灯树洞。护送窗灯后再去打赫尔。'};
   else if(!rescued)retry={title:won||ready||status==='complete'?'补救援支路':'再闯缠根庭院',detail:'炭窑下门可以接小禾；护送后还要击败赫尔。'};
   else if(firstTaken)retry={title:'练一轮新打法',detail:r.first&&c.rootImprintOptions().length
    ?'先在这里选刻印，再回拾炭小径试。小禾不再需要护送。'

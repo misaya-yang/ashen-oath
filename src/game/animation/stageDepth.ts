@@ -36,15 +36,18 @@ export function paintStageLight(c:Ctx,kind:StageFamily,seed:number){
  for(let i=0;i<5;i++){
    const xx=106+i*187+(rnd()-.5)*28,thick=6+rnd()*8;
    c.save();c.translate(xx,0);c.transform(1,0,-.83,1,0,0);
-   const sh=c.createLinearGradient(0,0,0,h);sh.addColorStop(0,'rgba('+shadow+',0)');sh.addColorStop(.28,'rgba('+shadow+',.12)');sh.addColorStop(.63,'rgba('+shadow+',.26)');sh.addColorStop(1,'rgba('+shadow+',.03)');
-   c.filter='blur(2.1px)';c.fillStyle=sh;c.beginPath();c.moveTo(-thick*.45,2);c.lineTo(thick*.5,2);c.lineTo(thick*1.85,h);c.lineTo(-thick*1.15,h);c.fill();
+   const sh=c.createLinearGradient(0,0,0,h);sh.addColorStop(0,'rgba('+shadow+',0)');sh.addColorStop(.28,'rgba('+shadow+',.09)');sh.addColorStop(.63,'rgba('+shadow+',.19)');sh.addColorStop(1,'rgba('+shadow+',.02)');
+   // Two-pass feathered shaft avoids ~100 per-room CPU canvas Gaussian blur calls.
+   c.fillStyle=sh;
+   c.beginPath();c.moveTo(-thick*.65,2);c.lineTo(thick*.70,2);c.lineTo(thick*2.15,h);c.lineTo(-thick*1.45,h);c.fill();
+   c.beginPath();c.moveTo(-thick*.38,2);c.lineTo(thick*.44,2);c.lineTo(thick*1.68,h);c.lineTo(-thick*.98,h);c.fill();
    if(kind==='roots'){
     for(let b=0;b<4;b++){const by=53+b*33,dx=(b%2?1:-1)*(19+21*rnd());
       c.beginPath();c.moveTo(0,by+8);c.quadraticCurveTo(dx*.5,by-9,dx,by-26);c.quadraticCurveTo(dx*.56,by-1,1,by+13);c.fill();
-      for(let k=0;k<4;k++)bean(c,dx+(rnd()-.5)*22,by-20+(rnd()-.5)*9,5+rnd()*9,1.9+rnd()*2,'rgba('+shadow+',.27)','rgba('+shadow+',0)');
+      for(let k=0;k<4;k++)bean(c,dx+(rnd()-.5)*22,by-20+(rnd()-.5)*9,6+rnd()*10,2.4+rnd()*2.4,'rgba('+shadow+',.22)','rgba('+shadow+',0)');
     }
    }else if(warm){
-    c.fillRect(-26,133,52,4);c.fillRect(-23,144,46,2.5);
+    c.fillRect(-28,132,56,6);c.fillRect(-25,143,50,4.5);
    }
    c.restore();
  }

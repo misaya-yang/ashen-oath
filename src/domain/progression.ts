@@ -136,8 +136,8 @@ export function currentLoadout(st:CampaignState,training=false):PlayerLoadout{
     skillRunes:st.skillRunes?.[job??id]??[],
     stats:{maxHp:hp,maxStamina:110+2*(st.level-1)+(charm?.stamina||0)+(passives.stamina||0),
       maxMana:id==='mage'?100+(st.level-1)*2+(passives.mana||0):0,attack:(25+3.5*(st.level-1)+5*st.forge.weapon+(weapon.attack||0))*pAtkMult,
-      defense:Math.min(.65,(2*st.forge.armor+(armor.defense||0))/100),speed:263,staminaRegen:34*(1+(!job?((skills.long_breath||0)*.07):0)),
-      manaRegen:id==='mage'?6.4:0,poise:1+(passives.poise||0)+(weapon.poiseBonus||0),
+      defense:Math.min(.65,(2*st.forge.armor+(armor.defense||0))/100),speed:263,staminaRegen:48*(1+(!job?((skills.long_breath||0)*.07):0)),
+      manaRegen:id==='mage'?11.5:0,poise:1+(passives.poise||0)+(weapon.poiseBonus||0),
       critChance:pCrit,critDamage:0,cdr:0,elemDamage:0}};
   const learnedJob=job?st.professionBooks?.[job]?.skills:undefined;
   const built=applyGear(job?professionLoadout(base,job,st.professionBars?.[job],learnedJob,training):base,st.gear);
@@ -171,7 +171,7 @@ export function currentLoadout(st:CampaignState,training=false):PlayerLoadout{
   }
   built.skillRunes=equippedRunes;
   const weapId=st.gear?.equipped.weapon;
-  const weapLv=weapId?st.gear?.items.find(it=>it.id===weapId)?.level??0:0;
+  const weapLv=Math.max(st.forge.weapon,weapId?st.gear?.items.find(it=>it.id===weapId)?.level??0:0);
   if(weapLv>0)built.passives={...built.passives,weaponGlow:weapLv};
   const meal=!training?findTownMeal(st.mealBuff):undefined;
   const stance=st.defeated.length>=5?stanceTally(st.flags):{hpPct:0,atkPct:0};

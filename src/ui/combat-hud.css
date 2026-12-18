@@ -124,7 +124,7 @@
 .hud[data-battle] .player-vitals .hud-meter.health {height:14px;margin-bottom:3px}
 .hud[data-battle] .player-vitals .resource-row .hud-meter {height:9px}
 .hud[data-battle] .stored-power {margin:2px 0 0 6px}
-.hud[data-battle] .location-hud {top:15px;right:17px;padding:0 0 6px;width:305px}
+.hud[data-battle] .location-hud {top:15px;right:100px;padding:0 0 6px;width:296px;contain:layout style}
 .hud .goal-capsule {pointer-events:auto;background:linear-gradient(95deg,#15141b96,#1b1413eb);border:1px solid #b996605c;border-radius:3px;color:#eddcc1}
 .hud .goal-capsule summary {display:flex;align-items:center;gap:9px;padding:7px 11px;font-size:13px;cursor:pointer;list-style:none}
 .hud .goal-capsule summary::-webkit-details-marker {display:none}
@@ -138,7 +138,9 @@
 .hud .goal-capsule[open]>small {font-size:12px;color:#f4d391}
 .hud[data-battle] .location-hud nav {margin-top:6px}
 .hud[data-battle] .location-hud:has(details[open]) {z-index:5}
-.hud[data-battle] .encounter-hud {left:62%;padding:0 8px 9px;top:19px;min-width:155px}
+.hud[data-battle] .encounter-hud {left:60%;padding:0 4px 8px;top:19px;min-width:144px}
+.hud[data-battle] .encounter-hud>div:first-child {gap:7px}
+.hud[data-battle] .encounter-hud strong {font-size:16px}
 .hud[data-battle] .encounter-pips::before,.hud[data-battle] .encounter-pips::after {width:28px}
 .hud[data-battle] .encounter-pips {margin-top:6px}
 .hud .target-ribbon {position:absolute;top:13px;left:27%;width:312px;padding:6px 10px 7px;background:linear-gradient(105deg,#12101aee,#191619c9 86%,#17161b52);border-left:2px solid #a88b69;box-shadow:0 1px 12px #0003;transition:opacity .24s linear}

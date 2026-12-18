@@ -2822,6 +2822,16 @@
       "height": 512
     },
     {
+      "key": "npc:xiaohe",
+      "path": "assets/world/xiaohe-girl.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 42416,
+      "sha256": "baebd160dc3773e0d5f9ccbae8a7eb51d419b5ad098245b000e6f57f324f6826",
+      "width": 226,
+      "height": 600
+    },
+    {
       "key": "overhaul:cutin:assassin",
       "path": "assets/overhaul/cutin-assassin.webp",
       "consumer": "ui",

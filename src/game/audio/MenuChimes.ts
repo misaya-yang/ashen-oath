@@ -1,12 +1,14 @@
 import {levelOf,volumePercent} from '../../shared/audioMix';
 import type {VisualSettings} from '../../shared/types';
 
-export type RewardChime='reward'|'reward-gold';
+export type RewardChime='reward'|'reward-gold'|'enhance-ok'|'enhance-fail';
 type Chime='confirm'|'back'|'choice'|'music'|'effects'|RewardChime;
 const phrases:Record<Chime,readonly number[]>={
  confirm:[293.66,440,587.33],back:[440,293.66],choice:[587.33,880],
  music:[220,329.63,440],effects:[659.25,987.77],
  reward:[392,523.25], 'reward-gold':[523.25,659.25,783.99,1046.5],
+ 'enhance-ok':[523.25,659.25,783.99,1046.5,1318.5],
+ 'enhance-fail':[220,207.65,174.61],
 };
 
 // Pausing silences the playfield; menu sounds use the existing Phaser output
@@ -22,8 +24,8 @@ export function installMenuChimes(describe:()=>{ctx?:AudioContext;out?:AudioNode
   const now=ctx.currentTime;
   if(now-last<(preview===undefined?.055:.115))return;
   last=now;
-  const reward=kind==='reward'||kind==='reward-gold';
-  const soft=kind==='music'||kind==='back'||kind==='confirm'||kind==='reward';
+  const reward=kind==='reward'||kind==='reward-gold'||kind==='enhance-ok';
+  const soft=kind==='music'||kind==='back'||kind==='confirm'||kind==='reward'||kind==='enhance-fail';
   phrases[kind].forEach((frequency,index)=>{
    const start=now+index*(reward?.058:soft?.056:.018),end=start+(reward?.29:soft?.26:.095);
    const osc=ctx.createOscillator(),gain=ctx.createGain();

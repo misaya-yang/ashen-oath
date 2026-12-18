@@ -90,10 +90,10 @@
 .world-screen .delve-art{border-color:#9b8258a6;text-shadow:0 2px 10px #080c12}
 
 /* Layered metal bezels surround DOM meters. Their fills remain live. */
-.hud .player-hud{top:11px;left:11px;padding:0 34px 16px 0;width:392px;gap:0;background:radial-gradient(ellipse at 39% 20%,#050609cd,transparent 74%);filter:drop-shadow(0 2px 3px #090707ab)}
+.hud .player-hud{top:11px;left:11px;padding:0 34px 16px 0;width:392px;gap:0;background:radial-gradient(ellipse at 39% 20%,#050609d8,transparent 74%);text-shadow:0 2px 3px #090707ab;contain:layout style}
 .hud .level-medallion{position:relative;width:113px;height:113px;margin:0;display:block;background:none;border:0;box-shadow:none;z-index:2}
 .hud .level-medallion img{position:absolute;inset:10%;width:80%;height:80%;object-fit:cover;object-position:54% 31%;border-radius:50%;background:#0d131a}
-.hud .level-medallion .oath-crown{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 2px 1px #0d0803)}
+.hud .level-medallion .oath-crown{position:absolute;inset:0;width:100%;height:100%}
 .hud .level-medallion b{display:grid;place-items:center;position:absolute;bottom:0;left:42px;width:29px;height:29px;background:linear-gradient(145deg,#35281c,#0b0e13);border:1px solid #e0c28e;transform:rotate(45deg);box-shadow:0 0 0 2px #19130d,inset 0 0 0 2px #15100c}
 .hud .level-medallion b span{font:17px Georgia,serif;color:#fee7b8;transform:rotate(-45deg)}
 .hud .player-vitals{margin-left:-8px;padding-top:9px;width:252px;text-shadow:0 1px 3px black}
@@ -110,7 +110,7 @@
 .hud .xp-label{margin:5px 4px 3px;font-size:10px;color:#e2d5c2}
 .hud .currency{margin-top:4px;font-size:11px}
 .hud .currency span{color:#d2c4a9}
-.hud .location-hud{top:12px;right:20px;background:radial-gradient(ellipse at right top,#0a0a0dd6,transparent 75%);text-shadow:0 2px 5px #05090c;padding:3px 0 24px 20px}
+.hud .location-hud{top:12px;right:100px;background:radial-gradient(ellipse at right top,#0a0a0dd6,transparent 75%);text-shadow:0 2px 5px #05090c;padding:3px 0 24px 20px;contain:layout style}
 .location-title{display:flex;align-items:baseline;justify-content:flex-end;gap:15px;padding:0 0 7px;border-bottom:1px solid;border-image:linear-gradient(90deg,transparent,#c1a16d 48%,#f2deb1) 1}
 .location-title small{font:14px Ashen,serif;letter-spacing:2px;color:#ebd1a4}
 .hud .location-title h2{font:24px/1.2 Ashen,serif;letter-spacing:2px;color:var(--paper);margin:0;border-left:1px solid #ceb078;padding-left:14px}

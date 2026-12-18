@@ -70,63 +70,63 @@ export class ContactBodyInk {
         continue;
       }
       const show=settings.effects;
-      // A grounded hammer jolt and rectangular shield compression are
-      // readable shapes; neither masquerades as the swordsman's slash.
+      // Bold, weapon-specific impact silhouettes (exaggeration > realism) so blunt
+      // shields, hammers, daggers and lances each hit like a truck without sharing a sword arc.
       if(role==='shield'){
         const stroke=p.stroke??'brace',rise=stroke==='lift',slam=stroke==='drop';
-        const w=(5+u*(stroke==='brace'?14:9))*r,h=(15+u*9)*r;
-        const center=y+(rise?-u*36:slam?u*15:0);
+        const w=(11+u*(stroke==='brace'?28:18))*r,h=(28+u*20)*r;
+        const center=y+(rise?-u*48:slam?u*20:0);
         for(let i=0;i<(show?2:1);i++){
-          const front=x+d*u*(stroke==='drive'?23:11+i*8)*r+i*d*6,col=p.guard?0xbde9ff:i===0?0xfff1cb:c;
+          const front=x+d*u*(stroke==='drive'?38:20+i*13)*r+i*d*9,col=p.guard?0xbde9ff:i===0?0xfff6d6:c;
           const hinge=(rise?.43:slam?-.20:.12)*d;
-          const fade=alpha*(i?.55:1);
-          light(air,front-d*w,center-h,front+hinge*h,center-h*.67,2.2,col,fade);
-          light(air,front+hinge*h,center-h*.67,front-hinge*h,center+h*.67,2.7,col,fade);
-          light(air,front-hinge*h,center+h*.67,front-d*w,center+h,1.9,col,fade);
+          const fade=alpha*(i?.62:1);
+          light(air,front-d*w,center-h,front+hinge*h,center-h*.67,i===0?4.6:3.2,col,fade);
+          light(air,front+hinge*h,center-h*.67,front-hinge*h,center+h*.67,i===0?5.6:3.8,col,fade);
+          light(air,front-hinge*h,center+h*.67,front-d*w,center+h,i===0?4.0:2.8,col,fade);
         }
-        if((slam||stroke==='brace')&&show){
-          const z=(10+u*(slam?37:22))*r,floor=p.floor;
-          const left=x-z,right=x+z,tip=floor+z*.22;
-          light(ground,left,floor,left+z*.60,tip,2,c,alpha*.71);
-          light(ground,left+z*.60,tip,right-z*.60,tip,2,c,alpha*.71);
-          light(ground,right-z*.60,tip,right,floor,2,c,alpha*.71);
+        if((slam||stroke==='brace'||p.heavy)&&show){
+          const z=(22+u*(slam?64:42))*r,floor=p.floor;
+          const left=x-z,right=x+z,tip=floor+z*.24;
+          light(ground,left,floor,left+z*.60,tip,3.6,c,alpha*.82);
+          light(ground,left+z*.60,tip,right-z*.60,tip,3.6,c,alpha*.82);
+          light(ground,right-z*.60,tip,right,floor,3.6,c,alpha*.82);
           if(slam){
-            light(ground,x+d*z*.36,floor,x+d*z*.74,tip-3,1.4,0xffe0a9,alpha*.55);
-            light(ground,x-d*z*.09,floor,x-d*z*.62,tip-5,1.4,0xffe0a9,alpha*.50);
+            light(ground,x+d*z*.36,floor,x+d*z*.78,tip-4,2.4,0xffe8b5,alpha*.76);
+            light(ground,x-d*z*.09,floor,x-d*z*.66,tip-6,2.4,0xffe8b5,alpha*.70);
           }
         }
       }else if(role==='fist'){
-        air.fillStyle(c,alpha*.68).fillCircle(x+d*5*u,y-1,2+u*3);
-        light(air,x-d*5,y+2,x+d*(9+16*u),y-2,1.7,c,alpha*.73);
+        air.fillStyle(c,alpha*.80).fillCircle(x+d*8*u,y-1,4+u*5);
+        light(air,x-d*10,y+3,x+d*(18+28*u),y-3,3.2,c,alpha*.88);
       }else if(role==='hammer'){
-        const height=(24+u*24)*r,w=(12+u*28)*r;
-        light(air,x-w,y-4,x+w,y-4,2.5,c,alpha);
-        light(air,x-d*w*.5,y-4,x-d*w*.72,y-height,2.3,0xffe5a4,alpha);
-        light(air,x+d*w*.54,y-4,x+d*w*.35,y-height*.82,2.0,c,alpha);
-        if(p.heavy&&show)ground.lineStyle(2,c,alpha*.72).strokeEllipse(x,p.floor,w*3.1,w*.76);
+        const height=(42+u*44)*r,w=(26+u*48)*r;
+        light(air,x-w,y-4,x+w,y-4,5.4,c,alpha);
+        light(air,x-d*w*.5,y-4,x-d*w*.78,y-height,4.8,0xffebb0,alpha);
+        light(air,x+d*w*.54,y-4,x+d*w*.35,y-height*.85,4.2,c,alpha);
+        if(show)ground.lineStyle(p.heavy?3.8:2.4,c,alpha*(p.heavy?.88:.62)).strokeEllipse(x,p.floor,w*3.4,w*.86);
       }else if(role==='dagger'){
-        const offset=d*(5+12*u);
-        light(air,x-offset-12*d*r,y+10*r,x-offset+13*d*r,y-5*r,1.7,c,alpha);
-        light(air,x+offset-13*d*r,y+5*r,x+offset+14*d*r,y-12*r,1.65,0xffebff,alpha);
+        const offset=d*(10+22*u);
+        light(air,x-offset-24*d*r,y+18*r,x-offset+26*d*r,y-10*r,3.4,c,alpha);
+        light(air,x+offset-26*d*r,y+10*r,x+offset+28*d*r,y-22*r,3.2,0xfff2ff,alpha);
       }else if(role==='spell'){
-        const v=(7+u*16)*r;
+        const v=(13+u*28)*r;
         for(let i=0;i<4;i++){
           const a=i*Math.PI/2+Math.PI/4,dx=Math.cos(a),dy=Math.sin(a);
           const lx=x+dx*v,ly=y+dy*v;
-          light(air,lx,ly,lx+dx*7*r,ly+dy*7*r,1.5,c,alpha);
+          light(air,lx,ly,lx+dx*14*r,ly+dy*14*r,2.8,c,alpha);
         }
-        air.fillStyle(0xfff4df,alpha).fillCircle(x,y,2.5*r*decay);
+        air.fillStyle(0xfff4df,alpha).fillCircle(x,y,5*r*decay);
       }else{
-        const length=(20+u*37)*r,vs=role==='lance'?-.53:-.29;
-        light(air,x-d*length*.40,y-length*vs*.4,x+d*length*.60,y+length*vs*.6,3.5,c,alpha*.65);
-        light(air,x-d*length*.35,y-length*vs*.35,x+d*length*.50,y+length*vs*.50,1.3,0xfff6d5,alpha);
+        const length=(38+u*64)*r,vs=role==='lance'?-.45:-.29;
+        light(air,x-d*length*.42,y-length*vs*.4,x+d*length*.68,y+length*vs*.6,6.8,c,alpha*.76);
+        light(air,x-d*length*.36,y-length*vs*.35,x+d*length*.56,y+length*vs*.5,2.6,0xfff9e2,alpha);
       }
       if(!show)continue;
-      const count=role==='fist'?2:settings.reducedFlash?3:p.heavy?7:4;
+      const count=role==='fist'?4:settings.reducedFlash?5:p.heavy?11:7;
       for(let i=0;i<count;i++){
-        const a=(p.seed%997)*.681+i*2.04,v=(19+(i*23%51))*u*r,dx=Math.cos(a),dy=Math.sin(a);
-        const X=x+(dx*.78+d*.28)*v,Y=y+dy*v*.54+14*u*u;
-        light(air,X,Y,X+(dx+d*.28)*8*r,Y+dy*6*r,1+i%2*.5,i%2?c:0xfff4de,alpha*.80);
+        const a=(p.seed%997)*.681+i*2.04,v=(32+(i*29%72))*u*r,dx=Math.cos(a),dy=Math.sin(a);
+        const X=x+(dx*.78+d*.28)*v,Y=y+dy*v*.54+18*u*u;
+        light(air,X,Y,X+(dx+d*.28)*14*r,Y+dy*10*r,1.8+i%2*.8,i%2?c:0xfff6e5,alpha*.88);
       }
     }
   }

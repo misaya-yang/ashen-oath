@@ -342,6 +342,52 @@ export function equipGear(gear:GearState|undefined,id:string):GearState|null {
   return {...gear,equipped:{...gear.equipped,[item.slot]:id}};
 }
 
+export function gearPower(item:GearItem,caster=false):number {
+  const s=itemGearStats(item);
+  const score=
+    (s.attackPct??0)*18+
+    (s.elemDmgPct??0)*(caster?17:10)+
+    (s.critPct??0)*20+
+    (s.critDmgPct??0)*7+
+    (s.cdrPct??0)*(caster?15:11)+
+    (s.poisePct??0)*6+
+    (s.speedPct??0)*10+
+    (s.defensePct??0)*6+
+    (s.maxHp??0)*0.45+
+    (s.maxStamina??0)*(caster?0.3:2.2)+
+    (s.staminaRegenPct??0)*(caster?0.5:3.5)+
+    (s.maxMana??0)*(caster?2.4:0)+
+    (s.manaRegenPct??0)*(caster?4.5:0)+
+    (item.setId?25:0)+
+    (item.uniqueEffectId?45:0);
+  return Math.round(score);
+}
+
+export function equipBestGear(gear:GearState|undefined,caster=false):{gear:GearState;changed:number} {
+  if(!gear||!gear.items.length){
+    return {gear:gear??{version:1,items:[],equipped:{},materials:emptyMaterials()},changed:0};
+  }
+  const equipped:GearState['equipped']={...gear.equipped};
+  let changed=0;
+  for(const slot of GEAR_SLOTS){
+    let best:GearItem|undefined;
+    let bestScore=-1;
+    const currentId=equipped[slot];
+    for(const item of gear.items){
+      if(item.slot!==slot)continue;
+      const sc=gearPower(item,caster);
+      if(sc>bestScore||(sc===bestScore&&item.id===currentId)){
+        best=item;bestScore=sc;
+      }
+    }
+    if(best&&best.id!==currentId){
+      equipped[slot]=best.id;
+      changed++;
+    }
+  }
+  return {gear:changed?{...gear,equipped}:gear,changed};
+}
+
 export function unequipGear(gear:GearState|undefined,slot:GearSlot):GearState|null {
   if(!gear?.equipped[slot])return null;
   const equipped={...gear.equipped};

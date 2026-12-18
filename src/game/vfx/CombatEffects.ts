@@ -41,6 +41,78 @@ import {PaintedFlightWake} from './PaintedFlightWake';
 
 
 const OMENS='vault:omens';
+const SOFT_RING_TEX='vfx:soft-ring';
+const SOFT_DOT_TEX='vfx:soft-dot';
+const COIN_TEX='vfx:coin';
+const DUST_TEX='vfx:dust';
+const EMBER_COUNT=18;
+const COIN_COUNT=36;
+const DUST_COUNT=28;
+function ensureSoftTextures(scene:Phaser.Scene):void{
+  const mgr=scene.textures;
+  if(!mgr?.createCanvas)return;
+  if(!mgr.exists(SOFT_RING_TEX)){
+    const c=mgr.createCanvas(SOFT_RING_TEX,128,64);
+    if(c){
+      const ctx=c.getContext();
+      ctx.save();ctx.translate(64,32);ctx.scale(64,32);
+      const g=ctx.createRadialGradient(0,0,0,0,0,1);
+      g.addColorStop(0,'rgba(255,255,255,0)');
+      g.addColorStop(.52,'rgba(255,255,255,.04)');
+      g.addColorStop(.78,'rgba(255,255,255,.26)');
+      g.addColorStop(.88,'rgba(255,255,255,.78)');
+      g.addColorStop(.93,'rgba(255,255,255,.22)');
+      g.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);
+      ctx.restore();c.refresh();
+    }
+  }
+  if(!mgr.exists(SOFT_DOT_TEX)){
+    const c=mgr.createCanvas(SOFT_DOT_TEX,24,24);
+    if(c){
+      const ctx=c.getContext();
+      const g=ctx.createRadialGradient(12,12,0,12,12,12);
+      g.addColorStop(0,'rgba(255,255,255,1)');
+      g.addColorStop(.4,'rgba(255,255,255,.55)');
+      g.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.fillStyle=g;ctx.fillRect(0,0,24,24);c.refresh();
+    }
+  }
+  if(!mgr.exists(COIN_TEX)){
+    const c=mgr.createCanvas(COIN_TEX,16,16);
+    if(c){
+      const ctx=c.getContext();
+      ctx.beginPath();ctx.moveTo(8,1);ctx.lineTo(14.5,6);ctx.lineTo(12.5,14);ctx.lineTo(3.5,14);ctx.lineTo(1.5,6);ctx.closePath();
+      const g=ctx.createLinearGradient(2,1,14,15);
+      g.addColorStop(0,'#fffbeb');g.addColorStop(.32,'#fde047');g.addColorStop(.78,'#f59e0b');g.addColorStop(1,'#b45309');
+      ctx.fillStyle=g;ctx.fill();
+      ctx.lineWidth=1.5;ctx.strokeStyle='#78350f';ctx.stroke();
+      ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillRect(5.2,3.4,2.8,2.2);
+      c.refresh();
+    }
+  }
+  if(!mgr.exists(DUST_TEX)){
+    const c=mgr.createCanvas(DUST_TEX,32,32);
+    if(c){
+      const ctx=c.getContext();
+      const g=ctx.createRadialGradient(16,16,2,16,16,16);
+      g.addColorStop(0,'rgba(232,222,206,.78)');
+      g.addColorStop(.52,'rgba(202,188,168,.38)');
+      g.addColorStop(1,'rgba(190,176,156,0)');
+      ctx.fillStyle=g;ctx.fillRect(0,0,32,32);c.refresh();
+    }
+  }
+}
+function clearGraphics(g:Phaser.GameObjects.Graphics):void{
+  const buf=(g as unknown as {commandBuffer?:number[]}).commandBuffer;
+  if(!buf||buf.length)g.clear();
+}
+function syncGraphicsVisible(g:Phaser.GameObjects.Graphics):void{
+  const buf=(g as unknown as {commandBuffer?:number[]}).commandBuffer;
+  if(!buf)return;
+  const show=buf.length>0;
+  if(g.visible!==show)g.setVisible(show);
+}
 const crownCells=Array<number>(32).fill(0);
 const tau=Math.PI*2,cap=(n:number,a=0,b=1)=>Math.max(a,Math.min(b,n));
 type Pt={x:number;y:number};
@@ -49,6 +121,8 @@ type Arc={from:Pt;to:Pt;life:number;age:number;seed:number;color:number};
 type TrapBurst=Pt&{radius:number;age:number};
 type BladeRead=Pt&{ax:number;ay:number;time:number;dir:number;move:'sword_draw'|'sword_pivot'};
 type LootBeam={x:number;y:number;age:number;life:number;rarity:string;color:number;secondary:number;width:number;height:number;collected:boolean;text?:Phaser.GameObjects.Text};
+type Coin={active:boolean;im:Phaser.GameObjects.Image;sh:Phaser.GameObjects.Image;x:number;y:number;z:number;vx:number;vy:number;vz:number;age:number;seed:number;bounces:number;magnet:boolean};
+type Dust={active:boolean;im:Phaser.GameObjects.Image;x:number;y:number;vx:number;vy:number;age:number;life:number;startSize:number;endSize:number;alpha:number};
 const bladeReadLife=.067;
 const trapBurstLife=.18;
 const colors:Record<string,number>={physical:0xd1ad7e,sword:0xa2e3c7,fire:0xf3974a,ice:0x9de8fa,frost:0x9de8fa,lightning:0xc2b2fc,arcane:0xc1a1ec};
@@ -106,6 +180,7 @@ export class CombatEffects{
   private readonly skillSpectacle?:SkillSpectacle;
   private readonly flightWake?:PaintedFlightWake;
   private screenImpact?:{age:number;life:number;opacity:number;edge:boolean};
+  private impactFrame?:{age:number;life:number;dir:number;cx:number;cy:number;tint:number};
   private impactOverlay?:Phaser.GameObjects.Graphics;
   private steelContacts?:SteelContact[];
   private starterContacts?:StarterSwordContact[];
@@ -124,8 +199,16 @@ export class CombatEffects{
   private ink:Phaser.GameObjects.Graphics;
   private warning:Phaser.GameObjects.Graphics;
   private trail:Phaser.GameObjects.Graphics;
-  private emit:Phaser.GameObjects.Particles.ParticleEmitter;
+  private emit?:Phaser.GameObjects.Particles.ParticleEmitter;
   private beam:Phaser.GameObjects.Shader|undefined;
+  public onCoinPickup?:()=>void;
+  private readonly embers:Phaser.GameObjects.Image[]=[];
+  private readonly auraRings:Phaser.GameObjects.Image[]=[];
+  private readonly weaponGlowDots:Phaser.GameObjects.Image[]=[];
+  private readonly coins:Coin[]=[];
+  private readonly dusts:Dust[]=[];
+  private runDustCd=0;
+  private readonly minimal:boolean;
   private shaderTime=0;private hot=0;private ion=0;
   private quad:Phaser.Renderer.WebGL.RenderNodes.ShaderQuad|undefined;
   private sampleTime:number|undefined;
@@ -145,31 +228,59 @@ export class CombatEffects{
   private bodyInk?:ContactBodyInk;
   private stamps:Stamp[]=[];private arcs:Arc[]=[];private dashContacts:Array<{shape:BladeContactSweep;age:number}>=[];private free:Phaser.GameObjects.Image[]=[];
   private latest:CombatSnapshot|undefined;
-  constructor(private scene:Phaser.Scene,private settings:VisualSettings,warmBeam=false){
-    this.ground=scene.add.graphics().setDepth(750);
-    this.trail=scene.add.graphics().setDepth(1835);
+  constructor(private scene:Phaser.Scene,private settings:VisualSettings,warmBeam=false,minimal=false){
+    this.minimal=minimal;
+    ensureSoftTextures(scene);
+    this.ground=scene.add.graphics().setDepth(750).setVisible(false);
+    this.trail=scene.add.graphics().setDepth(1835).setVisible(false);
     this.trail.setBlendMode?.(Phaser.BlendModes.ADD);
-    this.ink=scene.add.graphics().setDepth(1830);
-    this.warning=scene.add.graphics().setDepth(3900);
-    this.vfxPool=new ImpactVfxPool(scene);
-    if(scene.textures?.exists?.(OMENS)){
-      for(let i=0;i<12;i++)this.arrivals.push(scene.add.image(0,0,OMENS,0)
-        .setName('wave:apparition').setOrigin(.5,.89).setDepth(1240).setVisible(false));
+    this.ink=scene.add.graphics().setDepth(1830).setVisible(false);
+    this.warning=scene.add.graphics().setDepth(3900).setVisible(false);
+    if(scene.add?.image&&scene.textures?.exists?.(SOFT_DOT_TEX)){
+      const count=minimal?12:EMBER_COUNT;
+      for(let i=0;i<count;i++){
+        this.embers.push(scene.add.image(0,0,SOFT_DOT_TEX).setDepth(1834).setBlendMode(Phaser.BlendModes.ADD).setVisible(false));
+      }
+      for(let i=0;i<3;i++){
+        this.weaponGlowDots.push(scene.add.image(0,0,SOFT_DOT_TEX).setDepth(1833).setBlendMode(Phaser.BlendModes.ADD).setVisible(false));
+      }
     }
-    if(scene.textures?.exists(VAULT_BRUSH))this.paintedEffects=new PaintedEffects(scene);
-    if(scene.textures?.exists(SKILL_SPECTACLE))this.skillSpectacle=new SkillSpectacle(scene);
-    if(scene.textures?.exists(PROJECTILE_PAINT))this.flightWake=new PaintedFlightWake(scene);
-    this.emit=scene.add.particles(0,0,'spell:ink',{frame:15,lifespan:{min:105,max:260},emitting:false,
-      speed:{min:35,max:125},gravityY:120,scale:{start:.047,end:0},alpha:{start:.82,end:0},
-      rotate:{min:0,max:360},angle:{min:0,max:360},blendMode:Phaser.BlendModes.ADD,maxAliveParticles:80});
-    // Phaser's maxParticles also counts the free list. Limit live particles
-    // so a full burst can be recycled after it expires.
-    this.emit.reserve?.(80);
-    scene.sys.updateList.remove(this.emit);this.emit.setDepth(1840);
+    if(scene.add?.image&&scene.textures?.exists?.(DUST_TEX)){
+      const count=minimal?10:DUST_COUNT;
+      for(let i=0;i<count;i++){
+        this.dusts.push({active:false,im:scene.add.image(0,0,DUST_TEX).setDepth(756).setVisible(false),x:0,y:0,vx:0,vy:0,age:0,life:.32,startSize:14,endSize:36,alpha:.6});
+      }
+    }
+    if(!minimal&&scene.add?.image&&scene.textures?.exists?.(COIN_TEX)&&scene.textures?.exists?.(SOFT_DOT_TEX)){
+      for(let i=0;i<COIN_COUNT;i++){
+        const sh=scene.add.image(0,0,SOFT_DOT_TEX).setDepth(754).setTint(0x05050a).setDisplaySize(14,6).setVisible(false);
+        const im=scene.add.image(0,0,COIN_TEX).setDepth(1836).setVisible(false);
+        this.coins.push({active:false,im,sh,x:0,y:0,z:0,vx:0,vy:0,vz:0,age:0,seed:i*1.71,bounces:0,magnet:false});
+      }
+    }
+    if(!minimal){
+      this.vfxPool=new ImpactVfxPool(scene);
+      if(scene.textures?.exists?.(OMENS)){
+        for(let i=0;i<12;i++)this.arrivals.push(scene.add.image(0,0,OMENS,0)
+          .setName('wave:apparition').setOrigin(.5,.89).setDepth(1240).setVisible(false));
+      }
+      if(scene.textures?.exists(VAULT_BRUSH))this.paintedEffects=new PaintedEffects(scene);
+      if(scene.textures?.exists(SKILL_SPECTACLE))this.skillSpectacle=new SkillSpectacle(scene);
+      if(scene.textures?.exists(PROJECTILE_PAINT))this.flightWake=new PaintedFlightWake(scene);
+      if(scene.textures?.exists?.('spell:ink')){
+        this.emit=scene.add.particles(0,0,'spell:ink',{frame:15,lifespan:{min:105,max:260},emitting:false,
+          speed:{min:35,max:125},gravityY:120,scale:{start:.047,end:0},alpha:{start:.82,end:0},
+          rotate:{min:0,max:360},angle:{min:0,max:360},blendMode:Phaser.BlendModes.ADD,maxAliveParticles:80});
+        // Phaser's maxParticles also counts the free list. Limit live particles
+        // so a full burst can be recycled after it expires.
+        this.emit.reserve?.(80);
+        scene.sys.updateList.remove(this.emit);this.emit.setDepth(1840);
+      }
+      // Compile the only custom friendly-field shader during scene creation,
+      // while the previous screen is still covering the room transition.
+      if(warmBeam)this.beamShader();
+    }
     this.configure(settings);
-    // Compile the only custom friendly-field shader during scene creation,
-    // while the previous screen is still covering the room transition.
-    if(warmBeam)this.beamShader();
   }
   private beamShader():Phaser.GameObjects.Shader|undefined{
     if(!this.beam&&this.scene.sys.game.renderer.type===Phaser.WEBGL){
@@ -196,7 +307,12 @@ export class CombatEffects{
       this.paintedEffects?.clear();
       this.skillSpectacle?.clear();
       this.flightWake?.clear();
-      this.emit.killAll();this.beam?.setVisible(false);
+      this.emit?.killAll();this.beam?.setVisible(false);this.impactFrame=undefined;
+      for(let i=0;i<this.embers.length;i++)this.embers[i].setVisible(false);
+      for(let i=0;i<this.auraRings.length;i++)this.auraRings[i].setVisible(false);
+      for(let i=0;i<this.weaponGlowDots.length;i++)this.weaponGlowDots[i].setVisible(false);
+      for(let i=0;i<this.dusts.length;i++){this.dusts[i].active=false;this.dusts[i].im.setVisible(false);}
+      for(let i=0;i<this.coins.length;i++){this.coins[i].active=false;this.coins[i].im.setVisible(false);this.coins[i].sh.setVisible(false);}
     }
     if(settings.damageNumbers===false)this.vfxPool?.hideTexts();
   }
@@ -235,7 +351,80 @@ export class CombatEffects{
     }
     this.lootBeams.push({x,y,age:0,rarity,collected:false,text,...spec});
   }
+  public burstAbyssPillar(x:number,y:number):void{
+    this.vfxPool?.burstAt(x,y,0xfbbf24,0xc084fc,280,22,this.settings.effects,this.settings.reducedFlash);
+    this.spawnDust(x,y,8,0,1.45);
+    this.spawnCoins(x,y,26,10);
+  }
+  public burstCageBreak(x:number,y:number):void{
+    this.vfxPool?.burstAt(x,y,0xfde047,0xfb923c,260,26,this.settings.effects,this.settings.reducedFlash);
+    this.spawnDust(x,y,10,0,1.6);
+    this.spawnCoins(x,y,28,12);
+    if(this.settings.effects&&!this.settings.reducedFlash){
+      const cam=this.scene.cameras?.main;
+      const cx=cam?cap((x-cam.scrollX)*cam.zoom,120,1160):640;
+      const cy=cam?cap((y-60-cam.scrollY)*cam.zoom,120,600):360;
+      this.impactFrame={age:0,life:.052,dir:1,cx,cy,tint:0xfef08a};
+    }
+  }
+  private spawnDust(x:number,y:number,count:number,dir=0,scale=1):void{
+    if(!this.settings.effects||!this.dusts.length)return;
+    const total=this.settings.reducedFlash?Math.max(1,Math.ceil(count*.6)):count;
+    let spawned=0;
+    for(let i=0;i<this.dusts.length&&spawned<total;i++){
+      const d=this.dusts[i];
+      if(d.active)continue;
+      d.active=true;
+      d.x=x+(Math.random()-.5)*18;
+      d.y=y+(Math.random()-.5)*8;
+      d.vx=dir*(32+Math.random()*58)+(Math.random()-.5)*46;
+      d.vy=-14-Math.random()*24;
+      d.age=0;
+      d.life=.24+Math.random()*.18;
+      d.startSize=(12+Math.random()*8)*scale;
+      d.endSize=(30+Math.random()*16)*scale;
+      d.alpha=(.52+Math.random()*.22)*(this.settings.reducedFlash?.7:1);
+      d.im.setPosition(d.x,d.y).setDisplaySize(d.startSize,d.startSize*.72).setAlpha(d.alpha).setVisible(true);
+      spawned++;
+    }
+  }
+  private spawnCoins(x:number,y:number,z:number,count:number):void{
+    if(!this.settings.effects||!this.coins.length)return;
+    let spawned=0;
+    for(let i=0;i<this.coins.length&&spawned<count;i++){
+      const c=this.coins[i];
+      if(c.active)continue;
+      c.active=true;
+      c.x=x+(Math.random()-.5)*14;
+      c.y=y+(Math.random()-.5)*10;
+      c.z=Math.max(10,z+(Math.random()-.5)*14);
+      const ang=(spawned/Math.max(1,count))*tau+Math.random()*.55;
+      const spd=62+Math.random()*135;
+      c.vx=Math.cos(ang)*spd;
+      c.vy=Math.sin(ang)*spd*.34;
+      c.vz=210+Math.random()*180;
+      c.age=0;c.seed=Math.random()*tau;c.bounces=0;c.magnet=false;
+      c.im.setPosition(c.x,c.y-c.z).setScale(.9,.9).setAlpha(1).setVisible(true);
+      c.sh.setPosition(c.x,c.y+2).setAlpha(.42).setVisible(true);
+      spawned++;
+    }
+  }
   consume(events:readonly CombatEvent[]):void{
+    if(!events.length)return;
+    if(this.settings.effects&&this.dusts.length){
+      for(let i=0;i<events.length;i++){
+        const e=events[i],x=e.x??0,y=e.y??0,dir=e.dir??1;
+        if(e.type==='action'&&e.actorId==='player'&&((e.phase==='start'&&(e.moveId==='dodge'||e.moveId==='jump'))||e.phase==='blink')){
+          this.spawnDust(x,y+2,4,-dir,1.08);
+        }else if(e.type==='land'){
+          const wb=e.kind==='wall-bounce';
+          this.spawnDust(x,y+2,wb?5:3,wb?dir:0,wb?1.22:.92);
+        }else if(!this.minimal&&e.type==='hit'&&e.actorId==='player'&&(e.heavy||e.data?.impact==='slam'||e.data?.impact==='break')){
+          this.spawnDust(x,(e.targetY??y)+2,3,dir,1.1);
+        }
+      }
+    }
+    if(this.minimal)return;
     this.starterSword?.consume(events,()=>actorHand(this.scene,'player'));
     this.starterMage?.consume(events);
     const authoredCast=!!this.latest?.player.profession&&this.scene?.textures?.exists?.(PROJECTILE_PAINT)===true;
@@ -284,12 +473,26 @@ export class CombatEffects{
           else if(e.moveId==='ashen_step')add(12,x+dir*124,py-51,299,75,0,dir*50,0);
         }
       }
-      if(e.type==='kill'&&e.kind==='grunt'&&this.settings.effects){
-        for(let i=0;i<3;i++)this.stamp(12,x+i*8*dir,py+i*7,15+i*5,9,.20+i*.04,1802,
-          {dx:dir*(30+i*21),dy:-18+i*14,angle:.68*i,turn:dir*(3-i),alpha:this.settings.reducedFlash?.55:.72});
+      if(e.type==='kill'&&this.settings.effects){
+        const coins=e.data?.boss?14:e.data?.elite?7:3;
+        this.spawnCoins(x,y,z+34,coins);
+        if(e.kind==='grunt'){
+          for(let i=0;i<3;i++)this.stamp(12,x+i*8*dir,py+i*7,15+i*5,9,.20+i*.04,1802,
+            {dx:dir*(30+i*21),dy:-18+i*14,angle:.68*i,turn:dir*(3-i),alpha:this.settings.reducedFlash?.55:.72});
+        }
       }
       const flash=impactScreenFlash(e,this.settings.reducedFlash);
       if(flash)this.screenImpact=flash;
+      if(this.settings.effects&&!this.settings.reducedFlash&&(e.type==='hit'||e.type==='parry'||e.type==='shake')){
+        const fk=String(e.data?.feel??'');
+        const punchy=e.type==='parry'||fk==='break'||fk==='finisher'||fk==='ultimate'||e.data?.roomClear===true||e.data?.execution===true||(e.data?.crit===true&&(e.heavy===true||fk==='heavy'||fk==='slam'));
+        if(punchy){
+          const cam=this.scene.cameras?.main;
+          const sx=cam?cap((x-cam.scrollX)*cam.zoom,160,1120):640;
+          const sy=cam?cap((py-cam.scrollY)*cam.zoom,140,580):360;
+          this.impactFrame={age:0,life:.048,dir,cx:sx,cy:sy,tint:fk==='break'||e.data?.crit?0xfef08a:0xffedd5};
+        }
+      }
       const rupture=herlPulseReceipt(e);if(rupture)this.herlPulse=rupture;
       const mirrorCatch=iceMirrorAbsorbTime(e,this.latest?.player);
       if(mirrorCatch!==undefined){this.mirrorCaughtAt=mirrorCatch;continue;}
@@ -358,13 +561,16 @@ export class CombatEffects{
         continue;
       }
       if(e.type==='hit'||e.type==='parry'){
-        if(painted)continue;
+        if(painted){
+          this.emit?.explode(this.settings.reducedFlash?3:h?12:7,x,py);
+          continue;
+        }
         const impact=e.data?.impact;
         const frost=tag==='ice'||tag==='frost',frame=e.type==='parry'||impact==='guard'?11:impact==='launch'&&(e.actorClass!=='mage'&&e.actorClass!=='elementalist')?2:frost?5:tag==='lightning'?6:tag==='fire'?4:15;
         if(impact==='break'||impact==='slam'||e.data?.earnedBreak===true)
           this.stamp(12,x,y-5,impact==='slam'?106:66,25,.18,1250,{growth:.85,alpha:this.settings.reducedFlash?.25:.55});
         this.stamp(frame,x,py,h?96:58,h?80:52,h?.26:.18,1831,{dx:dir*12,dy:-5,alpha:this.settings.reducedFlash?.52:.94,angle:tag==='fire'?-.68:0});
-        this.emit.explode(this.settings.reducedFlash?4:h?13:8,x,py);
+        this.emit?.explode(this.settings.reducedFlash?4:h?13:8,x,py);
       }else if(e.type==='projectile'&&e.phase==='arc'){
         if(painted)continue;
         // The starter chain already draws precisely these actual endpoints.
@@ -1127,37 +1333,50 @@ export class CombatEffects{
     if(!act||!stroke||stroke==='fist'||act.phase!=='active'||a.statuses.shieldAway>0)return;
     const rig=actorGeometry(this.scene,a.uid),tip=rig?.inkSockets?.tip??rig?.tip;
     if(!tip)return;
-    const t=cap((act.elapsed-act.startup)/act.active),alpha=(1-t)*.78*(this.settings.reducedFlash?.68:1);
+    const t=cap((act.elapsed-act.startup)/act.active),alpha=(1-t*.75)*.94*(this.settings.reducedFlash?.68:1);
     const tilt=stroke==='lift'?-.54:stroke==='drop'?.47:stroke==='brace'?.15:0;
-    const h=stroke==='drop'?20:27,d=act.dir,front=tip.x+d*3,y=tip.y;
-    // A bevel stays on the shield itself; it is not a free-floating arc.
-    const corner={x:front-d*(7+tilt*h),y:y-h*.59},top={x:front-d*tilt*h,y:y-h*.37},
-      bottom={x:front+d*tilt*h,y:y+h*.43},heel={x:front+d*(tilt*h-6),y:y+h*.61};
-    this.ink.fillStyle(0x9ed7e9,.13*alpha);
-    polygon(this.ink,[corner,top,bottom,heel]);
-    light(this.ink,[corner,top,bottom,heel],2.35,0xffecc6,alpha);
+    const h=stroke==='drop'?34:stroke==='lift'?44:40,d=act.dir,front=tip.x+d*(10+t*18),y=tip.y;
+    // Bold luminous shield-plate shock front anchored directly to the raised shield.
+    const corner={x:front-d*(14+tilt*h),y:y-h*.68},top={x:front-d*tilt*h,y:y-h*.42},
+      bottom={x:front+d*tilt*h,y:y+h*.48},heel={x:front+d*(tilt*h-14),y:y+h*.70};
+    this.trail.fillStyle(0xf59e0b,.28*alpha);
+    polygon(this.trail,[corner,top,bottom,heel]);
+    light(this.trail,[corner,top,bottom,heel],6.5,0xfbbf24,alpha*.72);
+    light(this.ink,[corner,top,bottom,heel],3.2,0xfff7d6,alpha);
   }
   private drawDisciplineNormal(a:ActorViewState):void{
     const act=a.action;
     if(!act||act.phase!=='active'||!hasDisciplineNormal(act.id))return;
     const rig=actorGeometry(this.scene,a.uid),hand=rig?.inkSockets?.hand??rig?.hand,tip=rig?.inkSockets?.tip??rig?.tip;
     if(!hand||!tip)return;
-    const ink=this.ink,alpha=(1-cap((act.elapsed-act.startup)/act.active))*(this.settings.reducedFlash?.58:.86);
+    const g=this.trail,ink=this.ink;
+    const u=cap((act.elapsed-act.startup)/act.active);
+    const alpha=(1-u*.72)*(this.settings.reducedFlash?.58:.94);
     const dx=tip.x-hand.x,dy=tip.y-hand.y,d=Math.hypot(dx,dy)||1,nx=-dy/d,ny=dx/d;
+    const heavy=act.id.endsWith('_4')||act.id.endsWith('_5')||act.id.endsWith('_6')||act.id.includes('short_charge');
     if(a.profession==='priest'){
-      // Short chain links and a weighted head, not a cutting wake.
+      // Heavy glowing chain links + weighted bell-hammer shock head.
       for(let i=1;i<=4;i++){
-        const u=i/5,x=hand.x+dx*u,y=hand.y+dy*u;
-        ink.lineStyle(1.25,0xf9bf7b,alpha*.77).strokeCircle(x,y,i%2===0?2.5:1.6);
+        const f=i/5,x=hand.x+dx*f,y=hand.y+dy*f;
+        ink.lineStyle(2.2,0xf97316,alpha*.78).strokeCircle(x,y,i%2===0?4.2:2.8);
       }
-      light(ink,[{x:tip.x-9*nx,y:tip.y-9*ny},{x:tip.x+9*nx,y:tip.y+9*ny}],3.0,0xffd497,alpha);
+      const span=heavy?26:18;
+      light(g,[{x:tip.x-span*nx,y:tip.y-span*ny},{x:tip.x+span*nx,y:tip.y+span*ny}],heavy?11:7.5,0xf97316,alpha*.68);
+      light(ink,[{x:tip.x-span*.82*nx,y:tip.y-span*.82*ny},{x:tip.x+span*.82*nx,y:tip.y+span*.82*ny}],heavy?4.5:3.2,0xfff3c4,alpha);
+      const back={x:tip.x-dx*.42-act.dir*14,y:tip.y-dy*.42};
+      light(g,[back,{x:tip.x,y:tip.y}],heavy?8:5.2,0xfbbf24,alpha*.52);
       return;
     }
     const paladin=a.profession==='paladin';
-    const start={x:tip.x-dx*(paladin?.32:.23),y:tip.y-dy*(paladin?.32:.23)};
-    light(ink,[start,tip],paladin?3.0:1.6,paladin?0xffb85d:0xbfa6f2,alpha*.53);
-    light(ink,[start,tip],paladin?1.55:1.05,paladin?0xffedbd:0xfcf0ff,alpha);
-    if(!paladin)light(ink,[{x:start.x+3*nx,y:start.y+3*ny},{x:tip.x+3*nx,y:tip.y+3*ny}],1.0,0x9e6ce7,alpha*.39);
+    const reach=paladin?.68:.52;
+    const start={x:tip.x-dx*reach,y:tip.y-dy*reach};
+    const over={x:tip.x+dx*.22+act.dir*(heavy?22:12),y:tip.y+dy*.22};
+    light(g,[start,over],paladin?(heavy?15:10):(heavy?10:6.5),paladin?0xf59e0b:0xa855f7,alpha*.62);
+    light(ink,[start,over],paladin?(heavy?5.2:3.6):(heavy?3.4:2.4),paladin?0xfffbeb:0xfdf4ff,alpha);
+    if(!paladin){
+      light(g,[{x:start.x+7*nx,y:start.y+7*ny},{x:over.x+7*nx,y:over.y+7*ny}],4.2,0x38bdf8,alpha*.55);
+      light(ink,[{x:start.x-6*nx,y:start.y-6*ny},{x:over.x-6*nx,y:over.y-6*ny}],2.0,0xe879f9,alpha*.72);
+    }
   }
   private drawBlade(a:ActorViewState):void{
     const act=a.action,motion=a.classId!=='mage'&&act?bladeForMove(act.id):undefined;
@@ -1209,7 +1428,15 @@ export class CombatEffects{
   sync(frame:CombatSnapshot,dt:number):void{
     const visualDt=Math.min(.10,dt);
     dt=this.sampleTime===undefined?dt:cap(frame.time-this.sampleTime,0,Math.min(.1,dt));
-    this.sampleTime=frame.time;this.latest=frame;this.ground.clear();this.ink.clear();this.trail.clear();this.warning.clear();this.beam?.setVisible(false);
+    this.sampleTime=frame.time;this.latest=frame;
+    clearGraphics(this.ground);clearGraphics(this.ink);clearGraphics(this.trail);clearGraphics(this.warning);
+    if(this.beam?.visible)this.beam.setVisible(false);
+    if(this.minimal){
+      this.syncPresenceAndEmbers(frame);
+      this.updateDust(frame,visualDt);
+      syncGraphicsVisible(this.ground);syncGraphicsVisible(this.ink);syncGraphicsVisible(this.trail);syncGraphicsVisible(this.warning);
+      return;
+    }
     this.paintedEffects?.update(frame,visualDt,this.settings);
     this.skillSpectacle?.update(visualDt,this.settings);
     if(frame.player.action&&isBodyInkAction(frame.player.action)){
@@ -1504,39 +1731,14 @@ export class CombatEffects{
         .setDisplaySize(s.w*k,s.h*k).setRotation(s.angle+s.turn*t).setAlpha(s.alpha*(1-t*t));
     }
     this.vfxPool?.updateAndRender(visualDt,this.ground,this.trail,this.settings.effects,this.settings.reducedFlash,this.settings.damageNumbers!==false);
-    // Grounded combat presence rings (grounds actors into the 2.5D plane so sprites never feel pasted on).
+    this.syncPresenceAndEmbers(frame);
+    this.updateDust(frame,visualDt);
+    this.updateCoins(frame,visualDt);
     if(this.settings.effects&&!frame.player.dead){
-      const px=frame.player.x,py=frame.player.y,pulse=.5+.5*Math.sin(frame.time*5.2);
-      const glow=frame.player.statuses.weaponGlow||0;
-      this.ground.lineStyle(1.6,glow>=10?0xfb7185:glow>=7?0xfbbf24:0x7dd3fc,.22+.12*pulse).strokeEllipse(px,py+2,64,20);
-      if(glow>=7&&!this.settings.reducedFlash){
-        const gcol=glow>=10?0xf43f5e:0xf59e0b;
-        const inner=glow>=10?0xfde047:0xfef3c7;
-        this.ground.lineStyle(2.2,gcol,.34+.22*pulse).strokeEllipse(px,py+2,82,26);
-        this.trail.fillStyle(inner,.16+.12*pulse).fillCircle(px+frame.player.dir*18,py-frame.player.z-46,glow>=10?16:11);
-      }
+      const px=frame.player.x,py=frame.player.y;
       if(frame.chainWindow&&frame.chainWindow.remaining>0){
         const frac=cap(frame.chainWindow.remaining/.48);
         this.ground.lineStyle(3.2,0xfbbf24,.88).beginPath().arc(px,py+2,44,-Math.PI*.5,-Math.PI*.5+tau*frac).strokePath();
-      }
-      for(const foe of frame.enemies){
-        if(foe.dead||(foe.statuses.entering||0)>0)continue;
-        if(foe.boss){
-          const p2=foe.phase>1,col=foe.statuses.bossCollapse>0?0xfde047:p2?0xf43f5e:0xf59e0b;
-          this.ground.lineStyle(2.4,col,.34+.20*pulse).strokeEllipse(foe.x,foe.y+4,156,48);
-          if(foe.statuses.bossCollapse>0)this.ground.lineStyle(1.6,0xffffff,.42+.28*pulse).strokeEllipse(foe.x,foe.y+4,184,58);
-        }else if(foe.elite||foe.tier==='elite'){
-          this.ground.lineStyle(1.8,0xfbbf24,.30+.16*pulse).strokeEllipse(foe.x,foe.y+3,86,28);
-        }
-      }
-      // Subtle drifting atmospheric embers/ash motes so every stage breathes.
-      const w=frame.width||1280;
-      for(let i=0;i<22;i++){
-        const seed=i*197.3;
-        const mx=((seed*1.7+frame.time*(18+(i%5)*7))%w);
-        const my=110+((seed*3.1-frame.time*(10+(i%4)*5))%490+490)%490;
-        const ma=(.14+.16*Math.sin(frame.time*2.6+i))*(i%3===0?.95:.65);
-        this.trail.fillStyle(i%4===0?0xfbbf24:i%3===0?0xfb923c:0xcbd5e1,ma).fillCircle(mx,my,i%5===0?2.1:1.3);
       }
       // On-ground loot drop pillars (DNF-style golden/pink beams with gentle magnet pull toward player).
       for(let i=this.lootBeams.length-1;i>=0;i--){
@@ -1573,20 +1775,189 @@ export class CombatEffects{
       }
     }
     const overlay=this.impactOverlay;
-    overlay?.clear();
     const flash=this.screenImpact;
-    if(flash){
-      if(flash.age>=flash.life)this.screenImpact=undefined;
-      else if(flash.edge||!this.settings.reducedFlash){
+    const frameFx=this.impactFrame;
+    if(overlay&&(overlay.visible||flash||frameFx))overlay.clear();
+    if(flash||frameFx){
+      if(flash&&flash.age>=flash.life)this.screenImpact=undefined;
+      if(frameFx&&frameFx.age>=frameFx.life)this.impactFrame=undefined;
+      const drawFlash=!!this.screenImpact&&(this.screenImpact.edge||!this.settings.reducedFlash);
+      const drawFrame=!!this.impactFrame&&this.settings.effects&&!this.settings.reducedFlash;
+      if(drawFlash||drawFrame){
         const layer=overlay??(this.impactOverlay=this.scene.add.graphics().setName('impact:screen').setScrollFactor(0).setDepth(4190));
-        const a=(1-flash.age/flash.life)*flash.opacity;
-        if(flash.edge){
-          for(let i=0;i<8;i++)layer.lineStyle(7,0xab302e,a*(1-i/8)*.70).strokeRect(i*7,i*6,1280-i*14,720-i*12);
-        }else layer.fillStyle(0xfff4e5,a).fillRect(-90,-70,1460,860);
+        if(drawFrame){
+          const f=this.impactFrame!;
+          if(f.age<.024){
+            // Keep the impact frame outside the actors. Feather the rim in
+            // nested strokes and taper both ends of each peripheral glint.
+            for(let i=0;i<8;i++){
+              const inset=i*14-12;
+              layer.lineStyle(15,0x0b0714,.48*(1-i/8)**1.5)
+                .strokeRect(inset,inset,1280-2*inset,720-2*inset);
+              const ang=i*tau/8+f.dir*.21,cs=Math.cos(ang),sn=Math.sin(ang);
+              const r0=318+(i%3)*48,r1=r0+198,mid=r0+127;
+              const x=f.cx+cs*mid,y=f.cy+sn*mid,nx=-sn*4,ny=cs*4;
+              layer.fillStyle(i%2===0?0xffffff:f.tint,.48)
+                .fillTriangle(f.cx+cs*r0,f.cy+sn*r0,x+nx,y+ny,x-nx,y-ny)
+                .fillTriangle(f.cx+cs*r1,f.cy+sn*r1,x+nx,y+ny,x-nx,y-ny);
+            }
+          }else{
+            layer.fillStyle(f.tint,.19).fillRect(-18,-18,1316,756);
+          }
+        }
+        if(drawFlash){
+          const f=this.screenImpact!;
+          const a=(1-f.age/f.life)*f.opacity;
+          if(f.edge){
+            for(let i=0;i<6;i++)layer.lineStyle(8,0xab302e,a*(1-i/6)*.72).strokeRect(i*8,i*7,1280-i*16,720-i*14);
+          }else layer.fillStyle(0xfff4e5,a).fillRect(-18,-18,1316,756);
+        }
       }
-      flash.age+=visualDt;
+      if(this.screenImpact)this.screenImpact.age+=visualDt;
+      if(this.impactFrame)this.impactFrame.age+=visualDt;
     }
-    if(visualDt>0)this.emit.preUpdate(frame.time*1000,visualDt*1000);
+    if(visualDt>0)this.emit?.preUpdate(frame.time*1000,visualDt*1000);
+    syncGraphicsVisible(this.ground);syncGraphicsVisible(this.ink);syncGraphicsVisible(this.trail);syncGraphicsVisible(this.warning);
+    if(overlay){const show=!!this.screenImpact||!!this.impactFrame;if(overlay.visible!==show)overlay.setVisible(show);}
+  }
+  private placeAuraRing(index:number,x:number,y:number,w:number,h:number,tint:number,alpha:number):number{
+    if(!this.scene.add?.image||!this.scene.textures?.exists?.(SOFT_RING_TEX))return index;
+    let im=this.auraRings[index];
+    if(!im){
+      im=this.scene.add.image(0,0,SOFT_RING_TEX).setDepth(752).setBlendMode(Phaser.BlendModes.ADD).setVisible(false);
+      this.auraRings[index]=im;
+    }
+    im.setPosition(x,y).setDisplaySize(w,h).setTint(tint).setAlpha(alpha);
+    if(!im.visible)im.setVisible(true);
+    return index+1;
+  }
+  private syncPresenceAndEmbers(frame:CombatSnapshot):void{
+    let used=0;
+    const on=this.settings.effects;
+    if(on&&!frame.player.dead){
+      const px=frame.player.x,py=frame.player.y,pulse=.5+.5*Math.sin(frame.time*5.2);
+      const glow=frame.player.statuses.weaponGlow||0;
+      const pCol=glow>=10?0xfb7185:glow>=7?0xfbbf24:0x7dd3fc;
+      // Soft glowing foot halo anchors the player clearly against crowded enemies without debug-wireframe ellipses.
+      used=this.placeAuraRing(used,px,py+2,88,28,pCol,.40+.18*pulse);
+      if(glow>=7&&!this.settings.reducedFlash){
+        used=this.placeAuraRing(used,px,py+2,114,36,glow>=10?0xf43f5e:0xf59e0b,.46+.24*pulse);
+      }
+      if(!this.minimal){
+        for(let i=0;i<frame.enemies.length;i++){
+          const foe=frame.enemies[i];
+          if(foe.dead||(foe.statuses.entering||0)>0)continue;
+          if(foe.boss){
+            const p2=foe.phase>1,col=foe.statuses.bossCollapse>0?0xfde047:p2?0xf43f5e:0xf59e0b;
+            used=this.placeAuraRing(used,foe.x,foe.y+4,196,60,col,.42+.22*pulse);
+            if(foe.statuses.bossCollapse>0)used=this.placeAuraRing(used,foe.x,foe.y+4,232,74,0xffffff,.50+.28*pulse);
+          }else if(foe.elite||foe.tier==='elite'){
+            used=this.placeAuraRing(used,foe.x,foe.y+3,108,34,0xfbbf24,.36+.18*pulse);
+          }
+        }
+      }
+    }
+    for(let i=used;i<this.auraRings.length;i++){
+      if(this.auraRings[i].visible)this.auraRings[i].setVisible(false);
+    }
+    const glowDots=this.weaponGlowDots;
+    if(glowDots.length){
+      const glow=on&&!frame.player.dead?(frame.player.statuses.weaponGlow||0):0;
+      if(glow>=4){
+        const hand=actorHand(this.scene,'player');
+        const depth=1000+frame.player.y+4;
+        const soft=this.settings.reducedFlash?.62:1;
+        for(let i=0;i<glowDots.length;i++){
+          const t=.28+i*.34;
+          const gx=hand?hand.x+(hand.tipX-hand.x)*t:frame.player.x+frame.player.dir*(16+i*8);
+          const gy=hand?hand.y+(hand.tipY-hand.y)*t:frame.player.y-frame.player.z-56-i*6;
+          const col=glow>=12?(i%2===0?0xe879f9:0xfde047):glow>=10?0xf43f5e:glow>=7?0xfbbf24:0x93c5fd;
+          const baseSz=glow>=12?26:glow>=10?22:glow>=7?19:16;
+          const sz=baseSz+i*5+Math.sin(frame.time*7.5+i*1.9)*3;
+          const a=(.56+.28*Math.sin(frame.time*9+i*1.6))*soft;
+          const im=glowDots[i];
+          im.setPosition(gx,gy).setDepth(depth).setDisplaySize(sz,sz).setTint(col).setAlpha(a);
+          if(!im.visible)im.setVisible(true);
+        }
+      }else{
+        for(let i=0;i<glowDots.length;i++)if(glowDots[i].visible)glowDots[i].setVisible(false);
+      }
+    }
+    const count=this.embers.length;
+    if(!count)return;
+    if(!on){
+      for(let i=0;i<count;i++)if(this.embers[i].visible)this.embers[i].setVisible(false);
+      return;
+    }
+    const w=frame.width||1280;
+    for(let i=0;i<count;i++){
+      const seed=i*197.3;
+      const mx=((seed*1.7+frame.time*(18+(i%5)*7))%w);
+      const my=110+((seed*3.1-frame.time*(10+(i%4)*5))%490+490)%490;
+      const ma=(.18+.18*Math.sin(frame.time*2.6+i))*(i%3===0?.95:.65);
+      const sz=i%5===0?6.5:4.0;
+      const im=this.embers[i];
+      im.setPosition(mx,my).setDisplaySize(sz,sz).setTint(i%4===0?0xfbbf24:i%3===0?0xfb923c:0xcbd5e1).setAlpha(ma);
+      if(!im.visible)im.setVisible(true);
+    }
+  }
+  private updateDust(frame:CombatSnapshot,dt:number):void{
+    if(!this.dusts.length)return;
+    const on=this.settings.effects;
+    if(on&&!frame.player.dead&&frame.player.pose==='run'&&frame.player.z<=1){
+      this.runDustCd-=dt;
+      if(this.runDustCd<=0){
+        this.runDustCd=.18;
+        this.spawnDust(frame.player.x-frame.player.dir*10,frame.player.y+2,1,-frame.player.dir,.72);
+      }
+    }else if(this.runDustCd>0)this.runDustCd=Math.max(0,this.runDustCd-dt);
+    for(let i=0;i<this.dusts.length;i++){
+      const d=this.dusts[i];
+      if(!d.active)continue;
+      d.age+=dt;
+      if(d.age>=d.life||!on){d.active=false;d.im.setVisible(false);continue;}
+      const t=d.age/d.life,sz=d.startSize+(d.endSize-d.startSize)*(1-(1-t)*(1-t));
+      d.x+=d.vx*dt;d.y+=d.vy*dt;d.vx*=Math.max(0,1-dt*5.5);d.vy*=Math.max(0,1-dt*3.5);
+      d.im.setPosition(d.x,d.y).setDisplaySize(sz,sz*.72).setAlpha(d.alpha*(1-t)*(1-t));
+    }
+  }
+  private updateCoins(frame:CombatSnapshot,dt:number):void{
+    if(!this.coins.length)return;
+    const on=this.settings.effects,px=frame.player.x,py=frame.player.y,alive=!frame.player.dead;
+    const maxW=frame.width||1280;
+    for(let i=0;i<this.coins.length;i++){
+      const c=this.coins[i];
+      if(!c.active)continue;
+      c.age+=dt;
+      if(!on||c.age>3.2){c.active=false;c.im.setVisible(false);c.sh.setVisible(false);continue;}
+      const dx=px-c.x,dy=py-42-(c.y-c.z),dist=Math.hypot(dx,dy);
+      if(alive&&!c.magnet&&((c.age>.52&&dist<480)||c.age>1.6))c.magnet=true;
+      if(c.magnet&&alive){
+        const pull=Math.min(1,dt*11.5);
+        c.x+=(px-c.x)*pull;
+        c.y+=(py-c.y)*pull;
+        c.z+=(42-c.z)*pull;
+        if(Math.hypot(px-c.x,py-42-(c.y-c.z))<28){
+          c.active=false;c.im.setVisible(false);c.sh.setVisible(false);
+          this.onCoinPickup?.();
+          continue;
+        }
+      }else{
+        c.vz-=980*dt;
+        c.x=cap(c.x+c.vx*dt,28,maxW-28);
+        c.y=cap(c.y+c.vy*dt,310,610);
+        c.z+=c.vz*dt;
+        if(c.z<=0){
+          c.z=0;
+          if(c.bounces<2&&Math.abs(c.vz)>65){c.vz=Math.abs(c.vz)*.52;c.vx*=.68;c.vy*=.68;c.bounces++;}
+          else{c.vz=0;c.vx*=Math.max(0,1-dt*9);c.vy*=Math.max(0,1-dt*9);}
+        }
+      }
+      const spin=Math.max(.18,Math.abs(Math.cos(c.age*11+c.seed)));
+      c.im.setPosition(c.x,c.y-c.z).setScale(spin*.9,.9);
+      const shScale=cap(1-c.z/260,.32,1);
+      c.sh.setPosition(c.x,c.y+2).setDisplaySize(14*shScale,6*shScale).setAlpha(.42*shScale);
+    }
   }
   destroy():void{
     for(const {edge,grain} of this.returnBodies?.values()??[]){edge.destroy();grain.destroy();}this.returnBodies?.clear();
@@ -1609,6 +1980,11 @@ export class CombatEffects{
       this.quad=undefined;
     }
     this.vfxPool?.destroy();this.paintedEffects?.destroy();this.skillSpectacle?.destroy();this.flightWake?.destroy();this.impactOverlay?.destroy();
-    this.ground.destroy();this.ink.destroy();this.warning.destroy();this.trail.destroy();this.emit.destroy();this.beam?.destroy();
+    this.ground.destroy();this.ink.destroy();this.warning.destroy();this.trail.destroy();this.emit?.destroy();this.beam?.destroy();
+    for(let i=0;i<this.embers.length;i++)this.embers[i].destroy();this.embers.length=0;
+    for(let i=0;i<this.auraRings.length;i++)this.auraRings[i].destroy();this.auraRings.length=0;
+    for(let i=0;i<this.weaponGlowDots.length;i++)this.weaponGlowDots[i].destroy();this.weaponGlowDots.length=0;
+    for(let i=0;i<this.dusts.length;i++)this.dusts[i].im.destroy();this.dusts.length=0;
+    for(let i=0;i<this.coins.length;i++){this.coins[i].im.destroy();this.coins[i].sh.destroy();}this.coins.length=0;
   }
 }

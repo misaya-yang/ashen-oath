@@ -121,6 +121,9 @@ export class Soundscape{
   private last=new Map<string,number>();
   private lastPunchTime=-9;
   private lastPunchRank=0;
+  private punchStreak=0;
+  private lastCoinTime=-9;
+  private coinStreak=0;
   private voices=new Set<AudioScheduledSourceNode>();
   private skyAirborne=false;
   private ashFoot?:{x:number;y:number;lastX:number;lastY:number;driven:boolean};
@@ -152,6 +155,38 @@ export class Soundscape{
     amp.gain.setValueAtTime(.0001,at);amp.gain.exponentialRampToValueAtTime(gain,at+Math.min(.017,seconds*.12));
     amp.gain.exponentialRampToValueAtTime(.0001,at+seconds);osc.connect(amp);amp.connect(this.musicVoice&&this.musicBus?this.musicBus:this.bus);
     this.voices.add(osc);osc.start(at);osc.stop(at+seconds+.012);osc.onended=()=>{this.voices.delete(osc);osc.disconnect();amp.disconnect();};
+  }
+  playWorldCue(kind:'coin'|'go-cue'|'boss-intro'|'abyss-wake'|'cage-break'):void{
+    if(this.muted||!this.ready()||this.sfxLevel<=0||!this.ctx)return;
+    const now=this.ctx.currentTime;
+    if(kind==='coin'){
+      if(now-this.lastCoinTime<.042)return;
+      this.coinStreak=now-this.lastCoinTime<.45?Math.min(12,this.coinStreak+1):0;
+      this.lastCoinTime=now;
+      const mult=Math.pow(1.045,this.coinStreak);
+      this.note(1318*mult,1760*mult,.095,.052,'sine');
+      this.note(2636*mult,3136*mult,.055,.02,'triangle',.012);
+    }else if(kind==='go-cue'){
+      this.note(523.25,523.25,.14,.065,'triangle');
+      this.note(659.25,659.25,.16,.07,'triangle',.08);
+      this.note(783.99,1046.5,.28,.08,'sine',.16);
+    }else if(kind==='boss-intro'){
+      this.duckMusic(.28,.95);
+      this.note(98,55,.68,.16,'sawtooth');
+      this.note(146.83,110,.62,.11,'triangle',.04);
+      this.rustle(1180,190,.46,.16,.85);
+      this.ringBell('low');
+    }else if(kind==='abyss-wake'){
+      this.duckMusic(.30,.75);
+      this.note(110,48,.48,.16,'sine');
+      [293.66,440,587.33,880].forEach((f,i)=>this.note(f,f*1.04,.38,.065,'triangle',.06+i*.05));
+      this.rustle(2600,420,.36,.15,1.1);
+    }else if(kind==='cage-break'){
+      this.duckMusic(.32,.85);
+      this.rustle(2100,260,.28,.26,1.1);
+      this.note(148,46,.32,.20,'triangle');
+      [523.25,659.25,783.99,1046.5].forEach((f,i)=>this.note(f,f*1.005,.52,.075,'sine',.10+i*.065));
+    }
   }
   ringBell(tone:BellTone):void{
     if(this.muted||!this.ready())return;
@@ -253,7 +288,9 @@ export class Soundscape{
     const rank=isFinisher?3:isHeavy?2:1;
     // Consolidate simultaneous multi-hit SFX within 30ms without swallowing a heavier impact.
     if(now-this.lastPunchTime<0.030&&rank<=this.lastPunchRank)return;
+    this.punchStreak=now-this.lastPunchTime<0.65?Math.min(9,this.punchStreak+1):0;
     this.lastPunchTime=now;this.lastPunchRank=rank;
+    const lift=1+this.punchStreak*.028;
 
     if(blocked){
       this.note(940,810,.15,.085,'square');
@@ -261,8 +298,9 @@ export class Soundscape{
       this.rustle(2350,1500,.08,.18,2.2);
       return;
     }
-    // 1. Punchy low-end sub-bass chest thump
-    this.note(isFinisher?168:isHeavy?195:225,34,isFinisher?.23:isHeavy?.15:.09,isFinisher?.36:isHeavy?.28:.18,'sine');
+    // 1. Punchy low-end sub-bass chest thump + crisp mid-range crunch
+    this.note(isFinisher?176:isHeavy?205:232,32,isFinisher?.24:isHeavy?.16:.095,isFinisher?.40:isHeavy?.33:.22,'sine');
+    if(isHeavy||isCrit)this.note(680*lift,160,.055,isFinisher?.19:.13,'triangle');
     if(spell){
       // A pitched after-image is distinct from the dry blade transient.
       // The short low thump and armor-breaking cue remain shared.
@@ -272,8 +310,8 @@ export class Soundscape{
       this.note(base*1.5,base*1.497,ice?.28:.15,.025,'sine',.032);
       this.rustle(ice?3410:1270,ice?2070:180,isHeavy?.13:.079,isHeavy?.14:.095,1.5);
     }else{
-      this.rustle(isHeavy?1150:1780,isHeavy?320:620,isHeavy?.115:.065,isHeavy?.24:.15,1.35);
-      if(isHeavy||isCrit)this.note(isFinisher?1850:1480,240,.038,isFinisher?.13:.095,'triangle');
+      this.rustle((isHeavy?1180:1820)*lift,(isHeavy?310:610)*lift,isHeavy?.12:.068,isHeavy?.28:.18,1.35);
+      if(isHeavy||isCrit)this.note((isFinisher?1920:1540)*lift,240,.042,isFinisher?.15:.11,'triangle');
     }
     // 4. Poise break glass/armor shatter + heavy resonance
     if(isBreak){
@@ -282,6 +320,7 @@ export class Soundscape{
       this.note(1680,1040,.22,.055,'sawtooth',.024);
       this.note(2420,1480,.20,.042,'sawtooth',.036);
     }else if(isCrit){
+      this.note(1120,1680,.06,.045,'triangle');
       this.note(1720,2140,.085,.055,'triangle');
     }
   }
@@ -465,7 +504,7 @@ export class Soundscape{
           }
           this.playImpactPunch(feel,blocked,isCrit,isBreak,castByMage(e,listener)?e:undefined);
         }
-        const bodyContact=e.actorId==='player'&&!castByMage(e,listener)&&e.moveId?.includes('_adv_');
+        const bodyContact=e.actorId==='player'&&!castByMage(e,listener)&&(e.moveId?.includes('_adv_')||e.moveId?.endsWith('_recast')||['cinder_slash','sky_break','ashen_step'].includes(e.moveId??''));
         if(authoredSword||bodyContact){
           const material=e.data?.blocked?'metal':String(e.data?.material??'flesh');
           const weight=bodyContact&&e.heavy===true||e.data?.feel==='break'||e.data?.feel==='finisher'||e.data?.earnedBreak===true;
@@ -514,6 +553,17 @@ export class Soundscape{
           else if(e.element==='lightning')this.note(910,204,.08,.046,'sawtooth');
         }
       }else if(e.type==='parry'){this.note(1320,1385,.38,.14,'sine');this.note(1980,2060,.34,.085,'sine',.012);this.note(2640,2750,.28,.05,'sine',.024);this.rustle(4900,1900,.085,.23);}
+      else if(e.type==='action'&&e.actorId==='player'&&e.phase==='recast'){
+        // Wind before contact. The landing, material and bass belong to the actual hit.
+        const drop=e.kind==='slam'||e.kind==='quake-slam';
+        if(!this.samples?.play('swing',drop?.32:.40,(e.dir??1)*.14))
+          this.rustle(drop?920:3200,drop?230:860,drop?.145:.085,.17,1.35);
+        this.note(1175,1130,.066,.036,'sine');
+      }else if(e.type==='action'&&e.actorId==='player'&&e.phase==='cancel'&&e.data?.softCancel){
+        this.note(1480,1510,.052,.045,'triangle');
+        this.note(2217,2200,.073,.022,'sine',.013);
+        this.rustle(3900,1750,.065,.11,1.35);
+      }
       else if(e.type==='action'&&e.actorId==='player'&&e.phase==='ward-absorb'&&e.kind==='ward'&&e.moveId==='ward'
         &&e.targetId&&e.targetId!=='player'&&typeof e.amount==='number'&&Number.isFinite(e.amount)&&e.amount>0){
         const {enemyBolt,contactX:x,contactY:y,contactZ:z}=e.data??{};
@@ -534,6 +584,8 @@ export class Soundscape{
         // A blood-moon finisher or last-foe death ring may not carry roomClear
         // on its kill event. Only the live encounter's clear signal closes it.
         this.playCue(combatFeedback.clearance);
+        this.note(110,42,.36,.13,'sine');
+        [392,493.88,587.33].forEach((f,idx)=>this.note(f,f*1.004,.46,.058,'triangle',.045+idx*.05));
       }
       else if(e.type==='message'&&e.kind==='encounter-wave'){
         this.playCue(combatFeedback.arrival);
@@ -914,7 +966,11 @@ export class Soundscape{
         this.rustle(650,900,.08,.045);
       }else if(e.type==='action'&&e.phase==='formation'){[147,220,330].forEach((f,i)=>this.note(f,f*1.48,.36,.055,'sine',i*.04));}
       else if(e.type==='land'){
-        if(e.actorId==='player'&&this.skyAirborne){
+        if(e.kind==='wall-bounce'){
+          const [pan,level]=fromListener(e,listener);
+          this.note(136,44,.18,.16*level,'triangle');
+          this.rustle(1620,240,.13,.19*level,1.05,pan);
+        }else if(e.actorId==='player'&&this.skyAirborne){
           this.skyAirborne=false;this.rustle(825,215,.093,.118);
         }else this.rustle(670,170,.10,.12);
       }
@@ -947,6 +1003,17 @@ export class Soundscape{
     if(i%4===0){this.musicNote(root*.5,root*.5,beat*2.4,.058,'sine');this.musicNote(root*.75,root*.75,beat*2,.019,'sine');}
     this.musicNote(f*2,f*1.997,beat*.84,.037,'sine');
     if(this.boss&&i%2===0)this.musicNote(74,32,.15,.095,'sine');
+    else if(!this.boss&&!['sanctuary','greyharbor','moonquay','frostwatch'].includes(this.region)){
+      if(i%2===0)this.musicNote(68,36,.12,.048,'sine');
+      else if(this.ctx&&this.musicBus&&this.noise){
+        const at=this.ctx.currentTime,src=this.ctx.createBufferSource(),flt=this.ctx.createBiquadFilter(),amp=this.ctx.createGain();
+        src.buffer=this.noise;flt.type='highpass';flt.frequency.setValueAtTime(5200,at);
+        amp.gain.setValueAtTime(.018*this.musicLevel,at);amp.gain.exponentialRampToValueAtTime(.0001,at+.045);
+        src.connect(flt);flt.connect(amp);amp.connect(this.musicBus);
+        this.voices.add(src);src.start(at);src.stop(at+.05);
+        src.onended=()=>{this.voices.delete(src);src.disconnect();flt.disconnect();amp.disconnect();};
+      }
+    }
   }
   get activeVoices():number{return this.voices.size;}
   destroy():void{

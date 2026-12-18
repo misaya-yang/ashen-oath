@@ -601,9 +601,25 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
   const fuel=s.id==='ash_carpet'?{left:n,spent:false}:undefined;
   const duration=Math.max(delay+.14,s.duration??delay+.20),interval=s.interval??(n>1?(duration-delay-.075)/(n-1):duration);
   const areaKind=s.style==='dive'?'plunge':s.style==='rupture'?'rupture':meteor?'meteor':effect;
+  const meleeLeap=meteor&&book.classId!=='mage';
+  if(meleeLeap){
+    p.z=Math.max(p.z,22);
+    p.vz=Math.max(p.vz,430);
+    p.statuses.armor=Math.max(p.statuses.armor||0,delay+.14);
+  }
+  const leapStartX=p.x,leapStartY=p.y;
+  let leapElapsed=0;
   const zone=fx.zone({...stamp,kind:areaKind,...(s.id==='hearth_pillar'?{ignitionFrom:emitter()}:{}),painting:s.style==='shadow-echo'?'assassin-echo':undefined,x:center.x,y:center.y,radius:r,depth:r*.60,delay,duration,count:n,interval,
     cancel:spin?()=>p.action?.id!==s.id:fuel?()=>fuel.spent:undefined,
     every:dt=>{
+      if(meleeLeap&&delay>0&&leapElapsed<delay&&!p.dead){
+        leapElapsed=Math.min(delay,leapElapsed+dt);
+        const t=leapElapsed/delay;
+        p.x=clamp(leapStartX+(center.x-dir*22-leapStartX)*t,42,arena.width-42);
+        p.y=clamp(leapStartY+(center.y-leapStartY)*t,332,566);
+        p.z=Math.sin(t*Math.PI)*138;
+        p.vz=t<.5?320:-460;
+      }
       if(spin){zone.x=p.x;zone.y=p.y;}
       if(vortex){const pull=(s.pull??92)*dt;for(const e of arena.enemies){if(e.dead||e.boss||laneDistance(e,zone)>r+12)continue;
         e.x+=clamp(zone.x-e.x,-pull,pull);e.y+=clamp(zone.y-e.y,-pull*.70,pull*.70);}}

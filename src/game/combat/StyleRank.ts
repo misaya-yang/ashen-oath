@@ -31,6 +31,12 @@ export class StyleRank {
     this.score=Math.min(rules.max,this.score+rules.repeat[this.repeats]);
     this.peak=Math.max(this.peak,this.score);
   }
+  /** Reward skillful combat beats (counter-hit, kill, parry, evade, poise break) without inflating base repeat values. */
+  bonus(amount:number){
+    if(amount<=0)return;
+    this.score=Math.min(rules.max,this.score+amount);
+    this.peak=Math.max(this.peak,this.score);
+  }
   tick(dt:number,linked:boolean){
     if(this.tier>=4)this.timeSPlus+=dt;
     if(linked)return;

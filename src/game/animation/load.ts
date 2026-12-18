@@ -5,7 +5,7 @@ import { content } from '../../data/content';
 import { firstExpedition, rigSheets } from './rigSheets';
 import motionData from './motion-data.json';
 import {resolveDisplayFrame,isSwordTrimPage,isOriginalSwordSheet,rememberSwordTrimFailure,swordTrimComplete,swordTrimPages,usesSwordTrim,type SwordTrimFailure} from './swordTrim';
-import {VAULT_ACTORS} from './vaultArt';
+import {VAULT_ACTORS,VAULT_BOSS_POSES,VAULT_ENEMY_ROLES,VAULT_MOVEMENT,VAULT_ROOM} from './vaultArt';
 import {roomPaintings} from './roomPaintings';
 import {prepareSwordTrimRaster} from './swordTrimRaster';
 
@@ -113,22 +113,69 @@ function dropActorTexture(scene:Phaser.Scene,key:string):void{
 export function releaseActorTextures(scene:Phaser.Scene,keep:ReadonlySet<string>=new Set()):void{
   for(const key of scene.textures.getTextureKeys())if(isActorBound(key)&&!keep.has(key))dropActorTexture(scene,key);
 }
-export function preloadCombatActors(scene:Phaser.Scene,job:ClassId,enemies:readonly EnemyDefinition[],roomSceneId?:string,profession?:ProfessionId):void{
+export interface SceneTextureScope {
+  mode:'town'|'dungeon'|'training';
+  regionKey?:string;
+  floorKey?:string;
+  panorama?:string;
+  npcs?:readonly string[];
+  props?:readonly string[];
+  includeConfluence?:boolean;
+}
+const CORE_PROPS=new Set([
+  'prop:root','prop:column','prop:grave','prop:fence','prop:waterside','prop:banner',
+  'prop:grace','prop:vault-portal-open','prop:vault-notice-board','prop:vault-votive',
+]);
+const COMBAT_ONLY_PROPS=new Set([
+  'prop:vault-portal-locked','prop:vault-chest','prop:vault-chest-open','prop:vault-relic','prop:survey-arch',
+]);
+const COMBAT_VFX_VAULT=[
+  'vault:brush','vault:omens','vault:projectiles','vault:cast-and-quake',
+  'vault:crescendo','vault:apparitions','vault:invocations',
+] as const;
+const VAULT_SCENERY_BASE=['vault:paving','vault:arch','vault:reliquary','vault:gargoyle','vault:pier'] as const;
+const VAULT_BOSS_IDS=new Set(['vault-castellan','vault-choirmaster','vault-beast']);
+const VAULT_SPECIALIST_IDS=new Set(['vault-summoner','vault-bombardier']);
+const VAULT_FOE_IDS=new Set([
+  'vault-marauder','vault-sentinel','vault-marksman','vault-acolyte','vault-hound',
+  'vault-castellan','vault-choirmaster','vault-beast','vault-summoner','vault-bombardier',
+]);
+const isScopedWorldKey=(key:string)=>
+  !titleBackdropKeys.has(key)&&(/^(bg|floor|npc|prop):/.test(key)||key.startsWith('vault:'));
+function releaseUnusedScoped(scene:Phaser.Scene,keep:ReadonlySet<string>):void{
+  for(const key of scene.textures.getTextureKeys()){
+    if(isScopedWorldKey(key)&&!keep.has(key))scene.textures.remove(key);
+  }
+}
+export function preloadCombatActors(scene:Phaser.Scene,job:ClassId,enemies:readonly EnemyDefinition[],roomSceneId?:string,profession?:ProfessionId,scope?:SceneTextureScope):void{
   const painting=roomSceneId?roomPaintings[roomSceneId]:undefined;
   const roomKeep=new Set(painting?[painting.texture,...painting.props??[]]:[]);
   if(roomSceneId==='d_rootcourt_path')roomKeep.add(firstReceiver);
   releaseRoomPaintings(scene,roomKeep);
   const keep=new Set<string>(),visited=new Set<string>();
-  keep.add('role-ink:'+(profession??job));
-  if(profession)keep.add('actor:discipline:'+profession);
-  if(!profession||!scene.textures.exists(VAULT_ACTORS)){
+  const combat=scope?.mode!=='town';
+  if(combat)keep.add('role-ink:'+(profession??job));
+  if(profession){
+    keep.add('actor:discipline:'+profession);
+    keep.add(VAULT_ACTORS);
+    keep.add(VAULT_MOVEMENT);
+    if(profession==='guardian'){
+      keep.add('vault:guardian-empty');keep.add('vault:guardian-empty-movement');
+      if(combat){keep.add('vault:guardian-shell');keep.add('vault:flying-shield');}
+    }else if(combat&&profession==='assassin')keep.add('vault:assassin-echo');
+    else if(combat&&profession==='paladin')keep.add('vault:paladin-banner');
+    else if(combat&&profession==='priest')keep.add('vault:priest-banner');
+  }else{
     addRig(scene,keep,job==='swordsman'?'hero_sword':'mage');
-    if(job==='swordsman')addCurated(keep,'hero_sword');
+    if(combat&&job==='swordsman')addCurated(keep,'hero_sword');
   }
   const visit=(d:EnemyDefinition)=>{
     if(visited.has(d.id))return;
     visited.add(d.id);
     const native=firstExpedition[d.id];
+    if(VAULT_FOE_IDS.has(d.visualId)||d.visualId==='votive')keep.add(VAULT_ACTORS);
+    if(VAULT_BOSS_IDS.has(d.visualId))keep.add(VAULT_BOSS_POSES);
+    if(VAULT_SPECIALIST_IDS.has(d.visualId))keep.add(VAULT_ENEMY_ROLES);
     if(d.visualId.startsWith('actor:'))keep.add(d.visualId);
     else if(native&&rigSheets[native]){addRig(scene,keep,native);addCurated(keep,native);}
     else keep.add('motion:'+d.visualId.replace(/^(enemy|boss)[:-]/,''));
@@ -140,7 +187,33 @@ export function preloadCombatActors(scene:Phaser.Scene,job:ClassId,enemies:reado
     }
   };
   for(const d of enemies)visit(d);
-  releaseActorTextures(scene,keep);queue(scene,key=>keep.has(key)||roomKeep.has(key)||(!isActorBound(key)&&!roomTextures.has(key)));
+  releaseActorTextures(scene,keep);
+  if(!scope){
+    queue(scene,key=>keep.has(key)||roomKeep.has(key)||(!isActorBound(key)&&!roomTextures.has(key)));
+    return;
+  }
+  for(const key of titleBackdropKeys)keep.add(key);
+  for(const key of CORE_PROPS)keep.add(key);
+  for(const key of roomKeep)keep.add(key);
+  if(roomSceneId===VAULT_ROOM){
+    keep.add(scope.panorama?'vault:'+scope.panorama:'vault:nave');
+    for(const key of VAULT_SCENERY_BASE)keep.add(key);
+  }else{
+    if(scope.regionKey&&!painting)keep.add('bg:'+scope.regionKey);
+    if(scope.floorKey&&!painting&&!['greyharbor','moonquay','frostwatch'].includes(scope.regionKey??''))keep.add('floor:'+scope.floorKey);
+  }
+  if(roomSceneId==='d_rootcourt_path')keep.add('prop:charcoal-camp');
+  else if(roomSceneId==='d_rootcourt_kiln')keep.add('prop:charcoal-kiln');
+  for(const npc of scope.npcs??[])keep.add(npc);
+  for(const prop of scope.props??[])keep.add(prop);
+  if(combat){
+    keep.add('spell:ink');
+    for(const key of COMBAT_ONLY_PROPS)keep.add(key);
+    for(const key of COMBAT_VFX_VAULT)keep.add(key);
+    if(scope.includeConfluence)keep.add('vault:confluence');
+  }
+  releaseUnusedScoped(scene,keep);
+  queue(scene,key=>keep.has(key));
 }
 /** Preview selections use the same manifests and can also load an explicit comparison group. */
 export function preloadPreviewActors(scene:Phaser.Scene,roles:readonly string[]):void{

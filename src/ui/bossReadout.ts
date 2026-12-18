@@ -88,7 +88,7 @@ export function fieldBossWarning(uid:string,marks:readonly FieldMark[]):string|n
  return armed?.guest??null;
 }
 
-const lives=['#d54a48','#e6893c','#d8b54b','#42b795','#ad78dc'] as const;
+const lives=['#ef4444','#f97316','#eab308','#10b981','#a855f7'] as const;
 const unit=(v:number)=>Math.max(0,Math.min(1,v));
 /** A partial bar is the last remaining layer, never an extra empty life.
  * Across a layer boundary the current bar shows the lost part in white;

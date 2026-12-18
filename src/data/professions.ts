@@ -185,8 +185,8 @@ export const PROFESSIONS={
     [
       ['抵垒','thrust',.075,102,.96,{shieldStroke:'drive',poise:31,travel:20}],
       ['门盾','back',.085,104,1.12,{shieldStroke:'brace',poise:39,travel:10}],
-      ['撞钟','rise',.101,113,1.19,{shieldStroke:'lift',launch:300,travel:27,poise:32}],
-      ['撞城','heavy',.155,138,1.61,{shieldStroke:'drop',travel:23,poise:64,knock:185,slam:true,heavyContact:true}]
+      ['撞钟','rise',.101,113,1.31,{shieldStroke:'lift',launch:300,travel:27,poise:32}],
+      ['撞城','heavy',.155,138,1.89,{shieldStroke:'drop',travel:23,poise:64,knock:185,slam:true,heavyContact:true}]
     ],[
       ['crush','壁门震击','以盾沿撞起近敌，同时在低位推出贴地盾波。','launch',{style:'shield-wake',element:'physical',power:1.50,range:141,radius:190,launch:326,poiseDamage:55,cooldown:4,requiresShield:true}],
       ['wall','刻光壁垒','护盾吸收重击后反震周围敌人，每次施法至多反震一次。','ward',{style:'ward-rupture',radius:204,power:1.30,poiseDamage:44,wardFraction:.28,duration:4,cooldown:7}],

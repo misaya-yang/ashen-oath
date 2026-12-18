@@ -3,12 +3,12 @@ import type {CombatEvent} from '../../shared/types';
 export type InkPoint={x:number;y:number};
 export type BladeInkSample=InkPoint&{hx:number;hy:number};
 const normal={
- ground_1:{kind:'nick',tail:4,band:.24,stem:.30,width:3.8,life:.115,ray:28,count:5,edge:0xfff6e5,shell:0xffb86c},
- ground_2:{kind:'reverse',tail:5,band:.28,stem:.34,width:4.2,life:.128,ray:32,count:6,edge:0xecfeff,shell:0x38bdf8},
- ground_3:{kind:'thrust',tail:5,band:.18,stem:.58,width:4.0,life:.128,ray:42,count:6,edge:0xf0f9ff,shell:0x60a5fa},
- ground_4:{kind:'rise',tail:6,band:.34,stem:.42,width:4.8,life:.15,ray:46,count:7,edge:0xfefce8,shell:0xfbbf24},
- ground_5:{kind:'wheel',tail:6,band:.38,stem:.40,width:4.8,life:.14,ray:40,count:7,edge:0xfff1f2,shell:0xfb7185},
- ground_6:{kind:'heel',tail:6,band:.48,stem:.54,width:6.2,life:.185,ray:62,count:10,edge:0xffffff,shell:0xf43f5e},
+ ground_1:{kind:'nick',tail:4,band:.22,stem:.30,width:2.4,life:.115,ray:28,count:5,edge:0xfff6e5,shell:0xffb86c},
+ ground_2:{kind:'reverse',tail:5,band:.24,stem:.34,width:2.6,life:.128,ray:32,count:6,edge:0xecfeff,shell:0x38bdf8},
+ ground_3:{kind:'thrust',tail:5,band:.16,stem:.58,width:2.5,life:.128,ray:42,count:6,edge:0xf0f9ff,shell:0x60a5fa},
+ ground_4:{kind:'rise',tail:6,band:.28,stem:.42,width:3.0,life:.15,ray:46,count:7,edge:0xfefce8,shell:0xfbbf24},
+ ground_5:{kind:'wheel',tail:6,band:.30,stem:.40,width:3.0,life:.14,ray:40,count:7,edge:0xfff1f2,shell:0xfb7185},
+ ground_6:{kind:'heel',tail:6,band:.36,stem:.54,width:3.6,life:.185,ray:62,count:10,edge:0xffffff,shell:0xf43f5e},
 } as const;
 type NormalMove=keyof typeof normal;
 type Style=(typeof normal)[NormalMove];

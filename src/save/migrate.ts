@@ -14,6 +14,7 @@ import type {ClassId,CombatCheckpoint,Difficulty} from '../shared/types';
 import {hasSecretMerchant} from '../domain/flipRewards';
 import {readVaultClearRecords,recordVaultClear} from '../domain/vaultClearRecords';
 import {VAULT_ID,isDelveReserveId,delveDifficulty,delveDungeon,readDelve,readDelveRecords,scoreDelve} from '../data/delves';
+import {PROLOGUE_DUNGEON,PROLOGUE_DUNGEON_ID} from '../data/prologue';
 
 type Fields=Record<string,unknown>;
 const obj=(v:unknown):Fields=>v&&typeof v==='object'&&!Array.isArray(v)?v as Fields:{};
@@ -70,7 +71,8 @@ function checkpoint(raw:unknown,room:string,legacy:boolean):CombatCheckpoint|nul
 function readRun(st:CampaignState,data:Fields,legacy:boolean):Expedition|null{
   const delve=!legacy&&data.dungeon===VAULT_ID?readDelve(data.delve):null;
   const origin=str(data.origin);
-  const base=content.dungeons[str(data.dungeon)];
+  const rawDungeon=str(data.dungeon);
+  const base=rawDungeon===PROLOGUE_DUNGEON_ID?PROLOGUE_DUNGEON:content.dungeons[rawDungeon];
   const hunt=!legacy&&base&&data.returnHuntEdition===HUNT_EDITION&&unlockedHunt(base.id,st)?HUNT_EDITION:undefined;
   const survey=!legacy&&!hunt&&base&&data.surveyEdition===SURVEY_EDITION&&surveyAtDeparture(base.id,obj(data.events))?SURVEY_EDITION:undefined;
   const d=delve?delveDungeon(delve,Object.hasOwn(content.towns,origin)?origin:st.town):base&&withExpeditionSurvey(storyRoute(base,hunt),survey);
@@ -92,7 +94,7 @@ function readRun(st:CampaignState,data:Fields,legacy:boolean):Expedition|null{
     ...(!legacy&&num(data.peakStyle)>0?{peakStyle:bounded(data.peakStyle,0,combatBalance.style.max,0)}:{})};
 }
 function readResult(st:CampaignState,data:Fields,legacy:boolean,death=false):RunResult{
-  const r=st.run!,d=r.delve?delveDungeon(r.delve,r.origin):withExpeditionSurvey(storyRoute(content.dungeons[r.dungeon],r.returnHuntEdition),r.surveyEdition),
+  const r=st.run!,rawD=r.dungeon===PROLOGUE_DUNGEON_ID?PROLOGUE_DUNGEON:content.dungeons[r.dungeon],d=r.delve?delveDungeon(r.delve,r.origin):withExpeditionSurvey(storyRoute(rawD,r.returnHuntEdition),r.surveyEdition),
     reason=death?'death':data.reason==='death'||data.reason==='retreat'?data.reason:r.delve?.mode==='endless'?'retreat':'victory';
   const endless=r.delve?.mode==='endless'?r.delve.wave:undefined;
   const delveScore=r.delve?.mode==='daily'&&reason==='victory'?scoreDelve({...r,kills:Object.values(r.slain).reduce((total,room)=>total+room.filter(uid=>!isDelveReserveId(uid)).length,0)}):undefined;

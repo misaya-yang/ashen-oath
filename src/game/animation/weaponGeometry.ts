@@ -14,6 +14,7 @@ export const swordMoveClips: Readonly<Record<string,string>> = {
   air_1:'air_01',air_2:'air_02',air_3:'plunge',sword_crosswind:'air_01',
   sword_charge:'charge',sword_wave:'skill_wave',sword_crescent:'skill_wave',sword_return:'skill_return',
   dodge:'dash',parry:'guard',drink:'drink',heal:'drink',
+  cinder_slash_recast:'attack_05',sky_break_recast:'plunge',ashen_step_recast:'skill_rush',
   cinder_slash:'attack_02',sky_break:'attack_04',ashen_step:'skill_rush',ember_hook:'skill_wave',grave_dive:'plunge',
   ember_lance:'attack_03',root_shatter:'skill_field',bell_counter:'guard',silent_wheel:'attack_05',
   moon_tide:'cast',frost_storm:'skill_field',sun_fall:'heavy',oath_wake:'skill_awaken',
@@ -132,6 +133,11 @@ const specials: Partial<Record<string,Timeline>>={
     startup:motion('plunge').startup,
     active:motion('plunge').active,
     recovery:[{t:0,art:pose('plunge',3)},{t:.40,art:pose('recover',0)},{t:.77,art:pose('recover',2)}],
+  },
+  sky_break_recast:{
+    startup:[{t:0,art:pose('plunge',0)},{t:.38,art:pose('plunge',1)},{t:.76,art:pose('plunge',2)}],
+    active:[{t:0,art:pose('plunge',3)}],
+    recovery:[{t:0,art:pose('recover',0)},{t:.62,art:pose('recover',2)}],
   },
   grave_dive:{
     startup:[{t:0,art:pose('plunge',0)},{t:.43,art:pose('plunge',1)}],

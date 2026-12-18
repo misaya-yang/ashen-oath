@@ -22,7 +22,7 @@ import {gradeRouteCovered,HUNT_CACHE,HUNT_EDITION,HUNT_ROOM,huntClaim,storyRoute
 import {surveyAtDeparture,SURVEY_EDITION,SURVEY_EVIDENCE,SURVEY_ROOMS,withExpeditionSurvey,type StoryItinerary} from '../data/expeditionSurvey';
 import {PROFESSIONS,type ProfessionId} from '../data/professions';
 import {bindProfessionSkill,isProfession,repairProfessionBar} from './professionBars';
-import {batchSalvageGear,claimOverflowGear,craftCodexMythic,enhanceGear,equipGear,gearName,grantGearLoot,inheritGear,inscribeGear,rerollGearAffix,salvageCodexShards,salvageGear,toggleLockGear,unequipGear,type GearSetId,type GearSlot,type GearState} from './gear';
+import {batchSalvageGear,claimOverflowGear,craftCodexMythic,enhanceGear,equipBestGear,equipGear,gearFromRun,gearName,grantGearLoot,inheritGear,inscribeGear,rerollGearAffix,salvageCodexShards,salvageGear,toggleLockGear,unequipGear,type GearSetId,type GearSlot,type GearState} from './gear';
 import {EXTRA_FLIP_COST,hasSecretMerchant,rollFlipCards,secretMerchantOffers,type FlipCardDef} from './flipRewards';
 import {AFFINITY_GIFTS,DAILY_BOUNTIES,findTownMeal,REGIONAL_PACKS,todayKey,type DailyBounty} from '../data/townLife';
 import {GEAR_RULES,type RelicOath} from '../data/gearConfig';
@@ -31,6 +31,42 @@ import {crossEdictGate,isEdictWave,recordEdictBeat} from '../data/delveEdicts';
 import {recordVaultClear} from './vaultClearRecords';
 import {wavePacks} from '../game/combat/encounterFlow';
 import {DELVE_BALANCE,VAULT_ID,isDelveReserveId,delveDifficulty,delveDungeon,abyssGuardians,deployDelve,isDelveMode,newDelve,nextVaultPatrol,scoreDelve,type DelveMode,type DelveRun,type VaultDungeon} from '../data/delves';
+import {PROLOGUE_CAGE_ID,PROLOGUE_DUNGEON,PROLOGUE_DUNGEON_ID,PROLOGUE_FOE_NAMES,XIAOHE_CHARM_ID} from '../data/prologue';
+
+function grantStarterBodyArts(state:CampaignState,isPrologue=false){
+  if(state.profession&&isProfession(state.profession)){
+    const job=state.profession,arts=advancedSkillsFor(job),base=PROFESSIONS[job].skills;
+    const adv1=arts[0],adv2=arts[1];
+    const books={...(state.professionBooks??{})};
+    const book={...(books[job]??{skills:{},passives:{},spent:0}),skills:{...(books[job]?.skills??{})}};
+    if(adv1)book.skills[adv1.id]=Math.max(1,book.skills[adv1.id]||0);
+    if(adv2)book.skills[adv2.id]=Math.max(1,book.skills[adv2.id]||0);
+    books[job]=book;state.professionBooks=books;
+    const ult=base.find(s=>s.ultimate)!;
+    const bar=[base[0].id,base[1].id,adv2?.id??base[2].id,adv1?.id??base[3].id,ult.id];
+    state.professionBars={...(state.professionBars??{}),[job]:bar};
+    return;
+  }
+  const cls=state.classId,book=state.books[cls],arts=advancedSkillsFor(cls);
+  const adv1=arts[0],adv2=arts[1];
+  if(adv1)book.skills[adv1.id]=Math.max(1,book.skills[adv1.id]||0);
+  if(adv2)book.skills[adv2.id]=Math.max(1,book.skills[adv2.id]||0);
+  if(cls==='swordsman'){
+    // Keep U/I/O (all 3 have 2-stage recasts) and swap detached P reed_wave for hold-release 焚影拔刀斩.
+    if(adv1)book.equipped[3]=adv1.id;
+    if(isPrologue&&content.skills.oath_wake){
+      book.skills.oath_wake=Math.max(1,book.skills.oath_wake||0);
+      book.equipped[4]='oath_wake';
+    }
+  }else if(cls==='mage'){
+    if(adv2)book.equipped[2]=adv2.id;
+    if(adv1)book.equipped[0]=adv1.id;
+    if(isPrologue&&content.skills.falling_sun){
+      book.skills.falling_sun=Math.max(1,book.skills.falling_sun||0);
+      book.equipped[4]='falling_sun';
+    }
+  }
+}
 
 const LAST_BLAST='last_cinder_pending';
 const lampQuest='q1',lampDungeon='rootcourt',lampRoom='hollow';
@@ -51,10 +87,19 @@ export class Campaign {
   static newGame(classId:ClassId='swordsman',difficulty:Difficulty='standard',storage:SaveStorage|null=browserStorage()):Campaign{
     const g=new Campaign(freshState(classId,difficulty),storage);g.save();return g;
   }
+  static newPrologueGame(classId:ClassId='swordsman',difficulty:Difficulty='standard',storage:SaveStorage|null=browserStorage(),profession?:ProfessionId):Campaign{
+    const state=freshState(classId,difficulty);
+    if(isProfession(profession)&&PROFESSIONS[profession].baseClass===classId)state.profession=profession;
+    grantStarterBodyArts(state,true);
+    const g=new Campaign(state,storage);
+    g.startExpedition(PROLOGUE_DUNGEON,difficulty);
+    return g;
+  }
   static newVaultGame(classId:ClassId,difficulty:Difficulty,storage:SaveStorage|null,profession?:ProfessionId):Campaign|null{
     const previous=restoreCampaign(readRaw(storage,SAVE_KEY),null),state=freshState(classId,difficulty);
     if(previous?.vaultClearRecords)state.vaultClearRecords=previous.vaultClearRecords;
     if(isProfession(profession)&&PROFESSIONS[profession].baseClass===classId)state.profession=profession;
+    grantStarterBodyArts(state,false);
     const g=new Campaign(state,storage);
     return g.enterDelve('dungeon',difficulty)?g:null;
   }
@@ -150,6 +195,7 @@ export class Campaign {
   }
   currentDungeon(){
     const run=this.state.run;if(!run)return null;
+    if(run.dungeon===PROLOGUE_DUNGEON_ID)return PROLOGUE_DUNGEON;
     const base=content.dungeons[run.dungeon];
     const chart=base&&withExpeditionSurvey(storyRoute(base,run.returnHuntEdition),run.surveyEdition);
     return this.currentVault()?.dungeon??(chart?withDistrictRoster(withWhiteClothStair(chart,run.events[CLOTH_CHART]===true&&whiteClothDelivered(this.state)),run.events):null);
@@ -176,7 +222,8 @@ export class Campaign {
   }
   currentRoomTactic(){const r=this.state.run;return r?chartedTactic(r.dungeon,r.room,r.events):undefined;}
   currentRoom(){
-    const d=this.currentDungeon(),r=d?.rooms.find(room=>room.key===this.state.run?.room);
+    const d=this.currentDungeon();
+    let r=d?.rooms.find(room=>room.key===this.state.run?.room);
     if(!r)return null;
     if(d?.id===lampDungeon&&r.key==='path'&&this.rootImprint()){
       // Same enemies and payouts, a paired formation where either imprint has a use.
@@ -187,6 +234,11 @@ export class Campaign {
       // This is a return trip to an evacuated room, not a respawned hostage.
       return {...r,waves:false,rewardScale:undefined,name:'藏灯树洞 · 余响',feature:'留下的白布与伏兵',objects:undefined,escort:undefined,
         foes:[{type:'rootguard',x:755,y:472,pack:0},{type:'cinderbow',x:953,y:397,pack:1}]};
+    }
+    if(d?.id===lampDungeon&&r.key===lampRoom&&this.state.flags.prologueRescued&&r.escort){
+      // Same locks, escort progress and reward ledger. Only the lamp was left behind.
+      r={...r,feature:'护送第七盏窗灯',escort:{...r.escort,body:'window-lamp',name:'第七盏窗灯'},
+        objects:r.objects?.map(o=>o.id===lampObject?{...o,name:'解开笼锁 · 取回窗灯',message:'灯芯还热着。沿白布护送窗灯，再去打断赫尔的根誓。'}:o)};
     }
     if(d?.id===bellDungeon&&r.key===bellRoom&&this.bellRollRecovered()&&!this.state.run?.events[bellObject]){
       // Once retrieved, retain the same encounter and room ID without resetting the evidence.
@@ -241,6 +293,10 @@ export class Campaign {
       if(status==='ready')return '无名小码头的灯已经亮起，灯舟直通退潮庭。带着忆誓印回灯船市集，向织沫报告。';
       if(status==='complete')return q.report+' 无名小码头的灯还亮着。织沫从此多留一只空灯舟，等还记得回岸路的人。';
     }
+    if(id===lampQuest&&this.state.flags.prologueRescued){
+      if(status==='active')return '小禾已在守火庭。炭窑上门直达赫尔，下门可找回第七盏窗灯。打断根誓，把根誓印交给璃灯。';
+      if(status==='ready')return this.seventhLampHome()?'小禾点亮了第七扇窗。把根誓印交给璃灯。':'把根誓印交给璃灯。第七盏窗灯还在炭窑下路的树洞里。';
+    }
     if(status!=='ready'&&status!=='complete')return q.brief;
     if(status==='ready'&&q.returnObjective)return q.returnObjective;
     if(id!==lampQuest)return q.report;
@@ -259,6 +315,7 @@ export class Campaign {
     };
     if(id===lampDungeon){
       if(this.seventhLampHome())return {title:'第七盏灯已点亮',detail:'小禾已回家，不再护送。炭窑上门直达赫尔；下门多打一房，藏灯树洞清场得 2 枚余烬铜扣。'};
+      if(this.state.flags.prologueRescued)return {title:'炭窑下门 · 找回窗灯',detail:'小禾已经平安。上门直达赫尔，下门进藏灯树洞。清场、解锁、护送窗灯，再击败赫尔，才能点亮第七扇窗。'};
       return this.state.clears[id]
         ?{title:'还可找回小禾',detail:'再到废弃炭窑时选下门。清场后打开囚笼、护送小禾，并击败赫尔，她才能回家。'}
         :{title:'炭窑下门 · 可选救援',detail:'上门直达赫尔。下门进藏灯树洞，清场后打开囚笼，护送小禾一程。'};
@@ -353,6 +410,35 @@ export class Campaign {
   }
   trackQuest(id:string):boolean{if(['locked','complete'].includes(this.missionStatus(id)))return false;this.state.trackedQuest=id;this.commit();return true;}
   canEnter(id:string):boolean{const d=content.dungeons[id];return id===VAULT_ID||!!d&&this.townUnlocked(d.town)&&['active','ready','complete'].includes(this.missionStatus(d.mission));}
+  prologueCageOpen():boolean{
+    const {run,route}=this.state;
+    return route==='dungeon'&&run?.dungeon===PROLOGUE_DUNGEON_ID&&!!run.events[PROLOGUE_CAGE_ID]&&!this.spawns().length;
+  }
+  completePrologueRescue(rewarded=true):boolean{
+    const st=this.state;
+    if(st.route!=='dungeon'||st.run?.dungeon!==PROLOGUE_DUNGEON_ID)
+      return !!(rewarded&&st.route==='town'&&st.claims['prologue:reward']);
+    if(rewarded)st.flags.prologueRescued=true;
+    if(rewarded&&!st.claims['prologue:reward']){
+      st.claims['prologue:reward']=true;
+      creditXP(st,120);
+      creditRunes(st,200);
+      creditItem(st,'ember_vial',2);
+      const gear:GearState=st.gear??{version:1,items:[],equipped:{},materials:{iron:0,dust:0,cores:0}};
+      if(!gear.items.some(it=>it.id===XIAOHE_CHARM_ID)){
+        gear.items=[...gear.items,{id:XIAOHE_CHARM_ID,slot:'charm',rarity:'rare',setId:'hearth',roll:.86,level:0}];
+      }
+      gear.equipped={...gear.equipped,charm:XIAOHE_CHARM_ID};
+      gear.materials={iron:gear.materials.iron+12,dust:gear.materials.dust+4,cores:gear.materials.cores};
+      st.gear=gear;
+      if(this.missionStatus('q1')==='available'){st.quests.q1='active';st.trackedQuest='q1';}
+      this.mark('move');this.mark('interact');
+    }
+    st.route='town';st.town='sanctuary';st.run=null;st.result=null;
+    st.townPosition={x:420,y:452};
+    this.commit();
+    return true;
+  }
   enterDungeon(id:string,difficulty:Difficulty=this.state.difficulty,itinerary?:StoryItinerary):boolean{
     if(this.state.route!=='town'||!content.dungeons[id]||!this.canEnter(id)||!content.difficulties[difficulty])return false;
     if(itinerary==='hunt'&&!unlockedHunt(id,this.state)||itinerary==='survey'&&!surveyAtDeparture(id,this.state.flags))return false;
@@ -423,7 +509,18 @@ export class Campaign {
     // and expeditions begun before regional charts keep their native moves.
     const regional=this.state.run?.events[REGIONAL_CHART];
     const list:EnemySpawn[]=r.foes.map((foe,i)=>{
-      const body=content.enemies[foe.type],profile=regional&&districtCombat[foe.type];
+      const body=content.enemies[foe.type];
+      if(d.id===PROLOGUE_DUNGEON_ID){
+        const leader=i===3;
+        return {id:r.key+'/mob'+i,x:foe.x,y:foe.y,pack:foe.pack,definition:{
+          ...body,name:PROLOGUE_FOE_NAMES[i]??body.name,
+          hp:Math.max(45,Math.round(body.hp*(leader?.95:.62))),
+          poise:Math.max(30,Math.round(body.poise*.55)),
+          scale:leader?(body.scale??1)*1.24:body.scale,
+          tier:'grunt',
+        }};
+      }
+      const profile=regional&&districtCombat[foe.type];
       // Let the front rank demonstrate its original tell at the entrance.
       // Reserves and interior rooms have space to split and intercept.
       const deployment=profile&&r.key===d.rooms[0].key&&foe.pack===0
@@ -650,10 +747,12 @@ export class Campaign {
   }
   advanceEscort(dt:number,x:number,y:number,nearbyDanger:boolean):boolean{
     const run=this.state.run,e=this.currentRoom()?.escort;if(!run||!e||this.state.route!=='dungeon'||run.events.escorted)return false;
-    if(run.dungeon===lampDungeon&&run.room===lampRoom&&!run.events[lampObject])return false;
+    if(run.dungeon===PROLOGUE_DUNGEON_ID||run.dungeon===lampDungeon&&run.room===lampRoom&&!run.events[lampObject])return false;
     const now=run.escortX??e.start;
     if(nearbyDanger||x<now-65||Math.abs(x-now)>245||Math.abs(y-e.y)>160)return false;
-    run.escortX=Math.min(e.end,now+Math.max(0,Math.min(dt,.12))*107);
+    // Let the lamp catch a running player without bypassing the escort radius.
+    const pace=e.body==='window-lamp'?Math.min(370,145+Math.max(0,x-now)*2):107;
+    run.escortX=Math.min(e.end,now+Math.max(0,Math.min(dt,.12))*pace);
     if(run.escortX===e.end){run.events.escorted=true;this.commit();}return true;
   }
   updateMetrics(seconds:number,combo:number,damageTaken=0,styleScore=0){
@@ -967,6 +1066,31 @@ export class Campaign {
     this.state.gear=next;this.commit();return true;
   }
   equipRelic(id:string){return this.replaceGear(equipGear(this.state.gear,id));}
+  // The settlement permits only this victory's drops. Keep forging, salvage
+  // and the rest of the inventory town-only. Undo changes just this slot,
+  // preserving cards, purchases and materials collected since the swap.
+  wearSpoil(id:string){
+    const st=this.state,result=st.result;
+    if(st.route!=='results'||result?.reason!=='victory'||result.runId!==st.run?.id)return;
+    const item=gearFromRun(st.gear,result.runId).find(piece=>piece.id===id);
+    if(!item)return;
+    const old=st.gear?.equipped[item.slot],next=equipGear(st.gear,id);
+    if(!next)return;
+    st.gear=next;this.commit();
+    return ()=>{
+      const now=this.state;
+      if(now.route!=='results'||now.result!==result||now.gear?.equipped[item.slot]!==id)return false;
+      const restored=old?equipGear(now.gear,old):unequipGear(now.gear,item.slot);
+      if(!restored)return false;
+      now.gear=restored;this.commit();return true;
+    };
+  }
+  equipBestRelics():number{
+    if(this.state.route!=='town'||!this.state.gear)return 0;
+    const {gear,changed}=equipBestGear(this.state.gear,this.state.classId==='mage');
+    if(changed<=0)return 0;
+    this.state.gear=gear;this.commit();return changed;
+  }
   inscribeRelic(id:string,kind:RelicOath|null){return this.replaceGear(inscribeGear(this.state.gear,id,kind));}
   removeRelic(slot:GearSlot){return this.replaceGear(unequipGear(this.state.gear,slot));}
   salvageRelic(id:string){

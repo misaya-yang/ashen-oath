@@ -309,7 +309,14 @@ export class BodyArtRunner {
           }
         }
         if(st.elapsed>=dashDur&&final&&caster&&st.skill.pull){
-          st.recoil={start:st.elapsed,duration:.14,distance:92};
+          // Don't skid back through a solid target into the next cast's blind spot.
+          let distance=92;
+          for(const foe of arena.enemies){
+            const gap=(p.x-foe.x)*dir;
+            if(!foe.dead&&gap>=0&&Math.abs(foe.y-p.y)<58&&foe.z<95)
+              distance=Math.min(distance,Math.max(0,gap-(foe.boss?90:70)));
+          }
+          st.recoil={start:st.elapsed,duration:.14,distance};
           arena.emit('action',{...foot(p),actorId:p.uid,moveId:st.skill.id,phase:'strike',kind:'nova',dir,element:st.skill.element,heavy:true});
           this.strikeRadius(arena,p.x,p.y,st.skill.pull,{...base,amount:base.amount*.22,poise:base.poise*.22,heavy:true,knock:62});
         }

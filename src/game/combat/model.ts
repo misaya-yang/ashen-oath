@@ -17,7 +17,9 @@ export interface Arena {
   cleanse?(target:ActorViewState):boolean;
   emit(type:CombatEvent['type'],data:Omit<CombatEvent,'type'|'id'|'time'>):void;
 }
+export type RecastKind='cross'|'slam'|'return-slash'|'upper-burst'|'quake-slam';
 export interface Action {
+  recast?:{kind:RecastKind;element:Element};
   manual?:boolean; earnedWake?:true; executionFinale?:boolean; cancelled?:boolean; lastContact?:number; refundsOnHit?:boolean;
   motion:Motion; age:number; startedAt:number; direction:Direction; start:Vec3; target:Vec3; hit:boolean; released:boolean;
   follow?:import('./ClassFollows').FollowResult;

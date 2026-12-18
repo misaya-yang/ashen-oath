@@ -22,10 +22,12 @@ export function roomBreakables(runId: string, roomKey: string, width: number, is
     const r = hash(`${runId}:${roomKey}:prop:${i}`);
     const r2 = hash(`${runId}:${roomKey}:y:${i}`);
     const span = width - 460;
-    const baseX = 280 + ((i + 0.5) / count) * span + (r - 0.5) * 90;
-    const x = Math.round(Math.max(250, Math.min(width - 240, baseX)));
-    const y = Math.round(i % 2 === 0 ? 362 + r2 * 26 : 510 + r2 * 28);
-    const kind = (i + Math.floor(r * 10)) % 2 === 0 ? 'crate' : 'urn';
+    const baseX = isChief
+      ? (i === 0 ? 190 + r * 70 : width - 190 - r * 70)
+      : 280 + ((i + 0.5) / count) * span + (r - 0.5) * 90;
+    const x = Math.round(Math.max(isChief ? 160 : 250, Math.min(width - (isChief ? 160 : 240), baseX)));
+    const y = Math.round(i % 2 === 0 ? 356 + r2 * 20 : 522 + r2 * 20);
+    const kind = isChief ? 'crate' : (i + Math.floor(r * 10)) % 2 === 0 ? 'crate' : 'urn';
     const reward = isChief && i === 0 ? 'heal' : REWARDS[Math.floor(hash(`${runId}:${roomKey}:rw:${i}`) * REWARDS.length)];
     out.push({id: `prop:${roomKey}:${i}`, kind, x, y, reward});
   }

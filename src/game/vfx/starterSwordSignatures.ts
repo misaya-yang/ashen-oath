@@ -23,7 +23,14 @@ function color(g:G,points:readonly Pt[],col:number,a:number):void{
 }
 const samples=(n:number,fn:(u:number)=>Pt)=>Array.from({length:n+1},(_,i)=>fn(i/n));
 function strip(g:G,left:readonly Pt[],right:readonly Pt[],col:number,a:number){
-  color(g,[...left,...[...right].reverse()],col,a);
+  const n=Math.min(left.length,right.length)-1;
+  if(a<=0||n<1)return;
+  g.fillStyle(col,unit(a));
+  for(let i=0;i<n;i++){
+    const l0=left[i],l1=left[i+1],r0=right[i],r1=right[i+1];
+    g.fillTriangle(l0.x,l0.y,l1.x,l1.y,r0.x,r0.y);
+    g.fillTriangle(r0.x,r0.y,l1.x,l1.y,r1.x,r1.y);
+  }
 }
 function diamond(g:G,x:number,y:number,w:number,h:number,slant:number,col:number,a:number){
   color(g,[pt(x-w,y+slant),pt(x,y-h),pt(x+w,y-slant),pt(x,y+h)],col,a);
@@ -176,11 +183,11 @@ export function drawLiveStarterWave(air:G,shot:ProjectileViewState,reducedFlash:
     const crest=Math.sin(pi*s),curl=back*(s-.57)**2*3;
     return at(shot.radius*.55*crest-curl-ridge*crest,(s-.54)*height*1.8);
   };
-  const rim=samples(18,s=>edge(s,0)),inner=samples(18,s=>edge(s,height*.44));
-  strip(air,rim,inner,0x194b58,a);
-  strip(air,rim,samples(18,s=>edge(s,height*.25)),0x459eaa,a*.91);
-  ink(air,rim,2.9,0xe0fff0,a);
-  ink(air,samples(12,s=>edge(.19+.66*s,height*.13)),1.5,0x98f0e6,a*.91);
+  const rim=samples(14,s=>edge(s,0)),inner=samples(14,s=>edge(s,height*.44));
+  strip(air,rim,inner,0x194b58,a*.58);
+  strip(air,rim,samples(14,s=>edge(s,height*.25)),0x459eaa,a*.68);
+  ink(air,rim,2.9,0xe0fff0,a*.95);
+  ink(air,samples(10,s=>edge(.19+.66*s,height*.13)),1.5,0x98f0e6,a*.86);
   // The crest throws a ribbon, not a second autonomous creature. Carve a
   // serpentine back and a white jaw into the same water; curl and taper follow
   // travel distance. Do not lay a full prepainted dragon over the actors.
@@ -190,11 +197,11 @@ export function drawLiveStarterWave(air:G,shot:ProjectileViewState,reducedFlash:
       return height*(.05+.51*belly*curl-.33*u*u);
     };
     const flank=(u:number,v:number)=>at(-tail*u,wave(u)+v*height*(1-u)**.69*(.25+.13*Math.sin(pi*u)));
-    const top=samples(17,u=>flank(u,-1)),bottom=samples(17,u=>flank(u,1));
-    strip(air,top,bottom,0x1c526b,a*.91);
-    strip(air,top,samples(17,u=>flank(u,.12-.28*Math.cos(u*6.9-age*5))),0x429bb0,a*.93);
-    ink(air,top,2.4,0xa0f3e5,a*.98);
-    ink(air,samples(13,u=>flank(.11+.84*u,.53)),1.55,0x71cdd3,a*.87);
+    const top=samples(13,u=>flank(u,-1)),bottom=samples(13,u=>flank(u,1));
+    strip(air,top,bottom,0x1c526b,a*.52);
+    strip(air,top,samples(13,u=>flank(u,.12-.28*Math.cos(u*6.9-age*5))),0x429bb0,a*.62);
+    ink(air,top,2.4,0xa0f3e5,a*.92);
+    ink(air,samples(10,u=>flank(.11+.84*u,.53)),1.55,0x71cdd3,a*.78);
     // Refraction runs along the wet skin while the darker belly rolls
     // underneath. Broken strokes, not an opaque silhouette mask.
     if(!reducedFlash){
@@ -211,8 +218,8 @@ export function drawLiveStarterWave(air:G,shot:ProjectileViewState,reducedFlash:
       const face=[q(-.91,-.13),q(-.61,-.35),q(-.43,-.30),q(-.32,-.49),
         q(-.19,-.29),q(-.08,-.25),q(-.02,-.12),q(.13,-.075),q(.11,.018),
         q(-.14,.016),q(-.31,.099),q(.055,.092+tooth),q(-.12,.22+tooth),q(-.48,.29),q(-.67,.17)];
-      color(air,face,0x367b91,a);ink(air,face.slice(2,10),2.1,0xe2fff1,a);
-      color(air,[q(-.55,-.23),q(-.13,-.19),q(.08,-.064),q(-.24,-.075),q(-.38,.015)],0x8ddbcf,a*.98);
+      color(air,face,0x367b91,a*.62);ink(air,face.slice(2,10),2.1,0xe2fff1,a*.92);
+      color(air,[q(-.55,-.23),q(-.13,-.19),q(.08,-.064),q(-.24,-.075),q(-.38,.015)],0x8ddbcf,a*.72);
       const eye=q(-.26,-.146);
       diamond(air,eye.x,eye.y,3.1*grow,1.85*grow,0,0xfff2c6,a);
       for(let k=0;k<3;k++){

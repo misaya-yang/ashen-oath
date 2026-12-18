@@ -173,7 +173,7 @@ export interface CombatSnapshot {
  field?:import('../game/combat/EncounterField').FieldSnapshot;
  /** Available only after a real evade. Never resets the underlying cooldown. */
  reprise?:{id:string;remaining:number};
- followUp?:{name:string;skill?:string;control?:'jump'|'light'|'dodge';direction?:'left'|'right';remaining:number};
+ followUp?:{name:string;skill?:string;control?:'jump'|'light'|'dodge';direction?:'left'|'right';remaining:number;free?:boolean};
  roomPressure?:import('../data/midroomTactics').MidroomView;
  time: number; width: number; player: ActorViewState; enemies: ActorViewState[];
  encounter?: EncounterSnapshot;

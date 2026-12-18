@@ -42,3 +42,6 @@
  max-width:calc(100vw - 30px);font:14px/1.45 system-ui,sans-serif;padding:9px 12px;
  background:#211a14;color:#ffe7bd;border:1px solid #906e44;
 }
+/* A drop can arrive on the same beat as Blood Moon. Keep both readable. */
+.ui-root:has(.hud[data-battle] .blood-moon-hud) .toast:not(.toast-menu){top:172px}
+.hud[data-battle]:has(.dungeon-minimap) .combo-counter{top:198px}

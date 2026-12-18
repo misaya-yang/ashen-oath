@@ -123,16 +123,17 @@ export function CombatHotbar({view,touch=false}:{view:UiState;touch?:boolean}){
  const renderSlot=({key,skill,index,hint}:ReturnType<typeof prepare>)=>{
    const bloodMoon=index===4&&view.combat?.bloodMoon?.finisherReady;
    const opportunity=skill&&skill.id===chain?.skillId?'follow':skill&&slot?.index===index?(reprise?'reprise':'follow'):undefined;
-   const readout=skill?skillReadout(skill,p,opportunity==='reprise'||chain?.skillId===skill.id):null;
+   const isFreeRecast=!!skill&&!!follow?.free&&follow.skill===skill.id;
+   const readout=skill?skillReadout(skill,p,opportunity==='reprise'||chain?.skillId===skill.id||isFreeRecast):null;
    const description=[readout?.description,hint?.description,skill?.description].filter(Boolean).join('；')||undefined;
-   return <SkillSlot cooling={skill?Math.max(0,Math.ceil((p.cooldowns[skill.id]??0)*10-1e-8))/10:0} soft={s.settings?.reducedFlash}
-     shortfall={!!skill&&p.statuses?.['shortfall:'+skill.id]>(view.combat?.time??0)} key={index} opportunity={opportunity} label={key} index={index} skill={skill} state={readout?.state}
-     readoutLabel={readout?.label} description={description} laneMark={hint?.mark}
+   return <SkillSlot cooling={skill&&!isFreeRecast?Math.max(0,Math.ceil((p.cooldowns[skill.id]??0)*10-1e-8))/10:0} soft={s.settings?.reducedFlash}
+     shortfall={!!skill&&p.statuses?.['shortfall:'+skill.id]>(view.combat?.time??0)} key={index} opportunity={opportunity} label={key} index={index} skill={skill} state={isFreeRecast?'confirm':readout?.state}
+     readoutLabel={isFreeRecast?'二段':readout?.label} description={description} laneMark={hint?.mark}
      touch={touch} fastTouch={combatTouch&&!!(skill||bloodMoon)} bloodMoon={bloodMoon}/>;
  };
  return <div className={'hotbar'+(touch?' touch-hotbar':'')+(secondaryBar.length?' has-auxiliary':'')}>
   <button className="flask-slot" onClick={()=>runtime.heal()} aria-label="使用圣露瓶"><kbd>{keyLabel(runtime.input?.keyboardFor('heal')??'KeyQ')}</kbd><img src="assets/icon-flask.webp" alt=""/><b>{p.flasks} / {s.maxFlasks}</b></button>
-  {(s.inventory[s.quickItem||'ember_vial']||0)>0&&<button type="button" className="flask-slot quick-vial" aria-label="使用快捷药水" onClick={()=>runtime.input?.trigger('quickItem')} title="快捷药水 (R)"><kbd>R</kbd><span>药</span><b>×{s.inventory[s.quickItem||'ember_vial']}</b></button>}
+  {(s.inventory[s.quickItem||'ember_vial']||0)>0&&<button type="button" className="flask-slot quick-vial" aria-label="使用快捷药水" onClick={()=>runtime.input?.trigger('quickItem')} title="快捷药水 (R)"><kbd>R</kbd><img className="vial-icon" src="assets/icon-flask.webp" alt=""/><b>×{s.inventory[s.quickItem||'ember_vial']}</b></button>}
   <span className="hotbar-divider"/>
   {mainBar.map(renderSlot)}
   {s.assistJob&&<button type="button" className="hot-slot assist-slot" aria-label="传火援护" onClick={()=>runtime.input?.trigger('assist')} disabled={(view.combat?.assistCooldown??0)>0} title={`传火援护 · ${ASSIST_SKILLS[s.assistJob].name} (H)`}  ><kbd>H</kbd><i aria-hidden="true">✦</i><span style={{fontSize:10,lineHeight:1.1}}>{(view.combat?.assistCooldown??0)>0?`${Math.ceil(view.combat!.assistCooldown!)}s`:touch?'援护':ASSIST_SKILLS[s.assistJob].name.slice(0,2)}</span></button>}
@@ -144,10 +145,10 @@ export function CombatHotbar({view,touch=false}:{view:UiState;touch?:boolean}){
    <b>连突 · 余 {chain.segmentsLeft} 段</b><strong>方向 ＋ {touch?'再按':all.find(item=>item.skill?.id===chain.skillId)?.key}</strong>
    <small>{chain.remaining.toFixed(1)}s</small>
   </div>}
-  {action&&(reprise||follow)&&<div className="art-window" data-action-window={reprise?'reprise':'follow'}>
-    <b>{reprise?'精准闪避':follow?.name}</b>
+  {action&&(reprise||follow)&&<div className="art-window" data-action-window={reprise?'reprise':'follow'} data-recast={follow?.free||undefined}>
+    <b>{reprise?'精准闪避':follow?.free?'二段派生 · '+follow.name:follow?.name}</b>
     <strong>{modifier&&<>{modifier} ＋ </>}{action}</strong>
-    {reprise&&<em>再放一次</em>}
+    {(reprise||follow?.free)&&<em>{follow?.free?'免费追击':'再放一次'}</em>}
     <small>{(Math.ceil((reprise??follow)!.remaining*10)/10).toFixed(1)}s</small>
   </div>}
   {touchLane&&!action&&!chain&&<span className="hotbar-lane-note" aria-hidden="true">{touchLane}</span>}

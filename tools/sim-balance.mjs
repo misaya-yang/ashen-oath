@@ -36,7 +36,7 @@ try{
     const input=new InputController(new EventTarget()),p=sim.player,e=sim.enemies[0];
     if(burst){e.poise=0;e.stagger=e.statuses.bossCollapse=e.statuses.opening=4.5;}
     let next=0,until=0,held='',hits=0,frames=0;
-    const casts=new Set();
+    const casts=new Set(),contacts=new Set();
     for(let i=0;i<(burst?270:1200);i++){
       if(i>=until&&held){input.setKey(held,false);held='';}
       const dx=e.x-p.x,turn=dx*p.dir<0;
@@ -58,13 +58,18 @@ try{
       sim.update(1/60,input.sample());frames++;
       for(const ev of sim.drainEvents()){
         if(ev.type==='action'&&ev.phase==='start'&&ev.actorId==='player')casts.add(ev.moveId);
-        if(ev.type==='hit'&&ev.targetId===e.uid)hits++;
+        if(ev.type==='hit'&&ev.targetId===e.uid){
+          hits++;
+          if(ev.actorId==='player'&&!ev.data?.secondary&&ev.amount>0)contacts.add(ev.moveId);
+        }
       }
       if(live&&(e.dead||p.dead))break;
     }
     const damage=e.maxHp-e.hp;
     assert(hits&&damage>0,path);
     if(!burst&&!live)assert(slots.every((_,i)=>casts.has(player.equipped[i])),path+' '+[...casts]);
+    if(!burst&&!live)for(const id of player.equipped.slice(0,slots.length))
+      assert(contacts.has(id),path+' seed '+seed+': no direct contact from '+id);
     if(live)process.stdout.write(`${path.padEnd(14)} ${(frames/60).toFixed(2)}s | dealt ${damage} | received ${p.maxHp-p.hp} | ${hits} hits | ${e.dead?'win':p.dead?'loss':'timeout'}\n`);
     input.dispose();sim.dispose();
     return damage;

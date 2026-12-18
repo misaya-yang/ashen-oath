@@ -3,7 +3,7 @@ import Phaser from 'phaser';
 export type ImpactLabel=Phaser.GameObjects.Text|Phaser.GameObjects.BitmapText;
 const KEY='impact:numerals-and-calls',FAMILY='Ashen, "Noto Sans SC", "PingFang SC", sans-serif';
 // This is the full finite alphabet of the hit readout, not arbitrary item/NPC/UI text.
-const glyphs='0123456789! 格挡破势精准隙袭背碎冰烈焚冻僵感电',size=44,cellW=64,cellH=68,aw=512,ah=512;
+const glyphs='0123456789! 格挡破势精准隙袭背碎冰烈焚冻僵感电柔化撞墙击✦肃清二段营救成功',size=44,cellW=64,cellH=68,aw=512,ah=512;
 
 function prepareFont(scene:Phaser.Scene):boolean{
  const cache=scene.cache?.bitmapFont;

@@ -56,7 +56,8 @@ export class CombatCues {
     }
   }
   update(s:CombatSnapshot,dt:number,settings:VisualSettings,input?:InputController|null){
-    const g=this.world.clear(),p=s.player,t=s.time;
+    const g=this.world,p=s.player,t=s.time;
+    if(g.commandBuffer.length)g.clear();
     this.drawBanner(dt,settings.reducedFlash);
     for(const a of s.enemies)if(!a.dead&&a.statuses.frozen>0)this.ice(a);
     if(p.statuses.rebound>0){
@@ -68,7 +69,11 @@ export class CombatCues {
     }
     const down=p.statuses.reboundWindow>0&&!p.dead;
     const target=down?p:executionTarget(p,s.enemies);
-    if(!target||p.statuses.rebound>0||p.action?.id==='boss_execute'){this.hint.setVisible(false);return;}
+    if(!target||p.statuses.rebound>0||p.action?.id==='boss_execute'){
+      if(this.hint.visible)this.hint.setVisible(false);
+      const hasWorld=g.commandBuffer.length>0;if(g.visible!==hasWorld)g.setVisible(hasWorld);
+      return;
+    }
     const finale=!down&&target.statuses.bossCollapse<=execution.finale+1e-7;
     const msg=down?'长按 '+keyboardLabel('dodge',input)+' 受身':'按 '+keyboardLabel('interact',input)+
       (finale?' 压轴处决 +'+Math.round((execution.bonus-1)*100)+'%':' 处决');
@@ -85,6 +90,7 @@ export class CombatCues {
     g.lineStyle(finale?2:1,trim,.98).strokeRoundedRect(x-half,y-h,2*half,h,5);
     g.fillStyle(trim,.98).fillTriangle(x-6,y,x+6,y,x,y+6);
     this.hint.setPosition(x,y);
+    if(!g.visible)g.setVisible(true);
   }
   destroy(){this.world.destroy();this.trim.destroy();this.hint.destroy();this.banner.destroy();}
 }

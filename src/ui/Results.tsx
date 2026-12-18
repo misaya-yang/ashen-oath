@@ -1,9 +1,11 @@
 import {newWeaveMilestones} from '../data/artWeaveRules';
 import {KeepsakeReturnHint} from './TownKeepsake';
+import {GEAR_RARITY_CONFIG} from '../data/gearConfig';
 import {gearName,gearFromRun} from '../domain/gear';
 import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import type {StoryItinerary} from '../data/expeditionSurvey';
 import type {Difficulty} from '../shared/types';
+import {Spoils} from './Spoils';
 import {FlipCards} from './FlipCards';
 import {content} from '../data/content';
 import {runtime,type UiState} from '../game/Runtime';
@@ -41,6 +43,7 @@ export function Results({view}:{view:UiState}){
  const newArts=newWeaveMilestones(r.entryLevel,r.level);
  const trial=c.isRootImprintTrialReceipt();
  const recovered=gearFromRun(c.state.gear,r.runId);
+ const spoils=won&&recovered.length>0?<Spoils key={r.runId} campaign={c} items={recovered}/>:null;
  const vaultWin=won&&r.delve?.mode==='dungeon';
  const scouts=vaultWin&&paths.retryAllowed?c.vaultReplayScouts(pickedDiff):[];
  const activeScout=scouts.find(s=>s.patrol===patrol)??scouts[0];
@@ -48,7 +51,10 @@ export function Results({view}:{view:UiState}){
  // A revisit only tells a new rescue if this run actually brought Xiaohe home.
  const rootReplay=won&&d.id==='rootcourt'&&!r.first;
  const freshRescue=rootReplay&&c.seventhLampRescuedInRun();
- const replayMessage=freshRescue?'小禾沿着白布回到守火庭。第七盏窗灯这一次为她亮起。'
+ const replayMessage=c.state.flags.prologueRescued
+  ?freshRescue?'第七盏窗灯回来了。小禾把最后一截白布系在了窗前。'
+   :c.seventhLampHome()?'七盏窗灯还亮着。林中余响已清。':'小禾在守火庭等你。下次走炭窑下门，可以取回第七盏窗灯。'
+  :freshRescue?'小禾沿着白布回到守火庭。第七盏窗灯这一次为她亮起。'
   :c.seventhLampHome()?'小禾已在守火庭。这趟清的是林中余响，不必再次护送。'
   :'这趟没有把小禾送回守火庭。若要找她，下次从炭窑下门走。';
  const tested=trial?c.rootImprintTrialChoice():null,used=trial&&c.rootImprintTrialUsed();
@@ -56,7 +62,7 @@ export function Results({view}:{view:UiState}){
   :tested==='counter'?(used?'折枝印已连中旁敌。':'未记录折枝印连中，下次可留着旁敌再招架反击。'):'';
  const background=asset(r.delve?'vault/ui/'+(r.delve.mode==='bossrush'?'dungeon':r.delve.mode)+'.webp':'bg-'+d.region+'-hd.webp');
  const reason=won?'远征完成':trial?'一房短试':r.reason==='death'?'战斗失败':'主动撤离';
- return <section className="results-screen full-panel" data-delve={r.delve?.mode} data-vault-records={vaultRecord?true:undefined} data-chapter-witness={witness?r.mission:undefined} style={{backgroundImage:`linear-gradient(90deg,rgba(9,14,23,.85),rgba(9,14,23,.93)),url(${background})`}} aria-label="远征结算">
+ return <section className="results-screen full-panel" data-delve={r.delve?.mode} data-spoils={spoils?true:undefined} data-vault-records={vaultRecord?true:undefined} data-chapter-witness={witness?r.mission:undefined} style={{backgroundImage:`linear-gradient(90deg,rgba(9,14,23,.85),rgba(9,14,23,.93)),url(${background})`}} aria-label="远征结算">
   <div className="result-intro">
    <span className="eyebrow">远征归来 · {r.delve?d.name:rootReplay?(freshRescue?'本趟救援':'缠根余响'):won?'带回一则消息':trial?'拾炭小径':'余火仍记得你'}</span>
    <h1 ref={heading}>{witness?.title??(rootReplay?(freshRescue?'第七盏窗灯亮了':'余响已清'):won?'灯还亮着':trial?'试印收尾':r.reason==='death'?'余火接住了你':'暂别这条路')}</h1>
@@ -65,6 +71,7 @@ export function Results({view}:{view:UiState}){
    {witness&&<p className="chapter-witness">{witness.detail}</p>}
    <p className="result-message">{r.delve?<>{r.delve.mode==='endless'?'已抵达第 '+r.delve.wave+' 波。':r.delveScore!==undefined?'每日积分 '+r.delveScore+'。':''}本次带回 {recovered.length} 件遗物。{c.state.run?.events.autoSalvaged?'行囊装满后，额外遗物已分解为材料。':'强化材料已收入行囊。'}</>:rootReplay?replayMessage:won?(c.questText(q.id)||q.report):trial?<>这趟只打了拾炭小径，收获照留，不计再次通关。<br/><span data-root-trial-record={used?'used':'unused'}>{trialOutcome}</span></>:'已获得的经验、烬魂与物品全部保留。回城整备或重开远征，由你决定。'}</p>
    <KeepsakeReturnHint state={c.state} result={r}/>
+   {spoils}
    {vaultRecord&&<VaultClearSheet state={c.state} result={r} record={vaultRecord}/>}
   </div>
   <div className="result-detail" style={column}>
@@ -85,7 +92,8 @@ export function Results({view}:{view:UiState}){
      <span>承受伤害 <b>{num(r.damageTaken)}</b></span>
      <span>用时 <b>{vaultRecord?vaultClearTime(vaultClearMetrics(r).tenths):`${Math.floor(r.seconds/60)}:${String(Math.floor(r.seconds%60)).padStart(2,'0')}`}</b></span>
     </div>
-    <div className="loot-list" style={{maxHeight:'none',overflow:'visible'}}>{recovered.map(item=><div key={item.id}><img width="28" height="28" alt="" src={asset('reliquary/'+item.slot+'.webp')}/><b>{gearName(item)}</b></div>)}{Object.entries(r.drops).map(([id,n])=><div key={id}><span>◇</span><b>{content.items[id]?.name||id}</b><em>×{n}</em></div>)}</div>
+    <div className="loot-list" style={{maxHeight:'none',overflow:'visible'}}>{!spoils&&recovered.map(item=><div key={item.id} style={{borderColor:GEAR_RARITY_CONFIG[item.rarity].color}}><i className="loot-relic-dot" style={{background:GEAR_RARITY_CONFIG[item.rarity].color}} aria-hidden="true"/><img width="28" height="28" alt="" src={asset('reliquary/'+item.slot+'.webp')}/><b>{gearName(item)}</b></div>)}{Object.entries(r.drops).map(([id,n])=><div key={id}><span>◇</span><b>{content.items[id]?.name||id}</b><em>×{n}</em></div>)}</div>
+    {!spoils&&recovered.length>0&&<p className="loot-forge-hint">回城后可在「锻造」一键穿戴或强化本次带回的遗物。</p>}
    </div>
    <footer aria-label="远征去向" style={dock}>
     <div style={choice}>

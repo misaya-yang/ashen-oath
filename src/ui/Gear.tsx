@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import {
   GEAR_ENHANCEMENT, GEAR_MATERIAL_LABELS, GEAR_MATERIALS, GEAR_RARITIES, GEAR_RARITY_CONFIG, GEAR_RULES,
   GEAR_SET_IDS, GEAR_SETS, GEAR_SLOT_CONFIG, GEAR_SLOTS, GEAR_STAT_KEYS, GEAR_STAT_LABELS,
@@ -7,7 +7,7 @@ import {
 } from '../data/gearConfig';
 import { GEAR_UNIQUE_EFFECTS, findUniqueEffect } from '../data/gearEffects';
 import {
-  canEnhanceGear, enhanceCost, equipGear, gearBonuses, gearName, itemGearStats, oathRelic, oathTier,
+  canEnhanceGear, enhanceCost, equipGear, gearBonuses, gearName, gearPower, itemGearStats, oathRelic, oathTier,
   salvageCodexShards, salvageValue, type GearItem, type GearState,
 } from '../domain/gear';
 import { asset } from './components';
@@ -17,6 +17,7 @@ import './gear.css';
 interface GearProps {
   gear:GearState|undefined;
   editable:boolean;
+  caster?:boolean;
   codex?:string[];
   codexShards?:number;
   forgePerk?:string;
@@ -27,6 +28,7 @@ interface GearProps {
   onEnhance:(id:string)=>void;
   onInscribe:(id:string,kind:RelicOath|null)=>void;
   onToggleLock?:(id:string)=>void;
+  onEquipBest?:()=>void;
   onBatchSalvage?:(max:'common'|'uncommon'|'rare')=>void;
   onClaimOverflow?:(id:string)=>void;
   onInherit?:(fromId:string,toId:string)=>void;
@@ -56,7 +58,7 @@ function readStats(stats:Partial<GearStats>):string {
   }).join(' · ');
 }
 
-function DeltaLine({deltas}:{deltas:Partial<GearStats>}){
+export function DeltaLine({deltas}:{deltas:Partial<GearStats>}){
   const parts=GEAR_STAT_KEYS.flatMap(key=>{
     const v=Math.round((deltas[key]??0)*10)/10;
     return v?[{key,v}]:[];
@@ -87,7 +89,7 @@ function RelicOaths({gear,item,editable,onInscribe}:Pick<GearProps,'editable'|'o
 }
 
 function ItemDetail(props:Omit<GearProps,'gear'>&{gear:GearState;item:GearItem}){
-  const {item,gear,editable,discountFor,onEquip,onUnequip,onEnhance,onSalvage,onInscribe,onToggleLock,onInherit,onReroll}=props;
+  const {item,gear,editable,caster,discountFor,onEquip,onUnequip,onEnhance,onSalvage,onInscribe,onToggleLock,onInherit,onReroll}=props;
   const {label,color}=GEAR_RARITY_CONFIG[item.rarity];
   const equipped=gear.equipped[item.slot]===item.id;
   const disc=discountFor?.(item.slot)??0;
@@ -105,13 +107,27 @@ function ItemDetail(props:Omit<GearProps,'gear'>&{gear:GearState;item:GearItem})
   const [donorId,setDonorId]=useState('');
   const shards=salvageCodexShards(item);
   const canReroll=RARITY_SUBSTAT_COUNT[item.rarity]>0&&gear.materials.dust>=GEAR_RULES.rerollDustCost;
+  const prevRef=useRef({id:item.id,level:item.level,pity});
+  const fxTimer=useRef<number|undefined>(undefined);
+  const [enhanceFx,setEnhanceFx]=useState<{kind:'ok'|'fail';n:number}|null>(null);
+  useEffect(()=>()=>{if(fxTimer.current!==undefined)window.clearTimeout(fxTimer.current);},[]);
+  useEffect(()=>{
+    const prev=prevRef.current;
+    prevRef.current={id:item.id,level:item.level,pity};
+    if(prev.id!==item.id)return;
+    const kind=item.level>prev.level?'ok':pity>prev.pity?'fail':null;
+    if(!kind)return;
+    if(fxTimer.current!==undefined)window.clearTimeout(fxTimer.current);
+    setEnhanceFx(cur=>({kind,n:(cur?.n??0)+1}));
+    fxTimer.current=window.setTimeout(()=>{fxTimer.current=undefined;setEnhanceFx(null);},540);
+  },[item.id,item.level,pity]);
 
-  return <article className="reliquary-detail">
+  return <article className="reliquary-detail" data-enhance-fx={enhanceFx?.kind}>
     <header>
       <div className="reliquary-item-art"><img src={gearArt(item.slot)} alt="" width={82} height={82} /></div>
       <div>
         <small style={{color}}>{label} · {GEAR_SLOT_CONFIG[item.slot].label}{equipped?' · 已装备':''}{item.locked?' · 已锁定':''}</small>
-        <h3>{gearName(item)}{item.level>0?' +'+item.level:''}</h3>
+        <h3>{gearName(item)}{item.level>0?' +'+item.level:''}<span className="reliquary-power-badge">战力 {gearPower(item,caster)}</span></h3>
       </div>
     </header>
     <p>{readStats(itemGearStats(item))}</p>
@@ -164,7 +180,7 @@ function ItemDetail(props:Omit<GearProps,'gear'>&{gear:GearState;item:GearItem})
 }
 
 export function Gear(props:GearProps){
-  const {gear,editable,codex=[],codexShards=0,forgePerk,onBatchSalvage,onClaimOverflow,onCraftCodex}=props;
+  const {gear,editable,codex=[],codexShards=0,forgePerk,onEquipBest,onBatchSalvage,onClaimOverflow,onCraftCodex}=props;
   const [tab,setTab]=useState<'bag'|'codex'>('bag');
   const [slotFilter,setSlotFilter]=useState<'all'|GearSlot>('all');
   const [rarityFilter,setRarityFilter]=useState<'all'|GearRarity>('all');
@@ -198,8 +214,10 @@ export function Gear(props:GearProps){
     <div className="workshop-tabs">
       <button type="button" className={tab==='bag'?'selected small':'small'} onClick={()=>setTab('bag')}>遗物行囊 ({gear?.items.length??0}/{GEAR_RULES.capacity})</button>
       {onCraftCodex&&<button type="button" className={tab==='codex'?'selected small':'small'} onClick={()=>setTab('codex')}>图鉴定向合成（残页 {codexShards}/{GEAR_RULES.codexCraftShards}）</button>}
-      {onBatchSalvage&&editable&&(gear?.items.length??0)>0&&<button type="button" className="small" style={{marginLeft:'auto'}}
-        onClick={()=>onBatchSalvage('rare')}>一键分解 ≤ 稀有（跳过锁定）</button>}
+      {editable&&(gear?.items.length??0)>0&&(onEquipBest||onBatchSalvage)&&<div style={{marginLeft:'auto',display:'flex',gap:6,flexWrap:'wrap'}}>
+        {onEquipBest&&<button type="button" className="small primary" data-equip-best onClick={onEquipBest}>一键最佳</button>}
+        {onBatchSalvage&&<button type="button" className="small" onClick={()=>onBatchSalvage('rare')}>一键分解 ≤ 稀有（跳过锁定）</button>}
+      </div>}
     </div>
     {overflow.length>0&&<div style={{padding:'6px 8px',margin:'6px 0',borderRadius:6,background:'rgba(251,191,36,.12)',border:'1px solid rgba(251,191,36,.4)'}}>
       <small style={{color:'#fde68a'}}>溢出暂存箱（史诗/神话防丢失，{overflow.length}/{GEAR_RULES.overflowCapacity}）：</small>

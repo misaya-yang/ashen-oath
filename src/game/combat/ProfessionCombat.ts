@@ -160,6 +160,12 @@ export function releaseProfessionArt(arena:Arena,fx:Effects,action:Action,skill:
   switch(skill.effect){
     case 'profession-collapse': {
       const center=skill.style==='near-center'?ground(Math.min(skill.radius!*arts.collapse.leadFraction,arts.reachFallback)):focused();
+      if(skill.style==='near-center'){
+        // Commit the hero's body into the vortex edge instead of casting a detached floating cyclone.
+        p.x=clamp(center.x-dir*28,42,arena.width-42);
+        p.y=center.y;
+        p.statuses.armor=Math.max(p.statuses.armor||0,.28);
+      }
       const radius=skill.radius!,n=skill.hits!,interval=skill.interval!;
       const final=(n-1)*interval,cfg=arts.collapse;
       fx.zone({...stamp,...center,kind:'vortex',radius,depth:radius/arts.depthScale,delay:0,

@@ -1,6 +1,7 @@
 import {content,type QuestDefinition} from '../data/content';
 import {districtFoes,REGIONAL_CHART,SOUNDING,withDistrictRoster} from '../data/districtRoster';
 import {NPC_PROXIMITY_LINES} from '../data/townLife';
+import {XIAOHE_CHARM_ID} from '../data/prologue';
 import {expeditionSurvey,surveyAtDeparture} from '../data/expeditionSurvey';
 import {CLOTH_WALKED,whiteClothDelivered,whiteClothEligible,whiteClothEpilogue} from '../data/whiteClothPassage';
 import type {Campaign} from './Campaign';
@@ -40,9 +41,16 @@ function nextJob(c:Campaign,host:string){
  * keepsake is never made if it is spent, the reward won't fit or we are too far. */
 export function residentCall(c:Campaign,id:string){
   const s=c.state,job=s.profession??s.classId;
+  if(id==='xiaohe'){
+    if(c.seventhLampHome())return '七盏窗灯都亮啦！夜里终于不怕黑了。';
+    if((s.affinity?.xiaohe||0)>=7)return '只要你在守火庭，我就什么都不怕！';
+    if(s.gear?.equipped?.charm===XIAOHE_CHARM_ID)return '你真的戴着我编的暖灯护符呀！要平安回来哦。';
+    if(s.flags.prologueRescued)return '谢谢你救了我！找索恩大叔磨磨兵器再去打赫尔吧。';
+    return NPC_PROXIMITY_LINES.xiaohe;
+  }
   const report=Object.values(content.quests).find(q=>q.host===id&&q.town===s.town&&c.missionStatus(q.id)==='ready');
   if(report){
-    if(report.id==='q1')return c.seventhLampHome()?'小禾回来了！根誓印呢？':'根誓印带回来了？';
+    if(report.id==='q1')return c.seventhLampHome()?'第七盏灯亮了！根誓印呢？':'根誓印带回来了？';
     if(report.id==='q2'&&c.bellRollRecovered())return '原页也在？快给我看看。';
     return '「'+report.title+'」有消息了？';
   }
@@ -52,6 +60,7 @@ export function residentCall(c:Campaign,id:string){
   const q=nextJob(c,id);
   if(q){
     if(q.id==='q1'&&c.seventhLampHome())return '小禾到家了。你也要回来。';
+    if(q.id==='q1'&&id==='keeper'&&s.flags.prologueRescued===true)return '你把小禾平安带回来了。第七盏窗灯还留在缠根庭院深处。';
     if(q.id==='q2'&&c.bellRollRecovered())return '原页别沾水，等你带回声誓印。';
     if(q.id==='q3'&&s.flags.tideFerryHome===true)return '灯舟回来了，就在下码头。';
     if(c.missionStatus(q.id)==='active')return fieldCalls[q.id]??'路上当心，我等你回来。';
