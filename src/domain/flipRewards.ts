@@ -1,3 +1,12 @@
+import {DELVE_MODIFIERS} from '../data/endgame';
+export function modifierOdds(ids?:readonly string[]){
+  let drop=0,gold=0;
+  for(const mod of DELVE_MODIFIERS)if(ids?.includes(mod.id)){
+    drop+=mod.dropBoostPct/100;
+    gold+=mod.goldFlipPct/100;
+  }
+  return {drop,gold};
+}
 export type FlipRewardKind = 'runes' | 'materials' | 'vial' | 'gold-gear' | 'gold-cores';
 
 export interface FlipCardDef {
@@ -32,9 +41,9 @@ function seeded(key: string): () => number {
   };
 }
 
-export function rollFlipCards(runId: string, grade: string, modCount = 0): FlipCardDef[] {
+export function rollFlipCards(runId: string, grade: string, modCount: number | readonly string[] = 0): FlipCardDef[] {
   const rng = seeded(`flip:${runId}:cards`);
-  const goldChance = Math.min(0.85, 0.28 + (grade === 'SSS' ? 0.18 : grade === 'SS' ? 0.09 : 0) + modCount * 0.12);
+  const goldChance = Math.min(0.85, 0.28 + (grade === 'SSS' ? 0.18 : grade === 'SS' ? 0.09 : 0) + (typeof modCount==='number'?modCount*.12:modifierOdds(modCount).gold));
   const goldIndex = rng() < goldChance ? Math.floor(rng() * 4) : -1;
   const mult = grade === 'SSS' ? 1.45 : grade === 'SS' ? 1.25 : grade === 'S' ? 1.1 : 1;
   const cards: FlipCardDef[] = [];

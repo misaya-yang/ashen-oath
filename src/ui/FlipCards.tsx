@@ -7,7 +7,7 @@ export function FlipCards({campaign,result}:{campaign:Campaign;result:RunResult}
   if(result.reason!=='victory')return null;
   const st=campaign.state;
   const runId=result.runId;
-  const cards=rollFlipCards(runId,result.grade,st.delveModifiers?.length??0);
+  const cards=rollFlipCards(runId,result.grade,result.delve?st.delveModifiers:0);
   const freeUsed=st.claims[`flip:${runId}:free`]===true;
   const paidUsed=st.claims[`flip:${runId}:paid`]===true;
   const canFlip=!freeUsed||(!paidUsed&&st.runes>=EXTRA_FLIP_COST);

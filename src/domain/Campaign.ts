@@ -27,7 +27,7 @@ import {bindProfessionSkill,isProfession,repairProfessionBar} from './profession
 import {CLOSET,gearPower,type PageId} from './gear';
 import {smeltingCost,temperPlan,type Temper} from './attunement';
 import {batchSalvageGear,claimOverflowGear,craftCodexMythic,enhanceGear,equipBestGear,equipGear,gearFromRun,gearName,grantGearLoot,inheritGear,inscribeGear,rerollGearAffix,salvageCodexShards,salvageGear,toggleLockGear,unequipGear,type GearSetId,type GearSlot,type GearState} from './gear';
-import {EXTRA_FLIP_COST,hasSecretMerchant,rollFlipCards,secretMerchantOffers,type FlipCardDef} from './flipRewards';
+import {modifierOdds,EXTRA_FLIP_COST,hasSecretMerchant,rollFlipCards,secretMerchantOffers,type FlipCardDef} from './flipRewards';
 import {AFFINITY_GIFTS,DAILY_BOUNTIES,findTownMeal,REGIONAL_PACKS,todayKey,type DailyBounty} from '../data/townLife';
 import {GEAR_RULES,type RelicOath} from '../data/gearConfig';
 import {acceptBoon,type VaultBoon} from '../data/vaultBoons';
@@ -38,6 +38,9 @@ import {CURRENT_DELVE_ROSTER,DELVE_BALANCE,VAULT_ID,isDelveReserveId,delveDiffic
 import {PROLOGUE_CAGE_ID,PROLOGUE_DUNGEON,PROLOGUE_DUNGEON_ID,PROLOGUE_FOE_NAMES,XIAOHE_CHARM_ID} from '../data/prologue';
 
 export function grantStarterBodyArts(state:CampaignState,isPrologue=false){
+  const path=state.profession??state.classId;
+  state.flags['starter.'+path]=true;
+  if(isPrologue&&!state.profession)state.flags.prologueLoan=state.classId;
   if(state.profession&&isProfession(state.profession)){
     const job=state.profession,arts=advancedSkillsFor(job),base=PROFESSIONS[job].skills;
     const adv1=arts[0],adv2=arts[1];
@@ -488,6 +491,15 @@ export class Campaign {
       if(this.missionStatus('q1')==='available'){st.quests.q1='active';st.trackedQuest='q1';}
       this.mark('move');this.mark('interact');
     }
+    const loan=st.flags.prologueLoan;
+    if(loan==='mage'||loan==='swordsman'){
+      const book=st.books[loan],id=loan==='mage'?'falling_sun':'oath_wake';
+      if(book.skills[id]===1){
+        delete book.skills[id];
+        book.equipped=book.equipped.map(key=>key===id?null:key);
+      }
+      delete st.flags.prologueLoan;
+    }
     st.route='town';st.town='sanctuary';st.run=null;st.result=null;
     st.townPosition={x:420,y:452};
     this.commit();
@@ -514,7 +526,7 @@ export class Campaign {
     return nextVaultPatrol(newDelve(mode,this.state.runCounter+1),this.state.vaultPatrolClears??0);
   }
   toggleDelveModifier(id:string):boolean{
-    if(!DELVE_MODIFIERS.some(m=>m.id===id))return false;
+    if(this.state.route!=='town'||!DELVE_MODIFIERS.some(m=>m.id===id))return false;
     const cur=[...(this.state.delveModifiers??[])];
     const idx=cur.indexOf(id);
     if(idx>=0)cur.splice(idx,1);
@@ -535,7 +547,7 @@ export class Campaign {
     st.difficulty=difficulty;st.runCounter++;st.result=null;st.route='dungeon';st.run={id:'run-'+st.runCounter,dungeon:d.id,room,origin:d.town,difficulty,
       ...(hunt?{returnHuntEdition:HUNT_EDITION}:{}),...(survey?{surveyEdition:SURVEY_EDITION}:{}),
       ...(delve?{delve}:d.chapter===1?{chapterOneWaves:true as const}:{chapterWaves:true as const}),entryLevel:st.level,path:[room],visited:[room],slain:{},roomEnemies:{},events:{},escortX:null,checkpoint:null,earned:{xp:0,runes:0,sp:0,drops:{}},maxCombo:0,damageTaken:0,seconds:0};
-    if(difficulty!=='explore'&&(delve?.mode==='dungeon'||!delve&&d.chapter>1&&(difficulty==='challenge'||st.clears[d.id])))st.run.events.rankedCompanies=true;
+    if(difficulty!=='explore'&&(delve?.mode==='dungeon'||delve?.mode==='bossrush'||!delve&&d.chapter>1&&(difficulty==='challenge'||st.clears[d.id])))st.run.events.rankedCompanies=true;
     if(!delve){
       if(d.id!==PROLOGUE_DUNGEON_ID)st.run.events.marchingReserves=true;
       st.run.events[REGIONAL_CHART]=true;
@@ -570,12 +582,13 @@ export class Campaign {
           // Locked at departure. Equipping a reward never scales the opponent.
           const foe=spawn.definition,delta=Math.max(0,run.entryLevel-1);
           const climb=1+Math.min(delta,30)*.099;
-          const strength=run.difficulty==='explore'?1.95:run.difficulty==='challenge'?4.25:3.25;
+          const rush=vault.run.mode==='bossrush';
+          const strength=rush?(run.difficulty==='challenge'?1.25:run.difficulty==='explore'?.62:.94):run.difficulty==='explore'?1.95:run.difficulty==='challenge'?4.25:3.25;
           // An intact doorway can withstand the saved opening burst. Once
           // the seal breaks, a focused counter should earn an execution.
           const guarded=vault.run.mode==='dungeon'&&run.difficulty!=='explore';
           const stage=vault.run.mode==='dungeon'?vault.run.hunt?.tier??0:0;
-          const poise=guarded?8.8+stage*1.2:run.difficulty==='explore'?2:3.45;
+          const poise=rush?3.15:guarded?8.8+stage*1.2:run.difficulty==='explore'?2:3.45;
           spawn.definition={...foe,hp:Math.round(foe.hp*strength*climb),poise:Math.round(foe.poise*poise),
             ...(guarded?{reprisal:true,phaseAt:.60,phaseTwoPoise:Math.round(foe.poise*(4.8+stage*.85))}:{})};
         }
@@ -677,6 +690,19 @@ export class Campaign {
     }
     return credited;
   }
+  private receiveLoot(loot:ReturnType<typeof grantGearLoot>){
+    const st=this.state,{item}=loot;
+    st.gear=loot.gear;
+    if(!item)return;
+    const codex=new Set(st.codex??[]);
+    if(item.uniqueEffectId)codex.add('u:'+item.uniqueEffectId);
+    if(item.setId)codex.add('s:'+item.setId);
+    st.codex=[...codex];
+    if(loot.autoSalvaged){
+      if(st.run)st.run.events.autoSalvaged=true;
+      st.codexShards=(st.codexShards??0)+salvageCodexShards(item);
+    }
+  }
   private creditKill(uid:string,definitionId:string|undefined,awaitingBlast:boolean):boolean{
     const st=this.state,run=st.run,d=this.currentDungeon(),r=this.currentRoom();
     if(!run||!d||!r||st.route!=='dungeon')return false;
@@ -693,23 +719,13 @@ export class Campaign {
       if(run.delve?.mode==='dungeon'&&run.delve.hunt)run.events.huntDuel=true;
     }
     if(!reserve&&(run.delve||e.boss||e.elite)){
-      const rarityBoost=1+Math.min(.6,(st.paragonLevel??0)*.01)+(run.delve?(st.delveModifiers?.length??0)*.35:0)+(st.mealBuff?.includes('loot')?.25:0);
+      const rarityBoost=1+Math.min(.6,(st.paragonLevel??0)*.01)+(run.delve?modifierOdds(st.delveModifiers).drop:0)+(st.mealBuff?.includes('loot')?.25:0);
       const hunt=e.boss&&run.delve?.mode==='dungeon'?run.delve.hunt:undefined;
       const crown=hunt&&crownProgress(st.flags,hunt,run.difficulty).completes;
       const quarry=hunt?.set;
       const loot=grantGearLoot(st.gear,{runId:run.id,enemyId:uid,difficulty:run.difficulty,
         guaranteedMythic:crown,guaranteedEpic:lastGuardian||!!quarry,quarry,source:e.boss?'boss':e.elite?'elite':'ordinary',caster:st.classId==='mage',rarityBoost});
-      st.gear=loot.gear;
-      if(loot.item){
-        const codex=new Set(st.codex??[]);
-        if(loot.item.uniqueEffectId)codex.add('u:'+loot.item.uniqueEffectId);
-        if(loot.item.setId)codex.add('s:'+loot.item.setId);
-        st.codex=[...codex];
-      }
-      if(loot.autoSalvaged){
-        run.events.autoSalvaged=true;
-        if(loot.item)st.codexShards=(st.codexShards??0)+salvageCodexShards(loot.item);
-      }
+      this.receiveLoot(loot);
     }
     const difficulty=combatBalance.killXP[run.difficulty];
     // Allocate integer rewards by cumulative boundaries so rounding each
@@ -754,7 +770,7 @@ export class Campaign {
         this.state.gear={...g,materials:{...g.materials,dust:g.materials.dust+ms.dust,cores:g.materials.cores+ms.cores}};
         if(ms.guaranteedEpic){
           const loot=grantGearLoot(this.state.gear,{runId:'endless-ms',enemyId:'wave-'+w,difficulty:run.difficulty,source:'boss',caster:this.state.classId==='mage',guaranteedEpic:true});
-          this.state.gear=loot.gear;
+          this.receiveLoot(loot);
         }
       }
     }else if(this.currentRoom()?.chief&&(run.delve?.mode!=='bossrush'||this.currentRoom()?.exits.length===0))this.settle('victory');
@@ -1028,7 +1044,7 @@ export class Campaign {
     if(st.claims[cardKey])return null;
     const freeUsed=st.claims[freeKey]===true;
     if(freeUsed&&(st.claims[paidKey]===true||st.runes<EXTRA_FLIP_COST))return null;
-    const card=rollFlipCards(res.runId,res.grade,st.delveModifiers?.length??0)[index];
+    const card=rollFlipCards(res.runId,res.grade,res.delve?st.delveModifiers:0)[index];
     if(!card)return null;
     if(freeUsed){creditRunes(st,-EXTRA_FLIP_COST);st.claims[paidKey]=true;}
     else st.claims[freeKey]=true;
@@ -1045,7 +1061,7 @@ export class Campaign {
       creditRunes(st,350);
     }else if(card.kind==='gold-gear'){
       const loot=grantGearLoot(st.gear,{runId:res.runId,enemyId:'flip-card-'+index,difficulty:st.difficulty,source:'boss',caster:st.classId==='mage',guaranteedEpic:true});
-      st.gear=loot.gear;
+      this.receiveLoot(loot);
       if(loot.item)summary=gearName(loot.item)+(loot.overflowed?'（已入溢出箱）':'');
     }
     this.commit();
@@ -1066,7 +1082,7 @@ export class Campaign {
       st.gear={...g,materials:{...g.materials,cores:g.materials.cores+(offer.count??1)}};
     }else if(offer.kind==='gear'){
       const loot=grantGearLoot(st.gear,{runId:res.runId,enemyId:'secret-'+offer.id,difficulty:st.difficulty,source:'boss',caster:st.classId==='mage',guaranteedEpic:true});
-      st.gear=loot.gear;
+      this.receiveLoot(loot);
     }
     this.commit();return true;
   }
@@ -1119,7 +1135,7 @@ export class Campaign {
     const st=this.state,s=content.skills[id]??findAdvancedOrPassive(id),b=this.currentBook(),rank=b.skills[id]||0;
     if(!s||s.classId!==st.classId)return false;
     const isAdv=advancedSkillsFor(st.classId).some(a=>a.id===id);
-    if(!content.skills[id]&&!isAdv)return false;
+    if(!content.skills[id]&&!isAdv||st.flags.prologueLoan===st.classId&&s.ultimate)return false;
     const need=rank>0?1:s.cost;
     return !!(rank<s.maxRank&&b.points>=need&&(rank>0||st.level>=s.level&&(!s.requiresBoss||st.defeated.includes(s.requiresBoss))&&(s.prerequisites||[]).every(k=>b.skills[k]>0)));
   }
@@ -1159,7 +1175,8 @@ export class Campaign {
     const job=this.state.profession;if(!job||this.state.route!=='town')return false;
     if(professionSpentSP(this.state)===0)return false;
     const books={...(this.state.professionBooks??{})};
-    books[job]={skills:{},builds:books[job]?.builds};
+    const gifts=this.state.flags['starter.'+job]?advancedSkillsFor(job).slice(0,2):[];
+    books[job]={skills:Object.fromEntries(gifts.map(a=>[a.id,1])),builds:books[job]?.builds};
     this.state.professionBooks=books;
     repairProfessionBar(this.state,job);
     this.commit();return true;
@@ -1188,6 +1205,8 @@ export class Campaign {
   resetBook(retryRunId?:string):boolean{
     if(!this.canResetBook(retryRunId))return false;
     const b=this.currentBook(),fresh=initialBook(this.state.classId),points=b.points+this.bookResetRefund();
+    if(this.state.flags['starter.'+this.state.classId])
+      for(const art of advancedSkillsFor(this.state.classId).slice(0,2))fresh.skills[art.id]=1;
     Object.assign(b,{skills:fresh.skills,equipped:fresh.equipped,points,builds:[null,null,null]});this.commit();return true;
   }
   switchClass(id:ClassId):boolean{
@@ -1322,12 +1341,20 @@ export class Campaign {
     const bias=townForgeBonus(this.state.town).rerollCaster===true||this.state.classId==='mage';
     return this.replaceGear(rerollGearAffix(this.state.gear,id,bias));
   }
+  codexMode(effect:string,set:GearSetId){
+    const st=this.state;
+    if(st.codex?.includes('s:'+set)&&st.codex.includes('u:'+effect))return 'known';
+    if(st.level>=30&&!st.claims['codex.discovery'])return 'discovery';
+    return 'locked';
+  }
   craftMythicFromCodex(slot:GearSlot,uniqueEffectId:string,setId:GearSetId):boolean{
     const st=this.state;
     if(st.route!=='town'||(st.codexShards??0)<GEAR_RULES.codexCraftShards)return false;
+    const mode=this.codexMode(uniqueEffectId,setId);if(mode==='locked')return false;
     const res=craftCodexMythic(st.gear,slot,uniqueEffectId,setId,st.revision+1);
     if(!res)return false;
     st.codexShards=(st.codexShards??0)-GEAR_RULES.codexCraftShards;
+    if(mode==='discovery')st.claims['codex.discovery']=true;
     st.gear=res.gear;
     const codex=new Set(st.codex??[]);codex.add('u:'+uniqueEffectId);codex.add('s:'+setId);st.codex=[...codex];
     this.commit();return true;
@@ -1365,7 +1392,11 @@ export class Campaign {
     if(item.kind==='weapon')b.weapon=id;else if(item.kind==='armor')st.equipment.armor=id;else if(item.kind==='talisman')st.equipment.charm=id;else return false;
     this.commit();return true;
   }
-  price(id:string,vendor='merchant'){const item=content.items[id];return item?Math.floor((item.price||0)*(vendor==='merchant'&&this.state.flags.merchantFriend===true ? .9 : 1)):0;}
+  price(id:string,vendor='merchant'){
+    const item=content.items[id];if(!item?.price)return 0;
+    const discount=vendor==='merchant'&&this.state.flags.merchantFriend===true;
+    return Math.max(item.sell||0,item.effect==='runes'?item.power||0:0,Math.floor(item.price*(discount?.9:1)));
+  }
   buy(id:string,vendor='merchant'):boolean{
     const st=this.state,item=content.items[id],npc=content.npcs[vendor],price=this.price(id,vendor);
     if(st.route!=='town'||!this.currentTown().people.includes(vendor)||!npc?.shop?.includes(id)||!item||!price||st.runes<price||item.requiresBoss&&!st.defeated.includes(item.requiresBoss)||item.effect==='flask'&&st.maxFlasks>=7)return false;

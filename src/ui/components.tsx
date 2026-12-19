@@ -2,7 +2,12 @@ import {useEffect,useLayoutEffect,useRef,type ReactNode,type KeyboardEvent} from
 import {runtime} from '../game/Runtime';
 import {dialogTabStops} from '../shared/dialogFocus';
 export const asset=(path:string)=>'assets/'+path;
-const previews=import.meta.glob<string>('/assets/muster/*.webp',{eager:true,query:'?inline',import:'default'});
+// Keep the seven faces available on the very first selection. The combat
+// icons are requested for the actual bar, not embedded for every profession.
+const previews:Record<string,string>={
+ ...import.meta.glob<string>('/assets/muster/{face,cutin}-*.webp',{eager:true,query:'?inline',import:'default'}),
+ ...import.meta.glob<string>('/assets/muster/art-*.webp',{eager:true,query:'?url&no-inline',import:'default'}),
+};
 export const preview=(key:string)=>previews['/assets/muster/'+key+'.webp'];
 const previewIcon=(id:string)=>preview('art-'+id.split('/').pop())??asset('skills/'+id+'.webp');
 export function Icon({id,label}:{id:string;label?:string}){return <img className="skill-icon" src={previewIcon(id)} alt={label||''} draggable={false}/>;}

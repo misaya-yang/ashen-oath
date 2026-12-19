@@ -48,12 +48,16 @@ export function creditSP(state:CampaignState,amount:number,earned?:Earnings){
 export const PARAGON_XP_STEP=3500;
 // First purchase uses the listed price. All subsequent ranks cost one
 // point, including upgrades to a skill granted with the starter book.
+export function giftedRank(st:CampaignState,path:Parameters<typeof advancedSkillsFor>[0],id:string){
+  if(st.flags.prologueLoan===path&&content.skills[id]?.ultimate)return 1;
+  return st.flags['starter.'+path]&&advancedSkillsFor(path).slice(0,2).some(s=>s.id===id)?1:0;
+}
 export function baseSpentSP(st:CampaignState):number{
   const b=st.books[st.classId];
   let spent=0;
   const fresh=initialBook(st.classId);
   for(const [id,rank] of Object.entries(b.skills)){
-    const base=fresh.skills[id]||0;
+    const base=fresh.skills[id]||giftedRank(st,st.classId,id);
     const def=content.skills[id]??advancedSkillsFor(st.classId).find(s=>s.id===id);
     if(def&&rank>base)spent+=base?rank-base:def.cost+rank-1;
   }
@@ -69,7 +73,7 @@ export function professionSpentSP(st:CampaignState):number{
   const adv=advancedSkillsFor(job),pas=PROFESSION_PASSIVES[job];
   for(const [id,rank] of Object.entries(learned)){
     const a=adv.find(s=>s.id===id);
-    if(a){spent+=rank>0?a.cost+(rank-1):0;continue;}
+    if(a){spent+=rank>0?(giftedRank(st,job,id)?0:a.cost)+rank-1:0;continue;}
     const p=pas.find(s=>s.id===id);
     if(p){spent+=rank>0?p.cost+rank-1:0;continue;}
     if(rank>1)spent+=rank-1;

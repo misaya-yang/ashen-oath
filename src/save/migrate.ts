@@ -1,3 +1,4 @@
+import {DELVE_MODIFIERS} from '../data/endgame';
 import {volumePercent} from '../shared/audioMix';
 import {migrateSkillSlots} from '../domain/skillSlots';
 import {isProfession,repairProfessionBar,validBar} from '../domain/professionBars';
@@ -125,7 +126,9 @@ export function restoreCampaign(raw2:unknown,raw1:unknown):CampaignState|null{
       const pb:Record<string,{skills:Record<string,number>;builds?:Array<string[]|null>}>={};
       for(const [k,v] of Object.entries(obj(o.professionBooks))){
         const entry=obj(v);
-        pb[k]={skills:totals(entry.skills)};
+        const builds=isProfession(k)&&Array.isArray(entry.builds)?
+          entry.builds.slice(0,3).map(bar=>validBar(k,bar)?[...bar]:null):undefined;
+        pb[k]={skills:totals(entry.skills),...(builds?{builds}:{})};
       }
       if(Object.keys(pb).length)st.professionBooks=pb;
     }
@@ -155,7 +158,7 @@ export function restoreCampaign(raw2:unknown,raw1:unknown):CampaignState|null{
     if(typeof o.equippedTitle==='string'&&o.equippedTitle)st.equippedTitle=o.equippedTitle;
     if(Array.isArray(o.endlessMilestones))st.endlessMilestones=list(o.endlessMilestones).map(n=>integer(n)).filter(n=>n>0);
     if(typeof o.quickItem==='string'&&o.quickItem)st.quickItem=o.quickItem;
-    if(Array.isArray(o.delveModifiers))st.delveModifiers=strings(o.delveModifiers).slice(0,3);
+    if(Array.isArray(o.delveModifiers))st.delveModifiers=[...new Set(strings(o.delveModifiers))].filter(id=>DELVE_MODIFIERS.some(m=>m.id===id)).slice(0,3);
   }
   if(legacy)st.runes+=integer(obj(o.bloodstain).runes);
   st.maxFlasks=bounded(integer(o.maxFlasks,3),1,7,3);

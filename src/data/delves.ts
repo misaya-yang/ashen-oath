@@ -112,7 +112,7 @@ export function newDelve(mode:DelveMode,serial:number,date?:string):DelveRun{
     return {mode,seed,wave:1,date:today,roster:CURRENT_DELVE_ROSTER};
   }
   const seed=hash(VAULT_ID+':'+serial);
-  return mode==='endless'?{mode,seed,wave:1,roster:CURRENT_DELVE_ROSTER,edict:1}:mode==='bossrush'?{mode,seed,wave:1}:{mode,seed,wave:1,roster:CURRENT_DELVE_ROSTER};
+  return mode==='endless'?{mode,seed,wave:1,roster:CURRENT_DELVE_ROSTER,edict:1}:mode==='bossrush'?{mode,seed,wave:1,roster:CURRENT_DELVE_ROSTER}:{mode,seed,wave:1,roster:CURRENT_DELVE_ROSTER};
 }
 
 export function nextVaultPatrol(run:DelveRun,completed:number):DelveRun{
@@ -332,7 +332,13 @@ export function delveSpawns(run:DelveRun,dungeon:VaultDungeon,room:RoomDefinitio
     const bossId=BOSS_RUSH_ORDER[idx];
     const base=bossId?content.enemies[bossId]:undefined;
     if(!base)return [];
-    return [{id:room.key+'/chief',definition:{...base,hp:Math.round(base.hp*scale.hp),damage:Math.round(base.damage*scale.damage)},x:DELVE_BALANCE.bossX,y:DELVE_BALANCE.bossY,pack:0,chief:true}];
+    const ranked=run.roster===CURRENT_DELVE_ROSTER;
+    const factor=ranked?1+.06*idx:1;
+    const damage=(n:number)=>Math.round(n*scale.damage*factor);
+    const definition={...base,hp:Math.round(base.hp*scale.hp),damage:damage(base.damage),
+      ...(ranked?{reward:160+idx*32,speed:base.speed*scale.speed,
+        moves:base.moves.map(move=>({...move,damage:damage(move.damage)}))}:{})};
+    return [{id:room.key+'/chief',definition,x:DELVE_BALANCE.bossX,y:DELVE_BALANCE.bossY,pack:0,chief:true}];
   }
   const kind=dungeon.rooms.find(candidate=>candidate.key===room.key)?.vaultKind;
   if(!kind||kind==='treasure'||kind==='event')return [];

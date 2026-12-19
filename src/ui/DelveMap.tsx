@@ -62,7 +62,7 @@ export function DelveMap({difficulty,setDifficulty,records,native=false}:{
       {daily.affixes.map(a=><p key={a.id}><b>{a.name}</b>　{a.description}</p>)}
       <div className="mission-note"><small>本地纪录 · 只计通关</small><b>{today?today.score+' 分 · '+Math.round(today.seconds)+' 秒':'今日尚未通关'}</b><p>每击倒一名非援兵 +{DELVE_BALANCE.dailyScore.kills}，最高连击每段 +{DELVE_BALANCE.dailyScore.combo}；每秒 −{DELVE_BALANCE.dailyScore.secondPenalty}，每点受伤 −{DELVE_BALANCE.dailyScore.damagePenalty}。</p></div>
     </>:mode==='bossrush'?<>
-      <p>依次迎战赫尔、伊瑟尔、潮孀、霜骸王、噬日狮与无环之影。每场首领战皆按首领掉率掉落遗物与核心。</p>
+      <p>依次迎战赫尔、伊瑟尔、潮孀、霜骸王、噬日狮与无环之影。每场掉落遗物与核心。六场击杀共 1440 烬魂，后续对手出招更重。</p>
       {!rushOpen&&<p style={{color:'#fca5a5',fontSize:12}}>尚未解锁：需先击败全部 6 位主线执誓者（当前 {c?.state.defeated.length??0}/6）。</p>}
     </>:mode==='endless'?<>
       <p>第 3、6、9… 波遇精英，第 5、10、15… 波由首领镇守。清场后可深入，或从暂停菜单撤离。撤离保留已获物品。</p>

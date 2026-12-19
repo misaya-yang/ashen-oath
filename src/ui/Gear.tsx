@@ -203,6 +203,7 @@ export function Gear(props:GearProps){
   const [craftSet,setCraftSet]=useState<GearSetId>('breaker');
   const [craftUnique,setCraftUnique]=useState(GEAR_UNIQUE_EFFECTS[0].id);
 
+  const mode=props.campaign?.codexMode(craftUnique,craftSet);
   const visible=(gear?.items??[])
     .filter(it=>(slotFilter==='all'||it.slot===slotFilter)&&(rarityFilter==='all'||it.rarity===rarityFilter))
     .sort((a,b)=>sortBy==='level'?(b.level-a.level||RARITY_ORDER[b.rarity]-RARITY_ORDER[a.rarity]):(RARITY_ORDER[b.rarity]-RARITY_ORDER[a.rarity]||b.level-a.level));
@@ -247,13 +248,13 @@ export function Gear(props:GearProps){
     </div>}
     {tab==='build'&&props.campaign?<BuildForge campaign={props.campaign} selected={selected?.id}/>:tab==='codex'&&onCraftCodex?<section className="relic-codex">
       <h4>神话图鉴定向合成</h4>
-      <p style={{fontSize:12,color:'#cbd5e1'}}>分解史诗获 1 残页、神话获 3 残页。集齐 {GEAR_RULES.codexCraftShards} 枚铭录残页，可自选部位、套装与专属特效，铸造一件 4 词条神话遗物。</p>
+      <p style={{fontSize:12,color:'#cbd5e1'}}>分解史诗获 1 残页、神话获 3 残页。集齐 {GEAR_RULES.codexCraftShards} 枚铭录残页，可组合已收录的套装和特效。誓阶 30 获一次破例研究，可合成未收录的组合。</p>
       <div style={{display:'flex',gap:8,flexWrap:'wrap',margin:'8px 0'}}>
         <select aria-label="铸造部位" value={craftSlot} onChange={e=>setCraftSlot(e.target.value as GearSlot)}>{GEAR_SLOTS.map(s=><option key={s} value={s}>{GEAR_SLOT_CONFIG[s].label}</option>)}</select>
         <select aria-label="铸造套装" value={craftSet} onChange={e=>setCraftSet(e.target.value as GearSetId)}>{GEAR_SET_IDS.map(s=><option key={s} value={s}>{GEAR_SETS[s].name}套{codex.includes('s:'+s)?' (已收录)':''}</option>)}</select>
         <select aria-label="铸造特效" value={craftUnique} onChange={e=>setCraftUnique(e.target.value)}>{GEAR_UNIQUE_EFFECTS.map(u=><option key={u.id} value={u.id}>{u.name}{codex.includes('u:'+u.id)?' (已收录)':''}</option>)}</select>
-        <button type="button" className="primary small" disabled={!editable||codexShards<GEAR_RULES.codexCraftShards}
-          onClick={()=>{onCraftCodex(craftSlot,craftUnique,craftSet);setTab('bag');}}>消耗 {GEAR_RULES.codexCraftShards} 残页合成</button>
+        <button type="button" className="primary small" disabled={!editable||mode==='locked'||codexShards<GEAR_RULES.codexCraftShards}
+          onClick={()=>{onCraftCodex(craftSlot,craftUnique,craftSet);setTab('bag');}}>{mode==='locked'?'尚未收录':(mode==='discovery'?'使用唯一研究机会 · ':'合成 · ')+GEAR_RULES.codexCraftShards+' 残页'}</button>
       </div>
       <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(220px,1fr))',gap:6,marginTop:8}}>
         {GEAR_UNIQUE_EFFECTS.map(u=><div key={u.id} style={{padding:'6px 8px',borderRadius:6,background:'rgba(52,38,24,.7)',border:codex.includes('u:'+u.id)?'1px solid #f5bc71':'1px solid rgba(148,163,184,.2)'}}>

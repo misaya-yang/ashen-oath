@@ -32,7 +32,7 @@ export function temperPlan(it:GearItem,choice:Temper,codex:readonly string[]){
  if(it.rarity==='epic'){
    const extra=GEAR_STAT_KEYS.find(key=>!affixes[key]);
    if(!extra||Object.keys(affixes).length!==3)return;
-   affixes[extra]=Math.round(GEAR_SUBSTAT_RANGE[extra][1]*11)/10;
+   affixes[extra]=Math.round(GEAR_SUBSTAT_RANGE[extra][1]*13.5)/10;
  }
  const item:GearItem={...it,affixes,rarity:'mythic',uniqueEffectId:choice.effect};
  return {item,seals:4,iron:24,dust:10,cores:2,runes:720};
