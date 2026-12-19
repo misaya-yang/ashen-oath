@@ -93,7 +93,7 @@ try{
   for(const {path,dps,burst} of rows)process.stdout.write(`${path.padEnd(14)} ${dps.toFixed(1)} DPS ${(100*(dps/mean-1)).toFixed(1)}% | ${burst} (${(100*burst/boss.hp).toFixed(1)}%)\n`);
   process.stdout.write(`Live campaign boss AI | standard HP ${liveBoss.hp} | seed 19 | same rotation with lane tracking | 45s cap\n`);
   for(const path of paths)fight(path,19,false,true);
-  assert(rows.every(r=>Math.abs(r.dps/mean-1)<=.15),'DPS spread > 15%');
+  assert(rows.every(r=>Math.abs(r.dps/mean-1)<=.12),'DPS spread > 12%');
   assert(rows.every(r=>r.burst<=boss.hp*.55),'Opening damage > 55%');
   process.stdout.write('Equipped | +8 / +6 forge, five +4 epic Gale | 5 seeds | live HP '+liveBoss.hp+' | 4.5s peak, median time & damage taken (all attempts)\n');
   const median=values=>values.sort((a,b)=>a-b)[Math.floor(values.length/2)];
@@ -108,4 +108,6 @@ try{
     const time=median(runs.map(r=>r.seconds)),damage=median(runs.map(r=>r.received));
     process.stdout.write(path.padEnd(14)+dps.toFixed(1)+' DPS '+(100*(dps/center-1)).toFixed(1)+'% | '+peak+' ('+(100*peak/liveBoss.hp).toFixed(1)+'%) | '+time.toFixed(2)+'s | received '+damage+' | wins '+runs.filter(r=>r.won).length+'/'+runs.length+'\n');
   }
+  assert(equipped.every(r=>Math.abs(r.dps/center-1)<=.12),'Equipped DPS spread > 12%');
+  assert(equipped.every(r=>r.peak<=liveBoss.hp*.55),'Equipped opening damage > 55%');
 }finally{await server.close();}
