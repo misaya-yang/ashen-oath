@@ -706,9 +706,9 @@ export class ActorView{
       this.silhouette=this.scene.add.sprite(0,0,this.sprite.texture.key,this.sprite.frame.name)
         .setName('actor:covered-player').setDepth(1710);
     }
-    if(behindBoss&&!this.silhouetteEdges){
+    if(visible&&!this.silhouetteEdges){
       const make=()=>this.scene.add.sprite(0,0,this.sprite.texture.key,this.sprite.frame.name)
-        .setName('actor:covered-player-edge').setTint(0xa9e8fc).setTintMode(Phaser.TintModes.FILL).setDepth(1709.99);
+        .setName('actor:covered-player-edge').setTint(0xffcf78).setTintMode(Phaser.TintModes.FILL).setDepth(1709.99);
       this.silhouetteEdges=[make(),make()];
     }
     const reduced=this.scene.registry.get('ash:reducedFlash')===true;
@@ -718,21 +718,20 @@ export class ActorView{
       if(visible){
         this.matchSprite(this.silhouette);
         bindSwordTrimRaster(this.silhouette,packed);
-        // Preserve the hand, weapon and face when the opaque body ahead
-        // takes up most of the screen around the player.
-        this.silhouette.setTint(behindBoss?0xc6e9ff:0xc8f0ff)
-          .setTintMode(behindBoss?Phaser.TintModes.MULTIPLY:Phaser.TintModes.FILL)
-          .setAlpha(behindBoss?.9:.36);
+        // Keep the painted armour, hair and cloth intact even at point blank.
+        // Only the two offset copies behind this one supply rim light.
+        this.silhouette.setTint(0xffffff).setTintMode(Phaser.TintModes.MULTIPLY)
+          .setAlpha(this.sprite.alpha);
       }
     }
     for(let i=0;i<(this.silhouetteEdges?.length??0);i++){
       const edge=this.silhouetteEdges![i];
-      edge.setVisible(visible&&behindBoss);
-      if(visible&&behindBoss){
-        const offset=i===0?-2:2;
+      edge.setVisible(visible);
+      if(visible){
+        const offset=(i===0?-1:1)*(behindBoss?2:1.35);
         this.matchSprite(edge,offset,offset*.65);
         bindSwordTrimRaster(edge,packed);
-        edge.setAlpha(reduced?.21:.32);
+        edge.setAlpha(this.sprite.alpha*(reduced?.22:behindBoss?.55:.37));
       }
     }
   }

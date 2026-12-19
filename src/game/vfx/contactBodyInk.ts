@@ -42,7 +42,7 @@ export class ContactBodyInk {
       enhanced&&e.actorClass==='guardian'?'shield':roleFor(e);
     if(this.particles.length>=26)this.particles.shift();
     this.particles.push({x:e.x,y:e.y-(e.z??0),floor:e.y,dir:e.dir??1,
-      role,enhanced,stage:Number(e.data?.normalStage??0),age:0,life:handBreak?.26:enhanced?.24:heavy?.19:role==='lance'?.12:.165,seed:e.id,
+      role,enhanced,stage:Number(e.data?.normalStage??0),age:0,life:handBreak?.26:enhanced?.24:role==='shield'?(e.shieldStroke==='drop'?.24:.205):heavy?.19:role==='lance'?.12:.165,seed:e.id,
       color:palette[e.element??'physical']??palette.physical,heavy,guard:e.data?.blocked===true,radius:e.radius??85,stroke:e.shieldStroke});
     return true;
   }
@@ -81,25 +81,41 @@ export class ContactBodyInk {
       }
       if(role==='shield'){
         const stroke=p.stroke??'brace',rise=stroke==='lift',slam=stroke==='drop';
-        const w=(11+u*(stroke==='brace'?28:18))*r,h=(28+u*20)*r;
-        const center=y+(rise?-u*48:slam?u*20:0);
-        for(let i=0;i<(show?2:1);i++){
-          const front=x+d*u*(stroke==='drive'?38:20+i*13)*r+i*d*9,col=p.guard?0xbde9ff:i===0?0xfff6d6:c;
-          const hinge=(rise?.43:slam?-.20:.12)*d;
-          const fade=alpha*(i?.62:1);
-          light(air,front-d*w,center-h,front+hinge*h,center-h*.67,i===0?4.6:3.2,col,fade);
-          light(air,front+hinge*h,center-h*.67,front-hinge*h,center+h*.67,i===0?5.6:3.8,col,fade);
-          light(air,front-hinge*h,center+h*.67,front-d*w,center+h,i===0?4.0:2.8,col,fade);
+        // A compression front travels out of the actual contact, even
+        // when the target has been lifted away from the shield socket.
+        const brace=stroke==='brace',angle=rise?-1.03:slam?1.15:brace?-.12:0;
+        const cos=Math.cos(angle),sin=Math.sin(angle),travel=1-(1-u)**2;
+        const extent=(brace?35:25)+travel*26;
+        const reach=(brace?21:slam?39:48)*travel;
+        const gold=0xffb416,core=0xfff8b6,edge=p.guard?0x93d9ff:gold;
+        for(let layer=0;layer<(show?2:1);layer++){
+          let px=x,py=y;
+          for(let i=-6;i<=6;i++){
+            const k=i/6,side=extent*k*r,front=(reach+9+layer*(brace?16:10)-k*k*(brace?12:23))*r;
+            const X=x+d*(front*cos-side*sin),Y=y+front*sin+side*cos;
+            if(i>-6){
+              const weight=1-((i-.5)/6)**2;
+              if(!layer&&show)light(air,px,py,X,Y,4+weight*10,0xff8b07,.29*alpha);
+              light(air,px,py,X,Y,1+weight*(layer?2:6),edge,alpha*(layer?.70:1));
+              if(!layer)light(air,px,py,X,Y,weight*3.2,core,alpha);
+            }
+            px=X;py=Y;
+          }
         }
-        if((slam||stroke==='brace'||p.heavy)&&show){
-          const z=(22+u*(slam?64:42))*r,floor=p.floor;
-          const left=x-z,right=x+z,tip=floor+z*.24;
-          light(ground,left,floor,left+z*.60,tip,3.6,c,alpha*.82);
-          light(ground,left+z*.60,tip,right-z*.60,tip,3.6,c,alpha*.82);
-          light(ground,right-z*.60,tip,right,floor,3.6,c,alpha*.82);
-          if(slam){
-            light(ground,x+d*z*.36,floor,x+d*z*.78,tip-4,2.4,0xffe8b5,alpha*.76);
-            light(ground,x-d*z*.09,floor,x-d*z*.66,tip-6,2.4,0xffe8b5,alpha*.70);
+        if(!show)continue;
+        for(let i=0;i<9;i++){
+          const theta=angle+(i-4)*.29+.09*Math.sin(p.seed+i*3);
+          const length=(34+(i*31+p.seed)%47)*r;
+          const at=length*(.45+travel),tail=at-length*.39*(1-u);
+          const dx=Math.cos(theta)*d,dy=Math.sin(theta),fall=24*u*u;
+          light(air,x+dx*tail,y+dy*tail+fall,x+dx*at,y+dy*at+fall,i%3?1.65:3.2,i%2?core:gold,alpha);
+        }
+        if(slam||brace||p.heavy){
+          const z=(15+travel*(slam?88:48))*r;
+          ground.lineStyle(3.5,edge,alpha*.91).strokeEllipse(x,p.floor,z*2,z*.57);
+          if(slam)for(const side of [-1,1])for(let k=1;k<=4;k++){
+            const offset=side*z*(.22*k+.15),height=(6+13*(5-k))*Math.sin(travel*Math.PI);
+            light(air,x+offset,p.floor-height,x+offset*1.14,p.floor-height-13,5-k,k%2?core:gold,alpha);
           }
         }
       }else if(role==='fist'){

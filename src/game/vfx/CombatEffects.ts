@@ -1339,19 +1339,37 @@ export class CombatEffects{
   }
   private drawShield(a:ActorViewState):void{
     const act=a.action,stroke=act?.shieldStroke;
-    if(!act||!stroke||stroke==='fist'||act.phase!=='active'||a.statuses.shieldAway>0)return;
+    if(!act||!stroke||stroke==='fist'||a.statuses.shieldAway>0)return;
+    const age=act.elapsed-act.startup,tail=age-act.active;
+    if(age<-.065||tail>.076)return;
     const rig=actorGeometry(this.scene,a.uid),tip=rig?.inkSockets?.tip??rig?.tip;
-    if(!tip)return;
-    const t=cap((act.elapsed-act.startup)/act.active),alpha=(1-t*.75)*.94*(this.settings.reducedFlash?.68:1);
-    const tilt=stroke==='lift'?-.54:stroke==='drop'?.47:stroke==='brace'?.15:0;
-    const h=stroke==='drop'?34:stroke==='lift'?44:40,d=act.dir,front=tip.x+d*(10+t*18),y=tip.y;
-    // Bold luminous shield-plate shock front anchored directly to the raised shield.
-    const corner={x:front-d*(14+tilt*h),y:y-h*.68},top={x:front-d*tilt*h,y:y-h*.42},
-      bottom={x:front+d*tilt*h,y:y+h*.48},heel={x:front+d*(tilt*h-14),y:y+h*.70};
-    this.trail.fillStyle(0xf59e0b,.28*alpha);
-    polygon(this.trail,[corner,top,bottom,heel]);
-    light(this.trail,[corner,top,bottom,heel],6.5,0xfbbf24,alpha*.72);
-    light(this.ink,[corner,top,bottom,heel],3.2,0xfff7d6,alpha);
+    if(!rig||!tip)return;
+    const t=cap(age/act.active),prime=cap(1+age/.065),fade=cap(1-tail/.076);
+    const alpha=prime*fade*(this.settings.reducedFlash?.58:1);
+    const lift=stroke==='lift',drop=stroke==='drop',brace=stroke==='brace';
+    const d=act.dir,h=(brace?62:drop?48:55)*(.58+.42*prime),slope=lift?.69:drop?-.67:brace?.16:.02;
+    // Follow the moving shield socket, including the return to guard. Taper
+    // both ends of the raised rim instead of drawing a free-floating plate.
+    const baseY=drop?Math.min(tip.y,rig.footY-h):tip.y;
+    const rim:Pt[]=[],inner:Pt[]=[];
+    for(let i=-8;i<=8;i++){
+      const u=i/8,bow=1-u*u;
+      const x=tip.x+d*(5-22*u*u-slope*h*u+4*t),y=baseY+h*u;
+      rim.push({x,y});
+      inner.unshift({x:x-d*bow*(brace?34:26),y:y+bow*(lift?17:drop?-17:0)});
+    }
+    this.trail.fillStyle(0xffa10b,alpha*.29);
+    polygon(this.trail,[...rim,...inner]);
+    light(this.trail,rim,17,0xff8500,.19*alpha);
+    light(this.trail,rim.slice(1,-1),9,0xffb400,.63*alpha);
+    light(this.trail,rim.slice(2,-2),4.2,0xfff5a0,alpha);
+    light(this.trail,rim.slice(4,-4),1.9,0xfffff5,alpha);
+    light(this.trail,inner,brace?2.8:1.5,0xffd158,.82*alpha);
+    if(age<0)return;
+    for(let k=0;k<5;k++){
+      const point=rim[2+k*3],length=(k%2?37:22)*(1-t*.54);
+      light(this.trail,[point,{x:point.x-d*length,y:point.y+length*slope}],k%2?2.1:1.2,0xffda67,alpha*.78);
+    }
   }
   private drawDisciplineNormal(a:ActorViewState):void{
     const act=a.action;

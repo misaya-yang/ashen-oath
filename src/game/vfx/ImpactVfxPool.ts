@@ -686,7 +686,8 @@ export class ImpactVfxPool {
       if (effectsOn) {
         const matKey = blocked ? 'metal' : String(e.data?.material ?? 'flesh');
         const [matA, matB] = MATERIAL_COLORS[matKey] ?? [0x38e8ff, 0xffffff];
-        const primary = blocked ? 0x93c5fd : broken ? 0xfb923c : isCounter ? 0xff7b3b : isCrit ? 0xfde047 : e.element === 'fire' ? 0xf97316 : e.element === 'lightning' ? 0xc084fc : e.element === 'frost' || e.element === 'ice' ? 0x38e8ff : (e.actorClass==='mage'||e.actorClass==='elementalist')?0xd0afff:matA;
+        const shield = fromPlayer && !!e.shieldStroke && e.shieldStroke !== 'fist';
+        const primary = blocked ? 0x93c5fd : shield ? 0xffb51e : broken ? 0xfb923c : isCounter ? 0xff7b3b : isCrit ? 0xfde047 : e.element === 'fire' ? 0xf97316 : e.element === 'lightning' ? 0xc084fc : e.element === 'frost' || e.element === 'ice' ? 0x38e8ff : (e.actorClass==='mage'||e.actorClass==='elementalist')?0xd0afff:matA;
         const secondary = blocked ? 0xffffff : broken || isCrit ? 0xfef08a : matB;
 
         const baseCount = isSecondary ? 6 : isFinisher ? 26 : isHeavy || isCrit || isCounter ? 17 : 12;
@@ -700,7 +701,7 @@ export class ImpactVfxPool {
           (feel?.sparkPx ? feel.sparkPx * (isHeavy || isCrit || isCounter ? 0.56 : 0.44) : isFinisher ? 96 : isHeavy || isCounter || isCrit ? 70 : 44) * scaleMult * (reducedFlash ? 0.72 : 1)
         );
         this.spawnFlare(
-          x, py, flareRadius, primary,
+          x, py, shield ? Math.min(64,flareRadius) : flareRadius, primary,
           isFinisher ? 0.17 : isHeavy || isCrit || isCounter ? 0.14 : 0.12,
           moveAngle
         );
@@ -733,14 +734,19 @@ export class ImpactVfxPool {
       }
 
       if (showDamageNumbers && fromPlayer) {
-        this.spawnDamageText(e, x, py - 28, dir, broken, isCrit, blocked);
+        // Let the weapon and the contact stay visible. Keep the text fan
+        // below the HUD on high launches and shift it toward the foe.
+        const bounds=this.scene.cameras?.main?.worldView;
+        const labelX=bounds?Math.min(bounds.right-74,Math.max(bounds.left+74,x+dir*32)):x+dir*32;
+        const labelY=Math.max(185,Math.min(py-58,y-146));
+        this.spawnDamageText(e, labelX, labelY, dir, broken, isCrit, blocked);
         const tag = e.data?.shatter ? '碎冰' : e.data?.buildup === 'fire' ? '烈焚'
           : e.data?.buildup === 'frost' ? '冻僵' : e.data?.buildup === 'lightning' ? '感电' : '';
-        if(e.data?.crossLane)this.spawnCallout(x-dir*60,py-81,'截锋',0x88efd7,24);
+        if(e.data?.crossLane)this.spawnCallout(labelX-dir*76,labelY-53,'截锋',0x88efd7,24);
         const double = e.data?.counterHit && e.data?.backAttack;
-        if (e.data?.counterHit) this.spawnCallout(x - (double ? 40 : 0), py - 74, '破隙', 0xff9750, 24 * 1.18);
-        if (e.data?.backAttack) this.spawnCallout(x + (double ? 40 : 0), py - 74, '袭背', 0xffdaa1, 24);
-        if (tag) this.spawnCallout(x, py - (broken ? 124 : 97), tag, tag === '烈焚' ? 0xff8443 : tag === '感电' ? 0xe3b8ff : 0x93eaff, 23);
+        if (e.data?.counterHit) this.spawnCallout(labelX - (double ? 40 : 0), labelY - 46, '破隙', 0xff9750, 24 * 1.18);
+        if (e.data?.backAttack) this.spawnCallout(labelX + (double ? 40 : 0), labelY - 46, '袭背', 0xffdaa1, 24);
+        if (tag) this.spawnCallout(labelX, labelY - (broken || isCounter || e.data?.backAttack ? 88 : 49), tag, tag === '烈焚' ? 0xff8443 : tag === '感电' ? 0xe3b8ff : 0x93eaff, 23);
       }
     }
 
