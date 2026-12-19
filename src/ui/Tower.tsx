@@ -1,7 +1,8 @@
+import {useState} from 'react';
 import {createPortal} from 'react-dom';
-import {WATCHES,marks,markKey,openWatch,towerMarks,towerToll,watchName} from '../data/tower';
+import {WATCHES,marks,orderCount,watchTarget,markKey,openWatch,towerMarks,towerToll,watchName} from '../data/tower';
 import {freeLootSpace} from '../domain/gear';
-import {GEAR_SETS} from '../data/gearConfig';
+import {GEAR_SLOT_CONFIG,GEAR_SLOTS,GEAR_SETS,type GearSlot} from '../data/gearConfig';
 import {HUNTS} from '../data/hunts';
 import {content} from '../data/content';
 import {VAULT_PRESETS} from '../data/vaultEnemies';
@@ -28,16 +29,27 @@ export function TowerMap({state,band,select}:{state:CampaignState;band:number;se
 }
 
 export function TowerFork({state,band,native}:{state:CampaignState;band:number;native:boolean}){
+  const [target,select]=useState<GearSlot>();
+  const run=state.run!;
   const price=towerToll(band),cores=state.gear?.materials.cores??0;
   const room=freeLootSpace(state.gear);
   const canPay=room>0&&cores>=price.cores&&state.runes>=price.runes;
   const set=GEAR_SETS[WATCHES[band-1].set].name;
   function choose(choice:'rest'|'risk'){
-    if(runtime.paused||!runtime.campaign?.chooseBrazier(choice))return;
+    if(runtime.paused||!runtime.campaign?.chooseBrazier(choice,target))return;
     runtime.toast(choice==='rest'?'借火 · 跨门回复四分之一生命':'执火 · 击败守灯人，夺取「'+set+'」神话');
   }
   const fork=<aside className={'tower-fire'+(native?' mobile-fire':'')} aria-label="选择灯火">
     <h3>还剩三层，灯火留给谁？</h3>
+    {run.events.watchOrders&&<section className="tower-target">
+      <b>破令 {Math.min(orderCount(run),2)}/2　·　指定守灯人掉落部位</b>
+      <p>打断号手或避开标线，每层至多一印。未集齐仍按原规则掉落。</p>
+      <div role="group" aria-label="指定掉落部位">
+        <button type="button" aria-pressed={!target} onClick={()=>select(undefined)}>补缺</button>
+        {GEAR_SLOTS.map(slot=><button key={slot} type="button" aria-pressed={target===slot}
+          onClick={()=>select(slot)}>{GEAR_SLOT_CONFIG[slot].label}</button>)}
+      </div>
+    </section>}
     <button type="button" data-tower-rest onClick={()=>choose('rest')}>
       <b>借火 · 疗伤</b><span>进下一层回复 25% 最大生命</span><small>免费　·　{set} 史诗起</small>
     </button>
@@ -52,6 +64,8 @@ export function TowerFork({state,band,native}:{state:CampaignState;band:number;n
 
 export function towerReceipt(run:Expedition,band:number){
   const earned=marks.filter(m=>run.events[markKey(band,m)]);
-  if(!earned.length)return '该段已点亮，灯印可分趟补齐。';
-  return '新灯印 · '+earned.map(m=>towerMarks[m]).join(' / ')+'　铭录残页 +'+(earned.length+(earned.includes('clear')?2:0))+'。';
+  const target=watchTarget(run);
+  const lead=target?(orderCount(run)>=2?'破令成功 · 定向'+GEAR_SLOT_CONFIG[target].label+'。':'破令未满 · 按原规则掉落。'):'';
+  if(!earned.length)return lead+'该段已点亮，灯印可分趟补齐。';
+  return lead+'新灯印 · '+earned.map(m=>towerMarks[m]).join(' / ')+'　铭录残页 +'+(earned.length+(earned.includes('clear')?2:0))+'。';
 }

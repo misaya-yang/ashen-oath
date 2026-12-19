@@ -1,5 +1,6 @@
 import {TowerFork} from './Tower';
-import {waitingAtBrazier} from '../data/tower';
+import {GEAR_SLOT_CONFIG} from '../data/gearConfig';
+import {orderCount,watchTarget,waitingAtBrazier} from '../data/tower';
 import {createPortal} from 'react-dom';
 import {useEffect,useMemo,useState,type CSSProperties} from 'react';
 import {runtime,type UiState} from '../game/Runtime';
@@ -93,12 +94,14 @@ export function VaultDraft({view,native}:{view:UiState;native:boolean}){
     view.combat.player.dead||!view.focused||view.panels.length)return null;
   if(run.delve.mode==='tower'&&waitingAtBrazier(run)&&!view.combat.awakening&&!view.combat.hitstop&&runtime.campaign?.roomClear())
     return <TowerFork state={view.campaign} band={run.delve.band} native={native}/>;
+  const target=watchTarget(run);
   const taken=draftedBoons(run);
   const style=activeEdict(run),gift=style?edictGift(style,taken):undefined;
   const pairs=BOON_PAIRS.filter(pair=>pair.parts.every(id=>taken.includes(id)||gift===id));
   const offered=boonOffers(run);
   const options=offered.length&&!view.combat.awakening&&!view.combat.hitstop&&runtime.campaign?.roomClear()?offered:[];
-  return <><EdictReadout run={run} drafted={taken} remaining={view.combat.encounter?.remaining}/>{(taken.length>0||gift)&&<aside className="vault-boons" aria-label="本局赐福">
+  return <><EdictReadout run={run} drafted={taken} remaining={view.combat.encounter?.remaining}/>{(taken.length>0||gift||target)&&<aside className="vault-boons" aria-label="本局赐福">
+    {target&&<span className="watch-target">{GEAR_SLOT_CONFIG[target].label} · 破令 {Math.min(2,orderCount(run))}/2</span>}
     {taken.map(id=><span key={id} title={VAULT_BOONS[id].description}><i style={sigil(id)}/>{VAULT_BOONS[id].name}</span>)}
     {gift&&<span className="edict-gift" data-edict-gift={gift} title={VAULT_BOONS[gift].description+' 仅本波生效。'}><i style={sigil(gift)}/>借 · {VAULT_BOONS[gift].name}<small>仅本波</small></span>}
     {pairs.map(pair=><b key={pair.name} className="pair-mark" title={pair.description} style={{color:pair.color}}>

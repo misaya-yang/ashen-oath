@@ -14,3 +14,12 @@
 @media(orientation:portrait){
  body:has(.mobile-fire) .portrait-notice .toast{top:14dvh;bottom:auto;max-height:12dvh;overflow:auto}
 }
+.tower-fire .tower-target{grid-column:1/-1;text-align:center;border-block:1px solid #ae86495c;padding:12px 0;color:#f1cf94}
+.tower-fire .tower-target b{font-size:17px}
+.tower-fire .tower-target p{font:14px/1.5 system-ui,sans-serif;color:#dad3c6;margin:5px 0 9px}
+.tower-target div{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.tower-fire .tower-target button{display:block;min-height:40px;padding:4px 2px;text-align:center;background:none;border:0;border-bottom:1px solid #d2b2796b}
+.tower-fire .tower-target button[aria-pressed=true]{color:#ffe4ab;border-color:#ffda8d;background:linear-gradient(transparent,#bd772845)}
+.tower-fire.mobile-fire{overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+@media(max-width:540px){.tower-target div{grid-template-columns:repeat(3,1fr)}}
+@media(max-height:490px){.tower-fire.mobile-fire{top:50%;max-height:95dvh;padding-block:10px;gap:7px}.tower-fire.mobile-fire .tower-target{padding:5px 0}}

@@ -50,6 +50,7 @@ export interface GearLootContext {
   guaranteedMythic?:boolean;
   reserveLastSlot?:boolean;
   quarry?:GearSetId;
+  targetSlot?:GearSlot;
 }
 
 const emptyMaterials = ():GearMaterials => ({iron:0,dust:0,cores:0});
@@ -350,7 +351,8 @@ export function grantGearLoot(state:GearState|undefined,context:GearLootContext)
     .filter(g=>g.setId===quarry&&(g.rarity==='epic'||g.rarity==='mythic')).map(g=>g.slot)):null;
   const missing=owned?GEAR_SLOTS.filter(slot=>!owned.has(slot)):[];
   const pool=missing.length?missing:GEAR_SLOTS;
-  const slot=pool[Math.floor(random()*pool.length)];
+  const rolled=pool[Math.floor(random()*pool.length)];
+  const slot=source==='boss'&&quarry&&context.targetSlot?context.targetSlot:rolled;
   const item:GearItem={id,slot,rarity,roll:random(),level:0};
   if(GEAR_RARITY_CONFIG[rarity].set)item.setId=quarry??GEAR_SET_IDS[Math.floor(random()*GEAR_SET_IDS.length)];
   const affixes=rollAffixes(rarity,random,caster);

@@ -40,7 +40,7 @@ const dashCuts=[{start:.005/.245-.00001,end:.24},{start:.095/.245-.00001,end:.65
 interface FrostState {layers:Map<number,number>;skillMark:number}
 interface Command {follow?:FollowChoice;reprise?:Action;kind:Intent;x:number;y:number;slot:number|null;manualSkill?:string;manualBloodMoon?:true;left:number;padEpoch?:number;released?:boolean;pressed?:boolean;lightPress?:number; sprint?:true;afterMirrorCatch?:Action;afterRearGuard?:ActorViewState}
 const pauseBuffs=new Set(['cleanStep','guard','guardCatch','riposte','dodgeDraw','wardTime','chase','armor','parryImprint','stealth','professionFury','professionBlessing','shadowVeil']);
-const temporaryTimers=['crossReady','crossRest','crossReply','partnerBeat','linkWindow','setPulse','pairPulse','hearthWindow','castFade','ensnared','fullFlash','fullRelease','counterFlash','bodySlam','bodyBeat','opening','cleanStep','burn','down','stand','guard','guardCatch','riposte','dodgeDraw','launchGuard','wardTime','staminaDelay','manaDelay','chase','turn','land','armor','breakGuard','guardRecoil','heavyRecoil','parryImprint','frontalBreak','skyLift','foregroundRead','bossCollapse','entering','stealth','professionFury','professionBlessing','reactionMarkTime','shadowVeil','pickupHaste','wallBounced'];
+const temporaryTimers=['ashSeal','crossReady','crossRest','crossReply','partnerBeat','linkWindow','setPulse','pairPulse','hearthWindow','castFade','ensnared','fullFlash','fullRelease','counterFlash','bodySlam','bodyBeat','opening','cleanStep','burn','down','stand','guard','guardCatch','riposte','dodgeDraw','launchGuard','wardTime','staminaDelay','manaDelay','chase','turn','land','armor','breakGuard','guardRecoil','heavyRecoil','parryImprint','frontalBreak','skyLift','foregroundRead','bossCollapse','entering','stealth','professionFury','professionBlessing','reactionMarkTime','shadowVeil','pickupHaste','wallBounced'];
 function makeArt(id:string,name:string,effect:string,element:string,details:Partial<SkillDefinition>):SkillDefinition{
   return {id,name,effect,element,classId:'mage',kind:'active',description:'',branch:'基础',level:1,cost:0,maxRank:1,...details};
 }
@@ -1825,6 +1825,9 @@ export class CombatSystem implements CombatPort,Arena {
       damage*=(1-clamp(this.book.stats.defense,0,DAMAGE.defenseCap))*professionIncoming(p);
       if(this.book.passives.frailVessel)damage*=1.25;
       if(bloodMoon)damage*=1-BLOOD_MOON.damageReduction;
+      // A two-beat floor order must allow the player to act on the return
+      // beat, even where a chapter enemy's base damage scales far past it.
+      if(h.move==='watch-judgment')damage=Math.min(damage,p.maxHp*(this.config.difficulty==='challenge'?.25:.19));
       const ward=target.statuses.ward||0;
       if(ward){
         const n=Math.min(ward,damage);target.statuses.ward-=n;damage-=n;
@@ -2098,9 +2101,9 @@ export class CombatSystem implements CombatPort,Arena {
       const siphon=this.book.passives.relicOathSiphon;
       if((siphon||this.book.passives.relicOathWeave)&&h.attacker===p&&!p.dead&&!blocked&&!h.secondary&&h.sourceAction&&!this.relicOathContacts.has(h.sourceAction)){
         this.relicOathContacts.add(h.sourceAction);
-        if(siphon)p.hp=Math.min(p.maxHp,p.hp+actual*siphon);
+        if(siphon&&!(p.statuses.ashSeal>0))p.hp=Math.min(p.maxHp,p.hp+actual*siphon);
       }
-      p.hp=Math.min(p.maxHp,p.hp+actual*(passive(this.book,'leech')+professionLeech(p)+(bloodMoon&&h.attacker===p?BLOOD_MOON.lifeSteal:0)));
+      if(!(p.statuses.ashSeal>0))p.hp=Math.min(p.maxHp,p.hp+actual*(passive(this.book,'leech')+professionLeech(p)+(bloodMoon&&h.attacker===p?BLOOD_MOON.lifeSteal:0)));
       if(!h.secondary){
         if(basicMagic&&!(p.cooldowns['focus-'+h.move]>0)){
           p.cooldowns['focus-'+h.move]=.27;p.mana=Math.min(p.maxMana,p.mana+5+passive(this.book,'focus'));
@@ -2302,6 +2305,9 @@ export class CombatSystem implements CombatPort,Arena {
       Object.assign(e,{hp:clamp(s.hp,0,e.maxHp),x:clamp(s.x,38,this.width-38),y:clamp(s.y,332,566),phase:s.phase===2?2:1,
         dead:!!s.dead||s.hp<=0,z:this.foes.defs.get(e.uid)?.altitude||0,vx:0,vy:0,vz:0,action:null,stagger:0,poseTime:0,
         poise:e.maxPoise,cooldowns:{},statuses:{pack:e.statuses.pack||0},invulnerable:0,hitFlash:0});e.previous=foot(e);pose(e,e.dead?'dead':'idle');}
+    // Restoring a door checkpoint clears transient telegraphs. Re-arm
+    // each surviving caller using the same expedition definition.
+    for(const e of this.enemies)if(!e.dead)this.foes.field.admit(e,this.foes.defs.get(e.uid)?.watchOrder);
     this.foes.nextWave(this.time);
     this.complete=this.config.enemies.length>0&&!this.foes.pendingWaves&&!this.foes.field.pendingBlast&&this.enemies.every(e=>e.dead||!!e.statuses.temporary);
   }

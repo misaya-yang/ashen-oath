@@ -434,6 +434,7 @@ class Runtime {
   // a key held against a wall, or an involuntary knockback.
   if(!player.dead&&player.stagger<=0&&!player.statuses.down&&!player.statuses.stand&&intendedTravel>.01)c.markTutorial('move');
   for(const event of events){
+   if((event.type==='action'||event.type==='parry')&&c.noteWatchRead(event))this.toast('破令 · 本层得印');
    if(event.actorId!==player.uid)continue;
    if(event.type==='hit'&&event.data?.crossLane&&c.state.run?.delve?.mode==='tower')c.state.run.events['cross.'+c.state.run.room]=true;
    const move=event.moveId||'';

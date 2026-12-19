@@ -1,5 +1,5 @@
 import type {CampaignState,Expedition} from '../domain/types';
-import type {GearSetId} from './gearConfig';
+import {GEAR_SLOTS,type GearSlot,type GearSetId} from './gearConfig';
 import type {HuntRule} from './hunts';
 import type {VaultBoss} from './vaultEnemies';
 import type {BOSS_RUSH_ORDER} from './endgame';
@@ -55,4 +55,14 @@ export function awardWatch(s:CampaignState,r:Expedition,band:number){
     s.claims[key]=r.events[key]=true;
     s.codexShards=(s.codexShards??0)+(mark==='clear'?3:1);
   }
+}
+
+// Only distinct rooms count. Resetting combat, re-entering a room or
+// repeating a signal within one pack cannot advance the contract twice.
+export function orderCount(run:Expedition){
+  return [1,2,3,4,5].filter(n=>run.events['outplay.vault-'+n]).length;
+}
+export function watchTarget(run:Expedition):GearSlot|undefined{
+  if(run.delve?.mode!=='tower'||!run.events.watchOrders||!(run.events.towerRisk||run.events.towerRest))return;
+  return GEAR_SLOTS.find(slot=>run.events['target.'+slot]);
 }

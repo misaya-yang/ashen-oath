@@ -4,6 +4,7 @@ import type {FieldMark} from '../combat/EncounterField';
 
 type Ink=Phaser.GameObjects.Graphics;
 const tint:Record<FieldMark['kind'],number>={
+  salvo:0xffba55,pincer:0xf36d5b,judgment:0xff7254,
   order:0xf09c51,reprisal:0xff744d,gate:0xffac62,bells:0xffde88,quake:0xff795b,sunder:0xf4a278,thorns:0xe79a74,resonance:0xf7ce89,tide:0x71f7ee,frost:0xbbebff,star:0xffb45c,rift:0xd5a2ff,
   cinder:0xff7052,shell:0xffb24c,shock:0xff8273,chain:0xcab6ff,
 };
@@ -117,7 +118,41 @@ export class EncounterMarks {
     const g=this.floor.clear(),l=this.line.clear(),soft=!!this.scene.registry.get('ash:reducedFlash');
     this.dirty=true;
     for(const m of field.marks){
-      if(m.kind==='sunder'||m.kind==='quake'){
+      if(m.kind==='salvo'||m.kind==='pincer'||m.kind==='judgment'){
+        const across=m.rx<m.ry;
+        const source=enemies.find(a=>a.uid===m.owner);
+        const c=m.turned?0x93ffda:tint[m.kind],q=m.progress;
+        const span=across?m.ry:Math.min(m.rx,760),half=across?m.rx:m.ry;
+        const cx=across?m.x:Math.max(span,Math.min(width-span,player.x)),cy=m.y;
+        const alpha=soft?.62:1;
+        const line=(along:number,offset:number,length:number,delta:number)=>{
+          const x=across?cx+offset:cx+along,y=across?cy+along:cy+offset;
+          g.lineBetween(x,y,x+(across?delta:length),y+(across?length:delta));
+        };
+        g.fillStyle(c,(m.live?.36:.08+.11*q)*alpha);
+        g.fillRect(across?cx-half:cx-span,across?cy-span:cy-half,across?half*2:span*2,across?span*2:half*2);
+        for(const sign of [-1,1]){
+          g.lineStyle(5,0x180c12,.86);line(-span,sign*half,2*span,0);
+          g.lineStyle(2,c,.96);line(-span,sign*half,2*span,0);
+          g.lineStyle(m.live?6:2,0xffeda1,alpha*.87);
+          for(let j=-span+12;j<span-12;j+=across?36:62){
+            const edge=sign*(half-6)*(1-q);
+            line(j,edge,9,sign*5);line(j,edge,-9,sign*5);
+          }
+        }
+        if(source&&!m.live){
+          const y=source.y-source.z-(source.boss?166:117);
+          gem(l,source.x,y,12,c);gem(l,source.x,y,6,0xfff4c7);
+          if(!source.boss)l.lineStyle(1.6,c,.76).lineBetween(source.x,y+13,source.x,y+25);
+        }
+        if(m.live&&!m.turned){
+          for(let i=-4;i<=4;i++){
+            const x=across?cx+i*half/5:cx+i*121,y=across?cy+i*24:cy;
+            l.fillStyle(c,.82*alpha).fillTriangle(x-6,y+10,x+6,y-4,x+(across?-41:52),y-112+13*(i%3));
+            l.lineStyle(2,0xffefc3,.87*alpha).lineBetween(x,y,x+(across?-41:52),y-112+13*(i%3));
+          }
+        }
+      }else if(m.kind==='sunder'||m.kind==='quake'){
         const {x,y,rx,ry,progress:q,live}=m,c=tint[m.kind],flash=soft?.75:1;
         const left=Math.max(x-rx,player.x-780),right=Math.min(x+rx,player.x+780);
         const visibleWidth=right-left;
@@ -170,7 +205,7 @@ export class EncounterMarks {
     if(head){
       const caption=head.guest??'击破星核 · 反噬';
       if(this.legend.text!==caption)this.legend.setText(caption);
-      const wide=head.kind==='quake'||head.kind==='sunder';
+      const wide=head.kind==='quake'||head.kind==='sunder'||head.kind==='salvo'||head.kind==='pincer'||head.kind==='judgment';
       const anchored=head.kind==='gate'||head.kind==='bells'||head.kind==='reprisal'||head.kind==='order';
       this.legend.setPosition(Math.max(136,Math.min(width-136,wide?player.x:head.x)),
         wide?player.y-143:head.y-(anchored?119:47)).setVisible(true);

@@ -58,6 +58,7 @@ export type EnemyMaterial = 'flesh' | 'bone' | 'wood' | 'metal' | 'spirit';
 export type EnemyRole = 'melee' | 'shield' | 'ranged' | 'caster' | 'charger' | 'flier' | 'boss';
 export type EnemyAffix = 'plated' | 'rabid' | 'swift' | 'echo' | 'aegis_aura' | 'snare_chain' | 'rebound_shell' | 'cinder_martyr' | 'tether_twin';
 export interface EnemyDefinition {
+ watchOrder?:import('../data/watchOrders').WatchOrder;
  drilled?:boolean;
  command?:'ashes'|'bond'|'iron';
  formationRole?:'vanguard'|'outrider'|'skirmisher'|'hunter'|'interceptor';

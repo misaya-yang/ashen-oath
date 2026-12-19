@@ -191,6 +191,7 @@ export function HUD({view,nativeCombat=false,storyAbove=false}:{view:UiState;nat
  const link=linkFor(s.profession??s.classId);
  const hunt=s.run?.delve?.mode==='dungeon'?s.run.delve.hunt:undefined;
  const combatStatus=p.dead?null:
+   status.ashSeal>0?'封烬 · 停止吸血 '+seconds(status.ashSeal):
    status.riposte>0?(nativeCombat?'轻击反击':label('light')+' 反击')+' · '+seconds(status.riposte):
    status.shieldAway>0?'飞盾在外 · 徒手':
    status.professionFury>0?'狂化 '+seconds(status.professionFury)+' · 承伤 +'+Math.round((PROFESSION_RULES.fury.vulnerability-1)*100)+'%':

@@ -128,7 +128,7 @@ export class Foes {
       a.statuses.entering=a.invulnerable=WAVE_ENTER_SECONDS;
       this.arena.emit('action',{...foot(a),actorId:a.uid,moveId:'encounter',kind:'reinforcement',phase:'enter',duration:WAVE_ENTER_SECONDS});
     }
-    this.defs.set(a.uid,d);this.arena.enemies.push(a);this.field.admit(a);
+    this.defs.set(a.uid,d);this.arena.enemies.push(a);this.field.admit(a,d.watchOrder);
     if(source.boss&&(source as BossDefinition).graph)this.createGraph(a.uid,(source as BossDefinition).graph!);
     return a;
   }
@@ -254,6 +254,7 @@ export class Foes {
         graph.transitionUntil=undefined;a.statuses.bossTransition=0;pose(a,'idle');
       }
       if(a.statuses.frozen>0&&!(a.statuses.bossCollapse>0)){a.aiState='冻僵';pose(a,'hurt');continue;}
+      if(a.statuses.calling){pose(a,'windup');continue;}
       if(a.statuses.channeling){pose(a,'ritual');continue;}
       if(a.statuses.shellCharge>0){pose(a,'windup');continue;}
       const m=this.attacks.get(a.uid);

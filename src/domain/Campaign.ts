@@ -1,3 +1,4 @@
+import {deployOrders} from '../data/watchOrders';
 import {findLesson,lessonsFor} from '../data/learnable';
 import {bindExtra,forgetPages,moveToMain,rememberPages} from './skillPages';
 import {blessing,localPerson,receipt,residentKey,waitingLetters,favorite} from './letters';
@@ -32,12 +33,12 @@ import {smeltingCost,temperPlan,type Temper} from './attunement';
 import {batchSalvageGear,claimOverflowGear,craftCodexMythic,enhanceGear,equipBestGear,equipGear,gearFromRun,gearName,grantGearLoot,inheritGear,inscribeGear,rerollGearAffix,salvageCodexShards,salvageGear,toggleLockGear,unequipGear,type GearSetId,type GearSlot,type GearState} from './gear';
 import {modifierOdds,EXTRA_FLIP_COST,hasSecretMerchant,rollFlipCards,secretMerchantOffers,type FlipCardDef} from './flipRewards';
 import {AFFINITY_GIFTS,DAILY_BOUNTIES,findTownMeal,REGIONAL_PACKS,todayKey,type DailyBounty} from '../data/townLife';
-import {GEAR_RULES,type RelicOath} from '../data/gearConfig';
+import {GEAR_RULES,GEAR_SLOTS,type RelicOath} from '../data/gearConfig';
 import {acceptBoon,type VaultBoon} from '../data/vaultBoons';
 import {crossEdictGate,isEdictWave,recordEdictBeat} from '../data/delveEdicts';
 import {recordVaultClear} from './vaultClearRecords';
 import {wavePacks} from '../game/combat/encounterFlow';
-import {WATCHES,awardWatch,nextWatch,openWatch,towerToll,waitingAtBrazier} from '../data/tower';
+import {WATCHES,awardWatch,orderCount,watchTarget,nextWatch,openWatch,towerToll,waitingAtBrazier} from '../data/tower';
 import {CURRENT_DELVE_ROSTER,DELVE_BALANCE,VAULT_ID,isDelveReserveId,delveDifficulty,delveDungeon,abyssGuardians,deployDelve,isDelveMode,newDelve,nextVaultPatrol,scoreDelve,type DelveMode,type DelveRun,type VaultDungeon} from '../data/delves';
 import {PROLOGUE_CAGE_ID,PROLOGUE_DUNGEON,PROLOGUE_DUNGEON_ID,PROLOGUE_FOE_NAMES,XIAOHE_CHARM_ID} from '../data/prologue';
 
@@ -561,6 +562,9 @@ export class Campaign {
     st.difficulty=difficulty;st.runCounter++;st.result=null;st.route='dungeon';st.run={id:'run-'+st.runCounter,dungeon:d.id,room,origin:d.town,difficulty,
       ...(hunt?{returnHuntEdition:HUNT_EDITION}:{}),...(survey?{surveyEdition:SURVEY_EDITION}:{}),
       ...(delve?{delve}:d.chapter===1?{chapterOneWaves:true as const}:{chapterWaves:true as const}),entryLevel:st.level,path:[room],visited:[room],slain:{},roomEnemies:{},events:{},escortX:null,checkpoint:null,earned:{xp:0,runes:0,sp:0,drops:{}},maxCombo:0,damageTaken:0,seconds:0};
+    if(difficulty!=='explore'&&(delve?.mode==='tower'||delve?.mode==='bossrush'||
+      delve?.mode==='dungeon'&&(delve.hunt||st.level>=15||st.vaultPatrolClears||difficulty==='challenge')||
+      !delve&&d.chapter>1&&(difficulty==='challenge'||st.clears[d.id])))st.run.events.watchOrders=true;
     if(difficulty!=='explore'&&(delve?.mode==='dungeon'||delve?.mode==='bossrush'||delve?.mode==='tower'||!delve&&d.chapter>1&&(difficulty==='challenge'||st.clears[d.id])))st.run.events.rankedCompanies=true;
     if(!delve){
       if(d.id!==PROLOGUE_DUNGEON_ID)st.run.events.marchingReserves=true;
@@ -612,6 +616,7 @@ export class Campaign {
         const pack=1+Math.max(-1,...spawns.map(s=>s.pack));
         spawns.push(...this.pillarSpawns().map(s=>({...s,pack,wave:true as const})));
       }
+      if(run.events.watchOrders)deployOrders(spawns,vault.run.seed+vault.dungeon.rooms.findIndex(room=>room.key===r.key),run.difficulty);
       vault.rooms.set(r.key,spawns);
       return spawns;
     }
@@ -675,6 +680,7 @@ export class Campaign {
         marchingChief(definition,run.difficulty,run.entryLevel-d.level):definition;
       list.push({id:r.key+'/chief',definition:chief,x:d.boss?925:792,y:448,pack:0,chief:true});
     }
+    if(run.events.watchOrders&&!fieldTactic(d.id,r.key))deployOrders(list,this.state.runCounter+d.rooms.indexOf(r),run.difficulty);
     return list;
   }
   private survivors(all:EnemySpawn[]){
@@ -740,7 +746,8 @@ export class Campaign {
       const watch=e.boss&&run.delve?.mode==='tower'?WATCHES[run.delve.band-1]:undefined;
       const quarry=watch?.set??hunt?.set;
       const loot=grantGearLoot(st.gear,{runId:run.id,enemyId:uid,difficulty:run.difficulty,
-        reserveLastSlot:!e.boss&&run.delve?.mode==='tower'&&run.events.towerRisk,
+        reserveLastSlot:!e.boss&&run.delve?.mode==='tower'&&(run.events.towerRisk||!!watchTarget(run)),
+        targetSlot:watch&&orderCount(run)>=2?watchTarget(run):undefined,
         guaranteedMythic:crown||!!watch&&run.events.towerRisk,guaranteedEpic:lastGuardian||!!quarry,quarry,source:e.boss?'boss':e.elite?'elite':'ordinary',caster:st.classId==='mage',rarityBoost});
       this.receiveLoot(loot);
     }
@@ -810,9 +817,22 @@ export class Campaign {
   roomClear():boolean{
     const run=this.state.run,r=this.currentRoom();return !!(run&&r&&!run.events[LAST_BLAST]&&!this.spawns().length&&!(r.objects||[]).some(o=>!o.optional&&!run.events[o.id])&&(!r.escort||run.events.escorted));
   }
-  chooseBrazier(choice:'rest'|'risk'):boolean{
+  noteWatchRead(event:import('../shared/types').CombatEvent){
+    const r=this.state.run;
+    if(this.state.route!=='dungeon'||r?.delve?.mode!=='tower'||!r.events.watchOrders||r.events['outplay.'+r.room])return false;
+    const counter=event.type==='parry'&&(event.moveId==='watch-volley'||event.moveId==='watch-judgment');
+    const disarm=event.type==='action'&&event.moveId==='watch-line'&&
+      (event.phase==='interrupt'||event.phase==='outstep'||event.phase==='opening');
+    if(!counter&&!disarm)return false;
+    const owner=event.actorId==='player'?event.targetId:event.actorId;
+    if(!this.spawns().some(e=>e.id===owner&&e.definition.watchOrder))return false;
+    r.events['outplay.'+r.room]=true;
+    return true;
+  }
+  chooseBrazier(choice:'rest'|'risk',target?:GearSlot):boolean{
     const s=this.state,r=s.run;
     if(s.route!=='dungeon'||r?.delve?.mode!=='tower'||!waitingAtBrazier(r)||!this.roomClear())return false;
+    if(target!==undefined&&(!r.events.watchOrders||!GEAR_SLOTS.includes(target)))return false;
     if(choice==='risk'){
       const price=towerToll(r.delve.band),gear=s.gear;
       if(!gear||freeLootSpace(gear)<1||gear.materials.cores<price.cores||!creditRunes(s,-price.runes))return false;
@@ -820,6 +840,7 @@ export class Campaign {
       r.events.towerRisk=true;
     }else if(choice==='rest')r.events.towerRest=true;
     else return false;
+    if(target)r.events['target.'+target]=true;
     this.commit();return true;
   }
   doorOpen(key:string):boolean{

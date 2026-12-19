@@ -1,3 +1,4 @@
+import type {WatchOrder} from '../../data/watchOrders';
 import type {ActorViewState as Actor,Difficulty,Element,EnemyAffix} from '../../shared/types';
 import {direction,foot,pose,type Arena} from './model';
 import {clamp} from './motions';
@@ -8,7 +9,7 @@ const terrain={
   'vault-castellan':'gate','vault-choirmaster':'bells','vault-beast':'quake',
 } as const;
 type Terrain=typeof terrain[keyof typeof terrain];
-type Shape=Terrain|'order'|'reprisal'|'sunder'|'chain'|'shock'|'shell'|'cinder';
+type Shape=Terrain|WatchOrder|'order'|'reprisal'|'sunder'|'chain'|'shock'|'shell'|'cinder';
 type RiteKind='gate'|'bells'|'quake'|'sunder';
 const riteDifficulty:Record<Difficulty,{tell:number;repeat:number}>={
   explore:{tell:1.16,repeat:9.5},standard:{tell:1,repeat:8},challenge:{tell:.90,repeat:6.2},
@@ -21,7 +22,7 @@ export interface FieldMark extends Point {
   progress:number; live:boolean; element:Element; guest?:string; turned?:boolean;
   beat?:number; total?:number; spent?:boolean;
 }
-interface LifeMark extends FieldMark {source:Actor; start:number; delay:number; hold:number; ratio:number; spent:boolean}
+interface LifeMark extends FieldMark {cleanFirst?:boolean;source:Actor; start:number; delay:number; hold:number; ratio:number; spent:boolean}
 type Bond={owner:string;to:string;kind:'tether_twin'|'aegis_aura'};
 type Dew=Point&{born:number;owner:string};
 type Ghost={uid:string;hp:number;at:number};
@@ -46,6 +47,7 @@ const inside=(m:FieldMark,p:Point)=>m.kind==='chain'
   : ((p.x-m.x)/m.rx)**2+((p.y-m.y)/m.ry)**2<=1;
 const BLAST_DELAY=1,SHELL_CHARGE=1.28;
 const attr:Record<Shape,[Element,number]>={
+  salvo:['physical',2.2],pincer:['fire',2.35],judgment:['fire',3.25],
   order:['physical',1.42],reprisal:['physical',1.24],gate:['physical',1.35],bells:['arcane',1.1],quake:['physical',1.08],sunder:['physical',.91],
   thorns:['physical',.52],tide:['ice',.46],resonance:['arcane',.75],frost:['ice',.4],
   star:['fire',1.08],rift:['arcane',.78],chain:['physical',.87],shock:['physical',.45],
@@ -56,6 +58,7 @@ const attr:Record<Shape,[Element,number]>={
  * the scene only receives serialisable geometry and stable ids. */
 export class EncounterField {
   private marks:LifeMark[]=[];
+  private callers=new Map<Actor,{kind:WatchOrder;next:number}>();
   private bonds:Bond[]=[];
   private dew:Dew[]=[];
   private target?:FieldSnapshot['target'];
@@ -71,10 +74,12 @@ export class EncounterField {
     private opening:(a:Actor,move:string,text:string,duration:number)=>void,
     private hasCommittedBeat:(a:Actor)=>boolean,private difficulty:Difficulty){}
   reset(){
+    this.callers.clear();
     this.pressure=new WeakMap();this.endRite();this.marks=[];this.bonds=[];this.dew=[];this.state=undefined;
     this.ghost=undefined;this.target=undefined;this.ice=0;this.now=0;
   }
-  admit(a:Actor){
+  admit(a:Actor,order?:WatchOrder){
+    if(order)this.callers.set(a,{kind:order,next:this.time+(a.boss?1.1:.22)});
     if(elite(a)&&!a.affixes&&a.enemyRole)a.affixes=pairs[a.enemyRole];
   }
   get pendingBlast(){return this.marks.some(m=>m.kind==='cinder'&&!m.spent);}
@@ -101,7 +106,7 @@ export class EncounterField {
     return this.pressure.get(a)?.mark?.spent===false&&a.phase===1;
   }
   pressureHit(a:Actor,loss:number){
-    if(a.phase!==1||a.hp<=0||a.statuses.opening>0||a.stagger>0||this.difficulty==='explore')return;
+    if(this.callers.has(a)||a.phase!==1||a.hp<=0||a.statuses.opening>0||a.stagger>0||this.difficulty==='explore')return;
     const t=this.time;
     let stack=this.pressure.get(a);
     if(!stack||t>=stack.readyAt&&t-stack.since>1.2){
@@ -132,6 +137,10 @@ export class EncounterField {
     return damage;
   }
   struck(a:Actor,secondary:boolean){
+    if(a.statuses.calling&&!secondary){
+      a.statuses.calling=0;
+      this.arena.emit('action',{...foot(a),actorId:this.arena.player.uid,targetId:a.uid,moveId:'watch-line',phase:'interrupt'});
+    }
     if(!a.boss&&!a.statuses.anchor&&!secondary)this.target={uid:a.uid,at:this.time};
     const s=a.statuses;
     if(a.hp>0){
@@ -382,12 +391,94 @@ export class EncounterField {
         this.add(a,kind,{x:clamp(p.x+direction(a.x-p.x)*84,48,w-48),y:p.y},129,82,1.96,.32,guest);break;
     }
   }
+  private launchOrder(a:Actor,kind:WatchOrder,back=false){
+    const p=this.arena.player,hard=this.difficulty==='challenge';
+    // Centre lines are committed once. Turns, rushes, knockback and the
+    // victim's inputs never drag an armed line across the floor.
+    const choir=a.definitionId==='vault-choirmaster'||a.definitionId==='bellsaint';
+    const beast=a.definitionId==='vault-beast'||a.definitionId==='sunbeast';
+    const reverse=choir||a.definitionId==='ringless'&&a.phase===2;
+    const cross=kind==='pincer'||kind==='judgment'&&(beast?false:back!==reverse);
+    const width=this.arena.width;
+    const at=cross?{x:p.x,y:449}:{x:width/2,y:p.y};
+    const rhythm=choir?(back?1.25:.96):beast?(back?.88:1.24):(back?.97:1.06);
+    const duration=(a.boss?rhythm:1.04)*(hard?.89:1);
+    const text=kind==='salvo'?'弩阵 · 纵移或打断号手':kind==='pincer'?'钳阵 · 横移或打断号手':
+      beast?(back?'震地回涌 · 再跳一次':'踏地 · 跳起或换线'):
+      choir?(back?'回音 · 纵移或跳越':'丧钟 · 横移离开钟影'):
+      cross?'断誓 · 横移离开斩线':'封烬 · 上下换线或跳越';
+    const m=this.add(a,kind,at,cross?(a.boss?104:84):width/2,cross?117:beast?62:45,duration,.19,text);
+    m.beat=back?2:1;m.total=kind==='judgment'?2:1;
+    this.arena.emit('action',{actorId:a.uid,moveId:'watch-line',phase:'windup',kind,duration,
+      ...foot(a),targetX:m.x,targetY:m.y,text,data:{beat:m.beat}});
+    this.arena.emit('sound',{...foot(a),actorId:a.uid,kind:'rite-pulse',amount:m.beat});
+    return m;
+  }
+  private muster(t:number){
+    const p=this.arena.player;
+    if(p.dead||p.statuses.stealth>0)return;
+    for(const [a,line] of this.callers){
+      if(a.dead){this.callers.delete(a);continue;}
+      const s=a.statuses;
+      if(!ready(a)||t<line.next||s.frozen>0||a.stagger>0||s.opening>0||s.bossTransition>0||s.bossCollapse>0||s.channeling)continue;
+      if(a.boss){
+        if(this.rite||this.marks.some(m=>m.source===a&&!m.spent&&(m.kind==='reprisal'||m.kind==='judgment')))continue;
+        // The first beat denies the current lane. Surviving the return
+        // cut on the other axis earns a guaranteed punish window.
+        line.next=t+(this.difficulty==='challenge'?5.5:7.1);
+      }else{
+        if(a.action||a.z>40||s.down>0||s.stand>0)continue;
+        line.next=t+5.8;
+        s.calling=1;
+        a.vx=a.vy=0;
+      }
+      this.launchOrder(a,line.kind);
+    }
+  }
+  private resolveOrder(m:LifeMark){
+    const p=this.arena.player,a=m.source,s=a.statuses;
+    if(m.spent)return true;
+    if(p.dead||s.bossCollapse>0||s.bossTransition>0||s.frozen>0||s.opening>0||
+      (a.boss?!!this.rite:s.calling!==1||a.stagger>0)){
+      s.calling=0;return false;
+    }
+    if(!m.live)return true;
+    m.spent=true;s.calling=0;
+    const across=m.rx<m.ry;
+    const missed=Math.abs(p.x-m.x)>m.rx||Math.abs(p.y-m.y)>m.ry||!across&&p.z>36;
+    this.arena.emit('sound',{...foot(a),actorId:a.uid,kind:'rite-impact',amount:m.beat});
+    const evaded=!missed&&p.invulnerable>0&&['dodge','mage_blink'].includes(p.action?.id??'');
+    const read=missed||evaded;
+    m.turned=read;
+    if(!missed){
+      const move=a.boss?'watch-judgment':'watch-volley';
+      const hit=this.arena.hit(p,{attacker:a,move,amount:this.strength(a)*m.ratio,
+        poise:10,dir:direction(p.x-a.x),element:m.element,heavy:true,parryable:!across,knock:148});
+      if(hit&&!p.dead&&!(s.opening>0)){
+        p.statuses.ashSeal=6;
+        this.message(p,'ash-seal','封烬 6 秒 · 攻击无法回血');
+      }
+    }
+    this.arena.emit('action',{actorId:a.uid,moveId:'watch-line',phase:read?'outstep':'strike',kind:m.kind,
+      ...foot(a),targetX:m.x,targetY:m.y,data:{beat:m.beat??1}});
+    if(a.boss&&!(s.opening>0)&&!p.dead&&!(p.statuses.stealth>0)){
+      if(m.beat===1){
+        const next=this.launchOrder(a,'judgment',true);
+        next.cleanFirst=read;
+      }else if(read&&m.cleanFirst){
+        p.statuses.ashSeal=0;
+        this.opening(a,'watch-line','两斩落空 · 反击',1.06);
+      }
+    }
+    return true;
+  }
   private hazard(m:LifeMark,t:number,dt:number){
     const p=this.arena.player,a=m.source,age=t-m.start;
     if(m.kind!=='cinder'&&!ready(a))return false;
     if(m.kind==='shell'&&!m.spent&&!a.statuses.shellCharge&&age<m.delay-1e-6)return false;
     if(age>=m.delay+m.hold){m.spent=true;return false;}
     m.progress=clamp(age/m.delay,0,1);m.live=age+1e-6>=m.delay;
+    if(m.kind==='salvo'||m.kind==='pincer'||m.kind==='judgment')return this.resolveOrder(m);
     if(m.kind==='order'){
       if(p.dead||a.statuses.opening>0||a.statuses.bossCollapse>0||a.statuses.frozen>0)return false;
       if(!m.live||m.spent)return true;
@@ -453,6 +544,7 @@ export class EncounterField {
     const boss=!this.arena.player.dead?this.arena.enemies.find(a=>a.boss&&a.phase===2&&ready(a)&&!a.statuses.bossTransition):undefined;
     if(boss!==this.rite?.owner)this.endRite();
     if(boss)this.phase(boss,time,dt);else this.state=undefined;
+    if(this.callers.size)this.muster(time);
     if(this.arena.player.statuses.iceSlide)this.arena.player.statuses.iceSlide=0;
     // Hits may spawn a fresh death ring during iteration. Never drop that child.
     const old=this.marks;this.marks=[];
