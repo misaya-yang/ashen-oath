@@ -205,7 +205,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
   this.speech=town?new TownSpeech(runtime.isVaultSession):undefined;
   this.fieldMarks=town?undefined:new FieldMarks(this);
   this.cues=town?undefined:new CombatCues(this);
-  this.sim=new CombatSystem({roomTactic,autoExecute:c.state.settings.autoExecute,player:c.getLoadout(training),boons:chosenBoons(run),enemies,width,difficulty:this.mode==='dungeon'?(run?.difficulty??c.state.difficulty):c.state.difficulty,spawn:town?c.state.townPosition:{x:176,y:445},training,
+  this.sim=new CombatSystem({roomTactic,autoExecute:c.state.settings.autoExecute,player:c.getLoadout(runtime.openStudy),boons:chosenBoons(run),enemies,width,difficulty:this.mode==='dungeon'?(run?.difficulty??c.state.difficulty):c.state.difficulty,spawn:town?c.state.townPosition:{x:176,y:445},training,
    waves:this.room?.waves,seed,wavePacks:battle?.wavePacks,announceOpeningPack:battle?.announceOpeningPack});
   if(checkpoint)this.sim.restore(checkpoint);
   this.back=new Backdrop(this,town?c.currentTown().art:training?'sanctuary':d?.region||'ashwood',width,town?c.state.town:undefined,this.room?.sceneId,this.room?.panorama);
@@ -906,7 +906,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
  reset(){if(this.mode==='training')runtime.navigate('Training');}
  refresh(){
   if(this.actorClass!==(this.campaign.state.profession??this.campaign.state.classId)){runtime.navigate(this.sys.settings.key);return;}
-  this.sim.player.statuses.weaponGlow=this.campaign.getLoadout(this.mode==='training').passives.weaponGlow||0;
+  this.sim.player.statuses.weaponGlow=this.campaign.getLoadout(runtime.openStudy).passives.weaponGlow||0;
   this.sim.setAutoExecute(!!this.campaign.state.settings.autoExecute);this.effects?.configure(this.campaign.state.settings);this.audio?.configure(this.campaign.state.settings);this.updateMarks();
  }
  protected release(){this.homecoming=undefined;this.speech?.clear();this.speech=undefined;for(const b of this.breakables){b.gfx.destroy();b.shadow?.destroy();}this.breakables=[];for(const pk of this.pickups){pk.gfx.destroy();pk.halo?.destroy();}this.pickups=[];this.cues?.destroy();this.cues=undefined;this.fieldMarks?.destroy();this.fieldMarks=undefined;this.checkpoint();for(const a of this.actors.values())a.destroy();this.actors.clear();this.visibleActors.clear();this.prevPos.clear();this.effects?.destroy();this.debug?.destroy();this.audio?.destroy();this.back?.destroy();releaseRoomPaintings(this);this.sim?.dispose();if(runtime.combat===this.sim)runtime.bindCombat(null);this.lampRoute?.trail.destroy();this.lampRoute=undefined;for(const m of this.marks){m.aura?.destroy();m.questBadge?.destroy();m.glow?.destroy();}this.marks=[];this.cageBubble?.destroy();this.cageBubble=undefined;this.captorBubble?.destroy();this.captorBubble=undefined;this.cageAura?.destroy();this.cageAura=undefined;if(this.abductionVignette){this.abductionVignette.girl.destroy();this.abductionVignette.bubble.destroy();this.abductionVignette=undefined;}this.escort=undefined;this.escortLabel=undefined;this.lightTrace=undefined;this.lightTracePlate=undefined;}

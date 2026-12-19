@@ -6,10 +6,10 @@ import {findAdvancedOrPassive} from '../data/advancedArts';
 import {auxiliaryStart} from '../data/auxiliaryArts';
 import {bloodMoonMove} from '../data/combatBalance';
 import {PROFESSIONS} from '../data/professions';
-import {ASSIST_SKILLS} from '../data/assistSkills';
+import {partners} from '../data/assistSkills';
 import {professionBar} from '../domain/professionBars';
 import type {SkillDefinition} from '../shared/types';
-import {Icon} from './components';
+import {Icon,preview} from './components';
 import {skillReadout,skillLaneHint,touchLaneSummary} from './skillReadout';
 import './auxiliary-hotbar.css';
 
@@ -137,7 +137,7 @@ export function CombatHotbar({view,touch=false}:{view:UiState;touch?:boolean}){
   {(s.inventory[s.quickItem||'ember_vial']||0)>0&&<button type="button" className="flask-slot quick-vial" aria-label="使用快捷药水" onClick={()=>runtime.input?.trigger('quickItem')} title={'快捷药水 ('+vial+')'}><kbd>{vial}</kbd><img className="vial-icon" src="assets/icon-flask.webp" alt=""/><b>×{s.inventory[s.quickItem||'ember_vial']}</b></button>}
   <span className="hotbar-divider"/>
   {mainBar.map(renderSlot)}
-  {s.assistJob&&<button type="button" className="hot-slot assist-slot" aria-label="传火援护" onClick={()=>runtime.input?.trigger('assist')} disabled={(view.combat?.assistCooldown??0)>0} title={`传火援护 · ${ASSIST_SKILLS[s.assistJob].name} (${support})`}><kbd>{support}</kbd><i aria-hidden="true">✦</i><span style={{fontSize:10,lineHeight:1.1}}>{(view.combat?.assistCooldown??0)>0?`${Math.ceil(view.combat!.assistCooldown!)}s`:touch?'援护':ASSIST_SKILLS[s.assistJob].name.slice(0,2)}</span></button>}
+  {s.assistJob&&<button type="button" className="hot-slot assist-slot" aria-label="传火援护" onClick={()=>runtime.input?.trigger('assist')} disabled={(view.combat?.assistCooldown??0)>0} title={`传火援护 · ${partners[s.assistJob].name} (${support})`}><kbd>{support}</kbd><img className="partner-face" alt="" src={preview('face-'+s.assistJob)}/><span style={{fontSize:10,lineHeight:1.1}}>{(view.combat?.assistCooldown??0)>0?`${Math.ceil(view.combat!.assistCooldown!)}s`:touch?'援护':partners[s.assistJob].name.slice(0,2)}</span></button>}
   {secondaryBar.length>0&&<div className="auxiliary-hotbar" role="group" aria-label="副栏招式">
     {!touch&&<span className="auxiliary-hotbar-label">副栏招式</span>}
     {secondaryBar.map(renderSlot)}

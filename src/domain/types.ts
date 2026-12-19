@@ -94,7 +94,7 @@ export interface CampaignState {
   paragonXp?:number;
   skillRunes?:Partial<Record<string,string[]>>;
   customAux?:Partial<Record<string,string[]>>;
-  assistJob?:ProfessionId;
+  assistJob?:ProfessionId|ClassId;
   codex?:string[];
   codexShards?:number;
   affinity?:Record<string,number>;

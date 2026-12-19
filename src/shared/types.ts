@@ -36,7 +36,7 @@ export interface PlayerLoadout {
  artWeave?:ArtWeave;
  skillRunes?:readonly string[];
  uniqueEffects?:readonly string[];
- assistJob?:ProfessionId;
+ assistJob?:ProfessionId|ClassId;
  mealBuff?:string;
  classId: ClassId; profession?: ProfessionId; level: number; stats: PlayerStats; skills: Record<string, number>;
  equipped: Array<string | null>; skillDefinitions: SkillDefinition[]; maxFlasks: number;

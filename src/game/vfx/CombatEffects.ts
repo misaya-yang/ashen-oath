@@ -227,6 +227,7 @@ export class CombatEffects{
   private cleanEvade:{x:number;y:number;age:number;dir:number}|undefined;
   private bladeRead:BladeRead|undefined;
   private arrowClash:{x:number;y:number;age:number;dir:number}|undefined;
+  private partner?:CombatEvent;
   private bodyInk?:ContactBodyInk;
   private stamps:Stamp[]=[];private arcs:Arc[]=[];private dashContacts:Array<{shape:BladeContactSweep;age:number}>=[];private free:Phaser.GameObjects.Image[]=[];
   private latest:CombatSnapshot|undefined;
@@ -304,7 +305,7 @@ export class CombatEffects{
       for(const {edge,grain} of this.returnBodies?.values()??[]){edge.destroy();this.release(grain);}this.returnBodies?.clear();
       for(const s of this.stamps)this.release(s.image);
       for(const images of this.fields.values())for(const im of images)this.release(im);
-      this.stamps=[];this.fields.clear();this.arcs=[];this.bodyInk?.clear();this.strikes?.clear();this.dashContacts=[];this.bladeHistory=undefined;
+      this.partner=undefined;this.stamps=[];this.fields.clear();this.arcs=[];this.bodyInk?.clear();this.strikes?.clear();this.dashContacts=[];this.bladeHistory=undefined;
       this.vfxPool?.clearAll();
       this.paintedEffects?.clear();
       this.skillSpectacle?.clear();
@@ -434,6 +435,7 @@ export class CombatEffects{
       const x=e.x??0,y=e.y??0,z=e.z??0,py=y-z,dir=e.dir??1,h=e.heavy===true,tag=e.element||'physical',col=colorOf(e.color,tag);
       if(this.settings.effects)this.strikes?.consume(this.scene,e,this.latest);
       this.vfxPool?.consume(e,this.settings.effects,this.settings.reducedFlash,this.settings.damageNumbers!==false,authoredCast);
+      if(e.type==='zone'&&e.kind?.startsWith('assist-'))this.partner=e;
       const inflected=e.type==='hit'&&e.actorId==='player'&&(!!e.data?.link||e.data?.normalStage!==undefined&&
         (e.actorClass==='mage'||e.actorClass==='elementalist'));
       if(inflected&&!hasDisciplineNormal(e.moveId)&&!e.shieldStroke&&!e.data?.bodyArt)
@@ -1450,6 +1452,25 @@ export class CombatEffects{
       const actor=actorGeometry(this.scene,'player'),sockets=actor?.inkSockets??actor;
       const victim=frame.player.action.kind==='body-grab'?frame.enemies.find(e=>e.statuses.ensnared>0&&!e.dead):undefined;
       drawBodyArt(this.ink,frame,this.settings,sockets,victim&&actorGeometry(this.scene,victim.uid)?.inkSockets?.hand);
+    }
+    if(this.partner){
+      const e=this.partner,t=cap((frame.time-e.time)/.39);
+      if(t>=1)this.partner=undefined;
+      else if(this.settings.effects){
+        const x=e.x!,y=e.y!,r=(e.radius??180)*(1-(1-t)**3),a=(1-t)*(this.settings.reducedFlash?.55:1);
+        const color=colorOf(e.color,e.element);
+        const d=e.dir??1,air=this.ink;
+        for(const sign of [-1,1]){
+          for(let k=0;k<4;k++){
+            const start=k*Math.PI*.5+t*.6,angle=start+.82;
+            this.ground.lineStyle(k%2?2.7:1.4,color,a*.84).lineBetween(
+              x+Math.cos(start)*r,y+sign*Math.sin(start)*r*.43,x+Math.cos(angle)*r,y+sign*Math.sin(angle)*r*.43);
+          }
+          const at=x+sign*r*.45;
+          air.lineStyle(3,color,a).lineBetween(at-d*34,y-17,at+d*20,y-86-58*t);
+          air.lineStyle(1.5,0xfff0bf,a).lineBetween(at-d*29,y-12,at+d*24,y-78-54*t);
+        }
+      }
     }
     this.bodyInk?.draw(this.ink,this.ground,dt,this.settings);
     if(this.settings.effects)this.strikes?.draw(this.scene,this.ink,this.ground,frame,visualDt,this.settings.reducedFlash);

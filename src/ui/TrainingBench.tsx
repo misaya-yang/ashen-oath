@@ -11,7 +11,7 @@ export function TrainingBench({report}:{report:TrainingReport}){
     fontSize:12,lineHeight:1.45,pointerEvents:'auto',zIndex:40,backdropFilter:'blur(4px)',
   }}>
     <div style={{display:'flex',justifyContent:'space-between',alignItems:'baseline',marginBottom:6}}>
-      <strong style={{color:'#f6d28b',fontSize:13}}>修炼场 · 20s 打桩</strong>
+      <strong style={{color:'#f6d28b',fontSize:13}}>{runtime.openStudy?'试招':'实装 · '+runtime.campaign?.state.level+' 级'} · 20s</strong>
       <span style={{fontVariantNumeric:'tabular-nums',color:report.finished?'#fbbf24':'#e5c393'}}>
         {report.finished?'结算':report.running?left.toFixed(1)+' s':'首击计时'}
       </span>

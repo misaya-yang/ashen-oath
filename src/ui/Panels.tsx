@@ -8,8 +8,8 @@ import {useState,type CSSProperties} from 'react';
 import {Gear,WorkshopBanner} from './Gear';
 import {ProfessionBook} from './ProfessionBook';
 import {VolumeControl} from './VolumeControl';
-import {ProfessionSelect,bust} from './ProfessionSelect';
-import {isProfession} from '../domain/professionBars';
+import {Company} from './Company';
+import {bust} from './ProfessionSelect';
 import {PROFESSIONS} from '../data/professions';
 import {content} from '../data/content';
 import type {ForgeKind} from '../domain/types';
@@ -22,9 +22,7 @@ import {SkillEffectsSettings} from './SkillEffectsSettings';
 import {districtDesk,forgeSpecialties,townForgeBonus,townResidentName} from '../data/districtDesks';
 import {downloadSaveFile} from '../save/backup';
 import {AFFINITY_GIFTS,AFFINITY_THRESHOLDS,affinityLevel,PROFESSION_GREETINGS,REGIONAL_PACKS,stanceTally,TOWN_MEALS,findTownMeal} from '../data/townLife';
-import {ASSIST_SKILLS} from '../data/assistSkills';
 import {ACHIEVEMENT_TITLES} from '../data/endgame';
-import type {ProfessionId} from '../data/professions';
 import {DistrictServicePanel} from './DistrictService';
 import {Lamplighter} from './Lamplighter';
 import './town-residents.css';
@@ -77,9 +75,9 @@ function PanelBody({panel,view}:{panel:Panel;view:UiState}){
  if(panel.kind==='skills'&&view.campaign?.profession)
   return <Modal title="职业招式" wide><ProfessionBook id={view.campaign.profession}/></Modal>;
  if(panel.kind==='skills')return <Modal title={panel.subject==='retry-prep'?'重试前整备':'技能传承'} wide><Skills retryPrep={panel.subject==='retry-prep'}/></Modal>;
- const title={pause:'火光稍歇',inventory:'行囊与装备',dialogue:panel.subject===CREW?'驿路来客':panel.subject==='board'?'公会委托':panel.subject==='xiaohe'?'小禾 · 巡夜灯童':districtDesk(view.campaign?.town??'',panel.subject??'')?.name||content.npcs[panel.subject||'']?.name||'城镇',journal:'旅途手记',shop:'整备与交易',help:'行路须知',lore:'无王之书',ending:'环心的选择',route:'本次远征',classes:'切换职业','confirm-new':'新的旅程'}[panel.kind];
+ const title={pause:'火光稍歇',inventory:'行囊与装备',dialogue:panel.subject===CREW?'驿路来客':panel.subject==='board'?'公会委托':panel.subject==='xiaohe'?'小禾 · 巡夜灯童':districtDesk(view.campaign?.town??'',panel.subject??'')?.name||content.npcs[panel.subject||'']?.name||'城镇',journal:'旅途手记',shop:'整备与交易',help:'行路须知',lore:'无王之书',ending:'环心的选择',route:'本次远征',classes:'余火誓团','confirm-new':'新的旅程'}[panel.kind];
  return <Modal title={title} wide={['inventory','dialogue','journal','lore','shop','route','ending','classes'].includes(panel.kind)}>
-  {panel.kind==='pause'?<Pause view={view}/>:panel.kind==='inventory'?<Inventory view={view}/>:panel.kind==='dialogue'?<Dialogue id={panel.subject||'keeper'} view={view}/>:panel.kind==='shop'?<Shop id={panel.subject||'merchant'} view={view}/>:panel.kind==='journal'?<Journal view={view}/>:panel.kind==='help'?<Help view={view}/>:panel.kind==='lore'?<Lore view={view}/>:panel.kind==='ending'?<Ending view={view}/>:panel.kind==='route'?<Route view={view}/>:panel.kind==='classes'?<Classes view={view}/>:null}
+  {panel.kind==='pause'?<Pause view={view}/>:panel.kind==='inventory'?<Inventory view={view}/>:panel.kind==='dialogue'?<Dialogue id={panel.subject||'keeper'} view={view}/>:panel.kind==='shop'?<Shop id={panel.subject||'merchant'} view={view}/>:panel.kind==='journal'?<Journal view={view}/>:panel.kind==='help'?<Help view={view}/>:panel.kind==='lore'?<Lore view={view}/>:panel.kind==='ending'?<Ending view={view}/>:panel.kind==='route'?<Route view={view}/>:panel.kind==='classes'?<Company/>:null}
  </Modal>;
 }
 function Pause({view}:{view:UiState}){
@@ -102,8 +100,10 @@ function Pause({view}:{view:UiState}){
    <button className="primary" onClick={()=>runtime.closePanel()}>继续旅途 <kbd>Esc</kbd></button>{rootTrial&&<button type="button" className="root-trial-exit" data-root-trial="pause" onClick={()=>runtime.retreat('root-imprint-trial')}>结束试印 · 保留收获</button>}<div className="menu-grid"><button onClick={()=>runtime.openPanel('journal')}>委托手记</button>
     <button onClick={()=>runtime.openPanel('lore')}>世界与人物</button>
     <button onClick={()=>runtime.openPanel('help')}>操作与连招</button>
-    <button onClick={()=>runtime.openPanel('skills')}>技能传承</button></div>
-   {view.training?<div className="menu-grid"><button onClick={()=>runtime.equipPracticeDrill()}>装配连段练习</button>
+    <button onClick={()=>runtime.openPanel('skills')}>技能传承</button>
+    {!view.training&&!run&&<><button data-company onClick={()=>runtime.openPanel('classes')}>誓团 · 配对</button>
+    <button data-owned onClick={()=>runtime.trainEquipped()}>实装测伤</button></>}</div>
+   {view.training?<div className="menu-grid">{runtime.openStudy&&<button onClick={()=>runtime.equipPracticeDrill()}>装配连段练习</button>}
     <button onClick={()=>runtime.leaveTraining()}>离开演武场</button></div>:view.campaign?.route==='dungeon'?<button onClick={()=>runtime.retreat()}>结束远征 · 保留已获物品</button>:<button onClick={()=>runtime.startTraining(c.state.classId,false,c.state.profession)}>前往独立演武场</button>}{lightChain&&<button type="button" data-light-chain-practice="" onClick={()=>runtime.startLightChainPractice()}>检验六段轻击</button>}<button className="text-button" onClick={()=>runtime.quit()}>保存并返回标题</button>
    <div className="pause-backup"><button type="button" className="text-button" onClick={()=>{downloadSaveFile(c.state);runtime.toast('已导出存档 JSON');}}>导出存档备份</button><label className="text-button backup-entry">导入存档备份<input type="file" accept="application/json" aria-label="导入存档备份" onChange={e=>{const f=e.target.files?.[0];if(f)f.text().then(t=>runtime.importSave(t));}}/></label></div>
    <small className="muted" data-pause-build={runningBuild}>当前构建 {runningBuild}</small>
@@ -126,7 +126,7 @@ function Pause({view}:{view:UiState}){
  </div>;
 }
 function Inventory({view}:{view:UiState}){
- const c=runtime.campaign!,s=view.campaign!,b=c.currentBook(),load=c.getLoadout(view.training);
+ const c=runtime.campaign!,s=view.campaign!,b=c.currentBook(),load=c.getLoadout(runtime.openStudy);
  const [filter,setFilter]=useState('all');
  const imprint=!view.training&&earnedRootImprint(s),activeImprint=imprint?equippedImprintTip(s,runtime.input):null;
  const equipment=[b.weapon,s.equipment.armor,s.equipment.charm];
@@ -289,7 +289,7 @@ function Dialogue({id,view}:{id:string;view:UiState}){
     {destination&&<button className="primary" data-chapter-travel={destination.id} onClick={()=>runtime.followChapter(destination.id)}>前往{content.towns[destination.town].name} · 找{townResidentName(destination.town,destination.host)}</button>}
     {n.shop&&<button onClick={()=>runtime.openPanel('shop',id)}>{id==='smith'?'锻造与装备':'交易'}</button>}
     {id==='smith'&&<button className="primary" onClick={()=>runtime.openPanel('gear')}>打开契印锻造工坊</button>}
-    {id==='mentor'&&<><button onClick={()=>runtime.openPanel('skills')}>研习传承</button><button onClick={()=>runtime.openPanel('classes')}>切换职业</button><button onClick={()=>runtime.startTraining(s.classId,false,s.profession)}>独立演武场</button><div style={{width:'100%',marginTop:6,fontSize:12}}><label style={{color:'#fde68a',display:'block',marginBottom:2}}>传火援护伙伴（战中按 {keyboardLabel('assist',runtime.input)}，25s 冷却）</label><select value={s.assistJob??''} onChange={e=>runtime.act(()=>c.setAssistJob((e.target.value||null) as ProfessionId|null),e.target.value?'已指定援护伙伴':'已解除援护')} style={{width:'100%',fontSize:12,padding:'4px 6px'}}><option value="">暂不指定</option>{(Object.keys(ASSIST_SKILLS) as ProfessionId[]).filter(j=>j!==s.profession).map(j=><option key={j} value={j}>{PROFESSIONS[j].name} · {ASSIST_SKILLS[j].name}</option>)}</select></div></>}
+    {id==='mentor'&&<><button onClick={()=>runtime.openPanel('skills')}>研习传承</button><button onClick={()=>runtime.openPanel('classes')}>余火誓团 · 换人和援护</button><button onClick={()=>runtime.startTraining(s.classId,false,s.profession)}>独立演武场</button></>}
     {id==='keeper'&&<button onClick={()=>runtime.openPanel('lore')}>无王之书</button>}
     {id==='keeper'&&c.missionStatus('q6')==='complete'&&<button className="primary" onClick={()=>runtime.openPanel('ending')}>{s.ending?'回看结局':'走向环心'}</button>}
     {id==='wanderer'&&<button disabled={!!s.claims.names||!n.sideQuest?.requires.every(v=>s.defeated.includes(v))} onClick={()=>runtime.act(()=>c.claimNames(),'那些名字被留在了册页上。')}>交还寻名册</button>}
@@ -334,12 +334,6 @@ function Ending({view}:{view:UiState}){
    onConfirm={id=>runtime.act(()=>c.chooseEnding(id))}/>}
  </div>;
 }
-function Classes({view}:{view:UiState}){
- const c=runtime.campaign!,s=view.campaign!;
- return <ProfessionSelect selected={s.profession??s.classId} onSelect={id=>{
-  if(isProfession(id)?c.switchProfession(id):c.switchClass(id))runtime.route();
- }}/>;
-}
 function Route({view}:{view:UiState}){
  const c=runtime.campaign!,d=c.currentDungeon(),run=view.campaign?.run;if(!d||!run)return <p>城镇中可按 Tab 选择远征。</p>;
  return <div className="route-content"><h2>{d.name}</h2><p>{d.hook}</p><div className="room-route">{d.rooms.map(r=><article key={r.key} className={r.key===run.room?'selected':run.visited.includes(r.key)?'visited':''}><span>{r.key===run.room?'当前位置':run.visited.includes(r.key)?'已到访':r.optional?'可选支路':'未到访'}</span><h3>{r.name}</h3><p>{r.chief?'执誓者据守':r.feature}</p><small>{r.exits.length?'通往 '+r.exits.map(k=>d.rooms.find(v=>v.key===k)?.name).join(' / '):'远征终点'}</small></article>)}</div><p className="muted">清理敌人并完成房间目标后，走进亮起的门自动前进。岔路由你选择，靠近出口也可按 E。</p></div>;
@@ -360,7 +354,7 @@ function Help({view}:{view:UiState}){
  const key=(c:KeyboardControl)=>keyboardLabel(c,runtime.input),light=key('light'),jump=key('jump');
  const state=view.campaign,done=state?.tutorial||[],hero=state?.classId,job=state?.profession;
  const route=job?combatRouteGuide[job]:hero==='mage'?combatRouteGuide.mage:null;
- const loadout=route&&runtime.campaign?.getLoadout(view.training);
+ const loadout=route&&runtime.campaign?.getLoadout(runtime.openStudy);
  const routeKeys=route&&loadout?routeGuideKeys(route,loadout,runtime.input):[];
  const book=state?.books.mage,needle=!job&&hero==='mage'&&book?boundSkillKey(book,'rime_bolt',runtime.input):null;
  const spark=!job&&hero==='mage'&&book?boundSkillKey(book,'spark_chain',runtime.input):null;

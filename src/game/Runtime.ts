@@ -49,6 +49,8 @@ class Runtime {
  combatPreloads:readonly string[]=[];
  resultChime?:(kind:RewardChime)=>void;
  sceneName='Boot';training=false;practiceDrill=false;practiceLightChain=false;transitioning=false;isVaultSession=false;
+ private equippedPractice=false;
+ get openStudy(){return this.training&&!this.equippedPractice;}
  private returnCampaign:Campaign|null=null;
  private pendingTitleSave?:{scene:string;commit:()=>void};
  private transferTimer?:ReturnType<typeof setTimeout>;
@@ -158,7 +160,7 @@ class Runtime {
   // a genuine locked/open change is compared against the previous display.
   this.view={...this.view,interaction:value?{...value}:null};this.publish();
  }
- private useCampaign(campaign:Campaign){this.unsubscribeCampaign?.();this.campaign=campaign;this.unsubscribeCampaign=campaign.subscribe(()=>{this.combat?.applyLoadout(campaign.getLoadout(this.training));this.publish();});this.publish();}
+ private useCampaign(campaign:Campaign){this.unsubscribeCampaign?.();this.campaign=campaign;this.unsubscribeCampaign=campaign.subscribe(()=>{this.combat?.applyLoadout(campaign.getLoadout(this.openStudy));this.publish();});this.publish();}
  start(classId:ClassId,difficulty:Difficulty,profession?:ProfessionId){
   if(this.transitioning||this.view.screen!=='title')return;
   this.training=false;this.isVaultSession=false;this.returnCampaign=null;
@@ -312,9 +314,18 @@ class Runtime {
   this.view.panels=[];
   if(throughDoor)this.input?.clearRoomActions();else this.input?.clear();
  }
- act(operation:()=>boolean|void,success?:string){const result=operation();if(result===false){this.toast('条件尚未满足，请查看所需等级、物品或任务。');return false;}this.combat?.applyLoadout(this.campaign!.getLoadout(this.training));this.sceneBridge?.refresh?.();if(success)this.toast(success);this.publish();return true;}
+ act(operation:()=>boolean|void,success?:string){const result=operation();if(result===false){this.toast('条件尚未满足，请查看所需等级、物品或任务。');return false;}this.combat?.applyLoadout(this.campaign!.getLoadout(this.openStudy));this.sceneBridge?.refresh?.();if(success)this.toast(success);this.publish();return true;}
  cast(slot:number){const control=skillControls[slot];if(control)this.input?.trigger(control);}
  heal(){this.input?.trigger('heal');}
+ trainEquipped(){
+  const c=this.campaign;
+  if(this.training||this.transitioning||!c||c.state.route!=='town')return;
+  this.sceneBridge?.checkpoint();
+  this.returnCampaign=c;
+  const rehearsal=new Campaign(structuredClone(c.state),null);
+  this.training=true;this.equippedPractice=true;this.practiceDrill=false;this.practiceLightChain=false;
+  this.useCampaign(rehearsal);this.clearPanels();this.view.screen='play';this.navigate('Training');
+ }
  startTraining(classId:ClassId,lightChain=false,profession?:ProfessionId){
   if(this.transitioning)return;
   this.sceneBridge?.checkpoint();this.returnCampaign=this.view.screen==='title'?null:this.campaign;
@@ -334,7 +345,7 @@ class Runtime {
    practice.state.settings={...this.returnCampaign.state.settings};
    practice.state.skillRunes=structuredClone(this.returnCampaign.state.skillRunes);
   }
-  prepareTrainingBook(book,classId,from);
+  this.equippedPractice=false;prepareTrainingBook(book,classId,from);
   this.training=true;this.practiceDrill=false;this.practiceLightChain=lightChain&&classId==='swordsman';this.useCampaign(practice);this.clearPanels();this.view.screen='play';this.navigate('Training');
  }
  startLightChainPractice():boolean{
@@ -345,7 +356,7 @@ class Runtime {
   this.practiceDrill=false;this.practiceLightChain=true;this.sceneBridge.reset();return true;
  }
  equipPracticeDrill(){
-  const c=this.campaign;if(!this.training||!c)return false;
+  const c=this.campaign;if(!this.openStudy||!c)return false;
   const book=c.currentBook(),moves=c.state.classId==='swordsman'
     ?['cinder_slash','sky_break','grave_dive','reed_wave','ashen_step','oath_wake']
     :['cinder_bolt','rime_bolt','spark_chain','winter_well','meridian','falling_sun'];

@@ -1,3 +1,5 @@
+import {CrossLane} from './CrossLane';
+import {company} from '../../data/company';
 import {ContactLinks,buildKey} from './ContactLinks';
 import {GEAR_SET_IDS} from '../../data/gearConfig';
 import type {Relief} from '../../domain/homecoming';
@@ -13,7 +15,7 @@ import {bloodMoonMove,combatBalance} from '../../data/combatBalance';
 import {auxiliaryArts,auxiliaryStart,closeFollowArt} from '../../data/auxiliaryArts';
 import {manualProfessionSkill, professionMovementMove, professionChargeProfiles, professionChargedArts, PROFESSIONS, PROFESSION_RULES} from '../../data/professions';
 import {isBodyArt, isSecondAwakening, LEGACY_SLOT_COMMANDS} from '../../data/advancedArts';
-import {ASSIST_COOLDOWN, ASSIST_SKILLS} from '../../data/assistSkills';
+import {ASSIST_COOLDOWN, partners} from '../../data/assistSkills';
 import {BodyArtRunner} from './BodyArts';
 import {TrainingMeter} from './TrainingMeter';
 import {canPayProfessionArt, professionAwakeningStrike, professionDamage, professionIncoming, professionLeech, reactToElement} from './ProfessionCombat';
@@ -38,7 +40,7 @@ const dashCuts=[{start:.005/.245-.00001,end:.24},{start:.095/.245-.00001,end:.65
 interface FrostState {layers:Map<number,number>;skillMark:number}
 interface Command {follow?:FollowChoice;reprise?:Action;kind:Intent;x:number;y:number;slot:number|null;manualSkill?:string;manualBloodMoon?:true;left:number;padEpoch?:number;released?:boolean;pressed?:boolean;lightPress?:number; sprint?:true;afterMirrorCatch?:Action;afterRearGuard?:ActorViewState}
 const pauseBuffs=new Set(['cleanStep','guard','guardCatch','riposte','dodgeDraw','wardTime','chase','armor','parryImprint','stealth','professionFury','professionBlessing','shadowVeil']);
-const temporaryTimers=['linkWindow','setPulse','pairPulse','hearthWindow','castFade','ensnared','fullFlash','fullRelease','counterFlash','bodySlam','bodyBeat','opening','cleanStep','burn','down','stand','guard','guardCatch','riposte','dodgeDraw','launchGuard','wardTime','staminaDelay','manaDelay','chase','turn','land','armor','breakGuard','guardRecoil','heavyRecoil','parryImprint','frontalBreak','skyLift','foregroundRead','bossCollapse','entering','stealth','professionFury','professionBlessing','reactionMarkTime','shadowVeil','pickupHaste','wallBounced'];
+const temporaryTimers=['crossReady','crossRest','crossReply','partnerBeat','linkWindow','setPulse','pairPulse','hearthWindow','castFade','ensnared','fullFlash','fullRelease','counterFlash','bodySlam','bodyBeat','opening','cleanStep','burn','down','stand','guard','guardCatch','riposte','dodgeDraw','launchGuard','wardTime','staminaDelay','manaDelay','chase','turn','land','armor','breakGuard','guardRecoil','heavyRecoil','parryImprint','frontalBreak','skyLift','foregroundRead','bossCollapse','entering','stealth','professionFury','professionBlessing','reactionMarkTime','shadowVeil','pickupHaste','wallBounced'];
 function makeArt(id:string,name:string,effect:string,element:string,details:Partial<SkillDefinition>):SkillDefinition{
   return {id,name,effect,element,classId:'mage',kind:'active',description:'',branch:'基础',level:1,cost:0,maxRank:1,...details};
 }
@@ -68,6 +70,7 @@ export class CombatSystem implements CombatPort,Arena {
   private autoExecute=false;
   setAutoExecute(value:boolean){this.autoExecute=value;}
   private links=new ContactLinks();
+  private crossing=new CrossLane();
   private readonly weaveRhythm=new ArtWeaveRhythm();
   private readonly classFollows=new ClassFollows();
   private readonly bodyArts=new BodyArtRunner();
@@ -298,10 +301,12 @@ export class CombatSystem implements CombatPort,Arena {
   triggerAssist():boolean{
     const p=this.player,job=this.book.assistJob;
     if(this.stopped||p.dead||!job||(p.cooldowns.assist||0)>0)return false;
-    const spec=ASSIST_SKILLS[job];
+    const spec=partners[job];
     if(!spec)return false;
-    p.cooldowns.assist=ASSIST_COOLDOWN;
-    const cx=clamp(p.x+p.dir*145,60,this.width-60),cy=p.y;
+    const reply=this.crossing.answer(p);
+    p.cooldowns.assist=ASSIST_COOLDOWN-(reply?8:0);
+    p.statuses.partnerBeat=.86;
+    const cx=reply?.x??clamp(p.x+p.dir*145,60,this.width-60),cy=reply?.y??p.y;
     if(spec.pull){
       for(const e of this.enemies){
         if(e.dead||e.boss||e.statuses.entering>0)continue;
@@ -316,9 +321,9 @@ export class CombatSystem implements CombatPort,Arena {
     }
     this.emit('zone',{actorId:p.uid,moveId:'assist-'+job,kind:'assist-'+job,phase:'burst',x:cx,y:cy,z:0,radius:spec.radius,dir:p.dir,element:spec.element,color:spec.color,text:'援护 · '+spec.name});
     this.emit('shake',{...foot(p),actorId:p.uid,dir:p.dir,amount:9,duration:.22});
-    this.emit('message',{x:cx,y:cy,z:40,actorId:p.uid,kind:'assist',text:`传火援护 · ${PROFESSIONS[job].name}「${spec.name}」`});
+    this.emit('message',{x:cx,y:cy,z:40,actorId:p.uid,kind:'assist',text:`${reply?'截锋合击':'传火援护'} · ${company[job].name}「${spec.name}」`});
     this.fx.radial(cx,cy,spec.radius,190,{attacker:p,move:'assist-'+job,dir:p.dir,element:spec.element,
-      amount:this.book.stats.attack*spec.power,poise:spec.poise,heavy:true,secondary:true,
+      amount:this.book.stats.attack*spec.power,poise:spec.poise+(reply?22:0),heavy:true,secondary:true,
       crowdControl:!!spec.freeze||!!spec.pull,onHit:spec.freeze?(t)=>{if(!t.boss)t.statuses.frozen=Math.max(t.statuses.frozen||0,spec.freeze!);else t.statuses.slow=Math.max(t.statuses.slow||0,spec.freeze!);}:spec.vuln?(t)=>{t.statuses.ignited=Math.max(t.statuses.ignited||0,spec.vuln!);}:undefined});
     return true;
   }
@@ -728,7 +733,10 @@ export class CombatSystem implements CombatPort,Arena {
       for(const queued of this.pending)queued.left-=dt;
       this.pending=this.pending.filter(queued=>queued.left>=-.00001);
     }else this.advanceHeldLight();
-    this.playerStep(dt);this.foes.update(dt,this.time);this.fx.update(dt);this.roomPressure?.tick(dt);
+    const oldDepth=p.y;
+    this.playerStep(dt);
+    this.crossing.track(p,this.enemies,oldDepth,this.intent.y,this.time);
+    this.foes.update(dt,this.time);this.fx.update(dt);this.roomPressure?.tick(dt);
     for(const a of this.enemies){
       if(a.dead)continue;
       const burning=this.burns.get(a.uid);
@@ -1390,7 +1398,7 @@ export class CombatSystem implements CombatPort,Arena {
     const furySpeed=p.profession==='priest'?1+PROFESSION_RULES.fury.maxSpeed*(1-p.hp/p.maxHp):1;
     const haste=p.statuses.pickupHaste>0?1.18:1;
     const debuff=p.statuses.slow>0?1-Math.min(.45,p.statuses.slowPower||0):1;
-    const peaceful=!this.config.training&&!this.foes.pendingWaves&&!this.enemies.some(e=>!e.dead);
+    const peaceful=!this.foes.pendingWaves&&!this.enemies.some(e=>!e.dead);
     let speed=this.book.stats.speed*(1+this.style.speed)*furySpeed*haste*debuff*(frame.running?1.52:1)*(peaceful?1.32:1)*(bloodMoon?BLOOD_MOON.moveSpeedMultiplier:1);
     if(a){
       const m=a.motion,before=a.age;
@@ -1728,7 +1736,7 @@ export class CombatSystem implements CombatPort,Arena {
       p.statuses.parryImprint=this.book.passives.rootImprintCounter?DEFENSE.parryOpening:0;
       this.parryImprintSource=undefined;
       this.end('parry');this.foes.interrupt(h.attacker);h.attacker.stagger=DEFENSE.parryStagger[h.attacker.boss?'boss':h.attacker.elite?'elite':'grunt'];h.attacker.statuses.opening=h.attacker.stagger;
-      if(h.move==='rootwarden-0'&&h.attacker.uid==='chief/chief'&&!this.config.training){
+      if(h.move==='rootwarden-0'&&h.attacker.uid==='chief/chief'){
         // Author the body on the contact sample, before fixed-step hitstop.
         // Start with the visible recoil, not the hurt sheet's idle-like lead.
         pose(h.attacker,'hurt');h.attacker.poseTime=.05;
@@ -1847,6 +1855,8 @@ export class CombatSystem implements CombatPort,Arena {
       damage=this.foes.field.absorb(target,damage);
       if(counterHit&&target.statuses.shellCharge>0)poiseDamage=Math.max(poiseDamage,target.poise);
     }
+    const cross=direct&&!shielded&&target.hp>floor&&h.sourceAction&&this.crossing.confirm(p,target,h.sourceAction);
+    if(cross)poiseDamage+=24;
     const accent=direct&&!shielded&&target.hp>floor?this.links.land(this,this.time,this.book,this.library,target,h,
       {paid:paidSkill,back:backAttack,counter:counterHit,crit}):undefined;
     if(accent){
@@ -1905,19 +1915,23 @@ export class CombatSystem implements CombatPort,Arena {
     // gameplay event classification does not depend on these tuning values.
     const rush=direct&&!blocked&&(h.move==='guardian_ram'||h.move==='priest_shoulder');
     const volley=outgoing&&h.secondary&&h.sourceAction?.spell?.ultimate&&h.move===h.sourceAction.motion.id;
+    const stage=h.sourceAction?.normalStage;
+    const accentTap=enemy&&direct&&!blocked&&physicalImpact==='tap'&&stage&&stage>=2&&p.profession&&p.classId==='swordsman';
     const base=rush?'heavy':impactLevel(h.move,blocked?'guard':physicalImpact,enemy);
     const broke=exhausted&&(!blocked||target.hp>0);
-    const feelKey=broke&&hitFeel.break.stopFrames>=hitFeel[base].stopFrames?'break':base;
+    const feelKey=broke&&hitFeel.break.stopFrames>=hitFeel[base].stopFrames?'break':accentTap?'light_mid':base;
     const feel=hitFeel[feelKey];
+    const displacement=accentTap&&!broke?hitFeel[base]:feel;
     const finisherDown=swordBody&&!target.elite&&!target.boss&&h.move==='ground_6';
     // The Priest turns the second chain pass inward and lifts almost in place.
     // Carry the actual body into the falling hammer's own pocket, not forward.
     const chainPull=impact!=='guard'&&h.move==='priest_normal_2'&&!target.boss&&!target.elite&&!(target.statuses.anchor>0);
     const rise=impact!=='guard'&&h.move==='priest_normal_3';
-    const kick=h.dir*knockbackVelocity(rush?(h.move==='guardian_ram'?126:95):chainPull?-13:rise?2:finisherDown?(hitFeel.finisher.knockbackPx??0):(feel.knockbackPx??0),STEP,!!target.elite);
+    const kick=h.dir*knockbackVelocity(rush?(h.move==='guardian_ram'?126:95):chainPull?-13:rise?2:finisherDown?(hitFeel.finisher.knockbackPx??0):(displacement.knockbackPx??0),STEP,!!target.elite);
     const point=h.point??{x:target.x,y:target.y,z:target.z+57};
     const contact:NonNullable<CombatEvent['data']>={secondary:!!h.secondary,targetVisual:target.visualId,opening,blocked,impact,feel:feelKey,material:def?.material??'flesh'};
     if(outgoing)Object.assign(contact,{counterHit,backAttack,crit,otg,shatter,shock,executionFinale:!!h.sourceAction?.executionFinale});
+    if(cross)contact.crossLane=true;
     if(accent?.link)contact.link=accent.link;
     if(accent?.set)contact.resonance=accent.set;
     if(direct&&h.sourceAction?.normalStage!==undefined)contact.normalStage=h.sourceAction.normalStage;
@@ -2073,7 +2087,9 @@ export class CombatSystem implements CombatPort,Arena {
       if(!h.secondary){
         if(basicMagic&&!(p.cooldowns['focus-'+h.move]>0)){
           p.cooldowns['focus-'+h.move]=.27;p.mana=Math.min(p.maxMana,p.mana+5+passive(this.book,'focus'));
-          this.marks.add(h.element);p.statuses.marks=this.marks.size;
+          if(h.element==='fire'||h.element==='lightning'||h.element==='frost'||h.element==='ice')
+            this.marks.add(h.element==='ice'?'frost':h.element);
+          p.statuses.marks=this.marks.size;
         }
         const action=this.current;
         // Guard contact keeps its chip, tempo and sword Qi. Only a real hit
@@ -2086,7 +2102,7 @@ export class CombatSystem implements CombatPort,Arena {
           const spec=RECAST_SPECS[h.move];
           this.recast={skillId:h.move,until:this.time+spec.window,label:spec.label,kind:spec.kind,element:h.element,dir:h.dir,power:spec.power};
         }
-        if(action&&action.motion.id===h.move&&action.motion.blade&&this.book.classId==='swordsman'&&action.hitIds.size===0)p.statuses.swordQi=Math.min(3,(p.statuses.swordQi||0)+1);
+        if(action&&action.motion.id===h.move&&action.motion.blade&&this.book.classId==='swordsman'&&!p.profession&&action.hitIds.size===0)p.statuses.swordQi=Math.min(3,(p.statuses.swordQi||0)+1);
       }
     }else{
       if(h.slow&&!h.secondary)this.applyFrost(p,Math.min(.45,h.slow),false);
@@ -2138,7 +2154,7 @@ export class CombatSystem implements CombatPort,Arena {
       // punish within the enemy’s authored opening; a travelling skill cannot claim
       // that accent again as it brushes the rest of the group.
       const majorBreak=broke&&(canCollapse||opening&&!h.secondary&&!repeats);
-      const timeline=broke&&!majorBreak?hitFeel[base]:feel;
+      const timeline=(accentTap||broke)&&!majorBreak?hitFeel[base]:feel;
       const contactStop=repeats?Math.max(hitFeelRules.repeatStopFrames,majorBreak?hitFeel.break.stopFrames:0):timeline.stopFrames;
       const clearanceStop=roomClear?hitFeel.room_clear.stopFrames:0;
       const roomClimax=clearanceStop>contactStop;
@@ -2227,7 +2243,8 @@ export class CombatSystem implements CombatPort,Arena {
     }
   }
   private clearLinks(){
-    this.links=new ContactLinks();
+    this.links=new ContactLinks();this.crossing=new CrossLane();
+    this.player.statuses.crossReady=this.player.statuses.crossReply=this.player.statuses.partnerBeat=0;
     const s=this.player.statuses;
     s.linkWindow=s.linkCount=s.setPulse=s.pairPulse=s.hearthWindow=0;
   }

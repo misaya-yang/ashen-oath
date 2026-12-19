@@ -418,6 +418,12 @@ export class Soundscape{
       if(swallowOutbound?.has(event.time)&&event.type==='zone'&&event.phase==='pulse'
         &&event.actorId==='player'&&event.moveId==='swallow_blades'&&event.kind==='blades')continue;
       const e=event;
+      if(e.type==='zone'&&e.kind?.startsWith('assist-')){
+        this.rustle(1850,170,.17,.22,1.24,(e.dir??1)*.35);
+        this.note(194,53,.19,.17,'sine');
+        this.note(440,660,.17,.043,'triangle',.055);
+      }
+      if(e.type==='hit'&&e.data?.crossLane)this.note(640,1120,.135,.07,'triangle');
       if(e.type==='hit'&&e.actorId==='player'&&e.data?.link){
         if(e.actorClass==='priest'||e.actorClass==='guardian'){
           this.note(e.actorClass==='priest'?138:176,45,.22,.13,'sine');

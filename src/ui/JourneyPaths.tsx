@@ -1,3 +1,4 @@
+import {company} from '../data/company';
 import {useId,useState,type CSSProperties,type KeyboardEvent,type Ref} from 'react';
 import {auxiliaryArts,auxiliaryStart} from '../data/auxiliaryArts';
 import {content} from '../data/content';
@@ -125,9 +126,9 @@ function ClassProfile({id,entry,native}:{id:PathId;entry:Entry;native:boolean}){
   <PathPortrait id={id}/>
   <div className="muster-dossier">
    <div className="muster-caption">
-    <small><PathMark id={id}/>{info.style}</small>
+    <small><PathMark id={id}/>{company[id].name}　·　{info.style}</small>
     <h3>{info.name}</h3>
-    <p>{info.description}</p>
+    <p>{company[id].vow}</p>
    </div>
    <ArtPreview entry={entry} key={id} moves={moves} defaultSlot={practice?0:info.pair[0]} native={native}/>
    <aside className="muster-route">

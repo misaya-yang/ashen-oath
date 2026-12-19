@@ -1,0 +1,28 @@
+.company {--trim:#c4995c;--light:#ffdeb0; font-family:Ashen,serif}
+.company-stage {position:relative;isolation:isolate;background:radial-gradient(ellipse at 20% 62%,#7f512a56,transparent 57%),#0e141e;overflow:hidden;border-bottom:1px solid #967946}
+.company-stage .muster-portrait {position:absolute;inset:0 37% 0 0;width:auto;height:100%;mask-image:linear-gradient(90deg,black 55%,transparent);z-index:-1}
+.company-stage article {padding:22px 24px 22px 51%;color:var(--light)}
+.company-stage h2 {margin:6px 0;font:500 44px/1.15 Ashen,serif;letter-spacing:.14em}
+.company-stage h4 {font-size:18px;color:#fac684;border-top:1px solid #c4995c5c;padding-top:14px;margin:14px 0 6px}
+.company-stage p {margin:5px 0;font-size:15px;line-height:1.6;color:#e3d9ca}
+.company-stage h4+p+p {font:13px/1.55 system-ui;color:#b9b6af}
+.company-stage article>div {display:flex;gap:10px;margin-top:15px}
+.company nav {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:8px}
+.company nav button {padding:6px 2px;display:grid;justify-items:center;gap:3px;background:#14181d;border:1px solid #bf925044;border-radius:1px}
+.company nav button[aria-pressed=true] {border-color:#f5c36e;background:linear-gradient(#80512659,#452916);box-shadow:inset 0 -2px #ecb467}
+.company nav img {height:58px;width:58px;object-fit:cover;border-radius:50%}
+.company nav small {color:#dbc090;font-size:12px}
+@media(max-width:740px){
+ .company-stage .muster-portrait {inset:0 0 auto;height:186px;mask-image:linear-gradient(black 50%,transparent)}
+ .company-stage article{padding:138px 13px 16px}
+ .company-stage h2{font-size:32px}
+ .company nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .company nav img{width:36px;height:36px}
+}
+.folio-row{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.folio-row select{padding:6px 9px;background:#121721;color:#efce99;border:1px solid #876f50;min-width:0}
+.assist-slot .partner-face{width:26px;height:26px;object-fit:cover;border-radius:50%;justify-self:center}
+.touch-hotbar .assist-slot .partner-face{width:22px;height:22px}
+.native-classes .modal.wide:has(.company){height:min(94dvh,850px);max-height:94dvh;width:min(96vw,980px)}
+.native-classes .modal:has(.company) .modal-body{padding:12px}
+.native-classes .company button{min-height:44px}

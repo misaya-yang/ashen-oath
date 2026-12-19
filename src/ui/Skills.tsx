@@ -14,7 +14,7 @@ import {boundSkillKey,liveSkillCooldown,mageRelayBindings,boundSkillKeys} from '
 
 export function Skills({retryPrep=false}:{retryPrep?:boolean}={}){
  const c=runtime.campaign!,s=c.state,b=c.currentBook(),mage=s.classId==='mage';
- const loadout=c.getLoadout(runtime.training),keys=boundSkillKeys(runtime.input),extra=auxiliaryArts(loadout);
+ const loadout=c.getLoadout(runtime.openStudy),keys=boundSkillKeys(runtime.input),extra=auxiliaryArts(loadout);
  const all=loadout.skillDefinitions;
  const lookup=(id:string)=>all.find(v=>v.id===id);
  const [filter,setFilter]=useState('全部'),[selected,setSelected]=useState(()=>{
@@ -107,7 +107,7 @@ export function Skills({retryPrep=false}:{retryPrep?:boolean}={}){
     {formal?<button className="primary learn-button" data-practice-return={skill.id} onClick={()=>runtime.leaveTraining(skill.id)}>回城查看此招</button>
      :<button className="primary learn-button" ref={learnSlot!==null&&canConfirm?confirmSlot:null}
        data-learn={skill.id} data-learn-slot={learnSlot===null?undefined:targetKey??undefined} disabled={!canConfirm}
-       onClick={learn}>{runtime.training?'演武中已开放':rank>=skill.maxRank?'传承圆满':
+       onClick={learn}>{runtime.training?(runtime.openStudy?'演武中已开放':'实装试打中'):rank>=skill.maxRank?'传承圆满':
         (rank?'升至 '+(rank+1)+' 阶':targetKey?'领悟并装入 '+targetKey:newActive?'领悟（暂不装槽）':'领悟')+' · '+(rank?1:skill.cost)+' 悟点'}</button>}
     {rank>0&&skill.kind==='active'?<div className="equip-keys" role="group" aria-label="装配技能至指定槽">
      <small role={intendedKey?'status':undefined}>{intendedKey?intendedKey+' 槽待装：选好招式，再点 '+intendedKey+' 确认。':bound?bound+' 槽已装 · 有招则互换':'未装槽 · 有招则卸下原招'}</small>
@@ -124,7 +124,7 @@ export function Skills({retryPrep=false}:{retryPrep?:boolean}={}){
      :intendedKey?<p className="muted" role="status">{intendedKey} 槽待装：{targetTaken?'槽位已被占用，请重新选择。':learnSlot!==null&&canConfirm?'可直接领悟并装入。':'先选一招已学或可领悟的主动招式。'}</p>:null}
    </aside>
   </div>
-  <SkillRunesPanel campaign={c} training={runtime.training}/>
+  <SkillRunesPanel campaign={c} training={runtime.openStudy}/>
   <BookResetFooter campaign={c} training={runtime.training} retryRunId={retryPrep?s.result?.runId:undefined}/>
  </div>;
 }

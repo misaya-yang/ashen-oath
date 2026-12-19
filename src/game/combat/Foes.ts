@@ -150,7 +150,7 @@ export class Foes {
   }
   private keepsHollowShieldRecovery(a:ActorViewState,m:Attack):boolean{
     return m.spec.id==='rootguard-0'&&m.opening&&!m.landed&&!a.dead&&
-      a.uid.startsWith('hollow/')&&!this.config.training;
+      a.uid.startsWith('hollow/');
   }
   interrupt(a:ActorViewState,completed=false){
     const attack=this.attacks.get(a.uid);
@@ -177,7 +177,7 @@ export class Foes {
   reset(){this.field.reset();for(const a of this.attacks.values())a.active=false;this.attacks.clear();this.director.reset();this.footsteps=[];this.nextFootstep=0;this.nextWaveAt=undefined;this.arrivals=[];this.fallenCensers.clear();this.graphFights.clear();
     this.summons.clear();for(const [id,d] of this.defs)if(d.graph)this.createGraph(id,d.graph); }
   noteGroundThrustKill(a:ActorViewState){
-    if(!this.config.training&&a.definitionId==='censer'&&a.uid.startsWith('choir/'))
+    if(a.definitionId==='censer'&&a.uid.startsWith('choir/'))
       this.fallenCensers.add(a);
   }
   private resolveFallenCensers(){
@@ -349,7 +349,7 @@ export class Foes {
         // The trench and rib-bridge ice beasts keep their original travel
         // and the exact endpoints players see, without hits outside the tell.
         const namedIceLane=a.uid==='trench/mob1'||a.uid==='ribs/mob1';
-        const iceLane=spec.id==='icecharger-0'&&namedIceLane&&!this.config.training;
+        const iceLane=spec.id==='icecharger-0'&&namedIceLane;
         const laneEnd=iceLane?aim:bounded?clampLegacyWarningToRoomWall(start,aim,this.arena.width):undefined;
         const m:Attack={spec:rush?{...spec,active:rush.duration}:spec,age:0,start,target:aim,dir:a.dir,
           fired:false,contacts:new Set(),active:true,landed:false,opening:false,rush,laneEnd};
@@ -465,7 +465,7 @@ export class Foes {
   private kilnBowFront(a:ActorViewState,s:EnemyAttackSpec):number|undefined{
     // A held bow is not a long sword. The authored active edge is inside
     // 64 world units; a receiver can still overlap it with its actual body.
-    if(s.id==='cinderbow-1'&&a.uid==='kiln/mob1'&&!this.config.training)return 64+body(this.arena.player).x;
+    if(s.id==='cinderbow-1'&&a.uid==='kiln/mob1')return 64+body(this.arena.player).x;
     return undefined;
   }
   private mark(a:ActorViewState,m:Attack,tick:number){
@@ -481,12 +481,12 @@ export class Foes {
     // still at zero age. Don't erase the final live melee contact one step
     // early, nor paint the active warning before the attack is active.
     const bailiffBeam=s.id==='mute_bailiff-1';
-    const marketBoard=s.id==='bellpilgrim-1'&&a.uid==='market/mob0'&&!this.config.training;
+    const marketBoard=s.id==='bellpilgrim-1'&&a.uid==='market/mob0';
     // A still-interruptible Starseer must not flash or sound its locked impact.
-    const gateStarfall=s.id==='starseer-0'&&a.uid==='namegate/mob1'&&!this.config.training;
+    const gateStarfall=s.id==='starseer-0'&&a.uid==='namegate/mob1';
     // Herl's normal ground thrust follows the impact frame, not the
     // earlier mark clock. His distant thorn and separate rite keep theirs.
-    const herlSlam=s.id==='rootwarden-1'&&a.uid==='chief/chief'&&!this.config.training;
+    const herlSlam=s.id==='rootwarden-1'&&a.uid==='chief/chief';
     const birthBeat=m.rush||m.laneEnd||m.graph?.beat.wallRecovery||s.kind==='melee'||s.kind==='combo'||bailiffBeam||marketBoard||gateStarfall||herlSlam?tick:0;
     const aimed=s.kind==='slam',rad=s.radius??(aimed?DEFAULT_SLAM_RADIUS:s.kind==='ring'?s.range:Math.min(s.range,150));
     if(s.kind==='bolt'){
@@ -494,7 +494,7 @@ export class Foes {
       const aim={...m.target,z:58},speed=s.speed??410,count=s.projectiles??1,range=s.range+180;
       // The kiln's heavy ashbone cleaver can get in the way of an already
       // committed shot. Idle bodies are not portable shields in every room.
-      const kilnCover=s.id==='cinderbow-0'&&a.uid==='kiln/mob1'&&!this.config.training?{
+      const kilnCover=s.id==='cinderbow-0'&&a.uid==='kiln/mob1'?{
         targets:()=>this.arena.enemies.filter(e=>!e.dead&&e.uid.startsWith('kiln/')&&e.definitionId==='ashbone'
           &&e.action?.id==='ashbone-0'&&e.action.phase==='active'),
         entry:cleaverArrowEntry,
@@ -629,26 +629,26 @@ export class Foes {
           dx>=-28&&dx<=reach+17&&frontOverlap&&Math.abs(p.y-a.y)<=s.depth;
         // Keep the legacy travelling body, but don't hit beyond the announced cap.
         const cap=m.laneEnd??(s.id==='bellpilgrim-1'?m.target:undefined);
-        const summonedTideDive=s.id==='drownedglider-0'&&!this.config.training&&
+        const summonedTideDive=s.id==='drownedglider-0'&&
           !!a.statuses.temporary&&a.uid.startsWith('chief/chief-shade-')&&
           this.defs.get('chief/chief')?.id==='tidalwidow';
         const visible=(!cap||insideMarkedGroundLane(m.start,cap,p,s.depth))&&
           (!summonedTideDive||withinTideDiveTell(m.start,m.target,p));
         // Herl summons the same low hound silhouette as the path. Its
         // planted bite must not reach through a foot above the dog body.
-        const lowHound=s.id==='thornhound-0'||s.id==='thornhound-1'&&!this.config.training&&(
+        const lowHound=s.id==='thornhound-0'||s.id==='thornhound-1'&&(
           a.uid==='path/mob1'||a.statuses.temporary&&a.uid.startsWith('chief/chief-shade-')&&
           this.defs.get('chief/chief')?.id==='rootwarden');
         const top=lowHound||s.laneRush?a.z+body(a).height:115;
         // A descending moth doesn't leave an invisible upper hitbox behind.
         // Require full separation throughout the step; a crossing can hit.
-        const overScriptDive=dive&&a.uid==='script/mob2'&&!this.config.training&&
+        const overScriptDive=dive&&a.uid==='script/mob2'&&
           Math.min(p.previous.z,p.z)>Math.max(a.previous.z,a.z)+body(a).height;
         // The path's planted chop and these dragged cuts only swing forward.
         // Keep shoulder overlap and crossings, not the wholly trailing box.
         const forwardCleaver=a.uid==='path/mob0'&&(s.id==='ashbone-0'||s.id==='ashbone-1')||
           a.uid==='kiln/mob0'&&s.id==='ashbone-1';
-        const behindCleaver=forwardCleaver&&!this.config.training&&
+        const behindCleaver=forwardCleaver&&
           Math.max(dx,(p.previous.x-a.previous.x)*m.dir)<-body(p).x;
         if(!m.contacts.has(beat)&&contact&&visible&&!behindCleaver&&!overScriptDive&&p.z<top){
           m.contacts.add(beat);

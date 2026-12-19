@@ -2,7 +2,7 @@ import type {Element} from '../shared/types';
 import type {ProfessionId} from './professions';
 
 export interface AssistSkillDef {
-  job: ProfessionId;
+  job: ProfessionId|import('../shared/types').ClassId;
   name: string;
   summary: string;
   element: Element;
@@ -39,4 +39,11 @@ export const ASSIST_SKILLS: Record<ProfessionId, AssistSkillDef> = {
     job: 'elementalist', name: '霜雷星陨', summary: '元素魔导士降下双星裂爆，大范围冻结并触发落雷。',
     element: 'frost', color: '#67e8f9', power: 2.4, poise: 46, radius: 260, freeze: 2.4,
   },
+};
+
+// The two traveling founders can accompany the five recruits, too.
+export const partners:Record<AssistSkillDef['job'],AssistSkillDef>={
+  ...ASSIST_SKILLS,
+  swordsman:{job:'swordsman',name:'桥断潮回',summary:'横向斩落，削去架势并将散兵带回刃前。',element:'sword',color:'#ffae86',power:2.15,poise:76,radius:235,pull:.44},
+  mage:{job:'mage',name:'逆潮星轨',summary:'落霜减速，冰封小怪并留下短时护盾。',element:'frost',color:'#97dbff',power:1.8,poise:44,radius:242,freeze:1.4,shieldPct:.09},
 };

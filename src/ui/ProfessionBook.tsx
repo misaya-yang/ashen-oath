@@ -25,8 +25,9 @@ export function ProfessionBook({id}:{id:ProfessionId}){
   const c=runtime.campaign!,st=c.state,job=PROFESSIONS[id],keys=professionBar(st,id);
   const adv=advancedSkillsFor(id),passives=PROFESSION_PASSIVES[id];
   const allActives=[...job.skills,...adv];
-  const loadout=c.getLoadout(runtime.training),extra=auxiliaryArts(loadout);
+  const loadout=c.getLoadout(runtime.openStudy),extra=auxiliaryArts(loadout);
   const tags=job.baseClass==='mage'?{...EFFECT_TAG,'body-flurry':'星弹连射','body-grab':'隔空拘束','hold-release':'蓄力贯穿'}:EFFECT_TAG;
+  const [folio,showFolio]=useState(0);
   const [tab,setTab]=useState<'base'|'adv'|'passive'>('base');
   const [picked,setPicked]=useState(job.skills[0].id);
   const [quickEquip,setQuickEquip]=useState<string|null>(null);
@@ -38,7 +39,7 @@ export function ProfessionBook({id}:{id:ProfessionId}){
   const rankOf=(artId:string)=>{
     const isBase=job.skills.some(s=>s.id===artId);
     const saved=st.professionBooks?.[id]?.skills[artId]??(isBase?1:0);
-    if(runtime.training&&adv.some(s=>s.id===artId))return Math.max(3,saved);
+    if(runtime.openStudy&&adv.some(s=>s.id===artId))return Math.max(3,saved);
     return saved;
   };
   const visible=tab==='base'?job.skills:tab==='adv'?adv:passives;
@@ -53,7 +54,7 @@ export function ProfessionBook({id}:{id:ProfessionId}){
       <img src={portrait(id)} alt=""/>
       <h2>{job.name}</h2>
       <p>{job.description}</p>
-      <p style={{fontSize:12,color:'#f6d28b',margin:'6px 0'}}>可用悟点：<b>{sp}</b>{runtime.training?'（演武场全进阶技开放试招）':''}</p>
+      <p style={{fontSize:12,color:'#f6d28b',margin:'6px 0'}}>可用悟点：<b>{sp}</b>{runtime.openStudy?'（演武场全进阶技开放试招）':''}</p>
       <h3>普攻 · {job.chain.length} 段</h3>
       <p>{job.chain.map(strike=>strike.name).join(' → ')}</p>
       <small style={{display:'block',marginBottom:8}}>生命 ×{job.stats.health} · 攻击 ×{job.stats.attack} · 移速 ×{job.stats.speed} · 减伤 +{Math.round(job.stats.reduction*100)}%</small>
@@ -64,7 +65,14 @@ export function ProfessionBook({id}:{id:ProfessionId}){
     </aside>
     <section>
       <ArtWeaveBook key={st.profession??st.classId} campaign={c}/>
-      <nav className="filter-tabs" style={{marginBottom:8}} aria-label="招式分页">
+      {st.route==='town'&&!runtime.training&&<div className="folio-row">
+        <select aria-label="招式方案" value={folio} onChange={e=>showFolio(Number(e.target.value))}>
+         {[0,1,2].map(n=><option key={n} value={n}>招式谱 {n+1}{st.professionBooks?.[id]?.builds?.[n]?'':' · 空'}</option>)}
+        </select>
+        <button className="small" onClick={()=>runtime.act(()=>c.saveBuild(folio),'当前招式已保存')}>存入</button>
+        <button className="small" disabled={!st.professionBooks?.[id]?.builds?.[folio]} onClick={()=>runtime.act(()=>c.loadBuild(folio),'已换招式谱')}>装配</button>
+      </div>}
+      <nav className="filter-tabs"  style={{marginBottom:8}} aria-label="招式分页">
         <button type="button" className={tab==='base'?'selected':''} onClick={()=>{setTab('base');setPicked(job.skills[0].id);}}>基础招式 ({job.skills.length})</button>
         <button type="button" className={tab==='adv'?'selected':''} onClick={()=>{setTab('adv');setPicked(adv[0].id);}}>本体进阶 · 二觉 ({adv.length})</button>
         <button type="button" className={tab==='passive'?'selected':''} onClick={()=>{setTab('passive');setPicked(passives[0].id);}}>专属被动 ({passives.length})</button>
@@ -125,7 +133,7 @@ export function ProfessionBook({id}:{id:ProfessionId}){
               <button type="button" key={i} data-bind-slot={i} disabled={key===skill.id}
                 onClick={()=>{c.bindProfessionSkill(skill.id,i);runtime.publish();}}><kbd>{bound(i)}</kbd> {allActives.find(a=>a.id===key)?.name}</button>)}</div>)}
       </section>
-      <SkillRunesPanel campaign={c} training={runtime.training}/>
+      <SkillRunesPanel campaign={c} training={runtime.openStudy}/>
     </section>
   </div>;
 }

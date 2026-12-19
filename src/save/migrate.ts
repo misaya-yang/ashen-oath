@@ -145,7 +145,8 @@ export function restoreCampaign(raw2:unknown,raw1:unknown):CampaignState|null{
       for(const [k,v] of Object.entries(obj(o.customAux)))ca[k]=strings(v).slice(0,3);
       if(Object.keys(ca).length)st.customAux=ca;
     }
-    if(isProfession(o.assistJob))st.assistJob=o.assistJob;
+    if((isProfession(o.assistJob)||o.assistJob==='swordsman'||o.assistJob==='mage')&&o.assistJob!==(st.profession??st.classId))
+      st.assistJob=o.assistJob;
     if(Array.isArray(o.codex))st.codex=strings(o.codex);
     if(integer(o.codexShards)>0)st.codexShards=integer(o.codexShards);
     if(o.affinity&&typeof o.affinity==='object')st.affinity=totals(o.affinity);

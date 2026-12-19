@@ -1,3 +1,4 @@
+import {company} from '../data/company';
 import {linkFor} from '../data/links';
 import {HUNTS} from '../data/hunts';
 import {GEAR_SET_IDS} from '../data/gearConfig';
@@ -186,6 +187,9 @@ export function HUD({view,nativeCombat=false,storyAbove=false}:{view:UiState;nat
    status.riposte>0?(nativeCombat?'轻击反击':label('light')+' 反击')+' · '+seconds(status.riposte):
    status.shieldAway>0?'飞盾在外 · 徒手':
    status.professionFury>0?'狂化 '+seconds(status.professionFury)+' · 承伤 +'+Math.round((PROFESSION_RULES.fury.vulnerability-1)*100)+'%':
+   status.partnerBeat>0&&s.assistJob?company[s.assistJob].name+' · 援护':
+   status.crossReply>0&&s.assistJob&&!p.cooldowns.assist?'截锋 · '+(nativeCombat?'援护':label('assist'))+' 合击':
+   status.crossReady>0?'截锋 · 出招':
    status.linkWindow>0&&status.linkCount===2&&link?link.name+' · 接技能':
    status.setPulse>0?setNameplate[GEAR_SET_IDS[status.setIndex]].title:
    status.hearthWindow>0&&status.hearthStacks>0?'炉火 '+status.hearthStacks+' / 3':

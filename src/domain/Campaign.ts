@@ -23,7 +23,7 @@ import {combatBalance} from '../data/combatBalance';
 import {gradeRouteCovered,HUNT_CACHE,HUNT_EDITION,HUNT_ROOM,huntClaim,storyRoute,unlockedHunt} from '../data/returnHunts';
 import {surveyAtDeparture,SURVEY_EDITION,SURVEY_EVIDENCE,SURVEY_ROOMS,withExpeditionSurvey,type StoryItinerary} from '../data/expeditionSurvey';
 import {PROFESSIONS,type ProfessionId} from '../data/professions';
-import {bindProfessionSkill,isProfession,repairProfessionBar} from './professionBars';
+import {bindProfessionSkill,isProfession,repairProfessionBar,professionBar,validBar} from './professionBars';
 import {CLOSET,gearPower,type PageId} from './gear';
 import {smeltingCost,temperPlan,type Temper} from './attunement';
 import {batchSalvageGear,claimOverflowGear,craftCodexMythic,enhanceGear,equipBestGear,equipGear,gearFromRun,gearName,grantGearLoot,inheritGear,inscribeGear,rerollGearAffix,salvageCodexShards,salvageGear,toggleLockGear,unequipGear,type GearSetId,type GearSlot,type GearState} from './gear';
@@ -1189,6 +1189,21 @@ export class Campaign {
   loadBuild(slot:number):boolean{return this.build(slot,false);}
   private build(slot:number,save:boolean):boolean{
     if(!Number.isInteger(slot)||slot<0||slot>2)return false;const b=this.currentBook();
+    const st=this.state,job=st.profession;
+    if(job){
+      if(st.route!=='town')return false;
+      const current=st.professionBooks?.[job]??{skills:{}};
+      const builds=[...(current.builds??[null,null,null])];
+      if(save){
+        builds[slot]=[...professionBar(st,job)];
+        st.professionBooks={...st.professionBooks,[job]:{...current,builds}};
+      }else{
+        const layout=builds[slot];
+        if(!validBar(job,layout)||layout.some(key=>!current.skills[key]&&!PROFESSIONS[job].skills.some(a=>a.id===key)))return false;
+        st.professionBars={...st.professionBars,[job]:[...layout]};
+      }
+      this.commit();return true;
+    }
     if(save)b.builds[slot]=[...b.equipped];else{const saved=b.builds[slot];if(!saved)return false;b.equipped=migrateSkillSlots(saved,b.skills);}
     this.commit();return true;
   }
@@ -1211,10 +1226,12 @@ export class Campaign {
   }
   switchClass(id:ClassId):boolean{
     if(this.state.route!=='town'||!classIds.includes(id))return false;
+    if(id===this.state.assistJob)this.state.assistJob=this.state.profession??this.state.classId;
     delete this.state.profession;this.state.classId=id;this.commit();return true;
   }
   switchProfession(id:ProfessionId):boolean{
     if(this.state.route!=='town'||!isProfession(id))return false;
+    if(id===this.state.assistJob)this.state.assistJob=this.state.profession??this.state.classId;
     this.state.classId=PROFESSIONS[id].baseClass;this.state.profession=id;this.commit();return true;
   }
   bindProfessionSkill(key:string,slot:number):boolean{
@@ -1371,8 +1388,8 @@ export class Campaign {
     st.skillRunes={...(st.skillRunes??{}),[path]:cur};
     this.commit();return true;
   }
-  setAssistJob(job:ProfessionId|null):boolean{
-    if(job!==null&&(!isProfession(job)||job===this.state.profession))return false;
+  setAssistJob(job:PathId|null):boolean{
+    if(this.state.route!=='town'||job!==null&&(!isProfession(job)&&job!=='swordsman'&&job!=='mage'||job===(this.state.profession??this.state.classId)))return false;
     if(job===null)delete this.state.assistJob;else this.state.assistJob=job;
     this.commit();return true;
   }

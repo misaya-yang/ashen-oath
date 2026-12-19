@@ -735,6 +735,7 @@ export class ImpactVfxPool {
         this.spawnDamageText(e, x, py - 28, dir, broken, isCrit, blocked);
         const tag = e.data?.shatter ? '碎冰' : e.data?.buildup === 'fire' ? '烈焚'
           : e.data?.buildup === 'frost' ? '冻僵' : e.data?.buildup === 'lightning' ? '感电' : '';
+        if(e.data?.crossLane)this.spawnCallout(x-dir*60,py-81,'截锋',0x88efd7,24);
         const double = e.data?.counterHit && e.data?.backAttack;
         if (e.data?.counterHit) this.spawnCallout(x - (double ? 40 : 0), py - 74, '破隙', 0xff9750, 24 * 1.18);
         if (e.data?.backAttack) this.spawnCallout(x + (double ? 40 : 0), py - 74, '袭背', 0xffdaa1, 24);
