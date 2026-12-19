@@ -220,7 +220,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
    this.lightTrace=new LightChainPractice();
    this.lightTracePlate=this.add.text(760,205,this.lightTrace.text(),{...textStyle,fontSize:'18px',align:'center',lineSpacing:5})
     .setOrigin(.5,0).setName('training:light-chain');
-  }else this.add.text(610,142,'N 试招换技　·　U I O P 施放　·　T 复位　·　Esc 连段练习',
+  }else if(!globalThis.matchMedia?.('(pointer:coarse)').matches)this.add.text(610,142,'N 试招换技　·　U I O P 施放　·　T 复位　·　Esc 连段练习',
     {...textStyle,fontSize:'17px'}).setOrigin(.5).setScrollFactor(0);
   this.registry.set('ash:inCombat',!town&&enemies.length>0);
   this.syncActors(0);this.updateMarks();

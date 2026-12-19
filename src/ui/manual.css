@@ -260,3 +260,16 @@
 @media(pointer:coarse) and (max-width:459px){
  .touch-controls .touch-hotbar button.turn-skill-page{left:calc(50% - 153px);width:72px}
 }
+
+@media (orientation:landscape) and (min-width:691px) and (max-height:520px){
+ .native-skillbook .manual .manual-stage{grid-template-columns:25% 38% 37%;grid-template-rows:1fr}
+ .native-skillbook .manual .manual-hero{grid-column:1;min-height:0;padding:154px 12px 16px}
+ .native-skillbook .manual .manual-paint{width:100%;height:228px;background-position:50% 25%;mask-image:linear-gradient(180deg,#000 40%,transparent)}
+ .native-skillbook .manual .manual-bio h2{font-size:22px}
+ .native-skillbook .manual .manual-list nav{gap:2px 9px}
+ .native-skillbook .manual .manual-list nav button{font-size:13px}
+ .native-skillbook .manual .manual-list .discipline-list button{min-height:50px}
+ .native-skillbook .manual .manual-focus .skill-seal{width:72px}
+ .native-skillbook .manual .manual-title h3{font-size:22px;letter-spacing:1px}
+ .native-skillbook .manual .manual-focus{padding-inline:12px}
+}

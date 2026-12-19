@@ -29,3 +29,21 @@
  .portrait-battle .portrait-foe{display:none}
 }
 @media(max-height:510px){.portrait-battle{display:none}}
+
+/* Touch readout lives at screen scale, independent of the arena letterbox. */
+.touch-meter{position:fixed;top:max(6px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:8;color:#ffe9c4;font:14px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.touch-meter summary{display:flex;justify-content:center;align-items:center;gap:9px;min-height:38px;padding:0 14px;white-space:nowrap;color:#dbc297;cursor:pointer;background:linear-gradient(90deg,transparent,#191511f5 12% 88%,transparent);border-bottom:1px solid #c39655}
+.touch-meter summary::-webkit-details-marker{display:none}
+.touch-meter summary b{color:#ffda8f}
+.touch-meter summary::after{content:'';width:6px;height:6px;border:solid #e7ba6d;border-width:0 1px 1px 0;transform:rotate(45deg)}
+.touch-meter[open] summary::after{transform:rotate(225deg)}
+.touch-meter .training-bench{position:absolute;left:50%;transform:translateX(-50%);width:min(322px,94vw);max-height:calc(100dvh - 62px - env(safe-area-inset-top));overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:14px;background:linear-gradient(155deg,#26211bf9,#0c0e13fc);border-block:1px solid #cba268;box-shadow:0 8px 29px #0009}
+.touch-meter .training-bench button{font-size:14px;min-height:40px}
+.touch-meter footer{display:flex;gap:6px;margin-top:8px}
+.touch-meter footer button{flex:1;background:transparent;border:1px solid #947442;color:#ffdf9d}
+@media(orientation:portrait) and (max-height:735px),(orientation:portrait) and (min-aspect-ratio:2/3){
+ .portrait-battle:has(~.touch-meter){padding-top:49px}
+}
+@media (orientation:portrait) and (max-width:459px){
+ .touch-controls .touch-hotbar.has-auxiliary .hotbar-lane-note{bottom:calc(var(--touch-bottom) + var(--touch-target)*3 + 23px)}
+}
