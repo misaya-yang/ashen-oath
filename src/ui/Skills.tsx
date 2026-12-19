@@ -1,4 +1,4 @@
-import {ArtWeaveBook} from './ArtWeave';
+import {Manual,SkillSeal} from './Manual';
 import {auxiliaryArts,auxiliaryStart} from '../data/auxiliaryArts';
 import {keyboardLabel,skillControls} from '../game/combat/bindings';
 import {acceptsSkill} from '../domain/skillSlots';
@@ -9,7 +9,6 @@ import {findSkillRune} from '../data/skillRunes';
 import {runtime} from '../game/Runtime';
 import {Icon,Notice} from './components';
 import {BookResetFooter} from './BookResetFooter';
-import {SkillRunesPanel} from './SkillRunesPanel';
 import {boundSkillKey,liveSkillCooldown,mageRelayBindings,boundSkillKeys} from './progressionGuide';
 
 export function Skills({retryPrep=false}:{retryPrep?:boolean}={}){
@@ -67,32 +66,23 @@ export function Skills({retryPrep=false}:{retryPrep?:boolean}={}){
    returnFocus.current=target;setSlotIntent(null);
   }
  }
- return <div className="skillbook" data-retry-prep={retryPrep||undefined}>
-  <div className="book-top">
-   <div><b>巡烬者的传承</b><span>悟点 {b.points} · 习得 {all.filter(v=>b.skills[v.id]).length} / {all.length}</span></div>
+ return <Manual id={s.classId} points={b.points} retry={retryPrep} bio={<>
+   <h3>快捷招式　·　习得 {all.filter(v=>b.skills[v.id]).length} / {all.length}</h3>
    <div className="book-loadout">{keys.map((key,i)=>{
     const id=b.equipped[i],found=id?lookup(id):null,name=found?.name??'空槽';
     return <button key={key} ref={el=>{slotButtons.current[i]=el;}} className={slotIntent===i?'selected':undefined} onClick={()=>openSlot(i,id)} title={id?name:'选择装入 '+key+' 槽'} aria-label={key+' 槽 · '+name+(id?'':'，选择装入')} aria-pressed={id?undefined:slotIntent===i}><kbd>{key}</kbd>{id?<Icon id={found?.icon??id}/>:<span>＋</span>}</button>;
    })}</div>
-   <div className="builds">{[0,1,2].map(i=><div key={i}><b>配装 {i+1}</b><button data-build-save={i} onClick={()=>runtime.act(()=>c.saveBuild(i),'配装已保存')}>保存</button><button data-build-load={i} disabled={!b.builds[i]} onClick={()=>{if(runtime.act(()=>c.loadBuild(i),'已套用配装'))setSlotIntent(null);}}>套用</button></div>)}</div>
-  </div>
   {extra.length>0&&<div className="book-reserves" aria-label="副栏招式">
     <strong>副栏</strong>{extra.map((art,i)=><span key={art.id} title={art.description}>
       <kbd>{keyboardLabel(skillControls[auxiliaryStart+i],runtime.input)}</kbd><Icon id={art.icon??art.id}/>{art.name}
     </span>)}
   </div>}
-  <ArtWeaveBook key={c.state.profession??c.state.classId} campaign={c}/>
-  {relay?<div aria-label="霜雷连携" className="notice">
-   <b>霜雷连携：</b>{relay.map((part,i)=><span key={part.id}>{i?' → ':''}{part.key?<kbd>{part.key}</kbd>:null}{part.name}{part.key?'':part.learned?'（未装入技能槽）':'（未领悟）'}</span>)}
-   <span>。先用冰针命中，再趁霜标还在接雷，下一跳更远。</span>
-  </div>:null}
-  <div className="book-main">
-   <section className="book-catalog">
+  </>} catalog={<>
     <nav className="filters">{filters.map(v=><button key={v} className={v===filter?'selected':''} aria-pressed={v===filter} onClick={()=>setFilter(v)}>{v}</button>)}</nav>
-    <div className="skill-grid" style={relay?{maxHeight:300}:undefined}>{list.map(v=><button key={v.id} data-skill={v.id} className={'skill-card '+(v.id===skill.id?'selected ':'')+(!b.skills[v.id]&&!c.canLearn(v.id)?'locked':'')} onClick={()=>setSelected(v.id)}><Icon id={v.icon??v.id}/><div><small>{v.branch} · {v.kind==='passive'?'被动':v.role||'本体'}</small><b>{v.name}</b><span>{b.skills[v.id]?'◆'.repeat(Math.min(5,b.skills[v.id])):c.canLearn(v.id)?'可领悟':'Lv.'+v.level}</span></div></button>)}</div>
-   </section>
+    <div className="skill-grid">{list.map(v=><button key={v.id} data-skill={v.id} className={'skill-card '+(v.id===skill.id?'selected ':'')+(!b.skills[v.id]&&!c.canLearn(v.id)?'locked':'')} onClick={()=>setSelected(v.id)}><Icon id={v.icon??v.id}/><div><small>{v.branch} · {v.kind==='passive'?'被动':v.role||'本体'}</small><b>{v.name}</b><span>{b.skills[v.id]?'◆'.repeat(Math.min(5,b.skills[v.id])):c.canLearn(v.id)?'可领悟':'Lv.'+v.level}</span></div></button>)}</div>
+  </>} detail={
    <aside className="skill-detail">
-    <div className="detail-hero"><Icon id={skill.icon??skill.id}/><small>{skill.branch} · {skill.role||(skill.kind==='active'?'主动招式':'被动传承')}</small><h3>{skill.name}</h3><b>{rank} / {skill.maxRank} 阶{bound?' · '+bound+' 槽':''}</b></div>
+    <SkillSeal icon={skill.icon??skill.id}/><div className="manual-title"><small>{skill.branch} · {skill.role||(skill.kind==='active'?'主动招式':'被动传承')}</small><h3>{skill.name}</h3><b>{rank} / {skill.maxRank} 阶{bound?' · '+bound+' 槽':''}</b></div>
     <p>{skill.description}</p>
     {rune&&<small style={{color:'#f6d28b'}}>印记 · {rune.name}：{rune.summary.split('。')[0]}</small>}
     {sequence&&<small style={{display:'block'}}>手搓 {sequence.map(d=>glyph[d]).join(' ')} 松开方向再按 {keyboardLabel('light',runtime.input)} · 伤害 +10%，消耗 -10%</small>}
@@ -123,8 +113,12 @@ export function Skills({retryPrep=false}:{retryPrep?:boolean}={}){
     </div>
      :intendedKey?<p className="muted" role="status">{intendedKey} 槽待装：{targetTaken?'槽位已被占用，请重新选择。':learnSlot!==null&&canConfirm?'可直接领悟并装入。':'先选一招已学或可领悟的主动招式。'}</p>:null}
    </aside>
-  </div>
-  <SkillRunesPanel campaign={c} training={runtime.openStudy}/>
+  }>
+   <div className="builds">{[0,1,2].map(i=><div key={i}><b>配装 {i+1}</b><button data-build-save={i} onClick={()=>runtime.act(()=>c.saveBuild(i),'配装已保存')}>保存</button><button data-build-load={i} disabled={!b.builds[i]} onClick={()=>{if(runtime.act(()=>c.loadBuild(i),'已套用配装'))setSlotIntent(null);}}>套用</button></div>)}</div>
+  {relay?<div aria-label="霜雷连携" className="notice">
+   <b>霜雷连携：</b>{relay.map((part,i)=><span key={part.id}>{i?' → ':''}{part.key?<kbd>{part.key}</kbd>:null}{part.name}{part.key?'':part.learned?'（未装入技能槽）':'（未领悟）'}</span>)}
+   <span>。先用冰针命中，再趁霜标还在接雷，下一跳更远。</span>
+  </div>:null}
   <BookResetFooter campaign={c} training={runtime.training} retryRunId={retryPrep?s.result?.runId:undefined}/>
- </div>;
+ </Manual>;
 }

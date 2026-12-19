@@ -25,7 +25,7 @@ import {gradeRouteCovered,HUNT_CACHE,HUNT_EDITION,HUNT_ROOM,huntClaim,storyRoute
 import {surveyAtDeparture,SURVEY_EDITION,SURVEY_EVIDENCE,SURVEY_ROOMS,withExpeditionSurvey,type StoryItinerary} from '../data/expeditionSurvey';
 import {PROFESSIONS,type ProfessionId} from '../data/professions';
 import {bindProfessionSkill,isProfession,repairProfessionBar,professionBar,validBar} from './professionBars';
-import {CLOSET,gearPower,type PageId} from './gear';
+import {CLOSET,freeLootSpace,gearPower,type PageId} from './gear';
 import {smeltingCost,temperPlan,type Temper} from './attunement';
 import {batchSalvageGear,claimOverflowGear,craftCodexMythic,enhanceGear,equipBestGear,equipGear,gearFromRun,gearName,grantGearLoot,inheritGear,inscribeGear,rerollGearAffix,salvageCodexShards,salvageGear,toggleLockGear,unequipGear,type GearSetId,type GearSlot,type GearState} from './gear';
 import {modifierOdds,EXTRA_FLIP_COST,hasSecretMerchant,rollFlipCards,secretMerchantOffers,type FlipCardDef} from './flipRewards';
@@ -738,6 +738,7 @@ export class Campaign {
       const watch=e.boss&&run.delve?.mode==='tower'?WATCHES[run.delve.band-1]:undefined;
       const quarry=watch?.set??hunt?.set;
       const loot=grantGearLoot(st.gear,{runId:run.id,enemyId:uid,difficulty:run.difficulty,
+        reserveLastSlot:!e.boss&&run.delve?.mode==='tower'&&run.events.towerRisk,
         guaranteedMythic:crown||!!watch&&run.events.towerRisk,guaranteedEpic:lastGuardian||!!quarry,quarry,source:e.boss?'boss':e.elite?'elite':'ordinary',caster:st.classId==='mage',rarityBoost});
       this.receiveLoot(loot);
     }
@@ -812,7 +813,7 @@ export class Campaign {
     if(s.route!=='dungeon'||r?.delve?.mode!=='tower'||!waitingAtBrazier(r)||!this.roomClear())return false;
     if(choice==='risk'){
       const price=towerToll(r.delve.band),gear=s.gear;
-      if(!gear||gear.materials.cores<price.cores||!creditRunes(s,-price.runes))return false;
+      if(!gear||freeLootSpace(gear)<1||gear.materials.cores<price.cores||!creditRunes(s,-price.runes))return false;
       gear.materials.cores-=price.cores;
       r.events.towerRisk=true;
     }else if(choice==='rest')r.events.towerRest=true;

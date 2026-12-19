@@ -122,3 +122,19 @@ it('plays all 50 connected floors with a real opponent at each summit and no 51s
   }
   expect(chiefs.size).toBe(9);expect(c.state.codexShards).toBe(30);
 });
+it('does not collect a fee for an undeliverable reward, then protects the last chest space until the paid summit',()=>{
+  let c=atFire();
+  const relic=(id:number)=>({id:'old'+id,slot:'boots' as const,roll:.82,level:1,rarity:'epic' as const});
+  const g=c.state.gear!;
+  g.items=Array.from({length:80},(_,i)=>relic(i));
+  g.overflow=Array.from({length:20},(_,i)=>relic(80+i));
+  const before=[c.state.runes,g.materials.cores];
+  expect(c.chooseBrazier('risk')).toBe(false);
+  expect([c.state.runes,g.materials.cores]).toEqual(before);
+  g.overflow.pop();
+  expect(c.chooseBrazier('risk')).toBe(true);
+  c=saved(c);
+  for(let i=3;i<=5;i++){expect(c.enterRoom('vault-'+i)).toBe(true);clear(c);}
+  expect(c.state.run?.events.autoSalvaged).toBe(true);
+  expect(saved(c).state.gear?.overflow?.at(-1)).toMatchObject({rarity:'mythic',setId:'hearth'});
+});

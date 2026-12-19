@@ -238,6 +238,7 @@ class Runtime {
  route(){if(!this.campaign)return;const route=this.campaign.state.route;this.view.screen=route==='results'?'results':'play';this.navigate(route==='town'?'Town':route==='results'?'Results':'Dungeon');}
  navigate(key:string,throughDoor=false){
   if(this.transitioning)return;
+  if(key==='Results')this.view.toast=null;
   this.crossingRoom=throughDoor;
   this.sceneBridge?.checkpoint();
   if(key!=='WorldMap')this.view.mapFocus=undefined;

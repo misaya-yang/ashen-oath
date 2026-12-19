@@ -226,10 +226,10 @@ export function Gear(props:GearProps){
       {bound&&gear?.oath?<small className="oath-status" role="status">契铭：{RELIC_OATHS[gear.oath.kind].name} · {gearName(bound)} · {gear.equipped[bound.slot]===bound.id?'已生效':'休眠'}</small>:null}
       {editable?null:<small>返回城镇后可更换、强化或分解遗物。</small>}
     </WorkshopBanner>
-    <div className="workshop-tabs">
-      <button type="button" className={tab==='bag'?'selected small':'small'} onClick={()=>setTab('bag')}>遗物行囊 ({gear?.items.length??0}/{GEAR_RULES.capacity})</button>
-      {props.campaign&&<button type="button" className={tab==='build'?'selected small':'small'} data-build-tab onClick={()=>setTab('build')}>套装与精炼 · 猎印 {props.campaign.state.huntSeals??0}</button>}
-      {onCraftCodex&&<button type="button" className={tab==='codex'?'selected small':'small'} onClick={()=>setTab('codex')}>图鉴定向合成（残页 {codexShards}/{GEAR_RULES.codexCraftShards}）</button>}
+    <div className="workshop-tabs" role="group" aria-label="锻造工序">
+      <button type="button" aria-pressed={tab==='bag'} className={tab==='bag'?'selected small':'small'} onClick={()=>setTab('bag')}>遗物行囊 ({gear?.items.length??0}/{GEAR_RULES.capacity})</button>
+      {props.campaign&&<button type="button" aria-pressed={tab==='build'} className={tab==='build'?'selected small':'small'} data-build-tab onClick={()=>setTab('build')}>套装与精炼 · 猎印 {props.campaign.state.huntSeals??0}</button>}
+      {onCraftCodex&&<button type="button" aria-pressed={tab==='codex'} className={tab==='codex'?'selected small':'small'} onClick={()=>setTab('codex')}>图鉴定向合成（残页 {codexShards}/{GEAR_RULES.codexCraftShards}）</button>}
       {tab==='bag'&&editable&&(gear?.items.length??0)>0&&(onEquipBest||onBatchSalvage)&&<div style={{marginLeft:'auto',display:'flex',gap:6,flexWrap:'wrap'}}>
         {onEquipBest&&<button type="button" className="small primary" data-equip-best onClick={onEquipBest} title="按单件评分，可能拆散套装">单件择优</button>}
         {onBatchSalvage&&<button type="button" className="small" disabled={!plan.ids.size} onClick={()=>onBatchSalvage('rare')}>分解闲置 · {plan.ids.size} 件</button>}
@@ -247,7 +247,12 @@ export function Gear(props:GearProps){
       </div>
     </div>}
     {tab==='build'&&props.campaign?<BuildForge campaign={props.campaign} selected={selected?.id}/>:tab==='codex'&&onCraftCodex?<section className="relic-codex">
-      <h4>神话图鉴定向合成</h4>
+      <header className="codex-preview">
+        <img src={gearArt(craftSlot)} alt=""/>
+        <div><small>神话图鉴 · {GEAR_SLOT_CONFIG[craftSlot].label}</small>
+          <h4>{GEAR_SETS[craftSet].name} · {findUniqueEffect(craftUnique)?.name}</h4></div>
+        <span>已收录 {GEAR_UNIQUE_EFFECTS.filter(u=>codex.includes('u:'+u.id)).length} / {GEAR_UNIQUE_EFFECTS.length}</span>
+      </header>
       <p style={{fontSize:12,color:'#cbd5e1'}}>分解史诗获 1 残页、神话获 3 残页。集齐 {GEAR_RULES.codexCraftShards} 枚铭录残页，可组合已收录的套装和特效。誓阶 30 获一次破例研究，可合成未收录的组合。</p>
       <div style={{display:'flex',gap:8,flexWrap:'wrap',margin:'8px 0'}}>
         <select aria-label="铸造部位" value={craftSlot} onChange={e=>setCraftSlot(e.target.value as GearSlot)}>{GEAR_SLOTS.map(s=><option key={s} value={s}>{GEAR_SLOT_CONFIG[s].label}</option>)}</select>
@@ -256,11 +261,12 @@ export function Gear(props:GearProps){
         <button type="button" className="primary small" disabled={!editable||mode==='locked'||codexShards<GEAR_RULES.codexCraftShards}
           onClick={()=>{onCraftCodex(craftSlot,craftUnique,craftSet);setTab('bag');}}>{mode==='locked'?'尚未收录':(mode==='discovery'?'使用唯一研究机会 · ':'合成 · ')+GEAR_RULES.codexCraftShards+' 残页'}</button>
       </div>
-      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(220px,1fr))',gap:6,marginTop:8}}>
-        {GEAR_UNIQUE_EFFECTS.map(u=><div key={u.id} style={{padding:'6px 8px',borderRadius:6,background:'rgba(52,38,24,.7)',border:codex.includes('u:'+u.id)?'1px solid #f5bc71':'1px solid rgba(148,163,184,.2)'}}>
-          <b style={{fontSize:12,color:codex.includes('u:'+u.id)?'#fde68a':'#cbd5e1'}}>{u.name} {codex.includes('u:'+u.id)?'✓':''}</b>
-          <small style={{display:'block',fontSize:11,color:'#94a3b8'}}>{u.summary}</small>
-        </div>)}
+      <div className="codex-effects" role="group" aria-label="选择要铸入的特效">
+        {GEAR_UNIQUE_EFFECTS.map((u,i)=><button type="button" key={u.id} aria-pressed={craftUnique===u.id}
+          data-known={codex.includes('u:'+u.id)||undefined} onClick={()=>setCraftUnique(u.id)}>
+          <span aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
+          <span><b>{u.name}</b>{codex.includes('u:'+u.id)&&<em>已收录</em>}<small>{u.summary}</small></span>
+        </button>)}
       </div>
     </section>:<>
     <div className="reliquary-equipped" aria-label="装备槽">

@@ -16,7 +16,8 @@ try{
   const {marchingChief}=await load('data/regionalEncounters');
   const liveBoss=marchingChief(boss,'standard',level-dungeon.level);
   const slots=['KeyU','KeyI','KeyO','KeyP'];
-  function loadout(path){
+  const {GEAR_SLOTS}=await load('data/gearConfig');
+  function loadout(path,armed){
     const job=!['swordsman','mage'].includes(path);
     const c=Campaign.newGame(path==='mage'||path==='elementalist'?'mage':'swordsman','standard',null);
     c.state.level=level;
@@ -26,13 +27,20 @@ try{
       assert(job?c.learnProfessionSkill(s.id):c.learn(s.id),s.id);
       assert(job?c.bindProfessionSkill(s.id,i):c.equipSkill(s.id,i),s.id);
     }
+    if(armed){
+      // Same late-game reference set on every class so damage type and rolls don't bias the sample.
+      c.state.forge={weapon:8,armor:6,flask:2};
+      c.state.gear={version:1,materials:{iron:0,dust:0,cores:0},
+        items:GEAR_SLOTS.map(slot=>({slot,id:slot,level:4,setId:'gale',rarity:'epic',roll:.8})),
+        equipped:Object.fromEntries(GEAR_SLOTS.map(slot=>[slot,slot]))};
+    }
     return c.getLoadout();
   }
-  function fight(path,seed,burst,live=false){
-    const player=loadout(path);
+  function fight(path,seed,burst,live=false,armed=false){
+    const player=loadout(path,armed);
     // Isolate rotation from AI variance. Keep boss body, guard and damage rules.
     const definition=live?liveBoss:{...boss,graph:undefined,moves:[],speed:0,phaseGate:false,
-      hp:burst?boss.hp:1000000,poise:burst?boss.poise:1000000};
+      hp:burst?(armed?liveBoss.hp:boss.hp):1000000,poise:burst?boss.poise:1000000};
     const sim=new CombatSystem({player,seed,difficulty:'standard',width:1600,spawn:{x:630,y:445},
       enemies:[{definition,id:'chief',pack:0,x:725,y:445}]});
     const input=new InputController(new EventTarget()),p=sim.player,e=sim.enemies[0];
@@ -73,9 +81,9 @@ try{
     if(!burst&&!live)assert(slots.every((_,i)=>casts.has(player.equipped[i])),path+' '+[...casts]);
     if(!burst&&!live)for(const id of player.equipped.slice(0,slots.length))
       assert(contacts.has(id),path+' seed '+seed+': no direct contact from '+id);
-    if(live)process.stdout.write(`${path.padEnd(14)} ${(frames/60).toFixed(2)}s | dealt ${damage} | received ${received} | ${hits} hits | ${e.dead?'win':p.dead?'loss':'timeout'}\n`);
+    if(live&&!armed)process.stdout.write(`${path.padEnd(14)} ${(frames/60).toFixed(2)}s | dealt ${damage} | received ${received} | ${hits} hits | ${e.dead?'win':p.dead?'loss':'timeout'}\n`);
     input.dispose();sim.dispose();
-    return damage;
+    return live?{seconds:frames/60,received,won:e.dead}:damage;
   }
   const seeds=[1,7,19,37,73];
   const rows=paths.map(path=>({path,dps:seeds.reduce((n,s)=>n+fight(path,s,false),0)/seeds.length/20,
@@ -87,4 +95,17 @@ try{
   for(const path of paths)fight(path,19,false,true);
   assert(rows.every(r=>Math.abs(r.dps/mean-1)<=.15),'DPS spread > 15%');
   assert(rows.every(r=>r.burst<=boss.hp*.55),'Opening damage > 55%');
+  process.stdout.write('Equipped | +8 / +6 forge, five +4 epic Gale | 5 seeds | live HP '+liveBoss.hp+' | 4.5s peak, median time & damage taken (all attempts)\n');
+  const median=values=>values.sort((a,b)=>a-b)[Math.floor(values.length/2)];
+  const equipped=paths.map(path=>{
+    const dps=seeds.reduce((n,s)=>n+fight(path,s,false,false,true),0)/seeds.length/20;
+    const peak=Math.max(...seeds.map(s=>fight(path,s,true,false,true)));
+    const runs=seeds.map(s=>fight(path,s,false,true,true));
+    return {path,dps,peak,runs};
+  });
+  const center=equipped.reduce((n,r)=>n+r.dps,0)/equipped.length;
+  for(const {path,dps,peak,runs} of equipped){
+    const time=median(runs.map(r=>r.seconds)),damage=median(runs.map(r=>r.received));
+    process.stdout.write(path.padEnd(14)+dps.toFixed(1)+' DPS '+(100*(dps/center-1)).toFixed(1)+'% | '+peak+' ('+(100*peak/liveBoss.hp).toFixed(1)+'%) | '+time.toFixed(2)+'s | received '+damage+' | wins '+runs.filter(r=>r.won).length+'/'+runs.length+'\n');
+  }
 }finally{await server.close();}

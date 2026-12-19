@@ -1,0 +1,221 @@
+/* Both families of skill books share one spread. The scroll below it contains
+   the real rune, weave and saved-build controls, including on short screens. */
+.modal.wide:has(.manual){
+ position:relative;width:100%;height:100%;max-height:none;max-width:none;
+ background:#0d1115;border:0;border-radius:0;overflow:hidden;box-shadow:none;isolation:isolate;
+ --paper:#f4e8ce;--metal:#e7c385;--faded:#b2aaa0;--edge:#c49f5b45;
+}
+.modal:has(.manual)>.modal-heading{height:76px;padding:0 40px;border:0;background:linear-gradient(180deg,#07090dc9,transparent);z-index:1}
+.modal:has(.manual)>.modal-heading h2{display:flex;align-items:center;gap:17px;font:27px Ashen,serif;letter-spacing:5px;color:var(--paper)}
+.modal:has(.manual)>.modal-heading h2::before{content:'';width:15px;height:15px;transform:rotate(45deg);border:1px solid var(--metal);background:radial-gradient(#f5da97 0 34%,transparent 40%);box-shadow:0 0 15px #c5974a40}
+.modal:has(.manual)>.modal-heading .icon-button{background:none;width:46px;height:46px;min-width:44px;color:var(--paper);font:30px/1 serif;border:0}
+.modal:has(.manual)>.modal-heading .icon-button:hover{background:radial-gradient(ellipse,#e4c28440,transparent 72%)}
+.modal:has(.manual)>.modal-body{padding:0;flex:1;overflow:visible}
+.manual{height:100%;color:var(--paper);background:radial-gradient(ellipse at 86% 26%,#352c226b,transparent 31%),linear-gradient(120deg,#111923,#101419 60%,#121314)}
+.manual .manual-nav{position:absolute;top:0;right:112px;left:38%;height:76px;display:flex;align-items:center;gap:26px;z-index:2}
+.manual-nav span{margin-left:auto;color:var(--faded);font-size:16px}
+.manual-nav span b{font:27px Ashen,serif;color:var(--metal);margin-left:6px}
+.manual .manual-nav button,.manual .manual-list nav button,.manual .manual-tools header>button{
+ border:0;background:none;box-shadow:none;font:17px Ashen,serif;letter-spacing:1px;color:#cbc4b5;
+ padding:8px 0;white-space:nowrap;position:relative;border-radius:0;min-width:0;
+}
+.manual .manual-nav button[aria-pressed=true],.manual .manual-list nav button.selected,.manual nav button:hover{color:#ffe5ad;text-shadow:0 0 12px #ffd48770}
+.manual .manual-nav button[aria-pressed=true]::after,.manual .manual-list nav .selected::after{
+ content:'';position:absolute;left:-7%;right:-7%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#f6d498,transparent)
+}
+.manual-pages{height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a48a59a6 transparent}
+.manual-stage,.manual-tools{outline:none}
+.manual-stage{min-height:100%;display:grid;grid-template-columns:36% 31% 33%;position:relative;isolation:isolate}
+.manual-hero{position:relative;min-width:0;display:flex;align-items:flex-end;padding:24px 20px 48px 42px}
+.manual-paint{position:absolute;top:-16px;left:0;width:122%;height:76%;z-index:-1;background-size:cover;
+ mask-image:linear-gradient(90deg,#000 46%,transparent 98%),linear-gradient(180deg,transparent,#000 12% 50%,transparent 98%);
+ mask-composite:intersect;pointer-events:none}
+.manual-paint img{display:block;width:100%;height:100%;object-fit:cover;object-position:inherit}
+.manual[data-path=guardian] .manual-paint{background-position:53% 30%}
+.manual:is([data-path=mage],[data-path=assassin],[data-path=elementalist]) .manual-paint{background-position:68% center}
+.manual .manual-bio{position:relative;width:100%;text-shadow:0 2px 8px #000;color:#ece2cd}
+.manual .manual-bio>small{font:15px Ashen,serif;color:var(--metal);letter-spacing:3px}
+.manual .manual-bio h2{margin:7px 0 8px;font:47px/1.18 Ashen,serif;letter-spacing:5px}
+.manual .manual-bio h3{margin:24px 0 6px;font:16px Ashen,serif;color:var(--metal);letter-spacing:2px}
+.manual .manual-bio p{font:14px/1.7 system-ui,sans-serif;margin:4px 0;color:#dbd7ce}
+.manual .manual-bio .manual-vow{font:16px/1.55 Ashen,serif;color:#dac7aa;margin-left:-7px}
+.manual .manual-bio .manual-link{margin-top:15px;color:#cbc9c3}
+.manual-link b{color:#e6c388}
+.manual-bio .book-loadout{margin:14px 0 18px;display:flex;gap:16px}
+.manual-bio .book-loadout button{background:#1010106b;border:1px solid var(--edge);border-radius:50%;padding:2px;width:48px;height:48px}
+.manual-bio .book-loadout :is(button:hover,.selected){border-color:var(--metal)}
+.manual-bio .book-loadout .skill-icon{border-radius:50%;width:100%;height:100%}
+.manual-bio .book-loadout kbd{bottom:-7px;right:-5px;top:auto;left:auto}
+.manual .book-reserves{display:flex;gap:12px;flex-wrap:wrap;border:0;padding:0;background:none;color:#cec5b5}
+.manual .book-reserves strong{font-weight:400;color:var(--metal)}
+.manual .book-reserves kbd{color:#b7efe2}
+.manual-list{min-width:0;padding:4px 18px 25px 16px;display:flex;flex-direction:column}
+.manual .manual-list nav{margin:0 0 14px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:flex-start;border-bottom:1px solid var(--edge)}
+.manual .manual-list nav button{font-size:15px;letter-spacing:0;padding:8px 0 12px}
+.manual .manual-list nav.filters{gap:0 13px}
+.manual .manual-list nav.filters button{font-size:14px;padding:7px 0}
+.manual .manual-list :is(.discipline-list,.skill-grid){display:flex;flex-direction:column;gap:0;max-height:538px;overflow:auto;padding:0 8px 0 0;scrollbar-width:thin;scrollbar-color:#b5935b63 transparent}
+.manual .manual-list .skill-grid{max-height:480px}
+.manual .manual-list :is(.discipline-list,.skill-grid) button{
+ position:relative;isolation:isolate;border:0;box-shadow:none;border-radius:0;background:none;
+ display:flex;text-align:left;align-items:center;flex:0 0 65px;gap:15px;padding:6px 18px 6px 14px;
+ opacity:1;color:#ded9d2;min-width:0;width:100%;transition:color .14s;
+}
+.manual-list :is(.discipline-list,.skill-grid) button::before{
+ content:'';position:absolute;inset:1px 0;z-index:-1;background:linear-gradient(90deg,transparent,#f1bd5b1c 21%,transparent);opacity:0
+}
+.manual .manual-list :is(.discipline-list,.skill-grid) button:is(:hover,:focus-visible)::before{opacity:1}
+.manual .manual-list :is(.discipline-list,.skill-grid) .selected::before{
+ opacity:1;background:linear-gradient(98deg,transparent,#b77a2e5e 24%,#d6a25b19 76%,transparent);
+ border-block:1px solid;border-image:linear-gradient(90deg,transparent,#f8d08d99,transparent) 1
+}
+.manual .manual-list .selected:is([data-art],[data-skill])::after{content:'';position:absolute;width:6px;height:6px;transform:rotate(45deg);background:#f7cf87;box-shadow:0 0 7px #fabb56;left:1px}
+.manual .manual-list button .skill-icon{width:46px;height:46px;flex:none;border-radius:50%;padding:2px;background:#130f09;border:1px solid #a8895173;box-shadow:0 2px 6px #0008}
+.manual .manual-list button:is(.locked,[data-unlearned]) .skill-icon{filter:saturate(.42);opacity:.72}
+.manual .manual-list button.selected .skill-icon{border-color:#ffdb9c;filter:none;opacity:1;box-shadow:0 0 10px #f7b65b59}
+.manual .manual-list button b{font:18px/1.25 Ashen,serif;letter-spacing:1px;color:inherit}
+.manual .manual-list button.selected b{color:#ffe0a2}
+.manual .manual-list :is(.discipline-list small,.skill-card div span){display:block;color:#aaa69e;font:13px/1.2 system-ui,sans-serif;margin-top:5px}
+.manual .manual-list .skill-card div small{font:12px/1.1 system-ui,sans-serif;color:#a9a398}
+.manual .manual-list .skill-card div{flex:auto;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px}
+.manual-list .skill-card div small{grid-column:1/-1}
+.manual-list .skill-card div span{grid-row:2;grid-column:2}
+.manual .manual-list .skill-card div b{white-space:normal}
+.manual .discipline-list kbd{font:15px Ashen,serif;border:0;border-bottom:1px solid var(--edge);color:#ead7b7;background:none;min-width:23px;text-align:center}
+.manual-focus{min-width:0;margin:8px 0 30px;padding:0 38px 0 30px;border-left:1px solid;border-image:linear-gradient(180deg,transparent,#caa6676a 25% 75%,transparent) 1}
+.manual .manual-focus>:is(.skill-detail,.discipline-detail){width:100%;padding:0;border:0;background:none;margin:0;max-height:none;overflow:visible;color:var(--paper)}
+.skill-seal{position:relative;display:grid;place-items:center;margin:0 auto 6px;width:148px;aspect-ratio:1;
+ background:radial-gradient(circle,#efbb6554,transparent 68%);color:#efc37f}
+.skill-seal::before{content:'';position:absolute;left:-45%;right:-45%;height:1px;background:linear-gradient(90deg,transparent,#deb87899 18%,transparent 38% 62%,#deb87899 82%,transparent)}
+.skill-seal svg{position:absolute;inset:0;width:100%;height:100%}
+.manual .skill-seal .skill-icon{width:62%;height:62%;border:0;border-radius:50%;z-index:1;box-shadow:0 0 30px #e6a44b6b}
+.manual .manual-title{text-align:center;color:#ccc1ab;font:14px/1.5 system-ui,sans-serif}
+.manual .manual-title small,.manual .manual-title b{font:14px/1.4 system-ui,sans-serif;letter-spacing:1px;color:var(--metal);margin:0}
+.manual .manual-title h3{font:32px/1.18 Ashen,serif;color:var(--paper);margin:5px 0;letter-spacing:2px}
+.manual .manual-focus p{font:15px/1.7 system-ui,sans-serif;color:#e5dfd5;margin:14px 0}
+.manual .manual-focus .book-aux-note,.manual .manual-focus .notice{font:13px/1.5 system-ui,sans-serif;color:#b8dcd4;margin:9px 0;padding:0;background:none;border:0}
+.manual .manual-focus .detail-stats{margin:15px 0;display:flex;gap:6px;justify-content:space-around;border-block:1px solid var(--edge);padding:10px 0;text-align:center;font-size:13px}
+.manual .detail-stats dt{color:#aaa79e}
+.manual .detail-stats dd{margin:4px 0 0;color:var(--metal);font:17px Ashen,serif;white-space:nowrap}
+.manual .manual-focus .primary{font:18px Ashen,serif;color:#251a0b;height:44px;padding:0 12px;background:linear-gradient(110deg,#bb894e,#ffe2aa 47%,#cea15e);border:0;border-radius:0;clip-path:polygon(0 50%,9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%);width:100%}
+.manual .manual-focus .primary:disabled{opacity:.6}
+.manual .manual-focus .discipline-slots{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin-top:12px}
+.manual .discipline-slots>span{flex:0 0 100%;color:var(--faded)}
+.manual .manual-focus :is(.discipline-slots,.equip-keys) button{padding:5px 0;display:grid;place-items:center;gap:3px;min-width:0;background:none;font-size:12px;color:#cec5b6;border:0;border-bottom:1px solid var(--edge);border-radius:0}
+.manual .manual-focus :is(.discipline-slots,.equip-keys) button:hover{color:var(--metal);border-color:var(--metal)}
+.manual .manual-focus :is(.discipline-slots,.equip-keys) button:disabled{color:#ffcc77;opacity:.8}
+.manual .manual-focus :is(.discipline-slots,.equip-keys) :is(kbd,button>span){font:17px Ashen,serif;color:var(--metal);background:none;border:none}
+.manual .manual-focus .equip-keys small{margin:0;font-size:12px}
+.manual .manual-tools{margin:0;padding:26px 6% 55px;min-height:100%;background:radial-gradient(ellipse at top right,#45332560,transparent 60%),#0d1115}
+.manual .manual-tools>header{display:flex;align-items:center;justify-content:space-between;font:23px Ashen,serif;margin-bottom:18px}
+.manual .manual-tools :is(.art-weave,.skill-runes-panel,.art-weave-locked,.book-footer){margin:15px 0;padding:18px 0;border:0;border-block:1px solid var(--edge);background:none}
+.manual-tools .builds,.manual-settings,.manual-settings .folio-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.manual-settings{justify-content:space-between}
+.manual-tools .manual-notes{font-size:14px;color:#beb6a7;line-height:1.6;margin-top:18px}
+.manual button:focus-visible{outline:2px solid #f8c788;outline-offset:-3px}
+@media(prefers-reduced-motion:no-preference){
+ .skill-seal svg{animation:seal-settle .46s ease-out}
+ @keyframes seal-settle{from{opacity:.36;transform:rotate(-28deg) scale(.92)}to{opacity:1;transform:none}}
+}
+.manual .manual-nav button:is(:hover,:active,:focus),.manual .manual-list nav button:is(:hover,:active,:focus),
+.manual .manual-list :is(.discipline-list,.skill-grid) button:is(.selected,:hover,:focus){
+ background:none;box-shadow:none
+}
+.manual:is([data-path=mage],[data-path=assassin],[data-path=elementalist]) .manual-paint img{object-position:68% center}
+.manual .manual-list nav button:hover,.manual .manual-nav button:hover{color:#ffe5ad}
+.manual .skill-runes-panel>header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px}
+.manual .skill-runes-panel>header strong{font:22px Ashen,serif;color:var(--metal)}
+.manual .skill-runes-panel>header small{font-size:13px;color:var(--faded)}
+.manual .rune-list{margin-top:13px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(284px,100%),1fr));gap:4px 26px}
+.manual .rune-list button{display:flex;gap:12px;align-items:center;justify-content:flex-start;text-align:left;background:none;border:0;border-radius:0;border-bottom:1px solid var(--edge);padding:10px 3px;color:var(--paper);min-width:0}
+.manual .rune-list button[aria-pressed=true],.manual .rune-list button:hover:enabled{background:linear-gradient(90deg,#bc8c423b,transparent);color:var(--metal)}
+.manual .rune-list button[aria-pressed=true] img{border-color:#ffcd66;box-shadow:0 0 12px #e4994044}
+.manual .rune-list button img{width:43px;height:43px;border-radius:50%;border:1px solid var(--edge)}
+.manual .rune-list button span{flex:1}
+.manual .rune-list b{font:17px Ashen,serif}
+.manual .rune-list em{color:var(--metal);font:13px Ashen,serif;float:right}
+.manual .rune-list small{display:block;line-height:1.6;font:13px/1.5 system-ui,sans-serif;color:#d2ccc4}
+.manual .manual-settings .folio-row select{width:180px}
+.manual .manual-settings button,.manual .manual-tools .builds button,.manual .manual-tools .book-footer button{background:none;border:none;border-bottom:1px solid var(--edge);border-radius:0;color:var(--metal);padding:7px 12px}
+.manual .manual-settings button:hover,.manual .manual-tools .builds button:hover{background:#ddb16d14}
+.manual .manual-tools .builds{margin:24px 0;gap:24px}
+.manual-tools .builds>div{display:flex;gap:8px;align-items:center}
+.manual-tools .builds b{font:17px Ashen,serif}
+.manual .manual-tools .notice{background:none;border:0;margin:12px 0;color:var(--metal);padding-inline:0}
+.manual .manual-tools .art-weave summary{font-size:15px}
+
+.native-skillbook .modal.wide:has(.manual)>.modal-heading{height:55px;padding:0 8px 0 14px}
+.native-skillbook .modal:has(.manual)>.modal-heading h2{font-size:17px;letter-spacing:1px;gap:8px}
+.native-skillbook .modal:has(.manual)>.modal-heading h2::before{width:8px;height:8px}
+.native-skillbook .manual .manual-nav{top:0;left:116px;right:58px;height:55px;gap:12px}
+.native-skillbook .manual .manual-nav button{font-size:14px;letter-spacing:0}
+.native-skillbook .manual-nav span{font-size:12px;white-space:nowrap}
+.native-skillbook .manual-nav span b{font-size:18px;margin-left:2px}
+.native-skillbook .manual .manual-stage{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;align-content:start}
+.native-skillbook .manual-hero{grid-column:1/-1;display:block;padding:16px 6% 14px 44%;min-height:146px}
+.native-skillbook .manual-paint{width:54%;height:100%;top:0;mask-image:linear-gradient(90deg,#000 46%,transparent 98%),linear-gradient(180deg,#000 65%,transparent 99%)}
+.native-skillbook .manual .manual-bio h2{font-size:28px;letter-spacing:2px;margin:5px 0}
+.native-skillbook .manual .manual-bio h3,.native-skillbook .manual-bio .manual-link,.native-skillbook .manual .manual-bio p:not(.manual-vow){font-size:13px;line-height:1.5;margin:5px 0}
+.native-skillbook .manual-bio .book-loadout{gap:7px;flex-wrap:wrap}
+.native-skillbook .manual .manual-bio .manual-vow{font-size:13px}
+.native-skillbook .manual .manual-list nav{gap:2px 12px;margin-bottom:8px}
+.native-skillbook .manual .manual-list nav button{font-size:14px;padding:8px 0}
+.native-skillbook .manual .manual-list{padding:0 12px}
+.native-skillbook .manual-focus{margin:0;padding:8px 16px 28px}
+.native-skillbook .manual .manual-focus p{font-size:14px;line-height:1.55;margin:10px 0}
+.native-skillbook .manual .manual-tools{padding:14px 16px 34px}
+.native-skillbook .manual .manual-tools header>span{font-size:17px}
+.native-skillbook .manual-tools .builds{align-items:flex-start;gap:8px}
+.native-skillbook .manual-settings .folio-row{gap:6px}
+@media(max-width:690px){
+ .native-skillbook .manual .manual-stage{display:block}
+ .native-skillbook .manual-hero{min-height:122px;padding:24px 8px 10px 50%}
+ .native-skillbook .manual .manual-bio>small{font-size:13px;letter-spacing:1px}
+ .native-skillbook .manual-paint{width:62%;background-position:60% 40%}
+ .native-skillbook .manual .manual-bio .manual-link,.native-skillbook .manual .manual-bio h3,.native-skillbook .manual .manual-bio p:not(.manual-vow){display:none}
+ .native-skillbook .manual .manual-bio .manual-vow{font-size:12px;line-height:1.5}
+ .native-skillbook .manual-hero:has(.book-loadout){padding-bottom:88px}
+ .native-skillbook .manual-hero:has(.book-loadout) .manual-bio{position:static}
+ .native-skillbook .manual-hero .book-loadout{position:absolute;bottom:18px;left:0;right:0;justify-content:center;gap:13px;margin:0}
+ .native-skillbook .manual-hero .book-reserves{margin:0;padding:0 8px;position:absolute;bottom:-9px;left:0;right:0;justify-content:center;gap:6px;font-size:11px}
+ .native-skillbook .manual-hero:has(.book-reserves){margin-bottom:18px}
+ .native-skillbook .manual .manual-list nav{justify-content:space-around;gap:0 8px}
+ .native-skillbook .manual .manual-list nav.filters{gap:0 10px}
+ .native-skillbook .manual .manual-list nav.filters button{font-size:13px;padding:4px 0}
+ .native-skillbook .manual .manual-list .discipline-list{display:grid;grid-template-columns:repeat(4,1fr);padding:0 0 8px;gap:4px 0}
+ .native-skillbook .manual .manual-list .discipline-list button{padding:4px 1px 5px;gap:5px;flex-direction:column;height:auto;min-height:75px;position:relative}
+ .native-skillbook .manual .manual-list .discipline-list button b{font-size:13px;line-height:1.3;letter-spacing:0;text-align:center;display:block}
+ .native-skillbook .manual .manual-list .discipline-list small{font-size:11px;text-align:center;line-height:1.3;padding:0 1px;margin:0}
+ .native-skillbook .manual .discipline-list kbd{position:absolute;right:9%;top:32px;font:12px/17px system-ui,sans-serif;min-width:17px;padding:0;border:1px solid #997343;background:#131312;color:#ffdd9d}
+ .native-skillbook .manual .manual-list .skill-grid{max-height:192px;display:grid;grid-template-columns:1fr 1fr;padding-right:0}
+ .native-skillbook .manual .manual-list .skill-grid button{padding:4px 6px;gap:6px;height:64px}
+ .native-skillbook .manual .manual-list .skill-card div{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+ .native-skillbook .manual .manual-list .skill-card div small{font-size:10px}
+ .native-skillbook .manual .manual-list .skill-card div b{font-size:13px;letter-spacing:0}
+ .native-skillbook .manual .manual-list .skill-card .skill-icon{width:36px;height:36px}
+ .native-skillbook .manual .manual-list .skill-card div span{font-size:10px;margin:0}
+ .native-skillbook .manual .manual-focus{clear:both;border-left:0;border-top:1px solid var(--edge);margin:8px 12px;padding:12px 4px 18px}
+ .native-skillbook .manual .manual-focus .skill-seal{float:left;width:85px;margin:0 12px 6px 3px}
+ .native-skillbook .manual .skill-seal::before{display:none}
+ .native-skillbook .manual .manual-focus .manual-title{text-align:left;min-height:86px}
+ .native-skillbook .manual .manual-title h3{font-size:24px}
+ .native-skillbook .manual .manual-focus .detail-stats{margin:10px 0;padding:6px 0}
+ .native-skillbook .manual .manual-focus p{clear:both}
+}
+@media(max-width:360px){
+ .native-skillbook .manual .manual-nav{left:96px;right:49px;gap:7px}
+ .native-skillbook .modal:has(.manual)>.modal-heading h2{font-size:15px}
+ .native-skillbook .manual .manual-nav button{font-size:12px}
+ .native-skillbook .manual .manual-nav span{font-size:11px}
+ .native-skillbook .manual .manual-title h3{font-size:21px}
+ .native-skillbook .manual .manual-hero .book-reserves{flex-wrap:wrap;font-size:10px}
+}
+.native-skillbook .modal.wide:has(.manual){border:0}
+@media(max-width:690px){
+ .native-skillbook .manual .manual-list nav.filters{display:grid;grid-template-columns:repeat(5,1fr);gap:0 2px}
+ .native-skillbook .manual .manual-list nav.filters button{font-size:12px;min-height:38px}
+ .native-skillbook .manual .manual-bio .book-loadout{bottom:24px}
+ .native-skillbook .manual .manual-hero:has(.book-loadout) .manual-vow{display:none}
+ .native-skillbook .manual .manual-hero:has(.book-loadout){padding-top:10px}
+ .native-skillbook .manual .manual-list .discipline-list small{font-size:10px}
+}

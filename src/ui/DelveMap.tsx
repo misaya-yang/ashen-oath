@@ -43,11 +43,11 @@ export function DelveMap({difficulty,setDifficulty,records,native=false}:{
       <h2>{headlines[mode]}</h2>
       <p>{modeBrief[mode]}</p>
     </div>
-    <nav aria-label="地窟模式">{modes.map(id=>{
+    <nav aria-label="地窟模式">{modes.map((id,i)=>{
       const entry=DELVE_MODES[id];
       return <button key={id} className={id===mode?'selected':''} data-mode={id}
         aria-pressed={id===mode} onClick={()=>setMode(id)}>
-        <b>{entry.name}</b><p>{entry.description}</p>
+        <i aria-hidden="true">{['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ'][i]}</i><b>{entry.name}</b><p>{entry.description}</p>
         <small>{id==='tower'?(open?'可从第 '+towerFloor(open)+' 层出发':'通关地窟或到 20 级开启'):id==='bossrush'?(rushOpen?'已解锁':'击败六位执誓者后开启'):id==='daily'?daily.date:id==='endless'?'最高纪录　'+(records?.endlessBest??0)+' 波':'七间房　·　三位守墓者轮值'}</small>
       </button>;
     })}</nav>

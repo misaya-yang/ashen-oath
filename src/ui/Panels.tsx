@@ -11,7 +11,7 @@ import {Gear,WorkshopBanner} from './Gear';
 import {ProfessionBook} from './ProfessionBook';
 import {VolumeControl} from './VolumeControl';
 import {Company} from './Company';
-import {bust} from './ProfessionSelect';
+import {company} from '../data/company';
 import {PROFESSIONS} from '../data/professions';
 import {content} from '../data/content';
 import type {ForgeKind} from '../domain/types';
@@ -37,7 +37,7 @@ import {combatRouteGuide,routeGuideKeys} from './combatRouteGuide';
 import {boundSkillKey,equipmentImpact,equippedImprintTip} from './progressionGuide';
 
 const statusName={locked:'尚无消息',available:'可接取',active:'进行中',ready:'可交付',complete:'已完成'};
-export function Panels({view}:{view:UiState}){return <>{view.panels.map((p,i)=><div key={p.id} className="panel-layer" data-combat-pause={p.kind==='pause'&&!view.training&&view.campaign?.route==='dungeon'&&!!view.campaign.run || undefined} style={{zIndex:50+i*2,visibility:i===view.panels.length-1?'visible':'hidden'}}><PanelBody panel={p} view={view}/></div>)}</>;}
+export function Panels({view}:{view:UiState}){return <>{view.panels.map((p,i)=><div key={p.id} className="panel-layer" data-panel={p.kind} data-combat-pause={p.kind==='pause'&&!view.training&&view.campaign?.route==='dungeon'&&!!view.campaign.run || undefined} style={{zIndex:50+i*2,visibility:i===view.panels.length-1?'visible':'hidden'}}><PanelBody panel={p} view={view}/></div>)}</>;}
 function PanelBody({panel,view}:{panel:Panel;view:UiState}){
  if(panel.kind==='gear'){
   const c=runtime.campaign!;
@@ -95,8 +95,8 @@ function Pause({view}:{view:UiState}){
  return <div className="pause-content">
   <div className="pause-travel">
    <div className="pause-seal">
-    <img src={bust(s.profession??s.classId)} alt=""/>
-    <div><strong>{name}</strong><small>誓阶 {s.level}　·　{view.training?'独立演武场':run?'远征途中':'城镇休整'}</small></div>
+    <img src={'assets/overhaul/cutin-'+(s.profession??s.classId)+'.webp'} alt=""/>
+    <div><strong>{company[s.profession??s.classId].name} · {name}</strong><small>誓阶 {s.level}　·　{view.training?'独立演武场':run?'远征途中':'城镇休整'}</small></div>
    </div>
    <p className="pause-note">{pauseNote}</p>
    <button className="primary" onClick={()=>runtime.closePanel()}>继续旅途 <kbd>Esc</kbd></button>{rootTrial&&<button type="button" className="root-trial-exit" data-root-trial="pause" onClick={()=>runtime.retreat('root-imprint-trial')}>结束试印 · 保留收获</button>}<div className="menu-grid"><button onClick={()=>runtime.openPanel('journal')}>委托手记</button>

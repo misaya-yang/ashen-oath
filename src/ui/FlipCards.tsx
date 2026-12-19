@@ -1,9 +1,11 @@
+import {useState} from 'react';
 import type {Campaign} from '../domain/Campaign';
 import type {RunResult} from '../domain/types';
 import {EXTRA_FLIP_COST,rollFlipCards,secretMerchantOffers} from '../domain/flipRewards';
 import {runtime} from '../game/Runtime';
 
 export function FlipCards({campaign,result}:{campaign:Campaign;result:RunResult}){
+  const [receipt,setReceipt]=useState<{run:string;text:string}>();
   if(result.reason!=='victory')return null;
   const st=campaign.state;
   const runId=result.runId;
@@ -31,13 +33,18 @@ export function FlipCards({campaign,result}:{campaign:Campaign;result:RunResult}
             const outcome=campaign.flipRewardCard(card.index);
             if(outcome){
               runtime.resultChime?.(outcome.card.gold?'reward-gold':'reward');
-              runtime.toast((outcome.card.gold?'★ 金卡大奖！':'翻牌获得：')+outcome.summary);
+              setReceipt({run:runId,text:(outcome.card.gold?'金卡 · ':'已获得　')+outcome.summary});
               runtime.publish();
             }
           }}>
           <span className="flip-inner">
             <span className="flip-face flip-back" aria-hidden={opened||undefined}>
-              <span className="flip-emblem">❖</span>
+              <svg className="flip-sun" viewBox="-24 -24 48 48" aria-hidden="true" stroke="currentColor" fill="none">
+                <circle r="15"/><circle r="12" strokeDasharray="1 3"/>
+                <path d="M0 -23 L4 -6 L13 0 L4 6 L0 23 L-4 6 L-13 0 L-4 -6Z"/>
+                <path d="M0 -8 L3 0 L0 8 L-3 0Z" fill="currentColor"/>
+                <path d="M-22 0H-15 M15 0H22 M-14 -14L-9 -9 M9 9L14 14 M-14 14L-9 9 M9 -9L14 -14"/>
+              </svg>
               <small>{!freeUsed?'免费翻开':!paidUsed?`${EXTRA_FLIP_COST} 烬魂`:'未翻开'}</small>
             </span>
             <span className="flip-face flip-front" aria-hidden={!opened||undefined}>
@@ -49,6 +56,7 @@ export function FlipCards({campaign,result}:{campaign:Campaign;result:RunResult}
         </button>;
       })}
     </div>
+    {receipt?.run===runId&&<p className="flip-receipt" role="status">{receipt.text}</p>}
     {offers.length>0&&<div style={{marginTop:10,paddingTop:8,borderTop:'1px solid rgba(255,255,255,.12)'}}>
       <small style={{color:'#c4b5fd',display:'block',marginBottom:6,fontWeight:600}}>✦ 巡游密商现身！（离场即走，限购一次）</small>
       <div style={{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:6}}>

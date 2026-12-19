@@ -1,5 +1,6 @@
 import {createPortal} from 'react-dom';
 import {WATCHES,marks,markKey,openWatch,towerMarks,towerToll,watchName} from '../data/tower';
+import {freeLootSpace} from '../domain/gear';
 import {GEAR_SETS} from '../data/gearConfig';
 import {HUNTS} from '../data/hunts';
 import {content} from '../data/content';
@@ -28,7 +29,8 @@ export function TowerMap({state,band,select}:{state:CampaignState;band:number;se
 
 export function TowerFork({state,band,native}:{state:CampaignState;band:number;native:boolean}){
   const price=towerToll(band),cores=state.gear?.materials.cores??0;
-  const canPay=cores>=price.cores&&state.runes>=price.runes;
+  const room=freeLootSpace(state.gear);
+  const canPay=room>0&&cores>=price.cores&&state.runes>=price.runes;
   const set=GEAR_SETS[WATCHES[band-1].set].name;
   function choose(choice:'rest'|'risk'){
     if(runtime.paused||!runtime.campaign?.chooseBrazier(choice))return;
@@ -43,7 +45,7 @@ export function TowerFork({state,band,native}:{state:CampaignState;band:number;n
       <b>执火 · {set} 神话</b><span>余敌生命 +18%　伤害 +22%</span>
       <small>付 {price.runes} 烬魂、{price.cores} 核心 · 败退不返还</small>
     </button>
-    {!canPay&&<small>持有 {state.runes} 烬魂与 {cores} 核心，尚不足以执火。</small>}
+    {room===0?<small>行囊和溢出箱已满，只可借火。掉落将自动分解。</small>:!canPay?<small>持有 {state.runes} 烬魂与 {cores} 核心，尚不足以执火。</small>:room<9?<small>执火后最后一格留给神话，多余掉落自动分解。</small>:null}
   </aside>;
   return native?createPortal(fork,document.body):fork;
 }

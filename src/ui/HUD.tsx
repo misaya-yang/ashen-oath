@@ -1,3 +1,4 @@
+import {PortraitBattle} from './PortraitBattle';
 import {company} from '../data/company';
 import {linkFor} from '../data/links';
 import {HUNTS} from '../data/hunts';
@@ -307,6 +308,9 @@ export function HUD({view,nativeCombat=false,storyAbove=false}:{view:UiState;nat
   {townGuide&&<HomecomingCall view={view} above={storyAbove}/>}
   {low&&<div className="danger-vignette" aria-label="生命低于四分之一"/>}
   {battle&&view.combat&&!boss&&<TargetReadout combat={view.combat}/>}
+  {storyAbove&&battle&&view.focused&&createPortal(<PortraitBattle s={s} p={p} boss={boss} place={place}
+     task={task??place} action={combatStatus} combo={view.combat?.combo??0} brief={!!story||fire}
+     warning={signal&&signal.kind!=='idle'?[signal.text,signal.parryHint,bossTime>0?seconds(bossTime):null].filter(Boolean).join(' · '):undefined}/>,document.body)}
   <VaultDraft view={view} native={nativeCombat}/>
   <BloodMoon combat={view.combat} keyLabel={nativeCombat?'觉醒':label('slot4')}
     manualKeys={nativeCombat?['↑','↓','轻击']:[label('up'),label('down'),label('light')]}/>

@@ -48,6 +48,7 @@ export interface GearLootContext {
   rarityBoost?:number;
   guaranteedEpic?:boolean;
   guaranteedMythic?:boolean;
+  reserveLastSlot?:boolean;
   quarry?:GearSetId;
 }
 
@@ -321,9 +322,13 @@ function rollAffixes(rarity:GearRarity,random:()=>number,caster=false):Partial<G
   return out;
 }
 
-export function gearFromRun(gear:GearState|undefined,runId:string):GearItem[]{
+export function freeLootSpace(gear:GearState|undefined){
+  return GEAR_RULES.capacity-(gear?.items.length??0)+GEAR_RULES.overflowCapacity-(gear?.overflow?.length??0);
+}
+
+export function gearFromRun(gear:GearState|undefined,runId:string,source:'items'|'overflow'='items'):GearItem[]{
   const prefix='['+JSON.stringify(runId)+',';
-  return gear?.items.filter(item=>item.id.startsWith(prefix))??[];
+  return gear?.[source]?.filter(item=>item.id.startsWith(prefix))??[];
 }
 
 export function grantGearLoot(state:GearState|undefined,context:GearLootContext) {
@@ -353,9 +358,10 @@ export function grantGearLoot(state:GearState|undefined,context:GearLootContext)
   if(rarity==='mythic'||(rarity==='epic'&&random()<.40)){
     item.uniqueEffectId=GEAR_UNIQUE_EFFECTS[Math.floor(random()*GEAR_UNIQUE_EFFECTS.length)].id;
   }
-  if(gear.items.length>=GEAR_RULES.capacity){
-    // Never auto-destroy epic or mythic drops when full; route them to overflow box.
-    if((rarity==='epic'||rarity==='mythic')&&(gear.overflow?.length??0)<GEAR_RULES.overflowCapacity){
+  // Paid summits keep the last available space, even after reloading mid-climb.
+  const reserved=context.reserveLastSlot&&freeLootSpace(gear)<=1;
+  if(reserved||gear.items.length>=GEAR_RULES.capacity){
+    if(!reserved&&(rarity==='epic'||rarity==='mythic')&&(gear.overflow?.length??0)<GEAR_RULES.overflowCapacity){
       return {gear:{...gear,materials:nextMaterials,overflow:[...(gear.overflow??[]),item]},item,materials,autoSalvaged:false,overflowed:true};
     }
     const recovered=salvageValue(item);

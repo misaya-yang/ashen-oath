@@ -51,7 +51,7 @@ export function Results({view}:{view:UiState}){
  const ending=won?vaultEnding(c.state.run,d.boss):undefined;
  const newArts=newWeaveMilestones(r.entryLevel,r.level);
  const trial=c.isRootImprintTrialReceipt();
- const recovered=gearFromRun(c.state.gear,r.runId);
+ const recovered=gearFromRun(c.state.gear,r.runId),stored=gearFromRun(c.state.gear,r.runId,'overflow');
  const spoils=won&&recovered.length>0?<Spoils key={r.runId} campaign={c} items={recovered}/>:null;
  const vaultWin=won&&r.delve?.mode==='dungeon';
  const scouts=vaultWin&&paths.retryAllowed?c.vaultReplayScouts(pickedDiff):[];
@@ -79,9 +79,10 @@ export function Results({view}:{view:UiState}){
    {!trial&&<span className="result-grade" data-outcome={r.reason}>{r.grade}</span>}
    {won&&!r.delve&&<LastWords key={r.runId} s={c.state}/>}
    {witness&&<p className="chapter-witness">{witness.detail}</p>}
-   <p className="result-message">{r.delve?<>{r.delve.mode==='tower'&&won&&c.state.run?towerReceipt(c.state.run,r.delve.band):r.delve.mode==='endless'?'已抵达第 '+r.delve.wave+' 波。':r.delveScore!==undefined?'每日积分 '+r.delveScore+'。':''}本次带回 {recovered.length} 件遗物。{c.state.run?.events.autoSalvaged?'行囊装满后，额外遗物已分解为材料。':'强化材料已收入行囊。'}</>:rootReplay?replayMessage:won?(c.questText(q.id)||q.report):trial?<>这趟只打了拾炭小径，收获照留，不计再次通关。<br/><span data-root-trial-record={used?'used':'unused'}>{trialOutcome}</span></>:'已获得的经验、烬魂与物品全部保留。回城整备或重开远征，由你决定。'}</p>
+   <p className="result-message">{r.delve?<>{r.delve.mode==='tower'&&won&&c.state.run?towerReceipt(c.state.run,r.delve.band):r.delve.mode==='endless'?'已抵达第 '+r.delve.wave+' 波。':r.delveScore!==undefined?'每日积分 '+r.delveScore+'。':''}本次带回 {recovered.length+stored.length} 件遗物。{c.state.run?.events.autoSalvaged?'行囊装满后，额外遗物已分解为材料。':'强化材料已收入行囊。'}</>:rootReplay?replayMessage:won?(c.questText(q.id)||q.report):trial?<>这趟只打了拾炭小径，收获照留，不计再次通关。<br/><span data-root-trial-record={used?'used':'unused'}>{trialOutcome}</span></>:'已获得的经验、烬魂与物品全部保留。回城整备或重开远征，由你决定。'}</p>
    {rescue&&<p className="passage-answered" data-safe-return={rescue.id}>{rescue.outcome}</p>}
    <KeepsakeReturnHint state={c.state} result={r}/>
+   {stored.length>0&&<p className="result-stored">暂存 {stored.length} 件 · {gearName(stored[stored.length-1])}　回城在锻造的溢出箱领取。</p>}
    {spoils}
    {vaultRecord&&<VaultClearSheet state={c.state} result={r} record={vaultRecord}/>}
   </div>

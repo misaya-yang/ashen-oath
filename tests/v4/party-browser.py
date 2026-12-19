@@ -47,9 +47,11 @@ def hero(browser, args, job):
         print(job,'held',json.dumps(rows,ensure_ascii=False),flush=True)
         mage=job in ('mage','elementalist')
         if mage and not args.baseline:
-            assert any(r[0]=='projectile' for r in rows),rows
-            assert any(r[1]=='mage_charge' and r[2]!='sword' for r in rows),rows
-            assert any(r[1]=='mage_prism' and r[0]=='hit' for r in rows),rows
+            charge,release=('mage_charge','mage_prism') if job=='mage' else ('elementalist_gather','elementalist_prism')
+            assert any(r[0]=='projectile' and r[4]=='release' for r in rows),rows
+            assert any(r[0]=='action' and r[1]==charge and r[2]=='arcane' and r[4]=='start' for r in rows),rows
+            assert any(r[1]==release and r[0]=='hit' for r in rows),rows
+            assert all(r[5]==job and r[3]!='cut' for r in rows),rows
             assert not any(r[2]=='sword' or (r[1] or '').startswith(('sword_','ground_')) for r in rows),rows
         page.clock.resume()
         key.press('KeyN')
