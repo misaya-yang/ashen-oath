@@ -24,6 +24,6 @@ function projectAssets(): Plugin {
    configureServer(server){server.middlewares.use(serve);}, configurePreviewServer(server){server.middlewares.use(serve);} };
 }
 export default defineConfig({ plugins:[react(),projectAssets(),scenePacks()], base:'./', publicDir:false,
- build:{outDir:'build',assetsDir:'app',sourcemap:false,chunkSizeWarningLimit:2000,rollupOptions:{input:{game:'index.html',motion:'animation-preview.html'}}},
+ build:{outDir:'build',assetsDir:'app',sourcemap:false,chunkSizeWarningLimit:2000,rollupOptions:{input:{game:'index.html',warm:'src/game/animation/warmOpening.ts',motion:'animation-preview.html'}}},
  server:{host:'127.0.0.1',port:5173}, preview:{host:'127.0.0.1',port:4173}
 });

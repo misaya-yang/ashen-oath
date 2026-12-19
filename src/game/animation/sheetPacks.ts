@@ -3,6 +3,8 @@ import type Phaser from 'phaser';
 type Slice=[file:string,offset:number,length:number,total:number,sourceHash:string];
 const index:Record<string,Slice>|undefined=import.meta.env.ASHEN_SHEETS;
 const pending=new Map<string,Promise<Blob|null>>();
+type Progress=(ratio:number)=>void;
+const progress=new Map<string,Set<Progress>>();
 
 // Only compressed, content-addressed graphics belong here. The save keys,
 // manifest and document are never read from this database. One entry per
@@ -22,7 +24,7 @@ function storage(){
  }).catch(()=>null);
 }
 
-async function readPack(file:string,total:number,signal:AbortSignal){
+async function readPack(file:string,total:number,signal:AbortSignal,activity:()=>void){
  const family=file.replace(/-[a-f0-9]{16}\.bin$/,'');
  const db=await storage();
  if(db){
@@ -41,8 +43,28 @@ async function readPack(file:string,total:number,signal:AbortSignal){
  }
  const response=await fetch(file,{signal,cache:'force-cache'});
  if(!response.ok)return null;
- const bytes=await response.arrayBuffer();
- if(bytes.byteLength!==total)return null;
+ // Reset the idle guard only on real data. A long download that is still
+ // receiving bytes must not trigger a second wave of individual requests.
+ const bytes=new ArrayBuffer(total);
+ if(response.body){
+  const reader=response.body.getReader(),target=new Uint8Array(bytes);
+  let offset=0;
+  while(true){
+   const {done,value}=await reader.read();
+   if(done)break;
+   if(offset+value.length>total){await reader.cancel();return null;}
+   target.set(value,offset);offset+=value.length;
+   if(value.length){
+    activity();
+    progress.get(file)?.forEach(report=>report(offset/total));
+   }
+  }
+  if(offset!==total)return null;
+ }else{
+  const content=await response.arrayBuffer();
+  if(content.byteLength!==total)return null;
+  new Uint8Array(bytes).set(new Uint8Array(content));
+ }
  if(db){
   try{
    const write=db.transaction('sheets','readwrite');
@@ -57,8 +79,12 @@ function loadPack([file,,,total]:Slice){
  let request=pending.get(file);
  if(request)return request;
  const abort=new AbortController();
- const timer=setTimeout(()=>abort.abort(),12000);
- request=readPack(file,total,abort.signal).catch(()=>null).finally(()=>clearTimeout(timer));
+ let timer:ReturnType<typeof setTimeout>;
+ const activity=()=>{clearTimeout(timer);timer=setTimeout(()=>abort.abort(),18000);};
+ activity();
+ request=readPack(file,total,abort.signal,activity).catch(()=>null).finally(()=>{
+  clearTimeout(timer);progress.delete(file);
+ });
  void request.then(data=>{if(!data)pending.delete(file);});
  pending.set(file,request);
  return request;
@@ -71,7 +97,17 @@ export function warmSheetPack(path:string){
  return true;
 }
 
-export function attachPack(file:Phaser.Loader.File,hash:string|undefined){
+export function warmOpeningPacks(){
+ const seen=new Set<string>();
+ for(const slice of Object.values(index??{})){
+  const file=slice[0];
+  if(!seen.has(file)&&/^app\/(contact|magic|doors)-/.test(file)){
+   seen.add(file);void loadPack(slice);
+  }
+ }
+}
+
+export function attachPack(file:Phaser.Loader.File,hash:string|undefined,report:Progress){
  const entry=index?.[String(file.url)];
  if(!entry||entry[4]!==hash)return;
  const original=file.load;
@@ -80,7 +116,12 @@ export function attachPack(file:Phaser.Loader.File,hash:string|undefined){
   const loader=file.loader;
   const url=file.url;
   file.load=function(){file.url=url;original.call(file);};
+  const updates=progress.get(entry[0])??new Set<Progress>();
+  progress.set(entry[0],updates);
+  updates.add(report);
   void loadPack(entry).then(data=>{
+   updates.delete(report);
+   if(!updates.size)progress.delete(entry[0]);
    if(!loader.inflight?.has(file))return;
    if(data){
     const part=data.slice(entry[1],entry[1]+entry[2],String(url).endsWith('.png')?'image/png':'image/webp');

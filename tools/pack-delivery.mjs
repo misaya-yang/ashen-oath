@@ -11,13 +11,14 @@ export function deliveryFor({key,path,sha256}){
   const actor=/^actor:(hero_sword_atlas|v3_hero_sword|v3_rootwarden|mage|melee|charger|shield|ranged|rootwarden|toll_sawyer):/.test(key);
   const effect=/^(spell:ink|vault:(apparitions|confluence|crescendo|invocations|omens))$/.test(key);
   const scenery=path.startsWith('assets/prop-')&&path.endsWith('.png');
+  const resident=key.startsWith('npc:')&&path.startsWith('assets/npcbody-')&&path.endsWith('.png');
   const atlas=key==='vault:actors'||key==='vault:movement';
-  if(!actor&&!effect&&!scenery&&!atlas)return;
+  if(!actor&&!effect&&!scenery&&!resident&&!atlas)return;
   const slash=path.lastIndexOf('/');
   const name=path.slice(slash+1).replace(/\.[^.]+$/,'');
   return {
     path:path.slice(0,slash+1)+'stream/'+name+'-'+sha256.slice(0,12)+'.webp',
-    quality:effect?70:76,alpha:effect?55:scenery?100:68,
+    quality:resident?88:effect?70:76,alpha:effect?55:scenery||resident?100:68,
   };
 }
 

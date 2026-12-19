@@ -3736,7 +3736,8 @@
       "bytes": 263027,
       "sha256": "3039a5dd9bf9904b4991d3935b8c93c03fd5939d8128fd424cf020f3126cc085",
       "width": 312,
-      "height": 510
+      "height": 510,
+      "delivery": "assets/stream/npcbody-keeper-3039a5dd9bf9.webp"
     },
     {
       "key": "npc:knight",
@@ -3746,7 +3747,8 @@
       "bytes": 270136,
       "sha256": "67b228b68b3681f59ff4f9dc1fb96129786d0a3ea8fbf82e719b77a0d79bce6a",
       "width": 293,
-      "height": 512
+      "height": 512,
+      "delivery": "assets/stream/npcbody-knight-67b228b68b36.webp"
     },
     {
       "key": "npc:mentor",
@@ -3756,7 +3758,8 @@
       "bytes": 217224,
       "sha256": "735f99a52d0d0a994839a11285acd57d04a1580de8cb75f2d4168b72663689a5",
       "width": 243,
-      "height": 511
+      "height": 511,
+      "delivery": "assets/stream/npcbody-mentor-735f99a52d0d.webp"
     },
     {
       "key": "npc:merchant",
@@ -3766,7 +3769,8 @@
       "bytes": 290872,
       "sha256": "42d120d1eba85a8d1f502ebc093812e9e073e315b4b2adbdf7fd73e3cbe90d37",
       "width": 307,
-      "height": 512
+      "height": 512,
+      "delivery": "assets/stream/npcbody-merchant-42d120d1eba8.webp"
     },
     {
       "key": "npc:moon-coach",
@@ -3816,7 +3820,8 @@
       "bytes": 287102,
       "sha256": "4abb367ca3c4767ee6eb8f88763c20c4ec610c2c77e8bfa8cda5400d9686bd71",
       "width": 326,
-      "height": 510
+      "height": 510,
+      "delivery": "assets/stream/npcbody-smith-4abb367ca3c4.webp"
     },
     {
       "key": "npc:standard",
@@ -3846,7 +3851,8 @@
       "bytes": 274460,
       "sha256": "c5e2dde35c380b5c01fcfc36377b718ac385becdd560d827e9193464361302c4",
       "width": 285,
-      "height": 512
+      "height": 512,
+      "delivery": "assets/stream/npcbody-wanderer-c5e2dde35c38.webp"
     },
     {
       "key": "npc:xiaohe",
@@ -6080,6 +6086,66 @@
       "sha256": "6e4d2f00dadd9cddc133abedd0ade8635413981618444c4ac4e463aefd9c124a",
       "width": 1812,
       "height": 902
+    },
+    {
+      "key": "transport:npc:keeper",
+      "path": "assets/stream/npcbody-keeper-3039a5dd9bf9.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 46586,
+      "sha256": "4738fd2de8732cd1d30817081814b14db3dff8082bf1387878da41f51ce0f5ed",
+      "width": 312,
+      "height": 510
+    },
+    {
+      "key": "transport:npc:knight",
+      "path": "assets/stream/npcbody-knight-67b228b68b36.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 51706,
+      "sha256": "e85ad24ab6e0962fb4961c88c4dc7a05e5bf0056085e1d5941e8ad6f09c03912",
+      "width": 293,
+      "height": 512
+    },
+    {
+      "key": "transport:npc:mentor",
+      "path": "assets/stream/npcbody-mentor-735f99a52d0d.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 39626,
+      "sha256": "bff03b8d11c333fb4b965507844f2c4c773ef4dcfd8ac9ce3d4a7deb643cc16c",
+      "width": 243,
+      "height": 511
+    },
+    {
+      "key": "transport:npc:merchant",
+      "path": "assets/stream/npcbody-merchant-42d120d1eba8.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 55992,
+      "sha256": "d2cd12ea4f18352cee5202c264af0ca919f093be034d9d79ff1068fbd127a1bf",
+      "width": 307,
+      "height": 512
+    },
+    {
+      "key": "transport:npc:smith",
+      "path": "assets/stream/npcbody-smith-4abb367ca3c4.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 50046,
+      "sha256": "66d5dfc759b2676b5959a67ceab79f52784211242c92bda7ac5b6bcdd7e6095f",
+      "width": 326,
+      "height": 510
+    },
+    {
+      "key": "transport:npc:wanderer",
+      "path": "assets/stream/npcbody-wanderer-c5e2dde35c38.webp",
+      "consumer": "transport",
+      "kind": "image",
+      "bytes": 53098,
+      "sha256": "8f1450a9b4f0433e9c095709f743f112716de6768e7ba7c5d9773b3e0bb6f045",
+      "width": 285,
+      "height": 512
     },
     {
       "key": "transport:prop:column",

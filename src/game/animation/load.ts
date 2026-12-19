@@ -27,7 +27,7 @@ export function sceneDownload(scene:Phaser.Scene,report:(fraction:number)=>void)
   let total=0,received=0;
   const add=(_key:string,_type:string,_loader:Phaser.Loader.LoaderPlugin,file:Phaser.Loader.File)=>{
     const entry=entries.get(String(file.url));
-    if(entry)attachPack(file,entry.sha256);
+    if(entry)attachPack(file,entry.sha256,fraction=>{if(scene.load.inflight?.has(file))update(file,fraction*.95);});
     const size=entry?.bytes??1;
     files.set(file,{size,received:0});total+=size;
   };
