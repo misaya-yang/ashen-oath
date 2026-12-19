@@ -20,7 +20,7 @@ export interface FieldMark extends Point {
   kind:Shape; owner:string; rx:number; ry:number;
   /** Wind-up reaches one on the first harmful tick. */
   progress:number; live:boolean; element:Element; guest?:string; turned?:boolean;
-  beat?:number; total?:number; spent?:boolean;
+  beat?:number; total?:number; spent?:boolean; lampId?:string;
 }
 interface LifeMark extends FieldMark {cleanFirst?:boolean;source:Actor; start:number; delay:number; hold:number; ratio:number; spent:boolean}
 type Bond={owner:string;to:string;kind:'tether_twin'|'aegis_aura'};
@@ -86,7 +86,7 @@ export class EncounterField {
   get view():FieldSnapshot|undefined{
     if(!this.state&&!this.target&&!this.ghost&&!this.marks.length&&!this.dew.length&&!this.bonds.length)return;
     return {terrain:this.state?.kind,pendingBlast:this.pendingBlast,target:this.target,ghost:this.ghost,bonds:this.bonds,dew:this.dew,
-      marks:this.marks.map(({kind,owner,x,y,rx,ry,progress,live,element,guest,turned,beat,total,spent})=>({kind,owner,x,y,rx,ry,progress,live,element,guest,turned,beat,total,spent}))};
+      marks:this.marks.map(({kind,owner,x,y,rx,ry,progress,live,element,guest,turned,beat,total,spent,lampId})=>({kind,owner,x,y,rx,ry,progress,live,element,guest,turned,beat,total,spent,lampId}))};
   }
   private get time(){return this.arena.encounterTime??this.now;}
   private message(a:Actor,kind:string,text:string){
@@ -274,6 +274,7 @@ export class EncounterField {
     const state=this.state!,p=this.arena.player,root=kind==='sunder';
     const id=root?'herl-sunder':'vault-'+kind,total=kind==='gate'?1:root?2:3;
     const pace=riteDifficulty[this.difficulty];
+    const echo=kind==='bells'&&this.difficulty==='challenge'&&this.callers.has(boss);
     if(!this.rite){
       if(t<(root?state.challengeAt??Infinity:state.next))return;
       if(root&&(boss.action||boss.stagger>0||this.hasCommittedBeat(boss)))return;
@@ -281,7 +282,12 @@ export class EncounterField {
       const lamps:Actor[]=[];
       if(kind==='bells'){
         const center=clamp(p.x,218,this.arena.width-218);
-        for(const offset of [-150,0,150])lamps.push(this.candle(center+offset,clamp(p.y,372,524)));
+        if(echo){
+          // A player holding one lane cannot silence the whole choir with
+          // an incidental forward swing. Lead with the far depth lane.
+          const side=p.y<449?1:-1;
+          lamps.push(this.candle(center-130,449+side*87),this.candle(center+130,449-side*87),this.candle(center,449));
+        }else for(const offset of [-150,0,150])lamps.push(this.candle(center+offset,clamp(p.y,372,524)));
       }
       this.rite={owner:boss,kind,lamps,beat:0,next:t,avoided:0};
     }
@@ -323,7 +329,9 @@ export class EncounterField {
     if(kind==='bells'&&r.lamps[r.beat-1].dead){finish(false);return;}
     const rhythm=kind==='gate'?1.46:kind==='bells'?1.55:kind==='quake'?[1.16,.91,1.30][r.beat-1]:r.beat===1?1.15:.93;
     const duration=Math.max(.82,rhythm*pace.tell);
-    const spot=kind==='bells'?r.lamps[r.beat-1]:p;
+    // The lit lamp is the interrupt target. Its echo commits once at
+    // the player's feet and never follows a sidestep during the wind-up.
+    const spot=kind==='bells'&&!echo?r.lamps[r.beat-1]:p;
     // These coordinates remain fixed for the whole tell. The floor drawing
     // and the hit above use the same ellipse or band.
     const x=kind==='quake'||root?this.arena.width/2:spot.x;
@@ -331,10 +339,12 @@ export class EncounterField {
     const rx=kind==='gate'?149:kind==='bells'?125:this.arena.width/2;
     const ry=kind==='gate'?61:kind==='bells'?53:kind==='quake'?84:34;
     const cue=kind==='gate'?'铁门合围 · 移出门框，或合拢时招架':
+      echo?'追魂钟 · 破亮灯或走出回音圈':
       kind==='bells'?'三拍丧钟 · 击碎亮灯，或离开灯圈':
       kind==='quake'?'震棺三拍 · 跳越或离开裂地':
       r.beat===1?'双裂穿庭 · 走出裂地或跳过':'回根断层 · 避开第二道';
     const next=this.add(boss,kind,{x,y},rx,ry,duration,.25,cue+(total>1?'  '+r.beat+'/'+total:''));
+    if(echo)next.lampId=r.lamps[r.beat-1].uid;
     next.beat=r.beat;next.total=total;r.mark=next;r.next=t+duration;
     this.arena.emit('action',{...foot(boss),actorId:boss.uid,moveId:id,phase:'windup',kind:'ritual',duration,
       text:next.guest,targetX:x,targetY:y,data:{beat:r.beat,total}});

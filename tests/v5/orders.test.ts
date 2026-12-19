@@ -137,3 +137,37 @@ it('reading both cuts earns a stagger on the tower chief. Standing in them seals
   expect(clean.opening).toBeGreaterThan(1);
   expect(clean.events.some(e=>e.type==='hit'&&e.moveId==='watch-judgment')).toBe(false);
 });
+
+it('the lit bell fixes an echo on the chosen lane. Breaking it cancels that beat and the next lamp takes a fresh reading',()=>{
+  const c=Campaign.create('swordsman','challenge',null);
+  c.state.level=25;
+  for(let i=1;i<9;i++)c.state.claims['tower.'+i+'.clear']=true;
+  expect(c.enterDelve('tower','challenge',undefined,9)).toBe(true);
+  for(let n=1;n<=4;n++){
+    finish(c);
+    if(n===2)expect(c.chooseBrazier('rest')).toBe(true);
+    expect(c.enterRoom('vault-'+(n+1))).toBe(true);
+  }
+  const sim=room(c);
+  try{
+    const boss=sim.enemies.find(e=>e.boss)!;
+    boss.hp=boss.maxHp*.45;
+    const echo=()=>sim.snapshot.field?.marks.find(m=>m.kind==='bells'&&!m.spent);
+    for(let i=0;i<240&&!echo();i++)step(sim,1);
+    const first=echo()!,lamp=sim.enemies.find(e=>e.uid===first.lampId)!;
+    expect(first.y).toBeCloseTo(sim.player.y);
+    expect(Math.abs(lamp.y-first.y)).toBeGreaterThan(first.ry);
+    for(let n=0;n<23;n++)sim.update(1/60,{...EMPTY_INPUT,y:1});
+    expect(echo()!.y).toBe(first.y);
+    expect(sim.player.y-first.y).toBeGreaterThan(first.ry);
+    sim.hit(lamp,{attacker:sim.player,move:'ground_1',dir:1,amount:30,poise:1,element:'sword'});
+    const events=step(sim,3);
+    expect(events.some(e=>e.moveId==='vault-bells'&&e.phase==='strike')).toBe(false);
+    const second=echo()!;
+    expect(second.beat).toBe(2);
+    expect(second.lampId).not.toBe(first.lampId);
+    expect(second.y-first.y).toBeGreaterThan(first.ry);
+    const hits=step(sim,96).filter(e=>e.moveId==='vault-bells'&&e.type==='hit'&&e.targetId==='player');
+    expect(hits).toHaveLength(1);
+  }finally{sim.dispose();}
+});

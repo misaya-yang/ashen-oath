@@ -190,12 +190,20 @@ export class EncounterMarks {
             }
           }
         }else{
-          const lamp=enemies.find(a=>!a.dead&&a.visualId==='votive'&&a.x===x&&a.y===y);
+          const lamp=enemies.find(a=>!a.dead&&a.visualId==='votive'&&(m.lampId?a.uid===m.lampId:a.x===x&&a.y===y));
           if(lamp){
             const h=86+(live?8:Math.sin(t*6)*4);
-            l.lineStyle(2,c,.85).lineBetween(x,y-31,x,y-h);
-            gem(l,x,y-h,9,0xfff1c1);
-            g.lineStyle(2,c,.83).strokeEllipse(x,y,64,23);
+            const lx=lamp.x,ly=lamp.y;
+            if(m.lampId){
+              // Floating notes lead to the circle. Only the circle hits.
+              for(let i=0;i<5;i++){
+                const f=(q*2+i/5)%1;
+                gem(l,lx+(x-lx)*f,ly-h+(y-ly+h)*f-Math.sin(f*Math.PI)*34,3.5,c);
+              }
+            }
+            l.lineStyle(2,c,.85).lineBetween(lx,ly-31,lx,ly-h);
+            gem(l,lx,ly-h,9,0xfff1c1);
+            g.lineStyle(2,c,.83).strokeEllipse(lx,ly,64,23);
           }
         }
         g.lineStyle(3,c,.94).lineBetween(x-rx*.60,y+ry+8,x+rx*.60*(2*q-1),y+ry+8);
