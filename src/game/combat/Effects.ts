@@ -185,7 +185,7 @@ export class Effects {
       }
       const candidates=s.hit.attacker.team==='player'?this.arena.enemies:[this.arena.player,...(s.cover?.targets()??[])];
       // A deliberate recall has no outbound hit; ordinary Swallow has no return hit.
-      if(shot.back?!s.recallOnly:!s.returnOnly){
+      if(shot.left>0&&(shot.back?!s.recallOnly:!s.returnOnly)){
         const contacts=candidates.filter(e=>!e.dead&&!shot.seen.has(e.uid)).map(e=>({e,t:s.cover&&e.team===s.hit.attacker.team?s.cover.entry(e,from,b,b.radius):shotEntry(from,b,e,b.radius)}))
           .filter(v=>Number.isFinite(v.t)).sort((a,c)=>a.t-c.t);
         for(const {e,t} of contacts){
@@ -197,9 +197,19 @@ export class Effects {
           const landed=this.arena.hit(e,{...s.hit,point,dir:b.dir,amount:s.hit.amount*(shot.back?(s.returnDamage??.78):1),
             ...(enemyBolt===undefined?{}:{enemyBolt})});
           if(!landed)continue;
+          if(b.kind==='hook'&&s.hit.attacker.profession==='priest')b.detachedWeight=true;
           shot.seen.add(e.uid);
           if(s.splash){this.arena.emit('zone',{...point,moveId:s.hit.move,actorId:b.owner,phase:'burst',dir:b.dir,element:s.hit.element,radius:s.splash,kind:'burst'});this.radial(e.x,e.y,s.splash,e.z+125,{...s.hit,amount:s.hit.amount*.67},e);}
-          if(--shot.left<=0){Object.assign(b,point);b.life=0;break;}
+          if(--shot.left<=0){
+            // Reversing right at the near edge loses the second hit as
+            // soon as impact knocks the victim away. Coast through the
+            // last hull with collisions off, still bounded by cast range.
+            if(s.returning&&!shot.back&&!s.recallOnly){
+              const exit=(e.x-b.x)*b.dir+body(e).x+b.radius;
+              b.life=Math.min(b.life,Math.max(0,exit)/Math.max(1,Math.abs(b.vx)));
+            }else{Object.assign(b,point);b.life=0;}
+            break;
+          }
         }
       }
       if(b.x<18||b.x>this.arena.width-18)b.life=0;

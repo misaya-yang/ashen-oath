@@ -206,7 +206,7 @@ export const PROFESSIONS={
       ['落砧','heavy',.183,174,1.61,{travel:20,poise:52,knock:192,slam:true,heavyContact:true}]
     ],[
       ['quake','裂殿之锤','重锤击倒近敌，地裂继续向前分两段推进。','profession-quake',{style:'quake-fronts',element:'physical',power:1.85,radius:172,poiseDamage:48,cooldown:5}],
-      ['hook','狱链回拽','射出炽热铁链，贯穿并把同线远敌拖入锤距。','projectile',{style:'hook',element:'fire',power:1.45,range:498,pierce:3,pull:176,speed:855,cooldown:5}],
+      ['hook','狱链回拽','甩锤串回整排敌兵。命中首领则借力踏近，朝前接裂殿之锤可钉砧。','projectile',{style:'hook',element:'fire',power:1.45,range:498,pierce:3,pull:176,speed:855,cooldown:5}],
       ['shoulder','狂怒肩撞','霸体撞开近敌，落步在前方引发第二道冲击。','dash',{style:'charge-wake',element:'fire',power:1.52,range:131,distance:188,radius:155,superArmor:.64,poiseDamage:48,cooldown:5}],
       ['banner','焚铭战旗','插旗震开围攻者；站在圣域内获得护持，归坛净除一次灼烧、冻缚或感电。','profession-stance',{style:'banner-sanctuary',radius:197,power:1.23,duration:6,cooldown:8}],
       ['meteor','陨锤跳劈','砸向落点，短暂震开围攻者。','meteor',{power:2.25,range:390,radius:163,poiseDamage:57,cooldown:7}],

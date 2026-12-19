@@ -103,6 +103,8 @@ export interface ProjectileViewState extends Vec3 {
  sourceMove?: string;
  vx: number; vy: number; radius: number; life: number; duration: number; dir: Direction; color: string;
  targetId?: string; returning?: boolean; width?: number; rotation?: number;
+ /** First contact leaves a tether on the victim while the weight continues. */
+ detachedWeight?: true;
  /** Explicit depth branch encoded only for the actual live shot. */
  manualLane?: true;
  /** Art identity of the actual live starter fire bolt, independent of its palette or target. */

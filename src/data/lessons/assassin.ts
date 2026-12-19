@@ -28,8 +28,8 @@ export const assassin:School[]=[
   {name:'飞帖',moves:[
     ['封喉片',1,'assassin_fan','甩出一片带霜的薄刃，减慢前排脚步，方便绕背。',
       {icon:'vault/assassin-3',effect:'projectile',element:'frost',power:1.08,cooldown:2.8,stamina:6,poiseDamage:13,hits:1,speed:951,range:350,width:12,pierce:1,slow:.56}],
-    ['铁线牵',2,'assassin_fan','将刃尾的铁线收紧，把命中的非首领目标拖到近身。',
-      {icon:'ember_lance',effect:'projectile',style:'hook',element:'physical',power:.92,cooldown:4.8,stamina:9,poiseDamage:25,hits:1,range:395,speed:846,width:12,pierce:1}],
+    ['换影钉',2,'assassin_fan','投刃命中后循影切至敌后，回身接背刺。墙边没有落脚处时保持原位。',
+      {icon:'ember_lance',effect:'projectile',style:'shadow-pin',element:'physical',power:.92,cooldown:4.8,stamina:9,poiseDamage:25,hits:1,range:395,speed:846,width:12,pierce:1}],
     ['惊蛰帖',3,'assassin_fan','三枚雷刃沿窄扇飞出，贴近时能集中命中，优先追打带霜的敌人。',
       {icon:'spark_chain',element:'lightning',power:1.51,cooldown:4.1,stamina:9,poiseDamage:26,hits:3,range:425,speed:870,spread:.066,pierce:1}],
     ['不归客',5,'assassin_fan','直掷一柄贯穿刃，飞出去后再回到手里。侧移，让回程刃横穿另一排敌人。',

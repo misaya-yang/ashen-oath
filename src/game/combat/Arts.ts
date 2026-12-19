@@ -384,12 +384,53 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
         e.statuses.fanWingFrost=hit.slow??0;
         arena.emit('action',{...point,actorId:p.uid,targetId:e.uid,moveId:s.id,phase:'wing-catch',kind:'ice-wing',element,dir});
       };
-      if(s.style==='hook')shotHit.onHit=(e,point)=>{
+      const chain=s.style==='hook'||s.style==='chain-vault'||s.style==='cinder-knot';
+      if(s.style==='shadow-pin')shotHit.onHit=e=>{
+        a.hit=true;
+        if(e.dead||e.statuses.anchor||p.dead||p.stagger>0||p.statuses.down>0||p.action&&p.action.id!==s.id)return;
+        const x=e.x-e.dir*(e.boss?91:58);
+        if(x<42||x>arena.width-42)return;
+        const origin=foot(p);
+        p.x=x;p.y=e.y;p.dir=e.dir;
+        arena.emit('action',{...origin,actorId:p.uid,targetId:e.uid,moveId:s.id,phase:'blink',targetX:x,targetY:p.y,element:'arcane'});
+      };
+      if(chain)shotHit.onHit=(e,point)=>{
+        a.hit=true;
+        if(s.style==='cinder-knot'){
+          const at=foot(e);
+          fx.zone({...stamp,kind:'meteor',x:at.x,y:at.y,radius:89,depth:54,delay:.54,duration:.74,
+            pulse:()=>fx.radial(at.x,at.y,89,126,{...shotHit,amount:hit.amount*.38,poise:10,
+              element:'fire',secondary:true,knock:42,onHit:undefined})});
+          return;
+        }
+        if(s.style==='chain-vault'||s.id==='priest_hook'&&e.boss){
+          // Haul the bearer, never move an anchored target. A miss cannot
+          // initiate the stride and a subsequent input can take control.
+          const lost=()=>p.dead||e.dead||p.stagger>0||p.statuses.down>0||p.statuses.stand>0||
+            !!p.action&&p.action.id!==s.id;
+          if(lost()||e.statuses.anchor)return;
+          const start=foot(p),offset=e.boss?92:66;
+          const gap=Math.max(0,(e.x-p.x)*dir-offset),duration=.18;
+          if(gap<1&&s.style!=='chain-vault')return;
+          const end={...point};
+          const tether=fx.zone({...stamp,kind:'tether',x:e.x,y:e.y,radius:0,depth:0,delay:0,duration,cancel:lost,
+            every:(_dt,t)=>{
+              const u=t*t*(3-2*t);
+              p.x=clamp(start.x+dir*gap*u,42,arena.width-42);
+              p.y=clamp(start.y+(e.y-start.y)*u,332,566);
+              end.x=e.x;end.y=e.y;
+              if(t>=1&&s.style==='chain-vault'){
+                fx.radial(p.x,p.y,117,114,{...shotHit,amount:hit.amount*.56,poise:19,secondary:true,knock:90,onHit:undefined});
+                arena.emit('zone',{...foot(p),actorId:p.uid,moveId:s.id,kind:'rupture',phase:'burst',radius:117,element:'physical'});
+              }
+            }});
+          tether.tetherEnd=end;return;
+        }
         // Steel still hits if its owner was interrupted during flight, but
         // only a standing owner can hold a loaded Ember Hook. A successful
         // guard/evade or an ordinary follow-up is not forced loss of footing.
         const lostAnchor=()=>s.id==='ember_hook'&&(p.dead||p.stagger>0||p.statuses.down>0||p.statuses.stand>0);
-        a.hit=true;if(e.boss||e.dead||lostAnchor())return;
+        if(e.boss||e.dead||lostAnchor())return;
         const old=foot(e),anchorY=p.y;
         const lean=Math.sign(a.chargeY),ledge=lean>0?566-p.y:p.y-332;
         const canPlant=!p.dead&&(!p.action||p.action.id===s.id)&&p.stagger<=0&&p.z===0;
@@ -420,9 +461,12 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
           },cancel:()=>e.dead||lostAnchor()});
         link.tetherEnd=end;
       };
-      fx.shoot({kind:s.style==='hook'?'hook':s.id==='ember_lance'?'lance':effect,origin,face:dir,speed,range:projectileRange,
+      // Stagger the twin blades in flight so they remain distinguishable
+      // head-on, including when their return paths converge on the hand.
+      const flightSpeed=s.returning&&n===2&&i===1?speed*.76:speed;
+      fx.shoot({kind:chain?'hook':s.id==='ember_lance'?'lance':effect,origin,face:dir,speed:flightSpeed,range:projectileRange,
         radius,pierce:Number(s.pierce??1),target,...(focus?{aim:focus,pitchToAim:true as const}:{}),
-        cruiseZ:focus?focus.z:target?undefined:pos.z+(effect==='wave'?50:60),spread:Math.tan(col*(s.spread??.15))*speed,
+        cruiseZ:focus?focus.z:target?undefined:pos.z+(effect==='wave'?50:60),spread:Math.tan(col*(s.spread??.15))*flightSpeed,
         splash:s.splash,returning:s.returning,color,hit:shotHit,alreadyHit:edgeContact});
     }return;
   }

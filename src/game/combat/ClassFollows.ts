@@ -38,7 +38,7 @@ export class ClassFollows{
    let kind:FollowKind|undefined;
    if(!p.profession&&p.classId==='mage'&&(h.move==='mage_spark'||h.move==='mage_twin'||h.move==='mage_orb'))kind='well-lead';
    else if(p.profession==='assassin'&&h.move==='assassin_backstab'&&(p.x-e.x)*e.dir<0)kind='shadow-return';
-   else if(p.profession==='priest'&&h.move==='priest_hook'&&!e.boss&&!e.statuses.anchor&&!e.dead)kind='chain-anvil';
+   else if(p.profession==='priest'&&h.move==='priest_hook'&&!e.statuses.anchor&&!e.dead)kind='chain-anvil';
    else if(p.profession==='elementalist'&&h.move==='elementalist_spike'&&!e.dead&&e.statuses.reactionMark===2)kind='ice-conductor';
    if(!kind||this.credited.has(a))return;
    this.credited.add(a);this.last={kind,target:e,ground:foot(e),from:{...a.start},until:now+(kind==='lift-wave'?1.08:1.5)};
@@ -58,7 +58,7 @@ export class ClassFollows{
     case 'lift-wave':return !t.dead&&t.z>1&&(t.x-p.x)*dir>=0&&laneDistance(p,t)<=(spell?.range??0)&&Math.abs(t.y-p.y)<=64;
     case 'shadow-return':return p.z<=1&&Math.abs(r.from.x-p.x)>4;
     case 'ward-drive':return p.statuses.ward>0&&p.statuses.wardTime>0&&p.z<=1&&!(p.statuses.shieldAway>0)&&now<=this.wardUntil;
-    case 'chain-anvil':return !t.dead&&!t.boss&&!t.statuses.anchor&&p.z<=1&&laneDistance(p,t)<=145&&(t.x-p.x)*dir>=-16;
+    case 'chain-anvil':return !t.dead&&!t.statuses.anchor&&p.z<=1&&laneDistance(p,t)<=145&&(t.x-p.x)*dir>=-16;
     case 'ice-conductor':return !t.dead&&t.invulnerable<=0&&t.statuses.reactionMark===2&&t.statuses.reactionMarkTime>0&&
        (t.x-p.x)*dir>=0&&laneDistance(p,t)<=(spell?.range??0);
    }

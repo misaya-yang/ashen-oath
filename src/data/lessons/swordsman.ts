@@ -12,7 +12,7 @@ export const swordsman:School[]=[
     ['剔灯芯',1,'sky_break','用剑尖挑起身前的杂兵，命中起飞后立刻接空中轻击。',{icon:'sky_break',effect:'launch',power:1.06,cooldown:3.1,stamina:7,poiseDamage:19,distance:28,range:151,width:37,waveHeight:144,launch:439}],
     ['攀枝',4,'swordsman_adv_2','第一剑收拢前方散兵，第二剑把人挑离地面。留在地上追斩，或跳起追击。',{icon:'slipstream',effect:'body-flurry',power:1.53,cooldown:4.3,stamina:10,poiseDamage:29,range:141,hits:2,pull:86,distance:46,duration:.34,launch:318}],
     ['剪灯落',8,'grave_dive','收剑下坠，砸中脚下一小圈敌人。空中施放伤害提高 55%，看准落点再出手。',{icon:'sword_comet',effect:'burst',style:'dive',power:1.46,cooldown:4.8,stamina:11,poiseDamage:46,range:133,radius:133,airBonus:.55}],
-    ['引灯归巷',15,'ember_hook','掷出一对分岔短索，牵回两侧的杂兵，接剔灯芯一起挑起。首领受击但不被拖动。',{icon:'sword_recall',effect:'projectile',style:'hook',power:1.57,cooldown:6.5,stamina:13,poiseDamage:63,range:384,width:12,speed:895,spread:.24,pierce:1,hits:2}],
+    ['双燕回巷',15,'swallow_blades','掷出两道错开的剑光，穿敌后飞回手中。横移改变回程，截击另一排。',{icon:'sword_recall',effect:'projectile',style:'plain',returning:true,power:1.38,cooldown:6.5,stamina:13,poiseDamage:63,range:384,width:12,speed:895,spread:.106,pierce:3,hits:2}],
     ['踏檐惊雀',25,'sword_comet','迎着后排跃起，向前俯冲，以落地震荡再挑起一群敌人。紧跟攀枝把散兵收回来。',{icon:'swallow_blades',effect:'air-plunge-combo',power:2.62,cooldown:8.3,stamina:21,poiseDamage:72,distance:203,range:163,radius:163,superArmor:.55}],
   ]},
   {name:'巡河剑阵',moves:[

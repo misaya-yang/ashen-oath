@@ -406,6 +406,9 @@ export class SkillSpectacle {
       }
       if(event.kind==='awakening')return this.awakening(event,x,y,dir,arenaWidth);
       if(event.phase==='strike'){
+        // The live chain carries the bell. A second pre-painted chain
+        // would point at a different target on diagonal casts.
+        if(id==='priest_hook')return true;
         if(chainArts.has(id))this.openingArc=event.moveId;
         if(profile?.opening){this.opening(id,profile,x,y,dir);return true;}
         const cue=strikes[id];

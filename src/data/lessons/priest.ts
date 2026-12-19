@@ -2,8 +2,8 @@ import type {School} from './types';
 
 export const priest:School[]=[
   {name:'缚钟索',moves:[
-    ['探井钩',1,'priest_hook','直甩短索，扣住前方第一名杂兵拖到锤下。',
-      {icon:'ember_hook',power:.98,cooldown:2.9,stamina:6,poiseDamage:21,range:294,width:11,speed:1040,pierce:1,element:'physical'}],
+    ['借力撞钟',1,'priest_hook','链坠咬住目标后借势把自己拽到锤距。首领也能借力，落步时震开身边的敌人。',
+      {icon:'vault/guardian-4',style:'chain-vault',power:.98,cooldown:2.9,stamina:6,poiseDamage:21,range:294,width:11,speed:1040,pierce:1,element:'physical'}],
     ['提链挑灯',2,'priest_quake','将锤头从脚边甩起，挑飞身前的敌人，跳起追击。',
       {icon:'vault/priest-2',effect:'launch',style:'plain',power:1.35,cooldown:3.7,stamina:8,poiseDamage:31,range:158,distance:17,width:37,launch:374}],
     ['索环绞腕',3,'priest_adv_3','第一锤将远处杂兵扯近，第二锤把他们压倒在脚边。',
@@ -20,8 +20,8 @@ export const priest:School[]=[
       {icon:'vault/priest-7',effect:'profession-collapse',power:2.18,cooldown:7.4,stamina:15,poiseDamage:48,hits:5,range:339,radius:182,pull:238,interval:.21,element:'physical'}],
     ['踏索过涧',20,'priest_shoulder','按住方向连冲两次，擦过敌人时用锁链带向身前，末段拎起。',
       {icon:'winding_breath',effect:'steerable-chain',style:'plain',power:2.18,cooldown:6.8,stamina:15,poiseDamage:49,hits:2,distance:181,range:155,launch:253,pull:105,superArmor:.15}],
-    ['六狱穿心',24,'priest_hook','沿直线至多串回六名杂兵，烧灼聚在同一点的目标。',
-      {icon:'sword_recall',power:1.68,cooldown:8.7,stamina:19,poiseDamage:42,range:594,width:18,speed:735,pierce:6,burn:2.05}],
+    ['六狱穿心',24,'priest_hook','链火贯穿至多六敌，在各自的落点留下延时火印。先穿阵再聚怪，让火印交叠。',
+      {icon:'sword_recall',style:'cinder-knot',power:1.38,cooldown:8.7,stamina:19,poiseDamage:42,range:594,width:18,speed:735,pierce:6,burn:2.05}],
     ['铸钟献礼',30,'priest_adv_2','抓住中距敌人向背后抡出，翻身把整片后阵砸进火里。',
       {icon:'vault/priest-8',power:2.77,cooldown:9.8,stamina:20,poiseDamage:74,range:286,radius:229,burn:2.6}],
   ]},

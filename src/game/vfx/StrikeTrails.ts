@@ -128,10 +128,6 @@ export class StrikeTrails{
     }
     if(r==='guardian'||r==='priest')crescent(g,x-d*12,y-62,d,82,72,.28+u*.28,c,.82*intensity);
    }
-   if(source==='priest_hook'&&socket){
-    const chain=frame.projectiles.find(b=>b.owner===p.uid&&b.sourceMove===act.id&&b.kind==='hook');
-    if(chain)tether(g,socket.hand,{x:chain.x,y:chain.y-chain.z},c,act.progress,intensity,true);
-   }
   }
   for(let i=this.strokes.length-1;i>=0;i--){
    const s=this.strokes[i],u=s.age/s.life;

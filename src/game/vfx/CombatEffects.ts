@@ -673,12 +673,48 @@ export class CombatEffects{
       }else if(e.type==='land')this.stamp(15,x,y-1,49,11,.18,1011,{growth:.60,alpha:.34});
     }
   }
-  private drawHook(owner:string,end:Pt,headDir?:{x:number;y:number},alpha=1):void{
+  private drawHook(owner:string,end:Pt,headDir?:{x:number;y:number},alpha=1,detached=false):void{
     const hand=actorHand(this.scene,owner);
     if(!hand)return;
     const dx=end.x-hand.x,dy=end.y-hand.y,len=Math.hypot(dx,dy);
     if(len<1)return;
     const g=this.ink,ux=dx/len,uy=dy/len,contrast=alpha*(this.settings.reducedFlash?.68:.86);
+    if(this.latest?.player.profession==='priest'&&owner===this.latest.player.uid){
+      // A broad, weight-bearing chain with one forged bell on the leading
+      // end. The same socket carries the shorter return and vault lines.
+      const hot=this.settings.effects;
+      const at=(u:number,v:number)=>({x:end.x+ux*u-uy*v,y:end.y+uy*u+ux*v});
+      if(!detached){
+        light(g,[hand,end],4.5,0x301714,contrast);
+        light(g,[hand,end],1.6,0xc37846,contrast);
+        if(hot)for(let n=12;n<len-8;n+=Math.max(17,len/23)){
+          const pts=[at(-n-7,0),at(-n-4,2.8),at(-n+3,2.8),at(-n+7,0),at(-n+3,-2.8),at(-n-4,-2.8),at(-n-7,0)];
+          light(g,pts,4.4,0x391c15,contrast);
+          light(g,pts,2,0xaa6235,contrast);
+          light(g,pts.slice(3,6),1.4,0xffffbf,contrast);
+        }
+      }
+      if(headDir){
+        if(hot){
+          g.fillStyle(0xfc6b18,contrast*.4);
+          polygon(g,[at(-90,1),at(-3,-14),at(11,0),at(-3,14)]);
+          light(g,[at(-54,6),at(-8,9)],2.5,0xffb336,contrast*.85);
+          light(g,[at(-74,-6),at(-6,-10)],1.8,0xffdf88,contrast);
+        }
+        const bell=[at(-18,-6),at(-10,-11),at(6,-13),at(10,-17),at(14,-17),at(14,17),at(10,17),at(6,13),at(-10,11),at(-18,6)];
+        g.fillStyle(0x351816,contrast).lineStyle(2,0xb97143,contrast);
+        polygon(g,bell,true);
+        g.fillStyle(0xb65028,contrast);
+        polygon(g,[at(-15,-5),at(-9,-10),at(6,-12),at(8,2),at(-12,4)]);
+        g.fillStyle(0xffb649,contrast);
+        polygon(g,[at(-13,-5),at(-7,-9),at(6,-11),at(7,-6),at(-7,-3)]);
+        light(g,[at(-9,-9),at(6,-11)],2,0xfff6c7,contrast);
+        light(g,[at(-7,-10),at(-7,10)],2,0xe78739,contrast);
+        light(g,[at(11,-16),at(11,16)],3,0xffb048,contrast);
+        light(g,[at(13,-14),at(13,6)],1.6,0xfff5b2,contrast);
+      }
+      return;
+    }
     // The forged chain is an object, not a bloom: leave the actual line and
     // hook visible on low effects, remove only the extra link highlights.
     g.lineStyle(3,0x372d22,contrast).lineBetween(hand.x,hand.y,end.x,end.y);
@@ -777,7 +813,7 @@ export class CombatEffects{
     }
     if(b.kind==='hook'&&b.team==='player'){
       const angle=b.rotation??Math.atan2(b.vy,b.vx);
-      this.drawHook(b.owner,{x:b.x,y:b.y-b.z},{x:Math.cos(angle),y:Math.sin(angle)});
+      this.drawHook(b.owner,{x:b.x,y:b.y-b.z},{x:Math.cos(angle),y:Math.sin(angle)},1,b.detachedWeight);
       return;
     }
     if(b.kind==='lance'&&b.team==='player'&&!this.scene?.textures?.exists?.(PROJECTILE_PAINT)){
