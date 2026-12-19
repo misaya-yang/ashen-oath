@@ -10,6 +10,8 @@ import {roomEvidence} from './journeyStory';
 import {Ailments,BossHealth,BuffReadout,TargetReadout} from './EncounterReadout';
 import {memo,useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {meterReading} from './hudMeters';
+import {boonOffers} from '../data/vaultBoons';
+import {waitingAtBrazier} from '../data/tower';
 import {VaultDraft} from './VaultDraft';
 import {BloodMoon} from './BloodMoon';
 import {executionOpening,executionTarget} from '../game/combat/execution';
@@ -78,8 +80,8 @@ const ExpRibbon=memo(function ExpRibbon({level,xp,paragonXp}:{level:number;xp:nu
   <i style={{transform:'scaleX('+frac+')'}}/>
  </div>;
 });
-const DungeonBanners=memo(function DungeonBanners({inDungeon,roomKey,clear,isChief,hasExits,hasPanels,storyAbove,storyTitle,storyLine,bossUid,bossName,bossLine,dueling}:{
- inDungeon:boolean;roomKey:string;clear:boolean;isChief:boolean;hasExits:boolean;hasPanels:boolean;
+const DungeonBanners=memo(function DungeonBanners({inDungeon,roomKey,clear,choosing,isChief,hasExits,hasPanels,storyAbove,storyTitle,storyLine,bossUid,bossName,bossLine,dueling}:{
+ inDungeon:boolean;roomKey:string;clear:boolean;choosing:boolean;isChief:boolean;hasExits:boolean;hasPanels:boolean;
  storyAbove?:boolean;storyTitle?:string;storyLine?:string;bossUid?:string;bossName?:string;bossLine?:string;dueling?:boolean;
 }){
  const prevClear=useRef({roomKey,clear});
@@ -99,7 +101,7 @@ const DungeonBanners=memo(function DungeonBanners({inDungeon,roomKey,clear,isChi
    setClearBanner(null);
    return;
   }
-  if(prevClear.current.roomKey===roomKey&&!prevClear.current.clear&&clear){
+  if(prevClear.current.roomKey===roomKey&&!prevClear.current.clear&&clear&&!choosing){
    if(clearTimer.current!==undefined)window.clearTimeout(clearTimer.current);
    setClearBanner({id:Date.now(),chief:isChief});
    clearTimer.current=window.setTimeout(()=>{clearTimer.current=undefined;setClearBanner(null);},1500);
@@ -108,7 +110,7 @@ const DungeonBanners=memo(function DungeonBanners({inDungeon,roomKey,clear,isChi
    setClearBanner(null);
   }
   prevClear.current={roomKey,clear};
- },[inDungeon,roomKey,clear,isChief,clearBanner]);
+ },[inDungeon,roomKey,clear,choosing,isChief,clearBanner]);
  useEffect(()=>{
   if(!inDungeon){
    seenBoss.current=undefined;
@@ -133,7 +135,7 @@ const DungeonBanners=memo(function DungeonBanners({inDungeon,roomKey,clear,isChi
   </aside>:null;
  return <>
   {storyAbove&&evidence?createPortal(evidence,document.body):evidence}
-  {inDungeon&&clear&&!clearBanner&&!isChief&&hasExits&&!hasPanels&&<div className="dnf-go" data-dnf-go aria-hidden="true">
+  {inDungeon&&clear&&!choosing&&!clearBanner&&!isChief&&hasExits&&!hasPanels&&<div className="dnf-go" data-dnf-go aria-hidden="true">
    <span className="dnf-go-row"><b>GO</b><i>▶</i></span>
    <small>前进</small>
   </div>}
@@ -214,6 +216,8 @@ export function HUD({view,nativeCombat=false,storyAbove=false}:{view:UiState;nat
   :q.town!==s.town?'舆图 → '+content.towns[q.town].name+' · 找'+contact+missionAction:'向 '+contact+' '+missionAction;
  const encounter=view.combat?.encounter,awaiting=encounter?.nextIn!==null&&encounter?.nextIn!==undefined;
  const roomClear=!!r&&!remaining&&!awaiting&&!!runtime.campaign?.roomClear();
+ const fire=!!s.run&&roomClear&&waitingAtBrazier(s.run);
+ const choosing=fire||!!s.run?.delve&&roomClear&&boonOffers(s.run).length>0;
  const huntFork=!!r?.exits.includes(HUNT_ROOM);
  const surveyFork=!!r?.exits.includes(SURVEY_ROOMS[0]);
  const surveying=!!r&&isSurveyRoom(r.key);
@@ -224,6 +228,7 @@ export function HUD({view,nativeCombat=false,storyAbove=false}:{view:UiState;nat
    :!r?inTownTask
    :awaiting?'援军将入 · 调整站位，准备下一波'
    :remaining?(r.sceneId===PROLOGUE_SCENE_ID?'余敌 '+remaining+' · 击退劫匪':r.key===HUNT_ROOM||surveying||r.feature&&s.run?.delve?r.feature:encounter?'读懂预兆，逐个击破':'余敌 '+remaining+' · 读懂预兆，逐个击破')
+   :fire?'选择借火或执火后开门'
    :surveyFork&&forkHint?forkHint
    :firstClothLead?'去废弃炭窑找小禾的白布 · 走右侧光门'
    :r.key===HUNT_ROOM&&!s.run?.events[HUNT_CACHE]?'猎匣可取 · 也可直接进首领房'
@@ -313,11 +318,11 @@ export function HUD({view,nativeCombat=false,storyAbove=false}:{view:UiState;nat
    {townGuide&&<button type="button" className="ivra-hud-button" data-lamplighter-hud onClick={()=>{if(!runtime.transitioning)runtime.openPanel('dialogue','ivra');}}>问伊芙拉</button>}
    {rootTrial&&<button type="button" className="root-trial-exit" data-root-trial="hud" onClick={()=>runtime.retreat('root-imprint-trial')}>结束试印 · 保留收获</button>}
    {r?.sceneId===PROLOGUE_SCENE_ID&&view.prologueStep===undefined&&<button type="button" className="prologue-skip-btn" data-prologue-skip onClick={()=>runtime.finishPrologue(false)}>跳过序章 → 守火庭</button>}</section>
-   {battle&&!view.training&&d&&s.run&&<Minimap dungeon={d} run={s.run} clear={roomClear}/>}
+   {battle&&!view.training&&d&&s.run&&<Minimap dungeon={d} run={s.run} clear={roomClear&&!fire}/>}
    <DungeonBanners
      inDungeon={battle&&!view.training&&!!r&&!!s.run}
      roomKey={s.run?`${s.run.id}:${s.run.room}`:''}
-     clear={roomClear}
+     clear={roomClear} choosing={choosing}
      storyAbove={storyAbove} storyTitle={story?.title} storyLine={story?.line}
      isChief={!!r?.chief}
      hasExits={(r?.exits.length??0)>0}

@@ -1,3 +1,4 @@
+import {towerReceipt} from './Tower';
 import {LastWords} from './Letters';
 import {HuntReceipt,HuntRetry} from './Hunt';
 import type {Hunt} from '../data/hunts';
@@ -68,7 +69,7 @@ export function Results({view}:{view:UiState}){
  const tested=trial?c.rootImprintTrialChoice():null,used=trial&&c.rootImprintTrialUsed();
  const trialOutcome=tested==='pursuit'?(used?'追灯印已追步。':'未记录追灯印追步，下次可试闪避后接轻击。')
   :tested==='counter'?(used?'折枝印已连中旁敌。':'未记录折枝印连中，下次可留着旁敌再招架反击。'):'';
- const background=asset(r.delve?'vault/ui/'+(r.delve.mode==='bossrush'?'dungeon':r.delve.mode)+'.webp':'bg-'+d.region+'-hd.webp');
+ const background=asset(r.delve?'vault/ui/'+(r.delve.mode==='bossrush'?'dungeon':r.delve.mode==='tower'?'endless':r.delve.mode)+'.webp':'bg-'+d.region+'-hd.webp');
  const reason=won?'远征完成':trial?'一房短试':r.reason==='death'?'战斗失败':'主动撤离';
  return <section className="results-screen full-panel" data-delve={r.delve?.mode} data-spoils={spoils?true:undefined} data-vault-records={vaultRecord?true:undefined} data-chapter-witness={witness?r.mission:undefined} style={{backgroundImage:`linear-gradient(90deg,rgba(9,14,23,.85),rgba(9,14,23,.93)),url(${background})`}} aria-label="远征结算">
   <div className="result-intro">
@@ -78,7 +79,7 @@ export function Results({view}:{view:UiState}){
    {!trial&&<span className="result-grade" data-outcome={r.reason}>{r.grade}</span>}
    {won&&!r.delve&&<LastWords key={r.runId} s={c.state}/>}
    {witness&&<p className="chapter-witness">{witness.detail}</p>}
-   <p className="result-message">{r.delve?<>{r.delve.mode==='endless'?'已抵达第 '+r.delve.wave+' 波。':r.delveScore!==undefined?'每日积分 '+r.delveScore+'。':''}本次带回 {recovered.length} 件遗物。{c.state.run?.events.autoSalvaged?'行囊装满后，额外遗物已分解为材料。':'强化材料已收入行囊。'}</>:rootReplay?replayMessage:won?(c.questText(q.id)||q.report):trial?<>这趟只打了拾炭小径，收获照留，不计再次通关。<br/><span data-root-trial-record={used?'used':'unused'}>{trialOutcome}</span></>:'已获得的经验、烬魂与物品全部保留。回城整备或重开远征，由你决定。'}</p>
+   <p className="result-message">{r.delve?<>{r.delve.mode==='tower'&&won&&c.state.run?towerReceipt(c.state.run,r.delve.band):r.delve.mode==='endless'?'已抵达第 '+r.delve.wave+' 波。':r.delveScore!==undefined?'每日积分 '+r.delveScore+'。':''}本次带回 {recovered.length} 件遗物。{c.state.run?.events.autoSalvaged?'行囊装满后，额外遗物已分解为材料。':'强化材料已收入行囊。'}</>:rootReplay?replayMessage:won?(c.questText(q.id)||q.report):trial?<>这趟只打了拾炭小径，收获照留，不计再次通关。<br/><span data-root-trial-record={used?'used':'unused'}>{trialOutcome}</span></>:'已获得的经验、烬魂与物品全部保留。回城整备或重开远征，由你决定。'}</p>
    {rescue&&<p className="passage-answered" data-safe-return={rescue.id}>{rescue.outcome}</p>}
    <KeepsakeReturnHint state={c.state} result={r}/>
    {spoils}
@@ -127,11 +128,11 @@ export function Results({view}:{view:UiState}){
       </div>}
       {paths.retryAllowed&&r.delve?.mode!=='daily'?<label className="retry-difficulty" htmlFor="retryDifficulty">
        <span>下趟难度</span><select id="retryDifficulty" value={pickedDiff} onChange={event=>setRetryDiff(event.target.value as Difficulty)}>
-        {Object.entries(content.difficulties).map(([difficulty,option])=><option key={difficulty} value={difficulty}>{option.name}</option>)}
+        {Object.entries(content.difficulties).map(([difficulty,option])=><option key={difficulty} value={difficulty} disabled={r.delve?.mode==='tower'&&difficulty==='explore'}>{option.name}</option>)}
        </select>
       </label>:null}
      </div>
-     <button id="retryDungeon" className={vaultWin?'primary result-route-button':'result-route-button'} aria-describedby="result-retry-cue" disabled={!paths.retryAllowed} onClick={()=>runtime.retry(pickedDiff,pickedRoute,activeScout?.patrol,pickedDiff==='explore'?null:hunt??null)}>{hunt&&pickedDiff!=='explore'?'再战 · 深度 '+hunt.tier:vaultWin?'再闯地窟':'再次挑战'}</button>
+     <button id="retryDungeon" className={vaultWin?'primary result-route-button':'result-route-button'} aria-describedby="result-retry-cue" disabled={!paths.retryAllowed} onClick={()=>runtime.retry(pickedDiff,pickedRoute,activeScout?.patrol,pickedDiff==='explore'?null:hunt??null)}>{r.delve?.mode==='tower'?paths.retry.title:hunt&&pickedDiff!=='explore'?'再战 · 深度 '+hunt.tier:vaultWin?'再闯地窟':'再次挑战'}</button>
     </div>
    </footer>
   </div>

@@ -1,0 +1,55 @@
+import {createPortal} from 'react-dom';
+import {WATCHES,marks,markKey,openWatch,towerMarks,towerToll,watchName} from '../data/tower';
+import {GEAR_SETS} from '../data/gearConfig';
+import {HUNTS} from '../data/hunts';
+import {content} from '../data/content';
+import {VAULT_PRESETS} from '../data/vaultEnemies';
+import type {CampaignState,Expedition} from '../domain/types';
+import {runtime} from '../game/Runtime';
+import './tower.css';
+
+export function TowerMap({state,band,select}:{state:CampaignState;band:number;select:(band:number)=>void}){
+  const open=openWatch(state);
+  if(!open)return <p>通关一次暮灯地窟，或达到 20 级后开启。</p>;
+  const watch=WATCHES[band-1],order=HUNTS[watch.order];
+  const chief=watch.chief in VAULT_PRESETS.bosses?VAULT_PRESETS.bosses[watch.chief as keyof typeof VAULT_PRESETS.bosses]:content.bosses[watch.chief];
+  return <div className="tower-map">
+    <select aria-label="选择塔段" id="tower-stage" value={band} onChange={e=>select(Number(e.target.value))}>
+      {WATCHES.map((w,i)=><option key={w.name} disabled={i>=open} value={i+1}>
+        {watchName(i+1)}　{i>=open?'未点亮':marks.filter(m=>state.claims[markKey(i+1,m)]).length+'/4'}
+      </option>)}
+    </select>
+    <p><b>{chief.name}</b>　{GEAR_SETS[watch.set].name} · 史诗起</p>
+    <p>当值 · {order.captain}　{order.tell}</p>
+    <div className="tower-marks">{marks.map(m=><span key={m} data-earned={state.claims[markKey(band,m)]||undefined}>{state.claims[markKey(band,m)]?'◆':'◇'} {towerMarks[m]}</span>)}</div>
+    <p>通关时结算新灯印。首通得 3 枚铭录残页，其余每印 1 枚。跨线接招命中可得「截锋」。</p>
+  </div>;
+}
+
+export function TowerFork({state,band,native}:{state:CampaignState;band:number;native:boolean}){
+  const price=towerToll(band),cores=state.gear?.materials.cores??0;
+  const canPay=cores>=price.cores&&state.runes>=price.runes;
+  const set=GEAR_SETS[WATCHES[band-1].set].name;
+  function choose(choice:'rest'|'risk'){
+    if(runtime.paused||!runtime.campaign?.chooseBrazier(choice))return;
+    runtime.toast(choice==='rest'?'借火 · 跨门回复四分之一生命':'执火 · 击败守灯人，夺取「'+set+'」神话');
+  }
+  const fork=<aside className={'tower-fire'+(native?' mobile-fire':'')} aria-label="选择灯火">
+    <h3>还剩三层，灯火留给谁？</h3>
+    <button type="button" data-tower-rest onClick={()=>choose('rest')}>
+      <b>借火 · 疗伤</b><span>进下一层回复 25% 最大生命</span><small>免费　·　{set} 史诗起</small>
+    </button>
+    <button type="button" data-tower-risk disabled={!canPay} onClick={()=>choose('risk')}>
+      <b>执火 · {set} 神话</b><span>余敌生命 +18%　伤害 +22%</span>
+      <small>付 {price.runes} 烬魂、{price.cores} 核心 · 败退不返还</small>
+    </button>
+    {!canPay&&<small>持有 {state.runes} 烬魂与 {cores} 核心，尚不足以执火。</small>}
+  </aside>;
+  return native?createPortal(fork,document.body):fork;
+}
+
+export function towerReceipt(run:Expedition,band:number){
+  const earned=marks.filter(m=>run.events[markKey(band,m)]);
+  if(!earned.length)return '该段已点亮，灯印可分趟补齐。';
+  return '新灯印 · '+earned.map(m=>towerMarks[m]).join(' / ')+'　铭录残页 +'+(earned.length+(earned.includes('clear')?2:0))+'。';
+}

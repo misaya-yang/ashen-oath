@@ -39,7 +39,7 @@ export function WorldMap({view,native=false}:{view:UiState;native?:boolean}){
   <header className="page-header"><div><span className="eyebrow">六枚破碎旧誓</span><h1>无王之境</h1><p>{native?'选择一条路，再确认出发。':'选择一条值得带回消息的路。Tab 浏览，Esc 返回。'}</p></div>
    <nav className="map-tabs" aria-label="远征路线">
     <button aria-pressed={!vault} onClick={()=>setVault(false)}>故事远征</button>
-    <button id="showDelves" aria-pressed={vault} onClick={()=>setVault(true)}>地窟 · 无尽 · 每日</button>
+    <button id="showDelves" aria-pressed={vault} onClick={()=>setVault(true)}>地窟 · 归灯塔</button>
    </nav><button ref={closeButton} type="button" id="closeWorldMap" onClick={()=>runtime.closeMap()}>返回城镇 {!native&&<kbd>Esc</kbd>}</button></header>
   {vault?<DelveMap difficulty={difficulty} setDifficulty={setDifficulty} records={state.delveRecords} native={native}/>:<div className="world-layout">
    <div className="world-route">

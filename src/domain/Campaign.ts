@@ -35,6 +35,7 @@ import {acceptBoon,type VaultBoon} from '../data/vaultBoons';
 import {crossEdictGate,isEdictWave,recordEdictBeat} from '../data/delveEdicts';
 import {recordVaultClear} from './vaultClearRecords';
 import {wavePacks} from '../game/combat/encounterFlow';
+import {WATCHES,awardWatch,nextWatch,openWatch,towerToll,waitingAtBrazier} from '../data/tower';
 import {CURRENT_DELVE_ROSTER,DELVE_BALANCE,VAULT_ID,isDelveReserveId,delveDifficulty,delveDungeon,abyssGuardians,deployDelve,isDelveMode,newDelve,nextVaultPatrol,scoreDelve,type DelveMode,type DelveRun,type VaultDungeon} from '../data/delves';
 import {PROLOGUE_CAGE_ID,PROLOGUE_DUNGEON,PROLOGUE_DUNGEON_ID,PROLOGUE_FOE_NAMES,XIAOHE_CHARM_ID} from '../data/prologue';
 
@@ -518,10 +519,14 @@ export class Campaign {
     return this.startExpedition(content.dungeons[id],difficulty,undefined,itinerary);
   }
   canEnterBossRush():boolean{return !!this.state.ending||this.state.defeated.length>=6;}
-  enterDelve(mode:DelveMode,difficulty:Difficulty=this.state.difficulty,hunt?:Hunt):boolean{
+  enterDelve(mode:DelveMode,difficulty:Difficulty=this.state.difficulty,hunt?:Hunt,band=1):boolean{
     if(this.state.route!=='town'||!isDelveMode(mode)||!content.difficulties[difficulty])return false;
     if(mode==='bossrush'&&!this.canEnterBossRush())return false;
     const run=this.prepareDelve(mode);
+    if(run.mode==='tower'){
+      if(!Number.isInteger(band)||band<1||band>openWatch(this.state))return false;
+      run.band=band;
+    }
     if(hunt){
       const checked=readHunt(hunt);
       if(!checked||run.mode!=='dungeon'||difficulty==='explore'||checked.tier>unlockedTier(this.state))return false;
@@ -554,7 +559,7 @@ export class Campaign {
     st.difficulty=difficulty;st.runCounter++;st.result=null;st.route='dungeon';st.run={id:'run-'+st.runCounter,dungeon:d.id,room,origin:d.town,difficulty,
       ...(hunt?{returnHuntEdition:HUNT_EDITION}:{}),...(survey?{surveyEdition:SURVEY_EDITION}:{}),
       ...(delve?{delve}:d.chapter===1?{chapterOneWaves:true as const}:{chapterWaves:true as const}),entryLevel:st.level,path:[room],visited:[room],slain:{},roomEnemies:{},events:{},escortX:null,checkpoint:null,earned:{xp:0,runes:0,sp:0,drops:{}},maxCombo:0,damageTaken:0,seconds:0};
-    if(difficulty!=='explore'&&(delve?.mode==='dungeon'||delve?.mode==='bossrush'||!delve&&d.chapter>1&&(difficulty==='challenge'||st.clears[d.id])))st.run.events.rankedCompanies=true;
+    if(difficulty!=='explore'&&(delve?.mode==='dungeon'||delve?.mode==='bossrush'||delve?.mode==='tower'||!delve&&d.chapter>1&&(difficulty==='challenge'||st.clears[d.id])))st.run.events.rankedCompanies=true;
     if(!delve){
       if(d.id!==PROLOGUE_DUNGEON_ID)st.run.events.marchingReserves=true;
       st.run.events[REGIONAL_CHART]=true;
@@ -579,7 +584,7 @@ export class Campaign {
       if(existing)return existing;
       const run=this.state.run!;
       const spawns=deployDelve(vault.run,vault.dungeon,r,this.state.delveModifiers,
-        run.events.rankedCompanies?{difficulty:run.difficulty,level:run.entryLevel}:undefined);
+        run.events.rankedCompanies?{difficulty:run.difficulty,level:run.entryLevel,risk:run.events.towerRisk}:undefined);
       if(vault.run.roster===CURRENT_DELVE_ROSTER){
         if(run.events.rankedCompanies)for(const spawn of spawns){
           const d=spawn.definition;
@@ -589,14 +594,15 @@ export class Campaign {
           // Locked at departure. Equipping a reward never scales the opponent.
           const foe=spawn.definition,delta=Math.max(0,run.entryLevel-1);
           const climb=1+Math.min(delta,30)*.099;
-          const rush=vault.run.mode==='bossrush';
+          const tower=vault.run.mode==='tower'?vault.run.band:0;
+          const rush=vault.run.mode==='bossrush'||!!tower&&!!content.bosses[vault.dungeon.boss??''];
           const strength=rush?(run.difficulty==='challenge'?1.25:run.difficulty==='explore'?.62:.94):run.difficulty==='explore'?1.95:run.difficulty==='challenge'?4.25:3.25;
           // An intact doorway can withstand the saved opening burst. Once
           // the seal breaks, a focused counter should earn an execution.
-          const guarded=vault.run.mode==='dungeon'&&run.difficulty!=='explore';
-          const stage=vault.run.mode==='dungeon'?vault.run.hunt?.tier??0:0;
+          const guarded=!rush&&(vault.run.mode==='dungeon'||tower>0)&&run.difficulty!=='explore';
+          const stage=vault.run.mode==='dungeon'?vault.run.hunt?.tier??0:tower*.45;
           const poise=rush?3.15:guarded?8.8+stage*1.2:run.difficulty==='explore'?2:3.45;
-          spawn.definition={...foe,hp:Math.round(foe.hp*strength*climb),poise:Math.round(foe.poise*poise),
+          spawn.definition={...foe,hp:Math.round(foe.hp*strength*climb*(tower?1+(tower-1)*.092:1)),poise:Math.round(foe.poise*poise),
             ...(guarded?{reprisal:true,phaseAt:.60,phaseTwoPoise:Math.round(foe.poise*(4.8+stage*.85))}:{})};
         }
       }
@@ -729,9 +735,10 @@ export class Campaign {
       const rarityBoost=1+Math.min(.6,(st.paragonLevel??0)*.01)+(run.delve?modifierOdds(st.delveModifiers).drop:0)+(st.mealBuff?.includes('loot')?.25:0);
       const hunt=e.boss&&run.delve?.mode==='dungeon'?run.delve.hunt:undefined;
       const crown=hunt&&crownProgress(st.flags,hunt,run.difficulty).completes;
-      const quarry=hunt?.set;
+      const watch=e.boss&&run.delve?.mode==='tower'?WATCHES[run.delve.band-1]:undefined;
+      const quarry=watch?.set??hunt?.set;
       const loot=grantGearLoot(st.gear,{runId:run.id,enemyId:uid,difficulty:run.difficulty,
-        guaranteedMythic:crown,guaranteedEpic:lastGuardian||!!quarry,quarry,source:e.boss?'boss':e.elite?'elite':'ordinary',caster:st.classId==='mage',rarityBoost});
+        guaranteedMythic:crown||!!watch&&run.events.towerRisk,guaranteedEpic:lastGuardian||!!quarry,quarry,source:e.boss?'boss':e.elite?'elite':'ordinary',caster:st.classId==='mage',rarityBoost});
       this.receiveLoot(loot);
     }
     const difficulty=combatBalance.killXP[run.difficulty];
@@ -800,9 +807,21 @@ export class Campaign {
   roomClear():boolean{
     const run=this.state.run,r=this.currentRoom();return !!(run&&r&&!run.events[LAST_BLAST]&&!this.spawns().length&&!(r.objects||[]).some(o=>!o.optional&&!run.events[o.id])&&(!r.escort||run.events.escorted));
   }
+  chooseBrazier(choice:'rest'|'risk'):boolean{
+    const s=this.state,r=s.run;
+    if(s.route!=='dungeon'||r?.delve?.mode!=='tower'||!waitingAtBrazier(r)||!this.roomClear())return false;
+    if(choice==='risk'){
+      const price=towerToll(r.delve.band),gear=s.gear;
+      if(!gear||gear.materials.cores<price.cores||!creditRunes(s,-price.runes))return false;
+      gear.materials.cores-=price.cores;
+      r.events.towerRisk=true;
+    }else if(choice==='rest')r.events.towerRest=true;
+    else return false;
+    this.commit();return true;
+  }
   doorOpen(key:string):boolean{
     const d=this.currentDungeon(),r=this.currentRoom(),run=this.state.run;
-    return !!(d&&r&&run&&this.state.route==='dungeon'&&r.exits.includes(key)&&this.roomClear()&&
+    return !!(d&&r&&run&&this.state.route==='dungeon'&&r.exits.includes(key)&&this.roomClear()&&!waitingAtBrazier(run)&&
       (key!=='chief'||((d.requirements||[]).every(k=>run.events[k])&&
         (d.id!=='waxarchive'||r.key!=='press'||run.events.deposition===true)&&
         (d.id!==tideDungeon||r.key!==tideRoom||run.events[tideLamp]===true)&&
@@ -846,6 +865,14 @@ export class Campaign {
     // unspent pool and duration cross; no action, guard timing or room zones.
     const surge=prior?.bloodMoon&&prior.player.hp>0?{bloodMoon:{...prior.bloodMoon}}:{};
     run.checkpoint=prior?{...ward,...surge,...this.roomRhythm(prior,back),time:0,player:{...prior.player,x:back?width-245:176,y:445,cooldowns:{...prior.player.cooldowns}},enemies:structuredClone(run.roomEnemies[key]||[])}:null;
+    if(!back&&run.delve?.mode==='tower'&&key==='vault-3'&&run.events.towerRest&&!run.events.towerHealSpent){
+      run.events.towerHealSpent=true;
+      const player=run.checkpoint?.player;
+      if(player&&player.hp>0){
+        const max=this.getLoadout().stats.maxHp;
+        player.hp=Math.min(max,player.hp+Math.ceil(max*.25));
+      }
+    }
     this.commit();return true;
   }
   inspectObject(id:string,position?:{x:number;y:number}):boolean{
@@ -1006,6 +1033,7 @@ export class Campaign {
         st.huntBest=Math.max(st.huntBest??0,hunt.tier);
         st.huntSeals=Math.min(99999,(st.huntSeals??0)+sealYield(hunt.tier)+(r.events.huntDuel?1:0));
       }
+      if(delve.mode==='tower')awardWatch(st,r,delve.band);
       if(delve.mode==='dungeon')st.vaultPatrolClears=(st.vaultPatrolClears??0)+1;
       if(first)st.claims['first:'+d.id]=true;
       st.clears[d.id]=(st.clears[d.id]||0)+1;
@@ -1125,11 +1153,13 @@ export class Campaign {
     const checked=readHunt(choice);
     if(choice&&(!checked||run.delve?.mode!=='dungeon'||nextDiff==='explore'||checked.tier>unlockedTier(this.state)))return false;
     // Validate before clearing the result, and save only the new run.
+    const won=this.state.result?.reason==='victory';
     this.arriveAtExpeditionOrigin(run);
     if(run.delve){
       const prepared=run.delve.mode==='daily'?run.delve:this.prepareDelve(run.delve.mode);
       const next=prepared.mode==='dungeon'&&patrol!==undefined?{...prepared,patrol}:prepared;
       if(checked&&next.mode==='dungeon')next.hunt=checked;
+      if(next.mode==='tower'&&run.delve.mode==='tower')next.band=nextWatch(run.delve.band,won);
       return this.startExpedition(delveDungeon(next,run.origin,nextDiff),delveDifficulty(next.mode,nextDiff),next);
     }
     return this.startExpedition(content.dungeons[run.dungeon],nextDiff,undefined,itinerary??(run.surveyEdition?'survey':undefined));

@@ -101,6 +101,7 @@ export function boonStage(run:Expedition){
 export function boonOffers(run:Expedition):VaultBoon[]{
   if(!run.delve||run.delve.mode==='bossrush')return [];
   const stage=boonStage(run);
+  if(run.delve.mode==='tower'&&stage===5)return [];
   if(!BOON_RULES.rooms.some(n=>n===stage)||ids.some(id=>run.events[token(stage,id)]))return [];
   const taken=draftedBoons(run);
   const available=ids.filter(id=>!taken.includes(id));

@@ -1,3 +1,4 @@
+import {nextWatch,towerFloor,watchName} from '../data/tower';
 import {content} from '../data/content';
 import {townResidentName} from '../data/districtDesks';
 import type {Campaign} from '../domain/Campaign';
@@ -10,9 +11,10 @@ export interface ResultRoutes{town:Destination;retry:Destination;retryAllowed:bo
 export function resultRoutes(c:Campaign,r:RunResult):ResultRoutes{
  if(r.delve){
   const run=c.state.run;
+  const band=r.delve.mode==='tower'?nextWatch(r.delve.band,r.reason==='victory'):0;
   const vaultWin=r.delve.mode==='dungeon'&&r.reason==='victory';
   return {town:{title:'回城整备',detail:'打开行囊中的地窟遗物，穿戴套装或强化装备。'},
-   retry:{title:vaultWin?'刷新个人纪录':'再次挑战',detail:r.delve.mode==='daily'?'重试同一天的房间和词缀。':vaultWin?'带上已有装备与收获，从入口迎战新阵势。':'保留全部收获，从入口重新开始。'},
+   retry:band?{title:'前往第 '+towerFloor(band)+' 层',detail:watchName(band)+'，重新选择赐福和灯火。'}:{title:vaultWin?'刷新个人纪录':'再次挑战',detail:r.delve.mode==='daily'?'重试同一天的房间和词缀。':vaultWin?'带上已有装备与收获，从入口迎战新阵势。':'保留全部收获，从入口重新开始。'},
    retryAllowed:run?.id===r.runId&&run.dungeon===r.dungeon&&c.canEnter(r.dungeon),
    difficulty:content.difficulties[run?.difficulty??c.state.difficulty].name,firstTaken:false};
  }

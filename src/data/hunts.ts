@@ -22,7 +22,7 @@ export const sealYield=(tier:number)=>1+Math.floor(tier/3);
 
 // Change one non-paying reinforcement per wave, without creating another loot roll.
 // In particular, the contract must not turn normal rewarded enemies into elite drops.
-export function huntLeaders(spawns:EnemySpawn[],hunt:Hunt,isReserve:(id:string)=>boolean){
+export function huntLeaders(spawns:EnemySpawn[],hunt:Pick<Hunt,'rule'|'tier'>,isReserve:(id:string)=>boolean){
  const job=HUNTS[hunt.rule],handled=new Set<number>();
  for(const foe of spawns){
   const d=foe.definition;

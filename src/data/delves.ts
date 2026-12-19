@@ -1,3 +1,4 @@
+import {WATCHES,towerFloor} from './tower';
 import {fieldStrength,huntLeaders,readHunt,type Hunt} from './hunts';
 import {regionalReserve,flankingReserve,rotations,type March} from './regionalEncounters';
 import type {Difficulty, EnemySpawn} from '../shared/types';
@@ -12,6 +13,7 @@ export const DELVE_MODES={
   dungeon:{name:'暮灯地窟',description:'七间房，三次选赐福。击破双词缀精英；通关后，守军按趟换班。'},
   endless:{name:'无尽地窟',description:'每三波逢精英，每五波遇首领。抢先或留后击破精英，为下一波夺契。'},
   daily:{name:'每日挑战',description:'同一天采用相同的首领、房间顺序和双重词缀。以标准难度刷新本地纪录。'},
+  tower:{name:'归灯塔',description:'五层一守，点亮十盏塔灯。取暖疗伤，或执火挑战，追索神话套装。'},
   bossrush:{name:'六执誓者连战',description:'连续迎战全部六位主线执誓者！终局专属高难试炼，掉落大量史诗与神话遗物。'},
 } as const;
 
@@ -20,6 +22,7 @@ export type DelveRun=
   ({mode:'dungeon';seed:number;wave:1;patrol?:0|1|2;hunt?:Hunt}
   | {mode:'endless';seed:number;wave:number;edict?:1}
   | {mode:'daily';seed:number;wave:1;date:string}
+  | {mode:'tower';seed:number;wave:1;band:number}
   | {mode:'bossrush';seed:number;wave:1})&{roster?:2|3|4|typeof CURRENT_DELVE_ROSTER};
 
 export interface DelveRecords {
@@ -112,6 +115,7 @@ export function newDelve(mode:DelveMode,serial:number,date?:string):DelveRun{
     return {mode,seed,wave:1,date:today,roster:CURRENT_DELVE_ROSTER};
   }
   const seed=hash(VAULT_ID+':'+serial);
+  if(mode==='tower')return {mode,seed,wave:1,band:1,roster:CURRENT_DELVE_ROSTER};
   return mode==='endless'?{mode,seed,wave:1,roster:CURRENT_DELVE_ROSTER,edict:1}:mode==='bossrush'?{mode,seed,wave:1,roster:CURRENT_DELVE_ROSTER}:{mode,seed,wave:1,roster:CURRENT_DELVE_ROSTER};
 }
 
@@ -137,6 +141,11 @@ export function readDelve(raw:unknown):DelveRun|null{
     const hunt='hunt' in raw&&roster.roster===CURRENT_DELVE_ROSTER?readHunt(raw.hunt):undefined;
     return {mode:raw.mode,seed:raw.seed,wave:1,...roster,...(hunt?{hunt}:{}),...(patrol!==undefined?{patrol}:{})};
   }
+  if(raw.mode==='tower'){
+    if(roster.roster!==CURRENT_DELVE_ROSTER||!('band' in raw)||typeof raw.band!=='number'||
+      !Number.isInteger(raw.band)||raw.band<1||raw.band>WATCHES.length)return null;
+    return {mode:'tower',seed:raw.seed,wave:1,band:raw.band,...roster};
+  }
   if(raw.mode==='bossrush')return {mode:raw.mode,seed:raw.seed,wave:1,...roster};
   if(!('wave' in raw)||typeof raw.wave!=='number'||!Number.isSafeInteger(raw.wave)||raw.wave<1)return null;
   return {mode:'endless',seed:raw.seed,wave:raw.wave,...roster,...('edict' in raw&&raw.edict===1?{edict:1 as const}:{})};
@@ -154,7 +163,7 @@ export function readDelveRecords(raw:unknown):DelveRecords|undefined{
 }
 
 export function delveDifficulty(mode:DelveMode,requested:Difficulty):Difficulty{
-  return mode==='daily'?'standard':requested;
+  return mode==='daily'||mode==='tower'&&requested==='explore'?'standard':requested;
 }
 
 export function delveSceneSeed(run:DelveRun,room:string):number{
@@ -214,7 +223,8 @@ export function delveDungeon(run:DelveRun,origin:string,difficulty:Difficulty='s
       bossXP:180,firstXP:450,firstItem:'',salvage:''};
   }
   const daily=run.mode==='daily'?getDailyDelve(run.date):undefined;
-  const layout=daily?.layout??DELVE_BALANCE.layout;
+  const watch=run.mode==='tower'?WATCHES[run.band-1]:null;
+  const layout:readonly RoomKind[]=watch?['combat','elite',watch.order==='iron'?'elite':'combat',watch.order==='iron'?'combat':'elite','boss']:daily?.layout??DELVE_BALANCE.layout;
   const abyss=draw(delveSceneSeed(run,'abyss'));
   const pillarRoom=run.mode==='dungeon'&&run.hunt?[1,3,5][abyss(3)]:
     run.mode==='dungeon'&&abyss(100)<(difficulty==='challenge'?28:15)?[0,1,3,4,5][abyss(5)]:-1;
@@ -233,14 +243,17 @@ export function delveDungeon(run:DelveRun,origin:string,difficulty:Difficulty='s
       if(!room.waves)continue;
       const n=run.mode==='endless'?run.wave+i-1:battle++;
       if(n===0)continue;
-      const shift=run.mode==='dungeon'?run.patrol??0:0;
+      const shift=run.mode==='tower'?run.band-1:run.mode==='dungeon'?run.patrol??0:0;
       const rotation=rotations[(n-1+shift)%rotations.length];
       room.march=rotation;room.panorama=rotation.panorama;
       room.name=(run.mode==='endless'?'第 '+(run.wave+i)+' 波 · ':'')+rotation.name;
       room.feature=rotation.hint;
     }
   }
-  const boss=daily?.boss??VAULT_BOSSES[draw(delveSceneSeed(run,String(run.mode==='endless'?Math.floor(run.wave/DELVE_BALANCE.endless.bossEvery):0)))(VAULT_BOSSES.length)];
+  if(run.mode==='tower'&&watch)rooms.forEach((r,i)=>{
+    r.name='第 '+(towerFloor(run.band)+i)+' 层 · '+(r.chief?watch.name:r.name);
+  });
+  const boss=watch?.chief??daily?.boss??VAULT_BOSSES[draw(delveSceneSeed(run,String(run.mode==='endless'?Math.floor(run.wave/DELVE_BALANCE.endless.bossEvery):0)))(VAULT_BOSSES.length)];
   return {id:VAULT_ID,name:DELVE_MODES[run.mode].name,region:'ashwood',town:origin,mission:'',level:1,chapter:0,side:true,boss,
     hook:DELVE_MODES[run.mode].description,rooms,bossXP:DELVE_BALANCE.bossXP,firstXP:DELVE_BALANCE.firstXP,firstItem:'',salvage:''};
 }
@@ -327,8 +340,8 @@ function denseSpawns(run:DelveRun,kind:'combat'|'elite',room:VaultRoom,rewarding
 
 /** Stable, reward-bearing roster. Its IDs are also the deterministic loot keys. */
 export function delveSpawns(run:DelveRun,dungeon:VaultDungeon,room:RoomDefinition,modifiers?:readonly string[],scale=enemyScale(run,modifiers)):EnemySpawn[]{
-  if(run.mode==='bossrush'){
-    const idx=Number(room.key.slice('rush-'.length))-1;
+  if(run.mode==='bossrush'||run.mode==='tower'&&room.chief&&content.bosses[dungeon.boss??'']){
+    const idx=run.mode==='tower'?BOSS_RUSH_ORDER.findIndex(id=>id===dungeon.boss):Number(room.key.slice('rush-'.length))-1;
     const bossId=BOSS_RUSH_ORDER[idx];
     const base=bossId?content.enemies[bossId]:undefined;
     if(!base)return [];
@@ -352,9 +365,16 @@ export function delveSpawns(run:DelveRun,dungeon:VaultDungeon,room:RoomDefinitio
 
 /** Resolve the actual encounter, keeping reinforcements separate from the reward roster. */
 export function deployDelve(run:DelveRun,dungeon:VaultDungeon,room:RoomDefinition,modifiers?:readonly string[],
-  departure?:{difficulty:Difficulty;level:number}):EnemySpawn[]{
+  departure?:{difficulty:Difficulty;level:number;risk?:boolean}):EnemySpawn[]{
   const scale=enemyScale(run,modifiers);
   const hunt=run.mode==='dungeon'?run.hunt:undefined;
+  if(departure&&run.mode==='tower'){
+    const pressure=fieldStrength(departure.difficulty,departure.level,(run.band-1)*.56);
+    const risk=departure.risk&&Number(room.key.slice(6))>=3;
+    scale.hp*=(room.chief?1:pressure.hp)*(risk?1.18:1);
+    scale.damage*=pressure.damage*(risk?1.22:1);
+    scale.speed*=pressure.speed;
+  }
   if(departure&&run.mode==='dungeon'&&departure.difficulty!=='explore'){
     const tier=hunt?.tier??0;
     const pressure=fieldStrength(departure.difficulty,departure.level,tier);
@@ -370,5 +390,6 @@ export function deployDelve(run:DelveRun,dungeon:VaultDungeon,room:RoomDefinitio
   const authored=dungeon.rooms.find(r=>r.key===room.key)!;
   const squad=denseSpawns(run,kind,authored,original,scale);
   if(hunt)huntLeaders(squad,hunt,isDelveReserveId);
+  if(run.mode==='tower'&&kind==='elite')huntLeaders(squad,{rule:WATCHES[run.band-1].order,tier:Math.ceil(run.band/2)},isDelveReserveId);
   return squad;
 }

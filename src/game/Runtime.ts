@@ -263,8 +263,8 @@ class Runtime {
  private canLeaveWorldMap(){return !this.transitioning&&this.sceneName==='WorldMap'&&this.view.screen==='map';}
  closeMap(){if(!this.canLeaveWorldMap())return;this.view.screen='play';this.navigate('Town');}
  enterDungeon(id:string,difficulty:Difficulty,itinerary?:StoryItinerary){if(!this.canLeaveWorldMap())return;if(this.campaign?.enterDungeon(id,difficulty,itinerary)){this.view.screen='play';this.navigate('Dungeon');}else this.toast('请先向委托人接取这项任务。');}
- enterDelve(mode:DelveMode,difficulty:Difficulty,hunt?:Hunt){
-  if(!this.canLeaveWorldMap()||!this.campaign?.enterDelve(mode,difficulty,hunt))return;
+ enterDelve(mode:DelveMode,difficulty:Difficulty,hunt?:Hunt,band?:number){
+  if(!this.canLeaveWorldMap()||!this.campaign?.enterDelve(mode,difficulty,hunt,band))return;
   this.view.screen='play';this.navigate('Dungeon');
  }
  travel(id:string){if(this.canLeaveWorldMap()&&this.campaign?.travelTown(id)){this.view.screen='play';this.navigate('Town');}}
@@ -428,6 +428,7 @@ class Runtime {
   if(!player.dead&&player.stagger<=0&&!player.statuses.down&&!player.statuses.stand&&intendedTravel>.01)c.markTutorial('move');
   for(const event of events){
    if(event.actorId!==player.uid)continue;
+   if(event.type==='hit'&&event.data?.crossLane&&c.state.run?.delve?.mode==='tower')c.state.run.events['cross.'+c.state.run.room]=true;
    const move=event.moveId||'';
    const imprint=event.type==='action'&&event.phase==='imprint-pursuit'&&move==='pursuit'?'pursuit':
     event.type==='projectile'&&event.kind==='imprint-counter'&&event.phase==='arc'&&move==='counter'?'counter':null;
@@ -465,7 +466,8 @@ class Runtime {
    const items=c.state.gear?.items;
    const over=c.state.gear?.overflow;
    if(over&&over.length>priorOver)this.toast('行囊已满 · '+gearName(over[over.length-1])+' 已暂存溢出箱');
-   else if(items&&items.length>prior)this.toast('拾获 '+(items.length>prior+1?(items.length-prior)+' 件遗物':gearName(items[prior]))+' · 行囊中查看');
+   // The results panel already presents the final pickup above its flip controls.
+   else if(c.state.route==='dungeon'&&items&&items.length>prior)this.toast('拾获 '+(items.length>prior+1?(items.length-prior)+' 件遗物':gearName(items[prior]))+' · 行囊中查看');
   }
   if(!awaitingBlast&&!player.dead)c.resolveLastBlast();
   if(c.state.level>before){

@@ -1,3 +1,5 @@
+import {TowerFork} from './Tower';
+import {waitingAtBrazier} from '../data/tower';
 import {createPortal} from 'react-dom';
 import {useEffect,useMemo,useState,type CSSProperties} from 'react';
 import {runtime,type UiState} from '../game/Runtime';
@@ -89,6 +91,8 @@ export function VaultDraft({view,native}:{view:UiState;native:boolean}){
   const run=view.campaign?.run;
   if(view.scene!=='Dungeon'||view.campaign?.route!=='dungeon'||!run?.delve||!view.combat||
     view.combat.player.dead||!view.focused||view.panels.length)return null;
+  if(run.delve.mode==='tower'&&waitingAtBrazier(run)&&!view.combat.awakening&&!view.combat.hitstop&&runtime.campaign?.roomClear())
+    return <TowerFork state={view.campaign} band={run.delve.band} native={native}/>;
   const taken=draftedBoons(run);
   const style=activeEdict(run),gift=style?edictGift(style,taken):undefined;
   const pairs=BOON_PAIRS.filter(pair=>pair.parts.every(id=>taken.includes(id)||gift===id));
