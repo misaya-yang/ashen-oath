@@ -106,7 +106,7 @@ it('plays all 50 connected floors with a real opponent at each summit and no 51s
       if(i===5){
         const foe=c.spawns()[0].definition;
         expect(foe.boss).toBeTruthy();chiefs.add(foe.id);
-        const sim=new CombatSystem({player:c.getLoadout(),enemies:c.roomBattle().enemies,width:c.currentRoom()!.width,
+        const sim=new CombatSystem({player:c.getLoadout(),enemies:c.roomBattle().enemies,width:c.currentRoom()!.width!,
           difficulty:'standard',spawn:{x:c.spawns()[0].x-160,y:445}});
         try{
           for(let n=0;n<720&&sim.player.hp===sim.player.maxHp;n++)sim.update(1/60,EMPTY_INPUT);

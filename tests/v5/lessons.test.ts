@@ -23,7 +23,7 @@ function reload(c:Campaign){
 function points(c:Campaign){return c.state.profession?c.professionSp():c.currentBook().points;}
 function learn(c:Campaign,id:string){return c.state.profession?c.learnProfessionSkill(id):c.learn(id);}
 function trial(c:Campaign,s:SkillDefinition){
- const player=c.getLoadout(),input=new InputController(new EventTarget());
+ const player=c.getLoadout(),input=new InputController(new EventTarget() as Window);
  const sim=new CombatSystem({player,width:1600,spawn:{x:410,y:445},difficulty:'standard',enemies:
    [499,625,848].map((x,i)=>({id:'mob'+i,definition:{...content.enemies.ashbone,speed:0,block:0,poise:900,hp:10000,moves:[]},pack:0,x,y:445,authoredMoves:true}))});
  let started=false,touched=false,benefit=false,paid=false;
@@ -90,7 +90,7 @@ it('twenty skills remain unique across profile swap, resume, primary swaps and i
  function savedAsGuardian(hero:Campaign){const copy=reload(hero);copy.switchProfession('guardian');return copy;}
 });
 it('a press stays on its page, including the charge bit and a buffered press released before sampling',()=>{
- const i=new InputController(new EventTarget());
+ const i=new InputController(new EventTarget() as Window);
  try{
   i.selectPage(3);i.setKey('KeyP',true);expect(i.selectPage(0)).toBe(false);
   expect(i.sample().heldSlots).toBe(1<<19);
@@ -117,7 +117,7 @@ it('a level gate, real point debit, slot and cooldown survive repeated save roun
  expect(copy.loadBuild(0)).toBe(true);
  expect(copy.getLoadout().reserveSkills?.[11]).toBe(first.id);
  const sim=new CombatSystem({player:copy.getLoadout(),enemies:[],spawn:{x:400,y:445},width:1600,difficulty:'standard'});
- const input=new InputController(new EventTarget());
+ const input=new InputController(new EventTarget() as Window);
  try{
   input.selectPage(3);input.trigger('slot3');
   for(let k=0;k<30;k++)sim.update(1/60,input.sample());

@@ -80,8 +80,9 @@ it('the gold pressure front follows facing, rises for lift and reaches the groun
   expect(render(hit).rings).toHaveLength(0);
 });
 it('shield trails never generate false hits, persist after expiry or override reduced effects',()=>{
-  for(const event of [{...hit,amount:0},{...hit,data:{secondary:true}},{...hit,data:{sharedImpact:true}},
-    {...hit,type:'action' as const,phase:'strike'}])expect(render(event).lines).toHaveLength(0);
+  const misses:CombatEvent[]=[{...hit,amount:0},{...hit,data:{secondary:true}},{...hit,data:{sharedImpact:true}},
+    {...hit,type:'action',phase:'strike'}];
+  for(const event of misses)expect(render(event).lines).toHaveLength(0);
   const peak=(weak:boolean)=>Math.max(...render(hit,{reducedFlash:weak}).lines.map(s=>s[5]));
   expect(peak(true)).toBeLessThan(peak(false)*.7);
   expect(render(hit,{effects:false}).lines.length).toBeLessThan(render(hit).lines.length);
