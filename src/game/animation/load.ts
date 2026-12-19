@@ -1,3 +1,4 @@
+import {attachPack} from './sheetPacks';
 import {queueCompact} from './compactSheets';
 import {takeCombatSheet} from './combatWarmup';
 import {registerRegionalFrames} from './regionalFrames';
@@ -21,11 +22,13 @@ const manifestKey='ashen-v2-assets';
  * received, including partial atlas downloads, not one vote per file. */
 export function sceneDownload(scene:Phaser.Scene,report:(fraction:number)=>void){
   const manifest=scene.cache.json.get(manifestKey) as AssetList;
-  const sizes=new Map(manifest.files.map(f=>[f.path,f.bytes]));
+  const entries=new Map(manifest.files.map(f=>[f.path,f]));
   const files=new Map<Phaser.Loader.File,{size:number;received:number}>();
   let total=0,received=0;
   const add=(_key:string,_type:string,_loader:Phaser.Loader.LoaderPlugin,file:Phaser.Loader.File)=>{
-    const size=sizes.get(String(file.url))??1;
+    const entry=entries.get(String(file.url));
+    if(entry)attachPack(file,entry.sha256);
+    const size=entry?.bytes??1;
     files.set(file,{size,received:0});total+=size;
   };
   const update=(file:Phaser.Loader.File,fraction:number)=>{
@@ -129,7 +132,33 @@ function queue(scene:Phaser.Scene,keep:(key:string)=>boolean):void{
 }
 const titleBackdropKeys=new Set(['bg:sanctuary']);
 /** Title and the character picker do not need the expedition texture catalogue. */
-export function preloadTitleVisuals(scene:Phaser.Scene):void{queue(scene,key=>titleBackdropKeys.has(key));}
+declare global {
+ interface Window {ashenOpening?:Promise<[AssetList,HTMLImageElement]|null>}
+}
+export function preloadTitleVisuals(scene:Phaser.Scene):void{
+ const opening=window.ashenOpening;
+ if(!opening){queue(scene,key=>titleBackdropKeys.has(key));return;}
+ delete window.ashenOpening;
+ const request=opening;
+ class Opening extends Phaser.Loader.File {
+  override load(){
+   const loader=this.loader;
+   void request.then(result=>{
+    if(!loader.inflight.has(this))return;
+    if(!result){loader.nextFile(this,false);return;}
+    const [data,image]=result;
+    const bg=Array.isArray(data?.files)&&data.files.find(f=>f.key==='bg:sanctuary');
+    if(!bg||!image.naturalWidth){loader.nextFile(this,false);return;}
+    scene.cache.json.add(manifestKey,data);
+    const path=bg.delivery??bg.path;
+    if(new URL(path,document.baseURI).href===image.src)scene.textures.addImage(bg.key,image);
+    else scene.load.image(bg.key,path);
+    loader.nextFile(this,true);
+   });
+  }
+ }
+ scene.load.addFile(new Opening(scene.load,{type:'opening',cache:false,key:manifestKey,url:'assets/manifest-v2.json'}));
+}
 export function preloadVisuals(scene:Phaser.Scene):void{queue(scene,key=>!isActorBound(key)&&!roomTextures.has(key));}
 function addRig(scene:Phaser.Scene,keys:Set<string>,id:string):void{
   if(id==='hero_sword'&&usesSwordTrim(scene)){
@@ -137,6 +166,12 @@ function addRig(scene:Phaser.Scene,keys:Set<string>,id:string):void{
   }else if(rigSheets[id]){
     for(const sheet of Object.values(rigSheets[id]))keys.add(sheet.key);
   }else keys.add('motion:'+id);
+}
+// Map and results overlays can be opened several times in one expedition.
+// Keep just this hero's sheets until a different loadout or the hall is entered.
+const currentHero=new WeakMap<Phaser.Game,ReadonlySet<string>>();
+export function releaseEnemies(scene:Phaser.Scene){
+ releaseActorTextures(scene,currentHero.get(scene.game));
 }
 const registered=new WeakMap<Phaser.Textures.Texture, string[]>();
 function dropActorTexture(scene:Phaser.Scene,key:string):void{
@@ -214,6 +249,7 @@ export function preloadCombatActors(scene:Phaser.Scene,job:ClassId,enemies:reado
     addRig(scene,keep,job==='swordsman'?'hero_sword':'mage');
     if(combat&&job==='swordsman')addCurated(keep,'hero_sword');
   }
+  currentHero.set(scene.game,new Set(keep));
   const visit=(d:EnemyDefinition)=>{
     if(visited.has(d.id))return;
     visited.add(d.id);

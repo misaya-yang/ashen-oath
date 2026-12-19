@@ -8,9 +8,10 @@ function load(ctx:AudioContext){
   const samples=new Map<Group,AudioBuffer[]>();
   cache.set(ctx,samples);
   if(typeof ctx.decodeAudioData!=='function'||typeof document==='undefined')return samples;
+  const bank=import('./impactBank').catch(()=>null);
   for(const group of Object.keys(banks) as Group[]){
     void Promise.all(banks[group].map(async path=>{
-      const result=await fetch(new URL('assets/audio/sfx/'+path,document.baseURI));
+      const result=await fetch((await bank)?.sampleUrl(path)??new URL('assets/audio/sfx/'+path,document.baseURI));
       if(!result.ok)throw new Error(`音采样 ${result.status}`);
       return ctx.decodeAudioData(await result.arrayBuffer());
     })).then(clips=>samples.set(group,clips)).catch(()=>{});

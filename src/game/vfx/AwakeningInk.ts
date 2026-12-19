@@ -23,9 +23,9 @@ function sweep(g:Pen,x:number,y:number,mx:number,my:number,X:number,Y:number,u:n
   const bx=x*k*k+2*mx*k*t+X*t*t,by=y*k*k+2*my*k*t+Y*t*t;
   if(i){
    const size=(.09+.91*Math.sin(Math.PI*(i-.5)/14))*(1-u*.65)*w;
-   ray(g,px,py,bx,by,size*2.2,c,.16*a);
-   ray(g,px,py,bx,by,size,c,.79*a);
-   ray(g,px,py,bx,by,size*.32,ivory,.96*a);
+   ray(g,px,py,bx,by,size*2.8,c,.25*a);
+   ray(g,px,py,bx,by,size*1.15,c,.86*a);
+   ray(g,px,py,bx,by,size*.36,ivory,.96*a);
   }
   px=bx;py=by;
  }

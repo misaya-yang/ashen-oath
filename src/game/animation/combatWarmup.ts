@@ -1,3 +1,4 @@
+import {warmSheetPack} from './sheetPacks';
 // Keep only the shared combat sheets while the player chooses a class. A
 // browser fetch preload is incompatible with Phaser's XHR responseType=blob.
 const waiting=new Map<string,HTMLImageElement>();
@@ -8,7 +9,7 @@ export function warmCombatSheets(paths:readonly string[]){
   window.clearTimeout(release);
   release=window.setTimeout(()=>waiting.clear(),25000);
   for(const path of paths){
-    if(waiting.has(path))continue;
+    if(waiting.has(path)||warmSheetPack(path))continue;
     const img=new Image();
     img.decoding='async';img.fetchPriority='low';
     waiting.set(path,img);

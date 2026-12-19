@@ -15,7 +15,7 @@ import {FirstRoomThreshold} from './firstRoomThreshold';
 import {LightChainPractice,lightChainSpawns} from './lightChainPractice';
 import {runtime,type Interaction} from '../Runtime';
 import {isSwordTrimPage} from '../animation/swordTrim';
-import {combatPreloads,isOptionalRoomPainting,sceneDownload} from '../animation/load';
+import {combatPreloads,isOptionalRoomPainting,sceneDownload,releaseEnemies} from '../animation/load';
 import {CombatSystem} from '../combat';
 import {executionTarget} from '../combat/execution';
 import {CombatCues} from '../vfx/CombatCues';
@@ -92,11 +92,11 @@ export class Title extends Phaser.Scene{
 }
 export class WorldMapScene extends Phaser.Scene{
  constructor(){super('WorldMap');}
- create(){releaseActorTextures(this);this.cameras.main.setBackgroundColor('#09111b');runtime.bindCombat(null);runtime.attachScene('WorldMap',key=>this.scene.start(key));runtime.setScreen('map');}
+ create(){releaseEnemies(this);this.cameras.main.setBackgroundColor('#09111b');runtime.bindCombat(null);runtime.attachScene('WorldMap',key=>this.scene.start(key));runtime.setScreen('map');}
 }
 export class Results extends Phaser.Scene{
  constructor(){super('Results');}
- create(){releaseActorTextures(this);this.cameras.main.setBackgroundColor('#09111b');runtime.bindCombat(null);runtime.attachScene('Results',key=>this.scene.start(key));runtime.setScreen('results');}
+ create(){releaseEnemies(this);this.cameras.main.setBackgroundColor('#09111b');runtime.bindCombat(null);runtime.attachScene('Results',key=>this.scene.start(key));runtime.setScreen('results');}
 }
 interface Mark {interaction:Interaction;image?:Phaser.GameObjects.Image;aura?:Phaser.GameObjects.Image;baseScaleY?:number;titleRevision?:number;ring?:Phaser.GameObjects.Image|Phaser.GameObjects.Ellipse;lantern?:Phaser.GameObjects.Graphics;glow?:Phaser.GameObjects.Image;glowSide?:number;glowY?:number;questBadge?:Phaser.GameObjects.Text;label:Phaser.GameObjects.Text;foreground?:boolean;doorArt?:boolean;firstThreshold?:FirstRoomThreshold;stall?:ReturneeStall;line?:string}
 const DOOR_SETTLE_SECONDS=.28;

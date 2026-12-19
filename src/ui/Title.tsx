@@ -1,4 +1,6 @@
+import {warmBarIcons} from './components';
 import {createPortal} from 'react-dom';
+import {warmSheetPack} from '../game/animation/sheetPacks';
 import {warmCombatSheets} from '../game/animation/combatWarmup';
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {runtime,type UiState} from '../game/Runtime';
@@ -35,8 +37,15 @@ export function Title({view,native=false}:{view:UiState;native?:boolean}){
  const closePicker=()=>{setPractice(false);setCreation(false);setQuick(false);refresh(readHeroes());};
  const combatChoice=quick||practice;
  useEffect(()=>{
-   if(combatChoice&&!(navigator as Navigator&{connection?:{saveData?:boolean}}).connection?.saveData)
-     warmCombatSheets(runtime.combatPreloads);
+   if((navigator as Navigator&{connection?:{saveData?:boolean}}).connection?.saveData)return;
+   warmBarIcons();
+   if(combatChoice){warmCombatSheets(runtime.combatPreloads);return;}
+   // Give the portrait and first paint a head start. Prefetch only shared
+   // compressed sheets, with no decoded bitmaps held during hero selection.
+   const timer=window.setTimeout(()=>{
+     for(const path of runtime.combatPreloads)warmSheetPack(path);
+   },300);
+   return ()=>window.clearTimeout(timer);
  },[combatChoice]);
  useLayoutEffect(()=>{
    if(practice||creation)firstChoice.current?.focus({preventScroll:true});

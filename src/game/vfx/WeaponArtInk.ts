@@ -137,7 +137,7 @@ export class WeaponArtInk {
    if(prior>=0)this.live.splice(prior,1);
   }
   if(this.live.length>=16)this.live.shift();
-  this.live.push({e,age:0,life:signature?Math.max(.08,e.duration??.22):cross?(e.duration??0)+.12:e.type==='zone'?.26:.17});
+  this.live.push({e,age:0,life:signature?Math.max(.08,e.duration??.22):cross?(e.duration??0)+.12:e.type==='zone'?.32:.23});
   return true;
  }
  draw(g:Pen,floor:Pen,frame:CombatSnapshot,dt:number,settings:VisualSettings,socket?:WeaponSockets){
@@ -169,11 +169,16 @@ export class WeaponArtInk {
    }
   }
   if(id==='guardian_reflect'&&socket?.emit&&!p.statuses.shieldAway)
-   rim(g,socket.tip,socket.emit,p.dir,p.statuses.guardCatch>0?1:.37,a);
+   rim(g,socket.tip,socket.emit,p.dir,p.statuses.guardCatch>0?1:.69,a);
   if(id==='priest_spin'&&socket&&p.action?.phase==='active'){
    const arc=censerOrbit(p.action.elapsed,p.dir);
    const X=p.x+145*arc.x,Y=p.y-p.z-51+43*arc.y;
-   chain(arc.y>0?g:floor,socket.hand,X,Y,8,.83*a);
+   const pen=arc.y>0?g:floor;
+   chain(pen,socket.hand,X,Y,8,.92*a);
+   const prev=censerOrbit(Math.max(0,p.action.elapsed-.075),p.dir);
+   const ox=p.x+145*prev.x,oy=p.y-p.z-51+43*prev.y;
+   curve(pen,ox,oy,p.x+88*(prev.x+arc.x),p.y-p.z-51+28*(prev.y+arc.y),X,Y,9,ember,.94*a);
+   tine(pen,X-6,Y-7,X+6,Y+9,12,gold,a);
   }
   for(let i=this.live.length-1;i>=0;i--){
    const m=this.live[i],e=m.e,u=clamp(m.age/m.life);

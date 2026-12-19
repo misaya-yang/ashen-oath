@@ -1,3 +1,4 @@
+import {scenePacks} from './tools/scenePacks.ts';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { createReadStream, existsSync, statSync } from 'node:fs';
@@ -20,16 +21,9 @@ function projectAssets(): Plugin {
   res.setHeader('Cache-Control', 'no-cache'); createReadStream(file).pipe(res);
  };
  return { name:'ashen-canonical-assets',
-   transformIndexHtml(_html,ctx){
-     if(!ctx.filename.endsWith('/index.html'))return;
-     // Keep the canonical URLs used by Phaser XHR in both preview and Sites.
-     return [{
-       tag:'link',attrs:{rel:'preload',as:'fetch',crossorigin:'anonymous',href:'assets/manifest-v2.json'},injectTo:'head',
-     }];
-   },
    configureServer(server){server.middlewares.use(serve);}, configurePreviewServer(server){server.middlewares.use(serve);} };
 }
-export default defineConfig({ plugins:[react(),projectAssets()], base:'./', publicDir:false,
+export default defineConfig({ plugins:[react(),projectAssets(),scenePacks()], base:'./', publicDir:false,
  build:{outDir:'build',assetsDir:'app',sourcemap:false,chunkSizeWarningLimit:2000,rollupOptions:{input:{game:'index.html',motion:'animation-preview.html'}}},
  server:{host:'127.0.0.1',port:5173}, preview:{host:'127.0.0.1',port:4173}
 });

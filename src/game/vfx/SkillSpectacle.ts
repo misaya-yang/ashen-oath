@@ -220,7 +220,7 @@ export class SkillSpectacle {
         if(final&&claw&&event.moveId==='assassin_backstab'){
           // The raven has already marked the take-off. The return cut
           // belongs to the struck target, leaving the landing side clear.
-          this.scissor(c,x,y,dir,r*.78);
+          this.scissor(c,x,y,dir,r*1.16);
         }else if(final&&claw){
           this.scissor(c,x,y,dir,r*1.14);
           this.add('raven',x-dir*22,y-118,r*1.8,r*1.5,.43,.91,dir,behindActors,-.26*dir,dir*72,-82,.14);
@@ -339,7 +339,12 @@ export class SkillSpectacle {
     if(!colors)return false;
     const [primary,secondary,last,elements]=colors;
     const f=event.phase;
-    if(f==='formation')return true;
+    if(f==='formation'){
+      // Concentrate the rising light behind the wielder. The weapon sockets
+      // carry the foreground charge as the pose advances.
+      this.add(secondary,x,y-58,243,139,.47,.60,dir,behindActors,-.14*dir,dir*14,-54,.31,0,.22*dir,true);
+      return true;
+    }
     if(f!=='volley'&&f!=='finisher')return false;
     const final=f==='finisher',beat=Number(event.data?.beat??0);
     const at=(nx:number)=>clamp(nx,WORLD_MIN,width-WORLD_MIN);
@@ -348,15 +353,15 @@ export class SkillSpectacle {
     if(!final){
       const stroke=volleyInk(family,beat,event.element);
       if(stroke&&this.loaded(stroke.cell)){
-        // A low-contrast shadow of the contact behind the fighter. The
+        // Sweep the trailing energy through the contact point. The
         // foreground weapon arc comes from the live pose, never this raster.
-        const g=stroke.gesture,size=g.size*(cast?.87:.65)*secondScale;
-        this.add(stroke.cell,at(x),y-g.height*.72,size,size,.215,cast?.65:.34,dir,
-          behindActors,g.angle*dir,g.advance*dir*.58,g.lift*.7,.15,0,g.turn*dir,true);
+        const g=stroke.gesture,size=g.size*(cast?1.08:1.02)*secondScale;
+        this.add(stroke.cell,at(x),y-g.height*.93,size,size,.31,cast?.88:.81,dir,
+          behindActors,g.angle*dir,g.advance*dir*.91,g.lift,.19,0,g.turn*dir,true);
       }else{
         const cel=elements?.[event.element??'']??(beat%2===0?primary:secondary);
-        const size=(cast?238:185)*secondScale;
-        this.add(cel,at(x),y-82,size,vertical.has(cel)?216:119,.22,cast?.60:.38,dir,
+        const size=(cast?313:268)*secondScale;
+        this.add(cel,at(x),y-82,size,vertical.has(cel)?305:155,.305,cast?.82:.72,dir,
           behindActors,-.19*dir,dir*29,-19,.20,0,.10,true);
       }
       return true;
@@ -364,9 +369,9 @@ export class SkillSpectacle {
     // One delayed silhouette, above and behind the point of impact.
     // A second awakening adds a rising wash across the receding floor.
     const image=finalFigures[family],size=clamp((event.radius??340)*1.46,339,594)*secondScale;
-    if(image)this.add(image,at(x),y-188,size,size*.57,.49,.36,dir,behindActors,
+    if(image)this.add(image,at(x),y-173,size,size*.69,.56,.65,dir,behindActors,
       0,dir*19,-64,.22,.07,0,true);
-    if(second||cast)this.add(last,at(x),y-48,size*.75,147,.30,.38,dir,behindActors,
+    this.add(last,at(x),y-39,size*.94,second?186:147,.38,second?.71:.61,dir,behindActors,
       -.09*dir,dir*13,-45,.22,.02,0,true);
     return true;
   }

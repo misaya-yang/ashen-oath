@@ -83,7 +83,7 @@ export class StrikeTrails{
   const color=e.element==='fire'&&role==='elementalist'?0xff8430:
     e.element==='frost'&&role==='elementalist'?0x8aeaff:colors[role]??0xffb06b;
   if(this.strokes.length>=14)this.strokes.shift();
-  this.strokes.push({e,role,dir,color,source,where,age:0,life:seal?.31:big?.37:impact?.21:.23});
+  this.strokes.push({e,role,dir,color,source,where,age:0,life:seal?.31:big?.45:impact?.21:wake?.275:.23});
  }
  draw(scene:Phaser.Scene,g:Pen,floor:Pen,frame:CombatSnapshot,dt:number,reduced:boolean){
   const intensity=reduced?.49:1;

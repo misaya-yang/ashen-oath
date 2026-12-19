@@ -10,6 +10,10 @@ const previews:Record<string,string>={
  ...import.meta.glob<string>('/assets/muster/{face,cutin}-*.webp',{eager:true,query:'?inline',import:'default'}),
  ...import.meta.glob<string>('/assets/muster/art-*.webp',{eager:true,query:'?url&no-inline',import:'default'}),
 };
+let warming:Promise<void>|undefined;
+export function warmBarIcons(){
+ warming??=import('./barIcons').then(({icons})=>{Object.assign(previews,icons);}).catch(()=>{warming=undefined;});
+}
 export const preview=(key:string)=>previews['/assets/muster/'+key+'.webp'];
 const previewIcon=(id:string)=>techniqueIcon(id)??preview('art-'+id.split('/').pop())??asset('skills/'+id+'.webp');
 export function Icon({id,label,move}:{id:string;label?:string;move?:string}){

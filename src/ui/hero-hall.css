@@ -6,7 +6,7 @@
  position:relative;isolation:isolate;display:grid;grid-template-rows:auto 1fr auto;
  height:100%;min-height:510px;padding:clamp(16px,4dvh,55px) var(--margin) clamp(18px,5.1dvh,68px);
  font:clamp(14px,1.22vw,23px)/1.45 Ashen,serif;overflow:hidden;
- background:radial-gradient(ellipse at 0% 50%,#15152145,transparent 68%),linear-gradient(0deg,#05070d 0%,#070b14ab 68%,#100f19dc),url('/assets/bg-sanctuary-hd.webp') left center/cover;
+ background:radial-gradient(ellipse at 0% 50%,#15152145,transparent 68%),linear-gradient(0deg,#05070d 0%,#070b14ab 68%,#100f19dc),var(--hall-scenery) left center/cover;
 }
 .hero-hall button{font:inherit;letter-spacing:.07em;color:inherit;border:none;background:transparent;padding:0;cursor:pointer;min-height:40px;text-shadow:0 2px 8px #000}
 .hero-hall button:is(:hover,:focus-visible){color:#ffe5a2;background:none;box-shadow:none}

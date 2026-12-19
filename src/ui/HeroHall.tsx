@@ -47,7 +47,7 @@ export function HeroHall({entries,selected,free,select,menu,create}:Props){
   select(next.record.slot);
   document.getElementById('hero-'+next.record.slot)?.focus({preventScroll:true});
  }
- return <main className="hero-hall" aria-label="选择角色" data-path={path} style={{'--ember':job.color} as CSSProperties}>
+ return <main className="hero-hall" aria-label="选择角色" data-path={path} style={{'--ember':job.color,'--hall-scenery':'url("/assets/bg-sanctuary-hd.webp")'} as CSSProperties}>
   <div className="hall-paint" key={path} aria-hidden="true">
    <img src={preview('cutin-'+path)} alt=""/>
    <img src={'assets/overhaul/cutin-'+path+'.webp'} fetchPriority="high" alt="" onLoad={e=>e.currentTarget.classList.add('ready')}/>

@@ -16,7 +16,7 @@ export function tine(g:Pen,x:number,y:number,X:number,Y:number,w:number,c:number
  const nx=dy*w/L,ny=-dx*w/L,hx=x+dx*.31,hy=y+dy*.31;
  g.fillStyle(c,a*.42).fillTriangle(x,y,hx+nx,hy+ny,X,Y);
  g.fillStyle(c,a*.18).fillTriangle(x,y,hx-nx,hy-ny,X,Y);
- stroke(g,x,y,X,Y,w*.57,c,a*.65);
+ stroke(g,x,y,X,Y,w*.75,c,a*.77);
  stroke(g,x,y,X,Y,Math.min(2.7,w*.29),ivory,a);
 }
 
@@ -24,8 +24,8 @@ export function curve(g:Pen,x:number,y:number,u:number,v:number,X:number,Y:numbe
  let ox=x,oy=y;
  for(let i=1;i<=12;i++){
   const s=i/12,k=1-s,U=x*k*k+2*u*s*k+X*s*s,V=y*k*k+2*v*s*k+Y*s*s;
-  const r=Math.sin(Math.PI*(i-.5)/12)*w;
-  stroke(g,ox,oy,U,V,2.3*r,c,a*.16);
+  const r=Math.sin(Math.PI*(i-.5)/12)*w*1.28;
+  stroke(g,ox,oy,U,V,2.6*r,c,a*.24);
   stroke(g,ox,oy,U,V,r,c,a*.78);
   stroke(g,ox,oy,U,V,r*.34,ivory,a);
   ox=U;oy=V;

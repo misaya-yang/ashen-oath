@@ -1,3 +1,4 @@
+import {strikeLight,type Radiance} from './strikeLight';
 import {disciplineSweep} from './disciplineSweep';
 import {awakeningFlash} from './AwakeningInk';
 import {StrikeTrails} from './StrikeTrails';
@@ -344,6 +345,12 @@ export class CombatEffects{
     if(!texture)image.setBlendMode?.(Phaser.BlendModes.ADD);
     image.setPosition(x,y).setDisplaySize(w,h).setRotation(f.angle).setAlpha(!texture?Math.min(f.alpha,.72):f.alpha);this.stamps.push(f);
   }
+  private readonly radiance:Radiance=(x,y,w,h,tint,alpha,life,angle,dx,dy)=>{
+    // Reserve the existing pool for loot, impacts and delayed casts first.
+    if(this.stamps.length>=38||!this.scene.textures?.exists?.(SOFT_DOT_TEX))return;
+    this.stamp(0,x,y,w,h,life,1329,{angle,dx,dy,growth:.32,alpha:alpha*(this.settings.reducedFlash?.32:1)});
+    this.stamps.at(-1)!.image.setTexture(SOFT_DOT_TEX).setTint(tint).setDisplaySize(w,h);
+  };
   showRelic(x:number,y:number,rarity='common',label?:string):void{
     this.stamp(0,x,y-27,36,29,.66,1837,{dy:-48,alpha:this.settings.reducedFlash?.80:1,growth:.08},'prop:vault-relic');
     if(!this.settings.effects)return;
@@ -437,10 +444,14 @@ export class CombatEffects{
     }
     this.starterSword?.consume(events,()=>actorHand(this.scene,'player'));
     this.starterMage?.consume(events);
+    let contactLights=0;
     const authoredCast=!!this.latest?.player.profession&&this.scene?.textures?.exists?.(PROJECTILE_PAINT)===true;
     for(const e of events){
       const x=e.x??0,y=e.y??0,z=e.z??0,py=y-z,dir=e.dir??1,h=e.heavy===true,tag=e.element||'physical',col=colorOf(e.color,tag);
-      if(this.settings.effects)this.strikes?.consume(this.scene,e,this.latest);
+      if(this.settings.effects){
+        this.strikes?.consume(this.scene,e,this.latest);
+        if(e.actorId==='player'&&(e.type!=='hit'||contactLights++<3))strikeLight(e,this.radiance);
+      }
       this.aftermath?.consume(e);
       // BossArts already draws this committed strike. Do not lay a generic
       // orange hand crescent over an aimed ground or ranged attack.
@@ -453,7 +464,14 @@ export class CombatEffects{
       if(inflected&&!hasDisciplineNormal(e.moveId)&&!e.shieldStroke&&!e.data?.bodyArt)
         (this.bodyInk??=new ContactBodyInk()).consume(e);
       const bodyReceipt=hasDisciplineNormal(e.moveId)||!!e.shieldStroke||e.data?.bodyArt===true||(e.type==='action'&&e.phase==='strike'&&(e.kind==='gravity'||e.kind==='crystal-lock'));
-      const painted=this.weaponArts?.consume(e)||(bodyReceipt&&(this.bodyInk??=new ContactBodyInk()).consume(e))||drawnCarrierEvent(e)||this.skillSpectacle?.consume(e,this.latest?.width??1280,this.settings)===true||
+      const weapon=this.weaponArts?.consume(e);
+      // A moving weapon owns its trajectory, not the aura at the origin
+      // or the burst at the actual landing. Never replay a generic slash.
+      if(weapon&&((e.type==='action'&&(e.phase==='strike'||e.phase==='blink')&&e.kind!=='signature')||
+        (e.type==='zone'&&e.moveId!=='priest_spin'&&e.moveId!=='paladin_cross'))){
+        this.skillSpectacle?.consume(e,this.latest?.width??1280,this.settings);
+      }
+      const painted=weapon||(bodyReceipt&&(this.bodyInk??=new ContactBodyInk()).consume(e))||drawnCarrierEvent(e)||this.skillSpectacle?.consume(e,this.latest?.width??1280,this.settings)===true||
         this.paintedEffects?.consume(e,this.latest,this.settings)===true;
       if(e.type==='phase'&&this.settings.effects){
         const soft=this.settings.reducedFlash?.58:1;

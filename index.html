@@ -27,8 +27,22 @@
     }, 12000);
   })();
 </script>
-<link rel="preload" as="image" href="/assets/title-hd.webp" fetchpriority="high"/>
-<link rel="preload" as="image" href="/assets/vault/ui/eclipse.webp" fetchpriority="low"/>
+<script>
+  // Start both boot dependencies during HTML parsing. The boot loader
+  // consumes these same responses, including failures and slow transfers.
+  (() => {
+    const scene = new Image();
+    scene.decoding = 'async';
+    scene.src = 'assets/bg-sanctuary-hd.webp';
+    const manifest = fetch('assets/manifest-v2.json').then(r => {
+      if (!r.ok) throw new Error('manifest');
+      return r.json();
+    });
+    window.ashenOpening = Promise.all([manifest, scene.decode().then(() => scene)]).catch(() => null);
+  })();
+</script>
+<link rel="preload" as="image" href="/assets/title-hd.webp" fetchpriority="low"/>
+
 <link rel="stylesheet" href="/src/ui/scene-transfer.css"/>
 </head><body><div id="root">
   <div class="passage passage-start" role="status">
