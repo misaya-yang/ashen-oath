@@ -98,6 +98,7 @@ export class Results extends Phaser.Scene{
  create(){releaseActorTextures(this);this.cameras.main.setBackgroundColor('#09111b');runtime.bindCombat(null);runtime.attachScene('Results',key=>this.scene.start(key));runtime.setScreen('results');}
 }
 interface Mark {interaction:Interaction;image?:Phaser.GameObjects.Image;aura?:Phaser.GameObjects.Image;baseScaleY?:number;titleRevision?:number;ring?:Phaser.GameObjects.Image|Phaser.GameObjects.Ellipse;lantern?:Phaser.GameObjects.Graphics;glow?:Phaser.GameObjects.Image;glowSide?:number;glowY?:number;questBadge?:Phaser.GameObjects.Text;label:Phaser.GameObjects.Text;foreground?:boolean;doorArt?:boolean;firstThreshold?:FirstRoomThreshold}
+const DOOR_SETTLE_SECONDS=.28;
 abstract class ExpeditionScene extends Phaser.Scene{
  protected campaign!:Campaign;protected sim!:CombatSystem;protected actors=new Map<string,ActorView>();
  protected back!:Backdrop;protected effects!:CombatEffects;protected audio!:Soundscape;
@@ -671,7 +672,10 @@ abstract class ExpeditionScene extends Phaser.Scene{
    // Use the same ellipse for an object prompt and its Campaign interaction.
    const dist=Math.hypot(p.x-i.x,(p.y-i.y)*(i.kind==='object'?1.5:1.32));
    if(mark.firstThreshold)i.entryRequiresUse=mark.firstThreshold.sample(!!i.open,dist<43)||undefined;
-   if(visible&&dist<distance&&(i.kind!=='object'||dist<=115)){nearest=i;distance=dist;speaker=i.kind==='npc'?mark:undefined;}
+   // The arrival point is still inside the back door's interaction
+   // ellipse. Don't let repeated pickup presses undo a room transition.
+   const arriving=i.kind==='back'&&this.age<=DOOR_SETTLE_SECONDS;
+   if(!arriving&&visible&&dist<distance&&(i.kind!=='object'||dist<=115)){nearest=i;distance=dist;speaker=i.kind==='npc'?mark:undefined;}
    if(mark.doorArt&&mark.image){
     const inquiry=i.kind==='door'&&i.id===SURVEY_ROOMS[0];
     const paint=!i.open?'prop:vault-portal-locked':inquiry?'prop:survey-arch':'prop:vault-portal-open';
@@ -756,7 +760,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
      mark.questBadge.setPosition(place.x,place.y-2+bob);
     }
    }
-   if(i.kind==='door'&&i.open&&!i.entryRequiresUse&&this.age>.28&&dist<43&&p.z<7&&!p.dead){this.enterDoor(i);return;}
+   if(i.kind==='door'&&i.open&&!i.entryRequiresUse&&this.age>DOOR_SETTLE_SECONDS&&dist<43&&p.z<7&&!p.dead){this.enterDoor(i);return;}
   }
   for(let i=this.pickups.length-1;i>=0;i--){
    const pk=this.pickups[i];pk.age+=dt;
