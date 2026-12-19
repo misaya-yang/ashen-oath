@@ -1,0 +1,138 @@
+{
+  "browser": "WebKit 27.2",
+  "effects": true,
+  "before": "D7sQktGw",
+  "after": "DirGIxbg",
+  "firstContactBothRuns": {
+    "guardian": [
+      [
+        "guardian_normal_1",
+        "drive",
+        30
+      ],
+      [
+        "guardian_normal_2",
+        "brace",
+        28
+      ],
+      [
+        "guardian_normal_3",
+        "lift",
+        32
+      ],
+      [
+        "guardian_normal_4",
+        "drop",
+        10
+      ]
+    ],
+    "swordsman": [
+      [
+        "ground_1",
+        null,
+        29
+      ]
+    ],
+    "mage": [
+      [
+        "mage_spark",
+        null,
+        25
+      ]
+    ],
+    "paladin": [
+      [
+        "paladin_normal_1",
+        null,
+        30
+      ]
+    ],
+    "assassin": [
+      [
+        "assassin_normal_1",
+        null,
+        23
+      ]
+    ],
+    "priest": [
+      [
+        "priest_normal_1",
+        null,
+        28
+      ]
+    ],
+    "elementalist": [
+      [
+        "elementalist_normal_1",
+        null,
+        23
+      ]
+    ]
+  },
+  "frames": [
+    {
+      "renderer": "Apple GPU",
+      "fps": 59.96548748921484,
+      "n": 278,
+      "p99": 19,
+      "max": 36,
+      "hits": 17,
+      "scene": "Training",
+      "overflow": 0,
+      "size": [
+        1280,
+        720
+      ],
+      "job": "guardian",
+      "errors": []
+    },
+    {
+      "renderer": "Apple GPU",
+      "fps": 60.13411204845338,
+      "n": 278,
+      "p99": 22,
+      "max": 26,
+      "hits": 18,
+      "scene": "Training",
+      "overflow": 0,
+      "size": [
+        1920,
+        1080
+      ],
+      "job": "assassin",
+      "errors": []
+    },
+    {
+      "renderer": "Apple GPU",
+      "fps": 60.13411204845338,
+      "n": 278,
+      "p99": 22,
+      "max": 27,
+      "hits": 30,
+      "scene": "Training",
+      "overflow": 0,
+      "size": [
+        390,
+        844
+      ],
+      "job": "elementalist",
+      "errors": []
+    },
+    {
+      "renderer": "Apple GPU",
+      "fps": 60.09045875511523,
+      "n": 279,
+      "p99": 27,
+      "max": 34,
+      "hits": 17,
+      "scene": "Training",
+      "overflow": 0,
+      "size": [
+        844,
+        390
+      ],
+      "job": "priest",
+      "errors": []
+    }
+  ]
+}
