@@ -1,6 +1,7 @@
 import type Phaser from 'phaser';
 import type {ActorViewState,CombatEvent,CombatSnapshot} from '../../shared/types';
 import {actorGeometry} from '../animation/ActorView';
+import {lessonSource} from '../../data/lessons';
 
 type Pen=Phaser.GameObjects.Graphics;
 type P={x:number;y:number};
@@ -87,7 +88,7 @@ export class StrikeTrails{
   const wake=e.kind==='awakening'&&(e.phase==='volley'||e.phase==='finisher');
   const release=e.type==='action'&&e.phase==='strike';
   const broken=e.type==='message'&&e.kind==='ritual-break';
-  const step=e.phase==='blink'&&e.moveId==='assassin_backstab';
+  const step=e.phase==='blink'&&lessonSource(e.moveId??'')==='assassin_backstab';
   if(hero?!wake&&!impact&&!step:!release&&!broken)return;
   if(impact&&this.strokes.some(s=>s.e.time===e.time&&s.e.data?.rush))return;
   const role=hero?a.profession??a.classId!:a.definitionId;
@@ -118,7 +119,8 @@ export class StrikeTrails{
     }
     star(g,socket.tip.x,socket.tip.y,23*u,c,intensity);
    }
-   if(act.phase==='active'&&drives.has(act.id)){
+   const source=lessonSource(act.id);
+   if(act.phase==='active'&&drives.has(source)){
     const u=clamp((act.elapsed-act.startup)/act.active);
     for(let i=0;i<5;i++){
      const py=y-23-i*16;
@@ -126,8 +128,8 @@ export class StrikeTrails{
     }
     if(r==='guardian'||r==='priest')crescent(g,x-d*12,y-62,d,82,72,.28+u*.28,c,.82*intensity);
    }
-   if(act.id==='priest_hook'&&socket){
-    const chain=frame.projectiles.find(b=>b.owner===p.uid&&b.sourceMove===act.id);
+   if(source==='priest_hook'&&socket){
+    const chain=frame.projectiles.find(b=>b.owner===p.uid&&b.sourceMove===act.id&&b.kind==='hook');
     if(chain)tether(g,socket.hand,{x:chain.x,y:chain.y-chain.z},c,act.progress,intensity,true);
    }
   }

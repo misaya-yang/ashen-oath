@@ -3,6 +3,7 @@ import type {ClassId, PlayerLoadout, SkillDefinition} from '../shared/types';
 
 export const auxiliaryControls=['slot5','slot6','slot7'] as const;
 export const auxiliaryStart=5;
+export const reserveStart=auxiliaryStart+auxiliaryControls.length;
 export const closeFollowArt='aux_wandering_edges';
 
 export const starterArtFootprints={
@@ -37,7 +38,7 @@ export const auxiliaryVisualMove=(id:string)=>id===closeFollowArt?'ground_2':pra
 
 export function auxiliaryArts(book:PlayerLoadout):readonly SkillDefinition[]{
   const ready=book.skillDefinitions.filter(skill=>skill.kind==='active'&&!skill.ultimate&&
-    skill.classId===book.classId&&(book.skills[skill.id]??0)>0&&!book.equipped.includes(skill.id));
+    skill.classId===book.classId&&(book.skills[skill.id]??0)>0&&!book.equipped.includes(skill.id)&&!book.reserveSkills?.includes(skill.id));
   const candidates=book.profession?ready:[...ready,
     ...auxiliaryPractice[book.classId].filter(skill=>!(book.skills[skill.artKey!] > 0))];
   return candidates.slice(0,auxiliaryControls.length);

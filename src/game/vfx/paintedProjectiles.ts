@@ -1,4 +1,5 @@
 import type {ProjectileViewState} from '../../shared/types';
+import {lessonSource} from '../../data/lessons';
 
 export const PROJECTILE_PAINT='vault:projectiles';
 export const CAST_AND_QUAKE_PAINT='vault:cast-and-quake';
@@ -52,6 +53,12 @@ const artFamilies=new Map<string, keyof typeof flightPaint>([
  * A frost or arcane basic attack can have the same kind and element. */
 export function activeFlightPaint(shot:ProjectileViewState):FlightPaint|undefined{
   if(shot.team!=='player'||!shot.sourceMove||shot.committedReturn)return;
-  const family=artFamilies.get(shot.sourceMove);
+  const source=lessonSource(shot.sourceMove);
+  if(source!==shot.sourceMove&&shot.kind!=='shield'&&shot.kind!=='hook'){
+    if(shot.element==='fire')return shot.kind==='orb'?flightPaint.fire:flightPaint.ember;
+    if(shot.element==='lightning')return flightPaint.thunder;
+    if(shot.element==='ice'||shot.element==='frost')return shot.kind==='bolt'?flightPaint.frost:flightPaint.winter;
+  }
+  const family=artFamilies.get(source);
   return family?flightPaint[family]:undefined;
 }

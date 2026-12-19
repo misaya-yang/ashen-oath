@@ -1,3 +1,4 @@
+import {isLesson} from '../../data/lessons';
 import type {ActorViewState,PlayerLoadout,SkillDefinition,Vec3,ZoneViewState} from '../../shared/types';
 import {professionSkillTiming, PROFESSION_RULES} from '../../data/professions';
 import {isBodyArt} from '../../data/advancedArts';
@@ -42,7 +43,9 @@ export function skillMotion(s:SkillDefinition,book:PlayerLoadout,air:boolean,cut
     m.launch=s.launch;m.knock=58;
   }
   if(effect==='dash'){
-    if(book.profession)m.blade='cut';
+    if(book.profession||isLesson(s.id))m.blade='cut';
+    // A rushing blade has to become live before it passes a close target.
+    if(s.pierceFormation)m.preTravel=.05;
     m.startup=.06;m.active=.245;m.recovery=.13;m.travel=s.distance??252;
     if(cutLane&&id==='ashen_step'){m.travel=Math.min(m.travel,192);m.name='斜掠步';}
   }

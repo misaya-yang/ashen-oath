@@ -1,6 +1,7 @@
 import source from '../../../assets/sprites_v2/hero_sword/manifest.json';
 import firstBatchSockets from './sword-sockets.json';
 import { supplements } from './supplements';
+import {lessonSource} from '../../data/lessons';
 import type { ActionView, Direction } from '../../shared/types';
 
 export type Point = readonly [number, number];
@@ -116,7 +117,7 @@ const swordPoseTracks:Readonly<Partial<Record<string,PhaseClip>>>={
   ground_2:{active:[4,5],recovery:[5,6,7]},
 };
 export function curatedPose(role:'hero_sword'|'rootwarden',action:ActionView,physicalZ=false):RigPose|undefined{
-  const [id,beat]=action.id.split(':'),sheet=rigSheets['v3_'+role]?.[id];
+  const [id,beat]=lessonSource(action.id).split(':'),sheet=rigSheets['v3_'+role]?.[id];
   if(!sheet)return;
   const frames=sheet.frames.map((frame,index)=>({frame,index}));
   const marked=frames.some(({frame})=>frame.beat);

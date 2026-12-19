@@ -1,3 +1,4 @@
+import {lessonsFor,findLesson} from '../data/learnable';
 import {activeBlessing} from './letters';
 import {migrateSkillSlots} from './skillSlots';
 import {professionLoadout} from '../data/professions';
@@ -59,7 +60,7 @@ export function baseSpentSP(st:CampaignState):number{
   const fresh=initialBook(st.classId);
   for(const [id,rank] of Object.entries(b.skills)){
     const base=fresh.skills[id]||giftedRank(st,st.classId,id);
-    const def=content.skills[id]??advancedSkillsFor(st.classId).find(s=>s.id===id);
+    const def=content.skills[id]??findLesson(id,st.classId)??advancedSkillsFor(st.classId).find(s=>s.id===id);
     if(def&&rank>base)spent+=base?rank-base:def.cost+rank-1;
   }
   return spent;
@@ -73,7 +74,7 @@ export function professionSpentSP(st:CampaignState):number{
   let spent=0;
   const adv=advancedSkillsFor(job),pas=PROFESSION_PASSIVES[job];
   for(const [id,rank] of Object.entries(learned)){
-    const a=adv.find(s=>s.id===id);
+    const a=adv.find(s=>s.id===id)??findLesson(id,job);
     if(a){spent+=rank>0?(giftedRank(st,job,id)?0:a.cost)+rank-1:0;continue;}
     const p=pas.find(s=>s.id===id);
     if(p){spent+=rank>0?p.cost+rank-1:0;continue;}
@@ -145,7 +146,16 @@ export function currentLoadout(st:CampaignState,training=false):PlayerLoadout{
       manaRegen:id==='mage'?11.5:0,poise:1+(passives.poise||0)+(weapon.poiseBonus||0),
       critChance:pCrit,critDamage:0,cdr:0,elemDamage:0}};
   const learnedJob=job?st.professionBooks?.[job]?.skills:undefined;
-  const built=applyGear(job?professionLoadout(base,job,st.professionBars?.[job],learnedJob,training):base,st.gear);
+  const path=job??id,lessons=lessonsFor(path);
+  const source=job?professionLoadout(base,job,st.professionBars?.[job],learnedJob,training,lessons):base;
+  if(!job)source.skillDefinitions=[...tree,...lessons];
+  for(const s of lessons){
+    const rank=job?learnedJob?.[s.id]:skills[s.id];
+    if(training||rank)source.skills[s.id]=rank||1;
+  }
+  const reserves=st.skillPages?.[path]?.slots;
+  if(reserves)source.reserveSkills=[...reserves];
+  const built=applyGear(source,st.gear);
   // Apply equipped skill runes (up to unlocked slots at Lv.12/20/30).
   const runeCap=unlockedRuneSlots(st.level,training);
   const equippedRunes=[...new Set(st.skillRunes?.[job??id]??[])]

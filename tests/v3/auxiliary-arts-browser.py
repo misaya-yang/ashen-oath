@@ -70,7 +70,7 @@ def run(browser, case):
         context.close()
 
 with sync_playwright() as browser_tools:
-    browser = browser_tools.chromium.launch(executable_path=args.chromium, channel='chrome')
+    browser = browser_tools.chromium.launch(executable_path=args.chromium, headless=True)
     try:
         receipts = [run(browser, case) for case in cases]
     finally:

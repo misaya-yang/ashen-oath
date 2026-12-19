@@ -1,3 +1,6 @@
+import {readPages} from '../domain/skillPages';
+import {currentLoadout} from '../domain/progression';
+import {findLesson} from '../data/learnable';
 import {DELVE_MODIFIERS} from '../data/endgame';
 import {volumePercent} from '../shared/audioMix';
 import {migrateSkillSlots} from '../domain/skillSlots';
@@ -36,7 +39,7 @@ function earned(raw:unknown):Earnings{const r=obj(raw);return {xp:integer(r.xp),
 function normalizeBook(id:ClassId,raw:Fields,buildData:unknown,fallbackPoints=2){
   const book=initialBook(id),learned=totals(raw.skills);
   for(const [key,rank] of Object.entries(learned)){
-    const s=content.skills[key]??findAdvancedOrPassive(key);if(s?.classId===id)book.skills[key]=Math.min(rank,s.maxRank);
+    const s=content.skills[key]??findAdvancedOrPassive(key)??findLesson(key,id);if(s?.classId===id)book.skills[key]=Math.min(rank,s.maxRank);
   }
   const slots=(v:unknown)=>migrateSkillSlots(list(v),book.skills);
   const equipped=raw.equipped??raw.equippedSkills;if(Array.isArray(equipped))book.equipped=slots(equipped);
@@ -128,7 +131,12 @@ export function restoreCampaign(raw2:unknown,raw1:unknown):CampaignState|null{
         const entry=obj(v);
         const builds=isProfession(k)&&Array.isArray(entry.builds)?
           entry.builds.slice(0,3).map(bar=>validBar(k,bar)?[...bar]:null):undefined;
-        pb[k]={skills:totals(entry.skills),...(builds?{builds}:{})};
+        const skills=totals(entry.skills);
+        for(const key of Object.keys(skills))if(key.includes('_lesson_')){
+          const art=isProfession(k)&&findLesson(key,k);
+          if(!art)delete skills[key];else skills[key]=Math.min(skills[key],art.maxRank);
+        }
+        pb[k]={skills,...(builds?{builds}:{})};
       }
       if(Object.keys(pb).length)st.professionBooks=pb;
     }
@@ -234,5 +242,6 @@ export function restoreCampaign(raw2:unknown,raw1:unknown):CampaignState|null{
     }
   }else if(Object.keys(rawRun).length){st.flags.recoveredRun=true;}
   if(legacy)st.flags.importedLegacy=true;
+  if(!legacy)readPages(st,o.skillPages,currentLoadout);
   return st;
 }

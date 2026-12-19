@@ -1,3 +1,4 @@
+import type {PageBook} from './skillPages';
 import type { ClassId, Difficulty, CombatCheckpoint, VisualSettings } from '../shared/types';
 import type {DelveRecords,DelveRun} from '../data/delves';
 import type {ProfessionId} from '../data/professions';
@@ -88,6 +89,7 @@ export interface CampaignState {
   vaultClearRecords?:VaultClearRecords;
   huntRecords?:Record<number,VaultClearRecords>;
   profession?:ProfessionId;
+  skillPages?:Partial<Record<ClassId|ProfessionId,PageBook>>;
   professionBars?:Partial<Record<ProfessionId,string[]>>;
   professionBooks?:Partial<Record<string,ProfessionBookState>>;
   paragonLevel?:number;

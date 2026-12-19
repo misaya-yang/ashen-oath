@@ -99,7 +99,7 @@ def run(browser,path,lead,finish):
         context.close()
 
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path=args.chromium,channel='chrome')
+    browser=pw.chromium.launch(executable_path=args.chromium,headless=True)
     try:
         receipts=[run(browser,*spec) for spec in [('swordsman','cinder_slash','sky_break'),('guardian','guardian_crush','guardian_ram')]]
     finally:

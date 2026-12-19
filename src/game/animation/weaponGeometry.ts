@@ -1,4 +1,5 @@
 import {professionSocket} from './skillVaultArt';
+import {lessonSource} from '../../data/lessons';
 import {professionVisualMove} from '../../data/professions';
 import {auxiliaryVisualMove} from '../../data/auxiliaryArts';
 import type { ActionView, ActorViewState, ZoneViewState } from '../../shared/types';
@@ -179,7 +180,7 @@ export function swordClip(a:ActorViewState):string {
 export function hookPullProgress(a:ActorViewState,zones:readonly ZoneViewState[]):number|undefined{
   // A now-idle arm can keep the load for the last live tether samples.
   // Running, interruption, and a new action keep their own pose.
-  if(a.dead||a.action?.id!=='ember_hook'&&(a.action||swordClip(a)!=='idle'||a.z>.5))return;
+  if(a.dead||(a.action?lessonSource(a.action.id)!=='ember_hook':swordClip(a)!=='idle'||a.z>.5))return;
   return zones.find(z=>z.owner===a.uid&&z.team==='player'&&z.kind==='tether'
     &&z.active&&z.life>0&&z.tetherEnd)?.progress;
 }
@@ -208,9 +209,13 @@ export function sampleSword(a:ActorViewState,stride:number,hookProgress?:number,
       const drawn=power>=1?3:power>=CHARGED_RATIO?2:act.elapsed>=CHARGE_BRANCH_SECONDS&&a.stamina>=8?1:0;
       return pose('charge',drawn);
     }
-    const track=act.id==='cinder_slash'&&act.variant==='cinder-confirm'?cinderConfirm:moveTimeline(act.id),phase=act.phase;
+    const source=lessonSource(act.id);
+    const track=source==='cinder_slash'&&act.variant==='cinder-confirm'?cinderConfirm:moveTimeline(source),phase=act.phase;
     const t=phase==='startup'?act.elapsed/Math.max(.001,act.startup):phase==='active'?(act.elapsed-act.startup)/Math.max(.001,act.active):
       (act.elapsed-act.startup-act.active)/Math.max(.001,act.recovery);
+    // The blade field is planted first. Its first sword leaves that socket
+    // 40 ms later, so hold the release through the tick spanning that pulse.
+    if(act.kind==='blades'&&phase==='active'&&act.elapsed-act.startup<=.04+1/60)return track.active[0].art;
     // A real paid imprint step carries the rolling shoulder through the
     // preparation. The draw returns to the exact shared live blade track.
     if(act.id==='sword_draw'&&phase==='startup'&&a.z===0&&t<.54){
@@ -219,21 +224,21 @@ export function sampleSword(a:ActorViewState,stride:number,hookProgress?:number,
     }
     const lead=linked&&phase==='startup'&&a.z<=.5?linkedPreps[act.id]:undefined;
     if(lead)return groundStage(act.id)?lead.track[0].art:section(lead.track,unit(t));
-    if(act.id==='sky_break'&&phase==='recovery'&&a.z>8&&act.hit){
+    if(source==='sky_break'&&phase==='recovery'&&a.z>8&&act.hit){
       // Preserve the full sampled blade until its actual sweep ends.
       // From a real self-launch, keep the last upswing high on tucked
       // knees, then relax into the aerial body as the upward drive subsides.
       if(a.statuses.skyLift>0)return a.vz>240?pose('air_01',1,true):pose('jump',2,true);
       return pose('air_01',t<.65?0:1,true);
     }
-    if(act.id==='ember_hook'&&hookProgress!==undefined&&
+    if(source==='ember_hook'&&hookProgress!==undefined&&
        (phase==='recovery'||phase==='active'&&act.elapsed-act.startup>1/60+1e-6)){
       // Leave the first launch sample on its authored emitter, even for a
       // point-blank latch. Bear against the contact, then draw with the elbow
       // only while the same live endpoint is still being pulled.
       return pose(hookProgress<.29?'step_thrust_03_v22':'skill_return',2);
     }
-    if(act.id==='grave_dive'&&phase==='startup'){
+    if(source==='grave_dive'&&phase==='startup'){
       // A dive pressed in the air stays a dive after physical touchdown.
       // Keep its planted downstroke ready until the original strike tick.
       if(!act.landsFromAir)return pose('heavy',t<.68?0:1);

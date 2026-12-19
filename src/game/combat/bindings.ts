@@ -1,9 +1,9 @@
 import {PROFESSION_RULES, type CommandDirection} from '../../data/professions';
-import {auxiliaryControls} from '../../data/auxiliaryArts';
+import {auxiliaryControls,reserveStart} from '../../data/auxiliaryArts';
 import {dialogTabStops} from '../../shared/dialogFocus';
 import { EMPTY_INPUT, type InputFrame, type CombatInputEdge, type PadInputLoss } from '../../shared/types';
 
-export type UiCommand='interact'|'inventory'|'skills'|'map'|'pause'|'reset'|'quickItem'|'assist';
+export type UiCommand='interact'|'inventory'|'skills'|'map'|'pause'|'reset'|'quickItem'|'assist'|'page';
 export const BINDINGS={
   left:['KeyA','PadLeft','TouchLeft'],right:['KeyD','PadRight','TouchRight'],up:['KeyW','PadUp','TouchUp'],down:['KeyS','PadDown','TouchDown'],
   light:['KeyJ','MouseLight','PadLight','TouchLight'],heavy:['MouseHeavy'],jump:['Space','PadJump','TouchJump'],
@@ -12,11 +12,11 @@ export const BINDINGS={
   slot3:['KeyP','PadSlot3','TouchSlot3'],slot4:['KeyG','PadSlot4','TouchSlot4'],
   slot5:['Digit1','PadSlot5','TouchSlot5'],slot6:['Digit2','PadSlot6','TouchSlot6'],slot7:['Digit3','PadSlot7','TouchSlot7'],
   interact:['KeyE','PadInteract','TouchInteract'],inventory:['KeyB'],skills:['KeyN'],map:['Tab','PadMap'],
-  pause:['Escape','PadPause'],reset:['KeyT'],quickItem:['KeyR'],assist:['KeyH','PadL3']
+  pause:['Escape','PadPause'],reset:['KeyT'],quickItem:['KeyR'],assist:['KeyH','PadL3'],page:['KeyV']
 } as const;
 export type Control=keyof typeof BINDINGS;
 export const skillControls=['slot0','slot1','slot2','slot3','slot4',...auxiliaryControls] as const;
-export const remappable=['left','right','up','down','light','jump','dodge','parry','heal',...skillControls,'interact','inventory','skills','reset','quickItem','assist'] as const;
+export const remappable=['left','right','up','down','light','jump','dodge','parry','heal',...skillControls,'interact','inventory','skills','reset','quickItem','assist','page'] as const;
 export type KeyboardControl=typeof remappable[number];
 const storageKey='ashen_oath_controls_v3';
 const keyboardCode=(code:string)=>/^(Key[A-Z]|Digit[0-9]|ShiftLeft|ShiftRight|Space|Arrow(Up|Down|Left|Right)|Enter|Backspace)$/.test(code);
@@ -25,7 +25,7 @@ export const keyLabel=(code:string)=>code.startsWith('Key')?code.slice(3):code.s
   ({Space:'空格',ShiftLeft:'左 Shift',ShiftRight:'右 Shift',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→'} as Record<string,string>)[code]??code;
 const isCommandDirection=(control:Control):control is CommandDirection=>
   control==='up'||control==='down'||control==='left'||control==='right';
-const ui=new Set<Control>(['interact','inventory','skills','map','pause','reset','quickItem','assist']);
+const ui=new Set<Control>(['interact','inventory','skills','map','pause','reset','quickItem','assist','page']);
 // These defaults move only when an existing player's explicit choice occupies
 // them. Awakening is never silently relocated to Space.
 const displaced:Partial<Record<KeyboardControl,readonly string[]>>={
@@ -215,6 +215,15 @@ export class InputController {
     this.setKey(code,true);this.setKey(code,false);
   }
   private now(){return this.target.performance?.now()??performance.now();}
+  private page=0;
+  get skillPage(){return this.page;}
+  selectPage(page:number){
+    if(!Number.isInteger(page)||page<0||page>3||skillControls.slice(0,4).some(c=>this.active(c)))return false;
+    this.page=page;return true;
+  }
+  // Record the logical slot at press time. A buffered skill cannot change
+  // identity when the player turns the page during the preceding recovery.
+  private logicalSlot(slot:number){return this.page&&slot<4?reserveStart+(this.page-1)*4+slot:slot;}
   private active(c:Control){return this.codes(c).some(k=>this.held.has(k));}
   private remember(kind:CombatInputEdge['kind'],slot:number|null){
     if(kind==='light')this.edges.lightPressed=true;
@@ -279,7 +288,7 @@ export class InputController {
     if(control==='up'||control==='down'){this.tapY=control==='down'?1:-1;if(!fromPad)this.nonPadTapY=this.tapY;}
     if(wasActive)return;
     if(control==='light'||control==='heavy'||control==='jump'||control==='dodge'||control==='parry'||control==='heal')this.record(control,code);
-    else if(control.startsWith('slot'))this.record('skill',code,Number(control.slice(4)));
+    else if(control.startsWith('slot'))this.record('skill',code,this.logicalSlot(Number(control.slice(4))));
   }
   cancelPointerKey(code:string){
     // An involuntary pointer terminal event is not a player release. An
@@ -354,7 +363,7 @@ export class InputController {
     // when both sides are still held. Edge chords keep their own arrival order.
     const axis=(positive:boolean,negative:boolean,tap:number)=>positive||negative?Number(positive)-Number(negative):tap;
     let heldSlots=0;
-    for(let i=0;i<skillControls.length;i++)if(this.active(skillControls[i]))heldSlots|=1<<i;
+    for(let i=0;i<skillControls.length;i++)if(this.active(skillControls[i]))heldSlots|=1<<this.logicalSlot(i);
     const frame={...this.edges,...(heldSlots?{heldSlots}:{}),...(this.active('dodge')?{dodgeHeld:true}:{}),...(this.events.length?{events:this.events}:{}),...(this.padLost.length?{padLost:this.padLost}:{}),x:axis(right,left,this.tapX),
       y:axis(down,up,this.tapY),running:!!this.keyboardRun||this.padRunAt!==undefined&&this.now()-this.padRunAt>=300,light:this.active('light'),heavy:this.active('heavy')};
     this.edges={...EMPTY_INPUT};this.events=[];this.padLost=[];this.tapX=this.tapY=this.nonPadTapX=this.nonPadTapY=0;return frame;

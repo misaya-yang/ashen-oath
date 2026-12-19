@@ -1,4 +1,5 @@
 import {professionVisualMove} from '../../data/professions';
+import {lessonSource} from '../../data/lessons';
 import {auxiliaryVisualMove} from '../../data/auxiliaryArts';
 import { localSocket, poseOrigin, rigSheets, type RigPose } from './rigSheets';
 import { CHARGED_RATIO } from '../combat/motions';
@@ -22,9 +23,10 @@ export function mageClip(a:ActorViewState):string{
   if(a.pose==='rise')return 'getup';
   if(a.action?.id==='drink')return 'drink';
   if(a.action?.id==='rime_bolt'&&a.action.variant==='rime-fence')return 'rime-fence';
-  if(a.action?.id==='ice_mirror')return 'mirror-shell';
-  if(a.action?.id==='storm_lance')return 'storm-lance';
-  if(a.action?.id==='ember_orb')return a.action.variant==='ember-trap'?'ember-bank':'ember-lob';
+  const source=a.action&&lessonSource(a.action.id);
+  if(source==='ice_mirror')return 'mirror-shell';
+  if(source==='storm_lance')return 'storm-lance';
+  if(source==='ember_orb')return a.action?.variant==='ember-trap'?'ember-bank':'ember-lob';
   if(a.action?.kind==='body-flurry')return a.action.elapsed<.05?'charge':['firebolt','frost','chain'][(a.statuses.swingIndex??0)%3];
   if(a.action?.kind==='hold-release')return a.pose==='charge'?'charge':'beam';
   if(a.action?.kind==='body-grab')return a.action.elapsed<.29?'field':'iceburst';
@@ -92,7 +94,7 @@ function compactSparkPose(phase:ActionView['phase'],t:number):RigPose{
 // This cue is only the accepted warp receipt, not an intention or a visual path.
 export interface FrostStepLanding {style:'stride'|'depth'|'short'|'air'}
 export function frostStepLanding(events:readonly CombatEvent[],actorId:string):FrostStepLanding|undefined{
-  const blink=events.find(e=>e.type==='action'&&e.actorId===actorId&&e.moveId==='rime_step'&&e.phase==='blink'&&e.kind==='frost-step');
+  const blink=events.find(e=>e.type==='action'&&e.actorId===actorId&&e.phase==='blink'&&e.kind==='frost-step'&&lessonSource(e.moveId??'')==='rime_step');
   if(!blink||![blink.x,blink.y,blink.z,blink.targetX,blink.targetY,blink.data?.targetZ].every(Number.isFinite))return;
   if(Number(blink.data?.targetZ)>0)return {style:'air'};
   const dx=Math.abs(blink.targetX!-blink.x!),dy=Math.abs(blink.targetY!-blink.y!)*1.4;
@@ -230,7 +232,7 @@ export class IceMirrorBody {
   }
   sample(a:ActorViewState,events:readonly CombatEvent[]=[]):MirrorBeat|undefined{
     const act=a.action;
-    if(act?.id!=='ice_mirror'||a.z>0||a.dead||
+    if(!act||lessonSource(act.id)!=='ice_mirror'||a.z>0||a.dead||
       a.pose==='hurt'||a.pose==='knockdown'||a.pose==='rise'){
       this.reset();
       return;
@@ -327,16 +329,16 @@ export function samplePaintedMage(a:ActorViewState,clip:string,stride:number,lan
     if(action.phase==='active')return {sheet:mageSheet('pillar'),index:u<.40?1:2,physicalZ:false};
     return {sheet:mageSheet(u<.38?'pillar':'field'),index:u<.38?2:u<.72?1:0,physicalZ:false};
   }
-  if(clip==='mirror-shell'&&a.action?.id==='ice_mirror'&&mirrorBeat)return iceMirrorPose(a.action,mirrorBeat);
-  if(clip==='storm-lance'&&a.action?.id==='storm_lance')return stormLancePose(a.action);
-  if((clip==='ember-lob'||clip==='ember-bank')&&a.action?.id==='ember_orb')return emberBeadPose(a.action,a.z);
+  if(clip==='mirror-shell'&&action&&mirrorBeat)return iceMirrorPose(action,mirrorBeat);
+  if(clip==='storm-lance'&&action)return stormLancePose(action);
+  if((clip==='ember-lob'||clip==='ember-bank')&&action)return emberBeadPose(action,a.z);
   // This untimed orb can release at .09999999999999999 against .1.
   // Use the same epsilon as its authoritative release test. Otherwise
   // hitstop can hold the *wrong* staff socket for several shown frames.
   const ordinary=a.action;
   if(clip==='pillar'&&ordinary?.id==='mage_orb'&&ordinary.phase==='startup'&&ordinary.elapsed+.000001>=ordinary.startup)
     return normalOrbContact;
-  if(a.action?.id==='rime_bolt'&&(clip==='beam'||clip==='rime-fence')&&a.z===0)return rimeBoltPose(a.action);
+  if(action&&(clip==='beam'||clip==='rime-fence')&&lessonSource(action.id)==='rime_bolt'&&a.z===0)return rimeBoltPose(action);
   if(clip==='cinder-cast'&&a.action)return a.z>0?airborneCinderPose(a.action):cinderPose(a.action);
   if(clip==='chain'&&a.action?.id==='spark_chain'&&a.z===0)return sparkedPose(a.action,sparkLinked);
   if(a.action?.id==='mage_spark'&&a.action.variant==='compact'&&clip==='firebolt')

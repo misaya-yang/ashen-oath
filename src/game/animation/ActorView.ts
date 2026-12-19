@@ -2,6 +2,7 @@ import {foeImpactRead,receivedImpact} from './foeImpactRead';
 import {regionalFrame} from './regionalFrames';
 import {graphGesture} from './graphGesture';
 import {VAULT_AFFIXES} from '../../data/vaultEnemies';
+import {lessonSource} from '../../data/lessons';
 import {paintFootShade} from './stageDepth';
 import {actorBodyOpacity,feelOf} from '../feel/impactPresentation';
 import {hitFeelRules,type HitFeel} from '../feel/hitFeel';
@@ -232,7 +233,7 @@ export class ActorView{
       }
       if(a.team==='player'&&e.actorId===a.uid){
         const directMelee=e.bladeSweep||(e.shieldStroke&&e.shieldStroke!=='fist')||e.data?.bodyArt===true||
-          (a.classId!=='mage'&&!['reed_wave','returning_wave','shore_break','swallow_blades','needle_rain','ember_hook','ember_lance','paladin_flame','assassin_fan','guardian_boomerang','priest_hook','counter'].includes(e.moveId??''));
+          (a.classId!=='mage'&&!['reed_wave','returning_wave','shore_break','swallow_blades','needle_rain','ember_hook','ember_lance','paladin_flame','assassin_fan','guardian_boomerang','priest_hook','counter'].includes(lessonSource(e.moveId??'')));
         if(directMelee){
           this.playerRecoil=e.heavy||e.data?.link||e.data?.crit||e.data?.earnedBreak?0.105:0.082;
           this.playerRecoilHeavy=!!(e.heavy||e.data?.link||e.data?.crit||e.data?.earnedBreak);
@@ -383,7 +384,8 @@ export class ActorView{
     this.sprite.setAlpha(actorBodyOpacity(a,entry,!!illustrated&&a.statuses.stealth>0));
     const weak=this.scene.registry.get('ash:reducedFlash')===true;
     let sx=1,sy=1,turn=0,jiggle=0,jiggleY=0;
-    const stroke=a.action&&a.team==='player'&&!a.dead?groundBody[a.action.id]:undefined;
+    const art=a.action&&a.team==='player'?lessonSource(a.action.id):undefined;
+    const stroke=art&&!a.dead?groundBody[art]:undefined;
     if(stroke&&a.action){
       const act=a.action,[lean,cut,weight]=stroke;
       if(act.phase==='startup'){
@@ -498,10 +500,10 @@ export class ActorView{
     if(beat){jiggle+=beat.x;jiggleY+=beat.y;}
     if(a.team==='player'&&a.action){
       const k=a.action.kind;
-      if(a.action.id==='guardian_ram'||a.action.id==='priest_shoulder'){
+      if(k==='dash'&&(art==='guardian_ram'||art==='priest_shoulder')){
         const push=a.action.phase==='startup'?-Math.sin(Math.PI*a.action.elapsed/a.action.startup):a.action.phase==='active'?1:.23;
         turn+=dir*push*.19;sy*=1-Math.abs(push)*.07;sx*=1+Math.abs(push)*.045;
-      }else if(a.action.id==='priest_quake'||a.action.id==='guardian_fault'){
+      }else if(art==='priest_quake'||art==='guardian_fault'){
         const wind=a.action.phase==='startup';
         turn+=dir*(wind?-.14:.14);sy*=wind?1.035:.91;
       }else if(a.classId==='mage'&&k==='charge'){
@@ -535,7 +537,7 @@ export class ActorView{
     if(this.spriteRotation!==visualTurn){this.sprite.setRotation(visualTurn);this.spriteRotation=visualTurn;}
     // Ink follows the final sprite (including mirrored lean and impact squash).
     // Keep authored sockets above immutable for physics, aim and diagnostics.
-    if(beat||stroke||a.action?.shieldStroke||a.action&&professionContactFrames(a.action.id)||a.statuses.ensnared>0||a.action?.kind==='charge'||a.action?.kind==='body-flurry'||a.action?.kind==='body-grab'||a.action?.kind==='hold-release'||a.action?.id==='reed_wave'||a.action?.id==='hearth_pillar'){
+    if(beat||stroke||a.action?.shieldStroke||a.action&&professionContactFrames(a.action.id)||a.statuses.ensnared>0||a.action?.kind==='charge'||a.action?.kind==='body-flurry'||a.action?.kind==='body-grab'||a.action?.kind==='hold-release'||art==='reed_wave'||art==='hearth_pillar'){
       const g=poses.get(this.scene)!.get(this.uid)!,cs=Math.cos(visualTurn),sn=Math.sin(visualTurn);
       const display=(point:Point):XY=>{
         const lx=sign*(point[0]-ax)*this.sprite.scaleX,ly=(point[1]-ay)*this.sprite.scaleY;
@@ -639,7 +641,7 @@ export class ActorView{
       if(item.age<.22)item.sprite.setAlpha(.52*(1-item.age/.22)**2);
     }
     const move=a.action;
-    const isDynamicGhost=!!move&&(GHOST_MOVES.has(move.id)||move.id.includes('_adv_')||move.id.includes('_ult2')||move.id.endsWith('_awakening')||move.id.endsWith('_recast')||['body-flurry','steerable-chain','hold-release','body-grab','air-plunge-combo','dash','plunge'].includes(move.kind??''));
+    const isDynamicGhost=!!move&&(GHOST_MOVES.has(lessonSource(move.id))||move.id.includes('_adv_')||move.id.includes('_ult2')||move.id.endsWith('_awakening')||move.id.endsWith('_recast')||['body-flurry','steerable-chain','hold-release','body-grab','air-plunge-combo','dash','plunge'].includes(move.kind??''));
     if(!allowed||a.dead||!isDynamicGhost){this.dashMotion=undefined;return;}
     let trace=this.dashMotion;
     if(!trace||trace.id!==move.id||move.elapsed<trace.elapsed)

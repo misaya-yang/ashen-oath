@@ -1,3 +1,4 @@
+import {lessonsFor} from '../data/learnable';
 import {content} from '../data/content';
 import {PROFESSIONS} from '../data/professions';
 import type {ArtWeave,SkillDefinition} from '../shared/types';
@@ -10,8 +11,10 @@ export {BRIDGE_LEVEL,REVERSE_LEVEL,WEAVE_COOLDOWN,WEAVE_LEVEL,WEAVE_WINDOW,newWe
 // Read against learned arts, never a hotbar or an authored default bar: rebinding keeps the pair,
 // while resetting an old book cannot give a player an unknown move.
 export function eligibleWeaveArts(st:CampaignState):readonly SkillDefinition[]{
-  if(st.profession)return PROFESSIONS[st.profession].skills.filter(s=>!s.ultimate&&s.kind==='active');
-  return Object.values(content.skills).filter(s=>s.classId===st.classId&&s.kind==='active'&&!s.ultimate&&st.books[st.classId].skills[s.id]>0);
+  const job=st.profession,known=job?st.professionBooks?.[job]?.skills:st.books[st.classId].skills;
+  const existing=job?PROFESSIONS[job].skills.filter(s=>!s.ultimate&&s.kind==='active'):
+    Object.values(content.skills).filter(s=>s.classId===st.classId&&s.kind==='active'&&!s.ultimate&&st.books[st.classId].skills[s.id]>0);
+  return [...existing,...lessonsFor(job??st.classId).filter(s=>known?.[s.id])];
 }
 const key=(st:CampaignState)=>'artWeave:'+(st.profession??st.classId);
 function valid(st:CampaignState,weave:ArtWeave):boolean{

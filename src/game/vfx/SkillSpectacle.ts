@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import {secondAwakeningFamily} from '../../data/advancedArts';
+import {lessonSource} from '../../data/lessons';
 import {apparitions,apparitionsKey,finalFigures,skillProfile,type Apparition,type Signature} from './skillChoreography';
 import type {CombatEvent, Direction, VisualSettings} from '../../shared/types';
 
@@ -44,6 +45,22 @@ const boons:Readonly<Record<string,Cel>>={
   'boon-rime':'ice','boon-star':'meteor','boon-ward':'shield',
 };
 const chainArts=new Set(['elementalist_thunder','spark_chain','ninefold_sky']);
+// A lesson can change the element while keeping the same staff motion.
+// Paint the actual field and projectile, without changing their owning move.
+function brushFor(event:CombatEvent){
+  const id=event.moveId??'',source=lessonSource(id);
+  if(id===source||event.actorClass!=='elementalist')return source;
+  if(source==='elementalist_lance'||source==='elementalist_orb'){
+    if(event.element==='fire')return 'elementalist_orb';
+    if(event.element==='lightning')return 'storm_lance';
+  }
+  if(source==='elementalist_spike'||source==='elementalist_meteor'){
+    if(event.element==='lightning')return 'sky_pin';
+    if(event.element==='frost'||event.element==='ice')return 'elementalist_spike';
+    if(event.element==='fire')return event.kind==='meteor'?'elementalist_meteor':'furnace_bloom';
+  }
+  return source;
+}
 const awakenings:Readonly<Record<string,readonly [Cel,Cel,Cel,Readonly<Record<string,Cel>>?]>>={
   oath_wake:['tide','arc','verdict'],falling_sun:['meteor','phoenix','rupture'],
   paladin_awakening:['verdict','arc','phoenix'],assassin_awakening:['wraith','shadowCut','wraith'],
@@ -176,7 +193,7 @@ export class SkillSpectacle {
   private terrain(event:CombatEvent,profile:Signature,x:number,y:number,dir:Direction):boolean{
     const c=profile.figure,k=event.kind,r=clamp(event.radius??160,109,k==='beam'?540:255),beat=Number(event.data?.beat??1);
     const flood=event.phase==='burst',side:Direction=beat%2===0?(dir>0?-1:1):dir;
-    const ink=this.loaded(fieldInk[event.moveId??'']);
+    const ink=this.loaded(fieldInk[brushFor(event)]);
     switch(profile.arrival){
       case 'glacier':{
         // Grow from the floor. Fronts are scheduled by combat, not by a
@@ -374,7 +391,7 @@ export class SkillSpectacle {
 
   consume(event:CombatEvent,arenaWidth:number,settings:VisualSettings):boolean{
     if(!settings.effects||event.actorId!=='player'||event.x===undefined||event.y===undefined)return false;
-    const x=event.x, ground=event.y, y=ground-(event.z??0),dir=event.dir??1,id=event.moveId??'';
+    const x=event.x, ground=event.y, y=ground-(event.z??0),dir=event.dir??1,id=brushFor(event);
     const profile=skillProfile(id);
     if(event.type==='action'){
       if(event.phase==='class-link'){
@@ -389,7 +406,7 @@ export class SkillSpectacle {
       }
       if(event.kind==='awakening')return this.awakening(event,x,y,dir,arenaWidth);
       if(event.phase==='strike'){
-        if(chainArts.has(id))this.openingArc=id;
+        if(chainArts.has(id))this.openingArc=event.moveId;
         if(profile?.opening){this.opening(id,profile,x,y,dir);return true;}
         const cue=strikes[id];
         if(cue){this.melee(cue,x,y,dir);return true;}
@@ -459,7 +476,7 @@ export class SkillSpectacle {
     if(event.type==='projectile'&&event.phase==='arc'&&chainArts.has(id)&&event.targetX!==undefined){
       const toY=(event.targetY??ground)-Number(event.data?.targetZ??64),dx=event.targetX-x,dy=toY-y;
       const length=Math.hypot(dx,dy);
-      if(this.openingArc===id){
+      if(this.openingArc===event.moveId){
         this.openingArc=undefined;
         const feet=event.targetY??ground,h=clamp(feet-30,320,490);
         this.add('lightning',event.targetX,feet-h*.47,267,h,.43,.98,dir,behindActors,0,0,0,.07);

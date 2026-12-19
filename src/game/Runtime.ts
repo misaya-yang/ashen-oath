@@ -1,3 +1,4 @@
+import {findLesson,lessonsFor} from '../data/learnable';
 import type {Hunt} from '../data/hunts';
 import type {RewardChime} from './audio/MenuChimes';
 import {PROLOGUE_DUNGEON_ID,PROLOGUE_RESCUE_DIALOGUE} from '../data/prologue';
@@ -82,7 +83,7 @@ class Runtime {
   this.crossingRoom=false;
   const request=this.practiceReturnPanel;this.practiceReturnPanel=null;
   if(name==='Town'&&!this.training&&this.view.screen==='play'&&request&&request.campaign===this.campaign&&
-   content.skills[request.skillId]?.classId===this.campaign.state.classId&&!this.view.panels.length){
+   (content.skills[request.skillId]??findLesson(request.skillId,this.campaign.state.classId))?.classId===this.campaign.state.classId&&!this.view.panels.length){
    this.presentPanel('skills',request.skillId);return;
   }
   this.publish();
@@ -160,7 +161,7 @@ class Runtime {
   // a genuine locked/open change is compared against the previous display.
   this.view={...this.view,interaction:value?{...value}:null};this.publish();
  }
- private useCampaign(campaign:Campaign){this.unsubscribeCampaign?.();this.campaign=campaign;this.unsubscribeCampaign=campaign.subscribe(()=>{this.combat?.applyLoadout(campaign.getLoadout(this.openStudy));this.publish();});this.publish();}
+ private useCampaign(campaign:Campaign){this.input?.clear();this.input?.selectPage(0);this.unsubscribeCampaign?.();this.campaign=campaign;this.unsubscribeCampaign=campaign.subscribe(()=>{if(!this.hasSkillPage(this.input?.skillPage??0))this.input?.selectPage(0);this.combat?.applyLoadout(campaign.getLoadout(this.openStudy));this.publish();});this.publish();}
  start(classId:ClassId,difficulty:Difficulty,profession?:ProfessionId){
   if(this.transitioning||this.view.screen!=='title')return;
   this.training=false;this.isVaultSession=false;this.returnCampaign=null;
@@ -343,8 +344,13 @@ class Runtime {
   // Practice is a real rehearsal of the current presentation, not a forced
   // graphics/audio reset. The scalar copy remains independent of the save.
   if(this.returnCampaign){
+   practice.state.skillPages=structuredClone(this.returnCampaign.state.skillPages);
    practice.state.settings={...this.returnCampaign.state.settings};
    practice.state.skillRunes=structuredClone(this.returnCampaign.state.skillRunes);
+  }
+  if(job){
+    const skills=((practice.state.professionBooks??={})[job]??={skills:{}}).skills;
+    for(const art of lessonsFor(job))skills[art.id]??=1;
   }
   this.equippedPractice=false;prepareTrainingBook(book,classId,from);
   this.training=true;this.practiceDrill=false;this.practiceLightChain=lightChain&&classId==='swordsman';this.useCampaign(practice);this.clearPanels();this.view.screen='play';this.navigate('Training');
@@ -369,12 +375,12 @@ class Runtime {
   return true;
  }
  private practiceOrigin(skillId:string):Campaign|null{
-  const origin=this.training?this.returnCampaign:null,skill=content.skills[skillId];
+  const origin=this.training?this.returnCampaign:null,skill=content.skills[skillId]??findLesson(skillId,origin?.state.classId);
   return origin?.state.route==='town'&&skill&&skill.classId===origin.state.classId&&skill.classId===this.campaign?.state.classId?origin:null;
  }
  practiceFormalSkill(skillId:string){
   const origin=this.practiceOrigin(skillId);if(!origin)return null;
-  const skill=content.skills[skillId],book=origin.currentBook(),state=origin.state,rank=book.skills[skillId]||0;
+  const skill=content.skills[skillId]??findLesson(skillId,origin.state.classId)!,book=origin.currentBook(),state=origin.state,rank=book.skills[skillId]||0;
   const missing:string[]=[];
   if(!rank){
    if(state.level<skill.level)missing.push('誓阶 '+skill.level);
@@ -443,7 +449,7 @@ class Runtime {
    if(event.type==='parry'||event.type==='action'&&(
     event.phase==='start'&&['dodge','mage_blink'].includes(move)||
     event.phase==='blink'&&['rime_step','storm_step'].includes(move)))c.markTutorial('evade');
-   if(event.type==='action'&&event.phase==='start'&&(content.skills[move]?.kind==='active'||sim.auxiliaryArts?.some(skill=>skill.id===move)||
+   if(event.type==='action'&&event.phase==='start'&&(content.skills[move]?.kind==='active'||findLesson(move)||sim.auxiliaryArts?.some(skill=>skill.id===move)||
      c.state.profession&&PROFESSIONS[c.state.profession].skills.some(s=>s.id===move)))c.markTutorial('skill');
   }
   const before=c.state.level,taken=events.reduce((sum,event)=>sum+(event.type==='hit'&&event.targetId===player.uid?event.amount||0:0),0);
@@ -492,13 +498,29 @@ class Runtime {
   const at=this.timingCursor;this.timings.frame[at]=frame;this.timings.update[at]=cost;
   this.timingCursor=(at+1)%3600;this.timings.objects=objects;this.timings.peakObjects=Math.max(this.timings.peakObjects,objects);
  }
+ private hasSkillPage(page:number){
+  if(!page)return true;
+  const s=this.campaign?.state,at=(page-1)*4;
+  return !!s?.skillPages?.[s.profession??s.classId]?.slots.slice(at,at+4).some(Boolean);
+ }
+ turnSkillPage(){
+  const input=this.input;
+  if(!input||!this.combat||!this.view.focused||this.paused||this.transitioning||this.view.panels.length||this.view.screen!=='play')return;
+  for(let step=1;step<=3;step++){
+   const next=(input.skillPage+step)%4;
+   if(!this.hasSkillPage(next))continue;
+   if(input.selectPage(next))this.publish();
+   return;
+  }
+ }
  private command=(command:UiCommand)=>{
   if(this.transitioning||this.view.screen==='loading'||this.view.screen==='title')return;
   if(command==='pause'){
    if(this.view.panels.length)this.closePanel();else if(this.view.screen==='map')this.closeMap();else this.openPanel('pause');return;
   }
   if(this.view.panels.length){if(command==='inventory'&&this.view.panels.at(-1)?.kind==='inventory'||command==='skills'&&this.view.panels.at(-1)?.kind==='skills'||command==='map'&&this.view.panels.at(-1)?.kind==='route')this.closePanel();return;}
-  if(command==='interact')this.sceneBridge?.interact();
+  if(command==='page')this.turnSkillPage();
+  else if(command==='interact')this.sceneBridge?.interact();
   else if(command==='inventory')this.openPanel('inventory');else if(command==='skills')this.openPanel('skills');
   else if(command==='map'){if(this.view.screen==='map')this.closeMap();else this.openMap();}
   else if(command==='reset'&&this.training)this.sceneBridge?.reset?.();

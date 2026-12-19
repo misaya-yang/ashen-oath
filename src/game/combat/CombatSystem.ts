@@ -12,7 +12,7 @@ import {hitFeel,hitFeelRules,impactLevel,knockbackVelocity,type HitFeel} from '.
 import {ClassFollows,type FollowChoice} from './ClassFollows';
 import {ArtWeaveRhythm} from './ArtWeave';
 import {bloodMoonMove,combatBalance} from '../../data/combatBalance';
-import {auxiliaryArts,auxiliaryStart,closeFollowArt} from '../../data/auxiliaryArts';
+import {auxiliaryArts,auxiliaryStart,closeFollowArt,reserveStart} from '../../data/auxiliaryArts';
 import {manualProfessionSkill, professionMovementMove, professionChargeProfiles, professionChargedArts, PROFESSIONS, PROFESSION_RULES} from '../../data/professions';
 import {isBodyArt, isSecondAwakening, LEGACY_SLOT_COMMANDS} from '../../data/advancedArts';
 import {ASSIST_COOLDOWN, partners} from '../../data/assistSkills';
@@ -452,6 +452,10 @@ export class CombatSystem implements CombatPort,Arena {
   }
   private slottedSkill(slot:number|null):SkillDefinition|undefined{
     // Explicitly equipped skills take precedence over a supplemental binding.
+    if(slot!==null&&slot>=reserveStart){
+      const id=this.book.reserveSkills?.[slot-reserveStart],s=id?this.library.get(id):undefined;
+      return s&&s.kind==='active'&&!s.ultimate&&s.classId===this.book.classId&&this.book.skills[s.id]>0?s:undefined;
+    }
     if(slot!==null&&slot>=auxiliaryStart&&!this.book.equipped[slot])return this.additionalArts[slot-auxiliaryStart];
     const id=slot===null?null:this.book.equipped[slot],s=id?this.library.get(id):undefined;
     return s?.kind==='active'&&s.classId===this.book.classId&&this.book.skills[s.id]>0?s:undefined;
@@ -746,7 +750,7 @@ export class CombatSystem implements CombatPort,Arena {
     for(let i=this.enemies.length-1;i>=0;i--){const e=this.enemies[i];if(e.dead&&e.statuses.temporary&&e.poseTime>.72){this.foes.forget(e.uid);this.enemies.splice(i,1);}}
     let skillHeld=false;
     if(this.bodyArts.isHolding){
-      const id=this.bodyArts.moveId,slot=this.book.equipped.indexOf(id!);
+      const id=this.bodyArts.moveId,slot=this.slotFor(id!);
       const extra=slot<0?this.additionalArts.findIndex(s=>s.id===id):-1;
       const key=extra>=0?auxiliaryStart+extra:slot;
       skillHeld=this.current?.manual?this.intent.light:key>=0&&!!((this.intent.heldSlots??0)&(1<<key));
@@ -875,8 +879,12 @@ export class CombatSystem implements CombatPort,Arena {
     if(a.released&&!a.hit&&a.age>=activeEnd(a.motion)&&!this.allowed('light'))return 'miss';
     return undefined;
   }
+  private slotFor(id:string){
+    const index=this.book.reserveSkills?.indexOf(id)??-1;
+    return index>=0?reserveStart+index:this.book.equipped.indexOf(id);
+  }
   private boundSkill(id:string):SkillDefinition|undefined{
-    return this.slottedSkill(this.book.equipped.indexOf(id))??this.additionalArts.find(skill=>skill.id===id);
+    return this.slottedSkill(this.slotFor(id))??this.additionalArts.find(skill=>skill.id===id);
   }
   private cancelCost(s:SkillDefinition){
     const a=this.current;
@@ -1726,6 +1734,7 @@ export class CombatSystem implements CombatPort,Arena {
     if(!enemy&&this.bodyArts.onPlayerStruck(this,this.book))return false;
     if(!enemy&&p.statuses.guard>0&&h.parryable!==false&&(h.attacker.x-p.x)*p.dir>=-48){
       if(p.profession==='paladin')p.hp=Math.min(p.maxHp,p.hp+p.maxHp*PROFESSION_RULES.paladin.parryHeal);
+      const response=this.current?.spell?.effect==='counter'?this.current.spell:undefined;
       this.links.perfect(this.time);const counter=p.statuses.counter||0;p.statuses.guard=0;p.statuses.counter=0;p.invulnerable=DEFENSE.parryImmunity;p.statuses.riposte=DEFENSE.parryOpening;this.riposteTarget=h.attacker;this.riposteRecoil=undefined;
       this.riposteFromMageWard=this.current?.motion.id==='mage_ward';
       this.riposteRearCatch=this.current?.motion.id==='parry'&&(
@@ -1746,7 +1755,7 @@ export class CombatSystem implements CombatPort,Arena {
       this.freezeFrames=Math.max(this.freezeFrames,feel.stopFrames);
       this.afterImpactSlow(feel);
       this.emit('shake',{...foot(p),actorId:p.uid,dir:p.dir,amount:feel.cameraPx,duration:feel.cameraRecoveryMs/1000,data:{feel:'parry'}});
-      if(counter)this.hit(h.attacker,{attacker:p,move:'bell_counter',amount:counter,poise:72,knock:142,dir:p.dir,element:p.classId==='mage'?'arcane':'sword',piercesGuard:true});
+      if(counter)this.hit(h.attacker,{attacker:p,move:response?.id??'bell_counter',amount:counter,poise:response?.poiseDamage??72,knock:142,dir:p.dir,element:response?.element??(p.classId==='mage'?'arcane':'sword'),piercesGuard:true});
       if(!h.attacker.boss&&!h.attacker.statuses.anchor&&!h.attacker.dead){
         const away=direction(h.attacker.x-p.x,p.dir);
         const velocity=away*knockbackVelocity(feel.knockbackPx??0,STEP,!!h.attacker.elite);

@@ -1,3 +1,5 @@
+import {findLesson,lessonsFor} from '../data/learnable';
+import {bindExtra,forgetPages,moveToMain,rememberPages} from './skillPages';
 import {blessing,localPerson,receipt,residentKey,waitingLetters,favorite} from './letters';
 import {crownProgress,orderFlag,orders,readHunt,sealYield,unlockedTier,type Hunt} from '../data/hunts';
 import {MIDROOM_CHART,chartedTactic,fieldTactic} from '../data/midroomTactics';
@@ -1170,15 +1172,15 @@ export class Campaign {
     this.commit();return true;
   }
   canLearn(id:string):boolean{
-    const st=this.state,s=content.skills[id]??findAdvancedOrPassive(id),b=this.currentBook(),rank=b.skills[id]||0;
+    const st=this.state,s=content.skills[id]??findAdvancedOrPassive(id)??findLesson(id,st.classId),b=this.currentBook(),rank=b.skills[id]||0;
     if(!s||s.classId!==st.classId)return false;
     const isAdv=advancedSkillsFor(st.classId).some(a=>a.id===id);
-    if(!content.skills[id]&&!isAdv||st.flags.prologueLoan===st.classId&&s.ultimate)return false;
+    if(!content.skills[id]&&!isAdv&&!findLesson(id,st.classId)||st.flags.prologueLoan===st.classId&&s.ultimate)return false;
     const need=rank>0?1:s.cost;
     return !!(rank<s.maxRank&&b.points>=need&&(rank>0||st.level>=s.level&&(!s.requiresBoss||st.defeated.includes(s.requiresBoss))&&(s.prerequisites||[]).every(k=>b.skills[k]>0)));
   }
   learn(id:string,requestedOpenSlot?:number):boolean{
-    if(!this.canLearn(id))return false;const s=(content.skills[id]??findAdvancedOrPassive(id))!,b=this.currentBook(),rank=b.skills[id]||0;
+    if(!this.canLearn(id))return false;const s=(content.skills[id]??findAdvancedOrPassive(id)??findLesson(id,this.state.classId))!,b=this.currentBook(),rank=b.skills[id]||0;
     if(requestedOpenSlot!==undefined&&(!Number.isInteger(requestedOpenSlot)||requestedOpenSlot<0||
       requestedOpenSlot>=b.equipped.length||b.equipped[requestedOpenSlot]!==null||rank>0||!acceptsSkill(requestedOpenSlot,id)))return false;
     const need=rank>0?1:s.cost;
@@ -1189,7 +1191,7 @@ export class Campaign {
   professionSp():number{return professionAvailableSP(this.state);}
   canLearnProfessionSkill(id:string):boolean{
     const job=this.state.profession;if(!job)return false;
-    const pool=[...PROFESSIONS[job].skills,...advancedSkillsFor(job),...PROFESSION_PASSIVES[job]];
+    const pool=[...PROFESSIONS[job].skills,...advancedSkillsFor(job),...PROFESSION_PASSIVES[job],...lessonsFor(job)];
     const s=pool.find(a=>a.id===id);if(!s)return false;
     const isBase=PROFESSIONS[job].skills.some(a=>a.id===id);
     const rank=this.state.professionBooks?.[job]?.skills[id]??(isBase?1:0);
@@ -1216,11 +1218,17 @@ export class Campaign {
     const gifts=this.state.flags['starter.'+job]?advancedSkillsFor(job).slice(0,2):[];
     books[job]={skills:Object.fromEntries(gifts.map(a=>[a.id,1])),builds:books[job]?.builds};
     this.state.professionBooks=books;
+    forgetPages(this.state,job);
     repairProfessionBar(this.state,job);
+    this.commit();return true;
+  }
+  bindExtraSkill(id:string|null,index:number):boolean{
+    if(!bindExtra(this.state,this.getLoadout(),index,id))return false;
     this.commit();return true;
   }
   equipSkill(id:string|null,slot:number):boolean{
     const b=this.currentBook();if(!acceptsSkill(slot,id)||id!==null&&!b.skills[id])return false;
+    moveToMain(this.state,this.state.classId,id,b.equipped[slot]);
     const from=id?b.equipped.indexOf(id):-1;if(from>=0&&from!==slot)b.equipped[from]=b.equipped[slot];b.equipped[slot]=id;this.commit();return true;
   }
   saveBuild(slot:number):boolean{return this.build(slot,true);}
@@ -1240,9 +1248,11 @@ export class Campaign {
         if(!validBar(job,layout)||layout.some(key=>!current.skills[key]&&!PROFESSIONS[job].skills.some(a=>a.id===key)))return false;
         st.professionBars={...st.professionBars,[job]:[...layout]};
       }
+      rememberPages(st,slot,save,this.getLoadout());
       this.commit();return true;
     }
     if(save)b.builds[slot]=[...b.equipped];else{const saved=b.builds[slot];if(!saved)return false;b.equipped=migrateSkillSlots(saved,b.skills);}
+    rememberPages(st,slot,save,this.getLoadout());
     this.commit();return true;
   }
   bookResetRefund():number{return baseSpentSP(this.state);}
@@ -1260,6 +1270,7 @@ export class Campaign {
     const b=this.currentBook(),fresh=initialBook(this.state.classId),points=b.points+this.bookResetRefund();
     if(this.state.flags['starter.'+this.state.classId])
       for(const art of advancedSkillsFor(this.state.classId).slice(0,2))fresh.skills[art.id]=1;
+    forgetPages(this.state,this.state.classId);
     Object.assign(b,{skills:fresh.skills,equipped:fresh.equipped,points,builds:[null,null,null]});this.commit();return true;
   }
   switchClass(id:ClassId):boolean{
@@ -1273,7 +1284,11 @@ export class Campaign {
     this.state.classId=PROFESSIONS[id].baseClass;this.state.profession=id;this.commit();return true;
   }
   bindProfessionSkill(key:string,slot:number):boolean{
+    const job=this.state.profession;
+    if(!job||findLesson(key,job)&&!this.state.professionBooks?.[job]?.skills[key])return false;
+    const old=professionBar(this.state,job)[slot];
     if(!bindProfessionSkill(this.state,key,slot))return false;
+    moveToMain(this.state,job,key,old);
     this.commit();return true;
   }
   private replaceGear(next:GearState|null):boolean{

@@ -1,3 +1,5 @@
+import {findLesson} from '../data/learnable';
+import {pageNames} from '../domain/skillPages';
 import {memo,useRef,useLayoutEffect, type RefObject, type MouseEvent, type PointerEvent} from 'react';
 import {runtime,type UiState} from '../game/Runtime';
 import {BINDINGS,keyLabel,keyboardLabel,skillControls} from '../game/combat/bindings';
@@ -102,8 +104,9 @@ export function CombatHotbar({view,touch=false}:{view:UiState;touch?:boolean}){
  const s=view.campaign,p=view.combat?.player;if(!s||!p)return null;
  const book=s.books[s.classId],inCombat=view.scene==='Dungeon'||view.scene==='Training',combatTouch=touch&&inCombat;
  const job=s.profession,bar=job?professionBar(s,job):book.equipped;
- const equipped=bar.slice(0,auxiliaryStart).map(id=>
-  job?(PROFESSIONS[job].skills.find(skill=>skill.id===id)??(id?findAdvancedOrPassive(id)??null:null)):id?(content.skills[id]??findAdvancedOrPassive(id)??null):null);
+ const reserve=s.skillPages?.[job??s.classId]?.slots,page=runtime.input?.skillPage??0;
+ const equipped=bar.slice(0,auxiliaryStart).map((key,i)=>page&&i<4?reserve?.[(page-1)*4+i]:key).map(id=>
+  job?(PROFESSIONS[job].skills.find(skill=>skill.id===id)??(id?findAdvancedOrPassive(id)??findLesson(id)??null:null)):id?(content.skills[id]??findAdvancedOrPassive(id)??findLesson(id)??null):null);
  const auxiliary=inCombat?runtime.combat?.auxiliaryArts??[]:[];
  const prepare=(skill:SkillDefinition|null,index:number)=>{
   const control=skillControls[index],key=keyLabel(runtime.input?.keyboardFor(control)??BINDINGS[control][0]);
@@ -133,6 +136,9 @@ export function CombatHotbar({view,touch=false}:{view:UiState;touch?:boolean}){
  };
  const vial=keyboardLabel('quickItem',runtime.input),support=keyboardLabel('assist',runtime.input);
  return <div className={'hotbar'+(touch?' touch-hotbar':'')+(secondaryBar.length?' has-auxiliary':'')}>
+  {reserve?.some(Boolean)&&<button type="button" data-skill-page={page} className="turn-skill-page"
+    aria-label={'切换招式页 · 第'+pageNames[page]+'页'} onClick={()=>runtime.turnSkillPage()}>
+    {!touch&&<kbd>{keyboardLabel('page',runtime.input)}</kbd>}第{pageNames[page]}页　›</button>}
   <button className="flask-slot" onClick={()=>runtime.heal()} aria-label="使用圣露瓶"><kbd>{keyLabel(runtime.input?.keyboardFor('heal')??'KeyQ')}</kbd><img src="assets/icon-flask.webp" alt=""/><b>{p.flasks} / {s.maxFlasks}</b></button>
   {(s.inventory[s.quickItem||'ember_vial']||0)>0&&<button type="button" className="flask-slot quick-vial" aria-label="使用快捷药水" onClick={()=>runtime.input?.trigger('quickItem')} title={'快捷药水 ('+vial+')'}><kbd>{vial}</kbd><img className="vial-icon" src="assets/icon-flask.webp" alt=""/><b>×{s.inventory[s.quickItem||'ember_vial']}</b></button>}
   <span className="hotbar-divider"/>

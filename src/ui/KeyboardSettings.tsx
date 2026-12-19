@@ -6,7 +6,7 @@ const labels:Record<KeyboardControl,string>={
  left:'左移',right:'右移',up:'向上',down:'向下',light:'普攻 / 蓄力',jump:'跳跃',dodge:'闪避',
  parry:'防御',heal:'喝药',slot0:'技能 1',slot1:'技能 2',slot2:'技能 3',slot3:'技能 4',slot4:'觉醒',
  slot5:'副栏 1',slot6:'副栏 2',slot7:'副栏 3',
- interact:'交互',inventory:'行囊',skills:'技能传承',reset:'演武场复位',quickItem:'快捷药水',assist:'传火援护',
+ interact:'交互',inventory:'行囊',skills:'技能传承',reset:'演武场复位',quickItem:'快捷药水',assist:'传火援护',page:'切换招式页',
 };
 
 export function KeyboardSettings(){

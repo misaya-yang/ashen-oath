@@ -1,4 +1,5 @@
 import {hasDisciplineNormal} from './contactBodyInk';
+import {lessonSource} from '../../data/lessons';
 import {impactLabelFactory,colorImpactLabel,type ImpactLabel} from './impactNumberFont';
 import Phaser from 'phaser';
 import {CAST_AND_QUAKE_PAINT,castAndQuakeFrames} from './paintedProjectiles';
@@ -209,7 +210,7 @@ const JOB_PALETTE: Record<string, [number, number, number]> = {
 };
 
 function resolveTrailSpec(moveId: string, kind?: string, element?: string, beat = 0): BladeTrailSpec | undefined {
-  const direct = SWORD_TRAILS[moveId];
+  const direct = SWORD_TRAILS[lessonSource(moveId)];
   if (direct) return direct;
   const prefix = moveId.split('_')[0];
   const [primary, core, glow] =
@@ -692,7 +693,7 @@ export class ImpactVfxPool {
         const count = reducedFlash ? Math.max(4, Math.round(baseCount * 0.55)) : baseCount;
         this.spawnSparks(x, y, z, blocked ? -dir : dir, count, primary, secondary);
 
-        const moveAngle = (SLICE_ANGLES[e.moveId ?? ''] ?? -28) * dir;
+        const moveAngle = (SLICE_ANGLES[lessonSource(e.moveId ?? '')] ?? -28) * dir;
         const scaleMult = isSecondary ? 0.62 : 1;
         const flareRadius = Math.max(
           38 * scaleMult,

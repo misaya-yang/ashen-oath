@@ -1,4 +1,6 @@
 import {PROFESSIONS, professionChargeProfiles, professionMovementArts} from '../../data/professions';
+import {isBodyArt} from '../../data/advancedArts';
+import {lessonSource} from '../../data/lessons';
 import {bloodMoonMove, combatBalance} from '../../data/combatBalance';
 import type {ActorViewState, ProfessionId} from '../../shared/types';
 import type {FrameModel} from './frameModel';
@@ -136,7 +138,7 @@ for(const job of Object.values(PROFESSIONS)){
 }
 
 export function professionContactFrames(moveId:string){
-  return contactArt.get(moveId);
+  return contactArt.get(lessonSource(moveId));
 }
 function contactSockets(f:FrameModel){
   return {handX:(f.hand[0]-f.origin[0])*f.scale,handZ:(f.origin[1]-f.hand[1])*f.scale,
@@ -144,6 +146,7 @@ function contactSockets(f:FrameModel){
 }
 
 export function professionSocket(moveId:string):{x:number;z:number}|undefined {
+  moveId=lessonSource(moveId);
   // Independent emitters for the three-lane advanced salvo and held rail.
   // Redrawing the regular fire seed must not shift either combat ray.
   const frame=moveId==='elementalist_adv_3'?cells.elementalist[1]:
@@ -160,11 +163,17 @@ export function skillVaultFrame(actor:ActorViewState):FrameModel|undefined {
     if(action.kind==='hold-release'&&job==='priest')return cells[job][[5,14,1,7][Math.floor(action.elapsed*13)%4]];
     return cells[job][scores[job].channel[(actor.charge??0)<.35?0:1]];
   }
-  if(action.id.startsWith(job+'_adv_')&&!(actor.statuses.shieldAway>0)){
+  // A short follow-up dash or a held lesson may use an ordinary skill's art.
+  // Its timing still belongs to the live action and each confirmed beat.
+  if(isBodyArt(action.kind)&&!(actor.statuses.shieldAway>0)){
     const poses=scores[job],frames=cells[job],t=action.elapsed;
     if(job==='elementalist'){
       if(action.kind==='body-flurry'){
         const beat=(actor.statuses.swingIndex??0)%3;
+        // The salvo publishes its first release one simulation tick before
+        // the generic active phase. Use the same emitting cel as the shot,
+        // then open the arm into its element-specific follow-through.
+        if(actor.statuses.bodyBeat>.05)return frames[0];
         return frames[t<.05?6:actor.statuses.bodyBeat>0?8+beat:1+beat];
       }
       if(action.kind==='body-grab')return frames[t<.09?6:t<.28?12:t<.38?15:9];
@@ -187,7 +196,11 @@ export function skillVaultFrame(actor:ActorViewState):FrameModel|undefined {
     }
     if(action.kind==='hold-release')return action.phase==='recovery'?heavy[job].settle:heavy[job].active[0];
   }
-  const track=cast.get(action.id)??commonCasts.get(job+'/'+action.id)??(actor.pose==='heavy'||action.kind==='beam'?heavy[job]:undefined);
+  const source=lessonSource(action.id);
+  // A grounded adaptation of a plunge still needs a raised weapon and a
+  // planted follow-through when it no longer takes the airborne branch.
+  const track=cast.get(source)??commonCasts.get(job+'/'+source)??
+    (actor.pose==='heavy'||action.kind==='beam'||source.startsWith(job+'_adv_')?heavy[job]:undefined);
   if(!track||actor.statuses.shieldAway>0&&!track.detached||action.shieldStroke==='fist')return;
   if(action.awakeningTick!==undefined){
     const tick=action.awakeningTick,{beats,durationFrames}=combatBalance.awakening;

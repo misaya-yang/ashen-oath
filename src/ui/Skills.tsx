@@ -1,3 +1,5 @@
+import {SchoolPicker,SkillPages,reserveLabel} from './SkillPages';
+import {lessonsFor} from '../data/learnable';
 import {Manual,SkillSeal} from './Manual';
 import {auxiliaryArts,auxiliaryStart} from '../data/auxiliaryArts';
 import {keyboardLabel,skillControls} from '../game/combat/bindings';
@@ -25,10 +27,16 @@ export function Skills({retryPrep=false}:{retryPrep?:boolean}={}){
  const skill=lookup(selected)?.classId===s.classId?lookup(selected)!:all[0];
  const rank=b.skills[skill.id]||0,bound=boundSkillKey(b,skill.id,runtime.input),cooldown=liveSkillCooldown(skill,rank,loadout.passives,loadout.stats.cdr);
  const rune=loadout.skillRunes?.map(findSkillRune).find(r=>r?.moveId===skill.id);
+ const onPage=reserveLabel(loadout,skill.id);
  const sequence=LEGACY_SLOT_COMMANDS[b.equipped.indexOf(skill.id)];
  const glyph={up:'↑',left:'←',right:'→',down:'↓'};
- const list=all.filter(v=>filter==='全部'||filter==='已习得'&&b.skills[v.id]||filter==='可领悟'&&c.canLearn(v.id)||filter==='被动'&&v.kind==='passive'||v.branch===filter);
- const filters=['全部','本体进阶','真誓二觉',...content.classes[s.classId].branches,'被动','已习得','可领悟'];
+ const lessons=lessonsFor(s.classId),[branch,selectBranch]=useState(lessons[0].branch);
+ const course='小招 '+lessons.length;
+ function openBranch(name:string){
+   selectBranch(name);setFilter(course);setSelected(lessons.find(a=>a.branch===name)!.id);
+ }
+ const list=all.filter(v=>(filter===course&&v.branch===branch)||filter==='全部'||filter==='已习得'&&b.skills[v.id]||filter==='可领悟'&&c.canLearn(v.id)||filter==='被动'&&v.kind==='passive'||v.branch===filter);
+ const filters=['全部',course,'本体进阶','真誓二觉',...content.classes[s.classId].branches,'被动','已习得','可领悟'];
  const relay=mage?mageRelayBindings(b,runtime.input):null;
  const intendedKey=slotIntent===null?null:keys[slotIntent];
  const newActive=rank===0&&skill.kind==='active',learnSlot=newActive?slotIntent:null;
@@ -78,13 +86,15 @@ export function Skills({retryPrep=false}:{retryPrep?:boolean}={}){
     </span>)}
   </div>}
   </>} catalog={<>
-    <nav className="filters">{filters.map(v=><button key={v} className={v===filter?'selected':''} aria-pressed={v===filter} onClick={()=>setFilter(v)}>{v}</button>)}</nav>
-    <div className="skill-grid">{list.map(v=><button key={v.id} data-skill={v.id} className={'skill-card '+(v.id===skill.id?'selected ':'')+(!b.skills[v.id]&&!c.canLearn(v.id)?'locked':'')} onClick={()=>setSelected(v.id)}><Icon id={v.icon??v.id}/><div><small>{v.branch} · {v.kind==='passive'?'被动':v.role||'本体'}</small><b>{v.name}</b><span>{b.skills[v.id]?'◆'.repeat(Math.min(5,b.skills[v.id])):c.canLearn(v.id)?'可领悟':'Lv.'+v.level}</span></div></button>)}</div>
+    <nav className="filters">{filters.map(v=><button key={v} className={v===filter?'selected':''} aria-pressed={v===filter} data-lessons={v===course||undefined} onClick={()=>v===course?openBranch(branch):setFilter(v)}>{v}</button>)}</nav>
+     {filter===course&&<SchoolPicker path={s.classId} branch={branch} choose={openBranch}/>}
+    <div className="skill-grid" key={filter+branch}>{list.map(v=><button key={v.id} data-skill={v.id} className={'skill-card '+(v.id===skill.id?'selected ':'')+(!b.skills[v.id]&&!c.canLearn(v.id)?'locked':'')} onClick={()=>setSelected(v.id)}><Icon id={v.icon??v.id}/><div><small>{reserveLabel(loadout,v.id)||v.branch+' · '+(v.kind==='passive'?'被动':v.role||'本体')}</small><b>{v.name}</b><span>{b.skills[v.id]?'◆'.repeat(Math.min(5,b.skills[v.id])):c.canLearn(v.id)?'可领悟':'Lv.'+v.level}</span></div></button>)}</div>
   </>} detail={
    <aside className="skill-detail">
     <SkillSeal icon={skill.icon??skill.id}/><div className="manual-title"><small>{skill.branch} · {skill.role||(skill.kind==='active'?'主动招式':'被动传承')}</small><h3>{skill.name}</h3><b>{rank} / {skill.maxRank} 阶{bound?' · '+bound+' 槽':''}</b></div>
     <p>{skill.description}</p>
     {rune&&<small style={{color:'#f6d28b'}}>印记 · {rune.name}：{rune.summary.split('。')[0]}</small>}
+    {onPage&&<small className="reserve-location">已装入 {onPage}　·　{keyboardLabel('page',runtime.input)} 切换招式页</small>}
     {sequence&&<small style={{display:'block'}}>手搓 {sequence.map(d=>glyph[d]).join(' ')} 松开方向再按 {keyboardLabel('light',runtime.input)} · 伤害 +10%，消耗 -10%</small>}
     <dl className="detail-stats">
      <div><dt>{mage?'基础星辉':'基础气力'}</dt><dd>{cooldown===null?'—':mage?skill.mana??12:skill.stamina??15}</dd></div>
@@ -99,7 +109,7 @@ export function Skills({retryPrep=false}:{retryPrep?:boolean}={}){
        data-learn={skill.id} data-learn-slot={learnSlot===null?undefined:targetKey??undefined} disabled={!canConfirm}
        onClick={learn}>{runtime.training?(runtime.openStudy?'演武中已开放':'实装试打中'):rank>=skill.maxRank?'传承圆满':
         (rank?'升至 '+(rank+1)+' 阶':targetKey?'领悟并装入 '+targetKey:newActive?'领悟（暂不装槽）':'领悟')+' · '+(rank?1:skill.cost)+' 悟点'}</button>}
-    {rank>0&&skill.kind==='active'?<div className="equip-keys" role="group" aria-label="装配技能至指定槽">
+    {rank>0&&skill.kind==='active'?<SkillPages key={skill.id} book={loadout} skill={skill}><div className="equip-keys" role="group" aria-label="装配技能至指定槽">
      <small role={intendedKey?'status':undefined}>{intendedKey?intendedKey+' 槽待装：选好招式，再点 '+intendedKey+' 确认。':bound?bound+' 槽已装 · 有招则互换':'未装槽 · 有招则卸下原招'}</small>
      <div>{keys.map((key,i)=>{
       const occupant=b.equipped[i],same=occupant===skill.id,name=occupant?lookup(occupant)?.name??null:null;
@@ -110,7 +120,7 @@ export function Skills({retryPrep=false}:{retryPrep?:boolean}={}){
        data-equip-skill={skill.id} data-slot={i} aria-label={key} aria-description={consequence} title={consequence} disabled={same||!acceptsSkill(i,skill.id)}
        onClick={()=>assign(i,key)}><span>{key}</span><small aria-hidden="true">{name||'空槽'}</small></button>;
      })}</div>
-    </div>
+    </div></SkillPages>
      :intendedKey?<p className="muted" role="status">{intendedKey} 槽待装：{targetTaken?'槽位已被占用，请重新选择。':learnSlot!==null&&canConfirm?'可直接领悟并装入。':'先选一招已学或可领悟的主动招式。'}</p>:null}
    </aside>
   }>

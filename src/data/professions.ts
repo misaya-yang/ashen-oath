@@ -1,3 +1,4 @@
+import {lessonSource} from './lessons';
 import type {ClassId, CommandDirection, PlayerLoadout, ProfessionId, SkillDefinition} from '../shared/types';
 import type {BladeShape, Motion} from '../game/combat/motions';
 import {advancedSkillsFor, PROFESSION_PASSIVES} from './advancedArts';
@@ -68,7 +69,7 @@ const skillTimings:Readonly<Record<ProfessionId,readonly SkillTiming[]>>={
   ],
 };
 const skillPhases=new Map<string,SkillTiming>();
-export const professionSkillTiming=(moveId:string)=>skillPhases.get(moveId);
+export const professionSkillTiming=(moveId:string)=>skillPhases.get(lessonSource(moveId));
 
 const sequences:readonly CommandSequence[]=[
   ['up','up'],['right','right'],['down','right'],['down','down'],
@@ -235,10 +236,10 @@ export const PROFESSIONS={
     ])
 } satisfies Record<ProfessionId,Profession>;
 
-export function professionLoadout(base:PlayerLoadout,id:ProfessionId,equipped?:readonly (string|null)[],learned?:Readonly<Record<string,number>>,training=false):PlayerLoadout {
+export function professionLoadout(base:PlayerLoadout,id:ProfessionId,equipped?:readonly (string|null)[],learned?:Readonly<Record<string,number>>,training=false,lessons:readonly SkillDefinition[]=[]):PlayerLoadout {
   const profession=PROFESSIONS[id],active=profession.skills.slice(0,4),ultimate=profession.skills[7];
   const adv=advancedSkillsFor(id),passives=PROFESSION_PASSIVES[id];
-  const pool=[...profession.skills,...adv,...passives];
+  const pool=[...profession.skills,...adv,...passives,...lessons];
   const known:Record<string,number>=Object.fromEntries(profession.skills.map(s=>[s.id,Math.max(1,learned?.[s.id]??1)]));
   for(const s of adv)if(training||(learned?.[s.id]??0)>0)known[s.id]=training?Math.max(3,learned?.[s.id]??3):learned![s.id];
   for(const s of passives)if((learned?.[s.id]??0)>0)known[s.id]=learned![s.id];
@@ -302,6 +303,7 @@ for(const job of Object.keys(professionChargedArts) as (keyof typeof professionC
   visualMoves.set(job+'_charged',skillPose[professionChargedArts[job].effect]);
 /** Current rig animation and its collision sockets use the same authored track. */
 export function professionVisualMove(moveId:string):string {
+  moveId=lessonSource(moveId);
   const direct=visualMoves.get(moveId);
   if(direct)return direct;
   if(moveId.endsWith('_ult2'))return moveId.startsWith('mage_')||moveId.startsWith('elementalist_')?'falling_sun':'oath_wake';

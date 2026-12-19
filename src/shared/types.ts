@@ -31,6 +31,7 @@ export interface PlayerStats {
 }
 export interface ArtWeave {lead:string;finish:string;style:'breath'|'return'}
 export interface PlayerLoadout {
+ reserveSkills?: Array<string|null>;
  /** Already reflected in displayed attack; unstack it for the additive combat bucket. */
  gearDamageBonus?:number;
  artWeave?:ArtWeave;

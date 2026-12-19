@@ -1,9 +1,10 @@
+import {findLesson} from '../data/learnable';
 import {content} from '../data/content';
 import {findAdvancedOrPassive} from '../data/advancedArts';
 
 export const ULTIMATE_SLOT=4;
 export const SKILL_SLOT_COUNT=5;
-const lookup=(id:string)=>content.skills[id]??findAdvancedOrPassive(id);
+const lookup=(id:string)=>content.skills[id]??findAdvancedOrPassive(id)??findLesson(id);
 
 export function acceptsSkill(slot:number,id:string|null){
   const s=id?lookup(id):undefined;

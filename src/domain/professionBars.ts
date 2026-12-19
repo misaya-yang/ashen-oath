@@ -1,3 +1,4 @@
+import {lessonsFor} from '../data/learnable';
 import {PROFESSIONS,type ProfessionId} from '../data/professions';
 import {advancedSkillsFor} from '../data/advancedArts';
 import type {CampaignState} from './types';
@@ -7,7 +8,7 @@ export function isProfession(value:unknown):value is ProfessionId{
 }
 
 export function professionSkillPool(id:ProfessionId){
-  return [...PROFESSIONS[id].skills,...advancedSkillsFor(id)];
+  return [...PROFESSIONS[id].skills,...advancedSkillsFor(id),...lessonsFor(id)];
 }
 
 // Legacy books stay intact when a character changes discipline. Only complete,
@@ -32,7 +33,7 @@ export function repairProfessionBar(state:CampaignState,id:ProfessionId):void{
   if(!layout)return;
   const base=PROFESSIONS[id].skills;
   const known=state.professionBooks?.[id]?.skills;
-  const advanced=advancedSkillsFor(id);
+  const advanced=[...advancedSkillsFor(id),...lessonsFor(id)];
   layout.forEach((key,index)=>{
     if((known?.[key]??0)>0||!advanced.some(s=>s.id===key))return;
     const fallback=base.find(s=>!!s.ultimate===(index===4)&&!layout.includes(s.id));

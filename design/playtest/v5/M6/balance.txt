@@ -1,0 +1,24 @@
+Lv.25 | Rank 1 U/I/O/P + J | 20s wall clock | 4.5s opening | 无王者·埃瑟 Lv.16 HP 5650
+swordsman      658.0 DPS -13.2% | 3057 (54.1%)
+mage           869.5 DPS 14.7% | 2921 (51.7%)
+paladin        780.2 DPS 3.0% | 3044 (53.9%)
+assassin       745.6 DPS -1.6% | 3045 (53.9%)
+guardian       654.8 DPS -13.6% | 3031 (53.6%)
+priest         739.0 DPS -2.5% | 2651 (46.9%)
+elementalist   857.0 DPS 13.1% | 2951 (52.2%)
+Live campaign boss AI | standard HP 10023 | seed 19 | same rotation with lane tracking | 45s cap
+swordsman      15.93s | dealt 10023 | received 215 | 47 hits | win
+mage           14.03s | dealt 10023 | received 134 | 66 hits | win
+paladin        13.90s | dealt 10023 | received 71 | 53 hits | win
+assassin       14.92s | dealt 10023 | received 87 | 64 hits | win
+guardian       15.17s | dealt 10023 | received 92 | 34 hits | win
+priest         13.40s | dealt 10023 | received 29 | 54 hits | win
+elementalist   12.80s | dealt 10023 | received 52 | 75 hits | win
+Equipped | +8 / +6 forge, five +4 epic Gale | 5 seeds | live HP 10023 | 4.5s peak, median time & damage taken (all attempts)
+swordsman     1102.0 DPS -14.0% | 5210 (52.0%) | 11.60s | received 97 | wins 5/5
+mage          1464.4 DPS 14.3% | 5036 (50.2%) | 10.87s | received 64 | wins 5/5
+paladin       1283.2 DPS 0.2% | 5336 (53.2%) | 10.32s | received 16 | wins 5/5
+assassin      1251.9 DPS -2.3% | 5188 (51.8%) | 10.77s | received 68 | wins 5/5
+guardian      1115.7 DPS -12.9% | 5251 (52.4%) | 9.50s | received 26 | wins 5/5
+priest        1235.2 DPS -3.6% | 4445 (44.3%) | 10.60s | received 35 | wins 5/5
+elementalist  1514.2 DPS 18.2% | 5153 (51.4%) | 9.25s | received 0 | wins 5/5

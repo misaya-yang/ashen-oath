@@ -1,4 +1,5 @@
 import { content } from '../../data/content';
+import {lessonSource} from '../../data/lessons';
 import { airChain, forms, groundChain, type BladeShape } from '../combat/motions';
 
 interface Blade {blade:BladeShape;reach:number;heavy:boolean}
@@ -12,4 +13,4 @@ for(const skill of Object.values(content.skills)){
     blade:skill.effect==='launch'?'rise':'cut',reach:skill.range??170,heavy:false
   });
 }
-export const bladeForMove=(id:string):Blade|undefined=>blades.get(id);
+export const bladeForMove=(id:string):Blade|undefined=>blades.get(lessonSource(id));
