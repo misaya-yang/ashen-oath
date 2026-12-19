@@ -1,3 +1,4 @@
+import {queueCompact} from './compactSheets';
 import {takeCombatSheet} from './combatWarmup';
 import {registerRegionalFrames} from './regionalFrames';
 import Phaser from 'phaser';
@@ -12,7 +13,7 @@ import {prepareSwordTrimRaster} from './swordTrimRaster';
 
 export interface Atlas {layout:number[];grips:number[][];tips:number[][]}
 export const motions:Readonly<Record<string,Atlas>>=motionData;
-interface LoadEntry {consumer:string;key:string;path:string;bytes:number;delivery?:string;kind:string;frameWidth?:number;frameHeight?:number;frames?:number}
+interface LoadEntry {consumer:string;sha256?:string;key:string;path:string;bytes:number;delivery?:string;kind:string;frameWidth?:number;frameHeight?:number;frames?:number}
 interface AssetList {files:LoadEntry[]}
 const manifestKey='ashen-v2-assets';
 /** The boot manifest is already resident before any expedition. Count bytes
@@ -56,6 +57,7 @@ function queueOriginal(scene:Phaser.Scene,data:AssetList,keep:(key:string)=>bool
     if(e.kind==='spritesheet'&&e.frameWidth&&e.frameHeight&&e.frames){
       const path=e.delivery??e.path,config={frameWidth:e.frameWidth,frameHeight:e.frameHeight,endFrame:e.frames-1};
       const image=takeCombatSheet(path);
+      if(queueCompact(scene,e.key,path,e.sha256,config,image))continue;
       if(image&&Math.floor(image.naturalWidth/e.frameWidth)*Math.floor(image.naturalHeight/e.frameHeight)>=e.frames&&
         scene.textures.addSpriteSheet(e.key,image,config))continue;
       scene.load.spritesheet(e.key,path,config);

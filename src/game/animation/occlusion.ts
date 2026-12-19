@@ -29,7 +29,9 @@ function mask(body:BodySample):Uint8Array{
     reader.imageSmoothingEnabled=true;reader.imageSmoothingQuality='high';
   }
   reader.clearRect(0,0,columns,rows);
-  reader.drawImage(frame.source.image as CanvasImageSource,frame.cutX,frame.cutY,frame.cutWidth,frame.cutHeight,0,0,columns,rows);
+  const scaleX=columns/frame.realWidth,scaleY=rows/frame.realHeight;
+  reader.drawImage(frame.source.image as CanvasImageSource,frame.cutX,frame.cutY,frame.cutWidth,frame.cutHeight,
+    frame.x*scaleX,frame.y*scaleY,frame.cutWidth*scaleX,frame.cutHeight*scaleY);
   const rgba=reader.getImageData(0,0,columns,rows).data;
   bits=new Uint8Array(frameBytes);
   for(let i=0;i<rows*columns;i++)if(rgba[i*4+3]>99)bits[i>>3]|=1<<(i&7);
