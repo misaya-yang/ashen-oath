@@ -23,3 +23,9 @@
 .tower-fire.mobile-fire{overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
 @media(max-width:540px){.tower-target div{grid-template-columns:repeat(3,1fr)}}
 @media(max-height:490px){.tower-fire.mobile-fire{top:50%;max-height:95dvh;padding-block:10px;gap:7px}.tower-fire.mobile-fire .tower-target{padding:5px 0}}
+/* A fast clear can leave both Blood Moon and a loot receipt active while
+   the brazier is open. Reserve a separate row for each, including on reload. */
+.ui-root .hud:has(.tower-fire) .blood-moon-hud{top:14px}
+.ui-root:has(.hud[data-battle] .tower-fire)>.toast[role="status"]:not(.toast-menu){
+ top:auto;bottom:151px;left:50%;width:max-content;max-width:540px;height:auto
+}
