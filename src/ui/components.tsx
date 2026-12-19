@@ -1,3 +1,5 @@
+import {findLesson} from '../data/learnable';
+import {techniqueIcon} from './techniqueIcons';
 import {useEffect,useLayoutEffect,useRef,type ReactNode,type KeyboardEvent} from 'react';
 import {runtime} from '../game/Runtime';
 import {dialogTabStops} from '../shared/dialogFocus';
@@ -9,8 +11,15 @@ const previews:Record<string,string>={
  ...import.meta.glob<string>('/assets/muster/art-*.webp',{eager:true,query:'?url&no-inline',import:'default'}),
 };
 export const preview=(key:string)=>previews['/assets/muster/'+key+'.webp'];
-const previewIcon=(id:string)=>preview('art-'+id.split('/').pop())??asset('skills/'+id+'.webp');
-export function Icon({id,label}:{id:string;label?:string}){return <img className="skill-icon" src={previewIcon(id)} alt={label||''} draggable={false}/>;}
+const previewIcon=(id:string)=>techniqueIcon(id)??preview('art-'+id.split('/').pop())??asset('skills/'+id+'.webp');
+export function Icon({id,label,move}:{id:string;label?:string;move?:string}){
+ const lesson=move&&findLesson(move);
+ const mark=lesson?techniqueIcon(lesson.id):null;
+ // Let the painted action occupy the center. A small weapon seal in the
+ // corner distinguishes shared paintings without covering their silhouette.
+ const style=mark?{backgroundImage:'url("'+previewIcon(id)+'")',backgroundSize:'cover'}:undefined;
+ return <img className="skill-icon" src={mark??previewIcon(id)} style={style} alt={label||''} draggable={false}/>;
+}
 export function Modal({title,kicker,children,wide=false}:{title:string;kicker?:string;children:ReactNode;wide?:boolean}){
  const ref=useRef<HTMLElement>(null),entered=useRef(false);
  useEffect(()=>{const previous=document.activeElement as HTMLElement|null;ref.current?.focus();entered.current=true;return()=>{entered.current=false;if(previous?.isConnected)queueMicrotask(()=>previous.focus());};},[]);

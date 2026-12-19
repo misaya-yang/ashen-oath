@@ -5,7 +5,8 @@ import {runtime,type UiState} from '../game/Runtime';
 import {BINDINGS,keyLabel,keyboardLabel,skillControls} from '../game/combat/bindings';
 import {content} from '../data/content';
 import {findAdvancedOrPassive} from '../data/advancedArts';
-import {auxiliaryStart} from '../data/auxiliaryArts';
+import {auxiliaryStart,firstOath} from '../data/auxiliaryArts';
+import {isSignatureArt} from '../data/signatureArts';
 import {bloodMoonMove} from '../data/combatBalance';
 import {PROFESSIONS} from '../data/professions';
 import {partners} from '../data/assistSkills';
@@ -14,6 +15,10 @@ import type {SkillDefinition} from '../shared/types';
 import {Icon,preview} from './components';
 import {skillReadout,skillLaneHint,touchLaneSummary} from './skillReadout';
 import './auxiliary-hotbar.css';
+
+const secondPress:Readonly<Record<string,string>>={
+ assassin_signature:'返影',paladin_signature:'坠裁',mage_signature:'换位',
+};
 
 type SlotProps={
  shortfall?:boolean;cooling?:number;soft?:boolean;
@@ -29,7 +34,7 @@ const SkillFace=memo(function SkillFace({label,skill,state,readoutLabel,laneMark
  const name=bloodMoon?bloodMoonMove.name:skill?.name;
  return <>
    {!touch&&<kbd>{label}</kbd>}{laneMark&&!bloodMoon&&<span className="slot-lane-mark" aria-hidden="true">{laneMark}</span>}
-   {bloodMoon?<span className="blood-moon-icon" aria-hidden="true"/>:skill?<Icon id={skill.icon||skill.id}/>:<span className="empty-glyph">◇</span>}
+   {bloodMoon?<span className="blood-moon-icon" aria-hidden="true"/>:skill?<Icon move={skill.id} id={skill.icon||skill.id}/>:<span className="empty-glyph">◇</span>}
 
    {readoutLabel&&!bloodMoon&&<span className="slot-readout" aria-hidden="true"><b>{readoutLabel}</b>{state==='cooldown'&&<small>秒</small>}</span>}
    {touch&&<span className="touch-art-label" aria-hidden="true">{bloodMoon?'绝斩':skill?.ultimate?'觉醒':name??'空槽'}</span>}
@@ -78,19 +83,19 @@ const SkillSlot=memo(function SkillSlot({label,index,skill,shortfall,cooling,sof
  };
  const click=(e:MouseEvent<HTMLButtonElement>)=>{
   const native=e.nativeEvent as globalThis.PointerEvent & {sourceCapabilities?:{firesTouchEvents?:boolean}};
-  // A subsequent synthesized click must not queue another skill. A finger
-  // click is a PointerEvent in Chromium; legacy MouseEvent clicks get the
-  // same decision from this slot's last pointer-down. Keyboard/AT clicks
-  // have detail zero and are not suppressed by the legacy fallback.
-  if(touchStarted.current&&(native.pointerType==='touch'||native.sourceCapabilities?.firesTouchEvents
-    ||(!native.pointerType&&e.detail>0)))return;
+  // WebKit can label the compatibility click after a touch as 'mouse'.
+  // A real mouse press has already cleared touchStarted on pointerdown.
+  // Zero-detail keyboard and assistive clicks remain actionable.
+  if(touchStarted.current&&(native.pointerType==='touch'||native.sourceCapabilities?.firesTouchEvents||e.detail>0)){
+    touchStarted.current=false;return;
+  }
   if(!skill&&!bloodMoon){runtime.openPanel('skills');return;}
   runtime.cast(index);
  };
  const text=bloodMoon?'全场绝斩 · 破势':description;
  const name=bloodMoon?bloodMoonMove.name:skill?.name;
  return <button ref={button} type="button" data-shortfall={shortfall||undefined} data-soft={soft||undefined} className={'hot-slot '+(skill||bloodMoon?'':'empty')} data-skill-state={bloodMoon?'blood-moon':state}
-   data-opportunity={opportunity} data-combat-slot={index} data-combat-skill={skill?.id}
+   data-opportunity={opportunity} data-combat-slot={index} data-combat-skill={skill?.id} data-touch-label={touch&&index>=auxiliaryStart?label:undefined}
    onPointerDown={fastTouch?down:undefined}
    onLostPointerCapture={fastTouch?()=>runtime.input?.setKey('TouchSlot'+index,false):undefined} onClick={click}
    title={text??skill?.description??'学习传承后自由装配'} aria-description={text} aria-label={(touch?'':label+' ')+(name||'空技能槽')}>
@@ -107,12 +112,20 @@ export function CombatHotbar({view,touch=false}:{view:UiState;touch?:boolean}){
  const reserve=s.skillPages?.[job??s.classId]?.slots,page=runtime.input?.skillPage??0;
  const equipped=bar.slice(0,auxiliaryStart).map((key,i)=>page&&i<4?reserve?.[(page-1)*4+i]:key).map(id=>
   job?(PROFESSIONS[job].skills.find(skill=>skill.id===id)??(id?findAdvancedOrPassive(id)??findLesson(id)??null:null)):id?(content.skills[id]??findAdvancedOrPassive(id)??findLesson(id)??null):null);
- const auxiliary=inCombat?runtime.combat?.auxiliaryArts??[]:[];
+ if(!job&&!bar[4])equipped[4]=firstOath[s.classId];
+ const auxiliary=runtime.combat?.auxiliaryArts??[];
  const prepare=(skill:SkillDefinition|null,index:number)=>{
   const control=skillControls[index],key=keyLabel(runtime.input?.keyboardFor(control)??BINDINGS[control][0]);
   return {key,skill,index,hint:inCombat&&skill?skillLaneHint(skill,key,touch):null};
  };
- const mainBar=equipped.map(prepare),secondaryBar=auxiliary.map((skill,i)=>prepare(skill,i+auxiliaryStart));
+ const mainBar=equipped.map(prepare);
+ // A partially filled legacy book must not move the signature to keys 1–3.
+ const secondaryBar=auxiliary.map((skill,i)=>prepare(skill,isSignatureArt(skill.id)?8:i+auxiliaryStart));
+ const signature=secondaryBar.find(item=>item.index===8);
+ const free=runtime.combat?.freeArt;
+ // Y stays on the first key of every page. The input layer translates its
+ // physical slot; page offsets never affect this binding.
+ if(free)mainBar.unshift(prepare(free,9));
  const touchLane=combatTouch&&view.focused&&!view.panels.length?touchLaneSummary([...mainBar,...secondaryBar].map(({hint})=>hint)):null;
  const visible=inCombat&&view.focused&&!view.panels.length;
  const follow=visible?view.combat?.followUp:undefined,reprise=visible?view.combat?.reprise:undefined;
@@ -123,36 +136,43 @@ export function CombatHotbar({view,touch=false}:{view:UiState;touch?:boolean}){
  const modifier=!direction?'':touch?{left:'←',right:'→'}[direction]:keyboardLabel(direction,runtime.input);
  const action=touch?(slot?.skill?.name??(follow?.control&&{light:'轻击',jump:'跳跃',dodge:'闪避'}[follow.control])):activeKey;
  const chain=view.combat?.chainWindow;
+ const returnMove=chain&&secondPress[chain.skillId];
+ const returnKey=chain&&all.find(item=>item.skill?.id===chain.skillId)?.key;
  const renderSlot=({key,skill,index,hint}:ReturnType<typeof prepare>)=>{
    const bloodMoon=index===4&&view.combat?.bloodMoon?.finisherReady;
    const opportunity=skill&&skill.id===chain?.skillId?'follow':skill&&slot?.index===index?(reprise?'reprise':'follow'):undefined;
    const isFreeRecast=!!skill&&!!follow?.free&&follow.skill===skill.id;
    const readout=skill?skillReadout(skill,p,opportunity==='reprise'||chain?.skillId===skill.id||isFreeRecast):null;
-   const description=[readout?.description,hint?.description,skill?.description].filter(Boolean).join('；')||undefined;
-   return <SkillSlot cooling={skill&&!isFreeRecast?Math.max(0,Math.ceil((p.cooldowns[skill.id]??0)*10-1e-8))/10:0} soft={s.settings?.reducedFlash}
-     shortfall={!!skill&&p.statuses?.['shortfall:'+skill.id]>(view.combat?.time??0)} key={index} opportunity={opportunity} label={key} index={index} skill={skill} state={isFreeRecast?'confirm':readout?.state}
-     readoutLabel={isFreeRecast?'二段':readout?.label} description={description} laneMark={hint?.mark}
-     touch={touch} fastTouch={combatTouch&&!!(skill||bloodMoon)} bloodMoon={bloodMoon}/>;
+   const prompt=skill&&chain?.skillId===skill.id?returnMove:undefined;
+   const details=index===8?skill?.description.replace('再按 4','再按 '+key):skill?.description;
+   const description=[prompt?prompt+' · 再按 '+key:readout?.description,hint?.description,details].filter(Boolean).join('；')||undefined;
+   return <SkillSlot cooling={skill&&!isFreeRecast&&!prompt?Math.max(0,Math.ceil((p.cooldowns[skill.id]??0)*10-1e-8))/10:0} soft={s.settings?.reducedFlash}
+     shortfall={!!skill&&p.statuses?.['shortfall:'+skill.id]>(view.combat?.time??0)} key={index} opportunity={opportunity} label={key} index={index} skill={skill} state={isFreeRecast||prompt?'confirm':readout?.state}
+     readoutLabel={prompt??(isFreeRecast?'二段':readout?.label)} description={description} laneMark={hint?.mark}
+     touch={touch} fastTouch={touch&&(inCombat||index>=auxiliaryStart)&&!!(skill||bloodMoon)} bloodMoon={bloodMoon}/>;
  };
  const vial=keyboardLabel('quickItem',runtime.input),support=keyboardLabel('assist',runtime.input);
- return <div className={'hotbar'+(touch?' touch-hotbar':'')+(secondaryBar.length?' has-auxiliary':'')}>
+ const heal=keyLabel(runtime.input?.keyboardFor('heal')??'KeyQ');
+ return <div className={'hotbar'+(free?' has-free-art':'')+(touch?' touch-hotbar':'')+(secondaryBar.length?' has-auxiliary':'')}>
   {reserve?.some(Boolean)&&<button type="button" data-skill-page={page} className="turn-skill-page"
     aria-label={'切换招式页 · 第'+pageNames[page]+'页'} onClick={()=>runtime.turnSkillPage()}>
-    {!touch&&<kbd>{keyboardLabel('page',runtime.input)}</kbd>}第{pageNames[page]}页　›</button>}
-  <button className="flask-slot" onClick={()=>runtime.heal()} aria-label="使用圣露瓶"><kbd>{keyLabel(runtime.input?.keyboardFor('heal')??'KeyQ')}</kbd><img src="assets/icon-flask.webp" alt=""/><b>{p.flasks} / {s.maxFlasks}</b></button>
-  {(s.inventory[s.quickItem||'ember_vial']||0)>0&&<button type="button" className="flask-slot quick-vial" aria-label="使用快捷药水" onClick={()=>runtime.input?.trigger('quickItem')} title={'快捷药水 ('+vial+')'}><kbd>{vial}</kbd><img className="vial-icon" src="assets/icon-flask.webp" alt=""/><b>×{s.inventory[s.quickItem||'ember_vial']}</b></button>}
+    {!touch&&<kbd>{keyboardLabel('page',runtime.input)}</kbd>}{touch?pageNames[page]+'页':'第'+pageNames[page]+'页'} ›</button>}
+  <button className="flask-slot" data-touch-label={touch?heal:undefined} onClick={()=>runtime.heal()} aria-label="使用圣露瓶"><kbd>{heal}</kbd><img src="assets/icon-flask.webp" alt=""/><b>{p.flasks} / {s.maxFlasks}</b></button>
+  {(s.inventory[s.quickItem||'ember_vial']||0)>0&&<button type="button" className="flask-slot quick-vial" data-touch-label={touch?vial:undefined} aria-label="使用快捷药水" onClick={()=>runtime.input?.trigger('quickItem')} title={'快捷药水 ('+vial+')'}><kbd>{vial}</kbd><img className="vial-icon" src="assets/icon-flask.webp" alt=""/><b>×{s.inventory[s.quickItem||'ember_vial']}</b></button>}
   <span className="hotbar-divider"/>
   {mainBar.map(renderSlot)}
-  {s.assistJob&&<button type="button" className="hot-slot assist-slot" aria-label="传火援护" onClick={()=>runtime.input?.trigger('assist')} disabled={(view.combat?.assistCooldown??0)>0} title={`传火援护 · ${partners[s.assistJob].name} (${support})`}><kbd>{support}</kbd><img className="partner-face" alt="" src={preview('face-'+s.assistJob)}/><span style={{fontSize:10,lineHeight:1.1}}>{(view.combat?.assistCooldown??0)>0?`${Math.ceil(view.combat!.assistCooldown!)}s`:touch?'援护':partners[s.assistJob].name.slice(0,2)}</span></button>}
-  {secondaryBar.length>0&&<div className="auxiliary-hotbar" role="group" aria-label="副栏招式">
+  {s.assistJob&&<button type="button" className="hot-slot assist-slot" data-touch-label={touch?support:undefined} aria-label="传火援护" onClick={()=>runtime.input?.trigger('assist')} disabled={(view.combat?.assistCooldown??0)>0} title={`传火援护 · ${partners[s.assistJob].name} (${support})`}><kbd>{support}</kbd><img className="partner-face" alt="" src={preview('face-'+s.assistJob)}/><span style={{fontSize:10,lineHeight:1.1}}>{(view.combat?.assistCooldown??0)>0?`${Math.ceil(view.combat!.assistCooldown!)}s`:touch?'援护':partners[s.assistJob].name.slice(0,2)}</span></button>}
+  {secondaryBar.length>0&&<div className="auxiliary-hotbar">
     {!touch&&<span className="auxiliary-hotbar-label">副栏招式</span>}
-    {secondaryBar.map(renderSlot)}
+    <div role="group" aria-label="副栏招式" className="auxiliary-skills">{secondaryBar.filter(item=>item.index<8).map(renderSlot)}</div>
+    {signature&&<div role="group" aria-label="职业专属技" className="signature-skill">{renderSlot(signature)}</div>}
   </div>}
-  {chain&&!action&&<div className="art-window" data-action-window="follow">
-   <b>连突 · 余 {chain.segmentsLeft} 段</b><strong>方向 ＋ {touch?'再按':all.find(item=>item.skill?.id===chain.skillId)?.key}</strong>
+  {chain&&(!action||returnMove)&&<div className="art-window" data-action-window="follow">
+   <b>{returnMove??('连突 · 余 '+chain.segmentsLeft+' 段')}</b>
+   <strong>{returnMove?'再按 '+returnKey:'方向 ＋ '+(touch?'再按':returnKey)}</strong>
    <small>{chain.remaining.toFixed(1)}s</small>
   </div>}
-  {action&&(reprise||follow)&&<div className="art-window" data-action-window={reprise?'reprise':'follow'} data-recast={follow?.free||undefined}>
+  {!returnMove&&action&&(reprise||follow)&&<div className="art-window" data-action-window={reprise?'reprise':'follow'} data-recast={follow?.free||undefined}>
     <b>{reprise?'精准闪避':follow?.free?'二段派生 · '+follow.name:follow?.name}</b>
     <strong>{modifier&&<>{modifier} ＋ </>}{action}</strong>
     {(reprise||follow?.free)&&<em>{follow?.free?'免费追击':'再放一次'}</em>}

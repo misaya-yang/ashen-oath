@@ -1,4 +1,9 @@
+import {disciplineSweep} from './disciplineSweep';
+import {awakeningFlash} from './AwakeningInk';
 import {StrikeTrails} from './StrikeTrails';
+import {WeaponArtInk,weaponField} from './WeaponArtInk';
+import {isSignatureArt} from '../../data/signatureArts';
+import {AftermathArt} from './AftermathArt';
 import {drawBodyArt,isBodyInkAction} from './bodyArtInk';
 import {ContactBodyInk,drawBodyBeam,isBodyBeam,hasDisciplineNormal} from './contactBodyInk';
 import {PaintedEffects} from './PaintedEffects';
@@ -180,12 +185,14 @@ export class CombatEffects{
   private readonly paintedEffects?:PaintedEffects;
   private readonly skillSpectacle?:SkillSpectacle;
   private readonly flightWake?:PaintedFlightWake;
-  private screenImpact?:{age:number;life:number;opacity:number;edge:boolean};
+  private screenImpact?:{age:number;life:number;opacity:number;edge:boolean;awakening?:boolean};
   private impactFrame?:{age:number;life:number;dir:number;cx:number;cy:number;tint:number};
   private impactOverlay?:Phaser.GameObjects.Graphics;
   private steelContacts?:SteelContact[];
   private starterContacts?:StarterSwordContact[];
   private strikes=new StrikeTrails();
+  private weaponArts=new WeaponArtInk();
+  private aftermath=new AftermathArt();
   private depthDash=new DepthDashTail();
   private quietStep?:QuietFrostStep;
   private crossInk?:MirrorCrossInk;
@@ -210,7 +217,7 @@ export class CombatEffects{
   private readonly coins:Coin[]=[];
   private readonly dusts:Dust[]=[];
   private runDustCd=0;
-  private readonly minimal:boolean;
+  private readonly town:boolean;
   private shaderTime=0;private hot=0;private ion=0;
   private quad:Phaser.Renderer.WebGL.RenderNodes.ShaderQuad|undefined;
   private sampleTime:number|undefined;
@@ -231,8 +238,8 @@ export class CombatEffects{
   private bodyInk?:ContactBodyInk;
   private stamps:Stamp[]=[];private arcs:Arc[]=[];private dashContacts:Array<{shape:BladeContactSweep;age:number}>=[];private free:Phaser.GameObjects.Image[]=[];
   private latest:CombatSnapshot|undefined;
-  constructor(private scene:Phaser.Scene,private settings:VisualSettings,warmBeam=false,minimal=false){
-    this.minimal=minimal;
+  constructor(private scene:Phaser.Scene,private settings:VisualSettings,warmBeam=false,town=false){
+    this.town=town;
     ensureSoftTextures(scene);
     this.ground=scene.add.graphics().setDepth(750).setVisible(false);
     this.trail=scene.add.graphics().setDepth(1835).setVisible(false);
@@ -240,7 +247,7 @@ export class CombatEffects{
     this.ink=scene.add.graphics().setDepth(1830).setVisible(false);
     this.warning=scene.add.graphics().setDepth(3900).setVisible(false);
     if(scene.add?.image&&scene.textures?.exists?.(SOFT_DOT_TEX)){
-      const count=minimal?12:EMBER_COUNT;
+      const count=town?12:EMBER_COUNT;
       for(let i=0;i<count;i++){
         this.embers.push(scene.add.image(0,0,SOFT_DOT_TEX).setDepth(1834).setBlendMode(Phaser.BlendModes.ADD).setVisible(false));
       }
@@ -249,40 +256,40 @@ export class CombatEffects{
       }
     }
     if(scene.add?.image&&scene.textures?.exists?.(DUST_TEX)){
-      const count=minimal?10:DUST_COUNT;
+      const count=town?10:DUST_COUNT;
       for(let i=0;i<count;i++){
         this.dusts.push({active:false,im:scene.add.image(0,0,DUST_TEX).setDepth(756).setVisible(false),x:0,y:0,vx:0,vy:0,age:0,life:.32,startSize:14,endSize:36,alpha:.6});
       }
     }
-    if(!minimal&&scene.add?.image&&scene.textures?.exists?.(COIN_TEX)&&scene.textures?.exists?.(SOFT_DOT_TEX)){
+    if(!town&&scene.add?.image&&scene.textures?.exists?.(COIN_TEX)&&scene.textures?.exists?.(SOFT_DOT_TEX)){
       for(let i=0;i<COIN_COUNT;i++){
         const sh=scene.add.image(0,0,SOFT_DOT_TEX).setDepth(754).setTint(0x05050a).setDisplaySize(14,6).setVisible(false);
         const im=scene.add.image(0,0,COIN_TEX).setDepth(1836).setVisible(false);
         this.coins.push({active:false,im,sh,x:0,y:0,z:0,vx:0,vy:0,vz:0,age:0,seed:i*1.71,bounces:0,magnet:false});
       }
     }
-    if(!minimal){
-      this.vfxPool=new ImpactVfxPool(scene);
+    this.vfxPool=new ImpactVfxPool(scene,!town);
+    if(!town){
       if(scene.textures?.exists?.(OMENS)){
         for(let i=0;i<12;i++)this.arrivals.push(scene.add.image(0,0,OMENS,0)
           .setName('wave:apparition').setOrigin(.5,.89).setDepth(1240).setVisible(false));
       }
-      if(scene.textures?.exists(VAULT_BRUSH))this.paintedEffects=new PaintedEffects(scene);
-      if(scene.textures?.exists(SKILL_SPECTACLE))this.skillSpectacle=new SkillSpectacle(scene);
-      if(scene.textures?.exists(PROJECTILE_PAINT))this.flightWake=new PaintedFlightWake(scene);
-      if(scene.textures?.exists?.('spell:ink')){
-        this.emit=scene.add.particles(0,0,'spell:ink',{frame:15,lifespan:{min:105,max:260},emitting:false,
-          speed:{min:35,max:125},gravityY:120,scale:{start:.047,end:0},alpha:{start:.82,end:0},
-          rotate:{min:0,max:360},angle:{min:0,max:360},blendMode:Phaser.BlendModes.ADD,maxAliveParticles:80});
-        // Phaser's maxParticles also counts the free list. Limit live particles
-        // so a full burst can be recycled after it expires.
-        this.emit.reserve?.(80);
-        scene.sys.updateList.remove(this.emit);this.emit.setDepth(1840);
-      }
-      // Compile the only custom friendly-field shader during scene creation,
-      // while the previous screen is still covering the room transition.
-      if(warmBeam)this.beamShader();
     }
+    if(scene.textures?.exists(VAULT_BRUSH))this.paintedEffects=new PaintedEffects(scene);
+    if(scene.textures?.exists(SKILL_SPECTACLE))this.skillSpectacle=new SkillSpectacle(scene);
+    if(scene.textures?.exists(PROJECTILE_PAINT))this.flightWake=new PaintedFlightWake(scene);
+    if(scene.textures?.exists?.('spell:ink')){
+      this.emit=scene.add.particles(0,0,'spell:ink',{frame:15,lifespan:{min:105,max:260},emitting:false,
+        speed:{min:35,max:125},gravityY:120,scale:{start:.047,end:0},alpha:{start:.82,end:0},
+        rotate:{min:0,max:360},angle:{min:0,max:360},blendMode:Phaser.BlendModes.ADD,maxAliveParticles:town?28:80});
+      // Phaser's maxParticles also counts the free list. Limit live particles
+      // so a full burst can be recycled after it expires.
+      this.emit.reserve?.(town?28:80);
+      scene.sys.updateList.remove(this.emit);this.emit.setDepth(1840);
+    }
+    // Compile the only custom friendly-field shader during scene creation,
+    // while the previous screen is still covering the room transition.
+    if(warmBeam)this.beamShader();
     this.configure(settings);
   }
   private beamShader():Phaser.GameObjects.Shader|undefined{
@@ -300,12 +307,13 @@ export class CombatEffects{
     this.scene.registry.set('ash:combatEffects',settings.effects);
     if(settings.effects){this.trapBursts.length=0;this.bladeRead=undefined;}
     if(!settings.effects){
+      this.aftermath?.clear();
       // Turning off friendly effects must also remove effects that already exist.
       // Enemy attack tells retain their own drawing pass.
       for(const {edge,grain} of this.returnBodies?.values()??[]){edge.destroy();this.release(grain);}this.returnBodies?.clear();
       for(const s of this.stamps)this.release(s.image);
       for(const images of this.fields.values())for(const im of images)this.release(im);
-      this.partner=undefined;this.stamps=[];this.fields.clear();this.arcs=[];this.bodyInk?.clear();this.strikes?.clear();this.dashContacts=[];this.bladeHistory=undefined;
+      this.partner=undefined;this.stamps=[];this.fields.clear();this.arcs=[];this.bodyInk?.clear();this.strikes?.clear();this.weaponArts?.clear();this.dashContacts=[];this.bladeHistory=undefined;
       this.vfxPool?.clearAll();
       this.paintedEffects?.clear();
       this.skillSpectacle?.clear();
@@ -422,26 +430,30 @@ export class CombatEffects{
         }else if(e.type==='land'){
           const wb=e.kind==='wall-bounce';
           this.spawnDust(x,y+2,wb?5:3,wb?dir:0,wb?1.22:.92);
-        }else if(!this.minimal&&e.type==='hit'&&e.actorId==='player'&&(e.heavy||e.data?.impact==='slam'||e.data?.impact==='break')){
+        }else if(!this.town&&e.type==='hit'&&e.actorId==='player'&&(e.heavy||e.data?.impact==='slam'||e.data?.impact==='break')){
           this.spawnDust(x,(e.targetY??y)+2,3,dir,1.1);
         }
       }
     }
-    if(this.minimal)return;
     this.starterSword?.consume(events,()=>actorHand(this.scene,'player'));
     this.starterMage?.consume(events);
     const authoredCast=!!this.latest?.player.profession&&this.scene?.textures?.exists?.(PROJECTILE_PAINT)===true;
     for(const e of events){
       const x=e.x??0,y=e.y??0,z=e.z??0,py=y-z,dir=e.dir??1,h=e.heavy===true,tag=e.element||'physical',col=colorOf(e.color,tag);
       if(this.settings.effects)this.strikes?.consume(this.scene,e,this.latest);
-      this.vfxPool?.consume(e,this.settings.effects,this.settings.reducedFlash,this.settings.damageNumbers!==false,authoredCast);
+      this.aftermath?.consume(e);
+      // BossArts already draws this committed strike. Do not lay a generic
+      // orange hand crescent over an aimed ground or ranged attack.
+      const bossStrike=e.type==='action'&&e.phase==='strike'&&e.actorId!=='player'&&
+        this.latest?.enemies.some(foe=>foe.uid===e.actorId&&foe.boss);
+      if(!bossStrike)this.vfxPool?.consume(e,this.settings.effects,this.settings.reducedFlash,this.settings.damageNumbers!==false,authoredCast);
       if(e.type==='zone'&&e.kind?.startsWith('assist-'))this.partner=e;
       const inflected=e.type==='hit'&&e.actorId==='player'&&(!!e.data?.link||e.data?.normalStage!==undefined&&
         (e.actorClass==='mage'||e.actorClass==='elementalist'));
       if(inflected&&!hasDisciplineNormal(e.moveId)&&!e.shieldStroke&&!e.data?.bodyArt)
         (this.bodyInk??=new ContactBodyInk()).consume(e);
       const bodyReceipt=hasDisciplineNormal(e.moveId)||!!e.shieldStroke||e.data?.bodyArt===true||(e.type==='action'&&e.phase==='strike'&&(e.kind==='gravity'||e.kind==='crystal-lock'));
-      const painted=(bodyReceipt&&(this.bodyInk??=new ContactBodyInk()).consume(e))||drawnCarrierEvent(e)||this.skillSpectacle?.consume(e,this.latest?.width??1280,this.settings)===true||
+      const painted=this.weaponArts?.consume(e)||(bodyReceipt&&(this.bodyInk??=new ContactBodyInk()).consume(e))||drawnCarrierEvent(e)||this.skillSpectacle?.consume(e,this.latest?.width??1280,this.settings)===true||
         this.paintedEffects?.consume(e,this.latest,this.settings)===true;
       if(e.type==='phase'&&this.settings.effects){
         const soft=this.settings.reducedFlash?.58:1;
@@ -491,7 +503,7 @@ export class CombatEffects{
         }
       }
       const flash=impactScreenFlash(e,this.settings.reducedFlash);
-      if(flash)this.screenImpact=flash;
+      if(flash)this.screenImpact={...flash,awakening:e.data?.feel==='ultimate'};
       if(this.settings.effects&&!this.settings.reducedFlash&&(e.type==='hit'||e.type==='parry'||e.type==='shake')){
         const fk=String(e.data?.feel??'');
         const punchy=e.type==='parry'||fk==='break'||fk==='finisher'||fk==='ultimate'||e.data?.roomClear===true||e.data?.execution===true||(e.data?.crit===true&&(e.heavy===true||fk==='heavy'||fk==='slam'));
@@ -942,6 +954,10 @@ export class CombatEffects{
   private warningZone(z:ZoneViewState):void{
     const kind=z.kind,owner=this.latest?.enemies?.find(e=>e.uid===z.owner);
     const frame=this.latest,view=this.scene?.cameras?.main?.worldView;
+    if(frame&&owner?.definitionId?.startsWith('aftermath_')&&this.aftermath?.mark(this.warning,this.ground,this.ink,z,owner,frame,this.settings,()=>{
+      const end={x:z.targetX??z.x+z.dir*z.radius,y:z.targetY??z.y};
+      polygon(this.warning,clipBoltPolygon(ritualLineOutline(z,end,z.depth),boltGroundClip(frame.width)),true);
+    }))return;
     if(kind==='graph-crack'&&this.settings?.dangerAssist){this.warning.lineStyle(1.4,0xe3ae80,.63).strokeEllipse(z.x,z.y,z.radius*2,z.depth*2);return;}
     if(kind==='graph-crack'){
       // Keep the warning in the ground plane. Splits begin at a dark seam
@@ -1246,6 +1262,7 @@ export class CombatEffects{
       if(kind==='ward')drawSwordWardGlints(g,z,frame.player,this.settings.reducedFlash);
       return;
     }
+    if(weaponField(this.ink,g,z,t,this.settings))return;
     const grown=cap((z.duration-z.life)/.16,.10,1),fade=cap(z.life/.20,.18,1),alpha=grown*fade;
     if(z.painting&&this.scene.textures.exists('vault:'+z.painting)){
       const art=professionZoneArt[z.painting],texture='vault:'+z.painting;
@@ -1409,7 +1426,7 @@ export class CombatEffects{
   }
   private drawDisciplineNormal(a:ActorViewState):void{
     const act=a.action;
-    if(!act||act.phase!=='active'||!hasDisciplineNormal(act.id))return;
+    if(!act||act.phase!=='active'||act.id==='priest_normal_2'||!hasDisciplineNormal(act.id))return;
     const rig=actorGeometry(this.scene,a.uid),hand=rig?.inkSockets?.hand??rig?.hand,tip=rig?.inkSockets?.tip??rig?.tip;
     if(!hand||!tip)return;
     const g=this.trail,ink=this.ink;
@@ -1494,12 +1511,6 @@ export class CombatEffects{
     this.sampleTime=frame.time;this.latest=frame;
     clearGraphics(this.ground);clearGraphics(this.ink);clearGraphics(this.trail);clearGraphics(this.warning);
     if(this.beam?.visible)this.beam.setVisible(false);
-    if(this.minimal){
-      this.syncPresenceAndEmbers(frame);
-      this.updateDust(frame,visualDt);
-      syncGraphicsVisible(this.ground);syncGraphicsVisible(this.ink);syncGraphicsVisible(this.trail);syncGraphicsVisible(this.warning);
-      return;
-    }
     this.paintedEffects?.update(frame,visualDt,this.settings);
     this.skillSpectacle?.update(visualDt,this.settings);
     if(frame.player.action&&isBodyInkAction(frame.player.action)){
@@ -1527,7 +1538,12 @@ export class CombatEffects{
       }
     }
     this.bodyInk?.draw(this.ink,this.ground,dt,this.settings);
+    if(this.weaponArts){
+      const rig=this.weaponArts.needsSocket(frame.player.action?.id)?actorGeometry(this.scene,frame.player.uid):undefined;
+      this.weaponArts.draw(this.ink,this.ground,frame,dt,this.settings,rig?.inkSockets??rig);
+    }
     if(this.settings.effects)this.strikes?.draw(this.scene,this.ink,this.ground,frame,visualDt,this.settings.reducedFlash);
+    this.aftermath?.draw(this.scene,this.ground,this.ink,frame,this.settings);
     this.drawArrivals(frame);
     const shotIds=this.liveShots??=new Set<number>(),fieldIds=this.liveFields??=new Set<number>();
     shotIds.clear();fieldIds.clear();
@@ -1744,6 +1760,8 @@ export class CombatEffects{
     }
     if(this.settings.effects){
       this.drawShield(frame.player);
+      const pose=frame.player.action&&actorGeometry(this.scene,frame.player.uid);
+      if(pose)disciplineSweep(this.trail,this.ink,frame.player,pose,this.settings.reducedFlash);
       this.drawDisciplineNormal(frame.player);
       this.drawBlade(frame.player);
       const project=(p:{x:number;y:number;z:number})=>({x:p.x,y:p.y-p.z});
@@ -1830,7 +1848,7 @@ export class CombatEffects{
     this.updateCoins(frame,visualDt);
     if(this.settings.effects&&!frame.player.dead){
       const px=frame.player.x,py=frame.player.y;
-      if(frame.chainWindow&&frame.chainWindow.remaining>0){
+      if(frame.chainWindow&&frame.chainWindow.remaining>0&&!isSignatureArt(frame.chainWindow.skillId)){
         const frac=cap(frame.chainWindow.remaining/.48);
         this.ground.lineStyle(3.2,0xfbbf24,.88).beginPath().arc(px,py+2,44,-Math.PI*.5,-Math.PI*.5+tau*frac).strokePath();
       }
@@ -1895,7 +1913,7 @@ export class CombatEffects{
                 .fillTriangle(f.cx+cs*r0,f.cy+sn*r0,x+nx,y+ny,x-nx,y-ny)
                 .fillTriangle(f.cx+cs*r1,f.cy+sn*r1,x+nx,y+ny,x-nx,y-ny);
             }
-          }else{
+          }else if(!this.screenImpact?.awakening){
             layer.fillStyle(f.tint,.19).fillRect(-18,-18,1316,756);
           }
         }
@@ -1904,7 +1922,8 @@ export class CombatEffects{
           const a=(1-f.age/f.life)*f.opacity;
           if(f.edge){
             for(let i=0;i<6;i++)layer.lineStyle(8,0xab302e,a*(1-i/6)*.72).strokeRect(i*8,i*7,1280-i*16,720-i*14);
-          }else layer.fillStyle(0xfff4e5,a).fillRect(-18,-18,1316,756);
+          }else if(f.awakening)awakeningFlash(layer,a);
+          else layer.fillStyle(0xfff4e5,a).fillRect(-18,-18,1316,756);
         }
       }
       if(this.screenImpact)this.screenImpact.age+=visualDt;
@@ -1937,7 +1956,7 @@ export class CombatEffects{
       if(glow>=7&&!this.settings.reducedFlash){
         used=this.placeAuraRing(used,px,py+2,114,36,glow>=10?0xf43f5e:0xf59e0b,.46+.24*pulse);
       }
-      if(!this.minimal){
+      if(!this.town){
         for(let i=0;i<frame.enemies.length;i++){
           const foe=frame.enemies[i];
           if(foe.dead||(foe.statuses.entering||0)>0)continue;
@@ -2054,6 +2073,7 @@ export class CombatEffects{
     }
   }
   destroy():void{
+    this.aftermath?.destroy();
     for(const {edge,grain} of this.returnBodies?.values()??[]){edge.destroy();grain.destroy();}this.returnBodies?.clear();
     this.starterSword?.clear();this.starterMage?.clear();this.depthDash?.clear();this.swordBrake?.clear();this.swordSole=undefined;this.frostSole=undefined;this.steelContacts=undefined;this.starterContacts=undefined;this.mirrorCaughtAt=undefined;this.firstGuard=undefined;this.herlPulse=undefined;this.quietStep=undefined;this.crossInk=undefined;
     for(const im of this.arrivals)im.destroy();

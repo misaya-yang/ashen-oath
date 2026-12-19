@@ -34,13 +34,13 @@ export const PROFESSION_RULES={
     hammer:{hand:.16,tip:1,height:92,endHeight:20,padding:11},
   },
   awakening:{
-    paladin:{choreography:'verdict',radius:418,advance:[95,147,198,248,174],depth:[-58,53,-34,46,0],lane:82,pull:0,finalLaunch:0,finalKnock:108},
-    assassin:{choreography:'ambush',radius:414,advance:[145,213,-37,275,148],depth:[45,-62,24,-40,0],lane:106,pull:0,finalLaunch:0,finalKnock:63},
-    guardian:{choreography:'bulwark',radius:420,advance:[84,144,208,278,159],depth:[0,0,0,0,0],lane:116,pull:0,finalLaunch:0,finalKnock:205},
-    priest:{choreography:'quake',radius:387,advance:[76,105,133,162,116],depth:[0,0,0,0,0],lane:125,pull:0,finalLaunch:365,finalKnock:180},
-    elementalist:{choreography:'convergence',radius:406,advance:[155,172,195,210,193],depth:[-30,31,0,-21,0],lane:104,pull:33,finalLaunch:0,finalKnock:100},
-    falloff:[.86,.91,.96,1,1.16],finalLane:158,terrainKnock:19,preFinalDamage:.145,finalDamage:.42,
-    preFinalPoise:.14,finalPoise:.42,maxAltitude:270,coordRadius:1.65,
+    paladin:{choreography:'verdict',finalLaunch:0,finalKnock:108},
+    assassin:{choreography:'ambush',finalLaunch:0,finalKnock:63},
+    guardian:{choreography:'bulwark',finalLaunch:0,finalKnock:205},
+    priest:{choreography:'quake',finalLaunch:365,finalKnock:180},
+    elementalist:{choreography:'convergence',finalLaunch:0,finalKnock:100},
+    terrainKnock:19,preFinalDamage:.145,finalDamage:.42,
+    preFinalPoise:.14,finalPoise:.42,maxAltitude:270,
   },
   hitPresentationHeight:42,
 } as const;
@@ -161,9 +161,9 @@ export const PROFESSIONS={
       ['vortex','裁罪轮','先聚拢杂兵，随后以收束爆发推开敌人。','profession-collapse',{style:'near-center',element:'fire',power:2.30,radius:220,pull:275,hits:4,interval:.19,duration:.90,cooldown:7}],
       ['charge','破令冲锋','以连斩突入，身后留下迟发圣焰。','dash',{style:'charge-wake',element:'fire',power:1.46,range:154,distance:230,radius:150,poiseDamage:38,cooldown:5}],
       ['fall','天刑坠刃','由空中落下，震裂脚下地面。','plunge',{power:2.15,radius:168,airBonus:.40,poiseDamage:54,cooldown:7}],
-      ['cross','交焰裁线','两束灼热斩线压过战场。','profession-cross',{power:2.04,element:'fire',range:485,width:60,poiseDamage:38,cooldown:6}],
+      ['cross','交焰裁线','两束灼热斩线压过战场。在誓旗内接天刑坠刃后，向前施放，让两束裁线斜穿落点。','profession-cross',{power:2.04,element:'fire',range:485,width:60,poiseDamage:38,cooldown:6}],
       ['blessing','持烬圣祝','立下圣焰誓旗，为近处战斗提供护持和增伤。','profession-stance',{power:1.23,duration:6,cooldown:8}],
-      ['awakening','天罚 · 昼烬审断','召来五道裁决圣刃。','ultimate',{power:5.7,poiseDamage:156,element:'fire',stamina:22}]
+      ['awakening','天罚 · 昼烬审断','踏前挑起敌人，跃身追斩，再一剑砸回地面。按住上下可改落点。','ultimate',{power:5.7,poiseDamage:156,element:'fire',stamina:22}]
     ]),
   assassin:define('assassin','幽影刺客','五段快刃，闪避隐身，穿背后维持潜行，遗影会追击。','swordsman','#c99cff',
     {health:.86,attack:.98,speed:1.16,reduction:0},
@@ -177,9 +177,9 @@ export const PROFESSIONS={
       ['lotus','暗刃重莲','暗刃连绞将目标卷入中心，末段交叉斩击。','profession-collapse',{style:'near-center',element:'arcane',power:2.28,radius:190,pull:320,hits:6,interval:.105,duration:.78,cooldown:6}],
       ['decoy','遗影连斩','派出遗影追逐敌人，协同攻击，至多连击四次。','profession-echo',{power:1.93,element:'arcane',style:'shadow-echo',radius:153,range:390,hits:4,delay:.21,interval:.42,duration:2.1,cooldown:7}],
       ['flurry','幻潮连步','穿过前排杂兵，沿路分三次切击。遇首领或稳固目标止步。','dash',{pierceFormation:true,power:1.65,range:98,distance:205,cooldown:5}],
-      ['fan','冷影飞锋','散射五柄锋刃压制前方。','fan',{power:1.57,range:393,speed:800,pierce:2,hits:5,spread:.091,cooldown:5}],
-      ['cross','绝影交裁','两道交叉刃波贯穿前排，击穿正面防御。','thrust',{power:2.42,range:210,width:54,waveHeight:138,poiseDamage:55,cooldown:8}],
-      ['awakening','幽影 · 无烛回廊','将整条战线拖入影刃杀阵。','ultimate',{power:6.1,poiseDamage:123,element:'arcane',stamina:22}]
+      ['fan','冷影飞锋','散射五柄锋刃压制前方。幻潮连步穿身命中后，松开方向接飞锋可回头扫射。','fan',{power:1.57,range:393,speed:800,pierce:2,hits:5,spread:.091,cooldown:5}],
+      ['cross','绝影交裁','双刃交错穿过前排，击穿正面防御。按住上或下调整交会线，正中两刃都能命中。','thrust',{power:2.42,range:210,width:54,waveHeight:138,poiseDamage:55,cooldown:8}],
+      ['awakening','幽影 · 无烛回廊','往返穿过敌阵，沿途切割，回到近侧收刀。用上下换线捕捉后排。','ultimate',{power:6.1,poiseDamage:123,element:'arcane',stamina:22}]
     ]),
   guardian:define('guardian','铁壁守卫','四段重盾，格挡反击并投出独立飞盾。','swordsman','#ffe4a9',
     {health:1.27,attack:.99,speed:.87,reduction:.23},
@@ -194,9 +194,9 @@ export const PROFESSIONS={
       ['ram','铁壁攻城','顶盾压过敌阵，霸体冲锋后再爆开一层冲击。','dash',{style:'charge-wake',element:'physical',power:1.66,superArmor:.68,distance:250,range:145,radius:180,poiseDamage:46,requiresShield:true}],
       ['fault','盾根脉冲','三道地裂依次向前推进，后续冲击把敌人压出近身空间。','profession-fronts',{element:'physical',power:2.13,range:342,radius:172,hits:3,interval:.16,duration:.72,poiseDamage:48,cooldown:6,requiresShield:true}],
       ['reflect','逆击圣壁','摆开攻架，格挡时打出反伤。','counter',{power:1.70,duration:.67,cooldown:6,requiresShield:true}],
-      ['boomerang','轮壁飞盾','脱手盾飞出后盾击变弱。回程可再次穿击，接盾恢复。','profession-shield',{power:2.30,range:480,speed:731,pierce:12,poiseDamage:54,cooldown:7,requiresShield:true}],
-      ['drop','天垒落印','落下一枚重盾，击退攻击点周围敌人。','meteor',{power:2.58,radius:176,range:364,hits:1,poiseDamage:60,cooldown:8}],
-      ['awakening','圣盾 · 永固山门','展开护域，以五重盾墙压碎战线。','ultimate',{power:5.1,poiseDamage:195,stamina:21,requiresShield:true}]
+      ['boomerang','轮壁飞盾','脱手盾飞出后盾击变弱。回程可再次穿击，接盾恢复。逆击圣壁挡下攻击后，向前掷盾追击出手者。','profession-shield',{power:2.30,range:480,speed:731,pierce:12,poiseDamage:54,cooldown:7,requiresShield:true}],
+      ['drop','天垒落印','落下一枚重盾，击退攻击点周围敌人。飞盾命中后向前施放，可锁定盾击处。','meteor',{power:2.58,radius:176,range:364,hits:1,poiseDamage:60,cooldown:8}],
+      ['awakening','圣盾 · 永固山门','举盾步步推进，把沿路杂兵顶到一起。终击震开敌人并护身，上下可转向。','ultimate',{power:5.1,poiseDamage:195,stamina:21,requiresShield:true}]
     ]),
   priest:define('priest','狂怒祭司','四段链锤，大范围拉拽，低血量提高爆发。','swordsman','#fb785d',
     {health:1.19,attack:.94,speed:.91,reduction:.08},
@@ -211,8 +211,8 @@ export const PROFESSIONS={
       ['banner','焚铭战旗','插旗震开围攻者；站在圣域内获得护持，归坛净除一次灼烧、冻缚或感电。','profession-stance',{style:'banner-sanctuary',radius:197,power:1.23,duration:6,cooldown:8}],
       ['meteor','陨锤跳劈','砸向落点，短暂震开围攻者。','meteor',{power:2.25,range:390,radius:163,poiseDamage:57,cooldown:7}],
       ['rage','血誓狂化','支付生命进入狂化，攻击和嗜血更强，期间也承受更多伤害。','profession-fury',{power:1.25,duration:5.25,cooldown:8}],
-      ['spin','血辙连环','旋挥链锤，边移动边清扫身边敌人。','spin',{power:2.34,hits:5,interval:.125,duration:.69,radius:169,poiseDamage:39,cooldown:7}],
-      ['awakening','炽怒 · 狱钟倾覆','让巨锤的五重震荡覆盖战场。','ultimate',{power:6.2,poiseDamage:178,element:'fire',stamina:26}]
+      ['spin','血辙连环','旋挥链锤，边移动边清扫身边敌人。狂化时前四轮收拢杂兵，末轮甩开。','spin',{power:2.34,hits:5,interval:.125,duration:.69,radius:169,poiseDamage:39,cooldown:7}],
+      ['awakening','炽怒 · 狱钟倾覆','甩锤勾回杂兵，跃起落砧将其震飞。上下换线，带着敌人砸向下一排。','ultimate',{power:6.2,poiseDamage:178,element:'fire',stamina:26}]
     ]),
   elementalist:define('elementalist','元素魔导士','四段交错咏唱，以火、冰、雷触发反应。','mage','#a8c2ff',
     {health:.92,attack:1.00,speed:1.03,reduction:.04},
@@ -226,8 +226,8 @@ export const PROFESSIONS={
       ['well','坠星引井','引力井先拉拢远处敌群，闭合时集中爆破。','profession-collapse',{power:2.05,element:'arcane',range:470,radius:249,pull:310,hits:5,interval:.18,duration:.96,cooldown:7}],
       ['meteor','赤昼落星','大范围拖曳火雨，造成三次落点灼击。','meteor',{power:2.80,element:'fire',range:511,radius:182,hits:3,burn:2.3,poiseDamage:46,interval:.16,duration:.83,cooldown:8}],
       ['lance','贯潮冰矛','发出一线可穿透的霜矛，减速沿线敌人。','bolt',{power:2.02,element:'frost',range:580,speed:930,pierce:8,slow:.26,poiseDamage:52,cooldown:6}],
-      ['blink','闪雷迁步','闪现到前方，并以落点雷环拒敌。','blink',{power:1.47,element:'lightning',distance:185,radius:113,invulnerable:.22,cooldown:5}],
-      ['awakening','元素 · 晦星聚变','合并冷热与雷光，形成五重战场爆发。','ultimate',{power:5.75,poiseDamage:136,element:'lightning',mana:28,range:485}]
+      ['blink','闪雷迁步','闪现到前方，并以落点雷环拒敌。贯潮冰矛命中后，向前迁步斜切冰痕，引爆冰雷。','blink',{power:1.47,element:'lightning',distance:185,radius:113,invulnerable:.22,cooldown:5}],
+      ['awakening','元素 · 晦星聚变','火、冰、雷轮流点燃星核，诱发连锁反应。按方向键移动星核，末拍引爆。','ultimate',{power:5.75,poiseDamage:136,element:'lightning',mana:28,range:485}]
     ],[
       {effect:'orb',element:'fire',range:475,speed:595,width:17,splash:68,burn:1.4},
       {effect:'fan',element:'frost',range:515,speed:770,hits:2,spread:.072,slow:.18},

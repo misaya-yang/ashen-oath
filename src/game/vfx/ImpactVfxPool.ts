@@ -1,3 +1,5 @@
+import {advancedWeapon} from './disciplineInk';
+import {weaponMove} from './WeaponArtInk';
 import {hasDisciplineNormal} from './contactBodyInk';
 import {lessonSource} from '../../data/lessons';
 import {impactLabelFactory,colorImpactLabel,type ImpactLabel} from './impactNumberFont';
@@ -432,8 +434,8 @@ export class ImpactVfxPool {
   private readonly innerX = new Float32Array(20);
   private readonly innerY = new Float32Array(20);
 
-  constructor(private readonly scene: Phaser.Scene) {
-    this.canCreateText = typeof scene.add?.text === 'function';
+  constructor(private readonly scene: Phaser.Scene, damageLabels=true) {
+    this.canCreateText = damageLabels && typeof scene.add?.text === 'function';
 
     for (let i = 0; i < MAX_TRAILS; i++) {
       this.trails.push({ active: false, x: 0, y: 0, z: 0, dir: 1, spec: null, age: 0, duration: 0.2 });
@@ -506,6 +508,7 @@ export class ImpactVfxPool {
     const py = y - z;
     const dir = (e.dir ?? 1) >= 0 ? 1 : -1;
     const disciplineNormal=!!e.shieldStroke||hasDisciplineNormal(e.moveId);
+    const bluntWeapon=e.actorId==='player'&&(e.actorClass==='guardian'||e.actorClass==='priest');
 
     // 1. Callouts (Poise Break / Parry / Phase)
     if (e.type === 'message' && e.kind === 'poise-break') {
@@ -531,10 +534,11 @@ export class ImpactVfxPool {
     }
 
     // 2. Tapered Crescent Blade Trails & Mage Elemental Cast Bursts on strike/release/volley!
-    if (effectsOn && !disciplineNormal && e.actorId === 'player' && e.type === 'action' && (e.phase === 'strike' || e.phase === 'release' || e.phase === 'volley') && e.moveId) {
+    if (effectsOn && !disciplineNormal && e.kind!=='awakening' && e.actorId === 'player' && e.type === 'action' && (e.phase === 'strike' || e.phase === 'release' || e.phase === 'volley') && e.moveId &&
+        !weaponMove(e.moveId)&&(!advancedWeapon(e.moveId)||e.kind==='air-plunge-combo'||e.kind==='body-grab')) {
       const beat = Number(e.data?.beat ?? 0);
       const caster=(e.actorClass==='mage'||e.actorClass==='elementalist');
-      const spec = caster || e.kind === 'beam' || e.moveId === 'boss_execute' ? undefined : resolveTrailSpec(e.moveId, e.kind, e.element, beat);
+      const spec = caster || bluntWeapon || e.kind === 'beam' || e.moveId === 'boss_execute' ? undefined : resolveTrailSpec(e.moveId, e.kind, e.element, beat);
       if (caster&&e.moveId==='boss_execute'&&e.kind==='beam') {
         const tx=e.targetX??x+dir*88,ty=e.targetY??y,finale=e.data?.finale===true;
         this.dimmerAlpha=Math.max(this.dimmerAlpha,reducedFlash?.24:finale?.5:.37);
@@ -568,7 +572,7 @@ export class ImpactVfxPool {
         this.spawnSparks(x,y,6,dir,reducedFlash?9:23,hue,0xffe0a0);
       }else if(caster&&e.kind==='steerable-chain'){
         this.spawnRing(x,y,105,e.element==='frost'?0x7ce6ff:0xbbacff,.24,false);
-      }else if(e.kind==='steerable-chain'){
+      }else if(!bluntWeapon&&e.kind==='steerable-chain'){
         this.spawnSlice(x+dir*96,py-51,dir*(beat%2?8:-8),267,16,0xded1ff,.19);
       }else if (spec) {
         this.spawnTrail(x, y, z, dir, spec);
@@ -639,33 +643,13 @@ export class ImpactVfxPool {
         this.spawnSparks(x, y, 42, dir, reducedFlash ? 12 : 28, glow, edge);
       } else if (e.phase === 'volley') {
         this.dimmerAlpha = Math.max(this.dimmerAlpha, reducedFlash ? 0.24 : 0.46);
-        const beat = Number(e.data?.beat ?? 0);
-        const angles = [-32, 26, -58, 44];
-        if((e.actorClass==='mage'||e.actorClass==='elementalist')){
-          const hue=e.element==='fire'?0xff9555:e.element==='frost'?0x80d9ff:0xc8afff;
-          this.spawnFlare(x+Math.sin(beat*2.4)*68,py-70+Math.cos(beat*2.4)*36,84,hue,.19,beat*34);
-         }else if(blunt){
-          this.spawnSparks(x,y,12,dir,reducedFlash?5:13,edge,core);
-        }else this.spawnSlice(
-          x + ((beat % 2 === 0 ? 1 : -1) * 48),
-          py - 72 + ((beat % 3) - 1) * 24,
-          angles[beat % angles.length],
-          paintProfessionCast ? 310 : 380,
-          paintProfessionCast ? 20 : 26,
-          beat % 2 === 0 ? edge : glow,
-          0.26
-        );
-        this.spawnRing(x, y, 260, glow, 0.34, false);
+        // StrikeTrails owns the moving weapon. Let the floor take the
+        // secondary impact without laying a second cross over the face.
+        if(blunt)this.spawnSparks(x,y,12,dir,reducedFlash?5:13,edge,core);
       } else if (e.phase === 'finisher') {
         this.dimmerAlpha = reducedFlash ? 0.20 : 0.46;
-        if((e.actorClass==='mage'||e.actorClass==='elementalist')){
-          this.spawnFlare(x,py-84,144,0x9befff,.28,0,true);
-        }else if(!blunt){
-          this.spawnSlice(x, py - 78, -22, 428, 27, edge, 0.38);
-          this.spawnSlice(x, py - 78, 28, 395, 22, glow, 0.36);
-        }
-        this.spawnRing(x, y, 400, edge, 0.54, true);
-        this.spawnFracture(x, y, 300, edge);
+        this.spawnRing(x, y, Math.min(400,e.radius??400), edge, 0.54, true);
+        if(blunt)this.spawnFracture(x, y, 300, edge);
         this.spawnSparks(x, y, 58, dir, reducedFlash ? 20 : 48, edge, glow);
       }
     }
@@ -682,12 +666,14 @@ export class ImpactVfxPool {
       const fromPlayer = e.actorId === 'player';
 
       const isSecondary = e.data?.secondary === true;
+      const awakening = fromPlayer && (e.data?.awakeningBeat!==undefined||e.moveId==='ultimate_final');
       const isCounter = e.data?.counterHit === true;
       if (effectsOn) {
         const matKey = blocked ? 'metal' : String(e.data?.material ?? 'flesh');
         const [matA, matB] = MATERIAL_COLORS[matKey] ?? [0x38e8ff, 0xffffff];
-        const shield = fromPlayer && !!e.shieldStroke && e.shieldStroke !== 'fist';
-        const primary = blocked ? 0x93c5fd : shield ? 0xffb51e : broken ? 0xfb923c : isCounter ? 0xff7b3b : isCrit ? 0xfde047 : e.element === 'fire' ? 0xf97316 : e.element === 'lightning' ? 0xc084fc : e.element === 'frost' || e.element === 'ice' ? 0x38e8ff : (e.actorClass==='mage'||e.actorClass==='elementalist')?0xd0afff:matA;
+        const advanced=fromPlayer&&(advancedWeapon(e.moveId)||weaponMove(e.moveId));
+        const shield = fromPlayer && (!!e.shieldStroke && e.shieldStroke !== 'fist'||advanced&&e.actorClass==='guardian');
+        const primary = blocked ? 0x93c5fd : awakening ? JOB_PALETTE[e.actorClass??'swordsman'][0] : shield ? 0xffb51e : broken ? 0xfb923c : isCounter ? 0xff7b3b : isCrit ? 0xfde047 : e.element === 'fire' ? 0xf97316 : e.element === 'lightning' ? 0xc084fc : e.element === 'frost' || e.element === 'ice' ? 0x38e8ff : (e.actorClass==='mage'||e.actorClass==='elementalist')?0xd0afff:matA;
         const secondary = blocked ? 0xffffff : broken || isCrit ? 0xfef08a : matB;
 
         const baseCount = isSecondary ? 6 : isFinisher ? 26 : isHeavy || isCrit || isCounter ? 17 : 12;
@@ -696,18 +682,21 @@ export class ImpactVfxPool {
 
         const moveAngle = (SLICE_ANGLES[lessonSource(e.moveId ?? '')] ?? -28) * dir;
         const scaleMult = isSecondary ? 0.62 : 1;
+        // The low return of the flail shares the same visual space as
+        // the enemy's body. Keep break sparks and the outer ground ring.
+        const reel=fromPlayer&&e.moveId==='priest_normal_2';
         const flareRadius = Math.max(
           38 * scaleMult,
           (feel?.sparkPx ? feel.sparkPx * (isHeavy || isCrit || isCounter ? 0.56 : 0.44) : isFinisher ? 96 : isHeavy || isCounter || isCrit ? 70 : 44) * scaleMult * (reducedFlash ? 0.72 : 1)
         );
         this.spawnFlare(
-          x, py, shield ? Math.min(64,flareRadius) : flareRadius, primary,
+          x, py, awakening ? Math.min(isSecondary?24:48,flareRadius) : shield ? Math.min(64,flareRadius) : advanced ? Math.min(isSecondary?29:55,flareRadius) : reel ? Math.min(38,flareRadius) : flareRadius, primary,
           isFinisher ? 0.17 : isHeavy || isCrit || isCounter ? 0.14 : 0.12,
           moveAngle
         );
 
-        const bluntNormal = (e.actorClass==='guardian'||e.actorClass==='priest')&&(isFinisher||!!e.data?.rush)||!!e.shieldStroke || !!e.moveId?.startsWith('priest_normal_');
-        if ((fromPlayer || isHeavy) && !bluntNormal && (e.actorClass!=='mage'&&e.actorClass!=='elementalist')) {
+        const bluntNormal = bluntWeapon&&(isFinisher||!!e.data?.rush)||!!e.shieldStroke || !!e.moveId?.startsWith('priest_normal_');
+        if (!awakening && !advanced && (fromPlayer || isHeavy) && !bluntWeapon && !bluntNormal && (e.actorClass!=='mage'&&e.actorClass!=='elementalist')) {
           this.spawnSlice(
             x, py, moveAngle,
             (isFinisher ? 245 : isHeavy || isCounter || isCrit ? 185 : 132) * scaleMult,
@@ -721,7 +710,7 @@ export class ImpactVfxPool {
         }
 
         const isRecastHit = typeof e.moveId === 'string' && e.moveId.endsWith('_recast');
-        if ((!isRecastHit || broken) && (broken || isCounter || isCrit || feelKey === 'slam' || feelKey === 'finisher' || feelKey === 'ultimate' || (bluntNormal && isHeavy)) && !isSecondary) {
+        if (!awakening && (!isRecastHit || broken) && (broken || isCounter || isCrit || feelKey === 'slam' || feelKey === 'finisher' || feelKey === 'ultimate' || (bluntNormal && isHeavy)) && !isSecondary) {
           const groundY = e.targetY ?? y;
           this.spawnRing(x, groundY, broken ? 215 : feelKey === 'finisher' || feelKey === 'ultimate' ? 190 : 142, primary, 0.36, broken || isFinisher);
           if (feelKey === 'slam' || feelKey === 'finisher' || broken) {
@@ -737,7 +726,9 @@ export class ImpactVfxPool {
         // Let the weapon and the contact stay visible. Keep the text fan
         // below the HUD on high launches and shift it toward the foe.
         const bounds=this.scene.cameras?.main?.worldView;
-        const labelX=bounds?Math.min(bounds.right-74,Math.max(bounds.left+74,x+dir*32)):x+dir*32;
+        // Leave the space directly above the launcher free for the pursuit.
+        const labelBase=x+dir*(e.moveId==='paladin_signature'?146:32);
+        const labelX=bounds?Math.min(bounds.right-74,Math.max(bounds.left+74,labelBase)):labelBase;
         const labelY=Math.max(185,Math.min(py-58,y-146));
         this.spawnDamageText(e, labelX, labelY, dir, broken, isCrit, blocked);
         const tag = e.data?.shatter ? '碎冰' : e.data?.buildup === 'fire' ? '烈焚'

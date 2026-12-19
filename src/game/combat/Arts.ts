@@ -1,4 +1,6 @@
 import {isLesson} from '../../data/lessons';
+import {isSignatureArt} from '../../data/signatureArts';
+import {signatureMotion} from './SignatureArts';
 import type {ActorViewState,PlayerLoadout,SkillDefinition,Vec3,ZoneViewState} from '../../shared/types';
 import {professionSkillTiming, PROFESSION_RULES} from '../../data/professions';
 import {isBodyArt} from '../../data/advancedArts';
@@ -12,6 +14,9 @@ import {activeEnd,castMotion,clamp,forms,rootAt,type Motion} from './motions';
 import {direction,foot,palettes,type Action,type Arena,type Hit} from './model';
 import {GROUND_DEPTH_SCALE,radialContactRadius} from './groundGeometry';
 
+// A thrown shield and a remote sun seal keep the caster's feet planted.
+// The hammer and explicitly authored jump lessons take the hero to the mark.
+const leapsToMark=(s:SkillDefinition)=>s.effect==='meteor'&&s.classId==='swordsman'&&s.id!=='guardian_drop';
 const ashFuel=new WeakMap<ZoneViewState,{left:number;spent:boolean}>();
 
 export function passive(book:PlayerLoadout,effect:string):number{
@@ -22,6 +27,7 @@ export function passive(book:PlayerLoadout,effect:string):number{
 // The opening dash locks one real lane on its paid edge, not a target lock.
 export const ashStepLane=(id:string,z:number,x:number,y:number)=>id==='ashen_step'&&z===0&&!x?Math.sign(y):0;
 export function skillMotion(s:SkillDefinition,book:PlayerLoadout,air:boolean,cutLane=0):Motion{
+  if(isSignatureArt(s.id))return signatureMotion(s);
   const authored=book.profession?professionSkillTiming(s.id):undefined;
   if(s.ultimate)return castMotion(s.id,s.name,...(authored??[.10,1.1,.20] as const));
   const haste=1-clamp(passive(book,'castHaste'),0,.40);
@@ -39,7 +45,12 @@ export function skillMotion(s:SkillDefinition,book:PlayerLoadout,air:boolean,cut
   if(effect==='slash'||effect==='launch'||effect==='thrust'){
     m.blade=effect==='launch'?'rise':effect==='thrust'?'thrust':'cut';m.travel=s.distance??(effect==='launch'?18:26);
     m.waveHeight=s.waveHeight;
-    if(effect==='thrust'){m.reach=s.waveHeight?m.reach:122;m.active=.25;}
+    if(effect==='thrust'){
+      m.reach=s.waveHeight?m.reach:122;m.active=.25;
+      // Long advancing lessons keep the thrust live during the lunge.
+      // Otherwise the default 82% windup step puts the blade past a guard.
+      if(isLesson(id)&&m.travel>30)m.preTravel=18/m.travel;
+    }
     m.launch=s.launch;m.knock=58;
   }
   if(effect==='dash'){
@@ -49,7 +60,7 @@ export function skillMotion(s:SkillDefinition,book:PlayerLoadout,air:boolean,cut
     m.startup=.06;m.active=.245;m.recovery=.13;m.travel=s.distance??252;
     if(cutLane&&id==='ashen_step'){m.travel=Math.min(m.travel,192);m.name='斜掠步';}
   }
-  if(effect==='spin'){m.startup=.08;m.active=(s.duration??.85)-m.startup;m.recovery=.12;}
+  if(effect==='spin'){m.startup=.08;m.recovery=.12;}
   if(effect==='counter'){m.startup=.045;m.active=s.duration??.9;m.recovery=.17;}
   if(effect==='beam'){m.startup=.30;m.active=.16;}
   // The conductor is a quick, committed lane shot. Reading the primed target
@@ -58,12 +69,27 @@ export function skillMotion(s:SkillDefinition,book:PlayerLoadout,air:boolean,cut
   if(id==='spark_chain'){m.startup=.145;m.active=.105;m.recovery=.145;}
   if(book.profession==='guardian'&&m.blade)m.contact='shield';
   if(book.profession==='priest'&&m.blade)m.contact='hammer';
+  if(s.artKey==='guardian_crush'&&effect==='launch'&&s.style==='plain'){
+    m.preTravel=0;m.waveHeight=94;
+  }
   if(s.style==='dive'||effect==='plunge'||effect==='profession-quake')m.landing=air;
   if(authored)[m.startup,m.active,m.recovery]=authored;
+  // A lesson can turn a short cast into a sustained body spin. Its source
+  // recovery must not cut off the last strike (一轮寒 inherited 暗刃重莲).
+  if(effect==='spin')m.active=Math.max(m.active,(s.duration??.85)-m.startup);
+  if(leapsToMark(s))m.active=Math.max(m.active,(s.delay??.55)+.04);
+  if(id==='assassin_cross')m.blade=undefined; // Both edges travel independently of the hand.
+
   if(!air&&book.profession){
     // Root motion precedes weapon sampling. A shield stays planted while bracing.
     if(id==='paladin_rise')m.travel=60;
     if(id==='assassin_rise')m.travel=78;
+    if(id==='assassin_lotus'){
+      m.travel=83;m.preTravel=1;
+      // The paired blades keep cutting until the closing cross. Input
+      // cancels stay available on contact and defensive cancels on release.
+      m.active=(s.interval??.105)*((s.hits??6)-1)+.048;
+    }
     if(id==='priest_quake'||id==='guardian_fault')m.travel=43;
     if(id==='priest_spin')m.travel=86;
     if(id==='paladin_flame')m.travel=24;
@@ -159,7 +185,9 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
   if(effect==='counter'){p.statuses.guard=s.duration??.9;p.statuses.counter=hit.amount;return;}
   if(effect==='blink'){
     const dy=a.chargeY,dx=a.chargeX||(!dy?dir:0),norm=Math.hypot(dx,dy)||1,dist=s.distance??200;
-    p.x=clamp(p.x+dist*dx/norm,42,arena.width-42);p.y=clamp(p.y+dist*.72*dy/norm,332,566);
+    const arc=a.follow?.kind==='frost-arc'?a.follow.point:undefined;
+    p.x=clamp(arc?.x??p.x+dist*dx/norm,42,arena.width-42);
+    p.y=clamp(arc?.y??p.y+dist*.72*dy/norm,332,566);
     p.invulnerable=Math.max(p.invulnerable,s.invulnerable??.20);
     arena.emit('action',{...pos,actorId:p.uid,moveId:s.id,phase:'blink',targetX:p.x,targetY:p.y,element,
       ...(s.id==='rime_step'?{kind:'frost-step',radius:r,duration:.26,dir,data:{targetZ:p.z}}:{})});
@@ -280,8 +308,14 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
       target=fx.nearest(p,range,PROFESSION_RULES.elementalist.aimDepth,p,dir,e=>
         (e.x-p.x)*dir>=0&&(e.x-origin.x)*dir+shotGroundExtents(e,radius).x>=0);
     }
-    const focus=staff&&target?{x:target.x,y:target.y,z:target.z+Math.max(PROFESSION_RULES.elementalist.minimumAimZ,
+    const turn=a.follow?.kind==='turn-fan'?a.follow.point:undefined;
+    const focus=turn?{...turn,z:turn.z+48}:staff&&target?{x:target.x,y:target.y,z:target.z+Math.max(PROFESSION_RULES.elementalist.minimumAimZ,
       body(target).height*PROFESSION_RULES.elementalist.torsoRatio)}:undefined;
+    if(s.artKey==='reed_wave'&&effect==='wave'&&n>1){
+      // Split from the sword hand so a close target intersects every wing.
+      const hand=bladeSample(s.artKey,0),grip=toWorld({x:hand.handX,z:hand.handZ});
+      projectileRange+=(origin.x-grip.x)*dir;origin=grip;
+    }
     if(s.id==='reed_wave'&&a.chargeY&&!a.chargeX){
       // A deliberate depth chord bends this one cut toward the next lane,
       // not toward a selected enemy. The long straight art keeps pierce,
@@ -367,6 +401,11 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
       }
     }
     const wingContacts=s.id==='glacier_fan'?new WeakMap<ActorViewState,number>():undefined;
+    const frostFan=s.id==='aux_brazier_fan'&&a.chargeX===dir&&p.statuses.ward>0&&p.statuses.wardTime>0&&
+      fx.zones.some(z=>z.owner===p.uid&&z.sourceMove==='aux_frost_shell'&&z.life>0);
+    const spread=(s.spread??.15)*(frostFan?.46:1);
+    if(frostFan)arena.emit('action',{...origin,actorId:p.uid,moveId:s.id,phase:'class-link',kind:'frost-fan',
+      text:'霜幕束焰',dir,targetX:origin.x+dir*range,targetY:origin.y});
     for(let i=0;i<n;i++){
       const col=i-(n-1)/2;
       const shotHit={...hit,amount:hit.amount/n,poise:hit.poise/n};
@@ -466,7 +505,7 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
       const flightSpeed=s.returning&&n===2&&i===1?speed*.76:speed;
       fx.shoot({kind:chain?'hook':s.id==='ember_lance'?'lance':effect,origin,face:dir,speed:flightSpeed,range:projectileRange,
         radius,pierce:Number(s.pierce??1),target,...(focus?{aim:focus,pitchToAim:true as const}:{}),
-        cruiseZ:focus?focus.z:target?undefined:pos.z+(effect==='wave'?50:60),spread:Math.tan(col*(s.spread??.15))*flightSpeed,
+        cruiseZ:focus?focus.z:target?undefined:pos.z+(effect==='wave'?50:60),spread:Math.tan(col*spread)*flightSpeed,
         splash:s.splash,returning:s.returning,color,hit:shotHit,alreadyHit:edgeContact});
     }return;
   }
@@ -481,7 +520,7 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
         if(target&&s.id==='sword_recall'){from={x:target.x+dir*102,y:target.y+15,z:target.z+86};face=direction(-dir);}
         fx.shoot({kind:'blades',origin:from,face,speed:s.speed??690,range:range+100,radius:10,target,homing:true,
           returning:s.id!=='needle_rain',recallOnly:s.id==='swallow_blades',hit:{...hit,amount:hit.amount/n*(s.id==='sword_recall'?.64:1),
-            poise:hit.poise/n,onHit:e=>{a.hit=true;if(!e.boss&&s.pull)e.vx=clamp((p.x+dir*58-e.x)*3,-240,240);}}});
+            poise:hit.poise/n,onHit:()=>{a.hit=true;}}});
       }});return;
   }
   if(effect==='chain'){
@@ -581,8 +620,11 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
   if(effect==='beam'){
     const start=emitter(),count=Math.max(n,1),interval=.07;
     const endX=clamp(start.x+dir*range,18,arena.width-18),length=Math.abs(endX-start.x),depth=(s.width??40)*.62;
-    fx.zone({...stamp,kind:'beam',x:start.x,y:start.y,originZ:start.z,radius:length,width:length,depth,endX,endY:start.y,
-      delay:0,duration:interval*count+.05,count,interval,pulse:()=>fx.beam(start,dir,length,depth,{...hit,amount:hit.amount/count,poise:hit.poise/count},0)});return;
+    // A close body can stand between the hand and the staff tip.
+    // Freeze both endpoints at release, including for delayed pulses.
+    const rear=isLesson(s.id)?Math.max(0,(start.x-p.x)*dir-18):0;
+    fx.zone({...stamp,kind:'beam',beamRear:rear||undefined,x:start.x,y:start.y,originZ:start.z,radius:length,width:length,depth,endX,endY:start.y,
+      delay:0,duration:interval*count+.05,count,interval,pulse:()=>fx.beam(start,dir,length,depth,{...hit,amount:hit.amount/count,poise:hit.poise/count},0,start.y,rear)});return;
   }
   if(s.id==='grave_dive'){
     const outer=a.motion.landing?r:Math.round(r*.66),core=Math.round(outer*.39),spent=new Set<string>();
@@ -654,35 +696,53 @@ export function releaseArt(arena:Arena,fx:Effects,a:Action,book:PlayerLoadout):v
     }
   }
   const fuel=s.id==='ash_carpet'?{left:n,spent:false}:undefined;
-  const duration=Math.max(delay+.14,s.duration??delay+.20),interval=s.interval??(n>1?(duration-delay-.075)/(n-1):duration);
+  const length=Math.max(delay+.14,s.duration??delay+.20),interval=s.interval??(n>1?(length-delay-.075)/(n-1):length);
+  // An explicit cadence must fit its last impact. In particular the third
+  // fireball lands at .87s, just after the nominal .83s presentation.
+  const duration=meteor?Math.max(length,delay+(n-1)*interval+.04):length;
   const areaKind=s.style==='dive'?'plunge':s.style==='rupture'?'rupture':meteor?'meteor':effect;
-  const meleeLeap=meteor&&book.classId!=='mage';
-  if(meleeLeap){
-    p.z=Math.max(p.z,22);
-    p.vz=Math.max(p.vz,430);
-    p.statuses.armor=Math.max(p.statuses.armor||0,delay+.14);
-  }
-  const leapStartX=p.x,leapStartY=p.y;
-  let leapElapsed=0;
+  const leap=leapsToMark(s)&&delay>0;
+  const lift=a.follow?.kind==='hook-lift';
+  const fury=s.id==='priest_spin'&&p.statuses.professionFury>0;
+  if(fury)arena.emit('action',{...pos,actorId:p.uid,moveId:s.id,phase:'class-link',kind:'fury-wheel',
+    text:'血誓卷锤',dir,radius:r,targetX:pos.x+dir*a.motion.travel,targetY:pos.y});
+  let arrived=false;
+  if(meteor&&book.classId==='swordsman')p.statuses.armor=Math.max(p.statuses.armor||0,delay+.14);
   const zone=fx.zone({...stamp,kind:areaKind,...(s.id==='hearth_pillar'?{ignitionFrom:emitter()}:{}),painting:s.style==='shadow-echo'?'assassin-echo':undefined,x:center.x,y:center.y,radius:r,depth:r*.60,delay,duration,count:n,interval,
-    cancel:spin?()=>p.action?.id!==s.id:fuel?()=>fuel.spent:undefined,
-    every:dt=>{
-      if(meleeLeap&&delay>0&&leapElapsed<delay&&!p.dead){
-        leapElapsed=Math.min(delay,leapElapsed+dt);
-        const t=leapElapsed/delay;
-        p.x=clamp(leapStartX+(center.x-dir*22-leapStartX)*t,42,arena.width-42);
-        p.y=clamp(leapStartY+(center.y-leapStartY)*t,332,566);
-        p.z=Math.sin(t*Math.PI)*138;
-        p.vz=t<.5?320:-460;
+    cancel:spin?()=>p.action?.id!==s.id:fuel?()=>fuel.spent:leap?()=>!arrived&&(p.dead||p.stagger>0||p.action?.id!==s.id):undefined,
+    // Commit only to the paid position. Travel finishes BEFORE the first
+    // pulse; its later aftershocks can never drag a follow-up back there.
+    approach:leap?u=>{
+      const t=u*u*(3-2*u),advance=Math.max(0,(center.x-pos.x)*dir-60);
+      p.x=clamp(pos.x+dir*advance*t,42,arena.width-42);
+      p.y=clamp(pos.y+(center.y-pos.y)*t,332,566);
+      p.z=pos.z*(1-t)+u*(1-u)*552;
+      p.vz=0;
+      if(u===1){
+        arrived=true;
+        p.statuses.land=.105;p.statuses.bodySlam=.14;
+        arena.emit('land',{...foot(p),actorId:p.uid,moveId:s.id,dir});
       }
+    }:undefined,
+    every:dt=>{
       if(spin){zone.x=p.x;zone.y=p.y;}
+      if(fury&&p.statuses.professionFury>0&&zone.progress*duration<interval*(n-1)){
+        for(const e of arena.enemies){
+          if(e.dead||e.boss||e.elite||e.statuses.anchor||e.invulnerable>0||e.z>90)continue;
+          const distance=laneDistance(e,zone);
+          if(distance>r||distance<=68)continue;
+          const drag=Math.min(210*dt,distance-68)/distance;
+          e.x+=(zone.x-e.x)*drag;e.y+=(zone.y-e.y)*drag;
+        }
+      }
       if(vortex){const pull=(s.pull??92)*dt;for(const e of arena.enemies){if(e.dead||e.boss||laneDistance(e,zone)>r+12)continue;
         e.x+=clamp(zone.x-e.x,-pull,pull);e.y+=clamp(zone.y-e.y,-pull*.70,pull*.70);}}
     },
     pulse:beat=>{
       if(fuel)fuel.left=n-beat;
       fx.radial(zone.x,zone.y,r,meteor||effect==='pillar'?285:155,{...hit,amount:hit.amount/n,
-        poise:hit.poise/n,launch:s.launch||(s.style==='rupture'?115:0),slam:a.motion.landing,knock:vortex?0:spin&&beat<n?8:spin?175:95});
+        poise:hit.poise/n,launch:lift?315:s.launch||(s.style==='rupture'?115:0),
+        slam:a.motion.landing,knock:lift?7:vortex?0:spin&&beat<n?8:spin?175:95});
     }});
   if(fuel)ashFuel.set(zone,fuel);
 }

@@ -3,6 +3,8 @@ import {regionalFrame} from './regionalFrames';
 import {graphGesture} from './graphGesture';
 import {VAULT_AFFIXES} from '../../data/vaultEnemies';
 import {lessonSource} from '../../data/lessons';
+import {isBodyArt} from '../../data/advancedArts';
+import {isSignatureArt} from '../../data/signatureArts';
 import {paintFootShade} from './stageDepth';
 import {actorBodyOpacity,feelOf} from '../feel/impactPresentation';
 import {hitFeelRules,type HitFeel} from '../feel/hitFeel';
@@ -10,7 +12,7 @@ import Phaser from 'phaser';
 import {setChangedDepth} from '../rendering/actorDepth';
 import type { ActionView, ActorViewState, CombatEvent, Direction } from '../../shared/types';
 import { coversPlayer, type BodySample } from './occlusion';
-import { curatedPose,curatedProgressPose,rigSheets,type Point } from './rigSheets';
+import { advancedSwordPose,curatedPose,curatedProgressPose,rigSheets,type Point } from './rigSheets';
 import { painted, type FrameModel } from './frameModel';
 import {isSwordTrimPage,resolveDisplayFrame} from './swordTrim';
 import {bindSwordTrimRaster} from './swordTrimRaster';
@@ -23,18 +25,28 @@ import {SwordSkyBreakLandingLink} from './skyBreakLandingLink';
 import { frostStepLanding, IceMirrorBody, mageClip, MAGE_HEIGHT, samplePaintedMage, sparkChainLinked, type FrostStepLanding } from './mageRig';
 import { sampleTownSword } from './townSword';
 import {EMPTY_GUARDIAN,VAULT_ACTORS,VAULT_BOSS_POSES,VAULT_ENEMY_ROLES,VAULT_MOVEMENT,emptyGuardianFrame,professionPoseMotion,vaultFrame,vaultRunSupport} from './vaultArt';
-import {professionContactFrames,skillVaultFrame} from './skillVaultArt';
+import {paintedFacing,professionContactFrames,skillVaultFrame} from './skillVaultArt';
 import {WAVE_ENTER_SECONDS} from '../combat/encounterFlow';
 
 const clamp = (v:number, min=0, max=1) => Math.max(min,Math.min(max,v));
 const outlineOffsets=[[1,0],[-1,0],[0,1],[0,-1]] as const;
 // Lean, follow-through and compression of the six authored ground strokes.
 const groundBody:Record<string, readonly [number,number,number]>={
+  // Heel load, forward transfer, and compression. The same action
+  // clock holds the contact stance for the entire impact stop.
+  guardian_normal_1:[-.073,.083,.047],guardian_normal_2:[.051,-.039,.065],
+  guardian_normal_3:[.083,-.051,.027],guardian_normal_4:[-.115,.096,.092],
+  assassin_normal_1:[-.061,.064,.035],assassin_normal_2:[-.026,.087,.056],
+  assassin_normal_3:[.061,-.038,.023],assassin_normal_4:[-.068,.067,.048],
+  assassin_normal_5:[.074,-.064,.039],assassin_backstab:[-.08,.073,.067],
+  priest_normal_1:[-.093,.084,.052],priest_normal_2:[.072,-.038,.041],
+  priest_normal_3:[.093,-.045,.027],priest_normal_4:[-.131,.101,.084],
   ground_1:[-.075,.055,.047],ground_2:[.082,-.067,.045],ground_3:[-.052,.044,.081],
   ground_4:[.094,-.093,.058],ground_5:[-.093,.083,.052],ground_6:[-.134,.102,.085],
 };
 const lightOutlineOffsets=[[1,1],[-1,-1]] as const;
 const awakeningCuts=['ground_2','ground_4','air_2','air_3','sword_heavy'];
+const crossingCuts=['ground_1','ground_5','ground_2','air_1','ground_6'];
 const GHOST_MOVES=new Set([
   'oath_wake','falling_sun',
   'dodge','ashen_step','sword_lunge','sky_break','moon_thrust','grave_dive','sword_comet',
@@ -134,7 +146,7 @@ export class ActorView{
   private paintedFlex=1;
   private previousX:number;
   private previousY:number;
-  private hit?:{age:number;dir:number;feel:HitFeel;body?:boolean;read:ReturnType<typeof receivedImpact>};
+  private hit?:{age:number;dir:number;feel:HitFeel;body?:boolean;reel?:boolean;read:ReturnType<typeof receivedImpact>};
   private playerRecoil=0;
   private playerRecoilHeavy=false;
   private tucked=false;
@@ -229,7 +241,7 @@ export class ActorView{
         // Keep the body readable on a shield, chain head or short trained weapon
         // impact; the local contact flash owns the color, not a flat white fill.
         const body=e.data?.bodyArt===true||e.data?.rush===true||e.data?.awakeningBeat!==undefined||!!e.shieldStroke||e.actorId==='player'&&!!e.moveId&&!!professionContactFrames(e.moveId);
-        if(feel)this.hit={age:0,dir:e.dir??1,feel,body,read:receivedImpact(feel,e.data?.impact,e.data?.earnedBreak===true)};
+        if(feel)this.hit={age:0,dir:e.dir??1,feel,body,reel:e.moveId==='priest_normal_2',read:receivedImpact(feel,e.data?.impact,e.data?.earnedBreak===true)};
       }
       if(a.team==='player'&&e.actorId===a.uid){
         const directMelee=e.bladeSweep||(e.shieldStroke&&e.shieldStroke!=='fist')||e.data?.bodyArt===true||
@@ -315,13 +327,13 @@ export class ActorView{
         const handoff=presentationAge<=0?(this.swordSettlement.sample(source)??this.cinderCommitment.sample(source)):undefined;
         const tick=a.action?.awakeningTick;
         const index=tick===undefined?-1:tick<36?0:tick<47?1:tick<58?2:tick<68?3:4;
-        const v3=tick!==undefined&&tick>=18?curatedProgressPose('hero_sword',awakeningCuts[index],
+        const v3=tick!==undefined&&tick>=18?curatedProgressPose('hero_sword',(sword?.id.endsWith('_ult2')?crossingCuts:awakeningCuts)[index],
           clamp(.48+(tick-[30,41,52,63,72][index])/(index===4?23:11)),a.z>0):
           (a.dead||a.pose==='knockdown')&&a.poseTime>=.28?
           curatedProgressPose('hero_sword','knockdown',(a.poseTime-.28)/.18,a.z>0):
           a.pose==='hurt'?curatedProgressPose('hero_sword',a.statuses.heavyRecoil>0?'hurt_high':'hurt_low',a.poseTime/.24,a.z>0):
           a.action?.id==='sword_charge'?curatedProgressPose('hero_sword','sword_charge',a.action.elapsed/1.10,a.z>0):
-          a.action&&a.stagger<=0?curatedPose('hero_sword',a.action,a.z>0):undefined;
+          a.action&&a.stagger<=0?advancedSwordPose(a)??curatedPose('hero_sword',a.action,a.z>0):undefined;
         const selected=v3&&this.scene.textures.exists(v3.sheet.key)?v3:undefined;
         m=handoff??landing??painted(town?.pose??selected??sampleSword(a,this.stride,hookProgress,this.linkedSwordLead),SWORD_HEIGHT);
         if(selected&&!town&&!handoff&&!landing)this.clip='v3_'+selected.sheet.id;
@@ -344,7 +356,7 @@ export class ActorView{
         this.clip='v3_'+v3.sheet.id;m=painted(v3,original.layout[4]*original.scale);
       }else m=original;
     }
-    const dir=a.action?.dir??a.dir,mirror=dir*m.facing<0,sign=mirror?-1:1;
+    const dir=paintedFacing(a),mirror=dir*m.facing<0,sign=mirror?-1:1;
     const [w,h]=m.layout,[ax,ay]=m.origin,k=m.scale;
     const display=resolveDisplayFrame(this.scene,m.key,m.frame);
     if(this.sprite.texture.key!==display.key)this.sprite.setTexture(display.key,display.frame);
@@ -385,7 +397,7 @@ export class ActorView{
     const weak=this.scene.registry.get('ash:reducedFlash')===true;
     let sx=1,sy=1,turn=0,jiggle=0,jiggleY=0;
     const art=a.action&&a.team==='player'?lessonSource(a.action.id):undefined;
-    const stroke=art&&!a.dead?groundBody[art]:undefined;
+    const stroke=art&&!a.dead&&a.action?.shieldStroke!=='fist'?groundBody[art]:undefined;
     if(stroke&&a.action){
       const act=a.action,[lean,cut,weight]=stroke;
       if(act.phase==='startup'){
@@ -500,7 +512,78 @@ export class ActorView{
     if(beat){jiggle+=beat.x;jiggleY+=beat.y;}
     if(a.team==='player'&&a.action){
       const k=a.action.kind;
-      if(k==='dash'&&(art==='guardian_ram'||art==='priest_shoulder')){
+      const tick=a.action.awakeningTick;
+      if(tick!==undefined){
+        // The drawn preparation precedes the hit. Contact and recovery use
+        // the same fixed-step clock as the weapon, including its hit-stop.
+        const next=tick<=30?30:tick<=41?41:tick<=52?52:tick<=63?63:72;
+        const load=clamp((tick-9)/8)*clamp((26-tick)/7);
+        const brace=clamp((tick-next+6)/6)*clamp((77-tick)/5);
+        const lean=a.profession==='guardian'?.145:a.profession==='priest'?.122:
+          a.profession==='assassin'?.184:a.classId==='mage'?-.064:.093;
+        turn+=dir*(brace*lean-load*.119);
+        if(a.profession==='guardian'||a.profession==='priest'){
+          sy*=1-.058*load-.047*brace;
+          sx*=1+.039*load+.053*brace;
+        }else if(a.profession==='assassin'){
+          sy*=1-.086*brace;sx*=1+.074*brace;
+        }
+      }
+      const signature=isSignatureArt(a.action.id);
+      const braced=a.profession==='guardian'&&isBodyArt(k);
+      const hammerDrop=art==='priest_adv_3'&&a.action.id===art;
+      if(signature){
+        const t=a.action.elapsed,step=a.statuses.signatureStep||0;
+        const pulse=clamp((a.statuses.bodyBeat||0)/.096);
+        const press=clamp((a.statuses.bodySlam||0)/.15);
+        const draw=clamp(t/.11)*(1-clamp((t-.15)/.12));
+        switch(a.profession??a.classId){
+          case 'swordsman':
+            turn+=dir*((step?.066:-.072)*draw+.073*pulse);
+            sy*=1-.057*draw-.041*pulse;
+            break;
+          case 'guardian':
+            // The shield flies home on its own trajectory. The empty arm
+            // opens to catch it before the planted shoulder goes through.
+            turn+=dir*(a.statuses.shieldAway>0?-.065:.049*draw+.082*press);
+            sy*=1-.063*draw-.054*press;sx*=1+.048*press;
+            break;
+          case 'paladin':
+            turn+=dir*(step?-.082*Math.sin(Math.PI*clamp(t/.34))+.108*press:.058*draw-.11*pulse);
+            sy*=1-.088*press;
+            break;
+          case 'assassin':
+            turn+=dir*(step?-.073:.078)*pulse;
+            sy*=1-.086*draw;sx*=1+.044*pulse;
+            break;
+          case 'priest':
+            turn+=dir*(a.statuses.swingIndex===1?-.119:.088)*pulse;
+            sy*=1-.07*press;sx*=1+.052*press;
+            break;
+          // The staff and the palm are also the actual flight origin.
+          // Settle the pre-cast lean before the first release sample.
+          case 'mage':case 'elementalist':
+            if(t<.13&&!pulse)turn-=dir*.064*Math.sin(Math.PI*t/.13);
+            break;
+        }
+      }else if(braced){
+        // Roll the weight through the heel. The shield stays in front,
+        // even on the backswing between two consecutive rams.
+        const loading=a.pose==='charge'||a.pose==='guard';
+        const brace=loading?clamp(a.action.elapsed/.24):0;
+        const push=clamp(Math.max((a.statuses.bodyBeat||0)/.075,(a.statuses.counterFlash||0)/.18));
+        const strike=clamp((a.statuses.bodySlam||0)/.15);
+        const drive=art==='guardian_adv_3'?.055:art==='guardian_adv_1'&&!loading?.098:0;
+        const lift=k==='body-grab'&&a.action.elapsed>.107&&strike===0?-.053:0;
+        sy*=1-.046*brace-.048*push-.062*strike;
+        sx*=1+.019*brace+.043*push+.044*strike;
+        turn+=dir*(drive+lift+.037*brace+.064*push+.062*strike);
+      }else if(hammerDrop){
+        const press=clamp((a.statuses.bodyBeat||0)/.075);
+        const lift=clamp((a.poseTime-.049)/.064);
+        turn+=dir*(.086*press-.082*lift);
+        sy*=1-.071*press+.014*lift;sx*=1+.047*press;
+      }else if(k==='dash'&&(art==='guardian_ram'||art==='priest_shoulder')){
         const push=a.action.phase==='startup'?-Math.sin(Math.PI*a.action.elapsed/a.action.startup):a.action.phase==='active'?1:.23;
         turn+=dir*push*.19;sy*=1-Math.abs(push)*.07;sx*=1+Math.abs(push)*.045;
       }else if(art==='priest_quake'||art==='guardian_fault'){
@@ -530,14 +613,14 @@ export class ActorView{
         else if(a.profession==='assassin')turn+=dir*side*.084*beat;
         else turn+=dir*side*beat*(a.profession==='paladin'?.125:.083);
       }
-      if(a.statuses.bodySlam>0){sy*=.9;sx*=1.08;turn+=dir*.14;}
+      if(a.statuses.bodySlam>0&&!signature&&!braced&&!hammerDrop){sy*=.9;sx*=1.08;turn+=dir*.14;}
     }else if(a.statuses.ensnared>0)turn-=dir*Math.min(.72,a.z*.006);
     this.sprite.setPosition(x+jiggle,y+jiggleY-(1-entry)*12).setScale(k*sx*(.95+.05*entry),k*sy*(.90+.10*entry));
     const visualTurn=rotation+turn;
     if(this.spriteRotation!==visualTurn){this.sprite.setRotation(visualTurn);this.spriteRotation=visualTurn;}
     // Ink follows the final sprite (including mirrored lean and impact squash).
     // Keep authored sockets above immutable for physics, aim and diagnostics.
-    if(beat||stroke||a.action?.shieldStroke||a.action&&professionContactFrames(a.action.id)||a.statuses.ensnared>0||a.action?.kind==='charge'||a.action?.kind==='body-flurry'||a.action?.kind==='body-grab'||a.action?.kind==='hold-release'||art==='reed_wave'||art==='hearth_pillar'){
+    if(beat||a.team==='player'&&a.action||a.statuses.ensnared>0){
       const g=poses.get(this.scene)!.get(this.uid)!,cs=Math.cos(visualTurn),sn=Math.sin(visualTurn);
       const display=(point:Point):XY=>{
         const lx=sign*(point[0]-ax)*this.sprite.scaleX,ly=(point[1]-ay)*this.sprite.scaleY;
@@ -555,7 +638,7 @@ export class ActorView{
     let tintColor=-1,tintMode=Phaser.TintModes.MULTIPLY;
     if(shouldFlash&&!weak){
       // Keep the authored silhouettes and enemy tells legible through volleys.
-      const hard=impact.read!=='tap'&&impactAge<1/60;
+      const hard=!impact.reel&&impact.read!=='tap'&&impactAge<1/60;
       tintColor=hard?0xfff2de:impact.body?0xb2794f:0x88869b;
       tintMode=hard?Phaser.TintModes.FILL:Phaser.TintModes.SCREEN;
     }else if(afterGlint&&!weak){

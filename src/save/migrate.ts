@@ -1,4 +1,4 @@
-import {readPages} from '../domain/skillPages';
+import {readNumberPins,readPages} from '../domain/skillPages';
 import {currentLoadout} from '../domain/progression';
 import {findLesson} from '../data/learnable';
 import {DELVE_MODIFIERS} from '../data/endgame';
@@ -13,6 +13,8 @@ import {combatBalance} from '../data/combatBalance';
 import {HUNT_EDITION,storyRoute,unlockedHunt} from '../data/returnHunts';
 import {surveyAtDeparture,SURVEY_EDITION,withExpeditionSurvey} from '../data/expeditionSurvey';
 import {content} from '../data/content';
+import {frontier,frontierOpen} from '../data/frontiers';
+import {returnee} from '../data/returnees';
 import {freshState,initialBook,classIds,creditXP} from '../domain/progression';
 import type {CampaignState,Earnings,Expedition,MissionStatus,RunResult} from '../domain/types';
 import type {ClassId,CombatCheckpoint,Difficulty} from '../shared/types';
@@ -77,7 +79,12 @@ function readRun(st:CampaignState,data:Fields,legacy:boolean):Expedition|null{
   const delve=!legacy&&data.dungeon===VAULT_ID?readDelve(data.delve):null;
   const origin=str(data.origin);
   const rawDungeon=str(data.dungeon);
-  const base=rawDungeon===PROLOGUE_DUNGEON_ID?PROLOGUE_DUNGEON:content.dungeons[rawDungeon];
+  const site=frontier(rawDungeon);
+  if(site){
+    const required=content.towns[site.town].requires;
+    if(legacy||!frontierOpen(site,st)||required&&st.quests[required]!=='complete')return null;
+  }
+  const base=rawDungeon===PROLOGUE_DUNGEON_ID?PROLOGUE_DUNGEON:site??content.dungeons[rawDungeon];
   const hunt=!legacy&&base&&data.returnHuntEdition===HUNT_EDITION&&unlockedHunt(base.id,st)?HUNT_EDITION:undefined;
   const survey=!legacy&&!hunt&&base&&data.surveyEdition===SURVEY_EDITION&&surveyAtDeparture(base.id,obj(data.events))?SURVEY_EDITION:undefined;
   const d=delve?delveDungeon(delve,Object.hasOwn(content.towns,origin)?origin:st.town):base&&withExpeditionSurvey(storyRoute(base,hunt),survey);
@@ -87,19 +94,32 @@ function readRun(st:CampaignState,data:Fields,legacy:boolean):Expedition|null{
   if(path.at(-1)!==room.key)path.push(room.key);
   const kills:Record<string,string[]>={};
   for(const [key,value] of Object.entries(obj(data.slain)))if(d.rooms.some(r=>r.key===key))kills[key]=strings(value).map(slot=>legacy?key+'/'+slot:slot);
+  const events=truths(data.events);
+  if(returnee(d.id)){
+    // A restored branch must agree with the cleared encounter, not just a
+    // reward flag. Backtracking removes it from path but keeps the receipts.
+    for(const key of ['road','risk']){
+      const branch=d.rooms.find(r=>r.key===key),flag=key==='road'?'returnRoad':'frontierRisk';
+      const complete=branch&&branch.foes.every((_,i)=>kills[key]?.includes(key+'/mob'+i))&&
+        (!branch.escort||events.escorted)&&!branch.objects?.some(o=>!o.optional&&!events[o.id]);
+      if(!complete)delete events[flag];
+      else if(path.includes(key)&&room.key!==key)events[flag]=true;
+    }
+    if(events.returnRoad&&events.frontierRisk||room.chief&&!events.returnRoad&&!events.frontierRisk)return null;
+  }
   const roomEnemies:Expedition['roomEnemies']={};
   for(const [key,values] of Object.entries(obj(data.roomEnemies))){
     if(d.rooms.some(r=>r.key===key))roomEnemies[key]=checkpointEnemies(values).filter(e=>e.uid.startsWith(key+'/'));
   }
   const oldEarnings=earned(data.earned);if(legacy)oldEarnings.drops=totals(data.drops);
   return {...(hunt?{returnHuntEdition:hunt}:{}),...(survey?{surveyEdition:survey}:{}),...(delve?{delve}:{}),...(data.chapterWaves===true?{chapterWaves:true as const}:{}),...(data.chapterOneWaves===true?{chapterOneWaves:true as const}:{}),id:legacy?'legacy-'+integer(data.serial,1):str(data.id,'run-'+st.runCounter),dungeon:d.id,room:room.key,origin:d.town,difficulty:delve?delveDifficulty(delve.mode,difficulty(data.difficulty)):difficulty(data.difficulty),
-    entryLevel:integer(data.entryLevel??data.level,st.level),path,visited:delve?.mode==='endless'?[room.key]:[...new Set([...keep(data.visited),room.key])],slain:kills,roomEnemies,events:truths(data.events),
+    entryLevel:integer(data.entryLevel??data.level,st.level),path,visited:delve?.mode==='endless'?[room.key]:[...new Set([...keep(data.visited),room.key])],slain:kills,roomEnemies,events,
     escortX:typeof data.escortX==='number'?data.escortX:null,checkpoint:checkpoint(data.checkpoint,room.key,legacy),earned:oldEarnings,
     maxCombo:integer(data.maxCombo),damageTaken:num(data.damageTaken),seconds:num(data.seconds),
     ...(!legacy&&num(data.peakStyle)>0?{peakStyle:bounded(data.peakStyle,0,combatBalance.style.max,0)}:{})};
 }
 function readResult(st:CampaignState,data:Fields,legacy:boolean,death=false):RunResult{
-  const r=st.run!,rawD=r.dungeon===PROLOGUE_DUNGEON_ID?PROLOGUE_DUNGEON:content.dungeons[r.dungeon],d=r.delve?delveDungeon(r.delve,r.origin):withExpeditionSurvey(storyRoute(rawD,r.returnHuntEdition),r.surveyEdition),
+  const r=st.run!,rawD=r.dungeon===PROLOGUE_DUNGEON_ID?PROLOGUE_DUNGEON:frontier(r.dungeon)??content.dungeons[r.dungeon],d=r.delve?delveDungeon(r.delve,r.origin):withExpeditionSurvey(storyRoute(rawD,r.returnHuntEdition),r.surveyEdition),
     reason=death?'death':data.reason==='death'||data.reason==='retreat'?data.reason:r.delve?.mode==='endless'?'retreat':'victory';
   const endless=r.delve?.mode==='endless'?r.delve.wave:undefined;
   const delveScore=r.delve?.mode==='daily'&&reason==='victory'?scoreDelve({...r,kills:Object.values(r.slain).reduce((total,room)=>total+room.filter(uid=>!isDelveReserveId(uid)).length,0)}):undefined;
@@ -242,6 +262,9 @@ export function restoreCampaign(raw2:unknown,raw1:unknown):CampaignState|null{
     }
   }else if(Object.keys(rawRun).length){st.flags.recoveredRun=true;}
   if(legacy)st.flags.importedLegacy=true;
-  if(!legacy)readPages(st,o.skillPages,currentLoadout);
+  if(!legacy){
+    readPages(st,o.skillPages,currentLoadout);
+    readNumberPins(st,o.numberPins,currentLoadout);
+  }
   return st;
 }

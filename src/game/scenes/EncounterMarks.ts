@@ -1,3 +1,4 @@
+import {fracture,judgment,portcullis,terrain} from '../vfx/BossTerrain';
 import type Phaser from 'phaser';
 import type {CombatSnapshot} from '../../shared/types';
 import type {FieldMark} from '../combat/EncounterField';
@@ -12,12 +13,13 @@ const tau=Math.PI*2;
 function gem(g:Ink,x:number,y:number,r:number,c:number){
   g.fillStyle(c,1).fillTriangle(x-r*.54,y,x,y-r,x+r*.54,y).fillTriangle(x-r*.54,y,x,y+r,x+r*.54,y);
 }
-function bars(g:Ink,m:FieldMark,color:number,t:number){
+function bars(g:Ink,m:FieldMark,color:number,t:number,detailed:boolean){
   const {x,y,rx,ry}=m,l=x-rx,r=x+rx;
   g.fillStyle(color,m.live?.17:.08).fillRect(l,y-ry,rx*2,ry*2);
   if(m.kind==='thorns'){
     const side=m.guest?0:x<rx+1?1:-1,lip=x+side*rx;
     g.lineStyle(2,color,.87).lineBetween(lip,y-ry,lip,y+ry);
+    if(detailed)return;
     for(let i=0;i<11;i++){
       const py=y-ry+i*ry*2/11,q=12+6*Math.sin(t*3+i);
       g.fillStyle(color,m.live?.75:.43).fillTriangle(lip,py+7,lip-(side||1)*q,py+17,lip,py+12);
@@ -35,6 +37,7 @@ function bars(g:Ink,m:FieldMark,color:number,t:number){
     for(const px of [l,r])gem(g,px,y-9,11,0xffe3ba);
     return;
   }
+  if(detailed)return;
   for(let px=l+6;px<r-6;px+=21){
     const v=Math.sin(t*4+px*.073)*3.6;
     if(m.kind==='tide'){
@@ -43,11 +46,12 @@ function bars(g:Ink,m:FieldMark,color:number,t:number){
     }else g.lineStyle(1.5,color,.76).lineBetween(px-4,y-14+v,px+13,y+14+v);
   }
 }
-function seal(g:Ink,l:Ink,m:FieldMark,t:number,soft:boolean){
+function seal(g:Ink,l:Ink,m:FieldMark,t:number,soft:boolean,detailed:boolean,viewX:number){
   const {x,y,rx,ry,progress:q}=m;
   const c=m.turned?0x95ffcf:m.kind==='order'&&m.element==='arcane'?0xea9aff:m.element==='ice'?0x9ee4ff:tint[m.kind];
+  if(detailed)terrain(g,l,m,t,viewX,soft?.59:1);
   if(m.kind==='tide'||m.kind==='thorns'||m.kind==='chain'||m.kind==='frost'){
-    bars(g,m,c,t);return;
+    bars(g,m,c,t,detailed);return;
   }
   g.fillStyle(c,m.live?(soft?.16:.32):.08+.04*q).fillEllipse(x,y,rx*2,ry*2);
   g.lineStyle(2,c,.78).strokeEllipse(x,y,rx*2,ry*2);
@@ -77,14 +81,14 @@ function seal(g:Ink,l:Ink,m:FieldMark,t:number,soft:boolean){
         l.lineStyle(2,0xffeac0,.88).lineBetween(u,v,u+dx*14,v-h);
       }
     }
-  }else if(m.kind==='rift'){
+  }else if(!detailed&&m.kind==='rift'){
     l.lineStyle(3,c,.7).beginPath().moveTo(x+8,y-111).lineTo(x-11,y-62).lineTo(x+1,y-46).lineTo(x-3,y).strokePath();
     l.fillStyle(0x281a43,.95).fillTriangle(x+5,y-104,x-8,y-32,x+15,y-51);
-  }else if(m.kind==='star'&&!m.live){
+  }else if(!detailed&&m.kind==='star'&&!m.live){
     const dy=y-21-130*Math.max(0,1-q*3);
     l.fillStyle(c,.24).fillCircle(x,dy,21);gem(l,x,dy,17,c);gem(l,x,dy,10,0xffefc2);
     l.lineStyle(1,c,.84).strokeCircle(x,dy,22);
-  }else if(m.kind==='resonance'){
+  }else if(!detailed&&m.kind==='resonance'){
     g.lineStyle(1.8,c,.62).strokeEllipse(x,y,rx*1.35,ry*1.35);
     for(let i=0;i<7;i++){
       const px=x+9*(i-3),dy=7+8*Math.abs(Math.sin(t*4+i));
@@ -116,6 +120,7 @@ export class EncounterMarks {
       return;
     }
     const g=this.floor.clear(),l=this.line.clear(),soft=!!this.scene.registry.get('ash:reducedFlash');
+    const detailed=this.scene.registry.get('ash:combatEffects')===true;
     this.dirty=true;
     for(const m of field.marks){
       if(m.kind==='salvo'||m.kind==='pincer'||m.kind==='judgment'){
@@ -145,7 +150,9 @@ export class EncounterMarks {
           gem(l,source.x,y,12,c);gem(l,source.x,y,6,0xfff4c7);
           if(!source.boss)l.lineStyle(1.6,c,.76).lineBetween(source.x,y+13,source.x,y+25);
         }
-        if(m.live&&!m.turned){
+        if(source?.boss&&detailed&&m.kind==='judgment'){
+          judgment(g,l,m,source.definitionId,cx,cy,alpha);
+        }else if(m.live&&!m.turned){
           for(let i=-4;i<=4;i++){
             const x=across?cx+i*half/5:cx+i*121,y=across?cy+i*24:cy;
             l.fillStyle(c,.82*alpha).fillTriangle(x-6,y+10,x+6,y-4,x+(across?-41:52),y-112+13*(i%3));
@@ -162,8 +169,8 @@ export class EncounterMarks {
           g.lineStyle(5,0x28141e,.84).lineBetween(left,edge,right,edge);
           g.lineStyle(1.6,c,.9).lineBetween(left,edge,right,edge);
         }
-        let prior=y;
-        for(let u=left;u<right;u+=27){
+        if(detailed)fracture(g,l,m,left,right,flash);
+        else for(let u=left,prior=y;u<right;u+=27){
           const n=Math.cos(u*.194+(m.beat??1)*2.1),next=y+n*ry*.34;
           g.lineStyle(live?3.2:1.35,c,flash*(live?.94:.62)).lineBetween(u,prior,Math.min(right,u+27),next);prior=next;
           if(live&&Math.round(u/27)%3===0){
@@ -175,14 +182,15 @@ export class EncounterMarks {
         g.lineStyle(3,live?0xffedd8:c,flash*.88)
           .lineBetween(player.x-82,y+ry+8,player.x-82+164*q,y+ry+8);
       }else if(m.kind==='gate'||m.kind==='bells'){
-        seal(g,l,m,t,soft);
+        seal(g,l,m,t,soft,detailed,player.x);
         const {x,y,rx,ry,progress:q,live}=m,c=tint[m.kind];
         if(m.kind==='gate'){
           // Moving bars indicate the timing, not a wider collision footprint.
           for(const sign of [-1,1]){
             const shutter=x+sign*rx*(.18+.82*(1-q));
             const available=ry*Math.sqrt(Math.max(0,1-((shutter-x)/rx)**2));
-            for(let i=0;i<4;i++){
+            if(detailed)portcullis(l,shutter,y,sign,q,soft?.58:.89);
+            else for(let i=0;i<4;i++){
               const py=y+(i-1.5)*available*.50;
               l.lineStyle(6,0x2a1922,.95).lineBetween(shutter,py,shutter,py-83);
               l.lineStyle(2,c,soft?.72:.91).lineBetween(shutter,py,shutter,py-83);
@@ -207,7 +215,7 @@ export class EncounterMarks {
           }
         }
         g.lineStyle(3,c,.94).lineBetween(x-rx*.60,y+ry+8,x+rx*.60*(2*q-1),y+ry+8);
-      }else seal(g,l,m,t,soft);
+      }else seal(g,l,m,t,soft,detailed,player.x);
     }
     const head=field.marks.find(m=>m.guest&&!m.live||m.kind==='star'&&!m.live);
     if(head){

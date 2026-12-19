@@ -3,7 +3,7 @@ import {company} from '../../data/company';
 import {ContactLinks,buildKey} from './ContactLinks';
 import {GEAR_SET_IDS} from '../../data/gearConfig';
 import type {Relief} from '../../domain/homecoming';
-import {awakeningMotion} from './AwakeningMotion';
+import {awakeningMotion,beginAwakening,type AwakeningCast} from './AwakeningMotion';
 import {skillCooldown} from '../../domain/skillCooldown';
 import {StyleRank} from './StyleRank';
 import {advanceBuildup,inflict} from './StatusBuildup';
@@ -12,7 +12,7 @@ import {hitFeel,hitFeelRules,impactLevel,knockbackVelocity,type HitFeel} from '.
 import {ClassFollows,type FollowChoice} from './ClassFollows';
 import {ArtWeaveRhythm} from './ArtWeave';
 import {bloodMoonMove,combatBalance} from '../../data/combatBalance';
-import {auxiliaryArts,auxiliaryStart,closeFollowArt,reserveStart} from '../../data/auxiliaryArts';
+import {firstOath,quickArts,auxiliaryStart,closeFollowArt,reserveStart,signatureSlot,freeSlot} from '../../data/auxiliaryArts';
 import {manualProfessionSkill, professionMovementMove, professionChargeProfiles, professionChargedArts, PROFESSIONS, PROFESSION_RULES} from '../../data/professions';
 import {isBodyArt, isSecondAwakening, LEGACY_SLOT_COMMANDS} from '../../data/advancedArts';
 import {ASSIST_COOLDOWN, partners} from '../../data/assistSkills';
@@ -35,6 +35,10 @@ import {ashStepLane,passive,releaseArt,showWardShell,skillHit,skillMotion} from 
 
 const STEP=1/60,BUFFER=combatBalance.inputBufferSeconds,FROST_DURATION=1.65;
 const BLOOD_MOON=combatBalance.bloodMoon,DAMAGE=combatBalance.damage,DEFENSE=combatBalance.defense;
+// A directed cast keeps the depth at button-down, even when buffered.
+// Other skills leave that axis free for walking during the recovery.
+const aimsDepth=(s?:SkillDefinition)=>s?.id.endsWith('_signature')||s?.style==='element-lanes'||s?.id==='assassin_cross'||s?.id==='assassin_fan'||
+  s?.effect==='blink'&&!!s.artKey||s?.artKey==='guardian_ram'&&s.pierceFormation;
 const fullCut=[{start:0,end:1}];
 const dashCuts=[{start:.005/.245-.00001,end:.24},{start:.095/.245-.00001,end:.65},{start:.20/.245-.00001,end:1}];
 interface FrostState {layers:Map<number,number>;skillMark:number}
@@ -79,6 +83,8 @@ export class CombatSystem implements CombatPort,Arena {
   private lastArt?:Action;
   private repriseUntil=0;
   private recast?:{skillId:string;until:number;label:string;kind:RecastKind;element:Element;dir:Direction;power:number};
+  private freeTechnique?:SkillDefinition;
+  get freeArt(){return this.freeTechnique;}
   private additionalArts:readonly SkillDefinition[]=[];
   get auxiliaryArts(){return this.additionalArts;}
   get encounterTime(){return this.time;}
@@ -93,7 +99,7 @@ export class CombatSystem implements CombatPort,Arena {
   private lightPress=0;
   private lightHold?:{air:boolean;eligible?:number};
   private heldCharge?:Action;
-  private awakening?:{action:Action;tick:number;beat:number};
+  private awakening?:AwakeningCast;
   private freezeFrames=0;private slowMs=0;private slowScale=1;private complete=false;
   private readonly impactBeats=new WeakMap<Action,number>();private chaseTarget?:ActorViewState;private riposteTarget?:ActorViewState;private riposteFromMageWard=false;private riposteRearCatch=false;private riposteFromIceCharge=false;private evadeTarget?:ActorViewState;
   private readonly groundedChaseActions=new WeakSet<Action>();
@@ -337,7 +343,13 @@ export class CombatSystem implements CombatPort,Arena {
     if(identityChanged||oldWeave?.lead!==newWeave?.lead||oldWeave?.finish!==newWeave?.finish||oldWeave?.style!==newWeave?.style)this.weaveRhythm.clear();
     const leveled=book.level>former.level&&!identityChanged;
     this.book=book;this.library=new Map(book.skillDefinitions.map(s=>[s.id,s]));
-    this.additionalArts=auxiliaryArts(book);
+    const {numbered,free,signature}=quickArts(book);
+    this.additionalArts=[...numbered,signature];
+    this.freeTechnique=free;
+    this.library.set(free.id,free);
+    if(!book.profession&&!book.equipped[4]){
+      const loan=firstOath[book.classId];this.library.set(loan.id,loan);
+    }
     for(const skill of this.additionalArts)this.library.set(skill.id,skill);
     const p=this.player,stats=book.stats;
     if(identityChanged){
@@ -400,35 +412,20 @@ export class CombatSystem implements CombatPort,Arena {
       this.emit('action',{...foot(p),actorId:p.uid,moveId:action.motion.id,kind:'awakening',phase:'dissolve'});
       return false;
     }
-    if(!this.freezeFrames&&cast.tick<=clock[clock.length-1])awakeningMotion(this,action,cast.tick,isSecondAwakening(action.motion.id));
+    if(!this.freezeFrames&&cast.tick<=clock[clock.length-1])awakeningMotion(this,cast,this.intent);
     p.invulnerable=Math.max(p.invulnerable,STEP*2);
     if(cast.beat<clock.length&&cast.tick>=clock[cast.beat]){
-      const final=cast.beat===clock.length-1,mage=this.book.classId==='mage',id=action.motion.id;
-      const cx=clamp(action.start.x+action.direction*132,38,this.width-38),cy=action.start.y;
-      const job=p.profession,radius=414,bounds={left:cx-radius,right:cx+radius};
+      const final=cast.beat===clock.length-1,id=action.motion.id,job=p.profession;
       const hit=skillHit(this,action,this.book);
-      if(isSecondAwakening(id)&&!final){
-        // 2nd awakening pulls enemies dramatically inward toward the heroic climax point.
-        for(const t of this.enemies)if(!t.dead&&!t.boss&&!t.statuses.anchor&&Math.hypot(t.x-cx,t.y-cy)<=radius){
-          t.x=clamp(t.x+(cx-t.x)*.28,42,this.width-42);
-          t.y=clamp(t.y+(cy-t.y)*.28,332,566);
-        }
-      }
       p.statuses.swingIndex=cast.beat;p.statuses.bodyBeat=final?.098:.074;
-      if(!job)this.emit('action',{x:cx,y:cy,z:0,actorId:p.uid,moveId:id,kind:'awakening',phase:final?'finisher':'volley',
-        radius,dir:action.direction,element:hit.element??(mage?'fire':'sword'),data:{beat:cast.beat,wallTick:cast.tick,ult2:isSecondAwakening(id)}});
       if(final&&job==='guardian'&&action.spell){
         const guardian=PROFESSION_RULES.guardian;
         p.statuses.ward=Math.max(p.statuses.ward||0,p.maxHp*guardian.awakeningWardFraction);
         p.statuses.wardTime=guardian.awakeningWardTime;
         showWardShell(this.fx,p,action.spell,action.direction);
       }
-      let landed=job?professionAwakeningStrike(this,this.fx,action,hit,cast.beat,cast.tick,final):false;
-      if(!job)for(const target of this.enemies)if(!target.dead&&target.x>=bounds.left&&target.x<=bounds.right&&Math.abs(target.y-cy)<=151&&target.z<=270){
-        const directionFromCenter=direction(target.x-cx,action.direction);
-        landed=this.hit(target,{...hit,dir:directionFromCenter,move:final?'ultimate_final':id,element:hit.element,amount:hit.amount*(final?.42:.145),
-          poise:hit.poise*(final?.42:.14),heavy:final,secondary:!final,piercesGuard:true})||landed;
-      }
+      const landed=professionAwakeningStrike(this,this.fx,cast,hit,final);
+      cast.from=foot(p);
       // All beats of one awakening form a single strike at the phase boundary.
       if(final)for(const enemy of this.enemies)delete enemy.statuses.finishBurst;
       if(landed&&!final){
@@ -452,6 +449,9 @@ export class CombatSystem implements CombatPort,Arena {
   }
   private slottedSkill(slot:number|null):SkillDefinition|undefined{
     // Explicitly equipped skills take precedence over a supplemental binding.
+    if(slot===4&&!this.book.profession&&!this.book.equipped[4])return firstOath[this.book.classId];
+    if(slot===signatureSlot)return this.additionalArts.at(-1);
+    if(slot===freeSlot)return this.freeTechnique;
     if(slot!==null&&slot>=reserveStart){
       const id=this.book.reserveSkills?.[slot-reserveStart],s=id?this.library.get(id):undefined;
       return s&&s.kind==='active'&&!s.ultimate&&s.classId===this.book.classId&&this.book.skills[s.id]>0?s:undefined;
@@ -574,7 +574,7 @@ export class CombatSystem implements CombatPort,Arena {
         if(priority||replacesLight||this.pending.length<combatBalance.inputBufferCapacity){
           const normalBuffer=kind==='light'&&committedFinisher&&!this.current?.released ? .29 : BUFFER;
           const c:Command={kind,x:e.x,y:kind==='light'||kind==='heavy'?0:kind==='skill'
-            ?validSkill?.style==='element-lanes'?(e.depth??(e.kind==='skill'?0:f.y)):validSkill?.effect==='steerable-chain'?f.y:0:e.y,slot,manualSkill,
+            ?aimsDepth(validSkill)?(e.depth??(e.kind==='skill'?0:f.y)):validSkill?.effect==='steerable-chain'?f.y:0:e.y,slot,manualSkill,
             manualBloodMoon:manualBloodMoon?true:undefined,left:normalBuffer,pressed:true,
             ...(sprintLight?{sprint:true}:{})};
           if(kind==='skill'||kind==='dodge')c.follow=this.classFollows.choose(this.time,p,kind==='dodge'?'dodge':validSkill?.id,e.x,c.y);
@@ -617,7 +617,7 @@ export class CombatSystem implements CombatPort,Arena {
       const rest=this.pending.filter(c=>!edges.includes(c.kind));
       const heldEscape=rest.filter(c=>c.kind==='dodge'||c.kind==='parry');
       const a=this.current,catchRead=this.mirrorDirection(f.x,0)&&a&&this.caughtMirrorCasts.has(a)?a:undefined;
-      const next=edges.map(kind=>({kind,x:f.x,y:kind==='light'||kind==='heavy'||kind==='skill'&&requestedSkill?.effect!=='steerable-chain'&&requestedSkill?.style!=='element-lanes'?0:f.y,slot:f.skill,manualSkill:kind==='skill'?f.manualSkill:undefined,left:BUFFER,released:f.heavyReleased,pressed:true,
+      const next=edges.map(kind=>({kind,x:f.x,y:kind==='light'||kind==='heavy'||kind==='skill'&&requestedSkill?.effect!=='steerable-chain'&&!aimsDepth(requestedSkill)?0:f.y,slot:f.skill,manualSkill:kind==='skill'?f.manualSkill:undefined,left:BUFFER,released:f.heavyReleased,pressed:true,
         ...(kind==='light'?{lightPress:this.lightPress}:{}),
         ...(kind==='skill'?{reprise:this.repriseFor(requestedSkill)}:{}),
         ...(kind==='light'&&rearGuard?{afterRearGuard:rearGuard}:{}),
@@ -706,7 +706,7 @@ export class CombatSystem implements CombatPort,Arena {
       // A second tap can arrive while the first blade is still approaching.
       // Keep it only for this stroke, within the regular buffer. A different
       // command behind a still unconfirmed tap takes priority on a miss.
-      if(cooldown&&!recast&&skill&&this.current?.motion.id===skill.id&&Object.hasOwn(RECAST_SPECS,skill.id)
+      if(cooldown&&!recast&&skill&&this.bodyArts.chain?.skillId!==skill.id&&this.current?.motion.id===skill.id&&(Object.hasOwn(RECAST_SPECS,skill.id)||skill.id==='assassin_signature'||skill.id==='paladin_signature'||skill.id==='mage_signature')
         &&this.current.age<activeEnd(this.current.motion)&&this.pending.length===1&&!this.complete){
         waitingForCooldown=true;break;
       }
@@ -880,6 +880,8 @@ export class CombatSystem implements CombatPort,Arena {
     return undefined;
   }
   private slotFor(id:string){
+    if(id===this.freeTechnique?.id)return freeSlot;
+    if(id===this.additionalArts.at(-1)?.id)return signatureSlot;
     const index=this.book.reserveSkills?.indexOf(id)??-1;
     return index>=0?reserveStart+index:this.book.equipped.indexOf(id);
   }
@@ -1086,9 +1088,12 @@ export class CombatSystem implements CombatPort,Arena {
     // A reaching stroke closes space until the shield rim or paired blades
     // can connect. Keep close-range follow-ups on the near side.
     if(p.z<=1&&(p.profession==='assassin'||p.profession==='guardian')&&m.travel>0){
-      const knife=p.profession==='assassin',travel=m.travel+(knife?12:10);
+      const knife=p.profession==='assassin',travel=m.travel+(knife?(nextStage===3||nextStage===5?20:12):10);
       const foe=this.fx.nearest(p,m.reach+travel,m.lane,p,dir,e=>(e.x-p.x)*dir>=0);
-      if(foe)m={...m,travel:Math.min(travel,Math.max(0,(foe.x-p.x)*dir-(knife?46:54)))};
+      if(foe){
+        const gap=knife?46:54;
+        m={...m,travel:Math.min(travel,Math.max(0,(foe.x-p.x)*dir-gap))};
+      }
     }
     const action=this.begin(m,dir,art);
     const finalStage=this.player.profession?PROFESSIONS[this.player.profession].chain.length:this.book.classId==='mage'?mageNormals.length:0;
@@ -1291,8 +1296,8 @@ export class CombatSystem implements CombatPort,Arena {
       }
       if(s.ultimate){
         if(s.id==='guardian_awakening')this.classFollows.retireWard();
-        this.awakening={action:a,tick:0,beat:0};p.invulnerable=Math.max(p.invulnerable,STEP*2);
-        this.emit('action',{...foot(p),actorId:p.uid,moveId:s.id,kind:'awakening',phase:'formation',dir:face,duration:combatBalance.awakening.durationFrames*STEP});
+        this.awakening=beginAwakening(this,a);p.invulnerable=Math.max(p.invulnerable,STEP*2);
+        this.emit('action',{...foot(p),actorId:p.uid,moveId:s.id,kind:'awakening',phase:'formation',dir:face,duration:combatBalance.awakening.durationFrames*STEP,data:{ult2:isSecondAwakening(s.id)}});
       }
       this.classFollows.apply(this,this.time,a,c.follow);
       a.chargeX=c.x;a.chargeY=c.y;if(cutLane)a.variant='ash-step-depth';
@@ -1428,7 +1433,7 @@ export class CombatSystem implements CombatPort,Arena {
       // Real horizontal input still commits to a drive-through, as do all other thrusts.
       const checkedStep=m.id==='ground_3'&&(!mx||a.chargeY!==0);
       const plantedMoon=m.id==='moon_thrust'&&a.start.z<=1&&a.chargeY>0&&!a.chargeX;
-      if(advance>0&&p.z<1&&(m.shieldStroke||m.blade&&(m.blade!=='thrust'||checkedStep||plantedMoon))&&m.id!=='sword_draw'){
+      if(advance>0&&p.z<1&&(m.id==='assassin_lotus'||m.id==='priest_quake'||m.shieldStroke||m.blade&&(m.blade!=='thrust'||checkedStep||plantedMoon))&&m.id!=='sword_draw'){
         // A planted cut finishes at the near side of a solid body. A lunge,
         // dodge, deliberate walk or lane change can still cross through it.
         for(const e of this.enemies){
@@ -1436,12 +1441,17 @@ export class CombatSystem implements CombatPort,Arena {
           // occupant. Only a planted or boss body can stop its forward step.
           if(a.spell?.pierceFormation&&!e.boss&&!e.statuses.anchor)continue;
           const gap=(e.x-p.x)*a.direction;
-          if(!e.dead&&e.z<22&&gap>=0&&Math.abs(p.y-e.y)<24)
-            advance=Math.min(advance,Math.max(0,gap-(checkedStep?8:e.boss?55:e.elite?39:29)));
+          const plate=a.normalStage&&m.shieldStroke&&!m.unarmed;
+          if(!e.dead&&e.z<(plate?128:22)&&gap>=0&&Math.abs(p.y-e.y)<24){
+            const stop=plate?(e.boss?68:54):m.id==='assassin_lotus'?(e.boss?70:48):m.id==='priest_quake'?(e.boss?81:61):
+              checkedStep?8:e.boss?55:e.elite?39:29;
+            advance=Math.min(advance,Math.max(0,gap-stop));
+          }
         }
       }
       p.x=clamp(p.x+a.direction*advance,38,this.width-38);
-      const cutLane=a.variant==='ash-step-depth'?Math.sign(a.chargeY):0;
+      const gateStep=a.spell?.artKey==='guardian_ram'&&a.spell.pierceFormation&&a.start.z<=1;
+      const cutLane=a.variant==='ash-step-depth'||gateStep?Math.sign(a.chargeY):0;
       if(cutLane&&m.travel>0){
         // Share the original dash clock. The player is actually in this lane
         // before sampling the blade: no wider hitbox or destination strike.
@@ -1493,7 +1503,18 @@ export class CombatSystem implements CombatPort,Arena {
       if(this.awakening||(a.recast||isBodyArt(a.spell?.effect))&&a.age<end)speed=0;
       // Movement for this fixed step must precede sockets, melee sweeps and releases.
       // The actor displayed during hitstop is now at the same foot point as the hit.
-      p.x=clamp(p.x+(committedDive?0:mx/norm)*speed*dt,38,this.width-38);
+      let walk=(committedDive?0:mx/norm)*speed*dt;
+      // A held forward key used to walk through the very target the
+      // shield had just lifted. Reserve room for the rim during contact.
+      // Backsteps, a sidestep out of lane and the recovery stay free.
+      if(a.normalStage&&m.shieldStroke&&!m.unarmed&&a.age<end&&walk*a.direction>0&&p.z<=1){
+        for(const e of this.enemies){
+          if(e.dead||Math.abs(e.y-p.y)>26||e.z>128)continue;
+          const gap=(e.x-p.x)*a.direction;
+          if(gap>=0)walk=a.direction*Math.min(Math.abs(walk),Math.max(0,gap-(e.boss?68:54)));
+        }
+      }
+      p.x=clamp(p.x+walk,38,this.width-38);
       // This paid angled route is locked; the steering key is not a second step.
       p.y=clamp(p.y+(cutLane?0:my/norm)*speed*.76*dt,332,566);speed=0;
       if(a.recast)this.advanceRecast(a,a.recast,before);
@@ -1731,7 +1752,7 @@ export class CombatSystem implements CombatPort,Arena {
       }
       return false;
     }
-    if(!enemy&&this.bodyArts.onPlayerStruck(this,this.book))return false;
+    if(!enemy&&this.bodyArts.onPlayerStruck(this,this.book,h))return false;
     if(!enemy&&p.statuses.guard>0&&h.parryable!==false&&(h.attacker.x-p.x)*p.dir>=-48){
       if(p.profession==='paladin')p.hp=Math.min(p.maxHp,p.hp+p.maxHp*PROFESSION_RULES.paladin.parryHeal);
       const response=this.current?.spell?.effect==='counter'?this.current.spell:undefined;
@@ -1831,6 +1852,7 @@ export class CombatSystem implements CombatPort,Arena {
       const ward=target.statuses.ward||0;
       if(ward){
         const n=Math.min(ward,damage);target.statuses.ward-=n;damage-=n;
+        this.fx.absorbWard(p,n);
         if(!h.secondary)this.classFollows.ward(this.time,p,h.attacker,n);
         if(damage<=0){
           const a=this.current;
@@ -1854,10 +1876,15 @@ export class CombatSystem implements CombatPort,Arena {
     // Several impacts can resolve before the next AI tick. A graph boss must
     // still perform its committed phase change if a burst would end phase one.
     const phaseGate=target.boss&&!!def?.graph&&target.phase===1;
-    const threshold=target.maxHp*(def?.phaseAt??.5);
+    const phaseAt=def?.phaseAt??.5;
+    const threshold=target.maxHp*phaseAt;
     const burst=outgoing&&(!!h.sourceAction?.spell?.ultimate||h.move===bloodMoonMove.id)&&
       (target.hp>threshold||!!target.statuses.finishBurst);
-    const floor=phaseGate?Math.max(1,burst?Math.ceil(target.maxHp*DAMAGE.burstFloor):Math.ceil(threshold)-1):0;
+    // Use the same strict ratio as Foes.update. For 5250 HP, 56% rounds
+    // to 2940.0000000000005, but 2940/5250 is still in phase one.
+    const whole=Math.floor(threshold);
+    const lastPhaseTwoHp=whole/target.maxHp<phaseAt?whole:whole-1;
+    const floor=phaseGate?Math.max(1,burst?Math.ceil(target.maxHp*DAMAGE.burstFloor):lastPhaseTwoHp):0;
     const ropeWard=enemy&&h.attacker===p?this.roomPressure?.protection(target)??0:0;
     if(ropeWard)damage*=1-ropeWard;
     if(outgoing){
@@ -2040,7 +2067,11 @@ export class CombatSystem implements CombatPort,Arena {
             target.stagger=Math.max(target.stagger,h.heavy?.20:.105);this.foes.interrupt(target);
             if(swordBody&&!target.elite)pose(target,'hurt');
           }
-          if(!wind||broken||target.stagger>0)target.vx=kick;
+          if(!wind||broken||target.stagger>0){
+            const reel=h.sourceAction?.spell;
+            target.vx=reel?.effect==='blades'&&reel.pull&&!target.elite&&outgoing
+              ?clamp((p.x+h.sourceAction!.direction*58-target.x)*4,-330,330):kick;
+          }
           if(finisherDown){
             target.statuses.down=.27;target.statuses.stand=.43;pose(target,'knockdown');
             if(target.z>0){target.vz=-630;target.statuses.slam=1;}
@@ -2089,7 +2120,7 @@ export class CombatSystem implements CombatPort,Arena {
       if(p.profession==='elementalist'&&!blocked&&h.attacker===p&&!h.secondary)reactToElement(this,this.fx,target,h);
       if(h.sourceAction?.follow?.kind==='ward-drive'&&!h.secondary&&(!blocked||brokePoise)&&!target.dead&&!target.boss&&!target.statuses.anchor&&target.stagger>0)
         target.vx=h.dir*Math.max(h.dir*target.vx,425);
-      if((p.profession||p.classId==='mage')&&!h.secondary)this.classFollows.contact(this.time,p,target,h,!blocked||brokePoise);
+      if((p.profession||p.classId==='mage'||h.move==='aux_coal_hook')&&!h.secondary)this.classFollows.contact(this.time,p,target,h,!blocked||brokePoise);
       if(p.profession!=='elementalist'&&!blocked&&h.element==='lightning'&&target.statuses.slow>0&&(!basicMagic||target.statuses.skillFrost)&&!h.secondary){
         this.frost.delete(target);target.statuses.slow=0;target.statuses.skillFrost=0;target.statuses.skillFrostTime=0;
         if(target.statuses.fanWingFrost>0)target.statuses.fanWingFrost=0;

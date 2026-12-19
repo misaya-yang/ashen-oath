@@ -1,5 +1,5 @@
 import {PROFESSION_RULES, type CommandDirection} from '../../data/professions';
-import {auxiliaryControls,reserveStart} from '../../data/auxiliaryArts';
+import {auxiliaryControls,freeSlot,reserveStart,signatureSlot} from '../../data/auxiliaryArts';
 import {dialogTabStops} from '../../shared/dialogFocus';
 import { EMPTY_INPUT, type InputFrame, type CombatInputEdge, type PadInputLoss } from '../../shared/types';
 
@@ -11,11 +11,12 @@ export const BINDINGS={
   slot0:['KeyU','PadSlot0','TouchSlot0'],slot1:['KeyI','PadSlot1','TouchSlot1'],slot2:['KeyO','PadSlot2','TouchSlot2'],
   slot3:['KeyP','PadSlot3','TouchSlot3'],slot4:['KeyG','PadSlot4','TouchSlot4'],
   slot5:['Digit1','PadSlot5','TouchSlot5'],slot6:['Digit2','PadSlot6','TouchSlot6'],slot7:['Digit3','PadSlot7','TouchSlot7'],
+  slot8:['Digit4','PadSlot8','TouchSlot8'],slot9:['KeyY','PadSlot9','TouchSlot9'],
   interact:['KeyE','PadInteract','TouchInteract'],inventory:['KeyB'],skills:['KeyN'],map:['Tab','PadMap'],
   pause:['Escape','PadPause'],reset:['KeyT'],quickItem:['KeyR'],assist:['KeyH','PadL3'],page:['KeyV']
 } as const;
 export type Control=keyof typeof BINDINGS;
-export const skillControls=['slot0','slot1','slot2','slot3','slot4',...auxiliaryControls] as const;
+export const skillControls=['slot0','slot1','slot2','slot3','slot4',...auxiliaryControls,'slot9'] as const;
 export const remappable=['left','right','up','down','light','jump','dodge','parry','heal',...skillControls,'interact','inventory','skills','reset','quickItem','assist','page'] as const;
 export type KeyboardControl=typeof remappable[number];
 const storageKey='ashen_oath_controls_v3';
@@ -30,9 +31,13 @@ const ui=new Set<Control>(['interact','inventory','skills','map','pause','reset'
 // them. Awakening is never silently relocated to Space.
 const displaced:Partial<Record<KeyboardControl,readonly string[]>>={
  jump:['KeyK','KeyL'],dodge:['ShiftRight','KeyL'],parry:['KeyL','KeyF'],slot4:['KeyY','KeyH','KeyR'],
+ slot8:['Digit4'],slot9:['KeyY'],
 };
 const alternateKeys=['Digit4','Digit5','Digit6','Digit7','Digit8','Digit9','Digit0',
   ...[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(letter=>'Key'+letter)];
+const priorControls=remappable.filter(c=>c!=='slot8'&&c!=='slot9');
+const fallbackOrder=[...priorControls,'slot8','slot9'] as const;
+const rightStickLatch=-1; // outside the standard gamepad's physical button indices
 
 export class InputController {
   private readonly held=new Set<string>();
@@ -162,11 +167,13 @@ export class InputController {
     }
     // Retain every still-available default before allocating fallbacks: a
     // displaced key cannot steal a later action's normal keyboard binding.
-    for(const c of remappable){
+    for(const c of priorControls){
       const key=BINDINGS[c][0];
       if(!keys[c]&&!used.has(key)){keys[c]=key;used.add(key);}
     }
-    for(const c of remappable){
+    // Digit4 and KeyY used to cover displaced skills and awakenings. Resolve
+    // those layouts before assigning the new slots, without rewriting saves.
+    for(const c of fallbackOrder){
       if(keys[c])continue;
       const key=[...(displaced[c]??[]),...alternateKeys].find(k=>!used.has(k))!;
       keys[c]=key;used.add(key);
@@ -193,9 +200,9 @@ export class InputController {
     const used=this.reverse.get(code);
     // Right Shift is a convenience alias, not an exclusive reservation. A
     // player may bind it separately without losing their left-side dodge.
-    // A legacy H/R binding takes priority over a newly added utility default.
+    // A legacy H/R/4/Y binding takes priority over a newly added default.
     // Swap into the vacated key, but never silently move an explicit choice.
-    const swap=(used==='assist'||used==='quickItem')&&used!==c&&!this.override[used]?used:undefined;
+    const swap=(used==='assist'||used==='quickItem'||used==='slot8'||used==='slot9')&&used!==c&&!this.override[used]?used:undefined;
     if(used&&used!==c&&!swap&&!(code==='ShiftRight'&&this.pairedShift&&used==='dodge'))return false;
     if(persist)this.clear();
     const next={...this.override};
@@ -223,7 +230,11 @@ export class InputController {
   }
   // Record the logical slot at press time. A buffered skill cannot change
   // identity when the player turns the page during the preceding recovery.
-  private logicalSlot(slot:number){return this.page&&slot<4?reserveStart+(this.page-1)*4+slot:slot;}
+  private logicalSlot(slot:number){
+    if(slot===8)return signatureSlot;
+    if(slot===9)return freeSlot;
+    return this.page&&slot<4?reserveStart+(this.page-1)*4+slot:slot;
+  }
   private active(c:Control){return this.codes(c).some(k=>this.held.has(k));}
   private remember(kind:CombatInputEdge['kind'],slot:number|null){
     if(kind==='light')this.edges.lightPressed=true;
@@ -339,9 +350,9 @@ export class InputController {
       pad=first;this.padIdentity={index:firstIndex,id:pad.id??'',epoch:++this.nextPadEpoch};
     }
     const pressed=(i:number)=>!!pad?.buttons[i]?.pressed;
-    const x=pad.axes[0]||0,y=pad.axes[1]||0;
+    const x=pad.axes[0]||0,y=pad.axes[1]||0,rightY=pad.axes[3]||0;
     if(this.waitPadRelease){
-      if(Math.abs(x)<.26&&Math.abs(y)<.26&&!pad.buttons.some(b=>b.pressed)){
+      if(Math.abs(x)<.26&&Math.abs(y)<.26&&Math.abs(rightY)<=.35&&!pad.buttons.some(b=>b.pressed)){
         this.waitPadRelease=false;this.padSwapPending=false;
       }
       return;
@@ -354,6 +365,16 @@ export class InputController {
       const i=Number(key),last=this.padButtons.get(i);
       if(pressed(i)&&!last){this.padButtons.set(i,code);this.setKey(code,true);if(this.waitPadRelease)return;}
       if(!pressed(i)&&last){this.padButtons.delete(i);this.setKey(last,false);}
+    }
+    // The standard pad's buttons are occupied. Latch the right stick just
+    // like a button across doors, with a separate release threshold for drift.
+    const previous=this.padButtons.get(rightStickLatch);
+    if(previous&&(previous==='PadSlot8'?rightY>=-.35:rightY<=.35)){
+      this.padButtons.delete(rightStickLatch);this.setKey(previous,false);
+    }
+    const raised=rightY<=-.8?'PadSlot8':rightY>=.8?'PadSlot9':undefined;
+    if(raised&&!this.padButtons.has(rightStickLatch)){
+      this.padButtons.set(rightStickLatch,raised);this.setKey(raised,true);
     }
   }
   sample():InputFrame {

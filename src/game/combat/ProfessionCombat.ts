@@ -1,8 +1,10 @@
+import {awakeningContact,awakeningContactKind,type AwakeningCast} from './AwakeningMotion';
 import {PROFESSION_RULES} from '../../data/professions';
 import type {ActorViewState, SkillDefinition, Vec3} from '../../shared/types';
 import type {Effects} from './Effects';
 import {body,shotGroundExtents} from './collision';
 import {professionSocket} from '../animation/skillVaultArt';
+import {GUARD_REACTION} from '../animation/guardReaction';
 import {laneDistance} from './groundGeometry';
 import {direction, foot, type Action, type Arena, type Hit} from './model';
 import {clamp} from './motions';
@@ -138,18 +140,16 @@ export function releaseProfessionArt(arena:Arena,fx:Effects,action:Action,skill:
         {onHit:undefined,secondary:true,knock:arts.follow.knock});
     };
   }else if(skill.style==='ward-rupture'){
-    let spent=false,baseline:number|undefined;
+    let spent=false;
     fx.zone({...stamp,...origin,kind:'ward-receipt',radius:skill.radius!,depth:skill.radius!/arts.depthScale,
       delay:0,count:0,duration:skill.duration!,
-      cancel:()=>p.dead||spent,every:()=>{
-        const available=p.statuses.ward||0;
-        if(baseline===undefined){baseline=available;return;}
-        const absorbed=baseline-available;
-        if(absorbed>=p.maxHp*arts.wardRupture.absorbThreshold&&p.statuses.wardTime>0){
+      cancel:()=>p.dead||spent||!(p.statuses.ward>0&&p.statuses.wardTime>0),
+      absorb:absorbed=>{
+        if(!spent&&!p.dead&&absorbed>=p.maxHp*arts.wardRupture.absorbThreshold){
           spent=true;
           area(foot(p),'burst',skill.radius!,arts.wardRupture.delay,arts.standardHeight,
             arts.wardRupture.ratio,{heavy:true,piercesGuard:true});
-        }else if(available>baseline)baseline=available;
+        }
       }});
   }
   if(action.follow?.kind==='lift-wave'&&skill.id==='paladin_flame'){
@@ -160,12 +160,28 @@ export function releaseProfessionArt(arena:Arena,fx:Effects,action:Action,skill:
     fx.shoot({kind:'wave',origin:from,face:dir,speed:skill.speed!,range:skill.range!,radius:13,pierce:Number(skill.pierce??1),aim,pitchToAim:true,manualLane:true,color,hit});
     return true;
   }
+  if(skill.id==='assassin_cross'){
+    // The old single thrust could not distinguish a centred opponent from
+    // one grazing the edge. Two independently swept blades share the cost
+    // and damage, crossing one another before opening out behind the pack.
+    const reach=skill.range!,lane=Math.sign(action.chargeY)*52;
+    for(const side of [-1,1]){
+      const from={x:origin.x+dir*12,y:origin.y+side*16,z:origin.z+(side>0?24:94)};
+      const aim={x:origin.x+dir*reach,y:clamp(origin.y+lane,332,566)-side*16,z:origin.z+(side>0?94:24)};
+      fx.shoot({kind:'blades',origin:from,face:dir,speed:side>0?880:1080,range:reach-12,radius:14,
+        aim,pierce:Math.max(1,arena.enemies.length),color,
+        hit:{...hit,amount:hit.amount*.5,poise:hit.poise*.5,piercesGuard:true}});
+    }
+    return true;
+  }
   switch(skill.effect){
     case 'profession-collapse': {
-      const center=skill.style==='near-center'?ground(Math.min(skill.radius!*arts.collapse.leadFraction,arts.reachFallback)):focused();
+      const lotus=skill.id==='assassin_lotus';
+      const center=lotus?ground(52):skill.style==='near-center'?ground(Math.min(skill.radius!*arts.collapse.leadFraction,arts.reachFallback)):focused();
       if(skill.style==='near-center'){
         // Commit the hero's body into the vortex edge instead of casting a detached floating cyclone.
-        p.x=clamp(center.x-dir*28,42,arena.width-42);
+        // The assassin already lunged to the near side during windup.
+        if(!lotus)p.x=clamp(center.x-dir*28,42,arena.width-42);
         p.y=center.y;
         p.statuses.armor=Math.max(p.statuses.armor||0,.28);
       }
@@ -202,16 +218,27 @@ export function releaseProfessionArt(arena:Arena,fx:Effects,action:Action,skill:
     case 'profession-cross': {
       const offset=rules.paladin.crossAngle;
       for(const [i,fraction] of rules.paladin.crossDamage.entries()){
-        const from={...origin,y:clamp(origin.y+(i?offset:-offset),332,566)};
-        fx.zone({...stamp,kind:'beam',x:from.x,y:from.y,radius:skill.range!,depth:skill.width!,width:skill.range!,
+        // The two glints and their hit tests share a real crossing. The
+        // planted oath can shift the intersection onto the previous dive.
+        const branded=action.follow?.kind==='cross-brand'?action.follow.point:undefined;
+        const sign=i?1:-1,range=skill.range!;
+        const from={...origin,y:clamp(origin.y+sign*offset,332,566)};
+        // Clamp the shared aim before separating the far tips. Even when
+        // the stamp is on a wall, neither blade collapses onto the other.
+        const aim=branded?clamp(origin.y+(branded.y-origin.y)/clamp((branded.x-from.x)*dir/range,.26,.78),332,566):origin.y;
+        const endY=clamp(aim-sign*offset,332,566);
+        fx.zone({...stamp,kind:'beam',x:from.x,y:from.y,radius:range,depth:skill.width!,width:range,
+          ...(skill.id==='paladin_cross'?{originZ:from.z+72,endX:from.x+dir*range,endY}:{}),
           delay:i*rules.paladin.crossDelay,duration:rules.paladin.crossDelay*(i+1),
-          pulse:()=>fx.beam(from,dir,skill.range!,skill.width!,{...hit,amount:hit.amount*fraction,poise:hit.poise*fraction})});
+          pulse:()=>fx.beam(from,dir,range,skill.width!,{...hit,amount:hit.amount*fraction,poise:hit.poise*fraction},
+            72,skill.id==='paladin_cross'?endY:from.y)});
       }
       return true;
     }
     case 'profession-shield': {
       const guardian=rules.guardian,from=emitter(),radius=guardian.returningShieldRadius;
-      const target=fx.nearest(p,skill.range!,guardian.airborneTargetDepth,p,dir,e=>
+      const caught=action.follow?.kind==='counter-disc'?action.follow.target:undefined;
+      const target=caught&&!caught.dead&&(caught.x-from.x)*dir>0?caught:fx.nearest(p,skill.range!,guardian.airborneTargetDepth,p,dir,e=>
         (e.x-p.x)*dir>=0&&(e.x-from.x)*dir+shotGroundExtents(e,radius).x>=0);
       const focus=target?{x:target.x,y:target.y,z:target.z+body(target).height*rules.elementalist.torsoRatio}:undefined;
       p.statuses.shieldAway=1;
@@ -230,6 +257,7 @@ export function releaseProfessionArt(arena:Arena,fx:Effects,action:Action,skill:
       }else{
         p.x=clamp(enemy.x-enemy.dir*rules.shadow.behindOffset,38,arena.width-38);
         p.y=enemy.y;p.dir=direction(enemy.x-p.x,dir);
+        if(skill.id==='assassin_backstab')action.direction=p.dir;
         arena.hit(enemy,{...hit,dir:p.dir,point:{x:enemy.x,y:enemy.y,z:enemy.z+rules.hitPresentationHeight},piercesGuard:true});
       }
       arena.emit('action',{...origin,actorId:p.uid,moveId:skill.id,phase:'blink',targetX:p.x,targetY:p.y,element});
@@ -238,24 +266,30 @@ export function releaseProfessionArt(arena:Arena,fx:Effects,action:Action,skill:
     case 'profession-echo': {
       const shadow=rules.shadow,at=emitter(),reach=skill.radius??shadow.echoReach,acquire=skill.range??shadow.echoAcquire;
       const duration=skill.duration!,count=skill.hits!;
-      let pursued:ActorViewState|undefined;
+      let pursued:ActorViewState|undefined,progress=0;
+      // Send the echo out while the first cut is winding up. A stationary
+      // foe at full range is reachable, but dodging away can still evade it.
+      // After that first rush it has to track on foot at its ordinary pace.
+      const approachDistance=acquire-reach*.8;
+      const pursue=(travel:number)=>{
+        if(!pursued||pursued.dead||pursued.statuses.anchor||laneDistance(pursued,echo)>acquire){
+          let best=acquire;pursued=undefined;
+          for(const target of arena.enemies){
+            const distance=laneDistance(target,echo);
+            if(!target.dead&&!target.statuses.anchor&&distance<=best){pursued=target;best=distance;}
+          }
+        }
+        if(!pursued)return;
+        const dx=pursued.x-echo.x,dy=pursued.y-echo.y;
+        const distance=laneDistance(pursued,echo)||1;
+        echo.dir=direction(dx,echo.dir);
+        const step=Math.min(travel,Math.max(0,distance-reach*shadow.echoStopFraction))/distance;
+        echo.x+=dx*step;echo.y+=dy*step;
+      };
       const echo=fx.zone({...stamp,kind:'echo',painting:'assassin-echo',x:at.x,y:origin.y,
         radius:reach,depth:shadow.echoDepth,delay:skill.delay!,duration,count,interval:skill.interval!,
-        cancel:()=>p.dead,every:dt=>{
-          if(!pursued||pursued.dead||laneDistance(pursued,echo)>acquire){
-            let best=acquire;pursued=undefined;
-            for(const target of arena.enemies){
-              const distance=laneDistance(target,echo);
-              if(!target.dead&&!target.statuses.anchor&&distance<best){pursued=target;best=distance;}
-            }
-          }
-          if(!pursued)return;
-          const dx=pursued.x-echo.x,dy=pursued.y-echo.y;
-          const distance=Math.hypot(dx,dy)||1;
-          echo.dir=direction(dx,echo.dir);
-          const step=Math.min(shadow.echoSpeed*dt,Math.max(0,distance-reach*shadow.echoStopFraction))*1/distance;
-          echo.x+=dx*step;echo.y+=dy*step;
-        },
+        cancel:()=>p.dead,approach:u=>{pursue((u-progress)*approachDistance);progress=u;},
+        every:dt=>pursue(shadow.echoSpeed*dt),
         pulse:()=>{
           if(!pursued||pursued.dead||laneDistance(pursued,echo)>reach)return;
           const target=pursued;
@@ -282,7 +316,11 @@ export function releaseProfessionArt(arena:Arena,fx:Effects,action:Action,skill:
         kind:'rupture',radius,color,element,dir});
       const advance=skill.style==='quake-fronts',profile=arts.quake;
       const share=advance?profile.shares[0]:1;
-      fx.radial(x,origin.y,radius,rules.fury.quakeHeight,{...hit,amount:hit.amount*share,heavy:true,slam:true});
+      // The first shock is driven from the priest's boots. A victim
+      // caught between the hero and the landing bell must not be pushed
+      // back through the caster. The distant fissures radiate normally.
+      fx.radial(x,origin.y,radius,rules.fury.quakeHeight,{...hit,amount:hit.amount*share,heavy:true,slam:true},
+        undefined,skill.id==='priest_quake'?p.x:x);
       if(advance)for(let i=1;i<profile.shares.length;i++){
         area(ground(range+profile.step*i),'rupture',radius*profile.falloff[i],i*profile.interval,
           rules.fury.quakeHeight,profile.shares[i],{heavy:true,slam:true,knock:profile.tailKnock});
@@ -324,38 +362,101 @@ export function releaseProfessionArt(arena:Arena,fx:Effects,action:Action,skill:
   return false;
 }
 
-export function professionAwakeningStrike(arena:Arena,fx:Effects,action:Action,hit:Hit,beat:number,tick:number,final:boolean):boolean{
-  const player=arena.player,job=player.profession;
-  if(!job)return false;
-  const book=rules.awakening,profile=book[job],mode=profile.choreography;
-  const facing=action.direction;
-  const depth=final?book.finalLane:profile.lane;
-  const dir=mode==='ambush'&&beat%2===1?(facing===1?-1:1):facing;
-  const range=profile.radius*(book.falloff[beat]??1);
-  const targetX=mode==='convergence'?action.target.x:action.start.x+facing*profile.advance[beat];
-  const x=clamp(targetX,38,arena.width-38),y=clamp(action.start.y+profile.depth[beat],332,566);
-  const element=mode==='convergence'?rules.elementalist.awakeningElements[beat]:hit.element;
-  arena.emit('action',{x,y,z:0,actorId:player.uid,moveId:action.motion.id,kind:'awakening',
-    phase:final?'finisher':'volley',radius:range,dir,color:action.spell?.color,element,
-    data:{beat,wallTick:tick,choreography:mode,depth,ult2:action.motion.id.endsWith('_ult2')}});
+function braceAt(arena:Arena,cast:AwakeningCast,foe:ActorViewState){
+  const gap=cast.action.direction===1?arena.width-foe.x:foe.x;
+  return !!(foe.boss||foe.elite||foe.statuses.anchor||gap<=body(foe).x+60);
+}
+
+function markCrossing(arena:Arena,cast:AwakeningCast,foe:ActorViewState){
+  const start=cast.from.x-foe.x,end=arena.player.x-foe.x;
+  // Both passes must actually get to the far side. Merely grazing with
+  // the knife's reach or repeatedly striking from one side cannot seal.
+  if(start*end>=0||cast.crossings.get(foe.uid)===3)return;
+  const crossed=(cast.crossings.get(foe.uid)??0)|(end>0?1:2);
+  cast.crossings.set(foe.uid,crossed);
+  if(crossed===3)arena.emit('action',{x:foe.x,y:foe.y,z:foe.z+52,actorId:arena.player.uid,
+    moveId:cast.action.motion.id,targetId:foe.uid,kind:'cross-seal',phase:'lock'});
+}
+
+export function professionAwakeningStrike(arena:Arena,fx:Effects,cast:AwakeningCast,hit:Hit,final:boolean):boolean{
+  const {action,beat,tick,from,second}=cast,p=arena.player,book=rules.awakening;
+  const job=p.profession??p.classId!,profile=p.profession?book[p.profession]:undefined;
+  const point=awakeningContact(arena,cast),{x,y,radius,depth,dir}=point;
+  const signature=cast.signature;
+  const element=signature==='prism'&&final?cast.aspect:
+    job==='elementalist'?rules.elementalist.awakeningElements[beat]:hit.element;
+  const braced=signature==='bastion'&&final&&arena.enemies.some(e=>!e.dead&&e.z<=book.maxAltitude&&
+    braceAt(arena,cast,e)&&awakeningContactKind(cast,point,p,e));
+  arena.emit('action',{x,y,z:0,actorId:p.uid,moveId:action.motion.id,kind:'awakening',targetX:x,targetY:y,
+    phase:final?'finisher':'volley',radius,dir,color:action.spell?.color,element,
+    data:{beat,wallTick:tick,depth,ult2:second,...(profile?{choreography:profile.choreography}:{}),
+      ...(point.wave?{swordWaveX:point.wave.endX,swordWaveDepth:point.wave.depth}:{}),
+      ...(signature?{signature,originX:action.start.x,originY:action.start.y}:{}),
+      ...(point.trace?{endX:point.trace.endX,endY:point.trace.endY,traceDepth:point.trace.depth}:{}),
+      ...(braced?{braced}:{}),
+      fromX:from.x,fromY:from.y,fromZ:from.z,actorX:p.x,actorY:p.y,actorZ:p.z}});
   let landed=false;
   for(const foe of arena.enemies){
-    if(foe.dead||foe.z>book.maxAltitude||Math.abs(foe.y-y)>depth)continue;
-    const dx=foe.x-x,dy=foe.y-y;
-    const circular=mode==='quake'||mode==='convergence';
-    if(circular?Math.hypot(dx,dy*book.coordRadius)>range:Math.abs(dx)>range)continue;
-    const hitDir=mode==='bulwark'||mode==='ambush'?dir:direction(dx,dir);
-    if(profile.pull&&!final&&!foe.boss&&!foe.statuses.anchor){
-      foe.x+=clamp(-dx,-profile.pull,profile.pull);
-      foe.y+=clamp(-dy,-profile.pull/book.coordRadius,profile.pull/book.coordRadius);
-    }
+    if(foe.dead||foe.z>book.maxAltitude)continue;
+    const contact=awakeningContactKind(cast,point,p,foe);
+    if(!contact)continue;
+    const mobile=!foe.boss&&!foe.elite&&!foe.statuses.anchor;
+    const lift=mobile&&contact==='strike'&&!final&&(beat===1&&(job==='paladin'||job==='swordsman'&&!second)||
+      signature==='bell'&&(beat===1||beat===2));
+    const slam=final&&(job==='paladin'||job==='swordsman'||signature==='bell');
+    const hitDir=signature==='sheath'&&final?direction(-action.direction,dir):
+      job==='guardian'||job==='assassin'?dir:direction(foe.x-x,dir);
+    const pinned=braced&&braceAt(arena,cast,foe);
+    // A wall or a solid opponent stores part of each real shield contact.
+    // Nothing is awarded for a whiff, and it cannot spill to another foe.
+    const reserve=signature==='bastion'&&!final&&braceAt(arena,cast,foe)?book.preFinalPoise/2:0;
+    const held=cast.pressure.get(foe.uid)??0;
+    const share=final?book.finalPoise+(pinned?held:0):book.preFinalPoise-reserve;
+    const poise=signature==='prism'&&final&&cast.aspect!=='lightning'?share*.65:share;
     const attack:Hit={...hit,dir:hitDir,move:final?'ultimate_final':action.motion.id,element,
-      amount:hit.amount*(final?book.finalDamage:book.preFinalDamage),poise:hit.poise*(final?book.finalPoise:book.preFinalPoise),
-      heavy:final,secondary:!final,piercesGuard:true,knock:final?profile.finalKnock:book.terrainKnock,
-      launch:final?profile.finalLaunch||undefined:undefined};
-    if(arena.hit(foe,attack)){
-      landed=true;
-      if(mode==='convergence'&&!final)reactToElement(arena,fx,foe,attack);
+      amount:hit.amount*(final?book.finalDamage:book.preFinalDamage),poise:hit.poise*poise,
+      heavy:final,secondary:!final,piercesGuard:true,knock:final?profile?.finalKnock:book.terrainKnock,
+      crowdControl:mobile&&(lift||job==='guardian'||job==='priest'),
+      launch:lift?(job==='paladin'?480:signature==='bell'?450:391):final&&!slam?profile?.finalLaunch||undefined:undefined,slam};
+    const priorLift=foe.vz;
+    if(!arena.hit(foe,attack))continue;
+    landed=true;
+    if(job==='elementalist'&&!final)reactToElement(arena,fx,foe,attack);
+    if(!foe.dead&&signature==='seal'&&!final)markCrossing(arena,cast,foe);
+    if(reserve)cast.pressure.set(foe.uid,held+reserve);
+    if(pinned&&!foe.dead){
+      foe.statuses.frontalBreak=Math.max(foe.statuses.frontalBreak||0,GUARD_REACTION);
+      if(mobile){foe.vx=foe.vy=0;foe.stagger=Math.max(foe.stagger,.62);}
+    }
+    if(mobile&&!foe.dead&&final){
+      if(signature==='prism'&&element==='frost'){
+        foe.statuses.frozen=Math.max(foe.statuses.frozen||0,.86);
+        foe.vx=foe.vy=0;
+      }else if(signature==='prism'&&element==='fire'){
+        foe.vx=hitDir*690;
+        foe.vy=clamp((foe.y-y)*4,-270,270);
+      }else if(signature==='orbit'){
+        foe.vx=clamp((x-foe.x)*6,-760,760);
+        foe.vy=clamp((y-foe.y)*6,-360,360);
+      }
+    }
+    if(!mobile||foe.dead||final)continue;
+    // Convey only confirmed contacts. Integrate through the regular body
+    // solver so a wall, an escape or a missed swing changes the next beat.
+    if(contact==='wave'){
+      // At range the edge passes straight through. The melee juggle and
+      // its inward carry should only happen under the physical blade.
+      foe.vz=priorLift;
+      foe.vx=dir*68;
+    }else if(job==='guardian'){
+      const behind=signature==='bastion'&&(foe.x-p.x)*dir<0;
+      foe.vx=dir*Math.max(dir*foe.vx,behind?996:second?885:686);
+      if(second)foe.vy=clamp((p.y-foe.y)*7,-340,340);
+    }else if(job==='priest'||job==='elementalist'||job==='mage'&&second){
+      const limit=job==='priest'?825:second?650:421;
+      const anchor=job==='priest'?p.x+dir*91:x;
+      foe.vx=clamp((anchor-foe.x)*8,-limit,limit);
+      foe.vy=clamp((y-foe.y)*8,-limit*.6,limit*.6);
     }
   }
   return landed;

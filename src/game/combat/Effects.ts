@@ -23,12 +23,14 @@ export function shotVelocity(s:ShotOptions){
   return {x:s.face*s.speed,y:(focus?clamp((focus.y-s.origin.y)/flight,-355,355):0)+(s.spread||0),
     z:focus?clamp((focus.z-s.origin.z)/flight,-425,425):s.cruiseZ!==undefined?(s.cruiseZ-s.origin.z)*s.speed/98:0};
 }
-interface Shot {view:ProjectileViewState; spec:ShotOptions; vz:number; seen:Set<string>; left:number; back:boolean; cutArrow?:true}
+interface Shot {view:ProjectileViewState; spec:ShotOptions; vz:number; seen:Set<string>; left:number; back:boolean; cutArrow?:true;reel?:(foe:ActorViewState)=>void}
 interface FieldOptions {
   kind:string; owner:ActorViewState; x:number; y:number; radius:number; depth:number; element:string; dir:Direction;
   delay:number; duration:number; count?:number; interval?:number; color?:string; safe?:boolean; painting?:ZoneViewState['painting'];
   width?:number; originZ?:number; endX?:number; endY?:number; move:string; boltFootprint?:ZoneViewState['boltFootprint']; beamRear?:number;
   detonation?:true; ignitionFrom?:Vec3;
+  approach?:(progress:number)=>void;
+  absorb?:(amount:number)=>void;
   pulse?:(beat:number)=>void; every?:(dt:number,progress:number)=>void; cancel?:()=>boolean;
 }
 interface Field {view:ZoneViewState; spec:FieldOptions; age:number; next:number; beat:number}
@@ -38,8 +40,38 @@ export class Effects {
   private terminalRings:ZoneViewState[]|undefined;
   constructor(private arena:Arena){}
   get projectiles(){return this.shots.map(s=>s.view);}
+  /** Turn the real disc around in flight. A late call accelerates its
+   * existing return without resetting the victims already hit on that leg. */
+  recallShield(owner:ActorViewState,reel:(foe:ActorViewState)=>void){
+    const shot=this.shots.find(s=>s.view.kind==='shield'&&s.view.life>0&&s.spec.returning&&s.spec.hit.attacker===owner);
+    if(!shot)return;
+    const {view,spec}=shot;
+    if(!shot.reel)spec.speed*=1.75;
+    shot.reel=reel;
+    if(!shot.back){
+      shot.back=view.returning=true;
+      shot.seen.clear();shot.left=spec.pierce??1;
+      view.life=view.duration=Math.hypot(owner.x-view.x,owner.y-view.y)/spec.speed+.45;
+      this.arena.emit('projectile',{...foot(view),moveId:spec.hit.move,actorId:owner.uid,
+        phase:'return',kind:view.kind,element:view.element});
+    }
+    return foot(view);
+  }
   get zones(){return this.fields.map(s=>s.view);}
   get terminalEnemyRings(){return this.terminalRings;}
+  // Only an actual, individual absorption may trigger a ward's counter.
+  // Spending, replacing or expiring a shell never enters this path.
+  absorbWard(owner:ActorViewState,amount:number){
+    if(amount<=0||!(owner.statuses.wardTime>0))return;
+    for(let i=this.fields.length-1;i>=0;i--){
+      const {view,spec}=this.fields[i];
+      if(spec.owner!==owner||!spec.absorb||view.life<=0)continue;
+      // The final blow can deplete the shield. Its receipt still belongs to
+      // the shell that absorbed the blow, before the next update retires it.
+      spec.absorb(amount);
+      break;
+    }
+  }
   nearest(owner:ActorViewState,range:number,depth:number,origin:Vec3=owner,face:Direction=owner.dir,accept?:(target:ActorViewState)=>boolean):ActorViewState|undefined{
     let result:ActorViewState|undefined,best=Infinity;
     for(const e of owner.team==='enemy'?[this.arena.player]:this.arena.enemies){
@@ -49,21 +81,21 @@ export class Effects {
     }
     return result;
   }
-  radial(x:number,y:number,radius:number,height:number,hit:Hit,exclude?:ActorViewState){
+  radial(x:number,y:number,radius:number,height:number,hit:Hit,exclude?:ActorViewState,pushOriginX=x){
     const targets=hit.attacker.team==='player'?this.arena.enemies:[this.arena.player];
     for(const e of targets){
       if(e===exclude||e.dead||e.z>height||laneDistance(e,{x,y})>radialContactRadius(radius,e.boss))continue;
-      this.arena.hit(e,{...hit,dir:direction(e.x-x,hit.dir),point:{x:e.x,y:e.y,z:e.z+44}});
+      this.arena.hit(e,{...hit,dir:direction(e.x-pushOriginX,hit.dir),point:{x:e.x,y:e.y,z:e.z+44}});
     }
   }
-  beam(origin:Vec3,dir:Direction,range:number,depth:number,hit:Hit,height=72,endY=origin.y){
+  beam(origin:Vec3,dir:Direction,range:number,depth:number,hit:Hit,height=72,endY=origin.y,rear=0){
     const targets=hit.attacker.team==='player'?this.arena.enemies:[this.arena.player];
     for(const e of targets){
       const dx=(e.x-origin.x)*dir,z=origin.z+height,hull=body(e);
       const lane=origin.y+(endY-origin.y)*clamp(dx/Math.max(1,range),0,1);
-      if(e.dead||dx< -hull.x||dx>range+hull.x||Math.abs(e.y-lane)>depth+(e.boss?10:0)||z<e.z-10||z>e.z+hull.height+10)continue;
-      const contact=clamp(dx-hull.x,0,range);
-      const contactY=origin.y+(endY-origin.y)*contact/Math.max(1,range);
+      if(e.dead||dx< -hull.x-rear||dx>range+hull.x||Math.abs(e.y-lane)>depth+(e.boss?10:0)||z<e.z-10||z>e.z+hull.height+10)continue;
+      const contact=clamp(dx-hull.x,-rear,range);
+      const contactY=origin.y+(endY-origin.y)*Math.max(0,contact)/Math.max(1,range);
       this.arena.hit(e,{...hit,point:{x:origin.x+dir*contact,y:clamp(e.y,contactY-depth,contactY+depth),z}});
     }
   }
@@ -196,7 +228,14 @@ export class Effects {
           const enemyBolt=b.team==='enemy'&&b.kind==='enemy-bolt'?b.id:undefined;
           const landed=this.arena.hit(e,{...s.hit,point,dir:b.dir,amount:s.hit.amount*(shot.back?(s.returnDamage??.78):1),
             ...(enemyBolt===undefined?{}:{enemyBolt})});
+          // A timed catch consumes just the intercepted arrow. An ordinary
+          // dodge or a neighbouring projectile still follows its own route.
+          if(enemyBolt!==undefined&&e.statuses.signatureBolt===enemyBolt){
+            delete e.statuses.signatureBolt;
+            Object.assign(b,point);b.life=0;break;
+          }
           if(!landed)continue;
+          if(shot.back)shot.reel?.(e);
           if(b.kind==='hook'&&s.hit.attacker.profession==='priest')b.detachedWeight=true;
           shot.seen.add(e.uid);
           if(s.splash){this.arena.emit('zone',{...point,moveId:s.hit.move,actorId:b.owner,phase:'burst',dir:b.dir,element:s.hit.element,radius:s.splash,kind:'burst'});this.radial(e.x,e.y,s.splash,e.z+125,{...s.hit,amount:s.hit.amount*.67},e);}
@@ -227,6 +266,7 @@ export class Effects {
       const v=f.view,s=f.spec;if(s.cancel?.()){v.life=0;continue;}
       f.age+=dt;v.life=Math.max(0,s.duration-f.age);v.delay=Math.max(0,s.delay-f.age);
       v.active=f.age>=s.delay;v.progress=clamp((f.age-s.delay)/Math.max(.001,s.duration-s.delay),0,1);
+      if(s.approach&&!f.beat&&s.delay>0)s.approach(f.age+.000001>=s.delay?1:f.age/s.delay);
       if(v.active)s.every?.(dt,v.progress);
       while(f.beat<(s.count??1)&&f.age+.000001>=f.next){
         f.beat++;f.next+=s.interval??s.duration;

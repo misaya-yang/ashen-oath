@@ -147,6 +147,9 @@ export function currentLoadout(st:CampaignState,training=false):PlayerLoadout{
       critChance:pCrit,critDamage:0,cdr:0,elemDamage:0}};
   const learnedJob=job?st.professionBooks?.[job]?.skills:undefined;
   const path=job??id,lessons=lessonsFor(path);
+  // Some old books carry ranks from another discipline sharing the same
+  // base class. Preserve those records, but only the job book grants its arts.
+  if(job)for(const art of advancedSkillsFor(job))delete skills[art.id];
   const source=job?professionLoadout(base,job,st.professionBars?.[job],learnedJob,training,lessons):base;
   if(!job)source.skillDefinitions=[...tree,...lessons];
   for(const s of lessons){
@@ -155,6 +158,8 @@ export function currentLoadout(st:CampaignState,training=false):PlayerLoadout{
   }
   const reserves=st.skillPages?.[path]?.slots;
   if(reserves)source.reserveSkills=[...reserves];
+  const pins=st.numberPins?.[path];
+  if(pins)source.numberPins=[...pins];
   const built=applyGear(source,st.gear);
   // Apply equipped skill runes (up to unlocked slots at Lv.12/20/30).
   const runeCap=unlockedRuneSlots(st.level,training);

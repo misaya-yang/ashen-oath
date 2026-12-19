@@ -90,6 +90,8 @@ export interface CampaignState {
   huntRecords?:Record<number,VaultClearRecords>;
   profession?:ProfessionId;
   skillPages?:Partial<Record<ClassId|ProfessionId,PageBook>>;
+  /** Skill IDs for 1 / 2 / 3 / Y in that order. The fixed fourth art is separate. */
+  numberPins?:Partial<Record<ClassId|ProfessionId,Array<string|null>>>;
   professionBars?:Partial<Record<ProfessionId,string[]>>;
   professionBooks?:Partial<Record<string,ProfessionBookState>>;
   paragonLevel?:number;

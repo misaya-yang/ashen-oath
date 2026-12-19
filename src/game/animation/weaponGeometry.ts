@@ -2,6 +2,7 @@ import {professionSocket} from './skillVaultArt';
 import {lessonSource} from '../../data/lessons';
 import {professionVisualMove} from '../../data/professions';
 import {auxiliaryVisualMove} from '../../data/auxiliaryArts';
+import {freeTechnique} from '../../data/freeTechniques';
 import type { ActionView, ActorViewState, ZoneViewState } from '../../shared/types';
 import { localSocket, rigSheets, type RigPose } from './rigSheets';
 import { mageReleaseSocket, mageMoveClips, reactionUnit } from './mageRig';
@@ -171,6 +172,7 @@ export function swordClip(a:ActorViewState):string {
   if(a.dead||a.pose==='knockdown')return 'down';
   if(a.pose==='hurt')return 'hurt';
   if(a.pose==='rise')return 'getup';
+  if(a.action?.id==='swordsman_signature')return 'draw';
   if(a.action)return swordMoveClips[auxiliaryVisualMove(professionVisualMove(a.action.id))]??'cast';
   if(a.statuses.guardCatch>0&&(a.pose==='idle'||a.pose==='guard'))return 'guard';
   if(a.z>0.5)return a.vz>230?'jump':'air';
@@ -180,7 +182,7 @@ export function swordClip(a:ActorViewState):string {
 export function hookPullProgress(a:ActorViewState,zones:readonly ZoneViewState[]):number|undefined{
   // A now-idle arm can keep the load for the last live tether samples.
   // Running, interruption, and a new action keep their own pose.
-  if(a.dead||(a.action?lessonSource(a.action.id)!=='ember_hook':swordClip(a)!=='idle'||a.z>.5))return;
+  if(a.dead||(a.action?auxiliaryVisualMove(lessonSource(a.action.id))!=='ember_hook':swordClip(a)!=='idle'||a.z>.5))return;
   return zones.find(z=>z.owner===a.uid&&z.team==='player'&&z.kind==='tether'
     &&z.active&&z.life>0&&z.tetherEnd)?.progress;
 }
@@ -202,6 +204,19 @@ export function sampleSword(a:ActorViewState,stride:number,hookProgress?:number,
   if(id==='hurt')return at(id,a.poseTime/.19);
   if(id==='guard'&&!act&&a.statuses.guardCatch>0)return pose('guard',2);
   if(act){
+    if(act.id==='swordsman_signature'){
+      // Keep the blade sheathed during the backstep. The actual parry
+      // folds the sword across the chest before the through-stab, while
+      // a missed catch draws a shallow horizontal cut on this side.
+      const t=act.elapsed,reply=a.statuses.signatureStep===1;
+      if(a.statuses.bodyBeat>0)return reply?pose('step_thrust_03_v22',2):pose('draw',2);
+      if(t<.31){
+        if(reply)return pose('guard',t<.22?2:1);
+        return t<.055?pose('draw',1):t<.239?pose('draw',0):pose('draw',1);
+      }
+      if(t<.449)return reply?pose('skill_return',1):pose('draw',3);
+      return pose('recover',t<.505?0:2);
+    }
     if(act.id==='sword_charge'){
       // One authored, held silhouette per decision. The upward set is the
       // first drawable J branch; the fully laid-back blade means max wave reach.
@@ -216,6 +231,12 @@ export function sampleSword(a:ActorViewState,stride:number,hookProgress?:number,
     // The blade field is planted first. Its first sword leaves that socket
     // 40 ms later, so hold the release through the tick spanning that pulse.
     if(act.kind==='blades'&&phase==='active'&&act.elapsed-act.startup<=.04+1/60)return track.active[0].art;
+    if(act.id==='swordsman_free'){
+      // The second blade is launched from that same planted grip in the
+      // recovery window. Draw back once, then open the arm a second time.
+      const next=.04+freeTechnique('swordsman').interval!;
+      if(Math.abs(act.elapsed-act.startup-next)<.04)return track.active[0].art;
+    }
     // A real paid imprint step carries the rolling shoulder through the
     // preparation. The draw returns to the exact shared live blade track.
     if(act.id==='sword_draw'&&phase==='startup'&&a.z===0&&t<.54){
@@ -231,7 +252,13 @@ export function sampleSword(a:ActorViewState,stride:number,hookProgress?:number,
       if(a.statuses.skyLift>0)return a.vz>240?pose('air_01',1,true):pose('jump',2,true);
       return pose('air_01',t<.65?0:1,true);
     }
-    if(source==='ember_hook'&&hookProgress!==undefined&&
+    if(act.id==='aux_heel_quake'){
+      if(phase==='startup')return t<.47?pose('heel_kick_v22',0):pose('skill_field',1);
+      if(phase==='active')return pose('skill_field',2);
+      return t<.42?pose('skill_field',3):pose('recover',t<.75?1:2);
+    }
+    if(act.id==='aux_wandering_edges'&&phase==='recovery')return t<.51?pose('attack_02',3):pose('recover',2);
+    if(auxiliaryVisualMove(source)==='ember_hook'&&hookProgress!==undefined&&
        (phase==='recovery'||phase==='active'&&act.elapsed-act.startup>1/60+1e-6)){
       // Leave the first launch sample on its authored emitter, even for a
       // point-blank latch. Bear against the contact, then draw with the elbow

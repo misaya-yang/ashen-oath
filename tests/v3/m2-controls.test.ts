@@ -36,7 +36,7 @@ it('FR4.4 stays empty in an intentional ordinary gap on a previously saved 4+1 b
 });
 
 
-it('FR4.1 new keyboard edges dispatch five slots, defense, movement and the new UI commands',()=>{
+it('FR4.1 new keyboard edges dispatch ten slots, defense, movement and the new UI commands',()=>{
  const commands:string[]=[];
  const input=new InputController(new EventTarget() as Window,c=>commands.push(c));
  const tap=(code:string)=>{input.setKey(code,true);input.setKey(code,false);};
@@ -50,7 +50,10 @@ it('FR4.1 new keyboard edges dispatch five slots, defense, movement and the new 
   for(const key of ['KeyE','Tab','KeyB','KeyN','Escape','KeyT'])tap(key);
   expect(commands).toEqual(['interact','map','inventory','skills','pause','reset']);
  expect(input.sample().events).toEqual([{kind:'execute',x:0,y:0,slot:null}]);
-  for(const key of ['KeyH','KeyC','KeyV','KeyL','KeyR','KeyF','KeyY'])tap(key);
+  for(const [key,slot] of [['Digit1',5],['Digit2',6],['Digit3',7],['Digit4',20],['KeyY',21]] as const){
+    tap(key);expect(input.sample().events).toEqual([{kind:'skill',x:0,y:0,slot}]);
+  }
+  for(const key of ['KeyH','KeyC','KeyV','KeyL','KeyR','KeyF'])tap(key);
   expect(input.sample().events).toBeUndefined();
   input.setKey('KeyW',true);tap('KeyJ');const f=input.sample();
   expect(f.y).toBe(-1);expect(f.events?.[0]).toEqual({kind:'light',slot:null,x:0,y:0});

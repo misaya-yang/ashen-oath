@@ -1,6 +1,6 @@
 import {company} from '../data/company';
 import {useId,useState,type CSSProperties,type KeyboardEvent,type Ref} from 'react';
-import {auxiliaryArts,auxiliaryStart} from '../data/auxiliaryArts';
+import {firstOath,quickArts,auxiliaryStart} from '../data/auxiliaryArts';
 import {content} from '../data/content';
 import {PROFESSIONS} from '../data/professions';
 import {grantStarterBodyArts} from '../domain/Campaign';
@@ -27,7 +27,7 @@ const fieldNotes={
 } as const;
 
 
-function pathInfo(id:PathId){
+export function pathInfo(id:PathId){
  if(isProfession(id)){
   const job=PROFESSIONS[id];
   return {...fieldNotes[id],name:job.name,color:job.color,description:job.description};
@@ -47,7 +47,7 @@ function previewLoadout(id:PathId,entry:Entry){
 }
 
 type PreviewArt={art:SkillDefinition;slot:number;locked?:boolean;recommendation?:string};
-const slotName=({slot}:PreviewArt)=>slot===4?'觉醒':slot>=auxiliaryStart?'副栏':'主栏';
+const slotName=({slot,art}:PreviewArt)=>slot===4?(art.ultimate?'觉醒':'初誓'):slot===8?'专属':slot===9?'自由槽':slot>=auxiliaryStart?'常驻':'主栏';
 const slotKey=(slot:number)=>keyboardLabel(skillControls[slot],runtime.input);
 
 function getPreviewArts(book:ReturnType<typeof previewLoadout>,info:ReturnType<typeof pathInfo>,practice:boolean){
@@ -57,10 +57,11 @@ function getPreviewArts(book:ReturnType<typeof previewLoadout>,info:ReturnType<t
   const recommendation=practice?undefined:info.uses[info.pair.findIndex(pairSlot=>pairSlot===slot)];
   return art?[{art,slot,recommendation}]:[];
  });
- const extra=auxiliaryArts(book).map((art,index):PreviewArt=>({art,slot:auxiliaryStart+index}));
+ const {numbered,free,signature}=quickArts(book);
+ const extra=[...numbered,signature].map((art,index):PreviewArt=>({art,slot:auxiliaryStart+index}));
  const equippedUltimate=book.equipped[4];
- const awakening=equippedUltimate?definition(equippedUltimate):book.skillDefinitions.find(art=>art.ultimate);
- return [...main,...extra,...(awakening?[{art:awakening,slot:4,locked:!equippedUltimate}]:[])];
+ const awakening=equippedUltimate?definition(equippedUltimate):firstOath[book.classId];
+ return [{art:free,slot:9},...main,...extra,...(awakening?[{art:awakening,slot:4,locked:false}]:[])];
 }
 
 function ArtPreview({moves,defaultSlot,native,entry}:{moves:PreviewArt[];defaultSlot:number;native:boolean;entry:Entry}){
@@ -78,10 +79,10 @@ function ArtPreview({moves,defaultSlot,native,entry}:{moves:PreviewArt[];default
  const tabId=(slot:number)=>panel+'-'+slot;
  function navigate(event:KeyboardEvent<HTMLDivElement>){
   const index=moves.indexOf(selected),count=moves.length;
-  const columns=event.currentTarget.querySelectorAll('button')[4]?.offsetTop===event.currentTarget.querySelectorAll('button')[0]?.offsetTop?count:4;
+  const columns=event.currentTarget.querySelectorAll('button')[5]?.offsetTop===event.currentTarget.querySelectorAll('button')[0]?.offsetTop?count:5;
   const next=event.key==='Home'?0:event.key==='End'?count-1:
    event.key==='ArrowLeft'?(index+count-1)%count:event.key==='ArrowRight'?(index+1)%count:
-   event.key==='ArrowUp'||event.key==='ArrowDown'?(index+columns)%count:-1;
+   event.key==='ArrowUp'?(index+count-columns)%count:event.key==='ArrowDown'?(index+columns)%count:-1;
   if(next<0)return;
   event.preventDefault();
   const nextSlot=moves[next].slot;
@@ -96,7 +97,7 @@ function ArtPreview({moves,defaultSlot,native,entry}:{moves:PreviewArt[];default
     data-muster-art={move.art.id} data-muster-slot={move.slot} data-awaken={move.slot===4||undefined}
     data-starting-art={move.recommendation?move.art.id:undefined} data-locked={move.locked||undefined}
     title={move.art.name} onClick={()=>pick(move.slot)}>
-    <Icon id={move.art.icon??move.art.id}/>
+    <Icon move={move.art.id} id={move.art.icon??move.art.id}/>
     <span className="muster-art-label"><b>{move.art.name}</b><small>{move.locked?'待习觉醒':move.recommendation??slotName(move)}</small></span>
     {!native&&<kbd>{slotKey(move.slot)}</kbd>}
    </button>)}

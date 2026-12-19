@@ -1,3 +1,4 @@
+import {frontier} from '../data/frontiers';
 import {createPortal} from 'react-dom';
 import {memo,useEffect,useState,type CSSProperties} from 'react';
 import type {UiState} from '../game/Runtime';
@@ -6,7 +7,7 @@ import './game-fullscreen.css';
 
 export const GameFullscreen=memo(function GameFullscreen({blocked=false,scene,town,dungeon}:{blocked?:boolean;scene:UiState['scene'];town?:string;dungeon?:string}){
  const townBackdrop=town==='moonquay'||town==='frostwatch'||town==='greyharbor'?town:null;
- const dungeonRegion=dungeon&&content.dungeons[dungeon]?.region||'ashwood';
+ const dungeonRegion=dungeon&&(frontier(dungeon)??content.dungeons[dungeon])?.region||'ashwood';
  const art=scene==='Town'&&townBackdrop?'/assets/world/town-'+townBackdrop+'-stage.webp':
   scene==='Title'?'/assets/vault/ui/eclipse.webp':scene==='Dungeon'?'/assets/bg-'+dungeonRegion+'-hd.webp':
   '/assets/bg-sanctuary-hd.webp';

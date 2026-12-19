@@ -207,7 +207,24 @@ export function Gear(props:GearProps){
   const visible=(gear?.items??[])
     .filter(it=>(slotFilter==='all'||it.slot===slotFilter)&&(rarityFilter==='all'||it.rarity===rarityFilter))
     .sort((a,b)=>sortBy==='level'?(b.level-a.level||RARITY_ORDER[b.rarity]-RARITY_ORDER[a.rarity]):(RARITY_ORDER[b.rarity]-RARITY_ORDER[a.rarity]||b.level-a.level));
-  const selected=gear?.items.find(item=>item.id===selectedId)??visible[0]??gear?.items[0];
+  const selected=visible.find(item=>item.id===selectedId)??visible[0];
+  const filtered=slotFilter!=='all'||rarityFilter!=='all';
+  function filterSlot(slot:GearSlot|'all'){
+    setSlotFilter(slot);
+    // An equipped piece is only a preference. It must pass the same
+    // rarity and slot filters as every visible row.
+    if(slot!=='all')select(gear?.equipped[slot]??null);
+  }
+  const list=useRef<HTMLUListElement>(null);
+  useEffect(()=>{
+    const box=list.current,row=box?.querySelector<HTMLElement>('button[aria-pressed=true]');
+    if(!box||!row)return;
+    const outer=box.getBoundingClientRect(),inner=row.getBoundingClientRect();
+    if(inner.top<outer.top||inner.bottom>outer.bottom){
+      // Scroll only the item list, leaving the slot strip in place.
+      box.scrollTop+=((inner.top+inner.bottom)-(outer.top+outer.bottom))*.5*box.clientHeight/outer.height;
+    }
+  },[slotFilter,rarityFilter,sortBy,selected?.id,tab]);
   const sets=gearBonuses(gear).counts,bound=oathRelic(gear);
   const overflow=gear?.overflow??[];
   const plan=useMemo(()=>quickSalvagePlan(gear,'rare',props.caster),[gear,props.caster]);
@@ -231,8 +248,8 @@ export function Gear(props:GearProps){
       {props.campaign&&<button type="button" aria-pressed={tab==='build'} className={tab==='build'?'selected small':'small'} data-build-tab onClick={()=>setTab('build')}>套装与精炼 · 猎印 {props.campaign.state.huntSeals??0}</button>}
       {onCraftCodex&&<button type="button" aria-pressed={tab==='codex'} className={tab==='codex'?'selected small':'small'} onClick={()=>setTab('codex')}>图鉴定向合成（残页 {codexShards}/{GEAR_RULES.codexCraftShards}）</button>}
       {tab==='bag'&&editable&&(gear?.items.length??0)>0&&(onEquipBest||onBatchSalvage)&&<div style={{marginLeft:'auto',display:'flex',gap:6,flexWrap:'wrap'}}>
-        {onEquipBest&&<button type="button" className="small primary" data-equip-best onClick={onEquipBest} title="按单件评分，可能拆散套装">单件择优</button>}
-        {onBatchSalvage&&<button type="button" className="small" disabled={!plan.ids.size} onClick={()=>onBatchSalvage('rare')}>分解闲置 · {plan.ids.size} 件</button>}
+        {onEquipBest&&<button type="button" className="small primary" data-equip-best onClick={onEquipBest} title="按单件评分，可能拆散套装">{filtered?'全包 · ':''}单件择优</button>}
+        {onBatchSalvage&&<button type="button" className="small" disabled={!plan.ids.size} onClick={()=>onBatchSalvage('rare')}>{filtered?'全包 · ':''}分解闲置 · {plan.ids.size} 件</button>}
       </div>}
     </div>
     {editable&&onBatchSalvage&&tab==='bag'&&!!gear?.items.length&&<div className="salvage-preview">
@@ -269,13 +286,18 @@ export function Gear(props:GearProps){
         </button>)}
       </div>
     </section>:<>
-    <div className="reliquary-equipped" aria-label="装备槽">
+    <div className="reliquary-equipped" role="group" aria-label="按装备部位筛选">
       {GEAR_SLOTS.map(slot=>{
         const item=gear?.items.find(piece=>piece.id===gear.equipped[slot]);
-        return <button type="button" key={slot} disabled={!item} onClick={()=>item&&select(item.id)} title={item?gearName(item):undefined}
-          aria-label={item?GEAR_SLOT_CONFIG[slot].label+' '+gearName(item):'空置 '+GEAR_SLOT_CONFIG[slot].label}>
+        const active=slotFilter===slot,label=GEAR_SLOT_CONFIG[slot].label;
+        const count=gear?.items.filter(piece=>piece.slot===slot&&(rarityFilter==='all'||rarityFilter===piece.rarity)).length??0;
+        const hint=active?'再次点击显示全部部位':'只看'+label;
+        return <button type="button" key={slot} aria-pressed={active} data-gear-slot={slot}
+          data-worn={!!item||undefined} onClick={()=>filterSlot(active?'all':slot)}
+          title={(item?gearName(item):'空置')+' · '+hint} aria-label={label+' · '+count+' 件，'+hint}>
           <img src={gearArt(slot)} alt="" width={44} height={44} />
-          <span>{GEAR_SLOT_CONFIG[slot].label}{item?.level?' +'+item.level:''}</span>
+          <span>{label}{item?.level?' +'+item.level:''}</span>
+          <small aria-hidden="true">{count}</small>
         </button>;
       })}
     </div>
@@ -283,20 +305,20 @@ export function Gear(props:GearProps){
       {GEAR_SET_IDS.filter(id=>sets[id]>0).map(id=>
         <li key={id} data-active={sets[id]>=2}>{GEAR_SETS[id].name} {sets[id]} 件{sets[id]>=4?' · 完整套装':sets[id]>=2?' · 套装生效':''}</li>)}
     </ul>
-    {gear&&selected?<div className="reliquary-grid">
+    {gear&&gear.items.length>0?<div className="reliquary-grid">
       <section className="reliquary-list" aria-label="遗物背包">
-        <header style={{flexWrap:'wrap',gap:4}}>
-          <h3>遗物背包</h3><b>{visible.length} / {gear.items.length}</b>
-          <select aria-label="部位筛选" value={slotFilter} onChange={e=>setSlotFilter(e.target.value as 'all'|GearSlot)} style={{fontSize:11}}>
+        <header className="relic-filters">
+          <h3>遗物背包</h3><b role="status">{visible.length} / {gear.items.length}</b>
+          <select aria-label="部位筛选" value={slotFilter} onChange={e=>filterSlot(e.target.value as 'all'|GearSlot)}>
             <option value="all">全部部位</option>{GEAR_SLOTS.map(s=><option key={s} value={s}>{GEAR_SLOT_CONFIG[s].label}</option>)}
           </select>
-          <select aria-label="品级筛选" value={rarityFilter} onChange={e=>setRarityFilter(e.target.value as 'all'|GearRarity)} style={{fontSize:11}}>
+          <select aria-label="品级筛选" value={rarityFilter} onChange={e=>setRarityFilter(e.target.value as 'all'|GearRarity)}>
             <option value="all">全部品级</option>{GEAR_RARITIES.map(r=><option key={r} value={r}>{GEAR_RARITY_CONFIG[r].label}</option>)}
           </select>
           <button type="button" className="small" onClick={()=>setSortBy(s=>s==='rarity'?'level':'rarity')}>{sortBy==='rarity'?'按品级':'按强化'}</button>
         </header>
-        <ul>{visible.map(item=><li key={item.id}>
-          <button type="button" aria-pressed={item.id===selected.id} onClick={()=>select(item.id)}
+        <ul ref={list} key={slotFilter+rarityFilter+sortBy}>{visible.map(item=><li key={item.id}>
+          <button type="button" aria-pressed={item.id===selected?.id} data-relic-slot={item.slot} onClick={()=>select(item.id)}
             style={{'--reliquary-rarity':GEAR_RARITY_CONFIG[item.rarity].color} as CSSProperties}>
             <img src={gearArt(item.slot)} alt="" width={36} height={36} loading="lazy" />
             <span>{item.locked?'🔒 ':''}{gearName(item)}{item.level?' +'+item.level:''}</span>
@@ -304,7 +326,11 @@ export function Gear(props:GearProps){
           </button>
         </li>)}</ul>
       </section>
-      <ItemDetail {...props} gear={gear} item={selected} />
+      {selected?<ItemDetail key={selected.id} {...props} gear={gear} item={selected} />:
+        <div className="reliquary-empty relic-no-match">
+          <p role="status">当前没有符合条件的{slotFilter==='all'?'遗物':GEAR_SLOT_CONFIG[slotFilter].label}。</p>
+          <button type="button" onClick={()=>{filterSlot('all');setRarityFilter('all');}}>清除筛选</button>
+        </div>}
     </div>:<p className="reliquary-empty">尚未获得遗物。主线精英/首领与{DELVE_MODES.dungeon.name}都会掉落遗物和强化材料。强化至 +1 即可刻铭。</p>}
     </>}
   </section>;

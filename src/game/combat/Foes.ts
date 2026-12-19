@@ -7,6 +7,8 @@ import {tactics} from '../../data/regionalEncounters';
 import {planArrivals,wavePacks,WAVE_ENTER_SECONDS,WAVE_REST_SECONDS} from './encounterFlow';
 import {content,type BossDefinition} from '../../data/content';
 import {EnemyDirector} from '../ai/EnemyDirector';
+import {aftermathKey} from '../ai/aftermathChief';
+import {startAftermathRite} from '../ai/aftermathRites';
 import {attackForBeat,BossGraphBrain,nextGraphBeat,type BeatRead,type GraphBeat,type GraphMove} from '../ai/BossMoveGraph';
 import {capsLegacyFirstChapterCharge,clampLegacyWarningToRoomWall,insideMarkedGroundLane,isLaneRush,laneRushContact,planLaneRush,type LaneRush} from '../ai/charges';
 import {aftershockTimeline,chainRitualRay,ritualTimeline} from '../ai/rituals';
@@ -21,7 +23,7 @@ import {ENEMY_STEALTH_RESPONSE} from '../../data/vaultEnemies';
 
 interface GraphActive {move:GraphMove;beat:GraphBeat;read:BeatRead;wall?:boolean;beatCount?:number}
 interface GraphFight {brain:BossGraphBrain;sideUntil?:number;nextSide?:number;side?:1|-1;readyAt:number;transitionUntil?:number;queued?:GraphActive;disarmed?:true}
-interface Attack {graph?:GraphActive;spec:EnemyAttackSpec; age:number; start:Vec3; target:Vec3; dir:Direction; fired:boolean; contacts:Set<number>; active:boolean; landed:boolean; opening:boolean;rush?:LaneRush;laneEnd?:Pick<Vec3,'x'|'y'>;bolts?:ShotOptions[];trackRitualAim?:()=>void}
+interface Attack {bell?:ActorViewState;graph?:GraphActive;spec:EnemyAttackSpec; age:number; start:Vec3; target:Vec3; dir:Direction; fired:boolean; contacts:Set<number>; active:boolean; landed:boolean; opening:boolean;rush?:LaneRush;laneEnd?:Pick<Vec3,'x'|'y'>;bolts?:ShotOptions[];trackRitualAim?:()=>void}
 const DEFAULT_SLAM_RADIUS=95;
 /** The painted axe interrupts an arrow, not an invisible inflated body box. */
 function cleaverArrowEntry(e:ActorViewState,from:Vec3,to:Vec3,r:number){
@@ -139,6 +141,10 @@ export class Foes {
   notePlayer(signal:'dodge'|'heal',time:number){for(const fight of this.graphFights.values())fight.brain.note(signal,time);}
   executeWindow(a:ActorViewState):number{
     const rule=combatBalance.defense.execution;
+    // A normal stagger can straddle the phase change. A named captain
+    // recovers sooner, reserving the full boss window for solving the rite.
+    if(a.boss&&aftermathKey(a.definitionId)&&a.action?.kind!=='ritual')
+      return this.defs.get(a.uid)?.graph?.executeTime??rule.bossWindow;
     return a.boss?rule.bossWindow:(a.elite||a.tier==='elite')?rule.eliteWindow:0;
   }
   collapse(a:ActorViewState,duration:number){
@@ -157,6 +163,7 @@ export class Foes {
     // The ordinary hit reaction doesn't make an already missed shield swing
     // reset its pose and suddenly re-block inside its announced opening.
     if(attack&&!completed&&this.keepsHollowShieldRecovery(a,attack))return;
+    if(attack?.bell&&!attack.bell.dead)this.dismiss(attack.bell);
     if(attack){attack.active=false;this.attacks.delete(a.uid);if(!completed)this.director.interrupt(a.uid);}
     if(!completed){
       const graph=this.graphFights.get(a.uid);
@@ -222,11 +229,26 @@ export class Foes {
       const observation={time,dt,self:a,player:this.arena.player,allies:this.arena.enemies,width:this.arena.width,
         difficulty:this.config.difficulty,threats,canSummon:def.reinforcement?this.freeSummonSlots(a,def)>0:undefined};
       const unseen=this.arena.player.statuses.stealth>0;
-      if(graph&&def.graph?.pursuit)graph.brain.observeRange(unseen?0:laneDistance(a,this.arena.player),dt);
+      const pressing=def.graph?.pursuit&&this.config.difficulty!=='explore';
+      if(graph&&def.graph?.pursuit){
+        const p=this.arena.player;
+        const exposed=!unseen&&this.config.difficulty==='challenge'&&!(a.statuses.bossCollapse>0||a.statuses.channeling||a.statuses.bossTransition>0);
+        graph.brain.observeRange(unseen?0:laneDistance(a,p),dt,exposed);
+        graph.brain.observeLane(exposed&&p.stagger<=0?p.y-p.previous.y:0,dt);
+      }
       if(!unseen)this.director.observe(observation);
       if(def.boss&&a.phase===1&&!a.statuses.finishBurst&&a.hp/a.maxHp<(def.phaseAt??.5)){
         if(graph&&def.graph){
           a.phase=2;this.interrupt(a);
+          if(a.statuses.bossCollapse>0&&aftermathKey(a.definitionId)){
+            // Transition pauses the collapse clock. Bank one actionable
+            // execution beat, so a pre-transition knockdown cannot consume
+            // the entire next stance. A fresh break in phase two is untouched.
+            const bank=this.config.difficulty==='challenge'?.56:this.config.difficulty==='explore'?.94:.72;
+            const left=Math.min(a.statuses.bossCollapse,bank);
+            a.statuses.bossCollapse=a.statuses.opening=a.stagger=left;
+            a.statuses.breakGuard=Math.min(a.statuses.breakGuard||0,left+.27);
+          }
           a.maxPoise=def.phaseTwoPoise??a.maxPoise;
           if(!(a.statuses.bossCollapse>0))a.poise=a.maxPoise;
           if(def.phaseGate){
@@ -278,6 +300,11 @@ export class Foes {
         const plan=ready?(graph.queued??graph.brain.choose(time,a.phase,distance,move=>{
           const lead=move.beats.find(beat=>beat.id===move.starts);
           if(!lead||lead.attack==='summon'&&def.reinforcement&&observation.canSummon!==true)return false;
+          // Challenge conserves a short charge until travel plus body
+          // contact can reach. Standard keeps the original long approaches
+          // (including Herl's opening charge and its counter window).
+          if(pressing&&this.config.difficulty==='challenge'&&distance>400&&lead.attack==='charge'&&lead.move&&
+             move.reacts!=='outreach'&&distance>lead.move+78)return false;
           // A free-standing player can be within radial range but above
           // or below every pixel of the opening swing. The boss walks the
           // lane in that case. Already queued beats still commit as authored.
@@ -302,7 +329,15 @@ export class Foes {
         if(moving){
           const close=def.graph.pursuit&&distance>pursuitRules.far?
             (a.phase===2?pursuitRules.phaseTwoSpeed:pursuitRules.farSpeed):1;
-          const step=def.speed*(a.phase===2?(def.graph.phaseTwo?.speed??1):1)*close*dt;
+          const pace=def.speed*(a.phase===2?(def.graph.phaseTwo?.speed??1):1);
+          const challenge=this.config.difficulty==='challenge';
+          // Heavy walkers can break into a run while closing a long gap.
+          // Ease back down around melee reach. Never move a committed tell.
+          const urgency=pressing?clamp((distance-156)/224,0,1):0;
+          const sprint=pace+(challenge?200:140);
+          const speed=align&&pressing?pace+(challenge?100:70):
+            pace*close+Math.max(0,sprint-pace*close)*urgency;
+          const step=def.speed>0?Math.min(distance,speed*dt):0;
           if(align){
             a.y+=Math.sign(dy)*Math.min(Math.abs(dy),step);
           }else{
@@ -406,12 +441,27 @@ export class Foes {
   }
   private startGraphBeat(a:ActorViewState,plan:GraphActive,dt:number){
     const p=this.arena.player,spec=attackForBeat(plan.move,plan.beat),start=foot(a);
+    if(spec.kind==='ritual'&&aftermathKey(a.definitionId)){
+      // A ranged fighter must have time to reach a back plate, strike the
+      // forge or bait the echo before its final, locked 830 ms.
+      const extra=Math.max(0,laneDistance(p,a)-110)/265;
+      if(spec.mechanic==='raft'||spec.mechanic==='veil'||spec.mechanic==='ladle')spec.windup+=extra;
+    }
     const phaseTwo=a.phase===2?this.defs.get(a.uid)?.graph?.phaseTwo:undefined;
     if(phaseTwo)spec.damage=Math.round(spec.damage*phaseTwo.damage);
     a.dir=direction(p.x-a.x,a.dir);
     const aim={x:p.x,y:p.y,z:0};
+    // One lead on a straight run. Only aimable attacks may anticipate;
+    // the actor, attack and rendered mark then share this single locked aim.
+    if(this.config.difficulty==='challenge'&&this.defs.get(a.uid)?.graph?.pursuit&&
+        laneDistance(a,p)>220&&!plan.beat.footprint&&
+        (spec.kind==='bolt'||spec.kind==='slam'||spec.kind==='charge')){
+      const depth=spec.kind==='slam'?(spec.radius??DEFAULT_SLAM_RADIUS)/1.65:spec.depth;
+      const lead=this.graphFights.get(a.uid)!.brain.intercept(this.time,depth);
+      aim.y=clamp(aim.y+lead,332,566);
+    }
     if(plan.beat.move){
-      const dx=p.x-a.x,dy=(p.y-a.y)*1.6,length=Math.hypot(dx,dy)||1;
+      const dx=aim.x-a.x,dy=(aim.y-a.y)*1.6,length=Math.hypot(dx,dy)||1;
       const travelX=(dx||dy?dx/length:a.dir)*plan.beat.move,travelY=dy/length*plan.beat.move/1.6;
       let fraction=1,left=40,right=this.arena.width-40;
       if(plan.beat.wallRecovery){
@@ -474,7 +524,7 @@ export class Foes {
     this.arena.emit('action',{...foot(a),actorId:a.uid,moveId:s.id,kind:s.kind,phase:'windup',text:s.name,
       duration:s.windup,targetX:m.target.x,targetY:m.target.y,dir:m.dir,element:'physical',color:s.color||a.color});
     if(s.id==='rootwarden-3')this.arena.emit('message',{...foot(a),actorId:a.uid,moveId:s.id,text:'棘环将至 · 向内闪过可反击'});
-    if(s.kind==='ritual'){this.ritual(a,m);return;}
+    if(s.kind==='ritual'){this.ritual(a,m,tick);return;}
     if(m.graph?.beat.footprint==='tracking-cracks')return;
     if(isReapingDouble(s.id)){this.markReap(a,m,s.windup,tick);return;}
     const markedEnd=m.laneEnd??m.target,bowFront=this.kilnBowFront(a,s);
@@ -812,7 +862,20 @@ export class Foes {
       this.arena.emit('action',{...foot(a),actorId:a.uid,moveId:move,phase:'opening',kind:'ritual',dir:a.dir,duration});
       this.arena.emit('message',{...foot(a),actorId:a.uid,moveId:move,kind:'ritual-break',text});
   }
-  private ritual(a:ActorViewState,m:Attack){
+  private ritual(a:ActorViewState,m:Attack,tick:number){
+    const district=aftermathKey(a.definitionId);
+    if(district){
+      startAftermathRite(district,this.arena,this.fx,a,m,this.enemyHit(a,m),tick,this.config.difficulty==='challenge',
+        text=>this.breakRite(a,text,m.spec.id),(x,y)=>{
+          const bell:EnemyDefinition={id:'ritual_anchor',kind:'caster',visualId:'caster',name:'封舱铜钟',color:'#e0ac63',
+            hp:Math.max(36,Math.round(a.maxHp*.026)),poise:999,scale:.69,
+            damage:0,range:0,speed:0,xp:0,reward:0,moves:[]};
+          m.bell=this.spawn({id:a.uid+'-bell-'+(++this.serial),definition:bell,pack:0,x,y},true);
+          m.bell.statuses.anchor=1;
+          return m.bell;
+        });
+      return;
+    }
     const s=m.spec,p=this.arena.player,pattern=ritualTimeline(s.mechanic??'root',m.start,m.target,this.arena.width,m.dir,this.footsteps,a.phase);
     let anchor:ActorViewState|undefined,echoHits=0;
     const bellCore=s.mechanic==='bells'?pattern.find(v=>v.kind==='circle'):undefined;

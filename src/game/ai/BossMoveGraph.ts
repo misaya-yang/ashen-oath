@@ -41,8 +41,25 @@ export class BossGraphBrain {
   private cursor:number; private cooling=new Map<string,number>();private lastMove='';private heal=-Infinity;
   private dodges:number[]=[];
   private spacing=0;
+  private pocket=0;
+  private riposteAt=0;
+  private laneTime=0;
+  private interceptAt=0;
+  /** Read sustained *visible* movement, never the next input. Turns, blinks,
+   * stops and stealth discard the prediction. Only one tell can spend it. */
+  observeLane(step:number,dt:number){
+    if(Math.abs(step)<dt*50||Math.abs(step)>dt*340){this.laneTime=0;return;}
+    if(step*this.laneTime<0)this.laneTime=0;
+    this.laneTime+=Math.sign(step)*dt;
+  }
+  intercept(time:number,depth:number){
+    if(time<this.interceptAt||Math.abs(this.laneTime)<.16)return 0;
+    this.interceptAt=time+3.2;
+    return Math.sign(this.laneTime)*Math.min(40,depth*.82);
+  }
   private secondStance=false;
-  observeRange(distance:number,dt:number){
+  observeRange(distance:number,dt:number,press=false){
+    this.pocket=press&&distance<190?this.pocket+dt:0;
     this.spacing=distance>pursuitRules.far?this.spacing+dt:0;
   }
   private readonly pursuit?:GraphMove;
@@ -78,9 +95,17 @@ export class BossGraphBrain {
     // actual actions. Never force an unavailable ritual or queue it twice.
     const rite=phase===2&&this.graph.openWithRite&&!this.secondStance&&
       ready.find(m=>m.beats.some(b=>b.id===m.starts&&b.attack==='ritual'));
-    const move=heal||delay||counter||rite||pool.find(m=>(lottery-=m.weight)<=0)||pool[0];
+    // More than a second inside weapon reach invites a linked response.
+    // Only spend a chain that is legal from the current lane; escaping,
+    // vanishing or backing off before the tell cancels this preference.
+    const punish=this.pocket>=1.12&&time>=this.riposteAt&&pool.find(m=>{
+      const start=m.beats.find(b=>b.id===m.starts);
+      return start?.attack==='melee'&&start.next?.length;
+    });
+    const move=heal||delay||counter||rite||punish||pool.find(m=>(lottery-=m.weight)<=0)||pool[0];
     const beat=move.beats.find(b=>b.id===move.starts);if(!beat)return;
     if(phase===2)this.secondStance=true;
+    if(move===punish)this.riposteAt=time+5.6;
     if(move.reacts==='outreach')this.spacing=0;
     this.cooling.set(move.id,time+(move.reacts==='outreach'&&phase===2?pursuitRules.phaseTwoInterval:move.cooldown));this.lastMove=move.id;
     if(heal)this.heal=-Infinity;

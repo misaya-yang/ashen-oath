@@ -55,7 +55,7 @@
 .muster-armory-heading{color:var(--gold);margin:0 0 .88em}
 .muster-armory-heading h4,.muster-art-heading h4,.muster-route h4{margin:0;font:500 1.12em/1.4 var(--serif);letter-spacing:.11em}
 .muster-armory-heading small,.muster-art-heading small{font-size:.85em;letter-spacing:.07em;color:#c7b99f}
-.muster-art-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(5px,.68vw,14px)}
+.muster-art-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(5px,.68vw,14px)}
 .muster-art-grid button{position:relative;min-width:0;min-height:44px;display:flex;align-items:center;flex-direction:column;gap:5px;color:#c6bba4}
 .muster-art-grid button .skill-icon{height:auto;width:100%;aspect-ratio:1;max-width:9vh;display:block;object-fit:cover;padding:2px;border:1px solid #97836990;border-radius:3px;background:#070910}
 .muster-art-grid button[data-awaken] img{border-color:#dbaf67}
@@ -198,7 +198,7 @@ body:has(.muster-screen) .game-fullscreen-control button{background:transparent;
  .muster-portrait{bottom:8%}
 }
 @media(max-width:765px) and (orientation:landscape){
- .muster-art-grid{grid-template-columns:repeat(4,1fr);gap:3px 5px}
+ .muster-art-grid{grid-template-columns:repeat(5,1fr);gap:3px 5px}
  .muster-scroll .muster-list{grid-template-columns:repeat(4,minmax(44px,1fr))}
  .muster-card span{height:44px}
  .path-select .muster-scroll>h2{bottom:calc(var(--bottom) + 102px);font-size:13px;gap:3px}
@@ -231,7 +231,7 @@ body:has(.muster-screen) .game-fullscreen-control button{background:transparent;
  .muster-armory-heading{margin-bottom:9px}
  .muster-armory-heading h4{font-size:14px}
  .muster-armory-heading small{display:block;font-size:11px}
- .muster-art-grid{gap:0;grid-template-columns:repeat(8,1fr);margin:0 -1.1vw}
+ .muster-art-grid{gap:0;grid-template-columns:repeat(10,1fr);margin:0 -1.1vw}
  .muster-art-grid button .skill-icon{width:88%;max-width:65px;padding:1px}
  .muster-art-grid button{justify-content:center}
  .muster-art-detail{margin-top:9px;min-height:4.4em}
@@ -259,7 +259,7 @@ body:has(.muster-screen) .game-fullscreen-control button{background:transparent;
  .mentor-choices .muster-portrait{width:100%;height:34dvh}
 }
 @media(max-width:380px){
- .muster-art-grid{grid-template-columns:repeat(4,1fr);row-gap:3px}
+ .muster-art-grid{grid-template-columns:repeat(5,1fr);row-gap:3px}
  .muster-art-grid button .skill-icon{max-width:42px}
  .muster-list,.mentor-choices .muster-list{grid-template-columns:repeat(4,1fr)}
  .muster-scroll .muster-list{gap:8px 4px}

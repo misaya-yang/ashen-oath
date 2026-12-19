@@ -15,22 +15,11 @@
 .hud .hotbar .auxiliary-hotbar .slot-title b{
  display:block;overflow:hidden;text-overflow:ellipsis;font-size:11px
 }
-.touch-hotbar .auxiliary-hotbar{
- padding-left:4px;border-left:1px solid #ac8c5799;gap:3px;pointer-events:none
-}
+.auxiliary-hotbar .auxiliary-skills,.auxiliary-hotbar .signature-skill{display:flex;gap:inherit}
+.hud .hotbar.has-auxiliary .signature-skill .hot-slot{border-color:#b5ddcf;background:linear-gradient(140deg,#91c6c3,#264b4d 65%,#bed7bc)}
+.hud .hotbar.has-auxiliary .signature-skill kbd{border-color:#95cbbf;color:#bdfaed}
 .touch-hotbar.hotbar .slot-title{display:none}
-.touch-hotbar.has-auxiliary .hotbar-lane-note{bottom:calc(100% + 2px)}
 .touch-hotbar .auxiliary-hotbar button{pointer-events:auto}
-@media(pointer:coarse) and (max-width:459px){
- .touch-hotbar .auxiliary-hotbar{
-  position:absolute;bottom:calc(var(--touch-bottom) + var(--touch-target)*2 + 12px);
-  left:50%;transform:translateX(-50%);padding:3px;background:#111318dc;
-  border:1px solid #ac8c5799;border-radius:7px;gap:4px
- }
-}
-@media(pointer:coarse) and (orientation:landscape) and (max-height:380px){
- .touch-hotbar.has-auxiliary .hotbar-lane-note{bottom:calc(100dvh - 78px - max(7px,env(safe-area-inset-bottom,0px)))}
-}
 
 /* Combat time comes from the simulation, including pauses and hitstop. */
 .hud .chain-time{display:block;margin-top:6px;height:3px;background:#16151be0;box-shadow:0 1px 2px #000}
@@ -56,7 +45,125 @@
 .field-actions [data-recovering] kbd,.touch-actions [data-recovering]{border-style:dashed;opacity:.64}
 .touch-hotbar .art-window{font-size:12px;padding:4px 19px;gap:6px;bottom:calc(100% + 4px)}
 .touch-hotbar .art-window :is(b,strong,small,em){font-size:12px}
-@media(pointer:coarse) and (max-width:459px){
- .touch-hotbar .art-window{bottom:calc(var(--touch-bottom) + var(--touch-target)*3 + 24px)}
-}
 .discipline-list kbd[data-aux],.discipline-detail .book-aux-note{color:#9de8dc}
+
+/* The desktop bar shares the 1280-unit stage with controls on the left
+   and the training menu on the right. Keep long skill names out of both. */
+.ui-root .hud .hotbar.has-auxiliary{
+ left:calc(50% + 22px);width:max-content;gap:11px;bottom:14px
+}
+.ui-root .hud .hotbar.has-auxiliary::before,.ui-root .hud .hotbar.has-auxiliary::after{width:16px}
+.ui-root .hud .hotbar.has-auxiliary>.hot-slot{width:62px;height:62px}
+.ui-root .hud .hotbar.has-auxiliary>[data-combat-slot="4"]{width:76px;height:76px;margin-left:3px}
+.ui-root .hud .hotbar.has-auxiliary>.flask-slot,.ui-root .hud .hotbar.has-auxiliary>.assist-slot{
+ width:52px;height:52px;margin-right:0
+}
+.ui-root .hud .hotbar.has-auxiliary>.assist-slot{gap:0}
+.ui-root .hud .hotbar.has-auxiliary .auxiliary-hotbar{gap:10px;padding:4px 0 4px 12px;margin-left:0}
+.ui-root .hud .hotbar.has-auxiliary .auxiliary-hotbar .hot-slot{width:56px;height:56px}
+.ui-root .hud .hotbar.has-auxiliary .slot-title{left:-4px;right:-4px}
+.ui-root .hud .hotbar.has-auxiliary>[data-combat-slot="4"] .slot-title{left:-9px;right:-9px}
+.ui-root .hud .hotbar.has-auxiliary .slot-title b{display:block;font-size:12px;white-space:normal;line-height:1.1;text-wrap:balance}
+.ui-root .hud .hotbar.has-auxiliary .auxiliary-hotbar .slot-title b{font-size:11px}
+.ui-root .hud:has(.hotbar.has-auxiliary) .field-controls{left:18px;max-width:202px}
+.ui-root .hud:has(.hotbar.has-auxiliary) .field-actions{gap:5px}
+.ui-root .hud:has(.hotbar.has-auxiliary) .training-tools{width:148px;right:14px}
+
+.ui-root .hud .hotbar.has-free-art:has(.assist-slot):has(.quick-vial)::before,
+.ui-root .hud .hotbar.has-free-art:has(.assist-slot):has(.quick-vial)::after{display:none}
+.ui-root .hud .hotbar.has-free-art.has-auxiliary{gap:10px}
+.ui-root .hud .hotbar.has-free-art>.hot-slot[data-combat-slot]:not([data-combat-slot="4"]){width:60px;height:60px}
+.ui-root .hud .hotbar.has-free-art .auxiliary-hotbar .hot-slot{width:54px;height:54px}
+
+/* One row on wide touch screens. On phones the top row is Q R H 1 2 3 4,
+   the bottom row is page, Y U I O P G. Positions stay fixed as potions run out. */
+@media(pointer:coarse){
+ .touch-controls:has(.touch-hotbar.has-auxiliary){
+  --bar-safe:max(7px,env(safe-area-inset-bottom,0px));
+  --bar-target:clamp(44px,5.6vw,52px);
+  --bar-gap:4px;
+  --touch-bottom:calc(var(--bar-safe) + var(--bar-target) + 13px)
+ }
+ .touch-controls .hotbar.touch-hotbar.has-auxiliary{
+  display:flex;gap:var(--bar-gap);align-items:center;bottom:var(--bar-safe);
+  width:max-content;max-width:none;padding:4px 6px;border:none;
+  background:linear-gradient(90deg,transparent,#131116ed 12% 88%,transparent)
+ }
+ .touch-controls .hotbar.touch-hotbar.has-auxiliary button:not(.turn-skill-page){
+  width:var(--bar-target);height:var(--bar-target);flex:none
+ }
+ .touch-controls .hotbar.touch-hotbar.has-auxiliary button.turn-skill-page{
+  position:static;transform:none;flex:none;width:70px;height:var(--bar-target);font-size:14px
+ }
+ .touch-controls .touch-hotbar.has-auxiliary .auxiliary-hotbar{display:flex;gap:var(--bar-gap)}
+ .touch-controls .touch-hotbar.has-auxiliary .auxiliary-skills{width:calc(3 * var(--bar-target) + 2 * var(--bar-gap))}
+ .touch-controls .touch-hotbar.has-auxiliary .signature-skill .hot-slot{
+  border:1px solid #9cdccb;background:radial-gradient(#477674,#10181c 75%)
+ }
+ .touch-controls .touch-hotbar.has-auxiliary button[data-touch-label]::before{
+  content:attr(data-touch-label);position:absolute;z-index:3;left:0;top:0;
+  color:#ffe4ac;background:#100d0af7;border:1px solid #bda06c;border-radius:5px;
+  min-width:13px;font:600 11px/14px Georgia,serif;pointer-events:none
+ }
+ .touch-controls .touch-hotbar.has-auxiliary .signature-skill [data-touch-label]::before{
+  color:#d6ffec;border-color:#92cfbe
+ }
+ .touch-controls .touch-hotbar.has-auxiliary .flask-slot img{left:50%;transform:translateX(-50%)}
+ .touch-controls .touch-hotbar.has-auxiliary .flask-slot b{right:0;padding:1px;line-height:1.1}
+ .touch-controls .touch-hotbar.has-auxiliary .hot-slot .touch-art-label{left:-1px;right:-1px;font-size:10px}
+ .touch-controls .touch-hotbar.has-auxiliary .hot-slot .slot-readout{top:12px;font-size:12px;padding:2px}
+ .touch-controls .touch-hotbar.has-auxiliary .hot-slot[data-skill-state=cooldown] .slot-readout{transform:translateX(-50%)}
+ .touch-controls .touch-hotbar.has-auxiliary .hotbar-lane-note{bottom:calc(100% + 2px)}
+}
+@media(pointer:coarse) and (max-width:710px){
+ .touch-controls:has(.touch-hotbar.has-auxiliary){
+  --bar-target:clamp(44px,calc((100vw - 44px) / 7),52px);
+  --bar-gap:clamp(0px,calc((100vw - 320px) / 8),5px);
+  --touch-bottom:calc(var(--bar-safe) + 2 * var(--bar-target) + var(--bar-gap) + 12px)
+ }
+ .touch-controls .hotbar.touch-hotbar.has-auxiliary{
+  display:grid;grid-template-columns:repeat(7,var(--bar-target));grid-template-rows:repeat(2,var(--bar-target));
+  padding:4px 3px;gap:var(--bar-gap)
+ }
+ .touch-controls .hotbar.touch-hotbar.has-auxiliary .flask-slot{grid-area:1 / 1}
+ .touch-controls .hotbar.touch-hotbar.has-auxiliary .quick-vial{grid-area:1 / 2}
+ .touch-controls .hotbar.touch-hotbar.has-auxiliary .assist-slot{grid-area:1 / 3}
+ .touch-controls .hotbar.touch-hotbar.has-auxiliary .auxiliary-hotbar{grid-area:1 / 4 / 2 / 8}
+ .touch-controls .hotbar.touch-hotbar.has-auxiliary button.turn-skill-page{grid-area:2 / 1 / 3 / 3;width:100%}
+ .touch-controls .hotbar.touch-hotbar.has-free-art button.turn-skill-page{grid-area:2 / 1;width:100%;font-size:12px;padding:1px}
+ .touch-controls .hotbar.touch-hotbar.has-auxiliary>[data-combat-slot="9"]{grid-area:2 / 2}
+ .touch-controls .hotbar.touch-hotbar.has-auxiliary>[data-combat-slot="0"]{grid-area:2 / 3}
+ .touch-controls .hotbar.touch-hotbar.has-auxiliary>[data-combat-slot="1"]{grid-area:2 / 4}
+ .touch-controls .hotbar.touch-hotbar.has-auxiliary>[data-combat-slot="2"]{grid-area:2 / 5}
+ .touch-controls .hotbar.touch-hotbar.has-auxiliary>[data-combat-slot="3"]{grid-area:2 / 6}
+ .touch-controls .hotbar.touch-hotbar.has-auxiliary>[data-combat-slot="4"]{grid-area:2 / 7}
+ .touch-controls .hotbar.touch-hotbar.has-auxiliary :is(.art-window,.hotbar-lane-note){
+  bottom:calc(100% + 2 * var(--touch-target) + 20px);max-width:calc(100vw - 6px)
+ }
+ .touch-controls:has(.touch-forks) .hotbar.touch-hotbar.has-auxiliary :is(.art-window,.hotbar-lane-note){bottom:calc(100% + 2 * var(--touch-target) + 76px)}
+}
+
+@media(pointer:coarse){
+ .touch-controls:has(.touch-hotbar.has-auxiliary) .touch-actions button.touch-main{
+  font-size:clamp(12px,calc(var(--touch-target) * .26),14px);line-height:1.2
+ }
+ .touch-controls .touch-hotbar.has-auxiliary button.hot-slot :is(.skill-icon,.blood-moon-icon){
+  width:calc(var(--bar-target) - 13px);height:calc(var(--bar-target) - 13px);
+  max-width:none;max-height:none
+ }
+ .touch-controls .touch-hotbar.has-auxiliary .flask-slot img{
+  top:3px;width:calc(var(--bar-target) - 16px);height:calc(var(--bar-target) - 16px)
+ }
+ .touch-controls .touch-hotbar.has-auxiliary .assist-slot .partner-face{
+  width:calc(var(--bar-target) - 18px);height:calc(var(--bar-target) - 18px)
+ }
+}
+@media(pointer:coarse) and (max-width:710px){
+ /* Only the flask advances into the empty consumable slot when the vial
+    runs out. Move neither thumb's skill targets during an encounter. */
+ .touch-controls .hotbar.touch-hotbar.has-auxiliary:not(:has(.quick-vial))>.flask-slot{grid-column:2}
+ .touch-controls .touch-hotbar.has-auxiliary{--half-key:calc((var(--bar-target) + var(--bar-gap)) / 2)}
+ .touch-controls .touch-hotbar.has-auxiliary:not(:has(.assist-slot))>.flask-slot{translate:var(--half-key)}
+ .touch-controls .touch-hotbar.has-auxiliary:not(:has(.assist-slot))>.auxiliary-hotbar,
+ .touch-controls .touch-hotbar.has-free-art:not(:has(.turn-skill-page))>[data-combat-slot]{translate:calc(-1 * var(--half-key))}
+}

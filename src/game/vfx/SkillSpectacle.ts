@@ -217,7 +217,11 @@ export class SkillSpectacle {
       case 'tide':
       case 'wildfire':{
         const final=k==='burst',dark=profile.arrival==='maelstrom',claw=profile.arrival==='talons';
-        if(final&&claw){
+        if(final&&claw&&event.moveId==='assassin_backstab'){
+          // The raven has already marked the take-off. The return cut
+          // belongs to the struck target, leaving the landing side clear.
+          this.scissor(c,x,y,dir,r*.78);
+        }else if(final&&claw){
           this.scissor(c,x,y,dir,r*1.14);
           this.add('raven',x-dir*22,y-118,r*1.8,r*1.5,.43,.91,dir,behindActors,-.26*dir,dir*72,-82,.14);
         }else if(final&&dark){
@@ -335,57 +339,35 @@ export class SkillSpectacle {
     if(!colors)return false;
     const [primary,secondary,last,elements]=colors;
     const f=event.phase;
-    if(f==='formation'){
-      this.add(primary,x,y-88,170,215,.55,.63,dir,behindActors,-.14,0,-47,.19,0,.17,true);
-      this.add(secondary,x,y-96,257,115,.44,.52,dir,behindActors,.28,0,-18,.36,.125,-.30,true);
-      return true;
-    }
+    if(f==='formation')return true;
     if(f!=='volley'&&f!=='finisher')return false;
-    const final=f==='finisher',beat=Number(event.data?.beat??0),r=clamp(event.radius??380,160,495);
-    const volleyCel=elements?.[event.element??'']??(beat%2===0?primary:secondary);
+    const final=f==='finisher',beat=Number(event.data?.beat??0);
     const at=(nx:number)=>clamp(nx,WORLD_MIN,width-WORLD_MIN);
+    const cast=family==='falling_sun'||family==='elementalist_awakening';
+    const secondScale=second?1.15:1;
     if(!final){
-      const side:Direction=beat%2===0?dir:dir===1?-1:1;
-      const tall=vertical.has(volleyCel);
-      const nx=at(x+(tall?side*r*.31:0));
-      const w=r*(tall?1.08:1.74),h=tall?389:Math.max(239,w/2.22);
-      const role=volleyInk(family,beat,event.element);
-      if(role&&this.loaded(role.cell)){
-        // A broad, softer perimeter keeps an awakening world-scale. The
-        // authoritative gesture sits at the real strike; still only two layers.
-        const g=role.gesture;
-        this.add(volleyCel,nx,y-h*.44,w*.91,h*.91,.27,.46,side,
-          behindActors,tall?-.12*side:.17*side,tall?0:side*33,-13,tall?.08:.20,0,.10,true);
-        this.add(role.cell,at(x),y-g.height,g.size*1.05,g.size*1.05,.32,.97,side,behindActors+1,g.angle*side,
-          g.advance*side,g.lift,.10,0,g.turn*side,true);
+      const stroke=volleyInk(family,beat,event.element);
+      if(stroke&&this.loaded(stroke.cell)){
+        // A low-contrast shadow of the contact behind the fighter. The
+        // foreground weapon arc comes from the live pose, never this raster.
+        const g=stroke.gesture,size=g.size*(cast?.87:.65)*secondScale;
+        this.add(stroke.cell,at(x),y-g.height*.72,size,size,.215,cast?.65:.34,dir,
+          behindActors,g.angle*dir,g.advance*dir*.58,g.lift*.7,.15,0,g.turn*dir,true);
       }else{
-        this.add(volleyCel,nx,y-h*.45,w,h,.27,.73,side,
-          behindActors,tall?-.12*side:.17*side,tall?0:side*33,-13,tall?.08:.20,0,.10,true);
-        this.add(secondary,at(x+side*r*.48),y-76,r*.55,114,.23,.44,dir,aboveActors,.31*side,0,-26,.22,.044,0,true);
+        const cel=elements?.[event.element??'']??(beat%2===0?primary:secondary);
+        const size=(cast?238:185)*secondScale;
+        this.add(cel,at(x),y-82,size,vertical.has(cel)?216:119,.22,cast?.60:.38,dir,
+          behindActors,-.19*dir,dir*29,-19,.20,0,.10,true);
       }
       return true;
     }
-    const image=finalFigures[family];
-    if(second){
-      // The second oath closes in from both sides instead of repeating the centre burst.
-      for(const sign of [-1,1] as const){
-        this.add(primary,at(x+sign*r*.65),y-154,r*.78,265,.37,.70,sign,behindActors,
-          sign*.52,-sign*r*.57,84,-.42,0,-sign*.57,true);
-      }
-    }
-    if(image){
-      const size=clamp(r*1.84,566,835);
-      this.add(image,x,y-174,size,435,.69,.67,dir,behindActors,0,0,-45,.16,.027,0,true);
-    }
-    const tall=vertical.has(last);
-    const w=r*(tall?1.14:1.81),h=tall?394:Math.max(238,w/2.45);
-    this.add(last,x,y-h*.39,w,h,.49,.55,dir,behindActors,-.12*dir,0,-12,.14,0,.10,true);
-    for(let side=-1;side<=1;side+=2){
-      const cel=side<0?primary:secondary,to=at(x+side*r*.52),rise=vertical.has(cel);
-      this.add(cel,to,y-(rise?135:91),r*(rise?.83:1.16),rise?310:150,.39,.48,dir,behindActors,side*.18,
-        side*26,-24,.22,.035+(.025*side),0,true);
-    }
-    this.add(secondary,x,y-121,r*1.28,Math.max(161,r*.48),.27,.26,dir,behindActors,-.27*dir,dir*25,9,.28,.045,-.12,true);
+    // One delayed silhouette, above and behind the point of impact.
+    // A second awakening adds a rising wash across the receding floor.
+    const image=finalFigures[family],size=clamp((event.radius??340)*1.46,339,594)*secondScale;
+    if(image)this.add(image,at(x),y-188,size,size*.57,.49,.36,dir,behindActors,
+      0,dir*19,-64,.22,.07,0,true);
+    if(second||cast)this.add(last,at(x),y-48,size*.75,147,.30,.38,dir,behindActors,
+      -.09*dir,dir*13,-45,.22,.02,0,true);
     return true;
   }
 
@@ -408,7 +390,7 @@ export class SkillSpectacle {
       if(event.phase==='strike'){
         // The live chain carries the bell. A second pre-painted chain
         // would point at a different target on diagonal casts.
-        if(id==='priest_hook')return true;
+        if(id==='priest_hook'||id==='ember_hook'||id==='rime_bolt')return true;
         if(chainArts.has(id))this.openingArc=event.moveId;
         if(profile?.opening){this.opening(id,profile,x,y,dir);return true;}
         const cue=strikes[id];
@@ -425,11 +407,21 @@ export class SkillSpectacle {
       if(blink){
         const [start,end]=blink,shadow=start==='raven',to=event.targetX??x,dy=event.targetY??ground;
         const face=event.dir??(Math.abs(to-x)<1?dir:to>x?1:-1);
-        this.add(start,x,y-90,224,247,.37,.83,face,behindActors,0,0,-27,.21);
+        if(id==='rime_step'){
+          // Follow the heel between both real ends. Leave the frozen actor
+          // visible above the frost instead of planting a full-height wall.
+          const span=Math.hypot(to-x,dy-ground);
+          this.add(start,x,y-24,117,66,.24,.56,face,behindActors,0,0,-8,.17);
+          if(span>32)this.add(start,(x+to)*.5,(ground+dy)*.5-25,span*1.14,48,.24,.55,face,
+            behindActors,Math.atan2((dy-ground)*face,Math.abs(to-x)),0,-7,.12);
+          this.add(end,to,dy-34,143,90,.29,.65,face,behindActors,-.07*face,face*8,-8,.11);
+          return true;
+        }
+        this.add(start,x,y-90,shadow?143:224,shadow?163:247,shadow?.22:.37,shadow?.68:.83,face,behindActors,0,0,-27,.21);
         const span=Math.hypot(to-x,dy-ground);
         if(span>32)this.add(shadow?'shadowCut':start,(x+to)*.5,(ground+dy)*.5-53,span*1.25,98,.30,.72,face,
           behindActors,Math.atan2((dy-ground)*face,Math.abs(to-x)),0,-16,.13);
-        this.add(end,to,dy-110,shadow?324:266,shadow?160:305,.42,.95,face,
+        this.add(end,to,dy-(shadow?66:110),shadow?172:266,shadow?81:305,shadow?.19:.42,shadow?.68:.95,face,
           behindActors,-.13*face,face*12,-21,.18,.018);
         return true;
       }

@@ -1,0 +1,32 @@
+.manual .manual-list nav button[data-quick-page]{color:#93dfd2}
+.manual .manual-list .filter-tabs{justify-content:space-between;gap:4px}
+.manual .quick-guide>button,.manual .quick-pool>button{position:relative;display:flex;align-items:center;gap:16px;text-align:left;
+ width:100%;min-height:68px;border:0;border-radius:0;box-shadow:none;background:none;padding:9px 11px;color:#eee2c6;border-bottom:1px solid #c6974c32}
+.manual .quick-guide>button[aria-pressed=true],.manual .quick-guide>button:focus-visible,.manual .quick-pool>button:hover{
+ background:linear-gradient(90deg,#c88c3840,transparent);box-shadow:inset 2px 0 #ecc27c}
+.manual .quick-guide>button[data-quick-index="4"]{color:#9ee9df}
+.manual .quick-guide>button[data-quick-index="4"][aria-pressed=true]{background:linear-gradient(90deg,#2a937643,transparent);box-shadow:inset 2px 0 #8bd6c0}
+.manual .quick-guide kbd,.manual .quick-detail kbd{font:21px Ashen,serif;color:#ffe0a5;background:none;width:25px;text-align:center;border:0;border-bottom:1px solid #d0a86999}
+.manual .quick-guide button small,.manual .quick-detail small,.manual .quick-detail>span,.manual .quick-guide p{display:block;font:14px/1.55 system-ui;color:#bdbaac}
+.manual .quick-guide p{margin:14px 0}
+.quick-detail h3{font:29px/1.4 Ashen,serif;color:#ffdf9f;letter-spacing:.07em;margin:6px 0}
+.manual .quick-set{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:12px 0;color:#92d7c7;line-height:1.6;border-top:1px solid #c6974c55}
+.manual .quick-set button{font-size:14px;min-height:36px}
+.manual .quick-pool{margin-top:12px;max-height:285px;overflow:auto}
+.manual .quick-pool>button{min-height:48px;gap:10px;font:16px Ashen,serif}
+.manual .quick-pool>button:disabled{opacity:.85;color:#99dbc3}
+.manual .quick-pool kbd{margin-left:auto;font-size:15px}
+.manual .quick-pool .skill-icon{width:32px;height:32px;object-fit:cover;border-radius:50%;border:1px solid #dbae66}
+@media(max-width:640px){
+ .native-skillbook .manual .quick-guide{display:grid;grid-template-columns:1fr 1fr;gap:0 6px}
+ .native-skillbook .manual .quick-guide>button{min-height:47px;padding:5px 3px;gap:6px}
+ .native-skillbook .manual .quick-guide>button b{font-size:14px;letter-spacing:0}
+ .native-skillbook .manual .quick-guide .skill-icon{width:29px;height:29px}
+ .native-skillbook .manual .quick-guide button small,.native-skillbook .manual .quick-guide p{font-size:12px}
+ .native-skillbook .manual .quick-guide kbd{width:16px;font-size:15px}
+ .native-skillbook .manual .quick-guide p{grid-column:1/-1;margin:5px 0}
+ .native-skillbook .manual .quick-detail h3{font-size:22px}
+ .native-skillbook .manual .quick-detail p{margin:6px 0}
+ .native-skillbook .manual .quick-set{padding-block:5px}
+ .native-skillbook .manual .quick-pool{max-height:215px}
+}

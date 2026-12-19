@@ -1,13 +1,14 @@
-import {chainHammerPath} from '../combat/chainHammer';
+import {drawDiscipline} from './disciplineInk';
 import type Phaser from 'phaser';
 import type {CombatSnapshot,VisualSettings} from '../../shared/types';
 import {isBodyArt,isSecondAwakening} from '../../data/advancedArts';
+import {isSignatureArt} from '../../data/signatureArts';
 
 type Point={x:number;y:number};
-type Sockets={hand:Point;tip:Point};
+type Sockets={hand:Point;tip:Point;emit?:Point};
 const tau=Math.PI*2;
 export function isBodyInkAction(action:CombatSnapshot['player']['action']):boolean{
-  return !!action&&(isBodyArt(action.kind)||isSecondAwakening(action.id)||action.kind==='charge');
+  return !!action&&!isSignatureArt(action.id)&&(isBodyArt(action.kind)||isSecondAwakening(action.id)||action.kind==='charge');
 }
 export function drawBodyArt(g:Phaser.GameObjects.Graphics,frame:CombatSnapshot,settings:VisualSettings,sockets?:Sockets,lock?:Point){
   const p=frame.player,a=p.action;
@@ -48,22 +49,17 @@ export function drawBodyArt(g:Phaser.GameObjects.Graphics,frame:CombatSnapshot,s
     }
     return;
   }
-  if(a.style==='spin-move'){
-    const release=s.bodySlam>0,window=release?.12:.10,life=release?s.bodySlam:s.bodyBeat;
-    if(!life)return;
-    const side=release||(s.swingIndex??0)%2===0?d:d===1?-1:1;
-    const points=chainHammerPath(p,side,195,release);
-    const u=Math.max(0,Math.min(2.999,(1-life/window)*3)),i=Math.floor(u),f=u-i;
-    const A=points[i],B=points[i+1];
-    const X=A.x+(B.x-A.x)*f,Y=A.y-A.z+(B.y-B.z-A.y+A.z)*f;
-    ray(H.x,H.y,X,Y,1.25,0xe1a672,.54);
-    for(let j=1;j<=4;j++){
-      const t=j/5;
-      g.lineStyle(1.3,0xe1a672,.57*alpha).strokeCircle(H.x+(X-H.x)*t,H.y+(Y-H.y)*t,2);
+  const victim=a.kind==='body-grab'?frame.enemies.find(e=>!e.dead&&e.statuses.ensnared>0):undefined;
+  if(isBodyArt(a.kind)){
+    const held=victim?(lock??{x:victim.x,y:victim.y-victim.z-44}):undefined;
+    if(drawDiscipline(g,frame,settings,H,tip??{x:H.x+d*48,y:H.y},held,sockets?.emit)){
+      if(s.fullFlash>0){
+        const t=s.fullFlash/.16;
+        ray(H.x-70,H.y,H.x+70,H.y,2.6,0xffefaf,t);
+        g.lineStyle(1+3*t,0xfff2c8,alpha*t).strokeCircle(H.x,H.y,24+65*(1-t));
+      }
+      return;
     }
-    g.fillStyle(0x532e25,.93*alpha).fillRect(X-7,Y-5,14,10);
-    ray(X-7,Y-5,X+7,Y-5,2,0xffd7a0,.93);
-    return;
   }
   if(a.kind==='body-flurry'&&p.classId==='mage'){
     // Each orbit is one pending bolt. Remove it at launch, not on contact.
@@ -83,77 +79,40 @@ export function drawBodyArt(g:Phaser.GameObjects.Graphics,frame:CombatSnapshot,s
         g.fillStyle(color,alpha).fillCircle(U,V,5).fillStyle(0xfff7eb,alpha).fillCircle(U,V,2);
       }
     }
-  }else if(a.kind==='body-flurry'&&tip&&s.bodyBeat>0){
-    const q=Math.min(1,s.bodyBeat/.075),dx=tip.x-H.x,dy=tip.y-H.y,L=Math.hypot(dx,dy),role=p.profession;
-    if(L>3){
-      const nx=-dy/L,ny=dx/L;
-      // The bright sliver lives on the current painted weapon, not on a
-      // fixed 200 px decal in front of any profession's body.
-      const S={x:H.x+dx*.48,y:H.y+dy*.48},w=role==='guardian'?22:role==='priest'?18:role==='assassin'?9:13;
-      if(role==='guardian'||role==='priest'){
-        const U=tip.x+nx*w,V=tip.y+ny*w,W=tip.x-nx*w,Z=tip.y-ny*w;
-        ray(U,V,W,Z,role==='guardian'?3.8:4.4,color,q*.96);
-        ray(S.x,S.y,tip.x,tip.y,2.4,0xffe8b8,q*.9);
-      }else{
-        ray(S.x+nx*w,S.y+ny*w,tip.x,tip.y,2.4,0xffecbd,q);
-        ray(S.x,S.y,tip.x+dx*.32,tip.y+dy*.32,role==='assassin'?2.0:2.8,color,q*.9);
-        if(role==='assassin')ray(S.x-6*nx,S.y-6*ny,tip.x-7*nx,tip.y-7*ny,1.9,0xffdffe,q*.92);
-      }
-    }
   }
-  if(a.kind==='body-grab'){
-    const victim=frame.enemies.find(e=>!e.dead&&e.statuses.ensnared>0);
-    if(victim){
-      const X=lock?.x??victim.x,Y=lock?.y??victim.y-victim.z-44,n=Math.ceil(Math.hypot(X-H.x,Y-H.y)/11);
-      if(p.classId==='mage'){
-        const c=0x9aecff,angle=a.elapsed*9;
-        ray(H.x,H.y,X,Y,1,color,.67);
-        if(a.style==='crystal-lock'){
-          // Grounded, enclosing facets follow the actual trapped body. The
-          // only emission past the prison comes from its shatter receipt.
-          const feet=victim.y-victim.z,top=Y-54,scale=Math.max(0,Math.min(1,(a.elapsed-.06)*11)),w=28+scale*25;
-          const corners=[{x:X-w,y:Y+13},{x:X-w*.66,y:top+7},{x:X+w*.53,y:top},
-            {x:X+w,y:Y+9},{x:X+w*.50,y:feet+4},{x:X-w*.66,y:feet+2}];
-          g.fillStyle(0x326883,.18*alpha).beginPath().moveTo(corners[0].x,corners[0].y);
-          for(let i=1;i<corners.length;i++)g.lineTo(corners[i].x,corners[i].y);
-          g.closePath().fillPath();
-          for(let i=0;i<corners.length;i++){
-            const A=corners[i],B=corners[(i+1)%corners.length];
-            ray(A.x,A.y,B.x,B.y,1.65,i%2?0xc8fdff:0x7cddff,.87);
-          }
-          ray(X-w*.6,top+8,X+w*.56,feet+1,1.0,c,.53);
-          ray(X+w*.44,top,X-w*.64,feet,1.0,c,.53);
-          g.lineStyle(2,c,.72*alpha).strokeEllipse(victim.x,victim.y-2,w*2.3,22);
-          return;
-        }
-        g.lineStyle(2,c,.78*alpha).strokeEllipse(victim.x,victim.y-2,102,24);
-        for(let i=0;i<5;i++){
-          const u=angle+tau*i/5,px=X+Math.cos(u)*42,py=Y+Math.sin(u)*15;
-          const tip=15+Math.sin(u)*9;
-          ray(px-6,py,px,py-tip,1.6,c,.9);
-          ray(px+6,py,px,py-tip,1.6,c,.9);
-          ray(px,py+tip,px-6,py,1.4,color,.8);
-          ray(px,py+tip,px+6,py,1.4,color,.8);
-        }
-        g.lineStyle(1.4,color,.75*alpha).strokeEllipse(X,Y,83,30).strokeEllipse(X,Y-8,90,30);
-        return;
+  if(victim&&p.classId==='mage'){
+    const X=lock?.x??victim.x,Y=lock?.y??victim.y-victim.z-44;
+    const c=0x9aecff,angle=a.elapsed*9;
+    ray(H.x,H.y,X,Y,1,color,.67);
+    if(a.style==='crystal-lock'){
+      // Grounded, enclosing facets follow the actual trapped body. The
+      // only emission past the prison comes from its shatter receipt.
+      const feet=victim.y-victim.z,top=Y-54,scale=Math.max(0,Math.min(1,(a.elapsed-.06)*11)),w=28+scale*25;
+      const corners=[{x:X-w,y:Y+13},{x:X-w*.66,y:top+7},{x:X+w*.53,y:top},
+        {x:X+w,y:Y+9},{x:X+w*.50,y:feet+4},{x:X-w*.66,y:feet+2}];
+      g.fillStyle(0x326883,.18*alpha).beginPath().moveTo(corners[0].x,corners[0].y);
+      for(let i=1;i<corners.length;i++)g.lineTo(corners[i].x,corners[i].y);
+      g.closePath().fillPath();
+      for(let i=0;i<corners.length;i++){
+        const A=corners[i],B=corners[(i+1)%corners.length];
+        ray(A.x,A.y,B.x,B.y,1.65,i%2?0xc8fdff:0x7cddff,.87);
       }
-      const angle=Math.atan2(Y-H.y,X-H.x),nx=Math.sin(angle),ny=-Math.cos(angle);
-      for(let i=0;i<n;i++){
-        const t=i/n,u=H.x+(X-H.x)*t,v=H.y+(Y-H.y)*t;
-        const r=i%2?2:4;
-        for(const [w,c] of [[4,0x24141b],[1.6,i%2?color:0xffedb8]]){
-          g.lineStyle(w,c,.94).beginPath();
-          for(let j=0;j<=10;j++){
-            const b=j*tau/10,l=6+7*Math.cos(b),k=r*Math.sin(b);
-            const px=u-ny*l+nx*k,py=v+nx*l+ny*k;
-            if(j)g.lineTo(px,py);else g.moveTo(px,py);
-          }
-          g.strokePath();
-        }
-      }
-      g.lineStyle(2,color,.88).strokeEllipse(X,Y,60,17).strokeEllipse(X,Y+7,56,16);
+      ray(X-w*.6,top+8,X+w*.56,feet+1,1.0,c,.53);
+      ray(X+w*.44,top,X-w*.64,feet,1.0,c,.53);
+      g.lineStyle(2,c,.72*alpha).strokeEllipse(victim.x,victim.y-2,w*2.3,22);
+      return;
     }
+    g.lineStyle(2,c,.78*alpha).strokeEllipse(victim.x,victim.y-2,102,24);
+    for(let i=0;i<5;i++){
+      const u=angle+tau*i/5,px=X+Math.cos(u)*42,py=Y+Math.sin(u)*15;
+      const tip=15+Math.sin(u)*9;
+      ray(px-6,py,px,py-tip,1.6,c,.9);
+      ray(px+6,py,px,py-tip,1.6,c,.9);
+      ray(px,py+tip,px-6,py,1.4,color,.8);
+      ray(px,py+tip,px+6,py,1.4,color,.8);
+    }
+    g.lineStyle(1.4,color,.75*alpha).strokeEllipse(X,Y,83,30).strokeEllipse(X,Y-8,90,30);
+    return;
   }
   if(a.kind==='hold-release'&&p.charge){
     const q=p.charge,rail=a.style==='rail-sweep';
@@ -184,44 +143,11 @@ export function drawBodyArt(g:Phaser.GameObjects.Graphics,frame:CombatSnapshot,s
       const pulse=1+.12*Math.sin(frame.time*26);
       g.lineStyle(2.8,0xfde047,.94*alpha).strokeCircle(H.x,H.y,30*pulse);
     }
-    if(p.profession==='priest'){
-      const b=a.elapsed*19;
-      ray(x,y-49,x+Math.cos(b)*111,y-49+Math.sin(b)*39,3,0xffc190,.84);
-      g.fillStyle(color,.85).fillCircle(x+Math.cos(b)*111,y-49+Math.sin(b)*39,10);
-    }
   }
   if(s.fullFlash>0){
     const t=s.fullFlash/.16,r=24+65*(1-t);
     g.lineStyle(1+3*t,0xfff2c8,alpha*t).strokeCircle(H.x,H.y,r);
     ray(H.x-92,H.y,H.x+92,H.y,2.6,0xffefaf,t);
-  }
-  if(a.kind==='stance-counter'&&s.guard>0||s.counterFlash>0){
-    const X=x+d*(47+(s.counterFlash>0?33:0));
-    for(let j=0;j<2;j++){
-      const r=1-j*.18;
-      const path=[[-15,-55],[11,-43],[14,13],[0,42],[-16,19],[-15,-55]];
-      for(let i=1;i<path.length;i++){
-        const [u,v]=path[i-1],[U,V]=path[i];
-        ray(X+u*d*r,y-48+v*r,X+U*d*r,y-48+V*r,2,j?color:0xffefb5,.92);
-      }
-    }
-  }
-  if(a.kind==='steerable-chain'||a.kind==='air-plunge-combo'&&p.z>1){
-    const chain=a.kind==='steerable-chain',dx=p.x-p.previous.x,dy=p.y-p.z-(p.previous.y-p.previous.z);
-    // A vertical redirect draws behind the travelled path; not behind the
-    // character's last horizontal facing. No wake after stopping.
-    const len=Math.hypot(dx,dy);
-    if(len>1&&settings.effects){
-      const u=dx/len,v=dy/len;
-      for(let i=0;i<3;i++){
-        const h=y-37-i*13,X=x-u*12-v*i*5,Y=h-v*12+u*i*5;
-        ray(X,Y,X-u*(15+i*10)-v*i*3,Y-v*(15+i*10)+u*i*3,1+i*.5,color,.79);
-      }
-    }
-    if(chain&&frame.chainWindow?.skillId===a.id&&frame.chainWindow.segmentsLeft>0){
-      const t=frame.chainWindow.remaining/.48;
-      g.lineStyle(1.8,color,alpha*.82).beginPath().arc(x,p.y+2,21,-tau/4,tau*(t-.25)).strokePath();
-    }
   }
   if(settings.effects&&isSecondAwakening(a.id)){
     const b=(a.awakeningTick??0)*.07;

@@ -44,6 +44,3 @@
 @media(orientation:portrait) and (max-height:735px),(orientation:portrait) and (min-aspect-ratio:2/3){
  .portrait-battle:has(~.touch-meter){padding-top:49px}
 }
-@media (orientation:portrait) and (max-width:459px){
- .touch-controls .touch-hotbar.has-auxiliary .hotbar-lane-note{bottom:calc(var(--touch-bottom) + var(--touch-target)*3 + 23px)}
-}

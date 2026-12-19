@@ -69,7 +69,9 @@ export class CombatCues {
     }
     const down=p.statuses.reboundWindow>0&&!p.dead;
     const target=down?p:executionTarget(p,s.enemies);
-    if(!target||p.statuses.rebound>0||p.action?.id==='boss_execute'){
+    // The HUD keeps the opening timer. Hold the in-world key prompt until
+    // the finishing stroke releases control and the target is visible again.
+    if(!target||p.statuses.rebound>0||(!down&&s.awakening)||p.action?.id==='boss_execute'){
       if(this.hint.visible)this.hint.setVisible(false);
       const hasWorld=g.commandBuffer.length>0;if(g.visible!==hasWorld)g.setVisible(hasWorld);
       return;

@@ -5,13 +5,17 @@ import {isBodyArt, type BodyArtEffect} from '../../data/advancedArts';
 import {skillHit} from './Arts';
 import type {Effects} from './Effects';
 import {mageReleaseSocket} from '../animation/mageRig';
+import {lessonSource} from '../../data/lessons';
+import {ShieldDrive} from './ShieldDrive';
+import {isSignatureArt} from '../../data/signatureArts';
+import {SignatureRun,type SignatureLink} from './SignatureArts';
 import {chainHammerPath} from './chainHammer';
 import {body,shotEntry,between} from './collision';
 import {professionSocket} from '../animation/skillVaultArt';
 
 const TRI_ELEMENTS: readonly Element[] = ['fire', 'frost', 'lightning'];
 const crystalline=(skill:SkillDefinition)=>skill.style==='crystal-lock';
-const holdingTime=(skill:SkillDefinition)=>crystalline(skill)?.42:.28;
+const holdingTime=(skill:SkillDefinition)=>crystalline(skill)?.42:skill.id==='guardian_adv_2'?.32:.28;
 const readCastSocket=(p:ActorViewState,dir:Direction,stage:'star'|'beam'|'lane'|'rail'):Vec3=>{
   const fields=stage==='lane'||stage==='rail'?professionSocket(stage==='rail'?'elementalist_adv_3':'elementalist_adv_1'):
     stage==='beam'?mageReleaseSocket('mage_prism','compact'):mageReleaseSocket('mage_spark','compact');
@@ -30,6 +34,10 @@ interface BodyState {
   fullCharged: boolean;
   counterBoost: number;
   counterRelease?: true;
+  shield?:ShieldDrive;
+  signature?:SignatureRun;
+  train?:{start:number;distance:number;hit:Hit};
+  pressedDown?:boolean;
   grabUid?: string;
   focusUid?: string;
   release?: {at:number;hit:Hit;beat:number;depthAim:number};
@@ -50,6 +58,7 @@ export interface ChainWindow {
  * body-flurry, steerable-chain, hold-release, body-grab, stance-counter / air-plunge-combo. */
 export class BodyArtRunner {
   private active?: BodyState;
+  private link?:SignatureLink;
   chain?: ChainWindow;
 
   get isActive(): boolean {
@@ -85,6 +94,7 @@ export class BodyArtRunner {
 
   clear(): void {
     this.active = undefined;
+    this.link=undefined;
     this.chain = undefined;
   }
 
@@ -112,6 +122,10 @@ export class BodyArtRunner {
       : effect === 'stance-counter' ? (skill.duration ?? 0.90)
       : 0.68;
 
+    const source=lessonSource(skill.id);
+    const shield=source==='guardian_adv_3'&&effect==='body-flurry'||
+      source==='guardian_adv_1'&&skill.style==='counter-charge'&&effect==='hold-release';
+    p.statuses.swingIndex=0;
     this.active = {
       action,
       skill,
@@ -124,7 +138,13 @@ export class BodyArtRunner {
       fullCharged: false,
       counterBoost: 1,
       hitUids: new Set(),
+      ...(shield?{shield:new ShieldDrive(dir)}:{}),
     };
+    if(isSignatureArt(skill.id)){
+      this.active.signature=new SignatureRun(arena,action,skill,inputY,chainIndex?this.link:undefined);
+      this.link=undefined;
+      return true;
+    }
 
     if (skill.superArmor) {
       p.statuses.armor = Math.max(p.statuses.armor || 0, skill.superArmor);
@@ -165,9 +185,10 @@ export class BodyArtRunner {
   }
 
   /** Called when the player receives a hit while a counter-charge or stance-counter is active. */
-  onPlayerStruck(arena: Arena, book: PlayerLoadout): boolean {
+  onPlayerStruck(arena: Arena, book: PlayerLoadout, incoming?:Hit): boolean {
     const st = this.active;
     if (!st || st.released) return false;
+    if(st.signature)return !!incoming&&st.signature.catchBlow(arena,incoming);
     const p = arena.player;
     if (st.effect === 'stance-counter') {
       st.released = true;
@@ -180,13 +201,22 @@ export class BodyArtRunner {
     }
     if (st.effect === 'hold-release' && st.skill.style === 'counter-charge') {
       if(st.counterRelease)return false;
+      // Iron Mountain may catch one actual frontal blow. A holy blade
+      // instead takes the incoming damage to prime its counter-cut.
+      if(st.shield){
+        if(!incoming||incoming.attacker.team!=='enemy'||incoming.secondary||incoming.parryable===false||
+           incoming.amount<=0||(incoming.attacker.x-p.x)*st.action.direction<0)return false;
+        p.statuses.guardCatch=.17;
+        p.invulnerable=Math.max(p.invulnerable,.14);
+        arena.emit('parry',{...foot(p),actorId:p.uid,targetId:incoming.attacker.uid,moveId:st.skill.id,dir:p.dir});
+      }
       st.fullCharged = true;
       st.counterRelease=true;
       p.statuses.fullFlash=.16;
       st.counterBoost = 1.35;
       p.charge = 1;
       arena.emit('sound', {...foot(p), actorId: p.uid, kind: 'charge-full'});
-      return false; // super armor still absorbs reduced hit while arming counter-blast
+      return !!st.shield;
     }
     return false;
   }
@@ -194,7 +224,7 @@ export class BodyArtRunner {
   update(arena: Arena, book: PlayerLoadout, dt: number, currentAction: Action | undefined, moveX: number, moveY: number, skillHeld: boolean, fx: Effects): void {
     if (this.chain && (!this.active || this.active.skill.id !== this.chain.skillId)) {
       this.chain.remaining -= dt;
-      if (this.chain.remaining <= 0) this.chain = undefined;
+      if (this.chain.remaining <= 0){this.chain=undefined;this.link=undefined;}
     }
     const st = this.active;
     if (!st) return;
@@ -210,6 +240,14 @@ export class BodyArtRunner {
     const p = arena.player;
     const dir = st.action.direction;
     const caster=book.classId==='mage';
+    if(st.signature){
+      const follow=st.signature.update(arena,fx,skillHit(arena,st.action,book),st.elapsed,dt,moveY);
+      if(follow){
+        this.link=follow;
+        this.chain={skillId:st.skill.id,remaining:1.05,segmentsLeft:1,segmentIndex:1};
+      }
+      return;
+    }
     if(st.recoil){
       const {start,duration,distance}=st.recoil;
       const travel=(t:number)=>1-(1-clamp((t-start)/duration,0,1))**2;
@@ -218,25 +256,61 @@ export class BodyArtRunner {
 
     if (st.effect === 'body-flurry') {
       const interval = (st.skill.duration ?? 0.65) / st.totalBeats;
-      while (st.beat < st.totalBeats && st.elapsed >= 0.05 + st.beat * interval) {
+      const hammer=st.skill.id==='priest_adv_3',knife=st.skill.id==='assassin_adv_1';
+      const due=()=>{
+        const u=st.beat/st.totalBeats;
+        return .05+st.beat*interval*(hammer?1+.48*(.75-u):1);
+      };
+      if(st.shield&&st.totalBeats>1&&st.beat<st.totalBeats){
+        // Keep weight on the rim between beats, with a short shove as
+        // each planted step lands. Release it only on the closing stroke.
+        const step=(t:number)=>{
+          const u=Math.min(st.totalBeats-1,t/interval);
+          return (u+.14*Math.sin(u*Math.PI*2))/(st.totalBeats-1);
+        };
+        const drive=st.skill.id==='guardian_adv_3'?1.5:1;
+        st.shield.move(arena,(st.skill.distance??110)*drive*(step(st.elapsed)-step(previous)));
+      }
+      while (st.beat < st.totalBeats && st.elapsed >= due()) {
         const idx = st.beat++;
         const final = idx === st.totalBeats - 1;
         const stepDist = (st.skill.distance ?? 100) / st.totalBeats * (final ? 1.55 : 0.9);
         const seeking=st.skill.style==='seeking-stars',casting=seeking||st.skill.style==='element-lanes';
-        if (!casting) this.advance(arena,dir,stepDist);
+        if (!casting&&!st.shield&&!hammer)this.advance(arena,dir,stepDist);
+        if(knife&&moveY)p.y=clamp(p.y+moveY*9,332,566);
         p.pose = casting ? 'cast' : final ? 'heavy' : (idx % 2 === 0 ? 'attack' : 'cast');
         p.poseTime = 0;
         p.statuses.swingIndex=idx;
         p.statuses.bodyBeat=.075;
-        if (!casting) this.snapLane(arena, st.skill.range ?? 175);
+        if (!casting&&!st.shield&&!hammer&&!(knife&&moveY)) this.snapLane(arena, st.skill.range ?? 175);
+        const wall=st.shield?.supported(arena);
+        const front=st.shield?65:hammer?96:0;
         const elem = casting ? TRI_ELEMENTS[idx % 3] : (st.skill.element ?? 'sword');
         arena.emit('action', {
           ...foot(p), actorId: p.uid, moveId: st.skill.id, phase: 'volley', kind: casting ? 'bolt' : 'body-flurry',
-          dir, element: elem, heavy: final, data: {beat: idx, final, bodyArt:true},
+          dir, element: elem, heavy: final, data: {beat: idx, final, bodyArt:true,...(st.shield?{wall:!!wall}:{})},
+          ...(front?{targetX:clamp(p.x+dir*front,38,arena.width-38),targetY:p.y}:{}),
         });
         if(!casting)arena.emit('sound',{...foot(p),actorId:p.uid,moveId:st.skill.id,kind:'flurry-beat',data:{beat:idx,final}});
         const base = skillHit(arena, st.action, book);
         const share = final ? (0.34 / Math.max(1, st.totalBeats === 3 ? 0.8 : 1)) : (0.66 / Math.max(1, st.totalBeats - 1));
+        if(st.shield){
+          if(!final&&st.skill.pull)st.shield.gather(arena,st.skill.range??134,st.skill.pull);
+          const portion=st.totalBeats===1?1:final?.45:.55/(st.totalBeats-1);
+          st.shield.contact(arena,{...base,amount:base.amount*share,poise:base.poise*portion,
+            heavy:final,secondary:false,slam:final&&!st.skill.launch,launch:final?st.skill.launch:undefined},final);
+          if(final&&st.action.hit)p.statuses.bodySlam=.15;
+          continue;
+        }
+        if(hammer){
+          p.statuses.bodySlam=final?.19:.088;
+          const x=clamp(p.x+dir*front,38,arena.width-38);
+          this.strikeRadius(arena,x,p.y,(st.skill.range??195)-front+(final?36:0),{
+            ...base,amount:base.amount*share,poise:base.poise*(final?.45:.55/(st.totalBeats-1)),
+            heavy:final,slam:true,secondary:false
+          });
+          continue;
+        }
         if (casting) {
           const range=st.skill.range??510;
           // The star mage stays on one target. An elementalist's lance is an
@@ -267,10 +341,17 @@ export class BodyArtRunner {
             foe.y += clamp(p.y - foe.y, -10, 10);
           }
         }
-        this.strikeArc(arena, p, dir, st.skill.range ?? 175, 58, {
+        const verdict=st.skill.id==='paladin_adv_1';
+        this.strikeArc(arena, p, dir, st.skill.range ?? 175, knife?43:58, {
           ...base, element: elem, amount: base.amount * share, poise: base.poise * (final ? 0.45 : 0.6 / Math.max(1, st.totalBeats - 1)),
           heavy: final, secondary: false, knock: final ? 115 : 22, slam: final && !st.skill.launch,
           launch: final ? st.skill.launch ?? (st.totalBeats >= 7 ? 210 : undefined) : undefined,
+        },e=>{
+          if(verdict&&idx===1&&!e.dead&&!e.boss&&!e.elite&&!e.statuses.anchor){
+            e.vx=clamp((p.x+dir*74-e.x)*8,-420,420);
+            e.vy=clamp((p.y-e.y)*8,-225,225);
+          }
+          if(knife&&final&&!st.recoil)st.recoil={start:st.elapsed,duration:.064,distance:37};
         });
       }
       if (st.elapsed >= st.duration) this.active = undefined;
@@ -279,6 +360,7 @@ export class BodyArtRunner {
 
     if (st.effect === 'steerable-chain') {
       const dashDur = 0.17;
+      const leap=st.skill.id==='paladin_adv_4',shadow=st.skill.id==='assassin_adv_3';
       if (previous < dashDur) {
         const vy = st.action.chargeY || 0;
         const vx = st.action.chargeX || (vy ? 0 : dir);
@@ -289,10 +371,23 @@ export class BodyArtRunner {
         p.y = clamp(p.y + (vy / norm) * speed * 0.62 * dt, 332, 566);
         const maxSegs = Math.max(2, st.skill.hits ?? 3);
         const final = st.beat >= maxSegs - 1;
+        if(leap){
+          const arc=clamp(st.elapsed/dashDur,0,1);
+          p.z=4*arc*(1-arc)*(final?77:49);
+          p.vz=0;
+          if(arc===1)p.statuses.land=.095;
+        }
+        if(shadow&&vx&&!vy){
+          const bend=(st.beat%2?-1:1)*(st.action.start.y>530?-1:1);
+          const t=clamp(st.elapsed/dashDur,0,1);
+          p.y=clamp(st.action.start.y+bend*42*Math.sin(Math.PI*t),332,566);
+        }
         const base = skillHit(arena, st.action, book);
         for (const foe of arena.enemies) {
           if (foe.dead || st.hitUids.has(foe.uid)) continue;
           if (Math.hypot(foe.x - p.x, (foe.y - p.y) * 1.45) <= (st.skill.range ?? 165) * 0.68 && Math.abs(foe.z - p.z) <= 95) {
+            if(shadow&&vx&&(foe.x-p.x)*dir>14)continue;
+            if(leap&&final&&st.elapsed<dashDur*.54)continue;
             st.hitUids.add(foe.uid);
             const share = (final ? 1.25 : 0.9) / maxSegs;
             if (st.skill.pull && !foe.boss && !foe.statuses.anchor) {
@@ -302,11 +397,18 @@ export class BodyArtRunner {
             const shatterBonus = final && glacial && (foe.statuses.frozen > 0 || foe.statuses.slow > 0) ? 1.4 : 1;
             const landed=arena.hit(foe, {
               ...base, amount: base.amount * share * shatterBonus, poise: base.poise / maxSegs,
-              heavy: final, launch: final ? st.skill.launch : undefined, secondary: false,
+              dir:shadow?direction(foe.x-p.x,dir):dir,
+              heavy: final, slam:leap&&final,
+              launch:leap?(!final?st.skill.launch:undefined):final?st.skill.launch:undefined, secondary: false,
             });
+            if(landed&&shadow)st.focusUid=foe.uid;
             if(landed&&glacial&&!final&&!foe.dead&&!foe.boss&&!foe.statuses.anchor)
               foe.statuses.frozen=Math.max(foe.statuses.frozen||0,.70);
           }
+        }
+        if(st.elapsed>=dashDur&&shadow&&st.focusUid){
+          const target=arena.enemies.find(e=>e.uid===st.focusUid&&!e.dead);
+          if(target)p.dir=st.action.direction=direction(target.x-p.x,dir);
         }
         if(st.elapsed>=dashDur&&final&&caster&&st.skill.pull){
           // Don't skid back through a solid target into the next cast's blind spot.
@@ -366,7 +468,9 @@ export class BodyArtRunner {
           st.action.motion.active=st.elapsed+stream+.08;
           const mult = (st.fullCharged ? 1.32 : 0.85 + progress * 0.35) * st.counterBoost;
           const dist = st.skill.distance ?? 120;
-          if (beam) {
+          if(st.shield){
+            st.duration=st.elapsed+.22;st.action.motion.active=st.elapsed+.15;
+          }else if (beam) {
             p.statuses.castFade=.22;
             st.recoil={start:st.elapsed,duration:.16,distance:dist};
           } else {
@@ -375,22 +479,34 @@ export class BodyArtRunner {
           p.pose = caster?'cast':'heavy';
           p.poseTime = 0;
           // Anticipation is not impact; a whiff has recoil but no heavy screen hit.
-          if(!beam&&!spin)arena.emit('shake', {...foot(p), actorId: p.uid, dir, amount: st.fullCharged ? 11 : 7, duration: 0.18});
+          if(!beam&&!spin&&!st.shield)arena.emit('shake', {...foot(p), actorId: p.uid, dir, amount: st.fullCharged ? 11 : 7, duration: 0.18});
           arena.emit('action', {
             ...foot(p), actorId: p.uid, moveId: st.skill.id, phase: 'strike', kind: 'hold-release',
-            dir, element: st.skill.element, heavy: true, data: {full: st.fullCharged,bodyArt:true},
+            dir, element: st.skill.element, heavy: true, data: {full: st.fullCharged,bodyArt:true,braced:!!st.counterRelease&&!!st.shield},
           });
           if(!caster&&!spin)arena.emit('sound', {...foot(p), actorId: p.uid, kind: 'grab-slam'});
           const base = skillHit(arena, st.action, book);
           const hit={...base,amount:base.amount*mult,poise:base.poise*mult,heavy:true,slam:!caster,
             piercesGuard:st.fullCharged||st.skill.guardBreak,knock:145,secondary:false};
-          if(beam)st.release={at:st.elapsed,hit,beat:0,depthAim:rail?moveY*.25:0};
+          if(st.shield)st.train={start:st.elapsed,distance:dist*(st.fullCharged?1:.69),hit};
+          else if(beam)st.release={at:st.elapsed,hit,beat:0,depthAim:rail?moveY*.25:0};
           else if(spin){
             p.statuses.bodySlam=.12;
             arena.emit('sound',{...foot(p),actorId:p.uid,kind:'chain-hammer',data:{release:true}});
             this.chainSweep(arena,p,dir,0,st.skill.range??195,{...hit,launch:undefined},true);
           }
           else this.strikeArc(arena,p,dir,st.skill.range??300,68,hit);
+        }
+      }
+      if(st.shield&&st.train){
+        const {hit,start,distance}=st.train;
+        const speed=(t:number)=>clamp((t-start)/.16,0,1);
+        const u=speed(st.elapsed);
+        st.shield.move(arena,distance*(u-speed(previous)));
+        st.shield.contact(arena,hit,false,true);
+        if(u>=1){
+          p.statuses.bodySlam=.14;
+          st.train=undefined;
         }
       }
       if(st.release){
@@ -406,10 +522,11 @@ export class BodyArtRunner {
           const depth=rail?(st.fullCharged?33:23):(st.fullCharged?65:43);
           const hit={...stream.hit,amount:stream.hit.amount*split,poise:stream.hit.poise*split,heavy:final,
             knock:final?145:12,sharedImpact:rail&&!first&&!final};
-          fx.zone({kind:rail?'rail-arc':'body-beam',...origin,originZ:origin.z,endX:origin.x+dir*range,endY,
+          const rear=st.skill.artKey?Math.max(0,(origin.x-p.x)*dir-18):0;
+          fx.zone({kind:rail?'rail-arc':'body-beam',beamRear:rear||undefined,...origin,originZ:origin.z,endX:origin.x+dir*range,endY,
             owner:p,radius:range,depth,width:range,delay:0,duration:rail?.15:.22,count:0,
             element:st.skill.element??'arcane',dir,move:st.skill.id});
-          fx.beam(origin,dir,range,depth,hit,0,endY);
+          fx.beam(origin,dir,range,depth,hit,0,endY,rear);
           p.statuses.castFade=rail?.15:.22;
         }
       }
@@ -435,12 +552,14 @@ export class BodyArtRunner {
             const base = skillHit(arena, st.action, book);
             arena.emit('action', {...foot(caster?target:p), actorId: p.uid, moveId: st.skill.id, phase: 'strike', kind: accent, dir, heavy: true, element:st.skill.element});
             const landed=arena.hit(target, {...base, amount: base.amount * 1.05, poise: base.poise * 1.65, heavy: true, piercesGuard: true, slam: !caster});
+            if(landed&&!caster)p.statuses.bodySlam=.18;
+            if(landed&&st.skill.id==='guardian_adv_2')p.statuses.swingIndex=1;
             if(landed&&st.skill.refreshDodge)p.cooldowns.dodge=0;
             st.grabSlammed = true;
           } else {
             st.grabUid = target.uid;
+            st.action.target=foot(target);
             if(caster){
-              st.action.target=foot(target);
               arena.emit('action',{...foot(p),actorId:p.uid,targetId:target.uid,targetX:target.x,targetY:target.y,
                 moveId:st.skill.id,phase:'lock',kind:accent,element:st.skill.element,dir,duration:holdingTime(st.skill)});
             }
@@ -462,15 +581,55 @@ export class BodyArtRunner {
         victim.action = null;
         victim.vz=victim.vx=victim.vy=0;
         victim.statuses.ensnared=.045;
-        if (st.skill.style === 'push-wall') {
-          const step = (st.skill.distance ?? 200) / 0.28 * dt;
-          p.x = clamp(p.x + dir * step, dir<0?102:42, arena.width - (dir>0?102:42));
-          victim.x = clamp(p.x + dir * 60, 42, arena.width - 42);
-          victim.y = p.y;
-          victim.z = 18;
+        const doublePress=st.skill.id==='guardian_adv_2';
+        const lance=st.skill.id==='paladin_adv_2';
+        if(doublePress){
+          // Close the gap once. The victim stays under the rim between
+          // the first contact and the lifting smash.
+          const first=.45;
+          const approach=clamp(t/first,0,1);
+          const source=st.action.target;
+          const stride=clamp((source.x-st.action.start.x)*dir-62,0,95);
+          p.x=clamp(st.action.start.x+dir*stride*approach,42,arena.width-42);
+          victim.x=clamp(source.x+(p.x+dir*62-source.x)*approach,42,arena.width-42);
+          victim.y=source.y+(p.y-source.y)*approach;
+          victim.z=t<first?Math.sin(t/first*Math.PI)*65:Math.sin((t-first)/(1-first)*Math.PI)*22;
+          if(!st.pressedDown&&t>=first){
+            victim.z=0;
+            st.pressedDown=true;p.statuses.swingIndex=0;p.statuses.bodySlam=.13;
+            const base=skillHit(arena,st.action,book);
+            arena.emit('action',{...foot(victim),actorId:p.uid,targetId:victim.uid,moveId:st.skill.id,
+              phase:'strike',kind:accent,dir,element:st.skill.element,heavy:true,data:{bodyArt:true,beat:0,final:false}});
+            arena.emit('sound',{...foot(victim),actorId:p.uid,kind:'grab-slam'});
+            arena.hit(victim,{...base,amount:base.amount*.37,poise:base.poise*.4,heavy:true,slam:true,piercesGuard:true});
+            if(victim.dead){this.active=undefined;return;}
+          }
+        }else if (st.skill.style === 'push-wall') {
+          const carried=lance?108:60;
+          const step=(st.skill.distance??200)/.28*dt;
+          const space=(dir>0?arena.width-p.x:p.x)-42-carried;
+          p.x+=dir*Math.min(step,Math.max(0,space));
+          const lock=Math.min(1,t*4);
+          victim.x=clamp(st.action.target.x+(p.x+dir*carried-st.action.target.x)*lock,42,arena.width-42);
+          victim.y=st.action.target.y+(p.y-st.action.target.y)*lock;
+          victim.z=lance?25+42*Math.sin(t*Math.PI):18;
+          if(lance){
+            // The spear point continues past the pinned body. A pierced
+            // enemy has already spent its splash share for this cast.
+            const from={x:p.x+dir*25,y:p.y,z:61},to={...from,x:p.x+dir*181};
+            for(const other of arena.enemies){
+              if(other.dead||other===victim||st.hitUids.has(other.uid))continue;
+              const at=shotEntry(from,to,other,16);
+              if(!Number.isFinite(at))continue;
+              const base=skillHit(arena,st.action,book);
+              if(arena.hit(other,{...base,amount:base.amount*.58,poise:base.poise*.65,
+                  point:between(from,to,at),piercesGuard:true,dir,heavy:false}))st.hitUids.add(other.uid);
+            }
+          }
         } else if (st.skill.style === 'back-slam') {
           const ang = t * Math.PI;
-          victim.x = clamp(p.x + dir * Math.cos(ang) * 92, 42, arena.width - 42);
+          const span=92+((st.action.target.x-p.x)*dir-92)*Math.max(0,1-t*2);
+          victim.x = clamp(p.x + dir * Math.cos(ang) * span, 42, arena.width - 42);
           victim.z = Math.sin(ang) * 142;
           victim.y = p.y;
         } else if (st.skill.style === 'backstab') {
@@ -503,15 +662,16 @@ export class BodyArtRunner {
           if(st.skill.style==='back-slam')p.dir=st.action.direction=direction(victim.x-p.x,dir);
           const wallHit = st.skill.style === 'push-wall' && (victim.x <= 56 || victim.x >= arena.width - 56);
           if(!caster)p.statuses.bodySlam=.18;
+          if(doublePress)p.statuses.swingIndex=1;
           const slamX = victim.x;
           const slamY = victim.y;
           arena.emit('action', {x: slamX, y: slamY, z: victim.z, actorId: p.uid,targetId:victim.uid, moveId: st.skill.id,
-            phase: 'strike', kind: accent, dir, radius:caster?st.skill.radius:undefined, heavy: true, element: st.skill.element,data:{bodyArt:true}});
+            phase: 'strike', kind: accent, dir, radius:caster?st.skill.radius:undefined, heavy: true, element: st.skill.element,data:{bodyArt:true,...(doublePress?{beat:1,final:true}:{})}});
           if(!caster)arena.emit('sound', {x: slamX, y: slamY, z: 0, actorId: p.uid, kind: 'grab-slam'});
           const base = skillHit(arena, st.action, book);
           const landed=arena.hit(victim, {
-            ...base, amount: base.amount * (wallHit ? 1.25 : 1), poise: base.poise + (wallHit ? 40 : 0),
-            heavy:true,slam:!suspended,piercesGuard:true,knock:suspended?18:120,dir:p.dir,
+            ...base, amount: base.amount * (doublePress?.63:wallHit?1.25:1), poise:base.poise*(doublePress?.60:1)+(wallHit?40:0),
+            heavy:true,slam:!suspended&&!doublePress,launch:doublePress?232:undefined,piercesGuard:true,knock:suspended?18:120,dir:p.dir,
           });
           if(landed&&st.skill.refreshDodge)p.cooldowns.dodge=0;
           const freezeNearby=suspended?(e:ActorViewState)=>{
@@ -520,7 +680,7 @@ export class BodyArtRunner {
           this.strikeRadius(arena, slamX, slamY, st.skill.radius ?? 165, {
             ...base,amount:base.amount*.58,poise:base.poise*.65,heavy:!suspended,slam:!suspended,knock:suspended?8:undefined,
             secondary:!!suspended,crowdControl:suspended,onHit:freezeNearby??base.onHit
-          },victim.uid);
+          },victim.uid,st.hitUids);
           if (st.skill.style === 'backstab') {
             p.x = clamp(p.x - dir * 88, 38, arena.width - 38);
           }
@@ -542,7 +702,20 @@ export class BodyArtRunner {
 
     if (st.effect === 'air-plunge-combo') {
       const dist = st.skill.distance ?? 220;
+      const spiral=st.skill.id==='assassin_adv_4';
       if (!st.plungeSlammed) {
+        if(spiral&&st.elapsed>=.18){
+          for(const e of arena.enemies){
+            if(e.dead||e.boss||e.elite||e.statuses.anchor||e.invulnerable>0||e.z<12||
+               Math.abs(e.x-p.x)>101||Math.abs(e.y-p.y)>45||Math.abs(e.z-p.z)>105)continue;
+            e.vx=clamp((p.x+dir*38-e.x)*11,-640,640);
+            e.vy=clamp((p.y-e.y)*8,-320,320);
+            e.vz=Math.min(e.vz,-440);
+            e.stagger=Math.max(.20,e.stagger);
+          }
+        }
+        if(st.skill.id==='priest_adv_4'&&st.elapsed<.24)
+          p.y=clamp(p.y+moveY*dt*260,332,566);
         p.x = clamp(p.x + dir * (dist / 0.42) * dt, 38, arena.width - 38);
         if (st.elapsed >= 0.24) p.vz = Math.min(p.vz, -900);
         if (st.elapsed >= 0.20 && p.z <= 2) {
@@ -628,20 +801,23 @@ export class BodyArtRunner {
     }
   }
 
-  private strikeArc(arena: Arena, p: ActorViewState, dir: Direction, range: number, depth: number, hit: Hit): void {
+  private strikeArc(arena: Arena, p: ActorViewState, dir: Direction, range: number, depth: number, hit: Hit, landed?:(foe:ActorViewState)=>void): void {
     for (const foe of arena.enemies) {
       if (foe.dead) continue;
       const dx = (foe.x - p.x) * dir;
       if (dx < -38 || dx > range || Math.abs(foe.y-p.y)>depth || Math.abs(foe.z - p.z) > 130) continue;
-      arena.hit(foe, {...hit, dir: direction(foe.x - p.x, dir), point: {x: foe.x, y: foe.y, z: foe.z + 48}});
+      if(arena.hit(foe, {...hit, dir: direction(foe.x - p.x, dir), point: {x: foe.x, y: foe.y, z: foe.z + 48}}))landed?.(foe);
     }
   }
 
-  private strikeRadius(arena: Arena, cx: number, cy: number, radius: number, hit: Hit, skipUid?: string): void {
+  private strikeRadius(arena: Arena, cx: number, cy: number, radius: number, hit: Hit, skipUid?: string, spent?:Set<string>): void {
     for (const foe of arena.enemies) {
-      if (foe.dead || foe.uid === skipUid) continue;
+      if (foe.dead || foe.uid === skipUid || spent?.has(foe.uid)) continue;
       if (Math.hypot(foe.x - cx, (foe.y - cy) * 1.35) > radius || foe.z > 140) continue;
-      arena.hit(foe, {...hit, dir: direction(foe.x - cx, hit.dir), point: {x: foe.x, y: foe.y, z: foe.z + 44}});
+      const landed=arena.hit(foe, {...hit, dir: direction(foe.x - cx, hit.dir), point: {x: foe.x, y: foe.y, z: foe.z + 44}});
+      // Apply the hammer's draw after the contact solver assigns recoil.
+      if(landed&&hit.move==='priest_adv_3'&&!hit.heavy&&!foe.dead&&!foe.boss&&!foe.elite&&!foe.statuses.anchor)
+        foe.vx=clamp((cx-foe.x)*3,-210,210);
     }
   }
 }

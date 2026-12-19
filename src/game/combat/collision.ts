@@ -1,3 +1,4 @@
+import {bellReel,reelTurn} from './bellReel';
 import {PROFESSION_RULES} from '../../data/professions';
 import {guardReaction} from '../animation/guardReaction';
 import type {ActorViewState,BladeContactSweep,Vec3,Direction,ShieldStroke} from '../../shared/types';
@@ -135,9 +136,10 @@ export function meleeContact(m:Motion,face:Direction,e:ActorViewState,from:Vec3,
   if(local&&m.contact==='hammer'){
     // The head and the near side of the hanging chain are separate from a
     // sword. In a downstroke, begin at the hovering iron and sweep to the floor.
-    const down=m.blade==='heavy',drop=m.id==='priest_normal_4';
-    const hinge=drop?priestHammerDropContact:.46;
+    const down=m.blade==='heavy',drop=m.id==='priest_normal_4',reel=m.id==='priest_normal_2';
+    const hinge=reel?reelTurn:drop?priestHammerDropContact:.46;
     const sample=(u:number)=>{
+      if(reel)return bellReel(u);
       const a=down?(u<hinge?local.lead:local.head):local.head;
       const b=down?(u<hinge?local.head:local.follow):local.follow;
       const t=down?(u<hinge?u/hinge:(u-hinge)/(1-hinge)):Math.max(0,(u-disciplineFollowFrame)/(1-disciplineFollowFrame));
@@ -145,8 +147,8 @@ export function meleeContact(m:Motion,face:Direction,e:ActorViewState,from:Vec3,
     };
     const p=(u:number,r:Vec3)=>{const s=sample(u);return {x:r.x+face*s.x,y:r.y,z:r.z+s.z};};
     const bounds=body(e),r=m.heavyContact?16:m.blade==='wheel'?18:13;
-    // Split a frame spanning the downstroke break so no diagonal cuts its corner.
-    const steps=down&&start<hinge&&end>hinge?[start,hinge,end]:[start,end];
+    // Always include the turning point, even at high attack speed.
+    const steps=(down||reel)&&start<hinge&&end>hinge?[start,hinge,end]:[start,end];
     for(let i=1;i<steps.length;i++){
       const root=(u:number)=>end>start?between(from,to,(u-start)/(end-start)):to;
       const a=p(steps[i-1],root(steps[i-1])),b=p(steps[i],root(steps[i]));

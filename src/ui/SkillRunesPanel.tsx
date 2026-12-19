@@ -21,7 +21,7 @@ export function SkillRunesPanel({campaign,training}:{campaign:Campaign;training:
         const on=equipped.includes(r.id);
         return <button key={r.id} type="button" aria-pressed={on} disabled={cap<=0}
           onClick={()=>{if(campaign.toggleSkillRune(r.id,training)){runtime.toast((on?'已卸下 ':'已嵌入 ')+r.name);runtime.publish();}}}>
-          <Icon id={book.skillDefinitions.find(a=>a.id===r.moveId)?.icon??r.moveId}/>
+          <Icon move={r.moveId} id={book.skillDefinitions.find(a=>a.id===r.moveId)?.icon??r.moveId}/>
           <span><em>{r.skillName}</em><b>{on?'◆ ':''}{r.name}</b><small>{r.summary}</small></span>
         </button>;
       })}

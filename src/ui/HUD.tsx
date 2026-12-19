@@ -1,3 +1,4 @@
+import {frontier} from '../data/frontiers';
 import {PortraitBattle} from './PortraitBattle';
 import {company} from '../data/company';
 import {linkFor} from '../data/links';
@@ -207,7 +208,9 @@ export function HUD({view,nativeCombat=false,storyAbove=false}:{view:UiState;nat
    s.profession&&status.wardTime>0&&status.ward>0?'护盾 '+Math.ceil(status.ward)+' · '+seconds(status.wardTime):null;
  const d=runtime.campaign?.currentDungeon(),r=runtime.campaign?.currentRoom(),q=runtime.campaign?.trackedMission(),book=s.books[s.classId];
  const remaining=view.combat?.enemies.filter(e=>!e.dead).length||0;
- const story=!remaining&&!view.training&&r&&!r.chief&&r.exits.length?roomEvidence(s,d?.boss):undefined;
+ const district=d&&frontier(d.id);
+ const marker=district&&r?.objects?.find(o=>!o.optional&&!s.run?.events[o.id]);
+ const story=!district&&!remaining&&!view.training&&r&&!r.chief&&r.exits.length?roomEvidence(s,d?.boss):undefined;
  const place=hunt&&r?HUNTS[hunt.rule].title+' '+hunt.tier+' · '+r.name:view.training?'试剑庭':r?.name||(runtime.isVaultSession?'暮灯整备营地':content.towns[s.town].name);
  const firstClothLead=!s.profession&&d?.id==='rootcourt'&&r?.key==='path'&&s.quests.q1==='active'&&!s.clears.rootcourt;
  const mission=q?runtime.campaign?.missionStatus(q.id):null,contact=q?townResidentName(q.town,q.host):'';
@@ -224,13 +227,17 @@ export function HUD({view,nativeCombat=false,storyAbove=false}:{view:UiState;nat
  const surveyFork=!!r?.exits.includes(SURVEY_ROOMS[0]);
  const surveying=!!r&&isSurveyRoom(r.key);
  const surveyEvidence=surveying?r?.objects?.find(o=>!s.run?.events[o.id]):undefined;
- const forkHint=r?.forkHint&&d&&(s.quests[d.mission]==='active'||huntFork||surveyFork||surveying)&&!remaining&&runtime.campaign?.roomClear()
+ const forkHint=r?.forkHint&&d&&(district||s.quests[d.mission]==='active'||huntFork||surveyFork||surveying)&&!remaining&&runtime.campaign?.roomClear()
    ?(huntFork||surveyFork?'门已开放 · 走入光门前进。'+r.forkHint:r.forkHint):null;
  const task=view.training?(nativeCombat?'点轻击出手，按住蓄力 · 点招式换技':'点按轻击 · 按住蓄力 · '+label('skills')+' 试招换技')
    :!r?inTownTask
    :awaiting?'援军将入 · 调整站位，准备下一波'
+   :district&&remaining?'余敌 '+remaining+' · '+(r.chief?'击破驻守者和护卫':r.feature||district.objective)
    :remaining?(r.sceneId===PROLOGUE_SCENE_ID?'余敌 '+remaining+' · 击退劫匪':r.key===HUNT_ROOM||surveying||r.feature&&s.run?.delve?r.feature:encounter?'读懂预兆，逐个击破':'余敌 '+remaining+' · 读懂预兆，逐个击破')
    :fire?'选择借火或执火后开门'
+   :marker?marker.name+' · '+(nativeCombat?'靠近后点「交互」':'靠近按 '+label('interact'))
+   :district&&r.escort&&!s.run?.events.escorted?'跟紧'+r.escort.name+'，陪它走完这段路'
+   :district&&forkHint?forkHint
    :surveyFork&&forkHint?forkHint
    :firstClothLead?'去废弃炭窑找小禾的白布 · 走右侧光门'
    :r.key===HUNT_ROOM&&!s.run?.events[HUNT_CACHE]?'猎匣可取 · 也可直接进首领房'

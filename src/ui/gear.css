@@ -399,3 +399,33 @@
 .salvage-preview b{color:var(--forge-gold);font-weight:500}
 .salvage-warning{margin:8px 0;color:#ffc398;font-size:15px}
 .native-dialogue .salvage-preview{font-size:14px}
+
+/* Keep the equipped state distinct from the active inventory filter. */
+.panel-layer .workshop-panel .reliquary-equipped button[data-gear-slot]{
+  position:relative;cursor:pointer;color:#d1c2ab;min-height:52px;background:transparent;
+  border-bottom:1px solid #c0a17457
+}
+.reliquary-equipped [data-gear-slot]:not([data-worn]) img {opacity:.59;filter:grayscale(.5)}
+.reliquary-equipped [data-gear-slot] small {font:12px/1 system-ui,sans-serif;color:#baa888}
+.panel-layer .workshop-panel .reliquary-equipped button[data-gear-slot]:is(:hover,:focus-visible){color:#ffe6b7;background:linear-gradient(transparent,#f1a2351a)}
+.panel-layer .workshop-panel .reliquary-equipped button[data-gear-slot][aria-pressed=true]{
+  color:#ffe0a0;border-color:#ffc671;background:linear-gradient(transparent,#a16a254d);
+  box-shadow:inset 0 -2px #daa755
+}
+.reliquary-equipped [aria-pressed=true]:after{
+  content:'';position:absolute;bottom:-4px;left:50%;width:8px;height:8px;
+  background:#f6ce86;transform:translateX(-50%) rotate(45deg);box-shadow:0 0 10px #ff963b77
+}
+.reliquary.workshop-panel .reliquary-list header.relic-filters{
+ display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:center
+}
+.relic-filters h3{grid-column:1/3}
+.relic-filters b{text-align:center}
+.reliquary.workshop-panel .relic-filters :is(button,select){
+ font:13px/1.4 system-ui,sans-serif;min-height:36px;min-width:0;width:100%;padding:4px 6px;color:#eed8b1
+}
+.reliquary .relic-no-match{display:grid;justify-items:center;align-content:center;min-height:137px}
+@media(max-width:650px),(pointer:coarse){
+ .reliquary.workshop-panel .relic-filters :is(button,select){min-height:44px;font-size:14px}
+ .reliquary-equipped [data-gear-slot] small{position:absolute;top:5px;right:3px;text-shadow:1px 1px 2px #000}
+}

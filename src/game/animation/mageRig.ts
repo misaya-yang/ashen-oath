@@ -27,6 +27,7 @@ export function mageClip(a:ActorViewState):string{
   if(source==='ice_mirror')return 'mirror-shell';
   if(source==='storm_lance')return 'storm-lance';
   if(source==='ember_orb')return a.action?.variant==='ember-trap'?'ember-bank':'ember-lob';
+  if(source==='mage_signature')return a.statuses.signatureStep?'dodge':'field';
   if(a.action?.kind==='body-flurry')return a.action.elapsed<.05?'charge':['firebolt','frost','chain'][(a.statuses.swingIndex??0)%3];
   if(a.action?.kind==='hold-release')return a.pose==='charge'?'charge':'beam';
   if(a.action?.kind==='body-grab')return a.action.elapsed<.29?'field':'iceburst';
@@ -82,6 +83,11 @@ export function phasedIndex(s:RigPose['sheet'],phase:ActionView['phase'],t:numbe
 function lowPalmContact():RigPose{
   const sheet=mageSheet('charge');
   return {sheet,index:phasedIndex(sheet,'active',0),physicalZ:false};
+}
+// Ground the casting staff with one hand. The other reaches down to set
+// the star well. On a return the caster rises out of it with the staff high.
+function starWellContact():RigPose{
+  return {sheet:mageSheet('field'),index:1,physicalZ:false};
 }
 function compactSparkPose(phase:ActionView['phase'],t:number):RigPose{
   // The painted low palm/staff pose is used for the whole short release, not
@@ -323,6 +329,49 @@ const normalMageSettles:Readonly<Partial<Record<string,RigPose>>>={
 };
 export function samplePaintedMage(a:ActorViewState,clip:string,stride:number,landing?:FrostStepLanding,sparkLinked=false,mirrorBeat?:MirrorBeat):RigPose{
   const action=a.action;
+  if(action&&!a.profession&&!a.dead&&a.stagger<=0&&a.pose!=='hurt'&&a.pose!=='knockdown'){
+    const t=action.elapsed,s=a.statuses;
+    const cast=(name:string,index:number):RigPose=>({sheet:mageSheet(name),index,physicalZ:false});
+    switch(lessonSource(action.id)){
+      case 'aux_brazier_fan':
+        if(action.phase==='startup'&&phaseUnit(action)<.49)return cast('charge',2);
+        if(action.phase==='recovery'&&phaseUnit(action)>.47)return cast('firebolt',2);
+        break;
+      case 'aux_frost_shell':
+        if(action.phase==='startup')return cast('guard',0);
+        if(action.phase==='active')return cast('ward',1);
+        return phaseUnit(action)<.51?cast('ward',2):cast('guard',2);
+      case 'aux_frost_sink':
+        if(action.phase==='startup')return cast('iceburst',0);
+        if(action.phase==='active')return cast('iceburst',1);
+        return phaseUnit(action)<.52?cast('field',2):cast('iceburst',2);
+      case 'mage_signature':
+        if(s.signatureStep){
+          if(s.bodyBeat>0)return cast('charge',2);
+          return t<.063?cast('field',2):t<.144?cast('dodge',0):t<.21?cast('dodge',1):
+            t<.322?cast('iceburst',1):cast('iceburst',2);
+        }
+        if(s.bodyBeat>0)return starWellContact();
+        return t<.071?cast('frost',1):t<.15?cast('field',0):t<.314?cast('field',2):cast('ward',2);
+      case 'mage_adv_1':
+        // All stars leave the low palm; only the flourish between shots
+        // changes hands. The next beat resets even during a long hit-stop.
+        if(s.bodyBeat>.05)return lowPalmContact();
+        if(t<.05)return cast('charge',0);
+        return cast(clip,s.bodyBeat>0?1:2);
+      case 'mage_adv_2':
+        if(t<.059)return cast('dodge',0);
+        if(t<.166)return cast('dodge',1);
+        return t<.24?cast('chain',1):cast('land',2);
+      case 'mage_adv_3':
+        if(a.pose!=='charge')return s.castFade>.137?cast('beam',1):s.castFade>.045?cast('beam',2):cast('charge',0);
+        break;
+      case 'mage_adv_4':
+        if(t<.068)return cast('charge',1);
+        if(t<.222)return cast('field',t<.139?0:1);
+        return t<.34?cast('iceburst',0):t<.444?cast('iceburst',1):cast('field',2);
+    }
+  }
   if(action?.id==='hearth_pillar'&&clip==='pillar'){
     const u=phaseUnit(action);
     if(action.phase==='startup')return {sheet:mageSheet(u<.42?'charge':'pillar'),index:u<.42?1:0,physicalZ:false};
@@ -368,6 +417,7 @@ export function samplePaintedMage(a:ActorViewState,clip:string,stride:number,lan
   return {sheet:s,index:i,physicalZ:clip==='jump'||clip==='air'||clip==='land'};
 }
 export function mageReleaseSocket(moveId:string,variant?:ActionView['variant']):{x:number;z:number}{
+  if(moveId==='mage_signature')return localSocket(starWellContact(),'emit',MAGE_HEIGHT);
   if(moveId==='hearth_pillar')return localSocket({sheet:mageSheet('pillar'),index:1,physicalZ:false},'emit',MAGE_HEIGHT);
   if(moveId==='cinder_bolt')return localSocket(cinderContact,'emit',MAGE_HEIGHT);
   if(moveId==='spark_chain')return localSocket(sparkStaffContact,'emit',MAGE_HEIGHT);

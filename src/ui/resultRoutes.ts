@@ -1,3 +1,6 @@
+import {returnee,requestState,returnees} from '../data/returnees';
+import {frontier,frontiers} from '../data/frontiers';
+import {GEAR_SETS,GEAR_SLOT_CONFIG} from '../data/gearConfig';
 import {nextWatch,towerFloor,watchName} from '../data/tower';
 import {content} from '../data/content';
 import {townResidentName} from '../data/districtDesks';
@@ -22,6 +25,18 @@ export function resultRoutes(c:Campaign,r:RunResult):ResultRoutes{
  const ready=status==='ready',won=r.reason==='victory',run=c.state.run;
  const retryAllowed=run?.id===r.runId&&run.dungeon===r.dungeon&&c.canEnter(r.dungeon);
  const firstTaken=c.state.claims['first:'+r.dungeon]===true;
+ const site=frontier(r.dungeon);
+ if(site){
+  const set=GEAR_SETS[site.set].name;
+  const guest=returnee(site.id),arrived=returnees.find(p=>p.deep===site.id&&requestState(c.state,p)==='waiting');
+  const sibling=Object.values(frontiers).find(v=>v.parent===site.parent&&v.id!==site.id&&c.canEnter(v.id));
+  const next=guest??arrived,local=next&&content.towns[next.town].name;
+  const town=guest&&requestState(c.state,guest)==='ready'?{title:'找'+guest.name+'报平安',detail:local+' · 余烬核心 × 1，图鉴残页 × 3。'}
+   :arrived?{title:'有人在等你',detail:local+' · 找'+arrived.name+'听听新消息。'}
+   :{title:'回城整备',detail:sibling?'本区另有「'+sibling.name+'」可寻'+GEAR_SETS[sibling.set].name+'套装。':'可在舆图查看本区支路和委托。'};
+  const retry={title:'追寻'+set+'套装',detail:guest&&site.preferred?'上路优先补缺，下路指定'+GEAR_SLOT_CONFIG[site.preferred].label+'。挑战难度保底史诗。':site.deep?'挑战难度下，清过险路再通关，定向遗物至少为史诗。':'每次通关必得一件稀有以上的'+set+'遗物。'};
+  return {town,retry,retryAllowed,difficulty:content.difficulties[run?.difficulty??c.state.difficulty].name,firstTaken};
+ }
  const town:Destination=ready?{
   title:'推进剧情',detail:r.dungeon==='rootcourt'?'向璃灯交付根誓印，开放去灰港的船。'
    :r.dungeon==='belltower'?'向弦生交付声誓印，解封通往沉月水都的水路。':'找'+host+'交付「'+q.title+'」。'

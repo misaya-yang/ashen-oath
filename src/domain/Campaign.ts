@@ -1,10 +1,11 @@
 import {deployOrders} from '../data/watchOrders';
 import {findLesson,lessonsFor} from '../data/learnable';
-import {bindExtra,forgetPages,moveToMain,rememberPages} from './skillPages';
+import {bindExtra,forgetPages,moveToMain,pinNumberSkill,rememberPages} from './skillPages';
 import {blessing,localPerson,receipt,residentKey,waitingLetters,favorite} from './letters';
 import {crownProgress,orderFlag,orders,readHunt,sealYield,unlockedTier,type Hunt} from '../data/hunts';
 import {MIDROOM_CHART,chartedTactic,fieldTactic} from '../data/midroomTactics';
 import {districtCombat,flankingReserve,marchingChief} from '../data/regionalEncounters';
+import {VAULT_AFFIXES} from '../data/vaultEnemies';
 import {districtFoes,withDistrictRoster,REGIONAL_CHART,SLING,SOUNDING,CARE,FIELD_MED,ROPE_COPY,type DistrictService} from '../data/districtRoster';
 import {districtStation,townForgeBonus} from '../data/districtDesks';
 import {CLOTH_CHART,CLOTH_WORD,CLOTH_WALKED,whiteClothBrief,whiteClothDelivered,whiteClothEligible,whiteClothEpilogue,withWhiteClothStair} from '../data/whiteClothPassage';
@@ -14,7 +15,11 @@ import {acceptsSkill,migrateSkillSlots} from './skillSlots';
 import {setArtWeave} from './artWeave';
 import type {ArtWeave} from '../shared/types';
 import {content,type ChapterLine,type DungeonDefinition,type QuestDefinition} from '../data/content';
-import type {ClassId,Difficulty,CombatCheckpoint,EnemySpawn,VisualSettings} from '../shared/types';
+import {frontier,frontierOpen,type Frontier} from '../data/frontiers';
+import {paidFlag,requestState,returnee,returnees,sentFlag} from '../data/returnees';
+import {atReturnee} from '../data/returneeSpots';
+import {aftermathChief,aftermathChiefName} from '../game/ai/aftermathChief';
+import type {ClassId,Difficulty,CombatCheckpoint,EnemyDefinition,EnemySpawn,VisualSettings} from '../shared/types';
 import type {CampaignState,Expedition,ForgeKind,MissionStatus,ResultReason,RootImprintId,RootImprintOption,RunResult} from './types';
 import {baseSpentSP,classIds,creditItem,creditRunes,creditSP,creditXP,currentLoadout,earnedRootImprint,freshState,initialBook,professionAvailableSP,professionSpentSP,ROOT_IMPRINTS,selectedRootImprint,xpNeeded} from './progression';
 import {advancedSkillsFor,findAdvancedOrPassive,PROFESSION_PASSIVES,type PathId} from '../data/advancedArts';
@@ -89,6 +94,37 @@ const bellObject='bell_roll_note',bellProof='bell_roll_original',bellClaim='proo
 const tideQuest='q3',tideDungeon='tidalwell',tideRoom='jetty';
 const tideLamp='tide_ferry_lamp',tideFerryHome='tideFerryHome';
 export interface ExpeditionBrief { readonly title:string; readonly detail:string }
+
+// Each captain uses the actual ambient troops in its room: a bond makes
+// killing the escort valuable, an aura rewards separating the formation.
+const captains:Partial<Record<Frontier['elite'],[string,NonNullable<EnemyDefinition['affixes']>]>>={
+  cinderbow:['倒灯猎手',['snare_chain','aegis_aura']],rootguard:['活甲缠根骑士',['tether_twin','rebound_shell']],
+  wick_choirmaster:['断索司铃',['aegis_aura','cinder_martyr']],bellsentinel:['谢幕执刑人',['rebound_shell','snare_chain']],
+  moon_fork:['拦河双叉',['tether_twin','snare_chain']],tidepriest:['逆潮咏者',['rebound_shell','cinder_martyr']],
+  icecharger:['逐烽领兽',['snare_chain','cinder_martyr']],bonewyrm:['折牙翼龙',['aegis_aura','tether_twin']],
+  moltenarcher:['引火弩卫',['tether_twin','cinder_martyr']],suncolossus:['执锤巨卫',['aegis_aura','rebound_shell']],
+  starseer:['抹字观星人',['tether_twin','rebound_shell']],oathbreaker:['蚀冠禁军',['snare_chain','aegis_aura']],
+};
+export function frontierChiefName(site:Frontier):string{
+  if(returnee(site.id))return aftermathChiefName(site);
+  return captains[site.elite]?.[0]??content.enemies[site.elite].name;
+}
+function frontierChief(site:Frontier,run:Expedition):EnemyDefinition{
+  if(returnee(site.id))return aftermathChief(site,run);
+  const body=content.enemies[site.elite];
+  const traits=captains[site.elite]?.[1]??['tether_twin','rebound_shell'] as const;
+  // Removing the source of a ward trades it for a faster, exposed captain.
+  // The first completed mirror fixes which ward survives on the star terrace.
+  const broken=site.deep&&run.events.frontierRisk;
+  const quick=broken?VAULT_AFFIXES.swift:undefined;
+  const weight=(run.difficulty==='challenge'?1.32:run.difficulty==='explore'?.8:1)+Math.min(.9,Math.max(0,run.entryLevel-site.level)*.048);
+  return {...body,...districtCombat[body.id],name:frontierChiefName(site),elite:true,tier:'elite',drilled:run.difficulty!=='explore',
+    affixes:quick?[traits[run.events.duskMirror?1:0],'swift']:traits,
+    speed:quick?body.speed*quick.speed:body.speed,
+    moves:quick?body.moves.map(m=>({...m,windup:m.windup*quick.windup})):body.moves,
+    hp:Math.round(body.hp*(body.tier==='elite'?1.85:3.6)*weight),
+    poise:Math.round(Math.max(74,body.poise*1.38)),scale:Math.min(1.55,body.scale*1.12)};
+}
 
 export class Campaign {
   private vaultCache?:{run:DelveRun;origin:string;dungeon:VaultDungeon;rooms:Map<string,EnemySpawn[]>};
@@ -231,6 +267,8 @@ export class Campaign {
   currentDungeon(){
     const run=this.state.run;if(!run)return null;
     if(run.dungeon===PROLOGUE_DUNGEON_ID)return PROLOGUE_DUNGEON;
+    const site=frontier(run.dungeon);
+    if(site)return site;
     const base=content.dungeons[run.dungeon];
     const chart=base&&withExpeditionSurvey(storyRoute(base,run.returnHuntEdition),run.surveyEdition);
     return this.currentVault()?.dungeon??(chart?withDistrictRoster(withWhiteClothStair(chart,run.events[CLOTH_CHART]===true&&whiteClothDelivered(this.state)),run.events):null);
@@ -242,6 +280,20 @@ export class Campaign {
     if(action==='care'&&st.claims['district:medicine'])return false;
     if((st.flags[key]===true)===enabled)return false;
     st.flags[key]=enabled;this.commit();return true;
+  }
+  meetReturnee(id:string):boolean{
+    const s=this.state,p=returnees.find(person=>person.id===id);
+    if(!p||s.route!=='town'||s.run||!atReturnee(s,p))return false;
+    const status=requestState(s,p);
+    if(status==='waiting')s.flags[sentFlag(p)]=true;
+    else if(status==='ready'){
+      const gear:GearState=s.gear??{version:1,items:[],equipped:{},materials:{iron:0,dust:0,cores:0}};
+      if(gear.materials.cores>=GEAR_RULES.maxMaterials)return false;
+      s.flags[paidFlag(p)]=true;
+      s.gear={...gear,materials:{...gear.materials,cores:gear.materials.cores+1}};
+      s.codexShards=(s.codexShards??0)+3;
+    }else return false;
+    this.commit();return true;
   }
   canDeliverClothWord():boolean{
     return whiteClothEligible(this.state)&&!whiteClothDelivered(this.state)&&this.atQuestDesk(content.quests.q2,true,'scribe');
@@ -399,7 +451,7 @@ export class Campaign {
   }
   chapterWitness(){
     const {route,result}=this.state;
-    if(route!=='results'||!result||result.delve||!result.first||result.reason!=='victory'||this.missionStatus(result.mission)!=='ready')return null;
+    if(route!=='results'||!result||result.delve||frontier(result.dungeon)||!result.first||result.reason!=='victory'||this.missionStatus(result.mission)!=='ready')return null;
     const witness=content.quests[result.mission]?.conversation?.witness;
     return witness?{title:witness.title,detail:this.chapterLine(witness.detail)}:null;
   }
@@ -477,7 +529,12 @@ export class Campaign {
     st.trackedQuest=this.trackedMission()?.id||null;this.commit();return true;
   }
   trackQuest(id:string):boolean{if(['locked','complete'].includes(this.missionStatus(id)))return false;this.state.trackedQuest=id;this.commit();return true;}
-  canEnter(id:string):boolean{const d=content.dungeons[id];return id===VAULT_ID||!!d&&this.townUnlocked(d.town)&&['active','ready','complete'].includes(this.missionStatus(d.mission));}
+  canEnter(id:string):boolean{
+    const site=frontier(id);
+    if(site)return this.townUnlocked(site.town)&&frontierOpen(site,this.state);
+    const d=content.dungeons[id];
+    return id===VAULT_ID||!!d&&this.townUnlocked(d.town)&&['active','ready','complete'].includes(this.missionStatus(d.mission));
+  }
   prologueCageOpen():boolean{
     const {run,route}=this.state;
     return route==='dungeon'&&run?.dungeon===PROLOGUE_DUNGEON_ID&&!!run.events[PROLOGUE_CAGE_ID]&&!this.spawns().length;
@@ -517,9 +574,11 @@ export class Campaign {
     return true;
   }
   enterDungeon(id:string,difficulty:Difficulty=this.state.difficulty,itinerary?:StoryItinerary):boolean{
-    if(this.state.route!=='town'||!content.dungeons[id]||!this.canEnter(id)||!content.difficulties[difficulty])return false;
+    const site=frontier(id),d=site??content.dungeons[id];
+    if(this.state.route!=='town'||!d||!this.canEnter(id)||!content.difficulties[difficulty])return false;
+    if(site&&itinerary)return false;
     if(itinerary==='hunt'&&!unlockedHunt(id,this.state)||itinerary==='survey'&&!surveyAtDeparture(id,this.state.flags))return false;
-    return this.startExpedition(content.dungeons[id],difficulty,undefined,itinerary);
+    return this.startExpedition(d,difficulty,undefined,itinerary);
   }
   canEnterBossRush():boolean{return !!this.state.ending||this.state.defeated.length>=6;}
   enterDelve(mode:DelveMode,difficulty:Difficulty=this.state.difficulty,hunt?:Hunt,band=1):boolean{
@@ -557,6 +616,7 @@ export class Campaign {
   }
   private startExpedition(d:DungeonDefinition,difficulty:Difficulty,delve?:DelveRun,itinerary?:StoryItinerary):boolean{
     const st=this.state,room=d.rooms[0].key;
+    const site=frontier(d.id);
     const hunt=!delve&&itinerary!=='survey'&&unlockedHunt(d.id,st);
     const survey=!delve&&!hunt&&surveyAtDeparture(d.id,st.flags);
     st.difficulty=difficulty;st.runCounter++;st.result=null;st.route='dungeon';st.run={id:'run-'+st.runCounter,dungeon:d.id,room,origin:d.town,difficulty,
@@ -566,7 +626,11 @@ export class Campaign {
       delve?.mode==='dungeon'&&(delve.hunt||st.level>=15||st.vaultPatrolClears||difficulty==='challenge')||
       !delve&&d.chapter>1&&(difficulty==='challenge'||st.clears[d.id])))st.run.events.watchOrders=true;
     if(difficulty!=='explore'&&(delve?.mode==='dungeon'||delve?.mode==='bossrush'||delve?.mode==='tower'||!delve&&d.chapter>1&&(difficulty==='challenge'||st.clears[d.id])))st.run.events.rankedCompanies=true;
-    if(!delve){
+    if(site){
+      // These packs are composed by hand, including their reinforcements.
+      st.run.events[REGIONAL_CHART]=true;
+      if(difficulty==='challenge'||site.deep&&difficulty==='standard')st.run.events.watchOrders=true;
+    }else if(!delve){
       if(d.id!==PROLOGUE_DUNGEON_ID)st.run.events.marchingReserves=true;
       st.run.events[REGIONAL_CHART]=true;
       if(d.id==='tidalwell'||d.id==='bonepass')st.run.events[MIDROOM_CHART]=true;
@@ -622,7 +686,7 @@ export class Campaign {
     }
     // Formation tactics belong to the marching roster. Standalone enemies
     // and expeditions begun before regional charts keep their native moves.
-    const regional=this.state.run?.events[REGIONAL_CHART];
+    const regional=this.state.run?.events[REGIONAL_CHART],site=frontier(d.id);
     const list:EnemySpawn[]=r.foes.map((foe,i)=>{
       const body=content.enemies[foe.type];
       if(d.id===PROLOGUE_DUNGEON_ID){
@@ -640,7 +704,7 @@ export class Campaign {
       // Reserves and interior rooms have space to split and intercept.
       const deployment=profile&&r.key===d.rooms[0].key&&foe.pack===0
         ?(profile.visualId?{visualId:profile.visualId,windupCue:profile.windupCue}:undefined):profile;
-      const authored=r.reinforcements&&r.waves&&foe.pack===0||Object.hasOwn(districtFoes,foe.type);
+      const authored=!!site||r.reinforcements&&r.waves&&foe.pack===0||Object.hasOwn(districtFoes,foe.type);
       return {id:r.key+'/mob'+i,definition:deployment?{...body,...deployment}:body,x:foe.x,y:foe.y,pack:foe.pack,
         ...(r.waves?{wave:true as const}:{}),...(authored?{authoredMoves:true as const}:{})};
     });
@@ -676,11 +740,13 @@ export class Campaign {
       const source=content.enemies[d.boss||d.elite||''];
       // A saved expedition keeps its original encounter contract until the next departure.
       const definition=d.chapter>1&&d.boss&&!this.state.run?.chapterWaves?{...source,graph:undefined}:source;
-      const chief=run.events.marchingReserves&&definition.boss?
+      const chief=site?frontierChief(site,run):run.events.marchingReserves&&definition.boss?
         marchingChief(definition,run.difficulty,run.entryLevel-d.level):definition;
-      list.push({id:r.key+'/chief',definition:chief,x:d.boss?925:792,y:448,pack:0,chief:true});
+      list.push({id:r.key+'/chief',definition:chief,x:chief.boss?925:792,y:448,pack:0,chief:true,...(site?{authoredMoves:true}:{})});
     }
-    if(run.events.watchOrders&&!fieldTactic(d.id,r.key))deployOrders(list,this.state.runCounter+d.rooms.indexOf(r),run.difficulty);
+    // Returnee chiefs already direct the arena through their own rituals.
+    if(run.events.watchOrders&&!(r.chief&&returnee(d.id))&&!fieldTactic(d.id,r.key))
+      deployOrders(list,this.state.runCounter+d.rooms.indexOf(r),run.difficulty);
     return list;
   }
   private survivors(all:EnemySpawn[]){
@@ -739,7 +805,10 @@ export class Campaign {
       creditRunes(st,180,run.earned);
       if(run.delve?.mode==='dungeon'&&run.delve.hunt)run.events.huntDuel=true;
     }
-    if(!reserve&&(run.delve||e.boss||e.elite)){
+    const site=frontier(d.id);
+    // A district pays a single targeted relic at extraction. Killing the
+    // leader while a guard survives, or dying in its blast, pays no relic.
+    if(!site&&!reserve&&(run.delve||e.boss||e.elite)){
       const rarityBoost=1+Math.min(.6,(st.paragonLevel??0)*.01)+(run.delve?modifierOdds(st.delveModifiers).drop:0)+(st.mealBuff?.includes('loot')?.25:0);
       const hunt=e.boss&&run.delve?.mode==='dungeon'?run.delve.hunt:undefined;
       const crown=hunt&&crownProgress(st.flags,hunt,run.difficulty).completes;
@@ -758,8 +827,9 @@ export class Campaign {
       let prior=0;for(const member of spawns){if(member===spawn)break;prior+=member.definition[kind];}
       return Math.round((prior+e[kind])*factor)-Math.round(prior*factor);
     };
-    if(!reserve)creditXP(st,r.rewardScale?cumulative('xp',r.rewardScale.xp*difficulty):Math.max(1,Math.floor(bounty*difficulty)),run.earned);
-    if(!reserve)creditRunes(st,r.rewardScale?cumulative('reward',r.rewardScale.runes):e.reward,run.earned);
+    const scale=site?{xp:.35,runes:.25}:r.rewardScale;
+    if(!reserve)creditXP(st,scale?cumulative('xp',scale.xp*difficulty):Math.max(1,Math.floor(bounty*difficulty)),run.earned);
+    if(!reserve)creditRunes(st,scale?cumulative('reward',scale.runes):e.reward,run.earned);
     const paidKills=run.delve?0:slain.filter(id=>!isDelveReserveId(id)).length;
     const eliteDrop=e.elite||spawn.chief,secondDrop=!reserve&&paidKills===2;
     if(r.rewardScale&&!r.reinforcements){
@@ -767,7 +837,7 @@ export class Campaign {
       return true;
     }
     const reinforcement=r.waves&&r.reinforcements&&spawn.pack>0;
-    if(!run.delve&&!reinforcement&&(eliteDrop||secondDrop)){
+    if(!site&&!run.delve&&!reinforcement&&(eliteDrop||secondDrop)){
       // The vestment room and rescued Echo have a distinct elite and room
       // drop. Keep both if that elite happens to be the second kill.
       const splitsLoot=(d.id===bellDungeon&&r.key===bellRoom)||(d.id===lampDungeon&&r.key===lampRoom&&this.seventhLampHome());
@@ -845,6 +915,7 @@ export class Campaign {
   }
   doorOpen(key:string):boolean{
     const d=this.currentDungeon(),r=this.currentRoom(),run=this.state.run;
+    if(run&&returnee(run.dungeon)&&(key==='risk'&&run.events.returnRoad||key==='road'&&run.events.frontierRisk))return false;
     return !!(d&&r&&run&&this.state.route==='dungeon'&&r.exits.includes(key)&&this.roomClear()&&!waitingAtBrazier(run)&&
       (key!=='chief'||((d.requirements||[]).every(k=>run.events[k])&&
         (d.id!=='waxarchive'||r.key!=='press'||run.events.deposition===true)&&
@@ -876,6 +947,15 @@ export class Campaign {
     }
     if(back){if(run.path.length<2||run.path.at(-2)!==key)return false;run.path.pop();}
     else {if(!this.doorOpen(key))return false;run.path.push(key);}
+    if(returnee(d.id)){
+      // Looking through either doorway is reversible. Commit only after
+      // finishing its fight and objectives, even when leaving by the back door.
+      if((run.room==='road'||run.room==='risk')&&this.roomClear())
+        run.events[run.room==='road'?'returnRoad':'frontierRisk']=true;
+    }else if(frontier(d.id)?.deep&&!run.events.frontierRisk&&this.currentRoom()?.optional&&this.roomClear()){
+      run.events.frontierRisk=true;
+      if(run.room==='dusk')run.events.duskMirror=true;
+    }
     if(!back&&run.dungeon===bellDungeon&&run.room===bellRoom&&key==='chief'&&run.events[CLOTH_CHART])st.flags[CLOTH_WALKED]=true;
     if(!run.visited.includes(key))run.visited.push(key);
     const prior=checkpoint||run.checkpoint;
@@ -902,6 +982,7 @@ export class Campaign {
   inspectObject(id:string,position?:{x:number;y:number}):boolean{
     const run=this.state.run,o=this.currentRoom()?.objects?.find(v=>v.id===id);
     if(!run||this.state.route!=='dungeon'||!o||run.events[LAST_BLAST]||run.events[id]||this.spawns().length||position&&Math.hypot(o.x-position.x,(o.y-position.y)*1.5)>115)return false;
+    if(frontier(run.dungeon)&&(!position||!Number.isFinite(position.x+position.y)))return false;
     // The ferry requires the actual on-site interaction after clearing the priest.
     if(id===tideLamp&&(!position||!Number.isFinite(position.x)||!Number.isFinite(position.y)))return false;
     if(id===bellObject&&run.dungeon===bellDungeon&&run.room===bellRoom){
@@ -1009,28 +1090,42 @@ export class Campaign {
     if(st.route==='results')return st.result;
     if(r.delve)return this.settleDelve(r,r.delve,d,reason);
     if(reason==='victory'&&(!this.currentRoom()?.chief||!this.roomClear()))return null;
+    const site=frontier(d.id),patron=returnee(d.id);
+    if(reason==='victory'&&patron&&!!r.events.frontierRisk===!!r.events.returnRoad)return null;
     const victory=reason==='victory',first=!!(victory&&!st.claims['first:'+d.id]),bonusXP=victory?(first?d.firstXP:Math.round(d.firstXP*.30)):0,
       bonusRunes=victory?Math.round(d.firstXP*(first?.65:.33)):0;
     if(victory){
       if(st.claims['settled:'+r.id])return st.result;
-      const rescued=rescuedThisRun(r);
-      if(rescued&&st.flags[sentKey(rescued)]===true)st.flags[homeKey(rescued)]=true;
       st.claims['settled:'+r.id]=true;st.clears[d.id]=(st.clears[d.id]||0)+1;
       creditXP(st,bonusXP,r.earned);creditRunes(st,bonusRunes,r.earned);
-      if(first){st.claims['first:'+d.id]=true;creditItem(st,d.firstItem,1,r.earned);}
-      if(this.seventhLampRescuedInRun())st.flags[lampHomeFlag]=true;
-      // A lit lamp followed by walking back through the mirror isn't a
-      // ferry victory. Match the actual last door, not visits or loot.
-      if(d.id===tideDungeon&&r.events[tideLamp]===true&&r.path.at(-2)===tideRoom)st.flags[tideFerryHome]=true;
-      if(d.boss&&!st.defeated.includes(d.boss)){st.defeated.push(d.boss);creditSP(st,2,r.earned);const relic=content.bosses[d.boss].relic;if(relic)creditItem(st,relic,1,r.earned);}
-      // A newly earned turn-in can guide the player; a replay must not replace their tracked expedition.
-      if(this.missionStatus(d.mission)==='active'){
-        st.quests[d.mission]='ready';st.trackedQuest=d.mission;
+      if(first)st.claims['first:'+d.id]=true;
+      if(site){
+        const risk=(site.deep||!!patron)&&r.events.frontierRisk===true;
+        if(patron&&first)st.flags['returnee.first.'+patron.id]=risk?'risk':'road';
+        this.receiveLoot(grantGearLoot(st.gear,{runId:r.id,enemyId:r.room+'/chief',source:'boss',difficulty:r.difficulty,
+          caster:st.classId==='mage',quarry:site.set,targetSlot:patron&&risk?site.preferred:undefined,
+          guaranteedEpic:!!(patron||risk)&&r.difficulty==='challenge',
+          rarityBoost:1+Math.min(.6,(st.paragonLevel??0)*.01)+(st.mealBuff?.includes('loot')?.25:0)}));
+        creditItem(st,site.salvage,risk&&!patron?2:1,r.earned);
+      }else{
+        const rescued=rescuedThisRun(r);
+        if(rescued&&st.flags[sentKey(rescued)]===true)st.flags[homeKey(rescued)]=true;
+        if(first)creditItem(st,d.firstItem,1,r.earned);
+        if(this.seventhLampRescuedInRun())st.flags[lampHomeFlag]=true;
+        // A lit lamp followed by walking back through the mirror isn't a
+        // ferry victory. Match the actual last door, not visits or loot.
+        if(d.id===tideDungeon&&r.events[tideLamp]===true&&r.path.at(-2)===tideRoom)st.flags[tideFerryHome]=true;
+        if(d.boss&&!st.defeated.includes(d.boss)){st.defeated.push(d.boss);creditSP(st,2,r.earned);const relic=content.bosses[d.boss].relic;if(relic)creditItem(st,relic,1,r.earned);}
+        // A newly earned turn-in can guide the player; a replay must not replace their tracked expedition.
+        if(this.missionStatus(d.mission)==='active'){
+          st.quests[d.mission]='ready';st.trackedQuest=d.mission;
+        }
       }
       this.mark('result');
       this.bumpBounty('clear_run',1);
     }else if(reason==='death')st.deaths++;
-    const baseGrade=!victory?(reason==='death'?'败退':'撤离'):r.damageTaken<=this.getLoadout().stats.maxHp*.35&&gradeRouteCovered(d,r.path,r.visited)?'S':r.damageTaken<this.getLoadout().stats.maxHp?'A':'B';
+    const covered=site?(!site.deep||!!patron||r.events.frontierRisk):gradeRouteCovered(d,r.path,r.visited);
+    const baseGrade=!victory?(reason==='death'?'败退':'撤离'):r.damageTaken<=this.getLoadout().stats.maxHp*.35&&covered?'S':r.damageTaken<this.getLoadout().stats.maxHp?'A':'B';
     const grade=this.promoteGrade(baseGrade,r,d.rooms.length);
     const secretMerchant=victory&&hasSecretMerchant(r.id,grade)?true:undefined;
     st.result={...r.earned,drops:{...r.earned.drops},runId:r.id,dungeon:d.id,town:r.origin,reason,grade,...(r.peakStyle?{peakStyle:Math.floor(r.peakStyle)}:{}),...(secretMerchant?{secretMerchant}:{}),first,bonusXP,bonusRunes,
@@ -1186,7 +1281,7 @@ export class Campaign {
       if(next.mode==='tower'&&run.delve.mode==='tower')next.band=nextWatch(run.delve.band,won);
       return this.startExpedition(delveDungeon(next,run.origin,nextDiff),delveDifficulty(next.mode,nextDiff),next);
     }
-    return this.startExpedition(content.dungeons[run.dungeon],nextDiff,undefined,itinerary??(run.surveyEdition?'survey':undefined));
+    return this.startExpedition(frontier(run.dungeon)??content.dungeons[run.dungeon],nextDiff,undefined,itinerary??(run.surveyEdition?'survey':undefined));
   }
   configureArtWeave(weave:ArtWeave|null):boolean{
     if(!setArtWeave(this.state,weave))return false;
@@ -1245,6 +1340,10 @@ export class Campaign {
   }
   bindExtraSkill(id:string|null,index:number):boolean{
     if(!bindExtra(this.state,this.getLoadout(),index,id))return false;
+    this.commit();return true;
+  }
+  pinNumber(id:string|null,index:number):boolean{
+    if(!pinNumberSkill(this.state,this.getLoadout(),id,index))return false;
     this.commit();return true;
   }
   equipSkill(id:string|null,slot:number):boolean{

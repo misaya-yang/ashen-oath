@@ -1,3 +1,5 @@
+import {returnees,returnee,requestState} from '../data/returnees';
+import {frontier} from '../data/frontiers';
 import {findLesson,lessonsFor} from '../data/learnable';
 import type {Hunt} from '../data/hunts';
 import type {RewardChime} from './audio/MenuChimes';
@@ -7,7 +9,8 @@ import {newWeaveMilestones} from '../data/artWeaveRules';
 import type {BellTone} from '../data/bellScore';
 import {migrateSkillSlots} from '../domain/skillSlots';
 import {prepareTrainingBook} from '../domain/trainingBook';
-import {stageSave,vaultStorage} from '../save/storage';
+import {browserStorage,stageSave,vaultStorage} from '../save/storage';
+import {heroStorage,newHeroStorage,rememberHero,type HeroSlot} from '../save/heroSlots';
 import { Campaign } from '../domain/Campaign';
 import {PROFESSIONS,type ProfessionId} from '../data/professions';
 import type {DelveMode} from '../data/delves';
@@ -53,6 +56,7 @@ class Runtime {
  private equippedPractice=false;
  get openStudy(){return this.training&&!this.equippedPractice;}
  private returnCampaign:Campaign|null=null;
+ private guideToGuest?:string;
  private pendingTitleSave?:{scene:string;commit:()=>void};
  private transferTimer?:ReturnType<typeof setTimeout>;
  private practiceReturnPanel:{campaign:Campaign;skillId:string}|null=null;
@@ -81,6 +85,9 @@ class Runtime {
   this.sceneName=name;this.navigation=navigation;this.sceneBridge=bridge;this.transitioning=false;this.pause.remove('transition');
   if(this.crossingRoom&&name==='Dungeon')this.input?.clearRoomActions();else this.input?.clear();
   this.crossingRoom=false;
+  const guest=this.guideToGuest;
+  this.guideToGuest=undefined;
+  if(name==='Town'&&guest)bridge?.lightGuideRoute?.(guest);
   const request=this.practiceReturnPanel;this.practiceReturnPanel=null;
   if(name==='Town'&&!this.training&&this.view.screen==='play'&&request&&request.campaign===this.campaign&&
    (content.skills[request.skillId]??findLesson(request.skillId,this.campaign.state.classId))?.classId===this.campaign.state.classId&&!this.view.panels.length){
@@ -162,19 +169,33 @@ class Runtime {
   this.view={...this.view,interaction:value?{...value}:null};this.publish();
  }
  private useCampaign(campaign:Campaign){this.input?.clear();this.input?.selectPage(0);this.unsubscribeCampaign?.();this.campaign=campaign;this.unsubscribeCampaign=campaign.subscribe(()=>{if(!this.hasSkillPage(this.input?.skillPage??0))this.input?.selectPage(0);this.combat?.applyLoadout(campaign.getLoadout(this.openStudy));this.publish();});this.publish();}
- start(classId:ClassId,difficulty:Difficulty,profession?:ProfessionId){
+ private prepareHero(slot?:HeroSlot){
+  const store=slot===undefined?browserStorage():newHeroStorage(slot);
+  if(slot!==undefined&&!store&&browserStorage()){this.toast('角色位置已使用，请重新选择。');return;}
+  return stageSave(store);
+ }
+ private saveArrival(scene:string,gate:ReturnType<typeof stageSave>,campaign:Campaign,slot?:HeroSlot){
+  this.pendingTitleSave={scene,commit:()=>{
+   gate.open();
+   if(campaign.save()){if(slot!==undefined)rememberHero(slot);}
+   else this.toast('无法写入角色进度，请在退出前导出备份。');
+  }};
+ }
+ start(classId:ClassId,difficulty:Difficulty,profession?:ProfessionId,slot?:HeroSlot){
   if(this.transitioning||this.view.screen!=='title')return;
   this.training=false;this.isVaultSession=false;this.returnCampaign=null;
-  const gate=stageSave(),campaign=Campaign.newGame(classId,difficulty,gate.storage);
+  const gate=this.prepareHero(slot);if(!gate)return;
+  const campaign=Campaign.newGame(classId,difficulty,gate.storage);
   if(profession)campaign.switchProfession(profession);
-  this.pendingTitleSave={scene:'Town',commit:()=>{gate.open();campaign.save();}};
+  this.saveArrival('Town',gate,campaign,slot);
   this.useCampaign(campaign);this.clearPanels();this.view.prologueStep=undefined;this.pause.remove('prologue');this.view.screen='play';this.navigate('Town');
  }
- startPrologue(classId:ClassId,difficulty:Difficulty,profession?:ProfessionId){
+ startPrologue(classId:ClassId,difficulty:Difficulty,profession?:ProfessionId,slot?:HeroSlot){
   if(this.transitioning||this.view.screen!=='title')return;
   this.training=false;this.isVaultSession=false;this.returnCampaign=null;
-  const gate=stageSave(),campaign=Campaign.newPrologueGame(classId,difficulty,gate.storage,profession);
-  this.pendingTitleSave={scene:'Dungeon',commit:()=>{gate.open();campaign.save();}};
+  const gate=this.prepareHero(slot);if(!gate)return;
+  const campaign=Campaign.newPrologueGame(classId,difficulty,gate.storage,profession);
+  this.saveArrival('Dungeon',gate,campaign,slot);
   this.useCampaign(campaign);this.clearPanels();this.view.prologueStep=undefined;this.pause.remove('prologue');this.view.screen='play';this.navigate('Dungeon');
  }
  openPrologueDialogue(){
@@ -203,36 +224,47 @@ class Runtime {
   if(rewarded)this.toast('获得「暖灯护符」、200 烬魂与伤药 ×2！前往守火庭找璃灯。');
   this.navigate('Town',true);
  }
- startVault(classId:ClassId,difficulty:Difficulty,profession?:ProfessionId){
+ startVault(classId:ClassId,difficulty:Difficulty,profession?:ProfessionId,slot:HeroSlot=0){
   if(this.transitioning||this.view.screen!=='title')return;
-  const gate=stageSave(vaultStorage()),fresh=Campaign.newVaultGame(classId,difficulty,gate.storage,profession);
+  const gate=stageSave(vaultStorage(heroStorage(slot))),fresh=Campaign.newVaultGame(classId,difficulty,gate.storage,profession);
   if(!fresh)return;
-  this.pendingTitleSave={scene:'Dungeon',commit:()=>{gate.open();fresh.save();}};
+  this.saveArrival('Dungeon',gate,fresh,slot);
   this.training=false;this.isVaultSession=true;this.returnCampaign=null;this.useCampaign(fresh);this.clearPanels();this.route();
  }
- startMainVault(difficulty:Difficulty,profession?:ProfessionId,baseClass?:ClassId){
+ startMainVault(difficulty:Difficulty,profession?:ProfessionId,baseClass?:ClassId,slot:HeroSlot=0){
   if(this.transitioning||this.view.screen!=='title')return;
-  const main=Campaign.load();
+  const main=Campaign.load(heroStorage(slot));
   if(!main){this.toast('未找到主线存档。');return;}
   if(main.state.route==='town'){
    if(profession)main.switchProfession(profession);
    else if(baseClass)main.switchClass(baseClass);
    main.enterDelve('dungeon',difficulty);
   }
-  this.training=false;this.isVaultSession=false;this.returnCampaign=null;this.useCampaign(main);this.clearPanels();this.route();
+  rememberHero(slot);this.training=false;this.isVaultSession=false;this.returnCampaign=null;this.useCampaign(main);this.clearPanels();this.route();
  }
- mergeVaultIntoMain(){
-  const res=Campaign.mergeVaultIntoMain();
+ mergeVaultIntoMain(slot:HeroSlot=0){
+  const res=Campaign.mergeVaultIntoMain(heroStorage(slot));
   if(!res){this.toast('需要同时存在主线档与独立地窟档。');return;}
   if(res.mergedItems===0&&res.mergedRunes===0&&!res.mergedBest&&!res.mergedSeals&&!res.mergedMaterials)this.toast('独立地窟收获已合并过，无新增。');
   else this.toast(`已合并至主档：${res.mergedItems} 件遗物 · ${res.mergedRunes} 烬魂 · ${res.mergedMaterials} 材料 · ${res.mergedSeals} 猎印${res.mergedBest?' · 更新无尽纪录':''}`);
   this.publish();
  }
- continue(vault=false){if(this.transitioning)return;const saved=vault?Campaign.load(vaultStorage()):Campaign.load();if(!saved){this.toast('没有可继续的旅程。');return;}this.training=false;this.isVaultSession=vault;this.useCampaign(saved);this.clearPanels();this.route();}
- importSave(rawJson:string):boolean{
+ continue(vault=false,slot:HeroSlot=0){
+  if(this.transitioning)return;
+  const storage=heroStorage(slot),saved=Campaign.load(vault?vaultStorage(storage):storage);
+  if(!saved){this.toast('没有可继续的旅程。');return;}
+  rememberHero(slot);
+  this.training=false;this.isVaultSession=vault;this.useCampaign(saved);this.clearPanels();this.route();
+ }
+ importSave(rawJson:string,slot?:HeroSlot):boolean{
+  if(this.transitioning)return false;
   const parsed=parseSaveJson(rawJson);
   if(!parsed){this.toast('存档文件无效或已损坏。');return false;}
-  if(this.campaign&&!this.training){if(!this.campaign.importSave(rawJson))return false;}
+  if(slot!==undefined){
+   const next=new Campaign(parsed,newHeroStorage(slot));
+   if(!next.save()){this.toast('未能导入，请检查存储空间或重新选择空位。');return false;}
+   rememberHero(slot);this.isVaultSession=false;this.useCampaign(next);
+  }else if(this.campaign&&!this.training){if(!this.campaign.importSave(rawJson))return false;}
   else{const next=new Campaign(parsed);next.save();this.useCampaign(next);}
   this.training=false;this.view.hasSave=true;this.clearPanels();this.toast('存档已导入。');this.route();return true;
  }
@@ -254,7 +286,10 @@ class Runtime {
   if(this.transitioning)return;
   if(this.training){this.toast('演武场没有远征门。');return;}
   if(this.campaign?.state.route==='town'){
-   if(dungeon&&(!content.dungeons[dungeon]||!this.campaign.canEnter(dungeon)))return;
+   if(dungeon&&!this.campaign.canEnter(dungeon)){
+    const person=returnee(dungeon);
+    if(!person||requestState(this.campaign.state,person)!=='waiting')return;
+   }
    // The quest card picks this map view only. A run still needs embark and
    // closing the map leaves the tracked mission untouched.
    this.view.toast=null;
@@ -268,6 +303,13 @@ class Runtime {
  enterDelve(mode:DelveMode,difficulty:Difficulty,hunt?:Hunt,band?:number){
   if(!this.canLeaveWorldMap()||!this.campaign?.enterDelve(mode,difficulty,hunt,band))return;
   this.view.screen='play';this.navigate('Dungeon');
+ }
+ goToReturnee(id:string){
+  const c=this.campaign,person=returnees.find(p=>p.id===id);
+  if(!person||!c||!this.canLeaveWorldMap()||this.view.panels.length||requestState(c.state,person)==='away')return;
+  if(person.town!==c.state.town&&!c.travelTown(person.town))return;
+  this.guideToGuest=id;
+  this.closeMap();
  }
  travel(id:string){if(this.canLeaveWorldMap()&&this.campaign?.travelTown(id)){this.view.screen='play';this.navigate('Town');}}
  followChapter(questId:string){
@@ -292,7 +334,20 @@ class Runtime {
    c.state.run?.id!==r.runId||c.state.run.dungeon!==r.dungeon||!c.canEnter(r.dungeon))return false;
   this.openPanel('skills','retry-prep');return true;
  }
- returnTown(){if(this.canLeaveResults()&&this.campaign?.returnTown()){this.view.toast=null;this.view.screen='play';this.navigate('Town');}}
+ scoutFromResults(id:string){
+  const c=this.campaign,from=c?.state.result?.dungeon,to=frontier(id);
+  if(!c||!from||!to||!this.canLeaveResults()||this.view.panels.length||!c.canEnter(id))return;
+  if((frontier(from)?.parent??from)!==to.parent||!c.returnTown())return;
+  this.openMap(id);
+ }
+ returnTown(){
+  const c=this.campaign,r=c?.state.result;
+  if(!this.canLeaveResults()||!c||!r)return;
+  const guest=returnees.find(p=>p.town===r.town&&(p.dungeon===r.dungeon&&requestState(c.state,p)==='ready'||
+    p.deep===r.dungeon&&requestState(c.state,p)==='waiting'));
+  if(!c.returnTown())return;
+  this.guideToGuest=guest?.id;this.view.toast=null;this.view.screen='play';this.navigate('Town');
+ }
  retry(difficulty?:Difficulty,itinerary?:StoryItinerary,patrol?:0|1|2,hunt?:Hunt|null){if(this.canLeaveResults()&&this.campaign?.retryRun(difficulty,itinerary,patrol,hunt)){this.view.screen='play';this.navigate('Dungeon');}}
  canFinishRootImprintTrial(){
   const panel=this.view.panels.at(-1);

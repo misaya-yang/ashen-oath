@@ -1,3 +1,6 @@
+import {returnees} from '../data/returnees';
+import {DistrictJournal,DistrictLetter} from './DistrictLetters';
+import {innDispatch} from '../data/frontiers';
 import {HandOff} from './Letters';
 import {activeBlessing,blessing,favorite} from '../domain/letters';
 import {CREW,homeGuests} from '../domain/homecoming';
@@ -77,7 +80,7 @@ function PanelBody({panel,view}:{panel:Panel;view:UiState}){
  if(panel.kind==='skills'&&view.campaign?.profession)
   return <Modal title="职业招式" wide><ProfessionBook id={view.campaign.profession}/></Modal>;
  if(panel.kind==='skills')return <Modal title={panel.subject==='retry-prep'?'重试前整备':'技能传承'} wide><Skills retryPrep={panel.subject==='retry-prep'}/></Modal>;
- const title={pause:'火光稍歇',inventory:'行囊与装备',dialogue:panel.subject===CREW?'驿路来客':panel.subject==='board'?'公会委托':panel.subject==='xiaohe'?'小禾 · 巡夜灯童':districtDesk(view.campaign?.town??'',panel.subject??'')?.name||content.npcs[panel.subject||'']?.name||'城镇',journal:'旅途手记',shop:'整备与交易',help:'行路须知',lore:'无王之书',ending:'环心的选择',route:'本次远征',classes:'余火誓团','confirm-new':'新的旅程'}[panel.kind];
+ const title={pause:'火光稍歇',inventory:'行囊与装备',dialogue:panel.subject?.startsWith('returnee_')?'城中来信':panel.subject===CREW?'驿路来客':panel.subject==='board'?'公会委托':panel.subject==='xiaohe'?'小禾 · 巡夜灯童':districtDesk(view.campaign?.town??'',panel.subject??'')?.name||content.npcs[panel.subject||'']?.name||'城镇',journal:'旅途手记',shop:'整备与交易',help:'行路须知',lore:'无王之书',ending:'环心的选择',route:'本次远征',classes:'余火誓团','confirm-new':'新的旅程'}[panel.kind];
  return <Modal title={title} wide={['inventory','dialogue','journal','lore','shop','route','ending','classes'].includes(panel.kind)}>
   {panel.kind==='pause'?<Pause view={view}/>:panel.kind==='inventory'?<Inventory view={view}/>:panel.kind==='dialogue'?<Dialogue id={panel.subject||'keeper'} view={view}/>:panel.kind==='shop'?<Shop id={panel.subject||'merchant'} view={view}/>:panel.kind==='journal'?<Journal view={view}/>:panel.kind==='help'?<Help view={view}/>:panel.kind==='lore'?<Lore view={view}/>:panel.kind==='ending'?<Ending view={view}/>:panel.kind==='route'?<Route view={view}/>:panel.kind==='classes'?<Company/>:null}
  </Modal>;
@@ -226,11 +229,18 @@ function npcPortraitSrc(id:string,localPortrait?:string):string{
 function Dialogue({id,view}:{id:string;view:UiState}){
  const c=runtime.campaign!,s=view.campaign!,n=content.npcs[id];const [topic,setTopic]=useState<{title:string;greeting:string}|null>(null);
  const qs=Object.values(content.quests).filter(q=>q.town===s.town&&(id==='board'?q.side:q.host===id)&&c.missionStatus(q.id)!=='locked');
+ const guest=returnees.find(v=>v.id===id);
+ if(guest)return <DistrictLetter person={guest}/>;
  if(id===CREW)return <CrewDialogue state={s}/>;
  if(id==='ivra')return <Lamplighter/>;
  if(id==='inn'){
+  const dispatch=innDispatch(s);
   const meals=TOWN_MEALS.filter(m=>m.town===s.town),activeMeal=findTownMeal(s.mealBuff);
-  return <div className="inn-panel"><span className="eyebrow">{c.currentTown().inn}</span><h2>让盔甲先坐一会儿。</h2><p>{c.townNews()}</p><p>在余火旁歇息，补满生命、气力、星辉与圣露。</p>{activeMeal&&<p style={{color:'#fde68a',fontSize:13}}>当前料理增益：<b>{activeMeal.name}</b> — {activeMeal.summary}</p>}<div style={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:8,margin:'10px 0'}}>{meals.map(m=><button key={m.id} type="button" disabled={s.runes<m.price||s.mealBuff===m.id} onClick={()=>runtime.act(()=>c.orderMeal(m.id),'享用了 '+m.name)} style={{textAlign:'left',padding:'8px 10px',borderRadius:6,border:s.mealBuff===m.id?'1px solid #fbbf24':'1px solid rgba(214,188,123,.3)'}}><b style={{display:'block'}}>{m.name} · {m.price} 烬魂</b><small style={{color:'#cbd5e1'}}>{m.summary}</small></button>)}</div><button className="primary" onClick={()=>{runtime.route();runtime.toast('余火温热，圣露已补满。');}}>歇息后起身</button><button onClick={()=>runtime.openPanel('lore')}>听一听城里的故事</button></div>;
+  return <div className="inn-panel"><span className="eyebrow">{c.currentTown().inn}</span><h2>让盔甲先坐一会儿。</h2><p>{c.townNews()}</p>
+   {dispatch&&c.canEnter(dispatch.destination.id)&&<div className="notice"><p>{dispatch.news}</p>
+    <button type="button" data-inn-route={dispatch.destination.id} onClick={()=>runtime.openMap(dispatch.destination.id)}>查看去往{dispatch.destination.name}的路 →</button>
+   </div>}
+   <p>在余火旁歇息，补满生命、气力、星辉与圣露。</p>{activeMeal&&<p style={{color:'#fde68a',fontSize:13}}>当前料理增益：<b>{activeMeal.name}</b> — {activeMeal.summary}</p>}<div style={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:8,margin:'10px 0'}}>{meals.map(m=><button key={m.id} type="button" disabled={s.runes<m.price||s.mealBuff===m.id} onClick={()=>runtime.act(()=>c.orderMeal(m.id),'享用了 '+m.name)} style={{textAlign:'left',padding:'8px 10px',borderRadius:6,border:s.mealBuff===m.id?'1px solid #fbbf24':'1px solid rgba(214,188,123,.3)'}}><b style={{display:'block'}}>{m.name} · {m.price} 烬魂</b><small style={{color:'#cbd5e1'}}>{m.summary}</small></button>)}</div><button className="primary" onClick={()=>{runtime.route();runtime.toast('余火温热，圣露已补满。');}}>歇息后起身</button><button onClick={()=>runtime.openPanel('lore')}>听一听城里的故事</button></div>;
  }
  if(id==='board'){
   const bounties=c.bountyStatus();
@@ -327,7 +337,7 @@ function Dialogue({id,view}:{id:string;view:UiState}){
   </section>
  </div>;
 }
-function Journal({view}:{view:UiState}){return <div className="quest-list journal-list"><PassageJournal s={view.campaign!}/>{Object.values(content.quests).map(q=><QuestCard key={q.id} id={q.id} view={view}/>)}</div>;}
+function Journal({view}:{view:UiState}){return <div className="quest-list journal-list"><DistrictJournal s={view.campaign!}/><PassageJournal s={view.campaign!}/>{Object.values(content.quests).map(q=><QuestCard key={q.id} id={q.id} view={view}/>)}</div>;}
 function Shop({id,view}:{id:string;view:UiState}){
  const c=runtime.campaign!,s=view.campaign!,npc=content.npcs[id],specialty=forgeSpecialties[s.town];
  return <div className="shop-content"><div className="shop-heading"><p>{districtDesk(s.town,id)?.name??npc?.name} · <strong>{num(s.runes)} 烬魂</strong></p><span>余铁碎片 {s.inventory.forge_shard||0}</span></div>{id==='smith'&&<><h3>温锻与养护 <small style={{color:'#fde68a',fontWeight:400}}>· {specialty?.perk}</small></h3><div style={{marginBottom:8}}><button type="button" className="small" disabled={(s.inventory.forge_shard||0)<1} onClick={()=>runtime.act(()=>c.exchangeForgeShard(),'已兑换 余烬核心 ×2 · 铭尘 ×6')}>余铁碎片兑换核心（1 余铁 → 2 核心 + 6 铭尘）</button></div><div className="forge-grid">{(['weapon','armor','flask'] as ForgeKind[]).map(k=><article key={k} data-local-forge={specialty?.kind===k||undefined}><h4>{{weapon:'武器温锻',armor:'护甲加固',flask:'圣露调和'}[k]} +{s.forge[k]}</h4>{specialty?.kind===k&&<small>{specialty.name}</small>}<p>{{weapon:'提升当前职业武器的攻击力。',armor:'提升共享护甲的防御。',flask:'提升每次饮用的恢复量。'}[k]}</p><button disabled={s.runes<c.forgeCost(k)} data-upgrade={k} onClick={()=>runtime.act(()=>c.upgrade(k),'锻造完成。')}>{c.forgeCost(k)} 烬魂</button></article>)}</div><h3>有来处的装备</h3><div className="recipe-list">{Object.values(content.recipes).map(r=><article key={r.id}><div><h4>{r.title}</h4><p>{r.description}</p><small>{r.shards} 余铁 · {r.runes} 烬魂 · 击败 {content.bosses[r.requiresBoss]?.name}</small></div><button disabled={!!s.claims['craft:'+r.id]||!s.defeated.includes(r.requiresBoss)||(s.inventory.forge_shard||0)<r.shards||s.runes<r.runes} onClick={()=>runtime.act(()=>c.craft(r.id),'装备已放入行囊。')}>{s.claims['craft:'+r.id]?'已制成':'锻造'}</button></article>)}</div></>}<h3>货架</h3><div className="shop-items">{npc?.shop?.map(key=>{const it=content.items[key],price=c.price(key,id),locked=!!it.requiresBoss&&!s.defeated.includes(it.requiresBoss);return <article key={key}><div><h4>{it.name}</h4><p>{it.description}</p><small>{locked?'需要击败 '+content.bosses[it.requiresBoss!]?.name:'已持有 '+(s.inventory[key]||0)}</small></div><button disabled={locked||s.runes<price||it.effect==='flask'&&s.maxFlasks>=7} data-buy={key} onClick={()=>runtime.act(()=>c.buy(key,id),'购入 '+it.name)}>{price} 烬魂</button></article>;})}</div>{id==='merchant'&&<><h3>本城特产补给</h3><div className="shop-items">{REGIONAL_PACKS.filter(p=>p.town===s.town).map(p=><article key={p.id}><div><h4>{p.name}</h4><p>{p.detail}</p></div><button disabled={s.runes<p.price} onClick={()=>runtime.act(()=>c.buyRegionalPack(p.id),'购入 '+p.name)}>{p.price} 烬魂</button></article>)}</div></>}<button className="text-button" onClick={()=>runtime.openPanel('inventory')}>整理装备与出售物品</button></div>;
@@ -388,7 +398,7 @@ function Help({view}:{view:UiState}){
   [jump+' / '+key('dodge'),'跳跃 / 闪避'],
   [key('parry'),job?'防御 / 抢反击窗口':'剑士招架 / 法师折镜'],
   [skillControls.slice(0,4).map(key).join(' ')+' / '+key('slot4'),'普通技能 / 觉醒'],
-  [skillControls.slice(5).map(key).join(' '),'副栏招式，可直接按键或点击图标施放'],
+  [[skillControls[9],...skillControls.slice(5,9)].map(key).join(' '),'常驻招式 · 招式书中可固定自由槽和前三格，末格为职业专属技'],
   [key('heal')+' / '+key('interact'),'饮用圣露 / 交互'],
   ['Tab / '+key('inventory')+' / '+key('skills')+' / Esc','地图 / 行囊 / 传承 / 暂停'],
  ];

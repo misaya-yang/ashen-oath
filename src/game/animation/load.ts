@@ -9,6 +9,7 @@ import motionData from './motion-data.json';
 import {resolveDisplayFrame,isSwordTrimPage,isOriginalSwordSheet,rememberSwordTrimFailure,swordTrimComplete,swordTrimPages,usesSwordTrim,type SwordTrimFailure} from './swordTrim';
 import {VAULT_ACTORS,VAULT_BOSS_POSES,VAULT_ENEMY_ROLES,VAULT_MOVEMENT,VAULT_ROOM} from './vaultArt';
 import {roomPaintings} from './roomPaintings';
+import {frontierScene} from './frontierScenery';
 import {prepareSwordTrimRaster} from './swordTrimRaster';
 
 export interface Atlas {layout:number[];grips:number[][];tips:number[][]}
@@ -161,14 +162,14 @@ const SURFACE_PROPS=['prop:root','prop:column','prop:grave','prop:fence','prop:w
 const COMBAT_ONLY_PROPS=new Set([
   'prop:vault-portal-locked','prop:vault-chest','prop:vault-chest-open','prop:vault-relic','prop:survey-arch',
 ]);
-const COMBAT_VFX_VAULT=[
-  'vault:brush','vault:omens','vault:projectiles','vault:cast-and-quake',
-  'vault:crescendo','vault:apparitions','vault:invocations',
-] as const;
+// Keep playable weapon, projectile and ground effects available on the
+// first input in town. Enemy telegraphs and large set pieces stay scoped.
+const PLAYER_VFX=['spell:ink','vault:brush','vault:projectiles','vault:cast-and-quake','vault:crescendo'] as const;
+const BATTLE_VFX=['vault:omens','vault:apparitions','vault:invocations'] as const;
 /** Warm only the sheets used by every class on a combat route. */
 export function combatPreloads(scene:Phaser.Scene){
   const manifest=scene.cache.json.get(manifestKey) as AssetList;
-  const wanted=new Set<string>(['spell:ink',...COMBAT_VFX_VAULT]);
+  const wanted=new Set<string>([...PLAYER_VFX,...BATTLE_VFX]);
   return manifest.files.filter(f=>wanted.has(f.key)&&!scene.textures.exists(f.key))
     .map(f=>f.delivery??f.path);
 }
@@ -188,22 +189,27 @@ function releaseUnusedScoped(scene:Phaser.Scene,keep:ReadonlySet<string>):void{
 }
 export function preloadCombatActors(scene:Phaser.Scene,job:ClassId,enemies:readonly EnemyDefinition[],roomSceneId?:string,profession?:ProfessionId,scope?:SceneTextureScope):void{
   const painting=roomSceneId?roomPaintings[roomSceneId]:undefined;
+  const frontier=frontierScene(roomSceneId);
   const roomKeep=new Set(painting?[painting.texture,...painting.props??[]]:[]);
+  if(frontier){
+    roomKeep.add(frontier.sky);
+    for(const prop of frontier.props)roomKeep.add(prop);
+  }
   if(roomSceneId==='d_rootcourt_path')roomKeep.add(firstReceiver);
   releaseRoomPaintings(scene,roomKeep);
   const keep=new Set<string>(),visited=new Set<string>();
   const combat=scope?.mode!=='town';
-  if(combat)keep.add('role-ink:'+(profession??job));
+  keep.add('role-ink:'+(profession??job));
   if(profession){
     keep.add('actor:discipline:'+profession);
     keep.add(VAULT_ACTORS);
     keep.add(VAULT_MOVEMENT);
     if(profession==='guardian'){
       keep.add('vault:guardian-empty');keep.add('vault:guardian-empty-movement');
-      if(combat){keep.add('vault:guardian-shell');keep.add('vault:flying-shield');}
-    }else if(combat&&profession==='assassin')keep.add('vault:assassin-echo');
-    else if(combat&&profession==='paladin')keep.add('vault:paladin-banner');
-    else if(combat&&profession==='priest')keep.add('vault:priest-banner');
+      keep.add('vault:guardian-shell');keep.add('vault:flying-shield');
+    }else if(profession==='assassin')keep.add('vault:assassin-echo');
+    else if(profession==='paladin')keep.add('vault:paladin-banner');
+    else if(profession==='priest')keep.add('vault:priest-banner');
   }else{
     addRig(scene,keep,job==='swordsman'?'hero_sword':'mage');
     if(combat&&job==='swordsman')addCurated(keep,'hero_sword');
@@ -243,17 +249,17 @@ export function preloadCombatActors(scene:Phaser.Scene,job:ClassId,enemies:reado
   }else{
     for(const key of SURFACE_PROPS)keep.add(key);
     if(!combat)keep.add('prop:vault-notice-board');
-    if(scope.regionKey&&!painting)keep.add('bg:'+scope.regionKey);
+    if(scope.regionKey&&!painting&&!frontier)keep.add('bg:'+scope.regionKey);
     if(scope.floorKey&&!painting&&!['greyharbor','moonquay','frostwatch'].includes(scope.regionKey??''))keep.add('floor:'+scope.floorKey);
   }
   if(roomSceneId==='d_rootcourt_path')keep.add('prop:charcoal-camp');
   else if(roomSceneId==='d_rootcourt_kiln')keep.add('prop:charcoal-kiln');
   for(const npc of scope.npcs??[])keep.add(npc);
   for(const prop of scope.props??[])keep.add(prop);
+  for(const key of PLAYER_VFX)keep.add(key);
   if(combat){
-    keep.add('spell:ink');
     for(const key of COMBAT_ONLY_PROPS)keep.add(key);
-    for(const key of COMBAT_VFX_VAULT)keep.add(key);
+    for(const key of BATTLE_VFX)keep.add(key);
     if(scope.includeConfluence)keep.add('vault:confluence');
   }
   releaseUnusedScoped(scene,keep);

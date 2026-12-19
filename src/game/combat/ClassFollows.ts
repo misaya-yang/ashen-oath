@@ -4,15 +4,21 @@ import {laneDistance} from './groundGeometry';
 import {clamp} from './motions';
 import {combatBalance} from '../../data/combatBalance';
 
-export type FollowKind='well-lead'|'lift-wave'|'shadow-return'|'ward-drive'|'chain-anvil'|'ice-conductor';
+export type FollowKind='well-lead'|'lift-wave'|'shadow-return'|'ward-drive'|'chain-anvil'|'ice-conductor'|
+ 'hook-lift'|'cross-brand'|'turn-fan'|'counter-disc'|'shield-mark'|'frost-arc';
 export interface FollowReceipt {kind:FollowKind;target:ActorViewState;ground:Vec3;from:Vec3;until:number}
 export interface FollowChoice {receipt:FollowReceipt;x:number;y:number}
 export interface FollowResult {kind:FollowKind;target:ActorViewState;point:Vec3}
-const label:Record<FollowKind,string>={'well-lead':'移井','lift-wave':'追空裁波','shadow-return':'返影','ward-drive':'卸盾横推','chain-anvil':'落链钉砧','ice-conductor':'冰芯导雷'};
+const label:Record<FollowKind,string>={'well-lead':'移井','lift-wave':'追空裁波','shadow-return':'返影','ward-drive':'卸盾横推','chain-anvil':'落链钉砧','ice-conductor':'冰芯导雷',
+ 'hook-lift':'收索挑空','cross-brand':'旗印裁线','turn-fan':'回身飞锋','counter-disc':'逆击追盾','shield-mark':'追盾落印','frost-arc':'沿霜迁步'};
 const followArts:Record<FollowKind,readonly string[]>={
  'well-lead':['winter_well','aux_frost_sink'],'lift-wave':['paladin_flame'],'shadow-return':['dodge'],
- 'ward-drive':['guardian_crush'],'chain-anvil':['priest_quake'],'ice-conductor':['elementalist_thunder']
+ 'ward-drive':['guardian_crush'],'chain-anvil':['priest_quake'],'ice-conductor':['elementalist_thunder'],
+ 'hook-lift':['aux_heel_quake'],'cross-brand':['paladin_cross'],'turn-fan':['assassin_fan'],
+ 'counter-disc':['guardian_boomerang'],'shield-mark':['guardian_drop'],'frost-arc':['elementalist_blink'],
 };
+const forward=(kind:FollowKind)=>kind==='well-lead'||kind==='ward-drive'||kind==='chain-anvil'||
+  kind==='hook-lift'||kind==='cross-brand'||kind==='counter-disc'||kind==='shield-mark'||kind==='frost-arc';
 
 /** One short-lived, real contact, not another permanent character buff. */
 export class ClassFollows{
@@ -34,9 +40,21 @@ export class ClassFollows{
    this.credited.add(a);this.last={kind:'lift-wave',target:e,ground:foot(e),from:{...a.start},until:now+1.08};
  }
  contact(now:number,p:ActorViewState,e:ActorViewState,h:Hit,open:boolean){
-   const a=h.sourceAction;if(!open||h.secondary||!a||h.attacker!==p||p.dead||e.team!=='enemy')return;
+   if(!open||h.secondary||h.attacker!==p||p.dead||e.team!=='enemy')return;
+   // A successful counter is resolved after the guarding action ends, so
+   // there is no source swing. A normal parry never earns this redirect.
+   if(h.move==='guardian_reflect'&&p.profession==='guardian'&&!e.dead&&!e.statuses.anchor){
+     this.last={kind:'counter-disc',target:e,ground:foot(e),from:foot(p),until:now+1.2};
+     return;
+   }
+   const a=h.sourceAction;if(!a)return;
    let kind:FollowKind|undefined;
-   if(!p.profession&&p.classId==='mage'&&(h.move==='mage_spark'||h.move==='mage_twin'||h.move==='mage_orb'))kind='well-lead';
+   if(!p.profession&&p.classId==='mage'&&(h.move==='mage_spark'||h.move==='mage_twin'||h.move==='mage_orb'||h.move==='aux_brazier_fan'))kind='well-lead';
+   else if(h.move==='aux_coal_hook'&&!e.dead&&!e.boss&&!e.statuses.anchor)kind='hook-lift';
+   else if(h.move==='paladin_fall'&&p.statuses.professionBlessing>0&&!e.dead)kind='cross-brand';
+   else if(h.move==='assassin_flurry'&&!e.boss&&!e.statuses.anchor&&!e.dead)kind='turn-fan';
+   else if(h.move==='guardian_boomerang'&&!e.dead)kind='shield-mark';
+   else if(h.move==='elementalist_lance'&&!e.dead&&e.statuses.reactionMark===2)kind='frost-arc';
    else if(p.profession==='assassin'&&h.move==='assassin_backstab'&&(p.x-e.x)*e.dir<0)kind='shadow-return';
    else if(p.profession==='priest'&&h.move==='priest_hook'&&!e.statuses.anchor&&!e.dead)kind='chain-anvil';
    else if(p.profession==='elementalist'&&h.move==='elementalist_spike'&&!e.dead&&e.statuses.reactionMark===2)kind='ice-conductor';
@@ -47,13 +65,22 @@ export class ClassFollows{
  choose(now:number,p:ActorViewState,key:string|undefined,x:number,y:number):FollowChoice|undefined{
    const r=this.last;if(!r||r.until<now)return;
    if(!key||!followArts[r.kind].includes(key))return;
-   const ok=r.kind==='shadow-return'?!y&&x*(r.from.x-p.x)>4:
-     r.kind==='ward-drive'||r.kind==='chain-anvil'||r.kind==='well-lead'?x===p.dir:true;
+   const ok=r.kind==='shadow-return'?!y&&x*(r.from.x-p.x)>4:r.kind==='turn-fan'?!x&&!y&&this.available(r,p,now,p.dir):
+     !forward(r.kind)||x===p.dir;
    if(ok)return {receipt:r,x,y};
  }
  private available(r:FollowReceipt,p:ActorViewState,now:number,dir:Direction,spell?:SkillDefinition){
    const t=r.target;
    switch(r.kind){
+    case 'hook-lift':return p.z<=1&&!t.dead&&t.invulnerable<=0&&(t.x-p.x)*dir>=-10&&laneDistance(t,p)<=121;
+    case 'cross-brand':return !t.dead&&p.statuses.professionBlessing>0&&(r.ground.x-p.x)*dir>=0&&Math.abs(r.ground.y-p.y)<=88;
+    case 'turn-fan':return !t.dead&&t.invulnerable<=0&&(t.x-r.from.x)*(p.x-t.x)>0&&Math.abs(t.x-p.x)>=25&&
+      Math.abs(t.y-p.y)<=60&&laneDistance(t,p)<=(spell?.range??393);
+    case 'counter-disc':return !t.dead&&t.invulnerable<=0&&(t.x-p.x)*dir>=52&&Math.abs(t.y-p.y)<=114&&
+      laneDistance(t,p)<=(spell?.range??480);
+    case 'shield-mark':return (r.ground.x-p.x)*dir>=0&&laneDistance(r.ground,p)<=(spell?.range??364);
+    case 'frost-arc':return !t.dead&&t.invulnerable<=0&&t.statuses.reactionMark===2&&t.statuses.reactionMarkTime>0&&
+      (t.x-p.x)*dir>=0&&laneDistance(p,t)>82&&laneDistance(p,t)<=(spell?.distance??185)+(spell?.radius??113)-8;
     case 'well-lead':return p.z<=1&&(r.ground.x-p.x)*dir>=0&&laneDistance(p,r.ground)<=(spell?.range??370);
     case 'lift-wave':return !t.dead&&t.z>1&&(t.x-p.x)*dir>=0&&laneDistance(p,t)<=(spell?.range??0)&&Math.abs(t.y-p.y)<=64;
     case 'shadow-return':return p.z<=1&&Math.abs(r.from.x-p.x)>4;
@@ -73,7 +100,7 @@ export class ClassFollows{
    for(const id of followArts[r.kind]){
      const skill=ready(id);
      if(!skill||!this.available(r,p,now,p.dir,skill))continue;
-     const direction=r.kind==='well-lead'||r.kind==='chain-anvil'||r.kind==='ward-drive'?(p.dir>0?'right':'left'):undefined;
+     const direction=forward(r.kind)?(p.dir>0?'right':'left'):undefined;
      return {name,remaining,skill:id,direction};
    }
  }
@@ -83,6 +110,24 @@ export class ClassFollows{
    if(!this.available(r,p,now,dir,a.spell))return;
    let point={...r.ground};
    switch(kind){
+    case 'hook-lift':point=foot(t);break;
+    case 'counter-disc':point=foot(t);break;
+    case 'cross-brand':
+    case 'shield-mark':a.target={...point};break;
+    case 'turn-fan':{
+      // A neutral follow turns back only after genuinely passing a victim.
+      // Directional throws retain their ordinary aim.
+      p.dir=a.direction=t.x<p.x?-1:1;
+      point=foot(t);a.target={...point};break;
+    }
+    case 'frost-arc':{
+      // Spend the ordinary step on a shallow diagonal. Freeze the victim's
+      // last position here, so a subsequent dodge can escape the arrival.
+      const distance=laneDistance(t,p)||1;
+      const step=Math.min(a.spell?.distance??185,Math.max(0,distance-58))/distance;
+      point={x:p.x+(t.x-p.x)*step,y:p.y+(t.y-p.y)*step,z:p.z};
+      break;
+    }
     case 'well-lead':{
       const reach=a.spell?.range??370;
       // Split the distance to the nearest off-lane enemy. A solo target
@@ -118,7 +163,7 @@ export class ClassFollows{
     }
    }
    this.last=undefined;a.follow={kind,target:t,point};
-   arena.emit('action',{...foot(p),actorId:p.uid,targetId:t.uid,moveId:a.motion.id,phase:'class-link',kind,text:label[kind],dir,
+   arena.emit('action',{...foot(p),actorId:p.uid,targetId:t.uid,moveId:a.motion.id,phase:'class-link',kind,text:label[kind],dir:a.direction,
      targetX:point.x,targetY:point.y,data:{targetZ:point.z}});
  }
 }

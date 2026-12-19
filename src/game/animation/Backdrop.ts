@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import {apronPieces,cityDeck,livingScenery,paintFootShade,paintLivingPatch,paintStageLight,stageFamily} from './stageDepth';
 import type {RoomDefinition} from '../../data/content';
 import {roomPaintings} from './roomPaintings';
+import {frontierScene,paintFrontier,paintMote} from './frontierScenery';
 import {VAULT_NAVE,VAULT_ROOM} from './vaultArt';
 
 export const backgrounds: Record<string,string> = Object.fromEntries(
@@ -54,6 +55,7 @@ export class Backdrop{
   private breathing?:{image:Phaser.GameObjects.Image;p:typeof livingScenery[string];sourceW:number;sourceH:number;last:number};
   private floorBaseY=318;
   private plates:string[]=[];
+  private drift?:{motes:Phaser.GameObjects.Image[];rise:number;wind:number;phase:number};
   private combatVeil?:Phaser.GameObjects.Image|Phaser.GameObjects.Rectangle;
   constructor(private readonly scene:Phaser.Scene,regionId:string,private readonly width:number,townId?:string,roomSceneId?:string,panorama?:RoomDefinition['panorama']){
     const key=townId&&backgrounds[townId]?townId:backgrounds[regionId]?regionId:'sanctuary';
@@ -103,15 +105,24 @@ export class Backdrop{
       }
       return;
     }
-    const bgTexKey=title?'bg:title':'bg:'+key;
+    const place=title||city?undefined:frontierScene(roomSceneId);
+    const bgTexKey=title?'bg:title':place?.sky??'bg:'+key;
     const bgTex=scene.textures?.get?.(bgTexKey);
     if(bgTex?.source?.[0])bgTex.setFilter?.(Phaser.Textures.FilterMode.LINEAR);
     this.sky=scene.add.image(0,0,bgTexKey).setName('stage:far-paint').setOrigin(0).setScrollFactor(0).setDepth(-1000);
     if(title){this.sky.setDisplaySize(1280,720);this.items.push(this.sky);return;}
-    if(city){this.skyBaseY=-12;this.sky.setDisplaySize(1474,744).setX(-24).setY(this.skyBaseY);}
+    if(place?.staging||place?.sky.startsWith('vault:')||place?.sky.startsWith('bg:survey-')){
+      const wide=place.sky.startsWith('vault:');
+      this.skyBaseY=wide?-24:place.staging?-25:-64;
+      this.sky.setDisplaySize(wide?1940:1570,wide?444:place.staging?862:884);
+      this.farTravel=Math.min(.31,(this.sky.displayWidth-1328)/Math.max(width-1280,1));
+      this.artOffset=(this.sky.displayWidth-1328-this.farTravel*(width-1280))/2;
+      this.sky.setPosition(-24-this.artOffset,this.skyBaseY);
+    }
+    else if(city){this.skyBaseY=-12;this.sky.setDisplaySize(1474,744).setX(-24).setY(this.skyBaseY);}
     else{this.skyBaseY=-218;this.sky.setDisplaySize(1482,768).setX(-24).setY(this.skyBaseY);}
     this.items.push(this.sky);
-    this.addLivingDetail(key,bgTex);
+    if(bgTexKey==='bg:'+key)this.addLivingDetail(key,bgTex);
     if(city){
       const src=bgTex?.getSourceImage();
       if(src&&(src instanceof HTMLImageElement||src instanceof HTMLCanvasElement)){
@@ -130,6 +141,30 @@ export class Backdrop{
     this.floor=scene.add.tileSprite(-24,floorY,1328,(stage==='kiln'?720-floorY:450)+32,'floor:'+biome).setOrigin(0).setDepth(-700).setScrollFactor(0);
     this.items.push(this.floor);
     this.foreground(biome,roomSceneId??townId??biome);
+    if(place){
+      const travel=place.id==='eclipse'?this.farTravel!:place.interior?.84:.69;
+      const span=Math.round(1280+Math.max(0,width-1280)*travel);
+      const sources=['floor:'+biome,...place.props].map(key=>{
+        const source=scene.textures.exists(key)?scene.textures.get(key).getSourceImage():undefined;
+        return source instanceof HTMLImageElement||source instanceof HTMLCanvasElement?source:undefined;
+      });
+      const texture=this.plate('middle:'+roomSceneId,span,478,c=>paintFrontier(c,span,place,...sources),'frontier:');
+      if(texture)this.items.push(scene.add.image(0,0,texture).setName('frontier:'+place.id)
+        .setOrigin(0).setDepth(-699).setScrollFactor(travel,place.id==='eclipse'?.45:1));
+      const light=this.plate('mote',24,24,paintMote,'frontier:');
+      if(light){
+        const {rise,wind,seed,color}=place;
+        const tint=parseInt(color.slice(1),16);
+        const motes=Array.from({length:20},(_,i)=>{
+          const size=5+i%7;
+          return scene.add.image(0,0,light).setScrollFactor(0).setTint(tint)
+            .setDepth(-697).setDisplaySize(size,size+Math.max(0,Math.abs(rise)-28)*.31);
+        });
+        this.items.push(...motes);
+        this.drift={motes,rise,wind,phase:seed%139};
+      }
+      return;
+    }
     if(biome==='bellcrypt'&&width===1280&&roomSceneId==='d_belltower_script'&&this.addCloisterRearPaving())return;
     if(stage){
       if(stage==='kiln'){this.artOffset=90;this.skyBaseY=-218-kilnBackplaneOffset;this.sky.setX(-this.artOffset).setY(this.skyBaseY).setTint(0xd7dce1);this.floor.setTint(0xe3e6ea);}
@@ -259,6 +294,18 @@ export class Backdrop{
   }
   sync(cameraX:number,offsetX=0,offsetY=0,cameraY=0):void{
     if(this.sky.scrollFactorX===1)return; // Attached to world coordinates, not the screen.
+    if(this.drift){
+      const {motes,rise,wind,phase}=this.drift;
+      const t=this.scene.time.now*.001+phase;
+      for(let i=0;i<motes.length;i++){
+        const age=t*(.6+.12*(i%6));
+        const x=281*i+wind*age+Math.sin(age*.8+i)*13-cameraX*.55;
+        const y=97*i+rise*age;
+        const p=y/366-Math.floor(y/366);
+        motes[i].setPosition(x-Math.floor(x/1328)*1328-24,366*p-cameraY*.55)
+          .setAlpha(Math.sin(p*Math.PI)*(.57+.3*Math.sin(age*2+i)));
+      }
+    }
     const overscan=24;
     const parallaxSpan=Math.max(0,this.sky.displayWidth-1280-overscan*2-this.artOffset);
     // At close framing even a 1280-wide room scrolls. Dividing by (roomWidth-1280)

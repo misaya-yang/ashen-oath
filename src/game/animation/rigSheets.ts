@@ -2,7 +2,7 @@ import source from '../../../assets/sprites_v2/hero_sword/manifest.json';
 import firstBatchSockets from './sword-sockets.json';
 import { supplements } from './supplements';
 import {lessonSource} from '../../data/lessons';
-import type { ActionView, Direction } from '../../shared/types';
+import type { ActionView, ActorViewState, Direction } from '../../shared/types';
 
 export type Point = readonly [number, number];
 export interface PaintedFrame {
@@ -103,6 +103,36 @@ for(const meta of Object.values(curated)){
   if(meta.tracks)rigSheets['v3_'+meta.role][meta.action].tracks=meta.tracks;
 }
 export interface RigPose { sheet: RigSheet; index: number; physicalZ: boolean }
+const flurryCuts=['ground_1','ground_2','ground_3','ground_4','ground_5','ground_2','ground_1','ground_4'];
+const foldedSteps=['ground_3','sword_lunge','ground_4'];
+/** Match each body-driven sword beat to its own painted contact, rather
+ * than stretching one ordinary cast over a whole advancing combination. */
+export function advancedSwordPose(a:ActorViewState):RigPose|undefined {
+  if(!a.action?.id.startsWith('swordsman_adv_')||a.profession||a.dead||a.stagger>0||a.pose==='hurt'||a.pose==='knockdown')return;
+  const {id,elapsed:t}=a.action,beat=a.statuses.swingIndex||0;
+  const pick=(key:string,frame:number)=>{
+    const sheet=rigSheets.v3_hero_sword[key];
+    return {sheet,index:Math.min(frame,sheet.frames.length-1),physicalZ:a.z>0};
+  };
+  switch(id){
+    case 'swordsman_adv_1':
+      if(a.pose==='charge')return pick('sword_charge',Math.min(3,Math.floor((a.charge??0)*4)));
+      return pick('ground_5',a.poseTime<.052?3:a.poseTime<.103?4:a.poseTime<.163?5:6);
+    case 'swordsman_adv_2':{
+      if(t<.05&&!a.statuses.bodyBeat)return pick('ground_1',1);
+      if(a.pose==='heavy')return pick('ground_6',a.statuses.bodyBeat>.037?3:a.statuses.bodyBeat>0?4:5);
+      const key=flurryCuts[beat%flurryCuts.length],index=rigSheets.v3_hero_sword[key].contact;
+      return pick(key,index+(a.statuses.bodyBeat>.031?0:1));
+    }
+    case 'swordsman_adv_3':{
+      const key=foldedSteps[Math.min(beat,2)];
+      return pick(key,t<.036?1:t<.116?2:t<.175?3:4);
+    }
+    case 'swordsman_adv_4':
+      if(a.statuses.bodySlam>0)return pick('ground_6',a.statuses.bodySlam>.107?3:a.statuses.bodySlam>.05?4:6);
+      return t<.095?pick('ground_3',t<.05?1:2):t<.272?pick('sword_lunge',2):pick('ground_6',t<.34?2:6);
+  }
+}
 /** Painted phase clocks are proportional to the unchanged live time budget. */
 export function curatedProgressPose(role:'hero_sword'|'rootwarden',id:string,progress:number,physicalZ=false):RigPose|undefined{
   const sheet=rigSheets['v3_'+role]?.[id];

@@ -1,10 +1,12 @@
+import {requestState,returnee,returnees} from '../data/returnees';
+import {frontier,frontiers} from '../data/frontiers';
 import {towerReceipt} from './Tower';
 import {LastWords} from './Letters';
 import {HuntReceipt,HuntRetry} from './Hunt';
 import type {Hunt} from '../data/hunts';
 import {newWeaveMilestones} from '../data/artWeaveRules';
 import {KeepsakeReturnHint} from './TownKeepsake';
-import {GEAR_RARITY_CONFIG} from '../data/gearConfig';
+import {GEAR_RARITY_CONFIG,GEAR_SETS} from '../data/gearConfig';
 import {gearName,gearFromRun} from '../domain/gear';
 import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import type {StoryItinerary} from '../data/expeditionSurvey';
@@ -46,6 +48,10 @@ export function Results({view}:{view:UiState}){
  const routes=c.retryItineraries(),pickedRoute=itinerary??(c.state.run?.surveyEdition?'survey':routes[0]);
  const pickedDiff=retryDiff??c.state.run?.difficulty??c.state.difficulty;
  const d=c.currentDungeon()!,q=content.quests[r.mission],won=r.reason==='victory',paths=resultRoutes(c,r);
+ const site=frontier(d.id);
+ const patron=returnee(d.id),arrival=won&&returnees.find(p=>p.deep===d.id&&requestState(c.state,p)==='waiting');
+ const next=site&&!patron&&Object.values(frontiers).find(v=>v.parent===site.parent&&v.id!==site.id&&c.canEnter(v.id));
+ const risk=site?.deep&&c.state.run?.events.frontierRisk;
  const witness=c.chapterWitness();
  const rescue=won&&c.state.run&&rescuedThisRun(c.state.run);
  const ending=won?vaultEnding(c.state.run,d.boss):undefined;
@@ -73,16 +79,19 @@ export function Results({view}:{view:UiState}){
  const reason=won?'远征完成':trial?'一房短试':r.reason==='death'?'战斗失败':'主动撤离';
  return <section className="results-screen full-panel" data-delve={r.delve?.mode} data-spoils={spoils?true:undefined} data-vault-records={vaultRecord?true:undefined} data-chapter-witness={witness?r.mission:undefined} style={{backgroundImage:`linear-gradient(90deg,rgba(9,14,23,.85),rgba(9,14,23,.93)),url(${background})`}} aria-label="远征结算">
   <div className="result-intro">
-   <span className="eyebrow">远征归来 · {r.delve?d.name:rootReplay?(freshRescue?'本趟救援':'缠根余响'):won?'带回一则消息':trial?'拾炭小径':'余火仍记得你'}</span>
-   <h1 ref={heading}>{ending?.title??witness?.title??(rootReplay?(freshRescue?'第七盏窗灯亮了':'余响已清'):won?'灯还亮着':trial?'试印收尾':r.reason==='death'?'余火接住了你':'暂别这条路')}</h1>
-   <p>{ending?<span className="vault-epilogue">{ending.line}</span>:d.name+' · '+reason}</p>
+   <span className="eyebrow">远征归来 · {site?content.regions[d.region].name:r.delve?d.name:rootReplay?(freshRescue?'本趟救援':'缠根余响'):won?'带回一则消息':trial?'拾炭小径':'余火仍记得你'}</span>
+   <h1 ref={heading}>{site?.name??ending?.title??witness?.title??(rootReplay?(freshRescue?'第七盏窗灯亮了':'余响已清'):won?'灯还亮着':trial?'试印收尾':r.reason==='death'?'余火接住了你':'暂别这条路')}</h1>
+   <p>{site?(patron?'来客委托':site.deep?'深层':'浅层')+' · '+reason:ending?<span className="vault-epilogue">{ending.line}</span>:d.name+' · '+reason}</p>
    {!trial&&<span className="result-grade" data-outcome={r.reason}>{r.grade}</span>}
-   {won&&!r.delve&&<LastWords key={r.runId} s={c.state}/>}
+   {won&&!site&&!r.delve&&<LastWords key={r.runId} s={c.state}/>}
    {witness&&<p className="chapter-witness">{witness.detail}</p>}
-   <p className="result-message">{r.delve?<>{r.delve.mode==='tower'&&won&&c.state.run?towerReceipt(c.state.run,r.delve.band):r.delve.mode==='endless'?'已抵达第 '+r.delve.wave+' 波。':r.delveScore!==undefined?'每日积分 '+r.delveScore+'。':''}本次带回 {recovered.length+stored.length} 件遗物。{c.state.run?.events.autoSalvaged?'行囊装满后，额外遗物已分解为材料。':'强化材料已收入行囊。'}</>:rootReplay?replayMessage:won?(c.questText(q.id)||q.report):trial?<>这趟只打了拾炭小径，收获照留，不计再次通关。<br/><span data-root-trial-record={used?'used':'unused'}>{trialOutcome}</span></>:'已获得的经验、烬魂与物品全部保留。回城整备或重开远征，由你决定。'}</p>
+   <p className="result-message">{site&&won?<>{patron?(risk?'追兵已破 · ':'补缺 · '):risk?'险路已清 · ':''}寻获「{GEAR_SETS[site.set].name}」遗物，{content.items[site.salvage].name} × {risk&&!patron?2:1}。{c.state.run?.events.autoSalvaged?'行囊已满，部分掉落已分解。':''}</>:r.delve?<>{r.delve.mode==='tower'&&won&&c.state.run?towerReceipt(c.state.run,r.delve.band):r.delve.mode==='endless'?'已抵达第 '+r.delve.wave+' 波。':r.delveScore!==undefined?'每日积分 '+r.delveScore+'。':''}本次带回 {recovered.length+stored.length} 件遗物。{c.state.run?.events.autoSalvaged?'行囊装满后，额外遗物已分解为材料。':'强化材料已收入行囊。'}</>:rootReplay?replayMessage:won?(c.questText(q.id)||q.report):trial?<>这趟只打了拾炭小径，收获照留，不计再次通关。<br/><span data-root-trial-record={used?'used':'unused'}>{trialOutcome}</span></>:'已获得的经验、烬魂与物品全部保留。回城整备或重开远征，由你决定。'}</p>
    {rescue&&<p className="passage-answered" data-safe-return={rescue.id}>{rescue.outcome}</p>}
    <KeepsakeReturnHint state={c.state} result={r}/>
    {stored.length>0&&<p className="result-stored">暂存 {stored.length} 件 · {gearName(stored[stored.length-1])}　回城在锻造的溢出箱领取。</p>}
+   {patron&&won&&<p className="chapter-witness">{risk?patron.risk:patron.road}</p>}
+   {arrival&&<p className="chapter-witness">{arrival.job} · {arrival.name} 在{content.towns[arrival.town].name}等你。<br/>来信「{arrival.title}」</p>}
+   {next&&<button type="button" className="small" data-scout={next.id} onClick={()=>runtime.scoutFromResults(next.id)}>查看{next.deep?'深层':'浅层'} · {next.name} →</button>}
    {spoils}
    {vaultRecord&&<VaultClearSheet state={c.state} result={r} record={vaultRecord}/>}
   </div>

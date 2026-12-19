@@ -201,3 +201,9 @@
  .hud .goal-capsule summary span,.hud .goal-capsule summary b,.target-title strong {font-size:19px}
  .target-title span,.target-title em {font-size:15px}
 }
+
+/* Leave the right-hand approach and the boss's weapon visible. */
+.ui-root .hud[data-battle]:has(.boss-hud) .combo-counter{
+ left:32px;right:auto;top:144px;gap:10px;transform-origin:left center
+}
+.ui-root .hud[data-battle]:has(.boss-hud) .combo-counter [data-style-rank]{font-size:36px}

@@ -9,7 +9,7 @@ import {SkillRunesPanel} from './SkillRunesPanel';
 import {asset,Icon,preview} from './components';
 import './manual.css';
 
-export function SkillSeal({icon}:{icon:string}){
+export function SkillSeal({icon,move}:{icon:string;move:string}){
   return <div className="skill-seal" aria-hidden="true" key={icon}>
     <svg viewBox="-80 -80 160 160" fill="none" stroke="currentColor">
       <circle r="62" opacity=".6"/><circle r="51" strokeWidth="2"/>
@@ -19,7 +19,7 @@ export function SkillSeal({icon}:{icon:string}){
         <path d="M0 -79 L3 -64 L0 -55 L-3 -64Z" fill="currentColor"/>
       </g>)}
     </svg>
-    <Icon id={icon}/>
+    <Icon id={icon} move={move}/>
   </div>;
 }
 

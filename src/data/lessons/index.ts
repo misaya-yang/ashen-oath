@@ -1,3 +1,4 @@
+import {openingSources} from '../freeTechniques';
 import {swordsman} from './swordsman';
 import {mage} from './mage';
 import {assassin} from './assassin';
@@ -15,5 +16,5 @@ const source=new Map<string,string>();
 for(const path of Object.keys(schools) as PathId[]){
   schools[path].flatMap(s=>s.moves).forEach((m,i)=>source.set(lessonId(path,i),m[2]));
 }
-export const lessonSource=(moveId:string)=>source.get(moveId)??moveId;
+export const lessonSource=(moveId:string)=>source.get(moveId)??openingSources.get(moveId)??moveId;
 export const isLesson=(id:string)=>source.has(id);
