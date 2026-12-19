@@ -120,11 +120,11 @@ export const PROFESSION_GREETINGS: Record<'keeper' | 'mentor', Record<Profession
 export function stanceTally(flags: Record<string, boolean | string>): {mercy: number; sever: number; label: string; hpPct: number; atkPct: number} {
   let mercy = 0;
   let sever = 0;
-  const mercySet = new Set(['keep', 'remember', 'share', 'signal', 'open', 'rekindle', 'shelter', 'warm']);
+  const mercySet = new Set(['oil','copies','return','share','signal','open','keep','remember','rekindle','shelter','warm']);
   for (const [k, v] of Object.entries(flags)) {
     if (!k.startsWith('chronicle_') || typeof v !== 'string') continue;
     if (mercySet.has(v)) mercy++;
-    else sever++;
+    else if(['cloth','publish','copy','inspect','watch','stand'].includes(v))sever++;
   }
   if (mercy === 0 && sever === 0) return {mercy, sever, label: '未定 · 仍待见证', hpPct: 0, atkPct: 0};
   if (mercy >= sever) return {mercy, sever, label: '守火之仁（生命 +8%）', hpPct: 0.08, atkPct: 0};

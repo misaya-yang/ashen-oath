@@ -1,3 +1,4 @@
+import {waitingLetters} from '../../domain/letters';
 import {HomecomingScene} from './HomecomingScene';
 import {CREW,SIGNAL,crewPosition,fieldKey,fieldPassage,fieldTask,homeKey,homeGuests,boardGifts,sentKey,workOrders,signalPosition,townPassage} from '../../domain/homecoming';
 import {FieldMarks} from './pressureMarks';
@@ -705,7 +706,8 @@ abstract class ExpeditionScene extends Phaser.Scene{
      const crew=i.id===CREW?this.homecoming?.passage:undefined;
      const call=crew?.target&&!this.campaign.state.flags[sentKey(crew)]&&!this.campaign.state.flags[homeKey(crew)];
      const available=workOrders(this.campaign.state,i.id).some(q=>!q.locked&&!q.claimed);
-     const badgeGlyph=call?'✦':qState==='ready'?'✓':qState==='available'?'!':available?'✦':namesReady?'◆':'';
+     const letter=waitingLetters(this.campaign.state,i.id).length>0;
+     const badgeGlyph=call?'✦':qState==='ready'?'✓':qState==='available'?'!':available?'✦':letter?'信':namesReady?'◆':'';
      const badgeColor=qState==='ready'?'#4ade80':qState==='available'?'#fde047':'#67e8f9';
      const nameColor=crew||available?'#ffdf95':namesReady?'#67e8f9':i.id==='xiaohe'?'#fde68a':textStyle.color;
      if(mark.label.text!==i.name)mark.label.setText(i.name);

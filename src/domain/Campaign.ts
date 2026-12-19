@@ -1,3 +1,4 @@
+import {blessing,localPerson,receipt,residentKey,waitingLetters,favorite} from './letters';
 import {crownProgress,orderFlag,orders,readHunt,sealYield,unlockedTier,type Hunt} from '../data/hunts';
 import {MIDROOM_CHART,chartedTactic,fieldTactic} from '../data/midroomTactics';
 import {districtCombat,flankingReserve,marchingChief} from '../data/regionalEncounters';
@@ -211,6 +212,8 @@ export class Campaign {
         const telling=content.chronicleAftermath[chapter.id]?.[choice];if(telling)after.push(telling);
       }
     }
+    if(!after.length&&town.id==='sanctuary'&&this.state.flags.prologueRescued)
+      return this.seventhLampHome()?'小禾把灯挂回了窗下。':'小禾在炉边等你。第七盏灯留在炭窑下路的树洞里。';
     return after.length?after.join(' '):town.rumor;
   }
   private currentVault(){
@@ -412,6 +415,10 @@ export class Campaign {
     }else{
       const last=Object.values(content.quests).filter(q=>!q.side&&local(q)&&this.missionStatus(q.id)==='complete').at(-1);
       line=last?.id==='q6'&&this.state.ending?content.endings[this.state.ending]?.keeper:last?.conversation?.settled;
+    }
+    if(host==='keeper'&&this.state.flags.prologueRescued&&!this.seventhLampHome()){
+      if(current?.id==='q1'&&status==='ready')line='小禾在屋里。你先把根誓印交给我，窗灯留待下回去取。';
+      if(current?.id==='q2'&&status==='available')line='小禾去码头送你了。去灰港找弦生。树洞里的灯，她说等你顺路再去取。';
     }
     return {greeting:line?this.chapterLine(line):undefined,destination};
   }
@@ -1411,7 +1418,8 @@ export class Campaign {
   }
   price(id:string,vendor='merchant'){
     const item=content.items[id];if(!item?.price)return 0;
-    const discount=vendor==='merchant'&&this.state.flags.merchantFriend===true;
+    const discount=vendor==='merchant'&&(this.state.town==='sanctuary'&&this.state.flags.merchantFriend===true||
+      blessing(this.state,this.state.town,vendor).level>=3);
     return Math.max(item.sell||0,item.effect==='runes'?item.power||0:0,Math.floor(item.price*(discount?.9:1)));
   }
   buy(id:string,vendor='merchant'):boolean{
@@ -1543,11 +1551,26 @@ export class Campaign {
     }
     this.commit();return true;
   }
+  deliverWord(quest:string,host:string):boolean{
+    const s=this.state,letter=waitingLetters(s,host).find(l=>l.quest===quest),pos=this.currentTown().peoplePositions[host];
+    if(!letter||s.route!=='town'||!pos||Math.hypot(pos.x-s.townPosition.x,(pos.y-s.townPosition.y)*1.4)>125)return false;
+    const key=residentKey(s.town,host);
+    s.claims[receipt(letter)]=true;
+    s.affinity={...s.affinity,[key]:(s.affinity?.[key]??0)+3};
+    this.commit();return true;
+  }
+  carryWord(id:string):boolean{
+    const s=this.state;
+    if(s.route!=='town'||!localPerson(s,id)||blessing(s,s.town,id).level<2)return false;
+    s.flags.carrier=id;s.flags.carrierTown=s.town;
+    this.commit();return true;
+  }
   giftNpc(npcId:string,itemId:string):boolean{
     const st=this.state,gift=AFFINITY_GIFTS.find(g=>g.itemId===itemId);
-    if(st.route!=='town'||!gift||(st.inventory[itemId]||0)<1)return false;
+    if(st.route!=='town'||!gift||!localPerson(st,npcId)||(st.inventory[itemId]||0)<1)return false;
+    const key=residentKey(st.town,npcId),amount=gift.points+(gift.itemId===favorite(npcId)?1:0);
     st.inventory[itemId]--;
-    st.affinity={...(st.affinity??{}),[npcId]:(st.affinity?.[npcId]||0)+gift.points};
+    st.affinity={...(st.affinity??{}),[key]:(st.affinity?.[key]||0)+amount};
     this.commit();return true;
   }
   recordLoreEcho(entry:string):void{

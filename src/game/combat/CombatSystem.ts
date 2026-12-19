@@ -1856,7 +1856,15 @@ export class CombatSystem implements CombatPort,Arena {
       if(counterHit&&target.statuses.shellCharge>0)poiseDamage=Math.max(poiseDamage,target.poise);
     }
     const cross=direct&&!shielded&&target.hp>floor&&h.sourceAction&&this.crossing.confirm(p,target,h.sourceAction);
-    if(cross)poiseDamage+=24;
+    if(cross){
+      const sign=this.book.passives;
+      poiseDamage+=24+(sign.letter_impact||0);
+      if(sign.letter_stride&&p.cooldowns.assist>0)p.cooldowns.assist=Math.max(0,p.cooldowns.assist-sign.letter_stride);
+      if(sign.letter_ward){
+        p.statuses.ward=Math.max(p.statuses.ward||0,Math.round(sign.letter_ward*p.maxHp/100));
+        p.statuses.wardTime=Math.max(p.statuses.wardTime||0,2.2);
+      }
+    }
     const accent=direct&&!shielded&&target.hp>floor?this.links.land(this,this.time,this.book,this.library,target,h,
       {paid:paidSkill,back:backAttack,counter:counterHit,crit}):undefined;
     if(accent){

@@ -78,9 +78,9 @@ const ExpRibbon=memo(function ExpRibbon({level,xp,paragonXp}:{level:number;xp:nu
   <i style={{transform:'scaleX('+frac+')'}}/>
  </div>;
 });
-const DungeonBanners=memo(function DungeonBanners({inDungeon,roomKey,clear,isChief,hasExits,hasPanels,storyAbove,storyTitle,storyLine,bossUid,bossName,bossLine}:{
+const DungeonBanners=memo(function DungeonBanners({inDungeon,roomKey,clear,isChief,hasExits,hasPanels,storyAbove,storyTitle,storyLine,bossUid,bossName,bossLine,dueling}:{
  inDungeon:boolean;roomKey:string;clear:boolean;isChief:boolean;hasExits:boolean;hasPanels:boolean;
- storyAbove?:boolean;storyTitle?:string;storyLine?:string;bossUid?:string;bossName?:string;bossLine?:string;
+ storyAbove?:boolean;storyTitle?:string;storyLine?:string;bossUid?:string;bossName?:string;bossLine?:string;dueling?:boolean;
 }){
  const prevClear=useRef({roomKey,clear});
  const seenBoss=useRef<string|undefined>(undefined);
@@ -116,13 +116,18 @@ const DungeonBanners=memo(function DungeonBanners({inDungeon,roomKey,clear,isChi
    setBossBanner(null);
    return;
   }
+  if(dueling&&bossUid){
+   seenBoss.current=bossUid;
+   setBossBanner(null);
+   return;
+  }
   if(bossUid&&bossName&&seenBoss.current!==bossUid){
    seenBoss.current=bossUid;
    if(bossTimer.current!==undefined)window.clearTimeout(bossTimer.current);
    setBossBanner({uid:bossUid,name:bossName,line:bossLine||'看清起势，找到破绽。'});
    bossTimer.current=window.setTimeout(()=>{bossTimer.current=undefined;setBossBanner(null);},1900);
   }
- },[inDungeon,bossUid,bossName,bossLine]);
+ },[inDungeon,bossUid,bossName,bossLine,dueling]);
  const evidence=inDungeon&&clear&&!isChief&&hasExits&&!hasPanels&&storyLine?<aside key={roomKey} className="room-evidence" aria-live="polite">
    <strong>{storyTitle}</strong><span>{storyLine}</span>
   </aside>:null;
@@ -140,7 +145,6 @@ const DungeonBanners=memo(function DungeonBanners({inDungeon,roomKey,clear,isChi
   </div>}
   {bossBanner&&<div key={bossBanner.uid} className="dnf-boss-intro" data-dnf-boss-intro aria-hidden="true">
    <div className="dnf-boss-slab">
-    <span className="eyebrow">首领遭遇</span>
     <strong>{bossBanner.name}</strong>
     <p>{bossBanner.line}</p>
    </div>
@@ -318,6 +322,7 @@ export function HUD({view,nativeCombat=false,storyAbove=false}:{view:UiState;nat
      isChief={!!r?.chief}
      hasExits={(r?.exits.length??0)>0}
      hasPanels={view.panels.length>0}
+     dueling={!!boss&&(!!p.action||boss.action?.phase==='startup'||boss.action?.phase==='active')}
      bossUid={boss?.uid}
      bossName={boss?.name}
      bossLine={boss?(BOSS_BANTER[boss.definitionId]?.intro||content.bosses[boss.definitionId]?.tell||content.bosses[boss.definitionId]?.intro):undefined}

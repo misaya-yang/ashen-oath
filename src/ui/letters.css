@@ -1,0 +1,31 @@
+.results-screen .last-words,.hand-off {padding:15px 18px;margin:12px 0;background:#1c1919 center/cover;border-block:1px solid #c297535c;color:#eddab6;text-align:left}
+.last-words blockquote {font:500 23px/1.45 Ashen,serif;margin:8px 0 13px;color:#fff1ce;letter-spacing:.05em}
+.last-words small,.hand-off small {color:#efbe75;font-size:13px;letter-spacing:.06em}
+.letter-bearer {display:flex;align-items:center;gap:12px;font:14px/1.65 Ashen,serif}
+.letter-bearer img {width:52px;height:52px;border-radius:50%;border:1px solid #ae8651}
+.letter-reading {box-sizing:border-box;inset:0;margin:auto;width:min(1080px,94vw);max-height:92dvh;padding:0;
+ border:1px solid #aa8351;background:#100f12 center/cover;color:#ffe7be;overflow:auto}
+.letter-reading::backdrop{background:#05070bdf}
+.letter-stage{position:relative;min-height:min(540px,85dvh);isolation:isolate;display:grid;align-items:center}
+.letter-stage .muster-portrait{width:58%;mask-image:linear-gradient(90deg,black 52%,transparent)}
+.letter-stage>section{padding:30px 38px 30px 46%;text-align:left;text-shadow:0 2px 8px #080808;background:linear-gradient(90deg,transparent 25%,#090c1299 60%);align-self:stretch}
+.letter-stage h2{font:500 36px/1.25 Ashen,serif;letter-spacing:.1em;margin:22px 0}
+.letter-stage article {border-block:1px solid #c28a5054;padding:16px 0;margin-bottom:16px}
+.letter-stage header,.letter-stage footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.letter-stage footer{margin-top:24px}
+.letter-stage footer .primary{margin-left:auto}
+.letter-stage .letter-choice button {display:block;width:100%;font:16px/1.5 Ashen,serif;text-align:left;padding:9px 14px;margin-top:8px;background:linear-gradient(90deg,#613d20c4,#261c17bd);border-color:#a07843}
+.letter-stage .letter-choice button:hover{background:#794a2c}
+@media(max-width:740px){
+ .letter-stage .muster-portrait{width:100%;height:220px;mask-image:linear-gradient(black 40%,transparent)}
+ .letter-stage>section{padding:148px 18px 24px}
+ .letter-stage h2{font-size:27px;margin:10px 0}
+ .letter-stage button{min-height:44px}
+}
+.letter-reading article,.hand-off article {animation:unseal .3s ease-out}
+.last-words .text-button {margin-top:6px;color:#f5c875;padding-left:0}
+.last-words .letter-reading p,.hand-off p {font:16px/1.65 Ashen,serif;color:#f2e2c3;margin:6px 0}
+@keyframes unseal{from{transform:translateY(4px);opacity:.35}}
+@media(prefers-reduced-motion:reduce){.letter-reading article,.hand-off article{animation:none}}
+.letter-option {font-size:13px;color:#e6c896;line-height:1.5;margin-top:8px}
+.letter-option button {display:block;margin-top:6px}

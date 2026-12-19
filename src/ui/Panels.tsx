@@ -1,3 +1,5 @@
+import {HandOff} from './Letters';
+import {activeBlessing,blessing,favorite} from '../domain/letters';
 import {CREW,homeGuests} from '../domain/homecoming';
 import {Arrival,CrewDialogue,ResidentOrders,PassageAtDesk,PassageJournal} from './Homecoming';
 import {WhiteClothLetter} from './WhiteClothLetter';
@@ -19,7 +21,7 @@ import {Modal,num} from './components';
 import {KeyboardSettings} from './KeyboardSettings';
 import {Skills} from './Skills';
 import {SkillEffectsSettings} from './SkillEffectsSettings';
-import {districtDesk,forgeSpecialties,townForgeBonus,townResidentName} from '../data/districtDesks';
+import {districtHostArt,districtDesk,forgeSpecialties,townForgeBonus,townResidentName} from '../data/districtDesks';
 import {downloadSaveFile} from '../save/backup';
 import {AFFINITY_GIFTS,AFFINITY_THRESHOLDS,affinityLevel,PROFESSION_GREETINGS,REGIONAL_PACKS,stanceTally,TOWN_MEALS,findTownMeal} from '../data/townLife';
 import {ACHIEVEMENT_TITLES} from '../data/endgame';
@@ -195,20 +197,31 @@ function QuestCard({id,host,view}:{id:string;host?:string;view:UiState}){
 }
 function AffinityCard({id,view}:{id:string;view:UiState}){
  const c=runtime.campaign!,s=view.campaign!;
- const pts=s.affinity?.[id]||0,lv=affinityLevel(pts);
+ const word=blessing(s,s.town,id),selected=activeBlessing(s)?.key===word.key;
+ const pts=s.affinity?.[word.key]||0,lv=affinityLevel(pts);
  const floor=AFFINITY_THRESHOLDS[lv-1]??0,ceil=AFFINITY_THRESHOLDS[lv]??AFFINITY_THRESHOLDS[AFFINITY_THRESHOLDS.length-1];
  const maxed=lv>=AFFINITY_THRESHOLDS.length,pct=maxed?100:Math.max(0,Math.min(100,((pts-floor)/Math.max(1,ceil-floor))*100));
  return <div className="affinity-card">
   <div className="affinity-head"><strong>羁绊 Lv.{lv}</strong><span>{maxed?`挚友 · ${pts}`:`${pts} / ${ceil}`}</span></div>
   <div className="affinity-bar" aria-hidden="true"><i style={{width:pct+'%'}}/></div>
-  <div className="affinity-gifts">{AFFINITY_GIFTS.map(g=><button key={g.itemId} type="button" className="small" disabled={(s.inventory[g.itemId]||0)<1} onClick={()=>runtime.act(()=>c.giftNpc(id,g.itemId),`赠予 ${g.label}，羁绊 +${g.points}`)}>赠 {g.label} ({s.inventory[g.itemId]||0})</button>)}</div>
+  <div className="affinity-gifts">{AFFINITY_GIFTS.map(g=>{
+    const liked=favorite(id)===g.itemId,delta=g.points+(liked?1:0);
+    return <button key={g.itemId} type="button" className="small" disabled={maxed||(s.inventory[g.itemId]||0)<1}
+     onClick={()=>runtime.act(()=>c.giftNpc(id,g.itemId),word.name+'收下了'+g.label+'，羁绊 +'+delta)}>
+      {liked?'偏爱 · ':''}{g.label} ×{s.inventory[g.itemId]||0}　+{delta}</button>;
+   })}</div>
+  <div className="letter-option">
+   {lv<2?'羁绊 2 级可带走一句叮嘱。':word.effect+' · 仅带一人叮嘱'}
+   {id==='merchant'&&'　3 级起本店九折'}
+   {lv>=2&&<button className="small" data-blessing={id} disabled={selected} onClick={()=>runtime.act(()=>c.carryWord(id),word.name+'的叮嘱已生效')}>
+    {selected?'已随身携带':'带上叮嘱'}</button>}
+  </div>
  </div>;
 }
 function npcPortraitSrc(id:string,localPortrait?:string):string{
  if(id==='xiaohe')return XIAOHE_ART;
  if(localPortrait)return localPortrait;
- const bodies:Record<string,string>={scribe:'keeper',pilot:'wanderer',standard:'knight'};
- return 'assets/npcbody-'+(bodies[id]||id)+'.png';
+ return districtHostArt(id)?.path??'assets/npcbody-'+id+'.png';
 }
 function Dialogue({id,view}:{id:string;view:UiState}){
  const c=runtime.campaign!,s=view.campaign!,n=content.npcs[id];const [topic,setTopic]=useState<{title:string;greeting:string}|null>(null);
@@ -243,7 +256,7 @@ function Dialogue({id,view}:{id:string;view:UiState}){
      <h3>{home?'七盏窗灯已全部点亮':'小禾平安归来 · 第七盏待寻'}</h3>
      <p>{home?'树洞里的白布已经带着第七盏窗灯回家了。小禾每晚都会守在璃灯身旁替远行的人留一束光。':'虽然小禾已经被救回守火庭，但第七盏窗灯与赫尔的根誓仍在缠根庭院深处。走炭窑下门，护送窗灯后击败赫尔，就能重新点亮它。'}</p>
      <div className="xiaohe-badges">
-      <span data-active={worn||undefined}>{worn?'✦ 已佩戴暖灯护符':'◇ 暖灯护符已入行囊'}</span>
+      {s.gear?.items.some(it=>it.id===XIAOHE_CHARM_ID)&&<span data-active={worn||undefined}>{worn?'✦ 已佩戴暖灯护符':'◇ 暖灯护符已入行囊'}</span>}
       <span data-active={home||undefined}>{home?'✦ 第七盏窗灯已亮':'◇ 缠根庭院待探'}</span>
      </div>
      <div className="npc-services">
@@ -265,7 +278,7 @@ function Dialogue({id,view}:{id:string;view:UiState}){
  const axle=id==='smith'&&s.town==='frostwatch'?c.missionStatus('gate_axle'):null;
  const axleLine=axle==='ready'?'这一对没裂，把领料簿也翻开吧。新轴交给我，村里的人已经在外头等了。'
   :axle==='complete'?'下山门试过三回，谁从里面都能推了。索恩那张图我记得，下次换我给他寄东西。':null;
- const profLine=!chapterLine&&(id==='keeper'||id==='mentor')&&s.profession?PROFESSION_GREETINGS[id][s.profession]:undefined;
+ const profLine=!local&&!chapterLine&&(id==='keeper'||id==='mentor')&&s.profession?PROFESSION_GREETINGS[id][s.profession]:undefined;
  const rescuedKeeperLine=id==='keeper'&&s.flags.prologueRescued===true&&!c.seventhLampHome()&&c.missionStatus('q1')==='active'
   ?'谢谢你把小禾平安带回守火庭，她终于肯捧着热茶喘口气了。只是第七盏窗灯还留在缠根庭院深处——炭窑下边那条路，顺着她系下的白布去看看吧。':undefined;
  const greeting=rescuedKeeperLine||chapterLine||axleLine||visitor?.call||profLine||local?.greeting||n.classDialogues?.[s.classId]?.greeting||n.dialogue.greeting;
@@ -298,6 +311,7 @@ function Dialogue({id,view}:{id:string;view:UiState}){
   </aside>
   <section className="dialogue-quests" data-resident-town={local||forge?s.town:undefined}
     style={local||forge?{'--vista':'url("/assets/'+vista+'.webp")'} as CSSProperties:undefined}>
+   <HandOff s={s} host={id}/>
    <ResidentOrders s={s} desk={id}/>
    {local?.service&&<DistrictServicePanel desk={local}/>}
    {forge&&<article className="town-resident-feature" data-forge-specialty={forge.kind}>

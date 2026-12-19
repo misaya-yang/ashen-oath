@@ -1,3 +1,4 @@
+import {waitingLetters} from './letters';
 import {content,type QuestDefinition} from '../data/content';
 import {districtFoes,REGIONAL_CHART,SOUNDING,withDistrictRoster} from '../data/districtRoster';
 import {NPC_PROXIMITY_LINES} from '../data/townLife';
@@ -60,6 +61,8 @@ export function residentCall(c:Campaign,id:string,vault=false){
     if(visitor?.id===report.id)return '回来就好，我等你说说路上的事。';
     return '「'+report.title+'」有消息了？';
   }
+  const letter=waitingLetters(s,id)[0];
+  if(letter)return '你带回了'+letter.token+'？说给我听。';
   const desk=keepsakeDesk(s,id);
   if(desk?.canGive)return '那枚'+content.items[desk.e.material].name+'，能让我看看吗？';
   const arrival=homeGuests(s).find(g=>g.desk===id);

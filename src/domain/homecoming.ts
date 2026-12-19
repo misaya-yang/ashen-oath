@@ -40,7 +40,7 @@ export const passages:readonly Passage[]=[
   target:'hollowthrone',room:'court',action:'按下掌印',effect:'举起众人留下的护幕，吸收六秒内的伤害。',aid:'rally',
   outcome:'第五排手印旁多了一只小手。门轴转了，另一边也有人在推。'},
 ];
-const camp:Passage={id:'vault',town:'sanctuary',host:'keeper',speaker:'提灯人·岑石',body:'knight',station:'bell',
+export const camp:Passage={id:'vault',town:'sanctuary',host:'keeper',speaker:'提灯人·岑石',body:'knight',station:'bell',
  title:'回去接最后一班',arrival:'昨夜获救的提灯人把失物挂到了钟架上。',
  request:'最后一班人落在第四间了。我们约好，听见钟声就摸着绳往回走。下趟你去时，把钟带过去。就算最先跑出来的是我，我也想回去接他们。',
  target:VAULT_ID,room:'vault-4',action:'敲响归营钟',effect:'召回走散的提灯人，震散身边的包围。',aid:'light',
@@ -69,6 +69,7 @@ export function townPassage(s:CampaignState,vault=false):Passage|undefined{
 export function errandAtPost(s:CampaignState,id:string,vault:boolean){
  const current=townPassage(s,vault);
  if(current?.id===id)return current;
+ if(id===camp.id&&s.town===camp.town&&s.vaultPatrolClears)return camp;
  if(current===last&&s.quests[id]==='complete')return passages.find(p=>p.id===id);
 }
 const replies:Record<string,{id:string;job:string;side:string;town:string;desk:string;answer:string;call:string;body:string}>={

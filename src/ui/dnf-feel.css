@@ -103,60 +103,22 @@
   100% { opacity: 0; transform: scale(1.05); }
 }
 
-/* 3. Boss Intro Diagonal Slam Banner (compact band to keep software compositing fast) */
+/* Keep the feet and both attack lanes clear from the opening frame. */
 .hud .dnf-boss-intro {
-  position: absolute;
-  left: -4%;
-  right: -4%;
-  top: 50%;
-  margin-top: -86px;
-  pointer-events: none;
-  z-index: 9;
-  animation: dnf-boss-life 1.9s cubic-bezier(0.18, 0.96, 0.3, 1) forwards;
-  will-change: transform, opacity;
+  position:absolute;top:148px;left:50%;width:min(620px,53%);margin-left:max(-310px,-26.5%);
+  pointer-events:none;z-index:9;animation:dnf-boss-life 1.9s ease-out forwards
 }
 .hud .dnf-boss-slab {
-  position: relative;
-  width: 100%;
-  padding: 24px 80px 22px;
-  text-align: center;
-  background: linear-gradient(96deg, rgba(15, 6, 10, 0.28), rgba(69, 10, 18, 0.92) 26%, rgba(127, 29, 29, 0.95) 52%, rgba(45, 10, 18, 0.90) 76%, rgba(15, 6, 10, 0.28));
-  border-top: 3px solid #f43f5e;
-  border-bottom: 3px solid #fbbf24;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.58);
-  transform: skewY(-3.2deg);
+  padding:11px 32px;text-align:center;
+  background:linear-gradient(90deg,transparent,#150f12d9 16%,#261616f0 50%,#150f12d9 84%,transparent);
+  border-image:linear-gradient(90deg,transparent,#b67746,#f6ca81,#b67746,transparent) 1;
+  border-block:1px solid;
 }
-.hud .dnf-boss-slab .eyebrow {
-  display: inline-block;
-  padding: 2px 14px;
-  border: 1px solid #fbbf2488;
-  background: rgba(12, 6, 10, 0.6);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.38em;
-  color: #fde68a;
-  margin-bottom: 8px;
-}
-.hud .dnf-boss-slab strong {
-  display: block;
-  font: italic 900 52px/1.1 Ashen, serif;
-  letter-spacing: 0.12em;
-  color: #fff7ed;
-  text-shadow: 0 4px 0 #450a0a, 0 0 12px rgba(244, 63, 94, 0.65);
-}
-.hud .dnf-boss-slab p {
-  margin: 10px auto 0;
-  max-width: 640px;
-  font-size: 15px;
-  color: #fecdd3;
-  letter-spacing: 0.04em;
-  text-shadow: 0 2px 4px #000;
-}
-@keyframes dnf-boss-life {
-  0% { opacity: 0; transform: translateX(-18%) scale(1.1); }
-  12% { opacity: 1; transform: translateX(0) scale(1); }
-  80% { opacity: 1; transform: translateX(0) scale(1); }
-  100% { opacity: 0; transform: translateX(12%) scale(1.02); }
+.hud .dnf-boss-slab strong{color:#ffe7b7;font:500 23px/1.15 Ashen,serif;letter-spacing:.11em}
+.hud .dnf-boss-slab p{margin:4px 0 0;color:#f6dbcb;font:16px/1.45 Ashen,serif}
+@keyframes dnf-boss-life{
+  0%,100%{opacity:0;transform:translateY(-6px)}
+  12%,80%{opacity:1;transform:translateY(0)}
 }
 
 /* 4. Upgraded Awakening Cut-In (0.36s, speed lines + beams + ult2 tint) */

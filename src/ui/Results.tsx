@@ -1,3 +1,4 @@
+import {LastWords} from './Letters';
 import {HuntReceipt,HuntRetry} from './Hunt';
 import type {Hunt} from '../data/hunts';
 import {newWeaveMilestones} from '../data/artWeaveRules';
@@ -75,6 +76,7 @@ export function Results({view}:{view:UiState}){
    <h1 ref={heading}>{ending?.title??witness?.title??(rootReplay?(freshRescue?'第七盏窗灯亮了':'余响已清'):won?'灯还亮着':trial?'试印收尾':r.reason==='death'?'余火接住了你':'暂别这条路')}</h1>
    <p>{ending?<span className="vault-epilogue">{ending.line}</span>:d.name+' · '+reason}</p>
    {!trial&&<span className="result-grade" data-outcome={r.reason}>{r.grade}</span>}
+   {won&&!r.delve&&<LastWords key={r.runId} s={c.state}/>}
    {witness&&<p className="chapter-witness">{witness.detail}</p>}
    <p className="result-message">{r.delve?<>{r.delve.mode==='endless'?'已抵达第 '+r.delve.wave+' 波。':r.delveScore!==undefined?'每日积分 '+r.delveScore+'。':''}本次带回 {recovered.length} 件遗物。{c.state.run?.events.autoSalvaged?'行囊装满后，额外遗物已分解为材料。':'强化材料已收入行囊。'}</>:rootReplay?replayMessage:won?(c.questText(q.id)||q.report):trial?<>这趟只打了拾炭小径，收获照留，不计再次通关。<br/><span data-root-trial-record={used?'used':'unused'}>{trialOutcome}</span></>:'已获得的经验、烬魂与物品全部保留。回城整备或重开远征，由你决定。'}</p>
    {rescue&&<p className="passage-answered" data-safe-return={rescue.id}>{rescue.outcome}</p>}

@@ -1,8 +1,9 @@
+import {useState} from 'react';
 import {createPortal} from 'react-dom';
 import {townResidentName} from '../data/districtDesks';
 import {GEAR_RULES} from '../data/gearConfig';
 import {content} from '../data/content';
-import {CREW,fieldKey,fieldTask,townPassage,roomName,destinationName,stationLine,sentKey,homeKey,
+import {camp,CREW,fieldKey,fieldTask,townPassage,roomName,destinationName,stationLine,sentKey,homeKey,
   witnessed,passages,pendingErrands,nextWorker,workOrders,homeGuests,incomingWord,fieldPassage,type Passage} from '../domain/homecoming';
 import type {CampaignState} from '../domain/types';
 import {runtime,type UiState} from '../game/Runtime';
@@ -52,7 +53,10 @@ export function HomecomingCall({view,above}:{view:UiState;above:boolean}){
 }
 
 export function CrewDialogue({state:s}:{state:CampaignState}){
- const p=townPassage(s,runtime.isVaultSession);if(!p)return null;
+ const [mail,switchPost]=useState(false);
+ const local=townPassage(s,runtime.isVaultSession);
+ const more=local!==camp&&s.town===camp.town&&!!s.vaultPatrolClears;
+ const p=more&&mail?camp:local;if(!p)return null;
  const sent=s.flags[sentKey(p)],home=s.flags[homeKey(p)],d=content.dungeons[p.target];
  const art=d?'assets/bg-'+d.region+'-hd.webp':p.target?'assets/vault/ui/dungeon.webp':'assets/bg-sanctuary-hd.webp';
  const action=(id:string)=>{
@@ -69,6 +73,8 @@ export function CrewDialogue({state:s}:{state:CampaignState}){
  };
  return <div className="crew-dialogue" data-crew={p.id} style={{backgroundImage:'linear-gradient(90deg,#0a0e17ec,#080b11af 59%,#0c101642),linear-gradient(0deg,#06090fe6,transparent),url("'+art+'")'}}>
    <div>
+    {more&&<button type="button" className="small" data-postbox onClick={()=>switchPost(!mail)}>
+      {mail?'回到驿站':'查看岑石的地窟来信'}</button>}
     <small>{p.speaker}　／　{stationNames[p.station]}旁</small>
     <h2>{p.title}</h2>
     <p>“{stationLine(s,p)}”</p>

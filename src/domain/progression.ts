@@ -1,3 +1,4 @@
+import {activeBlessing} from './letters';
 import {migrateSkillSlots} from './skillSlots';
 import {professionLoadout} from '../data/professions';
 import {advancedSkillsFor,PROFESSION_PASSIVES} from '../data/advancedArts';
@@ -174,6 +175,8 @@ export function currentLoadout(st:CampaignState,training=false):PlayerLoadout{
     };
   }
   built.skillRunes=equippedRunes;
+  const word=activeBlessing(st);
+  if(word)built.passives={...built.passives,['letter_'+word.kind]:word.amount};
   const weapId=st.gear?.equipped.weapon;
   const weapLv=Math.max(st.forge.weapon,weapId?st.gear?.items.find(it=>it.id===weapId)?.level??0:0);
   if(weapLv>0)built.passives={...built.passives,weaponGlow:weapLv};
