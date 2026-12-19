@@ -37,8 +37,7 @@
 @media(max-width:350px){.touch-hotbar{gap:1px;padding:2px;left:50%}}
 .touch-forks{position:absolute;bottom:calc(var(--touch-bottom) + var(--touch-target)*2 + 16px);left:50%;transform:translateX(-50%);display:grid;gap:3px;white-space:nowrap;padding:5px 8px;background:#101b26e8;border:1px solid #89989460;border-radius:5px;color:#eadfca;font-size:12px;line-height:1.2;pointer-events:none}
 .touch-forks b{margin-right:8px;color:#c8d1d7}
-.touch-portrait-hint{display:none}
-@media(orientation:portrait){.touch-portrait-hint{display:block;position:absolute;top:max(8vh,env(safe-area-inset-top,0px));margin:0;left:12px;right:12px;text-align:center;color:#d8c8af;font-size:14px}}.control-hints{display:none}.training-tools{bottom:13px;right:20px}.training-tools b{display:none}.training-tools button{padding:3px;font-size:9px}}
+.control-hints{display:none}.training-tools{bottom:13px;right:20px}.training-tools b{display:none}.training-tools button{padding:3px;font-size:9px}}
 
 
 /* Compact touch has no empty side gutter. Keep its physical targets fixed,

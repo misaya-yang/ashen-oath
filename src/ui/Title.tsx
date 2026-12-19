@@ -38,7 +38,7 @@ export function Title({view,native=false}:{view:UiState;native?:boolean}){
  const title=practice?'选择演武职业':quick?'选择出战职业':'以何种力量，走过长夜？';
  const region=practice?'独立演武场':quick?'暮灯地窟':prologue?'序章 · 林径劫灯':'新的旅程';
  const picker=practice||creation;
- const screen=<div className={'title-screen'+(native?' title-native':'')+(picker?' muster-screen':'')} data-returning={view.hasSave||hasQuick||undefined}>
+ const screen=<div className={'title-screen'+(picker?' muster-screen':' title-native')} data-returning={view.hasSave||hasQuick||undefined}>
   {!picker&&<div className="title-vignette"/>}
   {picker?<section className="path-select" aria-labelledby={practice?'practice-title':'journey-title'}
     onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();closePicker();}}}>
@@ -87,5 +87,5 @@ export function Title({view,native=false}:{view:UiState;native?:boolean}){
     <p className="title-footer">暮灯地窟 <small data-running-build={runningBuild}>· 构建 {runningBuild}</small> · <label className="backup-entry">导入备份<input type="file" accept="application/json" aria-label="导入备份" onChange={e=>{const f=e.target.files?.[0];if(f)f.text().then(t=>runtime.importSave(t));}}/></label></p>
   </div>}
  </div>;
- return (native||picker)?createPortal(screen,document.body):screen;
+ return createPortal(screen,document.body);
 }

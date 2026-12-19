@@ -50,7 +50,6 @@
 
 /* The stage is 1280 × 720 at design scale. Keep the central play lanes clear. */
 .ui-root{--gold:#e3c58b;--line:#9a80544f;--paper:#f4e8cd;--brass:#b89a67;--night:#101317}
-.ui-root .title-screen{background:#0a111b url('/assets/vault/ui/eclipse.webp') center/cover no-repeat}
 .title-screen .title-vignette{background:linear-gradient(90deg,#050a1299,#08101c38 36%,transparent 62%),linear-gradient(0deg,#080d17a6,transparent 23%)}
 .title-screen .title-copy{top:90px;left:80px;width:360px;text-align:center;color:var(--paper);text-shadow:0 2px 8px #000a}
 .title-screen .title-copy h1{font:600 121px/1.1 Ashen,serif;letter-spacing:18px;margin:0 0 24px;padding-left:18px;color:#f8ebce;text-shadow:0 1px #bc9258,0 4px 14px #060b14}

@@ -138,3 +138,79 @@
 .touch-controls .touch-hotbar button.hot-slot .touch-art-label,.touch-controls .touch-hotbar button.flask-slot::after{border-radius:8px;background:#0c0d12d9}
 .world-screen .delve-map .delve-menu nav button[data-mode] small{grid-column:2}
 .ui-root:has([data-panel=skills])>.toast.toast-menu{top:auto;bottom:16px;left:18%;font:14px/1.4 system-ui,sans-serif;max-width:410px;padding:6px 12px;pointer-events:none}
+
+/* The title is a page. Only the combat camera needs a fixed projection. */
+@media (orientation:landscape) and (min-height:520px){
+ .title-screen.title-native:has(> .title-copy){
+  background:linear-gradient(90deg,#060c15c2 0%,#07101a68 34%,transparent 66%),url('/assets/vault/ui/eclipse.webp') 62% 46% / cover no-repeat #090c12;
+ }
+ .title-screen.title-native .title-copy{
+  width:clamp(306px,min(39vw,56dvh),625px);max-width:46vw;
+  margin-left:clamp(8px,5.2vw,180px);padding:14px 8px;
+ }
+ .title-screen.title-native .title-copy h1{
+  font-size:clamp(63px,min(10vw,15dvh),192px);letter-spacing:.125em;padding-left:.125em;
+  margin-bottom:clamp(10px,2.25dvh,34px)
+ }
+ .title-screen.title-native .title-copy h1 span{font-size:clamp(19px,min(2.4vw,3.5dvh),38px);letter-spacing:.23em}
+ .title-screen.title-native .title-copy .title-story{font-size:clamp(13px,min(1.66vw,2.11dvh),23px);margin:0 0 clamp(12px,3dvh,44px);line-height:1.7}
+ .title-screen.title-native .title-actions{width:clamp(246px,min(31vw,43dvh),480px);gap:clamp(6px,1.1dvh,15px)}
+ .title-screen.title-native .title-actions button{height:clamp(42px,6.65dvh,78px);font-size:clamp(15px,min(2vw,2.56dvh),32px)}
+ .title-screen.title-native .title-actions :is(#quickVault,#startPrologue){height:clamp(53px,8.3dvh,100px);padding-inline:12px}
+ .title-screen.title-native .title-actions :is(#quickVault,#startPrologue) b{font-size:inherit}
+ .title-screen.title-native .title-actions :is(#quickVault,#startPrologue) small{font-size:clamp(11px,1.68dvh,20px)}
+ .title-screen.title-native .title-copy .title-footer{margin-top:clamp(10px,2.4dvh,31px);font-size:clamp(11px,1.55dvh,18px)}
+}
+#root #stage{z-index:1;box-shadow:none;background:transparent}
+@media (pointer:fine) and (max-aspect-ratio:176/100) {
+ #root #stage{overflow:visible}
+ /* Scale controls independently from the arena. Move top and bottom HUD
+    into the safe bands without stretching sprites or clipping a telegraph. */
+ #stage .ui-root{height:calc(100dvh / var(--stage-scale));top:calc((56.25vw - 100dvh) / 2)}
+ #stage #phaser-game{mask-image:linear-gradient(transparent,#000 min(9%,calc(50dvh - 28.125vw)),#000 max(92%,calc(100% - 50dvh + 28.125vw)),transparent)}
+ .hud .location-hud{margin-top:calc(34px / var(--stage-scale))}
+}
+@media (pointer:fine) and (min-aspect-ratio:180/100) {
+ #root #stage{overflow:visible}
+ #stage .ui-root{width:calc(100vw / var(--stage-scale));left:calc((177.77778dvh - 100vw) / 2)}
+ #stage #phaser-game{mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+}
+/* Short landscape windows still need all five actions above the fold. */
+@media (orientation:landscape) and (max-height:519px){
+ .title-screen.title-native .title-copy{justify-content:center;padding-block:5px}
+ .title-screen.title-native .title-copy .title-story{display:none}
+ .title-screen.title-native .title-copy h1{font-size:clamp(30px,10dvh,50px);margin:0 0 7px}
+ .title-screen.title-native .title-copy h1 span{font-size:clamp(12px,4dvh,18px);margin-top:2px}
+ .title-screen.title-native .title-copy .title-actions{gap:4px}
+ .title-screen.title-native .title-actions :is(#startPrologue,#quickVault){height:52px}
+ .title-screen.title-native .title-copy .title-footer{margin-top:6px}
+}
+@media (orientation:landscape) and (max-height:369px) and (min-width:540px){
+ .title-screen.title-native .title-copy{width:min(70vw,510px);max-width:100%;margin-left:2vw}
+ .title-screen.title-native .title-copy .title-actions{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:6px}
+ .title-screen.title-native .title-copy .title-actions :is(#quickVault,#startPrologue){grid-column:1/-1}
+ .title-screen.title-native .title-copy #practiceGame{grid-column:1/-1}
+}
+/* Town navigation belongs above the lane on a tall phone. */
+body>.location-hud{
+ position:fixed;z-index:6;inset:max(12px,env(safe-area-inset-top)) 14px auto;
+ width:auto;text-align:left;color:#f4e7cc;font-size:14px;pointer-events:auto;text-shadow:0 2px 4px #050608;
+}
+body>.location-hud .location-title{display:flex;align-items:baseline;gap:12px;padding-right:82px}
+body>.location-hud .location-title h2{font:24px/1.25 Ashen,serif;color:#ffdc93;margin:0}
+body>.location-hud p{font:14px/1.5 system-ui,sans-serif;margin:12px 0;color:#f1deba}
+body>.location-hud nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+body>.location-hud button{min-height:44px;padding:7px 3px;background:linear-gradient(#4d3726a6,#100f13bd);color:#ffe3ae;border:1px solid #d5a46666;font:16px Ashen,serif}
+body>.location-hud .ivra-hud-button{width:100%;margin-top:6px}
+body:has(>.home-call)>.location-hud p,body:has(>.home-call)>.location-hud .ivra-hud-button{display:none}
+body:has(>.home-call)>.location-hud nav{margin-top:12px}
+@media (max-height:765px),(min-aspect-ratio:2/3){
+ body>.location-hud{right:89px;top:6px}
+ body>.location-hud .location-title{display:none}
+ body>.location-hud p{margin:0 0 4px;font-size:12px}
+ body>.location-hud .ivra-hud-button{display:none}
+}
+@media (pointer:fine) and (orientation:portrait) {
+ #stage .hud:not([data-battle]) .player-hud{transform-origin:top left;transform:scale(1.28)}
+ #stage .hud:not([data-battle]) .location-hud{transform-origin:top right;transform:scale(1.28)}
+}

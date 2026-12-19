@@ -28,8 +28,8 @@ export const GameFullscreen=memo(function GameFullscreen({blocked=false,scene,to
   }catch{setError('浏览器未允许全屏。可试用浏览器菜单的「进入全屏幕」。');}
  };
  return createPortal(<>
-  <div className="game-fullscreen-overscan" aria-hidden="true"
-   style={{'--fullscreen-art':'url("'+art+'")'} as CSSProperties}/>
+  {scene!=='Title'&&<div className="game-fullscreen-overscan" aria-hidden="true"
+   style={{'--fullscreen-art':'url("'+art+'")'} as CSSProperties}/>}
   {supported&&<div className="game-fullscreen-control">
   <button type="button" onClick={toggle} aria-label={active?'退出全屏':'进入全屏'} aria-pressed={active}
    title={active?'退出全屏':'进入全屏'}>{active?'退出全屏':'全屏'} <span aria-hidden="true">{active?'⤢':'⛶'}</span></button>

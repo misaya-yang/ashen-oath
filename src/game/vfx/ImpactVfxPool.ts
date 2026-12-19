@@ -918,6 +918,13 @@ export class ImpactVfxPool {
     slot.life = 0.88;
   }
 
+  // The camera zooms in during heavy contacts. HUD space must stay clear
+  // in screen coordinates, even when several targets are launched together.
+  private labelRoof(){
+    const cam=this.scene.cameras?.main;
+    return (cam?.worldView?.top??0)+111/(cam?.zoom||1);
+  }
+
   private spawnDamageText(
     e: CombatEvent,
     x: number,
@@ -982,11 +989,14 @@ export class ImpactVfxPool {
     const halfWidth = (slot.label.width || 46) * .63;
     let best = Infinity;
     let chosenSide = 0;
-    for (let i = 0; i < 15; i++) {
-      const row = Math.floor(i / 3), side = i % 3;
-      const cx = x + (side === 0 ? 0 : (side === 1 ? dir : -dir) * (halfWidth + 37));
-      const cy = y - row * 43;
-      if (row && cy < 130) break;
+    const view=this.scene.cameras?.main?.worldView;
+    const roof=this.labelRoof()+25;
+    for (let i = 0; i < 20; i++) {
+      const row = Math.floor(i / 5), side = i % 5;
+      const reach=side===0?0:(side%2?dir:-dir)*Math.ceil(side/2)*(halfWidth+37);
+      const cx = view?Math.min(view.right-halfWidth,Math.max(view.left+halfWidth,x+reach)):x+reach;
+      const cy = Math.max(roof,y) - row * 43;
+      if (cy < roof) break;
       let cost = row * 3 + side * 2;
       for (const label of this.callouts) {
         if (label.active && label.age < label.life * .72 && Math.abs(label.x - cx) < halfWidth + 39
@@ -1000,9 +1010,9 @@ export class ImpactVfxPool {
         if (overlap > 0 && height > 0) cost += 30 + overlap * height;
       }
       if (cost < best) { best = cost; slot.x = cx; slot.y = cy; chosenSide = side; }
-      if (best < (row + 1) * 3 && side === 2 || best === 0) break;
+      if (best < (row + 1) * 3 && side === 4 || best === 0) break;
     }
-    slot.vx = chosenSide === 0 ? dir * (10 + Math.random() * 14) : (chosenSide === 1 ? dir : -dir) * (26 + Math.random() * 14);
+    slot.vx = chosenSide === 0 ? dir * (10 + Math.random() * 14) : (chosenSide % 2 ? dir : -dir) * (26 + Math.random() * 14);
     slot.label.setPosition?.(slot.x, slot.y);
     slot.label.setAlpha?.(1);
     slot.label.setScale?.(isCrit || broken ? 1.56 : 1.36);
@@ -1034,7 +1044,7 @@ export class ImpactVfxPool {
       cy -= 31;
       if (tier % 2 === 1) cx += (tier === 1 ? -18 : 18);
     }
-    cy = Math.max(96, cy);
+    cy = Math.max(this.labelRoof()+18, cy);
     slot.caption = text;
     slot.active = true;
     slot.x = cx;
@@ -1239,6 +1249,7 @@ export class ImpactVfxPool {
     }
 
     // 7. Pooled Floating Damage Numbers
+    const roof=this.labelRoof();
     for (let i = 0; i < this.damageTexts.length; i++) {
       const d = this.damageTexts[i];
       if (!d.active) continue;
@@ -1249,7 +1260,7 @@ export class ImpactVfxPool {
         continue;
       }
       d.vy += 155 * dt;
-      d.y += d.vy * dt;
+      d.y = Math.max(roof,d.y + d.vy * dt);
       d.x += d.vx * dt;
       d.vx *= Math.max(0, 1 - dt * 1.8);
       const p = d.age / d.life;
@@ -1269,7 +1280,7 @@ export class ImpactVfxPool {
         continue;
       }
       c.vy += 55 * dt;
-      c.y += c.vy * dt;
+      c.y = Math.max(roof,c.y + c.vy * dt);
       const p = c.age / c.life;
       c.label.setPosition?.(c.x, c.y);
       c.label.setAlpha?.(p < 0.65 ? 1 : 1 - (p - 0.65) / 0.35);
