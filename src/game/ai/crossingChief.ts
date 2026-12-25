@@ -3,26 +3,27 @@ import {crossing,type Crossing} from '../../data/crossings';
 import type {Frontier} from '../../data/frontiers';
 import type {Expedition} from '../../domain/types';
 import {attackForBeat,type GraphBeat,type GraphMove,type MoveSignal} from './BossMoveGraph';
+import {rematchMoves} from './crossingRematch';
 
 // The room choice destroys a piece of each captain's equipment. The survivor
 // changes their fighting style as well as losing a part of the second stance.
 const keepers={
-  comb:{name:'蜡巢主·金琥',visual:'actor:officer-01',color:'#ffb534',pace:168,
+  comb:{name:'蜡巢主·金琥',visual:'actor:cross-comb',color:'#ffb534',pace:168,
     phase:'松烟醒蛰',rite:'分巢采蜜',lead:1.14,follow:1.12,
     answer:['依次踏入两枚青色蜜印','毒巢已焚，踏进最后一枚蜜印']},
-  pendulum:{name:'逆时吏·迟枢',visual:'actor:officer-14',color:'#e1b5ff',pace:146,
+  pendulum:{name:'逆时吏·迟枢',visual:'actor:cross-pendulum',color:'#e1b5ff',pace:146,
     phase:'停柩一刻',rite:'钟摆过膝',lead:1.08,follow:1.23,
     answer:['在铜索上连跳两次，避开往返钟摆','配重已拆，起跳避开钟摆']},
-  keel:{name:'吃水监·锈桅',visual:'actor:officer-20',color:'#37d8d2',pace:135,
+  keel:{name:'吃水监·锈桅',visual:'actor:cross-keel',color:'#37d8d2',pace:135,
     phase:'干坞倒灌',rite:'两次吃水',lead:1.12,follow:1.07,
     answer:['追随青色船心，别被退潮甩下','深舱已空，守住一次船心']},
-  whiteout:{name:'盲旗手·寒翎',visual:'actor:officer-31',color:'#96cfff',pace:150,
+  whiteout:{name:'盲旗手·寒翎',visual:'actor:cross-whiteout',color:'#96cfff',pace:150,
     phase:'风雪点卯',rite:'雁行飞矢',lead:1.64,follow:0,
     answer:['别追白旗，等青旗亮起再入圈站稳','假旗已倒，在青旗内站稳']},
-  sluice:{name:'铸伪师·烫印',visual:'actor:officer-40',color:'#ff8144',pace:129,
+  sluice:{name:'铸伪师·烫印',visual:'actor:cross-sluice',color:'#ff8144',pace:129,
     phase:'千钱一面',rite:'赤砂浇金',lead:1.55,follow:1.02,
     answer:['抢攻削去一成架势，退到炉圈外','铸模骤冷，抢攻裂模再离开炉圈']},
-  masque:{name:'借影伶·迟幕',visual:'actor:officer-56',color:'#d697eb',pace:192,
+  masque:{name:'借影伶·迟幕',visual:'actor:cross-masque',color:'#d697eb',pace:192,
     phase:'影子谢幕',rite:'替身登台',lead:2.02,follow:0,
     answer:['将影子带入青镜，定影后撤出','镜台已拆，直接撤出影圈']},
 } as const;
@@ -157,13 +158,15 @@ export function crossingChief(site:Frontier,run:Pick<Expedition,'difficulty'|'en
   const poise=Math.round((182+level*13)*(easy?1:forged?3.21:2.55));
   const endurance=easy?.73:(forged?6.18:4.14)*(hard?1.22:1);
   const moves=repertoire(route,damage,risk,hard,easy);
+  const warrant=hard&&run.events.forgeHunt?(run.events.firstMark?'first':'last'):undefined;
+  if(warrant)moves.push(...rematchMoves(route,warrant==='first',damage,style.color));
   return {...base,id:route.id,visualId:style.visual,name:style.name,color:style.color,
     kind:'boss',boss:true,elite:true,tier:'elite',altitude:0,scale:1.12,damage,poise,reprisal:!easy,
     speed:style.pace*(hard?1.12:easy?.88:1),hp:Math.round((1460+207*level)*endurance),
     phaseAt:.57,phaseGate:true,phaseTwoPoise:Math.round(poise*.77),phaseName:style.phase,signatureName:style.rite,
     counter:style.answer[risk?1:0],tell:style.answer[risk?1:0],
     moves:moves.flatMap(move=>move.beats.map(b=>attackForBeat(move,b))),
-    graph:{openWithRite:true,pursuit:true,transition:.77,
+    graph:{openWithRite:true,pursuit:true,transition:.77,warrant,
       echo:!easy?{name:style.phase+' · 回响',damage:Math.round(damage*1.19),radius:104,delay:1.06,color:style.color}:undefined,executeTime:hard?1.61:2.04,moves,
       phaseTwo:{speed:1.14,damage:1.07},liveness:{approach:106,maxBeats:2,
         afterBeat:hard?.08:easy?.32:.17,afterInterrupt:.33}}};

@@ -466,7 +466,8 @@ export class ActorView{
       const drive=staff?0:art?.endsWith('_run_1')||a.profession==='assassin'?3:2;
       jiggle+=weight.reach*act.dir*drive*amount;
     }
-    const armyPaint=illustrated?.key.startsWith('actor:night-')||illustrated?.key.startsWith('actor:officer-');
+    const armyPaint=illustrated?.key.startsWith('actor:night-')||illustrated?.key.startsWith('actor:officer-')||
+      illustrated?.key.startsWith('actor:cross-');
     if(armyPaint){
       const weight=armyWeight(a,m.key,this.stride,this.visualClock);
       turn=weight.turn*dir;jiggleY=-weight.lift;sy=1-weight.press;sx=1+weight.press*.54;

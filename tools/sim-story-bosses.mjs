@@ -3,6 +3,7 @@ import {routeStarter} from './route-starter.mjs';
 // assist, healing or forced hits. --source can point at the prior revision.
 // --policy attack keeps movement and executes but gives up timed guard/evade.
 // --crossing road|risk replays the two branch outcomes after the parent clear.
+// --rematch first|last starts after one or two local clears, respectively.
 import assert from 'node:assert/strict';
 import {realpathSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
@@ -12,7 +13,7 @@ import {createServer} from 'vite';
 const {values}=parseArgs({options:{
  policy:{type:'string',default:'defend'},source:{type:'string',default:'.'},seed:{type:'string',default:'7'},gear:{type:'string',default:'route'},
  'decision-ms':{type:'string',default:'144'},json:{type:'string'},job:{type:'string'},difficulty:{type:'string'},boss:{type:'string'},
- crossing:{type:'string'},
+ crossing:{type:'string'},rematch:{type:'string'},
 }});
 const seed=Number(values.seed),cadence=Number(values['decision-ms']),gear=values.gear;
 assert(Number.isSafeInteger(seed)&&seed>0&&seed<=0xffffffff);
@@ -21,6 +22,7 @@ assert(gear==='route'||gear==='starter');
 assert(values.policy==='attack'||values.policy==='defend');
 const crossing=values.crossing;
 assert(crossing===undefined||crossing==='road'||crossing==='risk');
+assert(values.rematch===undefined||crossing&&['first','last'].includes(values.rematch));
 const server=await createServer({root:realpathSync(resolve(values.source)),configFile:false,logLevel:'error',appType:'custom',server:{middlewareMode:true,watch:null,ws:false,hmr:false},optimizeDeps:{noDiscovery:true}});
 try{
  const load=p=>server.ssrLoadModule('/src/'+p+'.ts');
@@ -35,7 +37,8 @@ try{
  const difficulties=['standard','challenge'];
  assert.equal(sites.length,6); if(values.job)assert(jobs.includes(values.job));if(values.difficulty)assert(difficulties.includes(values.difficulty));if(values.boss)assert(sites.some(s=>s.boss===values.boss));
  function scene(d,job,diff){
-  const c=start(d,job,diff,{crossing,gear});
+  const clears=values.rematch==='first'?1:values.rematch==='last'?2:0;
+  const c=start(d,job,diff,{crossing,gear,clears});
   // Start at the real room's doorway, not at the first room of the map.
   // Only the route setup is positioned; never jump the actual fight clock.
   const real=c.currentDungeon().rooms.find(x=>x.chief);
@@ -102,5 +105,5 @@ try{
   const line={difficulty:diff,boss:d.boss,n:group.length,wins:wins.length,losses:losses.length,timeout:group.filter(x=>x.timeout).length,active:mean(group,'activeSeconds'),wall:mean(group,'wallSeconds'),winnerActive:mean(wins,'activeSeconds'),loserActive:mean(losses,'activeSeconds'),injury:mean(group,'injury'),phase:mean(group,'phaseSeconds')};
   summary.push(line);console.log(Object.values(line).join('\t'));
  }
- if(values.json)writeFileSync(values.json,JSON.stringify({seed,cadence,gear,crossing,policy:values.policy,logic:'60Hz CombatSystem, 150s cap; active = wall minus doorway time to first actual contact minus phase cut; terminal losses/timeouts retained',summary,rows},null,2)+'\n');
+ if(values.json)writeFileSync(values.json,JSON.stringify({seed,cadence,gear,crossing,rematch:values.rematch,policy:values.policy,logic:'60Hz CombatSystem, 150s cap; active = wall minus doorway time to first actual contact minus phase cut; terminal losses/timeouts retained',summary,rows},null,2)+'\n');
 }finally{await server.close();}

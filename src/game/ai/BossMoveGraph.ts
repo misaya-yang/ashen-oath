@@ -18,7 +18,7 @@ export interface GraphBeat extends Pick<EnemyAttackSpec,'speed'|'projectiles'|'s
 export interface GraphMove {
   id:string; name:string; starts:string; phases:readonly (1|2)[];
   window:readonly [number,number]; cooldown:number;
-  weight:number; earliest?:number; reacts?:'dodged-twice'|'heal-near'|'outreach'|'dug-in'|'clash';
+  weight:number; earliest?:number; reacts?:'dodged-twice'|'heal-near'|'outreach'|'dug-in'|'clash'|'pressure';
   counterHint?:string;
   beats:readonly GraphBeat[];
 }
@@ -26,6 +26,7 @@ export interface BossGraph {
   echo?:{name:string;damage:number;radius:number;delay:number;color:string};
   transition:number; executeTime:number; moves:readonly GraphMove[];
   pursuit?:boolean; openWithRite?:boolean; militaryOrders?:true; adaptiveOrders?:true;
+  warrant?:'first'|'last';
   marshalArmy?:number;
   phaseTwo?:{damage:number;speed:number};
   liveness?:{approach:number;maxBeats:number;afterInterrupt:number;afterBeat:number};
@@ -45,6 +46,7 @@ export class BossGraphBrain {
   private cursor:number; private cooling=new Map<string,number>();private lastMove='';private heal=-Infinity;
   private dodges:number[]=[];
   private spacing=0;
+  private previousRange=0;
   private pocket=0;
   private riposteAt=0;
   private stride=0;
@@ -107,14 +109,32 @@ export class BossGraphBrain {
   private secondStance=false;
   observeRange(distance:number,dt:number,press=false){
     this.pocket=press&&distance<190?this.pocket+dt:0;
-    this.spacing=distance>pursuitRules.far?this.spacing+dt:0;
+    const closing=this.counterplay&&this.previousRange-distance>dt*90;
+    this.spacing=!closing&&distance>pursuitRules.far?this.spacing+dt:0;
+    this.previousRange=distance;
   }
   private readonly pursuit?:GraphMove;
+  private readonly counterplay?:GraphMove;
+  private readonly blows:number[]=[];
+  private resetUntil=0;
   private readonly challengeReversal:boolean;
   constructor(private readonly graph:BossGraph,seed:number,challenge=false){
     this.cursor=(seed||1)>>>0;
     this.pursuit=graph.moves.find(m=>m.reacts==='outreach');
+    this.counterplay=challenge?graph.moves.find(m=>m.reacts==='pressure'):undefined;
     this.challengeReversal=challenge&&graph.moves.some(m=>m.reacts==='clash');
+  }
+  /** A hit is evidence only after HP changed. A flurry landing on one frame
+   * counts once. Damage in a punish window is the player's reward. */
+  noteBlow(time:number){
+    if(!this.counterplay||time<this.resetUntil||(this.cooling.get(this.counterplay.id)??0)>time)return;
+    if(time-(this.blows.at(-1)??-Infinity)<.17)return;
+    if(this.blows.length===3)this.blows.shift();
+    this.blows.push(time);
+  }
+  clearPressure(){
+    this.blows.length=0;
+    if(this.counterplay)this.spacing=0;
   }
   note(signal:'dodge'|'heal',time:number){
     if(signal==='heal')this.heal=time;
@@ -188,14 +208,19 @@ export class BossGraphBrain {
     // Once the player has stayed outside the threat lane, close the gap
     // instead of chaining room-wide rituals forever. A committed sequence
     // finishes first. During pursuit cooldown the ranged kit stays available.
-    const pursuit=this.pursuit;
+    // In an expedition rematch, do not move a phase-two rite away from its
+    // doorstep. Other graphs retain their original pursuit priority.
+    const special=!this.counterplay||time>=this.resetUntil&&!(phase===2&&this.graph.openWithRite&&!this.secondStance);
+    const pursuit=special?this.pursuit:undefined;
     if(pursuit&&this.spacing>=pursuitRules.exposure&&distance>pursuit.window[1]&&
        (this.cooling.get(pursuit.id)??0)<=time&&pursuit.phases.includes(phase as 1|2))return;
     // Counter strings never enter the ordinary rotation. They need evidence
     // from completed contacts, not the state of the guard or dodge button.
     const readDefense=this.challengeReversal&&(time<this.guardReadUntil||this.missedCuts>=2&&time<this.missReadUntil);
+    const pressure=special&&this.blows.length===3&&time-this.blows[0]<=2.55&&time-this.blows[2]<=1.1;
     const ready=this.graph.moves.filter(m=>(m.reacts!=='clash'||readDefense)&&
-      (m.reacts!=='dug-in'||this.held>=(time<this.pressedUntil?.48:1.05))&&(m.reacts!=='outreach'||this.spacing>=pursuitRules.exposure)&&
+      (m.reacts!=='pressure'||pressure)&&(m.reacts!=='dug-in'||this.held>=(time<this.pressedUntil?.48:1.05))&&
+      (m.reacts!=='outreach'||special&&this.spacing>=pursuitRules.exposure)&&
       time>=(m.earliest??0)&&m.phases.some(p=>p===phase)&&distance>=m.window[0]&&distance<=m.window[1]&&
       (this.cooling.get(m.id)??0)<=time&&(!available||available(m)));
     const read=this.read(time,distance);
@@ -228,7 +253,8 @@ export class BossGraphBrain {
       if(!lead)return false;
       return distance<=145?lead.footprint==='throw'||lead.attack==='ring':lead.attack==='charge'||lead.attack==='slam';
     });
-    const move=heal||delay||counter||rite||reversal||press||adapt||unseat||punish||pool.find(m=>(lottery-=this.weight(m,time,distance))<=0)||pool[0];
+    const riposte=pressure&&pool.find(m=>m.reacts==='pressure');
+    const move=heal||delay||counter||rite||reversal||riposte||press||adapt||unseat||punish||pool.find(m=>(lottery-=this.weight(m,time,distance))<=0)||pool[0];
     const beat=move.beats.find(b=>b.id===move.starts);if(!beat)return;
     if(phase===2)this.secondStance=true;
     this.followSealUntil=0;
@@ -236,6 +262,10 @@ export class BossGraphBrain {
     if(move===unseat){this.held=0;this.pressedUntil=0;}
     if(move===punish)this.riposteAt=time+5.6;
     if(move.reacts==='outreach')this.spacing=0;
+    if(this.counterplay&&(move===this.counterplay||move===this.pursuit)){
+      this.clearPressure();
+      this.resetUntil=time+4.5;
+    }
     this.cooling.set(move.id,time+(move.reacts==='outreach'&&phase===2?pursuitRules.phaseTwoInterval:move.cooldown));this.lastMove=move.id;
     if(heal)this.heal=-Infinity;
     if(delay)this.dodges=[];

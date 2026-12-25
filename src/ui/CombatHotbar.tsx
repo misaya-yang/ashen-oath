@@ -1,3 +1,4 @@
+import flaskArt from '../../assets/icon-flask.webp?inline';
 import {findLesson} from '../data/learnable';
 import {pageNames} from '../domain/skillPages';
 import {memo,useRef,useLayoutEffect, type RefObject, type MouseEvent, type PointerEvent} from 'react';
@@ -199,8 +200,8 @@ export function CombatHotbar({view,touch=false,drawer=false,onCloseDrawer}:{view
  const pageButton=reserve?.some(Boolean)&&<button type="button" data-skill-page={page} data-follow-page={pageForFollow} aria-description={pageForFollow?'第'+pageForFollow+'页有可用连携':undefined} className="turn-skill-page"
     aria-label={'切换招式页 · 第'+pageNames[page]+'页'} onClick={()=>runtime.turnSkillPage()}>
     {!touch&&<kbd>{keyboardLabel('page',runtime.input)}</kbd>}{pageForFollow?'连携 · 第'+pageForFollow+'页':touch?pageNames[page]+'页':'第'+pageNames[page]+'页'} ›</button>;
- const flask=<button type="button" className="flask-slot" data-core-touch={touch?'heal':undefined} data-touch-label={touch?heal:undefined} onClick={()=>runtime.heal()} aria-label="使用圣露瓶"><kbd>{heal}</kbd><img src="assets/icon-flask.webp" alt=""/><b>{p.flasks} / {s.maxFlasks}</b></button>;
- const consumable=(s.inventory[s.quickItem||'ember_vial']||0)>0&&<button type="button" className="flask-slot quick-vial" data-touch-label={touch?vial:undefined} aria-label="使用快捷药水" onClick={()=>runtime.input?.trigger('quickItem')} title={'快捷药水 ('+vial+')'}><kbd>{vial}</kbd><img className="vial-icon" src="assets/icon-flask.webp" alt=""/><b>×{s.inventory[s.quickItem||'ember_vial']}</b></button>;
+ const flask=<button type="button" className="flask-slot" data-core-touch={touch?'heal':undefined} data-touch-label={touch?heal:undefined} onClick={()=>runtime.heal()} aria-label="使用圣露瓶"><kbd>{heal}</kbd><img src={flaskArt} alt=""/><b>{p.flasks} / {s.maxFlasks}</b></button>;
+ const consumable=(s.inventory[s.quickItem||'ember_vial']||0)>0&&<button type="button" className="flask-slot quick-vial" data-touch-label={touch?vial:undefined} aria-label="使用快捷药水" onClick={()=>runtime.input?.trigger('quickItem')} title={'快捷药水 ('+vial+')'}><kbd>{vial}</kbd><img className="vial-icon" src={flaskArt} alt=""/><b>×{s.inventory[s.quickItem||'ember_vial']}</b></button>;
  const assist=s.assistJob&&<button type="button" className="hot-slot assist-slot" data-touch-label={touch?support:undefined} aria-label="传火援护" onClick={()=>runtime.input?.trigger('assist')} disabled={(view.combat?.assistCooldown??0)>0} title={`传火援护 · ${partners[s.assistJob].name} (${support}) · ${partners[s.assistJob].summary}`}><kbd>{support}</kbd><img className="partner-face" alt="" src={preview('face-'+s.assistJob)}/><span style={{fontSize:10,lineHeight:1.1}}>{(view.combat?.assistCooldown??0)>0?`${Math.ceil(view.combat!.assistCooldown!)}s`:touch?'援护':partners[s.assistJob].name.slice(0,2)}</span></button>;
  const secondary=secondaryBar.length>0&&<div className="auxiliary-hotbar">
     {!touch&&<span className="auxiliary-hotbar-label">副栏招式</span>}

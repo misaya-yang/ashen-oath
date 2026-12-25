@@ -1,20 +1,20 @@
-import {techniqueIcon} from './techniqueIcons';
+import {useBattlePainting} from './battlePaint';
+import {techniqueIcon,skillPainting} from './techniqueIcons';
 import {useEffect,useLayoutEffect,useRef,type ReactNode,type KeyboardEvent} from 'react';
 import {runtime} from '../game/Runtime';
 import {dialogTabStops} from '../shared/dialogFocus';
 export const asset=(path:string)=>'assets/'+path;
-// The roster requests its seven small portraits; only the selected full
-// painting and equipped skills are requested, not the art for every hero.
+// Seven 136px portraits ride with the roster and are reused on the HUD.
+// Cut-ins stay demand-loaded. A selection never waits for the full bust.
 const previews:Record<string,string>={
- ...import.meta.glob<string>('/assets/muster/{face,cutin}-*.webp',{eager:true,query:'?url&no-inline',import:'default'}),
- ...import.meta.glob<string>('/assets/muster/art-*.webp',{eager:true,query:'?url&no-inline',import:'default'}),
+ ...import.meta.glob<string>('/assets/muster/cutin-*.webp',{eager:true,query:'?url&no-inline',import:'default'}),
+ ...import.meta.glob<string>('/assets/muster/face-*.webp',{eager:true,query:'?inline',import:'default'}),
 };
 export const preview=(key:string)=>previews['/assets/muster/'+key+'.webp'];
-const previewIcon=(id:string)=>preview('art-'+id.split('/').pop())??asset('skills/'+id+'.webp');
 export function Icon({id,label,move}:{id:string;label?:string;move?:string}){
  const mark=techniqueIcon(move??id);
- const painting=mark?.painting??techniqueIcon(id)?.painting??id;
- const source=previewIcon(painting);
+ const painting=skillPainting(id,move);
+ const source=useBattlePainting(painting);
  const style=mark?{backgroundImage:'url("'+source+'")',backgroundSize:'cover',backgroundPosition:'center'}:undefined;
  return <img className="skill-icon" src={mark?.seal??source} style={style} alt={label||''} draggable={false}/>;
 }

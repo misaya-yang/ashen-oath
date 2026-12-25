@@ -8,10 +8,10 @@ import type {CampaignState} from '../domain/types';
 import type {ImprintCue} from '../game/Runtime';
 import type {ActorViewState,CombatSnapshot} from '../shared/types';
 import type {chargeReadout} from './chargeReadout';
-import {num} from './components';
+import {num,preview} from './components';
 import {BuffReadout} from './EncounterReadout';
 import {meterReading} from './hudMeters';
-import {bust,type PathId} from './ProfessionSelect';
+import type {PathId} from './ProfessionSelect';
 
 export type MeterKind='health'|'stamina'|'mana'|'experience'|'poise';
 
@@ -45,7 +45,7 @@ export const VitalMeter=memo(function VitalMeter({
 const PlayerMedal=memo(function PlayerMedal({path,level}:{path:PathId;level:number}){
  return (
   <div className="level-medallion">
-   <img src={bust(path)} alt=""/>
+   <img src={preview('face-'+path)} alt=""/>
    <svg className="oath-crown" viewBox="0 0 108 108" aria-hidden="true">
     <circle cx="54" cy="54" r="46" fill="none" stroke="#473423" strokeWidth="5"/>
     <circle cx="54" cy="54" r="46" fill="none" stroke="#d6b37c" strokeWidth="1.5"/>

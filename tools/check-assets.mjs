@@ -333,6 +333,16 @@ function inventory(){
     assert.deepEqual([arena.width,arena.height],[1536,768],'V7 主线首领决战场原画尺寸错误 '+id);
   }
   for(const slug of ['comb','pendulum','keel','whiteout','sluice','masque']){
+    const socketPath='src/game/animation/cross-'+slug+'.json';
+    const poses=json(socketPath);
+    const sheet=add('phaser','actor:cross-'+slug,'assets/crossings/'+slug+'.webp','spritesheet');
+    assert.deepEqual([sheet.width,sheet.height,poses.length],[1280,960,12],slug+' 守将动作表布局');
+    for(const [i,pose] of poses.entries()){
+      assert(pose.length===7&&pose.every(n=>Number.isInteger(n)&&n>=0&&n<320)&&pose[1]>pose[2],
+        slug+' 守将身体或武器挂点越界 '+i);
+    }
+    Object.assign(sheet,{frameWidth:320,frameHeight:320,frames:12});
+    manifest.animationSources.push({path:socketPath,sha256:sha(file(socketPath))});
     const art=scalar('bg:v73-court-'+slug,'v7/court-'+slug+'.webp');
     assert.deepEqual([art.width,art.height],[1774,887],slug+' 炉纹决战场地平线变更');
   }

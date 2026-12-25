@@ -21,6 +21,7 @@ import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import type {StoryItinerary} from '../data/expeditionSurvey';
 import type {Difficulty} from '../shared/types';
 import {Spoils} from './Spoils';
+import {QuarryForge} from './QuarryForge';
 import {FlipCards} from './FlipCards';
 import {content} from '../data/content';
 import {runtime,type UiState} from '../game/Runtime';
@@ -106,7 +107,7 @@ export function Results({view}:{view:UiState}){
   :tested==='counter'?(used?'折枝印已连中旁敌。':'未记录折枝印连中，下次可留着旁敌再招架反击。'):'';
  const background=asset(r.delve?'vault/ui/'+(r.delve.mode==='bossrush'?'dungeon':r.delve.mode==='tower'?'endless':r.delve.mode)+'.webp':'bg-'+d.region+'-hd.webp');
  const reason=won?'远征完成':trial?'一房短试':r.reason==='death'?'战斗失败':'主动撤离';
- return <section className="results-screen full-panel" data-night-result={night?.id} data-delve={r.delve?.mode} data-spoils={spoils?true:undefined} data-vault-records={vaultRecord?true:undefined} data-chapter-witness={witness?r.mission:undefined} style={{backgroundImage:`linear-gradient(90deg,rgba(9,14,23,.85),rgba(9,14,23,.93)),url(${background})`}} aria-label="远征结算">
+ return <section className="results-screen full-panel" data-forge-result={won&&forge?forge.slug:undefined} data-night-result={night?.id} data-delve={r.delve?.mode} data-spoils={spoils?true:undefined} data-vault-records={vaultRecord?true:undefined} data-chapter-witness={witness?r.mission:undefined} style={{backgroundImage:`linear-gradient(90deg,rgba(9,14,23,.85),rgba(9,14,23,.93)),url(${background})`}} aria-label="远征结算">
   <div className="result-intro">
    <span className="eyebrow">远征归来 · {site?content.regions[d.region].name:r.delve?d.name:rootReplay?(freshRescue?'本趟救援':'缠根余响'):won?'带回一则消息':trial?'拾炭小径':'余火仍记得你'}</span>
    <h1 ref={heading}>{site?.name??ending?.title??witness?.title??(rootReplay?(freshRescue?'第七盏窗灯亮了':'余响已清'):won?'灯还亮着':trial?'试印收尾':r.reason==='death'?'余火接住了你':'暂别这条路')}</h1>
@@ -161,6 +162,7 @@ export function Results({view}:{view:UiState}){
     </div>
     {rootReplay&&<small className="muted">首通奖励不重发，本次掉落照常结算。</small>}
     {won&&d.id==='rootcourt'&&r.first?<RootImprintChoice/>:null}
+    {won&&forge&&<QuarryForge campaign={c}/>}
     {won&&!trial&&<FlipCards campaign={c} result={r}/>}
     <div className="result-stats">
      <span>{r.delve?.mode==='endless'?<>抵达波次 <b>{r.delve.wave}</b></>:forge?<>本趟走访 <b>{r.visited} 间</b></>:<>探索房间 <b>{r.visited}/{r.totalRooms}</b></>}</span><span>最高连击 <b>{r.maxCombo}</b></span>

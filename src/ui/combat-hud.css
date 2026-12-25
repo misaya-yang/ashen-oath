@@ -202,10 +202,13 @@
  .target-title span,.target-title em {font-size:15px}
 }
 
-/* Leave the right-hand approach and the boss's weapon visible. */
+/* The marked elite's two affixes and instructions occupy the right approach.
+   Keep the rank on the left throughout the room, including after the kill. */
+.ui-root .hud[data-battle][data-hunt-room] .combo-counter,
 .ui-root .hud[data-battle]:has(.boss-hud) .combo-counter{
  left:32px;right:auto;top:144px;gap:10px;transform-origin:left center
 }
+.ui-root .hud[data-battle][data-hunt-room] .combo-counter [data-style-rank],
 .ui-root .hud[data-battle]:has(.boss-hud) .combo-counter [data-style-rank]{font-size:36px}
 
 /* Leave a gutter between the fixed-width central meter and the objective

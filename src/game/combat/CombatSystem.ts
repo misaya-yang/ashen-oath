@@ -2439,6 +2439,7 @@ export class CombatSystem implements CombatPort,Arena {
     const actual=Math.min(target.hp-floor,Math.max(1,Math.round(damage)));
     if(actual<=0)return false;
     target.hp-=actual;
+    if(direct&&!shielded&&target.boss)this.foes.noteBossStruck(target);
     if(!enemy&&h.attacker.boss&&!h.secondary)this.foes.noteBossContact(h.attacker,h.move);
     if(direct&&target.boss&&target.action?.kind==='ritual'&&h.sourceAction)noteMarshalHit(target,h.sourceAction,p,this.time);
     if(direct&&!shielded&&p.statuses.partnerBeat>0){

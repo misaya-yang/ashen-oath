@@ -10,7 +10,7 @@ const intersection=(a:Box,b:Box):Box=>({left:Math.max(a.left,b.left),right:Math.
 const overlaps=(a:Box,b:Box)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
 const pad=(r:Box,d:number):Box=>({left:r.left-d,right:r.right+d,top:r.top-d,bottom:r.bottom+d});
 const visible=(b:Box)=>w(b)>0&&h(b)>0;
-export interface Speaker{head:XY;foot:XY}
+export interface Speaker{head:XY;foot:XY;protectStance?:boolean}
 /** Individual opaque groups, not the fullscreen transparent HUD/controls container. */
 const solidHud=['.boss-hud','.boss-callout','.blood-moon-hud','.player-hud','.location-hud','.dungeon-minimap','.combo-counter','.game-fullscreen-control button','.toast','.dnf-boss-slab','.hotbar','.portrait-battle','.touch-meter','.v6-actions','.v6-turn-tip','.v6-drawer-toggle','.v6-interact','.v6-stick','.field-controls'].join(',');
 export interface CaptionSpace{canvas:Box;aperture:Box;blocked:Box[]}
@@ -34,6 +34,12 @@ export function phaseCaptionPosition(space:CaptionSpace,view:Box,speaker:Speaker
  const head=toScreen(speaker.head),margin=6,half=width*sx/2,tall=height*sy;
  if(head.x<aperture.left-20*sx||head.x>aperture.right+20*sx||w(aperture)<2*(half+margin)||h(aperture)<tall+2*margin)return;
  const face=(actor:Speaker)=>{const p=toScreen(actor.head),height=Math.max(1,toScreen(actor.foot).y-p.y);
+  // At the back of the arena the blood-moon bar can push dialogue down
+  // across the cast. Leave the ritual stance and floor markers visible.
+  if(actor.protectStance){
+   const foot=toScreen(actor.foot),span=Math.max(32*sx,.43*height);
+   return box(Math.min(foot.x,p.x)-span,p.y-2,2*span+Math.abs(foot.x-p.x),height+26*sy);
+  }
   const r=clamp(height*.17,12,68);return box(p.x-r,p.y-2,r*2,Math.max(16,height*.29));};
  const blocks=space.blocked.concat([face(speaker)],player?[face(player)]:[]).map(b=>pad(b,margin));
  const minX=aperture.left+margin+half,maxX=aperture.right-margin-half,minY=aperture.top+margin+tall,maxY=aperture.bottom-margin;

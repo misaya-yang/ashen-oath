@@ -1,4 +1,5 @@
 import {officerFrame} from './nightOfficerRig';
+import {crossingFrame,crossingKeys,crossingWeight} from './crossingRig';
 import type {ActorViewState} from '../../shared/types';
 import type {FrameModel} from './frameModel';
 import sockets from './night-sockets.json';
@@ -25,7 +26,7 @@ for(let army=0;army<6;army++)for(let rank=0;rank<=7;rank++){
 // promoted patrolman retains the original soldier's id for its kill ledger.
 export function armyRig(id:string,visual:string){
  if(visual.startsWith('actor:night-lead-'))return visual;
- if(id.startsWith('frontier_cross_')&&/^actor:officer-[0-5][0-6]$/.test(visual))return visual;
+ if(id.startsWith('frontier_cross_'))return crossingKeys.get(id);
  return portraits.get(id);
 }
 
@@ -75,6 +76,7 @@ function cel(a:ActorViewState,role:number,stride:number){
 }
 
 export function armyFrame(a:ActorViewState,key:string,stride:number):FrameModel{
+ if(key.startsWith('actor:cross-'))return crossingFrame(a,key,stride);
  if(key.startsWith('actor:officer-'))return officerFrame(a,key);
  const role=keys.indexOf(key),frame=cel(a,role,stride);
  const [ax,ay,h,hx,hy,tx,ty]=sockets[role][frame],edge=role<6?384:256;
@@ -85,6 +87,7 @@ export function armyFrame(a:ActorViewState,key:string,stride:number):FrameModel{
 }
 
 export function armyWeight(a:ActorViewState,key:string,stride:number,time:number){
+ if(key.startsWith('actor:cross-'))return crossingWeight(a,key,stride);
  const role=keys.indexOf(key);
  const s=a.action,step=Math.abs(Math.sin(stride*Math.PI));
  const mass=role===4||role===10?1.2:role===0||role===6?.85:1;

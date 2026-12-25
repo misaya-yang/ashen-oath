@@ -1,6 +1,6 @@
 # 接手一次改动，怎样避免把旧手感做差
 
-先看 [当前设计与交接](../v7/HANDOFF-v7.md)、[V7.3 实玩基线](../../design/playtest/v7/V7.3/REPORT.md) 和本轮 `git status -sb`。一个提交可以同时包含几块改动，评审时仍要分别说明玩家在哪一步能感知它们。
+先看 [当前设计与交接](../v7/HANDOFF-v7.md)、[V7.4 实玩基线](../../design/playtest/v7/V7.4/REPORT.md) 和本轮 `git status -sb`。一个提交可以同时包含几块改动，评审时仍要分别说明玩家在哪一步能感知它们。
 
 ## 代码与资料放在哪里
 
@@ -42,6 +42,21 @@ Python 使用已安装 Playwright 的独立环境，只用无头 Chromium。需�
 - `tools/play-v7.py` 为每个职业另开隔离角色，记录实际可见的八张行进帧，原折返连段输入保持不变。检查肩胯、脚底、持盾状态和施法前后的器械是否跳动。
 - `node tools/run-watches.mjs --crossings` 按章节装备跑六图两路，逐房保留生命和冷却。首领房前结束，交互与护送通过 Campaign 操作。另用 `node tools/sim-story-bosses.mjs --crossing risk --policy defend` 复跑首领，可切换为 `road` 和 `attack`。两者要区分统计。
 - 桌面与触屏在地图中选炉纹，查看缺位、险路、锻造余额。重刷分别完成和错过追令，核对通关、翻牌、追踪下一印。转套前后复核强化与词条、合契的起手方向、换装和飞行中存档。
+
+## 守将和复刷的整图对照
+
+沿用上面的正式站点目录和无头 Playwright。用真实存档流程预备独立的 24 级第一房角色。每次从标题继续游戏，读取只读战斗快照，用键盘过房和打怪，在结算界面点击翻牌与打造。仅用隔离的无头浏览器，始终静音。一次全跑含 28 路，也可用 `--cases` 选子集。
+
+```sh
+node tools/crossing-starts.mjs "$out/starts"
+python3 tools/play-crossings.py "$out/site" "$out/starts" "$out/cold" --cold-hud \
+  --cases swordsman-1 mage-1 paladin-1 assassin-1 guardian-1 priest-1 elementalist-1
+python3 tools/play-crossings.py "$out/site" "$out/starts" "$out/routes" --workers 2
+python3 tools/play-crossings.py "$out/site" "$out/starts" "$out/rush" --workers 2 --assault \
+  --cases swordsman-3 mage-3 paladin-3 assassin-3 guardian-3 priest-3 elementalist-3
+```
+
+编号 0 为标准首通，1 为挑战重访险路，2 为 10 热正路，3 为 20 热险路。`--cold-hud` 单独检查禁用缓存时桌面和触屏名册、战斗图标与分包。对照组 `--assault` 仍追敌、出招、喝药和处决，不专门响应招架、闪避或破仪窗口。保留所有败退，按 `run.json` 对比进房、守将动作、追令、承伤和费用。正常打输也应结算，页面错误、图集错用、首帧缺图和打造失败要让检查失败。模拟器的 `--rematch first` 与 `--rematch last` 可复查两种追令，另行统计。
 
 ## 发布
 

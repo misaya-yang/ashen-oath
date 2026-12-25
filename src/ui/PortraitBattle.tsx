@@ -3,7 +3,7 @@ import {laneCount} from '../data/tower';
 import type {CampaignState} from '../domain/types';
 import {FollowConfirmation} from './ClassFollowCue';
 import type {CombatSnapshot,ActorViewState} from '../shared/types';
-import {bust} from './ProfessionSelect';
+import {preview} from './components';
 import './portrait-battle.css';
 
 function Bar({value,cap,tone}:{value:number;cap:number;tone:string}){
@@ -24,7 +24,7 @@ export function PortraitBattle({s,p,boss,place,task,warning,action,combo,brief,r
   return <aside className="portrait-battle" data-brief={brief||undefined} aria-label="战局">
     <strong>{place}</strong>
     <div className="portrait-pair">
-      <img src={bust(lead)} alt=""/>
+      <img src={preview('face-'+lead)} alt=""/>
       <div>
         <div className="portrait-caption"><b>{company[lead].name}</b><span>{Math.ceil(p.hp)} / {p.maxHp}</span></div>
         <Bar tone="life" value={p.hp} cap={p.maxHp}/>

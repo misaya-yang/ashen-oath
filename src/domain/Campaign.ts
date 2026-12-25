@@ -3,6 +3,7 @@ import {crossing} from '../data/crossings';
 import {markHunt} from './crossingHunt';
 import {crossingChief,crossingChiefName} from '../game/ai/crossingChief';
 import {awardCrossing,forgeCost,forgeMarkKey,forgePlan} from './crossingForge';
+import {bankQuarry,quarryFee,workQuarry,type QuarryWork} from './quarry';
 import {nightChief} from '../game/ai/nightChief';
 import {nightPatrol} from '../data/nightPatrol';
 import {chronicle} from '../data/chronicles';
@@ -1436,11 +1437,15 @@ export class Campaign {
         const night=nightHunt(d.id);
         if(night&&first)st.huntSeals=Math.min(99999,(st.huntSeals??0)+(night.rank===7?3:1));
         if(patron&&first)st.flags['returnee.first.'+patron.id]=risk?'risk':'road';
-        this.receiveLoot(grantGearLoot(st.gear,{runId:r.id,enemyId:r.room+'/chief',source:'boss',difficulty:r.difficulty,
+        const trophy=grantGearLoot(st.gear,{runId:r.id,enemyId:r.room+'/chief',source:'boss',difficulty:r.difficulty,
           caster:st.classId==='mage',quarry:site.set,targetSlot:(night||patron||chronicle(d.id)||forge)&&risk?site.preferred:undefined,
           guaranteedEpic:forge?r.difficulty!=='explore':!!(patron||risk||night&&night.rank===7)&&r.difficulty==='challenge',
-          rarityBoost:1+Math.min(.6,(st.paragonLevel??0)*.01)+(st.mealBuff?.includes('loot')?.25:0)}));
-        if(forge)awardCrossing(st,r,forge);
+          rarityBoost:1+Math.min(.6,(st.paragonLevel??0)*.01)+(st.mealBuff?.includes('loot')?.25:0)});
+        this.receiveLoot(trophy);
+        if(forge){
+          bankQuarry(st,r,forge,trophy.item);
+          awardCrossing(st,r,forge);
+        }
         creditItem(st,site.salvage,risk&&!patron?2:1,r.earned);
       }else{
         const rescued=rescuedThisRun(r);
@@ -1758,8 +1763,17 @@ export class Campaign {
     const it=this.state.gear?.items.find(p=>p.id===id);if(!it||!acceptsGearFor(it,this.state.classId))return false;
     return this.replaceGear(equipGear(this.state.gear,id));
   }
-  // The settlement permits only this victory's drops. Keep forging, salvage
-  // and the rest of the inventory town-only. Undo changes just this slot,
+  applyQuarry(runId:string,id:string,choice:QuarryWork):boolean{
+    const st=this.state,plan=workQuarry(st,runId,id,choice);
+    if(!plan||!st.run||!creditRunes(st,-quarryFee.runes))return false;
+    st.gear=plan.gear;
+    st.claims[plan.claim]=true;
+    st.run.events[choice.kind==='base'?'quarryBase':'quarryLine']=true;
+    this.commit();
+    return true;
+  }
+  // The settlement permits wearing only this victory's drops. General
+  // forging and salvage stay in town. Undo changes just this slot,
   // preserving cards, purchases and materials collected since the swap.
   wearSpoil(id:string){
     const st=this.state,result=st.result;

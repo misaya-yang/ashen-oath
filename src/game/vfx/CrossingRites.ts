@@ -1,6 +1,6 @@
 import type Phaser from 'phaser';
 import type {ActorGeometry} from '../animation/ActorView';
-import type {ActorViewState,ZoneViewState} from '../../shared/types';
+import type {ActorViewState,ProjectileViewState,ZoneViewState} from '../../shared/types';
 
 type Pen=Phaser.GameObjects.Graphics;
 const TAU=Math.PI*2;
@@ -108,10 +108,68 @@ export function crossingMark(g:Pen,id:string,z:ZoneViewState,time:number,soft:bo
   }
 }
 
+// Only the edge of the weapon carries light. Tracking the final rendered
+// sockets keeps it attached through reversals, body recoil and hit stop.
+function heldLight(g:Pen,b:ActorViewState,rig:ActorGeometry,soft:boolean){
+  const act=b.action;
+  if(!act||act.phase==='recovery'||!rig.inkSockets||b.stagger>0)return;
+  const {tip,hand}=rig.inkSockets;
+  const dx=tip.x-hand.x,dy=tip.y-hand.y,len=Math.hypot(dx,dy);
+  if(len<6||rig.head&&Math.hypot(tip.x-rig.head.x,tip.y-rig.head.y)<28)return;
+  const u=dx/len,v=dy/len,age=act.elapsed-act.startup;
+  const wind=act.phase==='startup',cast=act.kind==='ritual',rush=act.kind==='charge';
+  const power=wind?Math.min(1,act.elapsed/Math.max(.001,act.startup))**2:
+    Math.max(0,1-age/(rush?act.active:cast?.32:.15));
+  if(power<.02)return;
+  const color=parseInt(b.color.slice(1),16),a=power*(soft?.62:.94);
+  const x=tip.x,y=tip.y;
+  const reach=Math.min(len*.56,wind?9+power*17:46);
+  g.lineStyle(5,color,.46*a).lineBetween(x-u*reach,y-v*reach,x,y);
+  g.lineStyle(1.5,0xfff1d3,.86*a).lineBetween(x-u*reach,y-v*reach,x,y);
+  if(!wind&&rush){
+    for(const sign of [-1,1]){
+      g.lineStyle(2,color,a*.8).lineBetween(x,y,x-rig.dir*53,y+sign*8);
+    }
+    return;
+  }
+  const rays=cast?6:3;
+  for(let i=0;i<rays;i++){
+    const t=act.elapsed*5+i*TAU/rays;
+    const outer=(cast?22:13)*(wind?1.15-.74*power:1.45-.69*power);
+    const inner=outer*(wind?.54:.69),cx=Math.cos(t),cy=Math.sin(t);
+    g.lineStyle(1.6,color,a).lineBetween(x+cx*inner,y+cy*inner,x+cx*outer,y+cy*outer);
+  }
+  g.fillStyle(0xfff4da,a).fillCircle(x,y,wind?2.4:3.5);
+}
+
+// Only bridge the short gap to a shot which already exists. The committed
+// lane, projectile centre and damage window stay where the player saw them.
+function releaseThread(ink:Pen,rig:ActorGeometry,b:ActorViewState,shots:readonly ProjectileViewState[],soft:boolean){
+  const act=b.action,at=rig.inkSockets?.emit;
+  if(!at||act?.kind!=='bolt'||act.phase!=='active')return;
+  let head:ProjectileViewState|undefined,nearest=108;
+  for(const shot of shots){
+    if(shot.owner!==b.uid||shot.sourceMove!==act.id||shot.life<=0||shot.duration-shot.life>=.13)continue;
+    const d=Math.hypot(shot.x-at.x,shot.y-shot.z-at.y);
+    if(d<nearest){nearest=d;head=shot;}
+  }
+  if(!head||nearest<8)return;
+  const a=(1-(head.duration-head.life)/.13)*(soft?.68:.94);
+  const x=head.x,y=head.y-head.z;
+  const colour=parseInt(b.color.slice(1),16);
+  ink.lineStyle(4.6,colour,a*.43).lineBetween(at.x,at.y,x,y);
+  ink.lineStyle(1.45,0xffefdf,a).lineBetween(at.x,at.y,x,y);
+  ink.fillStyle(colour,a).fillCircle(at.x,at.y,5);
+}
+
 // The insignia hang from the moving back shoulder, on the layer behind the
 // fighters. They fold when hurt and vanish during the full-screen phase cue.
-export function crossingMantle(g:Pen,b:ActorViewState,rig:ActorGeometry|undefined,t:number,soft:boolean){
+export function crossingMantle(g:Pen,b:ActorViewState,rig:ActorGeometry|undefined,t:number,soft:boolean,ink?:Pen,shots?:readonly ProjectileViewState[]){
   if(!rig?.head||b.dead||b.statuses.bossCollapse>0||b.statuses.bossTransition>0)return;
+  if(ink&&rig.texture.startsWith('actor:cross-')){
+    heldLight(ink,b,rig,soft);
+    if(shots?.length)releaseThread(ink,rig,b,shots,soft);
+  }
   const d=rig.dir,h=Math.max(42,rig.footY-rig.head.y);
   const x=rig.footX*.36+rig.head.x*.64-d*h*.09,y=rig.footY-.66*h;
   const act=b.action;

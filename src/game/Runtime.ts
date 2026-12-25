@@ -3,6 +3,7 @@ import {returnees,returnee,requestState} from '../data/returnees';
 import {frontier} from '../data/frontiers';
 import {crossing} from '../data/crossings';
 import {huntOutcome} from '../domain/crossingHunt';
+import {readQuarryBreak} from '../domain/quarry';
 import {findLesson,lessonsFor} from '../data/learnable';
 import type {Hunt} from '../data/hunts';
 import type {RewardChime} from './audio/MenuChimes';
@@ -663,6 +664,7 @@ class Runtime {
   if(!player.dead&&player.stagger<=0&&!player.statuses.down&&!player.statuses.stand&&intendedTravel>.01)c.markTutorial('move');
   for(const event of events){
    if((event.type==='action'||event.type==='parry')&&c.noteWatchRead(event))this.toast('破令 · 本层得印');
+   if(event.kind==='ritual-break'&&readQuarryBreak(c.state,event))this.toast('破仪 · 炉心余温提升一档');
    if(event.actorId!==player.uid)continue;
    if(event.type==='hit'&&event.data?.crossLane&&c.state.run?.delve?.mode==='tower')c.state.run.events['cross.'+c.state.run.room]=true;
    const move=event.moveId||'';

@@ -1,5 +1,12 @@
 # 2.0 资源与生产说明
 
+## V7.4 炉纹守将和战斗图标
+
+- 内置 OpenAI ImageGen 按本项目设定绘制六张独立透明动作表。每张 1280 × 960，4 列 3 行，共 72 格。逐格整理轮廓与挂点，按动作进度、实际移动和阶段状态选帧。来源、生成提示和许可见[金琥与迟枢](../LICENSES/ashen-v74-a.md)、[锈桅与寒翎](../LICENSES/ashen-v74-b.md)、[烫印与迟幕](../LICENSES/ashen-v74-c.md)。[实机出手序列](playtest/v7/V7.4/boss-final.webp)来自游戏画面。
+- 七职按需载入对应战斗图像。补入 29 张由现有技能画稿缩制的预览，详见[图标与小像登记](../LICENSES/ashen-v74-hud.md)。此次没有新增音频。
+
+## 初版资源说明
+
 当前画面由 Phaser WebGL 原生精灵、图集、Graphics、粒子与局部 Shader 渲染，音频由接入 Phaser 主输出的 WebAudio 合成。已从最新项目继承可用原创原画；本轮分层关节和关键姿势烘焙两职业及敌人动作，另通过内置图像生成器制作了四个互动道具。没有导入商业参考游戏的角色、背景、音频或影片帧。
 
 详见 ../docs/v2/04-animation-vfx-audio.md。资源内容与帧映射以 ../assets/manifest-v2.json、../src/game/animation/hero-data.json、motion-data.json 为准；生成工具保存在 ../tools/。逐帧烘焙是分层原画与人工关键姿势，不宣称全套手绘逐帧原动画。前景遮挡掩码在构建时由原图 alpha 生成，运行时不回读画布。

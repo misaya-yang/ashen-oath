@@ -115,3 +115,6 @@ export function techniqueIcon(id:string):Badge|undefined{
  cache.set(id,icon);
  return icon;
 }
+
+export const skillPainting=(id:string,move?:string)=>
+  techniqueIcon(move??id)?.painting??techniqueIcon(id)?.painting??id;

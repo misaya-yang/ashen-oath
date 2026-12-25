@@ -1,4 +1,5 @@
-import {useRef,useState,type CSSProperties,type KeyboardEvent} from 'react';
+import {useEffect,useRef,useState,type CSSProperties,type KeyboardEvent} from 'react';
+import {prepareBattlePaint} from './battlePaint';
 import {company} from '../data/company';
 import {content} from '../data/content';
 import {CHAPTER_BEAT_DUNGEONS} from '../data/v7NarrativeCore';
@@ -33,6 +34,7 @@ interface Props{
 }
 export function HeroHall({entries,selected,free,select,practice,refresh}:Props){
  const {record,path}=selected,{story,vault,slot}=record;
+ useEffect(()=>{void prepareBattlePaint(path);},[path]);
  const state=story??vault,hero=company[path],job=pathInfo(path);
  const trip=state&&new Campaign(state,null);
  const loadout=trip?.getLoadout();
@@ -60,7 +62,7 @@ export function HeroHall({entries,selected,free,select,practice,refresh}:Props){
  }
  return <main className="hero-hall" aria-label="选择角色" data-path={path} style={{'--ember':job.color,'--hall-scenery':'url("/assets/bg-sanctuary-hd.webp")'} as CSSProperties}>
   <div className="hall-paint" key={path} aria-hidden="true">
-   <img src={preview('cutin-'+path)} alt=""/>
+   <img src={preview('cutin-'+path)} fetchPriority="high" alt=""/>
    <img src={'assets/overhaul/cutin-'+path+'.webp'} fetchPriority="high" alt="" onLoad={e=>e.currentTarget.classList.add('ready')}/>
   </div>
   <header>

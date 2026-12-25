@@ -12,7 +12,7 @@ import {signalCompanyStep} from '../ai/companySignal';
 import {EliteEscort} from '../ai/EliteEscort';
 import {aftermathKey} from '../ai/aftermathChief';
 import {startAftermathRite} from '../ai/aftermathRites';
-import {startCrossingRite} from '../ai/crossingRites';
+import {returnWarrant,startCrossingRite} from '../ai/crossingRites';
 import {NightSignal} from '../ai/nightSignal';
 import {nightApproach,nightReflection,nightRite} from '../ai/nightChief';
 import {counterseal,isMarshalRally} from '../ai/nightMarshals';
@@ -33,6 +33,7 @@ interface GraphFight {
   brain:BossGraphBrain;sideUntil?:number;nextSide?:number;side?:1|-1;readyAt:number;
   transitionUntil?:number;queued?:GraphActive;disarmed?:true;rally?:GraphMove;
   laneHit?:{time:number;y:number};echoReadyAt?:number;lastCatch?:Vec3;
+  nextWarrant?:number;
   hunt?:{y:number;until:number};
 }
 interface Attack {bell?:ActorViewState;graph?:GraphActive;spec:EnemyAttackSpec; age:number; start:Vec3; target:Vec3; dir:Direction; fired:boolean; contacts:Set<number>; active:boolean; landed:boolean; opening:boolean;rush?:LaneRush;laneEnd?:Pick<Vec3,'x'|'y'>;bolts?:ShotOptions[];trackRitualAim?:()=>void}
@@ -203,6 +204,10 @@ export class Foes {
     const salt=Array.from(uid).reduce((n,c)=>Math.imul(n,31)+c.charCodeAt(0),1);
     this.graphFights.set(uid,{brain:new BossGraphBrain(graph,(this.config.seed??1)^salt,this.config.difficulty==='challenge'),readyAt:.28});
   }
+  noteBossStruck(a:ActorViewState){
+    if(a.stagger>0||a.statuses.opening>0||a.action?.kind==='ritual'||a.statuses.bossTransition>0)return;
+    this.graphFights.get(a.uid)?.brain.noteBlow(this.time);
+  }
   noteBossParry(a:ActorViewState){
     const fight=this.graphFights.get(a.uid);
     if(fight)fight.laneHit=undefined;
@@ -210,6 +215,13 @@ export class Foes {
     const first=fight.lastCatch,paired=fight.brain.noteCatch(this.time);
     if(this.config.difficulty!=='challenge')return;
     fight.lastCatch=paired?undefined:foot(this.arena.player);
+    // The earlier catch leaves a footprint. A new lane between two clean
+    // parries avoids the warrant altogether, without shortening the riposte.
+    if(paired&&first&&this.time>=(fight.nextWarrant??0)){
+      const def=this.defs.get(a.uid),warrant=def?.graph?.warrant;
+      if(warrant&&returnWarrant(this.arena,this.fx,a,warrant,first,def.id+'-guard-warrant',def.damage*.83))
+        fight.nextWarrant=this.time+8;
+    }
     if(!paired||a.phase<2||!fight.brain.orderReady(this.time))return;
     const def=this.defs.get(a.uid)!;
     counterseal(this.arena,this.fx,a,def.damage,def.graph?.marshalArmy,first);
@@ -250,7 +262,8 @@ export class Foes {
     const fight=this.graphFights.get(a.uid);
     fight?.brain.noteContact(this.time);
     if(fight)this.duelEcho(a,fight);
-    if(hit.graph.move.reacts!=='dug-in'&&hit.graph.move.reacts!=='clash')return;
+    const reprisal=hit.graph.move.reacts==='pressure'&&this.defs.get(a.uid)?.graph?.warrant;
+    if(!reprisal&&hit.graph.move.reacts!=='dug-in'&&hit.graph.move.reacts!=='clash')return;
     hit.landed=true;
     this.sealDuelWound(a);
   }
@@ -376,6 +389,7 @@ export class Foes {
         const exposed=!unseen&&pressing&&!(a.statuses.bossCollapse>0||a.statuses.channeling||a.statuses.bossTransition>0);
         if(graph.hunt&&(!exposed||time>=graph.hunt.until||Math.abs(p.y-graph.hunt.y)>40))graph.hunt=undefined;
         graph.brain.observeRange(unseen?0:laneDistance(a,p),dt,exposed&&this.config.difficulty==='challenge');
+        if(def.graph.warrant&&(!exposed||p.stagger>0||a.stagger>0||a.statuses.opening>0||this.field.brace(a)))graph.brain.clearPressure();
         graph.brain.observeTarget(exposed&&p.stagger<=0?p:undefined,dt);
       }
       if(!unseen)this.director.observe(observation);
@@ -760,7 +774,7 @@ export class Foes {
     // Herl's normal ground thrust follows the impact frame, not the
     // earlier mark clock. His distant thorn and separate rite keep theirs.
     const herlSlam=s.id==='rootwarden-1'&&a.uid==='chief/chief';
-    const birthBeat=m.rush||m.laneEnd||m.graph?.beat.wallRecovery||m.graph?.move.reacts==='clash'||s.kind==='melee'||s.kind==='combo'||bailiffBeam||marketBoard||gateStarfall||herlSlam?tick:0;
+    const birthBeat=m.rush||m.laneEnd||m.graph?.beat.wallRecovery||m.graph?.move.reacts==='clash'||m.graph?.move.reacts==='pressure'||s.kind==='melee'||s.kind==='combo'||bailiffBeam||marketBoard||gateStarfall||herlSlam?tick:0;
     const aimed=s.kind==='slam',rad=s.radius??(aimed?DEFAULT_SLAM_RADIUS:s.kind==='ring'?s.range:Math.min(s.range,150));
     if(s.kind==='bolt'){
       const socket=foeReleaseSocket(a,s.id,s.kind),origin={x:a.x+m.dir*socket.x,y:a.y,z:a.z+socket.z};
@@ -1117,7 +1131,8 @@ export class Foes {
   }
   private ritual(a:ActorViewState,m:Attack,tick:number){
     if(m.spec.mechanic?.startsWith('cross-')){
-      startCrossingRite(this.arena,this.fx,a,m,this.enemyHit(a,m),tick,text=>this.breakRite(a,text,m.spec.id));
+      startCrossingRite(this.arena,this.fx,a,m,this.enemyHit(a,m),tick,text=>this.breakRite(a,text,m.spec.id),
+        this.defs.get(a.uid)?.graph?.warrant);
       return;
     }
     if(m.spec.mechanic?.startsWith('night-')){

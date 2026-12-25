@@ -173,6 +173,30 @@
     {
       "path": "src/game/animation/discipline-frames.json",
       "sha256": "03aca323783d12c5947686a16042b94e29eb69e4ed3a7c3531943ff7ee0f16fc"
+    },
+    {
+      "path": "src/game/animation/cross-comb.json",
+      "sha256": "304f8fd371612e1d4179503c0bef535438ad842ce5d1128e4604b70405388259"
+    },
+    {
+      "path": "src/game/animation/cross-pendulum.json",
+      "sha256": "8b97298000df87528d3886b63027de38ded99964ca1a7a7b977852e01a7f4ce9"
+    },
+    {
+      "path": "src/game/animation/cross-keel.json",
+      "sha256": "ae2dba8bfbe998f05c7442a9f569411680d49ff9a3e0ab4c33fe4e1423d7e518"
+    },
+    {
+      "path": "src/game/animation/cross-whiteout.json",
+      "sha256": "f625fc8c06bf0cb139391806fa97d2aeec19cb5bcb91cdb0b6e0c3ff7416172c"
+    },
+    {
+      "path": "src/game/animation/cross-sluice.json",
+      "sha256": "edb5b8b0f22e719be0fa064275f6b95423d9edb3f91f5822fb48245edb6b494a"
+    },
+    {
+      "path": "src/game/animation/cross-masque.json",
+      "sha256": "9b6ff5a1403a60faf5417e9f7cd65bc6e7a23a9affec398493e6dd0ca4489975"
     }
   ],
   "files": [
@@ -271,6 +295,84 @@
       "character": "charger",
       "action": "walk",
       "delivery": "assets/sprites_v2/charger/processed/stream/walk-44387ad52653.webp"
+    },
+    {
+      "key": "actor:cross-comb",
+      "path": "assets/crossings/comb.webp",
+      "consumer": "phaser",
+      "kind": "spritesheet",
+      "bytes": 183966,
+      "sha256": "323fc04bb6736ded287601420194a286f57a9d42cc1f4555cf4702a42e1562a3",
+      "width": 1280,
+      "height": 960,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": 12
+    },
+    {
+      "key": "actor:cross-keel",
+      "path": "assets/crossings/keel.webp",
+      "consumer": "phaser",
+      "kind": "spritesheet",
+      "bytes": 230840,
+      "sha256": "fc0274088c41aed953646b719a641c1b90714599f9b4efbddd55ae802185399c",
+      "width": 1280,
+      "height": 960,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": 12
+    },
+    {
+      "key": "actor:cross-masque",
+      "path": "assets/crossings/masque.webp",
+      "consumer": "phaser",
+      "kind": "spritesheet",
+      "bytes": 211922,
+      "sha256": "2c5e2050b29e195b310e56ad498befbc0d77f0cb0d560ee88d23b14e74af61a7",
+      "width": 1280,
+      "height": 960,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": 12
+    },
+    {
+      "key": "actor:cross-pendulum",
+      "path": "assets/crossings/pendulum.webp",
+      "consumer": "phaser",
+      "kind": "spritesheet",
+      "bytes": 238876,
+      "sha256": "aa0418061e961f3d06d000e5e8bbd07d2692a8cd9bfe1c5c74d11cfa7ae62661",
+      "width": 1280,
+      "height": 960,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": 12
+    },
+    {
+      "key": "actor:cross-sluice",
+      "path": "assets/crossings/sluice.webp",
+      "consumer": "phaser",
+      "kind": "spritesheet",
+      "bytes": 241860,
+      "sha256": "12dac1e1a0ea822771ab345b0b65c353d830bea7be8de1c8617abf9b6672aa35",
+      "width": 1280,
+      "height": 960,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": 12
+    },
+    {
+      "key": "actor:cross-whiteout",
+      "path": "assets/crossings/whiteout.webp",
+      "consumer": "phaser",
+      "kind": "spritesheet",
+      "bytes": 176704,
+      "sha256": "1d92d37ef1ba8ab7d369c8d61d118b3a7a07a9d9bbf26c8e43df7aadfa15a2bd",
+      "width": 1280,
+      "height": 960,
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": 12
     },
     {
       "key": "actor:discipline:assassin",
@@ -3868,6 +3970,17 @@
       "sourceSha256": "8e08175fee27f37fa2e40fbb8b6f762ea69e05442f308fdbef751cae8d024377"
     },
     {
+      "key": "muster:skill:ash_carpet",
+      "path": "assets/muster/art-ash_carpet.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 1664,
+      "sha256": "00fd47e9ded1db788e6790c7eaa26bcdd6ccbb0516934e94f4e2694a96a818f9",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "ee04f09d02533555bd2e25e84ea50e5d2aec32ca4096350d498f19381c436b2c"
+    },
+    {
       "key": "muster:skill:ashen_step",
       "path": "assets/muster/art-ashen_step.webp",
       "consumer": "ui",
@@ -3877,6 +3990,17 @@
       "width": 64,
       "height": 64,
       "sourceSha256": "12fcf817ce725deac0822df528708815a16da1bbec2907de9ca53d593877e03e"
+    },
+    {
+      "key": "muster:skill:bell_counter",
+      "path": "assets/muster/art-bell_counter.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 1464,
+      "sha256": "b3d44810285d0e45ad5ea46501ac531e1e35240b643c078e7d79ce47e46fe58c",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "bdfa39d75653bc96ed581f0bd9e39f2b4cdf9e392a2347d186ed153d6a48e448"
     },
     {
       "key": "muster:skill:cinder_bolt",
@@ -3912,6 +4036,17 @@
       "sourceSha256": "82d05dcae1eed2d61424981b34fea75a52580d483ed8c050dc0934ab717197f8"
     },
     {
+      "key": "muster:skill:deep_well",
+      "path": "assets/muster/art-deep_well.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 1810,
+      "sha256": "fed066ac2deb84bf02494cbec488f07cc1218ec9f59477b6e02d5967687397b8",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "3329fc266110c3482a75a55328b9a0738bc994b36fa962a6333e96a4ab2e70ab"
+    },
+    {
       "key": "muster:skill:ember_hook",
       "path": "assets/muster/art-ember_hook.webp",
       "consumer": "ui",
@@ -3923,6 +4058,39 @@
       "sourceSha256": "c85e1a46b5e8f7a2ce2a2b2a74d3673f0eede02ec4359fb660198cf5358f3061"
     },
     {
+      "key": "muster:skill:ember_lance",
+      "path": "assets/muster/art-ember_lance.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 1618,
+      "sha256": "38e9f9d7a69ee001ed11c877b248ca2dc7e332b010f4bc5d7680fb0651694aec",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "d12e462dc1456bf73f0ac681ee742ff4905eee3c6b4fd560e90265339af57521"
+    },
+    {
+      "key": "muster:skill:ember_memory",
+      "path": "assets/muster/art-ember_memory.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 1784,
+      "sha256": "22778a131f142af594599691d9473a9cbad5c45efd82ad46268a8b5122c08f9a",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "fc239e1ad348936582f904464e9b8b89f3ace43fc69d23add6957d9b5c69c8f8"
+    },
+    {
+      "key": "muster:skill:ember_orb",
+      "path": "assets/muster/art-ember_orb.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 1804,
+      "sha256": "65b68d48f747f09e77620d4b42fdeb532e5dd6f075faf6ae5264fec774506367",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "392d0c5ef5a1d17ea957ea5a1bc489d1e072ed97e0cab459ff6e9a9614312726"
+    },
+    {
       "key": "muster:skill:falling_sun",
       "path": "assets/muster/art-falling_sun.webp",
       "consumer": "ui",
@@ -3932,6 +4100,17 @@
       "width": 64,
       "height": 64,
       "sourceSha256": "3c8909555dc55690a4e06a21991642a40f9be072ee5da3a37d33ecedd62eac8f"
+    },
+    {
+      "key": "muster:skill:frost_storm",
+      "path": "assets/muster/art-frost_storm.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 2086,
+      "sha256": "fab378713fcbcfa28bdb8f35e1acaf43eccb47a898ef237e2197ef1bed1a93a8",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "e72cd9e307ef253a6c7595a36ab8c2afdc1863843812ec99f9e2446f0ddbe275"
     },
     {
       "key": "muster:skill:furnace_bloom",
@@ -3967,6 +4146,17 @@
       "sourceSha256": "ef39ea26d082fea4933f5173d986b29c2560b6347a8891fdc297a1b251e4181b"
     },
     {
+      "key": "muster:skill:grave_dive",
+      "path": "assets/muster/art-grave_dive.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 1552,
+      "sha256": "f119f9991cb999f6ff1892a2c9e11a444ec007811b5f989bdf7d01883391aea0",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "4c51891bebd2ccf1dfe0c9e3c593e39d9315ec1e452b4b60d10d58f7af41629c"
+    },
+    {
       "key": "muster:skill:hearth_pillar",
       "path": "assets/muster/art-hearth_pillar.webp",
       "consumer": "ui",
@@ -3976,6 +4166,17 @@
       "width": 64,
       "height": 64,
       "sourceSha256": "1cdc903d366607023317b3651ae671bd37b7508264220bc377d8b5d5f1be5a66"
+    },
+    {
+      "key": "muster:skill:hoarfrost_ward",
+      "path": "assets/muster/art-hoarfrost_ward.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 2062,
+      "sha256": "eb93735607f000d21f0a93b992ac0f068b78fbdb7a4bff34f684ed8d3fd3b0c2",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "f9a546dc4e3dc02734235b0ade3652251b93f859b3beffcaa2a4a20f8ae38165"
     },
     {
       "key": "muster:skill:ice_mirror",
@@ -4022,6 +4223,83 @@
       "sourceSha256": "2801de03192b36fde5a7ad2b662cdfd4f72a98568aa5af2cff027960ba0b39e7"
     },
     {
+      "key": "muster:skill:last_warmth",
+      "path": "assets/muster/art-last_warmth.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 868,
+      "sha256": "1d088834e9e2dc46bf00da4a8130aeed8d2e46e7f843047775a2bd14ea531351",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "5cab437009a99dff2a05cfac67ae7aaa3e8de3de0b0c6bb8ccacc143cc1878db"
+    },
+    {
+      "key": "muster:skill:living_ember",
+      "path": "assets/muster/art-living_ember.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 1590,
+      "sha256": "646166c8b0d6635fe627368780d5b7053669f3954f58c26878288c54d9bc8d93",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "b45b9301a79f9c49838fdbda8f61e7388fd2fd6297c1001ab3e6edd52ffe9be9"
+    },
+    {
+      "key": "muster:skill:long_breath",
+      "path": "assets/muster/art-long_breath.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 1730,
+      "sha256": "cbed443048f4cdb990447b390cb050a8d76d727867d2e05e534c7698bab04818",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "1ff0cb1d973f5154a0ca57991a7e31410637eb53e999a5fb3e06a9327a47ce56"
+    },
+    {
+      "key": "muster:skill:lucid_rune",
+      "path": "assets/muster/art-lucid_rune.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 1698,
+      "sha256": "4ebf5080aa33c97211c2064ef735a34074dbbbeb0dd7109a9550f7f0b988411f",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "81a0082c0cd43aa794cf4ffd6dee4574449fc442b4e3057e266b01580dc95b46"
+    },
+    {
+      "key": "muster:skill:meridian",
+      "path": "assets/muster/art-meridian.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 1344,
+      "sha256": "faa8a1c34e68bfca6b95efcdc5061fda7ad249081f8713a2df8a1b5bad26e513",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "9ca79b8d7f6f3f0a9674987ea0988c0014a6160b0ab2367d4e2757ca9190ea6e"
+    },
+    {
+      "key": "muster:skill:moon_thrust",
+      "path": "assets/muster/art-moon_thrust.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 1540,
+      "sha256": "ba0fb094b03b1f3e1f1abfc8346eb5c971ccb1cd174e9ef7e50b576f9d0736a3",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "b31c93c634b3c6e41ef8cdb916356ddd864871c06fe2b025e47901a0891db010"
+    },
+    {
+      "key": "muster:skill:moon_tide",
+      "path": "assets/muster/art-moon_tide.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 1350,
+      "sha256": "5fe12b83d09703300cc978c3fb246b3c90b0045441106e3a00fc2c24a64a59db",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "32877471bf19eedf3bce2100f44b893592c75514ff047c42bab17bf81952ea9e"
+    },
+    {
       "key": "muster:skill:needle_rain",
       "path": "assets/muster/art-needle_rain.webp",
       "consumer": "ui",
@@ -4053,6 +4331,17 @@
       "width": 64,
       "height": 64,
       "sourceSha256": "59173b12bc73e9e71b2e7d94b1eb9ba2feee85b20b1c304fd94d9d4f82f68322"
+    },
+    {
+      "key": "muster:skill:orbit_ward",
+      "path": "assets/muster/art-orbit_ward.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 1632,
+      "sha256": "c9eed1f9086a09fe2781895c9cb5a2357faf57fca1295b890c94039ad130bbf1",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "c612eae34cb57df28c8408e7761ac5183d86b3413d3abe8f1a6545abc9cb7a4a"
     },
     {
       "key": "muster:skill:reed_wave",
@@ -4110,6 +4399,17 @@
       "sourceSha256": "e79be981cc31b4b621a3ec18148c25e1fe2855a9c691db3a0a9402b8f3085253"
     },
     {
+      "key": "muster:skill:shore_break",
+      "path": "assets/muster/art-shore_break.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 2016,
+      "sha256": "40ce5ba23f587a59f86289f72706de4b04694004aa63062768220455d251ac35",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "f9c009b818a06e4f8008f311f26f2b90ca3562f9786adb371879d0205c684ec9"
+    },
+    {
       "key": "muster:skill:silent_wheel",
       "path": "assets/muster/art-silent_wheel.webp",
       "consumer": "ui",
@@ -4132,6 +4432,28 @@
       "sourceSha256": "02037fa479364d41a96d0b1b0360fa2234fb7dd2c60daedd3990657c024699e9"
     },
     {
+      "key": "muster:skill:sky_pin",
+      "path": "assets/muster/art-sky_pin.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 1752,
+      "sha256": "40d13b02f7b36f31f108b4a742dad9057c87d1297e0dd1f2bef784f1aa89e91f",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "2fb5b798cc067fc5e4824dc554acf8f9bab3010c77e42fe38f81602dc6fa1572"
+    },
+    {
+      "key": "muster:skill:slipstream",
+      "path": "assets/muster/art-slipstream.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 1858,
+      "sha256": "93f7dc1bbfd432813d4cbfd66b231f7800da494ec2fbece7bb732bebe4b44ee5",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "a054336bce62581a8087f70d7c6a06013f7e1293b27d11f040b2573251de6d5d"
+    },
+    {
       "key": "muster:skill:spark_chain",
       "path": "assets/muster/art-spark_chain.webp",
       "consumer": "ui",
@@ -4143,6 +4465,50 @@
       "sourceSha256": "6a88e92085f861d56e603bf5283fb713cb4bb35464daec62a2ce7bbcd864f150"
     },
     {
+      "key": "muster:skill:star_cage",
+      "path": "assets/muster/art-star_cage.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 1524,
+      "sha256": "beefbab883edf9745111114933e67edb9ec6b27a0c0aa3c46f56f5c87be82318",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "835fba2eee9bf34990a9301946d73e302ac861602fd4cc9e229931d697babccd"
+    },
+    {
+      "key": "muster:skill:stillwinter",
+      "path": "assets/muster/art-stillwinter.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 2154,
+      "sha256": "7474efd604f3c2adc88345ae4d0190705c1982c4d97eb183ad19f0b664ef80b1",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "df829f1a2054aa4d5138e53858582023aac3ed409e4115635221eef52b2f1b20"
+    },
+    {
+      "key": "muster:skill:storm_cadence",
+      "path": "assets/muster/art-storm_cadence.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 1730,
+      "sha256": "9aa24eb94e7baad40e7a760ad12e2ab6ce9e0ccc41d027e7fcaabd32e1d7516e",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "dc65d7991d59957b93a5a2eca80ff591d97055402b690ed7acfe371b392496d5"
+    },
+    {
+      "key": "muster:skill:storm_lance",
+      "path": "assets/muster/art-storm_lance.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 1364,
+      "sha256": "70526eef46fb34ffa4f68584070bff06400237aaea861f6c0c0a880c1eebae69",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "2138b82222586fc3d2b6da0b48ddb6faa84acba6630cb04bca213a891b8c7025"
+    },
+    {
       "key": "muster:skill:storm_step",
       "path": "assets/muster/art-storm_step.webp",
       "consumer": "ui",
@@ -4152,6 +4518,17 @@
       "width": 64,
       "height": 64,
       "sourceSha256": "c1f5405733b86017a463e5093cae39574c8598c10a0c97dda7ab10337ff45def"
+    },
+    {
+      "key": "muster:skill:sun_fall",
+      "path": "assets/muster/art-sun_fall.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 1874,
+      "sha256": "414e84d12a81db79481dfde68cae41ee59b4d83d22903ba345c3a365ef8de4ff",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "9a810a17f433229fdab4f3a76c9e4c2cfc3ef75de32dd2cb240077865cb8d093"
     },
     {
       "key": "muster:skill:sun_needle",
@@ -4185,6 +4562,50 @@
       "width": 64,
       "height": 64,
       "sourceSha256": "384d187e4a0cd1439653d2de0b9335e46437445d1cb5a1f66fd02c83edea64df"
+    },
+    {
+      "key": "muster:skill:sword_comet",
+      "path": "assets/muster/art-sword_comet.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 1476,
+      "sha256": "d0d494d38a6067379a878f8989bf63f82b028df7000942fab6de4136a3547c07",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "623c4d0809385fde91a9c115c812d442d32e99262bc1d0d9551b069521a70ddd"
+    },
+    {
+      "key": "muster:skill:sword_recall",
+      "path": "assets/muster/art-sword_recall.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 1424,
+      "sha256": "85726a01b7b59d4bfc26559d5310e30b231a4b6e0b0f93d55e5f706320013188",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "7514cf33ef01ee8143810a027753b8add14c6d2cfbf2544933cbe28189c628ae"
+    },
+    {
+      "key": "muster:skill:thunder_ring",
+      "path": "assets/muster/art-thunder_ring.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 2022,
+      "sha256": "2a3fac5a49b2699d5cf7d35325882cfa1dc1d9384249dbd96951378e9c5f2d76",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "c0a56a80678b5f124b1d109f99ec9ac3c0f2388e881d7ad7a360d790509656f5"
+    },
+    {
+      "key": "muster:skill:winding_breath",
+      "path": "assets/muster/art-winding_breath.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 1560,
+      "sha256": "3fc038291c98fba855289920b3776ffac9bc432a58b5117af737d67ff64ddfa1",
+      "width": 64,
+      "height": 64,
+      "sourceSha256": "1a2d4d28c8968025fbe854603bb29fb671059c3dc0f6bfc6c570f089cee7785f"
     },
     {
       "key": "muster:skill:winter_well",

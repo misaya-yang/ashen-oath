@@ -1626,7 +1626,7 @@ export class CombatEffects{
     }
     for(const enemy of frame.enemies){
       if(this.settings.effects&&enemy.boss&&enemy.definitionId?.startsWith('frontier_cross_'))
-        crossingMantle(this.ground,enemy,actorGeometry(this.scene,enemy.uid),frame.time,this.settings.reducedFlash);
+        crossingMantle(this.ground,enemy,actorGeometry(this.scene,enemy.uid),frame.time,this.settings.reducedFlash,this.ink,frame.projectiles);
       const dye=enemy.boss&&bossDyes[enemy.definitionId];
       if(dye&&dye.night)mantle(this.ground,dye,enemy,actorGeometry(this.scene,enemy.uid),frame.time,
         this.settings.effects,this.settings.reducedFlash);

@@ -189,8 +189,9 @@ export class BossPhaseArt{
   else{this.wordAge=Infinity;this.wordActor='';}
   if(this.wordAge>=0&&this.wordAge<FIELD_WORD_SECONDS){
    const h=actorGeometry(this.scene,'player');
-   this.voice.paint(cue.line,{head:geo?.head??{x,y:y-body(boss).height},foot:{x,y}},
-    h?.head?{head:h.head,foot:{x:h.footX,y:h.footY}}:undefined,wordAlpha(this.wordAge));
+   const protectStance=boss.definitionId.startsWith('frontier_cross_');
+   this.voice.paint(cue.line,{head:geo?.head??{x,y:y-body(boss).height},foot:{x,y},protectStance},
+    h?.head?{head:h.head,foot:{x:h.footX,y:h.footY},protectStance}:undefined,wordAlpha(this.wordAge));
   }else this.voice.hide();
   if(!active||e<.35||e>=1.50){this.ink?.setVisible(false);return;}
   const u=bound((e-.35)/.82),appear=smooth((e-.35)/.075);

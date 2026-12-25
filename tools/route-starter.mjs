@@ -10,7 +10,7 @@ export async function routeStarter(load){
  // lamp charm + previous guaranteed first-clear armour/jewellery in chapter order.
  // The smith's +10 weapon is bought ONLY once prior quest reward money covers it.
  // Starter sensitivity uses the M12 starting bar/gear on all seven classes.
- return function begin(d,job,diff,{crossing=false,gear='route'}={}){
+ return function begin(d,job,diff,{crossing=false,gear='route',clears=0}={}){
   const cls=PROFESSIONS[job]?.baseClass??job;
   const c=gear==='route'?Campaign.newPrologueGame(cls,diff,null,PROFESSIONS[job]?job:undefined):Campaign.newGame(cls,diff,null);
   if(gear==='route')assert(c.completePrologueRescue(!!crossing||d.chapter>1));
@@ -30,6 +30,7 @@ export async function routeStarter(load){
   }
   if(crossing){
    c.state.clears[d.parent]=1;
+   if(clears)c.state.clears[d.id]=clears;
    assert(c.travelTown(d.town));
   }else c.state.quests[d.mission]='active';
   assert(c.enterDungeon(d.id,diff));

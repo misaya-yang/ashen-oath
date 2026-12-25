@@ -1,6 +1,7 @@
 import type {Crossing,CrossingSlug} from '../data/crossings';
-import {GEAR_SETS,GEAR_SLOTS,GEAR_SLOT_CONFIG,type GearSlot} from '../data/gearConfig';
+import {GEAR_SETS,GEAR_SLOTS,GEAR_SLOT_CONFIG,GEAR_STAT_LABELS,type GearSlot} from '../data/gearConfig';
 import {forgeCost,hasForgeMark} from '../domain/crossingForge';
+import {quarryLines} from '../domain/quarry';
 import {freeLootSpace} from '../domain/gear';
 import type {CampaignState} from '../domain/types';
 import type {Difficulty} from '../shared/types';
@@ -43,7 +44,7 @@ export function CrossingBrief({site,state,difficulty,owned}:{
   <div className="forge-quarry" aria-live="polite">
    <FurnaceSigil site={site}/>
    <div><b>{set.name}套装 · {explore?'稀有':'史诗'}以上 × 1</b>
-    <small>{explore?'探索不获炉印 · 标准以上可点亮':held?'本地炉印已亮 · 每地只存一枚':'通关点亮本地炉印'}{difficulty==='standard'?' · 挑战下路另得猎印':''}</small>
+    <small>{explore?'探索不获炉印 · 标准以上可点亮':held?'持印再战 · 挑战胜利可用炉心余温':'通关点亮本地炉印'}{difficulty==='standard'?' · 挑战下路另得猎印':''}</small>
    </div>
   </div>
   {freeLootSpace(state.gear)<=0&&<p className="atlas-gate">行囊与溢出箱已满，额外遗物会自动分解。</p>}
@@ -65,6 +66,8 @@ export function CrossingBrief({site,state,difficulty,owned}:{
    <p>四件 · {set.trait4}</p>
   </div>
   <div className="mission-note">
+   <p>持印重刷挑战 · 按守将掉落部位，给史诗或神话淬胚，或刻入{quarryLines[site.slug].map(k=>GEAR_STAT_LABELS[k]).join('、')}之一。追令提升余温，破解仪式可补一档。</p>
+   {difficulty==='challenge'&&state.clears[site.id]>0&&<p>守将受压会反击。被反击或余印击伤，4 秒内无法吸血，仍可饮药。</p>}
    <small>全图 {site.rooms.length} 间 · 换一条路，可见另一段结局</small>
    <p>回城打开「套装与精炼」的三印转套。以{set.name}为主印，另选两地炉印，可将史诗或神话遗物转为{set.name}套装，保留部位、强化和词条。</p>
    <small>另需铭尘 {forgeCost.dust} · 余烬核心 {forgeCost.cores} · 烬魂 {forgeCost.runes}</small>

@@ -230,7 +230,7 @@ export function preloadCombatActors(scene:Phaser.Scene,job:ClassId,enemies:reado
     if(VAULT_FOE_IDS.has(d.visualId)||d.visualId==='votive')keep.add(VAULT_ACTORS);
     if(VAULT_BOSS_IDS.has(d.visualId))keep.add(VAULT_BOSS_POSES);
     if(VAULT_SPECIALIST_IDS.has(d.visualId))keep.add(VAULT_ENEMY_ROLES);
-    if(paint?.startsWith('actor:officer-')&&!d.id.startsWith('frontier_cross_'))keep.add('prop:night-seals');
+    if(paint?.startsWith('actor:officer-'))keep.add('prop:night-seals');
     if(paint)keep.add(paint);
     else if(d.visualId.startsWith('actor:'))keep.add(d.visualId);
     else if(native&&rigSheets[native]){addRig(scene,keep,native);addCurated(keep,native);}

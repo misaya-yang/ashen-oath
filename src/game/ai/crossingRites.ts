@@ -7,8 +7,34 @@ type Cast={spec:EnemyAttackSpec;dir:Direction;target:Vec3;start:Vec3;active:bool
 type Circle=Pick<ZoneViewState,'x'|'y'|'radius'|'depth'>;
 const inside=(point:Place,z:Circle)=>Math.hypot((point.x-z.x)/z.radius,(point.y-z.y)/z.depth)<=1;
 
+// The two warrant silhouettes use the same measured ellipse for the actual
+// hit, the coloured floor and the final warning. The lock can never retarget.
+export function returnWarrant(arena:Arena,fx:Effects,owner:ActorViewState,warrant:'first'|'last',
+    origin:Place,move:string,power:number,tick=0,retired?:()=>boolean){
+  const p=arena.player,along=warrant==='first';
+  const at={x:origin.x,y:origin.y,radius:along?188:69,depth:along?44:115};
+  if(p.dead||p.statuses.stealth>0||!inside(p,at))return false;
+  const delay=.94+tick;
+  const cancel=()=>owner.dead||p.dead||owner.statuses.bossCollapse>0||owner.statuses.bossTransition>0||!!retired?.();
+  const print=fx.zone({owner,kind:'ritual-circle',move,...at,element:'arcane',dir:owner.dir,color:owner.color,
+    warningContact:'danger',delay,duration:delay+.14,cancel,pulse:()=>{
+      if(cancel()||p.z>=39||!inside(p,at))return;
+      const before=p.hp;
+      arena.hit(p,{attacker:owner,move,dir:owner.dir,element:'arcane',amount:Math.round(power),
+        parryable:false,knock:61,poise:7});
+      if(p.hp<before&&!p.dead){
+        p.statuses.ashSeal=Math.max(p.statuses.ashSeal||0,4);
+        arena.emit('message',{...foot(p),actorId:p.uid,kind:'ash-seal',text:'余印封烬 · 4 秒禁吸血，仍可饮药'});
+      }
+    }});
+  print.groundContactAxes={x:at.radius,y:at.depth};
+  arena.emit('message',{...foot(owner),actorId:owner.uid,moveId:move,kind:'ritual-hint',
+    text:along?'先斩追令 · 上下移或起跳':'末斩追令 · 左右移或起跳'});
+  return true;
+}
+
 export function startCrossingRite(arena:Arena,fx:Effects,owner:ActorViewState,m:Cast,
-    hit:Hit,tick:number,win:(message:string)=>void){
+    hit:Hit,tick:number,win:(message:string)=>void,warrant?:'first'|'last'){
   const p=arena.player,{target,dir,spec:s}=m;
   const broken=s.mechanic!.endsWith('-broken');
   const kind=s.mechanic!.slice(6).replace(/-broken$/,'');
@@ -38,6 +64,13 @@ export function startCrossingRite(arena:Arena,fx:Effects,owner:ActorViewState,m:
     return zone.warningRefuges[0];
   };
   const arrive=(z:ZoneViewState)=>p.z<=1&&inside(p,z);
+  // An unsolved rematch leaves one last imprint DURING recovery. It locks
+  // once, can be jumped or sidestepped, and is extinguished on poise break.
+  // Finishing the puzzle keeps its full normal reward and clears this risk.
+  const finish=(solved:boolean,message:string)=>{
+    if(solved){win(message);return;}
+    if(warrant&&!cancel())returnWarrant(arena,fx,owner,warrant,p,s.id+'-warrant',hit.amount*.77,tick,cancel);
+  };
   switch(kind){
     case 'comb':{
       // The second seal changes lanes. A missed first step is not recoverable.
@@ -48,7 +81,7 @@ export function startCrossingRite(arena:Arena,fx:Effects,owner:ActorViewState,m:
           const lit=arrive(wax);
           if(!inside(p,wax)&&inside(p,hive))strike(.78);
           if(last){
-            if(lit&&kept)win('蜜蜡封针 · 金琥折翅');
+            finish(lit&&kept,'蜜蜡封针 · 金琥折翅');
           }else{
             tell(lit?'头印已收 · 转入第二枚蜜印':'蜂群未散 · 避开第二蜇');
             gather(true,next,lit);
@@ -74,7 +107,7 @@ export function startCrossingRite(arena:Arena,fx:Effects,owner:ActorViewState,m:
             if(!broken&&!back){
               tell('钟摆折回 · 再跳一次');
               swing(true,next,jumped);
-            }else if(kept&&jumped)win('铜索反绞 · 迟枢停摆');
+            }else finish(kept&&jumped,'铜索反绞 · 迟枢停摆');
           }});
       };
       tell(broken?'配重已拆 · 跳过铜索':'留在索上 · 起跳避开往返钟摆');
@@ -89,7 +122,7 @@ export function startCrossingRite(arena:Arena,fx:Effects,owner:ActorViewState,m:
         const aboard=arrive(hull);
         if(!inside(p,hull)&&inside(p,tide))strike(.8);
         if(broken){
-          if(aboard)win('船底触礁 · 锈桅失足');
+          finish(aboard,'船底触礁 · 锈桅失足');
           return;
         }
         tell('退潮 · 紧跟船心');
@@ -98,7 +131,7 @@ export function startCrossingRite(arena:Arena,fx:Effects,owner:ActorViewState,m:
         });
         const surf=circle(prow,228,next,false,surf=>{
           if(!inside(p,raft)&&inside(p,surf))strike(.89);
-          else if(aboard&&arrive(raft))win('退潮搁浅 · 锈桅失足');
+          finish(aboard&&arrive(raft),'退潮搁浅 · 锈桅失足');
         });
         const hole=shelter(surf,raft);
       });
@@ -123,9 +156,9 @@ export function startCrossingRite(arena:Arena,fx:Effects,owner:ActorViewState,m:
       };
       const reveal=.48;
       const blizzard=circle(target,229,first,false,snow=>{
-        if(!banner||!inside(p,banner)){if(inside(p,snow))strike();return;}
+        if((!banner||!inside(p,banner))&&inside(p,snow))strike();
         const held=deadline-enteredAt;
-        if(held>=.34&&p.z<=1)win('真旗不倒 · 飞矢反指寒翎');
+        finish(!!banner&&inside(p,banner)&&held>=.34&&p.z<=1,'真旗不倒 · 飞矢反指寒翎');
       },u=>{
         if(!banner&&u*first>=reveal){
           tell('真旗已现 · 站稳一瞬');
@@ -145,7 +178,7 @@ export function startCrossingRite(arena:Arena,fx:Effects,owner:ActorViewState,m:
       // still lands at its advertised time, regardless of when that happened.
       const pour=(delay:number)=>circle(m.start,186,delay,false,spill=>{
         if(inside(p,spill))strike();
-        else if(cracked)win('铜钱反噬 · 烫印脱手');
+        finish(!inside(p,spill)&&cracked,'铜钱反噬 · 烫印脱手');
       });
       circle(target,104,first,false,mould=>{
         if(inside(p,mould))strike(.85);
@@ -166,7 +199,7 @@ export function startCrossingRite(arena:Arena,fx:Effects,owner:ActorViewState,m:
       const mirror=broken?undefined:circle({x:target.x+126*toward,y:target.y},65,latch,true,undefined,undefined,()=>locked);
       const shadow=circle(target,122,first,false,echo=>{
         if(inside(p,echo))strike(1.04);
-        else if(caught)win('人影离台 · 迟幕失声');
+        finish(!inside(p,echo)&&caught,'人影离台 · 迟幕失声');
       },u=>{
         if(locked)return;
         if(!(p.statuses.stealth>0)){shadow.x=p.x;shadow.y=p.y;}

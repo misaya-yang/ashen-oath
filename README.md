@@ -6,6 +6,12 @@ Choose from seven fighting styles in this Chinese-language, side-scrolling actio
 
 [Play online · 在线试玩 (Cloudflare Pages)](https://ashen-oath-ae3.pages.dev/)
 
+## V7.4 · 六地守将与炉心余温
+
+六地炉纹远征的守将有了各自的身体和招式动作。持当地炉印回到挑战难度，留意首波追令和守将二阶段的破解时机。通关后可以用炉心余温改善战利品，也能把这次机会留给背包里同部位的旧装备。离开结算前记得选好。
+
+[守将动作前后对照与七职实玩](design/playtest/v7/V7.4/REPORT.md) · [仓库导航与回归检查](docs/qa/experience.md)
+
 ## V7.3 · 炉纹远征与合契
 
 [仓库导航与回归检查](docs/qa/experience.md) · [逐帧对比与实测结果](design/playtest/v7/V7.3/REPORT.md) · [交接](docs/v7/HANDOFF-v7.md)

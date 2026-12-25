@@ -395,7 +395,8 @@ export function HUD({view,nativeCombat=false,storyAbove=false,touchInput=false}:
  const assistTier=s.assistJob?companionBondTier(s,s.assistJob):undefined;
  const statusBadges:readonly StatusBadge[]=(view.combat?.statusBadges??[]).slice(0,4);
  const lastRx=battle&&view.combat?.lastReaction&&view.combat.time-view.combat.lastReaction.time<=0.85&&view.combat.time-view.combat.lastReaction.time>=-0.05?view.combat.lastReaction:null;
- return <div className="hud" data-dialogue={!!view.storyStage||!!view.panels.length||undefined} data-battle={battle||undefined} data-assist-tier={assistTier} data-exits={roomClear&&!!r?.exits.length||undefined} data-low-health={low||undefined} data-soft-flash={s.settings.reducedFlash||undefined}>
+ return <div className="hud" data-dialogue={!!view.storyStage||!!view.panels.length||undefined} data-battle={battle||undefined} data-assist-tier={assistTier} data-exits={roomClear&&!!r?.exits.length||undefined} data-low-health={low||undefined} data-soft-flash={s.settings.reducedFlash||undefined}
+  data-hunt-room={!!mark||undefined}>
   {townGuide&&<HomecomingCall view={view} above={storyAbove}/>}
   {low&&<div className="danger-vignette" aria-label="生命低于四分之一"/>}
   {battle&&view.combat&&!boss&&<TargetReadout combat={view.combat}/>}

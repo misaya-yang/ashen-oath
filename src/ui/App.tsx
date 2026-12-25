@@ -2,6 +2,7 @@ import {createPortal} from 'react-dom';
 import {Component,lazy,Suspense,useEffect,useRef,useState,useSyncExternalStore,type CSSProperties,type ReactNode} from 'react';
 import {runtime} from '../game/Runtime';
 import {SceneTransfer} from './SceneTransfer';
+import {prepareBattlePaint} from './battlePaint';
 import {firstJourney} from '../game/deferredEntry';
 const PhaserHost=lazy(()=>import('../game/PhaserHost').then(m=>({default:m.PhaserHost})));
 const Title=lazy(()=>import('./Title').then(m=>({default:m.Title})));
@@ -36,6 +37,8 @@ export function App(){const view=useSyncExternalStore(runtime.subscribe,runtime.
  useEffect(()=>{const media=window.matchMedia('(pointer:coarse)');const refresh=()=>setCoarse(media.matches);
   refresh();media.addEventListener('change',refresh);return ()=>media.removeEventListener('change',refresh);},[]);
  useEffect(()=>{const observer=new ResizeObserver(entries=>setScale(entries[0].contentRect.width/1280));if(stage.current)observer.observe(stage.current);return ()=>observer.disconnect();},[]);
+ const activePath=view.campaign?.profession??view.campaign?.classId;
+ useEffect(()=>{if(activePath)void prepareBattlePaint(activePath);},[activePath]);
  const engineStarted=useSyncExternalStore(firstJourney.subscribe,firstJourney.started);
  // Begin the first HUD download alongside Phaser, once the player commits to
  // a destination. Otherwise the first room can be live before its controls.

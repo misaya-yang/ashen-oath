@@ -1,5 +1,6 @@
+import {prepareBattlePaint} from './battlePaint';
 import {company} from '../data/company';
-import {useId,useState,type CSSProperties,type KeyboardEvent,type Ref} from 'react';
+import {useEffect,useId,useState,type CSSProperties,type KeyboardEvent,type Ref} from 'react';
 import {firstOath,auxiliaryStart} from '../data/auxiliaryArts';
 import {quickControls,quickSlots} from './quickSlots';
 import {content} from '../data/content';
@@ -138,6 +139,7 @@ export function JourneyPaths({entry,selected,practice,native,first,onSelect}:{
 }){
  const [preview,show]=useState<PathId>('swordsman');
  const chosen=practice?preview:selected;
+ useEffect(()=>{void prepareBattlePaint(chosen);},[chosen]);
  return <div className="journey-loadout">
   {practice&&native&&<label className="muster-preview-choice">招式预览
    <select value={chosen} onChange={event=>show(event.target.value as PathId)}>
