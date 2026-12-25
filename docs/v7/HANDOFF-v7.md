@@ -1,5 +1,14 @@
 # Ashen Oath V7 交付交接与下一阶段开发基线（HANDOFF-v7）
 
+## V7.2 接手入口
+
+- [本轮报告](../../design/playtest/v7/V7.2/REPORT.md) 与 [仓库导航和防回退检查](../qa/experience.md)。下文 V7-M1 至 M5 的测试量与调色图说明保留为历史记录。
+- 战斗判定和表现分别查 `duelCounters.ts`、`BossMoveGraph.ts`、`Foes.ts`、`CompanyRhythm.ts`、`EliteEscort.ts`、`stride.ts`、`playerStroke.ts`、`forecastInk.ts` 和 `BiomeTellInk.ts`。机关注入、元素反应、誓约分别由 V7.1 拆出的三个战斗模块负责。
+- 剧场和回城联动查 `v7BondScenes.ts`、`v7Narrative.ts`、`townVisit.ts` 与 `Runtime.ts`。心结以实际回访写回。保留自由回城，不自动交任务。
+- `npm run verify` 复核代码。正式出包使用 `npm run release:pages -- /绝对路径/新目录`。第六节的 stage-pages 仍可用于开发对照。只有带版本回执、源码与远端一致、实机复核完成的成品才作为正式交付。
+
+## 历史基线
+
 > **当前基线**：完整 V7-M1 ~ V7-M5 发布快照。开发阶段 V6 基线为 `eb7d6af`；仓库历史已重新初始化，不再保留旧提交引用。
 > **设计依据**：[docs/v7/PRD-v7-master.md](PRD-v7-master.md) · [01 叙事与活态 NPC](01-narrative-and-living-npcs.md) · [02 玩法与构筑多样性](02-gameplay-and-diversity.md) · [03 UI/美术与表现](03-ui-art-and-presentation.md) · [04 路线图与验收门禁](04-roadmap-and-acceptance.md)
 

@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState,type PointerEvent} from 'react';
 import {combatBalance} from '../data/combatBalance';
 import {runtime,type UiState} from '../game/Runtime';
+import {skillUnlockProfile} from '../domain/skillUnlock';
 import {CombatHotbar} from './CombatHotbar';
 import {TouchJoystick} from './TouchJoystick';
 import {executionTarget} from '../game/combat/execution';
@@ -51,25 +52,27 @@ export function TouchControls({view}:{view:UiState}){
  const hiddenLink=!drawer&&links?.activeFollowSkillIds?.length
   ?[...runtime.combat?.auxiliaryArts??[],runtime.combat?.freeArt].find(art=>art&&followReady(links,art.id)):undefined;
  const player=view.combat?.player,execute=player&&executionTarget(player,view.combat!.enemies);
+ const unlock=skillUnlockProfile(view.campaign,view.training||view.scene==='Training');
+ const menu=unlock.auxiliaryUnlocked?'副栏':'菜单';
  const close=()=>{setDrawer(false);handle.current?.focus({preventScroll:true});};
- return <div className="touch-controls v6-touch" data-drawer={drawer?'open':'closed'}>
-   {!dismissed&&<aside className="v6-turn-tip"><span>↺　横屏体验更佳</span><button type="button" aria-label="关闭横屏提示"
+ return <div className="touch-controls v6-touch" data-drawer={drawer?'open':'closed'} data-unlock-stage={unlock.stage}>
+   {!dismissed&&(view.scene==='Training'||view.scene==='Dungeon'&&!view.combat?.enemies.some(e=>e.boss&&!e.dead))&&<aside className="v6-turn-tip"><span>↺　横屏体验更佳</span><button type="button" aria-label="关闭横屏提示"
       onClick={()=>{setDismissed(true);try{sessionStorage.setItem(hintKey,'yes');}catch{/* Ephemeral storage is optional. */}}}>×</button></aside>}
    <TouchJoystick/>
    <div className="v6-actions" role="group" aria-label="身法与攻击">
     <Key code="TouchJump" core="jump" label={view.groundLesson==='chase'?'跳追':'跳跃'}/>
     <Key code="TouchDodge" core="dodge" label="闪避" classLink={followReady(links,'dodge')} soft={view.campaign?.settings.reducedFlash} recovering={(player?.cooldowns.dodge??0)>0||(player?.stamina??0)<combatBalance.defense.dodgeCost}/>
-    <Key code="TouchParry" core="parry" label="招架" recovering={(player?.cooldowns.parry??0)>0||(player?.stamina??0)<combatBalance.defense.parryCost}/>
+    {unlock.parryHintShown&&<Key code="TouchParry" core="parry" label="招架" recovering={(player?.cooldowns.parry??0)>0||(player?.stamina??0)<combatBalance.defense.parryCost}/>}
     <Key code="TouchLight" core="light" className="v6-attack" label="轻击 / 按住蓄力" face="轻击"/>
    </div>
    {(view.interaction||execute)&&<div className="v6-interact"><Key code="TouchInteract" label={execute?'处决':'交互'} face={execute?'处决':view.interaction?.name}/></div>}
    <TouchForks view={view}/>
    <CombatHotbar view={view} touch drawer={drawer} onCloseDrawer={close}/>
    <button className="v6-drawer-toggle" ref={handle} type="button" aria-expanded={drawer} aria-controls="touch-arts-drawer"
-    aria-label={drawer?'收起副栏':'展开副栏'} data-follow-drawer={hiddenLink?.id} aria-description={hiddenLink?'可用连携：副栏 → '+hiddenLink.name:undefined} onPointerDown={e=>{if(!gesture.current&&e.button===0){swiped.current=false;e.currentTarget.setPointerCapture(e.pointerId);gesture.current={id:e.pointerId,y:e.clientY,opened:false};}}}
+    aria-label={(drawer?'收起':'展开')+menu} data-follow-drawer={hiddenLink?.id} aria-description={hiddenLink?'可用连携：副栏 → '+hiddenLink.name:undefined} onPointerDown={e=>{if(!gesture.current&&e.button===0){swiped.current=false;e.currentTarget.setPointerCapture(e.pointerId);gesture.current={id:e.pointerId,y:e.clientY,opened:false};}}}
     onPointerMove={e=>{const g=gesture.current;if(g?.id===e.pointerId&&g.y-e.clientY>=20&&!g.opened){g.opened=true;swiped.current=true;setDrawer(true);}}}
     onPointerCancel={()=>{gesture.current=null;swiped.current=false;}} onClick={e=>{if(e.detail===0||!swiped.current)setDrawer(v=>!v);swiped.current=false;}}
     onLostPointerCapture={()=>{gesture.current=null;}} onPointerUp={e=>{if(gesture.current?.id===e.pointerId)gesture.current=null;}}
-    >{drawer?'收起':hiddenLink?'副栏·连携':'副栏'} <span aria-hidden="true">{drawer?'⌄':'⌃'}</span></button>
+    >{drawer?'收起':hiddenLink?'副栏·连携':menu} <span aria-hidden="true">{drawer?'⌄':'⌃'}</span></button>
  </div>;
 }

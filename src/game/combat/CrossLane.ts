@@ -29,6 +29,13 @@ export class CrossLane {
    if(!mark)return;
    this.armed=mark;this.armedAt=time;p.statuses.crossReady=.72;this.distance=0;
  }
+ /** The short window belongs to one body, even in a crowded pack. */
+ target(p:ActorViewState){
+   const mark=this.armed;
+   if(!mark||mark.dead||mark.invulnerable>0||mark.statuses.routed||p.dead||
+      !(p.statuses.crossReady>0)||Math.abs(mark.y-p.y)>36)return;
+   return mark.uid;
+ }
  confirm(p:ActorViewState,e:ActorViewState,a:Action){
    if(this.struck.has(a)||!p.statuses.crossReady||this.armed!==e||a.startedAt<this.armedAt||
       Math.abs(e.y-p.y)>36||a.spell?.ultimate)return false;

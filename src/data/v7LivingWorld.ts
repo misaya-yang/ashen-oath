@@ -1,5 +1,6 @@
 import type {PathId} from './advancedArts';
 import {company} from './company';
+import {districtDesk} from './districtDesks';
 import {sanctuaryWeather} from './townLife';
 import type {CoreTownNpcId} from './v7NarrativeCore';
 import type {CampaignState} from '../domain/types';
@@ -171,7 +172,7 @@ export const CORE_NPC_BONDS: Record<CoreTownNpcId, CoreNpcBondDef> = {
         stage: 4,
         title: '无王长桌',
         summary: '璃灯卸下千年防备，愿与你同赴长桌、分灯予两岸，解锁满阶单槽叮嘱「长明余温」。',
-        hint: '在第五幕对质后继续深化心意，解锁单槽叮嘱「长明余温」。',
+        hint: '灯火对质后，与璃灯翻看值夜簿的背面。',
       },
     ],
   },
@@ -205,7 +206,7 @@ export const CORE_NPC_BONDS: Record<CoreTownNpcId, CoreNpcBondDef> = {
         stage: 4,
         title: '停炉之钟',
         summary: '炉口钟声一响，索恩赠出不刻王印的良铁，解锁满阶单槽叮嘱「余火淬刃」。',
-        hint: '推进至第五幕日核冶场并达到满阶心结，解锁「余火淬刃」。',
+        hint: '击败索拉后回守火庭，找索恩看门上的刻痕。',
       },
     ],
   },
@@ -239,7 +240,7 @@ export const CORE_NPC_BONDS: Record<CoreTownNpcId, CoreNpcBondDef> = {
         stage: 4,
         title: '断剑终式',
         summary: '心魔既散，白鸦重握断剑授以「听风」心法，解锁满阶单槽叮嘱。',
-        hint: '提升与白鸦的心意至满阶，解锁单槽叮嘱「听风」。',
+        hint: '霜王归旗后，回守火庭陪白鸦敲钟。',
       },
     ],
   },
@@ -261,7 +262,7 @@ export const CORE_NPC_BONDS: Record<CoreTownNpcId, CoreNpcBondDef> = {
         stage: 2,
         title: '焦痕木牌',
         summary: '阿兰将一块焦痕面包木牌托付予你，请你带去倒月潮井交给潮汐孀后·弥娅。',
-        hint: '携焦痕木牌踏入第三幕沉月水都直面弥娅。',
+        hint: '在第三幕见到弥娅之前，先回守火庭找阿兰取木牌。',
       },
       {
         stage: 3,
@@ -273,7 +274,7 @@ export const CORE_NPC_BONDS: Record<CoreTownNpcId, CoreNpcBondDef> = {
         stage: 4,
         title: '生者名录',
         summary: '阿兰合上亡者旧册、改写生者新录，解锁满阶单槽叮嘱「记名」。',
-        hint: '在第三幕后继续与阿兰同行并满阶心意，解锁「记名」。',
+        hint: '第三幕立誓后回守火庭找阿兰，尝一张麦饼。',
       },
     ],
   },
@@ -307,7 +308,7 @@ export const CORE_NPC_BONDS: Record<CoreTownNpcId, CoreNpcBondDef> = {
         stage: 4,
         title: '提灯向导',
         summary: '七盏窗灯全亮，小禾成长为守火庭与灰港的提灯向导，解锁满阶单槽叮嘱「窗灯引路」。',
-        hint: '点亮第七窗灯并提升小禾心意至满阶，解锁「窗灯引路」。',
+        hint: '点亮第七扇窗，打完钟墓城后回守火庭找小禾。',
       },
     ],
   },
@@ -434,12 +435,12 @@ function bossDeathReaction(npcId: string, killer: string): readonly string[] | n
 function oathReaction(npcId: string, lastOath: string): readonly string[] | null {
   switch (lastOath) {
     case 'act1_lamp:shelter':
-      if (npcId === 'keeper') return ['你把第七盏灯护在了屋檐下。今夜风再急，门廊也不会灭了。'];
+      if (npcId === 'keeper') return ['炭工都进门了。我拆了两张旧桌子，够添几条睡人的长凳。'];
       if (npcId === 'xiaohe') return ['我不乱跑啦，就守在门口替晚归的人挑灯芯！'];
       break;
     case 'act1_lamp:open_road':
       if (npcId === 'xiaohe') return ['白布我已经系在最高那根树杈上了！灰港那边的人一定看得见！'];
-      if (npcId === 'keeper') return ['把路标挂到灰潮里去……你比上一轮更敢赌，也更不肯只守一隅。'];
+      if (npcId === 'keeper') return ['把路标挂到灰潮里去……你真舍得拿自家门廊去赌。'];
       if (npcId === 'scribe') return ['林口飘起白布那刻，码头上几个老水手红了眼眶。'];
       break;
     case 'act2_bell:post_names':
@@ -547,6 +548,32 @@ function classReaction(npcId: string, activeClass: PathId): readonly string[] | 
   return null;
 }
 
+type LocalReply = [act: keyof NonNullable<CampaignState['v7Oaths']>, choice: string, whenPicked: string, otherwise: string];
+const DISTRICT_REPLIES: Record<string, Record<string, LocalReply>> = {
+  greyharbor: {
+    smith: ['act2_bell', 'post_names', '铸钟这么多年，头一回给钟楼打的钉子，是用来挂人名的。', '你看，抄本藏进这卷空缆芯，过哨卡连秤都不用上。'],
+    mentor: ['act2_bell', 'post_names', '今天不练换手。带孩子们去认认榜上的字，第一行是我外祖母。', '我在码头多走两趟，替送信的人引开巡哨。'],
+    merchant: ['act1_lamp', 'open_road', '林子里的白布我看见了。最后那一船不用付钱，我自己垫。', '守火庭要收留这么多人？炭我照旧价算，送到门廊。'],
+  },
+  moonquay: {
+    smith: ['act3_name', 'burn_deed', '契书烧完，铁上浮出了旧款。我第一次知道师父全名。', '井边的灯罩我全换成了铜的，熬到来年都不用再添油。'],
+    mentor: ['act3_name', 'burn_deed', '试潮桩下面刻了名字。我让孩子们等水退了，挨个念。', '今天的桩往下游移三步。让井边睡着的人歇一会儿。'],
+    merchant: ['act3_name', 'burn_deed', '自从不收盐契，摆渡得当面问一句。你愿意过河吗？', '那盏井灯还在。我拿它的倒影量潮，比竹竿还准。'],
+  },
+  frostwatch: {
+    smith: ['act4_anvil', 'forge_axles', '索恩寄来的图缺了一角，偏巧我手里有原件。凑在一起刚好。', '好铁拿去铸刃，门还得修。我试着削了几根木轴，能撑过这一冬。'],
+    mentor: ['act4_anvil', 'forge_axles', '门轴能转了，伤员今晚躺着过门，总算不用拆担架。', '我把救护棚挪到门外了。你安心去炉口，雪线这边有人守。'],
+    merchant: ['act4_anvil', 'forge_axles', '这趟带回来的门轴比粮袋还沉。好在下回能推车进山了。', '等索恩上北坡，麻烦告诉他，驮队里给他留了一匹马。'],
+  },
+};
+
+const FIRST_MORNING: Record<string, [string,string,string]> = {
+  keeper: ['值夜簿在窗边。你睡吧，头一班我替你。', '没了环火才知道，清早第一个醒来的是卖炭的。', '长桌太长，茶壶递不过去。我又烧了一壶。'],
+  scribe: ['第一张换班表到了。还没人肯签的那一格，我来。', '早船靠岸了。头一回，卸下来的全是乘客，没有贡炭。', '两岸的名册摊在一起，比我这张桌子还宽。'],
+  pilot: ['井灯照旧。今天值夜人的名字，轮到我念了。', '井上没有神火了，你听，水底的鱼又回来了。', '每艘船都载一小盏火。你猜水面上有几道日出？'],
+  standard: ['守夜的人要换班，守旗的也要。今天我下山去。', '昨晚大雪，三十六户各自在雪地里踩出一条路。', '我把旗子裁成了三十六条。每扇门上，都系一条。'],
+};
+
 /**
  * Priority-ordered Hades-style telemetry reaction picker.
  * Checks `state.seenBeats` so every reaction plays ONCE and never repeats.
@@ -567,9 +594,29 @@ export function pickTelemetryReaction(state: CampaignState, npcId: string): Tele
     candidates.push({id, npcId, eyebrow, lines, tag, priority});
   };
 
+  // District trades share service IDs, not identities or memories.
+  if (districtDesk(state.town, npcId)) {
+    const local = DISTRICT_REPLIES[state.town];
+    const reply = local?.[npcId];
+    if (!reply) return null;
+    const [act, one, positive, other] = reply;
+    const choice = state.v7Oaths?.[act];
+    if (!choice) return null;
+    push('tel:desk:' + state.town + ':' + npcId + ':' + choice, '街巷来信',
+      [choice === one ? positive : other], 'oath', 100);
+    return candidates[0] ?? null;
+  }
+  if (state.ending) {
+    const answer = FIRST_MORNING[npcId];
+    if (answer) {
+      const i = state.ending === 'shared_dawn' ? 2 : state.ending === 'break' ? 1 : 0;
+      push('tel:morning:' + state.ending + ':' + npcId, '第一个清晨', [answer[i]], 'oath', 105);
+    }
+  }
+
   if (tel) {
     // 1. Recent chapter oath choice (highest priority)
-    if (tel.lastOath) {
+    if (tel.lastOath && !state.ending) {
       push(
         `tel:oath:${npcId}:${tel.lastOath}`,
         '誓约回响',
@@ -727,9 +774,30 @@ export function campfireCompanions(state: CampaignState): PathId[] {
 
 /** 2-character alternating ambient banter pairs across all 4 towns. */
 export const TOWN_DUAL_BANTER: readonly DualTownBanterDef[] = [
+  {
+    id: 'banter:sanctuary:reply', townId: 'sanctuary',
+    condition: s => !!s.seenBeats?.includes('bond_xiaohe_4'),
+    turns: [{speakerId: 'xiaohe', text: '两短一长。听见了吗？'}, {speakerId: 'keeper', text: '听见了。去吧，人齐了就开门。'}],
+  },
+  {
+    id: 'banter:greyharbor:quiet', townId: 'greyharbor',
+    condition: s => s.v7Oaths?.act2_bell === 'private_copies',
+    turns: [{speakerId: 'scribe', text: '船底藏着抄本，别拿灯照。'}, {speakerId: 'pilot', text: '我摸黑也认得东岸那排窗。'}],
+  },
+  {
+    id: 'banter:moonquay:quiet', townId: 'moonquay',
+    condition: s => s.v7Oaths?.act3_name === 'keep_well',
+    turns: [{speakerId: 'pilot', text: '今天从井边过，别摇铃。'}, {speakerId: 'scribe', text: '知道了。给睡着的人留个好梦。'}],
+  },
+  {
+    id: 'banter:frostwatch:cold', townId: 'frostwatch',
+    condition: s => s.v7Oaths?.act4_anvil === 'old_ring_edge' && s.quests.gate_axle !== 'complete',
+    turns: [{speakerId: 'smith', text: '铁都铸了刃，木轴怕是撑不住。'}, {speakerId: 'standard', text: '拆我的旗杆。好木头，经得住。'}],
+  },
   // Sanctuary
   {
     id: 'banter:sanctuary:scissors',
+    condition: s => s.flags.prologueRescued === true || s.flags.seventhLampHome === true,
     townId: 'sanctuary',
     turns: [
       {speakerId: 'xiaohe', text: '索恩大叔，这把灯剪怎么越磨越圆呀？'},
@@ -746,6 +814,7 @@ export const TOWN_DUAL_BANTER: readonly DualTownBanterDef[] = [
   },
   {
     id: 'banter:sanctuary:lamp',
+    condition: s => s.flags.seventhLampHome === true,
     townId: 'sanctuary',
     turns: [
       {speakerId: 'keeper', text: '小禾，门廊外头的风转凉了，记得多留半寸灯芯。'},
@@ -754,6 +823,7 @@ export const TOWN_DUAL_BANTER: readonly DualTownBanterDef[] = [
   },
   {
     id: 'banter:sanctuary:buns',
+    condition: s => s.v7Oaths?.act4_anvil !== 'old_ring_edge',
     townId: 'sanctuary',
     turns: [
       {speakerId: 'merchant', text: '铁砧旁那屉热麦饼别光顾着敲铁，凉了可就硬了。'},
@@ -764,6 +834,7 @@ export const TOWN_DUAL_BANTER: readonly DualTownBanterDef[] = [
   // Greyharbor
   {
     id: 'banter:greyharbor:bell',
+    condition: s => s.defeated.includes('bellsaint'),
     townId: 'greyharbor',
     turns: [
       {speakerId: 'scribe', text: '昨夜第十三响的余音散了，码头的水位倒比前日稳了些。'},
@@ -780,6 +851,7 @@ export const TOWN_DUAL_BANTER: readonly DualTownBanterDef[] = [
   },
   {
     id: 'banter:greyharbor:wind',
+    condition: s => s.flags.bellRollFiled === true,
     townId: 'greyharbor',
     turns: [
       {speakerId: 'mentor', text: '灰港钟楼的风声，今天听着顺耳多了。'},
@@ -790,6 +862,7 @@ export const TOWN_DUAL_BANTER: readonly DualTownBanterDef[] = [
   // Moonquay (Drowned)
   {
     id: 'banter:moonquay:tide',
+    condition: s => s.v7Oaths?.act3_name === 'burn_deed',
     townId: 'moonquay',
     turns: [
       {speakerId: 'pilot', text: '井沿的水线退了半寸，灯舟今晚能稳稳泊在石阶旁。'},
@@ -816,6 +889,7 @@ export const TOWN_DUAL_BANTER: readonly DualTownBanterDef[] = [
   // Frostwatch
   {
     id: 'banter:frostwatch:banner',
+    condition: s => s.defeated.includes('frostking'),
     townId: 'frostwatch',
     turns: [
       {speakerId: 'standard', text: '归令旗改朝南面挂了，雪谷里再也不会有人迷失下山的方向。'},
@@ -824,6 +898,7 @@ export const TOWN_DUAL_BANTER: readonly DualTownBanterDef[] = [
   },
   {
     id: 'banter:frostwatch:hinges',
+    condition: s => s.v7Oaths?.act4_anvil === 'forge_axles' || s.quests.gate_axle === 'complete',
     townId: 'frostwatch',
     turns: [
       {speakerId: 'standard', text: '山门换上新铜轴，推起来连霜雪都卡不住了。'},
@@ -887,10 +962,9 @@ export function townMemoryFlags(townId: string, state: CampaignState): TownMemor
     state.flags.chronicle_thirty_hinges === 'share';
   const campPartners = campfireCompanions(state);
 
-  const bellPosted =
-    state.v7Oaths?.act2_bell === 'post_names' ||
-    state.flags.chronicle_witness_roll === 'publish' ||
-    state.flags.bellRollFiled === true;
+  const bellPosted = state.v7Oaths?.act2_bell
+    ? state.v7Oaths.act2_bell === 'post_names'
+    : state.flags.chronicle_witness_roll === 'publish' || state.flags.bellRollFiled === true;
   const whiteClothStair =
     state.flags.prologueRescued === true ||
     state.flags.seventhLampHome === true ||

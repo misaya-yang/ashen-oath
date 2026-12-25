@@ -166,6 +166,10 @@ for(const job of Object.values(PROFESSIONS)){
 export function professionContactFrames(moveId:string){
   return contactArt.get(lessonSource(moveId));
 }
+// Cross the guard, spin the knives, carry the shield, swing the weight
+// behind the shoulder, turn on the staff. Only used off the attack beat.
+const turnCels={paladin:13,assassin:10,guardian:6,priest:5,elementalist:5} as const;
+export function professionTurn(job:ProfessionId){return cells[job][turnCels[job]];}
 // Grab redirects (throw behind, cross to a victim's back) can turn the
 // fighter after ActionView was published. Hit-stop may hold that snapshot
 // for several frames. Follow the fighter immediately on the transfer.

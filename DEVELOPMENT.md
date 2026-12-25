@@ -13,9 +13,9 @@ python3 start.py
 提交前运行：
 
 ```sh
-npm run typecheck
-npm test
-npm run assets:check
+npm run verify
 ```
 
 少数基于额外实玩档案的校验在没有对应环境变量时会跳过。这不影响构建和游戏运行。仓库里的 `tests/v2/fixtures/` 是回归测试输入，不是玩家的本地存档。
+
+[目录职责、静音实玩、回归与 Cloudflare 发布](docs/qa/experience.md)

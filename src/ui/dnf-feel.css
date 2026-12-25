@@ -121,7 +121,7 @@
   12%,80%{opacity:1;transform:translateY(0)}
 }
 
-/* 4. Upgraded Awakening Cut-In (0.36s, speed lines + beams + ult2 tint) */
+/* 4. Upgraded Awakening Cut-In (phase-locked to simulation oath.age; band + art + title never desync) */
 .hud .awakening-intro::before {
   inset: 22% -4% 20%;
   background: linear-gradient(100deg, rgba(10, 12, 24, 0.92), rgba(114, 34, 24, 0.88) 48%, rgba(202, 138, 4, 0.42) 74%, transparent 94%);
@@ -153,18 +153,17 @@
     transparent 21px 44px,
     rgba(253, 224, 71, 0.1) 44px 46px
   );
-  transform: skewY(-5deg);
-  animation: oath-speed 0.36s linear both;
+  transform: skewY(-5deg) translateX(var(--oath-speed-x, 0%));
   pointer-events: none;
 }
 .hud .awakening-intro img {
   filter: none;
-  animation: oath-slide-v4 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: none;
 }
 .hud .awakening-intro b {
   top: 43%;
   left: 41%;
-  animation: oath-title-v4 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: none;
 }
 .hud .awakening-intro .awakening-sub {
   position: absolute;
@@ -176,27 +175,12 @@
   letter-spacing: 0.38em;
   color: #fde68a;
   text-shadow: 0 2px 10px #000, 0 0 14px rgba(251, 191, 36, 0.72);
-  animation: oath-title-v4 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform: translateX(var(--oath-title-x, 0%));
+  will-change: transform;
 }
 .hud .awakening-intro.is-ult2 .awakening-sub {
   color: #f5d0fe;
   text-shadow: 0 2px 10px #000, 0 0 16px rgba(232, 121, 249, 0.85);
-}
-@keyframes oath-slide-v4 {
-  0% { opacity: 0; transform: translateX(-48%) scale(1.08); }
-  16% { opacity: 1; transform: translateX(0) scale(1); }
-  80% { opacity: 1; transform: translateX(2%) scale(1.01); }
-  100% { opacity: 0; transform: translateX(14%) scale(1.03); }
-}
-@keyframes oath-title-v4 {
-  0% { opacity: 0; transform: translateX(34%) skewX(-10deg); }
-  18% { opacity: 1; transform: translateX(0) skewX(0); }
-  80% { opacity: 1; transform: translateX(-1%); }
-  100% { opacity: 0; transform: translateX(-10%); }
-}
-@keyframes oath-speed {
-  0% { transform: skewY(-5deg) translateX(0); opacity: 0.9; }
-  100% { transform: skewY(-5deg) translateX(-12%); opacity: 0; }
 }
 
 /* 5. DNF Style Rank Color Escalation */

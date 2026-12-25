@@ -1,3 +1,4 @@
+import {biomeInk} from '../vfx/BiomeTellInk';
 import {GroundEtching} from '../vfx/GroundEtching';
 import {EncounterMarks} from './EncounterMarks';
 import {surf} from '../vfx/FieldInk';
@@ -10,7 +11,7 @@ export class FieldMarks {
  private ground:Phaser.GameObjects.Graphics;private cord:Phaser.GameObjects.Graphics;private label:Phaser.GameObjects.Text;private dirty=false;
  private encounter:EncounterMarks;
  private etching:GroundEtching;
- constructor(s:Phaser.Scene){
+ constructor(private s:Phaser.Scene){
   this.encounter=new EncounterMarks(s);
   this.etching=new GroundEtching(s,857);
   this.ground=s.add.graphics().setName('room-order:floor').setDepth(860);
@@ -23,8 +24,18 @@ export class FieldMarks {
  }
  update(s:CombatSnapshot){
   this.encounter.update(s);this.etching.clear();
-  const q=s.roomPressure;if(!q){if(this.dirty){this.ground.clear();this.cord.clear();this.label.setVisible(false);this.dirty=false;}return;}
+  const q=s.roomPressure;if(!q&&!s.biomeTell){if(this.dirty){this.ground.clear();this.cord.clear();this.label.setVisible(false);this.dirty=false;}return;}
   this.dirty=true;const g=this.ground.clear(),l=this.cord.clear();
+  if(s.biomeTell){
+   const {scrollX,width}=this.s.cameras.main;
+   const soft=!!this.s.registry.get('ash:reducedFlash'),detailed=!!this.s.registry.get('ash:combatEffects');
+   const hint=biomeInk(g,s.biomeTell,s.time,scrollX+width*.5,soft,detailed?this.etching:undefined);
+   if(hint&&!q){
+    const mid=scrollX+width*.5,x=s.player.x+(s.player.x<mid?156:-156);
+    this.title(hint,Math.max(scrollX+130,Math.min(scrollX+width-130,x)),308);
+   }else if(!q)this.label.setVisible(false);
+  }
+  if(!q)return;
   if(q.kind==='salt-sluice'){
    const active=q.stage==='surge',seam=q.far?q.bottom:q.top,loc=Math.max(q.left+132,Math.min(q.right-140,s.player.x+80)),width=q.right-q.left,h=q.bottom-q.top;
    const {left,right}=q;

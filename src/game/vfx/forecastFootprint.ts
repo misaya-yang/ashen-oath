@@ -3,6 +3,34 @@
 export type Pt={x:number;y:number};
 export type Footprint={edge:Pt[];from:Pt;to:Pt;center?:Pt;inner?:number};
 const dot=(a:Pt,b:Pt)=>a.x*b.x+a.y*b.y;
+
+/** Sample inside the committed polygon, in travel order. World clipping can
+ * turn a lane into a triangle, a six-sided hull, or a cut-off capsule. Its
+ * point count and the index of its first vertex carry no facing information. */
+export function laneSections({from,to,edge}:Footprint){
+ const dx=to.x-from.x,dy=to.y-from.y,length=Math.hypot(dx,dy);
+ const ux=length?dx/length:1,uy=length?dy/length:0;
+ const rotated=edge.map(p=>({x:p.x*ux+p.y*uy,y:p.y*ux-p.x*uy}));
+ let lo=Infinity,hi=-Infinity;
+ for(const p of rotated){lo=Math.min(lo,p.x);hi=Math.max(hi,p.x);}
+ const span=hi-lo;
+ // Each x intersects the convex outline in exactly one interval. Work
+ // in projection space until the last step, so the tip ends at layers().front.
+ function at(t:number,side:number):Pt{
+  const x=t<=0?lo:t>=1?hi:lo+span*t;
+  let top=Infinity,bottom=-Infinity;
+  for(let i=0,j=rotated.length-1;i<rotated.length;j=i++){
+   const a=rotated[j],b=rotated[i];
+   if(x<Math.min(a.x,b.x)||x>Math.max(a.x,b.x))continue;
+   if(a.x===b.x){top=Math.min(top,a.y,b.y);bottom=Math.max(bottom,a.y,b.y);continue;}
+   const y=a.y+(b.y-a.y)*(x-a.x)/(b.x-a.x);
+   top=Math.min(top,y);bottom=Math.max(bottom,y);
+  }
+  const y=top+(bottom-top)*(.5+.5*Math.max(-1,Math.min(1,side)));
+  return {x:x*ux-y*uy,y:x*uy+y*ux};
+ }
+ return {span,at};
+}
 const ellipseUnit=Array.from({length:32},(_,i)=>({x:Math.cos(2*Math.PI*i/32),y:Math.sin(2*Math.PI*i/32)}));
 export function ellipse(p:Pt,rx:number,ry:number,inner=0):Footprint{
  const edge=ellipseUnit.map(n=>({x:p.x+rx*n.x,y:p.y+ry*n.y}));

@@ -210,6 +210,7 @@ export class Soundscape{
       this.note(1318*mult,1760*mult,.095,.052,'sine');
       this.note(2636*mult,3136*mult,.055,.02,'triangle',.012);
     }else if(kind==='go-cue'){
+      this.samples?.cue('lamp',.44,0,1.12);
       this.note(523.25,523.25,.14,.065,'triangle');
       this.note(659.25,659.25,.16,.07,'triangle',.08);
       this.note(783.99,1046.5,.28,.08,'sine',.16);
@@ -226,6 +227,7 @@ export class Soundscape{
       this.rustle(2600,420,.36,.15,1.1);
     }else if(kind==='cage-break'){
       this.duckMusic(.32,.85);
+      this.samples?.cue('lamp',.72,0,.94);
       this.rustle(2100,260,.28,.26,1.1);
       this.note(148,46,.32,.20,'triangle');
       [523.25,659.25,783.99,1046.5].forEach((f,i)=>this.note(f,f*1.005,.52,.075,'sine',.10+i*.065));
@@ -491,7 +493,8 @@ export class Soundscape{
       const wake=awakeningCue(e);
       // Slow intro/hit-stop may leave two separately emitted beat receipts at
       // nearly the same simulation time. A replay of the same beat stays silent.
-      const kind=e.type==='sound'||e.type==='message'?e.kind:wake?'awakening:'+e.moveId+':'+String(e.data?.beat??''):wireArrow?'arrow-wire':e.kind==='blood-moon'?'blood-moon':'';
+      const wall=e.type==='action'&&e.kind==='wall-slam';
+      const kind=wall?'wall-slam':e.type==='sound'||e.type==='message'?e.kind:wake?'awakening:'+e.moveId+':'+String(e.data?.beat??''):wireArrow?'arrow-wire':e.kind==='blood-moon'?'blood-moon':'';
       // Arming is a visual invitation; only a successfully paid, executed branch rings out.
       if(e.type==='action'&&e.actorId==='player'&&e.phase==='class-link-ready')continue;
       const accent=authoredSampleCue(e),bank=this.samples;
@@ -500,6 +503,27 @@ export class Soundscape{
         +(sampledContact?':'+accent.rank:'');
       if(e.time-(this.last.get(key)??-9)<(sampledContact ? .030 : .033)-1e-7)continue;
       this.last.set(key,e.time);
+      if(wall){
+        const [pan,level]=fromListener(e,listener);
+        bank?.play('stone-impact',.76*level,pan,.94);
+        continue;
+      }
+      if(e.type==='action'&&e.phase==='windup'&&e.actorId!=='player'&&e.moveId?.endsWith('-breakline')){
+        const [pan,level]=fromListener(e,listener);
+        // Fit the rasp to the visible opening tell. Follow-up beats keep
+        // their own cues, even when the first beat misses or is parried.
+        bank?.cue('omen',.59*level,pan,Math.min(2.35,1.55/(e.duration||.8)));
+      }
+      if(wound&&e.heavy&&!e.data?.blocked&&e.data?.impact!=='guard'){
+        const [pan,level]=fromListener(e,listener);
+        bank?.play('stone-impact',.48*level,pan,.84);
+      }
+      if(accent?.group==='blade-light'||accent?.group==='blade-heavy'||accent?.group==='blade-finish'){
+        const finish=accent.group==='blade-finish',light=accent.group==='blade-light';
+        bank?.cue('edge',finish?.40:light?.21:.32,(e.dir??1)*.16,
+          finish?.90:e.actorClass==='assassin'?1.87:light?1.55:1.10);
+      }
+      if(e.type==='action'&&e.phase==='class-link'&&e.text)bank?.cue('lamp',.32,0,1.4);
       if(e.type==='action'&&e.actorId==='player'&&e.phase==='class-link'&&e.text){
         // An E6→B6 crystal doublet, 125ms in all. Distinct from the lower, rising reprise.
         this.note(1318.51,1318.51,.056,.063,'triangle');

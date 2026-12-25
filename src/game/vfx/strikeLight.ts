@@ -1,6 +1,7 @@
 import type {CombatEvent} from '../../shared/types';
 import {advancedWeapon} from './disciplineInk';
 import {weaponMove} from './WeaponArtInk';
+import {hasPlayerStroke} from './playerStroke';
 
 export type Radiance=(x:number,y:number,width:number,height:number,color:number,alpha:number,
  duration:number,angle:number,dx:number,dy:number)=>void;
@@ -43,6 +44,17 @@ export function strikeLight(e:CombatEvent,emit:Radiance){
  const id=e.moveId;
  if(!id)return;
  const shield=e.shieldStroke&&e.shieldStroke!=='fist';
+ if(e.type==='hit'&&(e.amount??0)>0&&!e.data?.secondary&&!e.data?.blocked&&e.shieldStroke!=='fist'&&hasPlayerStroke(id)){
+  // Bounce local colour off the scenery only on contact. The brighter lobe
+  // travels with the impulse and the reflection stays on the lane below.
+  const lift=e.data?.impact==='launch',slam=e.data?.impact==='slam';
+  const w=e.heavy||lift||slam?204:shield?158:128;
+  const angle=lift?-.86:slam?.77:-.21;
+  const tint=job==='swordsman'&&!lift?0xff6e27:c;
+  emit(x,y,w,w*.54,tint,.66,.16,d*angle,d*32,lift?-37:slam?23:-9);
+  if(e.heavy||slam||shield)emit(x,e.targetY??e.y,w*1.36,49,tint,.51,.21,.02*d,13*d,1);
+  return;
+ }
  const weapon=weaponMove(id)||id.endsWith('_free')||advancedWeapon(id)||id==='assassin_backstab';
  if(!weapon&&!shield)return;
  if(e.type==='hit'){

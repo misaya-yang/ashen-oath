@@ -122,10 +122,9 @@ export function volatileCore(g:Pen,m:FieldMark,t:number,alpha:number){
   }
 }
 
-/** Preserve the whole polygon for danger assist. Brighter tapered dashes
- * follow its true edge, so a clipped corner stays a clipped corner. */
+/** All contacted edges retain a high-contrast marker in danger assist. */
 export function outline(g:Pen,points:Point[],color:number,alpha:number,width:number,wash?:GroundEtching){
-  rakeContour(g,points,color,0xffebb5,alpha,37,wash,boltGroundClip(width));
+  rakeContour(g,points,color,0xffebb5,alpha,37,wash,boltGroundClip(width),true);
 }
 
 // The diagonal furnace tether can still turn before the commitment tick.
@@ -139,9 +138,13 @@ export function ritualSeam(g:Pen,start:Point,end:Point,frost:boolean,q:number,li
   const p=bossDyes.frostking;
   const count=Math.min(18,Math.max(1,Math.floor(Math.abs(end.x-start.x)/98)));
   for(let i=0;i<count;i++){
-    const x=start.x+(end.x-start.x)*(i+.5)/count,y=start.y;
-    const h=live?55:5+12*q,lean=live?-16:12;
-    shard(g,p,alpha,x,y+6,lean,-h,live?7:5);
+    // Offset crests and splinters follow the committed seam even if it
+    // is oblique. A broken ridge replaces the regular row of teeth.
+    const noise=Math.cos(i*17.81+start.x*.07),t=(i+.5+.22*noise)/count;
+    const x=start.x+(end.x-start.x)*t,y=start.y+(end.y-start.y)*t+noise*5;
+    const h=(live?57:6+15*q)*(.97+.39*noise),lean=21*Math.sin(7.5*i+start.y*.04);
+    shard(g,p,alpha,x,y+4,lean,-h,live?8:4);
+    if(live)shard(g,p,alpha*.85,x+7,y+7,-lean*.48+8,-h*.58,4);
     g.lineStyle(1.3,p.edge,alpha*.67).lineBetween(x-22,y+4,x-5,y+1);
   }
 }

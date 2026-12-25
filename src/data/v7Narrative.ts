@@ -1,4 +1,6 @@
 import {company} from './company';
+import {bondScene} from './v7BondScenes';
+import type {StoryBreakId} from './v7Companions';
 import type {PathId} from './advancedArts';
 import type {CampaignState} from '../domain/types';
 import {
@@ -99,10 +101,10 @@ export const V7_OATHS: Record<V7OathActId, V7OathDef> = {
     options: [
       {
         id: 'shelter',
-        label: '庇护守灯：留小禾稳住守火庭防线',
+        label: '庇护守灯 · 让炭工进庭避风',
         tag: '守火',
-        consequenceHint: '小禾留守守火庭强化灯防，炭工助守林径；立场偏守火。',
-        summary: '你选择留住第七盏窗灯的余温，让小禾在守火庭替晚归人稳住门廊。',
+        consequenceHint: '守住门廊的灯火，炭工今夜能挤进暖屋。',
+        summary: '你把门廊让给来不及过河的炭工，约好将第七盏灯留在屋里。',
         legacyChronicleId: 'third_wick',
         legacyChoiceId: 'oil',
       },
@@ -110,7 +112,7 @@ export const V7_OATHS: Record<V7OathActId, V7OathDef> = {
         id: 'open_road',
         label: '公开林路：挂高白布打通灰港路标',
         tag: '断环',
-        consequenceHint: '小禾化身林口信使，解锁灰林旧工坊残响线索；立场偏断环。',
+        consequenceHint: '白布引人穿林，灰潮也会沿路逼近庭院。',
         summary: '你将白布系上林口高枝，提前为灰港归人撕开一条直面灰潮的活路。',
         legacyChronicleId: 'third_wick',
         legacyChoiceId: 'cloth',
@@ -194,7 +196,7 @@ export const V7_OATHS: Record<V7OathActId, V7OathDef> = {
         id: 'forge_axles',
         label: '共铸 36 门轴：分图予众，共担旧债',
         tag: '守火',
-        consequenceHint: '索恩将亲临焚日熔炉敲响停炉钟助战，铁砧重现学徒；立场偏守火。',
+        consequenceHint: '初见索拉，索恩敲响停炉钟，预破 15% 架势。',
         summary: '你将旧图分给两岸工匠共铸三十六对门轴，索恩重新扛起停炉重锤。',
         legacyChronicleId: 'thirty_hinges',
         legacyChoiceId: 'share',
@@ -203,7 +205,7 @@ export const V7_OATHS: Record<V7OathActId, V7OathDef> = {
         id: 'old_ring_edge',
         label: '催逼旧环锻法：倾力淬炼斩神重刃',
         tag: '断环',
-        consequenceHint: '决绝备战焚日熔炉，战后索恩留锤冷炉独自远行；立场偏断环。',
+        consequenceHint: '索恩封炉，索拉的锁链要由你独力斩断。',
         summary: '你逼索恩以旧环秘法淬出斩神利刃，他默默敲完最后一锤便封了炉。',
         legacyChronicleId: 'thirty_hinges',
         legacyChoiceId: 'watch',
@@ -225,7 +227,7 @@ export const V7_OATHS: Record<V7OathActId, V7OathDef> = {
         id: 'sever_hearth',
         label: '「你把我当成替死的薪柴。」',
         tag: '断环',
-        consequenceHint: '与璃灯割席，获「独行孤焰」意志印记，终局独面无王座；立场偏断环。',
+        consequenceHint: '与璃灯割席，独自回应埃瑟的质问。',
         summary: '你斩断替人赴死的轮回默契，不再替任何人的愧疚去当薪柴。',
         legacyChronicleId: 'empty_chair',
         legacyChoiceId: 'stand',
@@ -322,6 +324,69 @@ function playerBeat(
   };
 }
 
+const answerTheKnocks: Record<PathId, string> = {
+  swordsman: '听见了。小禾，往后退！这把断刃，劈开一道锁还够用。',
+  mage: '听见了。下一阵雾往东走，我借星光给你照条路。',
+  paladin: '听见了。谁也别替她发誓。她想回家，我替她开门。',
+  assassin: '听见了。小禾，再敲一次，把看守的眼睛引过去。',
+  guardian: '听见了。小禾，等盾落地，就往我背后跑。',
+  priest: '听见了。等我砸开锁，你再敲三下。我得知道你平安。',
+  elementalist: '听见了。炉子里也有人这么敲过。这回我一定赶上。',
+};
+
+const theLastKnock: Record<PathId, string> = {
+  swordsman: '我把断刃的另一半从西桥砖缝里拔了出来。两截正好，作一副门闩。',
+  mage: '我在师父的潮汐图上添了一条线。顺着它，两岸的人能在涨潮前碰头。',
+  paladin: '折断的徽章挂上了钟舌。东岸每逢起雾，谁都能来敲第十三声。',
+  assassin: '旧账的最后一行是我的名字。我没划掉它，在门外多点了一盏灯。',
+  guardian: '这一次我亲自把归令送到最后一排，等最后一个人过门，才卸下盾。',
+  priest: '我从锤头上截下一小块铜，给矿井口铸了只报平安的铃。',
+  elementalist: '我拆开了炉门。这一回，里面敲三下，外面就有人答三下。',
+};
+
+export function prologueOpeningScene(state: CampaignState): StoryScene {
+  return {
+    id: 'prologue_opening',
+    title: '序章 · 林径劫灯',
+    subtitle: '第七盏窗灯熄灭的夜里',
+    backdrop: 'assets/bg-sanctuary-hd.webp',
+    beats: [
+      {
+        speakerId: 'keeper',
+        speakerName: '守火人·璃灯',
+        speakerTag: '守火庭 · 替无名者留灯',
+        expression: 'grim',
+        side: 'right',
+        text: '嘘。第七扇窗黑了。听，灯座在响……两短，一长。',
+        cue: 'ember',
+      },
+      {
+        speakerId: 'xiaohe',
+        speakerName: '巡夜灯童·小禾',
+        speakerTag: '林径求救',
+        expression: 'sorrow',
+        side: 'right',
+        text: '璃灯姐姐，听得到吗？烬骨抢了窗灯。笼子在林径，我拿发簪敲的……',
+        cue: 'shake',
+      },
+      {
+        speakerId: 'keeper',
+        speakerName: '守火人·璃灯',
+        speakerTag: '守火庭 · 托付',
+        expression: 'sorrow',
+        side: 'right',
+        text: '小禾，别松手！巡烬者，跟着这三声走。趁灰潮还没盖住林径。',
+      },
+      playerBeat(
+        state,
+        'grim',
+        answerTheKnocks[state.profession ?? state.classId],
+        'flash',
+      ),
+    ],
+  };
+}
+
 function oathStanceCounts(state: CampaignState): {mercy: number; sever: number} {
   let mercy = 0;
   let sever = 0;
@@ -336,6 +401,21 @@ function oathStanceCounts(state: CampaignState): {mercy: number; sever: number} 
   return {mercy, sever};
 }
 
+function carriesNameToken(state: CampaignState) {
+  return (state.npcBonds?.wanderer?.stage ?? 0) >= 2 ||
+    (state.affinity?.wanderer ?? 0) >= 3 ||
+    state.flags.tideFerryHome === true ||
+    state.quests.lantern_book === 'complete';
+}
+
+/** Same evidence drives both the cutscene and the one-shot combat intervention. */
+export function storyBreakFor(boss: string, state: CampaignState): StoryBreakId | undefined {
+  if (state.defeated.includes(boss)) return;
+  const kind = boss === 'tidalwidow' && carriesNameToken(state) ? 'mia_name'
+    : boss === 'sunbeast' && state.v7Oaths?.act4_anvil === 'forge_axles' ? 'sola_bell' : undefined;
+  return kind && !state.seenBeats?.includes('story-break:' + kind) ? kind : undefined;
+}
+
 export function bossColdOpen(bossId: string, state: CampaignState): StoryScene | null {
   switch (bossId) {
     case 'rootwarden': {
@@ -348,19 +428,25 @@ export function bossColdOpen(bossId: string, state: CampaignState): StoryScene |
         beats: rescued
           ? [
               {speakerId: 'rootwarden', speakerName: '缠根监守·赫尔', speakerTag: '第一执誓者', expression: 'grim', side: 'right', text: '脚步放轻些。莫踩坏我刚扶起来的嫩芽。'},
-              playerBeat(state, 'grim', '小禾的第七盏窗灯熄了。你把炭窑路封死了。'),
-              {speakerId: 'rootwarden', speakerName: '缠根监守·赫尔', speakerTag: '第一执誓者', expression: 'sorrow', side: 'right', text: '王命说，根不能松。根一松，灰潮就要漫过林子。', cue: 'ember'},
+              playerBeat(state, 'grim', '小禾说烬骨听你的号令。为什么抢走第七盏窗灯？'),
+              {speakerId: 'rootwarden', speakerName: '缠根监守·赫尔', speakerTag: '第一执誓者', expression: 'sorrow', side: 'right', text: '那盏灯会引人进林。你听，根下全是灰潮，我还撑得住几步？', cue: 'ember'},
               playerBeat(state, 'grim', '可树下的活人，等不到你盼的那个春天。'),
             ]
           : [
               {speakerId: 'rootwarden', speakerName: '缠根监守·赫尔', speakerTag: '第一执誓者', expression: 'grim', side: 'right', text: '王命尚在……踩过界碑的人，休想惊动根脉。'},
               playerBeat(state, 'grim', '守火庭的第七扇窗黑了。让出这条林路。'),
-              {speakerId: 'rootwarden', speakerName: '缠根监守·赫尔', speakerTag: '第一执誓者', expression: 'sorrow', side: 'right', text: '我守的不是王冠，是根下还没开完的脸。', cue: 'ember'},
+              {speakerId: 'rootwarden', speakerName: '缠根监守·赫尔', speakerTag: '第一执誓者', expression: 'sorrow', side: 'right', text: '根下就是灰潮。你再往前一步，整片林子都得陪葬。', cue: 'ember'},
               playerBeat(state, 'grim', '那我便斩断这枚根誓，替活人点灯。'),
             ],
       };
     }
     case 'bellsaint': {
+      const lamp = state.v7Oaths?.act1_lamp;
+      const warning = lamp === 'shelter'
+        ? '炭工挤在守火庭的窗下，渡口还有人没上船。你为何扣着警钟？'
+        : lamp === 'open_road'
+          ? '我沿白布把人送到了渡口。岸边还有两百人在等警钟！'
+          : '东岸二十九人的声音，被你缝进了钟舌。';
       const hasRoll = state.claims['proof:belltower:original'] === true || state.flags.bellRollFiled === true;
       return {
         id: 'boss_open_bellsaint',
@@ -370,64 +456,75 @@ export function bossColdOpen(bossId: string, state: CampaignState): StoryScene |
         beats: hasRoll
           ? [
               {speakerId: 'bellsaint', speakerName: '无声钟圣·伊瑟尔', speakerTag: '第二执誓者', expression: 'grim', side: 'right', text: '安静。这座圣堂容不下多余的哭声。'},
+              ...(lamp ? [playerBeat(state, 'grim', warning)] : []),
               playerBeat(state, 'grim', '《第十三响原页》在我手里。背面有二十九个名字。', 'flash'),
               {speakerId: 'bellsaint', speakerName: '无声钟圣·伊瑟尔', speakerTag: '第二执誓者', expression: 'sorrow', side: 'right', text: '你把那页纸带来了？！埃瑟说它早该烂在铅匣里！', cue: 'shake'},
               {speakerId: 'bellsaint', speakerName: '无声钟圣·伊瑟尔', speakerTag: '第二执誓者', expression: 'grim', side: 'right', text: '若让他们醒来记起东桥那夜，谁来替我们闭眼！'},
             ]
           : [
               {speakerId: 'bellsaint', speakerName: '无声钟圣·伊瑟尔', speakerTag: '第二执誓者', expression: 'neutral', side: 'right', text: '十二声报灾足矣。第十三声，本就不该响起。'},
-              playerBeat(state, 'grim', '东岸二十九户人家的声音，被你缝进了钟舌。'),
+              playerBeat(state, 'grim', warning),
               {speakerId: 'bellsaint', speakerName: '无声钟圣·伊瑟尔', speakerTag: '第二执誓者', expression: 'sorrow', side: 'right', text: '我给他们静默，是为了让活着的人不必发疯。', cue: 'ember'},
               playerBeat(state, 'grim', '把声誓印交出来。活人与死者，都该自己说话。'),
             ],
       };
     }
     case 'tidalwidow': {
-      const hasAlanClue =
-        (state.npcBonds?.wanderer?.stage ?? 0) >= 2 ||
-        (state.affinity?.wanderer ?? 0) >= 3 ||
-        state.flags.tideFerryHome === true ||
-        state.quests.lantern_book === 'complete';
+      const hasAlanClue = carriesNameToken(state);
+      const bell = state.v7Oaths?.act2_bell;
+      const testimony = bell === 'private_copies'
+        ? '送去东岸的抄本，有一封被退了回来。收信人的名字竟在井底。'
+        : '钟楼贴出的名字昨夜少了一个。雨水把它冲回了你这口井。';
+      const exchange: StoryBeat[] = hasAlanClue ? [
+        {speakerId: 'tidalwidow', speakerName: '潮汐孀后·弥娅', speakerTag: '第三执誓者', expression: 'neutral', side: 'right', text: '又一个替城主收账的巡烬者？名字沉井，便不再痛。'},
+        playerBeat(state, 'warm', '阿兰托我带块焦痕木牌给你。他说你总把麦饼烤焦。', 'flash'),
+        {speakerId: 'tidalwidow', speakerName: '潮汐孀后·弥娅', speakerTag: '第三执誓者', expression: 'sorrow', side: 'right', text: '烤焦的……麦饼？阿兰？！埃瑟说他已经过桥了！', cue: 'shake'},
+        {speakerId: 'tidalwidow', speakerName: '潮汐孀后·弥娅', speakerTag: '第三执誓者', expression: 'grim', side: 'right', text: '别再念那个名字！井水一旦倒灌，所有人都会溺死！'},
+      ] : [
+        {speakerId: 'tidalwidow', speakerName: '潮汐孀后·弥娅', speakerTag: '第三执誓者', expression: 'neutral', side: 'right', text: '你也来归还一个名字？可这座城，已记不起任何人。'},
+        playerBeat(state, 'grim', '水底的盐契写着「代后人应允」——你替谁签的字？'),
+        {speakerId: 'tidalwidow', speakerName: '潮汐孀后·弥娅', speakerTag: '第三执誓者', expression: 'sorrow', side: 'right', text: '埃瑟说，忘掉痛就能撑过这一冬。我信了他。', cue: 'ember'},
+        playerBeat(state, 'warm', '可岸上还有人点着灯，一直在等你记住他的名字。'),
+      ];
       return {
         id: 'boss_open_tidalwidow',
         title: '退潮庭 · 潮汐孀后',
         subtitle: '第三幕首领对峙',
         backdrop: 'assets/bg-drowned-hd.webp',
-        beats: hasAlanClue
-          ? [
-              {speakerId: 'tidalwidow', speakerName: '潮汐孀后·弥娅', speakerTag: '第三执誓者', expression: 'neutral', side: 'right', text: '又一个替城主收账的巡烬者？名字沉井，便不再痛。'},
-              playerBeat(state, 'warm', '阿兰托我带块焦痕木牌给你。他说你总把麦饼烤焦。', 'flash'),
-              {speakerId: 'tidalwidow', speakerName: '潮汐孀后·弥娅', speakerTag: '第三执誓者', expression: 'sorrow', side: 'right', text: '烤焦的……麦饼？阿兰？！埃瑟说他已经过桥了！', cue: 'shake'},
-              {speakerId: 'tidalwidow', speakerName: '潮汐孀后·弥娅', speakerTag: '第三执誓者', expression: 'grim', side: 'right', text: '别再念那个名字！井水一旦倒灌，所有人都会溺死！'},
-            ]
-          : [
-              {speakerId: 'tidalwidow', speakerName: '潮汐孀后·弥娅', speakerTag: '第三执誓者', expression: 'neutral', side: 'right', text: '你也来归还一个名字？可这座城，已记不起任何人。'},
-              playerBeat(state, 'grim', '水底的盐契写着「代后人应允」——你替谁签的字？'),
-              {speakerId: 'tidalwidow', speakerName: '潮汐孀后·弥娅', speakerTag: '第三执誓者', expression: 'sorrow', side: 'right', text: '埃瑟说，忘掉痛就能撑过这一冬。我信了他。', cue: 'ember'},
-              playerBeat(state, 'warm', '可岸上还有人点着灯，一直在等你记住他的名字。'),
-            ],
+        beats: [
+          ...(bell ? [playerBeat(state, 'grim', testimony)] : []),
+          ...exchange,
+        ],
       };
     }
     case 'frostking': {
       const hasPanyue = state.profession === 'guardian' || state.assistJob === 'guardian';
+      const tide = state.v7Oaths?.act3_name;
+      const order = tide === 'burn_deed'
+        ? '盐契烧完，井里浮出一角军旗。罗德，你可看过旗背？'
+        : '阿兰守井时捞到一封没寄出的家书。信里说，归令就缝在旗背。';
+      const exchange: StoryBeat[] = hasPanyue ? [
+        {speakerId: 'frostking', speakerName: '霜骸王·罗德', speakerTag: '第四执誓者', expression: 'grim', side: 'right', text: '谁在喊归令？北坡的兵，报上你的姓名！'},
+        state.profession === 'guardian'
+          ? playerBeat(state, 'sorrow', '磐岳到了。陛下——那封归令，我迟了整整一冬。', 'flash')
+          : {speakerId: 'guardian', speakerName: '磐岳', speakerTag: '北坡旧部', expression: 'sorrow', side: 'left', text: '是我，磐岳。送迟了那封归令的人，是我。', cue: 'flash'},
+        {speakerId: 'frostking', speakerName: '霜骸王·罗德', speakerTag: '第四执誓者', expression: 'sorrow', side: 'right', text: '……是你？山下的三十六扇门，当年究竟开了没有？', cue: 'shake'},
+        {speakerId: 'frostking', speakerName: '霜骸王·罗德', speakerTag: '第四执誓者', expression: 'grim', side: 'right', text: '举盾！让我看看，活下来的弟兄有没有忘了归路！'},
+      ] : [
+        {speakerId: 'frostking', speakerName: '霜骸王·罗德', speakerTag: '第四执誓者', expression: 'grim', side: 'right', text: '我的远征尚未结束。山的另一边，一定还有太阳。'},
+        playerBeat(state, 'sorrow', tide ? '可这封归令，比远征军早到山门三天。' : '你背后的残旗缝着归令。远征军是被锁死在门外的。'),
+        {speakerId: 'frostking', speakerName: '霜骸王·罗德', speakerTag: '第四执誓者', expression: 'grim', side: 'right', text: '胡言！守火庭答应过会为伤兵留门！', cue: 'shake'},
+        playerBeat(state, 'grim', '那就让我斩碎冰枷，送你的弟兄们下山回家。'),
+      ];
       return {
         id: 'boss_open_frostking',
         title: '霜王骨坛 · 霜骸王',
         subtitle: '第四幕首领对峙',
         backdrop: 'assets/bg-frostpeak-hd.webp',
-        beats: hasPanyue
-          ? [
-              {speakerId: 'frostking', speakerName: '霜骸王·罗德', speakerTag: '第四执誓者', expression: 'grim', side: 'right', text: '风雪未停，谁准你擅离北坡队列？'},
-              playerBeat(state, 'sorrow', '磐岳到了。陛下——那封归令，我迟了整整一冬。', 'flash'),
-              {speakerId: 'frostking', speakerName: '霜骸王·罗德', speakerTag: '第四执誓者', expression: 'sorrow', side: 'right', text: '……是你？山下的三十六扇门，当年究竟开了没有？', cue: 'shake'},
-              {speakerId: 'frostking', speakerName: '霜骸王·罗德', speakerTag: '第四执誓者', expression: 'grim', side: 'right', text: '举盾！让我看看，活下来的弟兄有没有忘了归路！'},
-            ]
-          : [
-              {speakerId: 'frostking', speakerName: '霜骸王·罗德', speakerTag: '第四执誓者', expression: 'grim', side: 'right', text: '我的远征尚未结束。山的另一边，一定还有太阳。'},
-              playerBeat(state, 'sorrow', '你背后的残旗缝着归令。远征军是被锁死在门外的。'),
-              {speakerId: 'frostking', speakerName: '霜骸王·罗德', speakerTag: '第四执誓者', expression: 'grim', side: 'right', text: '胡言！守火庭答应过会为伤兵留门！', cue: 'shake'},
-              playerBeat(state, 'grim', '那就让我斩碎冰枷，送你的弟兄们下山回家。'),
-            ],
+        beats: [
+          ...(tide ? [playerBeat(state, 'grim', order)] : []),
+          ...exchange,
+        ],
       };
     }
     case 'sunbeast': {
@@ -446,7 +543,9 @@ export function bossColdOpen(bossId: string, state: CampaignState): StoryScene |
             ]
           : [
               {speakerId: 'sunbeast', speakerName: '噬日狮·索拉', speakerTag: '第五执誓者', expression: 'grim', side: 'right', text: '吼——！（日核熔炉轰鸣，灼链死死绞紧焦黑狮鬃）', cue: 'shake'},
-              playerBeat(state, 'sorrow', '炉壁上画着追绿蝶的幼狮……索恩一直在唤你索拉。'),
+              playerBeat(state, 'sorrow', state.v7Oaths?.act4_anvil === 'old_ring_edge'
+                ? '索恩没来。你认出这柄刃上的气味了吗？它和你的锁链出自同一炉铁。'
+                : '炉壁上画着追绿蝶的幼狮……索恩一直在唤你索拉。'),
               {speakerId: 'sunbeast', speakerName: '噬日狮·索拉', speakerTag: '第五执誓者', expression: 'sorrow', side: 'right', text: '呜吼——！（烈焰翻涌，它已分不清来人是锁还是钥匙）', cue: 'ember'},
               playerBeat(state, 'grim', '我会斩断锁住正午的铁链，让这座炉子今夜停火。'),
             ],
@@ -472,7 +571,7 @@ export function bossColdOpen(bossId: string, state: CampaignState): StoryScene |
         subtitle: '终幕信念总决战',
         backdrop: 'assets/bg-throne-hd.webp',
         beats: [
-          {speakerId: 'aether', speakerName: '无王者·埃瑟', speakerTag: '上一轮巡烬者', expression: 'neutral', side: 'right', text: '你终于走上这级台阶。比上一轮的你，多带了些火气。'},
+          {speakerId: 'aether', speakerName: '无王者·埃瑟', speakerTag: '上一轮巡烬者', expression: 'neutral', side: 'right', text: '我也听过那三声。那夜我在门外等到天明，璃灯没开门。'},
           {speakerId: 'aether', speakerName: '无王者·埃瑟', speakerTag: '上一轮巡烬者', expression: 'grim', side: 'right', text: aetherSecond},
           playerBeat(state, 'grim', heroReply, 'flash'),
           {speakerId: 'aether', speakerName: '无王者·埃瑟', speakerTag: '上一轮巡烬者', expression: 'sorrow', side: 'right', text: '那就用剑证明——你接得住王冠，或扛得住无环的夜！', cue: 'ember'},
@@ -485,6 +584,7 @@ export function bossColdOpen(bossId: string, state: CampaignState): StoryScene |
 }
 
 export function bossFinalBreath(bossId: string, state: CampaignState): StoryScene | null {
+  const childSafe = state.flags.prologueRescued || state.flags.seventhLampHome;
   switch (bossId) {
     case 'rootwarden':
       return {
@@ -494,10 +594,10 @@ export function bossFinalBreath(bossId: string, state: CampaignState): StoryScen
         backdrop: 'assets/bg-ashwood-hd.webp',
         beats: [
           {speakerId: 'rootwarden', speakerName: '缠根监守·赫尔', speakerTag: '根誓松动', expression: 'sorrow', side: 'right', text: '根誓松了……树，还会再开花么？', cue: 'ember'},
-          {speakerId: 'aether', speakerName: '无王者·埃瑟', speakerTag: '烬影初现', expression: 'grim', side: 'right', text: '赫尔松手了。救下树下的孩子——你现在很得意？', cue: 'shake'},
+          {speakerId: 'aether', speakerName: '无王者·埃瑟', speakerTag: '烬影初现', expression: 'grim', side: 'right', text: childSafe ? '赫尔松手了。救下树下的孩子——你现在很得意？' : '赫尔松手了。可你走的那条路，真的通往树洞吗？', cue: 'shake'},
           {speakerId: 'keeper', speakerName: '守火人·璃灯', speakerTag: '守火庭回响', expression: 'grim', side: 'left', text: '退后！别接他的话，那是西桥的——'},
           {speakerId: 'aether', speakerName: '无王者·埃瑟', speakerTag: '烬影初现', expression: 'sorrow', side: 'right', text: '焦黑的桥砖。根誓一松，灰港的灰潮提前三日涨了。', cue: 'ember'},
-          {speakerId: 'aether', speakerName: '无王者·埃瑟', speakerTag: '烬影初现', expression: 'grim', side: 'right', text: '你救了眼前的小禾，却把两百人推向断桥。去灰港听钟吧。'},
+          {speakerId: 'aether', speakerName: '无王者·埃瑟', speakerTag: '烬影初现', expression: 'grim', side: 'right', text: childSafe ? '你救了眼前的小禾，却把两百人推向断桥。去灰港听钟吧。' : '树洞里还有个孩子。断桥上却有两百人，等你去灰港敲钟。你先救谁？'},
         ],
       };
     case 'bellsaint':
@@ -510,7 +610,8 @@ export function bossFinalBreath(bossId: string, state: CampaignState): StoryScen
           {speakerId: 'bellsaint', speakerName: '无声钟圣·伊瑟尔', speakerTag: '声誓解封', expression: 'sorrow', side: 'right', text: '银线……断了。原来钟楼外，还有人在等第十三声。', cue: 'ember'},
           {speakerId: 'bellsaint', speakerName: '无声钟圣·伊瑟尔', speakerTag: '声誓解封', expression: 'warm', side: 'right', text: '别再按住钟舌了……让他们，把话说完。'},
           {speakerId: 'mentor', speakerName: '无目剑师·白鸦', speakerTag: '昔日同谋', expression: 'sorrow', side: 'left', text: '……是我当年帮埃瑟按住了钟舌。回城后，我全告诉你。'},
-          playerBeat(state, 'grim', '声誓印已落。回城，把东岸的旧账彻底摊开。'),
+          playerBeat(state, 'grim', '回城，把东岸的旧账彻底摊开。'),
+          {speakerId: 'wanderer', speakerName: '寻名者·阿兰', speakerTag: '守火庭来讯', expression: 'sorrow', side: 'left', text: '你要去沉月？走前来守火庭找我。有块焦痕木牌，我想托你带给一个人。'},
         ],
       };
     case 'tidalwidow':
@@ -520,7 +621,7 @@ export function bossFinalBreath(bossId: string, state: CampaignState): StoryScen
         subtitle: '第三幕余波',
         backdrop: 'assets/bg-drowned-hd.webp',
         beats: [
-          {speakerId: 'tidalwidow', speakerName: '潮汐孀后·弥娅', speakerTag: '忆誓回潮', expression: 'sorrow', side: 'right', text: '潮水退了……那个总把麦饼烤焦的人，一直在等我。', cue: 'ember'},
+          {speakerId: 'tidalwidow', speakerName: '潮汐孀后·弥娅', speakerTag: '忆誓回潮', expression: 'sorrow', side: 'right', text: '潮水退了……那个每次都肯吃完焦饼的人，还在岸上等我。', cue: 'ember'},
           {speakerId: 'tidalwidow', speakerName: '潮汐孀后·弥娅', speakerTag: '忆誓回潮', expression: 'warm', side: 'right', text: '我记得他的名字了。替我告诉阿兰——别只写亡者了。'},
           {speakerId: 'wanderer', speakerName: '寻名者·阿兰', speakerTag: '记名之人', expression: 'sorrow', side: 'left', text: '弥娅……你真的认出我了。可这纸盐契，往后该归谁？', cue: 'flash'},
           playerBeat(state, 'warm', '带回忆誓印。是留井安眠还是烧尽旧契，我们回岸定。'),
@@ -560,8 +661,10 @@ export function bossFinalBreath(bossId: string, state: CampaignState): StoryScen
         backdrop: 'assets/bg-throne-hd.webp',
         beats: [
           {speakerId: 'aether', speakerName: '无王者·埃瑟', speakerTag: '冠落人归', expression: 'sorrow', side: 'right', text: '王冠滑落了……原来不靠我一个人顶着，天也没塌。', cue: 'ember'},
-          {speakerId: 'aether', speakerName: '无王者·埃瑟', speakerTag: '冠落人归', expression: 'warm', side: 'right', text: '你看殿外——城门，原来已经能从两边推开了。', cue: 'flash'},
-          playerBeat(state, 'warm', '这枚断开的无王之环，我带回守火庭的长桌前。'),
+          {speakerId: 'aether', speakerName: '无王者·埃瑟', speakerTag: '冠落人归', expression: 'warm', side: 'right', text: '听，殿门外……两短一长。这回是谁在等？', cue: 'flash'},
+          playerBeat(state, 'warm', state.seenBeats?.includes('bond_xiaohe_4')
+            ? '小禾。她答应过我，人到齐了就敲三下。走吧，长桌也给你留了座。'
+            : '是守火庭的报平安。我替你开门。那块桥砖，咱们一起放回去。'),
           {speakerId: 'aether', speakerName: '无王者·埃瑟', speakerTag: '冠落人归', expression: 'neutral', side: 'right', text: '去吧。这一次，换你在长桌前写下明天的答案。'},
         ],
       };
@@ -576,7 +679,7 @@ function buildOathChoices(actId: V7OathActId, state: CampaignState): StoryChoice
   return oath.options.map(opt => {
     const lockedReason =
       actId === 'act5_truth' && opt.id === 'shared_dawn_spark' && !prereqs
-        ? '需先点亮第七窗灯、抄录东岸 29 名，并达成 2 位核心同伴 4 阶心结'
+        ? '点亮第七窗灯、抄录东岸 29 名，守火庭两人完成心结或羁绊达 Lv.4'
         : undefined;
     return {
       id: opt.id,
@@ -590,6 +693,7 @@ function buildOathChoices(actId: V7OathActId, state: CampaignState): StoryChoice
 }
 
 function townOathScene(actId: V7OathActId, state: CampaignState): StoryScene {
+  const childSafe = state.flags.prologueRescued || state.flags.seventhLampHome;
   switch (actId) {
     case 'act1_lamp':
       return {
@@ -599,7 +703,9 @@ function townOathScene(actId: V7OathActId, state: CampaignState): StoryScene {
         backdrop: 'assets/bg-sanctuary-hd.webp',
         beats: [
           {speakerId: 'keeper', speakerName: '守火人·璃灯', speakerTag: '守火庭', expression: 'grim', side: 'right', text: '埃瑟那块西桥砖没撒谎。根誓一松，灰潮提早三日逼近了。'},
-          {speakerId: 'xiaohe', speakerName: '巡夜灯童·小禾', speakerTag: '第七窗灯', expression: 'sorrow', side: 'left', text: '林口白布还在飘……要是现在封路，炭窑那边的人就回不来了！'},
+          childSafe
+            ? {speakerId: 'xiaohe', speakerName: '巡夜灯童·小禾', speakerTag: '第七窗灯', expression: 'sorrow', side: 'left', text: '林口白布还在飘……要是现在封路，炭窑那边的人就回不来了！'}
+            : playerBeat(state, 'sorrow', '小禾还没回来。我得走炭窑下路，去藏灯树洞接她。'),
           {speakerId: 'keeper', speakerName: '守火人·璃灯', speakerTag: '守火庭', expression: 'sorrow', side: 'right', text: '留火守庭能稳住眼前；公开林路，灰潮便会直冲门栏。'},
           {
             speakerId: 'keeper',
@@ -607,7 +713,9 @@ function townOathScene(actId: V7OathActId, state: CampaignState): StoryScene {
             speakerTag: '第一誓约',
             expression: 'neutral',
             side: 'right',
-            text: '第一道誓约由你裁断。第七盏窗灯，照屋里，还是照林外？',
+            text: state.flags.seventhLampHome
+              ? '第七盏窗灯，照屋里，还是照林外？'
+              : '等你找回第七盏窗灯，是把它留在屋里，还是拿去照亮林路？',
             choices: buildOathChoices('act1_lamp', state),
           },
         ],
@@ -621,14 +729,18 @@ function townOathScene(actId: V7OathActId, state: CampaignState): StoryScene {
         beats: [
           {speakerId: 'mentor', speakerName: '无目剑师·白鸦', speakerTag: '钟楼旧人', expression: 'sorrow', side: 'right', text: '我的眼睛不是战伤。是东桥塌那晚，我自己用炽灰烫盲的。', cue: 'ember'},
           playerBeat(state, 'grim', '白鸦师父……当年帮埃瑟按住第十三响钟舌的人，有你？'),
-          {speakerId: 'mentor', speakerName: '无目剑师·白鸦', speakerTag: '钟楼旧人', expression: 'grim', side: 'right', text: '西桥活了三百一十七人，东岸二十九户却连一声警钟都没听见！', cue: 'shake'},
+          {speakerId: 'mentor', speakerName: '无目剑师·白鸦', speakerTag: '钟楼旧人', expression: 'grim', side: 'right', text: '西桥活了三百一十七人，东岸二十九人却连一声警钟都没听见！', cue: 'shake'},
           {
             speakerId: 'mentor',
             speakerName: '无目剑师·白鸦',
             speakerTag: '第二誓约',
             expression: 'sorrow',
             side: 'right',
-            text: '原页在你手里。这二十九个名字，钉上钟楼，还是私下送还？',
+            text: state.claims['proof:belltower:original'] || state.flags.bellRollFiled
+              ? '原页上的二十九个名字，钉上钟楼，还是私下送还？'
+              : state.quests.q2 === 'complete'
+                ? '错过了抄录原页的机会。凭我记下的名字，能不能给亲属一个交代？'
+                : '这二十九个名字我记得。原页还在铅封衣室，交差前拿去给弦生，才算有了凭据。',
             choices: buildOathChoices('act2_bell', state),
           },
         ],
@@ -642,7 +754,7 @@ function townOathScene(actId: V7OathActId, state: CampaignState): StoryScene {
         beats: [
           {speakerId: 'wanderer', speakerName: '寻名者·阿兰', speakerTag: '沉月水岸', expression: 'sorrow', side: 'right', text: '我找了半辈子那个烤焦麦饼的人……原来她就睡在月井底下。', cue: 'ember'},
           playerBeat(state, 'warm', '弥娅临终记起了你。她说，别让册子里只剩下亡者的名字。'),
-          {speakerId: 'wanderer', speakerName: '寻名者·阿兰', speakerTag: '沉月水岸', expression: 'grim', side: 'right', text: '盐契背面写着「代后人应允」——埃瑟连未出生的人都押进了水里。'},
+          {speakerId: 'wanderer', speakerName: '寻名者·阿兰', speakerTag: '沉月水岸', expression: 'grim', side: 'right', text: '井底的盐契背面，是埃瑟的字。连没出生的人，他都替他们签了。'},
           {
             speakerId: 'wanderer',
             speakerName: '寻名者·阿兰',
@@ -683,7 +795,7 @@ function townOathScene(actId: V7OathActId, state: CampaignState): StoryScene {
         backdrop: 'assets/bg-sanctuary-hd.webp',
         beats: [
           {speakerId: 'keeper', speakerName: '守火人·璃灯', speakerTag: '灯火对质', expression: 'sorrow', side: 'right', text: '……是。我送你上路过四次。每一次，你都在王座前停下脚步。', cue: 'ember'},
-          playerBeat(state, 'grim', '埃瑟就是上一轮的我。你早知结局，却只肯分六段告诉我？', 'shake'),
+          playerBeat(state, 'grim', '根下那块桥砖……你拿走了另一半。你知道埃瑟就是上一轮的我。', 'shake'),
           {speakerId: 'keeper', speakerName: '守火人·璃灯', speakerTag: '灯火对质', expression: 'grim', side: 'right', text: '我不敢一次说破——怕你知道结局后，连第一扇窗灯都不肯去救！'},
           {
             speakerId: 'keeper',
@@ -723,6 +835,12 @@ function act5SparkUpgradeScene(state: CampaignState): StoryScene {
             tag: '隐藏',
             consequenceHint: '点燃真结局「众火同明」引信，于无王长桌解锁隐藏第三结局！',
             oathAct: 'act5_truth',
+          },
+          {
+            id: 'keep_current_oath',
+            label: '「那句话我还算数。先把火种收好。」',
+            tag: state.v7Oaths?.act5_truth === 'sever_hearth' ? '断环' : '守火',
+            consequenceHint: '保留原誓，在决定结局前仍能回来找璃灯。',
           },
         ],
       },
@@ -866,7 +984,8 @@ export function npcStorySceneFor(npcId: string, state: CampaignState): StoryScen
         state.defeated.includes('sunbeast') &&
         state.v7Oaths?.act5_truth &&
         state.v7Oaths.act5_truth !== 'shared_dawn_spark' &&
-        sharedDawnPrereqsMet(state)
+        sharedDawnPrereqsMet(state) &&
+        (!seen('town_act5_spark_upgrade') || seen('bond_keeper_4'))
       ) {
         return act5SparkUpgradeScene(state);
       }
@@ -888,6 +1007,13 @@ export function npcStorySceneFor(npcId: string, state: CampaignState): StoryScen
     }
   }
 
+  const visit = bondScene(id, state);
+  if (visit) return visit;
+  if (state.ending || state.seenBeats?.includes('bond_' + id + '_4')) return null;
+  if ((id === 'wanderer' && state.seenBeats?.includes('bond_wanderer_2')) ||
+    (id === 'mentor' && state.defeated.includes('bellsaint')) ||
+    (id === 'keeper' && state.defeated.includes('sunbeast')) ||
+    (id === 'smith' && state.defeated.includes('frostking'))) return null;
   const introId = 'npc_intro_' + id;
   if (!seen(introId)) return npcIntroScene(id, state);
   return null;
@@ -961,11 +1087,13 @@ export function v7EpilogueCards(state: CampaignState): EpilogueCardDef[] {
     portraitId: 'xiaohe',
     expression: state.flags.seventhLampHome === true ? 'warm' : 'neutral',
     text:
-      oaths.act1_lamp === 'open_road'
-        ? '她系上树冠的白布成了灰林与灰港之间的路标。如今小禾提着第七盏窗灯往返渡口，带每一个晚归的人认路回家。'
-        : state.flags.seventhLampHome === true
-          ? '第七扇窗的灯再也没有熄过。小禾学会了替别人修剪灯芯，夜里推开窗，便能看见西桥上亮成一串的回灯。'
-          : '雾散以后，炭窑下路的白布仍迎风招展。守火庭的新一盏窗灯亮起时，小禾在门口挂上了崭新的铜铃。',
+      !state.flags.seventhLampHome && !state.flags.prologueRescued
+        ? '窗边一直留着一盏空灯座。炭工每天轮班进林，沿着小禾留在树梢的白布往下找。'
+        : !state.flags.seventhLampHome
+          ? '第七扇窗还空着。小禾在门口挂了只铜铃，等人来接班，一起去林径找灯。'
+          : oaths.act1_lamp === 'open_road'
+            ? '她系上树冠的白布成了灰林与灰港之间的路标。如今小禾提着第七盏窗灯往返渡口，带每一个晚归的人认路回家。'
+            : '第七扇窗的灯再也没有熄过。小禾学会了替别人修剪灯芯，夜里推开窗，便能看见西桥上亮成一串的回灯。',
   };
 
   const aetherCard: EpilogueCardDef = {
@@ -988,13 +1116,34 @@ export function v7EpilogueCards(state: CampaignState): EpilogueCardDef[] {
     role: partner ? `余火誓团 · 与${partner.name}同行` : '余火誓团 · 巡烬者',
     portraitId: 'player',
     expression: 'warm',
-    text:
-      ending === 'shared_dawn'
-        ? `「${hero?.vow ?? '余火长明'}」——${partner ? `你与${partner.name}并肩` : '你'}带着两岸实证推开了三十六扇旧门，把黎明还给了每一盏肯亮起来的窗灯。`
-        : ending === 'break'
-          ? `无王之环碎作晨风。${partner ? `你与${partner.name}收起染灰的兵刃` : '你收起染灰的兵刃'}，在无人为神的清冽清晨里，踏上了不再兜回原点的新路。`
-          : `你把王冠搁在众人触手可及的矮凳上，在值夜簿第一页签下名字。${partner ? `${partner.name}笑着把次夜的班排在了你后面。` : '这一次，守夜的人不再孤身一人。'}`,
+    text: theLastKnock[path] + (ending === 'shared_dawn'
+      ? ' 这一桌，人人都有钥匙。'
+      : ending === 'break' ? ' 灯灭之后，我听见两岸都有人应声。'
+        : ' 第一夜我替大家守门，第二夜的名单早已写满。'),
   };
 
+  if (state.seenBeats?.includes('bond_keeper_4')) {
+    keeperCard.text = '门外响起两短一长。璃灯没去摸灯，也没问门外是谁。两把钥匙同时拧响，门开了。';
+  }
+  if (state.seenBeats?.includes('bond_mentor_4')) {
+    mentorCard.text = oaths.act2_bell === 'post_names'
+      ? '白鸦留着被戳破的第三十行。晨练一结束，他便领着孩子们上楼，让他们亲手敲一次第十三响。'
+      : '白鸦接上那半截旧绳，让归来的伤兵轮流试钟。每响一声，就有一户人家打开门。';
+  }
+  if (state.seenBeats?.includes('bond_xiaohe_4')) {
+    xiaoheCard.text = oaths.act1_lamp === 'open_road'
+      ? '小禾领着最后一队炭工穿过林口。在他们身后，白布和蓝布结在一起，成了第一条渡索。'
+      : '小禾把蓝布缝成了门帘。窗下睡过一夜的炭工带来木板，在门外又架起了一间暖棚。';
+  }
+  if (state.seenBeats?.includes('bond_smith_4')) {
+    smithCard.text = oaths.act4_anvil === 'old_ring_edge'
+      ? '雪线下多了一座小碑，碑上只嵌着半个铁字。来年开春，有人把另外半个字刻在旁边，落款是师父。'
+      : '三十六对门轴装好，索恩的锤柄却短了一寸。学徒们争着站到那块旧门板前，请他再刻一道。';
+  }
+  if (state.seenBeats?.includes('bond_wanderer_4')) {
+    wandererCard.text = oaths.act3_name === 'burn_deed'
+      ? '阿兰带着新册走遍四城。最后一页写满时，他翻回第一页，照着你的名字往守火庭寄了两张麦饼。'
+      : '月井边多了座小炉。阿兰每天烤两张饼，头一张总要焦一点。第二张留给夜里还没回家的人。';
+  }
   return [keeperCard, smithCard, mentorCard, wandererCard, xiaoheCard, aetherCard, heroCard];
 }

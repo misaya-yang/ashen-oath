@@ -8,12 +8,14 @@ import './portrait-battle.css';
 
 function Bar({value,cap,tone}:{value:number;cap:number;tone:string}){
   const ratio=Math.max(0,Math.min(1,value/Math.max(1,cap)));
-  return <i className={'portrait-track '+tone}><i style={{transform:'scaleX('+ratio+')'}}/></i>;
+  const style={transform:'scaleX('+ratio+')'};
+  return <i className={'portrait-track '+tone}>{tone==='life'&&<i className="life-trail" style={style}/>}<i style={style}/></i>;
 }
 
-export function PortraitBattle({s,p,boss,place,task,warning,action,combo,brief,receipt}:{
+export function PortraitBattle({s,p,boss,place,task,warning,action,combo,brief,receipt,advance,response,seconds,cue}:{
   s:CampaignState;p:ActorViewState;boss?:ActorViewState;place:string;task:string;
   warning?:string;action:string|null;combo:number;brief:boolean;receipt?:CombatSnapshot['followConfirmation'];
+  advance?:number;response?:string;seconds?:number;cue?:string;
 }){
   const lead=s.profession??s.classId,partner=s.assistJob;
   const support=partner?company[partner].name+' · '+(p.cooldowns.assist>0?Math.ceil(p.cooldowns.assist)+' 秒':'援护就绪'):null;
@@ -38,7 +40,12 @@ export function PortraitBattle({s,p,boss,place,task,warning,action,combo,brief,r
         <span>架势 {Math.ceil(boss.poise)}　{Math.ceil(boss.hp/boss.maxHp*100)}%</span></div>
         <Bar tone="life" value={boss.hp} cap={boss.maxHp}/><Bar tone="guard" value={boss.poise} cap={boss.maxPoise}/></>
         :lights&&<div className="portrait-caption"><b>归灯塔</b><span>{lights}</span></div>}
-      <p data-warning={!!warning||undefined}>{warning||action||task}</p>
+      <p data-warning={!!warning||undefined} data-cue={cue}>
+       {warning||action||task}
+       {response&&<b>{response}</b>}
+       {!!seconds&&seconds>0&&<b>{(Math.ceil(seconds*10)/10).toFixed(1)} s</b>}
+       {advance!==undefined&&<span className="cast-advance" style={{transform:'scaleX('+advance+')'}} aria-hidden="true"/>}
+      </p>
     </div>}
   </aside>;
 }

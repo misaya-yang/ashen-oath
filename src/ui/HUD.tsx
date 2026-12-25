@@ -13,12 +13,11 @@ import './polish.css';
 import {createPortal} from 'react-dom';
 import {HomecomingCall,signalObjective} from './Homecoming';
 import {roomEvidence} from './journeyStory';
-import {Ailments,BossHealth,BossMechanic,BuffReadout,TargetReadout} from './EncounterReadout';
+import {Ailments,BossHealth,BossMechanic,TargetReadout} from './EncounterReadout';
 import {lazy,memo,Suspense,useEffect,useLayoutEffect,useRef,useState,type CSSProperties} from 'react';
 import {v7BossPortrait} from '../data/v7NarrativeCore';
 import type {StatusBadge} from '../data/v7BuildSystem';
 import {companionBondTier,V7_COMPANIONS} from '../data/v7Companions';
-import {meterReading} from './hudMeters';
 import {boonOffers} from '../data/vaultBoons';
 import {waitingAtBrazier} from '../data/tower';
 import {VaultDraft} from './VaultDraft';
@@ -28,10 +27,9 @@ import {combatBalance} from '../data/combatBalance';
 import {comboGrade} from '../data/balance';
 import {HUNT_CACHE,HUNT_ROOM} from '../data/returnHunts';
 import {isSurveyRoom,SURVEY_ROOMS} from '../data/expeditionSurvey';
-import {PROFESSIONS,PROFESSION_RULES} from '../data/professions';
+import {PROFESSION_RULES} from '../data/professions';
 import {BOSS_BANTER} from '../data/bossBanter';
 import {PROLOGUE_RESCUE_DIALOGUE,PROLOGUE_SCENE_ID,XIAOHE_ART} from '../data/prologue';
-import {isSecondAwakening,PROFESSION_WEAPON_NAMES} from '../data/advancedArts';
 import {TrainingBench} from './TrainingBench';
 import {Minimap} from './Minimap';
 import {bust,portrait,type PathId} from './ProfessionSelect';
@@ -43,44 +41,14 @@ import {MAX_LEVEL,PARAGON_XP_STEP,xpNeeded} from '../domain/progression';
 import {num} from './components';
 import {CombatHotbar} from './CombatHotbar';
 import {FieldControls} from './FieldControls';
+import {AwakeningCutin} from './AwakeningCutin';
+import {PlayerVitalsHud,VitalMeter} from './PlayerVitalsHud';
 import {shortBossCallout} from '../shared/battlePrompts';
 import {chargeReadout} from './chargeReadout';
-import {bellDirectionReadout,bossSignal,bossWindowSeconds,tideDirectionReadout,fieldBossWarning} from './bossReadout';
+import {bellDirectionReadout,bossSignal,bossWindowSeconds,castAdvance,tideDirectionReadout,fieldBossWarning} from './bossReadout';
 import {boundSkillKey} from './progressionGuide';
 const StoryStage=lazy(()=>import('./StoryStage').then(m=>({default:m.StoryStage})));
 const ChapterTitleCard=lazy(()=>import('./ChapterTitleCard').then(m=>({default:m.ChapterTitleCard})));
-const PlayerMedal=memo(function PlayerMedal({path,level}:{path:PathId;level:number}){
- return <div className="level-medallion">
-   <img src={bust(path)} alt=""/>
-   <svg className="oath-crown" viewBox="0 0 108 108" aria-hidden="true">
-    <circle cx="54" cy="54" r="46" fill="none" stroke="#473423" strokeWidth="5"/>
-    <circle cx="54" cy="54" r="46" fill="none" stroke="#d6b37c" strokeWidth="1.5"/>
-    <circle cx="54" cy="54" r="43.5" fill="none" stroke="#90704a" strokeWidth="1"/>
-    {[0,45,90,135,180,225,270,315].map(angle=><g key={angle} transform={'rotate('+angle+' 54 54)'}>
-     <path d="M35 12 Q48 10 54 2 Q60 10 73 12 Q61 9 54 13 Q47 9 35 12" fill="#49331e" stroke="#d7b17b" strokeWidth=".95"/>
-     <path d="M54 4 L57 8 L54 12 L51 8 Z" fill="#f3dbab"/>
-    </g>)}
-   </svg>
-   <b aria-label={'誓阶 '+level}><span>{level}</span></b></div>;
-});
-
-type MeterKind='health'|'stamina'|'mana'|'experience'|'poise';
-const VitalMeter=memo(function VitalMeter({kind,label,value,maximum}:{kind:MeterKind;label:string;value:number;maximum:number}){
- const {now,max,fill}=meterReading(value,maximum);
- return <div className={'bar '+kind+' hud-meter'} role={kind==='experience'?'progressbar':'meter'}
-   aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={now}>
-   <i style={{transform:'scaleX('+fill+')'}}/>
- </div>;
-});
-const TownExperience=memo(function TownExperience({level,xp,paragonLevel,paragonXp,points}:{
- level:number;xp:number;paragonLevel:number;paragonXp:number;points:number;
-}){
- const capped=level>=MAX_LEVEL,value=capped?paragonXp:xp,maximum=capped?PARAGON_XP_STEP:xpNeeded(level);
- const name=capped?'铭阶+'+paragonLevel:'经验';
- const suffix=!capped&&paragonLevel?' · 铭阶+'+paragonLevel:'';
- return <><div className="xp-label"><span>{name+(capped?' · ':' ')+num(value)+' / '+maximum+suffix}</span><strong>悟点 {points}</strong></div>
-   <VitalMeter kind="experience" label={capped?'铭阶经验':'升级经验'} value={value} maximum={maximum}/></>;
-});
 const ComboCounter=memo(function ComboCounter({combo,damage,rank,score,time,windowSec,receipt,soft}:{combo:number;damage:number;rank?:string;score?:number;time?:number;windowSec?:number;receipt?:CombatSnapshot['followConfirmation'];soft?:boolean}){
  const box=useRef<HTMLDivElement>(null),prev=useRef(0);
  useLayoutEffect(()=>{
@@ -259,7 +227,7 @@ export function HUD({view,nativeCombat=false,storyAbove=false,touchInput=false}:
    status.professionFury>0?'狂化 '+seconds(status.professionFury)+' · 承伤 +'+Math.round((PROFESSION_RULES.fury.vulnerability-1)*100)+'%':
    status.partnerBeat>0&&s.assistJob?partners[s.assistJob].cue+' · '+seconds(status.partnerBeat):
    status.crossReply>0&&s.assistJob&&!p.cooldowns.assist?'截锋 · '+(nativeCombat?'援护':label('assist'))+' 合击':
-   status.crossReady>0?'截锋 · 出招':
+   view.combat?.crossTarget?'截锋 · 击中青标 '+seconds(status.crossReady):
    status.linkWindow>0&&status.linkCount===2&&link?link.name+' · 接技能':
    status.setPulse>0?setNameplate[GEAR_SET_IDS[status.setIndex]].title:
    status.hearthWindow>0&&status.hearthStacks>0?'炉火 '+status.hearthStacks+' / 3':
@@ -335,7 +303,8 @@ export function HUD({view,nativeCombat=false,storyAbove=false,touchInput=false}:
  const bossReading=boss&&view.focused&&!view.panels.length&&!p.dead;
  const dodgeHint=nativeCombat?'闪避':label('dodge')+' 闪避';
  const guardAction=s.classId==='mage'?'折镜':'招架';
- const guardHint=(nativeCombat?guardAction:label('parry')+' '+guardAction)+' / '+dodgeHint;
+ const guardKey=nativeCombat?'招架':label('parry')+' '+guardAction;
+ const guardHint=guardKey+' / '+dodgeHint;
  const execute=executionTarget(p,view.combat?.enemies??[]);
  const finale=execute&&execute.statuses.bossCollapse<=combatBalance.defense.execution.finale;
  const executeHint=(nativeCombat?'点交互处决':label('interact')+' 处决')+(finale?' · 压轴 +'+Math.round((combatBalance.defense.execution.bonus-1)*100)+'%':'');
@@ -347,6 +316,13 @@ export function HUD({view,nativeCombat=false,storyAbove=false,touchInput=false}:
  const signal=bossReading&&bossSignal(boss,{phaseTwo,collapse:executionOpening(boss),inRange:execute===boss,
    executeHint,dodgeHint,direction:bellText||tideText||null,danger:fieldWarning||null,parryHint:guardHint});
  const bossTime=boss&&signal?bossWindowSeconds(boss,signal.kind):0;
+ const casting=signal&&!fieldWarning&&(signal.kind==='danger'||(signal.kind==='windup'&&!bellText&&!tideText));
+ const advance=boss&&casting?castAdvance(boss.action):undefined;
+ const canParry=!(p.cooldowns.parry>0)&&p.stamina>=combatBalance.defense.parryCost;
+ const canDodge=!(p.cooldowns.dodge>0)&&p.stamina>=combatBalance.defense.dodgeCost;
+ const response=!signal?undefined:signal.kind==='execute'?(nativeCombat?'处决':label('interact')):
+  signal.parryHint?(canParry?guardKey:canDodge?dodgeHint:'移位'):
+  advance!==undefined&&signal.kind==='danger'&&!nativeCombat&&canDodge?label('dodge'):undefined;
  const wardHud=s.classId==='mage'&&!s.profession&&!p.dead&&view.focused&&!view.panels.length&&(view.scene==='Dungeon'||view.scene==='Training');
  const wardAmount=wardHud&&p.statuses.wardTime>0&&Number.isFinite(p.statuses.ward)?Math.max(0,p.statuses.ward):0;
  const wardPool=wardAmount>0?(wardAmount<.1?'少于 0.1':String(Number(wardAmount.toFixed(1)))):null;
@@ -385,28 +361,65 @@ export function HUD({view,nativeCombat=false,storyAbove=false,touchInput=false}:
  const shortPlace=night&&r?.chief?night.name:place;
  const shortGoal=night&&r&&!r.chief&&remaining&&!awaiting?
   '余敌 '+remaining+' · '+(r.key==='ward'?'清敌拔旗':'讨伐'+night.captain):objective;
+ const missionExit=rootTrial?<button type="button" className="root-trial-exit" data-root-trial="hud" onClick={()=>runtime.retreat('root-imprint-trial')}>结束试印 · 保留收获</button>
+   :r?.sceneId===PROLOGUE_SCENE_ID&&view.prologueStep===undefined?<button type="button" className="prologue-skip-btn" data-prologue-skip onClick={()=>runtime.finishPrologue(false)}>跳过序章 → 守火庭</button>:null;
  const location=<section className="location-hud" data-duel={boss?true:undefined}>
    {battle?<details className="goal-capsule"><summary><b>{shortPlace}</b><span>{shortGoal}</span></summary>
      {locationTitle}{tutorial}{lessonTitle&&<small>下一步 · {lessonTitle}</small>}</details>:<>{locationTitle}{tutorial}</>}
- <nav><button onClick={()=>runtime.openMap()}>舆图 {!nativeCombat&&<kbd>Tab</kbd>}</button><button className={availSp>0?'has-badge':undefined} onClick={()=>runtime.openPanel('skills')}>传承 {!nativeCombat&&<kbd>{label('skills')}</kbd>}{availSp>0&&<i className="hud-nav-badge" aria-hidden="true">{availSp}</i>}</button><button onClick={()=>runtime.openPanel('inventory')}>行囊 {!nativeCombat&&<kbd>{label('inventory')}</kbd>}</button>{!battle&&<button className={'dnf-forge-btn'+(canForge?' has-badge':'')} onClick={()=>runtime.openPanel('gear')}>锻造{canForge&&<i className="hud-nav-dot" aria-hidden="true"/>}</button>}{!nativeCombat&&<button aria-label="暂停" onClick={()=>runtime.openPanel('pause')}>☰</button>}</nav>
+ <nav>
+  <button onClick={()=>runtime.openMap()}>舆图 {!nativeCombat&&<kbd>Tab</kbd>}</button>
+  <button className={availSp>0?'has-badge':undefined} onClick={()=>runtime.openPanel('skills')}>
+   传承 {!nativeCombat&&<kbd>{label('skills')}</kbd>}
+   {availSp>0&&<i className="hud-nav-badge" aria-hidden="true">{availSp}</i>}
+  </button>
+  <button onClick={()=>runtime.openPanel('inventory')}>行囊 {!nativeCombat&&<kbd>{label('inventory')}</kbd>}</button>
+  {!battle&&(
+   <button className={'dnf-forge-btn'+(canForge?' has-badge':'')} onClick={()=>runtime.openPanel('gear')}>
+    锻造{canForge&&<i className="hud-nav-dot" aria-hidden="true"/>}
+   </button>
+  )}
+  {!nativeCombat&&<button aria-label="暂停" onClick={()=>runtime.openPanel('pause')}>☰</button>}
+ </nav>
    {townGuide&&<button type="button" className="ivra-hud-button" data-lamplighter-hud onClick={()=>{if(!runtime.transitioning)runtime.openPanel('dialogue','ivra');}}>问伊芙拉</button>}
-   {rootTrial&&<button type="button" className="root-trial-exit" data-root-trial="hud" onClick={()=>runtime.retreat('root-imprint-trial')}>结束试印 · 保留收获</button>}
-   {r?.sceneId===PROLOGUE_SCENE_ID&&view.prologueStep===undefined&&<button type="button" className="prologue-skip-btn" data-prologue-skip onClick={()=>runtime.finishPrologue(false)}>跳过序章 → 守火庭</button>}</section>;
+   {missionExit}</section>;
  const assistTier=s.assistJob?companionBondTier(s,s.assistJob):undefined;
  const statusBadges:readonly StatusBadge[]=(view.combat?.statusBadges??[]).slice(0,4);
  const lastRx=battle&&view.combat?.lastReaction&&view.combat.time-view.combat.lastReaction.time<=0.85&&view.combat.time-view.combat.lastReaction.time>=-0.05?view.combat.lastReaction:null;
- return <div className="hud" data-battle={battle||undefined} data-assist-tier={assistTier} data-exits={roomClear&&!!r?.exits.length||undefined} data-low-health={low||undefined} data-soft-flash={s.settings.reducedFlash||undefined}>
+ return <div className="hud" data-dialogue={!!view.storyStage||!!view.panels.length||undefined} data-battle={battle||undefined} data-assist-tier={assistTier} data-exits={roomClear&&!!r?.exits.length||undefined} data-low-health={low||undefined} data-soft-flash={s.settings.reducedFlash||undefined}>
   {townGuide&&<HomecomingCall view={view} above={storyAbove}/>}
   {low&&<div className="danger-vignette" aria-label="生命低于四分之一"/>}
   {battle&&view.combat&&!boss&&<TargetReadout combat={view.combat}/>}
   {storyAbove&&battle&&view.focused&&createPortal(<PortraitBattle s={s} p={p} boss={boss} place={place}
      task={task??place} action={combatStatus} combo={view.combat?.combo??0} receipt={receipt} brief={!!story||fire}
+     advance={advance} response={response} seconds={bossTime} cue={signal?signal.kind:undefined}
      warning={signal&&signal.kind!=='idle'?shortBossCallout(signal,boss?.action?.name):undefined}/>,document.body)}
   <VaultDraft view={view} native={nativeCombat}/>
   <BloodMoon combat={view.combat} keyLabel={nativeCombat?'觉醒':label('slot4')}
     manualKeys={nativeCombat?['↑','↓','轻击']:[label('up'),label('down'),label('light')]}/>
-  {!(battle&&storyAbove)&&<section className={'player-hud '+s.classId}><PlayerMedal path={s.profession??s.classId} level={s.level}/><div className="player-vitals"><div className="vital-label"><strong>{s.profession?PROFESSIONS[s.profession].name:content.classes[s.classId].name}</strong><span>{num(p.hp)} / {num(p.maxHp)}</span></div><VitalMeter kind="health" label="生命" value={p.hp} maximum={p.maxHp}/><div className="resource-row"><span aria-hidden="true">气力</span><VitalMeter kind="stamina" label="气力" value={p.stamina} maximum={p.maxStamina}/><em className="vital-num" aria-hidden="true">{Math.ceil(p.stamina)}</em></div>{p.maxMana>0&&<div className="resource-row"><span aria-hidden="true">星辉</span><VitalMeter kind="mana" label="星辉" value={p.mana} maximum={p.maxMana}/><em className="vital-num" aria-hidden="true">{Math.ceil(p.mana)}</em></div>}{!battle&&<TownExperience level={s.level} xp={s.xp} paragonLevel={s.paragonLevel??0} paragonXp={s.paragonXp??0} points={availSp}/>}{s.classId==='mage'?((mageMarks.length>0||infusion)&&<div className="stored-power mage-marks" data-infused={!!infusion||undefined} aria-label={'星印 '+shownMarks.join(' ')}><span>星印</span>{([['fire','火'],['frost','霜'],['lightning','雷']] as const).map(([id,name])=><i key={id} data-element={id} data-active={shownMarks.includes(id)||id==='frost'&&shownMarks.includes('ice')||undefined}>{name}</i>)}<small>{infusion?'注入 '+infusion.name:mageMarks.length>=3?'满印 · 下一咒增威':mageMarks.length+' / 3'}</small></div>):(p.statuses.swordQi||0)>0&&<div className="stored-power">剑气 {p.statuses.swordQi} / 3</div>}{battle?<div className="v7-vitals-status">{statusBadges.length>0&&<div className="v7-status-strip" data-status-badges={statusBadges.length} aria-label="构筑状态">{statusBadges.map(b=><span key={b.id} className="v7-status-badge" data-badge-id={b.id} data-badge-kind={b.kind} style={{'--badge-tone':b.color} as CSSProperties} title={b.label}><i aria-hidden="true"/><span>{b.label}</span>{b.stacks!==undefined&&b.stacks>0?<small>×{b.stacks}</small>:b.remaining!==undefined&&b.remaining>0?<small>{Math.ceil(b.remaining)}s</small>:null}</span>)}</div>}<BuffReadout player={p} action={combatStatus} risk={risk}/></div>:<div className="currency">◇ {num(s.runes)} <span data-combat-status={combatStatus?(risk?'risk':'active'):undefined}>{combatStatus??(s.profession?PROFESSION_WEAPON_NAMES[s.profession]:content.items[book.weapon]?.name)}</span></div>}{wardHud&&<div className="ward-readout" data-active={!!(wardPool||wardAbsorbed||mirrorTip)}>{wardPool&&<span data-ward-pool>霜镜护壳 · 余 {wardPool}</span>}<span role="status" aria-atomic="true" data-ward-absorb={wardAbsorbed||undefined} data-mirror-counter={mirror}>{mirrorTip||(wardAbsorbed?'霜镜已吸收':'')}</span></div>}{cue&&<div className="imprint-cue" data-imprint={cue.id}>{cue.id==='pursuit'?'追灯印 · 追上一步':'折枝印 · 击中旁敌'}</div>}{charge&&<div className="charge-readout" data-stage={charge.stage}><strong>{charge.name}</strong><span>{charge.hint}</span><div className="charge-progress" data-prism-meter={charge.prismGate!=null||undefined} aria-hidden="true"><i style={{width:charge.fill+'%'}}/>{charge.prismGate!=null&&<b data-prism-gate="" style={{left:charge.prismGate+'%'}}/>}</div></div>}</div></section>}
-  {!(nativeCombat&&view.training)&&(storyAbove&&!battle?createPortal(location,document.body):location)}
+  {!(battle&&storyAbove)&&(
+   <PlayerVitalsHud
+    state={s}
+    player={p}
+    battle={battle}
+    availSp={availSp}
+    weaponId={book.weapon}
+    mageMarks={mageMarks}
+    infusion={infusion}
+    shownMarks={shownMarks}
+    statusBadges={statusBadges}
+    combatStatus={combatStatus}
+    risk={risk}
+    wardHud={wardHud}
+    wardPool={wardPool}
+    wardAbsorbed={wardAbsorbed}
+    mirror={mirror}
+    mirrorTip={mirrorTip}
+    cue={cue}
+    charge={charge}
+   />
+  )}
+  {storyAbove&&battle?missionExit&&createPortal(<div className="portrait-mission-exit">{missionExit}</div>,document.body):
+   !(nativeCombat&&view.training)&&(storyAbove?createPortal(location,document.body):location)}
    {battle&&!view.training&&d&&s.run&&<Minimap dungeon={d} run={s.run} clear={roomClear&&!fire}/>}
    <DungeonBanners
      inDungeon={battle&&!view.training&&!!r&&!!s.run}
@@ -424,36 +437,87 @@ export function HUD({view,nativeCombat=false,storyAbove=false,touchInput=false}:
    />
   {encounter&&!boss&&!view.combat?.complete&&<section className="encounter-hud" aria-label="战斗波次">
    <div><strong>{encounter.nextIn!==null?'下一波':'第'} {Math.min(encounter.total,encounter.wave+(encounter.nextIn!==null?1:0))} / {encounter.total} 波</strong><span>{encounter.nextIn!==null?'援军 '+encounter.nextIn.toFixed(1)+' s':'余敌 '+encounter.remaining}</span></div>
-   <div className="encounter-pips" aria-hidden="true">{Array.from({length:encounter.total},(_,i)=>{const shown=Math.min(encounter.total,encounter.wave+(encounter.nextIn!==null?1:0));return <i key={i} data-complete={i<shown-1||undefined} data-current={i===shown-1||undefined}/>;})}</div>
+   <div className="encounter-pips" aria-hidden="true">
+    {Array.from({length:encounter.total},(_,i)=>{
+     const shown=Math.min(encounter.total,encounter.wave+(encounter.nextIn!==null?1:0));
+     return <i key={i} data-complete={i<shown-1||undefined} data-current={i===shown-1||undefined}/>;
+    })}
+   </div>
   </section>}
-  {view.combat&&(view.combat.combo>1||(!storyAbove&&receipt))&&<ComboCounter receipt={storyAbove?undefined:receipt} soft={s.settings.reducedFlash} combo={view.combat.combo} damage={view.combat.comboDamage} rank={view.combat.styleRank} score={view.combat.styleScore} time={view.combat.comboTime} windowSec={view.combat.comboWindow}/>}
+  {view.combat&&(view.combat.combo>1||(!storyAbove&&receipt))&&(
+   <ComboCounter
+    receipt={storyAbove?undefined:receipt}
+    soft={s.settings.reducedFlash}
+    combo={view.combat.combo}
+    damage={view.combat.comboDamage}
+    rank={view.combat.styleRank}
+    score={view.combat.styleScore}
+    time={view.combat.comboTime}
+    windowSec={view.combat.comboWindow}
+   />
+  )}
   {battle&&<DualOathCutin playerPath={s.profession??s.classId} combatTime={view.combat?.time} reduced={s.settings.reducedFlash}/>}
-  {lastRx&&<div key={`${lastRx.kind}:${lastRx.time}`} className={'v7-reaction-pop'+(s.settings.reducedFlash?' is-soft':'')} data-reaction-pop={lastRx.kind} style={{'--rx-color':lastRx.color} as CSSProperties} aria-hidden="true"><i aria-hidden="true"/><span>{lastRx.label.slice(0,4)}</span></div>}
-  {oath&&oath.age<.36&&<div className={'awakening-intro '+s.classId+(isSecondAwakening(oath.id)?' is-ult2':'')} data-awakening={oath.id} aria-hidden="true">
-    <img className="awakening-cut-in" src={`./assets/overhaul/cutin-${s.profession??s.classId}.webp`} alt=""
-      onError={e=>{const fallback=portrait(s.profession??s.classId);if(e.currentTarget.dataset.fallback)return;e.currentTarget.dataset.fallback='1';e.currentTarget.src=fallback;}}/>
-    <span className="awakening-sub">{isSecondAwakening(oath.id)?'真誓 · 二觉觉醒':'誓约 · 觉醒解放'}</span>
-    <b>{oath.name}</b>
-  </div>}
+  {lastRx&&(
+   <div
+    key={`${lastRx.kind}:${lastRx.time}`}
+    className={'v7-reaction-pop'+(s.settings.reducedFlash?' is-soft':'')}
+    data-reaction-pop={lastRx.kind}
+    style={{'--rx-color':lastRx.color} as CSSProperties}
+    aria-hidden="true"
+   >
+    <i aria-hidden="true"/><span>{lastRx.label.slice(0,4)}</span>
+   </div>
+  )}
+  <AwakeningCutin
+   oath={oath}
+   classId={s.classId}
+   path={s.profession??s.classId}
+   reduced={s.settings.reducedFlash}
+  />
   {boss&&<section className="boss-hud" aria-label={'首领 · '+boss.name} data-boss-phase={boss.phase} data-boss-cue={signal?signal.kind:'idle'}>
    <div className="boss-heading"><strong>{boss.name}</strong><Ailments enemy={boss}/><span className="boss-phase"><i aria-hidden="true"/>{boss.phase===2?(phaseTwo||'第二誓相'):'第一誓相'}</span></div>
    <BossHealth boss={boss} combat={view.combat!}/>
    <VitalMeter kind="poise" label="首领架势" value={boss.poise} maximum={boss.maxPoise}/>
-   <BossMechanic signal={signal||null} actionName={boss.action?.name} seconds={bossTime} bell={!!bellText} tide={!!tideText}/>
+   <BossMechanic signal={signal||null} actionName={boss.action?.name} seconds={bossTime} bell={!!bellText} tide={!!tideText}
+     advance={advance} response={response}/>
   </section>}
   {execute&&!execute.boss&&<div className="interact-hint" role="status"><b>{execute.name.split(' · ')[0]} · {executeHint} · {seconds(execute.statuses.bossCollapse)}</b></div>}
   {view.training&&view.combat?.trainingReport&&(nativeCombat?
     !view.panels.length&&view.focused&&createPortal(<TrainingBench report={view.combat.trainingReport} touch/>,document.body):
     <TrainingBench report={view.combat.trainingReport}/>)}
-  {view.interaction&&<div className="interact-hint" data-action={view.interaction.kind}>{r?.sceneId==='d_waxarchive_stack'&&view.interaction.kind==='door'&&view.interaction.open===false?<small>未开放</small>:<kbd>{view.interaction.kind==='door'?view.interaction.entryRequiresUse?(nativeCombat?'交互':label('interact')):'→':nativeCombat?'交互':label('interact')}</kbd>}<b>{view.interaction.name}</b></div>}
+  {view.interaction&&(
+   <div className="interact-hint" data-action={view.interaction.kind}>
+    {r?.sceneId==='d_waxarchive_stack'&&view.interaction.kind==='door'&&view.interaction.open===false?(
+     <small>未开放</small>
+    ):(
+     <kbd>
+      {view.interaction.kind==='door'
+       ?view.interaction.entryRequiresUse?(nativeCombat?'交互':label('interact')):'→'
+       :nativeCombat?'交互':label('interact')}
+     </kbd>
+    )}
+    <b>{view.interaction.name}</b>
+   </div>
+  )}
   {!nativeCombat&&<FieldControls key={s.run?s.run.id+':'+s.run.room:view.scene} battle={battle}
-    experienced={(s.hudBattles??0)>=3} enabled={view.focused&&!view.panels.length&&!view.message&&view.prologueStep===undefined&&!view.storyStage}
+    experienced={(s.hudBattles??0)>=3} prologue={r?.sceneId===PROLOGUE_SCENE_ID&&!view.training} enabled={view.focused&&!view.panels.length&&!view.message&&view.prologueStep===undefined&&!view.storyStage}
     lessonTitle={lessonTitle} p={p} label={label} dodgeFollow={followReady(links,'dodge')}/>}
   {!nativeCombat&&<CombatHotbar view={view}/>}
   {!view.training&&<ExpRibbon level={s.level} xp={s.xp} paragonXp={s.paragonXp??0}/>}
   {view.prologueStep!==undefined&&<PrologueDialogue step={view.prologueStep}/>}
   {view.chapterCard&&!view.storyStage&&<Suspense fallback={null}><ChapterTitleCard card={view.chapterCard} onDismiss={()=>runtime.dismissChapterCard()}/></Suspense>}
-  {view.storyStage&&<Suspense fallback={null}><StoryStage scene={view.storyStage.scene} step={view.storyStage.step} playerPath={s.profession??s.classId} onAdvance={()=>runtime.advanceStoryStage()} onChoose={choice=>runtime.chooseStoryOption(choice)} onSkip={()=>runtime.skipStoryStage()}/></Suspense>}
+  {view.storyStage&&(
+   <Suspense fallback={null}>
+    <StoryStage
+     scene={view.storyStage.scene}
+     step={view.storyStage.step}
+     playerPath={s.profession??s.classId}
+     onAdvance={()=>runtime.advanceStoryStage()}
+     onChoose={choice=>runtime.chooseStoryOption(choice)}
+     onSkip={()=>runtime.skipStoryStage()}
+    />
+   </Suspense>
+  )}
   {view.training&&!nativeCombat&&<div className="training-tools"><b>演武 · 独立练习</b><button onClick={()=>runtime.sceneBridge?.reset?.()}>重置目标 T</button><button onClick={()=>runtime.openPanel('skills')}>装配传承</button><button onClick={()=>runtime.leaveTraining()}>结束演武</button></div>}
  </div>;
 }

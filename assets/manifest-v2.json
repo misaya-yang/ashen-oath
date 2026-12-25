@@ -5823,6 +5823,54 @@
       "sha256": "a4171ed1a4a17fb858a38de1c59b5b42e50d8f046c525706c0e3ac8671f189f5"
     },
     {
+      "key": "sfx:stage-cues:0",
+      "path": "assets/audio/sfx/v72-edge.ogg",
+      "consumer": "webaudio",
+      "kind": "audio",
+      "bytes": 7931,
+      "sha256": "ec7c1633cc6f6e43ea254006014c8726581929cb0e5c1c154e5dc50088e2ac0b"
+    },
+    {
+      "key": "sfx:stage-cues:1",
+      "path": "assets/audio/sfx/v72-omen.ogg",
+      "consumer": "webaudio",
+      "kind": "audio",
+      "bytes": 23918,
+      "sha256": "4a7dc28a5153acdf4d95224338820758adabc51302c489a954a50928f0bf6c66"
+    },
+    {
+      "key": "sfx:stage-cues:2",
+      "path": "assets/audio/sfx/v72-lamp.ogg",
+      "consumer": "webaudio",
+      "kind": "audio",
+      "bytes": 12806,
+      "sha256": "b394afb28566c8931d522eb2124b0014e20498f645ac06d103701c664a3fed0b"
+    },
+    {
+      "key": "sfx:stone-impact:0",
+      "path": "assets/audio/sfx/v72-stone-1.ogg",
+      "consumer": "webaudio",
+      "kind": "audio",
+      "bytes": 16025,
+      "sha256": "4e6a1cec85d17b0c8b37a52351adff8e8ecd37c8d93db1fc9c39f4200029f66b"
+    },
+    {
+      "key": "sfx:stone-impact:1",
+      "path": "assets/audio/sfx/v72-stone-2.ogg",
+      "consumer": "webaudio",
+      "kind": "audio",
+      "bytes": 12114,
+      "sha256": "48a556090ae5687943fac58d036a5efbc50595eef1bdd2b98d4c2fb48717f845"
+    },
+    {
+      "key": "sfx:stone-impact:2",
+      "path": "assets/audio/sfx/v72-stone-3.ogg",
+      "consumer": "webaudio",
+      "kind": "audio",
+      "bytes": 12111,
+      "sha256": "675fbbaef0d59d0e54861676aef37dea47fb6df17d3188122015637aa7be0f8e"
+    },
+    {
       "key": "sfx:swing:0",
       "path": "assets/audio/sfx/knifeSlice.ogg",
       "consumer": "webaudio",
@@ -7743,8 +7791,8 @@
       "path": "assets/v7/expr-keeper.webp",
       "consumer": "ui",
       "kind": "image",
-      "bytes": 81612,
-      "sha256": "a8c753f1442f6eddfe484e92afe112785fc128c6cf3a5e7641d3cb2a1157c4ac",
+      "bytes": 172610,
+      "sha256": "ae017724ce20fdd0bc27064226bddd5a793a78e99911642a6c7cac731dd41520",
       "width": 1024,
       "height": 1024
     },
@@ -7753,8 +7801,8 @@
       "path": "assets/v7/expr-mentor.webp",
       "consumer": "ui",
       "kind": "image",
-      "bytes": 73700,
-      "sha256": "cd6d76b0951d344b5c6d7deedb04bdbe1bc0acbc809d9ba3bcedb326cccff724",
+      "bytes": 131598,
+      "sha256": "20fe52c4648ff4b276d6a9b1741e89cbb44aa3212892df888066cfd066c01ed3",
       "width": 1024,
       "height": 1024
     },

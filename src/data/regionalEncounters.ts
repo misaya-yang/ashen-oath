@@ -1,4 +1,5 @@
 import type {BossDefinition} from './content';
+import {duelGraph} from './duelCounters';
 import {combatBalance} from './combatBalance';
 import type {Difficulty,EnemyDefinition} from '../shared/types';
 import {vaultEnemy,type EnemyScale} from './vaultEnemies';
@@ -92,7 +93,8 @@ export function marchingChief(foe:BossDefinition,difficulty:Difficulty,levelGap:
   const profile=combatBalance.storyDuels,chapter=profile.byBoss[foe.id];
   if(renewedDuel&&difficulty!=='explore'&&chapter&&foe.graph){
     const budget=profile[difficulty],life=budget.life*chapter*(difficulty==='challenge'?profile.challengeLife[foe.id]??1:1);
-    return {...foe,...stance,...firstDuel(foe),hp:Math.round(foe.hp*(life+Math.max(0,levelGap)*.046)),
+    const lesson=firstDuel(foe);
+    return {...foe,...stance,...lesson,graph:duelGraph(foe.id,lesson.graph??foe.graph),hp:Math.round(foe.hp*(life+Math.max(0,levelGap)*.046)),
       poise:Math.round(foe.poise*budget.openingPoise),
       phaseTwoPoise:Math.round(foe.poise*budget.finalPoise)};
   }

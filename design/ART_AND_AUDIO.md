@@ -313,3 +313,10 @@ Canvas 粒子覆盖剑弧、火星、冲击环、弹反星芒、治疗微光、�
 ## V7-M4 · 激活既有装备与材料图标（0 MB 新增媒体）
 
 将磁盘中既有原创 `192×192` WebP 图标 `assets/overhaul/gear-{iron,dust,core,elixir,seal,staff}.webp`（共 6 份、源自 `2026-12-10` 改版原画批次，无新增图片体积）正式纳入 `assets/manifest-v2.json`（键名 `overhaul:gear:*`），替换行囊物资页中原先复用 `icon-flask.webp` 与 `reliquary/crystal.webp` 的通用占位图。来源与许可登记于 [V7-M4 既有图标激活登记](../LICENSES/ashen-v7-m4-art.md)。
+
+## V7.2 · 七职动作与战场辨识
+
+- 璃灯与白鸦的表情图集保留原 2×2 格顺序，由 ImageGen 按本项目人物重绘。剧场按角色加载，其他人物原画不变。
+- Sound 的四条原创拟音剪为六个 Ogg。三记破岩走材质轮换，出刃、蓄势与点灯按文件名寻址，避免某条解码失败后播错语义。共用原效果音量与限幅器。
+- 英雄轨迹随出招时间、武器坐标与击停。敌方预警依据攻击截面、孔洞与真实倒计时。保留低闪光模式。新增图形均由已有绘制层完成。
+- [素材来源、用途、剪辑时间与许可](../LICENSES/ashen-v72.md) · [实测](playtest/v7/V7.2/REPORT.md)

@@ -106,6 +106,30 @@ export const CORE_TOWN_NPC_IDS: readonly CoreTownNpcId[] = [
   'keeper', 'smith', 'mentor', 'wanderer', 'xiaohe',
 ];
 
+/** Personal handovers are voluntary. Everyone can revisit the courtyard between
+ * expeditions. The same conditions drive the journal and the write at curtain call. */
+export function bondVisit(state: CampaignState, id: CoreTownNpcId) {
+  const o = state.v7Oaths;
+  const has = (boss: string) => state.defeated.includes(boss);
+  const visit = (ready: boolean, title: string, stage = 4) => {
+    const sceneId = 'bond_' + id + '_' + stage;
+    return ready && !state.seenBeats?.includes(sceneId) ? {sceneId, stage, title} : null;
+  };
+  switch (id) {
+    case 'xiaohe':
+      return visit(!!o?.act1_lamp && state.flags.seventhLampHome === true && has('bellsaint'), '蓝布回信');
+    case 'mentor':
+      return visit(!!o?.act2_bell && has('frostking'), '还一声钟');
+    case 'wanderer':
+      if (!has('tidalwidow')) return visit(has('bellsaint') && (state.npcBonds?.wanderer?.stage ?? 0) < 2, '焦痕木牌', 2);
+      return visit(!!o?.act3_name, '第二张饼');
+    case 'smith':
+      return visit(!!o?.act4_anvil && has('sunbeast'), '门上的刻痕');
+    case 'keeper':
+      return visit(!!o?.act5_truth && has('sunbeast'), '值夜簿的背面');
+  }
+}
+
 export const V7_OATH_ACT_IDS: readonly V7OathActId[] = [
   'act1_lamp', 'act2_bell', 'act3_name', 'act4_anvil', 'act5_truth',
 ];
@@ -206,8 +230,8 @@ export function computeSharedDawnStatus(
   const missing: string[] = [];
   if (!seventhLamp) missing.push('点亮第七盏窗灯（救回小禾并护送窗灯归庭）');
   if (!bellRoll) missing.push('将东岸 29 名原页交由弦生抄录');
-  if (bondCount < 2) missing.push(`至少 2 位核心同伴达到 4 阶心结（当前 ${bondCount}/2）`);
-  if (!act5Ready) missing.push('在第五幕「灯火对质」中立下「众火同明」引信');
+  if (bondCount < 2) missing.push(`至少 2 位守火庭同伴完成心结或羁绊达 Lv.4（当前 ${bondCount}/2）`);
+  if (!act5Ready) missing.push('第五幕后找璃灯立下「众火同明」引信');
   return {
     unlocked: seventhLamp && bellRoll && bondCount >= 2 && act5Ready,
     seventhLamp,

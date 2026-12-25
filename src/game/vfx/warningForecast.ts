@@ -13,7 +13,7 @@ import {contains,ellipse,rect,ritualLineOutline,type Footprint,type Pt} from './
 
 export const HOSTILE_FORECAST_DEPTH=4210,DANGER_LAST=.180;
 export type Cue='prepare'|'parry'|'danger';
-export type Forecast={id:string;shape:Footprint;holes:Pt[][];progress:number;due:number;cue:Cue;};
+export type Forecast={id:string;shape:Footprint;holes:Pt[][];progress:number;due:number;cue:Cue;motion?:'sweep'|'rush'|'flight'|'field'};
 const clamp01=(v:number)=>Math.max(0,Math.min(1,v));
 const stripKinds=new Set(['chain','salvo','pincer','judgment','sunder','quake','tide','thorns','frost']);
 const orderKinds=new Set(['salvo','pincer','judgment']);
@@ -145,12 +145,18 @@ export function forecasts(frame:CombatSnapshot):Forecast[]{
     const guardDue=z.warningContact==='guard'&&z.warningMelee?
       firstMeleeHeight(frame,owner,z,impactDue,Math.min(z.life,tail?z.life:impactDue+sweep)):impactDue;
     if(tail&&!Number.isFinite(guardDue))continue;
-    list.push({id:'zone:'+z.id,shape,holes,progress:tail?1:motionProgress,due:guardDue,cue:cue(frame,z.warningContact==='guard'?'guard':'danger',owner,shape,holes,guardDue)});
+    const motion=z.kind==='tell-melee'||z.kind==='tell-combo'?'sweep':
+      z.kind==='tell-bolt'||z.kind==='tell-beam'?'flight':z.kind==='tell-charge'?'rush':'field';
+    list.push({id:'zone:'+z.id,shape,holes,progress:tail?1:motionProgress,due:guardDue,motion,
+      cue:cue(frame,z.warningContact==='guard'?'guard':'danger',owner,shape,holes,guardDue)});
    }
  }
  for(const m of frame.field?.marks??[]){
    if(m.live||m.turned||m.spent||!(m.due&&m.due>0))continue;
    const shape=stripKinds.has(m.kind)?rect(m,m.rx,m.ry):ellipse(m,m.rx,m.ry);
+   if(!shape.center&&m.ry>m.rx){
+    shape.from={x:m.x,y:m.y-m.ry};shape.to={x:m.x,y:m.y+m.ry};
+   }
    const guard:Guard=m.kind==='gate'?'brace':m.kind==='frost'?'neutral':m.kind==='reprisal'||m.kind==='order'&&m.element==='physical'||orderKinds.has(m.kind)&&m.rx>=m.ry?'guard':'danger';
    list.push({id:'mark:'+m.owner+':'+m.kind,shape,holes:[],progress:clamp01(m.progress),due:m.due,cue:cue(frame,guard,source(m.owner),shape,[],m.due)});
  }

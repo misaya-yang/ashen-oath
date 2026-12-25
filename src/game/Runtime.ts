@@ -6,8 +6,10 @@ import type {Hunt} from '../data/hunts';
 import type {RewardChime} from './audio/MenuChimes';
 import {PROLOGUE_DUNGEON_ID,PROLOGUE_RESCUE_DIALOGUE} from '../data/prologue';
 import {campaignWaybill} from '../domain/lamplighter';
+import {heartVisit,questVisit,residentPoint,resultVisit,type TownVisit} from '../domain/townVisit';
 import {newWeaveMilestones} from '../data/artWeaveRules';
 import type {BellTone} from '../data/bellScore';
+import {skillUnlockProfile} from '../domain/skillUnlock';
 import {migrateSkillSlots} from '../domain/skillSlots';
 import {prepareTrainingBook} from '../domain/trainingBook';
 import {browserStorage,stageSave,unchangedStorage,vaultStorage} from '../save/storage';
@@ -19,7 +21,7 @@ import type {StoryItinerary} from '../data/expeditionSurvey';
 import {gearName} from '../domain/gear';
 import {parseSaveJson} from '../save/backup';
 import { content } from '../data/content';
-import type { ChapterTitleCardDef, StoryChoice, StoryScene } from '../data/v7NarrativeCore';
+import type { ChapterTitleCardDef, CoreTownNpcId, StoryChoice, StoryScene } from '../data/v7NarrativeCore';
 import type { CampaignState } from '../domain/types';
 import type { ClassId, CombatEvent, CombatPort, CombatSnapshot, Difficulty } from '../shared/types';
 import { InputController, type UiCommand, BINDINGS, skillControls, keyboardLabel } from './combat/bindings';
@@ -59,6 +61,7 @@ class Runtime {
  get openStudy(){return this.training&&!this.equippedPractice;}
  private returnCampaign:Campaign|null=null;
  private guideToGuest?:string;
+ private pendingVisit?:{campaign:Campaign;visit:TownVisit};
  private pendingTitleSave?:{scene:string;commit:()=>void};
  private transferTimer?:ReturnType<typeof setTimeout>;
  private practiceReturnPanel:{campaign:Campaign;skillId:string}|null=null;
@@ -177,7 +180,7 @@ class Runtime {
   // a genuine locked/open change is compared against the previous display.
   this.view={...this.view,interaction:value?{...value}:null};this.publish();
  }
- private useCampaign(campaign:Campaign){this.input?.clear();this.input?.selectPage(0);this.unsubscribeCampaign?.();this.campaign=campaign;this.configureDirections();this.unsubscribeCampaign=campaign.subscribe(()=>{this.configureDirections();if(!this.hasSkillPage(this.input?.skillPage??0))this.input?.selectPage(0);this.combat?.applyLoadout(campaign.getLoadout(this.openStudy));this.publish();});this.publish();}
+ private useCampaign(campaign:Campaign){this.input?.clear();this.input?.selectPage(0);this.unsubscribeCampaign?.();this.campaign=campaign;this.configureDirections();this.unsubscribeCampaign=campaign.subscribe(()=>{this.configureDirections();if(!this.hasSkillPage(this.input?.skillPage??0))this.input?.selectPage(0);this.combat?.applyLoadout(campaign.getLoadout(this.openStudy),skillUnlockProfile(campaign.state,this.training).stage);this.publish();});this.publish();}
  private prepareHero(slot?:HeroSlot){
   const store=slot===undefined?browserStorage():newHeroStorage(slot);
   if(slot!==undefined&&!store&&browserStorage()){this.toast('角色位置已使用，请重新选择。');return;}
@@ -390,6 +393,7 @@ class Runtime {
  navigate(key:string,throughDoor=false){
   if(this.transitioning)return;
   if(key==='Results')this.view.toast=null;
+  if(key!=='Town')this.pendingVisit=undefined;
   this.crossingRoom=throughDoor;
   this.sceneBridge?.checkpoint();
   if(key!=='WorldMap')this.view.mapFocus=undefined;
@@ -435,7 +439,10 @@ class Runtime {
   const c=this.campaign,panel=this.view.panels.at(-1);
   if(!c||this.training||this.transitioning||this.sceneName!=='Town'||this.view.screen!=='play'||panel?.kind!=='dialogue'||!panel.subject)return;
   const next=c.chapterDialogue(panel.subject).destination;
-  if(next?.id===questId&&c.travelTown(next.town))this.navigate('Town');
+  if(next?.id===questId&&c.travelTown(next.town)){
+   this.guideToGuest=next.host;
+   this.navigate('Town');
+  }
  }
  followLampGuide(town:string,mainOnly:boolean){
   const c=this.campaign,panel=this.view.panels.at(-1);
@@ -458,6 +465,45 @@ class Runtime {
   if(!c||!from||!to||!this.canLeaveResults()||this.view.panels.length||!c.canEnter(id))return;
   if((frontier(from)?.parent??from)!==to.parent||!c.returnTown())return;
   this.openMap(id);
+ }
+ // Fast travel only opens a conversation. Accept/report and every oath still require a choice.
+ visitFromResults(runId:string){
+  const c=this.campaign;
+  if(!c||!this.canLeaveResults()||this.training||this.isVaultSession||this.view.panels.length||c.state.result?.runId!==runId)return;
+  const target=resultVisit(c);
+  if(target&&c.returnTown())this.leaveForResident(c,target);
+ }
+ visitFromJournal(goal:{quest:string}|{bond:CoreTownNpcId}){
+  const c=this.campaign,panel=this.view.panels.at(-1);
+  if(!c||this.transitioning||this.training||this.isVaultSession||this.sceneName!=='Town'||this.view.screen!=='play'||
+     c.state.route!=='town'||this.view.storyStage||(panel?.kind!=='journal'&&panel?.kind!=='lore'))return;
+  const target='quest' in goal?questVisit(c,goal.quest):heartVisit(c,goal.bond);
+  if(!target)return;
+  if(c.state.town!==target.town){this.leaveForResident(c,target);return;}
+  const dest=residentPoint(target.town,target.id),p=c.state.townPosition;
+  if(!dest)return;
+  if(Math.hypot(dest.x-p.x,(dest.y-p.y)*1.4)<103){
+   this.clearPanels();this.openPanel('dialogue',target.id);
+  }else if(this.sceneBridge?.lightGuideRoute?.(target.id)){
+   this.clearPanels();this.toast('沿金色路标前往 · '+target.label);
+  }
+ }
+ private leaveForResident(c:Campaign,visit:TownVisit){
+  const p=residentPoint(visit.town,visit.id);
+  if(p&&(visit.town===c.state.town||c.travelTown(visit.town))){
+   c.setTownPosition(p.x+(visit.id==='keeper'?60:-48),p.y,true);
+   this.pendingVisit={campaign:c,visit};
+  }
+  this.view.toast=null;this.view.screen='play';this.navigate('Town');
+ }
+ completeTownArrival(){
+  const request=this.pendingVisit;this.pendingVisit=undefined;
+  const c=this.campaign;
+  if(!request||!c||request.campaign!==c||c.state.route!=='town'||c.state.town!==request.visit.town||
+     this.transitioning||this.training||this.isVaultSession||this.sceneName!=='Town'||this.view.screen!=='play'||
+     this.view.panels.length||this.view.storyStage)return;
+  const {town,id}=request.visit,p=c.state.townPosition,dest=residentPoint(town,id);
+  if(dest&&Math.hypot(dest.x-p.x,(dest.y-p.y)*1.4)<103)this.openPanel('dialogue',id);
  }
  returnTown(){
   const c=this.campaign,r=c?.state.result;
@@ -490,7 +536,7 @@ class Runtime {
   this.view.panels=[];
   if(throughDoor)this.input?.clearRoomActions();else this.input?.clear();
  }
- act(operation:()=>boolean|void,success?:string){const result=operation();if(result===false){this.toast('条件尚未满足，请查看所需等级、物品或任务。');return false;}this.combat?.applyLoadout(this.campaign!.getLoadout(this.openStudy));this.sceneBridge?.refresh?.();if(success)this.toast(success);this.publish();return true;}
+ act(operation:()=>boolean|void,success?:string){const result=operation();if(result===false){this.toast('条件尚未满足，请查看所需等级、物品或任务。');return false;}this.combat?.applyLoadout(this.campaign!.getLoadout(this.openStudy),skillUnlockProfile(this.campaign!.state,this.training).stage);this.sceneBridge?.refresh?.();if(success)this.toast(success);this.publish();return true;}
  cast(slot:number){const control=skillControls[slot];if(control)this.input?.trigger(control);}
  heal(){this.input?.trigger('heal');}
  trainEquipped(){
@@ -658,7 +704,7 @@ class Runtime {
   }
   if(!awaitingBlast&&!player.dead)c.resolveLastBlast();
   if(c.state.level>before){
-   sim.applyLoadout(c.getLoadout());
+   sim.applyLoadout(c.getLoadout(),skillUnlockProfile(c.state,this.training).stage);
    const newArts=newWeaveMilestones(before,c.state.level);
    const next=newArts.length?' · '+newArts.join('、')+'（回城打开招式书）':c.state.profession?'，按 N 查看招式':'，按 N 学习新传承';
    this.toast('誓阶 '+before+' → '+c.state.level+' · 获得 '+(c.state.level-before)+' 悟点'+next);
@@ -681,7 +727,7 @@ class Runtime {
  private hasSkillPage(page:number){
   if(!page)return true;
   const s=this.campaign?.state,at=(page-1)*4;
-  return !!s?.skillPages?.[s.profession??s.classId]?.slots.slice(at,at+4).some(Boolean);
+  return skillUnlockProfile(s,this.training).auxiliaryUnlocked&&!!s?.skillPages?.[s.profession??s.classId]?.slots.slice(at,at+4).some(Boolean);
  }
  turnSkillPage(){
   const input=this.input;

@@ -24,6 +24,7 @@ import {runtime,type UiState} from '../game/Runtime';
 import {asset,num} from './components';
 import {RootImprintChoice} from './RootImprintChoice';
 import {resultRoutes} from './resultRoutes';
+import {resultVisit} from '../domain/townVisit';
 import {vaultClearForResult,vaultClearMetrics} from '../domain/vaultClearRecords';
 import {VaultClearSheet,vaultClearTime} from './VaultClearSheet';
 import './chapter-witness.css';
@@ -66,6 +67,8 @@ export function Results({view}:{view:UiState}){
  const next=night?preferNight(available??[]):chronicles.find(v=>v.requiresClear===d.id&&c.canEnter(v.id))??(site&&!patron&&!sequel&&Object.values(frontiers).find(v=>v.parent===site.parent&&v.id!==site.id&&c.canEnter(v.id)));
  const risk=site?.deep&&c.state.run?.events.frontierRisk;
  const witness=c.chapterWitness();
+ const visit=!runtime.isVaultSession?resultVisit(c):undefined;
+ const missingRoll=r.dungeon==='belltower'&&c.missionStatus('q2')==='ready'&&!c.bellRollRecovered();
  const rescue=won&&c.state.run&&rescuedThisRun(c.state.run);
  const ending=won?vaultEnding(c.state.run,d.boss):undefined;
  const newArts=newWeaveMilestones(r.entryLevel,r.level);
@@ -99,6 +102,12 @@ export function Results({view}:{view:UiState}){
    {won&&!site&&!r.delve&&<LastWords key={r.runId} s={c.state}/>}
    {witness&&<p className="chapter-witness">{witness.detail}</p>}
    <p className="result-message">{site&&won?<>{night?(risk?'军旗已断 · ':''):patron?(risk?'追兵已破 · ':'补缺 · '):risk?'险路已清 · ':''}寻获「{GEAR_SETS[site.set].name}」遗物，{content.items[site.salvage].name} × {risk&&!patron?2:1}。{c.state.run?.events.autoSalvaged?'行囊已满，部分掉落已分解。':''}</>:r.delve?<>{r.delve.mode==='tower'&&won&&c.state.run?towerReceipt(c.state.run,r.delve.band):r.delve.mode==='endless'?'已抵达第 '+r.delve.wave+' 波。':r.delveScore!==undefined?'每日积分 '+r.delveScore+'。':''}本次带回 {recovered.length+stored.length} 件遗物。{c.state.run?.events.autoSalvaged?'行囊装满后，额外遗物已分解为材料。':'强化材料已收入行囊。'}</>:rootReplay?replayMessage:won?(c.questText(q.id)||q.report):trial?<>这趟只打了拾炭小径，收获照留，不计再次通关。<br/><span data-root-trial-record={used?'used':'unused'}>{trialOutcome}</span></>:'已获得的经验、烬魂与物品全部保留。回城整备或重开远征，由你决定。'}</p>
+   {visit&&<div>
+    <button type="button" className="small" data-result-visit={visit.id}
+     disabled={view.scene!=='Results'} onClick={()=>runtime.visitFromResults(r.runId)}>{content.towns[visit.town].name} · {visit.label} →</button>
+    {missingRoll&&<p style={cue}>交付前可再走墓市下门取原页。交付后，本轮无法补录东岸名单。</p>}
+    {!c.state.claims['flip:'+r.runId+':free']&&<small style={{display:'block',...cue}}>尚有一次免费翻牌，离开后失效。</small>}
+   </div>}
    {rescue&&<p className="passage-answered" data-safe-return={rescue.id}>{rescue.outcome}</p>}
    <KeepsakeReturnHint state={c.state} result={r}/>
    {stored.length>0&&<p className="result-stored">暂存 {stored.length} 件 · {gearName(stored[stored.length-1],c.state.profession??c.state.classId)}　回城在锻造的溢出箱领取。</p>}

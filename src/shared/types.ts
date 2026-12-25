@@ -234,6 +234,8 @@ export interface CombatSnapshot {
  followConfirmation?:{id:number;name:string;until:number};
  followUp?:{name:string;skill?:string;control?:'jump'|'light'|'dodge';direction?:'left'|'right';remaining:number;free?:boolean};
  roomPressure?:import('../data/midroomTactics').MidroomView;
+ biomeTell?:import('../game/combat/ArenaMechanics').BiomeTell;
+ crossTarget?:string;
  time: number; width: number; player: ActorViewState; enemies: ActorViewState[];
  encounter?: EncounterSnapshot;
  /** Actual basic-magic elements and the paid cast that consumed a full set. */
@@ -277,6 +279,7 @@ export interface CombatConfig {
  vowHeat?:number;
  bossRemix?:boolean;
  trueAether?:boolean;
+ skillUnlockStage?:import('../domain/skillUnlock').SkillUnlockStage;
  player: PlayerLoadout; enemies: EnemySpawn[]; width: number; difficulty: Difficulty;
  spawn?: {x: number; y: number}; training?: boolean; seed?: number; waves?:boolean;
  /** All native leaders before subtracting resolved actors; an old room never elects a replacement. */
@@ -314,7 +317,7 @@ export interface CombatCheckpoint {
  triggerAssist?(): boolean;
  update(dt: number, input: InputFrame): void;
  drainEvents(): CombatEvent[];
- applyLoadout(loadout: PlayerLoadout): void;
+ applyLoadout(loadout: PlayerLoadout,stage?: CombatConfig['skillUnlockStage']): void;
  checkpoint(): CombatCheckpoint;
  restore(checkpoint: CombatCheckpoint): void;
  dispose(): void;

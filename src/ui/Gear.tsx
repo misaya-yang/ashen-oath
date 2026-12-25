@@ -119,11 +119,17 @@ function ItemDetail(props:Omit<GearProps,'gear'>&{gear:GearState;item:GearItem})
   const step=GEAR_ENHANCEMENT[item.level];
   const cost=enhanceCost(item.level,disc);
   const pity=gear.pity?.[item.id]??0;
-  const active=gearBonuses(gear);
+  const active=gearBonuses(gear,baseClass);
   const pending=permitted?equipGear(gear,item.id):null;
-  const compare=pending?gearBonuses(pending):null;
-  const fullDelta=useMemo(()=>props.campaign&&permitted?previewRelic(props.campaign.state,item,props.training):null,[props.campaign,props.campaign?.state,props.training,gear,item.id,permitted]);
+  const compare=pending?gearBonuses(pending,baseClass):null;
+  const thresholdShifts=compare?GEAR_SET_IDS.flatMap(id=>[2,4].flatMap(tier=>{
+    const before=active.counts[id]>=tier,after=compare.counts[id]>=tier;
+    return before===after?[]:[{id,tier,gain:after}];
+  })):[];
   const replaced=gear.items.find(piece=>piece.id===gear.equipped[item.slot]);
+  const effectLost=replaced?.uniqueEffectId&&compare&&active.uniqueIds.includes(replaced.uniqueEffectId)&&
+    !compare.uniqueIds.includes(replaced.uniqueEffectId)?findUniqueEffect(replaced.uniqueEffectId):undefined;
+  const fullDelta=useMemo(()=>props.campaign&&permitted?previewRelic(props.campaign.state,item,props.training):null,[props.campaign,props.campaign?.state,props.training,gear,item.id,permitted]);
   const deltas:Partial<GearStats>={};
   if(compare)for(const key of GEAR_STAT_KEYS)deltas[key]=compare.stats[key]-active.stats[key];
   const unique=findUniqueEffect(item.uniqueEffectId);
@@ -160,7 +166,6 @@ function ItemDetail(props:Omit<GearProps,'gear'>&{gear:GearState;item:GearItem})
         <h3>{gearName(item,job)}{item.level>0?' +'+item.level:''}<span className="reliquary-power-badge" title="单件参考评分，不计整套组合">评分 {gearPower(item,caster)}</span></h3>
       </div>
     </header>
-    {story&&<p className="story-flavour">{story.description}</p>}
     {oldMark&&<p className="legacy-armour-mark">旧装承印 · {oldMark}<small>　随本件穿戴生效。</small></p>}
     {!permitted&&<p className="gear-restriction" role="status">需切换为{content.classes[story?.classId==='mage'?'mage':'swordsman'].name}系职业才可穿戴；装备会保留。</p>}
     {fixedStats&&<p data-signature-stats>{fixedStats}</p>}
@@ -170,10 +175,16 @@ function ItemDetail(props:Omit<GearProps,'gear'>&{gear:GearState;item:GearItem})
       <strong>{story?'固定传奇':'专属特效'} · {story?.relic?.name??unique.name}</strong>
       <p>{storyEffectText(item.storyId)||unique.summary}</p>{story&&<small>同类金效取最高值，不相加；洗练不改变署名与传奇。</small>}
     </section>}
-    {compare?<p className="reliquary-contrast">
-      {replaced?'替换 '+gearName(replaced,job):'佩戴后'}：{fullDelta?<SheetDelta {...fullDelta}/>:<DeltaLine deltas={deltas}/>}
-      {gear.oath&&replaced?.id===gear.oath.id?'；原契铭将休眠':''}{gear.oath?.id===item.id?'；本件契铭将生效':''}
-    </p>:null}
+    {compare&&!equipped&&<section className="reliquary-contrast" aria-label="换装预览">
+     <h4>{replaced?'替换 '+gearName(replaced,job):'佩戴后'}<small>整套面板 · 当前 → 换装后</small></h4>
+     {fullDelta?<SheetDelta {...fullDelta} detailed/>:<DeltaLine deltas={deltas}/>}
+     {thresholdShifts.map(({id,tier,gain})=><strong key={id+tier} className={gain?'gear-gain':'gear-loss'}>
+      {gain?'激活':'失去'}「{GEAR_SETS[id].name}」{tier} 件 · {tier===4?setNameplate[id].title:readStats(GEAR_SETS[id].bonus2)}
+     </strong>)}
+     {effectLost&&<strong className="gear-loss">失去特效 · {replaced?.storyId&&content.items[replaced.storyId]?.relic?.name||effectLost.name}</strong>}
+     {gear.oath&&replaced?.id===gear.oath.id&&<strong className="gear-loss">原契铭将休眠</strong>}
+     {gear.oath?.id===item.id&&<strong className="gear-gain">本件契铭将生效</strong>}
+    </section>}
     <div className="reliquary-actions">
       {equipped?<button type="button" data-gear-unequip={item.slot} disabled={!editable} onClick={()=>onUnequip(item.slot)}>卸下</button>
         :<button type="button" className="primary" data-gear-equip={item.id} disabled={!editable||!permitted} onClick={()=>onEquip(item.id)}>装备</button>}
@@ -190,6 +201,7 @@ function ItemDetail(props:Omit<GearProps,'gear'>&{gear:GearState;item:GearItem})
         洗练词条 ({GEAR_RULES.rerollDustCost} 铭尘)
       </button>}
     </div>
+    {story&&<p className="story-flavour">{story.description}</p>}
     {item.setId?<section className="set-journey">
       <h4>{GEAR_SETS[item.setId].name} <small>穿戴 {active.counts[item.setId]} 件{compare&&compare.counts[item.setId]!==active.counts[item.setId]?'　换上后 '+compare.counts[item.setId]+' 件':''}</small></h4>
       <div className="set-slots">{GEAR_SLOTS.map(slot=>{
@@ -201,8 +213,6 @@ function ItemDetail(props:Omit<GearProps,'gear'>&{gear:GearState;item:GearItem})
       <div data-set-tier="2"><dt>2 件</dt><dd data-active={active.counts[item.setId]>=2}>{readStats(GEAR_SETS[item.setId].bonus2)}</dd></div>
       <div data-set-tier="4"><dt>4 件</dt><dd data-active={active.counts[item.setId]>=4}><b>{setNameplate[item.setId].title}</b> · {setNameplate[item.setId].hint}<small className="gear-set-stat">{readStats(GEAR_SETS[item.setId].bonus4)}</small></dd></div>
       </dl>
-      {replaced?.setId&&replaced.setId!==item.setId&&compare&&[2,4].includes(active.counts[replaced.setId])&&
-        <p className="spoil-loss">换上将失去「{GEAR_SETS[replaced.setId].name}」{active.counts[replaced.setId]} 件效果</p>}
       <small>定向获取　{chronicles.filter(v=>v.set===item.setId).map(v=>v.name+' · '+GEAR_SLOT_CONFIG[v.preferred!].label).join('　/　')}</small>
     </section>:null}
     {confirm&&<p className="salvage-warning" role="status">将永久拆解「{gearName(item,job)}」{item.level?' +'+item.level:''}，强化、保底和契铭不会转移。{pages.length>0&&'同时移除战装方案 '+pages.join('、')}</p>}
@@ -253,6 +263,11 @@ export function Gear(props:GearProps){
   const visible=candidates.filter(it=>slotFilter==='all'||it.slot===slotFilter)
     .sort((a,b)=>sortBy==='level'?(b.level-a.level||RARITY_ORDER[b.rarity]-RARITY_ORDER[a.rarity]):(RARITY_ORDER[b.rarity]-RARITY_ORDER[a.rarity]||b.level-a.level));
   const selected=visible.find(item=>item.id===selectedId)??visible[0];
+  const activeFilters=[
+    slotFilter!=='all'&&GEAR_SLOT_CONFIG[slotFilter].label,
+    setFilter!=='all'&&GEAR_SETS[setFilter].name,
+    rarityFilter!=='all'&&GEAR_RARITY_CONFIG[rarityFilter].label,
+  ].filter(Boolean).join(' · ');
   function clearFilters(){filterSlot('all');setRarityFilter('all');filterSet('all');filterSource('all');setSearch('');}
   function filterSlot(slot:GearSlot|'all'){
     setSlotFilter(slot);
@@ -370,7 +385,7 @@ export function Gear(props:GearProps){
           <h3>装备目录</h3><b role="status">{visible.length} / {gear.items.length}</b>
           <div className="gear-sources" role="group" aria-label="装备来源">{([['all','全部'],['signed','主线署名'],['loot','掉落与打造']] as const).map(([key,label])=><button key={key} type="button" data-gear-source={key} aria-pressed={source===key} onClick={()=>filterSource(key)}>{label}</button>)}</div>
           <label className="gear-search"><span>查找</span><input type="search" aria-label="查找装备" placeholder="名称、套装或词条" value={search} onChange={e=>setSearch(e.currentTarget.value)}/></label>
-          <details className="gear-advanced"><summary>部位、品级与排序</summary><div>
+          <details className="gear-advanced"><summary>{activeFilters||'部位、品级与排序'}</summary><div>
           <select aria-label="套装筛选" value={setFilter} onChange={e=>filterSet(e.target.value as 'all'|GearSetId)}>
             <option value="all">全部套装</option>{GEAR_SET_IDS.map(id=><option key={id} value={id}>{GEAR_SETS[id].name} · {sets[id]} 件穿戴</option>)}
           </select>
@@ -381,6 +396,7 @@ export function Gear(props:GearProps){
             <option value="all">全部品级</option>{GEAR_RARITIES.map(r=><option key={r} value={r}>{GEAR_RARITY_CONFIG[r].label}</option>)}
           </select>
           <button type="button" className="small" onClick={()=>setSortBy(s=>s==='rarity'?'level':'rarity')}>{sortBy==='rarity'?'按品级':'按强化'}</button></div></details>
+          {selected&&(activeFilters||term||source!=='all')&&<button type="button" className="reset-catalog" onClick={clearFilters}>清除筛选　×</button>}
         </header>
         <ul ref={list} key={setFilter+slotFilter+rarityFilter+sortBy}>{visible.map(item=><li key={item.id}>
           <button type="button" aria-pressed={item.id===selected?.id} data-relic-slot={item.slot} data-gear-id={item.id} data-story-id={item.storyId} onClick={e=>{select(item.id);if(typeof window!=='undefined'&&window.matchMedia?.('(max-width:730px)').matches){const host=e.currentTarget.closest('[data-unified-equipment]');requestAnimationFrame(()=>host?.querySelector<HTMLElement>('[data-detail-item]')?.focus());}}}
@@ -396,7 +412,14 @@ export function Gear(props:GearProps){
           <p role="status">当前没有符合条件的{slotFilter==='all'?'遗物':GEAR_SLOT_CONFIG[slotFilter].label}。</p>
           <button type="button" onClick={clearFilters}>清除筛选</button>
         </div>}
-    </div>:<p className="reliquary-empty">还没有收藏装备。初始兵装不占格；主线委托与铁匠提供署名装备，探索{DELVE_MODES.dungeon.name}可收获掉落装备与强化材料。强化至 +1 即可刻铭。</p>}
+    </div>:<section className="reliquary-empty first-armament">
+      <img src={gearArt('weapon',job)} width={88} height={88} alt=""/>
+      <div><h3>初始兵装已随身</h3>
+       <p>初始兵装不占行囊。完成主线委托或拜访铁匠，收下第一件署名装备。</p>
+       <p>想自己打造？去{DELVE_MODES.dungeon.name}收集遗物和炉铁，强化到 +1 后装备，即可刻铭。</p>
+       {props.supplies&&<button type="button" className="small" onClick={()=>setTab('supplies')}>查看物资与角色 →</button>}
+      </div>
+    </section>}
     {editable&&!!gear?.items.length&&(onEquipBest||onBatchSalvage)&&<details className="pack-maintenance">
       <summary>全包整理 · 自动择优与批量分解</summary><div className="reliquary-actions">
         {onEquipBest&&<button type="button" data-equip-best onClick={onEquipBest} title="按单件评分，可能拆散套装">单件择优</button>}

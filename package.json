@@ -9,7 +9,10 @@
     "test": "vitest run",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "assets:check": "node tools/check-assets.mjs"
+    "assets:check": "node tools/check-assets.mjs",
+    "check:combat": "node tools/sim-balance.mjs && node tools/check-duels.mjs && node tools/run-watches.mjs",
+    "verify": "npm run typecheck && npm test && npm run assets:check && npm run build && npm run check:combat",
+    "release:pages": "node tools/release-pages.mjs"
   },
   "dependencies": {
     "phaser": "4.2.1",

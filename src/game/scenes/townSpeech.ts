@@ -1,7 +1,8 @@
 import type Phaser from 'phaser';
 import {sanctuaryAside} from '../../data/townLife';
 import {CORE_NPC_BONDS, pickDualTownBanter, pickTelemetryReaction, type DualBanterTurn} from '../../data/v7LivingWorld';
-import {CORE_TOWN_NPC_IDS, type CoreTownNpcId} from '../../data/v7NarrativeCore';
+import {districtDesk} from '../../data/districtDesks';
+import {CORE_TOWN_NPC_IDS, bondVisit, type CoreTownNpcId} from '../../data/v7NarrativeCore';
 import {activeV7NpcBlessing} from '../../domain/letters';
 import {residentCall} from '../../domain/residentVoice';
 import type {Campaign} from '../../domain/Campaign';
@@ -19,8 +20,9 @@ type Speaker = {interaction: {id: string}; label: {x: number; y: number}; line?:
  */
 export function npcMoodBadgeKind(state: CampaignState, npcId: string): NpcMoodBadgeKind {
   if (pickTelemetryReaction(state, npcId)) return 'reaction';
-  if ((CORE_TOWN_NPC_IDS as readonly string[]).includes(npcId)) {
+  if (!districtDesk(state.town, npcId) && (CORE_TOWN_NPC_IDS as readonly string[]).includes(npcId)) {
     const coreId = npcId as CoreTownNpcId;
+    if (state.town === 'sanctuary' && bondVisit(state, coreId)) return 'bond';
     const bond = state.npcBonds?.[coreId];
     if (bond && bond.stage >= 4 && activeV7NpcBlessing(state) !== coreId) {
       return 'blessing';

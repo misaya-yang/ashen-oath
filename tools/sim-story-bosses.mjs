@@ -1,5 +1,6 @@
 // Serial, 60 Hz replay of real story boss rooms. No synthetic DPS, HP mutation,
 // assist, healing or forced hits. --source can point at the prior revision.
+// --policy attack keeps movement and executes but gives up timed guard/evade.
 import assert from 'node:assert/strict';
 import {realpathSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
@@ -7,13 +8,14 @@ import {parseArgs} from 'node:util';
 import {createServer} from 'vite';
 
 const {values}=parseArgs({options:{
- source:{type:'string',default:'.'},seed:{type:'string',default:'7'},gear:{type:'string',default:'route'},
+ policy:{type:'string',default:'defend'},source:{type:'string',default:'.'},seed:{type:'string',default:'7'},gear:{type:'string',default:'route'},
  'decision-ms':{type:'string',default:'144'},json:{type:'string'},job:{type:'string'},difficulty:{type:'string'},boss:{type:'string'},
 }});
 const seed=Number(values.seed),cadence=Number(values['decision-ms']),gear=values.gear;
 assert(Number.isSafeInteger(seed)&&seed>0&&seed<=0xffffffff);
 assert(Number.isInteger(cadence)&&cadence>=17&&cadence<=1000);
 assert(gear==='route'||gear==='starter');
+assert(values.policy==='attack'||values.policy==='defend');
 const server=await createServer({root:realpathSync(resolve(values.source)),configFile:false,logLevel:'error',appType:'custom',server:{middlewareMode:true,watch:null,ws:false,hmr:false},optimizeDeps:{noDiscovery:true}});
 try{
  const load=p=>server.ssrLoadModule('/src/'+p+'.ts');
@@ -69,7 +71,7 @@ try{
   const input={...EMPTY_INPUT,x:d>reach||dx*p.dir<0&&d>8?Math.sign(dx):0,y:Math.abs(dy)>16?Math.sign(dy):0};
   if(frame.bossTransition)return input;
   const cues=forecasts(frame).filter(f=>f.cue!=='prepare'&&contains(f.shape.edge,p)&&!f.holes.some(h=>contains(h,p))).sort((a,b)=>a.due-b.due);
-  if(cues.length&&cues[0].due<=.15){
+  if(values.policy==='defend'&&cues.length&&cues[0].due<=.15){
    if(cues[0].cue==='parry')input.parry=true;
    else{input.dodge=true;input.y=p.y>445?-1:1;}
   }else if(executionTarget(p,frame.enemies))input.execute=true;
@@ -116,5 +118,5 @@ try{
   const line={difficulty:diff,boss:d.boss,n:group.length,wins:wins.length,losses:losses.length,timeout:group.filter(x=>x.timeout).length,active:mean(group,'activeSeconds'),wall:mean(group,'wallSeconds'),winnerActive:mean(wins,'activeSeconds'),loserActive:mean(losses,'activeSeconds'),injury:mean(group,'injury'),phase:mean(group,'phaseSeconds')};
   summary.push(line);console.log(Object.values(line).join('\t'));
  }
- if(values.json)writeFileSync(values.json,JSON.stringify({seed,cadence,gear,logic:'60Hz CombatSystem, 150s cap; active = wall minus doorway time to first actual contact minus phase cut; terminal losses/timeouts retained',summary,rows},null,2)+'\n');
+ if(values.json)writeFileSync(values.json,JSON.stringify({seed,cadence,gear,policy:values.policy,logic:'60Hz CombatSystem, 150s cap; active = wall minus doorway time to first actual contact minus phase cut; terminal losses/timeouts retained',summary,rows},null,2)+'\n');
 }finally{await server.close();}

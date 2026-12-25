@@ -33,8 +33,17 @@ export function Manual({id,points,bio,catalog,detail,children,retry}:{
   function turn(end:boolean){
     const el=scroll.current,to=end?tools.current:el?.firstElementChild;
     if(!el||!to)return;
-    el.scrollTop=end?to.getBoundingClientRect().top-el.getBoundingClientRect().top+el.scrollTop:0;
+    el.scrollTop=end?el.firstElementChild!.clientHeight:0;
     (to as HTMLElement).focus({preventScroll:true});
+  }
+  function showDetail(){
+    if(!window.matchMedia('(max-width:690px)').matches)return;
+    requestAnimationFrame(()=>{
+      const el=scroll.current,target=el?.querySelector<HTMLElement>('.manual-focus');
+      if(!el||!target)return;
+      const surface=el.getBoundingClientRect(),panel=target.getBoundingClientRect();
+      if(panel.bottom>surface.bottom||panel.top<surface.top)el.scrollTop+=panel.top-surface.top-12;
+    });
   }
   return <div className="manual" data-workbench="skills" data-path={id} data-retry-prep={retry||undefined}>
     <nav className="manual-nav" aria-label="招式书章节">
@@ -44,7 +53,7 @@ export function Manual({id,points,bio,catalog,detail,children,retry}:{
     </nav>
     <div className="manual-pages" ref={scroll} onScroll={e=>{
       const el=e.currentTarget;
-      const next=el.scrollTop>Math.min(el.clientHeight*.6,(el.scrollHeight-el.clientHeight)*.7);
+      const next=el.scrollTop+el.clientHeight*.45>=(el.firstElementChild?.clientHeight??el.scrollHeight);
       if(next!==second)setSecond(next);
     }}>
       <section className="manual-stage" tabIndex={-1} aria-label="招式研习">
@@ -59,7 +68,9 @@ export function Manual({id,points,bio,catalog,detail,children,retry}:{
             {bio}
           </div>
         </div>
-        <section className="manual-list">{catalog}</section>
+        <section className="manual-list" onClick={e=>{
+          if((e.target as Element).closest('button[data-skill],button[data-art],button[data-quick-index]'))showDetail();
+        }}>{catalog}</section>
         <section className="manual-focus">{detail}</section>
       </section>
       <section tabIndex={-1} ref={tools} className="manual-tools" aria-label="连契与配装">

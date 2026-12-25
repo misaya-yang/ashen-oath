@@ -496,3 +496,72 @@
 .pack-maintenance{margin:10px 0;border-top:1px solid #a68a5a50}
 .pack-maintenance summary{cursor:pointer;min-height:44px;align-content:center;font-size:14px;color:#ddc8a6}
 .build-set small[data-active=true]{color:#ffe0a1}
+
+/* Keep the parts of a build on one unbroken ribbon. Empty sockets are
+   legible but quieter, and the selected bag filter remains discoverable. */
+.workshop-panel .build-summary-strip{
+ border:0;border-block:1px solid #ba895451;border-radius:0;
+ background:linear-gradient(90deg,#ac71231a,transparent);gap:6px 14px
+}
+.workshop-panel .build-summary-strip .build-summary-chip{
+ background:none;border:none;gap:7px;padding:3px 0
+}
+.workshop-panel .build-summary-chip[data-active]::before{
+ content:'';transform:rotate(45deg);width:5px;height:5px;background:#efc77e;box-shadow:0 0 5px #f5ad4b80
+}
+.workshop-panel .build-summary-strip .build-summary-chip b{max-width:none;white-space:normal}
+.workshop-panel .build-summary-strip .build-summary-chip small{font-size:12px;flex-shrink:0}
+.workshop-panel .workshop-banner{border-inline:0}
+.workshop-panel .workshop-painting{mask-image:linear-gradient(90deg,black 72%,transparent)}
+.panel-layer .workshop-panel .workshop-tabs>button[aria-pressed=true]{color:#ffe2ac;box-shadow:inset 0 -1px #cea069}
+.reliquary.workshop-panel .relic-filters:has(.reset-catalog) .gear-advanced:not([open]){grid-column:1/2}
+.reliquary.workshop-panel .relic-filters .reset-catalog{width:auto;justify-self:end;color:#ffd79d}
+@media(max-width:730px){
+ .workshop-panel .workshop-painting{mask-image:none}
+ .workshop-panel .build-summary-strip{gap:1px 12px}
+ .workshop-panel .build-summary-strip .build-summary-title {display:none}
+ .native-dialogue .workshop-panel .reliquary-sets button{min-height:44px}
+}
+.panel-layer .reliquary .first-armament{
+ display:flex;align-items:center;justify-content:center;gap:24px;text-align:left;padding:clamp(18px,5vh,54px) 10px;
+ background:radial-gradient(ellipse,#95622d1a,transparent 70%);color:#e4d9c8
+}
+.first-armament img{filter:drop-shadow(0 0 16px #d9994661)}
+.first-armament h3{font:22px Ashen,serif;letter-spacing:.08em;color:#ffdfab;margin:0 0 12px}
+.first-armament p{font-size:14px;line-height:1.65;margin:4px 0}
+.first-armament button{margin-top:10px}
+@media(max-width:730px){
+ .panel-layer .reliquary .first-armament{flex-direction:column;gap:6px;padding-block:12px}
+ .first-armament img{width:54px;height:54px}
+}
+
+.gear-search>span{white-space:nowrap}
+.reliquary-detail .reliquary-contrast{
+ margin:10px 0;padding:7px 10px;border-block:1px solid #e9c07c45;
+ background:linear-gradient(105deg,#f1d69d0b,transparent);font-size:14px
+}
+.reliquary-contrast h4{
+ display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;
+ margin:0 0 4px;font:16px Ashen,serif;color:#f2debb
+}
+.reliquary-contrast h4 small{font:12px/1.6 system-ui,sans-serif}
+.reliquary-contrast>strong{display:block;font-size:13px;font-weight:500}
+.sheet-compare{display:grid;gap:3px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));column-gap:20px;margin-bottom:4px}
+.sheet-compare>[data-stat-change]{
+ display:flex;gap:4px 8px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;font-variant-numeric:tabular-nums
+}
+.sheet-compare>[data-stat-change]>span{color:#d7c9b6}
+.sheet-compare>[data-stat-change]>span+span{margin-left:auto;white-space:nowrap}
+.sheet-compare>[data-stat-change] strong{color:#fff3dc}
+.reliquary .reliquary-actions [data-gear-equip]{min-width:94px;min-height:38px;font:17px Ashen,serif;letter-spacing:.1em}
+@media(pointer:coarse){
+ .reliquary .reliquary-actions [data-gear-equip]{min-height:44px}
+ .sheet-compare{grid-template-columns:1fr}
+}
+@media(min-width:1000px) and (pointer:fine){
+ .ui-root .workshop-panel .reliquary-item-art img {width:64px;height:64px}
+ .ui-root .workshop-panel .reliquary-item-art{flex:0 0 66px;height:66px}
+ .ui-root .reliquary.workshop-panel {gap:8px}
+ .ui-root .workshop-panel .workshop-tabs {margin-block:2px}
+ .ui-root .reliquary .reliquary-detail .gear-legendary {margin-block:5px}
+}

@@ -17,12 +17,13 @@ export interface GraphBeat extends Pick<EnemyAttackSpec,'speed'|'projectiles'|'s
 export interface GraphMove {
   id:string; name:string; starts:string; phases:readonly (1|2)[];
   window:readonly [number,number]; cooldown:number;
-  weight:number; earliest?:number; reacts?:'dodged-twice'|'heal-near'|'outreach';
+  weight:number; earliest?:number; reacts?:'dodged-twice'|'heal-near'|'outreach'|'dug-in';
   beats:readonly GraphBeat[];
 }
 export interface BossGraph {
+  echo?:{name:string;damage:number;radius:number;delay:number;color:string};
   transition:number; executeTime:number; moves:readonly GraphMove[];
-  pursuit?:boolean; openWithRite?:boolean;
+  pursuit?:boolean; openWithRite?:boolean; militaryOrders?:true; adaptiveOrders?:true;
   phaseTwo?:{damage:number;speed:number};
   liveness?:{approach:number;maxBeats:number;afterInterrupt:number;afterBeat:number};
 }
@@ -49,9 +50,31 @@ export class BossGraphBrain {
   private braced=0;
   private casting=0;
   private interceptAt=0;
+  private holdX=0;
+  private holdY=0;
+  private held=0;
+  private pressedUntil=0;
+  private lastCatch=-Infinity;
+  private guardReadUntil=0;
+  private missedCuts=0;
+  private missReadUntil=0;
+  private nextOrderAt=0;
+
+  /** Feet inside one lane, regardless of which buttons were pressed. A real
+   * sidestep, knockdown or lost sight clears the read before commitment. */
+  private observeLane(player:ActorViewState|undefined,dt:number){
+    if(!player||player.z>35||player.action?.id==='dodge'||player.action?.id==='mage_blink'){
+      this.held=0;return;
+    }
+    if(!this.held||Math.abs(player.x-this.holdX)>142||Math.abs(player.y-this.holdY)>29){
+      this.holdX=player.x;this.holdY=player.y;this.held=0;
+    }
+    this.held+=dt;
+  }
   /** Observe the feet and the pose. A blink, hit, stop or change of direction
    * discards the old track. No input, intent or future position is sampled. */
   observeTarget(player:ActorViewState|undefined,dt:number){
+    this.observeLane(player,dt);
     this.braced=player?.pose==='guard'?this.braced+dt:0;
     this.casting=player&&(player.pose==='charge'||player.pose==='cast')?this.casting+dt:0;
     if(!player||player.pose!=='run'||dt<=0){this.stride=0;return;}
@@ -94,6 +117,41 @@ export class BossGraphBrain {
   read(time:number,distance:number,landed=false):BeatRead{
     return {distance,landed,dodged:this.dodges.filter(t=>time-t<=1.5).length>=2,healed:time-this.heal<=2};
   }
+  /** A blow that actually took HP invites a brief chase. Reversing into
+   * another lane or dodging still breaks the read before the first tell. */
+  noteContact(time:number){
+    this.pressedUntil=time+2.6;
+  }
+  /** Remember actual catches, not a button or the invincibility of a roll.
+   * No attack in flight changes aim, timing or parryability. */
+  noteCatch(time:number){
+    if(time-this.lastCatch<=(this.graph.militaryOrders?8:5.5)){
+      this.guardReadUntil=time+2.5;
+      this.lastCatch=-Infinity;
+    }else this.lastCatch=time;
+  }
+  /** Commanders keep their scripted orders. Two true parries can instead
+   * draw out a stationary seal in the challenge rematch. */
+  orderReady(time:number){
+    if(!this.graph.militaryOrders||time>=this.guardReadUntil||time<this.nextOrderAt)return false;
+    this.nextOrderAt=time+7.5;
+    this.guardReadUntil=0;
+    return true;
+  }
+  noteSwing(time:number,landed:boolean){
+    if(landed||time>=this.missReadUntil)this.missedCuts=0;
+    if(!landed){this.missedCuts++;this.missReadUntil=time+5;}
+  }
+
+  private response(move:GraphMove,time:number){
+    const lead=move.beats.find(b=>b.id===move.starts);
+    if(!lead)return false;
+    if(time<this.guardReadUntil)return lead.footprint==='throw'||lead.attack==='slam'||
+      lead.attack==='ring'||lead.attack==='beam';
+    if(this.missedCuts>=2&&time<this.missReadUntil)
+      return lead.attack==='slam'||lead.attack==='bolt'||lead.attack==='ring';
+    return false;
+  }
   private weight(move:GraphMove,time:number,distance:number){
     const start=move.beats.find(b=>b.id===move.starts);
     if(!start)return 0;
@@ -122,7 +180,7 @@ export class BossGraphBrain {
     const pursuit=this.pursuit;
     if(pursuit&&this.spacing>=pursuitRules.exposure&&distance>pursuit.window[1]&&
        (this.cooling.get(pursuit.id)??0)<=time&&pursuit.phases.includes(phase as 1|2))return;
-    const ready=this.graph.moves.filter(m=>(m.reacts!=='outreach'||this.spacing>=pursuitRules.exposure)&&
+    const ready=this.graph.moves.filter(m=>(m.reacts!=='dug-in'||this.held>=(time<this.pressedUntil?.48:1.05))&&(m.reacts!=='outreach'||this.spacing>=pursuitRules.exposure)&&
       time>=(m.earliest??0)&&m.phases.some(p=>p===phase)&&distance>=m.window[0]&&distance<=m.window[1]&&
       (this.cooling.get(m.id)??0)<=time&&(!available||available(m)));
     const read=this.read(time,distance);
@@ -144,9 +202,16 @@ export class BossGraphBrain {
       const start=m.beats.find(b=>b.id===m.starts);
       return start?.attack==='melee'&&start.next?.length;
     });
-    const move=heal||delay||counter||rite||punish||pool.find(m=>(lottery-=this.weight(m,time,distance))<=0)||pool[0];
+    const unseat=pool.find(m=>m.reacts==='dug-in');
+    // A commander's signature ritual wins over a generic reply. Otherwise
+    // two catches could keep the entire second stance on cooldown.
+    const adapt=(!this.graph.militaryOrders||this.graph.adaptiveOrders&&phase===2)&&(time<this.guardReadUntil||this.missedCuts>=2&&time<this.missReadUntil)&&
+      (pool.find(m=>m.beats.some(b=>b.id===m.starts&&b.attack==='ritual'))||pool.find(m=>this.response(m,time)));
+    const move=heal||delay||counter||rite||adapt||unseat||punish||pool.find(m=>(lottery-=this.weight(m,time,distance))<=0)||pool[0];
     const beat=move.beats.find(b=>b.id===move.starts);if(!beat)return;
     if(phase===2)this.secondStance=true;
+    if(move===adapt){this.guardReadUntil=0;this.missedCuts=0;}
+    if(move===unseat){this.held=0;this.pressedUntil=0;}
     if(move===punish)this.riposteAt=time+5.6;
     if(move.reacts==='outreach')this.spacing=0;
     this.cooling.set(move.id,time+(move.reacts==='outreach'&&phase===2?pursuitRules.phaseTwoInterval:move.cooldown));this.lastMove=move.id;

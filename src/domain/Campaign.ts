@@ -58,6 +58,8 @@ import {
   SHARED_DAWN_KEEPER,
   SHARED_DAWN_LINES,
   V7_OATH_RULES,
+  CORE_TOWN_NPC_IDS,
+  bondVisit,
   computeSharedDawnStatus,
   sharedDawnPrereqsMet,
   type CoreTownNpcId,
@@ -1988,6 +1990,16 @@ export class Campaign {
   }
   markBeatSeen(id:string):void{
     if(!id||this.state.seenBeats?.includes(id))return;
+    if(id.startsWith('bond_')){
+      const s=this.state;
+      if(s.route!=='town'||s.town!=='sanctuary')return;
+      const npc=CORE_TOWN_NPC_IDS.find(person=>bondVisit(s,person)?.sceneId===id);
+      if(!npc||!localPerson(s,npc))return;
+      const visit=bondVisit(s,npc)!;
+      const previous=s.npcBonds?.[npc];
+      const stage=Math.max(visit.stage,previous?.stage??0);
+      s.npcBonds={...s.npcBonds,[npc]:{...previous,stage,...(stage===4?{unlockedBlessing:true}:{})}};
+    }
     this.state.seenBeats=[...(this.state.seenBeats??[]),id];
     this.commit();
   }
@@ -2057,29 +2069,25 @@ export class Campaign {
       if((st.clears.rootcourt??0)>0||st.defeated.includes('rootwarden'))derived=1;
       if(st.defeated.includes('bellsaint'))derived=Math.max(derived,2);
       if(st.v7Oaths?.act5_truth||st.defeated.includes('sunbeast'))derived=Math.max(derived,3);
-      if(st.defeated.includes('ringless')||st.ending!==null||affLv>=5)derived=4;
     }else if(npcId==='smith'){
       if((st.clears.rootcourt??0)>0)derived=1;
       if(st.defeated.includes('frostking'))derived=Math.max(derived,2);
       if(st.v7Oaths?.act4_anvil)derived=Math.max(derived,3);
-      if(st.defeated.includes('sunbeast')||affLv>=5)derived=4;
     }else if(npcId==='mentor'){
       if((st.clears.rootcourt??0)>0)derived=1;
       if(st.defeated.includes('bellsaint'))derived=Math.max(derived,2);
       if(st.v7Oaths?.act2_bell)derived=Math.max(derived,3);
-      if(st.defeated.includes('frostking')||affLv>=5)derived=4;
     }else if(npcId==='wanderer'){
       if(st.defeated.includes('bellsaint'))derived=1;
       if((st.clears.tidalwell??0)>0||st.defeated.includes('tidalwidow'))derived=Math.max(derived,2);
       if(st.v7Oaths?.act3_name)derived=Math.max(derived,3);
-      if(st.claims.names||st.defeated.includes('ringless')||affLv>=5)derived=4;
     }else if(npcId==='xiaohe'){
       if(st.flags.prologueRescued===true||st.flags.seventhLampHome===true)derived=1;
       if(st.flags.whiteClothDelivered===true||(st.clears.belltower??0)>0)derived=Math.max(derived,2);
       if(st.v7Oaths?.act1_lamp)derived=Math.max(derived,3);
-      if((st.flags.seventhLampHome===true&&st.defeated.includes('bellsaint'))||affLv>=5)derived=4;
     }
-    return Math.min(4,Math.max(0,explicit,derived));
+    // The unlocked mark, carrier and journal must agree, even on a migrated save.
+    return affLv>=5?4:Math.min(4,Math.max(0,explicit,derived));
   }
   advanceNpcBond(npcId:CoreTownNpcId,stage:number,route?:string):boolean{
     const clamped=Math.max(0,Math.min(4,Math.floor(stage)));

@@ -7,7 +7,9 @@ export function signalCompanyStep(arena:Arena,a:ActorViewState,choice:AIIntent,n
   if(!signal){delete a.companyCue;return;}
   const key=signal.beat+':'+(signal.owner??'')+':'+signal.key;
   if(seen.get(a)===key)return;
-  seen.set(a,key);const duration=companySeconds[signal.beat];
+  seen.set(a,key);
+  const cover=choice.state==='护锋'?arena.enemies.find(e=>e.uid===signal.owner)?.action:null;
+  const duration=cover?cover.startup-cover.elapsed:companySeconds[signal.beat];
   a.companyCue={...signal,start:now,age:0,duration,stepX:choice.x,stepY:choice.y};
   arena.emit('action',{...foot(a),actorId:a.uid,targetId:signal.owner,moveId:'company-'+signal.beat,kind:'company-cue',phase:'signal',dir:a.dir,duration,
     data:{order:signal.key,stepX:choice.x,stepY:choice.y}});

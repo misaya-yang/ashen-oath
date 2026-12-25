@@ -2,7 +2,7 @@ import {useLayoutEffect,useRef} from 'react';
 import type {ActorViewState as Actor,CombatSnapshot} from '../shared/types';
 import {VAULT_AFFIXES} from '../data/vaultEnemies';
 import {PROFESSION_RULES} from '../data/professions';
-import {bossLayers,type bossSignal} from './bossReadout';
+import {bossLayers,castAdvance,type bossSignal} from './bossReadout';
 import {shortBossCallout} from '../shared/battlePrompts';
 import {num} from './components';
 import {meterReading} from './hudMeters';
@@ -32,14 +32,16 @@ export function BossHealth({boss,combat}:{boss:Actor;combat:CombatSnapshot}){
  </div>;
 }
 
-export function BossMechanic({signal,actionName,seconds,bell,tide}:{
+export function BossMechanic({signal,actionName,seconds,bell,tide,advance,response}:{
  signal:ReturnType<typeof bossSignal>|null; actionName?:string;seconds:number;bell:boolean;tide:boolean;
+ advance?:number;response?:string;
 }){
  const cue=signal&&shortBossCallout(signal,actionName);
  return <small className="boss-callout" data-boss-danger={signal?.kind==='danger'||undefined}
    data-boss-parry={!!signal?.parryHint||undefined} data-bell-direction={bell||undefined} data-tide-direction={tide||undefined}>
    {cue&&<><span className="boss-cue-name"><i aria-hidden="true"/>{cue}</span>
-     {signal?.parryHint&&<span className="boss-cue-response" aria-label={signal.parryHint}>◇</span>}
+     {response&&<span className="boss-cue-response">{response}</span>}
+     {advance!==undefined&&<span className="cast-advance" aria-hidden="true" style={stretch(advance)}/>}
      {seconds>0&&<span className="boss-window" data-boss-window={signal?.kind}>{(Math.ceil(seconds*10)/10).toFixed(1)} s</span>}</>}
  </small>;
 }
@@ -63,9 +65,11 @@ export function TargetReadout({combat}:{combat:CombatSnapshot}){
  if(!enemy||combat.time-last.at>4.24)return null;
  const elite=enemy.elite||enemy.tier==='elite',s=enemy.statuses;
  const armor=elite&&enemy.stagger<=0&&!(s.breakGuard>0)&&(enemy.action?.phase==='startup'||enemy.action?.phase==='active');
+ const advance=elite&&enemy.stagger<=0?castAdvance(enemy.action):undefined;
  const message=s.bossCollapse>0?'崩解 '+s.bossCollapse.toFixed(1)+'s':s.shellCharge>0?'可破招':armor?'霸体':s.aegis>0?'护盾':s.tethered?'减伤 40%':null;
  const hp=meterReading(enemy.hp,enemy.maxHp),poise=meterReading(enemy.poise,enemy.maxPoise);
  return <section className="target-ribbon" aria-label="当前目标" data-target={enemy.uid} data-elite={elite||undefined}
+   data-casting={advance===undefined?undefined:enemy.action?.unparryable?'danger':enemy.action?.parryable?'guard':'other'}
    data-fading={combat.time-last.at>=4||undefined}>
    <div className="target-title">
      <strong>{enemy.name.split(' · ')[0]}</strong>
@@ -83,6 +87,11 @@ export function TargetReadout({combat}:{combat:CombatSnapshot}){
     </div>
     <Ailments enemy={enemy}/>
    </div>
+   {advance!==undefined&&<div className="elite-cast">
+     <span>{enemy.action?.name}</span>
+     <span className="elite-beat"><span className="cast-advance" aria-hidden="true" style={stretch(advance)}/></span>
+     <span>{enemy.action?.unparryable?'危招':enemy.action?.parryable?'可招架':'起势'}</span>
+   </div>}
  </section>;
 }
 const buffSpecs=[

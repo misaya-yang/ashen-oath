@@ -67,13 +67,24 @@ export function hostileRelease(g:Pen,floor:Pen,a:ActorViewState,rig:Readonly<Act
   chain(g,p,alpha,h,point(x,y),3+6*Math.sin(Math.PI*u));
   shard(g,p,alpha,x,y,d*8,-4,3);
  }else if(kind==='edge'||kind==='talon'||kind==='pike'){
+  // Keep the live end at the painted socket. Alternating cuts peel
+  // different ways; a stab stays on the actual haft, not a fixed ray.
+  const turn=m.repeatInterval&&Math.floor(t/m.repeatInterval)%2?-1:1;
+  const sweep=Math.sin(Math.PI*u);
   if(kind==='pike'){
-   brush(g,p,alpha,3.9,point(h.x,h.y),at(-20,4),at(-6,1),at(9+u*9,-1),5);
+   const len=Math.max(1,Math.hypot(x-h.x,y-h.y)),reach=(7+sweep*15)*size/len;
+   const tip=point(x+(x-h.x)*reach,y+(y-h.y)*reach);
+   brush(g,p,alpha,3.8+sweep*2,point(h.x,h.y),at(-20,4),point(x,y),tip,6);
+   if(rich&&active)shard(g,p,alpha*.84,x,y,tip.x-x,tip.y-y,3.5);
   }else{
    const count=kind==='talon'?(rich?3:2):1;
    for(let i=0;i<count;i++){
-    const rise=kind==='talon'?23:35,offset=(i-(count-1)*.5)*5;
-    brush(g,p,alpha*(1-.13*i),kind==='talon'?2.2:4.8,at(-30+u*9,-rise+offset),at(-10,-rise-4+offset),at(-4,-7+offset),at(2,offset),rich?7:5);
+    const rise=turn*(kind==='talon'?27+11*sweep:42+16*sweep),offset=(i-(count-1)*.5)*7;
+    const origin=at(-38-18*sweep+i*4,-rise+offset),shoulder=at(-16,-rise*1.12+offset);
+    const width=(kind==='talon'?2.5:5.2)*(1+.55*sweep);
+    brush(g,p,alpha*(1-.12*i),width,origin,shoulder,at(7,-rise*.42+offset),at(0,offset),rich?9:6);
+    if(settings.effects&&kind==='edge'&&active)
+     brush(g,p,alpha*.64,2,at(-31,-rise*1.18),shoulder,at(14,-rise*.48),at(4,-rise*.15),6);
    }
   }
  }else if(kind==='fire')plume(g,x,y,d*.5,-1,24*size,p,u,alpha,rich);

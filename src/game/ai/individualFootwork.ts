@@ -18,7 +18,7 @@ export function companyDestination(o:AIObservation,d:EnemyDefinition,f:Footwork,
  const around=!waiting&&near&&!rear?.18:1;
  const shift=f.side*(.32+.68*f.gap)*allowance*around;
  const offsetX=rear?18+f.gap*54:role==='shield'?3+f.gap*13:role==='melee'?f.gap*24:9+f.gap*27;
- const pinned=state==='错肩换线'||state==='跟进找空隙'||state==='绕向侧翼'||state==='截住前路'||state==='斜切蓄势';
+ const pinned=state==='错肩换线'||state==='跟进找空隙'||state==='绕向侧翼'||state==='截住前路'||state==='斜切蓄势'||state==='回身追咬';
  let x=clamp(aimX+(pinned?0:offsetX*(near?.15:1)*dir),51,o.width-51);
  let y=clamp(aimY+(pinned?0:shift),338,560);
  // Use a stable right of way even for exactly coincident same-side spawns;

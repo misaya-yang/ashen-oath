@@ -121,7 +121,7 @@ export function nightChief(site:NightHunt,run:Pick<Expedition,'events'|'difficul
     phaseAt:tune?tune.secondAt+(hard?marshalRallyLead(site.army):0):.59,phaseTwoPoise:Math.round(poise*.91),phaseName:signature,
     signatureName:signature,counter:hint,tell:hint,
     moves:moves.flatMap(m=>m.beats.map(b=>attackForBeat(m,b))),
-    graph:{openWithRite:true,transition:.81,executeTime:hard?1.67:2,pursuit:true,phaseTwo:{speed:1.14,damage:1.09},
+    graph:{openWithRite:true,...(marshal?{militaryOrders:true as const,...(hard&&tune?{adaptiveOrders:true as const}:{})}:{}),transition:.81,executeTime:hard?1.67:2,pursuit:true,phaseTwo:{speed:1.14,damage:1.09},
       liveness:{approach:107,maxBeats:3,afterBeat:hard?.075:.15,afterInterrupt:.31},moves}};
   return marshal?compiled:officerChief(site,run,compiled);
 }

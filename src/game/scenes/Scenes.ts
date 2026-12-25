@@ -11,6 +11,7 @@ import {delveSceneSeed} from '../../data/delves';
 import {districtDesk,districtHostArt} from '../../data/districtDesks';
 import {IVRA_ART,lampDestination} from '../../domain/lamplighter';
 import {chalkRoute} from './chalkRoute';
+import {residentPoint} from '../../domain/townVisit';
 import {townNameplate} from './townLabels';
 import {FirstRoomThreshold} from './firstRoomThreshold';
 import {LightChainPractice,lightChainSpawns} from './lightChainPractice';
@@ -48,7 +49,7 @@ import {BossPhaseArt} from '../vfx/BossPhaseArt';
 import {bossPhaseCue} from '../../data/bossPhaseCues';
 import {BOSS_BANTER} from '../../data/bossBanter';
 import {PROLOGUE_CAGE_ID,PROLOGUE_SCENE_ID,XIAOHE_ART} from '../../data/prologue';
-import {bossColdOpen,bossFinalBreath,chapterCardForDungeon,pendingTownStoryScene} from '../../data/v7Narrative';
+import {bossColdOpen,bossFinalBreath,chapterCardForDungeon,pendingTownStoryScene,prologueOpeningScene,storyBreakFor} from '../../data/v7Narrative';
 import {campfireCompanions} from '../../data/v7LivingWorld';
 import {partnerCombatCallout,V7_COMPANIONS,type StoryBreakId} from '../../data/v7Companions';
 import {vowRank} from '../../data/v7Endgame';
@@ -58,6 +59,7 @@ import {SanctuaryMemory} from './sanctuaryMemory';
 import {FieldWords} from './fieldWords';
 import {drawNpcMoodBadge,npcMoodBadgeKind,TownSpeech} from './townSpeech';
 import {returneePosts,ReturneeStall} from './returneeStalls';
+import {skillUnlockProfile} from '../../domain/skillUnlock';
 import type {Campaign} from '../../domain/Campaign';
 import type {CombatEvent,CombatSnapshot,EnemySpawn,VisualSettings} from '../../shared/types';
 
@@ -274,13 +276,12 @@ abstract class ExpeditionScene extends Phaser.Scene{
   }
   let storyBreak:StoryBreakId|undefined;
   if(this.mode==='dungeon'&&!training&&!delve&&this.room?.chief&&d?.boss&&(!checkpoint||checkpoint.time<=0)){
-   if(d.boss==='tidalwidow'&&!c.state.defeated.includes('tidalwidow')&&!c.hasSeenBeat('story-break:mia_name'))storyBreak='mia_name';
-   else if(d.boss==='sunbeast'&&!c.state.defeated.includes('sunbeast')&&!c.hasSeenBeat('story-break:sola_bell'))storyBreak='sola_bell';
+   storyBreak=storyBreakFor(d.boss,c.state);
   }
   this.speech=town?new TownSpeech(runtime.isVaultSession):undefined;
   this.fieldMarks=town?undefined:new FieldMarks(this);
   this.cues=town?undefined:new CombatCues(this,uid=>actorGeometry(this,uid)?.head);this.oathArt=town?undefined:new BossPhaseArt(this);
-  this.sim=new CombatSystem({...battle,roomTactic,biomeHazard,storyBreak,autoExecute:c.state.settings.autoExecute,player:c.getLoadout(runtime.openStudy),boons:chosenBoons(run),boonTiers:boonTiers(run),ashenVows:run?.ashenVows,vowHeat:run?.vowHeat,bossRemix:run?.bossRemix,trueAether:run?.trueAether,enemies,width,difficulty:this.mode==='dungeon'?(run?.difficulty??c.state.difficulty):c.state.difficulty,spawn:town?c.state.townPosition:{x:176,y:445},training,
+  this.sim=new CombatSystem({...battle,roomTactic,biomeHazard,storyBreak,autoExecute:c.state.settings.autoExecute,player:c.getLoadout(runtime.openStudy),boons:chosenBoons(run),boonTiers:boonTiers(run),ashenVows:run?.ashenVows,vowHeat:run?.vowHeat,bossRemix:run?.bossRemix,trueAether:run?.trueAether,skillUnlockStage:skillUnlockProfile(c.state,training).stage,enemies,width,difficulty:this.mode==='dungeon'?(run?.difficulty??c.state.difficulty):c.state.difficulty,spawn:town?c.state.townPosition:{x:176,y:445},training,
    waves:this.room?.waves,seed});
   if(checkpoint)this.sim.restore(checkpoint);
   this.back=new Backdrop(this,town?c.currentTown().art:training?'sanctuary':d?.region||'ashwood',width,town?c.state.town:undefined,this.room?.sceneId,this.room?.panorama);
@@ -335,6 +336,11 @@ abstract class ExpeditionScene extends Phaser.Scene{
     const instrument=new Soundscape(this);
     return {ring:tone=>{instrument.configure(c.state.settings);instrument.ringBell(tone);},stop:()=>instrument.destroy()};
    }});runtime.setScreen('play');
+  if(this.mode==='dungeon'&&!runtime.training&&d&&!delve&&this.room?.sceneId===PROLOGUE_SCENE_ID){
+   if((!checkpoint||checkpoint.time<=0)&&!c.hasSeenBeat('prologue_opening')){
+    runtime.openStoryStage(prologueOpeningScene(c.state));
+   }
+  }
   if(this.mode==='dungeon'&&!runtime.training&&d&&!delve&&this.room?.sceneId!==PROLOGUE_SCENE_ID){
    if(this.roomKey===d.rooms[0]?.key){
     const card=chapterCardForDungeon(d.id);
@@ -353,8 +359,8 @@ abstract class ExpeditionScene extends Phaser.Scene{
   if(town&&!runtime.training&&!runtime.isVaultSession&&!runtime.getSnapshot().panels.length&&!runtime.getSnapshot().storyStage){
    const townScene=pendingTownStoryScene(c.state);
    if(townScene&&!c.hasSeenBeat(townScene.id)){
-    runtime.openStoryStage(townScene);
-   }
+    runtime.openStoryStage(townScene,()=>runtime.completeTownArrival());
+   }else runtime.completeTownArrival();
   }
  }
  protected townMarks(){
@@ -404,7 +410,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
       .setOrigin(.5,1).setDepth(1081);
     if(home||rescued){
      const xhKey=this.textures.exists('npc:xiaohe')?'npc:xiaohe':'npc:wanderer';
-     const xx=keeper.x-66,xy=keeper.y+2;
+     const {x:xx,y:xy}=residentPoint(town.id,'xiaohe')!;
      const xh=this.add.image(xx,xy,xhKey).setOrigin(.5,1).setName('npc-body:xiaohe');
      xh.setScale(118/xh.height).setDepth(1000+xy);
      const xl=this.add.text(xx,xy-126,'小禾',{...textStyle,fontSize:'14px',color:'#fde68a'}).setName('npc-label:xiaohe').setOrigin(.5,0).setDepth(2000);
@@ -478,7 +484,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
  }
  private lightGuideRoute(stop:string){
   if(this.mode!=='town'||this.campaign.state.route!=='town')return false;
-  const town=this.campaign.currentTown(),visitor=this.marks.find(m=>m.stall&&m.interaction.id===stop);
+  const town=this.campaign.currentTown(),visitor=this.marks.find(m=>m.interaction.kind==='npc'&&m.interaction.id===stop);
   const end=visitor?.interaction??(stop===CREW&&this.homecoming?crewPosition:lampDestination(town,stop));
   if(!town.people.includes('ivra')||!end)return false;
   const player=this.sim.player;

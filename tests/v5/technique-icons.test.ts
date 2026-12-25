@@ -41,19 +41,21 @@ it.each(['swordsman','mage','paladin','assassin','guardian','priest','elementali
    const view={...runtime.getSnapshot(),scene,campaign:c.state,combat:sim.snapshot};
    const hotbar=renderToStaticMarkup(createElement(CombatHotbar,{view,touch:training}));
    const shown=paintings(hotbar,'data-combat-skill');
-   expect(shown).toHaveLength(10);
-   expect(new Set(shown.map(s=>s.file)).size,entry).toBe(10);
+   const expectedCount=entry==='prologue'?3:entry==='town'?5:10;
+   expect(shown).toHaveLength(expectedCount);
+   expect(new Set(shown.map(s=>s.file)).size,entry).toBe(expectedCount);
    // Practice opens on the swordsman. Its other professions require pointer preview.
    if(!training||path==='swordsman'){
     const preview=renderToStaticMarkup(createElement(JourneyPaths,{
      entry,selected:path,native:false,practice:training,first:null,onSelect:()=>{},
     }));
     const roster=paintings(preview,'data-muster-art');
-     // The optional free art used to lead every row. On touch it now lives
-     // behind the drawer, immediately after the five core arts. Verify the
-     // exact new order, preserving all original per-slot art comparisons.
-     const expected=training?[...roster.slice(1,6),roster[0],...roster.slice(6)]:roster;
-     expect(shown).toEqual(expected);
+    expect(roster).toHaveLength(10);
+    expect(new Set(roster.map(s=>s.file)).size,entry).toBe(10);
+    // Progressive chapter unlock: prologue exposes 3 core arts (U/I/O),
+    // Act 1 town exposes 5 core arts (U/I/O/P/G), and Vault/Practice/Act 2+ expose all 10.
+    const expected=entry==='prologue'?roster.slice(1,4):entry==='town'?roster.slice(1,6):training?[...roster.slice(1,6),roster[0],...roster.slice(6)]:roster;
+    expect(shown).toEqual(expected);
     if(path==='elementalist'&&entry==='vault'){
      expect(preview).toContain('极寒冲浪步</b><small>踏冰');
      expect(preview).not.toContain('三相共鸣</b><small>聚敌');

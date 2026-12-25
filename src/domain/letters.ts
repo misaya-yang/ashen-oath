@@ -57,7 +57,7 @@ export function activeBlessing(s:CampaignState){
 export function activeV7NpcBlessing(s:CampaignState):V7NpcBlessingId|null{
  const id=s.flags.carrier,city=s.flags.carrierTown;
  if(typeof id!=='string'||typeof city!=='string'||!Object.hasOwn(content.towns,city))return null;
- if(!(CORE_TOWN_NPC_IDS as readonly string[]).includes(id))return null;
+ if(districtDesk(city,id)||!(CORE_TOWN_NPC_IDS as readonly string[]).includes(id))return null;
  if(!content.towns[city].people.includes(id)&&!(id==='xiaohe'&&city==='sanctuary'))return null;
  const coreId=id as V7NpcBlessingId;
  const item=blessing(s,city,coreId);

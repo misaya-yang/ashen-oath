@@ -14,27 +14,19 @@ import type {CombatBarricade,TacticalPropKind} from '../../data/v7ArenaMechanics
 import {
   findKeystoneRune,
   normalizeReactionElement,
-  resolveUniversalReaction,
-  V7_WEAPON_FORM_TRAITS,
   type KeystoneRuneDef,
   type ReactionBaseElement,
-  type ReactionFlash,
-  type StatusBadge,
 } from '../../data/v7BuildSystem';
-import {V7_NPC_BLESSINGS} from '../../data/v7LivingWorld';
-import type {BiomeHazardKind} from '../../data/v7ArenaMechanics';
-import {
-  BOSS_REMIX_TABLE,
-  TRUE_AETHER_ECHO_CYCLE,
-  bossRemixFor,
-  vowRank,
-  type BossRemixProfile,
-} from '../../data/v7Endgame';
+import {vowRank} from '../../data/v7Endgame';
+import {ArenaMechanicsRuntime} from './ArenaMechanics';
+import {AshenVowsRuntime} from './AshenVowsRuntime';
+import {computeBuildStatusBadges,ElementalReactionEngine} from './ElementalReactions';
 import {hitFeel,hitFeelRules,impactLevel,knockbackVelocity,type HitFeel} from '../feel/hitFeel';
 import {ClassFollows,frostFanWindow,furyWheelWindow,type FollowChoice,type FollowOption} from './ClassFollows';
 import {ArtWeaveRhythm} from './ArtWeave';
 import {bloodMoonMove,combatBalance} from '../../data/combatBalance';
 import {firstOath,quickArts,auxiliaryStart,closeFollowArt,reserveStart,signatureSlot,freeSlot} from '../../data/auxiliaryArts';
+import {isSkillSlotUnlocked} from '../../domain/skillUnlock';
 import {manualProfessionSkill, professionMovementMove, professionChargeProfiles, professionChargedArts, PROFESSIONS, PROFESSION_RULES} from '../../data/professions';
 import {isBodyArt, isSecondAwakening, LEGACY_SLOT_COMMANDS} from '../../data/advancedArts';
 import {partners} from '../../data/assistSkills';
@@ -72,14 +64,6 @@ interface FrostState {layers:Map<number,number>;skillMark:number}
 interface Command {follow?:FollowChoice;reprise?:Action;kind:Intent;x:number;y:number;slot:number|null;manualSkill?:string;manualBloodMoon?:true;left:number;padEpoch?:number;padLightId?:number;released?:boolean;pressed?:boolean;lightPress?:number; sprint?:true;afterMirrorCatch?:Action;afterRearGuard?:ActorViewState}
 const pauseBuffs=new Set(['cleanStep','guard','guardCatch','riposte','dodgeDraw','wardTime','wardWindow','guardPressure','guardBroken','chase','armor','parryImprint','stealth','professionFury','professionBlessing','shadowVeil']);
 const temporaryTimers=['ashSeal','crossReady','crossRest','crossReply','partnerBeat','partnerExposed','partnerTideFrost','linkWindow','setPulse','pairPulse','castFade','ensnared','fullFlash','fullRelease','counterFlash','bodySlam','bodyBeat','opening','cleanStep','burn','down','stand','guard','guardCatch','riposte','dodgeDraw','launchGuard','wardTime','wardWindow','guardPressure','guardBroken','staminaDelay','manaDelay','chase','turn','land','armor','breakGuard','guardRecoil','heavyRecoil','parryImprint','frontalBreak','skyLift','foregroundRead','bossCollapse','entering','stealth','professionFury','professionBlessing','reactionMarkTime','shadowVeil','pickupHaste','wallBounced','wet','obeliskShield','stormWind','steamDisrupt','superconduct','reactionIcd','moonJump','prismTime','echoActive','parryReboundTime','vowSeal'];
-const SET_BADGE_META:Readonly<Record<string,{label:string;color:string}>>={
-  hearth:{label:'炉心',color:'#fb923c'},
-  vigil:{label:'守夜',color:'#fde68a'},
-  gale:{label:'疾风',color:'#38bdf8'},
-  reliquary:{label:'圣匣',color:'#f472b6'},
-  astral:{label:'星轨',color:'#a78bfa'},
-  breaker:{label:'破势',color:'#facc15'},
-};
 function makeArt(id:string,name:string,effect:string,element:string,details:Partial<SkillDefinition>):SkillDefinition{
   return {id,name,effect,element,classId:'mage',kind:'active',description:'',branch:'基础',level:1,cost:0,maxRank:1,...details};
 }
@@ -199,29 +183,17 @@ export class CombatSystem implements CombatPort,Arena {
   private marks=new Set<string>();private reservedMarks=new WeakMap<Action,string[]>();
   private frost=new WeakMap<ActorViewState,FrostState>();
   private burns=new Map<string,{hit:Hit;next:number}>();
-  private elementPrimes=new WeakMap<ActorViewState,{element:ReactionBaseElement;until:number}>();
-  private lastReaction?:ReactionFlash;
   private focusFormActions=new WeakSet<Action>();
   private keystoneActionUsed=new WeakSet<Action>();
   private focusFormToggle=false;
   private lastElementalistEl?:ReactionBaseElement;
   private readonly boons?:VaultBoons;
   private readonly roomPressure?:MidroomPressure;
-  private barricades:CombatBarricade[]=[];
-  private hazardTimer=0;
-  private hazardActive=0;
-  private hazardFar=false;
-  private hazardWindDir:Direction=1;
-  private obeliskHp=0;
-  private obeliskPos:{x:number;y:number}|null=null;
-  private activeHazard?:BiomeHazardKind;
-  private bossRemixProfile?:BossRemixProfile;
-  private bossRemixTriggered=false;
-  private trueAetherCycleIdx=-1;
-  private trueAetherCycleTimer=0;
-  private ashenTimerElapsed=0;
-  private ashenTimerBurnTick=0;
-  private ashenTimerWarned=false;
+  private readonly arenaMechanics:ArenaMechanicsRuntime;
+  private readonly vowsRuntime:AshenVowsRuntime;
+  private readonly reactionEngine:ElementalReactionEngine;
+  private leechHealAccum=0;
+  private leechHealEmitAt=0;
   constructor(private config:CombatConfig){
     this.critState=(config.seed??1)>>>0;
     this.autoExecute=!!config.autoExecute;
@@ -234,47 +206,46 @@ export class CombatSystem implements CombatPort,Arena {
     this.applyLoadout(this.book);const p=this.player;p.hp=p.maxHp;p.stamina=p.maxStamina;p.mana=p.maxMana;p.flasks=this.book.maxFlasks;
     this.fx=new Effects(this);this.foes=new Foes(this,this.fx,config);
     if(config.roomTactic)this.roomPressure=new MidroomPressure(config.roomTactic,this);
-    if(config.barricades?.length)this.barricades=config.barricades.map(b=>({...b}));
-    this.activeHazard=config.biomeHazard;
-    if(this.activeHazard==='oath_obelisk'){
-      this.obeliskHp=100;
-      this.obeliskPos={x:Math.round(this.width*.62),y:448};
-    }
-    const vows=config.ashenVows;
-    if(vowRank(vows,'fortified_ranks')>0){
-      for(const foe of this.enemies){
-        const spawnKind=config.enemies.find(s=>s.id===foe.uid)?.definition.kind;
-        if(!foe.dead&&(foe.elite||foe.boss||foe.enemyRole==='shield'||spawnKind==='shield')){
-          foe.maxPoise=Math.round(foe.maxPoise*1.18);
-          foe.poise=foe.maxPoise;
-          foe.statuses.fortifiedVow=1;
-        }
-      }
-    }
-    if(vowRank(vows,'elite_escalation')>0&&!config.training){
-      const hasBossOrElite=this.enemies.some(e=>!e.dead&&(e.boss||e.elite));
-      if(!hasBossOrElite){
-        const lead=this.enemies.filter(e=>!e.dead&&!e.statuses.anchor).sort((a,b)=>b.maxHp-a.maxHp)[0];
-        if(lead){
-          lead.elite=true;
-          lead.routRole='core';
-          lead.maxPoise=Math.round(lead.maxPoise*1.25);
-          lead.poise=lead.maxPoise;
-          if(!lead.name.startsWith('巡界'))lead.name='巡界 · '+lead.name;
-        }
-      }
-    }
-    if(config.bossRemix||config.trueAether){
-      const chief=this.enemies.find(e=>!e.dead&&e.boss);
-      const profile=bossRemixFor(chief?.definitionId,true)
-        ??(config.trueAether?BOSS_REMIX_TABLE.ringless:undefined);
-      if(profile){
-        this.bossRemixProfile=profile;
-        if(chief&&config.trueAether&&chief.definitionId==='ringless'){
-          chief.name=profile.remixTitle;
-        }
-      }
-    }
+    this.arenaMechanics=new ArenaMechanicsRuntime({
+      width:this.width,
+      get time(){return self.time;},
+      get player(){return self.player;},
+      get enemies(){return self.enemies;},
+      get book(){return self.book;},
+      fx:this.fx,
+      foes:this.foes,
+      burns:this.burns,
+      get complete(){return self.complete;},
+      get stopped(){return self.stopped;},
+      defaultHazard:config.biomeHazard,
+      emit:(type,data)=>this.emit(type,data),
+      hit:(target,h)=>this.hit(target,h),
+      applyFrost:(target,str,skill)=>this.applyFrost(target,str,skill),
+      bumpFreezeFrames:frames=>{this.freezeFrames=Math.max(this.freezeFrames,frames);},
+    },config.barricades,config.biomeHazard);
+    const self=this;
+    this.vowsRuntime=new AshenVowsRuntime({
+      width:this.width,
+      get player(){return self.player;},
+      get enemies(){return self.enemies;},
+      get complete(){return self.complete;},
+      get activeHazard(){return self.arenaMechanics.activeHazard;},
+      activateHazard:(kind,reset)=>this.arenaMechanics.activateHazard(kind,reset),
+      emit:(type,data)=>this.emit(type,data),
+    },config);
+    this.reactionEngine=new ElementalReactionEngine({
+      get time(){return self.time;},
+      get player(){return self.player;},
+      get enemies(){return self.enemies;},
+      foes:this.foes,
+      emit:(type,data)=>this.emit(type,data),
+      applyFrost:(target,str,skill)=>this.applyFrost(target,str,skill),
+      bumpFreezeFrames:frames=>{this.freezeFrames=Math.max(this.freezeFrames,frames);},
+      onReactionResolved:(target,el)=>{
+        this.elementalReaction(target,el,'universal-reaction');
+        this.partner.onElementalReaction(this,this.book);
+      },
+    });
     if(this.book.npcBlessing==='keeper')grantWard(p,Math.round(p.maxHp*.08),4,'support');
     if(config.storyBreak==='sola_bell'&&!this.storyBreakUsed){
       const sola=this.enemies.find(e=>!e.dead&&e.definitionId==='sunbeast');
@@ -292,482 +263,38 @@ export class CombatSystem implements CombatPort,Arena {
     this.foes.reinforce(group);
   }
   setBarricades(barricades:CombatBarricade[]){
-    this.barricades=barricades.map(b=>({...b}));
+    this.arenaMechanics.setBarricades(barricades);
   }
   triggerTacticalProp(kind:TacticalPropKind,x:number,y:number,dir:Direction=this.player.dir):boolean{
-    if(this.stopped||this.player.dead)return false;
-    const p=this.player,atk=this.book.stats.attack;
-    if(this.book.npcBlessing==='xiaohe'){
-      p.stamina=Math.min(p.maxStamina,p.stamina+8);
-      p.statuses.pickupHaste=Math.max(p.statuses.pickupHaste||0,1.5);
-    }
-    if(kind==='cask'){
-      const radius=165;
-      this.emit('action',{x,y,z:0,actorId:p.uid,kind:'prop-cask',dir,element:'fire',radius,color:'#fb923c',text:'爆炭引爆'});
-      this.freezeFrames=Math.max(this.freezeFrames,Math.max(1,Math.round(.045/STEP)));
-      this.emit('shake',{x,y,z:0,actorId:p.uid,dir,amount:7,duration:.16});
-      for(const foe of this.enemies){
-        if(foe.dead||laneDistance(foe,{x,y})>radius)continue;
-        const pushDir=direction(foe.x-x,dir);
-        this.hit(foe,{attacker:p,move:'prop-cask',dir:pushDir,element:'fire',amount:atk*.85,poise:26,knock:78,
-          burn:3,launch:foe.boss?undefined:290,heavy:true,crowdControl:true,secondary:true,point:{x:foe.x,y:foe.y,z:foe.z+40}});
-        if(!foe.dead){
-          foe.statuses.burn=Math.max(foe.statuses.burn||0,3.0);
-          this.burns.set(foe.uid,{next:this.time+.52,hit:{attacker:p,move:'prop-cask',dir:pushDir,element:'fire',amount:atk*.16,poise:0,knock:0,secondary:true,heavy:false}});
-          if(!foe.boss&&!foe.statuses.anchor){
-            foe.z=Math.max(foe.z,12);
-            foe.vz=Math.max(foe.vz,260);
-            foe.stagger=Math.max(foe.stagger,.42);
-          }
-        }
-      }
-      if(laneDistance(p,{x,y})<=140&&p.invulnerable<=0&&!(p.statuses.guard>0)){
-        const chip=Math.max(1,Math.round(p.maxHp*.06));
-        p.hp=Math.max(1,p.hp-chip);
-        p.hitFlash=.14;
-      }
-      return true;
-    }
-    if(kind==='frost_pillar'){
-      const range=240,depth=95;
-      this.emit('action',{x,y,z:0,actorId:p.uid,kind:'prop-frost-pillar',dir,element:'frost',radius:range,color:'#67e8f9',text:'霜柱碎裂'});
-      for(const foe of this.enemies){
-        if(foe.dead)continue;
-        const dx=(foe.x-x)*dir,dy=Math.abs(foe.y-y);
-        if(dx<-18||dx>range||dy>depth)continue;
-        this.hit(foe,{attacker:p,move:'prop-frost-pillar',dir,element:'frost',amount:atk*.55,poise:18,knock:28,
-          slow:.55,crowdControl:true,secondary:true,point:{x:foe.x,y:foe.y,z:foe.z+40}});
-        if(!foe.dead){
-          this.applyFrost(foe,foe.boss?.18:.55,true);
-          foe.statuses.slow=Math.max(foe.statuses.slow||0,2.4);
-        }
-      }
-      return true;
-    }
-    if(kind==='bell_post'){
-      const radius=260;
-      this.emit('action',{x,y,z:0,actorId:p.uid,kind:'prop-bell-post',dir,element:'physical',radius,color:'#fbbf24',text:'钟波震溃'});
-      this.emit('shake',{x,y,z:0,actorId:p.uid,dir,amount:6,duration:.14});
-      for(const foe of this.enemies){
-        if(foe.dead||laneDistance(foe,{x,y})>radius)continue;
-        if(!foe.boss)this.foes.interrupt(foe);
-        foe.poise=Math.max(0,foe.poise-25);
-        foe.stagger=Math.max(foe.stagger,.45);
-        foe.statuses.opening=Math.max(foe.statuses.opening||0,2.0);
-        this.hit(foe,{attacker:p,move:'prop-bell-post',dir:direction(foe.x-x,dir),element:'physical',amount:atk*.35,
-          poise:0,knock:32,crowdControl:true,secondary:true,point:{x:foe.x,y:foe.y,z:foe.z+44}});
-      }
-      return true;
-    }
-    if(kind==='barricade'){
-      for(const bar of this.barricades){
-        if(bar.intact&&Math.hypot(bar.x-x,bar.y-y)<=72)bar.intact=false;
-      }
-      this.emit('action',{x,y,z:0,actorId:p.uid,kind:'prop-barricade',dir,element:'physical',radius:96,color:'#cbd5e1',text:'盾障碎裂'});
-      for(const foe of this.enemies){
-        if(foe.dead||laneDistance(foe,{x,y})>96)continue;
-        foe.poise=Math.max(0,foe.poise-12);
-      }
-      return true;
-    }
-    return false;
+    return this.arenaMechanics.triggerTacticalProp(kind,x,y,dir);
   }
   private blockBarricadeProjectiles(dt:number){
-    if(!this.barricades.length)return;
-    const intact=this.barricades.filter(b=>b.intact);
-    if(!intact.length)return;
-    for(const proj of this.fx.projectiles){
-      if(proj.team!=='enemy'||proj.life<=0)continue;
-      const flight=Math.max(0,Math.min(dt,proj.life));
-      const x0=proj.x,x1=proj.x+proj.vx*flight;
-      const lo=Math.min(x0,x1),hi=Math.max(x0,x1);
-      for(const bar of intact){
-        if(Math.abs(proj.y-bar.y)>44)continue;
-        if(hi<bar.x-28||lo>bar.x+28)continue;
-        proj.life=0;
-        this.emit('action',{x:bar.x,y:bar.y,z:proj.z,actorId:bar.id,targetId:proj.owner,kind:'barricade-block',moveId:proj.sourceMove,dir:proj.dir});
-        break;
-      }
-    }
-  }
-  private shatterOathObelisk(){
-    if(this.obeliskHp<=0||!this.obeliskPos)return;
-    const {x,y}=this.obeliskPos,p=this.player;
-    this.obeliskHp=0;
-    p.stamina=Math.min(p.maxStamina,p.stamina+p.maxStamina*.2);
-    p.mana=Math.min(p.maxMana,p.mana+p.maxMana*.2);
-    this.emit('action',{x,y,z:0,actorId:p.uid,kind:'biome-hazard',moveId:'oath_obelisk',phase:'shatter',radius:240,color:'#c084fc',text:'誓碎震晕'});
-    for(const foe of this.enemies){
-      if(foe.dead||laneDistance(foe,{x,y})>240)continue;
-      foe.statuses.obeliskShield=0;
-      foe.poise=Math.max(0,foe.poise-Math.max(40,Math.round(foe.maxPoise*.35)));
-      if(!foe.boss){this.foes.interrupt(foe);foe.stagger=Math.max(foe.stagger,1.2);}
-    }
+    this.arenaMechanics.blockBarricadeProjectiles(dt);
   }
   private tickBiomeHazard(dt:number){
-    const kind=this.activeHazard??this.config.biomeHazard;
-    if(!kind||this.complete||this.player.dead)return;
-    const p=this.player,seam=448;
-    if(kind==='oath_obelisk'){
-      if(this.obeliskHp>0&&this.obeliskPos){
-        for(const foe of this.enemies){
-          if(!foe.dead&&laneDistance(foe,this.obeliskPos)<=220)foe.statuses.obeliskShield=.5;
-        }
-      }
-      return;
-    }
-    this.hazardTimer+=dt;
-    if(kind==='kiln_fire'){
-      if(this.hazardActive>0){
-        this.hazardActive=Math.max(0,this.hazardActive-dt);
-        const inLane=(y:number)=>this.hazardFar?y<=seam:y>seam;
-        for(const foe of this.enemies){
-          if(foe.dead||foe.z>28||!inLane(foe.y))continue;
-          if(!(foe.statuses.burn>1.2)){
-            foe.statuses.burn=2.5;
-            foe.poise=Math.max(0,foe.poise-22);
-            this.burns.set(foe.uid,{next:this.time+.52,hit:{attacker:p,move:'hazard-kiln-fire',dir:p.dir,element:'fire',amount:this.book.stats.attack*.16,poise:0,knock:0,secondary:true,heavy:false}});
-          }
-        }
-        if(p.z<=28&&inLane(p.y)&&p.invulnerable<=0&&!(p.statuses.guard>0)&&!(p.statuses.burn>0)){
-          p.statuses.burn=1.5;
-          p.hp=Math.max(1,p.hp-Math.max(1,Math.round(p.maxHp*.04)));
-        }
-      }else if(this.hazardTimer>=3.6){
-        this.hazardTimer=0;this.hazardActive=1.4;this.hazardFar=!this.hazardFar;
-        this.emit('action',{x:this.width*.5,y:this.hazardFar?390:506,z:0,actorId:'hazard',kind:'biome-hazard',moveId:kind,phase:'surge',color:'#fb923c',data:{far:this.hazardFar}});
-      }
-      return;
-    }
-    if(kind==='echo_bell'){
-      if(this.hazardTimer>=4.8){
-        this.hazardTimer=0;
-        const cx=this.width*.5,cy=seam;
-        this.emit('action',{x:cx,y:cy,z:0,actorId:'hazard',kind:'biome-hazard',moveId:kind,phase:'chime',radius:320,color:'#fbbf24'});
-        for(const foe of this.enemies){
-          if(foe.dead||laneDistance(foe,{x:cx,y:cy})>320)continue;
-          if(!foe.boss)this.foes.interrupt(foe);
-          foe.poise=Math.max(0,foe.poise-18);
-          foe.statuses.opening=Math.max(foe.statuses.opening||0,1.8);
-        }
-      }
-      return;
-    }
-    if(kind==='tide_sluice'){
-      if(this.hazardActive>0){
-        this.hazardActive=Math.max(0,this.hazardActive-dt);
-        const inLane=(y:number)=>this.hazardFar?y<=seam:y>seam;
-        for(const foe of this.enemies){
-          if(foe.dead||foe.z>24||!inLane(foe.y))continue;
-          foe.statuses.wet=4.0;
-          foe.statuses.slow=Math.max(foe.statuses.slow||0,1.5);
-          if(!foe.boss&&!foe.statuses.anchor)foe.x=clamp(foe.x-135*dt,38,this.width-38);
-        }
-        if(p.z<=24&&inLane(p.y)){
-          p.statuses.wet=4.0;
-          if(p.invulnerable<=0&&!(p.statuses.guard>0))p.x=clamp(p.x-120*dt,38,this.width-38);
-        }
-      }else if(this.hazardTimer>=4.0){
-        this.hazardTimer=0;this.hazardActive=1.2;this.hazardFar=!this.hazardFar;
-        this.emit('action',{x:this.width*.5,y:this.hazardFar?390:506,z:0,actorId:'hazard',kind:'biome-hazard',moveId:kind,phase:'surge',color:'#38bdf8',data:{far:this.hazardFar}});
-      }
-      return;
-    }
-    if(kind==='frost_wind'){
-      if(this.hazardActive>0){
-        this.hazardActive=Math.max(0,this.hazardActive-dt);
-        const shift=this.hazardWindDir*72*dt;
-        if(p.z<=12)p.x=clamp(p.x+shift,38,this.width-38);
-        for(const foe of this.enemies){
-          if(foe.dead||foe.boss||foe.statuses.anchor||foe.z>12)continue;
-          foe.x=clamp(foe.x+shift,38,this.width-38);
-          foe.statuses.slow=Math.max(foe.statuses.slow||0,1.2);
-        }
-      }else if(this.hazardTimer>=4.2){
-        this.hazardTimer=0;this.hazardActive=1.8;this.hazardWindDir=this.hazardWindDir===1?-1:1;
-        this.emit('action',{x:this.width*.5,y:seam,z:0,actorId:'hazard',kind:'biome-hazard',moveId:kind,phase:'gust',dir:this.hazardWindDir,color:'#67e8f9'});
-      }
-      return;
-    }
-    if(kind==='forge_hammer'){
-      if(this.hazardTimer>=4.0){
-        this.hazardTimer=0;
-        const left=this.width*.40,right=this.width*.60,cx=this.width*.5;
-        this.emit('action',{x:cx,y:seam,z:0,actorId:'hazard',kind:'biome-hazard',moveId:kind,phase:'slam',radius:Math.round((right-left)/2),color:'#f97316'});
-        for(const foe of this.enemies){
-          if(foe.dead||foe.z>36||foe.x<left||foe.x>right)continue;
-          const crush=Math.max(45,Math.round(foe.maxPoise*.65));
-          foe.poise=Math.max(0,foe.poise-crush);
-          if(!foe.boss){this.foes.interrupt(foe);foe.stagger=Math.max(foe.stagger,.65);}
-        }
-        if(p.z<=36&&p.x>=left&&p.x<=right&&p.invulnerable<=0&&!(p.statuses.guard>0)){
-          p.stagger=Math.max(p.stagger,.35);
-          p.hp=Math.max(1,p.hp-Math.max(1,Math.round(p.maxHp*.08)));
-        }
-      }
-    }
+    this.arenaMechanics.tickBiomeHazard(dt);
   }
   private activeKeystone():KeystoneRuneDef|undefined{
     const def=findKeystoneRune(this.book.keystoneId);
     const path=this.book.profession??this.book.classId;
     return def&&def.path===path?def:undefined;
   }
-  private computeStatusBadges():StatusBadge[]{
-    const badges:StatusBadge[]=[];
-    const p=this.player;
-    // 1. Active set resonance (prefer 4pc, fallback 2pc)
-    if(this.book.setCounts){
-      let bestSet='';let bestCount=0;
-      for(const [id,count] of Object.entries(this.book.setCounts)){
-        const n=count??0;
-        if(n>=2&&(n>bestCount||(n===bestCount&&!bestSet))){bestSet=id;bestCount=n;}
-      }
-      if(bestSet&&bestCount>=2){
-        const meta=SET_BADGE_META[bestSet]??{label:bestSet,color:'#fbbf24'};
-        const tier=bestCount>=4?4:2;
-        badges.push({
-          id:'set:'+bestSet,
-          kind:'set',
-          label:meta.label+tier,
-          color:meta.color,
-          stacks:bestCount,
-          ...(p.statuses.setPulse>0?{remaining:Number(p.statuses.setPulse.toFixed(1)),max:5}:{}),
-        });
-      }
-    }
-    // 2. Equipped keystone rune state
-    const ks=this.activeKeystone();
-    if(ks){
-      let stacks:number|undefined;
-      let remaining:number|undefined;
-      let max:number|undefined;
-      if(ks.id==='mage_ks_twin_prism'&&p.statuses.prismMirrors>0&&p.statuses.prismTime>0){
-        stacks=p.statuses.prismMirrors;remaining=Number(p.statuses.prismTime.toFixed(1));max=8;
-      }else if(ks.id==='assassin_ks_twin_oath'&&p.statuses.echoActive>0){
-        remaining=Number(p.statuses.echoActive.toFixed(1));max=5;
-      }else if(ks.id==='guardian_ks_wall_rebound'&&p.statuses.parryReboundPool>0&&p.statuses.parryReboundTime>0){
-        stacks=Math.round(p.statuses.parryReboundPool);remaining=Number(p.statuses.parryReboundTime.toFixed(1));max=8;
-      }else if(ks.id==='elementalist_ks_tri_cycle'&&p.statuses.triCycleStep>0){
-        stacks=p.statuses.triCycleStep;max=3;
-      }else if(ks.id==='swordsman_ks_moon_step'&&p.statuses.moonJump>0){
-        remaining=Number(p.statuses.moonJump.toFixed(1));max=2.2;
-      }
-      badges.push({
-        id:'ks:'+ks.id,
-        kind:'keystone',
-        label:ks.badgeLabel,
-        color:ks.badgeColor,
-        ...(stacks!==undefined?{stacks}:{}),
-        ...(remaining!==undefined?{remaining}:{}),
-        ...(max!==undefined?{max}:{}),
-      });
-    }
-    // 3. Single-slot NPC blessing or partner synergy tier
-    if(this.book.npcBlessing){
-      const def=V7_NPC_BLESSINGS[this.book.npcBlessing];
-      const rem=this.book.npcBlessing==='keeper'&&p.statuses.wardTime>0?p.statuses.wardTime
-        :this.book.npcBlessing==='xiaohe'&&p.statuses.pickupHaste>0?p.statuses.pickupHaste:undefined;
-      badges.push({
-        id:'bond:npc:'+def.id,
-        kind:'bond',
-        label:def.badgeLabel,
-        color:'#fbbf24',
-        ...(rem!==undefined?{remaining:Number(rem.toFixed(1))}:{}),
-      });
-    }else if((this.book.partnerTier??1)>=2&&this.book.assistJob){
-      badges.push({
-        id:'bond:partner:'+this.book.assistJob,
-        kind:'bond',
-        label:'同契'+this.book.partnerTier+'阶',
-        color:'#38bdf8',
-        stacks:this.book.partnerTier,
-      });
-    }
-    // 4. Vow / Blood Moon / Weapon Form channel
-    if(this.bloodMoonActive()){
-      badges.push({
-        id:'vow:bloodmoon',
-        kind:'vow',
-        label:'血月',
-        color:'#f43f5e',
-        remaining:Number(this.bloodMoonRemaining.toFixed(1)),
-        max:BLOOD_MOON.duration,
-      });
-    }else if((this.config.vowHeat??0)>0){
-      badges.push({
-        id:'vow:heat',
-        kind:'vow',
-        label:'烬度'+this.config.vowHeat,
-        color:'#fb923c',
-      });
-    }else if(this.book.passives.frailVessel){
-      badges.push({id:'vow:frail',kind:'vow',label:'烬誓',color:'#c084fc'});
-    }else if(this.book.weaponForm){
-      const trait=V7_WEAPON_FORM_TRAITS[this.book.weaponForm];
-      badges.push({
-        id:'vow:form:'+trait.id,
-        kind:'vow',
-        label:trait.name,
-        color:trait.color,
-        ...(trait.id==='storm'&&p.statuses.stormWind>0?{remaining:Number(p.statuses.stormWind.toFixed(1)),max:4}:{}),
-      });
-    }
-    return badges.slice(0,4);
-  }
   private tickAshenVows(dt:number){
-    if(this.complete||this.player.dead||this.config.training)return;
-    const p=this.player,vows=this.config.ashenVows;
-    const cadenceVow=vowRank(vows,'relentless_cadence')>0;
-    if(cadenceVow||this.bossRemixTriggered){
-      for(const foe of this.enemies){
-        if(foe.dead||(!foe.elite&&!foe.boss))continue;
-        const mult=(cadenceVow?.15:0)+(this.bossRemixTriggered&&foe.boss&&foe.phase>=2?(this.bossRemixProfile?.cadenceBoost??1.14)-1:0);
-        if(mult<=0)continue;
-        for(const k of Object.keys(foe.cooldowns)){
-          if(foe.cooldowns[k]>0)foe.cooldowns[k]=Math.max(0,foe.cooldowns[k]-dt*mult);
-        }
-      }
-    }
-    if(vowRank(vows,'ashen_timer')>0&&this.enemies.some(e=>!e.dead)){
-      this.ashenTimerElapsed+=dt;
-      if(this.ashenTimerElapsed>=45){
-        if(!this.ashenTimerWarned){
-          this.ashenTimerWarned=true;
-          this.emit('message',{...foot(p),actorId:p.uid,kind:'ashen-timer',text:'速战焦域激活 · 边缘焦土向内合拢！',color:'#fb7185'});
-        }
-        const inset=Math.min(220,(this.ashenTimerElapsed-45)*7);
-        if(p.x<inset||p.x>this.width-inset){
-          this.ashenTimerBurnTick+=dt;
-          if(this.ashenTimerBurnTick>=1.0){
-            this.ashenTimerBurnTick-=1.0;
-            const dmg=Math.max(8,Math.round(p.maxHp*.03));
-            p.hp=Math.max(1,p.hp-dmg);
-            this.emit('action',{...foot(p),actorId:p.uid,kind:'ashen-timer-burn',amount:dmg,color:'#fb7185'});
-          }
-        }
-      }
-    }
-    if(this.bossRemixProfile){
-      const boss=this.enemies.find(e=>!e.dead&&e.boss);
-      if(boss&&boss.phase>=2){
-        if(!this.bossRemixTriggered){
-          this.bossRemixTriggered=true;
-          const prof=this.bossRemixProfile;
-          if(!this.activeHazard){
-            this.activeHazard=prof.borrowedHazard;
-            if(prof.borrowedHazard==='oath_obelisk'){
-              this.obeliskHp=100;
-              this.obeliskPos={x:Math.round(this.width*.62),y:448};
-            }
-          }
-          this.emit('message',{...foot(boss),actorId:boss.uid,kind:'boss-remix',
-            text:`${prof.remixTitle}：${prof.bannerLine}`,color:'#fbbf24',
-            data:{bossId:boss.definitionId,remixTitle:prof.remixTitle,borrowedHazard:prof.borrowedHazard}});
-        }
-        if(this.config.trueAether&&boss.definitionId==='ringless'){
-          this.trueAetherCycleTimer-=dt;
-          if(this.trueAetherCycleTimer<=0){
-            this.trueAetherCycleIdx=(this.trueAetherCycleIdx+1)%TRUE_AETHER_ECHO_CYCLE.length;
-            this.trueAetherCycleTimer=14;
-            const echo=TRUE_AETHER_ECHO_CYCLE[this.trueAetherCycleIdx];
-            this.activeHazard=echo.id;
-            this.hazardTimer=0;
-            this.emit('message',{...foot(boss),actorId:boss.uid,kind:'true-aether-echo',
-              text:`双誓回响 · ${echo.oathbearer}${echo.callout}`,color:'#e879f9',
-              data:{echoId:echo.id,oathbearer:echo.oathbearer}});
-          }
-        }
-      }
-    }
-  }
-  private existingReactionElement(target:ActorViewState):ReactionBaseElement|null{
-    const primed=this.elementPrimes.get(target);
-    if(primed&&primed.until>this.time)return primed.element;
-    const s=target.statuses;
-    if(s.ignited>0||s.burn>0)return 'fire';
-    if(s.frozen>0||s.slow>0)return 'frost';
-    if(s.shocked>0)return 'lightning';
-    return null;
+    this.vowsRuntime.tick(dt);
   }
   private triggerUniversalReaction(target:ActorViewState,rawElement:string|undefined,hit:Hit,allowDamage=true):boolean{
-    const incoming=normalizeReactionElement(rawElement);
-    if(!incoming||target.dead)return false;
-    const p=this.player;
-    const existing=this.existingReactionElement(target);
-    const reaction=resolveUniversalReaction(existing??undefined,incoming);
-    if(!reaction){
-      this.elementPrimes.set(target,{element:incoming,until:this.time+4.5});
-      return false;
+    return this.reactionEngine.trigger(target,rawElement,hit,allowDamage);
+  }
+  private noteLeechHeal(gained:number,source:string){
+    if(gained<=0)return;
+    this.leechHealAccum+=gained;
+    const threshold=Math.max(5,Math.round(this.player.maxHp*.02));
+    if(this.leechHealAccum>=threshold||(this.leechHealAccum>=4&&this.time-this.leechHealEmitAt>=0.85)){
+      const amount=Math.round(this.leechHealAccum);
+      this.leechHealAccum=0;
+      this.leechHealEmitAt=this.time;
+      this.emit('heal',{...foot(this.player),actorId:this.player.uid,moveId:'leech',amount,text:source});
     }
-    if(allowDamage&&(target.statuses.reactionIcd||0)>0)return false;
-    const center={x:target.x,y:target.y,z:target.z+PROFESSION_RULES.hitPresentationHeight};
-    const spreadNeighbors=reaction.kind==='spread'
-      ?this.enemies.filter(foe=>foe!==target&&!foe.dead&&laneDistance(foe,center)<=180)
-      :undefined;
-    if(reaction.kind==='spread'&&!spreadNeighbors?.length)return false;
-    this.elementPrimes.delete(target);
-    if(allowDamage)target.statuses.reactionIcd=p.profession==='elementalist'?.85:(target.boss?6.0:2.0);
-    this.lastReaction={kind:reaction.kind,label:reaction.label,color:reaction.color,time:this.time,x:target.x,y:target.y};
-    this.emit('message',{...center,actorId:p.uid,targetId:target.uid,moveId:hit.move,kind:'element-reaction',
-      element:incoming,color:reaction.color,text:reaction.label,
-      data:{reaction:reaction.kind,label:reaction.label,color:reaction.color}});
-    if(reaction.kind==='steam'){
-      this.emit('zone',{...center,actorId:p.uid,targetId:target.uid,moveId:hit.move,
-        kind:'steam',phase:'burst',radius:130,color:reaction.color,element:'arcane'});
-      for(const foe of this.enemies){
-        if(foe.dead||laneDistance(foe,center)>160)continue;
-        foe.statuses.steamDisrupt=2.5;
-        if((foe.enemyRole==='ranged'||foe.enemyRole==='caster')&&!foe.boss){
-          this.foes.interrupt(foe);
-          foe.stagger=Math.max(foe.stagger,.45);
-        }
-      }
-    }else if(reaction.kind==='superconduct'){
-      this.emit('zone',{...center,actorId:p.uid,targetId:target.uid,moveId:hit.move,
-        kind:'superconduct',phase:'burst',radius:120,color:reaction.color,element:'frost'});
-      if(allowDamage){
-        if(target.poise>0&&!(target.statuses.breakGuard>0))target.poise=Math.max(0,target.poise-35);
-        target.statuses.superconduct=5.0;
-      }
-    }else if(reaction.kind==='overload'){
-      this.emit('zone',{...center,actorId:p.uid,targetId:target.uid,moveId:hit.move,
-        kind:'overload',phase:'burst',radius:128,color:reaction.color,element:'fire'});
-      if(!target.boss&&!target.statuses.anchor){
-        target.vx=hit.dir*420;
-        target.vz=Math.max(target.vz,310);
-        target.z=Math.max(target.z,10);
-        target.stagger=Math.max(target.stagger,.42);
-        this.foes.interrupt(target);
-      }
-      if(allowDamage){
-        this.freezeFrames=Math.max(this.freezeFrames,target.boss?4:6);
-        this.emit('shake',{...center,actorId:p.uid,dir:hit.dir,amount:8,duration:.16,data:{feel:'heavy',reaction:'overload'}});
-        if(target.poise>0&&!(target.statuses.breakGuard>0))target.poise=Math.max(0,target.poise-14);
-      }
-    }else if(reaction.kind==='spread'){
-      const spreadEl:ReactionBaseElement=existing==='arcane'?incoming:(existing??incoming);
-      this.emit('zone',{...center,actorId:p.uid,targetId:target.uid,moveId:hit.move,
-        kind:'spread',phase:'burst',radius:180,color:reaction.color,element:spreadEl});
-      for(const foe of this.enemies){
-        if(foe===target||foe.dead||laneDistance(foe,center)>180)continue;
-        this.elementPrimes.set(foe,{element:spreadEl,until:this.time+4.5});
-        if(spreadEl==='fire'){
-          foe.statuses.burn=Math.max(foe.statuses.burn||0,target.statuses.burn||2.2);
-          if(target.statuses.ignited>0)foe.statuses.ignited=Math.max(foe.statuses.ignited||0,target.statuses.ignited);
-        }else if(spreadEl==='frost'){
-          this.applyFrost(foe,foe.boss?.12:.30,true);
-        }else if(spreadEl==='lightning'){
-          foe.statuses.shocked=Math.max(foe.statuses.shocked||0,target.statuses.shocked||2.5);
-        }
-        this.emit('projectile',{...center,actorId:p.uid,targetId:foe.uid,moveId:hit.move,kind:'spread-arc',
-          phase:'arc',targetX:foe.x,targetY:foe.y,element:spreadEl,color:reaction.color,data:{targetZ:foe.z+42}});
-      }
-    }
-    if(allowDamage){
-      this.elementalReaction(target,incoming,'universal-reaction');
-      this.partner.onElementalReaction(this,this.book);
-    }
-    return true;
   }
   get snapshot():CombatSnapshot{
     const projectiles=this.fx.projectiles,zones=this.fx.zones;
@@ -784,7 +311,8 @@ export class CombatSystem implements CombatPort,Arena {
       guardLead:this.player.dead||this.complete||this.bossShift?0:Math.max(this.player.statuses.guard||0,
         this.allowed('parry')&&this.player.stamina>=DEFENSE.parryCost?this.parryWindow():0),
       ...(this.slowMs>0?{guardSlow:{scale:this.slowScale,steps:Math.ceil(this.slowMs/(1000*STEP))}}:{}),
-      field:this.foes.field.view,styleScore:this.style.score,styleRank:this.style.rank,
+      field:this.foes.field.view,biomeTell:this.arenaMechanics.biomeTell,styleScore:this.style.score,styleRank:this.style.rank,
+      crossTarget:this.bossShift||this.awakening||this.complete?undefined:this.crossing.target(this.player),
       peakStyleScore:this.style.peak,styleTimeSPlus:this.style.timeSPlus,
       ...(reprise?.spell?{reprise:{id:reprise.spell.id,remaining:Math.min(this.repriseUntil-this.time,this.player.cooldowns[reprise.spell.id])}}:{}),
       ...(followUp?{followUp}:{}),...(!this.player.dead&&!this.bossShift&&!this.awakening&&!this.complete?this.followSignals:{}),
@@ -797,11 +325,16 @@ export class CombatSystem implements CombatPort,Arena {
       ...(groundLesson?{groundLesson}:{}),
       ...(this.bodyArts.chain?{chainWindow:{skillId:this.bodyArts.chain.skillId,remaining:this.bodyArts.chain.remaining,segmentsLeft:this.bodyArts.chain.segmentsLeft}}:{}),
       ...(this.config.training?{trainingReport:this.trainingMeter.snapshot()}:{}),
-      ...(this.bossRemixProfile?{bossRemixTitle:this.bossRemixProfile.remixTitle}:{}),
-      ...(this.trueAetherCycleIdx>=0?{trueAetherEcho:TRUE_AETHER_ECHO_CYCLE[this.trueAetherCycleIdx]}:{}),
-      ...(vowRank(this.config.ashenVows,'ashen_timer')>0?{ashenTimer:{elapsed:Number(this.ashenTimerElapsed.toFixed(1)),threshold:45,active:this.ashenTimerElapsed>=45,inset:this.ashenTimerElapsed>=45?Math.min(220,Math.round((this.ashenTimerElapsed-45)*7)):0}}:{}),
-      statusBadges:this.computeStatusBadges(),
-      ...(this.lastReaction&&this.time-this.lastReaction.time<=1.2?{lastReaction:this.lastReaction}:{}),
+      ...this.vowsRuntime.snapshotFields(),
+      statusBadges:computeBuildStatusBadges({
+        player:this.player,
+        book:this.book,
+        keystone:this.activeKeystone(),
+        bloodMoonActive:this.bloodMoonActive(),
+        bloodMoonRemaining:this.bloodMoonRemaining,
+        vowHeat:this.config.vowHeat,
+      }),
+      ...(this.reactionEngine.lastReaction&&this.time-this.reactionEngine.lastReaction.time<=1.2?{lastReaction:this.reactionEngine.lastReaction}:{}),
       assistCooldown:Math.max(0,this.player.cooldowns.assist||0),
       hitstop:this.freezeFrames*STEP,complete:this.complete,training:!!this.config.training,objects:1+this.enemies.filter(e=>!e.dead).length+projectiles.length+zones.length};
   }
@@ -824,7 +357,7 @@ export class CombatSystem implements CombatPort,Arena {
     return !this.player.dead&&this.bloodMoonRemaining>0;
   }
   private bloodMoonFinisherReady():boolean{
-    return this.bloodMoonActive()&&!this.bloodMoonFinisherUsed;
+    return this.config.skillUnlockStage!=='prologue'&&this.bloodMoonActive()&&!this.bloodMoonFinisherUsed;
   }
   private recordCombo(damage:number){
     this.combo=this.comboTime>0?this.combo+1:1;
@@ -965,7 +498,10 @@ export class CombatSystem implements CombatPort,Arena {
     if(firedDual)this.freezeFrames=Math.max(this.freezeFrames,7);
     return true;
   }
-  applyLoadout(book:PlayerLoadout){
+  applyLoadout(book:PlayerLoadout,stage=this.config.skillUnlockStage){
+    // The same room can grant rank four or a new skill page. Never leave
+    // a newly visible button locked until the next doorway.
+    if(stage!==this.config.skillUnlockStage)this.config={...this.config,skillUnlockStage:stage};
     // Swapping gear or skill builds must not act as a renewable flask.
     // Only a real oath-level increase grants the newly earned capacity immediately.
     const former=this.book;
@@ -1103,6 +639,7 @@ export class CombatSystem implements CombatPort,Arena {
     this.slowMs=Math.max(this.slowMs,feel.slowMs);
   }
   private slottedSkill(slot:number|null):SkillDefinition|undefined{
+    if(!isSkillSlotUnlocked(this.config.skillUnlockStage,slot,auxiliaryStart,reserveStart,signatureSlot,freeSlot))return undefined;
     // Explicitly equipped skills take precedence over a supplemental binding.
     if(slot===4&&!this.book.profession&&!this.book.equipped[4])return firstOath[this.book.classId];
     if(slot===signatureSlot)return this.additionalArts.at(-1);
@@ -1118,6 +655,10 @@ export class CombatSystem implements CombatPort,Arena {
   private skillFor(slot:number|null,manualSkill?:string):SkillDefinition|undefined {
     if(!manualSkill)return this.slottedSkill(slot);
     if(!this.book.profession)return this.slottedSkill(this.book.equipped.indexOf(manualSkill));
+    if(this.config.skillUnlockStage==='prologue'||this.config.skillUnlockStage==='act1'){
+      const idx=this.book.equipped.indexOf(manualSkill);
+      if(idx<0||!isSkillSlotUnlocked(this.config.skillUnlockStage,idx,auxiliaryStart,reserveStart,signatureSlot,freeSlot))return undefined;
+    }
     if(!Object.hasOwn(PROFESSIONS[this.book.profession].commands,manualSkill))return;
     const skill=this.library.get(manualSkill);
     return skill?.kind==='active'&&this.book.skills[manualSkill]>0?skill:undefined;
@@ -1524,8 +1065,8 @@ export class CombatSystem implements CombatPort,Arena {
     if(followsParry)recoil.distance+=a.x-beforeX;
     // Universal 2.5D wall_slam when a non-boss enemy takes strong horizontal knockback into a room edge, barricade, or oath obelisk.
     const hitEdge=(rawX<=46&&a.vx<0)||(rawX>=this.width-46&&a.vx>0);
-    const hitBarricade=!hitEdge&&a.team==='enemy'?this.barricades.find(b=>b.intact&&Math.abs(rawX-b.x)<=34&&Math.abs(a.y-b.y)<=46&&(b.x-beforeX)*a.vx>0):undefined;
-    const hitObelisk=!hitEdge&&!hitBarricade&&a.team==='enemy'&&this.obeliskHp>0&&this.obeliskPos&&Math.abs(rawX-this.obeliskPos.x)<=36&&Math.abs(a.y-this.obeliskPos.y)<=48&&(this.obeliskPos.x-beforeX)*a.vx>0;
+    const hitBarricade=!hitEdge&&a.team==='enemy'?this.arenaMechanics.findWallSlamBarricade(rawX,beforeX,a.y,a.vx):undefined;
+    const hitObelisk=!hitEdge&&!hitBarricade&&a.team==='enemy'&&this.arenaMechanics.hitsWallSlamObelisk(rawX,beforeX,a.y,a.vx);
     if(a.team==='enemy'&&!a.dead&&!a.boss&&!a.statuses.anchor&&!(a.statuses.wallBounced>0)&&(hitEdge||hitBarricade||hitObelisk)&&Math.abs(a.vx)>=220&&(a.stagger>0||a.z>4||a.statuses.down>0)){
       const inward:Direction=hitBarricade||hitObelisk?(a.vx>0?-1:1):(rawX<=46?1:-1);
       if(hitBarricade)a.x=clamp(hitBarricade.x+inward*34,38,this.width-38);
@@ -1550,7 +1091,7 @@ export class CombatSystem implements CombatPort,Arena {
         this.player.stamina=Math.min(this.player.maxStamina,this.player.stamina+8);
         this.player.statuses.pickupHaste=Math.max(this.player.statuses.pickupHaste||0,1.5);
       }
-      if(hitObelisk)this.shatterOathObelisk();
+      if(hitObelisk)this.arenaMechanics.shatterOathObelisk();
     }
     a.vx*=Math.exp(-8*dt);a.vy*=Math.exp(-8*dt);
     if(followsParry)recoil.velocity=a.vx;
@@ -2373,8 +1914,8 @@ export class CombatSystem implements CombatPort,Arena {
       }
       // The chain now paints contact on its first active frame. The separate
       // neutral heavy still has its own overhead commitment key.
-      const strikeAge=strikeAgeOf(m);
-      const due=a.age+.000001>=strikeAge&&(!m.landing||p.z<=0);
+      const strikeReady=a.age+1e-6>=strikeAgeOf(m);
+      const due=strikeReady&&(!m.landing||p.z<=0);
       if(due&&!a.recast&&!a.released&&m.family!=='charge'){
         a.released=true;
         if(!isBodyArt(a.spell?.effect)&&!(m.id==='boss_execute'&&a.spell))this.emit('action',{...foot(p),actorId:p.uid,moveId:m.id,phase:'strike',kind:a.spell?.effect??(m.shieldStroke?'shield-'+m.shieldStroke:m.blade??m.family),
@@ -2484,7 +2025,10 @@ export class CombatSystem implements CombatPort,Arena {
         }
         a.previousSweep=progress;
       }
-      const phase=a.age<strikeAge?'startup':a.age<end?'active':'recovery',duration=lengthOf(m);
+      // The first live frame and the release must use the same tolerance:
+      // at 60 Hz six ticks can sum to just below 0.1. A hit there would
+      // otherwise freeze the drawn weapon in its wind-up for all hitstop.
+      const phase=!strikeReady?'startup':a.age<end?'active':'recovery',duration=lengthOf(m);
       // Only the already-paid grounded confirmation upgrades this Q to heavy contact.
       // Expose that choice to the pose sampler; it doesn't add any contact or action.
       const variant=m.id==='cinder_slash'&&m.heavyContact?'cinder-confirm':a.variant;
@@ -2655,7 +2199,12 @@ export class CombatSystem implements CombatPort,Arena {
       return false;
     }
     if(!enemy&&p.statuses.guard>0&&h.parryable!==false&&(h.attacker.x-p.x)*p.dir>=-48&&!lateBrace()){
-      if(p.profession==='paladin')p.hp=Math.min(p.maxHp,p.hp+p.maxHp*PROFESSION_RULES.paladin.parryHeal);
+      if(p.profession==='paladin'){
+        const beforeHp=p.hp;
+        p.hp=Math.min(p.maxHp,p.hp+p.maxHp*PROFESSION_RULES.paladin.parryHeal);
+        const healed=Math.round(p.hp-beforeHp);
+        if(healed>0)this.emit('heal',{...foot(p),actorId:p.uid,moveId:'paladin-parry',amount:healed,text:'圣骑招架'});
+      }
       const response=this.current?.spell?.effect==='counter'?this.current.spell:undefined;
       const counterDisabled=this.activeKeystone()?.id==='guardian_ks_saw_shield'&&p.statuses.shieldAway>0;
       const counter=counterDisabled?0:(p.statuses.counter||0);p.statuses.guard=0;p.statuses.counter=0;p.invulnerable=DEFENSE.parryImmunity;p.statuses.riposte=DEFENSE.parryOpening;this.riposteTarget=h.attacker;this.riposteRecoil=undefined;
@@ -2671,6 +2220,7 @@ export class CombatSystem implements CombatPort,Arena {
       if(this.riposteFromMageWard||this.current?.motion.id==='parry')p.statuses.guardCatch=.0834;
       p.statuses.parryImprint=this.book.passives.rootImprintCounter?DEFENSE.parryOpening:0;
       this.parryImprintSource=undefined;
+      if(h.attacker.boss)this.foes.noteBossParry(h.attacker);
       this.end('parry');this.foes.interrupt(h.attacker);h.attacker.stagger=DEFENSE.parryStagger[h.attacker.boss?'boss':h.attacker.elite?'elite':'grunt'];h.attacker.statuses.opening=h.attacker.stagger;
       if(h.move==='rootwarden-0'&&h.attacker.uid==='chief/chief'){
         // Author the body on the contact sample, before fixed-step hitstop.
@@ -2850,10 +2400,7 @@ export class CombatSystem implements CombatPort,Arena {
     const ropeWard=enemy&&!routed&&h.attacker===p?this.roomPressure?.protection(target)??0:0;
     if(ropeWard&&!h.echoAmount)damage*=1-ropeWard;
     if(enemy&&target.statuses.obeliskShield>0&&!h.echoAmount)damage*=.75;
-    if(outgoing&&!h.secondary&&this.obeliskHp>0&&this.obeliskPos&&laneDistance(target,this.obeliskPos)<=140){
-      this.obeliskHp-=Math.max(25,Math.round(poiseDamage));
-      if(this.obeliskHp<=0)this.shatterOathObelisk();
-    }
+    if(outgoing&&!h.secondary)this.arenaMechanics.damageObeliskNear(target,poiseDamage);
     if(outgoing){
       if(!h.echoAmount&&def?.reprisal&&this.foes.field.brace(target)){
         damage*=.52;poiseDamage*=.22;
@@ -2880,7 +2427,7 @@ export class CombatSystem implements CombatPort,Arena {
         p.cooldowns.dodge=Math.max(0,(p.cooldowns.dodge||0)-.25);
       }else if(job==='paladin'){
         accent.arc=undefined;accent.power=0;accent.poise=10;
-        if(!this.elementPrimes.get(target))this.elementPrimes.set(target,{element:'fire',until:this.time+4.5});
+        if(!this.reactionEngine.hasPrime(target))this.reactionEngine.prime(target,'fire');
       }
     }
     if(accent){
@@ -2891,6 +2438,7 @@ export class CombatSystem implements CombatPort,Arena {
     const actual=Math.min(target.hp-floor,Math.max(1,Math.round(damage)));
     if(actual<=0)return false;
     target.hp-=actual;
+    if(!enemy&&h.attacker.boss&&!h.secondary)this.foes.noteBossContact(h.attacker,h.move);
     if(direct&&target.boss&&target.action?.kind==='ritual'&&h.sourceAction)noteMarshalHit(target,h.sourceAction,p,this.time);
     if(direct&&!shielded&&p.statuses.partnerBeat>0){
       h={...h};
@@ -3118,7 +2666,7 @@ export class CombatSystem implements CombatPort,Arena {
           // Elementalist handles fire/frost/lightning via reactToElement; prime elementPrimes and allow arcane -> spread when neighbors exist.
           const normEl=normalizeReactionElement(h.element);
           if(normEl==='arcane')universalFired=this.triggerUniversalReaction(target,h.element,h,true);
-          else if(normEl)this.elementPrimes.set(target,{element:normEl,until:this.time+4.5});
+          else if(normEl)this.reactionEngine.prime(target,normEl);
         }else if(!basicMagic){
           // Other 6 paths prime/detonate all 4 universal reactions via skills, weapon forms, props & partners.
           universalFired=this.triggerUniversalReaction(target,h.element,h,true);
@@ -3301,14 +2849,21 @@ export class CombatSystem implements CombatPort,Arena {
       const siphon=this.book.passives.relicOathSiphon;
       if((siphon||this.book.passives.relicOathWeave)&&h.attacker===p&&!p.dead&&!blocked&&!h.secondary&&h.sourceAction&&!this.relicOathContacts.has(h.sourceAction)){
         this.relicOathContacts.add(h.sourceAction);
-        if(siphon&&!(p.statuses.ashSeal>0))p.hp=Math.min(p.maxHp,p.hp+actual*siphon);
+        if(siphon&&!(p.statuses.ashSeal>0)){
+          const beforeHp=p.hp;
+          p.hp=Math.min(p.maxHp,p.hp+actual*siphon);
+          this.noteLeechHeal(p.hp-beforeHp,'遗物汲取');
+        }
       }
       if(!(p.statuses.ashSeal>0)){
-        const healAmt=actual*(passive(this.book,'leech')+professionLeech(p)+(bloodMoon&&h.attacker===p?BLOOD_MOON.lifeSteal:0));
+        const priestRate=professionLeech(p),moonRate=bloodMoon&&h.attacker===p?BLOOD_MOON.lifeSteal:0;
+        const healAmt=actual*(passive(this.book,'leech')+priestRate+moonRate);
         if(healAmt>0){
           const prevHp=p.hp;
           p.hp=Math.min(p.maxHp,p.hp+healAmt);
-          const overflow=healAmt-(p.hp-prevHp);
+          const gained=p.hp-prevHp;
+          if(gained>0)this.noteLeechHeal(gained,moonRate>=priestRate&&moonRate>0?'血月吸血':priestRate>0?'狂怒吸血':'吸血');
+          const overflow=healAmt-gained;
           if(overflow>0&&this.activeKeystone()?.id==='priest_ks_blood_burn'&&p.statuses.professionFury>0){
             grantWard(p,Math.round(overflow),4.0,'trigger');
           }
@@ -3507,7 +3062,7 @@ export class CombatSystem implements CombatPort,Arena {
     this.bloodMoonCooldown=Number.isFinite(bloodMoon?.cooldown)?
       clamp(bloodMoon!.cooldown,this.bloodMoonRemaining,moonMax+BLOOD_MOON.cooldownAfterSurge):this.bloodMoonRemaining;
     this.bloodMoonFinisherUsed=bloodMoon?.finisherUsed===true;
-    this.chaseTarget=undefined;this.riposteTarget=undefined;this.riposteRecoil=undefined;this.riposteFromMageWard=false;this.riposteRearCatch=false;this.riposteFromIceCharge=false;this.evadeTarget=undefined;this.parryImprintSource=undefined;this.marks.clear();this.frost=new WeakMap();this.elementPrimes=new WeakMap();this.lastReaction=undefined;this.lastElementalistEl=undefined;
+    this.chaseTarget=undefined;this.riposteTarget=undefined;this.riposteRecoil=undefined;this.riposteFromMageWard=false;this.riposteRearCatch=false;this.riposteFromIceCharge=false;this.evadeTarget=undefined;this.parryImprintSource=undefined;this.marks.clear();this.frost=new WeakMap();this.reactionEngine.clear();this.lastElementalistEl=undefined;this.leechHealAccum=0;this.leechHealEmitAt=0;
     for(let i=this.enemies.length-1;i>=0;i--)if(this.enemies[i].statuses.temporary){this.foes.forget(this.enemies[i].uid);this.enemies.splice(i,1);}
     this.time=Math.max(0,c.time||0);const p=this.player,r=c.player;
     Object.assign(p,{x:clamp(r.x,38,this.width-38),y:clamp(r.y,332,566),z:0,vx:0,vy:0,vz:0,hp:clamp(r.hp,0,p.maxHp),
@@ -3539,5 +3094,5 @@ export class CombatSystem implements CombatPort,Arena {
     this.foes.nextWave(this.time);
     this.complete=this.config.enemies.length>0&&!this.foes.pendingWaves&&!this.foes.field.pendingBlast&&this.enemies.every(e=>e.dead||!!e.statuses.temporary);
   }
-  dispose(){this.resonance.clear();this.bossShift=undefined;this.stopped=true;this.bodyArts.clear();this.fx.clear();this.foes.reset();this.enemies.length=0;this.current=null;this.recast=undefined;this.riposteRecoil=undefined;this.parryImprintSource=undefined;this.pending=[];this.burns.clear();this.elementPrimes=new WeakMap();this.lastReaction=undefined;this.lastElementalistEl=undefined;this.events=[];}
+  dispose(){this.resonance.clear();this.bossShift=undefined;this.stopped=true;this.bodyArts.clear();this.fx.clear();this.foes.reset();this.enemies.length=0;this.current=null;this.recast=undefined;this.riposteRecoil=undefined;this.parryImprintSource=undefined;this.pending=[];this.burns.clear();this.reactionEngine.clear();this.lastElementalistEl=undefined;this.events=[];}
 }

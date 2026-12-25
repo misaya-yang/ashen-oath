@@ -59,7 +59,7 @@ export const combatBalance = {
     actionSpeedMultiplier: 1.22,
     moveSpeedMultiplier: 1.18,
     damageReduction: 0.15,
-    lifeSteal: 0.06,
+    lifeSteal: 0.035,
     finisherAttackMultiplier: 5,
     finisherPoiseDamage: 165,
     finisherLaunchSpeed: 320,

@@ -143,3 +143,36 @@
 .hall-unavailable{position:absolute;inset:0;display:grid;place-content:center;color:white;background:#16151a}
 @media(orientation:portrait){.hero-hall header{display:flex}.hero-hall .hall-legacy{font-size:.78em;margin-right:42px}.hall-focus{width:100%}.hero-hall nav.hall-enter{gap:8px}.hall-enter button:first-child{flex:1 1 36%;min-width:0}.hall-enter button+button{font-size:.94em;min-width:5.2em;padding:.3em .55em}.hall-caption{gap:.6em}.hall-difficulty select{min-height:35px}}
 @media(orientation:landscape) and (max-height:560px){.hall-enter button:first-child{width:140px}.hall-enter button+button{min-width:6em}.hall-focus{width:62vw}}
+
+/* Six lit points follow this slot's campaign, separate from vault sessions. */
+.hall-status strong {display:flex;align-items:center;gap:1em;flex-wrap:wrap}
+.hall-status .hall-chapters {display:inline-flex;gap:8px;align-items:center}
+.hall-chapters i {width:7px;height:7px;transform:rotate(45deg);border:1px solid #e1c69780;background:#100f0f}
+.hall-chapters i[data-clear]{background:var(--ember);border-color:var(--ember);box-shadow:0 0 8px var(--ember)}
+.hall-row button[aria-pressed=true]::before{
+ content:'';width:7px;height:7px;position:absolute;transform:rotate(45deg);inset:auto 49% -3px;
+ background:var(--ember);outline:2px solid #100e0e;box-shadow:0 0 10px var(--ember)
+}
+.hero-hall .hall-enter button+button{
+ background:linear-gradient(95deg,#201b16df,#13131865);border:0;border-radius:0;border-inline-start:2px solid var(--fine)
+}
+.hero-hall .hall-enter button:first-child{
+ clip-path:polygon(0 50%,8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%);
+ box-shadow:inset 0 0 0 1px #d8b67a,inset 0 0 0 3px #65421f
+}
+.hero-hall .hall-enter button:first-child:focus-visible{outline-color:#27190a;outline-offset:-6px}
+.hero-hall .hall-difficulty select{background:#0e0d11ad;border:none;border-bottom:1px solid #bb955c;border-radius:0;color:#f6d79a}
+.hall-status strong{row-gap:5px}
+@media(pointer:coarse){
+ .hero-hall .hall-caption button,.hero-hall .hall-difficulty select,.hero-hall .hall-legacy{min-height:44px}
+}
+@media(orientation:portrait) and (max-width:460px){
+ .hall-focus h1 span{font-size:clamp(18px,5.5vw,25px)}
+ .hero-hall .hall-focus h1{font-size:min(15vw,7.7dvh)}
+ .hall-status strong{gap:.35em .85em}
+ .hall-caption{white-space:nowrap}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hall-row button img{transition:filter .12s,transform .12s}
+ .hall-row button:is(:focus-visible,:hover) img{transform:translateY(-2px);filter:none}
+}

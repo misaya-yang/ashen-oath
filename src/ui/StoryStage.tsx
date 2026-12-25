@@ -123,10 +123,6 @@ function StoryPortrait({
 
  return <div className={'story-portrait-frame '+(speaking?'is-speaking':'is-dimmed')} data-portrait-id={id}>
   {media}
-  <div className="story-portrait-tag">
-   <b>{beat.speakerName}</b>
-   {beat.speakerTag&&<small>{beat.speakerTag}</small>}
-  </div>
  </div>;
 }
 
@@ -147,6 +143,7 @@ export function StoryStage({scene,step,playerPath,onAdvance,onChoose,onSkip}:Sto
   count:prefersReducedMotion()?fullText.length:0,
  }));
  const onAdvanceRef=useRef(onAdvance);
+ const dialog=useRef<HTMLDivElement>(null);
  onAdvanceRef.current=onAdvance;
 
  const revealed=typing.key===beatKey?typing.count:prefersReducedMotion()?fullText.length:0;
@@ -183,8 +180,21 @@ export function StoryStage({scene,step,playerPath,onAdvance,onChoose,onSkip}:Sto
  };
 
  useEffect(()=>{
+  dialog.current?.focus({preventScroll:true});
+ },[beatKey]);
+
+ useEffect(()=>{
   const onKey=(e:KeyboardEvent)=>{
+   if(e.code==='Tab'){
+    const buttons=Array.from(dialog.current?.querySelectorAll<HTMLButtonElement>('button:enabled')??[]);
+    const index=buttons.findIndex(b=>b===document.activeElement);
+    e.preventDefault();
+    e.stopPropagation();
+    if(buttons.length)buttons[index<0?(e.shiftKey?buttons.length-1:0):(index+(e.shiftKey?-1:1)+buttons.length)%buttons.length].focus();
+    return;
+   }
    if(e.code==='Space'||e.code==='Enter'){
+    if(!e.repeat&&document.activeElement?.closest('[data-story-skip]'))return;
     if(hasChoices&&!isTyping&&document.activeElement?.closest('[data-story-choice]'))return;
     e.preventDefault();
     e.stopPropagation();
@@ -227,6 +237,8 @@ export function StoryStage({scene,step,playerPath,onAdvance,onChoose,onSkip}:Sto
 
  const stage=<div
   className="story-stage-overlay"
+  ref={dialog}
+  tabIndex={-1}
   role="dialog"
   aria-modal="true"
   aria-label={scene.title}
@@ -243,14 +255,19 @@ export function StoryStage({scene,step,playerPath,onAdvance,onChoose,onSkip}:Sto
    {EMBER_SPECS.map((sp,i)=><i key={i} style={{'--x':sp.x,'--sz':sp.sz,'--dur':sp.dur,'--delay':sp.delay,'--drift':sp.drift} as CSSProperties}/>)}
   </div>}
 
-  <div key={`shell-${scene.id}-${safeStep}`} className="story-stage-shell">
+  <div className="story-stage-shell">
    <header className="story-stage-header">
     <div className="story-stage-title">
      <strong>{scene.title}</strong>
      {scene.subtitle&&<span>{scene.subtitle}</span>}
     </div>
     <div className="story-stage-top-actions">
-     <span className="story-stage-progress">{safeStep+1} / {total}</span>
+     <span className="story-stage-progress">
+      <span className="story-thread" aria-hidden="true">
+       {scene.beats.map((b,i)=><i key={i} data-position={i===safeStep?'now':i<safeStep?'past':'next'} data-fork={!!b.choices?.length||undefined}/>)}
+      </span>
+      {safeStep+1} / {total}
+     </span>
      {!hasChoices&&<button
       type="button"
       className="story-stage-skip"
@@ -269,17 +286,16 @@ export function StoryStage({scene,step,playerPath,onAdvance,onChoose,onSkip}:Sto
     </div>
    </section>
 
-   <footer className="story-stage-footer">
+   <footer key={beatKey} className="story-stage-footer">
     <div className="story-dialogue-box" onClick={onBoxClick}>
      <div className="story-speaker-row">
       <div className="story-speaker-identity">
-       <span className="story-speaker-name">{beat.speakerName}</span>
+       <span className="story-speaker-name" aria-label={beat.speakerName+' · '+EXPR_LABEL[beat.expression]}>{beat.speakerName}</span>
        {beat.speakerTag&&<span className="story-speaker-role">{beat.speakerTag}</span>}
       </div>
-      <span className="story-expression-pill">{EXPR_LABEL[beat.expression]}</span>
      </div>
 
-     <p className="story-beat-text" aria-live="polite">
+     <p className="story-beat-text" aria-live="polite" aria-label={fullText}>
       {visibleText}
       {isTyping&&<span className="story-caret" aria-hidden="true"/>}
      </p>

@@ -152,6 +152,13 @@ export class SkillSpectacle {
         this.add(c,x+dir*113,y-59,314*s,75*s,.25,.82,dir,aboveActors,-dir*.08,dir*89,7,.34,.038);
         break;
       case 'gate':
+        if(c==='citadel'){
+          // Plant the shell at the caster's feet. Its forward wash belongs
+          // to the carried rim, keeping the visor free of additive light.
+          this.add(lead,x,y-81,252,219.6,.49,.96,dir,behindActors,0,0,6,.15);
+          this.add('verdict',x+dir*51,y-15,267,67,.32,.73,dir,behindActors,0,dir*18,-4,.30,.045);
+          break;
+        }
         this.add(lead,x,y-153*s,420*s,366*s,.76,.94,dir,behindActors,0,0,-35,.15);
         this.add('verdict',x,y-79,320*s,180*s,.44,.61,dir,aboveActors,0,0,-18,.27,.062);
         break;

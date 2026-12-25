@@ -63,7 +63,7 @@ export function enemyStroke(g:Pen,floor:Pen,a:ActorViewState,hand:PaintedEnemyWe
   const dye=army!==undefined?marshalDyes[army]:a.windupCue==='powder'?hot:a.windupCue==='lantern'?silver:
     a.enemyRole==='caster'||kind==='beam'?violet:bronze;
   const elite=a.elite||a.tier==='elite';
-  const alpha=(settings.reducedFlash?.58:1)*(elite?1:.82);
+  const alpha=(settings.reducedFlash?.77:1)*(elite?1:.88);
   const x=hand?.tipX??a.x+d*43,y=hand?.tipY??a.y-a.z-68;
   if(act.phase==='startup'){
     if(!settings.effects)return;
@@ -108,19 +108,27 @@ export function enemyStroke(g:Pen,floor:Pen,a:ActorViewState,hand:PaintedEnemyWe
     }
     if(kind==='slam'){
       const spread=1-(1-u)**3;
-      for(let i=-2;i<=2;i++){
-        const height=(74-Math.abs(i)*20)*(.38+.62*Math.sin(Math.PI*u));
-        shard(g,dye,ink,X+i*mark.radius*.33*spread,Y+Math.cos(i*3)*6,10*i,-height,8);
+      // Debris follows the impact, with a different lift, projection and
+      // pitch per piece. The central shock folds into the ground.
+      for(let i=0;i<(elite?8:5);i++){
+        const theta=i*2.4+mark.id*.57,n=Math.sin(theta),side=Math.cos(theta);
+        const height=(51+n*23)*Math.sin(Math.PI*(.18+u*.82));
+        const x=X+side*mark.radius*.69*spread,y=Y+n*mark.depth*.41*spread;
+        shard(g,dye,ink,x,y,side*height*.55,-height,5+3*Math.abs(n));
+        if(i%2===0)brush(floor,dye,ink,4,point(X,Y),point(x-14,y+9),point(x+5,y-9),point(x,y),5);
       }
       spray(g,dye,ink,X,Y,0,u,77,7);
     }else{
       const end=X+mark.width*d,at=Y-72;
-      g.lineStyle(11,dye.body,.38*ink).lineBetween(X,at,end,at);
+      // A narrow live spine from source to endpoint. Filaments furl
+      // around it and dissipate at the tip instead of ending in a block.
       g.lineStyle(2.7,dye.edge,ink).lineBetween(X,at,end,at);
+      brush(g,dye,ink*.78,6+3*(1-u),point(X,at),point(X+mark.width*d*.4,at+2),
+        point(end-mark.width*d*.4,at-2),point(end,at),8);
       if(settings.effects)for(const sign of [-1,1]){
-        const h=(9+Math.sin(u*5)*10)*sign;
-        brush(g,dye,ink,5,point(X,at),point(X+mark.width*d*.4,at+h),
-          point(end-mark.width*d*.4,at-h),point(end,at),10);
+        const h=(17+Math.sin(u*6+sign)*12)*sign;
+        brush(g,dye,ink*.81,3.2,point(X,at),point(X+mark.width*d*.24,at+h),
+          point(end-mark.width*d*.3,at-h),point(end,at),10);
       }
     }
   }

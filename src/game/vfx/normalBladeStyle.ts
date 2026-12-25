@@ -24,10 +24,13 @@ export function steelInbetweens(id:string,before:BladeInkSample,after:BladeInkSa
  const a0=Math.atan2(y0,x0),turn=Math.atan2(x0*y1-y0*x1,x0*x1+y0*y1);
  const radius0=Math.hypot(x0,y0),radius1=Math.hypot(x1,y1);
  const paint=Math.min(4,Math.ceil(Math.abs(turn)/.43));
- if(paint<2||Math.hypot(after.hx-before.hx,after.hy-before.hy)>180)return [];
+ // The v3 wind-up may hold the sword behind the hip and switch to
+ // full extension in one cel. Interpolating that jump draws through the
+ // thigh, and invents a second blade opposite the real striking edge.
+ if(paint<2||q.kind==='thrust'||x0*x1+y0*y1<=0||
+   Math.hypot(after.hx-before.hx,after.hy-before.hy)>Math.min(radius0,radius1))return [];
  return Array.from({length:paint-1},(_,i)=>{
    const t=(i+1)/paint,hx=before.hx+(after.hx-before.hx)*t,hy=before.hy+(after.hy-before.hy)*t;
-   if(q.kind==='thrust')return {hx,hy,x:before.x+(after.x-before.x)*t,y:before.y+(after.y-before.y)*t};
    const r=radius0+(radius1-radius0)*t,angle=a0+turn*t;
    return {hx,hy,x:hx+r*Math.cos(angle),y:hy+r*Math.sin(angle)};
  });
@@ -35,7 +38,21 @@ export function steelInbetweens(id:string,before:BladeInkSample,after:BladeInkSa
 
 export function normalBladeStrip(id:string,samples:readonly BladeInkSample[]){
  const q=normalBladeStyle(id);if(!q||!samples.length)return undefined;
- const raw=samples.slice(-q.tail),fresh=raw.at(-1)!;
+ const fresh=samples.at(-1)!,dx=fresh.x-fresh.hx,dy=fresh.y-fresh.hy,len2=dx*dx+dy*dy;
+ // Keep a contiguous forward sweep. Discard old points behind the hand
+ // or beyond a sharp reversal. Subpixel drift is not another stroke.
+ // A stab lights the live blade only; the axial slipstream is drawn separately.
+ const raw=[fresh];
+ if(q.kind!=='thrust'&&len2>=25){
+  for(let i=samples.length-2;i>=Math.max(0,samples.length-q.tail);i--){
+   const p=samples[i],next=raw[0],after=raw[1];
+   const x=next.x-p.x,y=next.y-p.y,span=x*x+y*y;
+   if((p.x-fresh.hx)*dx+(p.y-fresh.hy)*dy<len2*.23||span>len2)break;
+   if(span<4)continue;
+   if(after&&x*(after.x-next.x)+y*(after.y-next.y)<=0)break;
+   raw.unshift(p);
+  }
+ }
  const edge=raw.map(({x,y})=>({x,y}));
  const inward=raw.map((p,i)=>{
   const w=q.band*Math.sin(Math.PI*(i+.54)/(raw.length+.10));

@@ -410,9 +410,12 @@ for(const [army,art] of hunts.entries()){
   arts.set('night-edict-'+army,{art:edicts[army],second:false});
 }
 export const marshalCounter=(army:number)=>hunts[army].hint;
-// The longest three-beat command is a whole encounter phrase. Let it surface
-// slightly earlier in a new challenge siege instead of cutting a telegraph.
-export const marshalRallyLead=(army:number)=>Math.max(0,hunts[army].active-2.4)*.15;
+// The three-beat bell and furnace rituals occupy more than 2.4s after
+// windup. Reserve the extra stance time without shortening any tell.
+export const marshalRallyLead=(army:number)=>{
+  const over=hunts[army].active-2.4;
+  return over>0?.06+over*.15:0;
+};
 // One advancing claw closes the gap each beat; its base jab is lighter than a planted halberd.
 export const marshalBodyPressure=(army:number)=>edicts[army].bodyPressure??1;
 export const isMarshalRally=(move:GraphMove)=>move.beats.some(b=>b.id===move.starts&&arts.get(b.mechanic??'')?.second);

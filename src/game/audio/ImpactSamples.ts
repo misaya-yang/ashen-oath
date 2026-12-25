@@ -2,7 +2,8 @@ import banks from './impact-samples.json';
 
 export type ImpactGroup=keyof typeof banks;
 type Bytes=(name:string)=>Promise<ArrayBuffer>;
-type State={clips:Map<ImpactGroup,AudioBuffer[]>;ready:Promise<void>};
+type StageCue='edge'|'omen'|'lamp';
+type State={clips:Map<ImpactGroup,AudioBuffer[]>;cues:Map<string,AudioBuffer>;ready:Promise<void>};
 const cache=new WeakMap<AudioContext,State>();
 
 const PRIORITY_GROUPS:readonly ImpactGroup[]=[
@@ -30,7 +31,7 @@ export function impactDecodePlan():{group:ImpactGroup;name:string;index:number}[
 function start(ctx:AudioContext,read?:Bytes):State{
   const known=cache.get(ctx);
   if(known)return known;
-  const clips=new Map<ImpactGroup,AudioBuffer[]>(),state={clips,ready:Promise.resolve()};
+  const clips=new Map<ImpactGroup,AudioBuffer[]>(),state:State={clips,cues:new Map(),ready:Promise.resolve()};
   cache.set(ctx,state);
   if(typeof ctx.decodeAudioData!=='function'||!read&&typeof document==='undefined')return state;
   const bank=read?undefined:import('./impactBank').catch(()=>null);
@@ -51,6 +52,9 @@ function start(ctx:AudioContext,read?:Bytes):State{
       const {group,name,index}=jobs[next++];
       let clip:AudioBuffer;
       try{clip=await ctx.decodeAudioData(await source(name));}catch{continue;}
+      // Unlike round-robin materials these three have distinct meanings. A
+      // missing warning must never move another sound into the warning slot.
+      if(group==='stage-cues'){state.cues.set(name,clip);continue;}
       const takes=partial.get(group)!;takes[index]=clip;
       clips.set(group,takes.filter((take):take is AudioBuffer=>!!take));
     }
@@ -63,13 +67,15 @@ export function prepareImpactSamples(ctx:AudioContext,read?:Bytes):Promise<void>
 
 export class ImpactSamples{
   private readonly samples:Map<ImpactGroup,AudioBuffer[]>;
+  private readonly cues:State['cues'];
   private active=new Map<ImpactGroup,Set<AudioBufferSourceNode>>();
   private previous=new Map<ImpactGroup,number>();
   private lastContact=-Infinity;
   private lastRank=0;
   private streak=0;
   constructor(private ctx:AudioContext,private bus:GainNode,private readonly level:()=>number=()=>1){
-    this.samples=start(ctx).clips;
+    const bank=start(ctx);
+    this.samples=bank.clips;this.cues=bank.cues;
   }
   has(group:ImpactGroup){return !!this.samples.get(group)?.length;}
   /** Physical contacts, not releases or cues: the highest-rank follow-up can still cut through that 30ms cluster. */
@@ -79,19 +85,27 @@ export class ImpactSamples{
     this.streak=t-this.lastContact<.65?Math.min(9,this.streak+1):0;
     this.lastContact=t;this.lastRank=rank;return 1+this.streak*.028;
   }
+  cue(name:StageCue,volume:number,pan:number,rate=1){
+    const clip=this.cues.get('v72-'+name+'.ogg');
+    return !!clip&&this.startClip('stage-cues',clip,volume,pan,rate);
+  }
   play(group:ImpactGroup,volume:number,pan:number,rate=1){
-    volume*=this.level();
-    if(volume<=0)return true;
     const clips=this.samples.get(group);
     if(!clips?.length)return false;
+    let i=Math.floor(Math.random()*clips.length);
+    if(clips.length>1&&this.previous.get(group)===i)i=(i+1)%clips.length;
+    this.previous.set(group,i);
+    return this.startClip(group,clips[i],volume,pan,rate);
+  }
+  private startClip(group:ImpactGroup,clip:AudioBuffer,volume:number,pan:number,rate:number){
+    volume*=this.level();
+    if(volume<=0)return true;
     let active=this.active.get(group);
     if(!active){active=new Set();this.active.set(group,active);}
     if(active.size>=4)return true;
     const node=this.ctx.createBufferSource(),gain=this.ctx.createGain();
     const stereo=typeof this.ctx.createStereoPanner==='function'?this.ctx.createStereoPanner():undefined;
-    let i=Math.floor(Math.random()*clips.length);
-    if(clips.length>1&&this.previous.get(group)===i)i=(i+1)%clips.length;
-    this.previous.set(group,i);node.buffer=clips[i];
+    node.buffer=clip;
     node.playbackRate.value=rate*(.94+.12*Math.random());
     gain.gain.value=volume;
     node.connect(gain);

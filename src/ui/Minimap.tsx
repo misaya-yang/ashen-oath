@@ -17,7 +17,7 @@ function ArchetypeNode({archetype,x,y,isCur,isVisited,isSeen,clear}:{
   const op=isCur?1:isVisited?.72:isSeen?.95:.38;
   const sw=isCur?1.9:1.25;
   return <g data-room-archetype={archetype} opacity={op}>
-    <title>{meta.label} · {meta.tag}</title>
+    <title>{meta.label+' · '+meta.tag}</title>
     {archetype==='combat'&&<>
       <rect x={x-6} y={y-5} width={12} height={10} rx={2.5} fill={fill} stroke={stroke} strokeWidth={sw}/>
       <polygon points={`${x},${y-2.5} ${x+2.4},${y} ${x},${y+2.5} ${x-2.4},${y}`} fill="#fffbeb" opacity={.85}/>

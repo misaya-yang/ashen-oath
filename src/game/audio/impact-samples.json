@@ -113,5 +113,15 @@
     "v6-hero-effort-1.ogg",
     "v6-hero-effort-2.ogg",
     "v6-hero-effort-3.ogg"
+  ],
+  "stone-impact": [
+    "v72-stone-1.ogg",
+    "v72-stone-2.ogg",
+    "v72-stone-3.ogg"
+  ],
+  "stage-cues": [
+    "v72-edge.ogg",
+    "v72-omen.ogg",
+    "v72-lamp.ogg"
   ]
 }

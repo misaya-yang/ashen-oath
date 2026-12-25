@@ -9,6 +9,7 @@ import {planArrivals,wavePacks,WAVE_ENTER_SECONDS,WAVE_REST_SECONDS} from './enc
 import {content,type BossDefinition} from '../../data/content';
 import {EnemyDirector} from '../ai/EnemyDirector';
 import {signalCompanyStep} from '../ai/companySignal';
+import {EliteEscort} from '../ai/EliteEscort';
 import {aftermathKey} from '../ai/aftermathChief';
 import {startAftermathRite} from '../ai/aftermathRites';
 import {NightSignal} from '../ai/nightSignal';
@@ -27,7 +28,11 @@ import {combatBalance} from '../../data/combatBalance';
 import {ENEMY_STEALTH_RESPONSE} from '../../data/vaultEnemies';
 
 interface GraphActive {move:GraphMove;beat:GraphBeat;read:BeatRead;wall?:boolean;beatCount?:number}
-interface GraphFight {brain:BossGraphBrain;sideUntil?:number;nextSide?:number;side?:1|-1;readyAt:number;transitionUntil?:number;queued?:GraphActive;disarmed?:true;rally?:GraphMove}
+interface GraphFight {
+  brain:BossGraphBrain;sideUntil?:number;nextSide?:number;side?:1|-1;readyAt:number;
+  transitionUntil?:number;queued?:GraphActive;disarmed?:true;rally?:GraphMove;
+  laneHit?:{time:number;y:number};echoReadyAt?:number;
+}
 interface Attack {bell?:ActorViewState;graph?:GraphActive;spec:EnemyAttackSpec; age:number; start:Vec3; target:Vec3; dir:Direction; fired:boolean; contacts:Set<number>; active:boolean; landed:boolean; opening:boolean;rush?:LaneRush;laneEnd?:Pick<Vec3,'x'|'y'>;bolts?:ShotOptions[];trackRitualAim?:()=>void}
 const DEFAULT_SLAM_RADIUS=95;
 // The graph window is a tactical preference. Before paying a cooldown also
@@ -72,6 +77,7 @@ export class Foes {
   readonly defs=new Map<string,BossDefinition>();private attacks=new Map<string,Attack>();
   private signal?:NightSignal;
   private companyLast=new WeakMap<ActorViewState,string>();
+  private escort=new EliteEscort();
   private director:EnemyDirector;private serial=0;private nextFootstep=0;private time=0;
   private waiting:EnemySpawn[]=[];
   private readonly routCoreIds:Set<string>;
@@ -195,6 +201,75 @@ export class Foes {
     const salt=Array.from(uid).reduce((n,c)=>Math.imul(n,31)+c.charCodeAt(0),1);
     this.graphFights.set(uid,{brain:new BossGraphBrain(graph,(this.config.seed??1)^salt),readyAt:.28});
   }
+  noteBossParry(a:ActorViewState){
+    const fight=this.graphFights.get(a.uid);
+    if(fight)fight.laneHit=undefined;
+    const brain=fight?.brain;
+    if(!brain||this.config.difficulty==='explore')return;
+    brain.noteCatch(this.time);
+    if(this.config.difficulty!=='challenge'||a.phase<2||!brain.orderReady(this.time))return;
+    const p=this.arena.player,at=foot(p),r=85,dir=a.dir,move='marshal-counterseal';
+    const delay=1.1,damage=this.defs.get(a.uid)!.damage;
+    // The parry still ends the weapon strike. The second mark stays under
+    // the feet from THAT clash. Moving, jumping or breaking the owner wins.
+    this.arena.emit('message',{...foot(a),actorId:a.uid,kind:'ritual-hint',text:'回锋印 · 换线或跳起'});
+    const canceled=()=>a.dead||p.dead||a.statuses.bossCollapse>0;
+    const mark=this.fx.zone({owner:a,move,kind:'ritual-circle',...at,radius:r,depth:r/1.65,
+      dir,element:'arcane',color:a.color,warningContact:'danger',delay,duration:delay+.16,cancel:canceled,
+      pulse:()=>{
+        if(canceled()||p.z>=40||Math.hypot(p.x-at.x,(p.y-at.y)*1.65)>r)return;
+        const before=p.hp;
+        this.arena.hit(p,{attacker:a,move,dir,element:'arcane',parryable:false,
+          amount:damage,poise:10,knock:80});
+        if(p.hp<before){
+          p.statuses.ashSeal=6;
+          this.arena.emit('message',{...foot(a),actorId:a.uid,kind:'ash-seal',text:'回锋封烬 · 6 秒禁吸血，军令伤害翻倍'});
+        }
+      }});
+    mark.groundContactAxes={x:r,y:r/1.65};
+  }
+  private duelEcho(a:ActorViewState,fight:GraphFight){
+    const echo=this.defs.get(a.uid)?.graph?.echo;
+    if(!echo||this.time<(fight.echoReadyAt??0))return;
+    const p=this.arena.player,prior=fight.laneHit;
+    if(!prior||this.time-prior.time>5||Math.abs(p.y-prior.y)>41){
+      fight.laneHit={time:this.time,y:p.y};return;
+    }
+    // The ticks of one flurry never count as two mistakes.
+    if(this.time-prior.time<.56)return;
+    fight.laneHit=undefined;fight.echoReadyAt=this.time+5;
+    const {radius,delay,damage,color,name}=echo,depth=radius/1.65;
+    const x=p.x,y=p.y,dir=a.dir,move=a.definitionId+'-echo';
+    const cancel=()=>a.dead||p.dead||a.statuses.bossCollapse>0||a.statuses.bossTransition>0;
+    const zone=this.fx.zone({owner:a,move,kind:'ritual-circle',x,y,radius,depth,dir,color,
+      element:'arcane',warningContact:'danger',delay,duration:delay+.16,cancel,
+      pulse:()=>{
+        if(cancel()||p.z>=40||Math.hypot(p.x-x,(p.y-y)*1.65)>radius)return;
+        const hp=p.hp;
+        this.arena.hit(p,{attacker:a,move,dir,element:'arcane',amount:damage,
+          parryable:false,poise:10,knock:72});
+        if(p.hp<hp){
+          p.statuses.ashSeal=Math.max(5,p.statuses.ashSeal||0);
+          this.arena.emit('message',{...foot(p),actorId:a.uid,kind:'ash-seal',text:'回震封烬 · 5 秒禁吸血，仍可饮药'});
+        }
+      }});
+    zone.groundContactAxes={x:radius,y:depth};
+    this.arena.emit('message',{x,y,z:0,actorId:a.uid,kind:'ritual-hint',text:name+' · 换线或跳起'});
+  }
+  noteBossContact(a:ActorViewState,move:string){
+    const hit=this.attacks.get(a.uid);
+    // Independent fields, summoned bodies and glancing ward contacts don't
+    // count as a follow-up on the boss's planted weapon.
+    if(!hit?.graph||hit.spec.id!==move)return;
+    const fight=this.graphFights.get(a.uid);
+    fight?.brain.noteContact(this.time);
+    if(fight)this.duelEcho(a,fight);
+    if(hit.graph.move.reacts!=='dug-in')return;
+    hit.landed=true;
+    const p=this.arena.player;
+    if(!(p.statuses.ashSeal>0))this.arena.emit('message',{...foot(p),actorId:p.uid,kind:'ash-seal',text:'封烬 · 4 秒内不能吸血，仍可饮药'});
+    p.statuses.ashSeal=Math.max(p.statuses.ashSeal||0,4);
+  }
   notePlayer(signal:'dodge'|'heal',time:number){for(const fight of this.graphFights.values())fight.brain.note(signal,time);}
   executeWindow(a:ActorViewState):number{
     const rule=combatBalance.defense.execution,def=this.defs.get(a.uid);
@@ -216,6 +291,7 @@ export class Foes {
       a.uid.startsWith('hollow/');
   }
   interrupt(a:ActorViewState,completed=false){
+    if(!completed)this.escort.interrupted(this.arena,a,other=>this.interrupt(other));
     if(a.dead)this.signal?.fallen(a,other=>this.interrupt(other));
     const attack=this.attacks.get(a.uid);
     // The ordinary hit reaction doesn't make an already missed shield swing
@@ -239,7 +315,7 @@ export class Foes {
     a.statuses.rootBound=0;a.action=null;
   }
   forget(uid:string){this.graphFights.delete(uid);this.summons.delete(uid);this.defs.delete(uid);this.attacks.delete(uid);this.director.forget(uid);}
-  reset(){this.companyLast=new WeakMap();for(const a of this.arena.enemies)delete a.companyCue;this.signal?.reset();this.field.reset();for(const a of this.attacks.values())a.active=false;this.attacks.clear();this.director.reset();this.footsteps=[];this.nextFootstep=0;this.nextWaveAt=undefined;this.arrivals=[];this.fallenCensers.clear();this.graphFights.clear();
+  reset(){this.escort.reset();this.companyLast=new WeakMap();for(const a of this.arena.enemies)delete a.companyCue;this.signal?.reset();this.field.reset();for(const a of this.attacks.values())a.active=false;this.attacks.clear();this.director.reset();this.footsteps=[];this.nextFootstep=0;this.nextWaveAt=undefined;this.arrivals=[];this.fallenCensers.clear();this.graphFights.clear();
     this.summons.clear();for(const [id,d] of this.defs)if(d.graph)this.createGraph(id,d.graph); }
   noteGroundThrustKill(a:ActorViewState){
     if(a.definitionId==='censer'&&a.uid.startsWith('choir/'))
@@ -476,7 +552,7 @@ export class Foes {
         a.aiState=moving?(align?'调整攻击线路':'逼近'):'observe';
         pose(a,moving?'run':'idle');continue;
       }
-      const choice=this.director.decide(observation,def);
+      const choice=this.escort.step(a)??this.director.decide(observation,def);
       a.aiState=choice.state;if(choice.face)a.dir=choice.face;
       if(choice.company||a.companyCue)signalCompanyStep(this.arena,a,choice,time,this.companyLast);
       if(choice.attack){
@@ -505,7 +581,10 @@ export class Foes {
         const m:Attack={spec:rush?{...spec,active:rush.duration}:spec,age:0,start,target:aim,dir:a.dir,
           fired:false,contacts:new Set(),active:true,landed:false,opening:false,rush,laneEnd};
         this.attacks.set(a.uid,m);a.vx=0;a.vy=0;a.statuses.armorShown=0;a.statuses.opening=0;a.cooldowns[spec.id]=spec.cooldown;
-        this.mark(a,m,dt);this.actionStep(a,m,0);continue;
+        this.mark(a,m,dt);this.actionStep(a,m,0);
+        if(def.individualFootwork&&this.config.difficulty!=='explore')
+          this.escort.start(this.arena,this.defs,a,spec,time);
+        continue;
       }
       const speed=def.speed*(a.statuses.slow>0?1-(a.statuses.slowPower||.28):1);
       a.x=clamp(a.x+choice.x*speed*dt,38,this.arena.width-38);a.y=clamp(a.y+choice.y*speed*.73*dt,332,566);
@@ -789,7 +868,7 @@ export class Foes {
       recovery,dir:m.dir,hit:m.contacts.size>0,progress:clamp(m.age/total,0,1)};
     a.aiState=phase==='startup'?'windup':phase==='active'?'attack':'recover';pose(a,reaction??(phase==='startup'?'windup':phase==='recovery'?(m.graph?.wall?'knockdown':'recover'):s.kind==='ritual'?'ritual':'attack'));
     if(m.graph?.beat.footprint==='tracking-cracks')this.trackGraphCracks(a,m);
-    if(m.age>=s.windup&&!m.fired){m.fired=true;this.release(a,m);}
+    if(m.age>=s.windup&&!m.fired){this.escort.release(a);m.fired=true;this.release(a,m);}
     if(s.detonation&&!m.active)return;
     if(this.config.waves&&a.tier==='elite'&&s.kind==='combo'&&before<s.windup+(s.interval??.39)&&m.age>=s.windup+(s.interval??.39))
       this.arena.emit('action',{...foot(a),actorId:a.uid,moveId:s.id,kind:'combo',phase:'strike',dir:m.dir,data:{beat:2}});
@@ -857,6 +936,8 @@ export class Foes {
       const graph=this.graphFights.get(a.uid),active=m.graph;
       if(graph&&active){
         const p=this.arena.player,now=this.time;
+        if(this.config.difficulty!=='explore'&&(s.kind==='charge'||s.kind==='melee'||s.kind==='combo'))
+          graph.brain.noteSwing(now,m.landed);
         const read=graph.brain.read(now,Math.hypot(p.x-a.x,(p.y-a.y)*1.6),m.landed);
         read.dodged||=active.read.dodged;read.healed||=active.read.healed;
         const liveness=this.defs.get(a.uid)?.graph?.liveness;

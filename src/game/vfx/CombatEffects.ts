@@ -4,6 +4,7 @@ import {drawResonanceField,drawResonanceStar,drawResonanceImpact,type ResonanceI
 import {strikeLight,type Radiance} from './strikeLight';
 import {disciplineSweep} from './disciplineSweep';
 import {WeaponSmear} from './weaponSmear';
+import {wardLimit} from '../combat/wardDiscipline';
 import {awakeningFlash} from './AwakeningInk';
 import {StrikeTrails} from './StrikeTrails';
 import {WeaponArtInk,weaponField} from './WeaponArtInk';
@@ -1420,6 +1421,28 @@ export class CombatEffects{
   }
   private drawShield(a:ActorViewState):void{
     const act=a.action,stroke=act?.shieldStroke;
+    if(a.profession==='guardian'&&!a.dead&&a.statuses.ward>0&&!(a.statuses.shieldAway>0)){
+      const rig=actorGeometry(this.scene,a.uid);
+      if(rig){
+        // The two halves drain towards the boss of the shield as it wears
+        // down. This is a resource cue, never an additional collision plane.
+        const d=a.dir,x=rig.footX+d*63,y=rig.footY-76;
+        const charge=cap(a.statuses.ward/wardLimit(a));
+        const lightness=cap(a.statuses.wardTime*4)*(this.settings.reducedFlash?.76:.94);
+        for(const side of [-1,1]){
+          let X=x,Y=y;
+          for(let i=1;i<=9;i++){
+            const u=i/9,t=u*(.27+.73*charge);
+            const nx=x-d*t*t*24,ny=y+side*t*81;
+            const glow=lightness*(1-u*u*.71);
+            this.ink.lineStyle(9,0xffae20,glow*.34).lineBetween(X,Y,nx,ny);
+            this.ink.lineStyle(2.7,0xfff6be,glow).lineBetween(X,Y,nx,ny);
+            X=nx;Y=ny;
+          }
+          this.ink.fillStyle(0xffdc76,lightness).fillCircle(X,Y,2.3);
+        }
+      }
+    }
     if(!act||!stroke||stroke==='fist'||a.statuses.shieldAway>0)return;
     const age=act.elapsed-act.startup,tail=age-act.active;
     if(age<-.065||tail>.076)return;
@@ -1518,8 +1541,9 @@ export class CombatEffects{
       if(strip.length)g.fillStyle(q.shell,.32*soft);
       if(strip.length)polygon(g,strip);
       this.vfxPool?.weaponInk.record(edge,q.width);
-      light(g,edge,q.width,q.edge,.84*soft);
-      light(g,mark,Math.max(1,q.width-.35),q.edge,.68*soft);
+      light(g,edge,q.width,q.shell,.5*soft);
+      light(g,mark,q.width*2.6,q.shell,.44*soft);
+      light(g,mark,Math.max(1,q.width-.35),q.edge,.9*soft);
       return;
     }
     const shield=a.profession==='guardian',hammer=a.profession==='priest';
@@ -1875,6 +1899,22 @@ export class CombatEffects{
           polygon(this.ink,[{x:x+side*11,y:y-1},{x:x+side*17,y:y-7},{x:x+side*21,y:y-6}],false);
       }
     }
+    if(frame.crossTarget){
+      // Only the opponent the player entered on can pay out the cross-lane
+      // follow-up. Trace a pair of shrinking feathers below that foe's boots,
+      // leaving the centre and the red / gold danger strokes open.
+      const target=frame.enemies.find(e=>e.uid===frame.crossTarget);
+      if(target){
+        const left=cap(frame.player.statuses.crossReady/.72);
+        const r=29+(this.settings.reducedFlash?4:16*left);
+        for(const side of [-1,1]){
+          const x=target.x+r*side,y=target.y+6;
+          this.ink.lineStyle(5,0x073936,.88).lineBetween(x+side*11,y-8,x,y);
+          this.ink.lineStyle(2.6,0x70ffe1,.97).lineBetween(x+side*11,y-8,x,y);
+          this.ink.lineStyle(1.8,0xd3fff6,.96).lineBetween(x,y,x+side*14,y+3);
+        }
+      }
+    }
     if(this.settings.effects){
       const p=frame.player,hand=actorHand(this.scene,p.uid);
       if(hand&&p.statuses.linkWindow>0&&p.statuses.linkCount>0&&!p.dead){
@@ -1923,7 +1963,7 @@ export class CombatEffects{
       const k=1+s.growth*t;s.image.setVisible(this.settings.effects).setPosition(s.x+s.dx*t,s.y+s.dy*t)
         .setDisplaySize(s.w*k,s.h*k).setRotation(s.angle+s.turn*t).setAlpha(s.alpha*(1-t*t));
     }
-    this.vfxPool?.updateAndRender(visualDt,this.ground,this.trail,this.settings.effects,this.settings.reducedFlash,this.settings.damageNumbers!==false);
+    this.vfxPool?.updateAndRender(visualDt,this.ground,this.trail,this.settings.effects,this.settings.reducedFlash,this.settings.damageNumbers!==false,frame.player);
     this.syncPresenceAndEmbers(frame);
     this.updateDust(frame,visualDt);
     this.updateCoins(frame,visualDt);

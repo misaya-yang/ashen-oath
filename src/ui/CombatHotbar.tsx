@@ -15,10 +15,23 @@ import type {SkillDefinition} from '../shared/types';
 import {Icon,preview} from './components';
 import {skillReadout,skillLaneHint,touchLaneSummary} from './skillReadout';
 import './auxiliary-hotbar.css';
+import {skillUnlockProfile} from '../domain/skillUnlock';
 import {liveFollowCombat,followReady,FollowRim} from './ClassFollowCue';
 
 const secondPress:Readonly<Record<string,string>>={
  assassin_signature:'返影',paladin_signature:'坠裁',mage_signature:'换位',
+};
+
+// Match by equipped move, not by slot. An old save or a remapped keyboard
+// must never be coached into a different attack.
+const firstString:Record<string,readonly [string,string][]>={
+ swordsman:[['sky_break','挑空'],['cinder_slash','接斩']],
+ mage:[['mage_adv_2','穿行聚怪'],['mage_adv_1','追星']],
+ guardian:[['guardian_adv_2','擒敌砸盾'],['guardian_crush','撞起']],
+ assassin:[['assassin_backstab','绕背'],['assassin_rise','影牙挑空']],
+ priest:[['priest_hook','拽回一排'],['priest_quake','落锤']],
+ paladin:[['paladin_adv_2','推敌成排'],['paladin_flame','贯穿']],
+ elementalist:[['elementalist_adv_2','滑行冰封'],['elementalist_orb','引爆']],
 };
 
 type SlotProps={
@@ -111,21 +124,24 @@ const SkillSlot=memo(function SkillSlot({label,index,skill,shortfall,cooling,sof
 export function CombatHotbar({view,touch=false,drawer=false,onCloseDrawer}:{view:UiState;touch?:boolean;drawer?:boolean;onCloseDrawer?:()=>void}){
  const s=view.campaign,p=view.combat?.player;if(!s||!p)return null;
  const book=s.books[s.classId],inCombat=view.scene==='Dungeon'||view.scene==='Training',combatTouch=touch&&inCombat;
+ const unlock=skillUnlockProfile(s,view.training||view.scene==='Training');
  const job=s.profession,bar=job?professionBar(s,job):book.equipped;
- const reserve=s.skillPages?.[job??s.classId]?.slots,page=runtime.input?.skillPage??0;
+ const reserve=unlock.auxiliaryUnlocked?s.skillPages?.[job??s.classId]?.slots:undefined,page=unlock.auxiliaryUnlocked?(runtime.input?.skillPage??0):0;
  const equipped=Array.from({length:auxiliaryStart},(_,i)=>bar[i]).map((key,i)=>page&&i<4?reserve?.[(page-1)*4+i]:key).map(id=>
   job?(PROFESSIONS[job].skills.find(skill=>skill.id===id)??(id?findAdvancedOrPassive(id)??findLesson(id)??null:null)):id?(content.skills[id]??findAdvancedOrPassive(id)??findLesson(id)??null):null);
- if(!job&&!bar[4])equipped[4]=firstOath[s.classId];
- const auxiliary=runtime.combat?.auxiliaryArts??[];
+ if(!job&&!bar[4]&&unlock.awakeningUnlocked)equipped[4]=firstOath[s.classId];
+ const auxiliary=unlock.auxiliaryUnlocked?(runtime.combat?.auxiliaryArts??[]):[];
  const prepare=(skill:SkillDefinition|null,index:number)=>{
   const control=skillControls[index],key=keyLabel(runtime.input?.keyboardFor(control)??BINDINGS[control][0]);
   return {key,skill,index,hint:inCombat&&skill?skillLaneHint(skill,key,touch):null};
  };
- const mainBar=equipped.map(prepare);
+ const mainBar=equipped
+  .map(prepare)
+  .filter(item=>(item.index<unlock.primarySlots)||(item.index===4&&unlock.awakeningUnlocked));
  // A partially filled legacy book must not move the signature to keys 1–3.
  const secondaryBar=auxiliary.map((skill,i)=>prepare(skill,isSignatureArt(skill.id)?8:i+auxiliaryStart));
  const signature=secondaryBar.find(item=>item.index===8);
- const free=runtime.combat?.freeArt;
+ const free=unlock.freeArtUnlocked?runtime.combat?.freeArt:undefined;
  // Y stays on the first key of every page. The input layer translates its
  // physical slot; page offsets never affect this binding.
  if(free)mainBar.unshift(prepare(free,9));
@@ -149,6 +165,18 @@ export function CombatHotbar({view,touch=false,drawer=false,onCloseDrawer}:{view
  const modifier=!direction?'':touch?{left:'←',right:'→'}[direction]:keyboardLabel(direction,runtime.input);
  const action=touch?(slot?.skill?(needsDrawer?'副栏 → ':'')+slot.skill.name:(follow?.control&&{light:'轻击',jump:'跳跃',dodge:'闪避'}[follow.control])):activeKey;
  const chain=links?.chainWindow;
+ const intro=unlock.stage==='prologue'&&inCombat&&!view.storyStage&&!action&&!chain&&
+   !p.dead&&view.combat?.enemies.some(e=>!e.dead);
+ const starters=intro?firstString[job??s.classId].flatMap(([id,verb])=>{
+   const item=mainBar.find(it=>it.skill?.id===id);
+   if(!item?.skill||skillReadout(item.skill,p))return [];
+   return [touch?item.skill.name:item.key+' '+verb];
+ }):[];
+ const light=touch?'轻击':keyboardLabel('light',runtime.input);
+ const armed=p.statuses.linkCount===2&&p.statuses.linkWindow>0;
+ const tip=intro&&starters.length
+  ?(armed?'趁势接招':light+' × 2')+'  →  '+starters.join('  →  ')
+  :!touch&&inCombat&&unlock.badgeText&&!action&&!chain?unlock.badgeText:null;
  const returnMove=chain&&secondPress[chain.skillId];
  const returnKey=chain&&all.find(item=>item.skill?.id===chain.skillId)?.key;
  const renderSlot=({key,skill,index,hint}:ReturnType<typeof prepare>)=>{
@@ -179,7 +207,7 @@ export function CombatHotbar({view,touch=false,drawer=false,onCloseDrawer}:{view
     <div role="group" aria-label="副栏招式" className="auxiliary-skills">{secondaryBar.filter(item=>item.index<8).map(renderSlot)}</div>
     {signature&&<div role="group" aria-label="职业专属技" className="signature-skill">{renderSlot(signature)}</div>}
   </div>;
- return <div className={'hotbar'+(free?' has-free-art':'')+(touch?' touch-hotbar':'')+(secondaryBar.length?' has-auxiliary':'')}>
+ return <div className={'hotbar'+(free?' has-free-art':'')+(touch?' touch-hotbar':'')+(secondaryBar.length?' has-auxiliary':'')} data-unlock-stage={unlock.stage}>
   {touch?<><div className="v6-core-arts" role="group" aria-label="主招式与圣露">{mainBar.filter(item=>item.index<=4).map(renderSlot)}{flask}</div>
     <div id="touch-arts-drawer" className="v6-arts-drawer" hidden={!drawer} role="group" aria-label="副栏与旅途工具"
       onKeyDown={e=>{if(e.key==='Escape'&&onCloseDrawer){e.preventDefault();e.stopPropagation();onCloseDrawer();}}}>
@@ -203,5 +231,6 @@ export function CombatHotbar({view,touch=false,drawer=false,onCloseDrawer}:{view
     <small>{(Math.ceil((reprise??follow)!.remaining*10)/10).toFixed(1)}s</small>
   </div>}
   {touchLane&&!action&&!chain&&<span className="hotbar-lane-note" aria-hidden="true">{touchLane}</span>}
+  {tip&&!drawer&&<span className="hotbar-unlock-note" data-unlock-note={unlock.stage} data-primed={armed||undefined} aria-hidden="true">{tip}</span>}
  </div>;
 }

@@ -53,6 +53,13 @@ export function bossWindowSeconds(boss:ReadableBoss,kind:BossCue):number {
  return 0;
 }
 
+/** Only display the caster's clock for its own move. A ritual mark or an
+ * independent delayed floor hazard has a different clock and takes priority. */
+export function castAdvance(action:ActorViewState['action']){
+ if(!action||action.phase!=='startup'||!(action.startup>0))return;
+ return Math.max(0,Math.min(1,action.elapsed/action.startup));
+}
+
 /** Text alternative to the real ground cue. Never predict an earned opening. */
 export function bellDirectionReadout(boss:Pick<ActorViewState,'definitionId'|'uid'|'statuses'|'stagger'|'dead'>,
  zones:readonly ZoneViewState[]):string|null{

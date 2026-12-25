@@ -1,4 +1,5 @@
 import {companyDestination,individualFootwork,type Footwork} from './individualFootwork';
+import {companyFight,CompanyRhythm} from './CompanyRhythm';
 import {screenedLine,seekGap} from './shootingLane';
 import {tactics} from '../../data/regionalEncounters';
 import {content} from '../../data/content';
@@ -9,6 +10,7 @@ import type {AIIntent,AIObservation,Direction,EnemyAttackSpec,EnemyDefinition} f
 type Point={x:number;y:number};
 interface Tactics {
   feet?:Footwork;
+  arrived:number;
   seed:number; watched:Point; posture:'free'|'casting'|'guarding'|'air'; lookedAt:number; nextLook:number; stillTime:number; decideAt:number;
   ready:Record<string,number>; recent:string[]; side:Direction; lane:Direction; flank:boolean;
   phase:number; rushShownThisPhase:boolean; nextRite:number; attacks:number; retreatUntil:number; direction:Direction; turnAt:number; turning?:Direction; vestryDiveShown?:true; saltScreen?:number;
@@ -33,10 +35,11 @@ const distance=(a:Point,b:Point)=>Math.hypot(a.x-b.x,(a.y-b.y)*1.6);
 export class EnemyDirector {
   private memory=new Map<string,Tactics>();
   private committed=new Map<string,Commitment>();
+  private rhythm=new CompanyRhythm();
   private lastAttack=-5;
   constructor(private readonly seed=1){}
-  reset(){this.memory.clear();this.committed.clear();this.lastAttack=-5;}
-  forget(uid:string){this.memory.delete(uid);this.committed.delete(uid);}
+  reset(){this.memory.clear();this.committed.clear();this.rhythm.reset();this.lastAttack=-5;}
+  forget(uid:string){this.memory.delete(uid);this.committed.delete(uid);this.rhythm.forget(uid);}
   interrupt(uid:string){
     this.committed.delete(uid);
     const t=this.memory.get(uid);
@@ -48,7 +51,7 @@ export class EnemyDirector {
     let t=this.memory.get(self.uid);
     if(!t){
       const index=this.memory.size;
-      t={seed:this.seed^hash(self.uid+':'+self.definitionId),watched:{x:player.x,y:player.y},posture:'free',lookedAt:time,nextLook:time,stillTime:0,
+      t={seed:this.seed^hash(self.uid+':'+self.definitionId),arrived:time,watched:{x:player.x,y:player.y},posture:'free',lookedAt:time,nextLook:time,stillTime:0,
         decideAt:time+.28+(index%3)*.12,ready:{},recent:[],side:sign(self.x-player.x),lane:self.y===player.y?(index%2?1:-1):sign(self.y-player.y),
         flank:false,phase:self.phase,rushShownThisPhase:false,nextRite:time+4,attacks:0,retreatUntil:0,direction:self.dir,turnAt:0};
       this.memory.set(self.uid,t);
@@ -186,6 +189,9 @@ export class EnemyDirector {
       (a.action.phase==='startup'||a.action.phase==='active'));
     const follow=d.moves[1]?.id,contract=contractElites.has(d.id),ranged=backline(d);
     const veteran=d.elite&&d.drilled&&!!d.formationRole;
+    // Keep the initial charge and volley on their authored cadence. Surviving
+    // groups reorganise after one full attack / recovery / cooldown cycle.
+    const squad=time-t.arrived>=2.5&&companyFight(o,d);
     const archer=ranged&&d.moves.some(m=>m.kind==='bolt');
     const level=ranged&&!archer&&d.moves.some(m=>m.kind==='beam');
     const screened=ranged&&screenedLine(o,t.watched,level);
@@ -281,7 +287,7 @@ export class EnemyDirector {
         if(t.posture==='air'&&(m.kind==='ring'||m.kind==='slam'))w*=.66;
         if(m.minPhase===2&&self.phase===2)w*=1.5;
         if(t.recent.includes(m.id))w*=t.recent.at(-1)===m.id?.10:.54;
-        const repeatAt=veteran&&m.kind==='combo'&&m.interval?impact+m.interval:undefined;
+        const repeatAt=(veteran||squad)&&m.kind==='combo'&&m.interval?impact+m.interval:undefined;
         return {m,w,impact,rush,repeatAt};
       }).filter(v=>(!v.rush||v.rush.span>=36)&&(supportCaster&&v.m.kind==='summon'||active.every(c=>Math.abs(c.impact-v.impact)>gap&&
         // A delayed second blade needs the same response window as its lead.
@@ -291,7 +297,8 @@ export class EnemyDirector {
         // dives wait for the full live tail of an already committed cleaver.
         (!vestry||!t.vestryDiveShown||v.m.id!=='moth-0'||c.tail===undefined||
           v.impact<c.tail-gap||v.impact>c.tail+REAP_SWEEP+gap))));
-      if(weighted.length){
+      if(weighted.length&&(!squad||supportCaster&&weighted.some(v=>v.m.kind==='summon')||
+        this.rhythm.claim(o,d,weighted[0].m,t.stillTime>.65))){
         let pick=random(t)*weighted.reduce((n,v)=>n+v.w,0);
         const pressure=self.definitionId==='rootwarden'&&t.stillTime>1.05&&ax>204
           ?weighted.find(v=>v.m.kind==='charge'&&!t.recent.includes(v.m.id))||
@@ -331,7 +338,9 @@ export class EnemyDirector {
         if(m.kind==='ritual'){t.nextRite=time+(self.phase===2?9:11);t.attacks=0;}
         else if(contract&&m.id===follow)t.attacks=0;else t.attacks++;
         const target=m.kind==='slam'&&m.targeted===false?{x:self.x+face*m.range*.66,y:self.y}:{...t.watched};
-        if(d.formationRole==='skirmisher'&&t.lead&&(m.kind==='slam'&&m.targeted||veteran&&m.kind==='bolt')){
+        const predict=self.elite&&d.individualFootwork&&o.difficulty!=='explore';
+        if(t.lead&&((d.formationRole==='skirmisher'||predict)&&m.kind==='slam'&&m.targeted||
+           m.kind==='bolt'&&ax>96&&(veteran&&d.formationRole==='skirmisher'||predict))){
           target.x=bound(target.x+t.lead.x,38,o.width-38);
           target.y=bound(target.y+t.lead.y,332,566);
         }
@@ -348,11 +357,17 @@ export class EnemyDirector {
     const reserve=this.flankSlot(o,d,t);
     const crossing=t.flank&&sign(self.x-t.watched.x)!==t.side;
     const retreat=time<t.retreatUntil&&!self.boss;
-    let state=ranged?'换射位':waiting?'侧翼换位':'接近';
+    // The front fighter stays in striking depth while the others fan out.
+    // Otherwise the entire melee line walks out of reach during ranged tells.
+    const front=squad&&waiting&&!reserve&&!crossing&&!retreat&&ax<205&&
+      (d.kind==='melee'||d.kind==='shield')&&!allies.some(a=>a!==self&&!a.dead&&
+        (a.enemyRole==='melee'||a.enemyRole==='shield')&&!a.action&&a.stagger<=0&&
+        (a.x-t.watched.x)*dx<0&&distance(a,t.watched)<dist);
+    let state=ranged?'换射位':front?'抵前压阵':waiting?'侧翼换位':'接近';
     const preferred=d.tactics?.standOff??(ranged?Math.min(306,d.range*.69):d.kind==='charger'?137:self.boss?107:d.kind==='shield'?73:68);
     let aimX=bound(t.watched.x+t.side*preferred,51,o.width-51);
     const hound=d.id==='thornhound';
-    let offset=crossing?68:waiting&&!self.boss?(hound?56:43):screened?54:ranged?(d.tactics?.laneOffset??20):0;
+    let offset=crossing?68:waiting&&!self.boss&&!front?(hound?56:43):screened?54:ranged?(d.tactics?.laneOffset??20):0;
     if(crossing){state='绕向侧翼';if(ay<39&&ax<159)aimX=bound(t.watched.x+sign(self.x-t.watched.x)*117,51,o.width-51);}
     if((ranged&&ax<(d.tactics?.withdrawInside??138))||retreat){
       state=hound?'回侧道':'撤步';aimX=bound(self.x-face*(ranged?84:hound?50:28),51,o.width-51);
@@ -371,6 +386,13 @@ export class EnemyDirector {
           state='截住前路';aimX=bound(t.watched.x-face*tactics.sentryGap,51,o.width-51);
           aimY=bound(t.watched.y+(rear.y-t.watched.y)*.35,338,560);
         }
+      }else if(role==='outrider'&&d.individualFootwork&&veteran&&t.recent.at(-1)==='patrol-bound'&&
+               (t.ready['patrol-bound']||0)>time&&ax<206){
+        // The pack leader has already spent its charge. Close to actual bite
+        // distance instead of circling at 137px until the next charge is ready.
+        aimX=bound(t.watched.x-face*71,51,o.width-51);
+        aimY=bound(t.watched.y,338,560);
+        state='回身追咬';
       }else if(role==='outrider'&&ax<tactics.flankRange&&(waiting||ax>d.range)){
         state='斜切蓄势';aimY=bound(t.watched.y+lane*tactics.chargeLine,338,560);
         aimX=bound(t.watched.x-face*Math.min(d.range*.72,tactics.interceptDistance),51,o.width-51);
@@ -401,7 +423,7 @@ export class EnemyDirector {
     let stride=1,planted=false;
     if(crowded){
       t.feet??=individualFootwork(this.seed,self.uid+':'+d.id);
-      const slot=companyDestination(o,d,t.feet,aimX,aimY,state,waiting);
+      const slot=companyDestination(o,d,t.feet,aimX,aimY,state,waiting&&!front);
       aimX=slot.x;aimY=slot.y;stride=slot.speed;planted=slot.planted;
     }
     // Ease into a formation slot and walk tangentially around a committed ally.

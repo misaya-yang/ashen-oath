@@ -1,6 +1,8 @@
 import {useRef,useState,type CSSProperties,type KeyboardEvent} from 'react';
 import {company} from '../data/company';
 import {content} from '../data/content';
+import {CHAPTER_BEAT_DUNGEONS} from '../data/v7NarrativeCore';
+import {skillUnlockProfile} from '../domain/skillUnlock';
 import {Campaign,VAULT_IMPORT_RECEIPT} from '../domain/Campaign';
 import {PROFESSIONS} from '../data/professions';
 import {isProfession} from '../domain/professionBars';
@@ -34,7 +36,11 @@ export function HeroHall({entries,selected,free,select,practice,refresh}:Props){
  const state=story??vault,hero=company[path],job=pathInfo(path);
  const trip=state&&new Campaign(state,null);
  const loadout=trip?.getLoadout();
- const worn=loadout?.equipped.slice(0,5).map(id=>loadout.skillDefinitions.find(a=>a.id===id));
+ const unlock=skillUnlockProfile(state);
+ const worn=loadout?.equipped.slice(0,unlock.awakeningUnlocked?5:unlock.primarySlots).map(id=>loadout.skillDefinitions.find(a=>a.id===id));
+ const chapters=story&&CHAPTER_BEAT_DUNGEONS.map(([,id])=>({
+  id,done:!!story.clears[id]||story.quests[content.dungeons[id].mission]==='complete',
+ }));
  const gear=state?.gear;
  const weapon=gear?.items.find(item=>item.id===gear.equipped.weapon);
  const place=trip&&state?(state.route==='town'?trip.currentTown().name:state.route==='results'?'远征结算':trip.currentRoom()?.name??'远征途中'):'林径劫灯';
@@ -67,7 +73,12 @@ export function HeroHall({entries,selected,free,select,practice,refresh}:Props){
    <h1 id="hall-hero">{hero.name}<span>{job.name}</span></h1>
    <p>{hero.vow}</p>
    <div className="hall-status">
-    <strong>{state?(story?'上次停留':'上次探索'):'序章'}　 ·　{place}</strong>
+    <strong>{state?(story?'上次停留':'上次探索'):'序章'}　 ·　{place}
+     {chapters&&<span className="hall-chapters" aria-label={'主线已过 '+chapters.filter(c=>c.done).length+' 幕'}>
+      {chapters.map(({id,done})=><i key={id} data-clear={done||undefined}
+        title={content.dungeons[id].name+(done?' · 已过关':' · 未过关')}/>)}
+     </span>}
+    </strong>
     {state?<span>{weapon?gearName(weapon,path)+' +'+weapon.level:'武器锻造 +'+state.forge.weapon+'　 ·　防具 +'+state.forge.armor}　 ·　{state.runes.toLocaleString('zh-CN')} 烬魂</span>
       :<span>{job.description}</span>}
    </div>

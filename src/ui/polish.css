@@ -45,3 +45,68 @@
 /* A drop can arrive on the same beat as Blood Moon. Keep both readable. */
 .ui-root:has(.hud[data-battle] .blood-moon-hud) .toast:not(.toast-menu){top:172px}
 .hud[data-battle]:has(.dungeon-minimap) .combo-counter{top:198px}
+
+/* A story is a body portal. Keep the real room visible behind it, without
+   battle controls, labels or keyboard stops bleeding through the stage. */
+.hud[data-dialogue]{visibility:hidden}
+
+/* The dark after-image marks the HP just lost. Healing covers it immediately. */
+.hud .player-vitals .hud-meter.health,.portrait-track.life{display:grid}
+.hud .player-vitals .hud-meter.health i,.portrait-track.life i{grid-area:1/1;transition:none}
+.hud .player-vitals .hud-meter.health .life-trail,.portrait-track.life .life-trail{background:#fbd591}
+@media(prefers-reduced-motion:no-preference){
+ .hud .player-vitals .hud-meter.health .life-trail,.portrait-track.life .life-trail{transition:transform 190ms ease-out 150ms}
+}
+
+.hud[data-battle] .goal-capsule:not([open]){
+ background:linear-gradient(90deg,#110d0b61,#161319df 30%,#141214d9);
+ border:1px solid transparent;border-bottom-color:#cdab686e;border-radius:0
+}
+.hud[data-battle] .location-hud nav button,.hud[data-battle] .location-hud .prologue-skip-btn{
+ background:linear-gradient(#171311df,#16151bc7);border:0;border-bottom:1px solid #c3995966;border-radius:0;color:#e8dac0
+}
+.hud[data-battle] .location-hud nav button:is(:hover,:focus-visible){color:#ffe7ac;border-color:#ffe7ac;background:#301f16}
+.hud .boss-hud .boss-heading strong,.hud .boss-hud .boss-phase{
+ min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.hud .boss-hud .boss-heading strong{flex-shrink:1}
+.hud .boss-hud .boss-phase{flex-shrink:2}
+.hud[data-battle] .boss-hud{
+ border-image:linear-gradient(90deg,transparent,var(--phase-line) 18%,var(--phase-ink),var(--phase-line) 82%,transparent) 1;
+ background:radial-gradient(ellipse at top,#100d14fa 25%,#100d14ca 61%,transparent 74%)
+}
+.hud[data-battle] .boss-hud[data-boss-phase="2"]{
+ --phase-ink:#ffb889;
+ background:radial-gradient(ellipse at top,#3f1518f5 24%,#190c11ca 60%,transparent 74%)
+}
+.hud[data-battle] .boss-hud .boss-callout{
+ position:relative;min-width:44%;padding:4px 24px 6px;border:0;
+ background:linear-gradient(90deg,transparent,var(--cue-bg) 12% 88%,transparent);
+ font-weight:600;letter-spacing:.04em
+}
+.hud .boss-hud [data-boss-parry=true]{--cue:#ffdda0;--cue-bg:#342519}
+.hud .boss-hud .boss-cue-response{
+ border-inline-start:1px solid currentColor;padding-left:.64em;white-space:nowrap;font-weight:700;color:#fff4da
+}
+.hud .boss-hud[data-boss-cue=danger]{--cue:#ffbca6;--cue-bg:#50171b}
+.cast-advance{
+ position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(to right,transparent,currentColor 55%,#fff5cf);
+ transform-origin:left;pointer-events:none
+}
+.hud .boss-callout .cast-advance{inset-inline:8%}
+.hud .target-ribbon[data-elite]{border-color:#cf9561}
+.hud .target-ribbon .elite-cast{
+ display:flex;gap:9px;align-items:center;font:600 13px/1.3 Ashen,serif;letter-spacing:.04em;
+ margin-top:5px;color:#e6dbc6;text-shadow:1px 1px 3px #06060a
+}
+.hud .target-ribbon .elite-cast span:first-child{max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hud .target-ribbon .elite-beat{position:relative;height:2px;background:#fce0b123;flex:1}
+.hud .target-ribbon[data-casting=danger] .elite-cast{color:#ffac93}
+.hud .target-ribbon[data-casting=guard] .elite-cast{color:#ffdb93}
+.portrait-foe p[data-warning]{
+ position:relative;padding:3px 0 5px 9px;border-left:2px solid currentColor;
+ background:linear-gradient(90deg,#b67d402e,transparent)
+}
+.portrait-foe p[data-cue=danger]{color:#ffbca9;background:linear-gradient(90deg,#a2302252,transparent)}
+.portrait-foe p:is([data-cue=opening],[data-cue=execute],[data-cue=approach]){color:#acffda}
+.portrait-foe p b{padding-inline-start:12px;color:#ffefd7}

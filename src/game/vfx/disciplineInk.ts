@@ -273,7 +273,9 @@ function travel(g:Pen,p:ActorViewState,H:P,opacity:number,full:boolean){
 
 export function drawDiscipline(g:Pen,frame:CombatSnapshot,settings:VisualSettings,H:P,tip:P,lock?:P,sole?:P){
  const p=frame.player,a=p.action!;
- const opacity=settings.reducedFlash?.48:settings.effects?1:.55;
+ // Preserve the small highlights at the implement during a low-flash run.
+ // Full-screen strobes and the scenery glow retain their separate limits.
+ const opacity=settings.effects?(settings.reducedFlash?.79:1):(settings.reducedFlash?.48:.55);
  const full=settings.effects;
  if(p.profession==='guardian'){
   if(!p.statuses.shieldAway)wall(g,p,a,tip,sole,opacity,full);

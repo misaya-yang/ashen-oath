@@ -7,7 +7,8 @@ import {lessonSource} from '../../data/lessons';
 import {impactLabelFactory,colorImpactLabel,type ImpactLabel} from './impactNumberFont';
 import Phaser from 'phaser';
 import {CAST_AND_QUAKE_PAINT,castAndQuakeFrames} from './paintedProjectiles';
-import type { CombatEvent } from '../../shared/types';
+import type { ActorViewState, CombatEvent } from '../../shared/types';
+import {anchorStroke,drawPlayerStroke,drawReadyEdge,hasPlayerStroke,type StrokeAnchor} from './playerStroke';
 import { feelOf } from '../feel/impactPresentation';
 import {WeaponReadoutClearance} from './weaponReadoutClearance';
 import { damageCaption, damageStyle, damageTone, mergeableDamage, type DamageNumberValue, type DamageTone } from './damageNumberModel';
@@ -298,13 +299,10 @@ const SLICE_ANGLES: Record<string, number> = {
   boss_execute: -38,
 };
 
-interface PooledTrail {
+interface PooledTrail extends StrokeAnchor {
+  strike?:CombatEvent;
   paint?:Phaser.GameObjects.Image;
   active: boolean;
-  x: number;
-  y: number;
-  z: number;
-  dir: number;
   spec: BladeTrailSpec | null;
   age: number;
   duration: number;
@@ -324,6 +322,7 @@ interface PooledSlice {
 
 interface PooledFlare {
   magic?: boolean;
+  contact?: boolean;
   active: boolean;
   essential: boolean;
   x: number;
@@ -336,6 +335,7 @@ interface PooledFlare {
 }
 
 interface PooledSpark {
+  steel?:boolean;
   active: boolean;
   x: number;
   y: number;
@@ -447,7 +447,7 @@ export class ImpactVfxPool {
     this.canCreateText = damageLabels && typeof scene.add?.text === 'function';
 
     for (let i = 0; i < MAX_TRAILS; i++) {
-      this.trails.push({ active: false, x: 0, y: 0, z: 0, dir: 1, spec: null, age: 0, duration: 0.2 });
+      this.trails.push({ active: false, x: 0, y: 0, z: 0, dir: 1, handX:0,handY:0,tipX:0,tipY:0,spec: null, age: 0, duration: 0.2 });
     }
     for (let i = 0; i < MAX_SLICES; i++) {
       this.slices.push({ active: false, x: 0, y: 0, angleDeg: 0, length: 120, thickness: 14, color: 0x38e8ff, age: 0, life: 0.14 });
@@ -495,7 +495,7 @@ export class ImpactVfxPool {
   }
 
   public clearAll(): void {
-    for(const trail of this.trails){trail.active=false;trail.paint?.setVisible(false);}
+    for(const trail of this.trails){trail.active=false;trail.strike=undefined;trail.paint?.setVisible(false);}
     for (let i = 0; i < MAX_SLICES; i++) this.slices[i].active = false;
     for (let i = 0; i < MAX_FLARES; i++) this.flares[i].active = false;
     for (let i = 0; i < MAX_SPARKS; i++) this.sparks[i].active = false;
@@ -519,7 +519,13 @@ export class ImpactVfxPool {
     const disciplineNormal=!!e.shieldStroke||hasDisciplineNormal(e.moveId);
     const bluntWeapon=e.actorId==='player'&&(e.actorClass==='guardian'||e.actorClass==='priest');
 
-    // 1. Callouts (Poise Break / Parry / Phase)
+    // 1. Callouts (Poise Break / Parry / Phase / Transparent Healing)
+    if (e.type === 'heal' && e.actorId === 'player' && (e.amount ?? 0) >= 1) {
+      const amt = Math.round(e.amount ?? 0);
+      const tag = e.moveId === 'drink' ? '圣露' : e.moveId === 'blood_moon_finisher' ? '血月' : e.text ? e.text.replace(/\s*\+\d+.*$/, '').slice(0, 4) : '回血';
+      if (showDamageNumbers) this.spawnActorCallout(e.actorId, x, py - 96, `+${amt} ${tag}`, 0x4ade80, 21);
+      if (effectsOn) this.spawnSparks(x, y, z + 38, dir, reducedFlash ? 3 : 6, 0x4ade80, 0xbbf7d0);
+    }
     if(effectsOn&&isPoiseFracture(e)){
       // This message is the actual zero-poise transition. A later execute on an already-open
       // target can also carry feel=break; never emit another collapse ring for that label.
@@ -548,13 +554,35 @@ export class ImpactVfxPool {
       if (showDamageNumbers) this.spawnCallout(x - dir * 36, py - 134, '柔化!', 0xfde047, 22);
     }
 
-    // 2. Tapered Crescent Blade Trails & Mage Elemental Cast Bursts on strike/release/volley!
-    if (effectsOn && !disciplineNormal && e.kind!=='awakening' && e.actorId === 'player' && e.type === 'action' && (e.phase === 'strike' || e.phase === 'release' || e.phase === 'volley') && e.moveId &&
+    // 2. Tapered Crescent Blade Trails, Blunt Shock-Arcs & Mage Elemental Cast Bursts on strike/release/volley!
+    if(effectsOn&&e.type==='projectile'&&e.phase==='release'&&e.actorId==='player'&&(e.actorClass==='mage'||e.actorClass==='elementalist')){
+      // A compact cast or a steered shot can use a different release socket.
+      for(const tr of this.trails)if(tr.active&&tr.strike&&tr.strike.moveId===e.moveId&&tr.strike.time===e.time){
+        tr.tipX=x;tr.tipY=py;
+      }
+    }
+    const isBluntNormal = bluntWeapon && e.shieldStroke!=='fist' && (!!e.moveId?.match(/^(?:guardian|priest)_(?:normal|air|run)_\d+$/) || !!e.moveId?.endsWith('_short_charge'));
+    const allowNormalTrail = hasDisciplineNormal(e.moveId) && !bluntWeapon;
+    const bound=e.phase==='strike'&&!!e.moveId&&hasPlayerStroke(e.moveId)&&e.shieldStroke!=='fist';
+    if (effectsOn && (!disciplineNormal || allowNormalTrail || isBluntNormal || bound) && e.kind!=='awakening' && e.actorId === 'player' && e.type === 'action' && (e.phase === 'strike' || e.phase === 'release' || e.phase === 'volley') && e.moveId &&
         !weaponMove(e.moveId)&&(!advancedWeapon(e.moveId)||e.kind==='air-plunge-combo'||e.kind==='body-grab')) {
       const beat = Number(e.data?.beat ?? 0);
       const caster=(e.actorClass==='mage'||e.actorClass==='elementalist');
       const spec = caster || bluntWeapon || e.kind === 'beam' || e.moveId === 'boss_execute' ? undefined : resolveTrailSpec(e.moveId, e.kind, e.element, beat);
-      if (caster&&e.moveId==='boss_execute'&&e.kind==='beam') {
+      // Attach even run/air variants without a generic sword spec. Registration is
+      // on the release receipt only. A projectile or later hit cannot replay it.
+      if(bound)this.spawnTrail(x,y,z,dir,spec??null,e);
+      if (isBluntNormal) {
+        // Bold golden shield shock-arc (Guardian) or blazing ember hammer smash wave (Priest) without sword-blade slices.
+        const isPriest = e.actorClass === 'priest';
+        const heavy = e.heavy === true || /_(?:3|4)$/.test(e.moveId) || e.moveId.includes('short_charge');
+        const colA = isPriest ? 0xf97316 : 0xfbbf24;
+        const colB = isPriest ? 0xfef08a : 0x7dd3fc;
+        this.spawnFlare(x + dir * (heavy ? 58 : 42), py - 58, heavy ? 68 : 48, colA, heavy ? 0.16 : 0.12, (isPriest ? 32 : -14) * dir, false);
+        this.spawnSparks(x + dir * 44, y, z + 52, dir, reducedFlash ? (heavy ? 10 : 6) : (heavy ? 18 : 11), colA, colB);
+        this.spawnRing(x + dir * (heavy ? 64 : 44), y, heavy ? 158 : 108, colA, heavy ? 0.28 : 0.20, heavy);
+        if (heavy && isPriest) this.spawnFracture(x + dir * 62, y, 130, colA);
+      } else if (caster&&e.moveId==='boss_execute'&&e.kind==='beam') {
         const tx=e.targetX??x+dir*88,ty=e.targetY??y,finale=e.data?.finale===true;
         this.dimmerAlpha=Math.max(this.dimmerAlpha,reducedFlash?.24:finale?.5:.37);
         this.spawnFlare(tx,ty-70,finale?122:96,0x8df6ff,.22,0,true);
@@ -590,7 +618,12 @@ export class ImpactVfxPool {
       }else if(!bluntWeapon&&e.kind==='steerable-chain'){
         this.spawnSlice(x+dir*96,py-51,dir*(beat%2?8:-8),267,16,0xded1ff,.19);
       }else if (spec) {
-        this.spawnTrail(x, y, z, dir, spec);
+        if(!bound)this.spawnTrail(x, y, z, dir, spec);
+        // The attack event follows a socket refresh. The legacy fixed spawn
+        // would leave loose white bars at knee height on a lunging step.
+        const tip=bound?actorGeometry(this.scene,e.actorId)?.inkSockets?.tip:undefined;
+        const edgeX=tip?.x??x+dir*(spec.offsetX+26),edgeZ=tip?y-tip.y:z+52;
+        this.spawnSparks(edgeX,y,edgeZ,dir,reducedFlash?5:9,spec.primaryColor,spec.coreColor,bound);
         if (spec.isFlame) {
           this.spawnEmbers(x + dir * 68, y, z + 46, dir, reducedFlash ? 8 : 20);
         }
@@ -607,8 +640,9 @@ export class ImpactVfxPool {
         const colB = isFire ? 0xfef08a : isFrost ? 0xe0f2fe : 0x38e8ff;
         const isBigSpell = e.kind!=='bolt'&&!e.moveId.startsWith('elementalist_normal_')&&!['mage_spark', 'mage_twin', 'mage_orb', 'cinder_bolt', 'rime_bolt'].includes(e.moveId);
         const tip=caster?releaseSocket(e.moveId):{x:44,z:62};
-        this.spawnFlare(x + dir * tip.x, py - tip.z, isBigSpell ? 72 : 46, colA, isBigSpell ? 0.16 : 0.11, -20 * dir, false, caster);
-        this.spawnSparks(x + dir * tip.x, y, z + tip.z, dir, reducedFlash ? 6 : isBigSpell ? 16 : 9, colA, colB);
+        this.spawnFlare(x + dir * tip.x, py - tip.z, isBigSpell ? 78 : 56, colA, isBigSpell ? 0.17 : 0.13, -20 * dir, false, caster);
+        this.spawnSparks(x + dir * tip.x, y, z + tip.z, dir, reducedFlash ? 8 : isBigSpell ? 18 : 12, colA, colB);
+        if (!isBigSpell) this.spawnRing(x + dir * (tip.x * 0.6), y, 78, colA, 0.18, false);
         if (isFire && isBigSpell) this.spawnEmbers(x + dir * 64, y, z + 44, dir, reducedFlash ? 6 : 16);
         if (isBigSpell && !paintProfessionCast) {
           this.spawnRing(x + dir * 40, y, 165, colA, 0.34, true);
@@ -633,17 +667,18 @@ export class ImpactVfxPool {
         this.spawnTrail(x, y, z, dir, {
           startAngleDeg: k === 'charge' || k === 'lunge' ? -18 : reverse ? 58 : -140,
           endAngleDeg: k === 'charge' || k === 'lunge' ? 18 : reverse ? -127 : 74,
-          radiusX: heavy ? 175 : 118,
-          radiusY: k === 'charge' || k === 'lunge' ? 40 : heavy ? 112 : 68,
-          offsetX: heavy ? 34 : 20,
+          radiusX: heavy ? 182 : 128,
+          radiusY: k === 'charge' || k === 'lunge' ? 44 : heavy ? 116 : 74,
+          offsetX: heavy ? 36 : 22,
           offsetY: heavy ? -84 : -58,
-          thickness: heavy ? 34 : 20,
+          thickness: heavy ? 38 : 24,
           primaryColor: col,
           coreColor: 0xfff7ed,
           glowColor: 0x991b1b,
-          duration: heavy ? 0.22 : 0.15,
+          duration: heavy ? 0.24 : 0.18,
           isThrust: k === 'charge' || k === 'lunge',
         });
+        this.spawnSparks(x + dir * 48, y, z + 52, dir, reducedFlash ? 5 : 9, col, 0xfff7ed);
         if (k === 'overhead') {
           this.spawnRing(x + dir * 52, y, heavy ? 148 : 96, col, 0.28, heavy);
         }
@@ -699,10 +734,13 @@ export class ImpactVfxPool {
         const shield = fromPlayer && (!!e.shieldStroke && e.shieldStroke !== 'fist'||advanced&&e.actorClass==='guardian');
         const primary = blocked ? 0x93c5fd : awakening ? JOB_PALETTE[e.actorClass??'swordsman'][0] : shield ? 0xffb51e : broken ? 0xfb923c : isCounter ? 0xff7b3b : isCrit ? 0xfde047 : e.element === 'fire' ? 0xf97316 : e.element === 'lightning' ? 0xc084fc : e.element === 'frost' || e.element === 'ice' ? 0x38e8ff : (e.actorClass==='mage'||e.actorClass==='elementalist')?0xd0afff:matA;
         const secondary = blocked ? 0xffffff : broken || isCrit ? 0xfef08a : matB;
+        const localImpact=fromPlayer&&!blocked&&!isSecondary&&!awakening&&!e.data?.sharedImpact;
+        const accent=localImpact&&e.actorClass?JOB_PALETTE[e.actorClass][0]:primary;
 
         const baseCount = isSecondary ? 6 : isFinisher ? 26 : isHeavy || isCrit || isCounter ? 17 : 12;
         const count = reducedFlash ? Math.max(4, Math.round(baseCount * 0.55)) : baseCount;
         this.spawnSparks(x, y, z, blocked ? -dir : dir, count, primary, secondary);
+        if(localImpact)this.spawnSparks(x,y,z,-dir,reducedFlash?3:5,accent,secondary);
 
         const moveAngle = (SLICE_ANGLES[lessonSource(e.moveId ?? '')] ?? -28) * dir;
         const scaleMult = isSecondary ? 0.62 : 1;
@@ -716,7 +754,7 @@ export class ImpactVfxPool {
         this.spawnFlare(
           x, py, awakening ? Math.min(isSecondary?24:48,flareRadius) : shield ? Math.min(64,flareRadius) : advanced ? Math.min(isSecondary?29:55,flareRadius) : reel ? Math.min(38,flareRadius) : flareRadius, primary,
           isFinisher ? 0.17 : isHeavy || isCrit || isCounter ? 0.14 : 0.12,
-          moveAngle, false, fromPlayer&&(e.actorClass==='mage'||e.actorClass==='elementalist')
+          moveAngle, false, fromPlayer&&(e.actorClass==='mage'||e.actorClass==='elementalist'),localImpact
         );
 
         const bluntNormal = bluntWeapon&&(isFinisher||!!e.data?.rush)||!!e.shieldStroke || !!e.moveId?.startsWith('priest_normal_');
@@ -749,7 +787,7 @@ export class ImpactVfxPool {
       if (showDamageNumbers && fromPlayer) {
         // The event's xyz is the *weapon contact*, even for a low sweep or remotely
         // detonated bolt. Scenes sync the target's actual art before consuming this event.
-        const head=actorGeometry(this.scene,e.targetId)?.head;
+        const head=this.captionAnchor(e.targetId);
         if(!head)return;
         const labelX=head.x,labelY=head.y-18;
         this.spawnDamageText(e,labelX,labelY,dir);
@@ -800,7 +838,7 @@ export class ImpactVfxPool {
     this.spawnSparks(x, y, 42, -1, reducedFlash ? Math.ceil(sparks * 0.5) : sparks, colorB, 0xffffff);
   }
 
-  private spawnTrail(x: number, y: number, z: number, dir: number, spec: BladeTrailSpec): void {
+  private spawnTrail(x: number, y: number, z: number, dir: number, spec: BladeTrailSpec|null,strike?:CombatEvent): void {
     let slot = this.trails[0];
     for (let i = 0; i < MAX_TRAILS; i++) {
       if (!this.trails[i].active) { slot = this.trails[i]; break; }
@@ -812,11 +850,15 @@ export class ImpactVfxPool {
     slot.z = z;
     slot.dir = dir;
     slot.spec = spec;
-    if(!slot.paint&&this.scene.textures?.exists?.('vault:omens')){
+    slot.strike=strike;
+    if(strike){
+      anchorStroke(slot,strike);
+      slot.paint?.setVisible(false);
+    }else if(!slot.paint&&this.scene.textures?.exists?.('vault:omens')){
       slot.paint=this.scene.add.image(0,0,'vault:omens',4).setName('sweep:ink').setDepth(1786).setVisible(false);
     }
     slot.age = 0;
-    slot.duration = spec.duration;
+    slot.duration = spec?.duration??.2;
   }
 
   private spawnSlice(x: number, y: number, angleDeg: number, length: number, thickness: number, color: number, life: number): void {
@@ -836,7 +878,7 @@ export class ImpactVfxPool {
     slot.life = life;
   }
 
-  private spawnFlare(x: number, y: number, radius: number, color: number, life: number, angleDeg: number, essential=false, magic=false): void {
+  private spawnFlare(x: number, y: number, radius: number, color: number, life: number, angleDeg: number, essential=false, magic=false,contact=false): void {
     let slot = this.flares[0];
     for (let i = 0; i < MAX_FLARES; i++) {
       if (!this.flares[i].active) { slot = this.flares[i]; break; }
@@ -845,6 +887,7 @@ export class ImpactVfxPool {
     slot.active = true;
     slot.essential = essential;
     slot.magic = magic;
+    slot.contact = contact;
     slot.x = x;
     slot.y = y;
     slot.radius = radius;
@@ -854,12 +897,13 @@ export class ImpactVfxPool {
     slot.angleRad = angleDeg * DEG2RAD;
   }
 
-  private spawnSparks(x: number, y: number, z: number, dir: number, count: number, colorA: number, colorB: number): void {
+  private spawnSparks(x: number, y: number, z: number, dir: number, count: number, colorA: number, colorB: number,steel=false): void {
     let spawned = 0;
     for (let i = 0; i < MAX_SPARKS && spawned < count; i++) {
       const p = this.sparks[i];
       if (p.active) continue;
       p.active = true;
+      p.steel=steel;
       p.x = x + (Math.random() * 18 - 9);
       p.y = y;
       p.z = Math.max(4, z + (Math.random() * 20 - 10));
@@ -872,7 +916,7 @@ export class ImpactVfxPool {
       p.color = spawned % 2 === 0 ? colorA : colorB;
       p.alpha = 1;
       p.age = 0;
-      p.life = 0.20 + Math.random() * 0.24;
+      p.life = steel?.115+Math.random()*.095:0.20 + Math.random() * 0.24;
       p.gravity = 660;
       spawned++;
     }
@@ -884,6 +928,7 @@ export class ImpactVfxPool {
       const p = this.sparks[i];
       if (p.active) continue;
       p.active = true;
+      p.steel=false;
       p.x = x + (Math.random() * 48 - 24);
       p.y = y + (Math.random() * 24 - 12);
       p.z = Math.max(4, z + (Math.random() * 40 - 20));
@@ -939,6 +984,21 @@ export class ImpactVfxPool {
     return (cam?.worldView?.top??0)+111/(cam?.zoom||1);
   }
 
+  // A tall, grounded enemy can put its crown directly under the cast bar.
+  // Carry the whole stack outside its shoulder; airborne targets still
+  // own the space above their actual crown, even during a high launch.
+  private captionAnchor(id:string|undefined){
+    const rig=actorGeometry(this.scene,id),head=rig?.head;
+    if(!rig||!head||(rig.bodyHeight??0)<218||Math.abs((rig.groundY??rig.footY)-rig.footY)>8)return head;
+    const roof=this.labelRoof();
+    if(head.y>roof+147)return head;
+    const v=this.scene.cameras?.main?.worldView,side=rig.dir===1?-1:1;
+    const offset=Math.max(124,Math.min(180,(rig.bodyHeight??0)*.55));
+    let x=head.x+side*offset;
+    if(v&&(x<v.left+88||x>v.right-88))x=head.x-side*offset;
+    return {x,y:Math.max(head.y,roof+146)};
+  }
+
   private spawnDamageText(e:CombatEvent,x:number,y:number,dir:number):void{
     if(!this.damageTexts.length)return;
     const tone=damageTone(e),style=damageStyle(tone);
@@ -980,6 +1040,7 @@ export class ImpactVfxPool {
     slot.labelWidth=w;slot.labelHeight=h; // max bounce envelope, read once per contact, not for every neighbor
     const view=this.scene.cameras?.main?.worldView;
     const step=Math.max(31,h+5),span=Math.max(31,Math.min(76,w*.63+8));
+    const roof=this.labelRoof();
     const rowStart=oldRow<0?0:(oldRow+1)%3;
     let best=Infinity;
     let bestCol=0;
@@ -989,6 +1050,7 @@ export class ImpactVfxPool {
       for(let j=0;j<4;j++){
         const row=(rowStart+j)%4,cy=y-step*row;
         let cost=j+col*4;
+        if(y>roof+100&&cy-h<roof+27)cost+=85;
         if(oldRow>=0&&row===oldRow)cost+=55;
         for(const d of live){
           if(d===slot||d.age>d.life*.82)continue;
@@ -1033,7 +1095,7 @@ export class ImpactVfxPool {
   }
 
   private spawnActorCallout(id:string|undefined,x:number,y:number,caption:string,color:number,size:number){
-    const head=actorGeometry(this.scene,id)?.head;
+    const head=this.captionAnchor(id);
     this.spawnCallout(head?.x??x,head?head.y-18-size: y,caption,color,size,!!head);
   }
 
@@ -1088,7 +1150,8 @@ export class ImpactVfxPool {
     vfxGfx: Phaser.GameObjects.Graphics,
     effectsOn: boolean,
     reducedFlash: boolean,
-    showDamageNumbers: boolean
+    showDamageNumbers: boolean,
+    player?:ActorViewState
   ): void {
     const dt = Math.min(0.05, Math.max(0, visualDt));
     const soft = reducedFlash ? 0.56 : 1.0;
@@ -1161,13 +1224,22 @@ export class ImpactVfxPool {
       }
     }
 
-    // 3. Tapered Crescent Ribbon Blade Trails
+    // 3. Tapered Crescent Ribbon Blade Trails (reducedFlash softens fullscreen strobes, never erases weapon arcs!)
+    const trailSoft = reducedFlash ? 0.86 : 1.0;
+    const pose=effectsOn&&player?.action&&!player.dead?actorGeometry(this.scene,player.uid):undefined;
+    if(pose&&player)drawReadyEdge(vfxGfx,player,pose,reducedFlash);
     for (let i = 0; i < MAX_TRAILS; i++) {
       const tr = this.trails[i];
-      if (!tr.active || !tr.spec) continue;
+      if (!tr.active) continue;
+      if(tr.strike&&player){
+        if(!pose||!drawPlayerStroke(vfxGfx,this.weaponInk,tr,tr.strike,player,pose,reducedFlash)){
+          tr.active=false;tr.strike=undefined;
+        }
+        continue;
+      }
       tr.age += dt;
       if (tr.age >= tr.duration || !effectsOn) { tr.active = false;tr.paint?.setVisible(false);continue; }
-      this.drawBladeTrail(vfxGfx, tr, soft);
+      if(tr.spec)this.drawBladeTrail(vfxGfx, tr, trailSoft);
     }
 
     // 4. Tapered Diamond Razor Slice Lines
@@ -1213,7 +1285,7 @@ export class ImpactVfxPool {
       f.age += dt;
       if (f.age >= f.life || !effectsOn&&!f.essential) { f.active = false; continue; }
       const t = f.age / f.life;
-      const alpha = Math.pow(1 - t, 1.35) * soft;
+      const alpha = f.contact ? (1-t*t)**1.9*(reducedFlash?.79:1) : Math.pow(1 - t, 1.35) * soft;
       const r = f.radius * (0.48 + Math.sin(Math.min(1, t * 2.2) * Math.PI * 0.5) * 0.74);
       const w = Math.max(2.2, f.radius * 0.15 * (1 - t * 0.65));
 
@@ -1285,6 +1357,12 @@ export class ImpactVfxPool {
       // Streak along velocity vector for crisp high-speed anime spark feel
       const tailX = sx - p.vx * 0.044;
       const tailY = sy + (p.vz - p.vy) * 0.044;
+      if(p.steel){
+        const dx=sx-tailX,dy=sy-tailY,half=sz*.26/Math.max(1,Math.hypot(dx,dy));
+        vfxGfx.fillStyle(p.color,alpha).fillTriangle(tailX,tailY,sx+dy*half,sy-dx*half,sx-dy*half,sy+dx*half);
+        vfxGfx.lineStyle(Math.max(.65,sz*.19),0xfff1cc,alpha).lineBetween(sx-dx*.45,sy-dy*.45,sx,sy);
+        continue;
+      }
       vfxGfx.lineStyle(Math.max(1.4, sz * 0.62), p.color, alpha);
       vfxGfx.lineBetween(tailX, tailY, sx, sy);
       vfxGfx.lineStyle(Math.max(.65,sz*.25),0xfff1cc,alpha*.93);
@@ -1407,13 +1485,13 @@ export class ImpactVfxPool {
     }
 
     // Expanded outer glow + luminous translucent core rendered as direct triangle strips (zero polygon triangulation).
-    g.fillStyle(spec.glowColor, alpha * 0.24);
-    this.fillRibbon(g, segments, 1.48);
+    g.fillStyle(spec.glowColor, alpha * 0.36);
+    this.fillRibbon(g, segments, 1.56);
 
-    g.fillStyle(spec.primaryColor, alpha * 0.56);
+    g.fillStyle(spec.primaryColor, alpha * 0.76);
     this.fillRibbon(g, segments, 1);
 
-    g.lineStyle(Math.max(1.8, spec.thickness * 0.14), spec.coreColor, alpha * 0.88);
+    g.lineStyle(Math.max(2.2, spec.thickness * 0.16), spec.coreColor, alpha * 0.96);
     g.beginPath();
     for (let s = 0; s <= segments; s++) {
       if (s === 0) g.moveTo(this.outerX[s], this.outerY[s]);

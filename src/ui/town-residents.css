@@ -54,3 +54,66 @@
  [data-resident-town] .district-order,.town-resident-feature:has(img) {grid-template-columns:26% minmax(0,1fr);gap:10px;padding-right:10px;background-position:35% center;}
  [data-resident-town] .district-miniature,.town-resident-feature img,.town-resident-portrait img {height:155px;}
 }
+
+/* One scrollbar per column. The commission desk must not roll out of reach
+   while reading a long sequence of resident topics. */
+.ui-root .panel-layer .modal.wide:has(.dialogue-layout) .modal-body {overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr)}
+.ui-root .panel-layer .modal .dialogue-layout {min-height:0;grid-template-rows:minmax(0,1fr);gap:22px}
+.ui-root .panel-layer .modal .dialogue-layout>:is(aside,.dialogue-quests){
+ overflow:auto;max-height:none;min-height:0;scrollbar-width:thin;scrollbar-color:#9a7a4f transparent;
+ padding:2px 17px 10px 5px;scroll-padding-block:8px;overscroll-behavior:contain
+}
+.panel-layer .modal .dialogue-layout .dialogue-portrait{mask-image:radial-gradient(ellipse 52% 61% at 58% 46%,black 51%,transparent 100%)}
+.panel-layer .modal .dialogue-layout .dialogue-quests .quest-card{
+ background:linear-gradient(105deg,#80643829,transparent 86%);border:0;border-inline-start:2px solid #b49159a1;border-radius:0
+}
+.panel-layer .dialogue-quests .filter-tabs[role=tablist]{gap:14px}
+.panel-layer .dialogue-quests .filter-tabs [role=tab][aria-selected=true]{
+ color:#ffdfa4;border-color:#cca66b;background:linear-gradient(transparent,#b7772930);text-shadow:0 1px 10px #dfac5144
+}
+@media(pointer:coarse){
+ .native-dialogue .panel-layer .dialogue-layout button{min-height:44px}
+}
+
+/* When there is no quest ledger, give the resident the left half of the
+   audience chamber. The reply changes alongside the topic that prompted it. */
+.ui-root .panel-layer .modal.wide:has([data-visiting]) {height:624px}
+.ui-root .panel-layer .modal .dialogue-layout[data-visiting] {grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:46px}
+.ui-root .panel-layer .modal [data-visiting] aside .dialogue-head{min-height:298px;margin-bottom:0}
+.ui-root .panel-layer .modal [data-visiting] .dialogue-portrait{
+ width:320px;height:320px;right:4%;mask-image:radial-gradient(ellipse 62% 67% at center,black 50%,transparent 84%)
+}
+.ui-root .panel-layer .modal [data-visiting] .dialogue-id h2{
+ font-size:34px;margin-bottom:6px;text-shadow:0 2px 10px #090808,0 1px 5px #090808
+}
+.ui-root .panel-layer .modal [data-visiting] .dialogue-id .eyebrow {font-size:14px}
+.ui-root .panel-layer .modal [data-visiting] aside .spoken{
+ margin:8px 0 2px;padding:16px 0;border-top:1px solid #deae5a4d;font-size:20px;line-height:1.9;text-wrap:pretty
+}
+.dialogue-layout .affinity-bond-arc{
+ margin:8px 0;padding:8px 10px;border-left:1px solid #ba9964;background:linear-gradient(90deg,#a0793b19,transparent);
+ color:var(--ao-parchment);font:14px/1.6 system-ui,sans-serif
+}
+.panel-layer .modal .dialogue-layout .affinity-card{padding:10px 0;border:0;background:none}
+.panel-layer .dialogue-layout .affinity-head strong,.panel-layer .dialogue-layout .affinity-head span {font-size:15px}
+.panel-layer .dialogue-layout .affinity-card :is(.letter-option,button.small) {font-size:13px}
+.panel-layer .dialogue-layout .npc-services button {font-size:15px}
+.panel-layer .dialogue-layout .keepsake-desk.empty{border:0;border-block:1px solid #b28e5947;background:none;padding:0}
+.panel-layer .dialogue-layout .keepsake-desk.empty summary{
+ display:flex;align-items:center;min-height:44px;font-size:15px;color:#cddebb
+}
+.panel-layer .dialogue-layout .keepsake-desk.empty summary::after{content:'＋';margin-left:auto}
+.panel-layer .dialogue-layout .keepsake-desk.empty[open] summary::after{content:'－'}
+.panel-layer .modal [data-visiting] .dialogue-quests .topic-list {gap:0}
+.panel-layer .modal [data-visiting] .dialogue-quests .topic-list button{
+ display:flex;align-items:center;gap:14px;font:18px/1.4 Ashen,serif;color:#eadcbf;
+ border:0;border-bottom:1px solid #d2b98736;background:linear-gradient(90deg,#c8923717,transparent);min-height:44px
+}
+.panel-layer .modal [data-visiting] .topic-list button::before{
+ content:'';width:7px;height:7px;transform:rotate(45deg);border:1px solid #c39d5c;flex:none
+}
+.panel-layer .modal [data-visiting] .dialogue-quests .topic-list button:is(.selected,:hover,:focus-visible){
+ color:#ffe1ab;background:linear-gradient(90deg,#a9782f4f,transparent);border-color:#bc8c42
+}
+.panel-layer .modal [data-visiting] .topic-list button.selected::before{background:#ffd591;box-shadow:0 0 9px #eca353}
+.panel-layer .modal [data-visiting] .npc-services{margin:13px 0}

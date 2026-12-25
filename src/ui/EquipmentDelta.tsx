@@ -11,11 +11,19 @@ const sheetStats:ReadonlyArray<[keyof PlayerStats,string,number,string]>=[
   ['critDamage','暴击伤害',100,' 个百分点'],['cdr','冷却缩减',100,' 个百分点'],['elemDamage','元素增伤',100,' 个百分点'],
   ['staminaRegen','每秒回气',1,''],['manaRegen','每秒回星辉',1,''],
 ];
-export function SheetDelta({before,after}:{before:PlayerStats;after:PlayerStats}){
+const total=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:1});
+export function SheetDelta({before,after,detailed=false}:{before:PlayerStats;after:PlayerStats;detailed?:boolean}){
   const lines=sheetStats.flatMap(([k,label,mul,unit])=>{
     const value=Math.round(((after[k]??0)-(before[k]??0))*mul*10)/10;
-    return value?[{k,label,value,unit}]:[];
+    const read=(stats:PlayerStats)=>total.format((stats[k]??0)*mul)+(mul===100?'%':'');
+    return value?[{k,label,value,unit,from:read(before),to:read(after)}]:[];
   });
+  if(detailed&&lines.length)return <span className="sheet-compare" data-equipment-impact>
+    {lines.map(({k,label,value,unit,from,to})=>
+     <span key={k} data-stat-change={k} data-value={value} className={value>0?'gear-gain':'gear-loss'}>
+      <span>{label}</span> <span>{from} → <strong>{to}</strong></span> <b>{statNumber.format(value)}{unit}</b>
+     </span>)}
+  </span>;
   return <span data-equipment-impact>{lines.length?lines.map(({k,label,value,unit},i)=><span key={k} data-stat-change={k} data-value={value} className={value>0?'gear-gain':'gear-loss'}>{i?' · ':''}{label} {statNumber.format(value)}{unit}</span>):'面板属性不变'}</span>;
 }
 

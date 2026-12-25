@@ -202,13 +202,13 @@ export function EndingStage({view}:{view:UiState}){
      {dawnStatus.seventhLamp?'✓':'○'} 第七盏窗灯归家（救回小禾）
     </span>
     <span className="ending-dawn-item" data-met={dawnStatus.bellRoll?'true':undefined}>
-     {dawnStatus.bellRoll?'✓':'○'} 灰港东岸 29 名原页交由弦生抄录
+     {dawnStatus.bellRoll?'✓':'○'} 灰港东岸 29 名原页交由弦生抄录{!dawnStatus.bellRoll&&s.quests.q2==='complete'?'（本轮已错过）':''}
     </span>
     <span className="ending-dawn-item" data-met={dawnStatus.bondCount>=2?'true':undefined}>
-     {dawnStatus.bondCount>=2?'✓':'○'} 至少 2 位核心同伴达 4 阶心结（当前 {dawnStatus.bondCount}/2）
+     {dawnStatus.bondCount>=2?'✓':'○'} 守火庭两人完成心结终章或羁绊达 Lv.4（{dawnStatus.bondCount}/2）
     </span>
     <span className="ending-dawn-item" data-met={dawnStatus.act5Ready?'true':undefined}>
-     {dawnStatus.act5Ready?'✓':'○'} 第五幕「灯火对质」立下众火同明引信
+     {dawnStatus.act5Ready?'✓':'○'} 第五幕后找璃灯立下众火同明引信
     </span>
    </div>}
 

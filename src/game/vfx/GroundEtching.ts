@@ -130,7 +130,7 @@ const atWall=(a:Point,b:Point,box:Bounds)=>
  * synthetic segments along the arena walls. Inking these would close two
  * parallel tracks into a false, screen-aligned red box. */
 export function rakeContour(g:Pen,vertices:Point[],color:number,light:number,alpha:number,
-                            width:number,paint?:GroundEtching,box?:Bounds){
+                            width:number,paint?:GroundEtching,box?:Bounds,broken=false){
   if(vertices.length<3)return;
   let x=0,y=0;
   for(const p of vertices){x+=p.x;y+=p.y;}
@@ -142,6 +142,18 @@ export function rakeContour(g:Pen,vertices:Point[],color:number,light:number,alp
     if(len<.001)continue;
     if(box&&atWall(a,b,box)){
       if(tracing){g.strokePath();tracing=false;}
+      continue;
+    }
+    // An assisted sword, charge or arrow can have four equally long sides.
+    // Use brief dashes at the actual sweep limits so a narrow sidestep
+    // can still be judged exactly, without connecting them into rails.
+    if(broken){
+      const reach=Math.min(.24,18/len);
+      g.lineStyle(1.05,color,alpha*.84).beginPath().moveTo(a.x,a.y)
+        .lineTo(a.x+dx*reach,a.y+dy*reach).moveTo(b.x-dx*reach,b.y-dy*reach).lineTo(b.x,b.y).strokePath();
+      const inside=((y-a.y)*dx-(x-a.x)*dy)/len;
+      const inset=Math.sign(inside)*Math.min(width,Math.abs(inside)*.76);
+      cinders(g,a.x,a.y,dx,dy,inset,color,light,alpha,paint);
       continue;
     }
     if(!tracing)g.lineStyle(1.05,color,alpha*(len<31?.78:.36)).beginPath().moveTo(a.x,a.y);

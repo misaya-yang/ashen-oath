@@ -37,6 +37,14 @@ export function App(){const view=useSyncExternalStore(runtime.subscribe,runtime.
   refresh();media.addEventListener('change',refresh);return ()=>media.removeEventListener('change',refresh);},[]);
  useEffect(()=>{const observer=new ResizeObserver(entries=>setScale(entries[0].contentRect.width/1280));if(stage.current)observer.observe(stage.current);return ()=>observer.disconnect();},[]);
  const engineStarted=useSyncExternalStore(firstJourney.subscribe,firstJourney.started);
+ // Begin the first HUD download alongside Phaser, once the player commits to
+ // a destination. Otherwise the first room can be live before its controls.
+ useEffect(()=>{
+  if(!engineStarted)return;
+  void import('./HUD').catch(()=>{});
+  if(coarse)void import('./TouchControls').catch(()=>{});
+  if(firstJourney.peek()==='Dungeon')void import('./StoryStage').catch(()=>{});
+ },[engineStarted,coarse]);
  const portrait=useSyncExternalStore(subscribePortrait,isPortrait);
  const aboveStage=coarse&&portrait&&view.screen==='play'&&!view.panels.length&&!view.message&&!view.storyStage;
  const adaptiveMenus=coarse||portrait||scale<.78;

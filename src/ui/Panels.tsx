@@ -41,7 +41,7 @@ import {runningBuild} from './buildBadge';
 import {keyboardLabel,skillControls,type KeyboardControl} from '../game/combat/bindings';
 import {combatRouteGuide,routeGuideKeys} from './combatRouteGuide';
 import {boundSkillKey,equippedImprintTip} from './progressionGuide';
-import {DEAD_LEGACY_BRANCH_FLAGS,isCorePortrait,npcStorySceneFor,v7ExpressionSheet,type CoreTownNpcId} from '../data/v7Narrative';
+import {DEAD_LEGACY_BRANCH_FLAGS,bondVisit,isCorePortrait,npcStorySceneFor,v7ExpressionSheet,type CoreTownNpcId} from '../data/v7Narrative';
 import {CORE_NPC_BONDS,npcGiftReaction,pickTelemetryReaction,V7_NPC_BLESSINGS,type TelemetryReaction} from '../data/v7LivingWorld';
 
 const ChronicleJournal=lazy(()=>import('./ChronicleJournal').then(m=>({default:m.ChronicleJournal})));
@@ -204,9 +204,10 @@ function AffinityCard({id,view}:{id:string;view:UiState}){
  const pts=s.affinity?.[word.key]||0,lv=affinityLevel(pts);
  const floor=AFFINITY_THRESHOLDS[lv-1]??0,ceil=AFFINITY_THRESHOLDS[lv]??AFFINITY_THRESHOLDS[AFFINITY_THRESHOLDS.length-1];
  const maxed=lv>=AFFINITY_THRESHOLDS.length,pct=maxed?100:Math.max(0,Math.min(100,((pts-floor)/Math.max(1,ceil-floor))*100));
- const coreBond=Object.hasOwn(CORE_NPC_BONDS,id)?CORE_NPC_BONDS[id as CoreTownNpcId]:undefined;
+ const coreBond=!districtDesk(s.town,id)&&Object.hasOwn(CORE_NPC_BONDS,id)?CORE_NPC_BONDS[id as CoreTownNpcId]:undefined;
  const coreId=coreBond?.id;
  const bondStage=coreId?c.npcBondStage(coreId):0;
+ const visit=coreId?bondVisit(s,coreId):null;
  const activeV7=activeV7NpcBlessing(s);
  const v7Blessing=coreId?V7_NPC_BLESSINGS[coreId]:undefined;
  const v7Unlocked=!!coreId&&(lv>=5||bondStage>=4);
@@ -215,12 +216,12 @@ function AffinityCard({id,view}:{id:string;view:UiState}){
  return <div className="affinity-card">
   <div className="affinity-head"><strong>羁绊 Lv.{lv}</strong><span>{maxed?`挚友 · ${pts}`:`${pts} / ${ceil}`}</span></div>
   <div className="affinity-bar" aria-hidden="true"><i style={{width:pct+'%'}}/></div>
-  {coreBond&&stageDef&&<div className="affinity-bond-arc" data-bond-stage={bondStage} style={{margin:'6px 0',padding:'5px 7px',borderRadius:4,background:'var(--ao-obsidian)',border:'1px solid var(--ao-gold-line)',fontSize:11.5,lineHeight:1.45,color:'var(--ao-parchment)'}}>
+  {coreBond&&stageDef&&<div className="affinity-bond-arc" data-bond-stage={bondStage}>
    <div style={{display:'flex',justifyContent:'space-between',gap:6,color:'var(--ao-gold)'}}>
     <b>心结 {bondStage} / 4 · {stageDef.title}</b>
     <span>{bondStage>=4?'已圆满':'推进中'}</span>
    </div>
-   <div style={{color:'var(--ao-muted)'}}>{bondStage>=4?stageDef.summary:stageDef.hint}</div>
+   <div style={{color:'var(--ao-muted)'}}>{visit?'守火庭可对谈「'+visit.title+'」':bondStage>=4?'叮嘱已解锁，羁绊 2 级可携带。':coreBond.stages[Math.min(3,bondStage)].hint}</div>
    {v7Blessing&&<div data-v7-blessing={coreId} data-v7-blessing-active={v7Active?'true':undefined} style={{marginTop:4,paddingTop:4,borderTop:'1px solid var(--ao-gold-line)',color:v7Active?'var(--ao-gold-bright)':v7Unlocked?'var(--ao-gold)':'var(--ao-muted)'}}>
     <b>{v7Active?'✦ 满阶叮嘱生效中':'◇ 满阶单槽叮嘱'} · {v7Blessing.name}</b>：{v7Blessing.shortDesc}
     {!v7Unlocked&&'（羁绊 Lv.5 或心结 4 阶解锁）'}
@@ -229,7 +230,7 @@ function AffinityCard({id,view}:{id:string;view:UiState}){
   <div className="affinity-gifts">{AFFINITY_GIFTS.map(g=>{
     const liked=favorite(id)===g.itemId,delta=g.points+(liked?1:0);
     return <button key={g.itemId} type="button" className="small" disabled={maxed||(s.inventory[g.itemId]||0)<1}
-     onClick={()=>runtime.act(()=>c.giftNpc(id,g.itemId),`${word.name}：「${npcGiftReaction(id,g.itemId,liked)}」（羁绊 +${delta}）`)}>
+     onClick={()=>runtime.act(()=>c.giftNpc(id,g.itemId),`${word.name}：「${npcGiftReaction(districtDesk(s.town,id)?word.key:id,g.itemId,liked)}」（羁绊 +${delta}）`)}>
       {liked?'偏爱 · ':''}{g.label} ×{s.inventory[g.itemId]||0}　+{delta}</button>;
    })}</div>
   <div className="letter-option">
@@ -315,7 +316,7 @@ function Dialogue({id,view}:{id:string;view:UiState}){
     {xiaoheStory&&<div className="npc-services">
      <button type="button" className="primary" data-open-story-stage={xiaoheStory.id}
       style={{background:'linear-gradient(135deg,#b58336,#7c5119)',borderColor:'#f0ca7d',color:'#fff7e1',boxShadow:'0 0 14px rgba(245,188,88,.28)'}}
-      onClick={()=>{runtime.closePanel();runtime.openStoryStage(xiaoheStory);}}>✦ 开启剧场对谈</button>
+      onClick={()=>{runtime.closePanel();runtime.openStoryStage(xiaoheStory);}}>✦ {xiaoheStory.id.startsWith('bond_')?xiaoheStory.title:'开启剧场对谈'}</button>
     </div>}
     <AffinityCard id="xiaohe" view={view}/>
    </aside>
@@ -367,21 +368,14 @@ function Dialogue({id,view}:{id:string;view:UiState}){
  const hasPeripheral=!!(hasOrders||nightWord||trail||last||raid);
  const activeDeskTab=hasPeripheral?deskTab:'story';
  const liveBranches=!local&&!chosen?n.branches?.filter(b=>(!b.requiresBoss||s.defeated.includes(b.requiresBoss))&&(!b.flag||!DEAD_LEGACY_BRANCH_FLAGS.includes(b.flag)))??[]:[];
- return <div className="dialogue-layout" style={{'--homeland':'url("/assets/'+vista+'.webp")'} as CSSProperties}>
-  <aside>
-   <div className="dialogue-head">
-    <DialoguePortrait key={id+':'+(local?.portrait??'')} id={id} name={local?.name??n.name} localPortrait={local?.portrait}/>
-    <div className="dialogue-id"><span className="eyebrow">{local?.tag??n.title}</span><h2>{local?.name??n.name}</h2></div>
-   </div>
-   {liveReaction&&selected<0&&<span className="eyebrow" data-telemetry-reaction={liveReaction.id} style={{color:'#f6cf7f',marginBottom:4,display:'block'}}>✦ 战后回响 · {liveReaction.eyebrow}</span>}
-   <p className="spoken">“{selected>=0?topics[selected]?.text:(reactionText??greeting)}”</p>
-   {!local&&reply&&<p className="reply">{reply.response}</p>}
+ const visiting=!qs.length&&!local&&!forge;
+ const conversation=<>
    <div className="topic-list">{topics.map((t,i)=><button key={t.title} data-scout-topic={t===scout?'':undefined} className={selected===i?'selected':''} onClick={()=>setTopic(selected===i?null:{title:t.title,greeting})}>{t.title}</button>)}</div>
    {id==='scribe'&&s.town==='greyharbor'&&view.focused&&view.panels.at(-1)?.kind==='dialogue'&&<BellLesson/>}
    <div className="npc-services">
     {storyScene&&<button type="button" className="primary" data-open-story-stage={storyScene.id}
      style={{background:'linear-gradient(135deg,#b58336,#7c5119)',borderColor:'#f0ca7d',color:'#fff7e1',boxShadow:'0 0 14px rgba(245,188,88,.28)'}}
-     onClick={()=>{runtime.closePanel();runtime.openStoryStage(storyScene);}}>✦ 开启剧场对谈</button>}
+     onClick={()=>{runtime.closePanel();runtime.openStoryStage(storyScene);}}>✦ {storyScene.id.startsWith('bond_')||storyScene.id==='town_act5_spark_upgrade'?storyScene.title:'开启剧场对谈'}</button>}
     <PassageAtDesk s={s} host={id}/>
     {destination&&<button className="primary" data-chapter-travel={destination.id} onClick={()=>runtime.followChapter(destination.id)}>前往{content.towns[destination.town].name} · 找{townResidentName(destination.town,destination.host)}</button>}
     {n.shop&&<button onClick={()=>runtime.openPanel('shop',id)}>{id==='smith'?'锻造与装备':'交易'}</button>}
@@ -392,6 +386,17 @@ function Dialogue({id,view}:{id:string;view:UiState}){
     {id==='wanderer'&&<button disabled={!!s.claims.names||!n.sideQuest?.requires.every(v=>s.defeated.includes(v))} onClick={()=>runtime.act(()=>c.claimNames(),'那些名字被留在了册页上。')}>交还寻名册</button>}
    </div>
    <AffinityCard id={id} view={view}/>
+ </>;
+ return <div className="dialogue-layout" data-visiting={visiting||undefined} style={{'--homeland':'url("/assets/'+vista+'.webp")'} as CSSProperties}>
+  <aside>
+   <div className="dialogue-head">
+    <DialoguePortrait key={id+':'+(local?.portrait??'')} id={id} name={local?.name??n.name} localPortrait={local?.portrait}/>
+    <div className="dialogue-id"><span className="eyebrow">{local?.tag??n.title}</span><h2>{local?.name??n.name}</h2></div>
+   </div>
+   {liveReaction&&selected<0&&<span className="eyebrow" data-telemetry-reaction={liveReaction.id} style={{color:'#f6cf7f',marginBottom:4,display:'block'}}>✦ 战后回响 · {liveReaction.eyebrow}</span>}
+   <p className="spoken">“{selected>=0?topics[selected]?.text:(reactionText??greeting)}”</p>
+   {!local&&reply&&<p className="reply">{reply.response}</p>}
+   {!visiting&&conversation}
   </aside>
   <section className="dialogue-quests" data-resident-town={local||forge?s.town:undefined}
     style={local||forge?{'--vista':'url("/assets/'+vista+'.webp")'} as CSSProperties:undefined}>
@@ -400,6 +405,7 @@ function Dialogue({id,view}:{id:string;view:UiState}){
     <button type="button" role="tab" data-dialogue-tab="bounties" className={activeDeskTab==='bounties'?'selected':''} aria-selected={activeDeskTab==='bounties'} onClick={()=>setDeskTab('bounties')}>赏金卷宗</button>
    </nav>}
    {activeDeskTab==='story'?<>
+    {visiting&&conversation}
     <HandOff s={s} host={id}/>
     {local?.service&&<DistrictServicePanel desk={local}/>}
     {forge&&<article className="town-resident-feature" data-forge-specialty={forge.kind}>
@@ -411,7 +417,6 @@ function Dialogue({id,view}:{id:string;view:UiState}){
     {qs.map(q=><QuestCard key={q.id} id={q.id} host={id} view={view}/>)}
     {!view.training&&<TownKeepsake key={id} npc={id}/>}
     {liveBranches.map(b=><button className="story-choice" key={b.id} onClick={()=>runtime.act(()=>c.replyToNPC(id,b.id))}>{b.label}</button>)}
-    {!qs.length&&!forge&&!local&&!storyScene&&<p className="muted">这里的故事会随着旅途变化。</p>}
    </>:<>
     <ResidentOrders s={s} desk={id}/>
     {nightWord&&<article className="campaign-word" data-night-witness={nightWord.lord.army}>

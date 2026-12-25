@@ -1,6 +1,6 @@
 import {yieldHop} from '../ai/companySignal';
 import {armyFrame,armyRig,armyWeight,sealFrame} from './nightRig';
-import {strideWeight,transferWeight} from './stride';
+import {GroundFootwork,strideWeight,transferWeight} from './stride';
 import {foeImpactRead,receivedImpact} from './foeImpactRead';
 import {regionalFrame} from './regionalFrames';
 import {graphGesture} from './graphGesture';
@@ -31,8 +31,8 @@ import {skyBreakAirBody} from './skyBreakBody';
 import {SwordSkyBreakLandingLink} from './skyBreakLandingLink';
 import { frostStepLanding, IceMirrorBody, mageClip, MAGE_HEIGHT, samplePaintedMage, sparkChainLinked, type FrostStepLanding } from './mageRig';
 import { sampleTownSword } from './townSword';
-import {EMPTY_GUARDIAN,VAULT_ACTORS,VAULT_BOSS_POSES,VAULT_ENEMY_ROLES,VAULT_MOVEMENT,emptyGuardianFrame,professionPoseMotion,vaultFrame} from './vaultArt';
-import {paintedFacing,professionContactFrames,skillVaultFrame} from './skillVaultArt';
+import {EMPTY_GUARDIAN,VAULT_ACTORS,VAULT_BOSS_POSES,VAULT_ENEMY_ROLES,VAULT_MOVEMENT,emptyGuardianFrame,professionPoseMotion,professionPushOff,vaultFrame} from './vaultArt';
+import {paintedFacing,professionContactFrames,professionTurn,skillVaultFrame} from './skillVaultArt';
 import {WAVE_ENTER_SECONDS} from '../combat/encounterFlow';
 
 const clamp = (v:number, min=0, max=1) => Math.max(min,Math.min(max,v));
@@ -54,6 +54,8 @@ const groundBody:Record<string, readonly [number,number,number]>={
   paladin_normal_5:[-.057,.076,.042],paladin_normal_6:[-.082,.124,.081],
   elementalist_normal_1:[-.037,.043,.018],elementalist_normal_2:[.036,-.049,.023],
   elementalist_normal_3:[.042,-.033,.022],elementalist_normal_4:[-.049,.065,.031],
+  mage_spark:[-.046,.058,.024],mage_twin:[.042,-.049,.026],mage_orb:[-.081,.079,.048],
+  sword_lunge:[-.072,.113,.051],sword_pivot:[.085,-.069,.048],
   ground_1:[-.075,.055,.047],ground_2:[.082,-.067,.045],ground_3:[-.052,.044,.081],
   ground_4:[.094,-.093,.058],ground_5:[-.093,.083,.052],ground_6:[-.134,.102,.085],
 };
@@ -150,6 +152,7 @@ export class ActorView{
   private runDirectionX=0;
   private runDirectionY=0;
   private runBlend=0;
+  private readonly footwork?:GroundFootwork;
   private paintedTilt=0;
   private paintedFlex=1;
   private previousX:number;
@@ -157,6 +160,8 @@ export class ActorView{
   private hit?:{age:number;dir:number;feel:HitFeel;body?:boolean;reel?:boolean;read:ReturnType<typeof receivedImpact>};
   private playerRecoil=0;
   private playerRecoilHeavy=false;
+  private recoilMove='';
+  private recoilTime=0;
   private tucked=false;
   private visualClock=0;
   private outline?:Phaser.GameObjects.Sprite[];
@@ -178,6 +183,7 @@ export class ActorView{
 
   constructor(private readonly scene:Phaser.Scene,state:ActorViewState){
     this.uid=state.uid;this.previousX=state.x;this.previousY=state.y;
+    if(state.team==='player')this.footwork=new GroundFootwork(state.dir);
     const role=state.team==='player'?(state.classId==='mage'?'mage':'hero_sword'):nativeFoe(state);
     const illustrated=this.illustratedFrame(state,0);
     const key=illustrated?.key??(role?rigSheets[role].idle.key:'motion:'+monsterId(state));
@@ -265,6 +271,8 @@ export class ActorView{
         if(directMelee){
           this.playerRecoil=e.heavy||e.data?.link||e.data?.crit||e.data?.earnedBreak?0.105:0.082;
           this.playerRecoilHeavy=!!(e.heavy||e.data?.link||e.data?.crit||e.data?.earnedBreak);
+          this.recoilMove=a.action?.id??'';
+          this.recoilTime=a.action?.elapsed??0;
         }
       }
     }
@@ -272,7 +280,16 @@ export class ActorView{
     const contact=!!impact&&impactAge<3/60;
     if(impact)impact.age+=safeDt;
     if(impact&&impact.age>.18)this.hit=undefined;
-    if(this.playerRecoil>0)this.playerRecoil=Math.max(0,this.playerRecoil-safeDt);
+    if(this.playerRecoil>0){
+      // Keep the striking shoulder and weapon together through hitstop.
+      // Discard the previous shoulder impulse when a new attack takes over.
+      const live=a.action;
+      if(live&&this.recoilMove){
+        if(live.id!==this.recoilMove||live.elapsed<this.recoilTime)this.playerRecoil=0;
+        else this.playerRecoil=Math.max(0,this.playerRecoil-(live.elapsed-this.recoilTime));
+        this.recoilTime=live.elapsed;
+      }else this.playerRecoil=Math.max(0,this.playerRecoil-safeDt);
+    }
 
     // An escaped soldier has left the fight already; its presentation runs
     // a brief retreat rather than displaying a defeated corpse or loot.
@@ -365,7 +382,26 @@ export class ActorView{
         this.clip='v3_'+v3.sheet.id;m=painted(v3,original.layout[4]*original.scale);
       }else m=original;
     }
-    const dir=paintedFacing(a),mirror=dir*m.facing<0,sign=mirror?-1:1;
+    const art=a.action&&a.team==='player'?lessonSource(a.action.id):undefined;
+    const stroke=art&&!a.dead&&a.z<=.5&&a.action?.shieldStroke!=='fist'?groundBody[art]:undefined;
+    const foot=this.footwork?.sample(a,!!stroke&&art!=='assassin_backstab');
+    const turning=a.team==='player'&&!a.action&&a.pose==='turn'&&!a.dead&&a.z<=.5;
+    if(foot){
+      const brace=foot.step==='brace';
+      if(a.profession){
+        const cel=brace?professionTurn(a.profession):professionPushOff(a.profession,foot.t>.65);
+        if(this.scene.textures?.exists(cel.key))m=cel;
+      }else{
+        const mage=a.classId==='mage';
+        const sheet=rigSheets[mage?'mage':'hero_sword'].turn;
+        const index=brace?1:mage?2:foot.t>.65?3:2;
+        m=painted({sheet,index,physicalZ:false},mage?MAGE_HEIGHT:SWORD_HEIGHT);
+      }
+    }else if(turning&&a.profession&&!(a.statuses.shieldAway>0)&&a.poseTime<.047){
+      const cel=professionTurn(a.profession);
+      if(this.scene.textures?.exists(cel.key))m=cel;
+    }
+    const dir=foot?.dir??paintedFacing(a),mirror=dir*m.facing<0,sign=mirror?-1:1;
     const [w,h]=m.layout,[ax,ay]=m.origin,k=m.scale;
     const display=resolveDisplayFrame(this.scene,m.key,m.frame);
     if(this.sprite.texture.key!==display.key)this.sprite.setTexture(display.key,display.frame);
@@ -402,27 +438,18 @@ export class ActorView{
     this.sprite.setAlpha(a.statuses.fled?Math.max(0,1-flee/.38):actorBodyOpacity(a,entry,!!illustrated&&a.statuses.stealth>0));
     const weak=this.scene.registry.get('ash:reducedFlash')===true;
     let sx=1,sy=1,turn=0,jiggle=0,jiggleY=0;
-    const art=a.action&&a.team==='player'?lessonSource(a.action.id):undefined;
-    const stroke=art&&!a.dead&&a.action?.shieldStroke!=='fist'?groundBody[art]:undefined;
-    if(stroke&&a.action&&motion){
+    if(stroke&&a.action){
       const act=a.action;
-      const weight=transferWeight(act.elapsed,act.startup,act.active,act.recovery,stroke,art==='priest_normal_4');
-      turn=weight.turn*act.dir;
-      sx+=weight.press*.76;sy-=weight.press;
-      if(art?.endsWith('_run_1')||a.profession==='assassin')jiggle+=weight.reach*act.dir*3;
-    }else if(stroke&&a.action){
-      const act=a.action,[lean,cut,weight]=stroke;
-      if(act.phase==='startup'){
-        const draw=clamp(act.elapsed/Math.max(.001,act.startup));
-        turn=lean*(.28+.72*Math.sin(draw*Math.PI/2))*act.dir;
-      }else if(act.phase==='active'){
-        const t=clamp((act.elapsed-act.startup)/Math.max(.001,act.active));
-        const press=1-.45*t;
-        sx=1+weight*press;sy=1-weight*press;turn=cut*act.dir*press;
-      }else{
-        const t=clamp((act.elapsed-act.startup-act.active)/Math.max(.001,act.recovery));
-        turn=cut*act.dir*(1-t)*(.55-.66*Math.sin(Math.PI*t));
-      }
+      const weight=transferWeight(act.elapsed,act.startup,act.active,act.recovery,stroke,art==='priest_normal_4',
+        !a.profession&&a.classId==='swordsman');
+      // On a staff release the painted emitter must meet the physical
+      // projectile. Kick the shoulder back only after it has left the hand.
+      const staff=a.classId==='mage';
+      const amount=staff?clamp((Math.abs(act.elapsed-act.startup)-1/60)*35):1;
+      turn=weight.turn*act.dir*amount;
+      sx+=weight.press*.76*amount;sy-=weight.press*amount;
+      const drive=staff?0:art?.endsWith('_run_1')||a.profession==='assassin'?3:2;
+      jiggle+=weight.reach*act.dir*drive*amount;
     }
     const armyPaint=illustrated?.key.startsWith('actor:night-')||illustrated?.key.startsWith('actor:officer-');
     if(armyPaint){
@@ -475,6 +502,17 @@ export class ActorView{
       turn=this.paintedTilt;
       sy=this.paintedFlex;
       sx=1+(1-sy)*.5;
+    }
+    if(foot||turning){
+      const t=foot?.t??clamp(a.poseTime/.095);
+      // Brake over a bent knee, then pass the hips beyond the support
+      // boot. The original step length is entirely simulation-driven.
+      const load=Math.sin(Math.PI*t),mass=a.profession==='guardian'||a.profession==='priest'?1.24:1;
+      const unwind=foot?.step==='brace'?1-t:0;
+      turn=dir*(.048*load-.04*unwind);
+      sx=1+mass*(.024*load-.047*unwind);
+      sy=1-mass*(.038*load+.025*unwind);
+      jiggle=-dir*mass*(1.8*load+2*unwind);
     }
     if(a.team==='player'&&!a.dead){
       if(this.playerRecoil>0){

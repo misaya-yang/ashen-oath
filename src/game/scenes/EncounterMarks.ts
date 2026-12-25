@@ -1,5 +1,5 @@
 import {shortRitualCue} from '../../shared/battlePrompts';
-import {GroundEtching} from '../vfx/GroundEtching';
+import {cinders,GroundEtching} from '../vfx/GroundEtching';
 import {fracture,judgment,portcullis,terrain} from '../vfx/BossTerrain';
 import {bossDyes,brush,point} from '../vfx/BossBrush';
 import {bank,halo,snare,surf,volatileCore,volley} from '../vfx/FieldInk';
@@ -40,12 +40,21 @@ function bars(g:Ink,m:FieldMark,color:number,t:number,detailed:boolean,viewX:num
     else{
       bank(g,left,right,y+d*ry,-d*ry,false,color,0xdeffff,heat,wash);
       const lip=x+d*rx;
-      if(lip>=left&&lip<=right)bank(g,y-ry,y+ry,lip,-d*27,true,color,0xdeffff,heat,wash);
+      if(lip>=left&&lip<=right){
+        // A frost bank turns inwards at its end rather than joining the
+        // two long shores into a solid rectangle.
+        const turn=Math.min(27,rx*.31);
+        cinders(g,lip,y-ry,0,2*ry,d*turn,color,0xdeffff,heat,wash);
+        g.lineStyle(1.8,0xdeffff,heat).lineBetween(lip-d*turn*.33,y+ry*.24,lip,y)
+          .lineBetween(lip,y,lip-d*turn*.33,y-ry*.24);
+      }
     }
   }
-  if(!detailed&&m.kind==='frost')for(let px=left+6;px<right-18;px+=26){
-    const v=Math.sin(t*4+px*.073)*3.6;
-    g.lineStyle(1.5,color,.76).lineBetween(px-4,y-14+v,px+13,y+14+v);
+  if(!detailed&&m.kind==='frost')for(let px=Math.ceil((left+8)/35)*35;px<right-18;px+=35){
+    const py=y+ry*Math.sin(px*.43)*.38,tilt=14*Math.cos(px*.118);
+    const h=(m.live?34:12*m.progress+5)*(1+.39*Math.sin(px*.61));
+    g.lineStyle(2.3,color,.86).lineBetween(px,py,px+tilt,py-h);
+    g.lineStyle(1.3,0xd4ffff,.72).lineBetween(px+4,py+2,px+tilt*.55,py-h*.57);
   }
 }
 function seal(g:Ink,l:Ink,m:FieldMark,t:number,soft:boolean,detailed:boolean,viewX:number,wash?:GroundEtching){

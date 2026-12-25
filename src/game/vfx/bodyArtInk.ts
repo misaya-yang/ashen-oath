@@ -15,10 +15,9 @@ export function drawBodyArt(g:Phaser.GameObjects.Graphics,frame:CombatSnapshot,s
   const p=frame.player,a=p.action;
   if(!a||!isBodyInkAction(a))return;
   const s=p.statuses,d=p.dir,x=p.x,y=p.y-p.z,H=sockets?.hand??{x:x+d*32,y:y-57},tip=sockets?.tip;
-  const soft=settings.reducedFlash||!settings.effects;
   const color=({guardian:0xffd266,paladin:0xffbc69,priest:0xff8055,assassin:0xc193ff,elementalist:0x66f6ff,
     mage:0x98bdff,swordsman:0xff8a7a})[p.profession??p.classId??'swordsman'];
-  const alpha=soft?.57:1;
+  const alpha=!settings.effects?.57:settings.reducedFlash?.78:1;
   const ray=(u:number,v:number,X:number,Y:number,w:number,c:number,f:number)=>{
     g.lineStyle(w*3,c,f*.16*alpha).lineBetween(u,v,X,Y);
     g.lineStyle(w,c,f*alpha).lineBetween(u,v,X,Y);
@@ -66,6 +65,18 @@ export function drawBodyArt(g:Phaser.GameObjects.Graphics,frame:CombatSnapshot,s
     // Each orbit is one pending bolt. Remove it at launch, not on contact.
     const spent=a.elapsed<.05?0:1+(s.swingIndex??0);
     const colors=[0xff9853,0x87eaff,0xc7a0ff];
+    if(settings.effects&&a.style==='seeking-stars'&&spent&&s.bodyBeat>0){
+      // The first beat fans out, the second folds inward, the piercing third snaps straight.
+      const beat=Math.min(1,s.bodyBeat/.075),tint=colors[spent-1];
+      const tip=sockets?.emit??H;
+      for(let j=-1;j<=1;j++){
+        const spread=j*(spent===1?26:spent===2?-19:4);
+        const X=tip.x+d*(3-spent)*4,Y=tip.y+(spent===2?j*23:0);
+        const length=(spent===3?68:39)*(1.24-.45*beat);
+        ray(X,Y,X+d*length,Y+spread,5-Math.abs(j)*1.7,tint,beat);
+        ray(X,Y,X+d*length*.88,Y+spread*.86,1.7,0xfff8e0,beat);
+      }
+    }
     for(let i=spent;i<3;i++){
       const lane=a.style==='element-lanes',u=i*tau/3+a.elapsed*7.5;
       const U=lane?H.x+d*(15+i*9):H.x+Math.cos(u)*34,V=lane?H.y-20+i*15:H.y+Math.sin(u)*28;
@@ -76,6 +87,12 @@ export function drawBodyArt(g:Phaser.GameObjects.Graphics,frame:CombatSnapshot,s
         ray(U-d*5,V+4,U+d*8,V,1.6,color,.91);
         ray(U+d*8,V,U-d*5,V-4,1.6,color,.91);
       }else{
+        if(settings.effects&&a.style==='seeking-stars'){
+          const last=u-.86;
+          ray(H.x+Math.cos(last)*34,H.y+Math.sin(last)*28,U,V,2.4,color,.85);
+          ray(U-8,V,U+8,V,1.5,0xfff9ef,.95);
+          ray(U,V-10,U,V+10,1.5,0xfff9ef,.95);
+        }
         g.fillStyle(color,.3*alpha).fillCircle(U,V,9);
         g.fillStyle(color,alpha).fillCircle(U,V,5).fillStyle(0xfff7eb,alpha).fillCircle(U,V,2);
       }

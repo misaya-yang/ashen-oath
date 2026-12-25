@@ -327,3 +327,49 @@
  .native-skillbook .manual[data-workbench] .manual-hero{padding:6px 8px 12px;align-items:flex-start}
  .native-skillbook .manual[data-workbench] .manual-paint{height:120px;width:100%}
 }
+
+/* Keep the decision and its actual destination together on the first page. */
+.manual .manual-focus .learn-guide{
+ margin:6px 0 10px;padding:3px 0 3px 10px;border-left:2px solid var(--metal);color:#f2d195;
+ background:linear-gradient(90deg,#c99a4015,transparent);font:14px/1.45 system-ui,sans-serif
+}
+.manual .manual-focus .equip-keys{scroll-margin-block:18px}
+.manual .manual-focus .equip-keys:focus-visible{outline:1px solid #cba865;outline-offset:5px}
+.manual .manual-focus .equip-keys>small{display:block;color:#a2e5d5;font:14px/1.4 system-ui,sans-serif}
+.manual .manual-focus .equip-keys>div{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.manual .manual-focus .equip-keys .equip-quick{grid-template-columns:auto repeat(4,minmax(0,1fr));align-items:center}
+.manual .equip-quick b{font:13px/1.35 Ashen,serif;color:var(--metal)}
+.manual .manual-focus .equip-keys button{
+ background:linear-gradient(transparent,#dab57911);border-bottom:1px solid #ae8a57;min-height:44px
+}
+.manual .manual-focus .equip-keys button:is(:hover,:focus-visible):enabled{
+ color:#ffe5ac;border-color:#fcdfae;background:linear-gradient(0deg,#c4934738,transparent)
+}
+.manual .manual-focus .equip-keys button:disabled{background:linear-gradient(0deg,#3974634d,transparent);border-color:#8dcfbb}
+.manual .manual-focus [data-awake] .equip-keys button{grid-column:1/-1;display:flex;gap:8px}
+.manual .manual-list .skill-card[data-learnable] div span {color:#9ce6c9}
+.manual .manual-list nav.filters{justify-content:space-between;gap:3px 7px}
+.manual .workbench-filter select{border-width:0 0 1px;min-height:31px;color:#f2ddb1;background:#171719}
+.manual .workbench-side .side-more{margin-left:auto;color:#b6e9d8;background:none;border:0;border-bottom:1px solid #b6e9d873}
+.manual .book-stage-note{display:block;color:#e1c391;font:12px/1.5 system-ui,sans-serif;margin-top:5px}
+.manual .manual-empty{padding-top:24%;text-align:center;color:#e7d3b1}
+@media(min-width:900px) and (pointer:fine){
+ .manual .manual-focus:has(.skill-pages) .skill-seal{width:92px}
+ .manual .manual-focus:has(.skill-pages) .manual-title h3{font-size:28px}
+ .manual .manual-focus:has(.skill-pages) p{margin:7px 0}
+ .manual .manual-focus:has(.skill-pages) .detail-stats{margin:9px 0;padding-block:6px}
+ .manual .manual-focus .skill-pages-nav{margin-top:5px}
+ .manual .manual-list .skill-card div span{margin:0}
+}
+@media(pointer:coarse){
+ .manual .workbench-side>button,.manual .workbench-filter select,
+ .manual .manual-list nav.filters button,.manual .lesson-schools button,.manual .skill-pages-nav button{min-height:44px}
+}
+@media(max-width:690px) {
+ .native-skillbook .manual .manual-list nav.filters{
+  display:grid;grid-template-columns:repeat(3,1fr);column-gap:6px
+ }
+ .native-skillbook .manual .manual-list nav.filters button{min-height:44px;text-align:center;font-size:15px}
+ .native-skillbook .manual .manual-list nav.filters button[aria-pressed=true]{background:linear-gradient(transparent,#d3a4411e)}
+ .native-skillbook .manual .workbench-filter select{min-height:44px;font-size:16px}
+}

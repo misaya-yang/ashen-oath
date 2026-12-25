@@ -130,6 +130,8 @@ const movementFrames=movementSizes.map(([content,displayed,anchorY],frame):Frame
     facing:1,hand,tip,emit:tip};
 });
 const movementFrame=(row:number,hero:number)=>movementFrames[row*5+hero];
+export const professionPushOff=(job:ProfessionId,reach:boolean)=>
+  movementFrame(reach?movementRows.reach:movementRows.support,heroes[job]);
 
 export const vaultRunCell=(phase:number)=>Math.floor((phase%1)*4);
 const specialistFrames:readonly {content:number;display:number;hand:Point;tip:Point}[]=[

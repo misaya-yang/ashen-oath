@@ -85,3 +85,25 @@
  body:has(#stage[data-touch-play]) .portrait-battle .portrait-foe{margin-top:4px;padding:3px 0}
  body:has(#stage[data-touch-play]) .portrait-battle .portrait-pair{margin-top:3px}
 }
+
+/* Mission actions have a screen-space target in the same ledger as the
+   objective. Never squeeze desktop controls into the portrait camera crop. */
+.portrait-mission-exit{position:fixed;z-index:6;right:12px;bottom:75dvh}
+.portrait-mission-exit button{
+ min-height:44px;padding-inline:10px;border:none;border-radius:0;border-bottom:1px solid #d4ac6b;
+ background:linear-gradient(100deg,#100f14,#31251e);font:14px Ashen,serif;color:#f5d298
+}
+@media(pointer:coarse) and (orientation:portrait){
+ body:has(.portrait-mission-exit) .portrait-foe{padding-right:156px}
+ .v6-touch .v6-actions button,.v6-touch .v6-drawer-toggle,.v6-touch .v6-stick{
+  border-color:#b993609e;background:radial-gradient(ellipse at top,#4a3b2f,#17151a 88%);box-shadow:inset 0 0 0 3px #0e0d10,0 3px 6px #0005
+ }
+ .v6-touch .v6-actions button{border-radius:50%}
+ .v6-touch .v6-actions .v6-attack{
+  color:#ffeac2;background:radial-gradient(ellipse at top,#925334,#38221a 86%);border-color:#f9c179;grid-column:2
+ }
+ .v6-touch .v6-actions button:active{box-shadow:inset 0 0 14px #f1b761a1;border-color:#ffe7b9}
+}
+@media(pointer:coarse) and (orientation:portrait) and (min-height:736px) and (max-aspect-ratio:2/3){
+ body:not(:has(.v6-turn-tip)) .portrait-battle{padding-top:max(28px,env(safe-area-inset-top));padding-bottom:3px}
+}

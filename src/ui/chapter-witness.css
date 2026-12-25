@@ -21,3 +21,28 @@
 }
 .vault-epilogue{display:block;max-width:27em;line-height:1.55;color:#ead3a3;text-wrap:balance}
 .results-screen:has(.vault-epilogue) .result-intro h1{font-size:34px;letter-spacing:.05em}
+
+/* Reserve room for the actual grade instead of placing an absolute stamp
+   over a long chapter title. A full post-run inventory scrolls separately. */
+.ui-root .results-screen .result-intro{
+ min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#886442 transparent;padding-right:16px
+}
+.ui-root .results-screen[data-spoils] .result-intro>.result-grade,
+.ui-root .results-screen .result-intro>.result-grade{
+ position:relative;inset:auto;display:flex;align-items:center;gap:20px;
+ font:italic 500 64px/1.1 Georgia,Ashen,serif;letter-spacing:2px;margin:10px 0;
+ color:#ffdd9d;text-shadow:0 0 24px #ee893144;transform-origin:left center
+}
+.ui-root .results-screen .result-intro>.result-grade:not([data-outcome=victory]){
+ font:32px/1.4 Ashen,serif;color:#f1c1a0;letter-spacing:.16em
+}
+.ui-root .results-screen .result-grade::after{
+ content:'';height:1px;flex:1;background:linear-gradient(90deg,#edc67888,transparent)
+}
+.results-screen .result-detail .reward-grid{
+ padding:8px 0 10px;background:linear-gradient(105deg,#ac77231c,transparent 90%)
+}
+.results-screen .reward-grid>div {padding-left:10px;border-left:1px solid #c7a46f70}
+.results-screen .reward-grid small,.results-screen .result-detail .result-stats span{color:#d7c8b0}
+.results-screen .result-detail .reward-grid span{color:#bcae9a;font-size:12px}
+@media(prefers-reduced-motion:reduce){.results-screen .result-grade{animation:none}}
