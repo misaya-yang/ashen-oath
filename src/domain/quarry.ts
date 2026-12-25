@@ -21,16 +21,18 @@ export const quarryLines:Record<CrossingSlug,readonly [Stat,Stat]>={
 // Record the actual slot of this chief's single drop, before the new stamp
 // can be granted. The opportunity survives overflow or automatic salvage.
 const receipt=(slot:GearSlot)=>'quarry.'+slot;
-// Only a solved phase-two mechanic earns a catch-up tier. Ordinary poise
-// breaks and executions never issue it, and it cannot pay materials.
+// The forge uses a solved phase-two mechanic even without the local stamp.
+// Only a stamped run below the two-order cap also receives a quarry tier.
 export function readQuarryBreak(s:CampaignState,event:CombatEvent){
   const r=s.run;
   if(s.route!=='dungeon'||!r||r.room!=='chief'||r.difficulty!=='challenge'||!r.events.forgeHunt||
-    !hasForgeMark(s,r.dungeon)||r.events.quarryBreak||!s.claims['first:'+r.dungeon])return false;
+    r.events.soulBreak||r.events.quarryBreak||!s.claims['first:'+r.dungeon])return false;
   if(event.type!=='message'||event.kind!=='ritual-break'||event.actorId!=='chief/chief'||
     event.moveId!==r.dungeon+'-rite'||r.slain.chief?.includes('chief/chief'))return false;
   const site=crossing(r.dungeon);
-  if(!site||huntWins(site,r)>=2)return false;
+  if(!site)return false;
+  r.events.soulBreak=true;
+  if(!hasForgeMark(s,r.dungeon)||huntWins(site,r)>=2)return false;
   r.events.quarryBreak=true;
   return true;
 }

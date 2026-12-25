@@ -32,7 +32,8 @@ READ = """() => {
    player:[a.x,a.y,a.dir,a.hp,a.maxHp,a.flasks,a.z], move:a.action?.id, cd:a.cooldowns, opening:f.encounter?.nextIn,
    enemies:f.enemies.filter(e=>!e.dead&&!e.statuses.anchor).map(e=>[e.x,e.y,e.hp,e.phase,e.action?.phase,
      e.action?.startup-e.action?.elapsed,e.action?.parryable,e.forgeOrder,e.boss,e.action?.id,e.poise]),
-   zones:f.zones.filter(z=>z.kind.startsWith('ritual')).map(z=>[z.x,z.y,z.radius,z.kind,z.delay,z.safe]),
+   zones:f.zones.filter(z=>z.kind.startsWith('ritual')).map(z=>[z.x,z.y,z.radius,z.kind,z.delay,z.safe,z.sourceMove]),
+   soul:f.forgeSoul,
    bar:Object.fromEntries(Array.from(document.querySelectorAll('[data-combat-skill]'),b=>[b.dataset.combatSlot,b.dataset.combatSkill]))};
 }"""
 KEYS = 'UIOPG1234Y'
@@ -125,14 +126,24 @@ def cold_hud(browser, url, profile, folder):
                 .filter(i=>i.getBoundingClientRect().width>0);
               const missing = imgs => imgs.filter(i=>!i.complete||!i.naturalWidth).length;
               const sample = window.artTiming = {frames:0, missing:0};
+              window.addEventListener('click', e=>{
+                if(e.target.closest('#continueGame'))sample.click=performance.now();
+              },true);
               function measure(){
                 if (!sample.roster){
                   const row=read('.hall-row img');
-                  if(row.length) sample.roster={count:row.length, missing:missing(row)};
+                  if(row.length) sample.roster={count:row.length, missing:missing(row),ms:Math.round(performance.now())};
                 }
                 const a=read('.level-medallion img,.portrait-pair img,.flask-slot img,.hot-slot img');
                 if(a.length>2){
-                  if(!sample.frames) sample.first={count:a.length, missing:missing(a)};
+                  if(!sample.frames) {
+                    sample.first={count:a.length, missing:missing(a)};
+                    sample.hudMs=Math.round(performance.now());
+                  }
+                  if(!sample.sceneMs && window.__ASHEN__?.snapshot().scene==='Dungeon' &&
+                     document.querySelector('#phaser-game canvas') && !document.querySelector('[data-scene-transfer]')){
+                    sample.sceneMs=Math.round(performance.now()-sample.click);
+                  }
                   sample.missing=Math.max(sample.missing,missing(a));
                   sample.frames++;
                 }
@@ -142,7 +153,7 @@ def cold_hud(browser, url, profile, folder):
             })()""")
             page.goto(url, wait_until='domcontentloaded')
             page.locator('#continueGame').click()
-            page.wait_for_function("()=>window.artTiming.frames>=15")
+            page.wait_for_function("()=>window.artTiming.frames>=15 && window.artTiming.sceneMs>0")
             page.screenshot(path=folder/(name+'.jpg'), quality=90)
             sample = page.evaluate("""async () => {
               const a=Array.from(document.querySelectorAll('.hot-slot img'));
@@ -150,7 +161,10 @@ def cold_hud(browser, url, profile, folder):
               await Promise.all(sources.map(s=>{
                 const img=new Image();img.src=s.slice(5,-2);return img.decode();
               }));
-              return {...window.artTiming, backgrounds:sources.length, packs:performance.getEntriesByType('resource')
+              const delivered=performance.getEntriesByType('resource').filter(r=>r.name.startsWith('http'));
+              return {...window.artTiming, backgrounds:sources.length,
+                sheets:delivered.filter(r=>r.name.endsWith('.bin')).map(r=>r.name.split('/').pop()),
+                packs:delivered
                 .map(r=>r.name.split('/').pop()).filter(n=>/^(swordsman|mage|assassin|guardian|priest|elementalist|paladin)-.+[.]js$/.test(n))};
             }""")
             print(job, name, sample, flush=True)
@@ -159,6 +173,7 @@ def cold_hud(browser, url, profile, folder):
             assert sample['roster']['count']==7 and not sample['roster']['missing'], sample
             assert sample['first']['count']==(7 if phone else 13) and not sample['missing'], sample
             assert len(sample['packs'])==1 and sample['packs'][0].startswith(job+'-'),sample
+            assert sample['sheets'] and len(set(sample['sheets']))==len(sample['sheets']),sample
 
 
 def play(browser, url, profile, folder, assault):
@@ -172,7 +187,7 @@ def play(browser, url, profile, folder, assault):
     folder.mkdir()
     record = dict(hero=job, area=slug, branch=branch, difficulty=data['difficulty'],assault=assault,
                   heat=run.get('vowHeat',0),rooms=[], shots=[], errors=[])
-    moves, frames, attacks, held = set(), set(), set(), set()
+    moves, frames, attacks, held, trials = set(), set(), set(), set(), set()
     with browser.new_context(viewport=dict(width=1280, height=720)) as ctx:
         ctx.add_init_script("localStorage.setItem('ashen_oath_v2',"+json.dumps(json.dumps(saved))+")")
         page = ctx.new_page()
@@ -218,6 +233,10 @@ def play(browser, url, profile, folder, assault):
                     page.wait_for_timeout(1200)
                     record['receipt'] = page.evaluate("window.__ASHEN__.snapshot().campaign.result")
                     record['events'] = page.evaluate("window.__ASHEN__.snapshot().campaign.run.events")
+                    if page.locator('[data-soul-gain]').count():
+                        summary = page.locator('[data-soul-gain]')
+                        record['sand'] = int(summary.get_attribute('data-soul-gain'))
+                        record['bank'] = int(summary.get_attribute('data-soul-bank'))
                     shot('result')
                     if page.locator('[data-flip-card="0"]').count():
                         page.locator('[data-flip-card="0"]').click()
@@ -259,6 +278,9 @@ def play(browser, url, profile, folder, assault):
                         record['atBoss'] = f['player'][3:6]
                 if f.get('move'):
                     moves.add(f['move'])
+                if f.get('soul') and f['soul'].get('pulse'):
+                    record['soul']=f['soul']['id']
+                    shot('soul')
                 if f['enemies']:
                     if room.get('chief'):
                         sprite = page.evaluate("window.__ASHEN__.art().find(a=>a.uid.endsWith('/chief'))?.sprite")
@@ -270,6 +292,12 @@ def play(browser, url, profile, folder, assault):
                             attacks.add(foe[9])
                             if '-pressure' in foe[9] or '-outreach' in foe[9]:
                                 shot('counter')
+                        for zone in f['zones']:
+                            source=zone[6] or ''
+                            if '-blaze-' in source:
+                                trials.add(source)
+                                if 0 < zone[4] < .84:
+                                    shot('trial-'+source.split('-blaze-')[-1])
                         if f['zones'] and foe[3]==2:
                             shot('ritual')
                         elif foe[3]==2:
@@ -300,12 +328,15 @@ def play(browser, url, profile, folder, assault):
                 assert record['receipt']['visited']==len(record['rooms'])
                 if data['difficulty']=='challenge':
                     assert record.get('tempered'), 'expected a paid rematch upgrade'
+                    assert record.get('sand') in (2,3) and record['sand']==record['bank'],record
+            else:
+                assert not record.get('sand'), 'no currency after a defeat'
             assert not record['errors'],record['errors']
         except Exception:
             shot('stopped')
             raise
         finally:
-            record.update(moves=sorted(moves),bossFrames=sorted(frames),bossMoves=sorted(attacks))
+            record.update(moves=sorted(moves),bossFrames=sorted(frames),bossMoves=sorted(attacks),trials=sorted(trials))
             (folder/'run.json').write_text(json.dumps(record,ensure_ascii=False,indent=2))
     print(profile.stem,record['receipt']['reason'],record['receipt']['seconds'],flush=True)
 

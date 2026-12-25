@@ -1,5 +1,9 @@
 # 2.0 资源与生产说明
 
+## V7.5 · 首屏字体
+
+Ashen Serif 由本地 `assets/ashen-serif.woff` 分为 12 个 WOFF2，见[字体授权和复跑步骤](../LICENSES/README.md)。`src/ui/ashen-fonts.css` 按字符范围选择字库。默认新角色名册使用的 `ashen-hall.woff2` 为 38,448 B，选其他职业、读取房名或转场时按需加载对应分包。12 个分包共 723,756 B，覆盖原有 1,584 个码点，保留 821,088 B 的原 WOFF 供不支持 WOFF2 或分包载入失败时回退。超出原字集的文字仍沿用原有系统字体栈。
+
 ## V7.4 炉纹守将和战斗图标
 
 - 内置 OpenAI ImageGen 按本项目设定绘制六张独立透明动作表。每张 1280 × 960，4 列 3 行，共 72 格。逐格整理轮廓与挂点，按动作进度、实际移动和阶段状态选帧。来源、生成提示和许可见[金琥与迟枢](../LICENSES/ashen-v74-a.md)、[锈桅与寒翎](../LICENSES/ashen-v74-b.md)、[烫印与迟幕](../LICENSES/ashen-v74-c.md)。[实机出手序列](playtest/v7/V7.4/boss-final.webp)来自游戏画面。

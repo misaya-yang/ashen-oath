@@ -6,6 +6,12 @@ Choose from seven fighting styles in this Chinese-language, side-scrolling actio
 
 [Play online · 在线试玩 (Cloudflare Pages)](https://ashen-oath-ae3.pages.dev/)
 
+## V7.5 · 炉魂再锻
+
+在地图的炉纹远征里点「六地炉魂」，能对照每一地的招式效果和还缺多少魂砂。重复通关攒够 6 份后，回城按 B 打开「炉魂再锻」。可以把炉魂刻进已经强化过的装备，再给不同战装谱指定主魂。挑战 16 烬及以上的蜂场、钟楼和船坞会出现新的破招时机。
+
+[本版实机记录](design/playtest/v7/V7.5/REPORT.md) · [交接与复核](docs/v7/HANDOFF-v7.md)
+
 ## V7.4 · 六地守将与炉心余温
 
 六地炉纹远征的守将有了各自的身体和招式动作。持当地炉印回到挑战难度，留意首波追令和守将二阶段的破解时机。通关后可以用炉心余温改善战利品，也能把这次机会留给背包里同部位的旧装备。离开结算前记得选好。

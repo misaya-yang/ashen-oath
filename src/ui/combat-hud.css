@@ -121,6 +121,16 @@
 .hud[data-battle] .player-vitals {width:234px;padding-top:4px}
 .hud[data-battle] .vital-label {margin:0 11px 4px 8px}
 .hud[data-battle] .vital-label strong {font-size:16px}
+:is(.hud[data-battle],.portrait-battle) .forge-soul-status {
+ display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap;
+ color:#f6d99e;font:600 11px/1.3 system-ui,sans-serif;
+ text-shadow:0 1px 2px #090705; font-variant-numeric:tabular-nums;
+}
+:is(.hud[data-battle],.portrait-battle) .forge-soul-status b {font:700 10px Georgia,serif}
+:is(.hud[data-battle],.portrait-battle) .forge-soul-status[data-state=cooldown] {color:#cdbba1}
+:is(.hud[data-battle],.portrait-battle) .forge-soul-status:is([data-state=ready],[data-state=fired]) {
+ color:#fff1c3;text-shadow:0 0 5px #ee932d,0 1px 2px #090705;
+}
 .hud[data-battle] .player-vitals .hud-meter.health {height:14px;margin-bottom:3px}
 .hud[data-battle] .player-vitals .resource-row .hud-meter {height:9px}
 .hud[data-battle] .stored-power {margin:2px 0 0 6px}

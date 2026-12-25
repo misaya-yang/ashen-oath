@@ -1,6 +1,8 @@
 import {acceptsGearFor,bagOccupancy,storyDefinition,storySlot} from './storyGear';
 export {acceptsGearFor,bagOccupancy,legacyStoryMark,storyDefinition,storyGearId,storyStatLine,storyEffectText} from './storyGear';
 import {armaments,weaponForms,type Wielder,type WeaponForm} from '../data/armaments';
+import type {CrossingSlug} from '../data/crossings';
+import {isForgeSoul} from '../data/forgeSouls';
 import {
   GEAR_DIFFICULTY_WEIGHTS, GEAR_DROP_SOURCES, GEAR_ENHANCEMENT, GEAR_MATERIALS, GEAR_RARITIES,
   GEAR_RARITY_CONFIG, GEAR_RULES, GEAR_SET_IDS, GEAR_SETS, GEAR_SLOT_CONFIG, GEAR_SLOTS,
@@ -27,12 +29,14 @@ export interface GearItem {
   level:number;
   affixes?:Partial<GearStats>;
   uniqueEffectId?:string;
+  forgeSoul?:CrossingSlug;
   locked?:boolean;
 }
 
 export const CLOSET=['I','II','III'] as const;
 export type PageId=typeof CLOSET[number];
 export interface GearPage {
+  soulId?:string;
   /** V2 presets could leave a relic slot empty while the separate story slot was still worn.
    * These body-specific references fill only old empty slots; a new preset records exact worn IDs. */
   legacyFill?:Partial<Record<ClassId,Partial<Record<'weapon'|'coat'|'charm',string>>>>;
@@ -40,6 +44,7 @@ export interface GearPage {
   oath?:{id:string;kind:RelicOath};
 }
 export interface GearState {
+  soulId?:string;
   storyUnified?:true;
   pages?:Partial<Record<PageId,GearPage>>;
   version:1;
@@ -102,6 +107,8 @@ function sanitizeItem(entry:unknown,seen:Set<string>):GearItem|null {
     }
   }
   if(locked===true)clean.locked=true;
+  if(!clean.storyId&&!clean.legacyStory&&(clean.rarity==='epic'||clean.rarity==='mythic')&&isForgeSoul(item.forgeSoul))
+    clean.forgeSoul=item.forgeSoul;
   const rawAff=record(affixes);
   const cleanAff:Partial<GearStats>={};
   for(const k of GEAR_STAT_KEYS){
@@ -143,6 +150,7 @@ export function normalizeGear(raw:unknown):GearState|undefined {
   const clean:GearState={version:1,items,equipped,materials:{iron:materialCount('iron'),dust:materialCount('dust'),cores:materialCount('cores')}};
   if(gear.storyUnified===true)clean.storyUnified=true;
   if(overflow.length)clean.overflow=overflow;
+  if(typeof gear.soulId==='string'&&items.some(item=>item.id===gear.soulId&&item.forgeSoul))clean.soulId=gear.soulId;
   const oath=record(gear.oath);
   if(typeof oath.id==='string'&&isMember(RELIC_OATH_IDS,oath.kind)&&items.some(item=>item.id===oath.id&&item.level>=RELIC_OATH_LEVELS[0]))
     clean.oath={id:oath.id,kind:oath.kind};
@@ -168,6 +176,8 @@ export function normalizeGear(raw:unknown):GearState|undefined {
           ((valid.legacyFill??={})[body]??={})[slot]=id;
       }
     }
+    if(typeof page.soulId==='string'&&items.some(i=>i.id===page.soulId&&i.forgeSoul&&valid.equipped[i.slot]===i.id))
+      valid.soulId=page.soulId;
     const seal=record(page.oath);
     if(typeof seal.id==='string'&&isMember(RELIC_OATH_IDS,seal.kind)&&Object.values(valid.equipped).includes(seal.id)
        &&items.some(it=>it.id===seal.id&&it.level>0))valid.oath={id:seal.id,kind:seal.kind};
@@ -515,6 +525,7 @@ export function salvageGear(gear:GearState|undefined,id:string):GearState|null {
   if(!gear||!item||item.storyId||item.locked||gear.equipped[item.slot]===id)return null;
   const next:GearState={...gear,items:gear.items.filter(piece=>piece.id!==id),materials:addMaterials(gear.materials,salvageValue(item))};
   if(next.oath?.id===id)delete next.oath;
+  if(next.soulId===id)delete next.soulId;
   if(next.pages)next.pages=Object.fromEntries(Object.entries(next.pages).filter(([,page])=>!Object.values(page.equipped).includes(id)));
   if(next.pity?.[id]){const p={...next.pity};delete p[id];next.pity=Object.keys(p).length?p:undefined;}
   return next;

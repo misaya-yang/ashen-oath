@@ -1,0 +1,158 @@
+.reliquary .soul-forge {
+  --soul-gold:#f8d18b;
+  --soul-lit:#9de3d2;
+  display:grid;
+  grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);
+  gap:clamp(16px,4vw,58px);
+  font-size:14px;
+  line-height:1.6;
+  color:#e3d7c2;
+  font-variant-numeric:tabular-nums;
+}
+.soul-forge :is(h4,dl,p,dd){margin:0}
+.soul-forge h4 {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  padding:0 0 6px;
+  border-bottom:1px solid #cc9d5752;
+  color:#ffe1a5;
+  font:20px/1.4 Ashen,serif;
+}
+.soul-forge small{font:400 13px/1.45 system-ui,sans-serif}
+.soul-forge p {font-size:13px;line-height:1.55;color:#d3c2a9}
+.soul-forge button {font-size:14px;letter-spacing:0;min-height:40px}
+.soul-forge button:focus-visible {outline:2px solid #ffd689;outline-offset:-2px}
+.soul-forge .soul-seals {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:0 4px;
+  background:radial-gradient(ellipse,#94582215,transparent 70%);
+}
+.reliquary .soul-forge .soul-seals button {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:1px;
+  padding:10px 0 5px;
+  background:none;
+  border:0;
+  border-bottom:1px solid #dfa6612e;
+  border-radius:0;
+  box-shadow:none;
+  color:#ddc7a5;
+  font:15px/1.42 Ashen,serif;
+}
+.soul-forge .soul-seals .furnace-sigil {
+  display:block;
+  flex:none;
+  box-sizing:border-box;
+  width:40px;
+  height:40px;
+  margin-bottom:3px;
+  padding:6px;
+  border:1px solid #ba8a4966;
+  border-radius:50%;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.25;
+  stroke-linejoin:round;
+  color:#c6985f;
+}
+.reliquary .soul-forge .soul-seals button:is(:hover,[aria-pressed=true]){
+  border-color:var(--soul-gold);
+  background:linear-gradient(transparent,#b265222b);
+  color:#ffe2a3;
+}
+.soul-seals button[aria-pressed=true] .furnace-sigil {
+  border-color:var(--soul-gold);
+  color:var(--soul-gold);
+  outline:1px dashed #b5895470;
+  outline-offset:3px;
+  background:radial-gradient(#ffc5732c,#5f300c33);
+  box-shadow:0 0 16px #e2732644;
+}
+.soul-seals :is(span,small){font:12px/1.5 system-ui,sans-serif;color:#c7b89d}
+.soul-forge .soul-seals [data-funded=true] small,
+.soul-forge .soul-status,.soul-forge .soul-live b {color:var(--soul-lit)}
+.soul-forge .soul-effect {
+  margin:10px 0 6px;
+  border-left:2px solid #eab871;
+  padding-left:12px;
+}
+.soul-forge .soul-effect b,.soul-forge .soul-piece label {color:var(--soul-gold)}
+.soul-forge .soul-anvil {
+  display:grid;grid-template-columns:minmax(0,1fr);
+  align-content:start;gap:9px;
+}
+.soul-forge :is(.soul-current,.soul-live,.soul-piece,.soul-commit) {
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.soul-forge :is(.soul-current,.soul-live) button {flex:none;padding:4px 12px}
+.soul-forge .soul-live small {display:block;margin-top:3px}
+.soul-forge .soul-piece img {
+  flex:none;
+  background:radial-gradient(#f1b25e29,transparent 72%);
+}
+.soul-piece label{flex:1;min-width:0}
+.soul-forge .soul-piece select {
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  padding:5px 6px;
+  font:14px/1.5 system-ui,sans-serif;
+  color:var(--forge-ivory);
+  background:#181619;
+  border:0;
+  border-bottom:1px solid #a27a49;
+  border-radius:0;
+  min-height:36px;
+}
+.soul-cost {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;padding:6px 0;border-block:1px solid #b38c573a}
+.soul-cost > div+div {border-left:1px solid #b38c573a}
+.soul-cost dd{color:var(--soul-lit)}
+.soul-cost [data-short=true] dd{color:#ffb69b}
+.soul-cost :is(dt,dd){font-size:13px}
+.soul-forge .soul-commit {align-items:stretch;gap:6px}
+.soul-forge .soul-commit button {padding:6px;flex:1}
+.reliquary .soul-commit .soul-confirm:not(:disabled){
+  color:#251707;
+  background:linear-gradient(110deg,#b88240,#ffe2aa,#d59a55);
+  clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%);
+  border:0;
+  border-radius:0;
+  font-weight:600;
+}
+.reliquary .soul-commit .soul-confirm:focus-visible{box-shadow:inset 0 0 0 3px #fff3c5}
+.soul-forge .soul-status {font-size:13px;text-align:center}
+.soul-forge .soul-status:empty {display:none}
+.soul-forge .soul-status:focus{outline:none}
+.reliquary .soul-tag {font-style:normal;color:#9de3d2;font-size:12px;margin-right:6px}
+.reliquary .reliquary-detail .soul-known {padding:6px 0;border-bottom:1px solid #a9815744}
+.soul-known b {color:#9de3d2}
+@media(max-width:800px){
+ .reliquary .soul-forge {grid-template-columns:minmax(0,1fr);gap:15px;scroll-margin-bottom:max(10px,env(safe-area-inset-bottom,0px))}
+ .soul-forge .soul-seals .furnace-sigil{width:36px;height:36px}
+ .soul-forge .soul-anvil{gap:7px}
+ .soul-forge h4{font-size:17px}
+ .soul-forge :is(h4 small,small){font-size:12px}
+ .soul-forge .soul-cost small{font-size:11px}
+ .soul-cost {grid-template-columns:1fr 1fr 1fr 1.25fr}
+}
+@media(pointer:coarse){
+ .reliquary .soul-forge :is(button,select){min-height:44px}
+}
+.soul-forge dl.soul-cost>div {display:block;min-width:0;border-bottom:0;padding:0 3px;text-align:center}
+.soul-forge dl.soul-cost :is(dt,dd) {display:block;margin:0;padding:0;text-align:center;line-height:1.45}
+.soul-forge dl.soul-cost dd small{display:inline-block;white-space:nowrap}
+.soul-forge .soul-status {scroll-margin-bottom:8px}
+.soul-forge .soul-commit [data-soul-cancel] {flex:1.2}
+@media(max-width:420px){
+ .soul-forge .soul-seals button small{font-size:11px}
+ .soul-forge .soul-commit [data-soul-cancel]{flex:.7}
+ .soul-forge .soul-effect {font-size:13px}
+}

@@ -8,7 +8,7 @@ import {CrossingBrief} from './CrossingBrief';
 import {MapOrder} from './Homecoming';
 import {DelveMap,type DelveChoice} from './DelveMap';
 import {openWatch} from '../data/tower';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {content} from '../data/content';
 import {frontierChiefName} from '../domain/Campaign';
 import {townResidentName} from '../data/districtDesks';
@@ -44,7 +44,17 @@ export function WorldMap({view,native=false}:{view:UiState;native?:boolean}){
  const [difficulty,setDifficulty]=useState<Difficulty>(state.difficulty);
  const [surveyAgain,setSurveyAgain]=useState(false);
  const closeButton=useRef<HTMLButtonElement>(null);
+ const previewFocus=useRef(false);
+ const dossier=useRef<HTMLDivElement>(null);
  useEffect(()=>{closeButton.current?.focus({preventScroll:true});},[]);
+ useLayoutEffect(()=>{
+  if(!previewFocus.current)return;
+  previewFocus.current=false;
+  dossier.current?.querySelector<HTMLElement>('[data-soul-compare]')?.focus({preventScroll:true});
+ },[selected]);
+ function chooseStory(id:string){
+  selectStory(id);setSurveyAgain(false);
+ }
  const f=frontier(selected),d=f??content.dungeons[selected],region=content.regions[d.region];
  const night=nightHunt(selected);
  const sequel=chronicle(selected);
@@ -91,9 +101,9 @@ export function WorldMap({view,native=false}:{view:UiState;native?:boolean}){
    </nav><button ref={closeButton} type="button" id="closeWorldMap" onClick={()=>runtime.closeMap()}>返回城镇 {!native&&<kbd>Esc</kbd>}</button></header>
   {vault?<DelveMap difficulty={difficulty} setDifficulty={setDifficulty} records={state.delveRecords} native={native} choice={delveChoice} setChoice={setDelveChoice}/>:night?
    <Suspense fallback={<div role="status">正在翻开战册…</div>}><NightBoard site={night} choose={selectNight} difficulty={difficulty} setDifficulty={setDifficulty}/></Suspense>:<div className="atlas-body" role="tabpanel" id="expedition-story" aria-labelledby="showStory">
-   <RegionAtlas state={state} dungeon={d} onChoose={id=>{selectStory(id);setSurveyAgain(false);}}/>
+   <RegionAtlas state={state} dungeon={d} onChoose={chooseStory}/>
    <aside className="atlas-brief" aria-label="出发准备">
-    <div className="atlas-scroll" key={d.id} tabIndex={0} aria-label="远征情报">
+    <div className="atlas-scroll" ref={dossier} key={d.id} tabIndex={0} aria-label="远征情报">
      <div className="atlas-rank">{region.act}　/　{forgeRank??(sequel?'续章 · '+(sequel.volume===1?'上':'下'):person?'归客委托':landmark(d).label+(f?'地下城':'远征'))}<span>推荐 Lv.{d.level}</span></div>
      {forge?<div className="forge-heading"><h2 aria-live="polite">{d.name}</h2><small>守将 · {chief}</small></div>
       :<h2 aria-live="polite">{d.name}</h2>}
@@ -104,7 +114,8 @@ export function WorldMap({view,native=false}:{view:UiState;native?:boolean}){
       </div>
      </div>}
      {!person&&!allowed&&<p className="atlas-gate">{f?gate:nextStep}</p>}
-     {forge&&collection?<CrossingBrief site={forge} state={state} difficulty={difficulty} owned={collection}/>:<>
+     {forge&&collection?<CrossingBrief site={forge} state={state} difficulty={difficulty} owned={collection}
+       canVisit={id=>c.canEnter(id)} preview={id=>{previewFocus.current=true;chooseStory(id);}}/>:<>
      <p>{f?.objective??d.hook}</p>
      <dl>
       {chief&&<div><dt>{sequel||person||d.boss?'首领':f?.deep?'镇守':'领队'}</dt><dd>{chief}</dd></div>}

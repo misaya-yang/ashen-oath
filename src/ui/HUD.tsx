@@ -400,7 +400,7 @@ export function HUD({view,nativeCombat=false,storyAbove=false,touchInput=false}:
   {townGuide&&<HomecomingCall view={view} above={storyAbove}/>}
   {low&&<div className="danger-vignette" aria-label="生命低于四分之一"/>}
   {battle&&view.combat&&!boss&&<TargetReadout combat={view.combat}/>}
-  {storyAbove&&battle&&view.focused&&createPortal(<PortraitBattle s={s} p={p} boss={boss} place={place}
+  {storyAbove&&battle&&view.focused&&createPortal(<PortraitBattle s={s} p={p} soul={view.combat?.forgeSoul} boss={boss} place={place}
      task={task??place} action={combatStatus} combo={view.combat?.combo??0} receipt={receipt} brief={!!story||fire}
      advance={advance} response={response} seconds={bossTime} cue={signal?signal.kind:undefined}
      warning={signal&&signal.kind!=='idle'?shortBossCallout(signal,boss?.action?.name):undefined}/>,document.body)}
@@ -418,6 +418,7 @@ export function HUD({view,nativeCombat=false,storyAbove=false,touchInput=false}:
     infusion={infusion}
     shownMarks={shownMarks}
     statusBadges={statusBadges}
+    soul={view.combat?.forgeSoul}
     combatStatus={combatStatus}
     risk={risk}
     wardHud={wardHud}

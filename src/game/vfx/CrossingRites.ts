@@ -5,6 +5,53 @@ import type {ActorViewState,ProjectileViewState,ZoneViewState} from '../../share
 type Pen=Phaser.GameObjects.Graphics;
 const TAU=Math.PI*2;
 
+// The two-beat trial keeps its aim fixed after the tell. Only the safe
+// ferry moves. Pin its wake to that moving refuge, never to the player.
+function trialMark(g:Pen,id:string,z:ZoneViewState,time:number,alpha:number){
+  const {x,y,radius:r,depth:h}=z;
+  const lift=z.active?0:Math.min(1,z.delay);
+  if(id==='frontier_cross_pendulum'){
+    if(z.targetX!==undefined)return false;
+    const crown=y-8-112*lift;
+    const metal=0xffcb84;
+    g.lineStyle(2.2,metal,.93*alpha).strokeEllipse(x,crown-50,14,17);
+    for(const side of [-1,1]){
+      g.fillStyle(0x7f3f31,.72*alpha).beginPath().moveTo(x,crown-44)
+        .lineTo(x+side*16,crown-36).lineTo(x+side*23,crown-12)
+        .lineTo(x+side*35,crown).lineTo(x,crown+4).closePath().fillPath();
+      g.lineStyle(2.3,metal,alpha).beginPath().moveTo(x,crown-44)
+        .lineTo(x+side*16,crown-36).lineTo(x+side*23,crown-12)
+        .lineTo(x+side*35,crown).strokePath();
+      g.lineStyle(1.5,metal,.65*alpha).lineBetween(x+side*18,crown+10,x+side*18,y);
+    }
+    g.lineStyle(2,metal,alpha).strokeEllipse(x,crown,69,13);
+    g.fillStyle(0xffe2ae,alpha).fillCircle(x,crown+4,6);
+    for(let i=0;i<12;i++){
+      const t=TAU*i/12,dx=r*Math.cos(t),dy=h*Math.sin(t);
+      g.lineStyle(i%3===0?3:1.6,metal,alpha).lineBetween(x+dx*.76,y+dy*.76,x+dx*.88,y+dy*.88);
+    }
+    return true;
+  }
+  if(!z.safe)return false;
+  if(id==='frontier_cross_keel'){
+    const sign=z.dir;
+    for(let i=0;i<3;i++){
+      const q=(time*1.6+i/3)%1,tip=x+sign*r*(.42-.6*q);
+      g.lineStyle(2,0xcffff6,(1-q)*alpha).beginPath().moveTo(tip-sign*17,y-10)
+        .lineTo(tip,y).lineTo(tip-sign*17,y+10).strokePath();
+    }
+  }else if(id==='frontier_cross_comb'){
+    const radius=17+3*Math.sin(time*5);
+    g.lineStyle(2.5,0xe4ffb0,alpha).beginPath();
+    for(let i=0;i<=6;i++){
+      const t=TAU*i/6,u=x+radius*Math.cos(t),v=y+.7*radius*Math.sin(t);
+      if(i)g.lineTo(u,v);else g.moveTo(u,v);
+    }
+    g.strokePath();
+  }
+  return false;
+}
+
 // These are embellishments inside the signed danger edge. All real hit and
 // safe contours still pass through the common telegraph and last-frame pass.
 export function crossingMark(g:Pen,id:string,z:ZoneViewState,time:number,soft:boolean){
@@ -13,6 +60,7 @@ export function crossingMark(g:Pen,id:string,z:ZoneViewState,time:number,soft:bo
   const q=z.active?1:1-z.delay/Math.min(1.65,z.duration);
   const a=(soft?.7:1)*(z.active?1-z.progress*.65:.56+.32*q);
   const mint=0xbaffdd;
+  if(z.sourceMove?.includes('-blaze-')&&trialMark(g,id,z,time,a))return;
   switch(id){
     case 'frontier_cross_comb':{
       // A changing trail of wing pairs stays on the living hive.

@@ -8,6 +8,7 @@ import {findTownMeal,stanceTally} from '../data/townLife';
 import {findTitle} from '../data/endgame';
 import {equippedStorySource,storyDefinition,uniteStoryGear} from './storyGear';
 import {applyGear} from './gear';
+import {activeSoul} from './forgeSoul';
 import {readArtWeave} from './artWeave';
 import {content} from '../data/content';
 import type {ClassId,Difficulty,PlayerLoadout} from '../shared/types';
@@ -164,6 +165,8 @@ export function currentLoadout(st:CampaignState,training=false):PlayerLoadout{
   const pins=st.numberPins?.[path];
   if(pins)source.numberPins=[...pins];
   const built=applyGear(source,st.gear);
+  const soul=activeSoul(st);
+  if(soul)built.forgeSoul=soul;
   // Apply equipped skill runes (up to unlocked slots at Lv.12/20/30).
   const runeCap=unlockedRuneSlots(st.level,training);
   const equippedRunes=[...new Set(st.skillRunes?.[job??id]??[])]

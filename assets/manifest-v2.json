@@ -3726,6 +3726,102 @@
       "sha256": "6bc1874518f63886086881e2528ea3b4823d873d0df5737a1715b46177bdca07"
     },
     {
+      "key": "font:ashen-combat",
+      "path": "assets/fonts/ashen-combat.woff2",
+      "consumer": "ui",
+      "kind": "font",
+      "bytes": 44412,
+      "sha256": "df34f7a9b96593b05f22904292518f35b8d593e320b95973528fe5a79644c0c2"
+    },
+    {
+      "key": "font:ashen-crew",
+      "path": "assets/fonts/ashen-crew.woff2",
+      "consumer": "ui",
+      "kind": "font",
+      "bytes": 30668,
+      "sha256": "c427f13575f661768d664afd169f6ff3003b3f29a77e85cac598df57391a0c41"
+    },
+    {
+      "key": "font:ashen-depart",
+      "path": "assets/fonts/ashen-depart.woff2",
+      "consumer": "ui",
+      "kind": "font",
+      "bytes": 29128,
+      "sha256": "4d230c830f6d0775e838a7df67128b36539986aaf6b03c306a12875dc9cb3c09"
+    },
+    {
+      "key": "font:ashen-extra-0",
+      "path": "assets/fonts/ashen-extra-0.woff2",
+      "consumer": "ui",
+      "kind": "font",
+      "bytes": 103584,
+      "sha256": "6c1d67f30d21c431c46af2a32a9bdb41106c99827da03a93c6686d5e73ad3285"
+    },
+    {
+      "key": "font:ashen-extra-1",
+      "path": "assets/fonts/ashen-extra-1.woff2",
+      "consumer": "ui",
+      "kind": "font",
+      "bytes": 129704,
+      "sha256": "4ea3dfe85202a1134edda459b3e3fa992f0bc1392176f70a6f4e7ce6ed07902d"
+    },
+    {
+      "key": "font:ashen-extra-2",
+      "path": "assets/fonts/ashen-extra-2.woff2",
+      "consumer": "ui",
+      "kind": "font",
+      "bytes": 61896,
+      "sha256": "9fab91204ffd723487e7bb9852946158572d7bbd0aa57e9a6a8287fa0a758a14"
+    },
+    {
+      "key": "font:ashen-forge",
+      "path": "assets/fonts/ashen-forge.woff2",
+      "consumer": "ui",
+      "kind": "font",
+      "bytes": 47568,
+      "sha256": "05b8b1f24ebbd9788073c0f5fd4a5a6ac97a763a89336adae84c28ce043bb3fa"
+    },
+    {
+      "key": "font:ashen-hall",
+      "path": "assets/fonts/ashen-hall.woff2",
+      "consumer": "ui",
+      "kind": "font",
+      "bytes": 38448,
+      "sha256": "27983273cb1e7adafe551d9ba6b321893d27b958ceedb9c8877c496665301ca7"
+    },
+    {
+      "key": "font:ashen-hud",
+      "path": "assets/fonts/ashen-hud.woff2",
+      "consumer": "ui",
+      "kind": "font",
+      "bytes": 52624,
+      "sha256": "8a9430421410d3717805dee33cc7301e1d023ef60299b677420a417803391332"
+    },
+    {
+      "key": "font:ashen-latin",
+      "path": "assets/fonts/ashen-latin.woff2",
+      "consumer": "ui",
+      "kind": "font",
+      "bytes": 53560,
+      "sha256": "29559e75b65fa0e63f3fb5ff196a82d326df4258d38837f16f86a6f4f4d4d6ee"
+    },
+    {
+      "key": "font:ashen-opening",
+      "path": "assets/fonts/ashen-opening.woff2",
+      "consumer": "ui",
+      "kind": "font",
+      "bytes": 83272,
+      "sha256": "afbc43be02278ae5b108711adea781dfa2a2883fa99232dcd55f99c1651b5f37"
+    },
+    {
+      "key": "font:ashen-routes",
+      "path": "assets/fonts/ashen-routes.woff2",
+      "consumer": "ui",
+      "kind": "font",
+      "bytes": 48892,
+      "sha256": "7bf691405192058b1da86e04ba38386868781e53fb2c65f5fde2923d0860dac4"
+    },
+    {
       "key": "motion:bellsaint",
       "path": "assets/motion/bellsaint.webp",
       "consumer": "phaser",

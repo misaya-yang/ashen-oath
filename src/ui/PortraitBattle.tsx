@@ -1,3 +1,4 @@
+import {ForgeSoulStatus} from './PlayerVitalsHud';
 import {company} from '../data/company';
 import {laneCount} from '../data/tower';
 import type {CampaignState} from '../domain/types';
@@ -12,9 +13,9 @@ function Bar({value,cap,tone}:{value:number;cap:number;tone:string}){
   return <i className={'portrait-track '+tone}>{tone==='life'&&<i className="life-trail" style={style}/>}<i style={style}/></i>;
 }
 
-export function PortraitBattle({s,p,boss,place,task,warning,action,combo,brief,receipt,advance,response,seconds,cue}:{
+export function PortraitBattle({s,p,boss,soul,place,task,warning,action,combo,brief,receipt,advance,response,seconds,cue}:{
   s:CampaignState;p:ActorViewState;boss?:ActorViewState;place:string;task:string;
-  warning?:string;action:string|null;combo:number;brief:boolean;receipt?:CombatSnapshot['followConfirmation'];
+  soul?:CombatSnapshot['forgeSoul'];warning?:string;action:string|null;combo:number;brief:boolean;receipt?:CombatSnapshot['followConfirmation'];
   advance?:number;response?:string;seconds?:number;cue?:string;
 }){
   const lead=s.profession??s.classId,partner=s.assistJob;
@@ -22,7 +23,7 @@ export function PortraitBattle({s,p,boss,place,task,warning,action,combo,brief,r
   const run=s.run;
   const lights=run?.delve?.mode==='tower'?'截锋 '+Math.min(2,laneCount(run))+'/2'+(run.events.towerRisk?' · 执火':''):null;
   return <aside className="portrait-battle" data-brief={brief||undefined} aria-label="战局">
-    <strong>{place}</strong>
+    <strong>{place}{soul&&<ForgeSoulStatus soul={soul}/>}</strong>
     <div className="portrait-pair">
       <img src={preview('face-'+lead)} alt=""/>
       <div>

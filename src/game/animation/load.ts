@@ -1,11 +1,14 @@
+import {VAULT_FOE_IDS} from './assetFamilies';
 import {armyRig} from './nightRig';
 import {attachPack} from './sheetPacks';
+import {stopPriming} from './scenePackPrimer';
 import {queueCompact} from './compactSheets';
 import {registerRegionalFrames} from './regionalFrames';
 import Phaser from 'phaser';
 import type { ClassId, EnemyDefinition, ProfessionId } from '../../shared/types';
 import { content } from '../../data/content';
 import {crossings} from '../../data/crossings';
+import {PROLOGUE_SCENE_ID} from '../../data/prologue';
 import { firstExpedition, rigSheets } from './rigSheets';
 import motionData from './motion-data.json';
 import {resolveDisplayFrame,isSwordTrimPage,isOriginalSwordSheet,rememberSwordTrimFailure,swordTrimComplete,swordTrimPages,usesSwordTrim,type SwordTrimFailure} from './swordTrim';
@@ -19,9 +22,11 @@ export const motions:Readonly<Record<string,Atlas>>=motionData;
 interface LoadEntry {consumer:string;sha256?:string;key:string;path:string;bytes:number;delivery?:string;kind:string;frameWidth?:number;frameHeight?:number;frames?:number}
 interface AssetList {files:LoadEntry[]}
 const manifestKey='ashen-v2-assets';
+const runtimeCatalog:AssetList|undefined=import.meta.env.ASHEN_RUNTIME_ASSETS;
 /** The boot manifest is already resident before any expedition. Count bytes
  * received, including partial atlas downloads, not one vote per file. */
 export function sceneDownload(scene:Phaser.Scene,report:(fraction:number)=>void){
+  stopPriming();
   const manifest=scene.cache.json.get(manifestKey) as AssetList;
   const entries=new Map(manifest.files.map(f=>[f.path,f]));
   const files=new Map<Phaser.Loader.File,{size:number;received:number}>();
@@ -124,6 +129,11 @@ function queue(scene:Phaser.Scene,keep:(key:string)=>boolean):void{
     queueOriginal(scene,data,wantsTrim&&!usesSwordTrim(scene)?key=>keep(key)||isOriginalSwordSheet(key):keep);
   };
   if(scene.cache.json.exists(manifestKey)){files(scene.cache.json.get(manifestKey) as AssetList);return;}
+  if(runtimeCatalog){
+    scene.cache.json.add(manifestKey,runtimeCatalog);
+    files(runtimeCatalog);
+    return;
+  }
   scene.load.once('filecomplete-json-'+manifestKey,(_k:string,_t:string,data:AssetList)=>files(data));
   if(!manifestPending.has(scene.load)){
     manifestPending.add(scene.load);
@@ -131,10 +141,10 @@ function queue(scene:Phaser.Scene,keep:(key:string)=>boolean):void{
     scene.load.json(manifestKey,'assets/manifest-v2.json');
   }
 }
-const titleBackdropKeys=new Set(['bg:sanctuary']);
-/** Title and the character picker do not need the expedition texture catalogue. */
+/** React paints the title. Only initialise the scene catalog here. In
+ * development it arrives from the local server instead of the JS chunk. */
 export function preloadTitleVisuals(scene:Phaser.Scene):void{
- queue(scene,key=>titleBackdropKeys.has(key));
+ queue(scene,()=>false);
 }
 export function preloadVisuals(scene:Phaser.Scene):void{queue(scene,key=>!isActorBound(key)&&!roomTextures.has(key));}
 function addRig(scene:Phaser.Scene,keys:Set<string>,id:string):void{
@@ -181,12 +191,7 @@ const BATTLE_VFX=['vault:omens','vault:apparitions','vault:invocations'] as cons
 const VAULT_SCENERY_BASE=['vault:paving','vault:arch','vault:reliquary','vault:gargoyle','vault:pier'] as const;
 const VAULT_BOSS_IDS=new Set(['vault-castellan','vault-choirmaster','vault-beast']);
 const VAULT_SPECIALIST_IDS=new Set(['vault-summoner','vault-bombardier']);
-const VAULT_FOE_IDS=new Set([
-  'vault-marauder','vault-sentinel','vault-marksman','vault-acolyte','vault-hound',
-  'vault-castellan','vault-choirmaster','vault-beast','vault-summoner','vault-bombardier',
-]);
-const isScopedWorldKey=(key:string)=>
-  !titleBackdropKeys.has(key)&&(/^(bg|floor|npc|prop):/.test(key)||key.startsWith('vault:'));
+const isScopedWorldKey=(key:string)=>/^(bg|floor|npc|prop):/.test(key)||key.startsWith('vault:');
 function releaseUnusedScoped(scene:Phaser.Scene,keep:ReadonlySet<string>):void{
   for(const key of scene.textures.getTextureKeys()){
     if(isScopedWorldKey(key)&&!keep.has(key))scene.textures.remove(key);
@@ -248,8 +253,8 @@ export function preloadCombatActors(scene:Phaser.Scene,job:ClassId,enemies:reado
     queue(scene,key=>keep.has(key)||roomKeep.has(key)||(!isActorBound(key)&&!roomTextures.has(key)));
     return;
   }
-  for(const key of titleBackdropKeys)keep.add(key);
-  for(const key of CORE_PROPS)keep.add(key);
+  const ambush=roomSceneId===PROLOGUE_SCENE_ID;
+  if(!ambush)for(const key of CORE_PROPS)keep.add(key);
   for(const key of roomKeep)keep.add(key);
   if(roomSceneId===VAULT_ROOM){
     keep.add(scope.panorama?'vault:'+scope.panorama:'vault:nave');
@@ -269,7 +274,7 @@ export function preloadCombatActors(scene:Phaser.Scene,job:ClassId,enemies:reado
   for(const prop of scope.props??[])keep.add(prop);
   for(const key of PLAYER_VFX)keep.add(key);
   if(combat){
-    for(const key of COMBAT_ONLY_PROPS)keep.add(key);
+    if(!ambush)for(const key of COMBAT_ONLY_PROPS)keep.add(key);
     for(const key of BATTLE_VFX)keep.add(key);
     if(scope.includeConfluence)keep.add('vault:confluence');
   }

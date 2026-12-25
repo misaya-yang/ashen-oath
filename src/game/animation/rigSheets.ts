@@ -58,9 +58,7 @@ export interface Supplement {
   }>;
 }
 
-export const firstExpedition: Readonly<Record<string,string>> = {
-  ashbone:'melee', thornhound:'charger', cinderbow:'ranged', rootguard:'shield', toll_sawyer:'toll_sawyer', rootwarden:'rootwarden', ritual_anchor:'rootnode'
-};
+export {firstExpedition} from './assetFamilies';
 export const rigSheets: Record<string, Record<string, RigSheet>> = {};
 const point = (p: readonly number[]): Point => [p[0], p[1]];
 function register(role: string, id: string, layout: number[], facing: Direction,

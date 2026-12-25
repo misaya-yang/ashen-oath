@@ -1,6 +1,7 @@
 .result-stored{color:#f8da96;font-size:14px;line-height:1.5}
 .portrait-battle{position:fixed;top:0;left:0;right:0;z-index:5;pointer-events:none;padding: max(14px,env(safe-area-inset-top)) 16px 14px;background:linear-gradient(180deg,#06090efc,#090910cf 76%,transparent);font:14px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff0d2;text-shadow:0 1px 2px black}
 .portrait-battle>strong{display:block;font:17px/26px Ashen,serif;letter-spacing:1px;color:#ecc580;padding-right:86px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.portrait-battle>strong .forge-soul-status{margin-left:12px;letter-spacing:0}
 .portrait-pair{margin:14px 0 0;display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:11px}
 .portrait-pair img{width:46px;height:46px;object-fit:cover;border-radius:50%;border:1px solid #d5aa68;background:#16151a}
 .portrait-caption{display:flex;align-items:center;justify-content:space-between;gap:4px}

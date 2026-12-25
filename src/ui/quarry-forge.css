@@ -7,6 +7,12 @@
   line-height:1.45;
 }
 .quarry-forge p{margin:8px 12px;color:#ffdfa2}
+.results-screen .soul-earned {
+ display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;
+ font:13px/1.65 system-ui,sans-serif;color:#d2c5ac;font-variant-numeric:tabular-nums;
+}
+.results-screen .soul-earned strong{color:#a2e3d1}
+.results-screen .soul-earned span+span{color:#f6d290}
 .quarry-forge small{color:#c4bcab;font-weight:400;font-size:12px;line-height:1.55}
 .quarry-forge .quarry-open{
   display:flex;width:100%;gap:10px;align-items:center;min-height:44px;text-align:left;

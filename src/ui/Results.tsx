@@ -7,6 +7,7 @@ import {chronicles,chronicle} from '../data/chronicles';
 import {crossing,crossings,type Crossing} from '../data/crossings';
 import {hasForgeMark} from '../domain/crossingForge';
 import {huntWins} from '../domain/crossingHunt';
+import {forgeSouls,soulCap,soulCost,soulGain,soulSand} from '../domain/forgeSoul';
 import {requestState,returnee,returnees} from '../data/returnees';
 import {frontier,frontiers} from '../data/frontiers';
 import {towerReceipt} from './Tower';
@@ -68,6 +69,8 @@ export function Results({view}:{view:UiState}){
  const site=frontier(d.id);
  const forge=crossing(d.id),risk=site?.deep&&c.state.run?.events.frontierRisk===true;
  const marks=forge?crossings.filter(s=>hasForgeMark(c.state,s.id)).length:0;
+ const earned=forge&&won?soulGain(c.state):0;
+ const held=forge?soulSand(c.state,forge.slug):0;
  const forgeNext=won&&crossings.find(s=>s.id!==d.id&&c.canEnter(s.id)&&
   (forge?!hasForgeMark(c.state,s.id):s.parent===d.id&&!c.state.clears[s.id]));
  const patron=returnee(d.id),arrival=won&&returnees.find(p=>p.deep===d.id&&requestState(c.state,p)==='waiting');
@@ -133,6 +136,11 @@ export function Results({view}:{view:UiState}){
      {c.state.run?.events.forgeSeal?' · 猎印 +1':''}</b><br/>
     {c.state.run?.events.forgeHunt&&<>追令 {huntWins(forge,c.state.run)} / 2
       {c.state.run.events.forgeDust?' · 铭尘 +2':''}{c.state.run.events.forgeCore?' · 余烬核心 +1':''}<br/></>}
+    <span className="soul-earned" data-soul-gain={earned} data-soul-bank={held}>
+      <strong>{earned?'魂砂 +'+earned:held===soulCap?'魂砂已满':'标准或挑战复刷得魂砂'}</strong>
+      <span>{forgeSouls[forge.slug].name}　{held} / {soulCost.sand}</span>
+      {held>=soulCost.sand&&<span>回城可选「炉魂再锻」</span>}
+    </span>
     {risk?forge.riskEnding:forge.roadEnding}
    </p>}
    {arrival&&<p className="chapter-witness">{arrival.job} · {arrival.name} 在{content.towns[arrival.town].name}等你。<br/>来信「{arrival.title}」</p>}

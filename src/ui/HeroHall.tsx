@@ -15,9 +15,18 @@ import {runningBuild} from './buildBadge';
 import {Icon,preview} from './components';
 import {pathInfo} from './pathInfo';
 import {pickerPaths,type PathId} from './ProfessionSelect';
+import sanctuary from '../../assets/bg-sanctuary-hd.webp?url';
 import './hero-hall.css';
 
 export type HeroChoice={path:PathId;record:HeroRecord};
+// Aiming at the embark controls is the first opportunity to overlap the
+// renderer download with a human decision. Only mounting the host starts
+// WebGL. Campaign, audio and the room-specific packs still wait for click.
+function prepareRenderer(){
+ const network=(navigator as Navigator & {connection?:{saveData?:boolean;effectiveType?:string}}).connection;
+ if(network?.saveData||network?.effectiveType?.endsWith('2g'))return;
+ void import('../game/PhaserHost').catch(()=>{});
+}
 export function hallChoices(records:HeroRecord[]):HeroChoice[]{
  const saved=records.filter(r=>r.story||r.vault).map(record=>{
   const state=(record.story??record.vault)!;
@@ -60,7 +69,7 @@ export function HeroHall({entries,selected,free,select,practice,refresh}:Props){
   select(next.record.slot);
   document.getElementById('hero-'+next.record.slot)?.focus({preventScroll:true});
  }
- return <main className="hero-hall" aria-label="选择角色" data-path={path} style={{'--ember':job.color,'--hall-scenery':'url("/assets/bg-sanctuary-hd.webp")'} as CSSProperties}>
+ return <main className="hero-hall" aria-label="选择角色" data-path={path} style={{'--ember':job.color,'--hall-scenery':'url("'+sanctuary+'")'} as CSSProperties}>
   <div className="hall-paint" key={path} aria-hidden="true">
    <img src={preview('cutin-'+path)} fetchPriority="high" alt=""/>
    <img src={'assets/overhaul/cutin-'+path+'.webp'} fetchPriority="high" alt="" onLoad={e=>e.currentTarget.classList.add('ready')}/>
@@ -85,7 +94,7 @@ export function HeroHall({entries,selected,free,select,practice,refresh}:Props){
       :<span>{job.description}</span>}
    </div>
    {worn?.some(Boolean)&&<div className="hall-moves" aria-label="已装配招式">{worn.map((a,i)=>a&&<span key={i} title={a.name}><Icon move={a.id} id={a.icon??a.id} label={a.name}/></span>)}</div>}
-   <nav className="hall-enter" aria-label="开始游戏">
+   <nav className="hall-enter" aria-label="开始游戏" onPointerEnter={prepareRenderer} onFocus={prepareRenderer}>
     <button id={state?'continueGame':'startPrologue'} onClick={enter}>{state?'继续旅程':'开始旅程'} <span aria-hidden="true">→</span></button>
     <button id="quickVault" onClick={()=>runtime.startMainVault(difficulty,jobId,base,slot)}>暮灯地窟<small>快速刷宝</small></button>
     <button id="practiceGame" onClick={practice}>演武场<small>七职业试玩</small></button>

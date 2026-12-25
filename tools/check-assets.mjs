@@ -350,6 +350,16 @@ function inventory(){
   assert.deepEqual([v7Props.width,v7Props.height],[1280,512],'V7 互动机关图集尺寸错误');
   Object.assign(v7Props,{frameWidth:256,frameHeight:256,frames:10});
   add('ui','font:ashen','assets/ashen-serif.woff','font');
+  const fontPages=readdirSync(resolve(root,'assets/fonts')).filter(name=>/^ashen-[a-z0-9-]+\.woff2$/.test(name)).sort();
+  const fontCss=file('src/ui/ashen-fonts.css').toString('utf8');
+  const usedFonts=Array.from(fontCss.matchAll(/\/assets\/fonts\/(ashen-[a-z0-9-]+\.woff2)/g),m=>m[1]).sort();
+  assert.deepEqual(fontPages,usedFonts,'离线 WOFF2 与字体样式引用不一致');
+  assert(fontPages.includes('ashen-hall.woff2'),'名册字体缺失');
+  for(const name of fontPages){
+    const path='assets/fonts/'+name;
+    assert.equal(file(path).toString('ascii',0,4),'wOF2',name+' 字体格式错误');
+    add('ui','font:'+name.slice(0,-6),path,'font');
+  }
   // The five music programmes are raw local streams. The optional phase rhythm
   // is a one-shot from the boss arrangement, not a sixth song or a Foley variant.
   let scoreBytes=0;

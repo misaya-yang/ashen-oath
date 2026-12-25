@@ -5,7 +5,7 @@ import {SceneTransfer} from './SceneTransfer';
 import {prepareBattlePaint} from './battlePaint';
 import {firstJourney} from '../game/deferredEntry';
 const PhaserHost=lazy(()=>import('../game/PhaserHost').then(m=>({default:m.PhaserHost})));
-const Title=lazy(()=>import('./Title').then(m=>({default:m.Title})));
+import {Title} from './Title';
 const HUD=lazy(()=>import('./HUD').then(m=>({default:m.HUD})));
 const WorldMap=lazy(()=>import('./WorldMap').then(m=>({default:m.WorldMap})));
 const Results=lazy(()=>import('./Results').then(m=>({default:m.Results})));

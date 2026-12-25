@@ -28,7 +28,14 @@ export default defineConfig({ plugins:[react(),projectAssets(),scenePacks()], ba
   // Keep Phaser/alpha masks on the journey side. A chunk is fetched only by
   // its owning screen, not preloaded just because it exists in the build.
   output:{chunkFileNames:c=>'app/'+(({Title:'title-roster',JourneyPaths:'practice-roster',PhaserHost:'combat-core',WorldMap:'town-map',NightBoard:'night-warbook',Lore:'lore-codex',Panels:'town-panels',Results:'expedition-results',StoryStage:'story-stage',ChapterTitleCard:'chapter-card',ChronicleJournal:'chronicle-journal',EndingStage:'ending-stage',v7Narrative:'v7-narrative',AshenVowsPanel:'v7-vows'} as Record<string,string>)[c.name]??'[name]')+'-[hash].js',
-   codeSplitting:{groups:[{name:'phaser',test:/node_modules\/phaser\//},{name:'silhouettes',test:/visibility-data\.json$/}]}},
+   codeSplitting:{groups:[
+    {name:'phaser',test:/node_modules\/phaser\//},
+    {name:'silhouettes',test:/visibility-data\.json$/},
+    // These small shared chunks were all fetched at the same time on entry.
+    // Keep scene code off the hall while reducing the first combat waterfall.
+    {name:'field-rules',includeDependenciesRecursively:false,test:/src\/(?:data\/(?:bossBanter|assistSkills|crossingHeat)|game\/combat\/(?:execution|skillCost)|shared\/hybridSets|domain\/(?:skillCooldown|residentVoice))\.ts$/},
+    {name:'field-hud',includeDependenciesRecursively:false,test:/src\/ui\/(?:CombatHotbar|Homecoming|journeyStory|progressionGuide|HUD|TouchControls)\.tsx?$/},
+   ]}},
   input:{game:'index.html',motion:'animation-preview.html'}}},
  server:{host:'127.0.0.1',port:5173}, preview:{host:'127.0.0.1',port:4173}
 });

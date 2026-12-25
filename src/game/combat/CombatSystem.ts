@@ -4,6 +4,7 @@ import {CrossLane} from './CrossLane';
 import {PartnerTactics} from './PartnerTactics';
 import {ContactLinks,buildKey} from './ContactLinks';
 import {FourPieceResonance} from './FourPieceResonance';
+import {ForgeSoul,forgeClock} from './ForgeSoul';
 import {hybridClock} from '../../shared/hybridSets';
 import type {Relief} from '../../domain/homecoming';
 import {awakeningMotion,beginAwakening,type AwakeningCast} from './AwakeningMotion';
@@ -106,6 +107,7 @@ export class CombatSystem implements CombatPort,Arena {
   setAutoExecute(value:boolean){this.autoExecute=value;}
   private links=new ContactLinks();
   private readonly resonance=new FourPieceResonance(this,()=>this.book,()=>this.library);
+  private readonly forge=new ForgeSoul(this,()=>this.book,()=>this.fx);
   private crossing=new CrossLane();
   private readonly partner=new PartnerTactics();
   private readonly weaveRhythm=new ArtWeaveRhythm();
@@ -309,6 +311,7 @@ export class CombatSystem implements CombatPort,Arena {
     return {time:this.time,width:this.width,player:this.player,enemies:this.enemies,projectiles,zones,combo:this.combo,comboDamage:this.comboDamage,
       comboTime:this.comboTime,comboWindow:Math.max(this.comboTime,combatBalance.comboTimeoutSeconds),
       ...(this.bossShift?{bossTransition:this.bossShift.view}:{}),
+      ...(this.book.forgeSoul?{forgeSoul:this.forge.view}:{}),
       guardLead:this.player.dead||this.complete||this.bossShift?0:Math.max(this.player.statuses.guard||0,
         this.allowed('parry')&&this.player.stamina>=DEFENSE.parryCost?this.parryWindow():0),
       ...(this.slowMs>0?{guardSlow:{scale:this.slowScale,steps:Math.ceil(this.slowMs/(1000*STEP))}}:{}),
@@ -512,6 +515,10 @@ export class CombatSystem implements CombatPort,Arena {
     const oldWeave=former.artWeave,newWeave=book.artWeave;
     if(identityChanged||oldWeave?.lead!==newWeave?.lead||oldWeave?.finish!==newWeave?.finish||oldWeave?.style!==newWeave?.style)this.weaveRhythm.clear();
     const leveled=book.level>former.level&&!identityChanged;
+    if(identityChanged||former.forgeSoul!==book.forgeSoul){
+      this.forge.clear();
+      if(former.forgeSoul==='comb')this.fx.recallShots('forge-comb');
+    }
     this.book=book;this.resonance.reconcile(identityChanged);
     const ks=this.activeKeystone();
     this.library=new Map(book.skillDefinitions.map(s=>{
@@ -956,7 +963,10 @@ export class CombatSystem implements CombatPort,Arena {
     this.playerStep(dt);
     this.crossing.track(p,this.enemies,oldDepth,this.intent.y,this.time);
     this.foes.update(dt,this.time);this.blockBarricadeProjectiles(dt);this.fx.update(dt);this.roomPressure?.tick(dt);this.tickBiomeHazard(dt);this.tickAshenVows(dt);
-    if(!hold&&!this.bossShift&&!this.complete&&!p.dead)this.resonance.tick(dt);
+    if(!hold&&!this.bossShift&&!this.complete&&!p.dead){
+      this.resonance.tick(dt);
+      if(this.book.forgeSoul&&!this.bossShift)this.forge.tick(dt);
+    }
     for(const a of this.enemies){
       if(a.dead)continue;
       const burning=this.burns.get(a.uid);
@@ -983,7 +993,7 @@ export class CombatSystem implements CombatPort,Arena {
     if(incoming!==undefined)this.emit('message',{actorId:p.uid,kind:'encounter-wave',amount:incoming+1,text:'第 '+(incoming+1)+' 波'});
     if(!this.complete&&this.enemies.length&&!this.foes.pendingWaves&&!this.foes.field.pendingBlast&&this.enemies.every(e=>e.dead||!!e.statuses.temporary)){
       this.complete=true;this.roomPressure?.stop();for(const e of this.enemies)if(e.statuses.temporary){e.dead=true;e.hp=0;pose(e,'dead');}
-      this.fx.clear();this.resonance.finishRoom();this.emit('clear',{actorId:p.uid,kind:'room_clear'});
+      this.fx.clear();this.resonance.finishRoom();this.forge.clear();this.emit('clear',{actorId:p.uid,kind:'room_clear'});
     }
     this.syncFollowReadout(); // After AI, real hit geometry and skill spends; only the next input can use this view.
   }
@@ -1043,7 +1053,7 @@ export class CombatSystem implements CombatPort,Arena {
     if((a.boss||a.elite||a.tier==='elite')&&a.poise<=0&&!a.dead&&!(a.statuses.bossCollapse>0))a.poise=a.maxPoise;
     if(a.statuses.slow>0)this.updateFrost(a,dt);
     for(const k of Object.keys(a.cooldowns)){
-      if(pauseBuffsNow&&(k==='set-vigil-wave'||k===hybridClock))continue;
+      if(pauseBuffsNow&&(k==='set-vigil-wave'||k===hybridClock||k===forgeClock))continue;
       const accelerated=a===this.player&&this.library.has(k)&&!this.library.get(k)?.ultimate;
       const ksBannerPenalty=accelerated&&this.activeKeystone()?.id==='paladin_ks_banner_chain'&&!(a.statuses.professionBlessing>0)?.85:1;
       a.cooldowns[k]=Math.max(0,a.cooldowns[k]-dt*(accelerated?(1+this.style.cooldown)*ksBannerPenalty:1));
@@ -1428,6 +1438,7 @@ export class CombatSystem implements CombatPort,Arena {
     if(shieldStep)action.chargeY=shieldStep;
     const finalStage=this.player.profession?PROFESSIONS[this.player.profession].chain.length:this.book.classId==='mage'?mageNormals.length:0;
     action.normalStage=nextStage;
+    this.forge.normal(action);
     action.refundsOnHit=nextStage===finalStage;
     this.normalAction=action;
     this.chain=nextStage;
@@ -1558,6 +1569,7 @@ export class CombatSystem implements CombatPort,Arena {
       else if(!this.chainTime&&c.x&&this.turnAge>0&&c.x!==this.facingBefore){m=forms.pivot;this.turnAge=0;}
       else {m=groundChain[this.chain];normal=true;}
       const a=normal?this.beginNormal(m,face,(this.chain+1)%groundChain.length):this.begin(m,face);
+      if(!normal&&!air)this.forge.normal(a);
       if(m===groundChain[5]&&c.pressed&&!c.x&&!c.y){
         // A deliberate neutral sixth tap loads the rear heel. Repeating J
         // or asking for a direction keeps the original pressure step.
@@ -1793,6 +1805,7 @@ export class CombatSystem implements CombatPort,Arena {
       if(m.landing&&p.z>0)a.age=Math.min(a.age,Math.max(0,m.startup-.0001));
       const load=this.finisherLoad.get(a);
       let advance=rootAt(m,a.age,load)-rootAt(m,before,load);
+      if(this.book.forgeSoul==='whiteout')advance+=this.forge.step(a,before);
       if(m.shieldStroke&&a.normalStage&&a.chargeY&&before<m.startup){
         if(my)a.chargeY=0;
         else p.y=clamp(p.y+a.chargeY*(Math.min(a.age,m.startup)-before)/m.startup,332,566);
@@ -2187,7 +2200,7 @@ export class CombatSystem implements CombatPort,Arena {
           this.repriseUntil=this.time+DEFENSE.repriseWindow;
         this.emit('action',{...foot(p),actorId:p.uid,targetId:h.attacker.uid,moveId:dodge.motion.id,phase:'evade',dir:p.dir});
         if(this.book.weaponForm==='storm')p.statuses.stormWind=4.0;
-        if(h.amount>0)this.resonance.evade(dodge.start,h.attacker);
+        if(h.amount>0){this.resonance.evade(dodge.start,h.attacker);this.forge.prime('whiteout',h.attacker);}
       }
       return false;
     }
@@ -2196,7 +2209,9 @@ export class CombatSystem implements CombatPort,Arena {
     const lateBrace=()=>!!this.current&&this.current.age>PROFESSION_RULES.guardDiscipline.precisionWindow&&
       this.current.motion.id!=='parry'&&this.current.motion.id!=='mage_ward'&&this.strainGuard(h,h.amount);
     if(!enemy&&!(p.statuses.guardBroken>0)&&this.bodyArts.onPlayerStruck(this,this.book,h,lateBrace)){
-      if(!h.secondary&&h.amount>0&&h.parryable!==false)this.resonance.guard(h.attacker,'parry');
+      if(!h.secondary&&h.amount>0&&h.parryable!==false){
+        this.resonance.guard(h.attacker,'parry');this.forge.prime('pendulum',h.attacker);
+      }
       return false;
     }
     if(!enemy&&p.statuses.guard>0&&h.parryable!==false&&(h.attacker.x-p.x)*p.dir>=-48&&!lateBrace()){
@@ -2235,7 +2250,7 @@ export class CombatSystem implements CombatPort,Arena {
         else p.stamina=clamp(p.stamina+12,0,p.maxStamina);
         p.statuses.riposte=(p.statuses.riposte||0)+.18;
       }
-      if(!h.secondary&&h.amount>0)this.resonance.guard(h.attacker,'parry');
+      if(!h.secondary&&h.amount>0){this.resonance.guard(h.attacker,'parry');this.forge.prime('pendulum',h.attacker);}
       const feel=hitFeel.parry;
       this.freezeFrames=Math.max(this.freezeFrames,feel.stopFrames);
       this.afterImpactSlow(feel);
@@ -2846,8 +2861,9 @@ export class CombatSystem implements CombatPort,Arena {
         const a=h.sourceAction,final=a?.normalStage!==undefined&&a.normalStage===(p.profession?PROFESSIONS[p.profession].chain.length:p.classId==='mage'?mageNormals.length:0)
           ||!!a&&a.motion.landing===true&&a.motion.id.endsWith('air_3');
         this.resonance.contact(target,h,actual,crit,final,bloodMoon);
+        if(this.book.forgeSoul&&actual>0)this.forge.contact(target,h,final,paidSkill);
       }
-      if(!h.resonanceSource&&!h.move.startsWith('reaction_'))this.recordCombo(actual);
+      if(!h.resonanceSource&&!h.move.startsWith('reaction_')&&!h.move.startsWith('forge-'))this.recordCombo(actual);
       const siphon=this.book.passives.relicOathSiphon;
       if((siphon||this.book.passives.relicOathWeave)&&h.attacker===p&&!p.dead&&!blocked&&!h.secondary&&h.sourceAction&&!this.relicOathContacts.has(h.sourceAction)){
         this.relicOathContacts.add(h.sourceAction);
@@ -3091,7 +3107,7 @@ export class CombatSystem implements CombatPort,Arena {
     // Restoring a door checkpoint clears transient telegraphs. Re-arm
     // each surviving caller using the same expedition definition.
     for(const e of this.enemies)if(!e.dead)this.foes.field.admit(e,this.foes.defs.get(e.uid)?.watchOrder,this.foes.defs.get(e.uid)?.huntsFooting);
-    this.resonance.restore(c.resonance,this.comboTime>0);
+    this.forge.clear();this.resonance.restore(c.resonance,this.comboTime>0);
     this.foes.restoreRout(c.rout);
     this.foes.nextWave(this.time);
     this.complete=this.config.enemies.length>0&&!this.foes.pendingWaves&&!this.foes.field.pendingBlast&&this.enemies.every(e=>e.dead||!!e.statuses.temporary);

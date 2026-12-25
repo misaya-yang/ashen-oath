@@ -1,5 +1,6 @@
 import {nightHunt} from '../data/nightHunts';
-import {crossing} from '../data/crossings';
+import {crossing,type CrossingSlug} from '../data/crossings';
+import {awardSoulSand,reforge,soulCost,wornSoul} from './forgeSoul';
 import {markHunt} from './crossingHunt';
 import {crossingChief,crossingChiefName} from '../game/ai/crossingChief';
 import {awardCrossing,forgeCost,forgeMarkKey,forgePlan} from './crossingForge';
@@ -1445,6 +1446,7 @@ export class Campaign {
         if(forge){
           bankQuarry(st,r,forge,trophy.item);
           awardCrossing(st,r,forge);
+          if(!first)awardSoulSand(st,r,forge);
         }
         creditItem(st,site.salvage,risk&&!patron?2:1,r.earned);
       }else{
@@ -1811,18 +1813,38 @@ export class Campaign {
     if(!fit||fit.filled!==5||fit.same===5)return false;
     return this.replaceGear({...gear,equipped:fit.equipped});
   }
+  reforgeSoul(id:string,slug:CrossingSlug):boolean{
+    const plan=reforge(this.state,id,slug);
+    if(!plan||!creditRunes(this.state,-soulCost.runes))return false;
+    this.state.gear=plan.gear;
+    this.state.flags=plan.flags;
+    this.commit();return true;
+  }
+  selectSoul(id:string|null):boolean{
+    const g=this.state.gear;
+    if(!g||this.state.route!=='town'||(g.soulId??null)===id)return false;
+    const next={...g};
+    if(id===null)delete next.soulId;
+    else if(wornSoul(g,id))next.soulId=id;
+    else return false;
+    return this.replaceGear(next);
+  }
   saveOutfit(id:PageId):boolean{
     const g=this.state.gear;
     if(!g||!CLOSET.includes(id)||!Object.keys(g.equipped).length)return false;
     const oath=g.oath&&Object.values(g.equipped).includes(g.oath.id)?{...g.oath}:undefined;
-    return this.replaceGear({...g,pages:{...g.pages,[id]:{equipped:{...g.equipped},oath}}});
+    const soul=wornSoul(g,g.soulId)?{soulId:g.soulId}:{};
+    return this.replaceGear({...g,pages:{...g.pages,[id]:{equipped:{...g.equipped},oath,...soul}}});
   }
   changeOutfit(id:PageId):boolean{
     const g=this.state.gear,page=g?.pages?.[id];
     if(!g||!CLOSET.includes(id)||!page)return false;
     const equipped=outfitSlots(page,this.state.classId);
     if(Object.entries(equipped).some(([slot,key])=>!g.items.some(i=>i.slot===slot&&i.id===key&&acceptsGearFor(i,this.state.classId))))return false;
-    return this.replaceGear({...g,equipped,oath:page.oath&&{...page.oath}});
+    const next={...g,equipped,oath:page.oath&&{...page.oath}};
+    if(page.soulId&&wornSoul(next,page.soulId))next.soulId=page.soulId;
+    else delete next.soulId;
+    return this.replaceGear(next);
   }
   smeltCore():boolean{
     const s=this.state,g=s.gear;

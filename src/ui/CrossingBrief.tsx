@@ -1,4 +1,7 @@
-import type {Crossing,CrossingSlug} from '../data/crossings';
+import {crossings,type Crossing,type CrossingSlug} from '../data/crossings';
+import {FORGE_TRIAL_HEAT,forgeTrial} from '../data/crossingHeat';
+import {computeVowHeat} from '../data/v7Endgame';
+import {activeSoul,forgeSouls,soulCap,soulCost,soulPlan,soulSand,soulYield} from '../domain/forgeSoul';
 import {GEAR_SETS,GEAR_SLOTS,GEAR_SLOT_CONFIG,GEAR_STAT_LABELS,type GearSlot} from '../data/gearConfig';
 import {forgeCost,hasForgeMark} from '../domain/crossingForge';
 import {quarryLines} from '../domain/quarry';
@@ -6,20 +9,9 @@ import {freeLootSpace} from '../domain/gear';
 import type {CampaignState} from '../domain/types';
 import type {Difficulty} from '../shared/types';
 import {gearArt} from './armamentArt';
-
-const emblems:Record<CrossingSlug,string>={
- comb:'M12 2 21 7v10l-9 5-9-5V7zM12 7l4 2.5v5L12 17l-4-2.5v-5zM3 7l5 2.5M16 9.5 21 7M12 17v5',
- pendulum:'M3 12a9 9 0 1 1 18 0M3 12h3m12 0h3M12 3v3M7 7l8 9m1-7-4 3m3 4 4 1-1 4-4-1z',
- keel:'M3 14q9 4 18-1l-4 6H7zM12 16V2l7 8-7 2M9 5 4 11l5 1zM4 22q4-3 8-1t8 0',
- whiteout:'M4 20l3-11-3-1V3l5 3 3-4 3 4 5-3v5l-3 1 3 11-8 2zM7 9h10M10 21v-5q2-4 4 0v5',
- sluice:'M2 18h7V7l3-5 3 5v11h7M2 8l4 3v4m16-7-4 3v4M5 22l7-3 7 3M9 9h6',
- masque:'M4 4q8 5 16 0v9q-2 6-8 9-6-3-8-9zM7 10l3 2-3 1m10-3-3 2 3 1m-7 3q2 2 4 0M12 2v3',
-};
-export function FurnaceSigil({site}:{site:Crossing}){
- return <svg className="furnace-sigil" aria-hidden="true" viewBox="0 0 24 24">
-  <path d={emblems[site.slug]}/>
- </svg>;
-}
+import {FurnaceSigil} from './FurnaceSigil';
+import './crossing-brief.css';
+export {FurnaceSigil} from './FurnaceSigil';
 
 // Some forks rejoin at the next room, others keep two separate paths for
 // another encounter. Show how many rooms each decision actually visits.
@@ -34,8 +26,101 @@ function crossingRoomCount(site:Crossing,branch:'road'|'risk'){
  return seen.size;
 }
 
-export function CrossingBrief({site,state,difficulty,owned}:{
- site:Crossing;state:CampaignState;difficulty:Difficulty;owned:Set<GearSlot>;
+const soulMoves:Record<CrossingSlug,string>={
+ comb:'普攻末击 · 三针穿阵',pendulum:'招架追击 · 延时穿防',keel:'蓄满命中 · 拢敌震击',
+ whiteout:'精准闪避 · 滑步霜刺',sluice:'空袭落地 · 震起小怪',masque:'主动技 · 背后斩返',
+};
+
+function soulForecast(have:number,cleared:boolean,difficulty:Difficulty){
+ if(have>=soulCap)return '魂砂已满，先回城再锻';
+ const standard=soulYield('standard',have),challenge=soulYield('challenge',have);
+ const bonus=soulYield('challenge',have,true)-challenge;
+ if(!cleared||difficulty==='explore')return (cleared?'探索不获魂砂':'首通后再战')+' · 标准 +'+standard+'，挑战 +'+challenge;
+ if(difficulty==='standard')return '本趟通关 +'+standard+' · 挑战最多 +'+(challenge+bonus);
+ return '本趟通关 +'+challenge+(bonus?' · 破二阶仪式或双令再 +'+bonus:' · 达到储存上限');
+}
+
+function sandCount(n:number){
+ return n>soulCost.sand?n+' 份 · 需 '+soulCost.sand:n+' / '+soulCost.sand;
+}
+
+function soulNeed(state:CampaignState,site:Crossing){
+ const sand=soulSand(state,site.slug),m=state.gear?.materials;
+ const missing=[
+  ['魂砂',soulCost.sand-sand],['核心',soulCost.cores-(m?.cores??0)],
+  ['铭尘',soulCost.dust-(m?.dust??0)],['烬魂',soulCost.runes-state.runes],
+ ] as const;
+ const need=missing.filter(([,n])=>n>0).map(([k,n])=>k+' '+n);
+ if(need.length)return '还差 '+need.join(' · ');
+ return state.gear?.items.some(it=>soulPlan(state,it.id,site.slug))?'材料已齐 · 回城可锻':'材料已齐 · 还需可再锻的遗物';
+}
+
+interface SoulChoice {
+ site:Crossing;state:CampaignState;difficulty:Difficulty;
+ canVisit:(id:string)=>boolean;
+ preview:(id:string)=>void;
+}
+
+function SoulTrail({site,state,difficulty,canVisit,preview}:SoulChoice){
+ const here=site.slug,soul=forgeSouls[here],sand=soulSand(state,here),worn=activeSoul(state);
+ return <div className="soul-trail" data-soul-trail={here}>
+  <details onToggle={e=>{
+   const book=e.currentTarget;
+   const scroll=book.closest<HTMLElement>('.atlas-scroll');
+   if(!scroll)return;
+   if(!book.open){scroll.scrollTop=0;return;}
+   const top=scroll.getBoundingClientRect().top;
+   if(book.getBoundingClientRect().bottom>top+scroll.clientHeight)scroll.scrollTop+=book.getBoundingClientRect().top-top;
+  }}>
+   <summary data-soul-compare aria-label={'六地炉魂 · '+soul.name+' · 本地魂砂 '+sand}>
+    <strong>{soul.name}</strong>
+    <span className="soul-count">魂砂 {sandCount(sand)}</span>
+    <span>六地炉魂</span>
+   </summary>
+   <nav aria-label="按炉魂预览其他远征">
+    {crossings.filter(s=>s.slug!==here).map(dest=>{
+      const n=soulSand(state,dest.slug),available=canVisit(dest.id);
+      return <button type="button" key={dest.slug} data-soul-target={dest.slug} data-available={available}
+        onClick={()=>preview(dest.id)}>
+       <FurnaceSigil site={dest}/>
+       <span><strong>{forgeSouls[dest.slug].name}</strong>　{dest.name}
+        <small>{soulMoves[dest.slug]}</small></span>
+       <span>{sandCount(n)}<small>{!available?'未开放':worn===dest.slug?'生效中':'查看 →'}</small></span>
+      </button>;
+    })}
+   </nav>
+   <small>每地魂砂最多存 {soulCap} 份。再锻消耗当地魂砂 {soulCost.sand}、核心 {soulCost.cores}、铭尘 {soulCost.dust} 和烬魂 {soulCost.runes}。回城在「炉魂再锻」选一件未锁定的非署名史诗或神话。</small>
+  </details>
+  <div className="soul-steps" aria-hidden="true">
+   {Array.from({length:soulCost.sand},(_,i)=><i key={i} data-lit={i<sand}/>)}
+  </div>
+  <p>{worn===here&&<b>生效中 · </b>}{soul.hint}</p>
+  <div className="soul-journey">
+   <small>{soulNeed(state,site)}</small>
+   <small>{soulForecast(sand,state.clears[site.id]>0,difficulty)}</small>
+  </div>
+ </div>;
+}
+
+const pressure={
+ ...forgeTrial,
+ whiteout:{name:'冰下飞羽',answer:'冰面会碎两次，先换线，再躲箭羽。'},
+ sluice:{name:'烧尽钱纹',answer:'跃过熔金火路，别落在下一枚钱印上。'},
+ masque:{name:'穿镜夺影',answer:'横移切断倒影，留一次闪避躲反身刺。'},
+};
+
+function HeatWarning({slug,heat}:{slug:CrossingSlug;heat:number}){
+ if(heat<FORGE_TRIAL_HEAT)return null;
+ const extra=slug in forgeTrial;
+ const tell=pressure[slug];
+ return <div className="forge-heat" data-heat-warning={slug}>
+  <strong>{heat} 烬 · {extra?'加招':'提防'}「{tell.name}」</strong>
+  <span>{tell.answer}{extra?(slug==='keel'?'，留意回潮。':'，连失两拍后避开封路重击。'):''}</span>
+ </div>;
+}
+
+export function CrossingBrief({site,state,difficulty,owned,canVisit,preview}:SoulChoice&{
+ owned:Set<GearSlot>;
 }){
  const held=hasForgeMark(state,site.id);
  const set=GEAR_SETS[site.set],slot=GEAR_SLOT_CONFIG[site.preferred].label,explore=difficulty==='explore';
@@ -48,8 +133,8 @@ export function CrossingBrief({site,state,difficulty,owned}:{
    </div>
   </div>
   {freeLootSpace(state.gear)<=0&&<p className="atlas-gate">行囊与溢出箱已满，额外遗物会自动分解。</p>}
-  <p>{site.objective}</p>
-  {!explore&&state.clears[site.id]>0&&<p className="mission-note">追令 · 入口{state.clears[site.id]%2?'先斩、岔路末斩':'末斩、岔路先斩'}标记精英，只计首波原守军。达成一令通关加赠 2 铭尘，双令再得 1 核心。</p>}
+  {difficulty==='challenge'&&<HeatWarning slug={site.slug} heat={computeVowHeat(state.ashenVows)}/>}
+  <SoulTrail site={site} state={state} difficulty={difficulty} canVisit={canVisit} preview={preview}/>
   <div className="forge-turn">
    <small>{fork?.name} · 两路择一<span>上路 {crossingRoomCount(site,'road')} 间 · 下路 {crossingRoomCount(site,'risk')} 间</span></small>
    <div><b>上路 · {site.roadLabel}</b><span>{owned.size<GEAR_SLOTS.length?'优先补缺':'随机部位'}</span></div>
@@ -57,6 +142,8 @@ export function CrossingBrief({site,state,difficulty,owned}:{
    <div><b>下路 · {site.riskLabel}</b><span>锁定{slot}{difficulty==='challenge'&&((state.huntSeals??0)<99999?' · 猎印 +1':' · 猎印已满')}</span></div>
    <p>{site.riskText}</p>
   </div>
+  {!explore&&state.clears[site.id]>0&&<p className="forge-orders">追令 · 入口{state.clears[site.id]%2?'先斩、岔路末斩':'末斩、岔路先斩'}标记精英，只计首波原守军。达成一令通关加赠 2 铭尘，双令再得 1 核心。</p>}
+  <p>{site.objective}</p>
   <div className="forge-track">
    <b>{set.name} · 史诗以上 {owned.size} / {GEAR_SLOTS.length}</b>
    <ul>{GEAR_SLOTS.map(key=><li key={key} data-owned={owned.has(key)}>

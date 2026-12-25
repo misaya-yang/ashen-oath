@@ -7,6 +7,7 @@ import {hybridOutfit} from '../domain/hybridOutfit';
 import {currentLoadout} from '../domain/progression';
 import {SheetDelta} from './EquipmentDelta';
 import {CrossingForge} from './CrossingForge';
+import {forgeSouls} from '../data/forgeSouls';
 import {GEAR_UNIQUE_EFFECTS,findUniqueEffect} from '../data/gearEffects';
 import {CLOSET,acceptsGearFor,gearBonuses,gearName,storyDefinition,itemGearStats,type GearItem,type PageId} from '../domain/gear';
 import type {Campaign} from '../domain/Campaign';
@@ -24,11 +25,13 @@ export function BuildForge({campaign:c,selected}:{campaign:Campaign;selected?:st
  return <section className="build-forge">
    <section>
      <HybridForge c={c} active={hybridFor(counts)} full={GEAR_SET_IDS.find(id=>counts[id]>=4)}/>
-     <h4>战装谱 <small>保存穿戴与契铭 · 批量分解会保留谱中遗物</small></h4>
+     <h4>战装谱 <small>保存穿戴、契铭与主魂所在遗物 · 批量分解会保留谱中遗物</small></h4>
      <div className="build-pages">{CLOSET.map(id=>{
        const page=g?.pages?.[id],pieces=g?.items.filter(it=>page?.equipped[it.slot]===it.id)??[];
+       const soul=pieces.find(it=>it.id===page?.soulId)?.forgeSoul;
        const title=GEAR_SET_IDS.map(k=>({k,n:pieces.filter(it=>it.setId===k).length})).filter(a=>a.n>=2).map(a=>GEAR_SETS[a.k].name+' ×'+a.n).join(' · ');
        return <div key={id}><b>{id}　{title||(page?pieces.length+' 件':'待录入')}</b>
+         {soul&&<small>主魂 · {forgeSouls[soul].name}</small>}
          <div><button className="small" disabled={!edit||!g||!Object.keys(g.equipped).length} data-store={id} onClick={()=>{
           if(page&&overwrite!==id){confirm(id);return;}
           runtime.act(()=>c.saveOutfit(id),'战装已保存');confirm(undefined);
@@ -84,6 +87,7 @@ function HybridForge({c,active,full}:{c:Campaign;active?:Hybrid;full?:GearSetId}
  const flip=()=>select({lead:echo,echo:lead});
  const options=GEAR_SET_IDS.map(id=><option key={id} value={id}>{GEAR_SETS[id].name}</option>);
  const losesOath=g?.oath&&Object.values(g.equipped).includes(g.oath.id)&&!Object.values(fit.equipped).includes(g.oath.id);
+ const losesSoul=g?.soulId&&Object.values(g.equipped).includes(g.soulId)&&!Object.values(fit.equipped).includes(g.soulId);
  const change=g&&fit.filled===5&&fit.same!==5?{...g,equipped:fit.equipped}:undefined;
  return <div className="hybrid-forge" data-hybrid={lead+'+'+echo}>
    <h4>合契 <small>{active?'生效中　'+hybridTitle(active):'3 件定起手，2 件定回响'}</small></h4>
@@ -111,6 +115,7 @@ function HybridForge({c,active,full}:{c:Campaign;active?:Hybrid;full?:GearSetId}
    <div className="hybrid-action">
      <small>{fit.filled<5?'最少还差 '+(5-fit.filled)+' 件，可转套补缺':fit.same===5?'双二件回能同时生效':'按单件总分择优'}
        {change&&full&&<strong>　失去{setNameplate[full].title}</strong>}
+       {change&&losesSoul&&<strong>　主魂休眠</strong>}
        {change&&losesOath&&<strong>　契铭将失效</strong>}</small>
      <button type="button" className="small" data-wear-hybrid disabled={route!=='town'||fit.filled!==5||fit.same===5}
        onClick={()=>runtime.act(()=>c.wearHybrid(lead,echo),'合契生效 · '+hybridTitle(mix))}>

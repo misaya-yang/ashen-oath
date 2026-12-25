@@ -7,6 +7,8 @@ import type {Wielder} from '../data/armaments';
 import {chronicles} from '../data/chronicles';
 import {setNameplate} from '../domain/attunement';
 import {BuildForge} from './BuildForge';
+import {SoulForge} from './SoulForge';
+import {activeSoul,forgeSouls} from '../domain/forgeSoul';
 import type {Campaign} from '../domain/Campaign';
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import {
@@ -141,7 +143,7 @@ function ItemDetail(props:Omit<GearProps,'gear'>&{gear:GearState;item:GearItem})
   const donor=donors.find(d=>d.id===donorId)??donors[0];
   const shards=salvageCodexShards(item);
   const pages=Object.entries(gear.pages??{}).filter(([,page])=>page.equipped[item.slot]===item.id).map(([id])=>id);
-  const valuable=pages.length>0||shards>0||item.level>0||pity>0||gear.oath?.id===item.id;
+  const valuable=!!item.forgeSoul||pages.length>0||shards>0||item.level>0||pity>0||gear.oath?.id===item.id;
   const [pendingSalvage,setPendingSalvage]=useState<GearItem>();
   const confirm=valuable&&pendingSalvage===item&&!equipped&&!item.locked;
   useEffect(()=>setPendingSalvage(undefined),[item,equipped]);
@@ -174,6 +176,9 @@ function ItemDetail(props:Omit<GearProps,'gear'>&{gear:GearState;item:GearItem})
     {fixedStats&&<p data-signature-stats>{fixedStats}</p>}
     {readStats(itemGearStats(item))&&<p>装备属性：{readStats(itemGearStats(item))}</p>}
     {item.affixes&&<p style={{fontSize:12,color:'var(--ao-gold)',margin:'2px 0'}}>副词条：{readStats(item.affixes)}</p>}
+    {item.forgeSoul&&<p className="soul-known" data-item-soul={item.forgeSoul}>
+      <b>{gear.soulId===item.id?(equipped?'主魂生效':'主魂休眠'):'已刻魂'} · {forgeSouls[item.forgeSoul].name}</b>　{forgeSouls[item.forgeSoul].hint}
+    </p>}
     {unique&&<section className="gear-legendary" data-legendary-effect={unique.id} aria-label={story?'固定传奇词条':'专属特效'}>
       <strong>{story?'固定传奇':'专属特效'} · {story?.relic?.name??unique.name}</strong>
       <p>{storyEffectText(item.storyId)||unique.summary}</p>{story&&<small>同类金效取最高值，不相加；洗练不改变署名与传奇。</small>}
@@ -189,6 +194,8 @@ function ItemDetail(props:Omit<GearProps,'gear'>&{gear:GearState;item:GearItem})
      {effectLost&&<strong className="gear-loss">失去特效 · {replaced?.storyId&&content.items[replaced.storyId]?.relic?.name||effectLost.name}</strong>}
      {gear.oath&&replaced?.id===gear.oath.id&&<strong className="gear-loss">原契铭将休眠</strong>}
      {gear.oath?.id===item.id&&<strong className="gear-gain">本件契铭将生效</strong>}
+     {gear.soulId&&replaced?.id===gear.soulId&&<strong className="gear-loss">主魂将休眠 · 穿回此件可恢复</strong>}
+     {gear.soulId===item.id&&<strong className="gear-gain">本件主魂将生效</strong>}
     </section>}
     <div className="reliquary-actions">
       {equipped?<button type="button" data-gear-unequip={item.slot} disabled={!editable} onClick={()=>onUnequip(item.slot)}>卸下</button>
@@ -206,6 +213,7 @@ function ItemDetail(props:Omit<GearProps,'gear'>&{gear:GearState;item:GearItem})
         洗练词条 ({GEAR_RULES.rerollDustCost} 铭尘)
       </button>}
     </div>
+    {confirm&&item.forgeSoul&&<p className="gear-loss" role="alert">分解会销毁此件炉魂「{forgeSouls[item.forgeSoul].name}」，不返还魂砂。</p>}
     {story&&<p className="story-flavour">{story.description}</p>}
     {item.setId?<section className="set-journey">
       <h4>{GEAR_SETS[item.setId].name} <small>穿戴 {active.counts[item.setId]} 件{compare&&compare.counts[item.setId]!==active.counts[item.setId]?'　换上后 '+compare.counts[item.setId]+' 件':''}</small></h4>
@@ -248,7 +256,7 @@ export function Gear(props:GearProps){
   const {gear,editable,codex=[],codexShards=0,forgePerk,onEquipBest,onBatchSalvage,onClaimOverflow,onCraftCodex}=props;
   const job=wielder(props);
   const [setFilter,filterSet]=useState<'all'|GearSetId>('all');
-  const [tab,setTab]=useState<'bag'|'codex'|'build'|'supplies'>('bag');
+  const [tab,setTab]=useState<'bag'|'codex'|'build'|'supplies'|'soul'>('bag');
   const [slotFilter,setSlotFilter]=useState<'all'|GearSlot>('all');
   const [rarityFilter,setRarityFilter]=useState<'all'|GearRarity>('all');
   const [source,filterSource]=useState<'all'|'signed'|'loot'>('all');
@@ -264,7 +272,7 @@ export function Gear(props:GearProps){
   const term=search.trim().toLocaleLowerCase();
   const candidates=(gear?.items??[]).filter(it=>
     (source==='all'||(source==='signed')===!!it.storyId)&&(setFilter==='all'||it.setId===setFilter)&&(rarityFilter==='all'||it.rarity===rarityFilter)&&
-    (!term||[gearName(it,job),legacyStoryMark(it,base),it.storyId&&content.items[it.storyId]?.relic?.name,findUniqueEffect(it.uniqueEffectId)?.name,it.setId&&GEAR_SETS[it.setId].name].some(value=>value?.toLocaleLowerCase().includes(term))));
+    (!term||[gearName(it,job),legacyStoryMark(it,base),it.storyId&&content.items[it.storyId]?.relic?.name,findUniqueEffect(it.uniqueEffectId)?.name,it.setId&&GEAR_SETS[it.setId].name,it.forgeSoul&&('炉魂'+forgeSouls[it.forgeSoul].name)].some(value=>value?.toLocaleLowerCase().includes(term))));
   const visible=candidates.filter(it=>slotFilter==='all'||it.slot===slotFilter)
     .sort((a,b)=>sortBy==='level'?(b.level-a.level||RARITY_ORDER[b.rarity]-RARITY_ORDER[a.rarity]):(RARITY_ORDER[b.rarity]-RARITY_ORDER[a.rarity]||b.level-a.level));
   const selected=visible.find(item=>item.id===selectedId)??visible[0];
@@ -291,6 +299,7 @@ export function Gear(props:GearProps){
     }
   },[setFilter,slotFilter,rarityFilter,sortBy,selected?.id,tab]);
   const sets=gearBonuses(gear).counts,bound=oathRelic(gear);
+  const soul=activeSoul({gear});
   const overflow=gear?.overflow??[],occupied=bagOccupancy(gear),signedCount=(gear?.items.length??0)-occupied;
   const plan=useMemo(()=>quickSalvagePlan(gear,'rare',props.caster),[gear,props.caster]);
   const fourSet=GEAR_SET_IDS.find(id=>sets[id]>=4);
@@ -323,6 +332,7 @@ export function Gear(props:GearProps){
       <span className="build-summary-title">构筑摘要</span>
       <span className="build-summary-chip" data-summary-part="set" data-active={!!(fourSet||twoSets.length)||undefined}><small>套装</small><b>{setSummary}</b></span>
       <span className="build-summary-chip" data-summary-part="oath" data-active={oathActive||undefined}><small>契铭</small><b>{oathSummary}</b></span>
+      {soul&&<span className="build-summary-chip" data-summary-part="soul" data-active><small>主魂</small><b>{forgeSouls[soul].name}</b></span>}
       <span className="build-summary-chip" data-summary-part="keystone" data-active={!!activeKs||undefined}><small>基石</small><b>{activeKs?activeKs.name:'未嵌基石'}</b></span>
       <span className="build-summary-chip" data-summary-part="form" data-active={!!formTrait||undefined}><small>形态</small><b>{formTrait?`${formTrait.name}·${formTrait.tag}`:'标准形态'}</b></span>
       <span className="build-summary-chip" data-summary-part="blessing" data-active={!!(v7BlessId||legacyBless)||undefined}><small>叮嘱</small><b>{blessSummary}</b></span>
@@ -331,6 +341,7 @@ export function Gear(props:GearProps){
       <button type="button" aria-pressed={tab==='bag'} className={`relic-open small ${tab==='bag'?'selected':''}`} onClick={()=>setTab('bag')}>装备 {gear?.items.length??0}</button>
       {props.supplies&&<button type="button" data-pack-supplies aria-pressed={tab==='supplies'} onClick={()=>setTab('supplies')}>物资与角色</button>}
       {props.campaign&&<button type="button" aria-pressed={tab==='build'} className={tab==='build'?'selected small':'small'} data-build-tab onClick={()=>setTab('build')}>套装与精炼 · 猎印 {props.campaign.state.huntSeals??0}</button>}
+      {props.campaign&&<button type="button" aria-pressed={tab==='soul'} className={tab==='soul'?'selected small':'small'} data-soul-tab onClick={()=>setTab('soul')}>炉魂再锻</button>}
       {onCraftCodex&&<button type="button" aria-pressed={tab==='codex'} className={tab==='codex'?'selected small':'small'} onClick={()=>setTab('codex')}>图鉴定向合成（残页 {codexShards}/{GEAR_RULES.codexCraftShards}）</button>}
     </div>
     {tab==='bag'&&overflow.length>0&&<div style={{padding:'6px 8px',margin:'6px 0',borderRadius:4,background:'var(--ao-obsidian)',border:'1px solid var(--ao-gold-line)'}}>
@@ -340,7 +351,7 @@ export function Gear(props:GearProps){
           onClick={()=>onClaimOverflow?.(it.id)}>领取 {gearName(it,job)}</button>)}
       </div>
     </div>}
-    {tab==='supplies'?props.supplies:tab==='build'&&props.campaign?<BuildForge campaign={props.campaign} selected={selected?.id}/>:tab==='codex'&&onCraftCodex?<section className="relic-codex">
+    {tab==='supplies'?props.supplies:tab==='soul'&&props.campaign?<SoulForge campaign={props.campaign} selected={selected?.id}/>:tab==='build'&&props.campaign?<BuildForge campaign={props.campaign} selected={selected?.id}/>:tab==='codex'&&onCraftCodex?<section className="relic-codex">
       <header className="codex-preview">
         <img src={gearArt(craftSlot,job)} alt=""/>
         <div><small>神话图鉴 · {GEAR_SLOT_CONFIG[craftSlot].label}</small>
@@ -407,7 +418,7 @@ export function Gear(props:GearProps){
           <button type="button" aria-pressed={item.id===selected?.id} data-relic-slot={item.slot} data-gear-id={item.id} data-story-id={item.storyId} onClick={e=>{select(item.id);if(typeof window!=='undefined'&&window.matchMedia?.('(max-width:730px)').matches){const host=e.currentTarget.closest('[data-unified-equipment]');requestAnimationFrame(()=>host?.querySelector<HTMLElement>('[data-detail-item]')?.focus());}}}
             style={{'--reliquary-rarity':GEAR_RARITY_CONFIG[item.rarity].color} as CSSProperties}>
             <img src={gearArt(item.slot,job)} alt="" width={36} height={36} loading="lazy" />
-            <span>{item.storyId&&<em className="signed-tag">署名</em>}{item.locked&&!item.storyId?'🔒 ':''}{gearName(item,job)}{item.level?' +'+item.level:''}</span>
+            <span>{item.storyId&&<em className="signed-tag">署名</em>}{item.forgeSoul&&<em className="soul-tag">{gear.soulId===item.id?'主魂':'刻魂'}</em>}{item.locked&&!item.storyId?'🔒 ':''}{gearName(item,job)}{item.level?' +'+item.level:''}</span>
             {gear.equipped[item.slot]===item.id?<small>已装备</small>:null}
           </button>
         </li>)}</ul>

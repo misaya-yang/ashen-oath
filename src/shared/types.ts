@@ -32,6 +32,7 @@ export interface PlayerStats {
 export interface ArtWeave {lead:string;finish:string;style:'breath'|'return'}
 export type SignatureFamily='ember_chain'|'executioner_seal'|'titan_grip'|'dawn_draw'|'bell_verdict'|'frost_echo'|'shadow_step';
 export interface PlayerLoadout {
+ forgeSoul?:import('../data/crossings').CrossingSlug;
  reserveSkills?: Array<string|null>;
  numberPins?: Array<string|null>;
  /** Already reflected in displayed attack; unstack it for the additive combat bucket. */
@@ -216,6 +217,12 @@ export interface BossPhaseView {
  remainingProtectedWorld:number;
 }
 export interface CombatSnapshot {
+ forgeSoul?:{
+  id:import('../data/crossings').CrossingSlug;
+  cooldown:number;
+  ready:number;
+  pulse?:Vec3 & {dir:Direction;progress:number};
+ };
  bossTransition?:BossPhaseView;
  ashenTimer?: { elapsed: number; threshold: number; active: boolean; inset: number };
  bossRemixTitle?: string;

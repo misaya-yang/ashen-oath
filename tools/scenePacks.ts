@@ -26,6 +26,7 @@ export function scenePacks():Plugin{
  return {name:'scene-packs',apply:'build',
   config(){
    const index:Record<string,[string,number,number,number,string]>={};
+   const starters:Record<string,[string,number]>={};
    const groups=new Map<string,Array<{path:string;bytes:Buffer;hash:string}>>();
    const {files}=JSON.parse(readFileSync('assets/manifest-v2.json','utf8'));
    const hashes=new Map<string,string>(files.map((f:{path:string;sha256:string})=>[f.path,f.sha256]));
@@ -42,13 +43,30 @@ export function scenePacks():Plugin{
     const bytes=Buffer.concat(group.map(i=>i.bytes));
     const file='app/'+name+'-'+createHash('sha256').update(bytes).digest('hex').slice(0,16)+'.bin';
     bundles.set(file,bytes);
+    starters[name]=[file,bytes.length];
     let offset=0;
     for(const item of group){
      index[item.path]=[file,offset,item.bytes.length,bytes.length,item.hash];
      offset+=item.bytes.length;
     }
    }
-   return {define:{'import.meta.env.ASHEN_SHEETS':JSON.stringify(index)}};
+   // Boot needs only image registration, not the audio, attribution and
+   // authoring data. Keep the full checked catalog on disk for verification.
+   const compact=[];
+   for(const {consumer,key,path,delivery,kind,sha256,bytes,frames,frameWidth,frameHeight} of files){
+    if(consumer!=='phaser'&&consumer!=='packed-runtime'&&consumer!=='transport')continue;
+    compact.push({consumer,key,path,delivery,kind,sha256,bytes,frames,frameWidth,frameHeight});
+   }
+   // Scene packs can be in flight before Phaser exists. Queue uncached
+   // standalone files first so waiting on 32 slices cannot hold up a room
+   // painting, a flying enemy or the tactical object atlas.
+   const packed=(entry:{delivery?:string;path:string})=>Number(!!index[entry.delivery??entry.path]);
+   compact.sort((a,b)=>packed(a)-packed(b));
+   return {define:{
+    'import.meta.env.ASHEN_SHEETS':JSON.stringify(index),
+    'import.meta.env.ASHEN_START_PACKS':JSON.stringify(starters),
+    'import.meta.env.ASHEN_RUNTIME_ASSETS':JSON.stringify({files:compact}),
+   }};
   },
   generateBundle(){for(const [fileName,source] of bundles)this.emitFile({type:'asset',fileName,source});}
  };

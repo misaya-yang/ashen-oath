@@ -43,6 +43,9 @@ export class Effects {
   private terminalRings:ZoneViewState[]|undefined;
   constructor(private arena:Arena){}
   get projectiles(){return this.shots.map(s=>s.view);}
+  recallShots(move:string){
+    this.shots=this.shots.filter(s=>s.view.sourceMove!==move);
+  }
   /** Turn the real disc around in flight. A late call accelerates its
    * existing return without resetting the victims already hit on that leg. */
   recallShield(owner:ActorViewState,reel:(foe:ActorViewState)=>void){

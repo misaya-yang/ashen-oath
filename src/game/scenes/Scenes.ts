@@ -215,7 +215,8 @@ abstract class ExpeditionScene extends Phaser.Scene{
    if(!this.textures.exists('npc:xiaohe'))this.load.image('npc:xiaohe',XIAOHE_ART);
   }else if(curRoom?.escort&&curRoom.escort.body!=='window-lamp')scopeNpcs.push('npc:wanderer');
   const scopeProps=(curRoom?.objects??[]).map(o=>'prop:'+o.prop);
-  if(this.mode==='dungeon')scopeProps.push(V7_PROP_ATLAS_KEY);
+  // The prologue has its own cage/rescue art and no breakables or echoes.
+  if(this.mode==='dungeon'&&curRoom?.sceneId!==PROLOGUE_SCENE_ID)scopeProps.push(V7_PROP_ATLAS_KEY);
   const crew=this.mode==='town'?townPassage(campaign.state,runtime.isVaultSession):undefined;
   if(crew)scopeNpcs.push('npc:'+crew.body);
   if(this.mode==='town')for(const [,prop] of boardGifts(campaign.state))scopeProps.push('prop:'+prop);

@@ -1,5 +1,6 @@
 import {memo,type CSSProperties} from 'react';
 import {PROFESSION_WEAPON_NAMES} from '../data/advancedArts';
+import {forgeSouls} from '../data/forgeSouls';
 import {content} from '../data/content';
 import {PROFESSIONS} from '../data/professions';
 import type {StatusBadge} from '../data/v7BuildSystem';
@@ -101,6 +102,7 @@ export interface PlayerVitalsHudProps {
  infusion:CombatSnapshot['mageInfusion'];
  shownMarks:readonly string[];
  statusBadges:readonly StatusBadge[];
+ soul?:CombatSnapshot['forgeSoul'];
  combatStatus:string|null;
  risk:boolean;
  wardHud:boolean;
@@ -110,6 +112,15 @@ export interface PlayerVitalsHudProps {
  mirrorTip:string|null;
  cue:ImprintCue|null;
  charge:ReturnType<typeof chargeReadout>;
+}
+
+export function ForgeSoulStatus({soul}:{soul:NonNullable<CombatSnapshot['forgeSoul']>}){
+ return <small className="forge-soul-status" data-soul={soul.id}
+ data-state={soul.ready?'ready':soul.pulse?'fired':soul.cooldown?'cooldown':'idle'}
+ title={forgeSouls[soul.id].hint}>
+ {soul.ready?(soul.id==='sluice'?'落地震波':soul.id==='whiteout'?'轻击穿阵':'出手追刑'):forgeSouls[soul.id].name}
+ {(soul.cooldown>0||soul.ready>0)&&<b>{Math.ceil(soul.ready||soul.cooldown)}s</b>}
+</small>;
 }
 
 export const PlayerVitalsHud=memo(function PlayerVitalsHud({
@@ -122,6 +133,7 @@ export const PlayerVitalsHud=memo(function PlayerVitalsHud({
  infusion,
  shownMarks,
  statusBadges,
+ soul,
  combatStatus,
  risk,
  wardHud,
@@ -141,6 +153,7 @@ export const PlayerVitalsHud=memo(function PlayerVitalsHud({
    <div className="player-vitals">
     <div className="vital-label">
      <strong>{roleName}</strong>
+     {battle&&soul&&<ForgeSoulStatus soul={soul}/>}
      <span>{num(p.hp)} / {num(p.maxHp)}</span>
     </div>
     <VitalMeter kind="health" label="生命" value={p.hp} maximum={p.maxHp}/>

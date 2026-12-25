@@ -1,5 +1,6 @@
 import {hostileRelease,hostileProjectile,hostileContact,drawHostileContact,hostileGround,type HostileContact} from './hostileStroke';
 import {drawCompanySignal} from './companyInk';
+import {drawForgeNeedle,drawForgeSoul} from './forgeSoulInk';
 import {crossingMark,crossingMantle} from './CrossingRites';
 import {drawResonanceField,drawResonanceStar,drawResonanceImpact,type ResonanceImpact} from './setResonanceInk';
 import {strikeLight,type Radiance} from './strikeLight';
@@ -815,6 +816,7 @@ export class CombatEffects{
     light(g,core.map(local),1.35,wave?0xe2f0e9:0xffe5af,alpha);
   }
   private drawShot(b:ProjectileViewState,live:Set<number>,dt:number):void{
+    if(b.kind==='forge-needle')return drawForgeNeedle(this.ink,b,this.settings);
     if(drawResonanceStar(this.ink,b,this.settings))return;
     const flight=this.settings.effects?activeFlightPaint(b):undefined;
     if(b.committedReturn&&b.team==='player'){
@@ -1020,7 +1022,8 @@ export class CombatEffects{
     const wash=this.settings?.effects?this.etching:undefined;
     if(kind.startsWith('file-')){drawNightSignal(this.ground,this.ink,z,owner,this.settings,wash);return;}
     if(frame&&owner&&(kind.startsWith('ritual-')||owner.definitionId?.startsWith('aftermath_'))){
-      if(owner.definitionId?.startsWith('frontier_cross_')&&z.sourceMove?.endsWith('-rite')&&this.settings?.effects)
+      if(owner.definitionId?.startsWith('frontier_cross_')&&this.settings?.effects&&
+          (z.sourceMove?.endsWith('-rite')||z.sourceMove?.includes('-blaze-')))
         crossingMark(this.ground,owner.definitionId,z,frame.time,this.settings.reducedFlash);
       const dye=bossDyes[owner.definitionId];
       const rake=(color:number,light:number,alpha:number)=>{
@@ -1635,6 +1638,7 @@ export class CombatEffects{
     this.aftermath?.draw(this.scene,this.ground,this.ink,frame,this.settings);
     for(const foe of frame.enemies)if(foe.companyCue)drawCompanySignal(this.ink,this.ground,foe,frame,
       uid=>actorGeometry(this.scene,uid),this.settings);
+    if(frame.forgeSoul?.pulse&&this.settings.effects)drawForgeSoul(this.ink,this.ground,frame.forgeSoul,this.settings.reducedFlash);
     this.drawArrivals(frame);
     const shotIds=this.liveShots??=new Set<number>(),fieldIds=this.liveFields??=new Set<number>();
     shotIds.clear();fieldIds.clear();

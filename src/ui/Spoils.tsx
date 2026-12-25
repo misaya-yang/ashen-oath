@@ -4,6 +4,8 @@ import type {Campaign} from '../domain/Campaign';
 import {equipGear,gearBonuses,gearName,gearPower,oathRelic,type GearItem} from '../domain/gear';
 import {GEAR_RARITIES,GEAR_RARITY_CONFIG,GEAR_SETS} from '../data/gearConfig';
 import {findUniqueEffect} from '../data/gearEffects';
+import {forgeSouls} from '../data/forgeSouls';
+import {hybridFor,hybridTitle} from '../shared/hybridSets';
 import {runtime} from '../game/Runtime';
 import {SheetDelta} from './EquipmentDelta';
 import {previewRelic} from './progressionGuide';
@@ -22,7 +24,9 @@ export function Spoils({campaign,items}:{campaign:Campaign;items:GearItem[]}){
  const equipped=gear.items.find(piece=>piece.id===gear.equipped[item.slot]);
  const worn=equipped===item,undo=swaps[item.id];
  const rarity=GEAR_RARITY_CONFIG[item.rarity],unique=findUniqueEffect(item.uniqueEffectId);
- const current=gearBonuses(gear),preview=gearBonuses(equipGear(gear,item.id)??gear);
+ const current=gearBonuses(gear,campaign.state.classId),preview=gearBonuses(equipGear(gear,item.id)??gear,campaign.state.classId);
+ const from=hybridFor(current.counts),to=hybridFor(preview.counts);
+ const changesPair=from?.lead!==to?.lead||from?.echo!==to?.echo;
  const impact=worn?null:previewRelic(campaign.state,item);
  const set=item.setId,oldSet=equipped?.setId;
  const losesSet=oldSet&&oldSet!==set&&[2,4].includes(current.counts[oldSet]);
@@ -57,6 +61,9 @@ export function Spoils({campaign,items}:{campaign:Campaign;items:GearItem[]}){
    {unique&&<p>{unique.name} · {unique.summary}</p>}
    {gainsSet&&<p>激活{GEAR_SETS[set].name} {preview.counts[set]} 件套</p>}
    {losesSet&&<p className="spoil-loss">失去{GEAR_SETS[oldSet].name} {current.counts[oldSet]} 件套加成</p>}
+   {changesPair&&from&&<p className="spoil-loss">失去合契 · {hybridTitle(from)}</p>}
+   {changesPair&&to&&<p>激活合契 · {hybridTitle(to)}</p>}
+   {!worn&&equipped?.forgeSoul&&gear.soulId===equipped.id&&<p className="spoil-loss">主魂休眠 · {forgeSouls[equipped.forgeSoul].name}</p>}
    {!worn&&equipped&&oathRelic(gear)===equipped&&<p className="spoil-loss">原契铭将休眠</p>}
    {!worn&&equipped?.uniqueEffectId&&equipped.uniqueEffectId!==item.uniqueEffectId&&<p className="spoil-loss">卸下特效 · {findUniqueEffect(equipped.uniqueEffectId)?.name}</p>}
   </div>

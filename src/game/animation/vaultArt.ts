@@ -10,7 +10,7 @@ export const VAULT_ENEMY_ROLES = 'vault:enemy-roles';
 export const VAULT_MOVEMENT = 'vault:movement';
 export const VAULT_BRUSH = 'vault:brush';
 export const VAULT_NAVE = 'vault:nave';
-export const VAULT_ROOM = 'gloam-vault';
+export {VAULT_ROOM} from './assetFamilies';
 
 const heroes = {paladin:0, assassin:1, guardian:2, priest:3, elementalist:4} as const;
 const foes = new Map<string, number>([

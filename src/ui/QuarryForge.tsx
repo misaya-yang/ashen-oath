@@ -116,7 +116,8 @@ function QuarryOptions({item,desk,c,onDone}:{item:GearItem;desk:QuarryDesk;c:Cam
     {target&&action?<><div className="quarry-preview" aria-live="polite">
       {change(item,target)}
     </div>
-    <small>追令 {desk.orders} / 2{desk.catchup?' · 破仪 +1 档':''} · {base?'成色 +'+desk.gain+'，上限 100':'刻入值达该品质上限的 '+desk.grade+'%'} · 改造本件，保留炉印</small>
+    <small>追令 {desk.orders} / 2{desk.catchup?' · 破仪 +1 档':''} · {base?'成色 +'+desk.gain+'，上限 100':'刻入值达该品质上限的 '+desk.grade+'%'} · 只可改造一次，保留炉印和魂砂</small>
+    {item.forgeSoul&&<small>本件已刻魂，余温改造会保留炉魂。</small>}
     <button type="button" className="quarry-apply" data-quarry-apply disabled={!enough} onClick={()=>{
       if(!ready){ask(s.revision);return;}
       ask(undefined);
@@ -128,6 +129,7 @@ function QuarryOptions({item,desk,c,onDone}:{item:GearItem;desk:QuarryDesk;c:Cam
     }}>
       {ready?'确认支付':base?'淬胚':'刻纹'}　{costs(base)}
     </button>
+    {ready&&<button type="button" data-quarry-cancel onClick={()=>ask(undefined)}>取消支付</button>}
     {!enough&&<small>材料不足，现有{availableCost}</small>}</>:<small>成色和当地纹样均无可用提升，换一件试试。</small>}
   </>;
 }

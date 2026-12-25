@@ -13,6 +13,7 @@ import {EliteEscort} from '../ai/EliteEscort';
 import {aftermathKey} from '../ai/aftermathChief';
 import {startAftermathRite} from '../ai/aftermathRites';
 import {returnWarrant,startCrossingRite} from '../ai/crossingRites';
+import {castFurnaceTrial,furnaceTrial} from '../ai/crossingHeat';
 import {NightSignal} from '../ai/nightSignal';
 import {nightApproach,nightReflection,nightRite} from '../ai/nightChief';
 import {counterseal,isMarshalRally} from '../ai/nightMarshals';
@@ -30,6 +31,7 @@ import {ENEMY_STEALTH_RESPONSE} from '../../data/vaultEnemies';
 
 interface GraphActive {move:GraphMove;beat:GraphBeat;read:BeatRead;wall?:boolean;beatCount?:number}
 interface GraphFight {
+  furnace?:ReturnType<typeof furnaceTrial>;
   brain:BossGraphBrain;sideUntil?:number;nextSide?:number;side?:1|-1;readyAt:number;
   transitionUntil?:number;queued?:GraphActive;disarmed?:true;rally?:GraphMove;
   laneHit?:{time:number;y:number};echoReadyAt?:number;lastCatch?:Vec3;
@@ -202,7 +204,8 @@ export class Foes {
   }
   private createGraph(uid:string,graph:NonNullable<BossDefinition['graph']>){
     const salt=Array.from(uid).reduce((n,c)=>Math.imul(n,31)+c.charCodeAt(0),1);
-    this.graphFights.set(uid,{brain:new BossGraphBrain(graph,(this.config.seed??1)^salt,this.config.difficulty==='challenge'),readyAt:.28});
+    this.graphFights.set(uid,{brain:new BossGraphBrain(graph,(this.config.seed??1)^salt,this.config.difficulty==='challenge'),
+      furnace:furnaceTrial(this.config,this.defs.get(uid)),readyAt:.28});
   }
   noteBossStruck(a:ActorViewState){
     if(a.stagger>0||a.statuses.opening>0||a.action?.kind==='ritual'||a.statuses.bossTransition>0)return;
@@ -391,6 +394,14 @@ export class Foes {
         graph.brain.observeRange(unseen?0:laneDistance(a,p),dt,exposed&&this.config.difficulty==='challenge');
         if(def.graph.warrant&&(!exposed||p.stagger>0||a.stagger>0||a.statuses.opening>0||this.field.brace(a)))graph.brain.clearPressure();
         graph.brain.observeTarget(exposed&&p.stagger<=0?p:undefined,dt);
+        const furnace=graph.furnace;
+        if(furnace&&exposed&&time>=furnace.at&&p.stagger<=0&&a.stagger<=0&&!(a.statuses.opening>0)&&
+          a.action&&a.action.kind!=='ritual'&&!this.field.brace(a)&&laneDistance(a,p)<465&&
+          (a.phase===2||a.hp/a.maxHp>=(def.phaseAt??.5))){
+          furnace.at=time+(furnace.trial==='comb'?4.12:4.68);
+          castFurnaceTrial(furnace.trial,this.arena,this.fx,a,def.damage,dt,
+            (move,text)=>this.openRite(a,move,text,1.04));
+        }
       }
       if(!unseen)this.director.observe(observation);
       if(def.boss&&a.phase===1&&!a.statuses.finishBurst&&a.hp/a.maxHp<(def.phaseAt??.5)){
