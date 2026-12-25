@@ -66,6 +66,7 @@ export interface EnemyDefinition {
  individualFootwork?:true;
  huntsFooting?:true;
  watchOrder?:import('../data/watchOrders').WatchOrder;
+ forgeOrder?:'first'|'last';
  drilled?:boolean;
  command?:'ashes'|'bond'|'iron';
  formationRole?:'vanguard'|'outrider'|'skirmisher'|'hunter'|'interceptor';
@@ -96,6 +97,7 @@ export interface ActionView {
  shieldStroke?:ShieldStroke;
 }
 export interface ActorViewState extends Vec3 {
+ forgeOrder?:EnemyDefinition['forgeOrder'];
  routRole?:RoutRole;
  /** Ground sprint input actually selected by locomotion; the walk and sprint share their painted pose. */
  sprinting?:boolean;
@@ -271,6 +273,7 @@ export interface InputFrame {
  heavyReleased: boolean; jump: boolean; dodge: boolean; parry: boolean; heal: boolean; skill: number | null;
 }
 export interface CombatConfig {
+  crossingSlug?:import('../data/crossings').CrossingSlug;
  autoExecute?:boolean;
  roomTactic?:import('../data/midroomTactics').MidroomTactic;
  boons?:readonly import('../data/vaultBoons').VaultBoon[];

@@ -40,6 +40,45 @@ function covers(shape:Shape,p:Point){
   return kind==='ring'?Math.abs(d/radius-1)<=.12:d<=radius;
 }
 
+// Both contacts have already paid out their ripostes. The commander's
+// weapon determines which part of the exchange is unsafe to occupy again.
+export function counterseal(arena:Arena,fx:Effects,owner:ActorViewState,damage:number,army?:number,first?:Point){
+  const p=arena.player,at=copy(p),dir=owner.dir,move='marshal-counterseal';
+  const slant=first&&at.y<first.y?-1:1;
+  const rail=(dx:number,dy:number,r:number)=>{
+    const ends=(sign:number)=>({x:at.x+sign*dx,y:at.y+sign*dy});
+    return line(ends(-1),ends(1),r);
+  };
+  function command():[Shape,string]{
+    switch(army){
+      case 0:return [rail(156,0,58),'爪辙 · 纵移或跳起'];
+      case 1:return [rail(111,slant*59,57),'斜索 · 反向切线或跳起'];
+      case 2:return [wall(at.x,61),'桅杆 · 横移或跳起'];
+      case 3:return [line(owner,at,64),'旗枪 · 离开锋线或跳起'];
+      case 4:return [circle(at,102),'熔印 · 远离炉心或跳起'];
+      case 5:if(first&&gap(first,at)>90)return [line(first,at,55),'连笔 · 离开两次招架连线'];
+    }
+    return [circle(at,85),'回锋印 · 换线或跳起'];
+  }
+  const [{origin,end,radius,depth,kind},text]=command();
+  arena.emit('message',{...foot(owner),actorId:owner.uid,kind:'ritual-hint',text});
+  const cancel=()=>owner.dead||p.dead||owner.statuses.bossCollapse>0||owner.statuses.bossTransition>0;
+  const delay=1.1;
+  const mark=fx.zone({owner,move,kind:'ritual-'+kind,...origin,radius,depth,
+    ...(end?{endX:end.x,endY:end.y,warningLineProjected:true as const}:{}),
+    dir,element:'arcane',color:owner.color,warningContact:'danger',delay,duration:delay+.16,cancel,
+    pulse:()=>{
+      if(cancel()||p.z>=40||!covers({origin,end,radius,depth,kind},p))return;
+      const before=p.hp;
+      arena.hit(p,{attacker:owner,move,dir,element:'arcane',parryable:false,amount:damage,poise:10,knock:80});
+      if(p.hp<before){
+        p.statuses.ashSeal=6;
+        arena.emit('message',{...foot(owner),actorId:owner.uid,kind:'ash-seal',text:'回锋封烬 · 6 秒禁吸血，军令伤害翻倍'});
+      }
+    }});
+  if(!end)mark.groundContactAxes={x:radius,y:depth};
+}
+
 /** Each call to mark commits a world shape once. A later echo may read
  * another footstep, but it can never steer a warning already on screen. */
 function battlefield(arena:Arena,fx:Effects,owner:ActorViewState,cast:Cast,hit:Hit,birth:number,

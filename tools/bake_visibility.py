@@ -35,7 +35,7 @@ def actor_masks(entries,chromium):
     thread.start()
     try:
         with sync_playwright() as runtime:
-            browser=runtime.chromium.launch(executable_path=chromium,args=['--no-sandbox'])
+            browser=runtime.chromium.launch(executable_path=chromium,headless=True,args=['--mute-audio'])
             page=browser.new_page()
             page.goto('http://%s:%s/__visibility_bake__'%server.server_address,wait_until='domcontentloaded')
             tables=page.evaluate("""async ({entries,cols,rows})=>{

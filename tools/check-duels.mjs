@@ -26,6 +26,22 @@ try{
  const assault=run('sim-story-bosses','--policy','attack');
  const defense=run('sim-story-bosses','--policy','defend');
  const {runs}=run('sim-marshals','--difficulty','both');
+ for(const branch of ['road','risk']){
+  const attack=run('sim-story-bosses','--crossing',branch,'--policy','attack');
+  const defend=run('sim-story-bosses','--crossing',branch,'--policy','defend');
+  for(const mode of ['standard','challenge']){
+   const a=cohort(attack.rows,mode),d=cohort(defend.rows,mode);
+   console.log('crossing',branch,mode,{attack:a,defend:d});
+   assert(d.wins>a.wins&&a.injury>d.injury,'Crossing should reward guarding or moving');
+   assert(d.seconds>=18&&d.seconds<=48,'Crossing combat duration drift');
+   if(mode==='challenge')assert(a.wins<30&&d.wins>=28,'Check the challenge counters and their escape windows');
+   for(const group of defend.summary.filter(s=>s.difficulty===mode)){
+    const victories=defend.rows.filter(f=>f.boss===group.boss&&f.difficulty===mode&&f.win);
+    assert(victories.length&&victories.every(f=>f.phaseEvents>0&&f.attacks.length>=2),
+     group.boss+' must be beatable and engage before dying');
+   }
+  }
+ }
  for(const mode of ['standard','challenge']){
   const a=cohort(assault.rows,mode),d=cohort(defense.rows,mode);
   console.log(mode,'story',{attack:a,defend:d});

@@ -4,6 +4,7 @@ export type BossPhaseMotif='roots'|'tongues'|'tide'|'standards'|'eclipse'|'seal'
  'antlers'|'pall'|'keel'|'sleet'|'slag'|'erasures';
 export interface BossPhaseCue{
  readonly motif:BossPhaseMotif;readonly line:string;
+ readonly intro?:readonly [road:string,risk:string];
  /** Stage wash, engraved body and fine edge. The tint never covers the fighters. */
  readonly colour:number;readonly body:number;readonly edge:number;
 }
@@ -14,6 +15,12 @@ const cues:Readonly<Record<string,BossPhaseCue>>={
  frostking:        {motif:'standards',colour:0x304b72,body:0x84a9cf,edge:0xeaf0ed,line:'谁写的归令？'},
  sunbeast:         {motif:'eclipse',  colour:0x713c20,body:0xe9933b,edge:0xffe7a2,line:'呜……嗷！'},
  ringless:         {motif:'seal',     colour:0x463355,body:0xb995bf,edge:0xf5e5ef,line:'门外，还有人。'},
+ frontier_cross_comb:     {motif:'roots',    colour:0x542b12,body:0xffb534,edge:0xffecab,intro:['嘘。孩子刚在蜡里睡着。','那一把火，烧醒了谁？'],line:'哪一只，还认得回家的路？'},
+ frontier_cross_pendulum: {motif:'tongues',  colour:0x482452,body:0xe1b5ff,edge:0xfceec9,intro:['十趟又怎样？我还没送够。','少了配重，钟也得往回走。'],line:'倒着走，能把人送回来。'},
+ frontier_cross_keel:     {motif:'keel',     colour:0x123c49,body:0x37d8d2,edge:0xf0ffe9,intro:['船底敲得再响，也别放梯子。','水退了。谁准你们上岸的？'],line:'船不能搁浅。人可以。'},
+ frontier_cross_whiteout: {motif:'standards',colour:0x253761,body:0x96cfff,edge:0xf3f8ff,intro:['七个人，八面旗。你跟哪面？','拔了旗，你听得懂风声吗？'],line:'他们信旗，不信我。'},
+ frontier_cross_sluice:   {motif:'slag',     colour:0x5e1e0a,body:0xff8144,edge:0xffdf93,intro:['每按一个指印，再替我干一天。','敢往炉里泼水？拿你的手来。'],line:'钱是假的。饿是真的。'},
+ frontier_cross_masque:   {motif:'erasures', colour:0x492644,body:0xd697eb,edge:0xf7e8ff,intro:['她忘了词。我可一句没忘。','砸光镜子，谁来认出她？'],line:'谢幕以后，换谁活着？'},
  frontier_night07: {motif:'antlers',  colour:0x523020,body:0xc68253,edge:0xf7cb83,line:'听，巢里又添了一声。'},
  frontier_night17: {motif:'pall',     colour:0x493d58,body:0xb48aa3,edge:0xefdec0,line:'空的，是谁的棺？'},
  frontier_night27: {motif:'keel',     colour:0x18464b,body:0x65b4a3,edge:0xd3eee1,line:'岸上的，也上船。'},

@@ -6,11 +6,13 @@ Choose from seven fighting styles in this Chinese-language, side-scrolling actio
 
 [Play online · 在线试玩 (Cloudflare Pages)](https://ashen-oath-ae3.pages.dev/)
 
-## V7.2 · 战斗、故事与验收
+## V7.3 · 炉纹远征与合契
 
-[仓库导航与回归检查](docs/qa/experience.md) · [逐帧对比与实测结果](design/playtest/v7/V7.2/REPORT.md) · [交接](docs/v7/HANDOFF-v7.md)
+[仓库导航与回归检查](docs/qa/experience.md) · [逐帧对比与实测结果](design/playtest/v7/V7.3/REPORT.md) · [交接](docs/v7/HANDOFF-v7.md)
 
-- 七职反向接招、同线追击与护锋破招。结算可选拜访，回城先走抉择，再找对应 NPC。
+- 清掉当地主线地下城，按 Tab 打开舆图，点地图下方的「炉纹远征」。六地共 48 间，岔路改变战术、首领仪式和战利品。重返时可按头顶标记完成先斩、末斩追令。
+- 按 B 打开「套装与精炼」。三件决定起手，两件决定回响，可预览 30 种合契。标准及挑战通关集齐三地炉印后，可保留部位、强化与词条转套。
+- 七职八帧行进、反向接招、同线追击与护锋破招。结算可选拜访，回城先走抉择，再找对应 NPC。
 
 - 六幕电影式叙事、三种结局、NPC 表情与活态城镇、七位可培养誓团同伴。
 - 场地机关、气候、可破坏物、双门分岔和血誓祭坛。

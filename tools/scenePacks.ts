@@ -9,6 +9,7 @@ function group(key:string){
  if(/^npc:(keeper|mentor|merchant|smith|wanderer)$/.test(key)||key==='floor:sanctuary')return 'sanctuary';
  if(key==='npc:ivra'||key==='prop:vault-notice-board')return 'town';
  if(key.startsWith('actor:discipline:'))return 'job-'+key.split(':')[2];
+ if(key.startsWith('actor:steps:'))return key==='actor:steps:mage'?'mage':'job-'+key.split(':')[2];
  if(/^role-ink:(guardian|assassin|priest|paladin|elementalist)$/.test(key))return 'job-'+key.split(':')[1];
  if(/^prop:(root|column|grave|fence|waterside|banner|grace)$/.test(key))return 'surface';
  if(/^prop:vault-(portal-open|votive)$/.test(key))return 'doors';

@@ -1,4 +1,5 @@
 import {gearArt} from './armamentArt';
+import {hybridFor,hybridHint,hybridTitle} from '../shared/hybridSets';
 import {content} from '../data/content';
 import {previewRelic} from './progressionGuide';
 import {SheetDelta,statNumber} from './EquipmentDelta';
@@ -122,6 +123,8 @@ function ItemDetail(props:Omit<GearProps,'gear'>&{gear:GearState;item:GearItem})
   const active=gearBonuses(gear,baseClass);
   const pending=permitted?equipGear(gear,item.id):null;
   const compare=pending?gearBonuses(pending,baseClass):null;
+  const currentPair=hybridFor(active.counts),newPair=compare&&hybridFor(compare.counts);
+  const changedPair=currentPair?.lead!==newPair?.lead||currentPair?.echo!==newPair?.echo;
   const thresholdShifts=compare?GEAR_SET_IDS.flatMap(id=>[2,4].flatMap(tier=>{
     const before=active.counts[id]>=tier,after=compare.counts[id]>=tier;
     return before===after?[]:[{id,tier,gain:after}];
@@ -178,6 +181,8 @@ function ItemDetail(props:Omit<GearProps,'gear'>&{gear:GearState;item:GearItem})
     {compare&&!equipped&&<section className="reliquary-contrast" aria-label="换装预览">
      <h4>{replaced?'替换 '+gearName(replaced,job):'佩戴后'}<small>整套面板 · 当前 → 换装后</small></h4>
      {fullDelta?<SheetDelta {...fullDelta} detailed/>:<DeltaLine deltas={deltas}/>}
+     {changedPair&&currentPair&&<strong className="gear-loss">失去合契 · {hybridTitle(currentPair)}</strong>}
+     {changedPair&&newPair&&<strong className="gear-gain">激活合契 · {hybridTitle(newPair)}　{hybridHint(newPair)}</strong>}
      {thresholdShifts.map(({id,tier,gain})=><strong key={id+tier} className={gain?'gear-gain':'gear-loss'}>
       {gain?'激活':'失去'}「{GEAR_SETS[id].name}」{tier} 件 · {tier===4?setNameplate[id].title:readStats(GEAR_SETS[id].bonus2)}
      </strong>)}

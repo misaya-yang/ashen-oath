@@ -4,6 +4,9 @@ import {townResidentName} from '../data/districtDesks';
 import {NightReceipt} from './NightMemorial';
 import {gearArt} from './armamentArt';
 import {chronicles,chronicle} from '../data/chronicles';
+import {crossing,crossings,type Crossing} from '../data/crossings';
+import {hasForgeMark} from '../domain/crossingForge';
+import {huntWins} from '../domain/crossingHunt';
 import {requestState,returnee,returnees} from '../data/returnees';
 import {frontier,frontiers} from '../data/frontiers';
 import {towerReceipt} from './Tower';
@@ -37,6 +40,12 @@ const dock:CSSProperties={display:'grid',gridTemplateColumns:'minmax(0,1fr) minm
 const choice:CSSProperties={display:'flex',flexDirection:'column',justifyContent:'space-between'};
 const cue:CSSProperties={margin:'3px 0 8px',fontSize:11,lineHeight:1.55,color:'var(--muted)'};
 
+function crossingRetry(site:Crossing,difficulty:Difficulty,clearedRisk:boolean){
+ const road=site.roadLabel+'补缺',risk=site.riskLabel+'锁定'+GEAR_SLOT_CONFIG[site.preferred].label;
+ const bonus=difficulty==='challenge'?'险路另得 1 猎印。':difficulty==='explore'?'标准以上可点亮炉印。':'首领保底史诗。';
+ return (clearedRisk?road+'，'+risk:risk+'，'+road)+'。'+bonus;
+}
+
 export function Results({view}:{view:UiState}){
  const r=view.campaign?.result,c=runtime.campaign;
  const [hunt,setHunt]=useState<Hunt|undefined>(()=>r?.delve?.mode==='dungeon'?r.delve.hunt:undefined);
@@ -56,16 +65,20 @@ export function Results({view}:{view:UiState}){
  const pickedDiff=retryDiff??c.state.run?.difficulty??c.state.difficulty;
  const d=c.currentDungeon()!,q=content.quests[r.mission],won=r.reason==='victory',paths=resultRoutes(c,r);
  const site=frontier(d.id);
+ const forge=crossing(d.id),risk=site?.deep&&c.state.run?.events.frontierRisk===true;
+ const marks=forge?crossings.filter(s=>hasForgeMark(c.state,s.id)).length:0;
+ const forgeNext=won&&crossings.find(s=>s.id!==d.id&&c.canEnter(s.id)&&
+  (forge?!hasForgeMark(c.state,s.id):s.parent===d.id&&!c.state.clears[s.id]));
  const patron=returnee(d.id),arrival=won&&returnees.find(p=>p.deep===d.id&&requestState(c.state,p)==='waiting');
  const sequel=chronicle(d.id);
  const night=nightHunt(d.id);
  const army=night&&legionPosts[night.army];
  const memorial=night?.rank===7&&won?legends[night.army]:undefined;
- const townCue=memorial?'到'+content.towns[d.town].name+'找'+townResidentName(d.town,memorial.host)+'，在公会板查看'+memorial.relic+'。':paths.town.detail;
- const retryCue=night?.rank===7&&night.preferred?'挑战通关保底史诗。下路拔旗可锁定'+GEAR_SLOT_CONFIG[night.preferred].label+'。':paths.retry.detail;
+ const townCue=forge?'炉印 '+marks+' / '+crossings.length+' · '+(marks<3?'再点亮 '+(3-marks)+' 地炉印，回城可三印转套。':'回城打开「套装与精炼」，选主印决定新套装。'):
+  memorial?'到'+content.towns[d.town].name+'找'+townResidentName(d.town,memorial.host)+'，在公会板查看'+memorial.relic+'。':paths.town.detail;
+ const retryCue=forge?crossingRetry(forge,pickedDiff,!!risk):night?.rank===7&&night.preferred?'挑战通关保底史诗。下路拔旗可锁定'+GEAR_SLOT_CONFIG[night.preferred].label+'。':paths.retry.detail;
  const available=army?.filter(n=>n.id!==night?.id&&!c.state.clears[n.id]&&c.canEnter(n.id));
- const next=night?preferNight(available??[]):chronicles.find(v=>v.requiresClear===d.id&&c.canEnter(v.id))??(site&&!patron&&!sequel&&Object.values(frontiers).find(v=>v.parent===site.parent&&v.id!==site.id&&c.canEnter(v.id)));
- const risk=site?.deep&&c.state.run?.events.frontierRisk;
+ const next=night?preferNight(available??[]):chronicles.find(v=>v.requiresClear===d.id&&c.canEnter(v.id))??(site&&!patron&&!sequel&&!forge&&Object.values(frontiers).find(v=>v.parent===site.parent&&v.id!==site.id&&c.canEnter(v.id)));
  const witness=c.chapterWitness();
  const visit=!runtime.isVaultSession?resultVisit(c):undefined;
  const missingRoll=r.dungeon==='belltower'&&c.missionStatus('q2')==='ready'&&!c.bellRollRecovered();
@@ -97,7 +110,7 @@ export function Results({view}:{view:UiState}){
   <div className="result-intro">
    <span className="eyebrow">远征归来 · {site?content.regions[d.region].name:r.delve?d.name:rootReplay?(freshRescue?'本趟救援':'缠根余响'):won?'带回一则消息':trial?'拾炭小径':'余火仍记得你'}</span>
    <h1 ref={heading}>{site?.name??ending?.title??witness?.title??(rootReplay?(freshRescue?'第七盏窗灯亮了':'余响已清'):won?'灯还亮着':trial?'试印收尾':r.reason==='death'?'余火接住了你':'暂别这条路')}</h1>
-   <p>{site?(night?'逐夜战册':sequel?'续章':patron?'来客委托':site.deep?'深层':'浅层')+' · '+reason:ending?<span className="vault-epilogue">{ending.line}</span>:d.name+' · '+reason}</p>
+   <p>{site?(night?'逐夜战册':sequel?'续章':patron?'来客委托':forge?'炉纹远征':site.deep?'深层':'浅层')+' · '+reason:ending?<span className="vault-epilogue">{ending.line}</span>:d.name+' · '+reason}</p>
    {!trial&&<span className="result-grade" data-outcome={r.reason}>{r.grade}</span>}
    {won&&!site&&!r.delve&&<LastWords key={r.runId} s={c.state}/>}
    {witness&&<p className="chapter-witness">{witness.detail}</p>}
@@ -114,8 +127,22 @@ export function Results({view}:{view:UiState}){
    {night&&won&&<NightReceipt site={night} state={c.state} first={r.first}/>}
    {sequel&&won&&<p className="chapter-witness">{sequel.outcome}</p>}
    {patron&&won&&<p className="chapter-witness">{risk?patron.risk:patron.road}</p>}
+   {forge&&won&&<p className="chapter-witness" data-forge-outcome={risk?'risk':'road'}>
+    <b>{risk?forge.riskLabel:forge.roadLabel} · {c.state.run?.events.forgeMark?'点亮'+GEAR_SETS[forge.set].name+'炉印':hasForgeMark(c.state,forge.id)?'本地炉印已持有':'探索不获炉印'}
+     {c.state.run?.events.forgeSeal?' · 猎印 +1':''}</b><br/>
+    {c.state.run?.events.forgeHunt&&<>追令 {huntWins(forge,c.state.run)} / 2
+      {c.state.run.events.forgeDust?' · 铭尘 +2':''}{c.state.run.events.forgeCore?' · 余烬核心 +1':''}<br/></>}
+    {risk?forge.riskEnding:forge.roadEnding}
+   </p>}
    {arrival&&<p className="chapter-witness">{arrival.job} · {arrival.name} 在{content.towns[arrival.town].name}等你。<br/>来信「{arrival.title}」</p>}
    {next&&<button type="button" className="small" data-scout={next.id} onClick={()=>runtime.scoutFromResults(next.id)}>查看{night?'战册':chronicle(next.id)?'续章':next.deep?'深层':'浅层'} · {next.name} →</button>}
+   {forgeNext&&<div>
+    <button type="button" className="small" data-scout={forgeNext.id} disabled={view.scene!=='Results'}
+     onClick={()=>runtime.scoutFromResults(forgeNext.id)}>
+     {forge?'追索'+GEAR_SETS[forgeNext.set].name+'炉印':'炉纹远征'} · {forgeNext.name} →
+    </button>
+    {!visit&&!c.state.claims['flip:'+r.runId+':free']&&<small style={{display:'block',...cue}}>尚有一次免费翻牌，离开后失效。</small>}
+   </div>}
    {spoils}
    {vaultRecord&&<VaultClearSheet state={c.state} result={r} record={vaultRecord}/>}
   </div>
@@ -136,7 +163,7 @@ export function Results({view}:{view:UiState}){
     {won&&d.id==='rootcourt'&&r.first?<RootImprintChoice/>:null}
     {won&&!trial&&<FlipCards campaign={c} result={r}/>}
     <div className="result-stats">
-     <span>{r.delve?.mode==='endless'?<>抵达波次 <b>{r.delve.wave}</b></>:<>探索房间 <b>{r.visited}/{r.totalRooms}</b></>}</span><span>最高连击 <b>{r.maxCombo}</b></span>
+     <span>{r.delve?.mode==='endless'?<>抵达波次 <b>{r.delve.wave}</b></>:forge?<>本趟走访 <b>{r.visited} 间</b></>:<>探索房间 <b>{r.visited}/{r.totalRooms}</b></>}</span><span>最高连击 <b>{r.maxCombo}</b></span>
      <span>承受伤害 <b>{num(r.damageTaken)}</b></span>
      <span>用时 <b>{vaultRecord?vaultClearTime(vaultClearMetrics(r).tenths):`${Math.floor(r.seconds/60)}:${String(Math.floor(r.seconds%60)).padStart(2,'0')}`}</b></span>
     </div>

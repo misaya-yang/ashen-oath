@@ -2,6 +2,9 @@ import {lazy,Suspense} from 'react';
 const NightBoard=lazy(()=>import('./NightBoard').then(m=>({default:m.NightBoard})));
 import {nightHunt,nightHunts,preferNight} from '../data/nightHunts';
 import {chronicle} from '../data/chronicles';
+import {crossing,crossings} from '../data/crossings';
+import {hasForgeMark} from '../domain/crossingForge';
+import {CrossingBrief} from './CrossingBrief';
 import {MapOrder} from './Homecoming';
 import {DelveMap,type DelveChoice} from './DelveMap';
 import {openWatch} from '../data/tower';
@@ -45,6 +48,8 @@ export function WorldMap({view,native=false}:{view:UiState;native?:boolean}){
  const f=frontier(selected),d=f??content.dungeons[selected],region=content.regions[d.region];
  const night=nightHunt(selected);
  const sequel=chronicle(selected);
+ const forge=crossing(selected);
+ const forgeRank=forge&&'炉纹远征 · 炉印 '+crossings.filter(s=>hasForgeMark(state,s.id)).length+' / '+crossings.length;
  const person=returnee(selected),request=person&&requestState(state,person);
  const guestTown=person&&content.towns[person.town].name;
  const routeChoice=person&&f?.rooms.find(room=>room.exits.includes('road')&&room.exits.includes('risk'));
@@ -66,7 +71,7 @@ export function WorldMap({view,native=false}:{view:UiState;native?:boolean}){
   :allowed?'通关后回到'+host+'身边领取报酬。'
   :q.requires&&c.missionStatus(q.requires)!=='complete'?'先完成并交付「'+content.quests[q.requires].title+'」。'
   :'前往'+content.towns[q.town].name+'，靠近'+host+'交谈接取。';
- const gate=sequel?'通关「'+(chronicle(sequel.requiresClear)??parent).name+'」开启续章。':f?.deep?'通关「'+near?.name+'」或「'+parent.name+'」开放深层。'
+ const gate=forge?'通关「'+parent.name+'」开启炉纹远征。':sequel?'通关「'+(chronicle(sequel.requiresClear)??parent).name+'」开启续章。':f?.deep?'通关「'+near?.name+'」或「'+parent.name+'」开放深层。'
   :'在'+content.towns[q.town].name+'找'+host+'接取「'+q.title+'」后开放。';
  function changeSection(next:MapSection){
   if(next==='night'&&!nightId)selectNight((preferNight(nightHunts.filter(n=>n.region===d.region&&c.canEnter(n.id)&&!state.clears[n.id]))??nightHunts.find(n=>n.region===d.region)??nightHunts[0]).id);
@@ -89,8 +94,9 @@ export function WorldMap({view,native=false}:{view:UiState;native?:boolean}){
    <RegionAtlas state={state} dungeon={d} onChoose={id=>{selectStory(id);setSurveyAgain(false);}}/>
    <aside className="atlas-brief" aria-label="出发准备">
     <div className="atlas-scroll" key={d.id} tabIndex={0} aria-label="远征情报">
-     <div className="atlas-rank">{region.act}　/　{sequel?'续章 · '+(sequel.volume===1?'上':'下'):person?'归客委托':landmark(d).label+(f?'地下城':'远征')}<span>推荐 Lv.{d.level}</span></div>
-     <h2 aria-live="polite">{d.name}</h2>
+     <div className="atlas-rank">{region.act}　/　{forgeRank??(sequel?'续章 · '+(sequel.volume===1?'上':'下'):person?'归客委托':landmark(d).label+(f?'地下城':'远征'))}<span>推荐 Lv.{d.level}</span></div>
+     {forge?<div className="forge-heading"><h2 aria-live="polite">{d.name}</h2><small>守将 · {chief}</small></div>
+      :<h2 aria-live="polite">{d.name}</h2>}
      {person&&<div className="atlas-voice">
       <img src={returneeArt(person)} alt=""/>
       <div><b>{person.name}</b> <small>{person.job} · {guestTown}</small>
@@ -98,6 +104,7 @@ export function WorldMap({view,native=false}:{view:UiState;native?:boolean}){
       </div>
      </div>}
      {!person&&!allowed&&<p className="atlas-gate">{f?gate:nextStep}</p>}
+     {forge&&collection?<CrossingBrief site={forge} state={state} difficulty={difficulty} owned={collection}/>:<>
      <p>{f?.objective??d.hook}</p>
      <dl>
       {chief&&<div><dt>{sequel||person||d.boss?'首领':f?.deep?'镇守':'领队'}</dt><dd>{chief}</dd></div>}
@@ -116,6 +123,7 @@ export function WorldMap({view,native=false}:{view:UiState;native?:boolean}){
        :<p>{d.rooms.map(room=>room.name).join(' → ')}</p>}
      </div>}
      {f&&<p>{GEAR_SETS[f.set].trait4}</p>}
+     </>}
      {!f&&<MapOrder s={state} dungeon={d.id}/>}
      {brief&&<div className="mission-note" aria-label="支路近况"><b>{brief.title}</b><p>{brief.detail}</p></div>}
     {itinerary==='hunt'&&hunt&&huntGate&&<div className="mission-note" aria-label="回程追猎"><small>回程追猎 · 可选</small><b>{hunt.title}</b><p>在{huntGate.name}走下门。{hunt.cue}</p><p>清敌后拆匣取{content.items[d.salvage].name} ×{state.claims[huntClaim(d.id)]?1:2}，或直接进首领房。</p></div>}

@@ -4,7 +4,9 @@ const ready=.000001,forecastTime=1.65,tau=Math.PI*2;
 type Point={x:number;y:number};
 type Cue={zone:ZoneViewState;role:'forecast'|'next'|'impact';coincident:number};
 export function isRinglessEcho(z:ZoneViewState,a:ActorViewState|undefined):boolean{
-  return !!a&&z.kind==='ritual-circle'&&z.team==='enemy'&&z.owner===a.uid&&a.definitionId==='ringless';
+  // Only the scripted rite has a queue of future notes. Independent aftershocks
+  // are live while the king is swinging, recovering or standing still.
+  return !!a&&z.sourceMove==='ringless-rite'&&z.kind==='ritual-circle'&&z.team==='enemy'&&z.owner===a.uid&&a.definitionId==='ringless';
 }
 export function ringlessEchoInk(frame:CombatSnapshot):Cue[]{
   const ink:Cue[]=[];

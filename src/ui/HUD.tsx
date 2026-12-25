@@ -1,4 +1,6 @@
 import {frontier} from '../data/frontiers';
+import {crossing} from '../data/crossings';
+import {huntOutcome} from '../domain/crossingHunt';
 import {nightHunt} from '../data/nightHunts';
 import {lordPainting,nightEvidence} from '../data/nightLegends';
 import {PortraitBattle} from './PortraitBattle';
@@ -8,6 +10,7 @@ import {partners} from '../data/assistSkills';
 import {linkFor} from '../data/links';
 import {HUNTS} from '../data/hunts';
 import {GEAR_SET_IDS} from '../data/gearConfig';
+import {hybridTitle} from '../shared/hybridSets';
 import {setNameplate} from '../domain/attunement';
 import './polish.css';
 import {createPortal} from 'react-dom';
@@ -29,6 +32,7 @@ import {HUNT_CACHE,HUNT_ROOM} from '../data/returnHunts';
 import {isSurveyRoom,SURVEY_ROOMS} from '../data/expeditionSurvey';
 import {PROFESSION_RULES} from '../data/professions';
 import {BOSS_BANTER} from '../data/bossBanter';
+import {bossPhaseCue} from '../data/bossPhaseCues';
 import {PROLOGUE_RESCUE_DIALOGUE,PROLOGUE_SCENE_ID,XIAOHE_ART} from '../data/prologue';
 import {TrainingBench} from './TrainingBench';
 import {Minimap} from './Minimap';
@@ -229,7 +233,8 @@ export function HUD({view,nativeCombat=false,storyAbove=false,touchInput=false}:
    status.crossReply>0&&s.assistJob&&!p.cooldowns.assist?'截锋 · '+(nativeCombat?'援护':label('assist'))+' 合击':
    view.combat?.crossTarget?'截锋 · 击中青标 '+seconds(status.crossReady):
    status.linkWindow>0&&status.linkCount===2&&link?link.name+' · 接技能':
-   status.setPulse>0?setNameplate[GEAR_SET_IDS[status.setIndex]].title:
+   status.setPulse>0?(status.setLead>0?
+    hybridTitle({lead:GEAR_SET_IDS[status.setLead-1],echo:GEAR_SET_IDS[status.setIndex]}):setNameplate[GEAR_SET_IDS[status.setIndex]].title):
    status.hearthWindow>0&&status.hearthStacks>0?'炉火 '+status.hearthStacks+' / 3':
    status.pairPulse>0?'双契回能':
    status.stealth>0?(status.veilSpent?'潜行':'潜行 · 伏击就绪')+' '+seconds(status.stealth):
@@ -239,6 +244,8 @@ export function HUD({view,nativeCombat=false,storyAbove=false,touchInput=false}:
  const remaining=view.combat?.enemies.filter(e=>!e.dead).length||0;
  const boss=view.combat?.enemies.find(e=>e.boss&&!e.dead);
  const district=d&&frontier(d.id);
+ const furnace=d&&crossing(d.id);
+ const mark=furnace&&s.run?.events.forgeHunt&&r?huntOutcome(furnace,s.run,r):undefined;
  const marker=district&&r?.objects?.find(o=>!o.optional&&!s.run?.events[o.id]);
  const night=d&&nightHunt(d.id),marshal=night?.rank===7?night.army:undefined;
  const cut=!!s.run?.events.frontierRisk;
@@ -267,6 +274,9 @@ export function HUD({view,nativeCombat=false,storyAbove=false,touchInput=false}:
    :awaiting?(storyAbove&&encounter?'下一波 '+Math.min(encounter.total,encounter.wave+1)+' / '+encounter.total+' · 援军 '+Math.ceil(encounter.nextIn??0)+' 秒':'援军将入 · 调整站位，准备下一波')
    :night&&r.chief&&remaining?(!boss?'肃清亲卫 · 剩余 '+remaining:
      (cut?'军旗已断':remaining>1?'亲卫 × '+(remaining-1):'余敌 1')+' · '+(night.rank===7?'击破军主':'击破主将'))
+   :mark==='first'?'首波先斩 ◆ 锁链精英'
+   :mark==='last'?'首波末斩 ◇ 壁垒精英'
+   :furnace&&r.chief&&remaining?r.feature||'击破守将'
    :district&&remaining?'余敌 '+remaining+' · '+(r.chief?'击破驻守者和护卫':r.feature||district.objective)
    :remaining?(r.sceneId===PROLOGUE_SCENE_ID?'余敌 '+remaining+' · 击退劫匪':r.key===HUNT_ROOM||surveying||r.feature&&s.run?.delve?r.feature:encounter?(storyAbove?'第 '+encounter.wave+' / '+encounter.total+' 波 · 余敌 '+encounter.remaining:'读懂预兆，逐个击破'):'余敌 '+remaining+' · 读懂预兆，逐个击破')
    :fire?'选择借火或执火后开门'
@@ -433,7 +443,7 @@ export function HUD({view,nativeCombat=false,storyAbove=false,touchInput=false}:
      marshal={marshal} bossUid={boss?.uid}
      bossDefinitionId={boss?.definitionId}
      bossName={boss?.name}
-     bossLine={boss?(BOSS_BANTER[boss.definitionId]?.intro||content.bosses[boss.definitionId]?.tell||content.bosses[boss.definitionId]?.intro):undefined}
+     bossLine={boss?(BOSS_BANTER[boss.definitionId]?.intro||bossPhaseCue(boss.definitionId)?.intro?.[s.run?.events.frontierRisk?1:0]||content.bosses[boss.definitionId]?.tell||content.bosses[boss.definitionId]?.intro):undefined}
    />
   {encounter&&!boss&&!view.combat?.complete&&<section className="encounter-hud" aria-label="战斗波次">
    <div><strong>{encounter.nextIn!==null?'下一波':'第'} {Math.min(encounter.total,encounter.wave+(encounter.nextIn!==null?1:0))} / {encounter.total} 波</strong><span>{encounter.nextIn!==null?'援军 '+encounter.nextIn.toFixed(1)+' s':'余敌 '+encounter.remaining}</span></div>

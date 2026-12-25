@@ -1,6 +1,7 @@
 // Full expeditions driven by the game input sampler, including cooldowns,
 // wave delays, gates and settlement. No direct attacks or synthetic kills.
 import {createServer} from 'vite';
+import {routeStarter} from './route-starter.mjs';
 import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
 import {join} from 'node:path';
@@ -9,7 +10,8 @@ import {join} from 'node:path';
 // watches. --fixtures <empty-directory> creates independent browser starts.
 const sweep=process.argv[2]==='--sweep';
 const fixtures=process.argv[2]==='--fixtures'?process.argv[3]:undefined;
-assert(process.argv.length===2||sweep||fixtures,'Expected --sweep or --fixtures <directory>');
+const regions=process.argv[2]==='--crossings';
+assert(process.argv.length===2||sweep||fixtures||regions,'Expected --sweep, --crossings or --fixtures <directory>');
 const server=await createServer({configFile:false,logLevel:'error',server:{middlewareMode:true,watch:null,ws:false,hmr:false},appType:'custom',optimizeDeps:{noDiscovery:true}});
 try {
   const load=id=>server.ssrLoadModule('/src/'+id+'.ts');
@@ -35,11 +37,13 @@ try {
     return c;
   }
 
-  function fight(c,mode){
+  const {biomeHazardForRegion}=await load('data/v7ArenaMechanics');
+  function fight(c,mode,branch){
     const {run,settings}=c.state,room=c.currentRoom(),battle=c.roomBattle();
     const sim=new CombatSystem({player:c.getLoadout(),width:room.width||1280,...battle,
       autoExecute:settings.autoExecute,boons:chosenBoons(run),waves:room.waves,
-      roomTactic:c.currentRoomTactic(),seed:delveSceneSeed(run.delve,run.room),
+      roomTactic:c.currentRoomTactic(),seed:branch?7:delveSceneSeed(run.delve,run.room),
+      biomeHazard:branch&&run.path.length>1?biomeHazardForRegion(c.currentDungeon().region):undefined,
       difficulty:run.difficulty,spawn:{x:176,y:445}});
     const prior=c.checkpoint();
     if(prior)sim.restore(prior);
@@ -104,23 +108,45 @@ try {
       if(kills.length)row.kills+=c.recordKills(kills,blast);
       if(p.dead){c.finishRun('death');break;}
       if(!blast)c.resolveLastBlast();
-      if(c.state.route==='results'||s.complete&&c.roomClear())break;
+      if(c.state.route==='results'||s.complete&&(branch?!c.spawns().length:c.roomClear()))break;
     }
     row.hp=p.hp;row.max=p.maxHp;
     const checkpoint=sim.checkpoint();
     input.dispose();sim.dispose();
     if(c.state.route!=='results'){
+      if(branch){
+        for(const o of room.objects??[])assert(c.inspectObject(o.id,o));
+        const escort=room.escort;
+        if(escort)for(let n=0;n<150&&!c.roomClear();n++)
+          c.advanceEscort(.1,c.state.run.escortX??escort.start,escort.y,false);
+      }
       assert(c.roomClear(),JSON.stringify({row,player:checkpoint.player,remaining:checkpoint.enemies.filter(e=>!e.dead)}));
       const offered=boonOffers(c.state.run);
       if(offered.length)assert(c.chooseBoon(offered[0]));
       if(run.room==='vault-2')assert(c.chooseBrazier(run.difficulty==='challenge'?'risk':'rest','charm'));
-      assert(c.enterRoom(room.exits[0],checkpoint));
+      assert(c.enterRoom(branch&&room.exits.includes(branch)?branch:room.exits[0],checkpoint));
     }
     return row;
   }
+  if(regions){
+    const start=await routeStarter(load),{crossings}=await load('data/crossings');
+    for(const diff of ['standard','challenge'])for(const site of crossings){
+      for(const branch of ['road','risk'])for(const job of paths){
+        const c=start(site,job,diff,{crossing:true}),rows=[];
+        while(c.state.route==='dungeon'&&!c.currentRoom().chief&&rows.length<site.rooms.length)
+          rows.push(fight(c,'react',branch));
+        const total=k=>rows.reduce((a,v)=>a+v[k],0);
+        const chief=!!c.currentRoom()?.chief;
+        assert(chief||c.state.result?.reason==='death','Unfinished field encounter');
+        console.log(JSON.stringify({site:site.slug,job,branch,diff,chief,room:c.currentRoom()?.key,
+          hp:rows.at(-1).hp,max:rows.at(-1).max,seconds:+total('seconds').toFixed(2),
+          kills:total('kills'),taken:total('taken'),healed:total('healed')}));
+      }
+    }
+  }
   const routes=[[1,3,'standard'],[4,8,'challenge'],[10,14,'challenge']];
   if(sweep)for(const serial of [15,16,17,18])routes.push([10,serial,'challenge']);
-  for(const path of paths){
+  if(!regions)for(const path of paths){
     for(const [band,serial,difficulty] of routes){
       for(const mode of ['rotate','read','react']){
         const c=expedition(path,band,serial,difficulty);

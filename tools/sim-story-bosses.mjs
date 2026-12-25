@@ -1,6 +1,8 @@
+import {routeStarter} from './route-starter.mjs';
 // Serial, 60 Hz replay of real story boss rooms. No synthetic DPS, HP mutation,
 // assist, healing or forced hits. --source can point at the prior revision.
 // --policy attack keeps movement and executes but gives up timed guard/evade.
+// --crossing road|risk replays the two branch outcomes after the parent clear.
 import assert from 'node:assert/strict';
 import {realpathSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
@@ -10,53 +12,35 @@ import {createServer} from 'vite';
 const {values}=parseArgs({options:{
  policy:{type:'string',default:'defend'},source:{type:'string',default:'.'},seed:{type:'string',default:'7'},gear:{type:'string',default:'route'},
  'decision-ms':{type:'string',default:'144'},json:{type:'string'},job:{type:'string'},difficulty:{type:'string'},boss:{type:'string'},
+ crossing:{type:'string'},
 }});
 const seed=Number(values.seed),cadence=Number(values['decision-ms']),gear=values.gear;
 assert(Number.isSafeInteger(seed)&&seed>0&&seed<=0xffffffff);
 assert(Number.isInteger(cadence)&&cadence>=17&&cadence<=1000);
 assert(gear==='route'||gear==='starter');
 assert(values.policy==='attack'||values.policy==='defend');
+const crossing=values.crossing;
+assert(crossing===undefined||crossing==='road'||crossing==='risk');
 const server=await createServer({root:realpathSync(resolve(values.source)),configFile:false,logLevel:'error',appType:'custom',server:{middlewareMode:true,watch:null,ws:false,hmr:false},optimizeDeps:{noDiscovery:true}});
 try{
  const load=p=>server.ssrLoadModule('/src/'+p+'.ts');
- const {Campaign}=await load('domain/Campaign'),{creditItem,creditXP,xpNeeded}=await load('domain/progression');
+ const start=await routeStarter(load);
  const {CombatSystem}=await load('game/combat/CombatSystem'),{EMPTY_INPUT}=await load('shared/types');
- const {PROFESSIONS}=await load('data/professions'),{chosenBoons}=await load('data/vaultBoons'),{content}=await load('data/content');
+ const {chosenBoons}=await load('data/vaultBoons'),{content}=await load('data/content');
  const {executionTarget}=await load('game/combat/execution');
  const {forecasts}=await load('game/vfx/warningForecast'),{contains}=await load('game/vfx/forecastFootprint');
- const sites=Object.values(content.dungeons).filter(d=>!d.side&&d.boss).sort((a,b)=>a.chapter-b.chapter);
+ const story=Object.values(content.dungeons).filter(d=>!d.side&&d.boss).sort((a,b)=>a.chapter-b.chapter);
+ const sites=crossing?(await load('data/crossings')).crossings.map(d=>({...d,boss:d.id})):story;
  const jobs=['assassin','priest','paladin','elementalist','guardian','swordsman','mage'];
  const difficulties=['standard','challenge'];
  assert.equal(sites.length,6); if(values.job)assert(jobs.includes(values.job));if(values.difficulty)assert(difficulties.includes(values.difficulty));if(values.boss)assert(sites.some(s=>s.boss===values.boss));
- // Route: real title starter arts; chapter 1 may legitimately skip the prologue at
- // listed Lv1 (earning its reward instead grants Lv2). Later builds use the free
- // lamp charm + previous guaranteed first-clear armour/jewellery in chapter order.
- // The smith's +10 weapon is bought ONLY once prior quest reward money covers it.
- // Starter sensitivity uses the M12 starting bar/gear on all seven classes.
  function scene(d,job,diff){
-  const cls=PROFESSIONS[job]?.baseClass??job;
-  const c=gear==='route'?Campaign.newPrologueGame(cls,diff,null,PROFESSIONS[job]?job:undefined):Campaign.newGame(cls,diff,null);
-  if(gear==='route')assert(c.completePrologueRescue(d.chapter>1));
-  else if(PROFESSIONS[job])assert(c.switchProfession(job));
-  for(const prev of sites.slice(0,d.chapter-1)){
-   c.state.quests[prev.mission]='complete';c.state.defeated.push(prev.boss);
-   if(gear==='route'){
-    c.state.runes+=content.quests[prev.mission].reward.runes;
-    assert(creditItem(c.state,prev.firstItem));assert(c.equipItem(prev.firstItem));
-   }
-  }
-  while(c.state.level<d.level)creditXP(c.state,xpNeeded(c.state.level)-c.state.xp);
-  assert.equal(c.state.level,d.level);
-  if(gear==='route'&&c.state.runes>=1500&&c.state.defeated.includes('rootwarden')){
-   const weapon=cls==='mage'?'bell_rod':'bell_blade';
-   assert(c.buy(weapon,'smith'));assert(c.equipItem(weapon));
-  }
-  c.state.quests[d.mission]='active';
-  assert(c.enterDungeon(d.id,diff));
+  const c=start(d,job,diff,{crossing,gear});
   // Start at the real room's doorway, not at the first room of the map.
   // Only the route setup is positioned; never jump the actual fight clock.
   const real=c.currentDungeon().rooms.find(x=>x.chief);
   assert(real);c.state.run.room=real.key;
+  if(crossing)c.state.run.events[crossing==='risk'?'frontierRisk':'returnRoad']=true;
   const room=c.currentRoom(),battle=c.roomBattle(),run=c.state.run;
   const player=c.getLoadout();assert(!player.assistJob);
   const sim=new CombatSystem({player,difficulty:diff,roomTactic:c.currentRoomTactic(),autoExecute:c.state.settings.autoExecute,boons:chosenBoons(run),enemies:battle.enemies,width:room.width??1280,spawn:{x:176,y:445},waves:room.waves,seed,wavePacks:battle.wavePacks,announceOpeningPack:battle.announceOpeningPack});
@@ -118,5 +102,5 @@ try{
   const line={difficulty:diff,boss:d.boss,n:group.length,wins:wins.length,losses:losses.length,timeout:group.filter(x=>x.timeout).length,active:mean(group,'activeSeconds'),wall:mean(group,'wallSeconds'),winnerActive:mean(wins,'activeSeconds'),loserActive:mean(losses,'activeSeconds'),injury:mean(group,'injury'),phase:mean(group,'phaseSeconds')};
   summary.push(line);console.log(Object.values(line).join('\t'));
  }
- if(values.json)writeFileSync(values.json,JSON.stringify({seed,cadence,gear,policy:values.policy,logic:'60Hz CombatSystem, 150s cap; active = wall minus doorway time to first actual contact minus phase cut; terminal losses/timeouts retained',summary,rows},null,2)+'\n');
+ if(values.json)writeFileSync(values.json,JSON.stringify({seed,cadence,gear,crossing,policy:values.policy,logic:'60Hz CombatSystem, 150s cap; active = wall minus doorway time to first actual contact minus phase cut; terminal losses/timeouts retained',summary,rows},null,2)+'\n');
 }finally{await server.close();}

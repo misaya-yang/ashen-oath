@@ -1,4 +1,8 @@
 import {nightHunt} from '../data/nightHunts';
+import {crossing} from '../data/crossings';
+import {markHunt} from './crossingHunt';
+import {crossingChief,crossingChiefName} from '../game/ai/crossingChief';
+import {awardCrossing,forgeCost,forgeMarkKey,forgePlan} from './crossingForge';
 import {nightChief} from '../game/ai/nightChief';
 import {nightPatrol} from '../data/nightPatrol';
 import {chronicle} from '../data/chronicles';
@@ -41,6 +45,7 @@ import {surveyAtDeparture,SURVEY_EDITION,SURVEY_EVIDENCE,SURVEY_ROOMS,withExpedi
 import {directionWindow,PROFESSIONS,type ProfessionId} from '../data/professions';
 import {bindProfessionSkill,isProfession,repairProfessionBar,professionBar,validBar} from './professionBars';
 import {CLOSET,freeLootSpace,gearPower,type PageId} from './gear';
+import {hybridOutfit} from './hybridOutfit';
 import {uniteStoryGear,storyDefinition,storySlot,acceptsGearFor,bagOccupancy,outfitSlots,syncStoryMirrors,switchStoryWeapon} from './storyGear';
 import {smeltingCost,temperPlan,type Temper} from './attunement';
 import {batchSalvageGear,claimOverflowGear,craftCodexMythic,enhanceGear,equipBestGear,equipGear,gearFromRun,gearName,grantGearLoot,inheritGear,inscribeGear,rerollGearAffix,salvageCodexShards,salvageGear,toggleLockGear,unequipGear,type GearSetId,type GearSlot,type GearState} from './gear';
@@ -140,6 +145,8 @@ const captains:Partial<Record<Frontier['elite'],[string,NonNullable<EnemyDefinit
   starseer:['抹字观星人',['tether_twin','rebound_shell']],oathbreaker:['蚀冠禁军',['snare_chain','aegis_aura']],
 };
 export function frontierChiefName(site:Frontier):string{
+  const captain=crossingChiefName(site.id);
+  if(captain)return captain;
   const chapter=chronicle(site.id);
   const night=nightHunt(site.id);
   if(night)return night.captain;
@@ -148,6 +155,8 @@ export function frontierChiefName(site:Frontier):string{
   return captains[site.elite]?.[0]??content.enemies[site.elite].name;
 }
 function frontierChief(site:Frontier,run:Expedition):EnemyDefinition{
+  const guard=crossingChief(site,run);
+  if(guard)return guard;
   const chapter=chronicle(site.id);
   const night=nightHunt(site.id);
   if(night)return nightChief(night,run);
@@ -804,6 +813,10 @@ export class Campaign {
     if(difficulty!=='explore'&&(delve?.mode==='dungeon'&&st.run.events.watchOrders||delve?.mode==='tower'||delve?.mode==='endless'&&delve.gauntlet||
       !delve&&!site&&d.chapter>1))st.run.events.veteranPatrol=true;
     if(site){
+      if(crossing(d.id)&&st.clears[d.id]>0&&difficulty!=='explore'){
+        st.run.events.forgeHunt=true;
+        if(st.clears[d.id]%2)st.run.events.firstMark=true;
+      }
       if(chronicle(site.id))st.run.events[MIDROOM_CHART]=true;
       // These packs are composed by hand, including their reinforcements.
       st.run.events[REGIONAL_CHART]=true;
@@ -945,7 +958,11 @@ export class Campaign {
       const chief=site?frontierChief(site,run):run.events.marchingReserves&&definition.boss?
         marchingChief(definition,run.difficulty,run.entryLevel-d.level,run.events.musterBalanceV6===true):definition;
       list.push({id:r.key+'/chief',definition:chief,x:chief.boss?925:792,y:448,pack:0,chief:true,...(site?{authoredMoves:true}:{})});
+      // The fork determines this duel. No automatic escort, order or reinforcement.
+      if(crossing(d.id))return list.slice(-1);
     }
+    const repeat=run.events.forgeHunt&&crossing(d.id);
+    if(repeat)markHunt(repeat,run,r,list);
     if(patrol)deployElitePatrols(list,patrolSeed,run.difficulty,patrolCount);
     // Returnee chiefs already direct the arena through their own rituals.
     if(run.events.watchOrders&&!(r.chief&&(hunt||returnee(d.id)||chronicle(d.id)))&&!fieldTactic(d.id,r.key))
@@ -972,7 +989,10 @@ export class Campaign {
       !saved?.some(e=>!e.dead&&enemies.some(s=>s.pack===first&&s.id===e.uid));
     const routCoreIds=all.filter(s=>s.routRole==='core').map(s=>s.id);
     const routSpentSource=routCoreIds.find(id=>this.state.run?.slain[this.state.run.room]?.includes(id));
-    return {enemies,wavePacks:packs,announceOpeningPack,...(routCoreIds.length?{routCoreIds}:{}),...(routSpentSource?{routSpentSource}:{})};
+    const run=this.state.run;
+    const crossingSlug=run&&!this.currentRoom()?.chief?crossing(run.dungeon)?.slug:undefined;
+    return {enemies,wavePacks:packs,announceOpeningPack,...(crossingSlug?{crossingSlug}:{}),
+      ...(routCoreIds.length?{routCoreIds}:{}),...(routSpentSource?{routSpentSource}:{})};
   }
   recordKill(uid:string,definitionId?:string):boolean{
     return this.recordKills([{uid,definitionId}])===1;
@@ -1143,7 +1163,7 @@ export class Campaign {
   }
   doorOpen(key:string):boolean{
     const d=this.currentDungeon(),r=this.currentRoom(),run=this.state.run;
-    if(run&&(returnee(run.dungeon)||chronicle(run.dungeon))&&(key==='risk'&&run.events.returnRoad||key==='road'&&run.events.frontierRisk))return false;
+    if(run&&(returnee(run.dungeon)||chronicle(run.dungeon)||crossing(run.dungeon))&&(key==='risk'&&run.events.returnRoad||key==='road'&&run.events.frontierRisk))return false;
     return !!(d&&r&&run&&this.state.route==='dungeon'&&r.exits.includes(key)&&this.roomClear()&&!waitingAtBrazier(run)&&
       (key!=='chief'||((d.requirements||[]).every(k=>run.events[k])&&
         (d.id!=='waxarchive'||r.key!=='press'||run.events.deposition===true)&&
@@ -1187,7 +1207,7 @@ export class Campaign {
     }
     if(back){if(run.path.length<2||run.path.at(-2)!==key)return false;run.path.pop();}
     else {if(!this.doorOpen(key))return false;run.path.push(key);}
-    if(returnee(d.id)||chronicle(d.id)){
+    if(returnee(d.id)||chronicle(d.id)||crossing(d.id)){
       // Looking through either doorway is reversible. Commit only after
       // finishing its fight and objectives, even when leaving by the back door.
       if((run.room==='road'||run.room==='risk')&&this.roomClear())
@@ -1402,8 +1422,8 @@ export class Campaign {
     if(st.route==='results')return st.result;
     if(r.delve)return this.settleDelve(r,r.delve,d,reason);
     if(reason==='victory'&&(!this.currentRoom()?.chief||!this.roomClear()))return null;
-    const site=frontier(d.id),patron=returnee(d.id);
-    if(reason==='victory'&&(patron||chronicle(d.id))&&!!r.events.frontierRisk===!!r.events.returnRoad)return null;
+    const site=frontier(d.id),patron=returnee(d.id),forge=crossing(d.id);
+    if(reason==='victory'&&(patron||chronicle(d.id)||forge)&&!!r.events.frontierRisk===!!r.events.returnRoad)return null;
     const victory=reason==='victory',first=!!(victory&&!st.claims['first:'+d.id]),bonusXP=victory?(first?d.firstXP:Math.round(d.firstXP*.30)):0,
       bonusRunes=victory?Math.round(d.firstXP*(first?.65:.33)):0;
     if(victory){
@@ -1417,9 +1437,10 @@ export class Campaign {
         if(night&&first)st.huntSeals=Math.min(99999,(st.huntSeals??0)+(night.rank===7?3:1));
         if(patron&&first)st.flags['returnee.first.'+patron.id]=risk?'risk':'road';
         this.receiveLoot(grantGearLoot(st.gear,{runId:r.id,enemyId:r.room+'/chief',source:'boss',difficulty:r.difficulty,
-          caster:st.classId==='mage',quarry:site.set,targetSlot:(night||patron||chronicle(d.id))&&risk?site.preferred:undefined,
-          guaranteedEpic:!!(patron||risk||night&&night.rank===7)&&r.difficulty==='challenge',
+          caster:st.classId==='mage',quarry:site.set,targetSlot:(night||patron||chronicle(d.id)||forge)&&risk?site.preferred:undefined,
+          guaranteedEpic:forge?r.difficulty!=='explore':!!(patron||risk||night&&night.rank===7)&&r.difficulty==='challenge',
           rarityBoost:1+Math.min(.6,(st.paragonLevel??0)*.01)+(st.mealBuff?.includes('loot')?.25:0)}));
+        if(forge)awardCrossing(st,r,forge);
         creditItem(st,site.salvage,risk&&!patron?2:1,r.earned);
       }else{
         const rescued=rescuedThisRun(r);
@@ -1769,6 +1790,13 @@ export class Campaign {
     for(const [slot,it] of best)if(equipped[slot]!==it.id){equipped[slot]=it.id;changed=true;}
     return changed&&this.replaceGear({...g,equipped});
   }
+  wearHybrid(lead:GearSetId,echo:GearSetId):boolean{
+    const {gear,classId,route}=this.state;
+    if(!gear||route!=='town')return false;
+    const fit=hybridOutfit(gear,classId,{lead,echo});
+    if(!fit||fit.filled!==5||fit.same===5)return false;
+    return this.replaceGear({...gear,equipped:fit.equipped});
+  }
   saveOutfit(id:PageId):boolean{
     const g=this.state.gear;
     if(!g||!CLOSET.includes(id)||!Object.keys(g.equipped).length)return false;
@@ -1788,6 +1816,18 @@ export class Campaign {
         g.materials.iron<smeltingCost.iron||!creditRunes(s,-smeltingCost.runes))return false;
     const m=g.materials;
     s.gear={...g,materials:{...m,iron:m.iron-smeltingCost.iron,cores:m.cores+1}};
+    this.commit();return true;
+  }
+  transferSet(id:string,target:string,supports:readonly string[]):boolean{
+    const st=this.state,g=st.gear;
+    if(!g||st.route!=='town')return false;
+    const plan=forgePlan(st,id,target,supports);
+    if(!plan||!creditRunes(st,-forgeCost.runes))return false;
+    for(const key of plan.marks)delete st.flags[forgeMarkKey(key)];
+    const m=g.materials;
+    st.gear={...g,items:g.items.map(i=>i.id===id?plan.item:i),
+      materials:{...m,dust:m.dust-forgeCost.dust,cores:m.cores-forgeCost.cores}};
+    st.codex=[...new Set([...(st.codex??[]),'s:'+plan.item.setId])];
     this.commit();return true;
   }
   temperRelic(id:string,choice:Temper):boolean{

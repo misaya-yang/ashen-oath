@@ -1,6 +1,16 @@
 # Ashen Oath V7 交付交接与下一阶段开发基线（HANDOFF-v7）
 
-## V7.2 接手入口
+## V7.3 接手入口
+
+[炉纹远征验收与实机对照](../../design/playtest/v7/V7.3/REPORT.md) · [复核流程](../qa/experience.md)
+
+- 跑步帧由实际位移驱动，`strideFrames.ts` 用独立锚点。接招前保留原接触姿势、击停、盾离手和剑士末三帧蓄势。重画角色后同步写清单、用无头 Playwright 重烘遮挡，再复查七职跑打。
+- 六地设计见 `crossings.ts`。每个地区主线图实际通关后开一座。房间机关见 `CrossingFloor.ts`，守将与抢救窗口见 `crossingChief.ts`、`crossingRites.ts` 与 `CrossingRites.ts`。首领房单独决斗，不自动增派攻阵。两路以清空分叉房、完成机关后离开为准。迁移按击杀和机关记录复核。
+- 标准与挑战通关各得当地套装史诗以上一件，险路定部位，挑战险路另有猎印。同一地区最多留一枚未用炉印。重刷追令见 `crossingHunt.ts`，只计首波原驻军，按首次清图后的通关次数交替。计数由击杀记录导出，额外材料只在胜利结算写入。探索沿用较低掉落档位。
+- 三印转套见 `crossingForge.ts`。只在城里用背包中未锁的非署名史诗、神话。消耗目标印和两枚不同地域的辅印、6 铭尘、1 核心、360 烬魂。保留物品 ID、部位、强化、特效与契铭，所有战装谱对该件的引用也随之改变。3+2 合契见 `hybridSets.ts`、`hybridOutfit.ts` 和 `FourPieceResonance.ts`，保留双二件回能，起手与回响换向后效果改变。
+- 角色、场地和职业构筑只用现有 V2 数据结构的兼容扩展。主线与军主的强化反制在挑战难度生效。新图守将的生命与架势按所在章及出发等级分配，打得好可以更快击杀。
+
+## V7.2 历史入口
 
 - [本轮报告](../../design/playtest/v7/V7.2/REPORT.md) 与 [仓库导航和防回退检查](../qa/experience.md)。下文 V7-M1 至 M5 的测试量与调色图说明保留为历史记录。
 - 战斗判定和表现分别查 `duelCounters.ts`、`BossMoveGraph.ts`、`Foes.ts`、`CompanyRhythm.ts`、`EliteEscort.ts`、`stride.ts`、`playerStroke.ts`、`forecastInk.ts` 和 `BiomeTellInk.ts`。机关注入、元素反应、誓约分别由 V7.1 拆出的三个战斗模块负责。

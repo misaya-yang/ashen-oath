@@ -1,7 +1,12 @@
 import {weaponForms,type WeaponForm} from '../data/armaments';
 import {gearArt} from './armamentArt';
-import {useState} from 'react';
-import {GEAR_RULES,GEAR_SETS,GEAR_SET_IDS,GEAR_SLOT_CONFIG,GEAR_STAT_KEYS,GEAR_STAT_LABELS,type GearStats} from '../data/gearConfig';
+import {useMemo,useState} from 'react';
+import {GEAR_RULES,GEAR_SETS,GEAR_SET_IDS,GEAR_SLOT_CONFIG,GEAR_STAT_KEYS,GEAR_STAT_LABELS,type GearStats,type GearSetId} from '../data/gearConfig';
+import {hybridFor,hybridTitle,hybridHint,type Hybrid} from '../shared/hybridSets';
+import {hybridOutfit} from '../domain/hybridOutfit';
+import {currentLoadout} from '../domain/progression';
+import {SheetDelta} from './EquipmentDelta';
+import {CrossingForge} from './CrossingForge';
 import {GEAR_UNIQUE_EFFECTS,findUniqueEffect} from '../data/gearEffects';
 import {CLOSET,acceptsGearFor,gearBonuses,gearName,storyDefinition,itemGearStats,type GearItem,type PageId} from '../domain/gear';
 import type {Campaign} from '../domain/Campaign';
@@ -12,12 +17,13 @@ import './buildForge.css';
 export function BuildForge({campaign:c,selected}:{campaign:Campaign;selected?:string}){
  const [pick,select]=useState(selected),[overwrite,confirm]=useState<PageId>();
  const {gear:g,route}=c.state;
- const edit=route==='town',counts=gearBonuses(g).counts;
+ const edit=route==='town',counts=gearBonuses(g,c.state.classId).counts;
  const eligible=(g?.items??[]).filter(it=>it.rarity==='epic'||it.rarity==='mythic');
  const item=eligible.find(it=>it.id===pick)??eligible.find(it=>g?.equipped[it.slot]===it.id)??eligible[0];
  const pair=GEAR_SET_IDS.filter(k=>counts[k]>=2).length>=2;
  return <section className="build-forge">
    <section>
+     <HybridForge c={c} active={hybridFor(counts)} full={GEAR_SET_IDS.find(id=>counts[id]>=4)}/>
      <h4>战装谱 <small>保存穿戴与契铭 · 批量分解会保留谱中遗物</small></h4>
      <div className="build-pages">{CLOSET.map(id=>{
        const page=g?.pages?.[id],pieces=g?.items.filter(it=>page?.equipped[it.slot]===it.id)??[];
@@ -47,6 +53,7 @@ export function BuildForge({campaign:c,selected}:{campaign:Campaign;selected?:st
      {item&&g?<><select aria-label="精炼遗物" value={item.id} onChange={e=>select(e.target.value)}>
        {eligible.map((it,i)=><option key={it.id} value={it.id}>{i+1} · {g.equipped[it.slot]===it.id?'穿戴中 · ':''}{gearName(it,c.state.profession??c.state.classId)} +{it.level}</option>)}
      </select>
+     <CrossingForge c={c} item={item}/>
      <Refinery key={item.id} it={item} c={c}/></>:<p>收集史诗或神话遗物后可在此打造。</p>}
      <h4>熔铸余烬核心</h4>
      <button data-smelt className="small" disabled={!edit||!g||g.materials.cores>=GEAR_RULES.maxMaterials||
@@ -55,6 +62,62 @@ export function BuildForge({campaign:c,selected}:{campaign:Campaign;selected?:st
         }}>炉铁 {smeltingCost.iron} ＋ 烬魂 {smeltingCost.runes} → 核心 ×1</button>
    </section>
  </section>;
+}
+
+function HybridForge({c,active,full}:{c:Campaign;active?:Hybrid;full?:GearSetId}){
+ const {gear:g,classId,profession,route}=c.state;
+ const [choice,select]=useState<Hybrid>();
+ const preview=useMemo(()=>{
+   let best={lead:'hearth',echo:'astral'} as Hybrid,filled=0,score=0;
+   if(!g)return best;
+   for(const lead of GEAR_SET_IDS)for(const echo of GEAR_SET_IDS){
+     const fit=hybridOutfit(g,classId,{lead,echo});
+     if(fit&&(fit.filled>filled||fit.filled===filled&&fit.score>score)){
+       best={lead,echo};filled=fit.filled;score=fit.score;
+     }
+   }
+   return best;
+ },[g,classId]);
+ const mix=choice??active??preview;
+ const {lead,echo}=mix,fit=hybridOutfit(g,classId,mix)!;
+ const live=lead===active?.lead&&echo===active.echo;
+ const flip=()=>select({lead:echo,echo:lead});
+ const options=GEAR_SET_IDS.map(id=><option key={id} value={id}>{GEAR_SETS[id].name}</option>);
+ const losesOath=g?.oath&&Object.values(g.equipped).includes(g.oath.id)&&!Object.values(fit.equipped).includes(g.oath.id);
+ const change=g&&fit.filled===5&&fit.same!==5?{...g,equipped:fit.equipped}:undefined;
+ return <div className="hybrid-forge" data-hybrid={lead+'+'+echo}>
+   <h4>合契 <small>{active?'生效中　'+hybridTitle(active):'3 件定起手，2 件定回响'}</small></h4>
+   <div className="hybrid-selection">
+     <label>起手 ×3<select aria-label="合契起手" value={lead} onChange={e=>{
+       const key=e.currentTarget.value as GearSetId;select({lead:key,echo:key===echo?lead:echo});
+     }}>{options}</select></label>
+     <button type="button" aria-label="对调起手与回响" title="对调起手与回响" onClick={flip}>⇄</button>
+     <label>回响 ×2<select aria-label="合契回响" value={echo} onChange={e=>{
+       const key=e.currentTarget.value as GearSetId;select({lead:key===lead?echo:lead,echo:key});
+     }}>{options}</select></label>
+   </div>
+   <p aria-live="polite"><b>{hybridTitle(mix)}</b>　{hybridHint(mix)}</p>
+   <div className="hybrid-slots">{fit.pieces.map(({item,slot,set})=>
+     <span key={slot} data-role={set===lead?'lead':'echo'} data-missing={!item}
+      title={item?gearName(item,profession??classId):'缺少'+GEAR_SETS[set].name+GEAR_SLOT_CONFIG[slot].label}>
+       <img src={gearArt(slot,profession??classId)} alt="" width="34" height="34"/>
+       <span>{GEAR_SETS[set].name}</span>
+       <small>{item?'':'缺'}{GEAR_SLOT_CONFIG[slot].label}</small>
+     </span>)}</div>
+   {change&&<details className="hybrid-preview">
+     <summary>替换 {5-fit.same} 件 · 查看属性变化</summary>
+     <SheetDelta before={currentLoadout(c.state).stats} after={currentLoadout({...c.state,gear:change}).stats}/>
+   </details>}
+   <div className="hybrid-action">
+     <small>{fit.filled<5?'最少还差 '+(5-fit.filled)+' 件，可转套补缺':fit.same===5?'双二件回能同时生效':'按单件总分择优'}
+       {change&&full&&<strong>　失去{setNameplate[full].title}</strong>}
+       {change&&losesOath&&<strong>　契铭将失效</strong>}</small>
+     <button type="button" className="small" data-wear-hybrid disabled={route!=='town'||fit.filled!==5||fit.same===5}
+       onClick={()=>runtime.act(()=>c.wearHybrid(lead,echo),'合契生效 · '+hybridTitle(mix))}>
+       {fit.same===5?'已穿戴':live?'择优替换':'穿戴合契'}
+     </button>
+   </div>
+ </div>;
 }
 
 type Stat=keyof GearStats;

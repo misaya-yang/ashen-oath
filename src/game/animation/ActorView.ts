@@ -1,6 +1,7 @@
 import {yieldHop} from '../ai/companySignal';
 import {armyFrame,armyRig,armyWeight,sealFrame} from './nightRig';
 import {GroundFootwork,strideWeight,transferWeight} from './stride';
+import {strideDrawing} from './strideFrames';
 import {foeImpactRead,receivedImpact} from './foeImpactRead';
 import {regionalFrame} from './regionalFrames';
 import {graphGesture} from './graphGesture';
@@ -200,7 +201,8 @@ export class ActorView{
         this.hpTrail=meter(scene,w,5,0xfef3c7,.92).setOrigin(0,.5);
         this.hpFill=meter(scene,w,5,state.elite?0xf43f5e:0xe11d48).setOrigin(0,.5);
         if(state.affixes?.length){
-          const affixes=state.affixes.map(key=>VAULT_AFFIXES[key].name).join(' · ');
+          const sign=state.forgeOrder==='first'?'◆ 先斩 · ':state.forgeOrder==='last'?'◇ 末斩 · ':'';
+          const affixes=sign+state.affixes.map(key=>VAULT_AFFIXES[key].name).join(' · ');
           this.affixLabel=scene.add.text(state.x,state.y-133,affixes,{
             fontFamily:'AshenSerif, serif',fontSize:'12px',color:'#facc86',stroke:'#181414',strokeThickness:4
           }).setOrigin(.5,1).setVisible(false);
@@ -252,7 +254,13 @@ export class ActorView{
     const tuck=state.team==='player'&&!state.dead&&state.statuses.rebound>0;
     const rising=this.tucked&&state.pose==='rise'&&!state.dead;
     this.tucked=tuck||rising;
-    const a=this.tucked?{...state,pose:'land' as const,poseTime:tuck?.04:.04+state.poseTime,action:null}:state;
+    // Input may still say "run" at a wall. A halted stride can otherwise
+    // freeze on a flight cel indefinitely. Compare simulation positions,
+    // since a second socket pass can have zero renderer travel mid-stride.
+    const blocked=state.team==='player'&&state.pose==='run'&&!state.action&&state.z<=.5&&
+      state.x===state.previous.x&&state.y===state.previous.y;
+    const a=this.tucked?{...state,pose:'land' as const,poseTime:tuck?.04:.04+state.poseTime,action:null}:
+      blocked?{...state,pose:'idle' as const}:state;
     const safeDt=Math.max(0,Math.min(.05,dt));
     this.visualClock+=safeDt;
     for(const e of events??[]){
@@ -302,7 +310,8 @@ export class ActorView{
     const depth=1000+ry;
     const motion=a.profession?professionPoseMotion[a.profession]:undefined;
     const hasMovement=this.scene.textures?.exists(VAULT_MOVEMENT)??false;
-    const running=motion&&hasMovement&&a.pose==='run'&&!a.action&&step<=180;
+    const trackStride=motion?hasMovement:a.team==='player'&&a.classId==='mage';
+    const running=trackStride&&a.pose==='run'&&!a.action&&step<=180;
     if(safeDt>0){
       // A zero-dt sync publishes contact sockets before VFX. Only the
       // visible pass consumes distance or combat events drop running steps.
@@ -315,11 +324,11 @@ export class ActorView{
           this.runPhase=.25;
           this.runBlend=0;
         }
-        this.runPhase=(this.runPhase+step/motion.cyclePx)%1;
+        this.runPhase=(this.runPhase+step/(motion?.cyclePx??102))%1;
         this.runDirectionX=nextX;
         this.runDirectionY=nextY;
       }
-      if(hasMovement&&motion){
+      if(trackStride){
         this.runBlend+=((running&&step>.01?1:0)-this.runBlend)*(1-Math.exp(-safeDt/.055));
         if(step>180){this.runPhase=.25;this.runBlend=0;}
       }
@@ -386,7 +395,13 @@ export class ActorView{
     const stroke=art&&!a.dead&&a.z<=.5&&a.action?.shieldStroke!=='fist'?groundBody[art]:undefined;
     const foot=this.footwork?.sample(a,!!stroke&&art!=='assassin_backstab');
     const turning=a.team==='player'&&!a.action&&a.pose==='turn'&&!a.dead&&a.z<=.5;
-    if(foot){
+    const stepArt=trackStride?strideDrawing(a,this.runPhase,foot,!!stroke):undefined;
+    if(stepArt&&this.scene.textures?.exists(stepArt.key)){
+      m=stepArt;
+      // A real follow-through already advanced this foot. Resume the run
+      // from that leg instead of replaying the pre-attack airborne pose.
+      if(safeDt>0&&foot?.step==='step')this.runPhase=foot.t<.38?.25:foot.t<.79?.375:.5;
+    }else if(foot){
       const brace=foot.step==='brace';
       if(a.profession){
         const cel=brace?professionTurn(a.profession):professionPushOff(a.profession,foot.t>.65);

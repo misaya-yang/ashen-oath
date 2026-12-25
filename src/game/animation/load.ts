@@ -5,6 +5,7 @@ import {registerRegionalFrames} from './regionalFrames';
 import Phaser from 'phaser';
 import type { ClassId, EnemyDefinition, ProfessionId } from '../../shared/types';
 import { content } from '../../data/content';
+import {crossings} from '../../data/crossings';
 import { firstExpedition, rigSheets } from './rigSheets';
 import motionData from './motion-data.json';
 import {resolveDisplayFrame,isSwordTrimPage,isOriginalSwordSheet,rememberSwordTrimFailure,swordTrimComplete,swordTrimPages,usesSwordTrim,type SwordTrimFailure} from './swordTrim';
@@ -48,7 +49,10 @@ const manifestPending=new WeakSet<Phaser.Loader.LoaderPlugin>();
 const trimPending=new WeakSet<Phaser.Loader.LoaderPlugin>();
 const firstReceiver='stage:light:d_rootcourt_path';
 export const isOptionalRoomPainting=(key:string)=>key===firstReceiver;
-const roomTextures=new Set([...Object.values(roomPaintings).flatMap(x=>[x.texture,...x.props??[]]),firstReceiver]);
+const roomTextures=new Set([
+  ...Object.values(roomPaintings).flatMap(x=>[x.texture,...x.props??[]]),
+  ...crossings.map(({slug})=>'bg:v73-court-'+slug),firstReceiver,
+]);
 export function releaseRoomPaintings(scene:Phaser.Scene,keep:ReadonlySet<string>=new Set()){
   for(const key of roomTextures)if(!keep.has(key)&&scene.textures.exists(key))scene.textures.remove(key);
 }
@@ -201,6 +205,7 @@ export function preloadCombatActors(scene:Phaser.Scene,job:ClassId,enemies:reado
   const keep=new Set<string>(),visited=new Set<string>();
   const combat=scope?.mode!=='town';
   keep.add('role-ink:'+(profession??job));
+  if(profession||job==='mage')keep.add('actor:steps:'+(profession??job));
   if(profession){
     keep.add('actor:discipline:'+profession);
     keep.add(VAULT_ACTORS);
@@ -225,7 +230,7 @@ export function preloadCombatActors(scene:Phaser.Scene,job:ClassId,enemies:reado
     if(VAULT_FOE_IDS.has(d.visualId)||d.visualId==='votive')keep.add(VAULT_ACTORS);
     if(VAULT_BOSS_IDS.has(d.visualId))keep.add(VAULT_BOSS_POSES);
     if(VAULT_SPECIALIST_IDS.has(d.visualId))keep.add(VAULT_ENEMY_ROLES);
-    if(paint?.startsWith('actor:officer-'))keep.add('prop:night-seals');
+    if(paint?.startsWith('actor:officer-')&&!d.id.startsWith('frontier_cross_'))keep.add('prop:night-seals');
     if(paint)keep.add(paint);
     else if(d.visualId.startsWith('actor:'))keep.add(d.visualId);
     else if(native&&rigSheets[native]){addRig(scene,keep,native);addCurated(keep,native);}

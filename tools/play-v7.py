@@ -32,7 +32,7 @@ def require(ok, detail):
         raise RuntimeError(detail)
 
 
-def check(browser, url, out, job, phone=False):
+def check(browser, url, out, job, phone=False, stride=False):
     errors = []
     width, height = (390,844) if phone else (1280,720)
     name = 'phone' if phone else job
@@ -54,13 +54,13 @@ def check(browser, url, out, job, phone=False):
         roster.last.wait_for()
         require(roster.count()==7,'incomplete roster')
         roster.nth(ROSTER.index(job)).click()
-        if phone or job=='swordsman':
+        if phone or job=='swordsman' and not stride:
             page.wait_for_timeout(360)
             shot('hall')
         page.locator('#startPrologue').tap() if phone else page.locator('#startPrologue').click()
         skip = page.locator('[data-story-skip]')
         skip.wait_for()
-        if phone or job=='swordsman':
+        if phone or job=='swordsman' and not stride:
             page.wait_for_timeout(1350)
             shot('prologue')
         skip.tap() if phone else skip.click()
@@ -70,7 +70,36 @@ def check(browser, url, out, job, phone=False):
         }""")
         start = page.evaluate(READ)
         require(start['hero']==job and start['effects'], f'{job} did not start with effects')
-        if phone:
+        if stride:
+            # Separate departure leaves the original DJ -> AJ -> DJ timing intact.
+            # Measure the displayed Phaser frame, including the trimmed sword atlas.
+            page.clock.pause_at((page.evaluate('Date.now()')+235)/1000)
+            page.clock.run_for(32)
+            page.keyboard.down('KeyD')
+            frames = {}
+            for _ in range(46):
+                page.clock.run_for(16)
+                art = page.evaluate("""() => {
+                  const hero=window.__ASHEN__.art()[0], s=hero?.sprite;
+                  const c=window.__ASHEN__.framing().find(v=>v.scene===window.__ASHEN__.snapshot().scene);
+                  if(!s?.visible || hero.pose!=='run' || !c)return null;
+                  return {...s,screenX:(s.x-c.left)*c.zoom,screenY:(s.y-c.top)*c.zoom};
+                }""")
+                if not art:
+                    continue
+                key = (art['texture'],art['frame'])
+                if key in frames:
+                    continue
+                frames[key]=art
+                clip = dict(x=max(0,int(art['screenX'])-146),y=int(art['screenY'])-205,width=292,height=240)
+                page.screenshot(path=out/f'{name}-step-{len(frames)-1}.jpg',clip=clip,quality=94)
+                if len(frames)==8:
+                    break
+            page.keyboard.up('KeyD')
+            (out/f'{name}-stride.json').write_text(json.dumps(list(frames.values()),indent=2))
+            require(len(frames)==8 and page.evaluate(READ)['x']>start['x']+30,
+                    f'{job}: missing running drawings or no foot travel {list(frames)}')
+        elif phone:
             page.wait_for_timeout(350)
             shot('controls')
             require(page.evaluate('document.documentElement.scrollWidth<=innerWidth'), 'horizontal overflow')
@@ -112,7 +141,7 @@ def check(browser, url, out, job, phone=False):
             for move in installed:
                 require(any(f.get('move')==move for f in tape), f'{job}: {move} did not start')
         require(not errors, (name,errors))
-        print(name, 'OK', flush=True)
+        print(name, 'stride OK' if stride else 'OK', flush=True)
 
 
 def main():
@@ -139,6 +168,7 @@ def main():
                 with pw.chromium.launch(headless=True,args=flags,executable_path=args.shell) as browser:
                     for hero in ROSTER:
                         check(browser,url,out,hero)
+                        check(browser,url,out,hero,stride=True)
                     check(browser,url,out,'swordsman',phone=True)
         finally:
             server.shutdown()

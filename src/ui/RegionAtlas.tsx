@@ -2,6 +2,10 @@ import {chronicles} from '../data/chronicles';
 import {useLayoutEffect,useRef} from 'react';
 import {content,type DungeonDefinition} from '../data/content';
 import {frontier,frontiers} from '../data/frontiers';
+import {crossing,crossings} from '../data/crossings';
+import {GEAR_SETS} from '../data/gearConfig';
+import {hasForgeMark} from '../domain/crossingForge';
+import {FurnaceSigil} from './CrossingBrief';
 import {requestState,returnees} from '../data/returnees';
 import {surveyAtDeparture} from '../data/expeditionSurvey';
 import {unlockedHunt} from '../data/returnHunts';
@@ -12,6 +16,7 @@ const districts=Object.values(content.regions);
 const destinations=Object.values({...content.dungeons,...frontiers});
 const charts=districts.map(region=>destinations.filter(d=>d.region===region.id));
 const sequels=districts.map(region=>chronicles.filter(c=>c.region===region.id));
+const furnaces=districts.map(region=>crossings.find(s=>s.region===region.id)!);
 const guests=charts.map(chart=>returnees.find(person=>chart.some(site=>site.id===person.deep)));
 const letterStatus={waiting:'新委托',sent:'已接取',ready:'可交付',done:'可再访'};
 function visibleLetters(state:CampaignState){
@@ -55,7 +60,8 @@ export function landmark(d:DungeonDefinition){
 export function RegionAtlas({state,dungeon,onChoose}:{state:CampaignState;dungeon:DungeonDefinition;onChoose:(id:string)=>void}){
  const c=runtime.campaign!,active=districts.findIndex(r=>r.id===dungeon.region);
  const letters=visibleLetters(state);
- const routes=charts.map((chart,i)=>[...chart,...sequels[i],...(letters[i]?[letters[i].site]:[])]);
+ const forging=!!crossing(dungeon.id);
+ const routes=charts.map((chart,i)=>[...chart,...sequels[i],furnaces[i],...(letters[i]?[letters[i].site]:[])]);
  const rail=useRef<HTMLDivElement>(null);
  useLayoutEffect(()=>{
   const el=rail.current!;
@@ -63,17 +69,23 @@ export function RegionAtlas({state,dungeon,onChoose}:{state:CampaignState;dungeo
  },[active]);
  function changeRegion(index:number){
   if(index===active||!charts[index])return;
+  if(forging){onChoose(furnaces[index].id);return;}
   const chart=charts[index],tracked=c.trackedMission()?.dungeon,letter=letters[index];
   const next=chart.find(d=>d.id===tracked)??(letter?.phase!=='done'?letter?.site:undefined)??chart.find(d=>c.canEnter(d.id)&&!state.clears[d.id])??chart[0];
   onChoose(next.id);
  }
  return <>
-  <nav className="atlas-index" aria-label="选择地区">
-   {districts.map((region,i)=><button key={region.id} data-region={region.id} data-letter={letters[i]?.phase} aria-pressed={active===i}
-    title={letters[i]&&letterStatus[letters[i].phase]+' · '+letters[i].person.title} onClick={()=>changeRegion(i)}>
-    <i>{['I','II','III','IV','V','VI'][i]}</i>{region.name}
-    <small>{routes[i].filter(d=>state.clears[d.id]).length}/{routes[i].length}</small>
-   </button>)}
+  <nav className="atlas-index" aria-label="选择地区" data-forging={forging}>
+   {districts.map((region,i)=>{
+    const site=furnaces[i],mark=hasForgeMark(state,site.id);
+    const seal=GEAR_SETS[site.set].name+'炉印 · '+(mark?'已亮':c.canEnter(site.id)?'待点亮':'未开放');
+    return <button key={region.id} data-region={region.id} data-letter={forging?undefined:letters[i]?.phase} aria-pressed={active===i}
+     data-mark={forging?mark:undefined} aria-label={forging?region.name+' · '+seal:undefined}
+     title={forging?seal:letters[i]&&letterStatus[letters[i].phase]+' · '+letters[i].person.title} onClick={()=>changeRegion(i)}>
+     {forging?<FurnaceSigil site={site}/>:<i>{['I','II','III','IV','V','VI'][i]}</i>}{region.name}
+     <small>{forging?GEAR_SETS[site.set].name+(mark?' ✓':''):routes[i].filter(d=>state.clears[d.id]).length+'/'+routes[i].length}</small>
+    </button>;
+   })}
   </nav>
   <div className="atlas-left">
    <div className="atlas-rail" ref={rail} onScroll={event=>{
@@ -83,7 +95,8 @@ export function RegionAtlas({state,dungeon,onChoose}:{state:CampaignState;dungeo
     if(land&&Math.abs(scrollLeft-land.offsetLeft)<1)changeRegion(index);
    }}>
     {districts.map((region,i)=>{
-     const letter=letters[i];
+     const letter=letters[i],site=furnaces[i];
+     const seal=hasForgeMark(state,site.id)?'印已亮':c.canEnter(site.id)?'可点亮':'未开放';
      return <section className="atlas-slide" key={region.id} aria-label={region.name}>
      <div className="atlas-land">
      <img src={region.background} alt="" loading={active===i?'eager':'lazy'} draggable={false}/>
@@ -105,12 +118,17 @@ export function RegionAtlas({state,dungeon,onChoose}:{state:CampaignState;dungeo
       </button>;
      })}
      </div>
-     <nav className="atlas-tales" aria-label={region.name+'续章'}>
+     <nav className="atlas-tales" aria-label={region.name+'续章与炉纹远征'}>
       {sequels[i].map(part=><button type="button" key={part.id} data-dungeon={part.id} aria-pressed={dungeon.id===part.id}
         tabIndex={active===i?0:-1} onClick={()=>onChoose(part.id)}>
         <i>续章 · {part.volume===1?'上':'下'}</i>{part.name}
         <small>{state.clears[part.id]?'已通关':c.canEnter(part.id)?'可出发':'未开放'}</small>
       </button>)}
+      <button type="button" className="atlas-furnace" data-dungeon={site.id} aria-pressed={dungeon.id===site.id}
+       tabIndex={active===i?0:-1} aria-label={'炉纹远征 · '+site.name+' · '+GEAR_SETS[site.set].name+' · '+seal}
+       onClick={()=>onChoose(site.id)}>
+       <FurnaceSigil site={site}/><i>炉纹远征</i>{site.name}<small>{seal}</small>
+      </button>
      </nav>
      {letter&&<button className="atlas-letter" data-dungeon={letter.site.id} aria-pressed={letter.site.id===dungeon.id}
       tabIndex={active===i?0:-1} data-letter={letter.phase} onClick={()=>onChoose(letter.site.id)}>

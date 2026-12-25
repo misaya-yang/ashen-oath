@@ -12,18 +12,21 @@ export interface GraphBeat extends Pick<EnemyAttackSpec,'speed'|'projectiles'|'s
   unparryable?:true; radius?:number;
   summon?:string; count?:number; mechanic?:string;
   footprint?:'tracking-cracks'|'crown-gaps'|'throw';
+  afterimage?:'fracture'|'wake'|'split';
   next?: readonly {to:string;when?:MoveSignal}[];
 }
 export interface GraphMove {
   id:string; name:string; starts:string; phases:readonly (1|2)[];
   window:readonly [number,number]; cooldown:number;
-  weight:number; earliest?:number; reacts?:'dodged-twice'|'heal-near'|'outreach'|'dug-in';
+  weight:number; earliest?:number; reacts?:'dodged-twice'|'heal-near'|'outreach'|'dug-in'|'clash';
+  counterHint?:string;
   beats:readonly GraphBeat[];
 }
 export interface BossGraph {
   echo?:{name:string;damage:number;radius:number;delay:number;color:string};
   transition:number; executeTime:number; moves:readonly GraphMove[];
   pursuit?:boolean; openWithRite?:boolean; militaryOrders?:true; adaptiveOrders?:true;
+  marshalArmy?:number;
   phaseTwo?:{damage:number;speed:number};
   liveness?:{approach:number;maxBeats:number;afterInterrupt:number;afterBeat:number};
 }
@@ -59,6 +62,7 @@ export class BossGraphBrain {
   private missedCuts=0;
   private missReadUntil=0;
   private nextOrderAt=0;
+  private followSealUntil=0;
 
   /** Feet inside one lane, regardless of which buttons were pressed. A real
    * sidestep, knockdown or lost sight clears the read before commitment. */
@@ -106,9 +110,11 @@ export class BossGraphBrain {
     this.spacing=distance>pursuitRules.far?this.spacing+dt:0;
   }
   private readonly pursuit?:GraphMove;
-  constructor(private readonly graph:BossGraph,seed:number){
+  private readonly challengeReversal:boolean;
+  constructor(private readonly graph:BossGraph,seed:number,challenge=false){
     this.cursor=(seed||1)>>>0;
     this.pursuit=graph.moves.find(m=>m.reacts==='outreach');
+    this.challengeReversal=challenge&&graph.moves.some(m=>m.reacts==='clash');
   }
   note(signal:'dodge'|'heal',time:number){
     if(signal==='heal')this.heal=time;
@@ -125,15 +131,20 @@ export class BossGraphBrain {
   /** Remember actual catches, not a button or the invincibility of a roll.
    * No attack in flight changes aim, timing or parryability. */
   noteCatch(time:number){
-    if(time-this.lastCatch<=(this.graph.militaryOrders?8:5.5)){
+    if(time-this.lastCatch<=(this.graph.militaryOrders||this.challengeReversal?8:5.5)){
       this.guardReadUntil=time+2.5;
       this.lastCatch=-Infinity;
-    }else this.lastCatch=time;
+      return true;
+    }
+    this.lastCatch=time;return false;
   }
   /** Commanders keep their scripted orders. Two true parries can instead
    * draw out a stationary seal in the challenge rematch. */
   orderReady(time:number){
     if(!this.graph.militaryOrders||time>=this.guardReadUntil||time<this.nextOrderAt)return false;
+    // A second counterseal within this exchange warrants a weapon answer.
+    // Do not stack another full ritual on top of the planted warning.
+    if(this.graph.adaptiveOrders&&this.nextOrderAt&&time<this.nextOrderAt+12)this.followSealUntil=time+2.6;
     this.nextOrderAt=time+7.5;
     this.guardReadUntil=0;
     return true;
@@ -180,7 +191,11 @@ export class BossGraphBrain {
     const pursuit=this.pursuit;
     if(pursuit&&this.spacing>=pursuitRules.exposure&&distance>pursuit.window[1]&&
        (this.cooling.get(pursuit.id)??0)<=time&&pursuit.phases.includes(phase as 1|2))return;
-    const ready=this.graph.moves.filter(m=>(m.reacts!=='dug-in'||this.held>=(time<this.pressedUntil?.48:1.05))&&(m.reacts!=='outreach'||this.spacing>=pursuitRules.exposure)&&
+    // Counter strings never enter the ordinary rotation. They need evidence
+    // from completed contacts, not the state of the guard or dodge button.
+    const readDefense=this.challengeReversal&&(time<this.guardReadUntil||this.missedCuts>=2&&time<this.missReadUntil);
+    const ready=this.graph.moves.filter(m=>(m.reacts!=='clash'||readDefense)&&
+      (m.reacts!=='dug-in'||this.held>=(time<this.pressedUntil?.48:1.05))&&(m.reacts!=='outreach'||this.spacing>=pursuitRules.exposure)&&
       time>=(m.earliest??0)&&m.phases.some(p=>p===phase)&&distance>=m.window[0]&&distance<=m.window[1]&&
       (this.cooling.get(m.id)??0)<=time&&(!available||available(m)));
     const read=this.read(time,distance);
@@ -207,10 +222,17 @@ export class BossGraphBrain {
     // two catches could keep the entire second stance on cooldown.
     const adapt=(!this.graph.militaryOrders||this.graph.adaptiveOrders&&phase===2)&&(time<this.guardReadUntil||this.missedCuts>=2&&time<this.missReadUntil)&&
       (pool.find(m=>m.beats.some(b=>b.id===m.starts&&b.attack==='ritual'))||pool.find(m=>this.response(m,time)));
-    const move=heal||delay||counter||rite||adapt||unseat||punish||pool.find(m=>(lottery-=this.weight(m,time,distance))<=0)||pool[0];
+    const reversal=readDefense&&pool.find(m=>m.reacts==='clash');
+    const press=time<this.followSealUntil&&pool.find(m=>{
+      const lead=m.beats.find(b=>b.id===m.starts);
+      if(!lead)return false;
+      return distance<=145?lead.footprint==='throw'||lead.attack==='ring':lead.attack==='charge'||lead.attack==='slam';
+    });
+    const move=heal||delay||counter||rite||reversal||press||adapt||unseat||punish||pool.find(m=>(lottery-=this.weight(m,time,distance))<=0)||pool[0];
     const beat=move.beats.find(b=>b.id===move.starts);if(!beat)return;
     if(phase===2)this.secondStance=true;
-    if(move===adapt){this.guardReadUntil=0;this.missedCuts=0;}
+    this.followSealUntil=0;
+    if(move===adapt||move.reacts==='clash'){this.guardReadUntil=0;this.missedCuts=0;}
     if(move===unseat){this.held=0;this.pressedUntil=0;}
     if(move===punish)this.riposteAt=time+5.6;
     if(move.reacts==='outreach')this.spacing=0;

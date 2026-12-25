@@ -1,6 +1,8 @@
 import type {BiomeHazardKind,CombatBarricade,TacticalPropKind} from '../../data/v7ArenaMechanics';
+import type {CrossingSlug} from '../../data/crossings';
 import type {ActorViewState,CombatEvent,Direction,PlayerLoadout} from '../../shared/types';
 import {laneDistance} from './collision';
+import {CrossingFloor,type FloorAnswer} from './CrossingFloor';
 import type {Effects} from './Effects';
 import type {Foes} from './Foes';
 import {direction,type Hit} from './model';
@@ -36,6 +38,9 @@ export interface BiomeTell{
   x:number;y:number;
   extent:number;
   side:Direction;
+  crossing?:CrossingSlug;
+  answer?:FloorAnswer;
+  used?:boolean;
 }
 
 export class ArenaMechanicsRuntime {
@@ -46,10 +51,11 @@ export class ArenaMechanicsRuntime {
   hazardFar=false;
   hazardWindDir:Direction=1;
   private pulseAt?:number;
+  private floor?:CrossingFloor;
   obeliskHp=0;
   obeliskPos:{x:number;y:number}|null=null;
 
-  constructor(private readonly host:ArenaMechanicsHost,initialBarricades?:readonly CombatBarricade[],initialHazard?:BiomeHazardKind){
+  constructor(private readonly host:ArenaMechanicsHost,initialBarricades?:readonly CombatBarricade[],initialHazard?:BiomeHazardKind,private readonly crossing?:CrossingSlug){
     if(initialBarricades?.length)this.barricades=initialBarricades.map(b=>({...b}));
     if(initialHazard)this.activateHazard(initialHazard);
   }
@@ -66,6 +72,7 @@ export class ArenaMechanicsRuntime {
       this.hazardActive=0;
       this.hazardFar=false;
       this.hazardWindDir=1;
+      if(this.crossing)this.floor=new CrossingFloor(this.host,this.crossing);
       if(this.obeliskPos){
         this.obeliskHp=0;
         this.obeliskPos=null;
@@ -88,10 +95,21 @@ export class ArenaMechanicsRuntime {
     return this.obeliskHp>0&&!!this.obeliskPos&&Math.abs(rawX-this.obeliskPos.x)<=36&&Math.abs(y-this.obeliskPos.y)<=48&&(this.obeliskPos.x-beforeX)*vx>0;
   }
 
-  damageObeliskNear(target:ActorViewState,poiseDamage:number){
+  onPlayerStrike(target:ActorViewState,poiseDamage:number){
+    if(this.floor?.slug==='comb'&&this.activeHazard==='kiln_fire'&&this.hazardActive>0&&(target.y<=SEAM)===this.hazardFar){
+      this.floor.scatter(target);
+    }
+    if(this.floor?.slug==='pendulum'&&this.activeHazard==='echo_bell'&&this.hazardTimer>=periods.echo_bell-warningLead){
+      this.floor.toll(target,BELL_REACH);
+    }
     if(this.obeliskHp<=0||!this.obeliskPos||laneDistance(target,this.obeliskPos)>140)return;
-    this.obeliskHp-=Math.max(25,Math.round(poiseDamage));
-    if(this.obeliskHp<=0)this.shatterOathObelisk();
+    const damage=Math.max(25,Math.round(poiseDamage));
+    const mirror=this.floor?.slug==='masque'&&this.floor.pierces(this.obeliskPos,target);
+    // The shatter owns the live -> spent transition, including on a lethal chip.
+    if(mirror||damage>=this.obeliskHp){
+      this.shatterOathObelisk();
+      if(mirror)this.floor?.gather(this.obeliskPos);
+    }else this.obeliskHp-=damage;
   }
 
   triggerTacticalProp(kind:TacticalPropKind,x:number,y:number,dir:Direction=this.host.player.dir):boolean{
@@ -213,6 +231,15 @@ export class ArenaMechanicsRuntime {
   get biomeTell():BiomeTell|undefined{
     const host=this.host,kind=this.activeHazard??host.defaultHazard;
     if(!kind||host.complete||host.player.dead)return;
+    const mark=this.hazardMark(kind);
+    if(!this.floor)return mark;
+    const answer=this.floor.signal;
+    if(mark)return {...mark,crossing:this.floor.slug,answer,used:this.floor.used};
+    if(answer)return {kind,phase:'spent',progress:1,x:answer.x,y:answer.y,extent:0,side:1,crossing:this.floor.slug,answer};
+  }
+
+  private hazardMark(kind:BiomeHazardKind):BiomeTell|undefined{
+    const host=this.host;
     if(kind==='oath_obelisk'){
       if(this.obeliskPos&&this.obeliskHp>0)return {kind,phase:'live',progress:this.obeliskHp/100,
         ...this.obeliskPos,extent:OBELISK_REACH,side:1};
@@ -224,7 +251,8 @@ export class ArenaMechanicsRuntime {
     const sincePulse=this.pulseAt===undefined?Infinity:host.time-this.pulseAt;
     if(!live&&remaining>warningLead&&sincePulse>=afterglow)return;
     const side=kind==='frost_wind'?this.hazardWindDir:this.hazardFar?-1:1;
-    return {kind,x:host.width*.5,y:SEAM,extent:kind==='echo_bell'?BELL_REACH:kind==='forge_hammer'?host.width*.1:host.width*.5,
+    const bell=kind==='echo_bell'?this.floor?.bell:undefined;
+    return {kind,x:bell?.x??host.width*.5,y:bell?.y??SEAM,extent:kind==='echo_bell'?BELL_REACH:kind==='forge_hammer'?host.width*.1:host.width*.5,
       side:live?side:side===1?-1:1,phase:live?'live':sincePulse<afterglow?'spent':'warning',
       progress:live?1-this.hazardActive/duration:sincePulse<afterglow?sincePulse/afterglow:1-remaining/warningLead};
   }
@@ -260,15 +288,19 @@ export class ArenaMechanicsRuntime {
           p.hp=Math.max(1,p.hp-Math.max(1,Math.round(p.maxHp*.04)));
         }
       }else if(this.hazardTimer>=periods[kind]){
+        this.floor?.open();
         this.hazardTimer=0;this.hazardActive=durations[kind];this.hazardFar=!this.hazardFar;
         host.emit('action',{x:host.width*.5,y:this.hazardFar?390:506,z:0,actorId:'hazard',kind:'biome-hazard',moveId:kind,phase:'surge',color:'#fb923c',data:{far:this.hazardFar}});
       }
       return;
     }
     if(kind==='echo_bell'){
+      if(this.floor?.slug==='pendulum'&&this.hazardTimer>=periods[kind]-warningLead&&this.hazardTimer-dt<periods[kind]-warningLead){
+        this.floor.hangBell(seam);
+      }
       if(this.hazardTimer>=periods[kind]){
         this.hazardTimer=0;this.pulseAt=host.time;
-        const cx=host.width*.5,cy=seam;
+        const cx=this.floor?.bell?.x??host.width*.5,cy=this.floor?.bell?.y??seam;
         host.emit('action',{x:cx,y:cy,z:0,actorId:'hazard',kind:'biome-hazard',moveId:kind,phase:'chime',radius:BELL_REACH,color:'#fbbf24'});
         for(const foe of host.enemies){
           if(foe.dead||laneDistance(foe,{x:cx,y:cy})>BELL_REACH)continue;
@@ -283,17 +315,23 @@ export class ArenaMechanicsRuntime {
       if(this.hazardActive>0){
         this.hazardActive=Math.max(0,this.hazardActive-dt);
         const inLane=(y:number)=>this.hazardFar?y<=seam:y>seam;
+        const reel=this.floor?.slug==='keel'&&p.z<=24&&!inLane(p.y)?this.floor:undefined;
         for(const foe of host.enemies){
-          if(foe.dead||foe.z>24||!inLane(foe.y))continue;
-          foe.statuses.wet=4.0;
-          foe.statuses.slow=Math.max(foe.statuses.slow||0,1.5);
-          if(!foe.boss&&!foe.statuses.anchor)foe.x=clamp(foe.x-135*dt,38,host.width-38);
+          if(foe.dead||foe.z>24)continue;
+          const wet=inLane(foe.y);
+          if(wet){
+            foe.statuses.wet=4.0;
+            foe.statuses.slow=Math.max(foe.statuses.slow||0,1.5);
+          }
+          if(reel?.reel(foe,wet,dt))continue;
+          if(wet&&!foe.boss&&!foe.statuses.anchor)foe.x=clamp(foe.x-135*dt,38,host.width-38);
         }
         if(p.z<=24&&inLane(p.y)){
           p.statuses.wet=4.0;
           if(p.invulnerable<=0&&!(p.statuses.guard>0))p.x=clamp(p.x-120*dt,38,host.width-38);
         }
       }else if(this.hazardTimer>=periods[kind]){
+        this.floor?.open();
         this.hazardTimer=0;this.hazardActive=durations[kind];this.hazardFar=!this.hazardFar;
         host.emit('action',{x:host.width*.5,y:this.hazardFar?390:506,z:0,actorId:'hazard',kind:'biome-hazard',moveId:kind,phase:'surge',color:'#38bdf8',data:{far:this.hazardFar}});
       }
@@ -310,13 +348,16 @@ export class ArenaMechanicsRuntime {
           foe.statuses.slow=Math.max(foe.statuses.slow||0,1.2);
         }
       }else if(this.hazardTimer>=periods[kind]){
+        this.floor?.open();
         this.hazardTimer=0;this.hazardActive=durations[kind];this.hazardWindDir=this.hazardWindDir===1?-1:1;
         host.emit('action',{x:host.width*.5,y:seam,z:0,actorId:'hazard',kind:'biome-hazard',moveId:kind,phase:'gust',dir:this.hazardWindDir,color:'#67e8f9'});
       }
+      if(this.floor?.slug==='whiteout')this.floor.snowStep(this.hazardActive>0);
       return;
     }
     if(kind==='forge_hammer'){
       if(this.hazardTimer>=periods[kind]){
+        this.floor?.open();
         this.hazardTimer=0;this.pulseAt=host.time;
         const left=host.width*.40,right=host.width*.60,cx=host.width*.5;
         host.emit('action',{x:cx,y:seam,z:0,actorId:'hazard',kind:'biome-hazard',moveId:kind,phase:'slam',radius:Math.round((right-left)/2),color:'#f97316'});
@@ -325,6 +366,7 @@ export class ArenaMechanicsRuntime {
           const crush=Math.max(45,Math.round(foe.maxPoise*.65));
           foe.poise=Math.max(0,foe.poise-crush);
           if(!foe.boss){host.foes.interrupt(foe);foe.stagger=Math.max(foe.stagger,.65);}
+          if(this.floor?.slug==='sluice'&&p.x>=left&&p.x<=right&&p.z>36&&p.stagger<=0)this.floor.launch(foe);
         }
         if(p.z<=36&&p.x>=left&&p.x<=right&&p.invulnerable<=0&&!(p.statuses.guard>0)){
           p.stagger=Math.max(p.stagger,.35);

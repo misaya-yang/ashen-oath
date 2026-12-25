@@ -1,3 +1,4 @@
+import {crossing,crossings} from './crossings';
 import {nightHunt,nightHunts,huntGate} from './nightHunts';
 import {chronicle,chronicles} from './chronicles';
 import {aftermathRoutes} from './aftermath';
@@ -308,11 +309,12 @@ const routes=[
 // Separate registry keeps chapter rewards, quest enumeration and old save
 // validation independent of the number of additional regional destinations.
 export const frontiers:Record<string,Frontier>=Object.fromEntries(routes.map(d=>[d.id,d]));
-export const districtDungeons:Record<string,Frontier>={...frontiers,...Object.fromEntries(nightHunts.map(d=>[d.id,d])),...Object.fromEntries(chronicles.map(d=>[d.id,d])),...Object.fromEntries(aftermathRoutes.map(d=>[d.id,d]))};
+export const districtDungeons:Record<string,Frontier>={...frontiers,...Object.fromEntries(nightHunts.map(d=>[d.id,d])),...Object.fromEntries(chronicles.map(d=>[d.id,d])),...Object.fromEntries(aftermathRoutes.map(d=>[d.id,d])),...Object.fromEntries(crossings.map(d=>[d.id,d]))};
 export function frontier(id:string):Frontier|undefined{
   return Object.hasOwn(districtDungeons,id)?districtDungeons[id]:undefined;
 }
 export function frontierOpen(d:Frontier,st:Pick<CampaignState,'quests'|'clears'|'flags'>){
+  if(crossing(d.id))return st.clears[d.parent]>0;
   const night=nightHunt(d.id);
   if(night)return !huntGate(night,st);
   const chapter=chronicle(d.id);

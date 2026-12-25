@@ -255,6 +255,11 @@ function inventory(){
       assert(left>=0&&top>=0&&right<=1536&&bottom<=1024&&x>0&&x<right-left&&y>0&&y<bottom-top,region+' 非法角色帧');
     Object.assign(sheet,{frameWidth:512,frameHeight:512,frames:6});
   }
+  for(const job of ['mage','paladin','assassin','guardian','priest','elementalist']){
+    const sheet=add('phaser','actor:steps:'+job,'assets/vault/steps/'+job+'.webp','spritesheet');
+    assert.deepEqual([sheet.width,sheet.height],[1024,768],job+' 行进姿势图集布局');
+    Object.assign(sheet,{frameWidth:256,frameHeight:256,frames:12});
+  }
   const registration='src/game/animation/discipline-frames.json',cells=json(registration);
   manifest.animationSources.push({path:registration,sha256:sha(file(registration))});
   for(const job of ['paladin','assassin','guardian','priest','elementalist']){
@@ -326,6 +331,10 @@ function inventory(){
   for(const id of ['tidalwell','bonepass','sunworks','hollowthrone']){
     const arena=scalar('bg:v7-arena-'+id,'v7/arena-'+id+'.webp');
     assert.deepEqual([arena.width,arena.height],[1536,768],'V7 主线首领决战场原画尺寸错误 '+id);
+  }
+  for(const slug of ['comb','pendulum','keel','whiteout','sluice','masque']){
+    const art=scalar('bg:v73-court-'+slug,'v7/court-'+slug+'.webp');
+    assert.deepEqual([art.width,art.height],[1774,887],slug+' 炉纹决战场地平线变更');
   }
   const v7Props=add('phaser','v7:props-atlas','assets/v7/props-atlas.webp','spritesheet');
   assert.deepEqual([v7Props.width,v7Props.height],[1280,512],'V7 互动机关图集尺寸错误');

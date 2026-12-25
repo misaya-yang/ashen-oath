@@ -12,9 +12,10 @@ import {signalCompanyStep} from '../ai/companySignal';
 import {EliteEscort} from '../ai/EliteEscort';
 import {aftermathKey} from '../ai/aftermathChief';
 import {startAftermathRite} from '../ai/aftermathRites';
+import {startCrossingRite} from '../ai/crossingRites';
 import {NightSignal} from '../ai/nightSignal';
 import {nightApproach,nightReflection,nightRite} from '../ai/nightChief';
-import {isMarshalRally} from '../ai/nightMarshals';
+import {counterseal,isMarshalRally} from '../ai/nightMarshals';
 import {attackForBeat,BossGraphBrain,nextGraphBeat,type BeatRead,type GraphBeat,type GraphMove} from '../ai/BossMoveGraph';
 import {capsLegacyFirstChapterCharge,clampLegacyWarningToRoomWall,insideMarkedGroundLane,isLaneRush,laneRushContact,planLaneRush,type LaneRush} from '../ai/charges';
 import {aftershockTimeline,chainRitualRay,ritualTimeline} from '../ai/rituals';
@@ -31,7 +32,8 @@ interface GraphActive {move:GraphMove;beat:GraphBeat;read:BeatRead;wall?:boolean
 interface GraphFight {
   brain:BossGraphBrain;sideUntil?:number;nextSide?:number;side?:1|-1;readyAt:number;
   transitionUntil?:number;queued?:GraphActive;disarmed?:true;rally?:GraphMove;
-  laneHit?:{time:number;y:number};echoReadyAt?:number;
+  laneHit?:{time:number;y:number};echoReadyAt?:number;lastCatch?:Vec3;
+  hunt?:{y:number;until:number};
 }
 interface Attack {bell?:ActorViewState;graph?:GraphActive;spec:EnemyAttackSpec; age:number; start:Vec3; target:Vec3; dir:Direction; fired:boolean; contacts:Set<number>; active:boolean; landed:boolean; opening:boolean;rush?:LaneRush;laneEnd?:Pick<Vec3,'x'|'y'>;bolts?:ShotOptions[];trackRitualAim?:()=>void}
 const DEFAULT_SLAM_RADIUS=95;
@@ -152,7 +154,7 @@ export class Foes {
         {...m,kind:'combo' as const,hits:2,interval:.39,active:.55,recovery:.79}:m)}:source;
     Object.assign(a,{name:d.name,definitionId:d.id,visualId:d.visualId,hp:d.hp,maxHp:d.hp,poise:d.poise,maxPoise:d.poise,
       routRole:temp?undefined:s.routRole,command:d.command,boss:!!d.boss,elite:!!d.elite||!!s.chief,tier:d.tier,enemyRole:d.kind,affixes:d.affixes,phaseName:d.phaseName,
-      windupCue:d.windupCue,color:d.color,scale:d.scale||1,dir:-1,z:d.altitude||0});
+      forgeOrder:d.forgeOrder,windupCue:d.windupCue,color:d.color,scale:d.scale||1,dir:-1,z:d.altitude||0});
     a.previous=foot(a);a.statuses.pack=s.pack;if(temp)a.statuses.temporary=1;
     if(arrival){
       a.dir=direction(this.arena.player.x-a.x,-1);
@@ -199,34 +201,18 @@ export class Foes {
   }
   private createGraph(uid:string,graph:NonNullable<BossDefinition['graph']>){
     const salt=Array.from(uid).reduce((n,c)=>Math.imul(n,31)+c.charCodeAt(0),1);
-    this.graphFights.set(uid,{brain:new BossGraphBrain(graph,(this.config.seed??1)^salt),readyAt:.28});
+    this.graphFights.set(uid,{brain:new BossGraphBrain(graph,(this.config.seed??1)^salt,this.config.difficulty==='challenge'),readyAt:.28});
   }
   noteBossParry(a:ActorViewState){
     const fight=this.graphFights.get(a.uid);
     if(fight)fight.laneHit=undefined;
-    const brain=fight?.brain;
-    if(!brain||this.config.difficulty==='explore')return;
-    brain.noteCatch(this.time);
-    if(this.config.difficulty!=='challenge'||a.phase<2||!brain.orderReady(this.time))return;
-    const p=this.arena.player,at=foot(p),r=85,dir=a.dir,move='marshal-counterseal';
-    const delay=1.1,damage=this.defs.get(a.uid)!.damage;
-    // The parry still ends the weapon strike. The second mark stays under
-    // the feet from THAT clash. Moving, jumping or breaking the owner wins.
-    this.arena.emit('message',{...foot(a),actorId:a.uid,kind:'ritual-hint',text:'回锋印 · 换线或跳起'});
-    const canceled=()=>a.dead||p.dead||a.statuses.bossCollapse>0;
-    const mark=this.fx.zone({owner:a,move,kind:'ritual-circle',...at,radius:r,depth:r/1.65,
-      dir,element:'arcane',color:a.color,warningContact:'danger',delay,duration:delay+.16,cancel:canceled,
-      pulse:()=>{
-        if(canceled()||p.z>=40||Math.hypot(p.x-at.x,(p.y-at.y)*1.65)>r)return;
-        const before=p.hp;
-        this.arena.hit(p,{attacker:a,move,dir,element:'arcane',parryable:false,
-          amount:damage,poise:10,knock:80});
-        if(p.hp<before){
-          p.statuses.ashSeal=6;
-          this.arena.emit('message',{...foot(a),actorId:a.uid,kind:'ash-seal',text:'回锋封烬 · 6 秒禁吸血，军令伤害翻倍'});
-        }
-      }});
-    mark.groundContactAxes={x:r,y:r/1.65};
+    if(!fight||this.config.difficulty==='explore')return;
+    const first=fight.lastCatch,paired=fight.brain.noteCatch(this.time);
+    if(this.config.difficulty!=='challenge')return;
+    fight.lastCatch=paired?undefined:foot(this.arena.player);
+    if(!paired||a.phase<2||!fight.brain.orderReady(this.time))return;
+    const def=this.defs.get(a.uid)!;
+    counterseal(this.arena,this.fx,a,def.damage,def.graph?.marshalArmy,first);
   }
   private duelEcho(a:ActorViewState,fight:GraphFight){
     const echo=this.defs.get(a.uid)?.graph?.echo;
@@ -264,10 +250,18 @@ export class Foes {
     const fight=this.graphFights.get(a.uid);
     fight?.brain.noteContact(this.time);
     if(fight)this.duelEcho(a,fight);
-    if(hit.graph.move.reacts!=='dug-in')return;
+    if(hit.graph.move.reacts!=='dug-in'&&hit.graph.move.reacts!=='clash')return;
     hit.landed=true;
+    this.sealDuelWound(a);
+  }
+  private sealDuelWound(a:ActorViewState){
     const p=this.arena.player;
-    if(!(p.statuses.ashSeal>0))this.arena.emit('message',{...foot(p),actorId:p.uid,kind:'ash-seal',text:'封烬 · 4 秒内不能吸血，仍可饮药'});
+    const fight=this.graphFights.get(a.uid);
+    if(fight&&this.config.difficulty==='challenge'&&!fight.hunt){
+      fight.hunt={y:p.y,until:this.time+4};
+      this.arena.emit('message',{...foot(p),actorId:p.uid,kind:'ash-seal',text:'封烬 · 4 秒禁吸血，换线解除追猎'});
+    }else if(!(p.statuses.ashSeal>0))
+      this.arena.emit('message',{...foot(p),actorId:p.uid,kind:'ash-seal',text:'封烬 · 4 秒内不能吸血，仍可饮药'});
     p.statuses.ashSeal=Math.max(p.statuses.ashSeal||0,4);
   }
   notePlayer(signal:'dodge'|'heal',time:number){for(const fight of this.graphFights.values())fight.brain.note(signal,time);}
@@ -380,6 +374,7 @@ export class Foes {
       if(graph&&def.graph?.pursuit){
         const p=this.arena.player;
         const exposed=!unseen&&pressing&&!(a.statuses.bossCollapse>0||a.statuses.channeling||a.statuses.bossTransition>0);
+        if(graph.hunt&&(!exposed||time>=graph.hunt.until||Math.abs(p.y-graph.hunt.y)>40))graph.hunt=undefined;
         graph.brain.observeRange(unseen?0:laneDistance(a,p),dt,exposed&&this.config.difficulty==='challenge');
         graph.brain.observeTarget(exposed&&p.stagger<=0?p:undefined,dt);
       }
@@ -635,7 +630,20 @@ export class Foes {
   }
   private startGraphBeat(a:ActorViewState,plan:GraphActive,dt:number,p=this.arena.player){
     const spec=attackForBeat(plan.move,plan.beat),start=foot(a);
+    const fight=this.graphFights.get(a.uid)!;
+    // A sealed lane makes ONE clearly named weapon attack heavier. Never
+    // consume it on the same string, an existing field, a flurry or a ritual.
+    if(fight.hunt&&plan.move.starts===plan.beat.id&&
+       (spec.kind==='melee'||spec.kind==='charge'||spec.kind==='beam')&&!plan.beat.afterimage){
+      fight.hunt=undefined;
+      spec.name='追猎 · '+spec.name;
+      spec.damage=Math.round(spec.damage*1.65);
+      spec.windup+=.14;
+    }
+    if(plan.move.counterHint&&plan.beat.id===plan.move.starts)
+      this.arena.emit('message',{...start,actorId:a.uid,moveId:spec.id,kind:'ritual-hint',text:plan.move.counterHint});
     if(spec.kind==='ritual'&&spec.mechanic?.startsWith('night-'))nightApproach(spec,laneDistance(p,a));
+    if(spec.mechanic?.startsWith('cross-sluice'))spec.windup+=Math.max(0,laneDistance(p,a)-110)/260;
     if(spec.kind==='ritual'&&aftermathKey(a.definitionId)){
       // A ranged fighter must have time to reach a back plate, strike the
       // forge or bait the echo before its final, locked 830 ms.
@@ -734,7 +742,12 @@ export class Foes {
       duration:s.windup,targetX:m.target.x,targetY:m.target.y,dir:m.dir,element:'physical',color:s.color||a.color});
     if(s.id==='rootwarden-3')this.arena.emit('message',{...foot(a),actorId:a.uid,moveId:s.id,text:'棘环将至 · 向内闪过可反击'});
     if(s.kind==='ritual'){this.ritual(a,m,tick);return;}
-    if(m.graph?.beat.footprint==='tracking-cracks')return;
+    if(m.graph?.beat.footprint==='tracking-cracks'){
+      // The counter's first root is tied to the weapon release. Existing
+      // independent crack volleys run from the field's own birth clock.
+      this.trackGraphCracks(a,m,m.graph.move.reacts==='clash'?tick:0);return;
+    }
+    if(m.graph?.beat.afterimage&&!m.graph.wall)this.markAfterimage(a,m,m.graph.beat.afterimage,tick);
     if(isReapingDouble(s.id)){this.markReap(a,m,s.windup,tick);return;}
     const markedEnd=m.laneEnd??m.target,bowFront=this.kilnBowFront(a,s);
     // The graphics clock consumes this birth step; the attached attack is
@@ -747,7 +760,7 @@ export class Foes {
     // Herl's normal ground thrust follows the impact frame, not the
     // earlier mark clock. His distant thorn and separate rite keep theirs.
     const herlSlam=s.id==='rootwarden-1'&&a.uid==='chief/chief';
-    const birthBeat=m.rush||m.laneEnd||m.graph?.beat.wallRecovery||s.kind==='melee'||s.kind==='combo'||bailiffBeam||marketBoard||gateStarfall||herlSlam?tick:0;
+    const birthBeat=m.rush||m.laneEnd||m.graph?.beat.wallRecovery||m.graph?.move.reacts==='clash'||s.kind==='melee'||s.kind==='combo'||bailiffBeam||marketBoard||gateStarfall||herlSlam?tick:0;
     const aimed=s.kind==='slam',rad=s.radius??(aimed?DEFAULT_SLAM_RADIUS:s.kind==='ring'?s.range:Math.min(s.range,150));
     if(s.kind==='bolt'){
       const socket=foeReleaseSocket(a,s.id,s.kind),origin={x:a.x+m.dir*socket.x,y:a.y,z:a.z+socket.z};
@@ -827,6 +840,32 @@ export class Foes {
       echo.groundContactAxes=slamWarningAxes(beat.radius);
     }
   }
+  /** A second, independent contact is announced with the first. It never
+   * follows later movement. A wall crash extinguishes the beast's fire path. */
+  private markAfterimage(a:ActorViewState,m:Attack,kind:NonNullable<GraphBeat['afterimage']>,tick:number){
+    const p=this.arena.player,s=m.spec,move=s.id+'-trace';
+    const split=kind==='split',circle=kind==='fracture';
+    const from=split?{x:p.x,y:332}:circle?m.target:m.start;
+    const to=split?{x:p.x,y:566}:m.target;
+    const dx=to.x-from.x,dy=to.y-from.y,span=Math.hypot(dx,dy);
+    const radius=circle?122:span,depth=circle?radius/1.65:split?55:67;
+    const delay=s.windup+(circle?.56:split?.68:.72)+tick;
+    const cancel=()=>a.dead||p.dead||a.statuses.bossCollapse>0||a.statuses.bossTransition>0||(!m.active&&!m.fired);
+    const element=kind==='wake'?'fire':circle?'frost':'arcane';
+    const at=this.fx.zone({owner:a,move,kind:circle?'ritual-circle':'ritual-line',dir:m.dir,
+      x:from.x,y:from.y,endX:to.x,endY:to.y,radius,depth,element,
+      color:a.color,warningContact:'danger',delay,duration:delay+.16,cancel,pulse:()=>{
+        if(cancel()||p.z>=40)return;
+        const x=p.x-from.x,y=p.y-from.y;
+        const u=clamp((x*dx+y*dy)/(span*span||1),0,1);
+        if(circle?Math.hypot(x,y*1.65)>radius:Math.hypot(x-u*dx,(y-u*dy)*1.45)>depth)return;
+        const before=p.hp;
+        this.arena.hit(p,{attacker:a,move,dir:m.dir,element,
+          amount:Math.round(s.damage*(circle?1.12:split?1.22:.65)),poise:14,knock:90,parryable:false});
+        if(p.hp<before)this.sealDuelWound(a);
+      }});
+    if(circle)at.groundContactAxes={x:radius,y:depth};
+  }
   private enemyHit(a:ActorViewState,m:Attack):Hit{
     const s=m.spec;return {attacker:a,move:s.id,dir:m.dir,element:s.detonation?'fire':'physical',amount:s.damage,
       poise:15,knock:s.kind==='charge'?205:90,heavy:a.boss||s.kind==='slam',parryable:parryable(s)};
@@ -867,7 +906,7 @@ export class Foes {
       ...(this.config.waves&&a.tier==='elite'&&s.kind==='combo'?{repeatInterval:s.interval??.39}:{}),
       recovery,dir:m.dir,hit:m.contacts.size>0,progress:clamp(m.age/total,0,1)};
     a.aiState=phase==='startup'?'windup':phase==='active'?'attack':'recover';pose(a,reaction??(phase==='startup'?'windup':phase==='recovery'?(m.graph?.wall?'knockdown':'recover'):s.kind==='ritual'?'ritual':'attack'));
-    if(m.graph?.beat.footprint==='tracking-cracks')this.trackGraphCracks(a,m);
+    if(m.age>0&&m.graph?.beat.footprint==='tracking-cracks')this.trackGraphCracks(a,m);
     if(m.age>=s.windup&&!m.fired){this.escort.release(a);m.fired=true;this.release(a,m);}
     if(s.detonation&&!m.active)return;
     if(this.config.waves&&a.tier==='elite'&&s.kind==='combo'&&before<s.windup+(s.interval??.39)&&m.age>=s.windup+(s.interval??.39))
@@ -948,12 +987,12 @@ export class Foes {
       }
     }
   }
-  private trackGraphCracks(a:ActorViewState,m:Attack){
+  private trackGraphCracks(a:ActorViewState,m:Attack,birth=0){
     const s=m.spec, p=this.arena.player, hit=this.enemyHit(a,m),r=s.radius??104;
     for(const [i,at] of [0,.28,.56].entries()){
       if(m.age+1e-6<at||m.contacts.has(i))continue;
       m.contacts.add(i);
-      const x=p.x,y=p.y,lag=.8;
+      const {x,y}=p.statuses.stealth>0?m.target:p,lag=.8+birth;
       this.fx.zone({kind:'graph-crack',warningContact:hit.parryable?'guard':'danger',owner:a,x,y,radius:r,depth:r/1.65,dir:m.dir,element:'physical',move:s.id,
         delay:lag,duration:lag+.23,color:s.color??a.color,cancel:()=>a.dead||!m.active,
         pulse:()=>this.fx.radial(x,y,r,68,hit)});
@@ -1077,6 +1116,10 @@ export class Foes {
       this.arena.emit('message',{...foot(a),actorId:a.uid,moveId:move,kind:'ritual-break',text});
   }
   private ritual(a:ActorViewState,m:Attack,tick:number){
+    if(m.spec.mechanic?.startsWith('cross-')){
+      startCrossingRite(this.arena,this.fx,a,m,this.enemyHit(a,m),tick,text=>this.breakRite(a,text,m.spec.id));
+      return;
+    }
     if(m.spec.mechanic?.startsWith('night-')){
       nightRite(this.arena,this.fx,a,m,this.enemyHit(a,m),tick,
         text=>this.breakRite(a,text,m.spec.id),(at,name='影扣')=>{

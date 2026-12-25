@@ -1,3 +1,5 @@
+import type {CrossingSlug} from '../../data/crossings';
+
 /** One distant painting per room. Only the middle silhouette and its reflected
  * light move together. The paving and the near fringe remain world anchored. */
 const sets={
@@ -39,6 +41,29 @@ const openViews:ReadonlyMap<string,string>=new Map([
 // The route moves through a different foreground and horizon at the fork.
 // Borrow painted landmarks without requesting a whole chapter at once.
 type Backdrop=keyof typeof sets;
+// Each court's horizon is the rear edge of the playable stonework in the
+// 1774 × 887 source. Only the court needs this two-plane projection.
+type CrossingStage={color:string;horizon:number;rooms:Record<string,Backdrop>;skies?:Record<string,string>};
+const crossingStages:Record<CrossingSlug,CrossingStage>={
+  comb:{color:'#ffbf53',horizon:416,rooms:{
+    hives:'wick',press:'kilns',road:'after_wick',risk:'wick',hollow:'wick',thorn:'kilns',grove:'after_wick',chief:'wick'
+  }},
+  pendulum:{color:'#d3c8ff',horizon:441,skies:{procession:'bg:survey-belltower',dial:'bg:bell-vault'},rooms:{
+    procession:'veil',rope:'rope',loft:'choir',road:'rope',risk:'piston',dial:'rope',bier:'choir',chief:'rope'
+  }},
+  keel:{color:'#7cfbe5',horizon:434,skies:{pier:'bg:survey-tidalwell',rib:'vault:lagoon'},rooms:{
+    pier:'after_rope',bilge:'raft',winch:'locks',road:'after_raft',risk:'raft',rib:'after_rope',plank:'locks',chief:'raft'
+  }},
+  whiteout:{color:'#98ecff',horizon:448,rooms:{
+    tracks:'after_beacon',drift:'beacon',ridge:'tusk',road:'after_beacon',risk:'beacon',relay:'tusk',ravine:'after_beacon',chief:'tusk'
+  }},
+  sluice:{color:'#ffa468',horizon:449,skies:{road:'bg:sunforge',risk:'vault:ramfoundry'},rooms:{
+    wage:'after_ladle',sieve:'ladle',prints:'piston',vault:'after_ladle',road:'kilns',risk:'locks',cast:'piston',chief:'ladle'
+  }},
+  masque:{color:'#f3b2ec',horizon:453,skies:{ticket:'bg:survey-hollowthrone',road:'bg:bell-vestry'},rooms:{
+    ticket:'veil',wing:'veil',road:'after_veil',risk:'eclipse',booth:'choir',mirror:'veil',chorus:'eclipse',chief:'veil'
+  }},
+};
 const journeys:Record<string,readonly [approach:Backdrop,passage:Backdrop,keep:Backdrop,tint:string]>={
   ford:['wick','after_raft','raft','#fcbd67'],rafters:['kilns','after_wick','ladle','#fb8150'],
   tithe:['rope','after_veil','choir','#bed9fa'],mint:['choir','piston','rope','#f9be61'],
@@ -67,6 +92,21 @@ export function frontierScene(sceneId?:string){
     }
     return {id,sky,color,standard:keep[army][2],rise,wind,props,seed:rank*103+army*47+pos,chief,room,
       interior:sky.startsWith('vault:'),staging:false};
+  }
+  const crossing=sceneId?.match(/^d_frontier_cross_([a-z]+)_([a-z]+)$/);
+  if(crossing&&Object.hasOwn(crossingStages,crossing[1])){
+    const slug=crossing[1] as CrossingSlug,room=crossing[2];
+    const {rooms,color,horizon,skies}=crossingStages[slug];
+    if(!Object.hasOwn(rooms,room))return;
+    const id=rooms[room],chief=room==='chief';
+    const [outside,,rise,wind,...props]=sets[id];
+    let seed=17;
+    for(const ch of slug+room)seed=(Math.imul(seed,31)+ch.charCodeAt(0))>>>0;
+    const sky=chief?'bg:v73-court-'+slug:skies?.[room]??outside;
+    const interior=sky.startsWith('vault:')||sky.startsWith('bg:bell-')||id==='after_ladle';
+    return {id,slug,sky,color,rise,wind,seed,chief,room,interior,standard:rooms.chief,props:chief?[]:props,
+      staging:!chief&&(!!sheltered[id]||sky.startsWith('bg:bell-'))&&!sky.startsWith('vault:')&&!sky.startsWith('bg:survey-'),
+      horizon:chief?horizon:undefined};
   }
   const result=sceneId?.match(/^d_frontier_((?:after_)?[a-z]+)_(.+)$/);
   if(!result)return;
@@ -102,7 +142,7 @@ export function paintFrontier(c:Ctx,w:number,place:Place,material?:CanvasImageSo
   const {id,chief,seed,color,interior,room}=place;
   const black='#16131b',gold='#b18956',iron='#403239';
   const anchor=w*(chief||id==='eclipse'?.5:.29+(seed%39)/100);
-  const line=(path:string,col:string,size:number)=>{
+  const line=(path:string,col:string|CanvasGradient,size:number)=>{
     c.strokeStyle=col;c.lineWidth=size;c.stroke(new Path2D(path));
   };
   const shape=(path:string,col:string|CanvasGradient)=>{
@@ -150,7 +190,31 @@ export function paintFrontier(c:Ctx,w:number,place:Place,material?:CanvasImageSo
         const u=i/10,x=800*u,y=500*u*(1-u)-12;
         const h=48+Math.sin((seed%37+i)*5)*28;
         c.save();c.translate(x,y);
-        if(veil){
+        if(place.slug==='comb'&&room!=='hollow'&&i%3===2){
+          // A woven skep suspended from its own sling. Wax and the warm
+          // opening sit below the coils, well above the combat lanes.
+          line('M0 0 V'+h,black,3);
+          c.translate(0,h);c.rotate(.08*Math.cos(i+seed));c.scale(.84,.84);
+          const reed=metal(-45,88,'#20141a','#b57938');
+          shape('M-42 54 Q-45 17 -25 1 Q0 -20 25 1 Q45 17 42 54 Q0 68 -42 54Z',reed);
+          for(let n=0;n<8;n++){
+            const span=Math.round(42*Math.sqrt(1-((n-7)/8)**2)),y=n*8-3;
+            line(`M${-span} ${y} q${span} 13 ${span*2} 0`,black,5);
+            line(`M${-span} ${y-2} q${span} 13 ${span*2} 0`,reed,4);
+          }
+          line('M-38 55 L0 -7 L38 55 M-29 59 L0 -7 L29 59','#43241b',3);
+          shape('M-9 58 Q-12 35 2 36 Q16 37 12 58Z',black);
+          glow(c,1,54,26,16,'#ff9417c0');
+          shape('M-7 57 Q2 54 10 57 Q5 61 4 70 Q1 77 -1 64Z','#ffc257');
+          glow(c,0,58,55,31,'#ff9c246c');
+        }else if(place.slug==='masque'&&room==='ticket'&&i%2===1){
+          line('M0 0 V'+h,black,2);c.translate(0,h);c.rotate(Math.sin(i+seed)*.24);
+          const porcelain=metal(-24,51,'#483447','#f3ddbd');
+          shape('M-24 -3 Q-11 -14 0 -5 Q11 -14 24 -3 Q22 36 0 43 Q-22 36 -24 -3Z',porcelain);
+          shape('M-20 4 Q-7 1 -4 13 Q-15 15 -20 4 M20 4 Q7 1 4 13 Q15 15 20 4',black);
+          line(i%4===1?'M-10 25 Q0 36 10 25':'M-10 31 Q0 21 10 31','#53222e',2);
+          line('M-16 15 L-12 23 -10 16 M16 15 L12 23 10 16','#7b4c45',1);
+        }else if(veil){
           c.rotate(.14+.11*Math.sin(i));c.scale(1,1+h/100);
           const silk=c.createLinearGradient(-12,0,16,0);
           silk.addColorStop(0,'#746e7c');silk.addColorStop(.67,'#e8dece');silk.addColorStop(1,'#807a89');
@@ -364,7 +428,7 @@ export function paintFrontier(c:Ctx,w:number,place:Place,material?:CanvasImageSo
       glow(c,0,-130,149,144,cooling?'#81d9ff87':'#ff5819ce');
       glow(c,0,-91,199,18,cooling?'#b1faff':'#ffda46');
       ring(0,-205,115,cooling?'#a6d8f4':'#ffae38',3);
-      if(room==='road'||chief){
+      if(room==='road'||room==='wage'||chief){
         // Perspective and staggered bronze edges keep the billets grounded.
         glow(c,-208,0,184,19,'#130d15e3');
         for(let i=0;i<6;i++){
@@ -448,6 +512,19 @@ export function paintFrontier(c:Ctx,w:number,place:Place,material?:CanvasImageSo
         line('M-44 -265 Q236 -97 650 -395 L1020 -686 M-44 -265 Q285 -5 695 -253 L1230 -574',black,9);
         line('M-44 -267 Q236 -99 650 -397 L1020 -688',gold,2);
         c.restore();
+      }
+      if(place.slug==='pendulum'&&room==='dial'){
+        c.translate(0,-241);
+        for(const r of [119,146,156]){ring(0,0,r,black,8);ring(0,-1,r,gold,2);}
+        for(let j=0;j<60;j++){
+          c.rotate(tau/60);
+          line(j%5?'M0 -127 V-137':'M0 -117 V-142',j%5?'#876144':gold,j%5?1.6:4);
+        }
+        c.rotate(.32);
+        shape('M-9 -200 H9 L4 152 L24 179 L0 213 L-24 179 L-4 152Z',metal(-24,48));
+        ring(0,0,23,iron,14);ring(0,0,22,gold,3);patina(.44);
+        glow(c,0,179,40,60,'#ffae4669');
+        break;
       }
       c.rotate(-.18);
       line('M0 -600 V-252',black,21);ring(0,-265,25,iron,11);

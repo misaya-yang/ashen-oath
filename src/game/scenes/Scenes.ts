@@ -1,4 +1,5 @@
 import {firstJourney} from '../deferredEntry';
+import {crossing} from '../../data/crossings';
 import {waitingLetters} from '../../domain/letters';
 import {HomecomingScene} from './HomecomingScene';
 import {CREW,SIGNAL,crewPosition,fieldKey,fieldPassage,fieldTask,homeKey,homeGuests,boardGifts,sentKey,workOrders,signalPosition,townPassage} from '../../domain/homecoming';
@@ -574,6 +575,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
     image=this.add.image(obj.x,obj.y,prop).setOrigin(.5,1);
     if(obj.prop==='vault-chest')image.setDisplaySize(94,72);
     else if(obj.prop==='cage')image.setDisplaySize(116,142);
+    else if(obj.prop==='desk'&&crossing(d.id))image.setScale(56/image.height);
     else image.setScale(85/image.height);
     if(obj.id.endsWith('-abyss'))image.setTint(0xffb668).setDisplaySize(90,112);
     image.setDepth(1000+obj.y);
@@ -583,7 +585,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
   }
   // V7-M3: Materialize region.echoes as glowing interactable room relics instead of room-entry toast.
   const hasAuthoredEcho=!!room.objects?.some(o=>o.echoRelic);
-  if(run.v7Arena===1&&!run.delve&&!room.chief&&room.sceneId!==PROLOGUE_SCENE_ID&&!hasAuthoredEcho&&!nightHunt(d.id)&&!chronicle(d.id)){
+  if(run.v7Arena===1&&!run.delve&&!room.chief&&room.sceneId!==PROLOGUE_SCENE_ID&&!hasAuthoredEcho&&!nightHunt(d.id)&&!chronicle(d.id)&&!crossing(d.id)){
    const rIdx=Math.max(0,d.rooms.findIndex(r=>r.key===this.roomKey));
    const relic=roomEchoRelic(d.region,rIdx);
    if(relic&&!run.events['v7:echo:'+relic.id]){

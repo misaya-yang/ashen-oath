@@ -163,6 +163,11 @@ export function curatedPose(role:'hero_sword'|'rootwarden',action:ActionView,phy
   if(role==='hero_sword'&&action.kind==='light'&&!physicalZ&&action.phase==='startup'&&phase.length>1){
     const leadIn=action.startup-3/60;
     if(action.elapsed>=leadIn)return {sheet,index:phase.at(-1)!.index,physicalZ};
+    // A backhand only gets one tick before its three-tick hold. The previous
+    // cut already ends in low guard. Spend the last available preparation
+    // tick on the raised wrist, and keep every held tick on the loaded grip.
+    if(phase.length===3&&leadIn<2/60&&action.elapsed+1/60>=leadIn)
+      return {sheet,index:phase[1].index,physicalZ};
     // A long windup can still pass through the earlier preparation cels.
     t=action.elapsed/leadIn;
   }

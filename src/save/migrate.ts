@@ -1,4 +1,5 @@
 import {nightHunt} from '../data/nightHunts';
+import {crossing} from '../data/crossings';
 import {chronicle} from '../data/chronicles';
 import {readNumberPins,readPages} from '../domain/skillPages';
 import {currentLoadout} from '../domain/progression';
@@ -124,7 +125,7 @@ function readRun(st:CampaignState,data:Fields,legacy:boolean):Expedition|null{
     if(!guard||!guard.foes.every((_,i)=>kills.ward?.includes('ward/mob'+i))||
       !guard.objects?.every(o=>events[o.id]))delete events.frontierRisk;
   }
-  if(returnee(d.id)||chronicle(d.id)){
+  if(returnee(d.id)||chronicle(d.id)||crossing(d.id)){
     // A restored branch must agree with the cleared encounter, not just a
     // reward flag. Backtracking removes it from path but keeps the receipts.
     for(const key of ['road','risk']){

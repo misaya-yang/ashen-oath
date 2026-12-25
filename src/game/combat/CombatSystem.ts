@@ -4,6 +4,7 @@ import {CrossLane} from './CrossLane';
 import {PartnerTactics} from './PartnerTactics';
 import {ContactLinks,buildKey} from './ContactLinks';
 import {FourPieceResonance} from './FourPieceResonance';
+import {hybridClock} from '../../shared/hybridSets';
 import type {Relief} from '../../domain/homecoming';
 import {awakeningMotion,beginAwakening,type AwakeningCast} from './AwakeningMotion';
 import {skillCooldown} from '../../domain/skillCooldown';
@@ -222,7 +223,7 @@ export class CombatSystem implements CombatPort,Arena {
       hit:(target,h)=>this.hit(target,h),
       applyFrost:(target,str,skill)=>this.applyFrost(target,str,skill),
       bumpFreezeFrames:frames=>{this.freezeFrames=Math.max(this.freezeFrames,frames);},
-    },config.barricades,config.biomeHazard);
+    },config.barricades,config.biomeHazard,config.crossingSlug);
     const self=this;
     this.vowsRuntime=new AshenVowsRuntime({
       width:this.width,
@@ -1042,7 +1043,7 @@ export class CombatSystem implements CombatPort,Arena {
     if((a.boss||a.elite||a.tier==='elite')&&a.poise<=0&&!a.dead&&!(a.statuses.bossCollapse>0))a.poise=a.maxPoise;
     if(a.statuses.slow>0)this.updateFrost(a,dt);
     for(const k of Object.keys(a.cooldowns)){
-      if(k==='set-vigil-wave'&&pauseBuffsNow)continue;
+      if(pauseBuffsNow&&(k==='set-vigil-wave'||k===hybridClock))continue;
       const accelerated=a===this.player&&this.library.has(k)&&!this.library.get(k)?.ultimate;
       const ksBannerPenalty=accelerated&&this.activeKeystone()?.id==='paladin_ks_banner_chain'&&!(a.statuses.professionBlessing>0)?.85:1;
       a.cooldowns[k]=Math.max(0,a.cooldowns[k]-dt*(accelerated?(1+this.style.cooldown)*ksBannerPenalty:1));
@@ -2400,7 +2401,7 @@ export class CombatSystem implements CombatPort,Arena {
     const ropeWard=enemy&&!routed&&h.attacker===p?this.roomPressure?.protection(target)??0:0;
     if(ropeWard&&!h.echoAmount)damage*=1-ropeWard;
     if(enemy&&target.statuses.obeliskShield>0&&!h.echoAmount)damage*=.75;
-    if(outgoing&&!h.secondary)this.arenaMechanics.damageObeliskNear(target,poiseDamage);
+    if(outgoing&&!h.secondary)this.arenaMechanics.onPlayerStrike(target,poiseDamage);
     if(outgoing){
       if(!h.echoAmount&&def?.reprisal&&this.foes.field.brace(target)){
         damage*=.52;poiseDamage*=.22;

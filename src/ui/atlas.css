@@ -69,7 +69,7 @@
 .atlas-sigil i svg{width:75%}
 .atlas-pin b,.atlas-pin small{width:100%;background:linear-gradient(90deg,transparent,#0e0b09a1 24%,#0e0b09ce 50%,#0e0b09a1 76%,transparent)}
 .atlas-pin b{margin-top:9px;padding:2px 0;font:clamp(15px,2.7cqw,22px)/1.2 Ashen,serif;letter-spacing:1px}
-.atlas-pin small{color:#efdaae;font-size:clamp(11px,1.65cqw,14px);padding:1px 0 4px}
+.atlas-pin small{color:#efdaae;font-size:clamp(11px,1.65cqw,14px);padding:1px 0 4px;overflow:hidden;text-overflow:ellipsis}
 .atlas-pin[data-open=false] .atlas-sigil{color:#d3cfcb;background:#252527;border-color:#a4a1a0}
 .atlas-pin[data-open=false] small{color:#c5c4c4}
 .atlas-pin:is([aria-pressed=true],:hover,:focus-visible) .atlas-sigil{
@@ -234,14 +234,93 @@ body:has(.game-fullscreen-control) .ui-root .world-screen #closeWorldMap{margin-
  .atlas-body:has(.atlas-letter){overflow:auto;grid-template-rows:auto 320px}
 }
 .atlas-slide{grid-template-rows:minmax(0,1fr) auto auto}
-.atlas-tales{display:flex;gap:6px;background:linear-gradient(90deg,#462d2040,#31201880,#462d2040)}
-.atlas-tales button{display:flex;align-items:center;justify-content:center;gap:10px;flex:1;min-height:46px;border:0;border-block:1px solid #d19d583b;border-radius:0;background:none;color:#f2e5ce;font:18px Ashen,serif}
+/* One row for both volumes and the local forge. The four landmarks and
+   returning traveller keep their original positions, including on touch. */
+.atlas-tales{
+ container:volumes / inline-size;display:grid;grid-template-columns:1fr 1fr 1.15fr;
+ background:linear-gradient(90deg,#462d2040,#31201880,#462d2040)
+}
+.atlas-tales button{
+ display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:46px;padding:4px;
+ border:0;border-block:1px solid #d19d583b;border-radius:0;outline-offset:-3px;
+ background:none;color:#f2e5ce;font:18px Ashen,serif
+}
 .atlas-tales button:is(:hover,[aria-pressed=true]){color:#ffe1a4;background:radial-gradient(ellipse at bottom,#bc773953,transparent 78%);border-bottom-color:#ffc46d}
 .atlas-tales i{color:#dab17b;font:14px Ashen,serif}
 .atlas-tales small{font:12px system-ui;color:#c1cfcf}
-@media(max-width:910px),(max-height:550px){.atlas-tales button{gap:5px;font-size:15px;min-height:39px;padding:3px}.atlas-tales small{display:none}.atlas-tales i{font-size:12px}}
 
 /* Three distinct destinations in every layout, including the non-atlas vault. */
 .world-screen .page-header nav.map-tabs[role=tablist]{grid-template-columns:repeat(3,minmax(0,1fr))}
 .world-screen .page-header .map-tabs [role=tab][aria-selected=true]{color:#ffe1a3;box-shadow:inset 0 -2px #cfab69;text-shadow:0 1px 10px #ebb55650}
 .world-screen .page-header .map-tabs [role=tab]:focus-visible{outline:2px solid #f2d798;outline-offset:-1px}
+
+.atlas-tales button.atlas-furnace{
+ color:#ffe6bf;border-color:#e9915755;
+ background:linear-gradient(105deg,transparent,#9a492433 22%,#ae64302b 83%,transparent)
+}
+.atlas-tales .atlas-furnace:is(:hover,[aria-pressed=true]){
+ border-bottom-color:#f1b769;background:radial-gradient(ellipse at bottom,#b1532c88,transparent 84%)
+}
+.atlas-tales .atlas-furnace i,.atlas-tales .atlas-furnace .furnace-sigil{color:#ffbc80}
+.furnace-sigil{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.atlas-index button[data-mark]{letter-spacing:0;gap:7px}
+.atlas-index [data-mark] .furnace-sigil{color:#a19a8e}
+.atlas-index [data-mark=true] :is(.furnace-sigil,small){color:#ffbf77;filter:drop-shadow(0 0 5px #e26b2688)}
+.atlas-index [data-mark][aria-pressed=true] .furnace-sigil{color:#ffdda7}
+.forge-heading,.forge-turn small{
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 8px
+}
+.forge-heading small{font:14px Ashen,serif;color:#eec999}
+.atlas-scroll .forge-quarry{
+ display:flex;align-items:center;gap:12px;padding:9px 12px;margin:8px 0;
+ background:radial-gradient(ellipse at 4% 50%,#a7562e4d,transparent 90%),linear-gradient(100deg,#3c2719aa,transparent)
+}
+.forge-quarry .furnace-sigil{width:36px;height:36px;color:#ffc679;filter:drop-shadow(0 1px 6px #d26531aa)}
+.forge-quarry b{font:18px/1.4 Ashen,serif;color:#ffdda4;letter-spacing:1px}
+.forge-quarry small{display:block;color:#e7c599;font-size:13px;line-height:1.6}
+.forge-turn{margin:12px 0;padding-left:14px;border-left:1px solid var(--hair)}
+.forge-turn small{color:#bfb5a6;font-size:13px}
+.forge-turn div{position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;margin:8px 0 2px;color:#a3decc}
+.forge-turn div::before{content:'';position:absolute;left:-18px;width:7px;height:7px;rotate:45deg;background:currentColor;box-shadow:0 0 8px}
+.forge-turn div:last-of-type{color:#ffc089}
+.forge-turn b,.forge-track b{font:16px/1.35 Ashen,serif;letter-spacing:1px}
+.forge-turn span{font-size:13px}
+.atlas-scroll .forge-turn p{margin:0}
+.forge-track{margin:16px 0 8px}
+.forge-track b{color:var(--seal)}
+.forge-track ul{list-style:none;margin:8px 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.forge-track li{
+ display:grid;justify-items:center;color:#cec1ad;font-size:12px;
+ background:radial-gradient(ellipse closest-side at 50% 35%,#715d3a44,transparent 95%)
+}
+.forge-track li[data-owned=false] img{filter:grayscale(.9);opacity:.6}
+.forge-track li[data-owned=true]{color:#a3decc}
+.forge-track li[data-owned=true] img{filter:drop-shadow(0 0 7px #fdd68b6e)}
+@container volumes (width < 740px){
+ .atlas-tales button{font-size:15px;gap:4px}
+ .atlas-tales i{font-size:12px}
+ .atlas-tales small{display:none}
+}
+@container volumes (width < 530px){
+ .atlas-tales button{flex-direction:column;gap:1px;line-height:1.15}
+ .atlas-furnace .furnace-sigil{display:none}
+}
+@container atlas (width < 1020px){
+ .atlas-index button[data-mark]{gap:4px;font-size:14px}
+ .atlas-index [data-mark] .furnace-sigil{width:16px;height:16px}
+ .forge-turn b,.forge-track b{font-size:15px;letter-spacing:0}
+ .forge-heading small,.forge-turn small,.forge-turn small span{font-size:12px}
+ .forge-quarry b{font-size:16px;letter-spacing:0}
+ .forge-quarry small{font-size:12px}
+ .atlas-scroll .forge-quarry{gap:8px;padding:6px;margin:6px 0}
+ .forge-quarry .furnace-sigil{width:30px;height:30px}
+}
+@container atlas (width < 845px){
+ .atlas-index [data-mark] .furnace-sigil{display:none}
+}
+@container atlas (width < 340px){
+ .atlas-index button[data-mark]{flex-direction:column;gap:1px}
+ .atlas-index button[data-mark] small{display:inline}
+ .forge-turn span{font-size:12px}
+ .forge-turn b{font-size:14px}
+}

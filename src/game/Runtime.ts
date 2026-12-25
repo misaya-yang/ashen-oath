@@ -1,6 +1,8 @@
 import {shortRitualCue} from '../shared/battlePrompts';
 import {returnees,returnee,requestState} from '../data/returnees';
 import {frontier} from '../data/frontiers';
+import {crossing} from '../data/crossings';
+import {huntOutcome} from '../domain/crossingHunt';
 import {findLesson,lessonsFor} from '../data/learnable';
 import type {Hunt} from '../data/hunts';
 import type {RewardChime} from './audio/MenuChimes';
@@ -461,9 +463,12 @@ class Runtime {
   this.openPanel('skills','retry-prep');return true;
  }
  scoutFromResults(id:string){
-  const c=this.campaign,from=c?.state.result?.dungeon,to=frontier(id);
-  if(!c||!from||!to||!this.canLeaveResults()||this.view.panels.length||!c.canEnter(id))return;
-  if((frontier(from)?.parent??from)!==to.parent||!c.returnTown())return;
+  const c=this.campaign,r=c?.state.result,to=frontier(id);
+  if(!c||!r||!to||!this.canLeaveResults()||this.view.panels.length||!c.canEnter(id))return;
+  if(c.state.run?.id!==r.runId||c.state.run.dungeon!==r.dungeon)return;
+  const local=(frontier(r.dungeon)?.parent??r.dungeon)===to.parent;
+  const nextForge=r.reason==='victory'&&crossing(r.dungeon)&&crossing(id);
+  if(!(local||nextForge)||!c.returnTown())return;
   this.openMap(id);
  }
  // Fast travel only opens a conversation. Accept/report and every oath still require a choice.
@@ -695,7 +700,18 @@ class Runtime {
   if(kills){
    const prior=c.state.gear?.items.length??0;
    const priorOver=c.state.gear?.overflow?.length??0;
+   const run=c.state.run;
+   const hunt=run?.events.forgeHunt?crossing(run.dungeon):undefined;
+   const room=hunt&&c.currentRoom();
+   const order=hunt&&room&&run&&huntOutcome(hunt,run,room);
    c.recordKills(kills,awaitingBlast);
+   if(hunt&&room&&run&&(order==='first'||order==='last')){
+    const result=huntOutcome(hunt,run,room);
+    if(result==='won'){
+     this.toast((order==='first'?'先斩':'末斩')+'得令 · 通关结算');
+     this.resultChime?.('reward');
+    }else if(result==='lost')this.toast('追令错失 · 仍可获取套装与炉印');
+   }
    const items=c.state.gear?.items;
    const over=c.state.gear?.overflow;
    if(over&&over.length>priorOver)this.toast('行囊已满 · '+gearName(over[over.length-1])+' 已暂存溢出箱');

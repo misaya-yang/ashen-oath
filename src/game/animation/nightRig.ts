@@ -25,6 +25,7 @@ for(let army=0;army<6;army++)for(let rank=0;rank<=7;rank++){
 // promoted patrolman retains the original soldier's id for its kill ledger.
 export function armyRig(id:string,visual:string){
  if(visual.startsWith('actor:night-lead-'))return visual;
+ if(id.startsWith('frontier_cross_')&&/^actor:officer-[0-5][0-6]$/.test(visual))return visual;
  return portraits.get(id);
 }
 

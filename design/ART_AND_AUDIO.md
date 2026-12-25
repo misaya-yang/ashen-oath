@@ -320,3 +320,9 @@ Canvas 粒子覆盖剑弧、火星、冲击环、弹反星芒、治疗微光、�
 - Sound 的四条原创拟音剪为六个 Ogg。三记破岩走材质轮换，出刃、蓄势与点灯按文件名寻址，避免某条解码失败后播错语义。共用原效果音量与限幅器。
 - 英雄轨迹随出招时间、武器坐标与击停。敌方预警依据攻击截面、孔洞与真实倒计时。保留低闪光模式。新增图形均由已有绘制层完成。
 - [素材来源、用途、剪辑时间与许可](../LICENSES/ashen-v72.md) · [实测](playtest/v7/V7.2/REPORT.md)
+
+## V7.3 · 跨步、炉纹与战术道具
+
+- [角色原画依据、许可、分格与提示](../LICENSES/ashen-v73-motion.md)。`assets/vault/steps/{mage,paladin,assassin,guardian,priest,elementalist}.webp` 共 538,460 B。每职业 8 张跑步、4 张蓄势和收招候选。以脚底、手、武器尖端配准，跟随职业包加载。行进普攻仅在相应阶段切入，命中和击停仍沿用原笔触。剑士沿用原始八帧。
+- [六座决战场、三件道具与提示](../LICENSES/ashen-v73-courts.md)。`assets/v7/court-{comb,pendulum,keel,whiteout,sluice,masque}.webp` 共 874,124 B。每张按地坪交界处划分远景与行走面，离房释放。守将沿用本项目已有的六套高清副将图集，新增身后特征与破局特效。
+- `assets/v7/props-atlas.webp` 前三格重绘爆炭桶、霜柱与吊钟。其余 7 格保留，仍按 256 像素切图。全部 V7 目录 WebP 连同上述动作图集共 3,874,028 B。图片均使用内置 ImageGen，未引入第三方游戏资源或新增音频。

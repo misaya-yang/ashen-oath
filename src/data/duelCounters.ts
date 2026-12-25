@@ -73,6 +73,40 @@ function punish(id:string,profile:typeof duels[string]):GraphMove{
     window:[0,reach],beats,weight:1,earliest:3.8,cooldown:10,reacts:'dug-in'};
 }
 
+// A challenge counter starts only on the next legal turn after two catches
+// or two missed cuts. No poise protection: a riposte can still break it.
+function reversal(id:string,strike:number):GraphMove{
+  const hit=(id:string,attack:GraphBeat['attack'],pose:GraphBeat['pose'],windup:number,
+    scale:number,props:Partial<GraphBeat>):GraphBeat=>({
+      id,attack,pose,windup,active:.17,recovery:.87,missRecovery:1.16,range:188,
+      damage:Math.round(strike*scale),depth:43,...props,
+    });
+  const link=(to:string)=>({recovery:.15,missRecovery:undefined,next:[{to}]});
+  const sequence=(name:string,counterHint:string,reach:number,...beats:GraphBeat[]):GraphMove=>({
+    id:id+'-reversal',name,counterHint,phases:[1,2],window:[0,reach],starts:beats[0].id,
+    beats,reacts:'clash',cooldown:8.5,weight:1,
+  });
+  switch(id){
+    case 'rootwarden':return sequence('伏根逐影','三道根刺 · 不要走回旧脚印',495,
+      hit('root','slam','root-cast',.8,.54,{radius:69,active:.79,range:495,footprint:'tracking-cracks'}));
+    case 'bellsaint':return sequence('钝钟晚鸣','先撤出镰下 · 钟响时起跳',187,
+      hit('snag','melee','snare',.74,.65,{unparryable:true,footprint:'throw',...link('chime')}),
+      hit('chime','ring','crown',.76,.87,{radius:355,range:355,active:.55}));
+    case 'tidalwidow':return sequence('潜流倒卷','换线避开潜流 · 回潮时迎击',356,
+      hit('undertow','charge','lunge',.76,.81,{move:324,range:356,active:.35,unparryable:true,...link('return')}),
+      hit('return','charge','return',.57,.92,{move:320,range:355,active:.36,wallRecovery:1.38}));
+    case 'frostking':return sequence('薄冰下的列枪','薄冰碎两次 · 再纵移避枪阵',515,
+      hit('fracture','slam','overhead',.85,.71,{radius:94,targeted:true,range:515,afterimage:'fracture',...link('pikes')}),
+      hit('pikes','beam','brace',.63,.96,{range:630,depth:82}));
+    case 'sunbeast':return sequence('熔炉长驱','诱它撞墙熄火 · 纵移避开火路',445,
+      hit('rush','charge','lunge',.78,1.24,{move:509,range:445,active:.48,depth:53,wallRecovery:1.64,unparryable:true,afterimage:'wake'}));
+    default:return sequence('割裂旧誓','穿过环隙 · 横移避开脚下断誓线',340,
+      hit('crown','ring','crown',.75,.74,{radius:357,range:357,active:.68,footprint:'crown-gaps',
+        afterimage:'split',recovery:.13,missRecovery:undefined,next:[{to:'answer',when:'near'},{to:'verdict'}]}),
+      hit('answer','melee','return',.49,.88,{range:191}),
+      hit('verdict','slam','overhead',.74,1.02,{range:740,radius:109,targeted:true}));
+  }
+}
 export function duelGraph(id:string,graph:BossGraph):BossGraph{
   const profile=duels[id];
   if(!profile)return graph;
@@ -91,5 +125,5 @@ export function duelGraph(id:string,graph:BossGraph):BossGraph{
       return beat;
     })};
   });
-  return {...graph,echo:echoes[id],openWithRite:true,moves:[...moves,punish(id,profile)]};
+  return {...graph,echo:echoes[id],openWithRite:true,moves:[...moves,punish(id,profile),reversal(id,profile.strike)]};
 }

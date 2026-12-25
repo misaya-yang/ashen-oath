@@ -1,4 +1,5 @@
 import {combatBalance} from '../../data/combatBalance';
+import {hybridClock,hybridCooldown,hybridFor} from '../../shared/hybridSets';
 import {PROFESSION_RULES} from '../../data/professions';
 import {
   normalizeReactionElement,
@@ -159,7 +160,12 @@ export function computeBuildStatusBadges(opts:{
       const n=count??0;
       if(n>=2&&(n>bestCount||(n===bestCount&&!bestSet))){bestSet=id;bestCount=n;}
     }
-    if(bestSet&&bestCount>=2){
+    const mix=bestCount===3&&hybridFor(book.setCounts);
+    if(mix){
+      const cd=p.cooldowns[hybridClock];
+      badges.push({id:'set:'+mix.lead+'+'+mix.echo,kind:'set',label:'合契 3+2',
+        color:SET_BADGE_META[mix.echo].color,...(cd>0?{remaining:cd,max:hybridCooldown}:{})});
+    }else if(bestSet&&bestCount>=2){
       const meta=SET_BADGE_META[bestSet]??{label:bestSet,color:'#fbbf24'};
       const tier=bestCount>=4?4:2;
       badges.push({

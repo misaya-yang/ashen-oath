@@ -1,6 +1,8 @@
 import {GEAR_SET_IDS,SET_NAMEPLATES as setNameplate,type GearSetId} from '../../data/gearConfig';
 import type {ActorViewState,CombatEvent,Element,PlayerLoadout,ProjectileViewState,SkillDefinition,Vec3,ZoneViewState} from '../../shared/types';
 import {readSetResonance,resonanceDuration,type ResonanceDebt,type SetResonanceSave} from '../../shared/setResonance';
+import {hybridClock,hybridCooldown,hybridFor,hybridTitle,type Hybrid} from '../../shared/hybridSets';
+import {grantWard} from './wardDiscipline';
 import {between,body,shotEntry} from './collision';
 import {laneDistance,radialContactRadius} from './groundGeometry';
 import {direction,foot,type Action,type Arena,type Hit} from './model';
@@ -18,6 +20,7 @@ const EPS=1e-7,boltSpeed=610;
 type Active=ResonanceDebt&{serial:number;orientation?:number;vx?:number;vy?:number};
 type Data=NonNullable<CombatEvent['data']>;
 export class FourPieceResonance {
+  private mix?:Hybrid;
   private critical=0;
   private fields:Active[]=[];
   private serial=0;
@@ -26,18 +29,25 @@ export class FourPieceResonance {
   constructor(private readonly arena:Arena,private readonly build:()=>PlayerLoadout,private readonly library:()=>ReadonlyMap<string,SkillDefinition>){}
   private get p(){return this.arena.player;}
   private wearing(id:GearSetId){return !this.p.dead&&(this.build().setCounts?.[id]??0)>=4;}
+  private retains(d:ResonanceDebt){
+    return d.lead?!this.p.dead&&this.mix?.lead===d.lead&&this.mix.echo===d.kind:this.wearing(d.kind);
+  }
   private remember(d:ResonanceDebt){const f={...d,serial:--this.serial};this.fields.push(f);return f;}
   private start(kind:GearSetId,at:Vec3,power:number,more:Partial<ResonanceDebt>={}){
     return this.remember({kind,...at,dir:this.p.dir,age:0,paid:0,power,...more});
   }
   private receipt(id:GearSetId,v:Vec3,target?:string,data?:Data){
     this.p.statuses.setIndex=GEAR_SET_IDS.indexOf(id);this.p.statuses.setPulse=.84;
+    const mix=this.mix;
+    this.p.statuses.setLead=mix?GEAR_SET_IDS.indexOf(mix.lead)+1:0;
     this.arena.emit('action',{...v,actorId:this.p.uid,targetId:target,moveId:'set-'+id,phase:'resonance',kind:id,
-      dir:this.p.dir,element:typeof data?.element==='string'?data.element:marks[id].element,color:marks[id].color,text:setNameplate[id].title,data:{resonance:id,...data}});
+      dir:this.p.dir,element:typeof data?.element==='string'?data.element:marks[id].element,color:marks[id].color,
+      text:mix?hybridTitle(mix):setNameplate[id].title,data:{resonance:id,...(mix?{lead:mix.lead}:{}),...data}});
   }
   /** Clear only set-owned state on unequip, not the saved real-time cooldown. A 5→4 swap is still a four-piece. */
   reconcile(reset=false){
-    this.fields=this.fields.filter(d=>!reset&&this.wearing(d.kind));
+    this.mix=hybridFor(this.build().setCounts);
+    this.fields=this.fields.filter(d=>!reset&&this.retains(d));
     if(reset||!this.wearing('breaker'))this.critical=0;
   }
   expireCombo(){this.critical=0;}
@@ -67,8 +77,8 @@ export class FourPieceResonance {
     this.clear();const state=readSetResonance(save);if(!state)return;
     if(liveCombo&&this.wearing('breaker'))this.critical=state.critical;
     for(const d of state.pending){
-      if(!this.wearing(d.kind)||d.x<0||d.x>this.arena.width||d.y<260||d.y>650)continue;
-      if(d.kind==='breaker'&&!this.arena.enemies.some(e=>e.uid===d.target&&!e.dead))continue;
+      if(!this.retains(d)||d.x<0||d.x>this.arena.width||d.y<260||d.y>650)continue;
+      if(d.kind==='breaker'&&!d.lead&&!this.arena.enemies.some(e=>e.uid===d.target&&!e.dead))continue;
       this.remember(d); // No new cast, reward, sound or initial pulse on load.
     }
   }
@@ -77,6 +87,12 @@ export class FourPieceResonance {
   clear(){this.finishRoom();this.critical=0;}
   contact(foe:ActorViewState,h:Hit,actual:number,crit:boolean,final:boolean,moon:boolean){
     const a=h.sourceAction;if(!a||h.secondary||foe.statuses.anchor||actual<=0)return;
+    if(this.mix?.lead==='hearth'&&(final||a.chargedRelease)&&!this.trails.has(a)){
+      this.trails.add(a);this.answer(foe,final?'finisher':'charge');
+    }
+    if(this.mix?.lead==='breaker'&&(moon||crit&&a.spell?.kind==='active')&&!this.echoes.has(a)){
+      this.echoes.add(a);this.answer(foe,moon?'moon':'skill-crit');
+    }
     if(this.wearing('hearth')&&(final||a.chargedRelease)&&!this.trails.has(a)){
       this.trails.add(a);const v={...foot(foe),z:0};
       this.start('hearth',v,this.build().stats.attack*.23,{dir:h.dir});
@@ -91,19 +107,24 @@ export class FourPieceResonance {
     }
   }
   guard(foe:ActorViewState,reason:'parry'|'overflow'){
-    if(!this.wearing('vigil')||foe.dead||foe.team!=='enemy'||!this.arena.enemies.includes(foe)||
-       (this.p.cooldowns['set-vigil-wave']||0)>EPS)return;
+    if(foe.dead||foe.team!=='enemy'||!this.arena.enemies.includes(foe))return;
+    if(this.mix?.lead==='vigil'&&reason==='parry')this.answer(foe,reason);
+    if(!this.wearing('vigil')||(this.p.cooldowns['set-vigil-wave']||0)>EPS)return;
     this.p.cooldowns['set-vigil-wave']=3;
     this.start('vigil',{...foot(this.p),z:0},this.build().stats.attack*.80);
     this.receipt('vigil',this.p,foe.uid,{trigger:reason});
   }
   evade(origin:Vec3,foe:ActorViewState){
-    if(!this.wearing('gale')||foe.dead||foe.team!=='enemy'||!this.arena.enemies.includes(foe))return;
+    if(foe.dead||foe.team!=='enemy'||!this.arena.enemies.includes(foe))return;
+    if(this.mix?.lead==='gale')this.answer(foe,'perfect-dodge',origin);
+    if(!this.wearing('gale'))return;
     this.start('gale',{...origin,z:0},this.build().stats.attack*.92);
     this.receipt('gale',origin,foe.uid,{trigger:'perfect-dodge'});
   }
   break(foe:ActorViewState,reason:'break'|'execute'){
-    if(!this.wearing('reliquary')||!(foe.boss||foe.elite||foe.tier==='elite'))return;
+    if(!(foe.boss||foe.elite||foe.tier==='elite'))return;
+    if(this.mix?.lead==='reliquary')this.answer(foe,reason);
+    if(!this.wearing('reliquary'))return;
     let choice='',best=Infinity;
     for(const [id,s] of this.library()){
       const cd=this.p.cooldowns[id]||0;
@@ -128,6 +149,7 @@ export class FourPieceResonance {
     return candidate??origin;
   }
   reaction(foe:ActorViewState,source:Element,trigger:string){
+    if(this.mix?.lead==='astral')this.answer(foe,trigger);
     if(!this.wearing('astral')||foe.statuses.anchor)return;
     const element=source==='ice'?'frost':source;
     if(element!=='fire'&&element!=='frost'&&element!=='lightning')return;
@@ -137,10 +159,65 @@ export class FourPieceResonance {
       this.p.cooldowns[id]=Math.max(0,this.p.cooldowns[id]-.6);
     this.receipt('astral',foe,victim?.uid,{trigger,element});
     if(!victim)return;
+    this.launchStar(foe,victim,element,this.build().stats.attack*.65);
+  }
+  private launchStar(foe:ActorViewState,victim:ActorViewState,element:keyof typeof starTint,power:number,lead?:GearSetId){
     const at={x:foe.x,y:foe.y,z:foe.z+body(foe).height+56};
-    this.start('astral',at,this.build().stats.attack*.65,{element,source:foe.uid,target:victim.uid,dir:direction(victim.x-at.x,this.p.dir)});
+    this.start('astral',at,power,{element,source:foe.uid,target:victim.uid,dir:direction(victim.x-at.x,this.p.dir),...(lead?{lead}:{})});
     this.arena.emit('projectile',{...at,actorId:this.p.uid,targetId:victim.uid,moveId:marks.astral.move,kind:'star-arrow',phase:'release',
       element,color:starTint[element],targetX:victim.x,targetY:victim.y,dir:this.p.dir});
+  }
+  /** Each directional 3+2 pair gets one response. Only its field continues
+   * ticking after a save. Shields and cooldown changes were paid on cast. */
+  private answer(foe:ActorViewState,trigger:string,origin:Vec3=this.p){
+    const p=this.p,mix=this.mix;
+    if(!mix||p.dead||foe.statuses.anchor||(p.cooldowns[hybridClock]||0)>EPS)return;
+    const {lead,echo}=mix,atk=this.build().stats.attack;
+    const contact={...foot(foe),z:0},here={...foot(origin),z:0};
+    let target=foe,at=contact;
+    const data:Data={trigger};
+    switch(echo){
+      case 'hearth':
+        this.start(echo,contact,atk*.12,{lead});
+        break;
+      case 'vigil':
+        at={...foot(p),z:0};
+        this.start(echo,at,atk*.38,{lead});
+        grantWard(p,p.maxHp*.04,2.4,'trigger');
+        break;
+      case 'gale':
+        at=here;
+        p.cooldowns.dodge=Math.max(0,(p.cooldowns.dodge||0)-.6);
+        this.start(echo,at,atk*.50,{lead});
+        break;
+      case 'reliquary':{
+        let id='',longest=0;
+        for(const [key,skill] of this.library()){
+          const cd=p.cooldowns[key]||0;
+          if(skill.kind==='active'&&!skill.ultimate&&cd>longest){id=key;longest=cd;}
+        }
+        if(!id)return;
+        p.cooldowns[id]=Math.max(0,longest-2);
+        data.skill=id;data.seconds=longest-p.cooldowns[id];
+        this.start(echo,at,0,{lead});
+        break;
+      }
+      case 'astral':{
+        const victim=this.victim(foe,foe.uid);if(!victim)return;
+        target=victim;
+        const element=lead==='hearth'?'fire':lead==='gale'?'frost':'lightning';
+        data.element=element;this.launchStar(foe,target,element,atk*.88,lead);
+        break;
+      }
+      case 'breaker':{
+        const victim=foe.dead?this.victim(foe,foe.uid):foe;if(!victim)return;
+        target=victim;at=foot(target);
+        this.start(echo,at,atk*.82,{lead,target:target.uid});
+        break;
+      }
+    }
+    p.cooldowns[hybridClock]=hybridCooldown;
+    this.receipt(echo,at,target.uid,data);
   }
   private hit(f:Active,e:ActorViewState,element:string,poise:number,point?:Vec3){
     return this.arena.hit(e,{attacker:this.p,move:marks[f.kind].move,element,amount:f.power,poise,knock:0,
@@ -152,7 +229,8 @@ export class FourPieceResonance {
     this.arena.emit('zone',{x:f.x,y:f.y,z:0,actorId:this.p.uid,moveId:m.move,kind:m.move,phase:'pulse',element:m.element,radius:m.radius,dir:f.dir,data:{beat}});
     for(const e of this.arena.enemies){
       if(e.dead||e.statuses.anchor||e.z>m.height||laneDistance(f,e)>radialContactRadius(m.radius,e.boss))continue;
-      this.hit(f,e,m.element,f.kind==='hearth'?10+beat*1.5:f.kind==='gale'?21:34);
+      const poise=f.kind==='hearth'?10+beat*1.5:f.kind==='gale'?21:34;
+      this.hit(f,e,m.element,f.lead?poise*.55:poise);
     }
   }
   private advanceStar(f:Active,dt:number){
@@ -175,16 +253,16 @@ export class FourPieceResonance {
     // New receipts from a resolved hit belong to subsequent world ticks.
     for(const f of this.fields.slice()){
       const life=resonanceDuration[f.kind],live=Math.min(dt,life-f.age);f.age+=live;
-      if(!this.wearing(f.kind)){f.age=life;continue;}
+      if(!this.retains(f)){f.age=life;continue;}
       if(f.kind==='hearth'){
         while(f.paid<6&&f.age+EPS>=(f.paid+1)*.5)this.splash(f,++f.paid);
       }else if(f.kind==='vigil'&&!f.paid&&f.age+EPS>=.07){f.paid=1;this.splash(f,1);}
       else if(f.kind==='gale'&&!f.paid&&f.age+EPS>=life){
         f.paid=1;this.splash(f,1);
-        const before=this.p.stamina;this.p.stamina=Math.min(this.p.maxStamina,before+12);
+        const before=this.p.stamina;this.p.stamina=Math.min(this.p.maxStamina,before+(f.lead?8:12));
         this.arena.emit('action',{...foot(f),actorId:this.p.uid,moveId:marks.gale.move,kind:'gale',phase:'refund',amount:this.p.stamina-before});
       }else if(f.kind==='breaker'&&!f.paid&&f.age+EPS>=life){
-        f.paid=1;const target=this.arena.enemies.find(e=>e.uid===f.target&&!e.dead);
+        f.paid=1;const target=this.arena.enemies.find(e=>e.uid===f.target&&!e.dead)??(f.lead?this.victim(f,f.target!):undefined);
         if(target)this.hit(f,target,'sword',0);
       }else if(f.kind==='astral'&&this.advanceStar(f,live))f.age=life;
     }

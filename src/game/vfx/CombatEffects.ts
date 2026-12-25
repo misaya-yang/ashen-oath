@@ -1,5 +1,6 @@
 import {hostileRelease,hostileProjectile,hostileContact,drawHostileContact,hostileGround,type HostileContact} from './hostileStroke';
 import {drawCompanySignal} from './companyInk';
+import {crossingMark,crossingMantle} from './CrossingRites';
 import {drawResonanceField,drawResonanceStar,drawResonanceImpact,type ResonanceImpact} from './setResonanceInk';
 import {strikeLight,type Radiance} from './strikeLight';
 import {disciplineSweep} from './disciplineSweep';
@@ -1019,6 +1020,8 @@ export class CombatEffects{
     const wash=this.settings?.effects?this.etching:undefined;
     if(kind.startsWith('file-')){drawNightSignal(this.ground,this.ink,z,owner,this.settings,wash);return;}
     if(frame&&owner&&(kind.startsWith('ritual-')||owner.definitionId?.startsWith('aftermath_'))){
+      if(owner.definitionId?.startsWith('frontier_cross_')&&z.sourceMove?.endsWith('-rite')&&this.settings?.effects)
+        crossingMark(this.ground,owner.definitionId,z,frame.time,this.settings.reducedFlash);
       const dye=bossDyes[owner.definitionId];
       const rake=(color:number,light:number,alpha:number)=>{
         const end={x:z.targetX??z.x+z.dir*z.radius,y:z.targetY??z.y},box=boltGroundClip(frame.width);
@@ -1622,6 +1625,8 @@ export class CombatEffects{
       this.weaponArts.draw(this.ink,this.ground,frame,dt,this.settings,rig?.inkSockets??rig);
     }
     for(const enemy of frame.enemies){
+      if(this.settings.effects&&enemy.boss&&enemy.definitionId?.startsWith('frontier_cross_'))
+        crossingMantle(this.ground,enemy,actorGeometry(this.scene,enemy.uid),frame.time,this.settings.reducedFlash);
       const dye=enemy.boss&&bossDyes[enemy.definitionId];
       if(dye&&dye.night)mantle(this.ground,dye,enemy,actorGeometry(this.scene,enemy.uid),frame.time,
         this.settings.effects,this.settings.reducedFlash);

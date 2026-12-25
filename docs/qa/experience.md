@@ -1,6 +1,6 @@
 # 接手一次改动，怎样避免把旧手感做差
 
-先看 [当前设计与交接](../v7/HANDOFF-v7.md)、[V7.2 实玩基线](../../design/playtest/v7/V7.2/REPORT.md) 和本轮 `git status -sb`。一个提交可以同时包含几块改动，评审时仍要分别说明玩家在哪一步能感知它们。
+先看 [当前设计与交接](../v7/HANDOFF-v7.md)、[V7.3 实玩基线](../../design/playtest/v7/V7.3/REPORT.md) 和本轮 `git status -sb`。一个提交可以同时包含几块改动，评审时仍要分别说明玩家在哪一步能感知它们。
 
 ## 代码与资料放在哪里
 
@@ -36,6 +36,12 @@ python3 tools/play-v7.py "$out/site" "$out/frames"
 ```
 
 Python 使用已安装 Playwright 的独立环境，只用无头 Chromium。需要时传 `--shell /绝对路径/chrome-headless-shell`。脚本在回环地址提供临时只读站点，独立上下文从新档开始，采 7 × 21 帧和竖屏按键，失败会返回非零。逐帧查看图、实际听取录制文件是单独的评审步骤。合入时记录变化原因和旧测试变更，保留真实证据。
+
+## 炉纹与行进
+
+- `tools/play-v7.py` 为每个职业另开隔离角色，记录实际可见的八张行进帧，原折返连段输入保持不变。检查肩胯、脚底、持盾状态和施法前后的器械是否跳动。
+- `node tools/run-watches.mjs --crossings` 按章节装备跑六图两路，逐房保留生命和冷却。首领房前结束，交互与护送通过 Campaign 操作。另用 `node tools/sim-story-bosses.mjs --crossing risk --policy defend` 复跑首领，可切换为 `road` 和 `attack`。两者要区分统计。
+- 桌面与触屏在地图中选炉纹，查看缺位、险路、锻造余额。重刷分别完成和错过追令，核对通关、翻牌、追踪下一印。转套前后复核强化与词条、合契的起手方向、换装和飞行中存档。
 
 ## 发布
 

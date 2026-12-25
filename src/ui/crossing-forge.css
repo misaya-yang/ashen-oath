@@ -1,0 +1,15 @@
+.cross-forge {margin-block:14px;padding:8px 2px 12px;border-block:1px solid #d7b77752;font-size:13px;color:#dac7ab;line-height:1.6}
+.cross-forge summary {cursor:pointer;color:#ffe2a3;font:600 17px/2 serif}
+.cross-forge summary span {float:right;color:#f4c67d;font:500 14px/2.5 serif}
+.cross-forge__discs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-block:10px}
+.cross-forge__discs button {padding:6px 0;min-width:0;display:grid;justify-items:center;gap:1px;border:0;border-bottom:1px solid #cfa56b55;background:none;color:#ae9f96;font-size:12px}
+.cross-forge__discs b {display:grid;place-content:center;aspect-ratio:1;width:48px;border-radius:50%;border:1px solid #907b61;outline:1px dotted #b3895770;outline-offset:2px;margin:4px auto 6px;font:600 16px serif}
+.cross-forge__discs [data-lit=true] b {border-color:#ffd990;color:#ffe9bf;background:radial-gradient(#a966275c,#7d4f2626);box-shadow:0 0 15px #ffbf4533}
+.cross-forge__discs button[aria-pressed=true] {background:linear-gradient(transparent,#b76b1e40);border-color:#ffdd92;color:#ffe0a7}
+.cross-forge__discs small {font-size:12px}
+.cross-forge__supports {display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.cross-forge__supports button {border:0;border-bottom:1px solid #957e595e;padding:5px 8px;font-size:13px;color:#d2c2a3;background:none}
+.cross-forge__supports [aria-pressed=true] {border-color:#8ac8b5;color:#afefdb;background:#2d5e5644}
+.cross-forge__preview {margin-block:10px;padding-left:9px;border-left:2px solid #c69751}
+.cross-forge__preview strong {color:#ffdea5}
+@media(pointer:coarse){.cross-forge__supports button,.cross-forge summary,.cross-forge [data-apply-stamps]{min-height:44px}}
