@@ -1,0 +1,13 @@
+{
+  "commit": "04aff415159f268f750bf1aa7319176dcaf9958f",
+  "sourceTrees": {
+    "src": "bc2503af03820f1ae6de9d7df15c524bccc6c0e9",
+    "assets": "7b1b4a0a8e6281fa76afb2ddb7601e80a3e3ff69",
+    "tools": "68842f608cebf84da38285af81989ab169066d97"
+  },
+  "editor": "untouched commit archive + byte-verified M6 release",
+  "bundle": "game-BCqBrMP1.js",
+  "sha256": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+  "production": "f489c5a9b495a15870318964ffc9e40e97c38a5aebe78e9a69724f45555003b0",
+  "evidence": "No browser started. Fresh isolated templates only (see provenance for what was earned, not a personal save)."
+}

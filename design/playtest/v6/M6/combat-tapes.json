@@ -1,0 +1,3171 @@
+{
+ "basis": "M5 bd32e1d frozen CPU; unedited M5 origin via newGame/switchProfession/enterDelve. Real 10 enemy AI; no calls to hit, no manually assigned position, loads, HP, resource, cooldown or foe status.",
+ "cases": [
+  {
+   "role": "swordsman",
+   "scene": "gloam-vault",
+   "room": "vault-1",
+   "seed": 3111278296,
+   "origin": "from-town/swordsman.json",
+   "originSHA": "160a1364288f5b1be64dda41d4d396061518a57704c41d7de92ad550fdb621a8",
+   "expected": "hook-lift",
+   "target": "aux_heel_quake",
+   "config": {
+    "pre": 24,
+    "forward": 0,
+    "delay": 40,
+    "lag": 9,
+    "y": 0
+   },
+   "offset": 0,
+   "firstReady": 36,
+   "ready": {
+    "time": 0.5666666666666668,
+    "x": 176,
+    "y": 445,
+    "dir": 1,
+    "pose": "cast",
+    "hp": 220,
+    "energy": [
+     98,
+     0
+    ],
+    "follow": {
+     "name": "收索挑空",
+     "remaining": 1.4666666666666663,
+     "skill": "aux_heel_quake",
+     "direction": "right"
+    },
+    "act": "aux_coal_hook",
+    "ability": null,
+    "hudIds": null
+   },
+   "preview": [
+    [
+     36,
+     "收索挑空",
+     1.4666666666666663
+    ],
+    [
+     37,
+     "收索挑空",
+     1.4499999999999997
+    ],
+    [
+     38,
+     "收索挑空",
+     1.4333333333333331
+    ],
+    [
+     39,
+     "收索挑空",
+     1.4166666666666663
+    ],
+    [
+     40,
+     "收索挑空",
+     1.3999999999999995
+    ],
+    [
+     41,
+     "收索挑空",
+     1.3833333333333329
+    ],
+    [
+     42,
+     "收索挑空",
+     1.3666666666666663
+    ],
+    [
+     43,
+     "收索挑空",
+     1.3499999999999994
+    ]
+   ],
+   "attempts": 1,
+   "fireFrame": 45,
+   "link": [
+    45,
+    0.733333333333334,
+    "hook-lift",
+    "aux_heel_quake",
+    "vault-1/mob0",
+    "收索挑空"
+   ],
+   "edges": [
+    [
+     24,
+     [
+      "Digit1"
+     ]
+    ],
+    [
+     25,
+     []
+    ],
+    [
+     45,
+     [
+      "KeyD",
+      "Digit2"
+     ]
+    ],
+    [
+     46,
+     []
+    ]
+   ],
+   "terminal": {
+    "time": 0.9000000000000011,
+    "x": 177.66566666666665,
+    "y": 445,
+    "dir": 1,
+    "pose": "cast",
+    "hp": 220,
+    "energy": [
+     70.6,
+     0
+    ],
+    "follow": null,
+    "act": "aux_heel_quake",
+    "ability": null,
+    "hudIds": null
+   },
+   "eventTail": [
+    [
+     24,
+     "action",
+     "cast",
+     "start",
+     "aux_coal_hook",
+     null,
+     null
+    ],
+    [
+     31,
+     "hit",
+     null,
+     null,
+     "aux_coal_hook",
+     "vault-1/mob0",
+     21
+    ],
+    [
+     45,
+     "action",
+     "cast",
+     "start",
+     "aux_heel_quake",
+     null,
+     null
+    ],
+    [
+     45,
+     "action",
+     "hook-lift",
+     "class-link",
+     "aux_heel_quake",
+     "vault-1/mob0",
+     null
+    ],
+    [
+     53,
+     "hit",
+     null,
+     null,
+     "aux_heel_quake",
+     "vault-1/mob0",
+     39
+    ],
+    [
+     53,
+     "hit",
+     null,
+     null,
+     "aux_heel_quake",
+     "vault-1/reserve0-0",
+     39
+    ],
+    [
+     53,
+     "hit",
+     null,
+     null,
+     "aux_heel_quake",
+     "vault-1/reserve0-3",
+     39
+    ]
+   ],
+   "candidatesTried": 1,
+   "offsets": [
+    {
+     "offset": 0,
+     "config": {
+      "pre": 24,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 36,
+     "fire": 45,
+     "link": [
+      45,
+      0.733333333333334,
+      "hook-lift",
+      "aux_heel_quake",
+      "vault-1/mob0",
+      "收索挑空"
+     ],
+     "physicalEdges": [
+      [
+       24,
+       [
+        "Digit1"
+       ]
+      ],
+      [
+       25,
+       []
+      ],
+      [
+       45,
+       [
+        "KeyD",
+        "Digit2"
+       ]
+      ],
+      [
+       46,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 1,
+     "config": {
+      "pre": 24,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 35,
+     "fire": 44,
+     "link": [
+      45,
+      0.733333333333334,
+      "hook-lift",
+      "aux_heel_quake",
+      "vault-1/mob0",
+      "收索挑空"
+     ],
+     "physicalEdges": [
+      [
+       25,
+       [
+        "Digit1"
+       ]
+      ],
+      [
+       26,
+       []
+      ],
+      [
+       45,
+       [
+        "KeyD",
+        "Digit2"
+       ]
+      ],
+      [
+       46,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 2,
+     "config": {
+      "pre": 24,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 35,
+     "fire": 44,
+     "link": [
+      46,
+      0.7500000000000007,
+      "hook-lift",
+      "aux_heel_quake",
+      "vault-1/mob0",
+      "收索挑空"
+     ],
+     "physicalEdges": [
+      [
+       26,
+       [
+        "Digit1"
+       ]
+      ],
+      [
+       27,
+       []
+      ],
+      [
+       46,
+       [
+        "KeyD",
+        "Digit2"
+       ]
+      ],
+      [
+       47,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 3,
+     "config": {
+      "pre": 24,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 32,
+     "fire": 41,
+     "link": [
+      44,
+      0.7166666666666672,
+      "hook-lift",
+      "aux_heel_quake",
+      "vault-1/mob0",
+      "收索挑空"
+     ],
+     "physicalEdges": [
+      [
+       27,
+       [
+        "Digit1"
+       ]
+      ],
+      [
+       28,
+       []
+      ],
+      [
+       44,
+       [
+        "KeyD",
+        "Digit2"
+       ]
+      ],
+      [
+       45,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 4,
+     "config": {
+      "pre": 24,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 32,
+     "fire": 41,
+     "link": [
+      45,
+      0.733333333333334,
+      "hook-lift",
+      "aux_heel_quake",
+      "vault-1/mob0",
+      "收索挑空"
+     ],
+     "physicalEdges": [
+      [
+       28,
+       [
+        "Digit1"
+       ]
+      ],
+      [
+       29,
+       []
+      ],
+      [
+       45,
+       [
+        "KeyD",
+        "Digit2"
+       ]
+      ],
+      [
+       46,
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "role": "mage",
+   "scene": "gloam-vault",
+   "room": "vault-1",
+   "seed": 3111278296,
+   "origin": "from-town/mage.json",
+   "originSHA": "5b90e776ffd870ca21dd3fdeca0873b63f86f6a199d074552d3b15578aa7e844",
+   "expected": "well-lead",
+   "target": "aux_frost_sink",
+   "config": {
+    "pre": 24,
+    "forward": 0,
+    "delay": 40,
+    "lag": 9,
+    "y": 0
+   },
+   "offset": 0,
+   "firstReady": 32,
+   "ready": {
+    "time": 0.5333333333333333,
+    "x": 176,
+    "y": 445,
+    "dir": 1,
+    "pose": "cast",
+    "hp": 220,
+    "energy": [
+     110,
+     100
+    ],
+    "follow": {
+     "name": "移井",
+     "remaining": 1.5,
+     "skill": "aux_frost_sink",
+     "direction": "right"
+    },
+    "act": "mage_spark",
+    "ability": null,
+    "hudIds": null
+   },
+   "preview": [
+    [
+     32,
+     "移井",
+     1.5
+    ],
+    [
+     33,
+     "移井",
+     1.5
+    ],
+    [
+     34,
+     "移井",
+     1.5
+    ],
+    [
+     35,
+     "移井",
+     1.4833333333333332
+    ],
+    [
+     36,
+     "移井",
+     1.4666666666666663
+    ],
+    [
+     37,
+     "移井",
+     1.4499999999999997
+    ],
+    [
+     38,
+     "移井",
+     1.4333333333333331
+    ],
+    [
+     39,
+     "移井",
+     1.4166666666666663
+    ]
+   ],
+   "attempts": 1,
+   "fireFrame": 41,
+   "link": [
+    41,
+    0.6666666666666671,
+    "well-lead",
+    "aux_frost_sink",
+    "vault-1/mob0",
+    "移井"
+   ],
+   "edges": [
+    [
+     24,
+     [
+      "KeyJ"
+     ]
+    ],
+    [
+     25,
+     []
+    ],
+    [
+     41,
+     [
+      "KeyD",
+      "Digit3"
+     ]
+    ],
+    [
+     42,
+     []
+    ]
+   ],
+   "terminal": {
+    "time": 0.9000000000000011,
+    "x": 178.80533333333332,
+    "y": 445,
+    "dir": 1,
+    "pose": "cast",
+    "hp": 220,
+    "energy": [
+     110,
+     84.19166666666666
+    ],
+    "follow": null,
+    "act": "aux_frost_sink",
+    "ability": null,
+    "hudIds": null
+   },
+   "eventTail": [
+    [
+     24,
+     "action",
+     "light",
+     "start",
+     "mage_spark",
+     null,
+     null
+    ],
+    [
+     31,
+     "hit",
+     null,
+     null,
+     "mage_spark",
+     "vault-1/mob0",
+     19
+    ],
+    [
+     41,
+     "action",
+     "cast",
+     "start",
+     "aux_frost_sink",
+     null,
+     null
+    ],
+    [
+     41,
+     "action",
+     "well-lead",
+     "class-link",
+     "aux_frost_sink",
+     "vault-1/mob0",
+     null
+    ],
+    [
+     49,
+     "hit",
+     null,
+     null,
+     "aux_frost_sink",
+     "vault-1/mob0",
+     14
+    ],
+    [
+     49,
+     "hit",
+     null,
+     null,
+     "aux_frost_sink",
+     "vault-1/reserve0-0",
+     11
+    ],
+    [
+     49,
+     "hit",
+     null,
+     null,
+     "aux_frost_sink",
+     "vault-1/reserve0-3",
+     11
+    ],
+    [
+     49,
+     "hit",
+     null,
+     null,
+     "aux_frost_sink",
+     "vault-1/reserve0-1",
+     11
+    ],
+    [
+     49,
+     "hit",
+     null,
+     null,
+     "aux_frost_sink",
+     "vault-1/reserve0-4",
+     11
+    ],
+    [
+     49,
+     "hit",
+     null,
+     null,
+     "aux_frost_sink",
+     "vault-1/reserve0-6",
+     11
+    ]
+   ],
+   "candidatesTried": 1,
+   "offsets": [
+    {
+     "offset": 0,
+     "config": {
+      "pre": 24,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 32,
+     "fire": 41,
+     "link": [
+      41,
+      0.6666666666666671,
+      "well-lead",
+      "aux_frost_sink",
+      "vault-1/mob0",
+      "移井"
+     ],
+     "physicalEdges": [
+      [
+       24,
+       [
+        "KeyJ"
+       ]
+      ],
+      [
+       25,
+       []
+      ],
+      [
+       41,
+       [
+        "KeyD",
+        "Digit3"
+       ]
+      ],
+      [
+       42,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 1,
+     "config": {
+      "pre": 24,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 32,
+     "fire": 41,
+     "link": [
+      42,
+      0.6833333333333338,
+      "well-lead",
+      "aux_frost_sink",
+      "vault-1/mob0",
+      "移井"
+     ],
+     "physicalEdges": [
+      [
+       25,
+       [
+        "KeyJ"
+       ]
+      ],
+      [
+       26,
+       []
+      ],
+      [
+       42,
+       [
+        "KeyD",
+        "Digit3"
+       ]
+      ],
+      [
+       43,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 2,
+     "config": {
+      "pre": 24,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 32,
+     "fire": 41,
+     "link": [
+      43,
+      0.7000000000000005,
+      "well-lead",
+      "aux_frost_sink",
+      "vault-1/mob0",
+      "移井"
+     ],
+     "physicalEdges": [
+      [
+       26,
+       [
+        "KeyJ"
+       ]
+      ],
+      [
+       27,
+       []
+      ],
+      [
+       43,
+       [
+        "KeyD",
+        "Digit3"
+       ]
+      ],
+      [
+       44,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 3,
+     "config": {
+      "pre": 24,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 32,
+     "fire": 41,
+     "link": [
+      44,
+      0.7166666666666672,
+      "well-lead",
+      "aux_frost_sink",
+      "vault-1/mob0",
+      "移井"
+     ],
+     "physicalEdges": [
+      [
+       27,
+       [
+        "KeyJ"
+       ]
+      ],
+      [
+       28,
+       []
+      ],
+      [
+       44,
+       [
+        "KeyD",
+        "Digit3"
+       ]
+      ],
+      [
+       45,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 4,
+     "config": {
+      "pre": 24,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 32,
+     "fire": 41,
+     "link": [
+      45,
+      0.733333333333334,
+      "well-lead",
+      "aux_frost_sink",
+      "vault-1/mob0",
+      "移井"
+     ],
+     "physicalEdges": [
+      [
+       28,
+       [
+        "KeyJ"
+       ]
+      ],
+      [
+       29,
+       []
+      ],
+      [
+       45,
+       [
+        "KeyD",
+        "Digit3"
+       ]
+      ],
+      [
+       46,
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "role": "paladin",
+   "scene": "gloam-vault",
+   "room": "vault-1",
+   "seed": 3111278296,
+   "origin": "from-town/paladin.json",
+   "originSHA": "3a8b7f3e0c3d749d360c55c0dbea555868076eb052c0173923812b634eba9392",
+   "expected": "cross-brand",
+   "target": "paladin_cross",
+   "config": {
+    "pre": 24,
+    "forward": 24,
+    "delay": 45,
+    "lag": 9,
+    "y": 0
+   },
+   "offset": 0,
+   "firstReady": 82,
+   "ready": {
+    "time": 1.2833333333333337,
+    "x": 251.52234400935947,
+    "y": 445,
+    "dir": 1,
+    "pose": "cast",
+    "hp": 235,
+    "energy": [
+     110,
+     0
+    ],
+    "follow": {
+     "name": "旗印裁线",
+     "remaining": 1.5,
+     "skill": "paladin_cross",
+     "direction": "right"
+    },
+    "act": "paladin_fall",
+    "ability": null,
+    "hudIds": null
+   },
+   "preview": [
+    [
+     82,
+     "旗印裁线",
+     1.5
+    ],
+    [
+     83,
+     "旗印裁线",
+     1.5
+    ],
+    [
+     84,
+     "旗印裁线",
+     1.5
+    ],
+    [
+     85,
+     "旗印裁线",
+     1.4833333333333334
+    ],
+    [
+     86,
+     "旗印裁线",
+     1.4666666666666668
+    ],
+    [
+     87,
+     "旗印裁线",
+     1.4500000000000002
+    ],
+    [
+     88,
+     "旗印裁线",
+     1.4333333333333336
+    ],
+    [
+     89,
+     "旗印裁线",
+     1.416666666666667
+    ]
+   ],
+   "attempts": 1,
+   "fireFrame": 91,
+   "link": [
+    91,
+    1.4166666666666665,
+    "cross-brand",
+    "paladin_cross",
+    "vault-1/mob0",
+    "旗印裁线"
+   ],
+   "edges": [
+    [
+     0,
+     [
+      "KeyD"
+     ]
+    ],
+    [
+     24,
+     [
+      "Digit3"
+     ]
+    ],
+    [
+     25,
+     []
+    ],
+    [
+     69,
+     [
+      "Digit1"
+     ]
+    ],
+    [
+     70,
+     []
+    ],
+    [
+     91,
+     [
+      "KeyD",
+      "Digit2"
+     ]
+    ],
+    [
+     92,
+     []
+    ]
+   ],
+   "terminal": {
+    "time": 1.649999999999999,
+    "x": 252.8828216034962,
+    "y": 445,
+    "dir": 1,
+    "pose": "cast",
+    "hp": 235,
+    "energy": [
+     109,
+     0
+    ],
+    "follow": null,
+    "act": "paladin_cross",
+    "ability": null,
+    "hudIds": null
+   },
+   "eventTail": [
+    [
+     69,
+     "action",
+     "cast",
+     "start",
+     "paladin_fall",
+     null,
+     null
+    ],
+    [
+     81,
+     "hit",
+     null,
+     null,
+     "paladin_fall",
+     "vault-1/mob0",
+     67
+    ],
+    [
+     81,
+     "hit",
+     null,
+     null,
+     "paladin_fall",
+     "vault-1/reserve0-0",
+     50
+    ],
+    [
+     81,
+     "hit",
+     null,
+     null,
+     "paladin_fall",
+     "vault-1/reserve0-3",
+     50
+    ],
+    [
+     81,
+     "hit",
+     null,
+     null,
+     "paladin_fall",
+     "vault-1/reserve0-1",
+     57
+    ],
+    [
+     81,
+     "hit",
+     null,
+     null,
+     "paladin_fall",
+     "vault-1/reserve0-4",
+     57
+    ],
+    [
+     91,
+     "action",
+     "cast",
+     "start",
+     "paladin_cross",
+     null,
+     null
+    ],
+    [
+     91,
+     "action",
+     "cross-brand",
+     "class-link",
+     "paladin_cross",
+     "vault-1/mob0",
+     null
+    ],
+    [
+     105,
+     "hit",
+     null,
+     null,
+     "paladin_cross",
+     "vault-1/mob0",
+     6
+    ],
+    [
+     105,
+     "hit",
+     null,
+     null,
+     "paladin_cross",
+     "vault-1/reserve0-6",
+     43
+    ],
+    [
+     105,
+     "hit",
+     null,
+     null,
+     "paladin_cross",
+     "vault-1/mob1",
+     6
+    ],
+    [
+     105,
+     "hit",
+     null,
+     null,
+     "paladin_cross",
+     "vault-1/mob2",
+     35
+    ],
+    [
+     105,
+     "hit",
+     null,
+     null,
+     "paladin_cross",
+     "vault-1/reserve0-5",
+     36
+    ]
+   ],
+   "candidatesTried": 13,
+   "offsets": [
+    {
+     "offset": 0,
+     "config": {
+      "pre": 24,
+      "forward": 24,
+      "delay": 45,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 82,
+     "fire": 91,
+     "link": [
+      91,
+      1.4166666666666665,
+      "cross-brand",
+      "paladin_cross",
+      "vault-1/mob0",
+      "旗印裁线"
+     ],
+     "physicalEdges": [
+      [
+       0,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       24,
+       [
+        "Digit3"
+       ]
+      ],
+      [
+       25,
+       []
+      ],
+      [
+       69,
+       [
+        "Digit1"
+       ]
+      ],
+      [
+       70,
+       []
+      ],
+      [
+       91,
+       [
+        "KeyD",
+        "Digit2"
+       ]
+      ],
+      [
+       92,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 1,
+     "config": {
+      "pre": 24,
+      "forward": 24,
+      "delay": 45,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 82,
+     "fire": 91,
+     "link": [
+      92,
+      1.4333333333333331,
+      "cross-brand",
+      "paladin_cross",
+      "vault-1/mob0",
+      "旗印裁线"
+     ],
+     "physicalEdges": [
+      [
+       1,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       25,
+       [
+        "Digit3"
+       ]
+      ],
+      [
+       26,
+       []
+      ],
+      [
+       70,
+       [
+        "Digit1"
+       ]
+      ],
+      [
+       71,
+       []
+      ],
+      [
+       92,
+       [
+        "KeyD",
+        "Digit2"
+       ]
+      ],
+      [
+       93,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 2,
+     "config": {
+      "pre": 24,
+      "forward": 24,
+      "delay": 45,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 82,
+     "fire": 91,
+     "link": [
+      93,
+      1.4499999999999997,
+      "cross-brand",
+      "paladin_cross",
+      "vault-1/mob0",
+      "旗印裁线"
+     ],
+     "physicalEdges": [
+      [
+       2,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       26,
+       [
+        "Digit3"
+       ]
+      ],
+      [
+       27,
+       []
+      ],
+      [
+       71,
+       [
+        "Digit1"
+       ]
+      ],
+      [
+       72,
+       []
+      ],
+      [
+       93,
+       [
+        "KeyD",
+        "Digit2"
+       ]
+      ],
+      [
+       94,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 3,
+     "config": {
+      "pre": 24,
+      "forward": 24,
+      "delay": 45,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 82,
+     "fire": 91,
+     "link": [
+      94,
+      1.4666666666666663,
+      "cross-brand",
+      "paladin_cross",
+      "vault-1/mob0",
+      "旗印裁线"
+     ],
+     "physicalEdges": [
+      [
+       3,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       27,
+       [
+        "Digit3"
+       ]
+      ],
+      [
+       28,
+       []
+      ],
+      [
+       72,
+       [
+        "Digit1"
+       ]
+      ],
+      [
+       73,
+       []
+      ],
+      [
+       94,
+       [
+        "KeyD",
+        "Digit2"
+       ]
+      ],
+      [
+       95,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 4,
+     "config": {
+      "pre": 24,
+      "forward": 24,
+      "delay": 58,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 95,
+     "fire": 104,
+     "link": [
+      108,
+      1.6999999999999988,
+      "cross-brand",
+      "paladin_cross",
+      "vault-1/mob0",
+      "旗印裁线"
+     ],
+     "physicalEdges": [
+      [
+       4,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       28,
+       [
+        "Digit3"
+       ]
+      ],
+      [
+       29,
+       []
+      ],
+      [
+       86,
+       [
+        "Digit1"
+       ]
+      ],
+      [
+       87,
+       []
+      ],
+      [
+       108,
+       [
+        "KeyD",
+        "Digit2"
+       ]
+      ],
+      [
+       109,
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "role": "assassin",
+   "scene": "gloam-vault",
+   "room": "vault-1",
+   "seed": 3111278296,
+   "origin": "from-town/assassin.json",
+   "originSHA": "2c550c3180303f1808f262ba961dc96203c4ab5e7f32c36938aee6d0302604ab",
+   "expected": "turn-fan",
+   "target": "assassin_fan",
+   "config": {
+    "pre": 24,
+    "forward": 24,
+    "delay": 40,
+    "lag": 9,
+    "y": 0
+   },
+   "offset": 0,
+   "firstReady": 82,
+   "ready": {
+    "time": 1.3000000000000003,
+    "x": 503.03200000000004,
+    "y": 448.03116432804336,
+    "dir": 1,
+    "pose": "idle",
+    "hp": 189,
+    "energy": [
+     110,
+     0
+    ],
+    "follow": {
+     "name": "回身飞锋",
+     "remaining": 0.6833333333333331,
+     "skill": "assassin_fan"
+    },
+    "act": null,
+    "ability": null,
+    "hudIds": null
+   },
+   "preview": [
+    [
+     82,
+     "回身飞锋",
+     0.6833333333333331
+    ],
+    [
+     83,
+     "回身飞锋",
+     0.6666666666666665
+    ],
+    [
+     84,
+     "回身飞锋",
+     0.6499999999999999
+    ],
+    [
+     85,
+     "回身飞锋",
+     0.6333333333333333
+    ],
+    [
+     86,
+     "回身飞锋",
+     0.6166666666666667
+    ],
+    [
+     87,
+     "回身飞锋",
+     0.6000000000000001
+    ],
+    [
+     88,
+     "回身飞锋",
+     0.5833333333333335
+    ],
+    [
+     89,
+     "回身飞锋",
+     0.5666666666666669
+    ]
+   ],
+   "attempts": 1,
+   "fireFrame": 91,
+   "link": [
+    91,
+    1.4666666666666663,
+    "turn-fan",
+    "assassin_fan",
+    "vault-1/mob0",
+    "回身飞锋"
+   ],
+   "edges": [
+    [
+     0,
+     [
+      "KeyD"
+     ]
+    ],
+    [
+     24,
+     [
+      "Digit1"
+     ]
+    ],
+    [
+     25,
+     []
+    ],
+    [
+     91,
+     [
+      "Digit2"
+     ]
+    ],
+    [
+     92,
+     []
+    ]
+   ],
+   "terminal": {
+    "time": 1.6666666666666656,
+    "x": 503.03200000000004,
+    "y": 448.03116432804336,
+    "dir": -1,
+    "pose": "cast",
+    "hp": 189,
+    "energy": [
+     99,
+     0
+    ],
+    "follow": null,
+    "act": "assassin_fan",
+    "ability": null,
+    "hudIds": null
+   },
+   "eventTail": [
+    [
+     24,
+     "action",
+     "cast",
+     "start",
+     "assassin_flurry",
+     null,
+     null
+    ],
+    [
+     28,
+     "hit",
+     null,
+     null,
+     "assassin_flurry",
+     "vault-1/mob0",
+     16
+    ],
+    [
+     37,
+     "hit",
+     null,
+     null,
+     "assassin_flurry",
+     "vault-1/mob1",
+     2
+    ],
+    [
+     42,
+     "hit",
+     null,
+     null,
+     "assassin_flurry",
+     "vault-1/mob1",
+     3
+    ],
+    [
+     91,
+     "action",
+     "cast",
+     "start",
+     "assassin_fan",
+     null,
+     null
+    ],
+    [
+     91,
+     "action",
+     "turn-fan",
+     "class-link",
+     "assassin_fan",
+     "vault-1/mob0",
+     null
+    ],
+    [
+     100,
+     "hit",
+     null,
+     null,
+     "assassin_fan",
+     "vault-1/mob0",
+     8
+    ],
+    [
+     100,
+     "hit",
+     null,
+     null,
+     "assassin_fan",
+     "vault-1/mob0",
+     8
+    ],
+    [
+     100,
+     "hit",
+     null,
+     null,
+     "assassin_fan",
+     "vault-1/mob0",
+     8
+    ],
+    [
+     100,
+     "hit",
+     null,
+     null,
+     "assassin_fan",
+     "vault-1/mob0",
+     8
+    ],
+    [
+     104,
+     "hit",
+     null,
+     null,
+     "assassin_fan",
+     "vault-1/mob0",
+     8
+    ],
+    [
+     106,
+     "hit",
+     null,
+     null,
+     "assassin_fan",
+     "vault-1/reserve0-0",
+     8
+    ]
+   ],
+   "candidatesTried": 4,
+   "offsets": [
+    {
+     "offset": 0,
+     "config": {
+      "pre": 24,
+      "forward": 24,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 82,
+     "fire": 91,
+     "link": [
+      91,
+      1.4666666666666663,
+      "turn-fan",
+      "assassin_fan",
+      "vault-1/mob0",
+      "回身飞锋"
+     ],
+     "physicalEdges": [
+      [
+       0,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       24,
+       [
+        "Digit1"
+       ]
+      ],
+      [
+       25,
+       []
+      ],
+      [
+       91,
+       [
+        "Digit2"
+       ]
+      ],
+      [
+       92,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 1,
+     "config": {
+      "pre": 24,
+      "forward": 24,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 82,
+     "fire": 91,
+     "link": [
+      92,
+      1.483333333333333,
+      "turn-fan",
+      "assassin_fan",
+      "vault-1/mob0",
+      "回身飞锋"
+     ],
+     "physicalEdges": [
+      [
+       1,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       25,
+       [
+        "Digit1"
+       ]
+      ],
+      [
+       26,
+       []
+      ],
+      [
+       92,
+       [
+        "Digit2"
+       ]
+      ],
+      [
+       93,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 2,
+     "config": {
+      "pre": 24,
+      "forward": 24,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 82,
+     "fire": 91,
+     "link": [
+      93,
+      1.4999999999999996,
+      "turn-fan",
+      "assassin_fan",
+      "vault-1/mob0",
+      "回身飞锋"
+     ],
+     "physicalEdges": [
+      [
+       2,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       26,
+       [
+        "Digit1"
+       ]
+      ],
+      [
+       27,
+       []
+      ],
+      [
+       93,
+       [
+        "Digit2"
+       ]
+      ],
+      [
+       94,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 3,
+     "config": {
+      "pre": 24,
+      "forward": 24,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 82,
+     "fire": 91,
+     "link": [
+      94,
+      1.5166666666666662,
+      "turn-fan",
+      "assassin_fan",
+      "vault-1/mob0",
+      "回身飞锋"
+     ],
+     "physicalEdges": [
+      [
+       3,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       27,
+       [
+        "Digit1"
+       ]
+      ],
+      [
+       28,
+       []
+      ],
+      [
+       94,
+       [
+        "Digit2"
+       ]
+      ],
+      [
+       95,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 4,
+     "config": {
+      "pre": 24,
+      "forward": 24,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 82,
+     "fire": 91,
+     "link": [
+      95,
+      1.5333333333333328,
+      "turn-fan",
+      "assassin_fan",
+      "vault-1/mob0",
+      "回身飞锋"
+     ],
+     "physicalEdges": [
+      [
+       4,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       28,
+       [
+        "Digit1"
+       ]
+      ],
+      [
+       29,
+       []
+      ],
+      [
+       95,
+       [
+        "Digit2"
+       ]
+      ],
+      [
+       96,
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "role": "guardian",
+   "scene": "gloam-vault",
+   "room": "vault-1",
+   "seed": 3111278296,
+   "origin": "from-town/guardian.json",
+   "originSHA": "5a3416338f038e53ce1ae8e8127c80a7531110775395f3d354d075ee56484967",
+   "expected": "counter-disc",
+   "target": "guardian_boomerang",
+   "config": {
+    "pre": 60,
+    "forward": 0,
+    "delay": 40,
+    "lag": 9,
+    "y": 0
+   },
+   "offset": 0,
+   "firstReady": 104,
+   "ready": {
+    "time": 1.3333333333333335,
+    "x": 176,
+    "y": 445,
+    "dir": 1,
+    "pose": "idle",
+    "hp": 279,
+    "energy": [
+     110,
+     0
+    ],
+    "follow": {
+     "name": "逆击追盾",
+     "remaining": 0.9666666666666672,
+     "skill": "guardian_boomerang",
+     "direction": "right"
+    },
+    "act": null,
+    "ability": null,
+    "hudIds": null
+   },
+   "preview": [
+    [
+     104,
+     "逆击追盾",
+     0.9666666666666672
+    ],
+    [
+     105,
+     "逆击追盾",
+     0.9500000000000006
+    ],
+    [
+     106,
+     "逆击追盾",
+     0.933333333333334
+    ],
+    [
+     107,
+     "逆击追盾",
+     0.9166666666666674
+    ],
+    [
+     108,
+     "逆击追盾",
+     0.9000000000000008
+    ],
+    [
+     109,
+     "逆击追盾",
+     0.8833333333333342
+    ],
+    [
+     110,
+     "逆击追盾",
+     0.8666666666666676
+    ],
+    [
+     111,
+     "逆击追盾",
+     0.850000000000001
+    ]
+   ],
+   "attempts": 1,
+   "fireFrame": 113,
+   "link": [
+    113,
+    1.4999999999999996,
+    "counter-disc",
+    "guardian_boomerang",
+    "vault-1/mob0",
+    "逆击追盾"
+   ],
+   "edges": [
+    [
+     60,
+     [
+      "Digit1"
+     ]
+    ],
+    [
+     61,
+     []
+    ],
+    [
+     113,
+     [
+      "KeyD",
+      "Digit2"
+     ]
+    ],
+    [
+     114,
+     []
+    ]
+   ],
+   "terminal": {
+    "time": 1.7499999999999987,
+    "x": 177.44913,
+    "y": 445,
+    "dir": 1,
+    "pose": "cast",
+    "hp": 279,
+    "energy": [
+     109,
+     0
+    ],
+    "follow": null,
+    "act": "guardian_boomerang",
+    "ability": null,
+    "hudIds": null
+   },
+   "eventTail": [
+    [
+     60,
+     "action",
+     "cast",
+     "start",
+     "guardian_reflect",
+     null,
+     null
+    ],
+    [
+     65,
+     "hit",
+     null,
+     null,
+     "guardian_reflect",
+     "vault-1/mob0",
+     57
+    ],
+    [
+     113,
+     "action",
+     "cast",
+     "start",
+     "guardian_boomerang",
+     null,
+     null
+    ],
+    [
+     113,
+     "action",
+     "counter-disc",
+     "class-link",
+     "guardian_boomerang",
+     "vault-1/mob0",
+     null
+    ],
+    [
+     128,
+     "hit",
+     null,
+     null,
+     "guardian_boomerang",
+     "vault-1/mob0",
+     16
+    ]
+   ],
+   "candidatesTried": 1,
+   "offsets": [
+    {
+     "offset": 0,
+     "config": {
+      "pre": 60,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 104,
+     "fire": 113,
+     "link": [
+      113,
+      1.4999999999999996,
+      "counter-disc",
+      "guardian_boomerang",
+      "vault-1/mob0",
+      "逆击追盾"
+     ],
+     "physicalEdges": [
+      [
+       60,
+       [
+        "Digit1"
+       ]
+      ],
+      [
+       61,
+       []
+      ],
+      [
+       113,
+       [
+        "KeyD",
+        "Digit2"
+       ]
+      ],
+      [
+       114,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 1,
+     "config": {
+      "pre": 60,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 103,
+     "fire": 112,
+     "link": [
+      113,
+      1.4999999999999996,
+      "counter-disc",
+      "guardian_boomerang",
+      "vault-1/mob0",
+      "逆击追盾"
+     ],
+     "physicalEdges": [
+      [
+       61,
+       [
+        "Digit1"
+       ]
+      ],
+      [
+       62,
+       []
+      ],
+      [
+       113,
+       [
+        "KeyD",
+        "Digit2"
+       ]
+      ],
+      [
+       114,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 2,
+     "config": {
+      "pre": 60,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 20
+     },
+     "firstReady": 109,
+     "fire": 118,
+     "link": [
+      120,
+      1.6166666666666658,
+      "counter-disc",
+      "guardian_boomerang",
+      "vault-1/mob0",
+      "逆击追盾"
+     ],
+     "physicalEdges": [
+      [
+       2,
+       [
+        "KeyS"
+       ]
+      ],
+      [
+       22,
+       []
+      ],
+      [
+       62,
+       [
+        "Digit1"
+       ]
+      ],
+      [
+       63,
+       []
+      ],
+      [
+       120,
+       [
+        "KeyD",
+        "Digit2"
+       ]
+      ],
+      [
+       121,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 3,
+     "config": {
+      "pre": 60,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 20
+     },
+     "firstReady": 106,
+     "fire": 115,
+     "link": [
+      118,
+      1.5833333333333326,
+      "counter-disc",
+      "guardian_boomerang",
+      "vault-1/mob0",
+      "逆击追盾"
+     ],
+     "physicalEdges": [
+      [
+       3,
+       [
+        "KeyS"
+       ]
+      ],
+      [
+       23,
+       []
+      ],
+      [
+       63,
+       [
+        "Digit1"
+       ]
+      ],
+      [
+       64,
+       []
+      ],
+      [
+       118,
+       [
+        "KeyD",
+        "Digit2"
+       ]
+      ],
+      [
+       119,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 4,
+     "config": {
+      "pre": 60,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 20
+     },
+     "firstReady": 106,
+     "fire": 115,
+     "link": [
+      119,
+      1.5999999999999992,
+      "counter-disc",
+      "guardian_boomerang",
+      "vault-1/mob0",
+      "逆击追盾"
+     ],
+     "physicalEdges": [
+      [
+       4,
+       [
+        "KeyS"
+       ]
+      ],
+      [
+       24,
+       []
+      ],
+      [
+       64,
+       [
+        "Digit1"
+       ]
+      ],
+      [
+       65,
+       []
+      ],
+      [
+       119,
+       [
+        "KeyD",
+        "Digit2"
+       ]
+      ],
+      [
+       120,
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "role": "priest",
+   "scene": "gloam-vault",
+   "room": "vault-1",
+   "seed": 3111278296,
+   "origin": "from-town/priest.json",
+   "originSHA": "42273fe77d61346d8405ed8cca83280a45804c10a59268c9491099b88ac2c55a",
+   "expected": "chain-anvil",
+   "target": "priest_quake",
+   "config": {
+    "pre": 24,
+    "forward": 0,
+    "delay": 40,
+    "lag": 9,
+    "y": 0
+   },
+   "offset": 0,
+   "firstReady": 35,
+   "ready": {
+    "time": 0.5833333333333335,
+    "x": 176,
+    "y": 445,
+    "dir": 1,
+    "pose": "cast",
+    "hp": 262,
+    "energy": [
+     99,
+     0
+    ],
+    "follow": {
+     "name": "落链钉砧",
+     "remaining": 1.5,
+     "skill": "priest_quake",
+     "direction": "right"
+    },
+    "act": "priest_hook",
+    "ability": null,
+    "hudIds": null
+   },
+   "preview": [
+    [
+     35,
+     "落链钉砧",
+     1.5
+    ],
+    [
+     36,
+     "落链钉砧",
+     1.5
+    ],
+    [
+     37,
+     "落链钉砧",
+     1.5
+    ],
+    [
+     38,
+     "落链钉砧",
+     1.4833333333333334
+    ],
+    [
+     39,
+     "落链钉砧",
+     1.4666666666666666
+    ],
+    [
+     40,
+     "落链钉砧",
+     1.4499999999999997
+    ],
+    [
+     41,
+     "落链钉砧",
+     1.4333333333333331
+    ],
+    [
+     42,
+     "落链钉砧",
+     1.4166666666666665
+    ]
+   ],
+   "attempts": 1,
+   "fireFrame": 44,
+   "link": [
+    44,
+    0.7166666666666672,
+    "chain-anvil",
+    "priest_quake",
+    "vault-1/mob0",
+    "落链钉砧"
+   ],
+   "edges": [
+    [
+     24,
+     [
+      "KeyI"
+     ]
+    ],
+    [
+     25,
+     []
+    ],
+    [
+     44,
+     [
+      "KeyD",
+      "KeyU"
+     ]
+    ],
+    [
+     45,
+     []
+    ]
+   ],
+   "terminal": {
+    "time": 0.9333333333333346,
+    "x": 192.6153659714794,
+    "y": 445,
+    "dir": 1,
+    "pose": "cast",
+    "hp": 262,
+    "energy": [
+     98.8,
+     0
+    ],
+    "follow": {
+     "name": "裂殿·怒锤二砸",
+     "skill": "priest_quake",
+     "remaining": 0.68,
+     "free": true
+    },
+    "act": "priest_quake",
+    "ability": null,
+    "hudIds": null
+   },
+   "eventTail": [
+    [
+     24,
+     "action",
+     "cast",
+     "start",
+     "priest_hook",
+     null,
+     null
+    ],
+    [
+     34,
+     "hit",
+     null,
+     null,
+     "priest_hook",
+     "vault-1/mob0",
+     34
+    ],
+    [
+     44,
+     "action",
+     "cast",
+     "start",
+     "priest_quake",
+     null,
+     null
+    ],
+    [
+     44,
+     "action",
+     "chain-anvil",
+     "class-link",
+     "priest_quake",
+     "vault-1/mob0",
+     null
+    ],
+    [
+     52,
+     "hit",
+     null,
+     null,
+     "priest_hook",
+     "vault-1/mob1",
+     5
+    ],
+    [
+     58,
+     "hit",
+     null,
+     null,
+     "priest_quake",
+     "vault-1/mob0",
+     39
+    ]
+   ],
+   "candidatesTried": 1,
+   "offsets": [
+    {
+     "offset": 0,
+     "config": {
+      "pre": 24,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 35,
+     "fire": 44,
+     "link": [
+      44,
+      0.7166666666666672,
+      "chain-anvil",
+      "priest_quake",
+      "vault-1/mob0",
+      "落链钉砧"
+     ],
+     "physicalEdges": [
+      [
+       24,
+       [
+        "KeyI"
+       ]
+      ],
+      [
+       25,
+       []
+      ],
+      [
+       44,
+       [
+        "KeyD",
+        "KeyU"
+       ]
+      ],
+      [
+       45,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 1,
+     "config": {
+      "pre": 24,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 35,
+     "fire": 44,
+     "link": [
+      45,
+      0.733333333333334,
+      "chain-anvil",
+      "priest_quake",
+      "vault-1/mob0",
+      "落链钉砧"
+     ],
+     "physicalEdges": [
+      [
+       25,
+       [
+        "KeyI"
+       ]
+      ],
+      [
+       26,
+       []
+      ],
+      [
+       45,
+       [
+        "KeyD",
+        "KeyU"
+       ]
+      ],
+      [
+       46,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 2,
+     "config": {
+      "pre": 24,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 35,
+     "fire": 44,
+     "link": [
+      46,
+      0.7500000000000007,
+      "chain-anvil",
+      "priest_quake",
+      "vault-1/mob0",
+      "落链钉砧"
+     ],
+     "physicalEdges": [
+      [
+       26,
+       [
+        "KeyI"
+       ]
+      ],
+      [
+       27,
+       []
+      ],
+      [
+       46,
+       [
+        "KeyD",
+        "KeyU"
+       ]
+      ],
+      [
+       47,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 3,
+     "config": {
+      "pre": 24,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 35,
+     "fire": 44,
+     "link": [
+      47,
+      0.7666666666666674,
+      "chain-anvil",
+      "priest_quake",
+      "vault-1/mob0",
+      "落链钉砧"
+     ],
+     "physicalEdges": [
+      [
+       27,
+       [
+        "KeyI"
+       ]
+      ],
+      [
+       28,
+       []
+      ],
+      [
+       47,
+       [
+        "KeyD",
+        "KeyU"
+       ]
+      ],
+      [
+       48,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 4,
+     "config": {
+      "pre": 24,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 35,
+     "fire": 44,
+     "link": [
+      48,
+      0.7833333333333341,
+      "chain-anvil",
+      "priest_quake",
+      "vault-1/mob0",
+      "落链钉砧"
+     ],
+     "physicalEdges": [
+      [
+       28,
+       [
+        "KeyI"
+       ]
+      ],
+      [
+       29,
+       []
+      ],
+      [
+       48,
+       [
+        "KeyD",
+        "KeyU"
+       ]
+      ],
+      [
+       49,
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "role": "elementalist",
+   "scene": "gloam-vault",
+   "room": "vault-1",
+   "seed": 3111278296,
+   "origin": "from-town/elementalist.json",
+   "originSHA": "0a6a4e5e8bd6d6f57d75c9c1092ad45bac36700622837597160920aacf560a81",
+   "expected": "frost-arc",
+   "target": "elementalist_blink",
+   "config": {
+    "pre": 24,
+    "forward": 0,
+    "delay": 40,
+    "lag": 9,
+    "y": 0
+   },
+   "offset": 0,
+   "firstReady": 36,
+   "ready": {
+    "time": 0.6000000000000002,
+    "x": 176,
+    "y": 445,
+    "dir": 1,
+    "pose": "cast",
+    "hp": 202,
+    "energy": [
+     110,
+     90
+    ],
+    "follow": {
+     "name": "沿霜迁步",
+     "remaining": 1.5,
+     "skill": "elementalist_blink",
+     "direction": "right"
+    },
+    "act": "elementalist_lance",
+    "ability": null,
+    "hudIds": null
+   },
+   "preview": [
+    [
+     36,
+     "沿霜迁步",
+     1.5
+    ],
+    [
+     37,
+     "沿霜迁步",
+     1.5
+    ],
+    [
+     38,
+     "沿霜迁步",
+     1.5
+    ],
+    [
+     39,
+     "沿霜迁步",
+     1.4833333333333332
+    ],
+    [
+     40,
+     "沿霜迁步",
+     1.4666666666666663
+    ],
+    [
+     41,
+     "沿霜迁步",
+     1.4499999999999997
+    ],
+    [
+     42,
+     "沿霜迁步",
+     1.4333333333333331
+    ],
+    [
+     43,
+     "沿霜迁步",
+     1.4166666666666663
+    ]
+   ],
+   "attempts": 1,
+   "fireFrame": 45,
+   "link": [
+    45,
+    0.733333333333334,
+    "frost-arc",
+    "elementalist_blink",
+    "vault-1/mob0",
+    "沿霜迁步"
+   ],
+   "edges": [
+    [
+     24,
+     [
+      "Digit2"
+     ]
+    ],
+    [
+     25,
+     []
+    ],
+    [
+     45,
+     [
+      "KeyD",
+      "Digit3"
+     ]
+    ],
+    [
+     46,
+     []
+    ]
+   ],
+   "terminal": {
+    "time": 0.9500000000000013,
+    "x": 265.920731156839,
+    "y": 445.35779227767665,
+    "dir": 1,
+    "pose": "cast",
+    "hp": 202,
+    "energy": [
+     110,
+     89.14999999999998
+    ],
+    "follow": null,
+    "act": "elementalist_blink",
+    "ability": null,
+    "hudIds": null
+   },
+   "eventTail": [
+    [
+     24,
+     "action",
+     "cast",
+     "start",
+     "elementalist_lance",
+     null,
+     null
+    ],
+    [
+     35,
+     "hit",
+     null,
+     null,
+     "elementalist_lance",
+     "vault-1/mob0",
+     63
+    ],
+    [
+     45,
+     "action",
+     "cast",
+     "start",
+     "elementalist_blink",
+     null,
+     null
+    ],
+    [
+     45,
+     "action",
+     "frost-arc",
+     "class-link",
+     "elementalist_blink",
+     "vault-1/mob0",
+     null
+    ],
+    [
+     48,
+     "hit",
+     null,
+     null,
+     "elementalist_blink",
+     "vault-1/mob0",
+     10
+    ],
+    [
+     48,
+     "hit",
+     null,
+     null,
+     "elementalist_blink",
+     "vault-1/reserve0-0",
+     37
+    ],
+    [
+     48,
+     "hit",
+     null,
+     null,
+     "elementalist_blink",
+     "vault-1/reserve0-3",
+     37
+    ],
+    [
+     55,
+     "hit",
+     null,
+     null,
+     "elementalist_lance",
+     "vault-1/mob1",
+     8
+    ]
+   ],
+   "candidatesTried": 1,
+   "offsets": [
+    {
+     "offset": 0,
+     "config": {
+      "pre": 24,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 36,
+     "fire": 45,
+     "link": [
+      45,
+      0.733333333333334,
+      "frost-arc",
+      "elementalist_blink",
+      "vault-1/mob0",
+      "沿霜迁步"
+     ],
+     "physicalEdges": [
+      [
+       24,
+       [
+        "Digit2"
+       ]
+      ],
+      [
+       25,
+       []
+      ],
+      [
+       45,
+       [
+        "KeyD",
+        "Digit3"
+       ]
+      ],
+      [
+       46,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 1,
+     "config": {
+      "pre": 24,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 36,
+     "fire": 45,
+     "link": [
+      46,
+      0.7500000000000007,
+      "frost-arc",
+      "elementalist_blink",
+      "vault-1/mob0",
+      "沿霜迁步"
+     ],
+     "physicalEdges": [
+      [
+       25,
+       [
+        "Digit2"
+       ]
+      ],
+      [
+       26,
+       []
+      ],
+      [
+       46,
+       [
+        "KeyD",
+        "Digit3"
+       ]
+      ],
+      [
+       47,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 2,
+     "config": {
+      "pre": 24,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 36,
+     "fire": 45,
+     "link": [
+      47,
+      0.7666666666666674,
+      "frost-arc",
+      "elementalist_blink",
+      "vault-1/mob0",
+      "沿霜迁步"
+     ],
+     "physicalEdges": [
+      [
+       26,
+       [
+        "Digit2"
+       ]
+      ],
+      [
+       27,
+       []
+      ],
+      [
+       47,
+       [
+        "KeyD",
+        "Digit3"
+       ]
+      ],
+      [
+       48,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 3,
+     "config": {
+      "pre": 24,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 36,
+     "fire": 45,
+     "link": [
+      48,
+      0.7833333333333341,
+      "frost-arc",
+      "elementalist_blink",
+      "vault-1/mob0",
+      "沿霜迁步"
+     ],
+     "physicalEdges": [
+      [
+       27,
+       [
+        "Digit2"
+       ]
+      ],
+      [
+       28,
+       []
+      ],
+      [
+       48,
+       [
+        "KeyD",
+        "Digit3"
+       ]
+      ],
+      [
+       49,
+       []
+      ]
+     ]
+    },
+    {
+     "offset": 4,
+     "config": {
+      "pre": 24,
+      "forward": 0,
+      "delay": 40,
+      "lag": 9,
+      "y": 0
+     },
+     "firstReady": 36,
+     "fire": 45,
+     "link": [
+      49,
+      0.8000000000000008,
+      "frost-arc",
+      "elementalist_blink",
+      "vault-1/mob0",
+      "沿霜迁步"
+     ],
+     "physicalEdges": [
+      [
+       28,
+       [
+        "Digit2"
+       ]
+      ],
+      [
+       29,
+       []
+      ],
+      [
+       49,
+       [
+        "KeyD",
+        "Digit3"
+       ]
+      ],
+      [
+       50,
+       []
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

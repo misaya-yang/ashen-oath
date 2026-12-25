@@ -1,0 +1,7640 @@
+{
+ "source": {
+  "src/game/combat/ClassFollows.ts": "4f8e89fd31411cc596c3e6df75728ac07dfed3a0981b3357f27bc664ee6f750b",
+  "src/game/combat/CombatSystem.ts": "3a153a79e25f5b29a38b04d34b979f59b3a0de6514aff67b38214d70da61e058",
+  "src/game/combat/bindings.ts": "82669a6b3f655970eb069507c8e2837eb3b144ce0d97473ab3e851e48d7f51cc",
+  "src/data/professions.ts": "13298dbc5a81761230a6feba963a661ab1d3ab486a30eb0a65c421b3b41ae122"
+ },
+ "script": "ec284beca1eddbc94550171f58f74a0bfe8dceadcd5fe2b9d4738989f36c10b5",
+ "slots": {
+  "swordsman": {
+   "source": "4333965cbf31e5c14d0fd7af209f74295ae6b377d3cd9a2ac5bc8ee96e119db8",
+   "before": {
+    "classId": "swordsman",
+    "job": null,
+    "level": 17,
+    "books": {
+     "swordsman": {
+      "points": 26,
+      "skills": {
+       "cinder_slash": 1,
+       "sky_break": 1,
+       "ashen_step": 1,
+       "reed_wave": 1,
+       "ember_hook": 1,
+       "swallow_blades": 1,
+       "swordsman_lesson_1": 1,
+       "swordsman_lesson_2": 1,
+       "swordsman_lesson_3": 1,
+       "swordsman_lesson_4": 1,
+       "swordsman_lesson_6": 1,
+       "swordsman_lesson_7": 1
+      },
+      "equipped": [
+       "cinder_slash",
+       "swordsman_lesson_2",
+       "ashen_step",
+       "reed_wave",
+       null
+      ],
+      "weapon": "pilgrim_sword",
+      "builds": [
+       [
+        "cinder_slash",
+        "sky_break",
+        "ashen_step",
+        "reed_wave",
+        null
+       ],
+       null,
+       [
+        "cinder_slash",
+        "swordsman_lesson_2",
+        "ashen_step",
+        "reed_wave",
+        null
+       ]
+      ]
+     },
+     "mage": {
+      "points": 34,
+      "skills": {
+       "cinder_bolt": 1,
+       "rime_bolt": 1,
+       "spark_chain": 1,
+       "rime_step": 1
+      },
+      "equipped": [
+       "cinder_bolt",
+       "rime_bolt",
+       "spark_chain",
+       "rime_step",
+       null
+      ],
+      "weapon": "pilgrim_staff",
+      "builds": [
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "skillPages": {
+     "swordsman": {
+      "slots": [
+       "swallow_blades",
+       "ember_hook",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "swordsman_lesson_3",
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       [
+        "swallow_blades",
+        "ember_hook",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       null,
+       [
+        "swallow_blades",
+        "ember_hook",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "swordsman_lesson_3",
+        null,
+        null,
+        null
+       ]
+      ]
+     }
+    },
+    "numberPins": {
+     "swordsman": [
+      null,
+      "swordsman_lesson_4",
+      null,
+      "swordsman_lesson_6"
+     ]
+    },
+    "earned": {
+     "clears": {
+      "rootcourt": 1,
+      "belltower": 1,
+      "tidalwell": 1,
+      "bonepass": 1,
+      "sunworks": 1
+     },
+     "claims": {
+      "settled:run-1": true,
+      "first:rootcourt": true,
+      "quest:q1": true,
+      "settled:run-2": true,
+      "first:belltower": true,
+      "quest:q2": true,
+      "settled:run-3": true,
+      "first:tidalwell": true,
+      "quest:q3": true,
+      "settled:run-4": true,
+      "first:bonepass": true,
+      "quest:q4": true,
+      "settled:run-5": true,
+      "first:sunworks": true,
+      "quest:q5": true
+     },
+     "inventory": {
+      "pilgrim_sword": 1,
+      "pilgrim_staff": 1,
+      "pilgrim_coat": 1,
+      "soot_token": 3,
+      "camp_clasp": 1,
+      "rootseal": 1,
+      "bell_chip": 4,
+      "tongue_wrap": 1,
+      "bellseal": 1,
+      "salt_bead": 4,
+      "ebb_mesh": 1,
+      "tideseal": 1,
+      "bone_pin": 4,
+      "southbound_ribbon": 1,
+      "boneseal": 1,
+      "sun_rivet": 4,
+      "foundry_coat": 1,
+      "sunseal": 1,
+      "black_foil": 3
+     },
+     "kills": 58,
+     "runes": 24732,
+     "flags": {}
+    },
+    "learned": {
+     "cinder_slash": 1,
+     "sky_break": 1,
+     "ashen_step": 1,
+     "reed_wave": 1,
+     "ember_hook": 1,
+     "swallow_blades": 1,
+     "swordsman_lesson_1": 1,
+     "swordsman_lesson_2": 1,
+     "swordsman_lesson_3": 1,
+     "swordsman_lesson_4": 1,
+     "swordsman_lesson_6": 1,
+     "swordsman_lesson_7": 1
+    },
+    "main": [
+     "cinder_slash",
+     "swordsman_lesson_2",
+     "ashen_step",
+     "reed_wave",
+     null
+    ],
+    "reserve": [
+     "swallow_blades",
+     "ember_hook",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "swordsman_lesson_3",
+     null,
+     null,
+     null
+    ],
+    "number": [
+     "sky_break",
+     "swordsman_lesson_4",
+     "swordsman_lesson_1"
+    ],
+    "free": "swordsman_lesson_6",
+    "signature": "swordsman_signature"
+   },
+   "persisted": {
+    "classId": "swordsman",
+    "job": null,
+    "level": 17,
+    "books": {
+     "swordsman": {
+      "points": 26,
+      "skills": {
+       "cinder_slash": 1,
+       "sky_break": 1,
+       "ashen_step": 1,
+       "reed_wave": 1,
+       "ember_hook": 1,
+       "swallow_blades": 1,
+       "swordsman_lesson_1": 1,
+       "swordsman_lesson_2": 1,
+       "swordsman_lesson_3": 1,
+       "swordsman_lesson_4": 1,
+       "swordsman_lesson_6": 1,
+       "swordsman_lesson_7": 1
+      },
+      "equipped": [
+       "cinder_slash",
+       "swordsman_lesson_2",
+       "ashen_step",
+       "reed_wave",
+       null
+      ],
+      "weapon": "pilgrim_sword",
+      "builds": [
+       [
+        "cinder_slash",
+        "sky_break",
+        "ashen_step",
+        "reed_wave",
+        null
+       ],
+       null,
+       [
+        "cinder_slash",
+        "swordsman_lesson_2",
+        "ashen_step",
+        "reed_wave",
+        null
+       ]
+      ]
+     },
+     "mage": {
+      "points": 34,
+      "skills": {
+       "cinder_bolt": 1,
+       "rime_bolt": 1,
+       "spark_chain": 1,
+       "rime_step": 1
+      },
+      "equipped": [
+       "cinder_bolt",
+       "rime_bolt",
+       "spark_chain",
+       "rime_step",
+       null
+      ],
+      "weapon": "pilgrim_staff",
+      "builds": [
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "skillPages": {
+     "swordsman": {
+      "slots": [
+       "swallow_blades",
+       "ember_hook",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "swordsman_lesson_3",
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       [
+        "swallow_blades",
+        "ember_hook",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       null,
+       [
+        "swallow_blades",
+        "ember_hook",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "swordsman_lesson_3",
+        null,
+        null,
+        null
+       ]
+      ]
+     }
+    },
+    "numberPins": {
+     "swordsman": [
+      null,
+      "swordsman_lesson_4",
+      null,
+      "swordsman_lesson_6"
+     ]
+    },
+    "earned": {
+     "clears": {
+      "rootcourt": 1,
+      "belltower": 1,
+      "tidalwell": 1,
+      "bonepass": 1,
+      "sunworks": 1
+     },
+     "claims": {
+      "settled:run-1": true,
+      "first:rootcourt": true,
+      "quest:q1": true,
+      "settled:run-2": true,
+      "first:belltower": true,
+      "quest:q2": true,
+      "settled:run-3": true,
+      "first:tidalwell": true,
+      "quest:q3": true,
+      "settled:run-4": true,
+      "first:bonepass": true,
+      "quest:q4": true,
+      "settled:run-5": true,
+      "first:sunworks": true,
+      "quest:q5": true
+     },
+     "inventory": {
+      "pilgrim_sword": 1,
+      "pilgrim_staff": 1,
+      "pilgrim_coat": 1,
+      "soot_token": 3,
+      "camp_clasp": 1,
+      "rootseal": 1,
+      "bell_chip": 4,
+      "tongue_wrap": 1,
+      "bellseal": 1,
+      "salt_bead": 4,
+      "ebb_mesh": 1,
+      "tideseal": 1,
+      "bone_pin": 4,
+      "southbound_ribbon": 1,
+      "boneseal": 1,
+      "sun_rivet": 4,
+      "foundry_coat": 1,
+      "sunseal": 1,
+      "black_foil": 3
+     },
+     "kills": 58,
+     "runes": 24732,
+     "flags": {}
+    },
+    "learned": {
+     "cinder_slash": 1,
+     "sky_break": 1,
+     "ashen_step": 1,
+     "reed_wave": 1,
+     "ember_hook": 1,
+     "swallow_blades": 1,
+     "swordsman_lesson_1": 1,
+     "swordsman_lesson_2": 1,
+     "swordsman_lesson_3": 1,
+     "swordsman_lesson_4": 1,
+     "swordsman_lesson_6": 1,
+     "swordsman_lesson_7": 1
+    },
+    "main": [
+     "cinder_slash",
+     "swordsman_lesson_2",
+     "ashen_step",
+     "reed_wave",
+     null
+    ],
+    "reserve": [
+     "swallow_blades",
+     "ember_hook",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "swordsman_lesson_3",
+     null,
+     null,
+     null
+    ],
+    "number": [
+     "sky_break",
+     "swordsman_lesson_4",
+     "swordsman_lesson_1"
+    ],
+    "free": "swordsman_lesson_6",
+    "signature": "swordsman_signature"
+   },
+   "physical": [
+    {
+     "key": "KeyI",
+     "page": 0,
+     "starts": [
+      "swordsman_lesson_2"
+     ],
+     "hits": [
+      [
+       0,
+       "swordsman_lesson_2",
+       "adversary",
+       59,
+       false
+      ]
+     ]
+    },
+    {
+     "key": "Digit2",
+     "page": 0,
+     "starts": [
+      "swordsman_lesson_4"
+     ],
+     "hits": [
+      [
+       20,
+       "swordsman_lesson_4",
+       "adversary",
+       206,
+       false
+      ]
+     ]
+    },
+    {
+     "key": "KeyY",
+     "page": 3,
+     "starts": [
+      "swordsman_lesson_6"
+     ],
+     "hits": [
+      [
+       8,
+       "swordsman_lesson_6",
+       "adversary",
+       86,
+       false
+      ]
+     ]
+    },
+    {
+     "key": "KeyU",
+     "page": 3,
+     "starts": [
+      "swordsman_lesson_3"
+     ],
+     "hits": [
+      [
+       11,
+       "swordsman_lesson_3",
+       "adversary",
+       123,
+       false
+      ]
+     ]
+    }
+   ]
+  },
+  "mage": {
+   "source": "54953f472e7fb8c74907fb567ac90c7f5e8498fe9503f6282b0794255198a0af",
+   "before": {
+    "classId": "mage",
+    "job": null,
+    "level": 17,
+    "books": {
+     "swordsman": {
+      "points": 32,
+      "skills": {
+       "cinder_slash": 1,
+       "sky_break": 1,
+       "ashen_step": 1,
+       "reed_wave": 1,
+       "ember_hook": 1,
+       "swallow_blades": 1
+      },
+      "equipped": [
+       "cinder_slash",
+       "sky_break",
+       "ashen_step",
+       "reed_wave",
+       null
+      ],
+      "weapon": "pilgrim_sword",
+      "builds": [
+       [
+        "cinder_slash",
+        "sky_break",
+        "ashen_step",
+        "reed_wave",
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "mage": {
+      "points": 28,
+      "skills": {
+       "cinder_bolt": 1,
+       "rime_bolt": 1,
+       "spark_chain": 1,
+       "rime_step": 1,
+       "mage_lesson_1": 1,
+       "mage_lesson_2": 1,
+       "mage_lesson_3": 1,
+       "mage_lesson_4": 1,
+       "mage_lesson_6": 1,
+       "mage_lesson_7": 1
+      },
+      "equipped": [
+       "cinder_bolt",
+       "mage_lesson_2",
+       "spark_chain",
+       "rime_step",
+       null
+      ],
+      "weapon": "pilgrim_staff",
+      "builds": [
+       null,
+       null,
+       [
+        "cinder_bolt",
+        "mage_lesson_2",
+        "spark_chain",
+        "rime_step",
+        null
+       ]
+      ]
+     }
+    },
+    "skillPages": {
+     "swordsman": {
+      "slots": [
+       "swallow_blades",
+       "ember_hook",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       [
+        "swallow_blades",
+        "ember_hook",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "mage": {
+      "slots": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "mage_lesson_3",
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       null,
+       null,
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "mage_lesson_3",
+        null,
+        null,
+        null
+       ]
+      ]
+     }
+    },
+    "numberPins": {
+     "mage": [
+      null,
+      "mage_lesson_4",
+      null,
+      "mage_lesson_6"
+     ]
+    },
+    "earned": {
+     "clears": {
+      "rootcourt": 1,
+      "belltower": 1,
+      "tidalwell": 1,
+      "bonepass": 1,
+      "sunworks": 1
+     },
+     "claims": {
+      "settled:run-1": true,
+      "first:rootcourt": true,
+      "quest:q1": true,
+      "settled:run-2": true,
+      "first:belltower": true,
+      "quest:q2": true,
+      "settled:run-3": true,
+      "first:tidalwell": true,
+      "quest:q3": true,
+      "settled:run-4": true,
+      "first:bonepass": true,
+      "quest:q4": true,
+      "settled:run-5": true,
+      "first:sunworks": true,
+      "quest:q5": true
+     },
+     "inventory": {
+      "pilgrim_sword": 1,
+      "pilgrim_staff": 1,
+      "pilgrim_coat": 1,
+      "soot_token": 3,
+      "camp_clasp": 1,
+      "rootseal": 1,
+      "bell_chip": 4,
+      "tongue_wrap": 1,
+      "bellseal": 1,
+      "salt_bead": 4,
+      "ebb_mesh": 1,
+      "tideseal": 1,
+      "bone_pin": 4,
+      "southbound_ribbon": 1,
+      "boneseal": 1,
+      "sun_rivet": 4,
+      "foundry_coat": 1,
+      "sunseal": 1,
+      "black_foil": 3
+     },
+     "kills": 58,
+     "runes": 24732,
+     "flags": {}
+    },
+    "learned": {
+     "cinder_bolt": 1,
+     "rime_bolt": 1,
+     "spark_chain": 1,
+     "rime_step": 1,
+     "mage_lesson_1": 1,
+     "mage_lesson_2": 1,
+     "mage_lesson_3": 1,
+     "mage_lesson_4": 1,
+     "mage_lesson_6": 1,
+     "mage_lesson_7": 1
+    },
+    "main": [
+     "cinder_bolt",
+     "mage_lesson_2",
+     "spark_chain",
+     "rime_step",
+     null
+    ],
+    "reserve": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "mage_lesson_3",
+     null,
+     null,
+     null
+    ],
+    "number": [
+     "rime_bolt",
+     "mage_lesson_4",
+     "mage_lesson_1"
+    ],
+    "free": "mage_lesson_6",
+    "signature": "mage_signature"
+   },
+   "persisted": {
+    "classId": "mage",
+    "job": null,
+    "level": 17,
+    "books": {
+     "swordsman": {
+      "points": 32,
+      "skills": {
+       "cinder_slash": 1,
+       "sky_break": 1,
+       "ashen_step": 1,
+       "reed_wave": 1,
+       "ember_hook": 1,
+       "swallow_blades": 1
+      },
+      "equipped": [
+       "cinder_slash",
+       "sky_break",
+       "ashen_step",
+       "reed_wave",
+       null
+      ],
+      "weapon": "pilgrim_sword",
+      "builds": [
+       [
+        "cinder_slash",
+        "sky_break",
+        "ashen_step",
+        "reed_wave",
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "mage": {
+      "points": 28,
+      "skills": {
+       "cinder_bolt": 1,
+       "rime_bolt": 1,
+       "spark_chain": 1,
+       "rime_step": 1,
+       "mage_lesson_1": 1,
+       "mage_lesson_2": 1,
+       "mage_lesson_3": 1,
+       "mage_lesson_4": 1,
+       "mage_lesson_6": 1,
+       "mage_lesson_7": 1
+      },
+      "equipped": [
+       "cinder_bolt",
+       "mage_lesson_2",
+       "spark_chain",
+       "rime_step",
+       null
+      ],
+      "weapon": "pilgrim_staff",
+      "builds": [
+       null,
+       null,
+       [
+        "cinder_bolt",
+        "mage_lesson_2",
+        "spark_chain",
+        "rime_step",
+        null
+       ]
+      ]
+     }
+    },
+    "skillPages": {
+     "swordsman": {
+      "slots": [
+       "swallow_blades",
+       "ember_hook",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       [
+        "swallow_blades",
+        "ember_hook",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "mage": {
+      "slots": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "mage_lesson_3",
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       null,
+       null,
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "mage_lesson_3",
+        null,
+        null,
+        null
+       ]
+      ]
+     }
+    },
+    "numberPins": {
+     "mage": [
+      null,
+      "mage_lesson_4",
+      null,
+      "mage_lesson_6"
+     ]
+    },
+    "earned": {
+     "clears": {
+      "rootcourt": 1,
+      "belltower": 1,
+      "tidalwell": 1,
+      "bonepass": 1,
+      "sunworks": 1
+     },
+     "claims": {
+      "settled:run-1": true,
+      "first:rootcourt": true,
+      "quest:q1": true,
+      "settled:run-2": true,
+      "first:belltower": true,
+      "quest:q2": true,
+      "settled:run-3": true,
+      "first:tidalwell": true,
+      "quest:q3": true,
+      "settled:run-4": true,
+      "first:bonepass": true,
+      "quest:q4": true,
+      "settled:run-5": true,
+      "first:sunworks": true,
+      "quest:q5": true
+     },
+     "inventory": {
+      "pilgrim_sword": 1,
+      "pilgrim_staff": 1,
+      "pilgrim_coat": 1,
+      "soot_token": 3,
+      "camp_clasp": 1,
+      "rootseal": 1,
+      "bell_chip": 4,
+      "tongue_wrap": 1,
+      "bellseal": 1,
+      "salt_bead": 4,
+      "ebb_mesh": 1,
+      "tideseal": 1,
+      "bone_pin": 4,
+      "southbound_ribbon": 1,
+      "boneseal": 1,
+      "sun_rivet": 4,
+      "foundry_coat": 1,
+      "sunseal": 1,
+      "black_foil": 3
+     },
+     "kills": 58,
+     "runes": 24732,
+     "flags": {}
+    },
+    "learned": {
+     "cinder_bolt": 1,
+     "rime_bolt": 1,
+     "spark_chain": 1,
+     "rime_step": 1,
+     "mage_lesson_1": 1,
+     "mage_lesson_2": 1,
+     "mage_lesson_3": 1,
+     "mage_lesson_4": 1,
+     "mage_lesson_6": 1,
+     "mage_lesson_7": 1
+    },
+    "main": [
+     "cinder_bolt",
+     "mage_lesson_2",
+     "spark_chain",
+     "rime_step",
+     null
+    ],
+    "reserve": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "mage_lesson_3",
+     null,
+     null,
+     null
+    ],
+    "number": [
+     "rime_bolt",
+     "mage_lesson_4",
+     "mage_lesson_1"
+    ],
+    "free": "mage_lesson_6",
+    "signature": "mage_signature"
+   },
+   "physical": [
+    {
+     "key": "KeyI",
+     "page": 0,
+     "starts": [
+      "mage_lesson_2"
+     ],
+     "hits": [
+      [
+       8,
+       "mage_lesson_2",
+       "adversary",
+       91,
+       false
+      ]
+     ]
+    },
+    {
+     "key": "Digit2",
+     "page": 0,
+     "starts": [
+      "mage_lesson_4"
+     ],
+     "hits": [
+      [
+       0,
+       "mage_lesson_4",
+       "adversary",
+       47,
+       false
+      ]
+     ]
+    },
+    {
+     "key": "KeyY",
+     "page": 3,
+     "starts": [
+      "mage_lesson_6"
+     ],
+     "hits": [
+      [
+       8,
+       "mage_lesson_6",
+       "adversary",
+       37,
+       false
+      ],
+      [
+       31,
+       "mage_lesson_6",
+       "adversary",
+       37,
+       false
+      ]
+     ]
+    },
+    {
+     "key": "KeyU",
+     "page": 3,
+     "starts": [
+      "mage_lesson_3"
+     ],
+     "hits": [
+      [
+       7,
+       "mage_lesson_3",
+       "adversary",
+       66,
+       false
+      ],
+      [
+       7,
+       "mage_lesson_3",
+       "adversary",
+       66,
+       false
+      ]
+     ]
+    }
+   ]
+  },
+  "paladin": {
+   "source": "7f9615f49c8d85001725180a191bb956f0cbde11a1ee1f2c0f16a452e3c1ec04",
+   "before": {
+    "classId": "swordsman",
+    "job": "paladin",
+    "level": 17,
+    "books": {
+     "swordsman": {
+      "points": 32,
+      "skills": {
+       "cinder_slash": 1,
+       "sky_break": 1,
+       "ashen_step": 1,
+       "reed_wave": 1,
+       "ember_hook": 1,
+       "swallow_blades": 1
+      },
+      "equipped": [
+       "cinder_slash",
+       "sky_break",
+       "ashen_step",
+       "reed_wave",
+       null
+      ],
+      "weapon": "pilgrim_sword",
+      "builds": [
+       [
+        "cinder_slash",
+        "sky_break",
+        "ashen_step",
+        "reed_wave",
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "mage": {
+      "points": 34,
+      "skills": {
+       "cinder_bolt": 1,
+       "rime_bolt": 1,
+       "spark_chain": 1,
+       "rime_step": 1
+      },
+      "equipped": [
+       "cinder_bolt",
+       "rime_bolt",
+       "spark_chain",
+       "rime_step",
+       null
+      ],
+      "weapon": "pilgrim_staff",
+      "builds": [
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "professionBooks": {
+     "paladin": {
+      "skills": {
+       "paladin_lesson_1": 1,
+       "paladin_lesson_2": 1,
+       "paladin_lesson_3": 1,
+       "paladin_lesson_4": 1,
+       "paladin_lesson_5": 1,
+       "paladin_lesson_6": 1
+      },
+      "builds": [
+       null,
+       null,
+       [
+        "paladin_rise",
+        "paladin_lesson_2",
+        "paladin_vortex",
+        "paladin_charge",
+        "paladin_awakening"
+       ]
+      ]
+     }
+    },
+    "professionBars": {
+     "paladin": [
+      "paladin_rise",
+      "paladin_lesson_2",
+      "paladin_vortex",
+      "paladin_charge",
+      "paladin_awakening"
+     ]
+    },
+    "skillPages": {
+     "swordsman": {
+      "slots": [
+       "swallow_blades",
+       "ember_hook",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       [
+        "swallow_blades",
+        "ember_hook",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "paladin": {
+      "slots": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "paladin_lesson_3",
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       null,
+       null,
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "paladin_lesson_3",
+        null,
+        null,
+        null
+       ]
+      ]
+     }
+    },
+    "numberPins": {
+     "paladin": [
+      null,
+      "paladin_lesson_4",
+      null,
+      "paladin_lesson_5"
+     ]
+    },
+    "earned": {
+     "clears": {
+      "rootcourt": 1,
+      "belltower": 1,
+      "tidalwell": 1,
+      "bonepass": 1,
+      "sunworks": 1
+     },
+     "claims": {
+      "settled:run-1": true,
+      "first:rootcourt": true,
+      "quest:q1": true,
+      "settled:run-2": true,
+      "first:belltower": true,
+      "quest:q2": true,
+      "settled:run-3": true,
+      "first:tidalwell": true,
+      "quest:q3": true,
+      "settled:run-4": true,
+      "first:bonepass": true,
+      "quest:q4": true,
+      "settled:run-5": true,
+      "first:sunworks": true,
+      "quest:q5": true
+     },
+     "inventory": {
+      "pilgrim_sword": 1,
+      "pilgrim_staff": 1,
+      "pilgrim_coat": 1,
+      "soot_token": 3,
+      "camp_clasp": 1,
+      "rootseal": 1,
+      "bell_chip": 4,
+      "tongue_wrap": 1,
+      "bellseal": 1,
+      "salt_bead": 4,
+      "ebb_mesh": 1,
+      "tideseal": 1,
+      "bone_pin": 4,
+      "southbound_ribbon": 1,
+      "boneseal": 1,
+      "sun_rivet": 4,
+      "foundry_coat": 1,
+      "sunseal": 1,
+      "black_foil": 3
+     },
+     "kills": 58,
+     "runes": 24732,
+     "flags": {}
+    },
+    "learned": {
+     "cinder_slash": 1,
+     "sky_break": 1,
+     "ashen_step": 1,
+     "reed_wave": 1,
+     "ember_hook": 1,
+     "swallow_blades": 1,
+     "paladin_rise": 1,
+     "paladin_flame": 1,
+     "paladin_vortex": 1,
+     "paladin_charge": 1,
+     "paladin_fall": 1,
+     "paladin_cross": 1,
+     "paladin_blessing": 1,
+     "paladin_awakening": 1,
+     "paladin_lesson_1": 1,
+     "paladin_lesson_2": 1,
+     "paladin_lesson_3": 1,
+     "paladin_lesson_4": 1,
+     "paladin_lesson_5": 1,
+     "paladin_lesson_6": 1
+    },
+    "main": [
+     "paladin_rise",
+     "paladin_lesson_2",
+     "paladin_vortex",
+     "paladin_charge",
+     "paladin_awakening"
+    ],
+    "reserve": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "paladin_lesson_3",
+     null,
+     null,
+     null
+    ],
+    "number": [
+     "paladin_flame",
+     "paladin_lesson_4",
+     "paladin_fall"
+    ],
+    "free": "paladin_lesson_5",
+    "signature": "paladin_signature"
+   },
+   "persisted": {
+    "classId": "swordsman",
+    "job": "paladin",
+    "level": 17,
+    "books": {
+     "swordsman": {
+      "points": 32,
+      "skills": {
+       "cinder_slash": 1,
+       "sky_break": 1,
+       "ashen_step": 1,
+       "reed_wave": 1,
+       "ember_hook": 1,
+       "swallow_blades": 1
+      },
+      "equipped": [
+       "cinder_slash",
+       "sky_break",
+       "ashen_step",
+       "reed_wave",
+       null
+      ],
+      "weapon": "pilgrim_sword",
+      "builds": [
+       [
+        "cinder_slash",
+        "sky_break",
+        "ashen_step",
+        "reed_wave",
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "mage": {
+      "points": 34,
+      "skills": {
+       "cinder_bolt": 1,
+       "rime_bolt": 1,
+       "spark_chain": 1,
+       "rime_step": 1
+      },
+      "equipped": [
+       "cinder_bolt",
+       "rime_bolt",
+       "spark_chain",
+       "rime_step",
+       null
+      ],
+      "weapon": "pilgrim_staff",
+      "builds": [
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "professionBooks": {
+     "paladin": {
+      "skills": {
+       "paladin_lesson_1": 1,
+       "paladin_lesson_2": 1,
+       "paladin_lesson_3": 1,
+       "paladin_lesson_4": 1,
+       "paladin_lesson_5": 1,
+       "paladin_lesson_6": 1
+      },
+      "builds": [
+       null,
+       null,
+       [
+        "paladin_rise",
+        "paladin_lesson_2",
+        "paladin_vortex",
+        "paladin_charge",
+        "paladin_awakening"
+       ]
+      ]
+     }
+    },
+    "professionBars": {
+     "paladin": [
+      "paladin_rise",
+      "paladin_lesson_2",
+      "paladin_vortex",
+      "paladin_charge",
+      "paladin_awakening"
+     ]
+    },
+    "skillPages": {
+     "swordsman": {
+      "slots": [
+       "swallow_blades",
+       "ember_hook",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       [
+        "swallow_blades",
+        "ember_hook",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "paladin": {
+      "slots": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "paladin_lesson_3",
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       null,
+       null,
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "paladin_lesson_3",
+        null,
+        null,
+        null
+       ]
+      ]
+     }
+    },
+    "numberPins": {
+     "paladin": [
+      null,
+      "paladin_lesson_4",
+      null,
+      "paladin_lesson_5"
+     ]
+    },
+    "earned": {
+     "clears": {
+      "rootcourt": 1,
+      "belltower": 1,
+      "tidalwell": 1,
+      "bonepass": 1,
+      "sunworks": 1
+     },
+     "claims": {
+      "settled:run-1": true,
+      "first:rootcourt": true,
+      "quest:q1": true,
+      "settled:run-2": true,
+      "first:belltower": true,
+      "quest:q2": true,
+      "settled:run-3": true,
+      "first:tidalwell": true,
+      "quest:q3": true,
+      "settled:run-4": true,
+      "first:bonepass": true,
+      "quest:q4": true,
+      "settled:run-5": true,
+      "first:sunworks": true,
+      "quest:q5": true
+     },
+     "inventory": {
+      "pilgrim_sword": 1,
+      "pilgrim_staff": 1,
+      "pilgrim_coat": 1,
+      "soot_token": 3,
+      "camp_clasp": 1,
+      "rootseal": 1,
+      "bell_chip": 4,
+      "tongue_wrap": 1,
+      "bellseal": 1,
+      "salt_bead": 4,
+      "ebb_mesh": 1,
+      "tideseal": 1,
+      "bone_pin": 4,
+      "southbound_ribbon": 1,
+      "boneseal": 1,
+      "sun_rivet": 4,
+      "foundry_coat": 1,
+      "sunseal": 1,
+      "black_foil": 3
+     },
+     "kills": 58,
+     "runes": 24732,
+     "flags": {}
+    },
+    "learned": {
+     "cinder_slash": 1,
+     "sky_break": 1,
+     "ashen_step": 1,
+     "reed_wave": 1,
+     "ember_hook": 1,
+     "swallow_blades": 1,
+     "paladin_rise": 1,
+     "paladin_flame": 1,
+     "paladin_vortex": 1,
+     "paladin_charge": 1,
+     "paladin_fall": 1,
+     "paladin_cross": 1,
+     "paladin_blessing": 1,
+     "paladin_awakening": 1,
+     "paladin_lesson_1": 1,
+     "paladin_lesson_2": 1,
+     "paladin_lesson_3": 1,
+     "paladin_lesson_4": 1,
+     "paladin_lesson_5": 1,
+     "paladin_lesson_6": 1
+    },
+    "main": [
+     "paladin_rise",
+     "paladin_lesson_2",
+     "paladin_vortex",
+     "paladin_charge",
+     "paladin_awakening"
+    ],
+    "reserve": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "paladin_lesson_3",
+     null,
+     null,
+     null
+    ],
+    "number": [
+     "paladin_flame",
+     "paladin_lesson_4",
+     "paladin_fall"
+    ],
+    "free": "paladin_lesson_5",
+    "signature": "paladin_signature"
+   },
+   "physical": [
+    {
+     "key": "KeyI",
+     "page": 0,
+     "starts": [
+      "paladin_lesson_2"
+     ],
+     "hits": [
+      [
+       6,
+       "paladin_lesson_2",
+       "adversary",
+       97,
+       false
+      ]
+     ]
+    },
+    {
+     "key": "Digit2",
+     "page": 0,
+     "starts": [
+      "paladin_lesson_4"
+     ],
+     "hits": [
+      [
+       2,
+       "paladin_lesson_4",
+       "adversary",
+       83,
+       false
+      ],
+      [
+       16,
+       "paladin_lesson_4",
+       "adversary",
+       49,
+       false
+      ],
+      [
+       54,
+       "status_ignite",
+       "adversary",
+       26,
+       true
+      ],
+      [
+       84,
+       "status_ignite",
+       "adversary",
+       26,
+       true
+      ],
+      [
+       114,
+       "status_ignite",
+       "adversary",
+       26,
+       true
+      ]
+     ]
+    },
+    {
+     "key": "KeyY",
+     "page": 3,
+     "starts": [
+      "paladin_lesson_5"
+     ],
+     "hits": [
+      [
+       5,
+       "paladin_lesson_5",
+       "adversary",
+       41,
+       false
+      ]
+     ]
+    },
+    {
+     "key": "KeyU",
+     "page": 3,
+     "starts": [
+      "paladin_lesson_3"
+     ],
+     "hits": [
+      [
+       7,
+       "paladin_lesson_3",
+       "adversary",
+       104,
+       false
+      ]
+     ]
+    }
+   ]
+  },
+  "assassin": {
+   "source": "de8106f56b3e1741d0d46dbce6a84acfe40e66aee2bf976a053a8815a0fcca3d",
+   "before": {
+    "classId": "swordsman",
+    "job": "assassin",
+    "level": 17,
+    "books": {
+     "swordsman": {
+      "points": 32,
+      "skills": {
+       "cinder_slash": 1,
+       "sky_break": 1,
+       "ashen_step": 1,
+       "reed_wave": 1,
+       "ember_hook": 1,
+       "swallow_blades": 1
+      },
+      "equipped": [
+       "cinder_slash",
+       "sky_break",
+       "ashen_step",
+       "reed_wave",
+       null
+      ],
+      "weapon": "pilgrim_sword",
+      "builds": [
+       [
+        "cinder_slash",
+        "sky_break",
+        "ashen_step",
+        "reed_wave",
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "mage": {
+      "points": 34,
+      "skills": {
+       "cinder_bolt": 1,
+       "rime_bolt": 1,
+       "spark_chain": 1,
+       "rime_step": 1
+      },
+      "equipped": [
+       "cinder_bolt",
+       "rime_bolt",
+       "spark_chain",
+       "rime_step",
+       null
+      ],
+      "weapon": "pilgrim_staff",
+      "builds": [
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "professionBooks": {
+     "assassin": {
+      "skills": {
+       "assassin_lesson_1": 1,
+       "assassin_lesson_2": 1,
+       "assassin_lesson_3": 1,
+       "assassin_lesson_4": 1,
+       "assassin_lesson_5": 1,
+       "assassin_lesson_6": 1
+      },
+      "builds": [
+       null,
+       null,
+       [
+        "assassin_rise",
+        "assassin_lesson_2",
+        "assassin_lotus",
+        "assassin_decoy",
+        "assassin_awakening"
+       ]
+      ]
+     }
+    },
+    "professionBars": {
+     "assassin": [
+      "assassin_rise",
+      "assassin_lesson_2",
+      "assassin_lotus",
+      "assassin_decoy",
+      "assassin_awakening"
+     ]
+    },
+    "skillPages": {
+     "swordsman": {
+      "slots": [
+       "swallow_blades",
+       "ember_hook",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       [
+        "swallow_blades",
+        "ember_hook",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "assassin": {
+      "slots": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "assassin_lesson_3",
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       null,
+       null,
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "assassin_lesson_3",
+        null,
+        null,
+        null
+       ]
+      ]
+     }
+    },
+    "numberPins": {
+     "assassin": [
+      null,
+      "assassin_lesson_4",
+      null,
+      "assassin_lesson_5"
+     ]
+    },
+    "earned": {
+     "clears": {
+      "rootcourt": 1,
+      "belltower": 1,
+      "tidalwell": 1,
+      "bonepass": 1,
+      "sunworks": 1
+     },
+     "claims": {
+      "settled:run-1": true,
+      "first:rootcourt": true,
+      "quest:q1": true,
+      "settled:run-2": true,
+      "first:belltower": true,
+      "quest:q2": true,
+      "settled:run-3": true,
+      "first:tidalwell": true,
+      "quest:q3": true,
+      "settled:run-4": true,
+      "first:bonepass": true,
+      "quest:q4": true,
+      "settled:run-5": true,
+      "first:sunworks": true,
+      "quest:q5": true
+     },
+     "inventory": {
+      "pilgrim_sword": 1,
+      "pilgrim_staff": 1,
+      "pilgrim_coat": 1,
+      "soot_token": 3,
+      "camp_clasp": 1,
+      "rootseal": 1,
+      "bell_chip": 4,
+      "tongue_wrap": 1,
+      "bellseal": 1,
+      "salt_bead": 4,
+      "ebb_mesh": 1,
+      "tideseal": 1,
+      "bone_pin": 4,
+      "southbound_ribbon": 1,
+      "boneseal": 1,
+      "sun_rivet": 4,
+      "foundry_coat": 1,
+      "sunseal": 1,
+      "black_foil": 3
+     },
+     "kills": 58,
+     "runes": 24732,
+     "flags": {}
+    },
+    "learned": {
+     "cinder_slash": 1,
+     "sky_break": 1,
+     "ashen_step": 1,
+     "reed_wave": 1,
+     "ember_hook": 1,
+     "swallow_blades": 1,
+     "assassin_rise": 1,
+     "assassin_backstab": 1,
+     "assassin_lotus": 1,
+     "assassin_decoy": 1,
+     "assassin_flurry": 1,
+     "assassin_fan": 1,
+     "assassin_cross": 1,
+     "assassin_awakening": 1,
+     "assassin_lesson_1": 1,
+     "assassin_lesson_2": 1,
+     "assassin_lesson_3": 1,
+     "assassin_lesson_4": 1,
+     "assassin_lesson_5": 1,
+     "assassin_lesson_6": 1
+    },
+    "main": [
+     "assassin_rise",
+     "assassin_lesson_2",
+     "assassin_lotus",
+     "assassin_decoy",
+     "assassin_awakening"
+    ],
+    "reserve": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "assassin_lesson_3",
+     null,
+     null,
+     null
+    ],
+    "number": [
+     "assassin_backstab",
+     "assassin_lesson_4",
+     "assassin_flurry"
+    ],
+    "free": "assassin_lesson_5",
+    "signature": "assassin_signature"
+   },
+   "persisted": {
+    "classId": "swordsman",
+    "job": "assassin",
+    "level": 17,
+    "books": {
+     "swordsman": {
+      "points": 32,
+      "skills": {
+       "cinder_slash": 1,
+       "sky_break": 1,
+       "ashen_step": 1,
+       "reed_wave": 1,
+       "ember_hook": 1,
+       "swallow_blades": 1
+      },
+      "equipped": [
+       "cinder_slash",
+       "sky_break",
+       "ashen_step",
+       "reed_wave",
+       null
+      ],
+      "weapon": "pilgrim_sword",
+      "builds": [
+       [
+        "cinder_slash",
+        "sky_break",
+        "ashen_step",
+        "reed_wave",
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "mage": {
+      "points": 34,
+      "skills": {
+       "cinder_bolt": 1,
+       "rime_bolt": 1,
+       "spark_chain": 1,
+       "rime_step": 1
+      },
+      "equipped": [
+       "cinder_bolt",
+       "rime_bolt",
+       "spark_chain",
+       "rime_step",
+       null
+      ],
+      "weapon": "pilgrim_staff",
+      "builds": [
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "professionBooks": {
+     "assassin": {
+      "skills": {
+       "assassin_lesson_1": 1,
+       "assassin_lesson_2": 1,
+       "assassin_lesson_3": 1,
+       "assassin_lesson_4": 1,
+       "assassin_lesson_5": 1,
+       "assassin_lesson_6": 1
+      },
+      "builds": [
+       null,
+       null,
+       [
+        "assassin_rise",
+        "assassin_lesson_2",
+        "assassin_lotus",
+        "assassin_decoy",
+        "assassin_awakening"
+       ]
+      ]
+     }
+    },
+    "professionBars": {
+     "assassin": [
+      "assassin_rise",
+      "assassin_lesson_2",
+      "assassin_lotus",
+      "assassin_decoy",
+      "assassin_awakening"
+     ]
+    },
+    "skillPages": {
+     "swordsman": {
+      "slots": [
+       "swallow_blades",
+       "ember_hook",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       [
+        "swallow_blades",
+        "ember_hook",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "assassin": {
+      "slots": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "assassin_lesson_3",
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       null,
+       null,
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "assassin_lesson_3",
+        null,
+        null,
+        null
+       ]
+      ]
+     }
+    },
+    "numberPins": {
+     "assassin": [
+      null,
+      "assassin_lesson_4",
+      null,
+      "assassin_lesson_5"
+     ]
+    },
+    "earned": {
+     "clears": {
+      "rootcourt": 1,
+      "belltower": 1,
+      "tidalwell": 1,
+      "bonepass": 1,
+      "sunworks": 1
+     },
+     "claims": {
+      "settled:run-1": true,
+      "first:rootcourt": true,
+      "quest:q1": true,
+      "settled:run-2": true,
+      "first:belltower": true,
+      "quest:q2": true,
+      "settled:run-3": true,
+      "first:tidalwell": true,
+      "quest:q3": true,
+      "settled:run-4": true,
+      "first:bonepass": true,
+      "quest:q4": true,
+      "settled:run-5": true,
+      "first:sunworks": true,
+      "quest:q5": true
+     },
+     "inventory": {
+      "pilgrim_sword": 1,
+      "pilgrim_staff": 1,
+      "pilgrim_coat": 1,
+      "soot_token": 3,
+      "camp_clasp": 1,
+      "rootseal": 1,
+      "bell_chip": 4,
+      "tongue_wrap": 1,
+      "bellseal": 1,
+      "salt_bead": 4,
+      "ebb_mesh": 1,
+      "tideseal": 1,
+      "bone_pin": 4,
+      "southbound_ribbon": 1,
+      "boneseal": 1,
+      "sun_rivet": 4,
+      "foundry_coat": 1,
+      "sunseal": 1,
+      "black_foil": 3
+     },
+     "kills": 58,
+     "runes": 24732,
+     "flags": {}
+    },
+    "learned": {
+     "cinder_slash": 1,
+     "sky_break": 1,
+     "ashen_step": 1,
+     "reed_wave": 1,
+     "ember_hook": 1,
+     "swallow_blades": 1,
+     "assassin_rise": 1,
+     "assassin_backstab": 1,
+     "assassin_lotus": 1,
+     "assassin_decoy": 1,
+     "assassin_flurry": 1,
+     "assassin_fan": 1,
+     "assassin_cross": 1,
+     "assassin_awakening": 1,
+     "assassin_lesson_1": 1,
+     "assassin_lesson_2": 1,
+     "assassin_lesson_3": 1,
+     "assassin_lesson_4": 1,
+     "assassin_lesson_5": 1,
+     "assassin_lesson_6": 1
+    },
+    "main": [
+     "assassin_rise",
+     "assassin_lesson_2",
+     "assassin_lotus",
+     "assassin_decoy",
+     "assassin_awakening"
+    ],
+    "reserve": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "assassin_lesson_3",
+     null,
+     null,
+     null
+    ],
+    "number": [
+     "assassin_backstab",
+     "assassin_lesson_4",
+     "assassin_flurry"
+    ],
+    "free": "assassin_lesson_5",
+    "signature": "assassin_signature"
+   },
+   "physical": [
+    {
+     "key": "KeyI",
+     "page": 0,
+     "starts": [
+      "assassin_lesson_2"
+     ],
+     "hits": [
+      [
+       2,
+       "assassin_lesson_2",
+       "adversary",
+       64,
+       false
+      ],
+      [
+       13,
+       "assassin_lesson_2",
+       "adversary",
+       33,
+       false
+      ]
+     ]
+    },
+    {
+     "key": "Digit2",
+     "page": 0,
+     "starts": [
+      "assassin_lesson_4"
+     ],
+     "hits": [
+      [
+       5,
+       "assassin_lesson_4",
+       "adversary",
+       107,
+       false
+      ],
+      [
+       18,
+       "assassin_lesson_4",
+       "adversary",
+       27,
+       true
+      ]
+     ]
+    },
+    {
+     "key": "KeyY",
+     "page": 3,
+     "starts": [
+      "assassin_lesson_5"
+     ],
+     "hits": [
+      [
+       20,
+       "assassin_lesson_5",
+       "adversary",
+       156,
+       false
+      ]
+     ]
+    },
+    {
+     "key": "KeyU",
+     "page": 3,
+     "starts": [
+      "assassin_lesson_3"
+     ],
+     "hits": [
+      [
+       11,
+       "assassin_lesson_3",
+       "adversary",
+       102,
+       false
+      ]
+     ]
+    }
+   ]
+  },
+  "guardian": {
+   "source": "9231026299c9155e91ec779d527582fe13fc0dde914dc2610242097c6ee7bf30",
+   "before": {
+    "classId": "swordsman",
+    "job": "guardian",
+    "level": 17,
+    "books": {
+     "swordsman": {
+      "points": 32,
+      "skills": {
+       "cinder_slash": 1,
+       "sky_break": 1,
+       "ashen_step": 1,
+       "reed_wave": 1,
+       "ember_hook": 1,
+       "swallow_blades": 1
+      },
+      "equipped": [
+       "cinder_slash",
+       "sky_break",
+       "ashen_step",
+       "reed_wave",
+       null
+      ],
+      "weapon": "pilgrim_sword",
+      "builds": [
+       [
+        "cinder_slash",
+        "sky_break",
+        "ashen_step",
+        "reed_wave",
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "mage": {
+      "points": 34,
+      "skills": {
+       "cinder_bolt": 1,
+       "rime_bolt": 1,
+       "spark_chain": 1,
+       "rime_step": 1
+      },
+      "equipped": [
+       "cinder_bolt",
+       "rime_bolt",
+       "spark_chain",
+       "rime_step",
+       null
+      ],
+      "weapon": "pilgrim_staff",
+      "builds": [
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "professionBooks": {
+     "guardian": {
+      "skills": {
+       "guardian_lesson_1": 1,
+       "guardian_lesson_2": 1,
+       "guardian_lesson_3": 1,
+       "guardian_lesson_4": 1,
+       "guardian_lesson_5": 1,
+       "guardian_lesson_6": 1
+      },
+      "builds": [
+       null,
+       null,
+       [
+        "guardian_crush",
+        "guardian_lesson_2",
+        "guardian_ram",
+        "guardian_fault",
+        "guardian_awakening"
+       ]
+      ]
+     }
+    },
+    "professionBars": {
+     "guardian": [
+      "guardian_crush",
+      "guardian_lesson_2",
+      "guardian_ram",
+      "guardian_fault",
+      "guardian_awakening"
+     ]
+    },
+    "skillPages": {
+     "swordsman": {
+      "slots": [
+       "swallow_blades",
+       "ember_hook",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       [
+        "swallow_blades",
+        "ember_hook",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "guardian": {
+      "slots": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "guardian_lesson_3",
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       null,
+       null,
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "guardian_lesson_3",
+        null,
+        null,
+        null
+       ]
+      ]
+     }
+    },
+    "numberPins": {
+     "guardian": [
+      null,
+      "guardian_lesson_4",
+      null,
+      "guardian_lesson_5"
+     ]
+    },
+    "earned": {
+     "clears": {
+      "rootcourt": 1,
+      "belltower": 1,
+      "tidalwell": 1,
+      "bonepass": 1,
+      "sunworks": 1
+     },
+     "claims": {
+      "settled:run-1": true,
+      "first:rootcourt": true,
+      "quest:q1": true,
+      "settled:run-2": true,
+      "first:belltower": true,
+      "quest:q2": true,
+      "settled:run-3": true,
+      "first:tidalwell": true,
+      "quest:q3": true,
+      "settled:run-4": true,
+      "first:bonepass": true,
+      "quest:q4": true,
+      "settled:run-5": true,
+      "first:sunworks": true,
+      "quest:q5": true
+     },
+     "inventory": {
+      "pilgrim_sword": 1,
+      "pilgrim_staff": 1,
+      "pilgrim_coat": 1,
+      "soot_token": 3,
+      "camp_clasp": 1,
+      "rootseal": 1,
+      "bell_chip": 4,
+      "tongue_wrap": 1,
+      "bellseal": 1,
+      "salt_bead": 4,
+      "ebb_mesh": 1,
+      "tideseal": 1,
+      "bone_pin": 4,
+      "southbound_ribbon": 1,
+      "boneseal": 1,
+      "sun_rivet": 4,
+      "foundry_coat": 1,
+      "sunseal": 1,
+      "black_foil": 3
+     },
+     "kills": 58,
+     "runes": 24732,
+     "flags": {}
+    },
+    "learned": {
+     "cinder_slash": 1,
+     "sky_break": 1,
+     "ashen_step": 1,
+     "reed_wave": 1,
+     "ember_hook": 1,
+     "swallow_blades": 1,
+     "guardian_crush": 1,
+     "guardian_wall": 1,
+     "guardian_ram": 1,
+     "guardian_fault": 1,
+     "guardian_reflect": 1,
+     "guardian_boomerang": 1,
+     "guardian_drop": 1,
+     "guardian_awakening": 1,
+     "guardian_lesson_1": 1,
+     "guardian_lesson_2": 1,
+     "guardian_lesson_3": 1,
+     "guardian_lesson_4": 1,
+     "guardian_lesson_5": 1,
+     "guardian_lesson_6": 1
+    },
+    "main": [
+     "guardian_crush",
+     "guardian_lesson_2",
+     "guardian_ram",
+     "guardian_fault",
+     "guardian_awakening"
+    ],
+    "reserve": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "guardian_lesson_3",
+     null,
+     null,
+     null
+    ],
+    "number": [
+     "guardian_wall",
+     "guardian_lesson_4",
+     "guardian_reflect"
+    ],
+    "free": "guardian_lesson_5",
+    "signature": "guardian_signature"
+   },
+   "persisted": {
+    "classId": "swordsman",
+    "job": "guardian",
+    "level": 17,
+    "books": {
+     "swordsman": {
+      "points": 32,
+      "skills": {
+       "cinder_slash": 1,
+       "sky_break": 1,
+       "ashen_step": 1,
+       "reed_wave": 1,
+       "ember_hook": 1,
+       "swallow_blades": 1
+      },
+      "equipped": [
+       "cinder_slash",
+       "sky_break",
+       "ashen_step",
+       "reed_wave",
+       null
+      ],
+      "weapon": "pilgrim_sword",
+      "builds": [
+       [
+        "cinder_slash",
+        "sky_break",
+        "ashen_step",
+        "reed_wave",
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "mage": {
+      "points": 34,
+      "skills": {
+       "cinder_bolt": 1,
+       "rime_bolt": 1,
+       "spark_chain": 1,
+       "rime_step": 1
+      },
+      "equipped": [
+       "cinder_bolt",
+       "rime_bolt",
+       "spark_chain",
+       "rime_step",
+       null
+      ],
+      "weapon": "pilgrim_staff",
+      "builds": [
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "professionBooks": {
+     "guardian": {
+      "skills": {
+       "guardian_lesson_1": 1,
+       "guardian_lesson_2": 1,
+       "guardian_lesson_3": 1,
+       "guardian_lesson_4": 1,
+       "guardian_lesson_5": 1,
+       "guardian_lesson_6": 1
+      },
+      "builds": [
+       null,
+       null,
+       [
+        "guardian_crush",
+        "guardian_lesson_2",
+        "guardian_ram",
+        "guardian_fault",
+        "guardian_awakening"
+       ]
+      ]
+     }
+    },
+    "professionBars": {
+     "guardian": [
+      "guardian_crush",
+      "guardian_lesson_2",
+      "guardian_ram",
+      "guardian_fault",
+      "guardian_awakening"
+     ]
+    },
+    "skillPages": {
+     "swordsman": {
+      "slots": [
+       "swallow_blades",
+       "ember_hook",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       [
+        "swallow_blades",
+        "ember_hook",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "guardian": {
+      "slots": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "guardian_lesson_3",
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       null,
+       null,
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "guardian_lesson_3",
+        null,
+        null,
+        null
+       ]
+      ]
+     }
+    },
+    "numberPins": {
+     "guardian": [
+      null,
+      "guardian_lesson_4",
+      null,
+      "guardian_lesson_5"
+     ]
+    },
+    "earned": {
+     "clears": {
+      "rootcourt": 1,
+      "belltower": 1,
+      "tidalwell": 1,
+      "bonepass": 1,
+      "sunworks": 1
+     },
+     "claims": {
+      "settled:run-1": true,
+      "first:rootcourt": true,
+      "quest:q1": true,
+      "settled:run-2": true,
+      "first:belltower": true,
+      "quest:q2": true,
+      "settled:run-3": true,
+      "first:tidalwell": true,
+      "quest:q3": true,
+      "settled:run-4": true,
+      "first:bonepass": true,
+      "quest:q4": true,
+      "settled:run-5": true,
+      "first:sunworks": true,
+      "quest:q5": true
+     },
+     "inventory": {
+      "pilgrim_sword": 1,
+      "pilgrim_staff": 1,
+      "pilgrim_coat": 1,
+      "soot_token": 3,
+      "camp_clasp": 1,
+      "rootseal": 1,
+      "bell_chip": 4,
+      "tongue_wrap": 1,
+      "bellseal": 1,
+      "salt_bead": 4,
+      "ebb_mesh": 1,
+      "tideseal": 1,
+      "bone_pin": 4,
+      "southbound_ribbon": 1,
+      "boneseal": 1,
+      "sun_rivet": 4,
+      "foundry_coat": 1,
+      "sunseal": 1,
+      "black_foil": 3
+     },
+     "kills": 58,
+     "runes": 24732,
+     "flags": {}
+    },
+    "learned": {
+     "cinder_slash": 1,
+     "sky_break": 1,
+     "ashen_step": 1,
+     "reed_wave": 1,
+     "ember_hook": 1,
+     "swallow_blades": 1,
+     "guardian_crush": 1,
+     "guardian_wall": 1,
+     "guardian_ram": 1,
+     "guardian_fault": 1,
+     "guardian_reflect": 1,
+     "guardian_boomerang": 1,
+     "guardian_drop": 1,
+     "guardian_awakening": 1,
+     "guardian_lesson_1": 1,
+     "guardian_lesson_2": 1,
+     "guardian_lesson_3": 1,
+     "guardian_lesson_4": 1,
+     "guardian_lesson_5": 1,
+     "guardian_lesson_6": 1
+    },
+    "main": [
+     "guardian_crush",
+     "guardian_lesson_2",
+     "guardian_ram",
+     "guardian_fault",
+     "guardian_awakening"
+    ],
+    "reserve": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "guardian_lesson_3",
+     null,
+     null,
+     null
+    ],
+    "number": [
+     "guardian_wall",
+     "guardian_lesson_4",
+     "guardian_reflect"
+    ],
+    "free": "guardian_lesson_5",
+    "signature": "guardian_signature"
+   },
+   "physical": [
+    {
+     "key": "KeyI",
+     "page": 0,
+     "starts": [
+      "guardian_lesson_2"
+     ],
+     "hits": [
+      [
+       10,
+       "guardian_lesson_2",
+       "adversary",
+       99,
+       false
+      ]
+     ]
+    },
+    {
+     "key": "Digit2",
+     "page": 0,
+     "starts": [
+      "guardian_lesson_4"
+     ],
+     "hits": [
+      [
+       0,
+       "guardian_lesson_4",
+       "adversary",
+       65,
+       false
+      ]
+     ]
+    },
+    {
+     "key": "KeyY",
+     "page": 3,
+     "starts": [
+      "guardian_lesson_5"
+     ],
+     "hits": [
+      [
+       2,
+       "guardian_lesson_5",
+       "adversary",
+       47,
+       false
+      ],
+      [
+       15,
+       "guardian_lesson_5",
+       "adversary",
+       47,
+       false
+      ],
+      [
+       26,
+       "guardian_lesson_5",
+       "adversary",
+       48,
+       false
+      ]
+     ]
+    },
+    {
+     "key": "KeyU",
+     "page": 3,
+     "starts": [
+      "guardian_lesson_3"
+     ],
+     "hits": [
+      [
+       2,
+       "guardian_lesson_3",
+       "adversary",
+       78,
+       false
+      ],
+      [
+       14,
+       "guardian_lesson_3",
+       "adversary",
+       40,
+       false
+      ]
+     ]
+    }
+   ]
+  },
+  "priest": {
+   "source": "a12fb7ea38f99985915583c67780301101df5ab47034ef01876fbf1982ec6059",
+   "before": {
+    "classId": "swordsman",
+    "job": "priest",
+    "level": 17,
+    "books": {
+     "swordsman": {
+      "points": 32,
+      "skills": {
+       "cinder_slash": 1,
+       "sky_break": 1,
+       "ashen_step": 1,
+       "reed_wave": 1,
+       "ember_hook": 1,
+       "swallow_blades": 1
+      },
+      "equipped": [
+       "cinder_slash",
+       "sky_break",
+       "ashen_step",
+       "reed_wave",
+       null
+      ],
+      "weapon": "pilgrim_sword",
+      "builds": [
+       [
+        "cinder_slash",
+        "sky_break",
+        "ashen_step",
+        "reed_wave",
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "mage": {
+      "points": 34,
+      "skills": {
+       "cinder_bolt": 1,
+       "rime_bolt": 1,
+       "spark_chain": 1,
+       "rime_step": 1
+      },
+      "equipped": [
+       "cinder_bolt",
+       "rime_bolt",
+       "spark_chain",
+       "rime_step",
+       null
+      ],
+      "weapon": "pilgrim_staff",
+      "builds": [
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "professionBooks": {
+     "priest": {
+      "skills": {
+       "priest_lesson_1": 1,
+       "priest_lesson_2": 1,
+       "priest_lesson_3": 1,
+       "priest_lesson_4": 1,
+       "priest_lesson_5": 1,
+       "priest_lesson_6": 1
+      },
+      "builds": [
+       null,
+       null,
+       [
+        "priest_quake",
+        "priest_lesson_2",
+        "priest_shoulder",
+        "priest_banner",
+        "priest_awakening"
+       ]
+      ]
+     }
+    },
+    "professionBars": {
+     "priest": [
+      "priest_quake",
+      "priest_lesson_2",
+      "priest_shoulder",
+      "priest_banner",
+      "priest_awakening"
+     ]
+    },
+    "skillPages": {
+     "swordsman": {
+      "slots": [
+       "swallow_blades",
+       "ember_hook",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       [
+        "swallow_blades",
+        "ember_hook",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "priest": {
+      "slots": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "priest_lesson_3",
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       null,
+       null,
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "priest_lesson_3",
+        null,
+        null,
+        null
+       ]
+      ]
+     }
+    },
+    "numberPins": {
+     "priest": [
+      null,
+      "priest_lesson_4",
+      null,
+      "priest_lesson_5"
+     ]
+    },
+    "earned": {
+     "clears": {
+      "rootcourt": 1,
+      "belltower": 1,
+      "tidalwell": 1,
+      "bonepass": 1,
+      "sunworks": 1
+     },
+     "claims": {
+      "settled:run-1": true,
+      "first:rootcourt": true,
+      "quest:q1": true,
+      "settled:run-2": true,
+      "first:belltower": true,
+      "quest:q2": true,
+      "settled:run-3": true,
+      "first:tidalwell": true,
+      "quest:q3": true,
+      "settled:run-4": true,
+      "first:bonepass": true,
+      "quest:q4": true,
+      "settled:run-5": true,
+      "first:sunworks": true,
+      "quest:q5": true
+     },
+     "inventory": {
+      "pilgrim_sword": 1,
+      "pilgrim_staff": 1,
+      "pilgrim_coat": 1,
+      "soot_token": 3,
+      "camp_clasp": 1,
+      "rootseal": 1,
+      "bell_chip": 4,
+      "tongue_wrap": 1,
+      "bellseal": 1,
+      "salt_bead": 4,
+      "ebb_mesh": 1,
+      "tideseal": 1,
+      "bone_pin": 4,
+      "southbound_ribbon": 1,
+      "boneseal": 1,
+      "sun_rivet": 4,
+      "foundry_coat": 1,
+      "sunseal": 1,
+      "black_foil": 3
+     },
+     "kills": 58,
+     "runes": 24732,
+     "flags": {}
+    },
+    "learned": {
+     "cinder_slash": 1,
+     "sky_break": 1,
+     "ashen_step": 1,
+     "reed_wave": 1,
+     "ember_hook": 1,
+     "swallow_blades": 1,
+     "priest_quake": 1,
+     "priest_hook": 1,
+     "priest_shoulder": 1,
+     "priest_banner": 1,
+     "priest_meteor": 1,
+     "priest_rage": 1,
+     "priest_spin": 1,
+     "priest_awakening": 1,
+     "priest_lesson_1": 1,
+     "priest_lesson_2": 1,
+     "priest_lesson_3": 1,
+     "priest_lesson_4": 1,
+     "priest_lesson_5": 1,
+     "priest_lesson_6": 1
+    },
+    "main": [
+     "priest_quake",
+     "priest_lesson_2",
+     "priest_shoulder",
+     "priest_banner",
+     "priest_awakening"
+    ],
+    "reserve": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "priest_lesson_3",
+     null,
+     null,
+     null
+    ],
+    "number": [
+     "priest_hook",
+     "priest_lesson_4",
+     "priest_meteor"
+    ],
+    "free": "priest_lesson_5",
+    "signature": "priest_signature"
+   },
+   "persisted": {
+    "classId": "swordsman",
+    "job": "priest",
+    "level": 17,
+    "books": {
+     "swordsman": {
+      "points": 32,
+      "skills": {
+       "cinder_slash": 1,
+       "sky_break": 1,
+       "ashen_step": 1,
+       "reed_wave": 1,
+       "ember_hook": 1,
+       "swallow_blades": 1
+      },
+      "equipped": [
+       "cinder_slash",
+       "sky_break",
+       "ashen_step",
+       "reed_wave",
+       null
+      ],
+      "weapon": "pilgrim_sword",
+      "builds": [
+       [
+        "cinder_slash",
+        "sky_break",
+        "ashen_step",
+        "reed_wave",
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "mage": {
+      "points": 34,
+      "skills": {
+       "cinder_bolt": 1,
+       "rime_bolt": 1,
+       "spark_chain": 1,
+       "rime_step": 1
+      },
+      "equipped": [
+       "cinder_bolt",
+       "rime_bolt",
+       "spark_chain",
+       "rime_step",
+       null
+      ],
+      "weapon": "pilgrim_staff",
+      "builds": [
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "professionBooks": {
+     "priest": {
+      "skills": {
+       "priest_lesson_1": 1,
+       "priest_lesson_2": 1,
+       "priest_lesson_3": 1,
+       "priest_lesson_4": 1,
+       "priest_lesson_5": 1,
+       "priest_lesson_6": 1
+      },
+      "builds": [
+       null,
+       null,
+       [
+        "priest_quake",
+        "priest_lesson_2",
+        "priest_shoulder",
+        "priest_banner",
+        "priest_awakening"
+       ]
+      ]
+     }
+    },
+    "professionBars": {
+     "priest": [
+      "priest_quake",
+      "priest_lesson_2",
+      "priest_shoulder",
+      "priest_banner",
+      "priest_awakening"
+     ]
+    },
+    "skillPages": {
+     "swordsman": {
+      "slots": [
+       "swallow_blades",
+       "ember_hook",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       [
+        "swallow_blades",
+        "ember_hook",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "priest": {
+      "slots": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "priest_lesson_3",
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       null,
+       null,
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "priest_lesson_3",
+        null,
+        null,
+        null
+       ]
+      ]
+     }
+    },
+    "numberPins": {
+     "priest": [
+      null,
+      "priest_lesson_4",
+      null,
+      "priest_lesson_5"
+     ]
+    },
+    "earned": {
+     "clears": {
+      "rootcourt": 1,
+      "belltower": 1,
+      "tidalwell": 1,
+      "bonepass": 1,
+      "sunworks": 1
+     },
+     "claims": {
+      "settled:run-1": true,
+      "first:rootcourt": true,
+      "quest:q1": true,
+      "settled:run-2": true,
+      "first:belltower": true,
+      "quest:q2": true,
+      "settled:run-3": true,
+      "first:tidalwell": true,
+      "quest:q3": true,
+      "settled:run-4": true,
+      "first:bonepass": true,
+      "quest:q4": true,
+      "settled:run-5": true,
+      "first:sunworks": true,
+      "quest:q5": true
+     },
+     "inventory": {
+      "pilgrim_sword": 1,
+      "pilgrim_staff": 1,
+      "pilgrim_coat": 1,
+      "soot_token": 3,
+      "camp_clasp": 1,
+      "rootseal": 1,
+      "bell_chip": 4,
+      "tongue_wrap": 1,
+      "bellseal": 1,
+      "salt_bead": 4,
+      "ebb_mesh": 1,
+      "tideseal": 1,
+      "bone_pin": 4,
+      "southbound_ribbon": 1,
+      "boneseal": 1,
+      "sun_rivet": 4,
+      "foundry_coat": 1,
+      "sunseal": 1,
+      "black_foil": 3
+     },
+     "kills": 58,
+     "runes": 24732,
+     "flags": {}
+    },
+    "learned": {
+     "cinder_slash": 1,
+     "sky_break": 1,
+     "ashen_step": 1,
+     "reed_wave": 1,
+     "ember_hook": 1,
+     "swallow_blades": 1,
+     "priest_quake": 1,
+     "priest_hook": 1,
+     "priest_shoulder": 1,
+     "priest_banner": 1,
+     "priest_meteor": 1,
+     "priest_rage": 1,
+     "priest_spin": 1,
+     "priest_awakening": 1,
+     "priest_lesson_1": 1,
+     "priest_lesson_2": 1,
+     "priest_lesson_3": 1,
+     "priest_lesson_4": 1,
+     "priest_lesson_5": 1,
+     "priest_lesson_6": 1
+    },
+    "main": [
+     "priest_quake",
+     "priest_lesson_2",
+     "priest_shoulder",
+     "priest_banner",
+     "priest_awakening"
+    ],
+    "reserve": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "priest_lesson_3",
+     null,
+     null,
+     null
+    ],
+    "number": [
+     "priest_hook",
+     "priest_lesson_4",
+     "priest_meteor"
+    ],
+    "free": "priest_lesson_5",
+    "signature": "priest_signature"
+   },
+   "physical": [
+    {
+     "key": "KeyI",
+     "page": 0,
+     "starts": [
+      "priest_lesson_2"
+     ],
+     "hits": [
+      [
+       14,
+       "priest_lesson_2",
+       "adversary",
+       103,
+       false
+      ]
+     ]
+    },
+    {
+     "key": "Digit2",
+     "page": 0,
+     "starts": [
+      "priest_lesson_4"
+     ],
+     "hits": [
+      [
+       8,
+       "priest_lesson_4",
+       "adversary",
+       62,
+       false
+      ],
+      [
+       8,
+       "priest_lesson_4",
+       "adversary",
+       62,
+       false
+      ],
+      [
+       40,
+       "status_ignite",
+       "adversary",
+       24,
+       true
+      ],
+      [
+       70,
+       "status_ignite",
+       "adversary",
+       24,
+       true
+      ],
+      [
+       100,
+       "status_ignite",
+       "adversary",
+       24,
+       true
+      ]
+     ]
+    },
+    {
+     "key": "KeyY",
+     "page": 3,
+     "starts": [
+      "priest_lesson_5"
+     ],
+     "hits": [
+      [
+       20,
+       "priest_lesson_5",
+       "adversary",
+       145,
+       false
+      ]
+     ]
+    },
+    {
+     "key": "KeyU",
+     "page": 3,
+     "starts": [
+      "priest_lesson_3"
+     ],
+     "hits": [
+      [
+       2,
+       "priest_lesson_3",
+       "adversary",
+       71,
+       false
+      ],
+      [
+       16,
+       "priest_lesson_3",
+       "adversary",
+       37,
+       false
+      ],
+      [
+       54,
+       "status_ignite",
+       "adversary",
+       24,
+       true
+      ],
+      [
+       84,
+       "status_ignite",
+       "adversary",
+       24,
+       true
+      ],
+      [
+       114,
+       "status_ignite",
+       "adversary",
+       24,
+       true
+      ]
+     ]
+    }
+   ]
+  },
+  "elementalist": {
+   "source": "89e7748de39941748c5a1ce5adf109e4466a03ea37f8476d0a275e49b3b06e1b",
+   "before": {
+    "classId": "mage",
+    "job": "elementalist",
+    "level": 17,
+    "books": {
+     "swordsman": {
+      "points": 32,
+      "skills": {
+       "cinder_slash": 1,
+       "sky_break": 1,
+       "ashen_step": 1,
+       "reed_wave": 1,
+       "ember_hook": 1,
+       "swallow_blades": 1
+      },
+      "equipped": [
+       "cinder_slash",
+       "sky_break",
+       "ashen_step",
+       "reed_wave",
+       null
+      ],
+      "weapon": "pilgrim_sword",
+      "builds": [
+       [
+        "cinder_slash",
+        "sky_break",
+        "ashen_step",
+        "reed_wave",
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "mage": {
+      "points": 34,
+      "skills": {
+       "cinder_bolt": 1,
+       "rime_bolt": 1,
+       "spark_chain": 1,
+       "rime_step": 1
+      },
+      "equipped": [
+       "cinder_bolt",
+       "rime_bolt",
+       "spark_chain",
+       "rime_step",
+       null
+      ],
+      "weapon": "pilgrim_staff",
+      "builds": [
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "professionBooks": {
+     "elementalist": {
+      "skills": {
+       "elementalist_lesson_1": 1,
+       "elementalist_lesson_2": 1,
+       "elementalist_lesson_3": 1,
+       "elementalist_lesson_4": 1,
+       "elementalist_lesson_5": 1,
+       "elementalist_lesson_6": 1
+      },
+      "builds": [
+       null,
+       null,
+       [
+        "elementalist_orb",
+        "elementalist_lesson_2",
+        "elementalist_thunder",
+        "elementalist_well",
+        "elementalist_awakening"
+       ]
+      ]
+     }
+    },
+    "professionBars": {
+     "elementalist": [
+      "elementalist_orb",
+      "elementalist_lesson_2",
+      "elementalist_thunder",
+      "elementalist_well",
+      "elementalist_awakening"
+     ]
+    },
+    "skillPages": {
+     "swordsman": {
+      "slots": [
+       "swallow_blades",
+       "ember_hook",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       [
+        "swallow_blades",
+        "ember_hook",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "elementalist": {
+      "slots": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "elementalist_lesson_3",
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       null,
+       null,
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "elementalist_lesson_3",
+        null,
+        null,
+        null
+       ]
+      ]
+     }
+    },
+    "numberPins": {
+     "elementalist": [
+      null,
+      "elementalist_lesson_4",
+      null,
+      "elementalist_lesson_5"
+     ]
+    },
+    "earned": {
+     "clears": {
+      "rootcourt": 1,
+      "belltower": 1,
+      "tidalwell": 1,
+      "bonepass": 1,
+      "sunworks": 1
+     },
+     "claims": {
+      "settled:run-1": true,
+      "first:rootcourt": true,
+      "quest:q1": true,
+      "settled:run-2": true,
+      "first:belltower": true,
+      "quest:q2": true,
+      "settled:run-3": true,
+      "first:tidalwell": true,
+      "quest:q3": true,
+      "settled:run-4": true,
+      "first:bonepass": true,
+      "quest:q4": true,
+      "settled:run-5": true,
+      "first:sunworks": true,
+      "quest:q5": true
+     },
+     "inventory": {
+      "pilgrim_sword": 1,
+      "pilgrim_staff": 1,
+      "pilgrim_coat": 1,
+      "soot_token": 3,
+      "camp_clasp": 1,
+      "rootseal": 1,
+      "bell_chip": 4,
+      "tongue_wrap": 1,
+      "bellseal": 1,
+      "salt_bead": 4,
+      "ebb_mesh": 1,
+      "tideseal": 1,
+      "bone_pin": 4,
+      "southbound_ribbon": 1,
+      "boneseal": 1,
+      "sun_rivet": 4,
+      "foundry_coat": 1,
+      "sunseal": 1,
+      "black_foil": 3
+     },
+     "kills": 58,
+     "runes": 24732,
+     "flags": {}
+    },
+    "learned": {
+     "cinder_bolt": 1,
+     "rime_bolt": 1,
+     "spark_chain": 1,
+     "rime_step": 1,
+     "elementalist_orb": 1,
+     "elementalist_spike": 1,
+     "elementalist_thunder": 1,
+     "elementalist_well": 1,
+     "elementalist_meteor": 1,
+     "elementalist_lance": 1,
+     "elementalist_blink": 1,
+     "elementalist_awakening": 1,
+     "elementalist_lesson_1": 1,
+     "elementalist_lesson_2": 1,
+     "elementalist_lesson_3": 1,
+     "elementalist_lesson_4": 1,
+     "elementalist_lesson_5": 1,
+     "elementalist_lesson_6": 1
+    },
+    "main": [
+     "elementalist_orb",
+     "elementalist_lesson_2",
+     "elementalist_thunder",
+     "elementalist_well",
+     "elementalist_awakening"
+    ],
+    "reserve": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "elementalist_lesson_3",
+     null,
+     null,
+     null
+    ],
+    "number": [
+     "elementalist_spike",
+     "elementalist_lesson_4",
+     "elementalist_meteor"
+    ],
+    "free": "elementalist_lesson_5",
+    "signature": "elementalist_signature"
+   },
+   "persisted": {
+    "classId": "mage",
+    "job": "elementalist",
+    "level": 17,
+    "books": {
+     "swordsman": {
+      "points": 32,
+      "skills": {
+       "cinder_slash": 1,
+       "sky_break": 1,
+       "ashen_step": 1,
+       "reed_wave": 1,
+       "ember_hook": 1,
+       "swallow_blades": 1
+      },
+      "equipped": [
+       "cinder_slash",
+       "sky_break",
+       "ashen_step",
+       "reed_wave",
+       null
+      ],
+      "weapon": "pilgrim_sword",
+      "builds": [
+       [
+        "cinder_slash",
+        "sky_break",
+        "ashen_step",
+        "reed_wave",
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "mage": {
+      "points": 34,
+      "skills": {
+       "cinder_bolt": 1,
+       "rime_bolt": 1,
+       "spark_chain": 1,
+       "rime_step": 1
+      },
+      "equipped": [
+       "cinder_bolt",
+       "rime_bolt",
+       "spark_chain",
+       "rime_step",
+       null
+      ],
+      "weapon": "pilgrim_staff",
+      "builds": [
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "professionBooks": {
+     "elementalist": {
+      "skills": {
+       "elementalist_lesson_1": 1,
+       "elementalist_lesson_2": 1,
+       "elementalist_lesson_3": 1,
+       "elementalist_lesson_4": 1,
+       "elementalist_lesson_5": 1,
+       "elementalist_lesson_6": 1
+      },
+      "builds": [
+       null,
+       null,
+       [
+        "elementalist_orb",
+        "elementalist_lesson_2",
+        "elementalist_thunder",
+        "elementalist_well",
+        "elementalist_awakening"
+       ]
+      ]
+     }
+    },
+    "professionBars": {
+     "elementalist": [
+      "elementalist_orb",
+      "elementalist_lesson_2",
+      "elementalist_thunder",
+      "elementalist_well",
+      "elementalist_awakening"
+     ]
+    },
+    "skillPages": {
+     "swordsman": {
+      "slots": [
+       "swallow_blades",
+       "ember_hook",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       [
+        "swallow_blades",
+        "ember_hook",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       null,
+       null
+      ]
+     },
+     "elementalist": {
+      "slots": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "elementalist_lesson_3",
+       null,
+       null,
+       null
+      ],
+      "builds": [
+       null,
+       null,
+       [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "elementalist_lesson_3",
+        null,
+        null,
+        null
+       ]
+      ]
+     }
+    },
+    "numberPins": {
+     "elementalist": [
+      null,
+      "elementalist_lesson_4",
+      null,
+      "elementalist_lesson_5"
+     ]
+    },
+    "earned": {
+     "clears": {
+      "rootcourt": 1,
+      "belltower": 1,
+      "tidalwell": 1,
+      "bonepass": 1,
+      "sunworks": 1
+     },
+     "claims": {
+      "settled:run-1": true,
+      "first:rootcourt": true,
+      "quest:q1": true,
+      "settled:run-2": true,
+      "first:belltower": true,
+      "quest:q2": true,
+      "settled:run-3": true,
+      "first:tidalwell": true,
+      "quest:q3": true,
+      "settled:run-4": true,
+      "first:bonepass": true,
+      "quest:q4": true,
+      "settled:run-5": true,
+      "first:sunworks": true,
+      "quest:q5": true
+     },
+     "inventory": {
+      "pilgrim_sword": 1,
+      "pilgrim_staff": 1,
+      "pilgrim_coat": 1,
+      "soot_token": 3,
+      "camp_clasp": 1,
+      "rootseal": 1,
+      "bell_chip": 4,
+      "tongue_wrap": 1,
+      "bellseal": 1,
+      "salt_bead": 4,
+      "ebb_mesh": 1,
+      "tideseal": 1,
+      "bone_pin": 4,
+      "southbound_ribbon": 1,
+      "boneseal": 1,
+      "sun_rivet": 4,
+      "foundry_coat": 1,
+      "sunseal": 1,
+      "black_foil": 3
+     },
+     "kills": 58,
+     "runes": 24732,
+     "flags": {}
+    },
+    "learned": {
+     "cinder_bolt": 1,
+     "rime_bolt": 1,
+     "spark_chain": 1,
+     "rime_step": 1,
+     "elementalist_orb": 1,
+     "elementalist_spike": 1,
+     "elementalist_thunder": 1,
+     "elementalist_well": 1,
+     "elementalist_meteor": 1,
+     "elementalist_lance": 1,
+     "elementalist_blink": 1,
+     "elementalist_awakening": 1,
+     "elementalist_lesson_1": 1,
+     "elementalist_lesson_2": 1,
+     "elementalist_lesson_3": 1,
+     "elementalist_lesson_4": 1,
+     "elementalist_lesson_5": 1,
+     "elementalist_lesson_6": 1
+    },
+    "main": [
+     "elementalist_orb",
+     "elementalist_lesson_2",
+     "elementalist_thunder",
+     "elementalist_well",
+     "elementalist_awakening"
+    ],
+    "reserve": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "elementalist_lesson_3",
+     null,
+     null,
+     null
+    ],
+    "number": [
+     "elementalist_spike",
+     "elementalist_lesson_4",
+     "elementalist_meteor"
+    ],
+    "free": "elementalist_lesson_5",
+    "signature": "elementalist_signature"
+   },
+   "physical": [
+    {
+     "key": "KeyI",
+     "page": 0,
+     "starts": [
+      "elementalist_lesson_2"
+     ],
+     "hits": [
+      [
+       9,
+       "elementalist_lesson_2",
+       "adversary",
+       40,
+       false
+      ],
+      [
+       9,
+       "elementalist_lesson_2",
+       "adversary",
+       40,
+       false
+      ],
+      [
+       9,
+       "elementalist_lesson_2",
+       "adversary",
+       157,
+       false
+      ]
+     ]
+    },
+    {
+     "key": "Digit2",
+     "page": 0,
+     "starts": [
+      "elementalist_lesson_4"
+     ],
+     "hits": [
+      [
+       13,
+       "elementalist_lesson_4",
+       "adversary",
+       104,
+       false
+      ]
+     ]
+    },
+    {
+     "key": "KeyY",
+     "page": 3,
+     "starts": [
+      "elementalist_lesson_5"
+     ],
+     "hits": [
+      [
+       14,
+       "elementalist_lesson_5",
+       "adversary",
+       39,
+       false
+      ],
+      [
+       50,
+       "elementalist_lesson_5",
+       "adversary",
+       39,
+       false
+      ],
+      [
+       85,
+       "elementalist_lesson_5",
+       "adversary",
+       157,
+       false
+      ]
+     ]
+    },
+    {
+     "key": "KeyU",
+     "page": 3,
+     "starts": [
+      "elementalist_lesson_3"
+     ],
+     "hits": [
+      [
+       16,
+       "elementalist_lesson_3",
+       "adversary",
+       84,
+       false
+      ],
+      [
+       54,
+       "elementalist_lesson_3",
+       "adversary",
+       10,
+       true
+      ],
+      [
+       85,
+       "elementalist_lesson_3",
+       "adversary",
+       10,
+       true
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "manual": [
+  {
+   "job": "swordsman",
+   "button": {
+    "supported": true,
+    "at": 11,
+    "move": "cinder_slash",
+    "manual": [],
+    "firstHit": [
+     19,
+     "cinder_slash",
+     "adversary",
+     53,
+     false
+    ],
+    "hits": [
+     [
+      19,
+      "cinder_slash",
+      "adversary",
+      53,
+      false
+     ]
+    ],
+    "stamina": 96,
+    "mana": 0,
+    "delta": {
+     "stamina": 14,
+     "mana": 0
+    },
+    "cooldown": 3.8,
+    "positions": [
+     445,
+     438.33733,
+     445,
+     445,
+     445
+    ]
+   },
+   "chord": {
+    "supported": true,
+    "at": 11,
+    "move": "cinder_slash",
+    "manual": [
+     "cinder_slash"
+    ],
+    "firstHit": [
+     19,
+     "cinder_slash",
+     "adversary",
+     57,
+     false
+    ],
+    "hits": [
+     [
+      19,
+      "cinder_slash",
+      "adversary",
+      57,
+      false
+     ]
+    ],
+    "stamina": 100.9,
+    "mana": 0,
+    "delta": {
+     "stamina": 9.1,
+     "mana": 0
+    },
+    "cooldown": 3.04,
+    "positions": [
+     445,
+     438.33733,
+     445,
+     445,
+     445
+    ]
+   },
+   "heldWS": {
+    "supported": true,
+    "at": 56,
+    "move": "ground_1",
+    "manual": [],
+    "firstHit": [
+     60,
+     "ground_1",
+     "adversary",
+     23,
+     false
+    ],
+    "hits": [
+     [
+      60,
+      "ground_1",
+      "adversary",
+      23,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     441.66867,
+     418.34933,
+     375.042,
+     428.34333,
+     438.33733
+    ]
+   },
+   "walkOnly": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.66867,
+     418.34933,
+     378.37333,
+     464.988,
+     464.988
+    ]
+   },
+   "offChord": {
+    "supported": true,
+    "at": 11,
+    "move": "ground_1",
+    "manual": [],
+    "firstHit": [
+     15,
+     "ground_1",
+     "adversary",
+     23,
+     false
+    ],
+    "hits": [
+     [
+      15,
+      "ground_1",
+      "adversary",
+      23,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     438.33733,
+     445,
+     445,
+     445
+    ]
+   },
+   "offWalk": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.66867,
+     418.34933,
+     378.37333,
+     464.988,
+     464.988
+    ]
+   },
+   "offLight": {
+    "supported": true,
+    "at": 11,
+    "move": "ground_1",
+    "manual": [],
+    "firstHit": [
+     15,
+     "ground_1",
+     "adversary",
+     23,
+     false
+    ],
+    "hits": [
+     [
+      15,
+      "ground_1",
+      "adversary",
+      23,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     445,
+     445,
+     445,
+     445
+    ]
+   }
+  },
+  {
+   "job": "mage",
+   "button": {
+    "supported": true,
+    "at": 11,
+    "move": "cinder_bolt",
+    "manual": [],
+    "firstHit": [
+     18,
+     "cinder_bolt",
+     "adversary",
+     38,
+     false
+    ],
+    "hits": [
+     [
+      18,
+      "cinder_bolt",
+      "adversary",
+      38,
+      false
+     ],
+     [
+      52,
+      "cinder_bolt",
+      "adversary",
+      3,
+      true
+     ],
+     [
+      83,
+      "cinder_bolt",
+      "adversary",
+      3,
+      true
+     ]
+    ],
+    "stamina": 110,
+    "mana": 90,
+    "delta": {
+     "stamina": 0,
+     "mana": 10
+    },
+    "cooldown": 3,
+    "positions": [
+     445,
+     438.33733,
+     438.33733,
+     438.33733,
+     438.33733
+    ]
+   },
+   "chord": {
+    "supported": true,
+    "at": 11,
+    "move": "cinder_bolt",
+    "manual": [
+     "cinder_bolt"
+    ],
+    "firstHit": [
+     18,
+     "cinder_bolt",
+     "adversary",
+     41,
+     false
+    ],
+    "hits": [
+     [
+      18,
+      "cinder_bolt",
+      "adversary",
+      41,
+      false
+     ],
+     [
+      52,
+      "cinder_bolt",
+      "adversary",
+      3,
+      true
+     ],
+     [
+      83,
+      "cinder_bolt",
+      "adversary",
+      3,
+      true
+     ]
+    ],
+    "stamina": 110,
+    "mana": 93.5,
+    "delta": {
+     "stamina": 0,
+     "mana": 6.5
+    },
+    "cooldown": 2.4,
+    "positions": [
+     445,
+     438.33733,
+     438.33733,
+     438.33733,
+     438.33733
+    ]
+   },
+   "heldWS": {
+    "supported": true,
+    "at": 56,
+    "move": "mage_spark",
+    "manual": [],
+    "firstHit": [
+     62,
+     "mage_spark",
+     "adversary",
+     19,
+     false
+    ],
+    "hits": [
+     [
+      62,
+      "mage_spark",
+      "adversary",
+      19,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 100,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     441.66867,
+     418.34933,
+     375.042,
+     428.34333,
+     438.33733
+    ]
+   },
+   "walkOnly": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.66867,
+     418.34933,
+     378.37333,
+     464.988,
+     464.988
+    ]
+   },
+   "offChord": {
+    "supported": true,
+    "at": 11,
+    "move": "mage_spark",
+    "manual": [],
+    "firstHit": [
+     17,
+     "mage_spark",
+     "adversary",
+     19,
+     false
+    ],
+    "hits": [
+     [
+      17,
+      "mage_spark",
+      "adversary",
+      19,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 100,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     438.33733,
+     438.33733,
+     438.33733,
+     438.33733
+    ]
+   },
+   "offWalk": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.66867,
+     418.34933,
+     378.37333,
+     464.988,
+     464.988
+    ]
+   },
+   "offLight": {
+    "supported": true,
+    "at": 11,
+    "move": "mage_spark",
+    "manual": [],
+    "firstHit": [
+     17,
+     "mage_spark",
+     "adversary",
+     19,
+     false
+    ],
+    "hits": [
+     [
+      17,
+      "mage_spark",
+      "adversary",
+      19,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 100,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     445,
+     445,
+     445,
+     445
+    ]
+   }
+  },
+  {
+   "job": "paladin",
+   "button": {
+    "supported": true,
+    "at": 11,
+    "move": "paladin_rise",
+    "manual": [],
+    "firstHit": [
+     17,
+     "paladin_rise",
+     "adversary",
+     39,
+     false
+    ],
+    "hits": [
+     [
+      17,
+      "paladin_rise",
+      "adversary",
+      39,
+      false
+     ],
+     [
+      31,
+      "paladin_rise",
+      "adversary",
+      10,
+      true
+     ]
+    ],
+    "stamina": 99,
+    "mana": 0,
+    "delta": {
+     "stamina": 11,
+     "mana": 0
+    },
+    "cooldown": 5,
+    "positions": [
+     445,
+     438.33733,
+     445,
+     445,
+     445
+    ]
+   },
+   "chord": {
+    "supported": true,
+    "at": 11,
+    "move": "paladin_rise",
+    "manual": [
+     "paladin_rise"
+    ],
+    "firstHit": [
+     17,
+     "paladin_rise",
+     "adversary",
+     42,
+     false
+    ],
+    "hits": [
+     [
+      17,
+      "paladin_rise",
+      "adversary",
+      42,
+      false
+     ],
+     [
+      31,
+      "paladin_rise",
+      "adversary",
+      10,
+      true
+     ]
+    ],
+    "stamina": 102.85,
+    "mana": 0,
+    "delta": {
+     "stamina": 7.15,
+     "mana": 0
+    },
+    "cooldown": 4,
+    "positions": [
+     445,
+     438.33733,
+     445,
+     445,
+     445
+    ]
+   },
+   "heldWS": {
+    "supported": true,
+    "at": 56,
+    "move": "paladin_normal_1",
+    "manual": [],
+    "firstHit": [
+     60,
+     "paladin_normal_1",
+     "adversary",
+     24,
+     false
+    ],
+    "hits": [
+     [
+      60,
+      "paladin_normal_1",
+      "adversary",
+      24,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     441.66867,
+     418.34933,
+     375.042,
+     428.34333,
+     438.33733
+    ]
+   },
+   "walkOnly": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.66867,
+     418.34933,
+     378.37333,
+     464.988,
+     464.988
+    ]
+   },
+   "offChord": {
+    "supported": true,
+    "at": 11,
+    "move": "paladin_normal_1",
+    "manual": [],
+    "firstHit": [
+     15,
+     "paladin_normal_1",
+     "adversary",
+     24,
+     false
+    ],
+    "hits": [
+     [
+      15,
+      "paladin_normal_1",
+      "adversary",
+      24,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     438.33733,
+     445,
+     445,
+     445
+    ]
+   },
+   "offWalk": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.66867,
+     418.34933,
+     378.37333,
+     464.988,
+     464.988
+    ]
+   },
+   "offLight": {
+    "supported": true,
+    "at": 11,
+    "move": "paladin_normal_1",
+    "manual": [],
+    "firstHit": [
+     15,
+     "paladin_normal_1",
+     "adversary",
+     24,
+     false
+    ],
+    "hits": [
+     [
+      15,
+      "paladin_normal_1",
+      "adversary",
+      24,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     445,
+     445,
+     445,
+     445
+    ]
+   }
+  },
+  {
+   "job": "assassin",
+   "button": {
+    "supported": true,
+    "at": 11,
+    "move": "assassin_rise",
+    "manual": [],
+    "firstHit": [
+     16,
+     "assassin_rise",
+     "adversary",
+     31,
+     false
+    ],
+    "hits": [
+     [
+      16,
+      "assassin_rise",
+      "adversary",
+      31,
+      false
+     ],
+     [
+      33,
+      "assassin_rise",
+      "adversary",
+      8,
+      true
+     ]
+    ],
+    "stamina": 99,
+    "mana": 0,
+    "delta": {
+     "stamina": 11,
+     "mana": 0
+    },
+    "cooldown": 4,
+    "positions": [
+     445,
+     437.27131,
+     445,
+     445,
+     445
+    ]
+   },
+   "chord": {
+    "supported": true,
+    "at": 11,
+    "move": "assassin_rise",
+    "manual": [
+     "assassin_rise"
+    ],
+    "firstHit": [
+     16,
+     "assassin_rise",
+     "adversary",
+     34,
+     false
+    ],
+    "hits": [
+     [
+      16,
+      "assassin_rise",
+      "adversary",
+      34,
+      false
+     ],
+     [
+      33,
+      "assassin_rise",
+      "adversary",
+      8,
+      true
+     ]
+    ],
+    "stamina": 102.85,
+    "mana": 0,
+    "delta": {
+     "stamina": 7.15,
+     "mana": 0
+    },
+    "cooldown": 3.2,
+    "positions": [
+     445,
+     437.27131,
+     445,
+     445,
+     445
+    ]
+   },
+   "heldWS": {
+    "supported": true,
+    "at": 56,
+    "move": "assassin_normal_1",
+    "manual": [],
+    "firstHit": [
+     59,
+     "assassin_normal_1",
+     "adversary",
+     18,
+     false
+    ],
+    "hits": [
+     [
+      59,
+      "assassin_normal_1",
+      "adversary",
+      18,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     441.13565,
+     414.08523,
+     363.84872,
+     425.67827,
+     437.27131
+    ]
+   },
+   "walkOnly": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.13565,
+     414.08523,
+     367.71307,
+     468.18608,
+     468.18608
+    ]
+   },
+   "offChord": {
+    "supported": true,
+    "at": 11,
+    "move": "assassin_normal_1",
+    "manual": [],
+    "firstHit": [
+     14,
+     "assassin_normal_1",
+     "adversary",
+     18,
+     false
+    ],
+    "hits": [
+     [
+      14,
+      "assassin_normal_1",
+      "adversary",
+      18,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     437.27131,
+     437.27131,
+     437.27131,
+     437.27131
+    ]
+   },
+   "offWalk": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.13565,
+     414.08523,
+     367.71307,
+     468.18608,
+     468.18608
+    ]
+   },
+   "offLight": {
+    "supported": true,
+    "at": 11,
+    "move": "assassin_normal_1",
+    "manual": [],
+    "firstHit": [
+     14,
+     "assassin_normal_1",
+     "adversary",
+     18,
+     false
+    ],
+    "hits": [
+     [
+      14,
+      "assassin_normal_1",
+      "adversary",
+      18,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     445,
+     445,
+     445,
+     445
+    ]
+   }
+  },
+  {
+   "job": "guardian",
+   "button": {
+    "supported": true,
+    "at": 11,
+    "move": "guardian_crush",
+    "manual": [],
+    "firstHit": [
+     19,
+     "guardian_crush",
+     "adversary",
+     37,
+     false
+    ],
+    "hits": [
+     [
+      19,
+      "guardian_crush",
+      "adversary",
+      37,
+      false
+     ],
+     [
+      29,
+      "guardian_crush",
+      "adversary",
+      9,
+      true
+     ]
+    ],
+    "stamina": 99,
+    "mana": 0,
+    "delta": {
+     "stamina": 11,
+     "mana": 0
+    },
+    "cooldown": 4,
+    "positions": [
+     445,
+     439.20348,
+     445,
+     445,
+     445
+    ]
+   },
+   "chord": {
+    "supported": true,
+    "at": 11,
+    "move": "guardian_crush",
+    "manual": [
+     "guardian_crush"
+    ],
+    "firstHit": [
+     19,
+     "guardian_crush",
+     "adversary",
+     40,
+     false
+    ],
+    "hits": [
+     [
+      19,
+      "guardian_crush",
+      "adversary",
+      40,
+      false
+     ],
+     [
+      29,
+      "guardian_crush",
+      "adversary",
+      10,
+      true
+     ]
+    ],
+    "stamina": 102.85,
+    "mana": 0,
+    "delta": {
+     "stamina": 7.15,
+     "mana": 0
+    },
+    "cooldown": 3.2,
+    "positions": [
+     445,
+     439.20348,
+     445,
+     445,
+     445
+    ]
+   },
+   "heldWS": {
+    "supported": true,
+    "at": 56,
+    "move": "guardian_normal_1",
+    "manual": [],
+    "firstHit": [
+     61,
+     "guardian_normal_1",
+     "adversary",
+     24,
+     false
+    ],
+    "hits": [
+     [
+      61,
+      "guardian_normal_1",
+      "adversary",
+      24,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     442.10174,
+     421.81392,
+     384.13654,
+     430.5087,
+     439.20348
+    ]
+   },
+   "walkOnly": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     442.10174,
+     421.81392,
+     387.0348,
+     462.38956,
+     462.38956
+    ]
+   },
+   "offChord": {
+    "supported": true,
+    "at": 11,
+    "move": "guardian_normal_1",
+    "manual": [],
+    "firstHit": [
+     16,
+     "guardian_normal_1",
+     "adversary",
+     24,
+     false
+    ],
+    "hits": [
+     [
+      16,
+      "guardian_normal_1",
+      "adversary",
+      24,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     439.20348,
+     439.20348,
+     439.20348,
+     439.20348
+    ]
+   },
+   "offWalk": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     442.10174,
+     421.81392,
+     387.0348,
+     462.38956,
+     462.38956
+    ]
+   },
+   "offLight": {
+    "supported": true,
+    "at": 11,
+    "move": "guardian_normal_1",
+    "manual": [],
+    "firstHit": [
+     16,
+     "guardian_normal_1",
+     "adversary",
+     24,
+     false
+    ],
+    "hits": [
+     [
+      16,
+      "guardian_normal_1",
+      "adversary",
+      24,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     445,
+     445,
+     445,
+     445
+    ]
+   }
+  },
+  {
+   "job": "priest",
+   "button": {
+    "supported": true,
+    "at": 11,
+    "move": "priest_quake",
+    "manual": [],
+    "firstHit": [
+     24,
+     "priest_quake",
+     "adversary",
+     34,
+     false
+    ],
+    "hits": [
+     [
+      24,
+      "priest_quake",
+      "adversary",
+      34,
+      false
+     ]
+    ],
+    "stamina": 99,
+    "mana": 0,
+    "delta": {
+     "stamina": 11,
+     "mana": 0
+    },
+    "cooldown": 5,
+    "positions": [
+     445,
+     438.93697,
+     438.93697,
+     438.93697,
+     438.93697
+    ]
+   },
+   "chord": {
+    "supported": true,
+    "at": 11,
+    "move": "priest_quake",
+    "manual": [
+     "priest_quake"
+    ],
+    "firstHit": [
+     24,
+     "priest_quake",
+     "adversary",
+     37,
+     false
+    ],
+    "hits": [
+     [
+      24,
+      "priest_quake",
+      "adversary",
+      37,
+      false
+     ]
+    ],
+    "stamina": 102.85,
+    "mana": 0,
+    "delta": {
+     "stamina": 7.15,
+     "mana": 0
+    },
+    "cooldown": 4,
+    "positions": [
+     445,
+     438.93697,
+     438.93697,
+     438.93697,
+     438.93697
+    ]
+   },
+   "heldWS": {
+    "supported": true,
+    "at": 56,
+    "move": "priest_normal_1",
+    "manual": [],
+    "firstHit": [
+     62,
+     "priest_normal_1",
+     "adversary",
+     23,
+     false
+    ],
+    "hits": [
+     [
+      62,
+      "priest_normal_1",
+      "adversary",
+      23,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     441.96849,
+     420.74789,
+     381.33822,
+     429.84243,
+     438.93697
+    ]
+   },
+   "walkOnly": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.96849,
+     420.74789,
+     384.36973,
+     463.18908,
+     463.18908
+    ]
+   },
+   "offChord": {
+    "supported": true,
+    "at": 11,
+    "move": "priest_normal_1",
+    "manual": [],
+    "firstHit": [
+     17,
+     "priest_normal_1",
+     "adversary",
+     23,
+     false
+    ],
+    "hits": [
+     [
+      17,
+      "priest_normal_1",
+      "adversary",
+      23,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     438.93697,
+     438.93697,
+     438.93697,
+     438.93697
+    ]
+   },
+   "offWalk": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.96849,
+     420.74789,
+     384.36973,
+     463.18908,
+     463.18908
+    ]
+   },
+   "offLight": {
+    "supported": true,
+    "at": 11,
+    "move": "priest_normal_1",
+    "manual": [],
+    "firstHit": [
+     17,
+     "priest_normal_1",
+     "adversary",
+     23,
+     false
+    ],
+    "hits": [
+     [
+      17,
+      "priest_normal_1",
+      "adversary",
+      23,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     445,
+     445,
+     445,
+     445
+    ]
+   }
+  },
+  {
+   "job": "elementalist",
+   "button": {
+    "supported": true,
+    "at": 11,
+    "move": "elementalist_orb",
+    "manual": [],
+    "firstHit": [
+     21,
+     "elementalist_orb",
+     "adversary",
+     36,
+     false
+    ],
+    "hits": [
+     [
+      21,
+      "elementalist_orb",
+      "adversary",
+      36,
+      false
+     ],
+     [
+      34,
+      "elementalist_orb",
+      "adversary",
+      9,
+      true
+     ],
+     [
+      55,
+      "elementalist_orb",
+      "adversary",
+      3,
+      true
+     ],
+     [
+      86,
+      "elementalist_orb",
+      "adversary",
+      3,
+      true
+     ]
+    ],
+    "stamina": 110,
+    "mana": 90,
+    "delta": {
+     "stamina": 0,
+     "mana": 10
+    },
+    "cooldown": 4,
+    "positions": [
+     445,
+     438.13745,
+     438.13745,
+     438.13745,
+     438.13745
+    ]
+   },
+   "chord": {
+    "supported": true,
+    "at": 11,
+    "move": "elementalist_orb",
+    "manual": [
+     "elementalist_orb"
+    ],
+    "firstHit": [
+     21,
+     "elementalist_orb",
+     "adversary",
+     38,
+     false
+    ],
+    "hits": [
+     [
+      21,
+      "elementalist_orb",
+      "adversary",
+      38,
+      false
+     ],
+     [
+      34,
+      "elementalist_orb",
+      "adversary",
+      10,
+      true
+     ],
+     [
+      55,
+      "elementalist_orb",
+      "adversary",
+      3,
+      true
+     ],
+     [
+      86,
+      "elementalist_orb",
+      "adversary",
+      3,
+      true
+     ]
+    ],
+    "stamina": 110,
+    "mana": 93.5,
+    "delta": {
+     "stamina": 0,
+     "mana": 6.5
+    },
+    "cooldown": 3.2,
+    "positions": [
+     445,
+     438.13745,
+     438.13745,
+     438.13745,
+     438.13745
+    ]
+   },
+   "heldWS": {
+    "supported": true,
+    "at": 56,
+    "move": "elementalist_normal_1",
+    "manual": [],
+    "firstHit": [
+     65,
+     "elementalist_normal_1",
+     "adversary",
+     18,
+     false
+    ],
+    "hits": [
+     [
+      65,
+      "elementalist_normal_1",
+      "adversary",
+      18,
+      false
+     ],
+     [
+      99,
+      "elementalist_normal_1",
+      "adversary",
+      3,
+      true
+     ]
+    ],
+    "stamina": 110,
+    "mana": 100,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     441.56873,
+     417.54981,
+     372.94326,
+     427.84363,
+     438.13745
+    ]
+   },
+   "walkOnly": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.56873,
+     417.54981,
+     376.37453,
+     465.58764,
+     465.58764
+    ]
+   },
+   "offChord": {
+    "supported": true,
+    "at": 11,
+    "move": "elementalist_normal_1",
+    "manual": [],
+    "firstHit": [
+     20,
+     "elementalist_normal_1",
+     "adversary",
+     18,
+     false
+    ],
+    "hits": [
+     [
+      20,
+      "elementalist_normal_1",
+      "adversary",
+      18,
+      false
+     ],
+     [
+      54,
+      "elementalist_normal_1",
+      "adversary",
+      3,
+      true
+     ],
+     [
+      85,
+      "elementalist_normal_1",
+      "adversary",
+      3,
+      true
+     ]
+    ],
+    "stamina": 110,
+    "mana": 100,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     438.13745,
+     438.13745,
+     438.13745,
+     438.13745
+    ]
+   },
+   "offWalk": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.56873,
+     417.54981,
+     376.37453,
+     465.58764,
+     465.58764
+    ]
+   },
+   "offLight": {
+    "supported": true,
+    "at": 11,
+    "move": "elementalist_normal_1",
+    "manual": [],
+    "firstHit": [
+     20,
+     "elementalist_normal_1",
+     "adversary",
+     18,
+     false
+    ],
+    "hits": [
+     [
+      20,
+      "elementalist_normal_1",
+      "adversary",
+      18,
+      false
+     ],
+     [
+      54,
+      "elementalist_normal_1",
+      "adversary",
+      3,
+      true
+     ],
+     [
+      85,
+      "elementalist_normal_1",
+      "adversary",
+      3,
+      true
+     ]
+    ],
+    "stamina": 110,
+    "mana": 100,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     445,
+     445,
+     445,
+     445
+    ]
+   }
+  }
+ ],
+ "follow": [
+  {
+   "job": "swordsman",
+   "recipe": {
+    "j": "swordsman",
+    "dx": 230,
+    "prep": [
+     [
+      0,
+      "Digit1"
+     ]
+    ],
+    "target": "aux_heel_quake",
+    "btn": "Digit2",
+    "d": "KeyD",
+    "kind": "hook-lift",
+    "use": 46
+   },
+   "nCounterfactuals": 140,
+   "actual": [
+    [
+     20,
+     104
+    ]
+   ],
+   "legacyHint": [
+    [
+     20,
+     105
+    ]
+   ],
+   "newIds": [
+    [
+     20,
+     104
+    ]
+   ],
+   "falseHint": [],
+   "missedHint": [],
+   "wrong": [
+    {
+     "f": 46,
+     "linked": false,
+     "used": 46
+    },
+    {
+     "f": 140,
+     "linked": false,
+     "used": 140
+    }
+   ],
+   "trace": [
+    {
+     "keyFrame": 20,
+     "observed": {
+      "f": 19,
+      "x": 500,
+      "y": 445,
+      "hp": 220,
+      "stamina": 98,
+      "mana": 0,
+      "cool": {
+       "aux_coal_hook": 4.216666666666668
+      },
+      "a": "aux_coal_hook",
+      "follow": {
+       "name": "收索挑空",
+       "remaining": 1.4166666666666665,
+       "skill": "aux_heel_quake",
+       "direction": "right"
+      },
+      "ids": [
+       "aux_heel_quake"
+      ],
+      "ms": {
+       "aux_heel_quake": 1417
+      },
+      "directions": {
+       "aux_heel_quake": "right"
+      },
+      "windows": null,
+      "confirmation": null,
+      "world": 0.3
+     },
+     "actual": [
+      [
+       20,
+       "action",
+       "start",
+       "cast",
+       "aux_heel_quake",
+       "player",
+       null,
+       null,
+       "踏烬震",
+       10,
+       0.31667
+      ],
+      [
+       20,
+       "action",
+       "class-link",
+       "hook-lift",
+       "aux_heel_quake",
+       "player",
+       "adversary",
+       null,
+       "收索挑空",
+       11,
+       0.31667
+      ]
+     ],
+     "confirmation": [
+      [
+       20,
+       0.31667,
+       {
+        "id": 11,
+        "name": "收索挑空",
+        "until": 1.5166666666666666
+       }
+      ],
+      [
+       98,
+       1.51667,
+       {
+        "id": 11,
+        "name": "收索挑空",
+        "until": 1.5166666666666666
+       }
+      ]
+     ]
+    },
+    {
+     "keyFrame": 46,
+     "observed": {
+      "f": 45,
+      "x": 500,
+      "y": 445,
+      "hp": 220,
+      "stamina": 110,
+      "mana": 0,
+      "cool": {
+       "aux_coal_hook": 3.783333333333336
+      },
+      "a": null,
+      "follow": {
+       "name": "收索挑空",
+       "remaining": 0.9833333333333326,
+       "skill": "aux_heel_quake",
+       "direction": "right"
+      },
+      "ids": [
+       "aux_heel_quake"
+      ],
+      "ms": {
+       "aux_heel_quake": 984
+      },
+      "directions": {
+       "aux_heel_quake": "right"
+      },
+      "windows": null,
+      "confirmation": null,
+      "world": 0.73333
+     },
+     "actual": [
+      [
+       46,
+       "action",
+       "start",
+       "cast",
+       "aux_heel_quake",
+       "player",
+       null,
+       null,
+       "踏烬震",
+       10,
+       0.75
+      ],
+      [
+       46,
+       "action",
+       "class-link",
+       "hook-lift",
+       "aux_heel_quake",
+       "player",
+       "adversary",
+       null,
+       "收索挑空",
+       11,
+       0.75
+      ]
+     ],
+     "confirmation": [
+      [
+       46,
+       0.75,
+       {
+        "id": 11,
+        "name": "收索挑空",
+        "until": 1.9500000000000006
+       }
+      ],
+      [
+       124,
+       1.95,
+       {
+        "id": 11,
+        "name": "收索挑空",
+        "until": 1.9500000000000006
+       }
+      ]
+     ]
+    }
+   ],
+   "lastIdle": {
+    "f": 164,
+    "x": 500,
+    "y": 445,
+    "hp": 220,
+    "stamina": 110,
+    "mana": 0,
+    "cool": {
+     "aux_coal_hook": 1.8000000000000096
+    },
+    "a": null,
+    "follow": null,
+    "ids": null,
+    "ms": null,
+    "directions": null,
+    "windows": null,
+    "confirmation": null,
+    "world": 2.71667
+   },
+   "rawPresent": 85,
+   "msType": [
+    "object"
+   ]
+  },
+  {
+   "job": "mage",
+   "recipe": {
+    "j": "mage",
+    "dx": 265,
+    "prep": [
+     [
+      0,
+      "KeyJ"
+     ]
+    ],
+    "target": "aux_frost_sink",
+    "btn": "Digit3",
+    "d": "KeyD",
+    "kind": "well-lead",
+    "use": 44
+   },
+   "nCounterfactuals": 140,
+   "actual": [
+    [
+     19,
+     110
+    ]
+   ],
+   "legacyHint": [
+    [
+     19,
+     111
+    ]
+   ],
+   "newIds": [
+    [
+     19,
+     110
+    ]
+   ],
+   "falseHint": [],
+   "missedHint": [],
+   "wrong": [
+    {
+     "f": 44,
+     "linked": false,
+     "used": 44
+    },
+    {
+     "f": 140,
+     "linked": false,
+     "used": 140
+    }
+   ],
+   "trace": [
+    {
+     "keyFrame": 19,
+     "observed": {
+      "f": 18,
+      "x": 500,
+      "y": 445,
+      "hp": 220,
+      "stamina": 110,
+      "mana": 100,
+      "cool": {
+       "focus-mage_spark": 0.27
+      },
+      "a": null,
+      "follow": {
+       "name": "移井",
+       "remaining": 1.5,
+       "skill": "aux_frost_sink",
+       "direction": "right"
+      },
+      "ids": [
+       "aux_frost_sink"
+      ],
+      "ms": {
+       "aux_frost_sink": 1500
+      },
+      "directions": {
+       "aux_frost_sink": "right"
+      },
+      "windows": null,
+      "confirmation": null,
+      "world": 0.31667
+     },
+     "actual": [
+      [
+       21,
+       "action",
+       "start",
+       "cast",
+       "aux_frost_sink",
+       "player",
+       null,
+       null,
+       "凝霜涡",
+       8,
+       0.33333
+      ],
+      [
+       21,
+       "action",
+       "class-link",
+       "well-lead",
+       "aux_frost_sink",
+       "player",
+       "adversary",
+       null,
+       "移井",
+       9,
+       0.33333
+      ]
+     ],
+     "confirmation": [
+      [
+       21,
+       0.33333,
+       {
+        "id": 9,
+        "name": "移井",
+        "until": 1.5333333333333332
+       }
+      ],
+      [
+       96,
+       1.53333,
+       {
+        "id": 9,
+        "name": "移井",
+        "until": 1.5333333333333332
+       }
+      ]
+     ]
+    },
+    {
+     "keyFrame": 44,
+     "observed": {
+      "f": 43,
+      "x": 500,
+      "y": 445,
+      "hp": 220,
+      "stamina": 110,
+      "mana": 100,
+      "cool": {
+       "focus-mage_spark": 0
+      },
+      "a": null,
+      "follow": {
+       "name": "移井",
+       "remaining": 1.1166666666666663,
+       "skill": "aux_frost_sink",
+       "direction": "right"
+      },
+      "ids": [
+       "aux_frost_sink"
+      ],
+      "ms": {
+       "aux_frost_sink": 1117
+      },
+      "directions": {
+       "aux_frost_sink": "right"
+      },
+      "windows": null,
+      "confirmation": null,
+      "world": 0.7
+     },
+     "actual": [
+      [
+       44,
+       "action",
+       "start",
+       "cast",
+       "aux_frost_sink",
+       "player",
+       null,
+       null,
+       "凝霜涡",
+       8,
+       0.71667
+      ],
+      [
+       44,
+       "action",
+       "class-link",
+       "well-lead",
+       "aux_frost_sink",
+       "player",
+       "adversary",
+       null,
+       "移井",
+       9,
+       0.71667
+      ]
+     ],
+     "confirmation": [
+      [
+       44,
+       0.71667,
+       {
+        "id": 9,
+        "name": "移井",
+        "until": 1.9166666666666672
+       }
+      ],
+      [
+       119,
+       1.91667,
+       {
+        "id": 9,
+        "name": "移井",
+        "until": 1.9166666666666672
+       }
+      ]
+     ]
+    }
+   ],
+   "lastIdle": {
+    "f": 164,
+    "x": 500,
+    "y": 445,
+    "hp": 220,
+    "stamina": 110,
+    "mana": 100,
+    "cool": {
+     "focus-mage_spark": 0
+    },
+    "a": null,
+    "follow": null,
+    "ids": null,
+    "ms": null,
+    "directions": null,
+    "windows": null,
+    "confirmation": null,
+    "world": 2.71667
+   },
+   "rawPresent": 92,
+   "msType": [
+    "object"
+   ]
+  },
+  {
+   "job": "paladin",
+   "recipe": {
+    "j": "paladin",
+    "dx": 86,
+    "dy": -48,
+    "prep": [
+     [
+      0,
+      "Digit3"
+     ],
+     [
+      35,
+      "Digit1"
+     ]
+    ],
+    "target": "paladin_cross",
+    "btn": "Digit2",
+    "d": "KeyD",
+    "kind": "cross-brand",
+    "use": 83
+   },
+   "nCounterfactuals": 140,
+   "actual": [
+    [
+     48,
+     101
+    ],
+    [
+     103,
+     139
+    ]
+   ],
+   "legacyHint": [
+    [
+     48,
+     140
+    ]
+   ],
+   "newIds": [
+    [
+     48,
+     101
+    ],
+    [
+     103,
+     139
+    ]
+   ],
+   "falseHint": [],
+   "missedHint": [],
+   "wrong": [
+    {
+     "f": 83,
+     "linked": false,
+     "used": 83
+    },
+    {
+     "f": 140,
+     "linked": false,
+     "used": 140
+    }
+   ],
+   "trace": [
+    {
+     "keyFrame": 48,
+     "observed": {
+      "f": 47,
+      "x": 500,
+      "y": 445,
+      "hp": 238,
+      "stamina": 99,
+      "mana": 0,
+      "cool": {
+       "paladin_blessing": 7.2166666666666694,
+       "paladin_fall": 6.800000000000001
+      },
+      "a": "paladin_fall",
+      "follow": {
+       "name": "旗印裁线",
+       "remaining": 1.5,
+       "skill": "paladin_cross",
+       "direction": "right"
+      },
+      "ids": [
+       "paladin_cross"
+      ],
+      "ms": {
+       "paladin_cross": 150
+      },
+      "directions": {
+       "paladin_cross": "right"
+      },
+      "windows": null,
+      "confirmation": null,
+      "world": 0.8
+     },
+     "actual": [
+      [
+       50,
+       "action",
+       "start",
+       "cast",
+       "paladin_cross",
+       "player",
+       null,
+       null,
+       "交焰裁线",
+       14,
+       0.81667
+      ],
+      [
+       50,
+       "action",
+       "class-link",
+       "cross-brand",
+       "paladin_cross",
+       "player",
+       "adversary",
+       null,
+       "旗印裁线",
+       15,
+       0.81667
+      ]
+     ],
+     "confirmation": [
+      [
+       50,
+       0.81667,
+       {
+        "id": 15,
+        "name": "旗印裁线",
+        "until": 2.0166666666666675
+       }
+      ],
+      [
+       125,
+       2.01667,
+       {
+        "id": 15,
+        "name": "旗印裁线",
+        "until": 2.0166666666666675
+       }
+      ]
+     ]
+    },
+    {
+     "keyFrame": 83,
+     "observed": {
+      "f": 82,
+      "x": 500,
+      "y": 445,
+      "hp": 238,
+      "stamina": 110,
+      "mana": 0,
+      "cool": {
+       "paladin_blessing": 6.666666666666671,
+       "paladin_fall": 6.250000000000003
+      },
+      "a": null,
+      "follow": {
+       "name": "旗印裁线",
+       "remaining": 0.9500000000000006,
+       "skill": "paladin_cross",
+       "direction": "right"
+      },
+      "ids": [
+       "paladin_cross"
+      ],
+      "ms": {
+       "paladin_cross": 334
+      },
+      "directions": {
+       "paladin_cross": "right"
+      },
+      "windows": null,
+      "confirmation": null,
+      "world": 1.35
+     },
+     "actual": [
+      [
+       83,
+       "action",
+       "start",
+       "cast",
+       "paladin_cross",
+       "player",
+       null,
+       null,
+       "交焰裁线",
+       15,
+       1.36667
+      ],
+      [
+       83,
+       "action",
+       "class-link",
+       "cross-brand",
+       "paladin_cross",
+       "player",
+       "adversary",
+       null,
+       "旗印裁线",
+       16,
+       1.36667
+      ]
+     ],
+     "confirmation": [
+      [
+       83,
+       1.36667,
+       {
+        "id": 16,
+        "name": "旗印裁线",
+        "until": 2.5666666666666664
+       }
+      ],
+      [
+       158,
+       2.56667,
+       {
+        "id": 16,
+        "name": "旗印裁线",
+        "until": 2.5666666666666664
+       }
+      ]
+     ]
+    }
+   ],
+   "lastIdle": {
+    "f": 164,
+    "x": 500,
+    "y": 445,
+    "hp": 238,
+    "stamina": 110,
+    "mana": 0,
+    "cool": {
+     "paladin_blessing": 5.30000000000001,
+     "paladin_fall": 4.883333333333341
+    },
+    "a": null,
+    "follow": null,
+    "ids": null,
+    "ms": null,
+    "directions": null,
+    "windows": null,
+    "confirmation": null,
+    "world": 2.71667
+   },
+   "rawPresent": 91,
+   "msType": [
+    "object"
+   ]
+  },
+  {
+   "job": "assassin",
+   "recipe": {
+    "j": "assassin",
+    "dx": 112,
+    "dy": 7,
+    "prep": [
+     [
+      0,
+      "Digit1"
+     ]
+    ],
+    "target": "assassin_fan",
+    "btn": "Digit2",
+    "kind": "turn-fan",
+    "use": 44
+   },
+   "nCounterfactuals": 140,
+   "actual": [
+    [
+     13,
+     97
+    ]
+   ],
+   "legacyHint": [
+    [
+     54,
+     98
+    ]
+   ],
+   "newIds": [
+    [
+     13,
+     97
+    ]
+   ],
+   "falseHint": [],
+   "missedHint": [],
+   "wrong": [
+    {
+     "f": 44,
+     "linked": false,
+     "used": 44
+    },
+    {
+     "f": 140,
+     "linked": false,
+     "used": 140
+    }
+   ],
+   "trace": [
+    {
+     "keyFrame": 13,
+     "observed": {
+      "f": 12,
+      "x": 658.16981,
+      "y": 452,
+      "hp": 189,
+      "stamina": 99,
+      "mana": 0,
+      "cool": {
+       "assassin_flurry": 4.833333333333334
+      },
+      "a": "assassin_flurry",
+      "follow": {
+       "name": "幻潮·折返割喉",
+       "skill": "assassin_flurry",
+       "remaining": 0.52,
+       "free": true
+      },
+      "ids": [
+       "assassin_fan"
+      ],
+      "ms": {
+       "assassin_fan": 1400
+      },
+      "directions": {
+       "assassin_fan": "neutral"
+      },
+      "windows": null,
+      "confirmation": null,
+      "world": 0.18333
+     },
+     "actual": [
+      [
+       13,
+       "action",
+       "start",
+       "cast",
+       "assassin_fan",
+       "player",
+       null,
+       null,
+       "冷影飞锋",
+       9,
+       0.2
+      ],
+      [
+       13,
+       "action",
+       "class-link",
+       "turn-fan",
+       "assassin_fan",
+       "player",
+       "adversary",
+       null,
+       "回身飞锋",
+       10,
+       0.2
+      ]
+     ],
+     "confirmation": [
+      [
+       13,
+       0.2,
+       {
+        "id": 10,
+        "name": "回身飞锋",
+        "until": 1.4
+       }
+      ],
+      [
+       86,
+       1.38333,
+       {
+        "id": 10,
+        "name": "回身飞锋",
+        "until": 1.4
+       }
+      ]
+     ]
+    },
+    {
+     "keyFrame": 44,
+     "observed": {
+      "f": 43,
+      "x": 705,
+      "y": 452,
+      "hp": 189,
+      "stamina": 110,
+      "mana": 0,
+      "cool": {
+       "assassin_flurry": 4.333333333333336
+      },
+      "a": null,
+      "follow": {
+       "name": "幻潮·折返割喉",
+       "skill": "assassin_flurry",
+       "remaining": 0.15333333333333288,
+       "free": true
+      },
+      "ids": [
+       "assassin_fan"
+      ],
+      "ms": {
+       "assassin_fan": 900
+      },
+      "directions": {
+       "assassin_fan": "neutral"
+      },
+      "windows": null,
+      "confirmation": null,
+      "world": 0.68333
+     },
+     "actual": [
+      [
+       44,
+       "action",
+       "start",
+       "cast",
+       "assassin_fan",
+       "player",
+       null,
+       null,
+       "冷影飞锋",
+       12,
+       0.7
+      ],
+      [
+       44,
+       "action",
+       "class-link",
+       "turn-fan",
+       "assassin_fan",
+       "player",
+       "adversary",
+       null,
+       "回身飞锋",
+       13,
+       0.7
+      ]
+     ],
+     "confirmation": [
+      [
+       44,
+       0.7,
+       {
+        "id": 13,
+        "name": "回身飞锋",
+        "until": 1.9000000000000004
+       }
+      ],
+      [
+       118,
+       1.9,
+       {
+        "id": 13,
+        "name": "回身飞锋",
+        "until": 1.9000000000000004
+       }
+      ]
+     ]
+    }
+   ],
+   "lastIdle": {
+    "f": 164,
+    "x": 705,
+    "y": 452,
+    "hp": 189,
+    "stamina": 110,
+    "mana": 0,
+    "cool": {
+     "assassin_flurry": 2.316666666666676
+    },
+    "a": null,
+    "follow": null,
+    "ids": null,
+    "ms": null,
+    "directions": null,
+    "windows": null,
+    "confirmation": null,
+    "world": 2.7
+   },
+   "rawPresent": 85,
+   "msType": [
+    "object"
+   ]
+  },
+  {
+   "job": "guardian",
+   "recipe": {
+    "j": "guardian",
+    "dx": 150,
+    "prep": [
+     [
+      0,
+      "Digit2"
+     ]
+    ],
+    "target": "guardian_drop",
+    "btn": "Digit3",
+    "d": "KeyD",
+    "kind": "shield-mark",
+    "use": 76
+   },
+   "nCounterfactuals": 140,
+   "actual": [
+    [
+     14,
+     106
+    ]
+   ],
+   "legacyHint": [
+    [
+     14,
+     107
+    ]
+   ],
+   "newIds": [
+    [
+     14,
+     106
+    ]
+   ],
+   "falseHint": [],
+   "missedHint": [],
+   "wrong": [
+    {
+     "f": 76,
+     "linked": false,
+     "used": 76
+    },
+    {
+     "f": 140,
+     "linked": false,
+     "used": 140
+    }
+   ],
+   "trace": [
+    {
+     "keyFrame": 14,
+     "observed": {
+      "f": 13,
+      "x": 500,
+      "y": 445,
+      "hp": 279,
+      "stamina": 99,
+      "mana": 0,
+      "cool": {
+       "guardian_boomerang": 6.783333333333334
+      },
+      "a": "guardian_boomerang",
+      "follow": {
+       "name": "追盾落印",
+       "remaining": 1.5,
+       "skill": "guardian_drop",
+       "direction": "right"
+      },
+      "ids": [
+       "guardian_drop"
+      ],
+      "ms": {
+       "guardian_drop": 1500
+      },
+      "directions": {
+       "guardian_drop": "right"
+      },
+      "windows": null,
+      "confirmation": null,
+      "world": 0.23333
+     },
+     "actual": [
+      [
+       16,
+       "action",
+       "start",
+       "cast",
+       "guardian_drop",
+       "player",
+       null,
+       null,
+       "天垒落印",
+       8,
+       0.25
+      ],
+      [
+       16,
+       "action",
+       "class-link",
+       "shield-mark",
+       "guardian_drop",
+       "player",
+       "adversary",
+       null,
+       "追盾落印",
+       9,
+       0.25
+      ]
+     ],
+     "confirmation": [
+      [
+       16,
+       0.25,
+       {
+        "id": 9,
+        "name": "追盾落印",
+        "until": 1.45
+       }
+      ],
+      [
+       97,
+       1.45,
+       {
+        "id": 9,
+        "name": "追盾落印",
+        "until": 1.45
+       }
+      ]
+     ]
+    },
+    {
+     "keyFrame": 76,
+     "observed": {
+      "f": 75,
+      "x": 500,
+      "y": 445,
+      "hp": 279,
+      "stamina": 110,
+      "mana": 0,
+      "cool": {
+       "guardian_boomerang": 5.783333333333338
+      },
+      "a": null,
+      "follow": {
+       "name": "追盾落印",
+       "remaining": 0.49999999999999956,
+       "skill": "guardian_drop",
+       "direction": "right"
+      },
+      "ids": [
+       "guardian_drop"
+      ],
+      "ms": {
+       "guardian_drop": 500
+      },
+      "directions": {
+       "guardian_drop": "right"
+      },
+      "windows": null,
+      "confirmation": null,
+      "world": 1.23333
+     },
+     "actual": [
+      [
+       76,
+       "action",
+       "start",
+       "cast",
+       "guardian_drop",
+       "player",
+       null,
+       null,
+       "天垒落印",
+       9,
+       1.25
+      ],
+      [
+       76,
+       "action",
+       "class-link",
+       "shield-mark",
+       "guardian_drop",
+       "player",
+       "adversary",
+       null,
+       "追盾落印",
+       10,
+       1.25
+      ]
+     ],
+     "confirmation": [
+      [
+       76,
+       1.25,
+       {
+        "id": 10,
+        "name": "追盾落印",
+        "until": 2.45
+       }
+      ],
+      [
+       157,
+       2.45,
+       {
+        "id": 10,
+        "name": "追盾落印",
+        "until": 2.45
+       }
+      ]
+     ]
+    }
+   ],
+   "lastIdle": {
+    "f": 164,
+    "x": 500,
+    "y": 445,
+    "hp": 279,
+    "stamina": 110,
+    "mana": 0,
+    "cool": {
+     "guardian_boomerang": 4.316666666666676
+    },
+    "a": null,
+    "follow": null,
+    "ids": null,
+    "ms": null,
+    "directions": null,
+    "windows": null,
+    "confirmation": null,
+    "world": 2.7
+   },
+   "rawPresent": 93,
+   "msType": [
+    "object"
+   ]
+  },
+  {
+   "job": "priest",
+   "recipe": {
+    "j": "priest",
+    "dx": 222,
+    "prep": [
+     [
+      0,
+      "KeyI"
+     ]
+    ],
+    "target": "priest_quake",
+    "btn": "KeyU",
+    "d": "KeyD",
+    "kind": "chain-anvil",
+    "use": 48
+   },
+   "nCounterfactuals": 140,
+   "actual": [
+    [
+     24,
+     109
+    ]
+   ],
+   "legacyHint": [
+    [
+     24,
+     110
+    ]
+   ],
+   "newIds": [
+    [
+     24,
+     109
+    ]
+   ],
+   "falseHint": [],
+   "missedHint": [],
+   "wrong": [
+    {
+     "f": 48,
+     "linked": false,
+     "used": 48
+    },
+    {
+     "f": 140,
+     "linked": false,
+     "used": 140
+    }
+   ],
+   "trace": [
+    {
+     "keyFrame": 24,
+     "observed": {
+      "f": 23,
+      "x": 500,
+      "y": 445,
+      "hp": 262,
+      "stamina": 102.2,
+      "mana": 0,
+      "cool": {
+       "priest_hook": 4.650000000000001
+      },
+      "a": "priest_hook",
+      "follow": {
+       "name": "落链钉砧",
+       "remaining": 1.4333333333333333,
+       "skill": "priest_quake",
+       "direction": "right"
+      },
+      "ids": [
+       "priest_quake"
+      ],
+      "ms": {
+       "priest_quake": 1434
+      },
+      "directions": {
+       "priest_quake": "right"
+      },
+      "windows": null,
+      "confirmation": null,
+      "world": 0.36667
+     },
+     "actual": [
+      [
+       24,
+       "action",
+       "start",
+       "cast",
+       "priest_quake",
+       "player",
+       null,
+       null,
+       "裂殿之锤",
+       10,
+       0.38333
+      ],
+      [
+       24,
+       "action",
+       "class-link",
+       "chain-anvil",
+       "priest_quake",
+       "player",
+       "adversary",
+       null,
+       "落链钉砧",
+       11,
+       0.38333
+      ]
+     ],
+     "confirmation": [
+      [
+       24,
+       0.38333,
+       {
+        "id": 11,
+        "name": "落链钉砧",
+        "until": 1.5833333333333333
+       }
+      ],
+      [
+       104,
+       1.58333,
+       {
+        "id": 11,
+        "name": "落链钉砧",
+        "until": 1.5833333333333333
+       }
+      ]
+     ]
+    },
+    {
+     "keyFrame": 48,
+     "observed": {
+      "f": 47,
+      "x": 500,
+      "y": 445,
+      "hp": 262,
+      "stamina": 110,
+      "mana": 0,
+      "cool": {
+       "priest_hook": 4.250000000000003
+      },
+      "a": null,
+      "follow": {
+       "name": "落链钉砧",
+       "remaining": 1.0333333333333328,
+       "skill": "priest_quake",
+       "direction": "right"
+      },
+      "ids": [
+       "priest_quake"
+      ],
+      "ms": {
+       "priest_quake": 1034
+      },
+      "directions": {
+       "priest_quake": "right"
+      },
+      "windows": null,
+      "confirmation": null,
+      "world": 0.76667
+     },
+     "actual": [
+      [
+       48,
+       "action",
+       "start",
+       "cast",
+       "priest_quake",
+       "player",
+       null,
+       null,
+       "裂殿之锤",
+       10,
+       0.78333
+      ],
+      [
+       48,
+       "action",
+       "class-link",
+       "chain-anvil",
+       "priest_quake",
+       "player",
+       "adversary",
+       null,
+       "落链钉砧",
+       11,
+       0.78333
+      ]
+     ],
+     "confirmation": [
+      [
+       48,
+       0.78333,
+       {
+        "id": 11,
+        "name": "落链钉砧",
+        "until": 1.983333333333334
+       }
+      ],
+      [
+       128,
+       1.98333,
+       {
+        "id": 11,
+        "name": "落链钉砧",
+        "until": 1.983333333333334
+       }
+      ]
+     ]
+    }
+   ],
+   "lastIdle": {
+    "f": 164,
+    "x": 500,
+    "y": 445,
+    "hp": 262,
+    "stamina": 110,
+    "mana": 0,
+    "cool": {
+     "priest_hook": 2.3000000000000096
+    },
+    "a": null,
+    "follow": null,
+    "ids": null,
+    "ms": null,
+    "directions": null,
+    "windows": null,
+    "confirmation": null,
+    "world": 2.71667
+   },
+   "rawPresent": 86,
+   "msType": [
+    "object"
+   ]
+  },
+  {
+   "job": "elementalist",
+   "recipe": {
+    "j": "elementalist",
+    "dx": 215,
+    "dy": 65,
+    "prep": [
+     [
+      0,
+      "Digit2"
+     ]
+    ],
+    "target": "elementalist_blink",
+    "btn": "Digit3",
+    "d": "KeyD",
+    "kind": "frost-arc",
+    "use": 43
+   },
+   "nCounterfactuals": 140,
+   "actual": [
+    [
+     18,
+     109
+    ]
+   ],
+   "legacyHint": [
+    [
+     18,
+     110
+    ]
+   ],
+   "newIds": [
+    [
+     18,
+     109
+    ]
+   ],
+   "falseHint": [],
+   "missedHint": [],
+   "wrong": [
+    {
+     "f": 43,
+     "linked": false,
+     "used": 43
+    },
+    {
+     "f": 140,
+     "linked": false,
+     "used": 140
+    }
+   ],
+   "trace": [
+    {
+     "keyFrame": 18,
+     "observed": {
+      "f": 17,
+      "x": 500,
+      "y": 445,
+      "hp": 202,
+      "stamina": 110,
+      "mana": 90.76667,
+      "cool": {
+       "elementalist_lance": 5.716666666666668
+      },
+      "a": "elementalist_lance",
+      "follow": {
+       "name": "沿霜迁步",
+       "remaining": 1.5,
+       "skill": "elementalist_blink",
+       "direction": "right"
+      },
+      "ids": [
+       "elementalist_blink"
+      ],
+      "ms": {
+       "elementalist_blink": 1500
+      },
+      "directions": {
+       "elementalist_blink": "right"
+      },
+      "windows": null,
+      "confirmation": null,
+      "world": 0.3
+     },
+     "actual": [
+      [
+       20,
+       "action",
+       "start",
+       "cast",
+       "elementalist_blink",
+       "player",
+       null,
+       null,
+       "闪雷迁步",
+       8,
+       0.31667
+      ],
+      [
+       20,
+       "action",
+       "class-link",
+       "frost-arc",
+       "elementalist_blink",
+       "player",
+       "adversary",
+       null,
+       "沿霜迁步",
+       9,
+       0.31667
+      ]
+     ],
+     "confirmation": [
+      [
+       20,
+       0.31667,
+       {
+        "id": 9,
+        "name": "沿霜迁步",
+        "until": 1.5166666666666666
+       }
+      ],
+      [
+       94,
+       1.51667,
+       {
+        "id": 9,
+        "name": "沿霜迁步",
+        "until": 1.5166666666666666
+       }
+      ]
+     ]
+    },
+    {
+     "keyFrame": 43,
+     "observed": {
+      "f": 42,
+      "x": 500,
+      "y": 445,
+      "hp": 202,
+      "stamina": 110,
+      "mana": 95.175,
+      "cool": {
+       "elementalist_lance": 5.333333333333336
+      },
+      "a": null,
+      "follow": {
+       "name": "沿霜迁步",
+       "remaining": 1.1166666666666663,
+       "skill": "elementalist_blink",
+       "direction": "right"
+      },
+      "ids": [
+       "elementalist_blink"
+      ],
+      "ms": {
+       "elementalist_blink": 1117
+      },
+      "directions": {
+       "elementalist_blink": "right"
+      },
+      "windows": null,
+      "confirmation": null,
+      "world": 0.68333
+     },
+     "actual": [
+      [
+       43,
+       "action",
+       "start",
+       "cast",
+       "elementalist_blink",
+       "player",
+       null,
+       null,
+       "闪雷迁步",
+       8,
+       0.7
+      ],
+      [
+       43,
+       "action",
+       "class-link",
+       "frost-arc",
+       "elementalist_blink",
+       "player",
+       "adversary",
+       null,
+       "沿霜迁步",
+       9,
+       0.7
+      ]
+     ],
+     "confirmation": [
+      [
+       43,
+       0.7,
+       {
+        "id": 9,
+        "name": "沿霜迁步",
+        "until": 1.9000000000000004
+       }
+      ],
+      [
+       117,
+       1.9,
+       {
+        "id": 9,
+        "name": "沿霜迁步",
+        "until": 1.9000000000000004
+       }
+      ]
+     ]
+    }
+   ],
+   "lastIdle": {
+    "f": 164,
+    "x": 500,
+    "y": 445,
+    "hp": 202,
+    "stamina": 110,
+    "mana": 100,
+    "cool": {
+     "elementalist_lance": 3.3000000000000096
+    },
+    "a": null,
+    "follow": null,
+    "ids": null,
+    "ms": null,
+    "directions": null,
+    "windows": null,
+    "confirmation": null,
+    "world": 2.71667
+   },
+   "rawPresent": 92,
+   "msType": [
+    "object"
+   ]
+  }
+ ]
+}

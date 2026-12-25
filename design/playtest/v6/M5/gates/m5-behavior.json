@@ -1,0 +1,1803 @@
+{
+  "scope": "All V6 M1–M5 files plus previously green legacy audio, encounter/formation/night patrol/paid receipt tests. Compare default suite against c08c364 by original full assertion identity.",
+  "args": [
+    "tests/v2/ashen-audio-mixed-impact.test.ts",
+    "tests/v2/ashen-first-room-threshold.test.ts",
+    "tests/v2/ashen-frostseer-floor-audio.test.ts",
+    "tests/v2/ashen-repeat-quest-track.test.ts",
+    "tests/v3/combat-voice-receipts.test.ts",
+    "tests/v5/night-patrol.test.ts",
+    "tests/v5/room-formations.test.ts",
+    "tests/v6/m1-combat-hud.test.ts",
+    "tests/v6/m1-entry-lifecycle.test.ts",
+    "tests/v6/m1-touch-controls.test.ts",
+    "tests/v6/m2-actor-rim.test.ts",
+    "tests/v6/m2-damage-feedback.test.ts",
+    "tests/v6/m2-ground-forecast.test.ts",
+    "tests/v6/m2-presentation-replay.test.ts",
+    "tests/v6/m2-stage-separation.test.ts",
+    "tests/v6/m3-actor-motion.test.ts",
+    "tests/v6/m3-contact-smear-audit.test.ts",
+    "tests/v6/m3-earned-phase-replay.test.ts",
+    "tests/v6/m3-enemy-contact.test.ts",
+    "tests/v6/m3-phase-caption-layout.test.ts",
+    "tests/v6/m3-phase-clock.test.ts",
+    "tests/v6/m3-phase-wing-span.test.ts",
+    "tests/v6/m3-weapon-smear.test.ts",
+    "tests/v6/m4-audio-independent-intent.test.ts",
+    "tests/v6/m4-foley-coverage.test.ts",
+    "tests/v6/m4-foley-integration.test.ts",
+    "tests/v6/m4-offline-media.test.ts",
+    "tests/v6/m4-scene-score.test.ts",
+    "tests/v6/m4-score-integration.test.ts",
+    "tests/v6/m4-score-player.test.ts",
+    "tests/v6/m5-formation-rout.test.ts",
+    "tests/v6/m5-scene-rout-reload.test.ts",
+    "tests/v6/m5-story-duels.test.ts",
+    "tests/v6/m5-night-marshals.test.ts",
+    "tests/v6/m5-oath-guard-discipline.test.ts",
+    "tests/v6/m5-paid-rally-ward.test.ts",
+    "tests/v6/m5-ward-discipline.test.ts",
+    "tests/v5/frost-clasp.test.ts",
+    "tests/v3/midroom-tactics.test.ts",
+    "tests/v2/journey-input.test.ts",
+    "tests/v2/ashen-q3-lastferry-receipt.test.ts",
+    "tests/v2/ashen-tide-ferry-route.test.ts"
+  ],
+  "summary": {
+    "total": 256,
+    "passed": 256,
+    "failed": 0,
+    "skipped": 0,
+    "files": 42,
+    "failedFiles": 0
+  },
+  "testResults": [
+    {
+      "file": "tests/v3/combat-voice-receipts.test.ts",
+      "cases": [
+        {
+          "title": "all seven real awakenings have distinct onsets and ends; empty casts have no impact and do not double-play a generic sting",
+          "fullName": "all seven real awakenings have distinct onsets and ends; empty casts have no impact and do not double-play a generic sting",
+          "status": "passed",
+          "duration": 26.871333000000007
+        },
+        {
+          "title": "uses the emitted element for convergence; legitimate adjacent beats survive a shared simulation time while a duplicate stays silent",
+          "fullName": "uses the emitted element for convergence; legitimate adjacent beats survive a shared simulation time while a duplicate stays silent",
+          "status": "passed",
+          "duration": 2.106625000000008
+        },
+        {
+          "title": "five promoted jobs reach distinguishable primary-contact voices; no material sound is conjured by air, guard or secondary receipts",
+          "fullName": "five promoted jobs reach distinguishable primary-contact voices; no material sound is conjured by air, guard or secondary receipts",
+          "status": "passed",
+          "duration": 21.68912500000002
+        },
+        {
+          "title": "the three actual gathering spells have different releases before they find any target",
+          "fullName": "the three actual gathering spells have different releases before they find any target",
+          "status": "passed",
+          "duration": 4.541415999999998
+        }
+      ]
+    },
+    {
+      "file": "tests/v3/midroom-tactics.test.ts",
+      "cases": [
+        {
+          "title": "swordsman clears both chambers on an earned standard campaign loadout",
+          "fullName": "swordsman clears both chambers on an earned standard campaign loadout",
+          "status": "passed",
+          "duration": 104.454375
+        },
+        {
+          "title": "mage clears both chambers on an earned standard campaign loadout",
+          "fullName": "mage clears both chambers on an earned standard campaign loadout",
+          "status": "passed",
+          "duration": 66.70654200000001
+        },
+        {
+          "title": "guardian clears both chambers on an earned standard campaign loadout",
+          "fullName": "guardian clears both chambers on an earned standard campaign loadout",
+          "status": "passed",
+          "duration": 80.53945800000002
+        },
+        {
+          "title": "straight-line entry without responding to the marked gate loses ground and stamina instead of taking the safe line",
+          "fullName": "straight-line entry without responding to the marked gate loses ground and stamina instead of taking the safe line",
+          "status": "passed",
+          "duration": 25.902874999999995
+        },
+        {
+          "title": "old in-flight expeditions are unmodified even on one of these exact rooms",
+          "fullName": "old in-flight expeditions are unmodified even on one of these exact rooms",
+          "status": "passed",
+          "duration": 0.49158299999999144
+        },
+        {
+          "title": "same paid bolt on the same blind straight approach: while the cord is intact the runner really takes less damage than the old encounter",
+          "fullName": "same paid bolt on the same blind straight approach: while the cord is intact the runner really takes less damage than the old encounter",
+          "status": "passed",
+          "duration": 4.236499999999978
+        },
+        {
+          "title": "a saved ongoing chart never drops the player into a wave on its first restored frame",
+          "fullName": "a saved ongoing chart never drops the player into a wave on its first restored frame",
+          "status": "passed",
+          "duration": 23.019416999999976
+        }
+      ]
+    },
+    {
+      "file": "tests/v2/ashen-audio-mixed-impact.test.ts",
+      "cases": [
+        {
+          "title": "同拍不同敌只播一次，真实破势优先且不受枚举顺序影响",
+          "fullName": "合击同拍的真实破势不会被同属性第一敌盖住 同拍不同敌只播一次，真实破势优先且不受枚举顺序影响",
+          "status": "passed",
+          "duration": 2.218333000000001
+        },
+        {
+          "title": "真实擦盾后打开架势播放破势，未打开只播原盾响",
+          "fullName": "合击同拍的真实破势不会被同属性第一敌盖住 真实擦盾后打开架势播放破势，未打开只播原盾响",
+          "status": "passed",
+          "duration": 0.5479589999999988
+        },
+        {
+          "title": "没有真实破势时保留原声、不同来源或属性仍可分辨，静音不播",
+          "fullName": "合击同拍的真实破势不会被同属性第一敌盖住 没有真实破势时保留原声、不同来源或属性仍可分辨，静音不播",
+          "status": "passed",
+          "duration": 0.32099999999999795
+        }
+      ]
+    },
+    {
+      "file": "tests/v2/ashen-first-room-threshold.test.ts",
+      "cases": [
+        {
+          "title": "fresh standard mage clears the entire real encounter on the threshold without automatically leaving the strike behind",
+          "fullName": "fresh standard mage clears the entire real encounter on the threshold without automatically leaving the strike behind",
+          "status": "passed",
+          "duration": 43.60812499999999
+        },
+        {
+          "title": "fresh standard sword clears away from the threshold and the first walk into the open way is not blocked",
+          "fullName": "fresh standard sword clears away from the threshold and the first walk into the open way is not blocked",
+          "status": "passed",
+          "duration": 14.271457999999996
+        },
+        {
+          "title": "leaving and walking back lifts a gate held by arrival before unlock; reload on the open threshold needs explicit interaction once",
+          "fullName": "leaving and walking back lifts a gate held by arrival before unlock; reload on the open threshold needs explicit interaction once",
+          "status": "passed",
+          "duration": 0.08870899999999438
+        },
+        {
+          "title": "mutable scene marks publish real lock and interaction changes without aliasing the previous HUD snapshot",
+          "fullName": "mutable scene marks publish real lock and interaction changes without aliasing the previous HUD snapshot",
+          "status": "passed",
+          "duration": 0.36949999999998795
+        }
+      ]
+    },
+    {
+      "file": "tests/v2/ashen-frostseer-floor-audio.test.ts",
+      "cases": [
+        {
+          "title": "真埋旗雪沟：杖结冰与锁点裂冰分声源，预警地圈先亮一拍但不先炸",
+          "fullName": "真埋旗雪沟：杖结冰与锁点裂冰分声源，预警地圈先亮一拍但不先炸",
+          "status": "passed",
+          "duration": 31.54591699999999
+        },
+        {
+          "title": "走开仍真裂地，不冒充中招；还在原线吃33时，裂地让位专用受伤声",
+          "fullName": "走开仍真裂地，不冒充中招；还在原线吃33时，裂地让位专用受伤声",
+          "status": "passed",
+          "duration": 15.394666
+        },
+        {
+          "title": "真 O 打断锁点只听见结冰；减闪切换不掉信号，静音不混入",
+          "fullName": "真 O 打断锁点只听见结冰；减闪切换不掉信号，静音不混入",
+          "status": "passed",
+          "duration": 22.667
+        }
+      ]
+    },
+    {
+      "file": "tests/v2/ashen-q3-lastferry-receipt.test.ts",
+      "cases": [
+        {
+          "title": "sword：真实末班灯船的未交付、已交和护符战备首尾一致",
+          "fullName": "sword：真实末班灯船的未交付、已交和护符战备首尾一致",
+          "status": "passed",
+          "duration": 107.712375
+        },
+        {
+          "title": "mage：真实末班灯船的未交付、已交和护符战备首尾一致",
+          "fullName": "mage：真实末班灯船的未交付、已交和护符战备首尾一致",
+          "status": "passed",
+          "duration": 56.23400000000001
+        }
+      ]
+    },
+    {
+      "file": "tests/v2/ashen-repeat-quest-track.test.ts",
+      "cases": [
+        {
+          "title": "已交首委托的法师用主栏火弹击杀二刷赫尔：掉落照发，回城冷启地图仍选七灯渡桥",
+          "fullName": "练配装回刷不能改掉另一张图的委托追踪 已交首委托的法师用主栏火弹击杀二刷赫尔：掉落照发，回城冷启地图仍选七灯渡桥",
+          "status": "passed",
+          "duration": 26.657666000000006
+        },
+        {
+          "title": "第一次令已接的主线可交付时，仍追踪新到手的交付目标",
+          "fullName": "练配装回刷不能改掉另一张图的委托追踪 第一次令已接的主线可交付时，仍追踪新到手的交付目标",
+          "status": "passed",
+          "duration": 2.5198330000000055
+        },
+        {
+          "title": "主线已可交付但选择留着以后交，再刷一次也不盖掉手动追踪",
+          "fullName": "练配装回刷不能改掉另一张图的委托追踪 主线已可交付但选择留着以后交，再刷一次也不盖掉手动追踪",
+          "status": "passed",
+          "duration": 2.324417000000011
+        }
+      ]
+    },
+    {
+      "file": "tests/v2/ashen-tide-ferry-route.test.ts",
+      "cases": [
+        {
+          "title": "盐闸同一真档：三敌水镜与一精英灯舟都可首通；只有真搭船才留故事，不加奖励",
+          "fullName": "盐闸同一真档：三敌水镜与一精英灯舟都可首通；只有真搭船才留故事，不加奖励",
+          "status": "passed",
+          "duration": 79.33208400000001
+        },
+        {
+          "title": "点灯或拜访不能冒领搭船结果；原水镜门永远保留 (walk-back)",
+          "fullName": "点灯或拜访不能冒领搭船结果；原水镜门永远保留 (walk-back)",
+          "status": "passed",
+          "duration": 23.05645899999999
+        },
+        {
+          "title": "点灯或拜访不能冒领搭船结果；原水镜门永远保留 (boat-back)",
+          "fullName": "点灯或拜访不能冒领搭船结果；原水镜门永远保留 (boat-back)",
+          "status": "passed",
+          "duration": 21.281042000000014
+        },
+        {
+          "title": "点灯或拜访不能冒领搭船结果；原水镜门永远保留 (no-light)",
+          "fullName": "点灯或拜访不能冒领搭船结果；原水镜门永远保留 (no-light)",
+          "status": "passed",
+          "duration": 17.436041999999986
+        },
+        {
+          "title": "实际败给潮后后重跑：旧灯标不带入，不送首通，不改任务；新的房内难度与战利品照旧",
+          "fullName": "实际败给潮后后重跑：旧灯标不带入，不送首通，不改任务；新的房内难度与战利品照旧",
+          "status": "passed",
+          "duration": 41.157666000000006
+        },
+        {
+          "title": "已交委托可正常重跑灯舟，永久故事不代替该轮灯，首通、印和交付都不重复",
+          "fullName": "已交委托可正常重跑灯舟，永久故事不代替该轮灯，首通、印和交付都不重复",
+          "status": "passed",
+          "duration": 119.29725000000002
+        }
+      ]
+    },
+    {
+      "file": "tests/v2/journey-input.test.ts",
+      "cases": [
+        {
+          "title": "swordsman 走四房首通、交任务、学两项新技能，并在第二本造成命中",
+          "fullName": "标准新档的真实输入、结算与二次出征 swordsman 走四房首通、交任务、学两项新技能，并在第二本造成命中",
+          "status": "passed",
+          "duration": 351.272375
+        },
+        {
+          "title": "mage 走四房首通、交任务、学两项新技能，并在第二本造成命中",
+          "fullName": "标准新档的真实输入、结算与二次出征 mage 走四房首通、交任务、学两项新技能，并在第二本造成命中",
+          "status": "passed",
+          "duration": 263.20454099999995
+        },
+        {
+          "title": "同一法师新档经任务、后勤和真实动作走到全部十二本、六位首领及末章选择",
+          "fullName": "标准新档的真实输入、结算与二次出征 同一法师新档经任务、后勤和真实动作走到全部十二本、六位首领及末章选择",
+          "status": "passed",
+          "duration": 1438.534792
+        },
+        {
+          "title": "自然击杀后停止攻击，敌人造成真实死亡，再以保留的货币回城重接原路线",
+          "fullName": "标准新档的真实输入、结算与二次出征 自然击杀后停止攻击，敌人造成真实死亡，再以保留的货币回城重接原路线",
+          "status": "passed",
+          "duration": 32.27091699999983
+        },
+        {
+          "title": "swordsman 三组同档同首领的有限反应和站桩对照",
+          "fullName": "标准新档的真实输入、结算与二次出征 swordsman 三组同档同首领的有限反应和站桩对照",
+          "status": "passed",
+          "duration": 495.605
+        },
+        {
+          "title": "mage 三组同档同首领的有限反应和站桩对照",
+          "fullName": "标准新档的真实输入、结算与二次出征 mage 三组同档同首领的有限反应和站桩对照",
+          "status": "passed",
+          "duration": 516.690916
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m1-combat-hud.test.ts",
+      "cases": [
+        {
+          "title": "clears three actual combat rooms, never counting waves, re-entry or reloads; the fourth room starts folded",
+          "fullName": "clears three actual combat rooms, never counting waves, re-entry or reloads; the fourth room starts folded",
+          "status": "passed",
+          "duration": 32.724999999999994
+        },
+        {
+          "title": "loads v2 without the field, uses recorded clears as a lower bound, and never writes during the read",
+          "fullName": "loads v2 without the field, uses recorded clears as a lower bound, and never writes during the read",
+          "status": "passed",
+          "duration": 0.25729200000000674
+        },
+        {
+          "title": "keeps detailed signals for the manual but shows only the current short floor action and expiry",
+          "fullName": "keeps detailed signals for the manual but shows only the current short floor action and expiry",
+          "status": "passed",
+          "duration": 0.7864580000000103
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m1-entry-lifecycle.test.ts",
+      "cases": [
+        {
+          "title": "continues a four-chapter original v2 slot without writing or dropping its inventory, claims or active spellbook",
+          "fullName": "continues a four-chapter original v2 slot without writing or dropping its inventory, claims or active spellbook",
+          "status": "passed",
+          "duration": 14.107540999999998
+        },
+        {
+          "title": "continues the selected legacy mid-room checkpoint, not slot zero, without resetting its fight or paying again",
+          "fullName": "continues the selected legacy mid-room checkpoint, not slot zero, without resetting its fight or paying again",
+          "status": "passed",
+          "duration": 6.097667000000001
+        },
+        {
+          "title": "lets a new character skip the prologue but not claim rescue loot, without affecting a neighbouring veteran",
+          "fullName": "lets a new character skip the prologue but not claim rescue loot, without affecting a neighbouring veteran",
+          "status": "passed",
+          "duration": 7.635791000000012
+        },
+        {
+          "title": "does not create a save or change the chosen hero if prologue asset loading fails",
+          "fullName": "does not create a save or change the chosen hero if prologue asset loading fails",
+          "status": "passed",
+          "duration": 5.46875
+        },
+        {
+          "title": "rehearsing swordsman from the title cannot write a single story, vault or selection key",
+          "fullName": "rehearsing swordsman from the title cannot write a single story, vault or selection key",
+          "status": "passed",
+          "duration": 7.2777499999999975
+        },
+        {
+          "title": "rehearsing mage from the title cannot write a single story, vault or selection key",
+          "fullName": "rehearsing mage from the title cannot write a single story, vault or selection key",
+          "status": "passed",
+          "duration": 5.397208000000006
+        },
+        {
+          "title": "rehearsing paladin from the title cannot write a single story, vault or selection key",
+          "fullName": "rehearsing paladin from the title cannot write a single story, vault or selection key",
+          "status": "passed",
+          "duration": 5.954916999999995
+        },
+        {
+          "title": "rehearsing assassin from the title cannot write a single story, vault or selection key",
+          "fullName": "rehearsing assassin from the title cannot write a single story, vault or selection key",
+          "status": "passed",
+          "duration": 8.926124999999999
+        },
+        {
+          "title": "rehearsing guardian from the title cannot write a single story, vault or selection key",
+          "fullName": "rehearsing guardian from the title cannot write a single story, vault or selection key",
+          "status": "passed",
+          "duration": 6.052541999999988
+        },
+        {
+          "title": "rehearsing priest from the title cannot write a single story, vault or selection key",
+          "fullName": "rehearsing priest from the title cannot write a single story, vault or selection key",
+          "status": "passed",
+          "duration": 7.100667000000016
+        },
+        {
+          "title": "rehearsing elementalist from the title cannot write a single story, vault or selection key",
+          "fullName": "rehearsing elementalist from the title cannot write a single story, vault or selection key",
+          "status": "passed",
+          "duration": 5.703958999999998
+        },
+        {
+          "title": "stores a first Quick Vault in the chosen main slot on arrival and resumes the same run instead of generating a new one",
+          "fullName": "stores a first Quick Vault in the chosen main slot on arrival and resumes the same run instead of generating a new one",
+          "status": "passed",
+          "duration": 8.960709000000008
+        },
+        {
+          "title": "does not discard an in-flight expedition to enter Quick Vault",
+          "fullName": "does not discard an in-flight expedition to enter Quick Vault",
+          "status": "passed",
+          "duration": 5.172124999999994
+        },
+        {
+          "title": "does not discard an unclaimed result to enter Quick Vault",
+          "fullName": "does not discard an unclaimed result to enter Quick Vault",
+          "status": "passed",
+          "duration": 5.315584000000001
+        },
+        {
+          "title": "keeps a vault-only result pending on Quick Vault; Continue then adopts its exact character, settled run and inventory",
+          "fullName": "keeps a vault-only result pending on Quick Vault; Continue then adopts its exact character, settled run and inventory",
+          "status": "passed",
+          "duration": 8.071167000000003
+        },
+        {
+          "title": "uses Continue Journey to claim a legacy vault-only result in the adopted story, not the read-only legacy source",
+          "fullName": "uses Continue Journey to claim a legacy vault-only result in the adopted story, not the read-only legacy source",
+          "status": "passed",
+          "duration": 5.395709000000011
+        },
+        {
+          "title": "does not overwrite a raced character when a new Quick Vault finishes loading",
+          "fullName": "does not overwrite a raced character when a new Quick Vault finishes loading",
+          "status": "passed",
+          "duration": 4.7454580000000135
+        },
+        {
+          "title": "does not reset a damaged occupied slot while opening a quick vault",
+          "fullName": "does not reset a damaged occupied slot while opening a quick vault",
+          "status": "passed",
+          "duration": 5.2708749999999895
+        },
+        {
+          "title": "preserves recoverable original bytes when quick encounters invalid v2 plus a valid fallback v1",
+          "fullName": "preserves recoverable original bytes when quick encounters invalid v2 plus a valid fallback v1",
+          "status": "passed",
+          "duration": 7.25762499999999
+        },
+        {
+          "title": "preserves recoverable original bytes when import encounters invalid v2 plus a valid fallback v1",
+          "fullName": "preserves recoverable original bytes when import encounters invalid v2 plus a valid fallback v1",
+          "status": "passed",
+          "duration": 5.297124999999994
+        },
+        {
+          "title": "persists an earned first chamber once and never counts simply reloading or entering the next chamber as another battle",
+          "fullName": "persists an earned first chamber once and never counts simply reloading or entering the next chamber as another battle",
+          "status": "passed",
+          "duration": 6.218625000000003
+        },
+        {
+          "title": "imports old spoils durably once, without changing hero level, story, baseline save, other slots or legacy source",
+          "fullName": "imports old spoils durably once, without changing hero level, story, baseline save, other slots or legacy source",
+          "status": "passed",
+          "duration": 6.078833000000003
+        },
+        {
+          "title": "never pretends a rejected disk write has imported loot; after storage recovers, the same import is still claimable",
+          "fullName": "never pretends a rejected disk write has imported loot; after storage recovers, the same import is still claimable",
+          "status": "passed",
+          "duration": 7.653957999999989
+        },
+        {
+          "title": "does not drop two different items that independently received the same run and spawn identifier",
+          "fullName": "does not drop two different items that independently received the same run and spawn identifier",
+          "status": "passed",
+          "duration": 5.347457999999989
+        },
+        {
+          "title": "keeps unclaimed items available when bag and overflow are full; freeing one slot transfers exactly one without repaying currency",
+          "fullName": "keeps unclaimed items available when bag and overflow are full; freeing one slot transfers exactly one without repaying currency",
+          "status": "passed",
+          "duration": 6.588208000000009
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m1-touch-controls.test.ts",
+      "cases": [
+        {
+          "title": "diagonal stick motion, a second-finger attack and releasing the stick do not clear the attack",
+          "fullName": "diagonal stick motion, a second-finger attack and releasing the stick do not clear the attack",
+          "status": "passed",
+          "duration": 1.9830840000000052
+        },
+        {
+          "title": "portrait framing holds the hero and close threats in the visible aperture at both edges of a room",
+          "fullName": "portrait framing holds the hero and close threats in the visible aperture at both edges of a room",
+          "status": "passed",
+          "duration": 0.840834000000001
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m2-actor-rim.test.ts",
+      "cases": [
+        {
+          "title": "keys combat-only rims to real roster ranks; no standard-mob copies or changed death/town material",
+          "fullName": "keys combat-only rims to real roster ranks; no standard-mob copies or changed death/town material",
+          "status": "passed",
+          "duration": 6.754333000000003
+        },
+        {
+          "title": "on real key input follows left/right and remains planted while the jumping body rises, including reduced FX",
+          "fullName": "on real key input follows left/right and remains planted while the jumping body rises, including reduced FX",
+          "status": "passed",
+          "duration": 10.26404199999999
+        },
+        {
+          "title": "recovers only the exterior of a covered painted cel; the source, depth ordering, bearings and every interior pixel are preserved",
+          "fullName": "recovers only the exterior of a covered painted cel; the source, depth ordering, bearings and every interior pixel are preserved",
+          "status": "passed",
+          "duration": 1.096250000000012
+        },
+        {
+          "title": "when a mask page cannot be made, a tiny crown cue survives foreground coverage without lifting the ground bearing",
+          "fullName": "when a mask page cannot be made, a tiny crown cue survives foreground coverage without lifting the ground bearing",
+          "status": "passed",
+          "duration": 0.37779199999999946
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m2-damage-feedback.test.ts",
+      "cases": [
+        {
+          "title": "real light input → rendered enemy pose → bottom of the muted number is 18px above the crown, then parabolically drifts out and fades",
+          "fullName": "real light input → rendered enemy pose → bottom of the muted number is 18px above the crown, then parabolically drifts out and fades",
+          "status": "passed",
+          "duration": 13.196458000000007
+        },
+        {
+          "title": "80ms is inclusive for repeat stacking; later totals may merge on their base row; no orphan, zero or numbers-disabled hits",
+          "fullName": "80ms is inclusive for repeat stacking; later totals may merge on their base row; no orphan, zero or numbers-disabled hits",
+          "status": "passed",
+          "duration": 2.2087919999999883
+        },
+        {
+          "title": "ordinary followups cannot erase a critical/counter/break/execution; simultaneous contacts fit distinct draw rows",
+          "fullName": "ordinary followups cannot erase a critical/counter/break/execution; simultaneous contacts fit distinct draw rows",
+          "status": "passed",
+          "duration": 2.4959169999999915
+        },
+        {
+          "title": "a real caught frontal swing flags the earned shield reversal; an unanswered hold does not",
+          "fullName": "a real caught frontal swing flags the earned shield reversal; an unanswered hold does not",
+          "status": "passed",
+          "duration": 6.50245799999999
+        },
+        {
+          "title": "a launched body reaching the top strip never gets its number or shoulder callout clamped down onto the airborne target",
+          "fullName": "a launched body reaching the top strip never gets its number or shoulder callout clamped down onto the airborne target",
+          "status": "passed",
+          "duration": 1.6420830000000137
+        },
+        {
+          "title": "the live WebGL font cache actually contains the glyphs for break, interception and both executions; no cell spills out of its atlas",
+          "fullName": "the live WebGL font cache actually contains the glyphs for break, interception and both executions; no cell spills out of its atlas",
+          "status": "passed",
+          "duration": 1.6653750000000116
+        },
+        {
+          "title": "three actual targets in one 60 Hz contact step retain separate totals and nonoverlapping text envelopes",
+          "fullName": "three actual targets in one 60 Hz contact step retain separate totals and nonoverlapping text envelopes",
+          "status": "passed",
+          "duration": 0.8859999999999957
+        },
+        {
+          "title": "a freshly painted weapon edge redirects the label from its true -18 anchor, not the hit or the weapon; once clear its lane stays stable",
+          "fullName": "a freshly painted weapon edge redirects the label from its true -18 anchor, not the hit or the weapon; once clear its lane stays stable",
+          "status": "passed",
+          "duration": 1.7542919999999924
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m2-ground-forecast.test.ts",
+      "cases": [
+        {
+          "title": "the outline remains fixed; a disk expands at .25 and .75 of its radius, not inverse or squared time",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 the outline remains fixed; a disk expands at .25 and .75 of its radius, not inverse or squared time",
+          "status": "passed",
+          "duration": 1.6212919999999968
+        },
+        {
+          "title": "directional corridor fills from its actual committed end, not screen left or the new hero position",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 directional corridor fills from its actual committed end, not screen left or the new hero position",
+          "status": "passed",
+          "duration": 0.2756660000000011
+        },
+        {
+          "title": "180ms inclusive dangerous contact has a contracting cue; the very next pre-window tick does not; harmless/authored noncontact marks do not draw",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 180ms inclusive dangerous contact has a contracting cue; the very next pre-window tick does not; harmless/authored noncontact marks do not draw",
+          "status": "passed",
+          "duration": 0.6279589999999899
+        },
+        {
+          "title": "no gold based on a paint colour: honor online caster, real guard window, facing, occupied lane & actual invulnerability",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 no gold based on a paint colour: honor online caster, real guard window, facing, occupied lane & actual invulnerability",
+          "status": "passed",
+          "duration": 0.2808330000000012
+        },
+        {
+          "title": "guard height is strict at the live sample, not at keydown: a glancing descent can enter later in the same swing",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 guard height is strict at the live sample, not at keydown: a glancing descent can enter later in the same swing",
+          "status": "passed",
+          "duration": 0.31954199999999844
+        },
+        {
+          "title": "honors safe eye at cue time and in the actual tessellated wash; ritual rings never fill their safe core",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 honors safe eye at cue time and in the actual tessellated wash; ritual rings never fill their safe core",
+          "status": "passed",
+          "duration": 0.5310829999999953
+        },
+        {
+          "title": "a mark is never a projectile parry at release across the room; air-overflight cannot claim a gold flash",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 a mark is never a projectile parry at release across the room; air-overflight cannot claim a gold flash",
+          "status": "passed",
+          "duration": 0.2710000000000008
+        },
+        {
+          "title": "geometric guards and teeth remain distinct in reduced-flash. Alarm sits over friendly fullscreen flash and labels",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 geometric guards and teeth remain distinct in reduced-flash. Alarm sits over friendly fullscreen flash and labels",
+          "status": "passed",
+          "duration": 0.7081670000000031
+        },
+        {
+          "title": "vault field gate genuinely catches a guard facing away; horizontal volleys need facing, vertical volleys forbid it",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 vault field gate genuinely catches a guard facing away; horizontal volleys need facing, vertical volleys forbid it",
+          "status": "passed",
+          "duration": 0.14141600000000665
+        },
+        {
+          "title": "long charges take time to arrive; a distant cell is not gold at ignition, then can still be warned during actual travel",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 long charges take time to arrive; a distant cell is not gold at ignition, then can still be warned during actual travel",
+          "status": "passed",
+          "duration": 0.23866700000000662
+        },
+        {
+          "title": "a released nova has physical travel time, respects the true crown opening; repeated field beats restart only their own fill",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 a released nova has physical travel time, respects the true crown opening; repeated field beats restart only their own fill",
+          "status": "passed",
+          "duration": 0.203125
+        },
+        {
+          "title": "repeated ordinary combo reads the ACTUAL future beat; no new warning after the last registered stroke",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 repeated ordinary combo reads the ACTUAL future beat; no new warning after the last registered stroke",
+          "status": "passed",
+          "duration": 0.10616599999998755
+        },
+        {
+          "title": "a real unguardable enemy, even if painted gold, enters red only in the final 180ms on the authoritative clock",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 a real unguardable enemy, even if painted gold, enters red only in the final 180ms on the authoritative clock",
+          "status": "passed",
+          "duration": 10.050583000000003
+        },
+        {
+          "title": "on a production ordinary enemy, the first highlighted frame can actually parry the same strike; refusing K takes damage",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 on a production ordinary enemy, the first highlighted frame can actually parry the same strike; refusing K takes damage",
+          "status": "passed",
+          "duration": 5.271957999999998
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m2-presentation-replay.test.ts",
+      "cases": [
+        {
+          "title": "stand: full / quiet / hidden gives identical body solves, hit decisions and reloadable campaign bytes",
+          "fullName": "V6-M2 · presentation is not authority: old room, real draws, real keys stand: full / quiet / hidden gives identical body solves, hit decisions and reloadable campaign bytes",
+          "status": "passed",
+          "duration": 67.62475
+        },
+        {
+          "title": "guard: full / quiet / hidden gives identical body solves, hit decisions and reloadable campaign bytes",
+          "fullName": "V6-M2 · presentation is not authority: old room, real draws, real keys guard: full / quiet / hidden gives identical body solves, hit decisions and reloadable campaign bytes",
+          "status": "passed",
+          "duration": 44.320250000000016
+        },
+        {
+          "title": "first marrow hound pounce: 180ms teeth mean leave this disk, not time K (inside/outside in both directions)",
+          "fullName": "first marrow hound pounce: 180ms teeth mean leave this disk, not time K (inside/outside in both directions)",
+          "status": "passed",
+          "duration": 15.348000000000013
+        },
+        {
+          "title": "the real low hound never offers a gold guard on a bite that the current jump clears; the ground trace still has a window",
+          "fullName": "the real low hound never offers a gold guard on a bite that the current jump clears; the ground trace still has a window",
+          "status": "passed",
+          "duration": 31.074791000000005
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m2-stage-separation.test.ts",
+      "cases": [
+        {
+          "title": "same off / on switch affects only painted rooms, does not move authored landmarks, and preserves projection phase while scrolling",
+          "fullName": "same off / on switch affects only painted rooms, does not move authored landmarks, and preserves projection phase while scrolling",
+          "status": "passed",
+          "duration": 2.076875000000001
+        },
+        {
+          "title": "single-piece boss/survey art is never stretched or blurred above the rear walk lane",
+          "fullName": "single-piece boss/survey art is never stretched or blurred above the rear walk lane",
+          "status": "passed",
+          "duration": 0.27624999999999034
+        },
+        {
+          "title": "field atmosphere preserves shadow detail and holds authored bright paint within the specified peak range",
+          "fullName": "field atmosphere preserves shadow detail and holds authored bright paint within the specified peak range",
+          "status": "passed",
+          "duration": 0.24662499999999454
+        },
+        {
+          "title": "the player can restore native artwork and keep that choice with their existing v2 hero",
+          "fullName": "the player can restore native artwork and keep that choice with their existing v2 hero",
+          "status": "passed",
+          "duration": 1.4150000000000063
+        },
+        {
+          "title": "walking, bosses, jump apex and returning to ground retain an honest stable landing anchor",
+          "fullName": "walking, bosses, jump apex and returning to ground retain an honest stable landing anchor",
+          "status": "passed",
+          "duration": 0.19737499999999386
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m3-actor-motion.test.ts",
+      "cases": [
+        {
+          "title": "real roll, round-two reuse, sprint after walking, wall-stop, frozen input and a toggle never mint a phantom body",
+          "fullName": "real roll, round-two reuse, sprint after walking, wall-stop, frozen input and a toggle never mint a phantom body",
+          "status": "passed",
+          "duration": 12.618958000000006
+        },
+        {
+          "title": "blink crosses a single teleport tick: four different grounded silhouettes, linearly fading for 120ms, never actual collider duplicates",
+          "fullName": "blink crosses a single teleport tick: four different grounded silhouettes, linearly fading for 120ms, never actual collider duplicates",
+          "status": "passed",
+          "duration": 0.9347910000000041
+        },
+        {
+          "title": "actual jump and earned airborne grave dive squeeze about the foot for exactly 80ms, never alter authored hand, floor, payment or enemy damage",
+          "fullName": "actual jump and earned airborne grave dive squeeze about the foot for exactly 80ms, never alter authored hand, floor, payment or enemy damage",
+          "status": "passed",
+          "duration": 11.805625000000006
+        },
+        {
+          "title": "a real committed charge leaves boss-coloured impressions; the same charge by a standard enemy and stationary windup leave none",
+          "fullName": "a real committed charge leaves boss-coloured impressions; the same charge by a standard enemy and stationary windup leave none",
+          "status": "passed",
+          "duration": 5.3996250000000146
+        },
+        {
+          "title": "seven playable loadouts: visible class ink between start and actual clamped stop, projected through both edges of the live bounded camera, with no opposite-wall phantom",
+          "fullName": "seven playable loadouts: visible class ink between start and actual clamped stop, projected through both edges of the live bounded camera, with no opposite-wall phantom",
+          "status": "passed",
+          "duration": 16.775915999999995
+        },
+        {
+          "title": "pausing a live room removes old anchors immediately; resuming, weak flashing, and a fresh scene for a checkpoint never bridge a paused gap",
+          "fullName": "pausing a live room removes old anchors immediately; resuming, weak flashing, and a fresh scene for a checkpoint never bridge a paused gap",
+          "status": "passed",
+          "duration": 1.8957079999999848
+        },
+        {
+          "title": "identical real sprint input gives the same historical marker spacing at 30, 60 and 120 display Hz, independent of the fixed sim clock",
+          "fullName": "identical real sprint input gives the same historical marker spacing at 30, 60 and 120 display Hz, independent of the fixed sim clock",
+          "status": "passed",
+          "duration": 1.2554999999999836
+        },
+        {
+          "title": "a saved campaign rootwarden: an actual chapter oath / marshal charge paints in its own colour without changing the scene save",
+          "fullName": "a saved campaign rootwarden: an actual chapter oath / marshal charge paints in its own colour without changing the scene save",
+          "status": "passed",
+          "duration": 6.9393750000000125
+        },
+        {
+          "title": "a saved campaign marshal: an actual chapter oath / marshal charge paints in its own colour without changing the scene save",
+          "fullName": "a saved campaign marshal: an actual chapter oath / marshal charge paints in its own colour without changing the scene save",
+          "status": "passed",
+          "duration": 5.149124999999998
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m3-contact-smear-audit.test.ts",
+      "cases": [
+        {
+          "title": "a physical heavy from the old first-room checkpoint actually hits its enemy: the swept steel is held, not repainted with a new trail during hitstop",
+          "fullName": "a physical heavy from the old first-room checkpoint actually hits its enemy: the swept steel is held, not repainted with a new trail during hitstop",
+          "status": "passed",
+          "duration": 25.076499999999996
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m3-earned-phase-replay.test.ts",
+      "cases": [
+        {
+          "title": "rootwarden: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "fullName": "M3 · earned old campaign under the actual twelve threshold hits rootwarden: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed",
+          "duration": 27.221334000000013
+        },
+        {
+          "title": "bellsaint: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "fullName": "M3 · earned old campaign under the actual twelve threshold hits bellsaint: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed",
+          "duration": 10.134792000000004
+        },
+        {
+          "title": "frontier_night07: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "fullName": "M3 · earned old campaign under the actual twelve threshold hits frontier_night07: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed",
+          "duration": 17.878667000000007
+        },
+        {
+          "title": "tidalwidow: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "fullName": "M3 · earned old campaign under the actual twelve threshold hits tidalwidow: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed",
+          "duration": 7.287167000000011
+        },
+        {
+          "title": "frostking: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "fullName": "M3 · earned old campaign under the actual twelve threshold hits frostking: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed",
+          "duration": 6.904541000000023
+        },
+        {
+          "title": "sunbeast: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "fullName": "M3 · earned old campaign under the actual twelve threshold hits sunbeast: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed",
+          "duration": 8.824792000000002
+        },
+        {
+          "title": "ringless: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "fullName": "M3 · earned old campaign under the actual twelve threshold hits ringless: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed",
+          "duration": 7.279082999999986
+        },
+        {
+          "title": "frontier_night17: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "fullName": "M3 · earned old campaign under the actual twelve threshold hits frontier_night17: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed",
+          "duration": 10.410832999999997
+        },
+        {
+          "title": "frontier_night27: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "fullName": "M3 · earned old campaign under the actual twelve threshold hits frontier_night27: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed",
+          "duration": 9.850625000000008
+        },
+        {
+          "title": "frontier_night37: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "fullName": "M3 · earned old campaign under the actual twelve threshold hits frontier_night37: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed",
+          "duration": 8.577249999999992
+        },
+        {
+          "title": "frontier_night47: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "fullName": "M3 · earned old campaign under the actual twelve threshold hits frontier_night47: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed",
+          "duration": 7.711667000000006
+        },
+        {
+          "title": "frontier_night57: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "fullName": "M3 · earned old campaign under the actual twelve threshold hits frontier_night57: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed",
+          "duration": 10.316000000000003
+        },
+        {
+          "title": "twelve distinct silhouettes and voices at the actual midpoint; shared officer art does not opt in",
+          "fullName": "M3 · earned old campaign under the actual twelve threshold hits twelve distinct silhouettes and voices at the actual midpoint; shared officer art does not opt in",
+          "status": "passed",
+          "duration": 30.42862500000001
+        },
+        {
+          "title": "one real tap held across a long shift; same crowd with no tap never jumps",
+          "fullName": "M3 · earned old campaign under the actual twelve threshold hits one real tap held across a long shift; same crowd with no tap never jumps",
+          "status": "passed",
+          "duration": 10.13212500000003
+        },
+        {
+          "title": "real damage entry point: an actual living rank-and-file ally cannot deal damage during the shift, then can after it",
+          "fullName": "M3 · earned old campaign under the actual twelve threshold hits real damage entry point: an actual living rank-and-file ally cannot deal damage during the shift, then can after it",
+          "status": "passed",
+          "duration": 4.950833999999986
+        },
+        {
+          "title": "a held jump and one tap both lift exactly once; released directions do not launch a ghost run",
+          "fullName": "M3 · independent return-of-control probes a held jump and one tap both lift exactly once; released directions do not launch a ghost run",
+          "status": "passed",
+          "duration": 40.01962500000002
+        },
+        {
+          "title": "rootwarden: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "fullName": "M3 · independent return-of-control probes rootwarden: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed",
+          "duration": 3.503458999999964
+        },
+        {
+          "title": "bellsaint: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "fullName": "M3 · independent return-of-control probes bellsaint: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed",
+          "duration": 4.510499999999979
+        },
+        {
+          "title": "frontier_night07: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "fullName": "M3 · independent return-of-control probes frontier_night07: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed",
+          "duration": 8.521708999999987
+        },
+        {
+          "title": "tidalwidow: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "fullName": "M3 · independent return-of-control probes tidalwidow: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed",
+          "duration": 3.3428749999999923
+        },
+        {
+          "title": "frostking: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "fullName": "M3 · independent return-of-control probes frostking: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed",
+          "duration": 3.1813750000000027
+        },
+        {
+          "title": "sunbeast: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "fullName": "M3 · independent return-of-control probes sunbeast: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed",
+          "duration": 3.420500000000004
+        },
+        {
+          "title": "ringless: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "fullName": "M3 · independent return-of-control probes ringless: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed",
+          "duration": 3.4432090000000244
+        },
+        {
+          "title": "frontier_night17: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "fullName": "M3 · independent return-of-control probes frontier_night17: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed",
+          "duration": 6.125875000000008
+        },
+        {
+          "title": "frontier_night27: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "fullName": "M3 · independent return-of-control probes frontier_night27: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed",
+          "duration": 4.9258330000000115
+        },
+        {
+          "title": "frontier_night37: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "fullName": "M3 · independent return-of-control probes frontier_night37: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed",
+          "duration": 4.740625000000023
+        },
+        {
+          "title": "frontier_night47: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "fullName": "M3 · independent return-of-control probes frontier_night47: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed",
+          "duration": 5.24875000000003
+        },
+        {
+          "title": "frontier_night57: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "fullName": "M3 · independent return-of-control probes frontier_night57: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed",
+          "duration": 8.262
+        },
+        {
+          "title": "the tide-marshal aide’s locked chain resolves during immunity. Keep its footprint, not a false last-warning cue; the later physical hit is real",
+          "fullName": "M3 · independent return-of-control probes the tide-marshal aide’s locked chain resolves during immunity. Keep its footprint, not a false last-warning cue; the later physical hit is real",
+          "status": "passed",
+          "duration": 5.313874999999996
+        },
+        {
+          "title": "same tide marshal, slightly earlier physical follow-up: preserve a real red cue before unlock for the chain that will hit just after it",
+          "fullName": "same tide marshal, slightly earlier physical follow-up: preserve a real red cue before unlock for the chain that will hit just after it",
+          "status": "passed",
+          "duration": 5.205709000000013
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m3-enemy-contact.test.ts",
+      "cases": [
+        {
+          "title": "landed public J draws just two 60Hz frames of white edge and a signed six-degree recoil; underlying art, hitstop and collision stay intact",
+          "fullName": "landed public J draws just two 60Hz frames of white edge and a signed six-degree recoil; underlying art, hitstop and collision stay intact",
+          "status": "passed",
+          "duration": 17.567000000000007
+        },
+        {
+          "title": "an intact shield and another target do not flash; secondary real damage still gets a quiet local edge with artwork fully opaque",
+          "fullName": "an intact shield and another target do not flash; secondary real damage still gets a quiet local edge with artwork fully opaque",
+          "status": "passed",
+          "duration": 0.6919170000000037
+        },
+        {
+          "title": "only the product receipt for a newly emptied poise bar generates the short break ring; no ring just from an execute label, expired wave or disabled FX",
+          "fullName": "only the product receipt for a newly emptied poise bar generates the short break ring; no ring just from an execute label, expired wave or disabled FX",
+          "status": "passed",
+          "duration": 4.182417000000015
+        },
+        {
+          "title": "airborne poise break lands on the lane shadow, not the lifted cel or the hit socket",
+          "fullName": "airborne poise break lands on the lane shadow, not the lifted cel or the hit socket",
+          "status": "passed",
+          "duration": 1.2768750000000182
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m3-phase-caption-layout.test.ts",
+      "cases": [
+        {
+          "title": "frostking · 1280×720 with live boss / blood moon / toast",
+          "fullName": "M3 · the real speaker caption clears front-end HUD, camera, pan and crop frostking · 1280×720 with live boss / blood moon / toast",
+          "status": "passed",
+          "duration": 3.2548749999999984
+        },
+        {
+          "title": "frostking · 390×844 with horizontally cropped, panned phone canvas",
+          "fullName": "M3 · the real speaker caption clears front-end HUD, camera, pan and crop frostking · 390×844 with horizontally cropped, panned phone canvas",
+          "status": "passed",
+          "duration": 2.2722499999999997
+        },
+        {
+          "title": "marshal4 · 1280×720 with live boss / blood moon / toast",
+          "fullName": "M3 · the real speaker caption clears front-end HUD, camera, pan and crop marshal4 · 1280×720 with live boss / blood moon / toast",
+          "status": "passed",
+          "duration": 2.591832999999994
+        },
+        {
+          "title": "marshal4 · 390×844 with horizontally cropped, panned phone canvas",
+          "fullName": "M3 · the real speaker caption clears front-end HUD, camera, pan and crop marshal4 · 390×844 with horizontally cropped, panned phone canvas",
+          "status": "passed",
+          "duration": 2.7290840000000003
+        },
+        {
+          "title": "one side of the HUD can remain free; no unconditional fixed lower-third and no crop-edge wrap",
+          "fullName": "M3 · the real speaker caption clears front-end HUD, camera, pan and crop one side of the HUD can remain free; no unconditional fixed lower-third and no crop-edge wrap",
+          "status": "passed",
+          "duration": 0.3222080000000034
+        },
+        {
+          "title": "never paints under a completely occupied aperture",
+          "fullName": "M3 · the real speaker caption clears front-end HUD, camera, pan and crop never paints under a completely occupied aperture",
+          "status": "passed",
+          "duration": 0.06770800000000321
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m3-phase-clock.test.ts",
+      "cases": [
+        {
+          "title": "dilated combat time is conserved for batched, fixed and irregular render gaps; coverage is in combat seconds",
+          "fullName": "dilated combat time is conserved for batched, fixed and irregular render gaps; coverage is in combat seconds",
+          "status": "passed",
+          "duration": 1.0229999999999961
+        },
+        {
+          "title": "a lethal blow on a non-graph oath stops at one HP, survives a real display gap, and the next kill is credited only once",
+          "fullName": "a lethal blow on a non-graph oath stops at one HP, survives a real display gap, and the next kill is credited only once",
+          "status": "passed",
+          "duration": 6.851875000000007
+        },
+        {
+          "title": "losing focus clears the real buffered jump during the focus shot instead of spending it at unlock",
+          "fullName": "losing focus clears the real buffered jump during the focus shot instead of spending it at unlock",
+          "status": "passed",
+          "duration": 5.858333000000002
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m3-phase-wing-span.test.ts",
+      "cases": [
+        {
+          "title": "frostking under mid-zoom: both shoulders break silhouette while floor stays open",
+          "fullName": "M3 · readable mid-air core outside actual sampled giant bodies frostking under mid-zoom: both shoulders break silhouette while floor stays open",
+          "status": "passed",
+          "duration": 3.0527919999999966
+        },
+        {
+          "title": "marshal4 under mid-zoom: both shoulders break silhouette while floor stays open",
+          "fullName": "M3 · readable mid-air core outside actual sampled giant bodies marshal4 under mid-zoom: both shoulders break silhouette while floor stays open",
+          "status": "passed",
+          "duration": 2.4467499999999944
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m3-weapon-smear.test.ts",
+      "cases": [
+        {
+          "title": "six real keyboard edges run all six live sword actions; only the launcher and finisher submit a wide, shaded tip arc under numbers and danger",
+          "fullName": "six real keyboard edges run all six live sword actions; only the launcher and finisher submit a wide, shaded tip arc under numbers and danger",
+          "status": "passed",
+          "duration": 24.407916
+        },
+        {
+          "title": "physical gear acquires the receipt from its own chain length and actual final registered art; spell volleys and fist-only J do not",
+          "fullName": "physical gear acquires the receipt from its own chain length and actual final registered art; spell volleys and fist-only J do not",
+          "status": "passed",
+          "duration": 45.260125000000016
+        },
+        {
+          "title": "a real mouse-heavy release draws without an enemy, quiet mode dims the same ribbons, disabled effects submit nothing",
+          "fullName": "a real mouse-heavy release draws without an enemy, quiet mode dims the same ribbons, disabled effects submit nothing",
+          "status": "passed",
+          "duration": 7.876999999999981
+        },
+        {
+          "title": "interpolates around the live hand, keeps hitstop still, honors the font clearance and does not bridge cancels, facing breaks, or teleports",
+          "fullName": "interpolates around the live hand, keeps hitstop still, honors the font clearance and does not bridge cancels, facing breaks, or teleports",
+          "status": "passed",
+          "duration": 6.290041000000002
+        },
+        {
+          "title": "accepts the empty center but protects a number fully inside a heavy smear, not only the bright outer lip",
+          "fullName": "accepts the empty center but protects a number fully inside a heavy smear, not only the bright outer lip",
+          "status": "passed",
+          "duration": 2.4534170000000017
+        },
+        {
+          "title": "during real heavy/launcher contacts flying numbers stay above, outside the lip and the full painted two-color band",
+          "fullName": "during real heavy/launcher contacts flying numbers stay above, outside the lip and the full painted two-color band",
+          "status": "passed",
+          "duration": 40.90633299999999
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m4-audio-independent-intent.test.ts",
+      "cases": [
+        {
+          "title": "a real muted, separately volume-adjusted phase-two save restores the boss score without replaying combat cues or losing volume on pause/unmute",
+          "fullName": "M4 independent • persisted audio intent survives live phase and stale decoder boundaries a real muted, separately volume-adjusted phase-two save restores the boss score without replaying combat cues or losing volume on pause/unmute",
+          "status": "passed",
+          "duration": 53.054249999999996
+        },
+        {
+          "title": "a late decoder from the old room cannot overwrite a newer score, and no resolved buffer can wake audio after hard-stop",
+          "fullName": "M4 independent • persisted audio intent survives live phase and stale decoder boundaries a late decoder from the old room cannot overwrite a newer score, and no resolved buffer can wake audio after hard-stop",
+          "status": "passed",
+          "duration": 15.310625000000016
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m4-foley-coverage.test.ts",
+      "cases": [
+        {
+          "title": "all 15 new families are reachable on real combat: installed move, actual contact, incoming warning, awakened breath or native phase audio; the 45 files are not unreferenced padding",
+          "fullName": "all 15 new families are reachable on real combat: installed move, actual contact, incoming warning, awakened breath or native phase audio; the 45 files are not unreferenced padding",
+          "status": "passed",
+          "duration": 232.68033300000002
+        },
+        {
+          "title": "each of the 45 alternate takes is a distinct playable local buffer with a connected audio path",
+          "fullName": "each of the 45 alternate takes is a distinct playable local buffer with a connected audio path",
+          "status": "passed",
+          "duration": 7.7846250000000055
+        },
+        {
+          "title": "a missing take preserves its two siblings; a fully missing family yields to fallback without losing another",
+          "fullName": "a missing take preserves its two siblings; a fully missing family yields to fallback without losing another",
+          "status": "passed",
+          "duration": 5.006792000000019
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m4-foley-integration.test.ts",
+      "cases": [
+        {
+          "title": "a parry and the otherwise identical missed guard never play each other’s sound",
+          "fullName": "M4 • real old-save combat receipts reach decoded local Foley and routed output a parry and the otherwise identical missed guard never play each other’s sound",
+          "status": "passed",
+          "duration": 70.69900000000001
+        },
+        {
+          "title": "native bell phase mixes an authored spatial accent once at +21 ticks, not at threshold or during mute",
+          "fullName": "M4 • real old-save combat receipts reach decoded local Foley and routed output native bell phase mixes an authored spatial accent once at +21 ticks, not at threshold or during mute",
+          "status": "passed",
+          "duration": 20.49645799999999
+        },
+        {
+          "title": "native frost phase mixes an authored spatial accent once at +21 ticks, not at threshold or during mute",
+          "fullName": "M4 • real old-save combat receipts reach decoded local Foley and routed output native frost phase mixes an authored spatial accent once at +21 ticks, not at threshold or during mute",
+          "status": "passed",
+          "duration": 15.055540999999977
+        },
+        {
+          "title": "earned sword hit is panned to the foe, finish differs from first touch, and contact never comes from a swing that missed",
+          "fullName": "M4 • real old-save combat receipts reach decoded local Foley and routed output earned sword hit is panned to the foe, finish differs from first touch, and contact never comes from a swing that missed",
+          "status": "passed",
+          "duration": 16.955624999999998
+        },
+        {
+          "title": "a real low-pounce miss opens the hound left of the player; the player’s follow-up is an audible flesh contact on the left",
+          "fullName": "M4 • real old-save combat receipts reach decoded local Foley and routed output a real low-pounce miss opens the hound left of the player; the player’s follow-up is an audible flesh contact on the left",
+          "status": "passed",
+          "duration": 13.862458000000004
+        },
+        {
+          "title": "jitter is bounded to ±6% around the requested pitch, not around an unrelated default pitch",
+          "fullName": "M4 • real old-save combat receipts reach decoded local Foley and routed output jitter is bounded to ±6% around the requested pitch, not around an unrelated default pitch",
+          "status": "passed",
+          "duration": 7.717792000000003
+        },
+        {
+          "title": "two contacts below 30 ms merge; when the material contact window reopens combos raise the chosen pitch",
+          "fullName": "M4 • real old-save combat receipts reach decoded local Foley and routed output two contacts below 30 ms merge; when the material contact window reopens combos raise the chosen pitch",
+          "status": "passed",
+          "duration": 8.228083000000026
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m4-offline-media.test.ts",
+      "cases": [
+        {
+          "title": "the five distinct complete stereo Ogg programmes meet the 4 MB and per-file budgets",
+          "fullName": "M4 • distributable local recordings, not labels or generated runtime stand-ins the five distinct complete stereo Ogg programmes meet the 4 MB and per-file budgets",
+          "status": "passed",
+          "duration": 3.229999999999997
+        },
+        {
+          "title": "preserves the 24 previous recordings byte-for-byte and ships at least 30 more distinct complete playable streams",
+          "fullName": "M4 • distributable local recordings, not labels or generated runtime stand-ins preserves the 24 previous recordings byte-for-byte and ships at least 30 more distinct complete playable streams",
+          "status": "passed",
+          "duration": 3.8864579999999975
+        },
+        {
+          "title": "every catalogue SHA and length refers to real bytes the offline launcher can actually serve",
+          "fullName": "M4 • distributable local recordings, not labels or generated runtime stand-ins every catalogue SHA and length refers to real bytes the offline launcher can actually serve",
+          "status": "passed",
+          "duration": 3.337458000000005
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m4-scene-score.test.ts",
+      "cases": [
+        {
+          "title": "the real WorldMap and Results scene hooks replace town by ending on a victory and release it on retreat; pause does not discard the saved sliders",
+          "fullName": "the real WorldMap and Results scene hooks replace town by ending on a victory and release it on retreat; pause does not discard the saved sliders",
+          "status": "passed",
+          "duration": 18.329667
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m4-score-integration.test.ts",
+      "cases": [
+        {
+          "title": "loads the correct five songs for a real town, root path, vault, chief room and victory; retreat is not victory music",
+          "fullName": "M4 • public Soundscape routing / real decoded assets, zero output devices loads the correct five songs for a real town, root path, vault, chief room and victory; retreat is not victory music",
+          "status": "passed",
+          "duration": 43.061041999999986
+        },
+        {
+          "title": "the two real tracks overlap for 600ms across distinct Phaser owners; no stale source plays after leaving",
+          "fullName": "M4 • public Soundscape routing / real decoded assets, zero output devices the two real tracks overlap for 600ms across distinct Phaser owners; no stale source plays after leaving",
+          "status": "passed",
+          "duration": 10.771375000000006
+        },
+        {
+          "title": "the same real boss loop opens its filter and raises the authored drum at the return stage, never during the held opening, even with all combat SFX muted",
+          "fullName": "M4 • public Soundscape routing / real decoded assets, zero output devices the same real boss loop opens its filter and raises the authored drum at the return stage, never during the held opening, even with all combat SFX muted",
+          "status": "passed",
+          "duration": 30.574667000000005
+        },
+        {
+          "title": "a bad first score uses the local fallback, but a different successful song returns to recordings",
+          "fullName": "M4 • public Soundscape routing / real decoded assets, zero output devices a bad first score uses the local fallback, but a different successful song returns to recordings",
+          "status": "passed",
+          "duration": 101.17133399999997
+        },
+        {
+          "title": "real weapon parry ducks the playing music path then recovers, without reloading or lowering the sample gain",
+          "fullName": "M4 • public Soundscape routing / real decoded assets, zero output devices real weapon parry ducks the playing music path then recovers, without reloading or lowering the sample gain",
+          "status": "passed",
+          "duration": 16.187250000000006
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m4-score-player.test.ts",
+      "cases": [
+        {
+          "title": "the keeper dialogue below a real ending does not silence the score; a blur or a pause over the ending does",
+          "fullName": "M4 music transport clock, without an audio device the keeper dialogue below a real ending does not silence the score; a blur or a pause over the ending does",
+          "status": "passed",
+          "duration": 0.6890410000000031
+        },
+        {
+          "title": "keeps the original 144-BPM grid through a late second phase, a long frame and music pause",
+          "fullName": "M4 music transport clock, without an audio device keeps the original 144-BPM grid through a late second phase, a long frame and music pause",
+          "status": "passed",
+          "duration": 12.994
+        },
+        {
+          "title": "an SFX-only warm-up never fetches a music file and the first real action is audible to its isolated bus",
+          "fullName": "M4 music transport clock, without an audio device an SFX-only warm-up never fetches a music file and the first real action is audible to its isolated bus",
+          "status": "passed",
+          "duration": 4.040125000000003
+        },
+        {
+          "title": "held and failed routes never accept an old decode, missing accent does not discard a valid song, and hard stop disconnects each live node",
+          "fullName": "M4 music transport clock, without an audio device held and failed routes never accept an old decode, missing accent does not discard a valid song, and hard stop disconnects each live node",
+          "status": "passed",
+          "duration": 5.259249999999994
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m5-formation-rout.test.ts",
+      "cases": [
+        {
+          "title": "a real level-one departure: prioritize the live officer, break once, flee without a kill, save/reload and open the next gate",
+          "fullName": "a real level-one departure: prioritize the live officer, break once, flee without a kill, save/reload and open the next gate",
+          "status": "passed",
+          "duration": 44.57587500000001
+        },
+        {
+          "title": "front-facing actual shield loses its normal 24% block; one real unshielded contact gains exactly 50%",
+          "fullName": "front-facing actual shield loses its normal 24% block; one real unshielded contact gains exactly 50%",
+          "status": "passed",
+          "duration": 0.9188749999999857
+        },
+        {
+          "title": "35% exactly does not flee, one HP below does; an outright kill still resolves one actual kill",
+          "fullName": "35% exactly does not flee, one HP below does; an outright kill still resolves one actual kill",
+          "status": "passed",
+          "duration": 0.7801670000000058
+        },
+        {
+          "title": "one formation clock expires at 6.00 combat seconds; survivors cannot attack during it and a second officer will not refresh it",
+          "fullName": "one formation clock expires at 6.00 combat seconds; survivors cannot attack during it and a second officer will not refresh it",
+          "status": "passed",
+          "duration": 12.558333000000005
+        },
+        {
+          "title": "unmarked old departures and waves without a core are untouched; forged paid, future-wave and duplicate flee outcomes never pay",
+          "fullName": "unmarked old departures and waves without a core are untouched; forged paid, future-wave and duplicate flee outcomes never pay",
+          "status": "passed",
+          "duration": 1.0203329999999937
+        },
+        {
+          "title": "an already committed real attack stops on the actual standard break; a paid flanker keeps deciding",
+          "fullName": "an already committed real attack stops on the actual standard break; a paid flanker keeps deciding",
+          "status": "passed",
+          "duration": 4.864875000000012
+        },
+        {
+          "title": "a paid rank-and-file death cannot trigger rout; forged future-commander saves and unearned flee receipts are ignored",
+          "fullName": "a paid rank-and-file death cannot trigger rout; forged future-commander saves and unearned flee receipts are ignored",
+          "status": "passed",
+          "duration": 0.9672499999999786
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m5-night-marshals.test.ts",
+      "cases": [
+        {
+          "title": "all 42 officer contracts and every Explore hunt retain their old attacks, drops, bars and poise",
+          "fullName": "all 42 officer contracts and every Explore hunt retain their old attacks, drops, bars and poise",
+          "status": "passed",
+          "duration": 31.488332999999997
+        },
+        {
+          "title": "巢母槐音 can reload the real old mid-combat v2 save without buffing the remaining boss or changing a byte",
+          "fullName": "巢母槐音 can reload the real old mid-combat v2 save without buffing the remaining boss or changing a byte",
+          "status": "passed",
+          "duration": 4.665417000000019
+        },
+        {
+          "title": "仪典官弦柩 can reload the real old mid-combat v2 save without buffing the remaining boss or changing a byte",
+          "fullName": "仪典官弦柩 can reload the real old mid-combat v2 save without buffing the remaining boss or changing a byte",
+          "status": "passed",
+          "duration": 0.7430410000000052
+        },
+        {
+          "title": "倒悬船长泊夜 can reload the real old mid-combat v2 save without buffing the remaining boss or changing a byte",
+          "fullName": "倒悬船长泊夜 can reload the real old mid-combat v2 save without buffing the remaining boss or changing a byte",
+          "status": "passed",
+          "duration": 0.6380419999999845
+        },
+        {
+          "title": "总旗寒骨 can reload the real old mid-combat v2 save without buffing the remaining boss or changing a byte",
+          "fullName": "总旗寒骨 can reload the real old mid-combat v2 save without buffing the remaining boss or changing a byte",
+          "status": "passed",
+          "duration": 0.5560409999999933
+        },
+        {
+          "title": "监工赤冕 can reload the real old mid-combat v2 save without buffing the remaining boss or changing a byte",
+          "fullName": "监工赤冕 can reload the real old mid-combat v2 save without buffing the remaining boss or changing a byte",
+          "status": "passed",
+          "duration": 0.5837080000000014
+        },
+        {
+          "title": "末席空言 can reload the real old mid-combat v2 save without buffing the remaining boss or changing a byte",
+          "fullName": "末席空言 can reload the real old mid-combat v2 save without buffing the remaining boss or changing a byte",
+          "status": "passed",
+          "duration": 0.45541699999998286
+        },
+        {
+          "title": "巢母槐音 keeps a full protected native transition and publishes a new warning before a second-stance contact",
+          "fullName": "巢母槐音 keeps a full protected native transition and publishes a new warning before a second-stance contact",
+          "status": "passed",
+          "duration": 9.786833999999999
+        },
+        {
+          "title": "仪典官弦柩 keeps a full protected native transition and publishes a new warning before a second-stance contact",
+          "fullName": "仪典官弦柩 keeps a full protected native transition and publishes a new warning before a second-stance contact",
+          "status": "passed",
+          "duration": 3.0473340000000064
+        },
+        {
+          "title": "倒悬船长泊夜 keeps a full protected native transition and publishes a new warning before a second-stance contact",
+          "fullName": "倒悬船长泊夜 keeps a full protected native transition and publishes a new warning before a second-stance contact",
+          "status": "passed",
+          "duration": 2.3077499999999986
+        },
+        {
+          "title": "总旗寒骨 keeps a full protected native transition and publishes a new warning before a second-stance contact",
+          "fullName": "总旗寒骨 keeps a full protected native transition and publishes a new warning before a second-stance contact",
+          "status": "passed",
+          "duration": 1.9853329999999971
+        },
+        {
+          "title": "监工赤冕 keeps a full protected native transition and publishes a new warning before a second-stance contact",
+          "fullName": "监工赤冕 keeps a full protected native transition and publishes a new warning before a second-stance contact",
+          "status": "passed",
+          "duration": 1.8262919999999951
+        },
+        {
+          "title": "末席空言 keeps a full protected native transition and publishes a new warning before a second-stance contact",
+          "fullName": "末席空言 keeps a full protected native transition and publishes a new warning before a second-stance contact",
+          "status": "passed",
+          "duration": 1.4344999999999857
+        },
+        {
+          "title": "a challenge marshal plants the red stamp before the gold shoulder; one real parry plus stepping off avoids it, staying put takes it",
+          "fullName": "a challenge marshal plants the red stamp before the gold shoulder; one real parry plus stepping off avoids it, staying put takes it",
+          "status": "passed",
+          "duration": 10.977624999999989
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m5-oath-guard-discipline.test.ts",
+      "cases": [
+        {
+          "title": "a 0.6s earned guard break survives a boss oath, a stamina pickup and cold load without a false gold parry window",
+          "fullName": "a 0.6s earned guard break survives a boss oath, a stamina pickup and cold load without a false gold parry window",
+          "status": "passed",
+          "duration": 16.879583999999994
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m5-paid-rally-ward.test.ts",
+      "cases": [
+        {
+          "title": "continue keeps a paid ally rally shell, rather than forfeiting it, refreshing it, or needing to signal again",
+          "fullName": "continue keeps a paid ally rally shell, rather than forfeiting it, refreshing it, or needing to signal again",
+          "status": "passed",
+          "duration": 35.162167
+        },
+        {
+          "title": "a spent one-use ally ward cannot reappear on a second cold read",
+          "fullName": "a spent one-use ally ward cannot reappear on a second cold read",
+          "status": "passed",
+          "duration": 23.660750000000007
+        },
+        {
+          "title": "a elapsed one-use ally ward cannot reappear on a second cold read",
+          "fullName": "a elapsed one-use ally ward cannot reappear on a second cold read",
+          "status": "passed",
+          "duration": 27.385583999999994
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m5-scene-rout-reload.test.ts",
+      "cases": [
+        {
+          "title": "Dungeon.create cold-loads the native spent officer and carries the remaining rout to the real reserves, not six seconds or zero",
+          "fullName": "Dungeon.create cold-loads the native spent officer and carries the remaining rout to the real reserves, not six seconds or zero",
+          "status": "passed",
+          "duration": 30.43712500000001
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m5-story-duels.test.ts",
+      "cases": [
+        {
+          "title": "fresh standard/challenge and reloaded expedition: rootcourt keeps its contract; exploration and codex stats remain distinct",
+          "fullName": "new story duel contracts, independent of the player’s current equipment fresh standard/challenge and reloaded expedition: rootcourt keeps its contract; exploration and codex stats remain distinct",
+          "status": "passed",
+          "duration": 4.098040999999995
+        },
+        {
+          "title": "fresh standard/challenge and reloaded expedition: belltower keeps its contract; exploration and codex stats remain distinct",
+          "fullName": "new story duel contracts, independent of the player’s current equipment fresh standard/challenge and reloaded expedition: belltower keeps its contract; exploration and codex stats remain distinct",
+          "status": "passed",
+          "duration": 0.9429999999999978
+        },
+        {
+          "title": "fresh standard/challenge and reloaded expedition: tidalwell keeps its contract; exploration and codex stats remain distinct",
+          "fullName": "new story duel contracts, independent of the player’s current equipment fresh standard/challenge and reloaded expedition: tidalwell keeps its contract; exploration and codex stats remain distinct",
+          "status": "passed",
+          "duration": 0.653458999999998
+        },
+        {
+          "title": "fresh standard/challenge and reloaded expedition: bonepass keeps its contract; exploration and codex stats remain distinct",
+          "fullName": "new story duel contracts, independent of the player’s current equipment fresh standard/challenge and reloaded expedition: bonepass keeps its contract; exploration and codex stats remain distinct",
+          "status": "passed",
+          "duration": 0.6217079999999982
+        },
+        {
+          "title": "fresh standard/challenge and reloaded expedition: sunworks keeps its contract; exploration and codex stats remain distinct",
+          "fullName": "new story duel contracts, independent of the player’s current equipment fresh standard/challenge and reloaded expedition: sunworks keeps its contract; exploration and codex stats remain distinct",
+          "status": "passed",
+          "duration": 0.5196669999999983
+        },
+        {
+          "title": "fresh standard/challenge and reloaded expedition: hollowthrone keeps its contract; exploration and codex stats remain distinct",
+          "fullName": "new story duel contracts, independent of the player’s current equipment fresh standard/challenge and reloaded expedition: hollowthrone keeps its contract; exploration and codex stats remain distinct",
+          "status": "passed",
+          "duration": 0.47920799999999986
+        },
+        {
+          "title": "old, partly fought v2 marching chief: retains the original bar, remainder, and exact source bytes after cold load",
+          "fullName": "new story duel contracts, independent of the player’s current equipment old, partly fought v2 marching chief: retains the original bar, remainder, and exact source bytes after cold load",
+          "status": "passed",
+          "duration": 2.7168750000000017
+        },
+        {
+          "title": "the first charge warning and the actual moving shoulder share a real clock; a standing player can still be hit",
+          "fullName": "new story duel contracts, independent of the player’s current equipment the first charge warning and the actual moving shoulder share a real clock; a standing player can still be hit",
+          "status": "passed",
+          "duration": 15.825625000000002
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m5-ward-discipline.test.ts",
+      "cases": [
+        {
+          "title": "an untouched ten-enemy save plays the physical browser tape to two genuine enemy heavies, zero stamina, and a damaging third hit",
+          "fullName": "an untouched ten-enemy save plays the physical browser tape to two genuine enemy heavies, zero stamina, and a damaging third hit",
+          "status": "passed",
+          "duration": 48.93608300000001
+        },
+        {
+          "title": "an earned rank-five guardian on standard caps a paid wall at 35% undefined; a weaker support grant neither replaces spent HP nor rolls back the clock",
+          "fullName": "an earned rank-five guardian on standard caps a paid wall at 35% undefined; a weaker support grant neither replaces spent HP nor rolls back the clock",
+          "status": "passed",
+          "duration": 6.465584000000007
+        },
+        {
+          "title": "an earned rank-five guardian on challenge caps a paid wall at 35% undefined; a weaker support grant neither replaces spent HP nor rolls back the clock",
+          "fullName": "an earned rank-five guardian on challenge caps a paid wall at 35% undefined; a weaker support grant neither replaces spent HP nor rolls back the clock",
+          "status": "passed",
+          "duration": 3.6253750000000196
+        }
+      ]
+    },
+    {
+      "file": "tests/v5/frost-clasp.test.ts",
+      "cases": [
+        {
+          "title": "the prologue skate wraps the struck soldier, stays readable on low effects and releases the shell on the return hit",
+          "fullName": "the prologue skate wraps the struck soldier, stays readable on low effects and releases the shell on the return hit",
+          "status": "passed",
+          "duration": 14.794708999999997
+        }
+      ]
+    },
+    {
+      "file": "tests/v5/night-patrol.test.ts",
+      "cases": [
+        {
+          "title": "army 0 combines its front and rear, punishing a stationary target with a readable response",
+          "fullName": "army 0 combines its front and rear, punishing a stationary target with a readable response",
+          "status": "passed",
+          "duration": 22.989666999999997
+        },
+        {
+          "title": "army 1 combines its front and rear, punishing a stationary target with a readable response",
+          "fullName": "army 1 combines its front and rear, punishing a stationary target with a readable response",
+          "status": "passed",
+          "duration": 12.492500000000007
+        },
+        {
+          "title": "army 2 combines its front and rear, punishing a stationary target with a readable response",
+          "fullName": "army 2 combines its front and rear, punishing a stationary target with a readable response",
+          "status": "passed",
+          "duration": 10.137291000000005
+        },
+        {
+          "title": "army 3 combines its front and rear, punishing a stationary target with a readable response",
+          "fullName": "army 3 combines its front and rear, punishing a stationary target with a readable response",
+          "status": "passed",
+          "duration": 11.080708000000016
+        },
+        {
+          "title": "army 4 combines its front and rear, punishing a stationary target with a readable response",
+          "fullName": "army 4 combines its front and rear, punishing a stationary target with a readable response",
+          "status": "passed",
+          "duration": 8.223749999999995
+        },
+        {
+          "title": "army 5 combines its front and rear, punishing a stationary target with a readable response",
+          "fullName": "army 5 combines its front and rear, punishing a stationary target with a readable response",
+          "status": "passed",
+          "duration": 8.078249999999997
+        },
+        {
+          "title": "army 0 loses the committed strike if either soldier falls before impact",
+          "fullName": "army 0 loses the committed strike if either soldier falls before impact",
+          "status": "passed",
+          "duration": 8.685541
+        },
+        {
+          "title": "army 1 loses the committed strike if either soldier falls before impact",
+          "fullName": "army 1 loses the committed strike if either soldier falls before impact",
+          "status": "passed",
+          "duration": 7.582040999999975
+        },
+        {
+          "title": "army 2 loses the committed strike if either soldier falls before impact",
+          "fullName": "army 2 loses the committed strike if either soldier falls before impact",
+          "status": "passed",
+          "duration": 5.547291000000001
+        },
+        {
+          "title": "army 3 loses the committed strike if either soldier falls before impact",
+          "fullName": "army 3 loses the committed strike if either soldier falls before impact",
+          "status": "passed",
+          "duration": 5.745667000000026
+        },
+        {
+          "title": "army 4 loses the committed strike if either soldier falls before impact",
+          "fullName": "army 4 loses the committed strike if either soldier falls before impact",
+          "status": "passed",
+          "duration": 6.784249999999986
+        },
+        {
+          "title": "army 5 loses the committed strike if either soldier falls before impact",
+          "fullName": "army 5 loses the committed strike if either soldier falls before impact",
+          "status": "passed",
+          "duration": 5.383334000000019
+        },
+        {
+          "title": "army 0 keeps its second formation until the banner is actually removed",
+          "fullName": "army 0 keeps its second formation until the banner is actually removed",
+          "status": "passed",
+          "duration": 6.823666000000003
+        },
+        {
+          "title": "army 1 keeps its second formation until the banner is actually removed",
+          "fullName": "army 1 keeps its second formation until the banner is actually removed",
+          "status": "passed",
+          "duration": 5.316040999999984
+        },
+        {
+          "title": "army 2 keeps its second formation until the banner is actually removed",
+          "fullName": "army 2 keeps its second formation until the banner is actually removed",
+          "status": "passed",
+          "duration": 4.066958
+        },
+        {
+          "title": "army 3 keeps its second formation until the banner is actually removed",
+          "fullName": "army 3 keeps its second formation until the banner is actually removed",
+          "status": "passed",
+          "duration": 3.7188329999999894
+        },
+        {
+          "title": "army 4 keeps its second formation until the banner is actually removed",
+          "fullName": "army 4 keeps its second formation until the banner is actually removed",
+          "status": "passed",
+          "duration": 4.575165999999996
+        },
+        {
+          "title": "army 5 keeps its second formation until the banner is actually removed",
+          "fullName": "army 5 keeps its second formation until the banner is actually removed",
+          "status": "passed",
+          "duration": 4.177082999999982
+        }
+      ]
+    },
+    {
+      "file": "tests/v5/room-formations.test.ts",
+      "cases": [
+        {
+          "title": "explore opens each night hunt with a full, separated live formation",
+          "fullName": "explore opens each night hunt with a full, separated live formation",
+          "status": "passed",
+          "duration": 12.86337499999999
+        },
+        {
+          "title": "standard opens each night hunt with a full, separated live formation",
+          "fullName": "standard opens each night hunt with a full, separated live formation",
+          "status": "passed",
+          "duration": 8.594583
+        },
+        {
+          "title": "challenge opens each night hunt with a full, separated live formation",
+          "fullName": "challenge opens each night hunt with a full, separated live formation",
+          "status": "passed",
+          "duration": 10.907791999999986
+        },
+        {
+          "title": "army 0 can be gathered into an opening quake, while the rear still commits an attack",
+          "fullName": "army 0 can be gathered into an opening quake, while the rear still commits an attack",
+          "status": "passed",
+          "duration": 23.07320900000002
+        },
+        {
+          "title": "army 1 can be gathered into an opening quake, while the rear still commits an attack",
+          "fullName": "army 1 can be gathered into an opening quake, while the rear still commits an attack",
+          "status": "passed",
+          "duration": 10.094957999999991
+        },
+        {
+          "title": "army 2 can be gathered into an opening quake, while the rear still commits an attack",
+          "fullName": "army 2 can be gathered into an opening quake, while the rear still commits an attack",
+          "status": "passed",
+          "duration": 6.8703330000000165
+        },
+        {
+          "title": "army 3 can be gathered into an opening quake, while the rear still commits an attack",
+          "fullName": "army 3 can be gathered into an opening quake, while the rear still commits an attack",
+          "status": "passed",
+          "duration": 6.277666000000011
+        },
+        {
+          "title": "army 4 can be gathered into an opening quake, while the rear still commits an attack",
+          "fullName": "army 4 can be gathered into an opening quake, while the rear still commits an attack",
+          "status": "passed",
+          "duration": 6.384958000000012
+        },
+        {
+          "title": "army 5 can be gathered into an opening quake, while the rear still commits an attack",
+          "fullName": "army 5 can be gathered into an opening quake, while the rear still commits an attack",
+          "status": "passed",
+          "duration": 5.296208000000007
+        },
+        {
+          "title": "new reserves survive a partial save, gate the next pack and cannot mint extra room rewards or bounty credit",
+          "fullName": "new reserves survive a partial save, gate the next pack and cannot mint extra room rewards or bounty credit",
+          "status": "passed",
+          "duration": 4.149499999999989
+        },
+        {
+          "title": "the next packed wave is announced once and lands clear of a fighter on the original spawn",
+          "fullName": "the next packed wave is announced once and lands clear of a fighter on the original spawn",
+          "status": "passed",
+          "duration": 1.4233330000000137
+        }
+      ]
+    }
+  ]
+}

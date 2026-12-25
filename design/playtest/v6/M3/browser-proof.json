@@ -1,0 +1,1772 @@
+{
+  "evidence": "Controlled performance clock affects only still-frame sampling; SwiftShader WebGL raster embedded in the complete, original 1280×720 viewport. Natural rAF experiment records failures, never supplies substitutes for frames, never use these frames to claim real-device FPS. No personal browser profile.",
+  "totals": {
+    "baseline": 82,
+    "candidate": 87
+  },
+  "firstCandidate": [
+    {
+      "leg": "baseline",
+      "name": "motion",
+      "measurements": "baseline-frames-motion.json",
+      "source": "5bf4933e287c9664d4836dac694c2c4cb81bda46c008925171e6e5cf308ef09f",
+      "realPNG": 28,
+      "submittedControls": 14,
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "fixture": "../M2/ten-mob-vault-save.json",
+      "fixtureSHA": "0011ee86c4ee81056f4b55f27d5601bfaa279bc29b3fdd0bf0b308f5c26eb71d",
+      "frames": [
+        {
+          "file": "baseline-frames-motion-before.png",
+          "bytes": 1086624,
+          "sha256": "53902720d36ad5b347de598d4bcd88e75409c228480390d4e64993ba7e9b70ed",
+          "label": "before",
+          "t": 0.13333333333333333,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-dodge-first.png",
+          "bytes": 1077924,
+          "sha256": "92aba7ba259eeba91e7d13e6a9257e03c861aa2234bc2df49c275253555534e6",
+          "label": "dodge-first",
+          "t": 0.3,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-dodge-middle.png",
+          "bytes": 1077983,
+          "sha256": "39bd43b34d35665927643976dea2c45e842b220063fee62eff1f70881075961b",
+          "label": "dodge-middle",
+          "t": 0.31666666666666665,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-active-dodge.png",
+          "bytes": 1077983,
+          "sha256": "39bd43b34d35665927643976dea2c45e842b220063fee62eff1f70881075961b",
+          "label": "active-dodge",
+          "t": 0.31666666666666665,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-dodge-plus-3.png",
+          "bytes": 1077308,
+          "sha256": "a3300e7540cee2e10d173561df315e14fb1c165e7d7671dc30ebfef361ce85c6",
+          "label": "dodge-plus-3",
+          "t": 0.35,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-dodge-plus-6.png",
+          "bytes": 1075965,
+          "sha256": "1dc033b64d3974826f1d5a144ba9e6ee32197a4e98f4a8600dabaa8e2d4ef59d",
+          "label": "dodge-plus-6",
+          "t": 0.39999999999999997,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-dodge-plus-9.png",
+          "bytes": 1076685,
+          "sha256": "b1f742b5f61d424358ae01c9ea609c55b894833cd32e376a8b760e42d048c1b3",
+          "label": "dodge-plus-9",
+          "t": 0.44999999999999996,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-dodge-plus-13.png",
+          "bytes": 1073257,
+          "sha256": "cc7e913de6a8192f9b3c01e2216a933ed694e3805d7898290a12943626a303bf",
+          "label": "dodge-plus-13",
+          "t": 0.5166666666666666,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-dodge-plus-17.png",
+          "bytes": 1068448,
+          "sha256": "457e6f2291e196b8a54d82ab77484c60189e917c9085cfb9f8dcee9fefa03f93",
+          "label": "dodge-plus-17",
+          "t": 0.5833333333333335,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-jump-first.png",
+          "bytes": 1059684,
+          "sha256": "7c968778da5bf559439819018a790b94a8ca8f25c7c47b8f1bf6f2bd864c3679",
+          "label": "jump-first",
+          "t": 0.6666666666666671,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-dodge-plus-24.png",
+          "bytes": 1058813,
+          "sha256": "42485f17254485fc4fbffd19d9b41116564c3295e9821456bc3157f95bb16feb",
+          "label": "dodge-plus-24",
+          "t": 0.7000000000000005,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-jump-plus-2.png",
+          "bytes": 1058813,
+          "sha256": "42485f17254485fc4fbffd19d9b41116564c3295e9821456bc3157f95bb16feb",
+          "label": "jump-plus-2",
+          "t": 0.7000000000000005,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-jump-plus-5.png",
+          "bytes": 1063858,
+          "sha256": "c7ebc7b5fb81e187b14e58d78e86c8a90a629b06302f0e996eaa474d8128ce2e",
+          "label": "jump-plus-5",
+          "t": 0.7500000000000007,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-landing.png",
+          "bytes": 1062674,
+          "sha256": "96d88cebb6ede9b5cb2f8478cf03cc2c07b8cabb10024a49ab8e75b56899be4d",
+          "label": "landing",
+          "t": 0.9500000000000013,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-active-guardian_crush.png",
+          "bytes": 1062119,
+          "sha256": "8a3b9e414c9bd7cdb760e07fe21b9f09b1925b8755949caae277e8b0a0e8d2f9",
+          "label": "active-guardian_crush",
+          "t": 1.0833333333333344,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-hit.png",
+          "bytes": 1062119,
+          "sha256": "8a3b9e414c9bd7cdb760e07fe21b9f09b1925b8755949caae277e8b0a0e8d2f9",
+          "label": "hit",
+          "t": 1.0833333333333344,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-hit-plus-one.png",
+          "bytes": 1061822,
+          "sha256": "f16fd01da04447ad96c6ae3689cf16bf6cf84cedd4f525de437b710e372b0dc6",
+          "label": "hit-plus-one",
+          "t": 1.0833333333333344,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-hit-plus-two.png",
+          "bytes": 1062793,
+          "sha256": "4275e50d0c8f0ca77aeb49960723adbc26ee84c0caed39747538f186377c5565",
+          "label": "hit-plus-two",
+          "t": 1.0833333333333344,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-hit-plus-five.png",
+          "bytes": 1064395,
+          "sha256": "ef218ed1b70565f8e6a5970a8bf8de20c838c5907ee40c283d89b911a4f0fc0b",
+          "label": "hit-plus-five",
+          "t": 1.1500000000000008,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-active-guardian_normal_1.png",
+          "bytes": 1065798,
+          "sha256": "2c4cc9ddee0bdefb3dd649b6ad1c64f7c2d39a683c2176a5b26207304c63145e",
+          "label": "active-guardian_normal_1",
+          "t": 1.3833333333333333,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-active-guardian_gather.png",
+          "bytes": 1059925,
+          "sha256": "0f382d9063a835f7c2050a7f66ed9deb5e31ec689780fd9d1d56a8fe15569603",
+          "label": "active-guardian_gather",
+          "t": 1.7166666666666655,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-active-guardian_short_charge.png",
+          "bytes": 1061225,
+          "sha256": "accc9f74b0533e38ad3de317bd67159ebf423b5942706be250d75fe2a576b438",
+          "label": "active-guardian_short_charge",
+          "t": 1.9166666666666647,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-smear-guardian_short_charge-0.png",
+          "bytes": 1061220,
+          "sha256": "d8cbb84144f403553b37882f47d78f8647e79925be7ed331899fce87d31be219",
+          "label": "smear-guardian_short_charge-0",
+          "t": 1.9166666666666647,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-smear-guardian_short_charge-1.png",
+          "bytes": 1060874,
+          "sha256": "ec7014f6c07375bb3d61b9e7e29368db446a6191de096a0c35af3d8b820498e1",
+          "label": "smear-guardian_short_charge-1",
+          "t": 1.949999999999998,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-smear-guardian_short_charge-2.png",
+          "bytes": 1060519,
+          "sha256": "ce1f25850df2ba0181977266153c92d5b9c97d4722ded43e1d3f94f90f063feb",
+          "label": "smear-guardian_short_charge-2",
+          "t": 1.9666666666666646,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-smear-guardian_short_charge-3.png",
+          "bytes": 1062105,
+          "sha256": "bc8ae9a3c7bc0cc7f30ca4aceb19bfd4f00d4593e15e831e384a9b7e033f2c00",
+          "label": "smear-guardian_short_charge-3",
+          "t": 1.9666666666666646,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-smear-guardian_short_charge-4.png",
+          "bytes": 1066134,
+          "sha256": "303f8e4e0538d973ccbcc2ca07baf10caecf3be2c5367cda35f6d4240208f7f9",
+          "label": "smear-guardian_short_charge-4",
+          "t": 1.9833333333333312,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-motion-active-guardian_wall.png",
+          "bytes": 1082669,
+          "sha256": "8eb1a0c70c1cce9c81060e22693f129f52c85f42397d977fceb32bb1f623c2e5",
+          "label": "active-guardian_wall",
+          "t": 2.3166666666666633,
+          "elapsed": null,
+          "zoom": 1.25
+        }
+      ]
+    },
+    {
+      "leg": "baseline",
+      "name": "blade",
+      "measurements": "baseline-frames-blade.json",
+      "source": "5bf4933e287c9664d4836dac694c2c4cb81bda46c008925171e6e5cf308ef09f",
+      "realPNG": 27,
+      "submittedControls": 14,
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "fixture": "../../../../tests/v2/fixtures/first-rootcourt-path-entry.raw.json",
+      "fixtureSHA": "c0809b826d9757da69ec00bc551e00dd2c3d1a855f1368a44c33b027aa9f5e26",
+      "frames": [
+        {
+          "file": "baseline-frames-blade-before.png",
+          "bytes": 1129086,
+          "sha256": "c92796f22cd74a39ea6952fb7c1cc05d189c72df3d26cf3e6a90cdcc2ed5d203",
+          "label": "before",
+          "t": 0.15,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-blade-active-ground_1.png",
+          "bytes": 1116107,
+          "sha256": "7f50a97b15c8e7aecec08634f6be2430de9d83241544bae8e3c6e471e364f1e9",
+          "label": "active-ground_1",
+          "t": 0.3333333333333333,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-blade-active-ground_2.png",
+          "bytes": 1113678,
+          "sha256": "dd26287e9eeaf3ee9e3f56d64191a71fc28ebe0f9fbcf010ab55e4c54c4dbd57",
+          "label": "active-ground_2",
+          "t": 0.7166666666666672,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-blade-active-ground_3.png",
+          "bytes": 1110350,
+          "sha256": "466def420ff778de41e7e11404d257cb929027d8e6dfc20296f403b5234ca5f1",
+          "label": "active-ground_3",
+          "t": 1.1333333333333342,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-blade-hit.png",
+          "bytes": 1109783,
+          "sha256": "52d2fecdafd86cb0c119b7524fae0a8b517132897cdfbe67f13a8d38019e2b35",
+          "label": "hit",
+          "t": 1.183333333333334,
+          "elapsed": null,
+          "zoom": 1.2526431018168107
+        },
+        {
+          "file": "baseline-frames-blade-hit-plus-one.png",
+          "bytes": 1108979,
+          "sha256": "810c724e350e30b2a66b2ef85f767dce056d425445f33d92efd3069c16d352b1",
+          "label": "hit-plus-one",
+          "t": 1.183333333333334,
+          "elapsed": null,
+          "zoom": 1.2592693259756405
+        },
+        {
+          "file": "baseline-frames-blade-hit-plus-two.png",
+          "bytes": 1109388,
+          "sha256": "ce515cc4758aee930b8cdbfc50369341eb4f0d416f703aa4c003690fcb423a06",
+          "label": "hit-plus-two",
+          "t": 1.183333333333334,
+          "elapsed": null,
+          "zoom": 1.2614539540898715
+        },
+        {
+          "file": "baseline-frames-blade-hit-plus-five.png",
+          "bytes": 1104802,
+          "sha256": "94863e60d475be89832a99aba6536e159487e8bdb8bfe3f63a4cb1b7e068387d",
+          "label": "hit-plus-five",
+          "t": 1.2166666666666672,
+          "elapsed": null,
+          "zoom": 1.2637032124669951
+        },
+        {
+          "file": "baseline-frames-blade-active-ground_4.png",
+          "bytes": 1096218,
+          "sha256": "054b0d351263d6406552d1f27a6434591a152e68311912252a327d75724a7a52",
+          "label": "active-ground_4",
+          "t": 1.483333333333333,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-blade-smear-ground_4-0.png",
+          "bytes": 1096218,
+          "sha256": "054b0d351263d6406552d1f27a6434591a152e68311912252a327d75724a7a52",
+          "label": "smear-ground_4-0",
+          "t": 1.483333333333333,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-blade-smear-ground_4-1.png",
+          "bytes": 1095414,
+          "sha256": "182f777cd9da0f2836ae4ff994ccf862c321611098a5066aa069db1cd64651f0",
+          "label": "smear-ground_4-1",
+          "t": 1.4999999999999996,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-blade-smear-ground_4-2.png",
+          "bytes": 1095386,
+          "sha256": "a5f7b6b4237200f93123d222c970d9fcab197f62d16ccbbebdf304ca74937cef",
+          "label": "smear-ground_4-2",
+          "t": 1.5166666666666662,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-blade-smear-ground_4-3.png",
+          "bytes": 1095639,
+          "sha256": "8517a624dfcd8171d9cd3333161af39440593d3a69f3d61e6517ba5d39c49ee0",
+          "label": "smear-ground_4-3",
+          "t": 1.5333333333333328,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-blade-smear-ground_4-4.png",
+          "bytes": 1095915,
+          "sha256": "2d14c619a72047ee88eb7a9c3d426a867f35e3b5c09f1f1c4a03332041c79c4f",
+          "label": "smear-ground_4-4",
+          "t": 1.566666666666666,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-blade-active-ground_5.png",
+          "bytes": 1104936,
+          "sha256": "fe51348b6d421cb5f04305854af2a101c0f0518d0dbb4ade2d9080e9afbbab7f",
+          "label": "active-ground_5",
+          "t": 1.8333333333333317,
+          "elapsed": null,
+          "zoom": 1.2632155090840538
+        },
+        {
+          "file": "baseline-frames-blade-active-ground_6.png",
+          "bytes": 1102559,
+          "sha256": "795c6ef44d93655b390d1ef9e730289455b52d1738ee9dd41690dab4a04ee0fa",
+          "label": "active-ground_6",
+          "t": 2.249999999999997,
+          "elapsed": null,
+          "zoom": 1.2588103393893693
+        },
+        {
+          "file": "baseline-frames-blade-smear-ground_6-0.png",
+          "bytes": 1103019,
+          "sha256": "4b02ebc21a38c73947a88800dac9ee0fd45c98658c5b794352a121899e365477",
+          "label": "smear-ground_6-0",
+          "t": 2.249999999999997,
+          "elapsed": null,
+          "zoom": 1.2588103393893693
+        },
+        {
+          "file": "baseline-frames-blade-smear-ground_6-1.png",
+          "bytes": 1102455,
+          "sha256": "6c47ff4aba9ad7f16ced2aa18187f780ad67e419049e90b5d349c36ad7a12bb8",
+          "label": "smear-ground_6-1",
+          "t": 2.249999999999997,
+          "elapsed": null,
+          "zoom": 1.2703614968107881
+        },
+        {
+          "file": "baseline-frames-blade-smear-ground_6-2.png",
+          "bytes": 1102351,
+          "sha256": "bcd5b288614283553c9984990f88bb5b42bbe68d90a86f47033bb0ab9a0e8361",
+          "label": "smear-ground_6-2",
+          "t": 2.249999999999997,
+          "elapsed": null,
+          "zoom": 1.2808977532521346
+        },
+        {
+          "file": "baseline-frames-blade-smear-ground_6-3.png",
+          "bytes": 1101775,
+          "sha256": "a11bf2e14b20b0781f2710936badf0eb671383ddd60e45e243f1b1bcb78bf4ea",
+          "label": "smear-ground_6-3",
+          "t": 2.249999999999997,
+          "elapsed": null,
+          "zoom": 1.2926858856141012
+        },
+        {
+          "file": "baseline-frames-blade-smear-ground_6-4.png",
+          "bytes": 1102460,
+          "sha256": "d11f67d21b49fa72050f8f2c6a4935251befd41afb9dbf4bd751ac5614b20174",
+          "label": "smear-ground_6-4",
+          "t": 2.249999999999997,
+          "elapsed": null,
+          "zoom": 1.2954741474922353
+        },
+        {
+          "file": "baseline-frames-blade-active-sword_charge.png",
+          "bytes": 1109145,
+          "sha256": "4ceb6b96024b9ae1776b887f3f92fbcbbe1e9b5a5a1b20104e7de6b235dff531",
+          "label": "active-sword_charge",
+          "t": 2.579999999999996,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-blade-active-sword_heavy.png",
+          "bytes": 1102245,
+          "sha256": "64adcb4b942158f527d0c08840348a853624e0bef22b1cab9eb8ffda79f835fe",
+          "label": "active-sword_heavy",
+          "t": 2.9133333333333282,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-blade-smear-sword_heavy-0.png",
+          "bytes": 1102231,
+          "sha256": "bb375a44b8afe544c8d91347205d88b1d5055b826bbcab8ea575a69de5f0173d",
+          "label": "smear-sword_heavy-0",
+          "t": 2.9133333333333282,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-blade-smear-sword_heavy-1.png",
+          "bytes": 1101425,
+          "sha256": "2598bf86435e122ae57fd7f57552113fe72f10588e25d7ceffdee7364a753185",
+          "label": "smear-sword_heavy-1",
+          "t": 2.929999999999995,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-blade-smear-sword_heavy-2.png",
+          "bytes": 1101621,
+          "sha256": "1265cda7d15d2fddc4180258ba6a19bbaea54da375a0f45b474b6cc9acd17ddb",
+          "label": "smear-sword_heavy-2",
+          "t": 2.9466666666666614,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-blade-smear-sword_heavy-3.png",
+          "bytes": 1100947,
+          "sha256": "94abf91c652612380ac50b419e91780f2f18b6d21db375771c20e6f381c994f9",
+          "label": "smear-sword_heavy-3",
+          "t": 2.963333333333328,
+          "elapsed": null,
+          "zoom": 1.25
+        }
+      ]
+    },
+    {
+      "leg": "baseline",
+      "name": "dive",
+      "measurements": "baseline-frames-dive.json",
+      "source": "5bf4933e287c9664d4836dac694c2c4cb81bda46c008925171e6e5cf308ef09f",
+      "realPNG": 13,
+      "submittedControls": 4,
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "fixture": "dive-earned.json",
+      "fixtureSHA": "26dc222c8e4d76a9d82b4a4a28ee5301ea025a3ff2f65ad3e32e60ee403eb6bf",
+      "frames": [
+        {
+          "file": "baseline-frames-dive-before.png",
+          "bytes": 1133160,
+          "sha256": "70be0c31e4bd79498cad3dc0c741866481d4f4072baecfb18391484db6e692f2",
+          "label": "before",
+          "t": 0.16666666666666666,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-dive-jump-first.png",
+          "bytes": 1126686,
+          "sha256": "d88d792d2137788652b0dc9f15430e9f1048d94ee6800ed6ae1136c996dbc686",
+          "label": "jump-first",
+          "t": 1.7666666666666653,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-dive-jump-plus-2.png",
+          "bytes": 1127106,
+          "sha256": "57848d94ecef030ad0d108d72a4dc2dc09fabdc758050367373ef27e4ed5e1d9",
+          "label": "jump-plus-2",
+          "t": 1.7999999999999985,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-dive-jump-plus-5.png",
+          "bytes": 1126735,
+          "sha256": "7e72da842b557c76fec96e047dc0201e30d587d550fb9b845319359d71004f28",
+          "label": "jump-plus-5",
+          "t": 1.866666666666665,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-dive-landing.png",
+          "bytes": 1176076,
+          "sha256": "b21a64fd4631bfec86766db4c16642c90bb5a0f85a770347b720ab719e0fd344",
+          "label": "landing",
+          "t": 2.416666666666663,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-dive-active-grave_dive.png",
+          "bytes": 1176147,
+          "sha256": "a0567e0ea69a602c022799cb4772c1665b66d057a3ec8cd2dc83dbee6a0d54e6",
+          "label": "active-grave_dive",
+          "t": 2.416666666666663,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-dive-heavy-landing.png",
+          "bytes": 1176147,
+          "sha256": "a0567e0ea69a602c022799cb4772c1665b66d057a3ec8cd2dc83dbee6a0d54e6",
+          "label": "heavy-landing",
+          "t": 2.416666666666663,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-dive-heavy-landing-plus-2.png",
+          "bytes": 1184677,
+          "sha256": "fe444530d7e36d90a6207fddf4e754ccadcc5e481bcc2d06f92ade4156ebce34",
+          "label": "heavy-landing-plus-2",
+          "t": 2.4333333333333296,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-dive-heavy-landing-plus-5.png",
+          "bytes": 1190726,
+          "sha256": "f627cdf7fe2d4e872a9c95bebf6b97155e20ebddf4240b95d37a643ec0c22629",
+          "label": "heavy-landing-plus-5",
+          "t": 2.4833333333333294,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "baseline-frames-dive-hit.png",
+          "bytes": 1194927,
+          "sha256": "c340f83dc7a1d5c052a13d1c8e842d0eed034cfd9728338955ae65e30d7a2d0a",
+          "label": "hit",
+          "t": 2.583333333333329,
+          "elapsed": null,
+          "zoom": 1.2632155090840538
+        },
+        {
+          "file": "baseline-frames-dive-hit-plus-one.png",
+          "bytes": 1199449,
+          "sha256": "0df6168b876b700eb86254592eb074ecaf2c12757d099fb38d44d9cfe95eb10c",
+          "label": "hit-plus-one",
+          "t": 2.583333333333329,
+          "elapsed": null,
+          "zoom": 1.280542245216182
+        },
+        {
+          "file": "baseline-frames-dive-hit-plus-two.png",
+          "bytes": 1196777,
+          "sha256": "5fa7a2b59ce66ac68184b989bced610a29439ca7d34c05ce30b920c1a0a75c01",
+          "label": "hit-plus-two",
+          "t": 2.583333333333329,
+          "elapsed": null,
+          "zoom": 1.3072697704493572
+        },
+        {
+          "file": "baseline-frames-dive-hit-plus-five.png",
+          "bytes": 1189262,
+          "sha256": "40efddb342f67ba8d53e5bf190957e32817977db2217f0ccc63419626db80285",
+          "label": "hit-plus-five",
+          "t": 2.583333333333329,
+          "elapsed": null,
+          "zoom": 1.3207992164516467
+        }
+      ]
+    },
+    {
+      "leg": "baseline",
+      "name": "frostking",
+      "measurements": "baseline-frames-frostking.json",
+      "source": "5bf4933e287c9664d4836dac694c2c4cb81bda46c008925171e6e5cf308ef09f",
+      "realPNG": 7,
+      "submittedControls": 39,
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "fixture": "frostking-earned.json",
+      "fixtureSHA": "8b8913fc6fb56ea4ae50f1822a74610ab47a3eec8ecee861dbefec16f1c51fef",
+      "frames": [
+        {
+          "file": "baseline-frames-frostking-before.png",
+          "bytes": 1277064,
+          "sha256": "d816cf4be01efa71fc0eef9db61d64bd64964783bcc52cf95580e7b043372305",
+          "label": "before",
+          "t": 3.0333333333333274,
+          "elapsed": null,
+          "zoom": 1.12
+        },
+        {
+          "file": "baseline-frames-frostking-onset.png",
+          "bytes": 1299946,
+          "sha256": "eb274bad73d52c62cc732aef6e7a19beab7ccfc872de9885d9386b51698664de",
+          "label": "onset",
+          "t": 4.033333333333324,
+          "elapsed": null,
+          "zoom": 1.12
+        },
+        {
+          "file": "baseline-frames-frostking-push.png",
+          "bytes": 1315807,
+          "sha256": "13202c0bda9ea59a6dc3dce460ab156717ebed621569643318fd2c243e4e228c",
+          "label": "push",
+          "t": 4.216666666666657,
+          "elapsed": null,
+          "zoom": 1.12
+        },
+        {
+          "file": "baseline-frames-frostking-shock.png",
+          "bytes": 1305778,
+          "sha256": "aa84afed900297475b0a3ab79b4073fa12c6155431207ddb4b2061ce46fc091f",
+          "label": "shock",
+          "t": 4.483333333333323,
+          "elapsed": null,
+          "zoom": 1.12
+        },
+        {
+          "file": "baseline-frames-frostking-quote.png",
+          "bytes": 1307939,
+          "sha256": "8d9f6b5ab756aa047aaa93fc915b78fe69b0bf403116084ae3db304f502a57c5",
+          "label": "quote",
+          "t": 4.733333333333322,
+          "elapsed": null,
+          "zoom": 1.12
+        },
+        {
+          "file": "baseline-frames-frostking-release.png",
+          "bytes": 1310067,
+          "sha256": "0fa342d68e27a6e54812d88ec2e1bf9e6815808f9a676c19a8ca17a07ee0b571",
+          "label": "release",
+          "t": 5.066666666666654,
+          "elapsed": null,
+          "zoom": 1.12
+        },
+        {
+          "file": "baseline-frames-frostking-restored.png",
+          "bytes": 1314350,
+          "sha256": "0a522ca92cb84447bd282c4e1d8bec9f0b2baf98b6dd4d8a6de01fb2dee0e58e",
+          "label": "restored",
+          "t": 5.3833333333333195,
+          "elapsed": null,
+          "zoom": 1.1214788581698405
+        }
+      ]
+    },
+    {
+      "leg": "baseline",
+      "name": "marshal4",
+      "measurements": "baseline-frames-marshal4.json",
+      "source": "5bf4933e287c9664d4836dac694c2c4cb81bda46c008925171e6e5cf308ef09f",
+      "realPNG": 7,
+      "submittedControls": 41,
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "fixture": "marshal4-earned.json",
+      "fixtureSHA": "624e5cae50f3f0e4f58ab846d8a414dc3d4ffafbbfed19938cb534d2e00464a9",
+      "frames": [
+        {
+          "file": "baseline-frames-marshal4-before.png",
+          "bytes": 1183949,
+          "sha256": "3b4edba745bfe2adf5d5e4117ba62dc8197e43ac44f3c92a961a052bfb75b645",
+          "label": "before",
+          "t": 5.749999999999985,
+          "elapsed": null,
+          "zoom": 1.12
+        },
+        {
+          "file": "baseline-frames-marshal4-onset.png",
+          "bytes": 1152761,
+          "sha256": "34f93c10fd1e37299e3e3bb2a8ec310e73cbf9d9ef9f34089a1c051a3a7c2710",
+          "label": "onset",
+          "t": 6.499999999999982,
+          "elapsed": null,
+          "zoom": 1.186796328087229
+        },
+        {
+          "file": "baseline-frames-marshal4-push.png",
+          "bytes": 1157003,
+          "sha256": "030f2fe5108a0a8e2cdc453c30225ebc127a5daaa7d92ba06217ecd5bca7b409",
+          "label": "push",
+          "t": 6.683333333333315,
+          "elapsed": null,
+          "zoom": 1.1351986784514259
+        },
+        {
+          "file": "baseline-frames-marshal4-shock.png",
+          "bytes": 1155047,
+          "sha256": "103a964a2956b3e6e4edda732fcb4bd415360c8976627c0fba1c9e767ff31779",
+          "label": "shock",
+          "t": 6.949999999999981,
+          "elapsed": null,
+          "zoom": 1.12
+        },
+        {
+          "file": "baseline-frames-marshal4-quote.png",
+          "bytes": 1137744,
+          "sha256": "2479350499b93a8cec217adafc8c02dcc2de94898b7574fd43e75d4b7f12a80e",
+          "label": "quote",
+          "t": 7.283333333333313,
+          "elapsed": null,
+          "zoom": 1.12
+        },
+        {
+          "file": "baseline-frames-marshal4-release.png",
+          "bytes": 1155214,
+          "sha256": "939e21ba4b3d7d51fd08a5ca7dd498e1eb8c6b69d0239f5eb3f8acee61e4e9ae",
+          "label": "release",
+          "t": 7.616666666666645,
+          "elapsed": null,
+          "zoom": 1.12
+        },
+        {
+          "file": "baseline-frames-marshal4-restored.png",
+          "bytes": 1158637,
+          "sha256": "e1d0142cdb7bc98453d43ae046f2871485ceaf4507284f91ea7550011b00392a",
+          "label": "restored",
+          "t": 7.949999999999977,
+          "elapsed": null,
+          "zoom": 1.12
+        }
+      ]
+    },
+    {
+      "leg": "candidate",
+      "name": "motion",
+      "measurements": "candidate-frames-motion.json",
+      "source": "7bf3cfedf8c1d4dadc1b37c7ac50aa510d6585a43ee68731b3a32ca220a52cc3",
+      "realPNG": 33,
+      "submittedControls": 14,
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "fixture": "../M2/ten-mob-vault-save.json",
+      "fixtureSHA": "0011ee86c4ee81056f4b55f27d5601bfaa279bc29b3fdd0bf0b308f5c26eb71d",
+      "frames": [
+        {
+          "file": "candidate-frames-motion-before.png",
+          "bytes": 1086152,
+          "sha256": "ec3f479cb02272fef82d144210ef3b8bb0521ffd05026da0c9c7eecd66dbcafe",
+          "label": "before",
+          "t": 0.15,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-dodge-first.png",
+          "bytes": 1077625,
+          "sha256": "f9d03417a5bfa948314c4d0894cbb4cf0e3ec3c596ba77c283d8936d86e1bc98",
+          "label": "dodge-first",
+          "t": 0.31666666666666665,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-dodge-middle.png",
+          "bytes": 1078596,
+          "sha256": "5b042952ef005ef87fec06b87464318f9a38a8e59a8ec0ae8cee159ea15377ca",
+          "label": "dodge-middle",
+          "t": 0.35,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-active-dodge.png",
+          "bytes": 1078596,
+          "sha256": "5b042952ef005ef87fec06b87464318f9a38a8e59a8ec0ae8cee159ea15377ca",
+          "label": "active-dodge",
+          "t": 0.35,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-dodge-plus-3.png",
+          "bytes": 1076634,
+          "sha256": "bf741b243b9ea8336c70026cd2e1038cc2fd0e3ffc8570f61ae1e740697802af",
+          "label": "dodge-plus-3",
+          "t": 0.3833333333333333,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-dodge-plus-6.png",
+          "bytes": 1065493,
+          "sha256": "0ca9229fa8fea7c5e4189ab737dc33ee80190ab3b990eb3f2d71419a26edeaef",
+          "label": "dodge-plus-6",
+          "t": 0.41666666666666663,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-dodge-plus-9.png",
+          "bytes": 1066585,
+          "sha256": "bd23654760ad2da50191b1d0516a3fca0c3d9d107e681c86c49fc10ac100d4e3",
+          "label": "dodge-plus-9",
+          "t": 0.4666666666666666,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-dodge-plus-13.png",
+          "bytes": 1067088,
+          "sha256": "90b8bf838ab60702735018910b620aae1f393efe489cba64a455dcfdd283ebb4",
+          "label": "dodge-plus-13",
+          "t": 0.5333333333333333,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-dodge-plus-17.png",
+          "bytes": 1066246,
+          "sha256": "c0e9ffe65a247f56ee1f81bdd1215102b17fa4e5263dee6b797521e9a63c8aea",
+          "label": "dodge-plus-17",
+          "t": 0.6000000000000002,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-jump-first.png",
+          "bytes": 1059821,
+          "sha256": "f02b6ebd578a57be665a7b8d5a20faa701e9c015b4634072f797287bf9501805",
+          "label": "jump-first",
+          "t": 0.6833333333333338,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-dodge-plus-24.png",
+          "bytes": 1063045,
+          "sha256": "c2cce3c51dd0f215e013f930c04503ad676fc43821e10649f87e8f9a542125c3",
+          "label": "dodge-plus-24",
+          "t": 0.7166666666666672,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-jump-plus-2.png",
+          "bytes": 1063045,
+          "sha256": "c2cce3c51dd0f215e013f930c04503ad676fc43821e10649f87e8f9a542125c3",
+          "label": "jump-plus-2",
+          "t": 0.7166666666666672,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-jump-plus-5.png",
+          "bytes": 1060438,
+          "sha256": "f3447e64d30e418f690c99596350cbc40daebd6f6170cabaa415f651dc32fce9",
+          "label": "jump-plus-5",
+          "t": 0.7833333333333341,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-landing.png",
+          "bytes": 1061331,
+          "sha256": "61966925a728634a2902ae95d393dabbfccb6a638b89b0ae74e871b67b161ffa",
+          "label": "landing",
+          "t": 0.966666666666668,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-active-guardian_crush.png",
+          "bytes": 1061155,
+          "sha256": "aaf2af0c991faf21c96dcaffe686ff893e8270f50204726d0578fa0aefc5b26c",
+          "label": "active-guardian_crush",
+          "t": 1.100000000000001,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-hit.png",
+          "bytes": 1061155,
+          "sha256": "aaf2af0c991faf21c96dcaffe686ff893e8270f50204726d0578fa0aefc5b26c",
+          "label": "hit",
+          "t": 1.100000000000001,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-smear-guardian_crush-0.png",
+          "bytes": 1061155,
+          "sha256": "aaf2af0c991faf21c96dcaffe686ff893e8270f50204726d0578fa0aefc5b26c",
+          "label": "smear-guardian_crush-0",
+          "t": 1.100000000000001,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-hit-plus-one.png",
+          "bytes": 1061535,
+          "sha256": "b4cec9bc74de1050b0a73f2e4df43c22afc4cc514b27c56af70e36493121a5b5",
+          "label": "hit-plus-one",
+          "t": 1.100000000000001,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-smear-guardian_crush-1.png",
+          "bytes": 1061535,
+          "sha256": "b4cec9bc74de1050b0a73f2e4df43c22afc4cc514b27c56af70e36493121a5b5",
+          "label": "smear-guardian_crush-1",
+          "t": 1.100000000000001,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-hit-plus-two.png",
+          "bytes": 1063903,
+          "sha256": "c65be8644cb6f81808dafb2279d927398f8a28cf5018486de1a30595735e082c",
+          "label": "hit-plus-two",
+          "t": 1.1166666666666676,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-smear-guardian_crush-2.png",
+          "bytes": 1063903,
+          "sha256": "c65be8644cb6f81808dafb2279d927398f8a28cf5018486de1a30595735e082c",
+          "label": "smear-guardian_crush-2",
+          "t": 1.1166666666666676,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-smear-guardian_crush-3.png",
+          "bytes": 1064640,
+          "sha256": "6cd643ebd17c7bbc1de65eb26fcec5b2f44538e6169fdc91652bde4acbe50f20",
+          "label": "smear-guardian_crush-3",
+          "t": 1.1333333333333342,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-smear-guardian_crush-4.png",
+          "bytes": 1063398,
+          "sha256": "b4d2ba3a9fe7e7d038f1a05eaf39a113a4004d5286d811fa1a0be45e4190902f",
+          "label": "smear-guardian_crush-4",
+          "t": 1.1500000000000008,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-hit-plus-five.png",
+          "bytes": 1065008,
+          "sha256": "9724df9718135533f26fb2b9f2eeb1172a6f24705f5b4deee7b0509817a7e6b0",
+          "label": "hit-plus-five",
+          "t": 1.1666666666666674,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-active-guardian_normal_1.png",
+          "bytes": 1077911,
+          "sha256": "f1c5f10709f33512a21bd82470efb5640e9137a2a1ee1353bc991695bfd342e3",
+          "label": "active-guardian_normal_1",
+          "t": 1.4,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-active-guardian_gather.png",
+          "bytes": 1066543,
+          "sha256": "7ec1c01d4eace26952d7f1a5b239f93ef889b8ff0580d55251e93095c8bdfe5a",
+          "label": "active-guardian_gather",
+          "t": 1.6999999999999988,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-active-guardian_short_charge.png",
+          "bytes": 1068938,
+          "sha256": "5f9c50fabfa06f0029265763d86fdf19ed92acf2145851428579309fdcb5e7c8",
+          "label": "active-guardian_short_charge",
+          "t": 1.8999999999999981,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-smear-guardian_short_charge-0.png",
+          "bytes": 1068944,
+          "sha256": "f0d17c0387132b56020b80f966fe5bd7d32abd6e6dc6e7c734668f78bbd9c2f6",
+          "label": "smear-guardian_short_charge-0",
+          "t": 1.8999999999999981,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-smear-guardian_short_charge-1.png",
+          "bytes": 1068299,
+          "sha256": "247d7df13b2ff963caf7119469866bebb205dccd3f1f9ae36a96bf3b05bb9116",
+          "label": "smear-guardian_short_charge-1",
+          "t": 1.9166666666666647,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-smear-guardian_short_charge-2.png",
+          "bytes": 1067271,
+          "sha256": "c21bd33185a66a31a5c52d3fd94f6247badc5f4a2e32bc945dda4a2439938468",
+          "label": "smear-guardian_short_charge-2",
+          "t": 1.9333333333333313,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-smear-guardian_short_charge-3.png",
+          "bytes": 1067117,
+          "sha256": "453c15fb80278508d54b22fe58eeb04ba9dcc6f5de5c065b3a30953ad0c81b61",
+          "label": "smear-guardian_short_charge-3",
+          "t": 1.9333333333333313,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-smear-guardian_short_charge-4.png",
+          "bytes": 1067348,
+          "sha256": "7ff27c3af7c8f05d9ca8250acd7cffee7880c1e775585fd7ac39399025889233",
+          "label": "smear-guardian_short_charge-4",
+          "t": 1.949999999999998,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-motion-active-guardian_wall.png",
+          "bytes": 1083100,
+          "sha256": "49bd1aecfb0dd906e064ce539e714314a00ffc8ce2195f7d2693457edaaab0af",
+          "label": "active-guardian_wall",
+          "t": 2.2999999999999967,
+          "elapsed": null,
+          "zoom": 1.25
+        }
+      ]
+    },
+    {
+      "leg": "candidate",
+      "name": "blade",
+      "measurements": "candidate-frames-blade.json",
+      "source": "7bf3cfedf8c1d4dadc1b37c7ac50aa510d6585a43ee68731b3a32ca220a52cc3",
+      "realPNG": 27,
+      "submittedControls": 14,
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "fixture": "../../../../tests/v2/fixtures/first-rootcourt-path-entry.raw.json",
+      "fixtureSHA": "c0809b826d9757da69ec00bc551e00dd2c3d1a855f1368a44c33b027aa9f5e26",
+      "frames": [
+        {
+          "file": "candidate-frames-blade-before.png",
+          "bytes": 1129086,
+          "sha256": "c92796f22cd74a39ea6952fb7c1cc05d189c72df3d26cf3e6a90cdcc2ed5d203",
+          "label": "before",
+          "t": 0.15,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-blade-active-ground_1.png",
+          "bytes": 1116127,
+          "sha256": "e26cca0a9f54f82a7e3af1a69c30b9a80e4c0f4c975038b72b0fc8fa360068e9",
+          "label": "active-ground_1",
+          "t": 0.35,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-blade-active-ground_2.png",
+          "bytes": 1112717,
+          "sha256": "1aec726411299803ec7fbdc8dcd6e8c6a6ee1bf4e7da09d9da90429f259a8f5b",
+          "label": "active-ground_2",
+          "t": 0.733333333333334,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-blade-active-ground_3.png",
+          "bytes": 1109562,
+          "sha256": "d7412dc7a96e03738c531a55a9ab88e75e47d149c4062ea2f19a8fdc87ecdc05",
+          "label": "active-ground_3",
+          "t": 1.1500000000000008,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-blade-hit.png",
+          "bytes": 1109094,
+          "sha256": "6e2c6196fbe9b3f928ff931e7cfb1c584f6a507843e44abd953fd35ecc94c7f0",
+          "label": "hit",
+          "t": 1.183333333333334,
+          "elapsed": null,
+          "zoom": 1.2526431018168107
+        },
+        {
+          "file": "candidate-frames-blade-hit-plus-one.png",
+          "bytes": 1108432,
+          "sha256": "a050fc0b639126a889f24792dd2810b14a8e91ae85dc8fc3e9115cfd8ae39e2b",
+          "label": "hit-plus-one",
+          "t": 1.183333333333334,
+          "elapsed": null,
+          "zoom": 1.2561084490432364
+        },
+        {
+          "file": "candidate-frames-blade-hit-plus-two.png",
+          "bytes": 1107456,
+          "sha256": "f854f1b6adf6274ef76ede122f1402b9f50b43e8f8c0f60828926c8f1af12809",
+          "label": "hit-plus-two",
+          "t": 1.183333333333334,
+          "elapsed": null,
+          "zoom": 1.2592693259756405
+        },
+        {
+          "file": "candidate-frames-blade-hit-plus-five.png",
+          "bytes": 1104264,
+          "sha256": "d44ac96e8fdc6a2659f53f157b8a0116d49290cdbf21f235535ebfa5f217291a",
+          "label": "hit-plus-five",
+          "t": 1.2000000000000006,
+          "elapsed": null,
+          "zoom": 1.2635383093516126
+        },
+        {
+          "file": "candidate-frames-blade-active-ground_4.png",
+          "bytes": 1096022,
+          "sha256": "6487f982b1780800b127c191c6b7da3ef599c37d8887fdd2fad33a13ff8aa62b",
+          "label": "active-ground_4",
+          "t": 1.4999999999999996,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-blade-smear-ground_4-0.png",
+          "bytes": 1096022,
+          "sha256": "6487f982b1780800b127c191c6b7da3ef599c37d8887fdd2fad33a13ff8aa62b",
+          "label": "smear-ground_4-0",
+          "t": 1.4999999999999996,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-blade-smear-ground_4-1.png",
+          "bytes": 1094975,
+          "sha256": "9dfd208e7f6b56c5e2da3fbf58a84f7a7783e856fbce4f85f06cebb6a0f7b9fe",
+          "label": "smear-ground_4-1",
+          "t": 1.5166666666666662,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-blade-smear-ground_4-2.png",
+          "bytes": 1094863,
+          "sha256": "8577c4866e069be5b4f0c2650aeb04dba1cc71a513ce7ce7225b804defbbc093",
+          "label": "smear-ground_4-2",
+          "t": 1.5333333333333328,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-blade-smear-ground_4-3.png",
+          "bytes": 1095764,
+          "sha256": "8e5b4abfd011e114cdcc602b15f73cd7c268abfb3d79f0c1d75adb7d51d3f83a",
+          "label": "smear-ground_4-3",
+          "t": 1.5499999999999994,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-blade-smear-ground_4-4.png",
+          "bytes": 1095718,
+          "sha256": "966e91c88cf8febea1c478d89a38f03a3576fb8a9cb747775107080b7be3628d",
+          "label": "smear-ground_4-4",
+          "t": 1.566666666666666,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-blade-active-ground_5.png",
+          "bytes": 1106831,
+          "sha256": "22b581b748721167a637c84f07cb3e6da7c199914531e1b553a39298f4a6216b",
+          "label": "active-ground_5",
+          "t": 1.8333333333333317,
+          "elapsed": null,
+          "zoom": 1.2632155090840538
+        },
+        {
+          "file": "candidate-frames-blade-active-ground_6.png",
+          "bytes": 1105055,
+          "sha256": "067e9a8a120c43b94e0fdec38d9582cf6890b111c5cabb26592e510dae364332",
+          "label": "active-ground_6",
+          "t": 2.249999999999997,
+          "elapsed": null,
+          "zoom": 1.2588103393893693
+        },
+        {
+          "file": "candidate-frames-blade-smear-ground_6-0.png",
+          "bytes": 1105420,
+          "sha256": "241eb227c3905063a80de0ba6e751133b169a3e73bc21afc5905ff885502ebee",
+          "label": "smear-ground_6-0",
+          "t": 2.249999999999997,
+          "elapsed": null,
+          "zoom": 1.2588103393893693
+        },
+        {
+          "file": "candidate-frames-blade-smear-ground_6-1.png",
+          "bytes": 1104357,
+          "sha256": "9c50592e75ae2d1326961a0eb8801c97f8c87c49054b3130d9bab072ead61e33",
+          "label": "smear-ground_6-1",
+          "t": 2.249999999999997,
+          "elapsed": null,
+          "zoom": 1.2703614968107881
+        },
+        {
+          "file": "candidate-frames-blade-smear-ground_6-2.png",
+          "bytes": 1104737,
+          "sha256": "313ce8a601ba6ffc2bc63b82ecf484bbacb07888244e7a4cbcdfd771b7ae09be",
+          "label": "smear-ground_6-2",
+          "t": 2.249999999999997,
+          "elapsed": null,
+          "zoom": 1.2808977532521346
+        },
+        {
+          "file": "candidate-frames-blade-smear-ground_6-3.png",
+          "bytes": 1101140,
+          "sha256": "c1e17a34d86e4e1278777ef93955caa563edf4ded9caf5b4715b892b7589e218",
+          "label": "smear-ground_6-3",
+          "t": 2.249999999999997,
+          "elapsed": null,
+          "zoom": 1.288179846966238
+        },
+        {
+          "file": "candidate-frames-blade-smear-ground_6-4.png",
+          "bytes": 1102819,
+          "sha256": "c79fdf097807c08d8637d176ab174abb1d2c982f508529015ef3c9af038cc2f7",
+          "label": "smear-ground_6-4",
+          "t": 2.249999999999997,
+          "elapsed": null,
+          "zoom": 1.2926858856141012
+        },
+        {
+          "file": "candidate-frames-blade-active-sword_charge.png",
+          "bytes": 1108879,
+          "sha256": "acd335e38b7eabb7d274ee484cc3ac5f6d80b4032142b1228258dec21179bd9c",
+          "label": "active-sword_charge",
+          "t": 2.579999999999996,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-blade-active-sword_heavy.png",
+          "bytes": 1101248,
+          "sha256": "677265df02aaa6c8a4c0782d26377905138fd2cde99c49a1061eacde45dfb812",
+          "label": "active-sword_heavy",
+          "t": 2.929999999999995,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-blade-smear-sword_heavy-0.png",
+          "bytes": 1101329,
+          "sha256": "33077035821709f2a5a8902efd2ae59b9cf4775abcf2f61b2a3f9ee4952c1e19",
+          "label": "smear-sword_heavy-0",
+          "t": 2.929999999999995,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-blade-smear-sword_heavy-1.png",
+          "bytes": 1100690,
+          "sha256": "3743a2833432587eb2423c49cfe4a105a6201fe168a14066cc6ce74529fbd03e",
+          "label": "smear-sword_heavy-1",
+          "t": 2.9466666666666614,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-blade-smear-sword_heavy-2.png",
+          "bytes": 1100633,
+          "sha256": "e3eaa6e7bd32ac6534bf81b8bf956edea9cde8dd97d3ebeba0e7e4f247d588e3",
+          "label": "smear-sword_heavy-2",
+          "t": 2.963333333333328,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-blade-smear-sword_heavy-3.png",
+          "bytes": 1100075,
+          "sha256": "a44379d66cffe02941dd210ba121d57c986a68b1ed357c0300b650a58211d39a",
+          "label": "smear-sword_heavy-3",
+          "t": 2.9799999999999947,
+          "elapsed": null,
+          "zoom": 1.25
+        }
+      ]
+    },
+    {
+      "leg": "candidate",
+      "name": "dive",
+      "measurements": "candidate-frames-dive.json",
+      "source": "7bf3cfedf8c1d4dadc1b37c7ac50aa510d6585a43ee68731b3a32ca220a52cc3",
+      "realPNG": 13,
+      "submittedControls": 4,
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "fixture": "dive-earned.json",
+      "fixtureSHA": "26dc222c8e4d76a9d82b4a4a28ee5301ea025a3ff2f65ad3e32e60ee403eb6bf",
+      "frames": [
+        {
+          "file": "candidate-frames-dive-before.png",
+          "bytes": 1133160,
+          "sha256": "70be0c31e4bd79498cad3dc0c741866481d4f4072baecfb18391484db6e692f2",
+          "label": "before",
+          "t": 0.16666666666666666,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-dive-jump-first.png",
+          "bytes": 1127053,
+          "sha256": "73d28b1d51822aa1c839c6166ea0aa86ef80b32ae2d8caf9dc3ea6677ae52afb",
+          "label": "jump-first",
+          "t": 1.7666666666666653,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-dive-jump-plus-2.png",
+          "bytes": 1127033,
+          "sha256": "cd7d4de66e47f858a95c9ce49231356fe867d276e60adce119095de7b519d1a8",
+          "label": "jump-plus-2",
+          "t": 1.7999999999999985,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-dive-jump-plus-5.png",
+          "bytes": 1126793,
+          "sha256": "5fbb7f8448929cba90ff9867c8c3d1110ccd35632cfb0e703a01250d84e54b56",
+          "label": "jump-plus-5",
+          "t": 1.8499999999999983,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-dive-landing.png",
+          "bytes": 1172945,
+          "sha256": "00d85d2b2db1cd86b8722c6c69bef6cc694e87445523b772e4bf5f56e49c3c71",
+          "label": "landing",
+          "t": 2.3999999999999964,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-dive-active-grave_dive.png",
+          "bytes": 1173013,
+          "sha256": "63ff1bcd515cb1663e76fcc74a68de9bcb19ea692bf30806832334560635d1de",
+          "label": "active-grave_dive",
+          "t": 2.3999999999999964,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-dive-heavy-landing.png",
+          "bytes": 1173013,
+          "sha256": "63ff1bcd515cb1663e76fcc74a68de9bcb19ea692bf30806832334560635d1de",
+          "label": "heavy-landing",
+          "t": 2.3999999999999964,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-dive-heavy-landing-plus-2.png",
+          "bytes": 1182329,
+          "sha256": "f89c3b9f0e4410edf7949796352c3787d341fb29ad0b716a4db36c3306983145",
+          "label": "heavy-landing-plus-2",
+          "t": 2.416666666666663,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-dive-heavy-landing-plus-5.png",
+          "bytes": 1189439,
+          "sha256": "579284d8b836ba2390c7f48200239b524e58bccc4d9700bd3f78fc4bda8f171e",
+          "label": "heavy-landing-plus-5",
+          "t": 2.466666666666663,
+          "elapsed": null,
+          "zoom": 1.25
+        },
+        {
+          "file": "candidate-frames-dive-hit.png",
+          "bytes": 1187758,
+          "sha256": "1b7dc87e6730482bb68dc4a4e6fe13e575e442c91e4d5769fd82e62323f44464",
+          "label": "hit",
+          "t": 2.5666666666666624,
+          "elapsed": null,
+          "zoom": 1.2632155090840538
+        },
+        {
+          "file": "candidate-frames-dive-hit-plus-one.png",
+          "bytes": 1189437,
+          "sha256": "4f0c36e6fd51c773f2c2dc7d06092f201c53c9ce9dca83376b57deb8bbc021c9",
+          "label": "hit-plus-one",
+          "t": 2.5666666666666624,
+          "elapsed": null,
+          "zoom": 1.280542245216182
+        },
+        {
+          "file": "candidate-frames-dive-hit-plus-two.png",
+          "bytes": 1189935,
+          "sha256": "2b704c8e4882a5ae7ecaaf30bf58278065ccc516b9038dc34063358125fdfc73",
+          "label": "hit-plus-two",
+          "t": 2.5666666666666624,
+          "elapsed": null,
+          "zoom": 1.296346629878202
+        },
+        {
+          "file": "candidate-frames-dive-hit-plus-five.png",
+          "bytes": 1187646,
+          "sha256": "e22a97c93c45a43d3386844fc1bff8ec9fd8e293341d7e3f993e7e790263a358",
+          "label": "hit-plus-five",
+          "t": 2.5666666666666624,
+          "elapsed": null,
+          "zoom": 1.3182112212383532
+        }
+      ]
+    },
+    {
+      "leg": "candidate",
+      "name": "frostking",
+      "measurements": "candidate-frames-frostking.json",
+      "source": "7bf3cfedf8c1d4dadc1b37c7ac50aa510d6585a43ee68731b3a32ca220a52cc3",
+      "realPNG": 7,
+      "submittedControls": 39,
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "fixture": "frostking-earned.json",
+      "fixtureSHA": "8b8913fc6fb56ea4ae50f1822a74610ab47a3eec8ecee861dbefec16f1c51fef",
+      "frames": [
+        {
+          "file": "candidate-frames-frostking-before.png",
+          "bytes": 1274773,
+          "sha256": "88915e7f5bbe46569838db58df484c96317c65c9e5589e55358fba011596d99a",
+          "label": "before",
+          "t": 3.049999999999994,
+          "elapsed": null,
+          "zoom": 1.12
+        },
+        {
+          "file": "candidate-frames-frostking-onset.png",
+          "bytes": 1294621,
+          "sha256": "2af518e3c9b5b169818c4283bcab22b0a43f204d1a8b1588c3b02c3e693a46b9",
+          "label": "onset",
+          "t": 4.033333333333324,
+          "elapsed": 0,
+          "zoom": 1.12
+        },
+        {
+          "file": "candidate-frames-frostking-push.png",
+          "bytes": 1261940,
+          "sha256": "d46807a00c42eda25299d7757333a72df7724a835a59de10473155bb7f49ea28",
+          "label": "push",
+          "t": 4.0833333333333215,
+          "elapsed": 0.19999999999999998,
+          "zoom": 1.2015020408163266
+        },
+        {
+          "file": "candidate-frames-frostking-shock.png",
+          "bytes": 1215283,
+          "sha256": "e90c130bf995689cd7beb36c821ccd1a77ae2f68ae9f3145deac8654e38fe5fd",
+          "label": "shock",
+          "t": 4.148611111111098,
+          "elapsed": 0.44999999999999996,
+          "zoom": 1.2544000000000002
+        },
+        {
+          "file": "candidate-frames-frostking-quote.png",
+          "bytes": 1188213,
+          "sha256": "b88e1b546569b07094787cba68e223edf88d2221c663c3ccb206e0e82479be0f",
+          "label": "quote",
+          "t": 4.314166666666651,
+          "elapsed": 0.7833333333333341,
+          "zoom": 1.2544000000000002
+        },
+        {
+          "file": "candidate-frames-frostking-release.png",
+          "bytes": 1193836,
+          "sha256": "ce68711d627e5eefe484678d011dbd630649c10638a5d0d6a3af1ae41c8489a7",
+          "label": "release",
+          "t": 4.535624728732616,
+          "elapsed": 1.183333333333334,
+          "zoom": 1.2393305555555554
+        },
+        {
+          "file": "candidate-frames-frostking-restored.png",
+          "bytes": 1272431,
+          "sha256": "f098001e191f758d20c2b08d3dd5055f1b49db1a53917a635906fc7b8f9dd093",
+          "label": "restored",
+          "t": 4.898333333333309,
+          "elapsed": null,
+          "zoom": 1.12
+        }
+      ]
+    },
+    {
+      "leg": "candidate",
+      "name": "marshal4",
+      "measurements": "candidate-frames-marshal4.json",
+      "source": "7bf3cfedf8c1d4dadc1b37c7ac50aa510d6585a43ee68731b3a32ca220a52cc3",
+      "realPNG": 7,
+      "submittedControls": 43,
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "fixture": "marshal4-earned.json",
+      "fixtureSHA": "624e5cae50f3f0e4f58ab846d8a414dc3d4ffafbbfed19938cb534d2e00464a9",
+      "frames": [
+        {
+          "file": "candidate-frames-marshal4-before.png",
+          "bytes": 1185225,
+          "sha256": "9ca968fca45da1c48f4432cb1f848be2100f5bcf413e45162d5512355d9f46e1",
+          "label": "before",
+          "t": 5.749999999999985,
+          "elapsed": null,
+          "zoom": 1.12
+        },
+        {
+          "file": "candidate-frames-marshal4-onset.png",
+          "bytes": 1155602,
+          "sha256": "7c3d4e90824ce96c96b7b0240d4f05b4860207a2732b37156caa3fed39cf0435",
+          "label": "onset",
+          "t": 6.666666666666648,
+          "elapsed": 0,
+          "zoom": 1.12
+        },
+        {
+          "file": "candidate-frames-marshal4-push.png",
+          "bytes": 1142656,
+          "sha256": "cc0bbf73b3ed4335733acda3e4591f3c579471e3fd7b1c658ba5e976a60af9a3",
+          "label": "push",
+          "t": 6.708333333333313,
+          "elapsed": 0.16666666666666666,
+          "zoom": 1.182403628117914
+        },
+        {
+          "file": "candidate-frames-marshal4-shock.png",
+          "bytes": 1103187,
+          "sha256": "f253c06490fa44e82ed2597def2dcbe894f4138dcfdafb3f987c9b42349a0056",
+          "label": "shock",
+          "t": 6.781944444444422,
+          "elapsed": 0.44999999999999996,
+          "zoom": 1.2544000000000002
+        },
+        {
+          "file": "candidate-frames-marshal4-quote.png",
+          "bytes": 1077613,
+          "sha256": "4f39cf88b9b42b79c8c219fc18b55f1a6c8a5f72923dadf9fae2a0ceb3e4b307",
+          "label": "quote",
+          "t": 6.947499999999975,
+          "elapsed": 0.7833333333333341,
+          "zoom": 1.2544000000000002
+        },
+        {
+          "file": "candidate-frames-marshal4-release.png",
+          "bytes": 1078650,
+          "sha256": "dccf519f5a75b357b3be1c043437e0955b1e39f0a24fb18bdf7982827a1a93cb",
+          "label": "release",
+          "t": 7.16895806206594,
+          "elapsed": 1.183333333333334,
+          "zoom": 1.2393305555555554
+        },
+        {
+          "file": "candidate-frames-marshal4-restored.png",
+          "bytes": 1128616,
+          "sha256": "1d7a8c2d66c375e68b437f0b396d6819eb572c0478a4205a149963b30fe0d292",
+          "label": "restored",
+          "t": 7.514999999999966,
+          "elapsed": null,
+          "zoom": 1.12
+        }
+      ]
+    }
+  ],
+  "nativeWallFirstAttempt": [
+    {
+      "run": "baseline-wall-frostking.json",
+      "source": "5bf4933e287c9664d4836dac694c2c4cb81bda46c008925171e6e5cf308ef09f",
+      "expected": "5bf4933e287c9664d4836dac694c2c4cb81bda46c008925171e6e5cf308ef09f",
+      "rafObservations": 122,
+      "reached": false,
+      "reason": [
+        "No real phase transition observed, no cinematic pass"
+      ]
+    },
+    {
+      "run": "baseline-wall-marshal4.json",
+      "source": "5bf4933e287c9664d4836dac694c2c4cb81bda46c008925171e6e5cf308ef09f",
+      "expected": "5bf4933e287c9664d4836dac694c2c4cb81bda46c008925171e6e5cf308ef09f",
+      "rafObservations": 143,
+      "reached": false,
+      "reason": [
+        "No real phase transition observed, no cinematic pass"
+      ]
+    },
+    {
+      "run": "candidate-wall-frostking.json",
+      "source": "7bf3cfedf8c1d4dadc1b37c7ac50aa510d6585a43ee68731b3a32ca220a52cc3",
+      "expected": "7bf3cfedf8c1d4dadc1b37c7ac50aa510d6585a43ee68731b3a32ca220a52cc3",
+      "rafObservations": 125,
+      "reached": false,
+      "reason": [
+        "No real phase transition observed, no cinematic pass"
+      ]
+    },
+    {
+      "run": "candidate-wall-marshal4.json",
+      "source": "7bf3cfedf8c1d4dadc1b37c7ac50aa510d6585a43ee68731b3a32ca220a52cc3",
+      "expected": "7bf3cfedf8c1d4dadc1b37c7ac50aa510d6585a43ee68731b3a32ca220a52cc3",
+      "rafObservations": 141,
+      "reached": false,
+      "reason": [
+        "No real phase transition observed, no cinematic pass"
+      ]
+    }
+  ]
+}

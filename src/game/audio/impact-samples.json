@@ -1,0 +1,117 @@
+{
+  "swing": [
+    "knifeSlice.ogg",
+    "knifeSlice2.ogg",
+    "drawKnife1.ogg"
+  ],
+  "body": [
+    "impactPunch_medium_000.ogg",
+    "impactPunch_medium_001.ogg",
+    "impactPunch_medium_002.ogg"
+  ],
+  "flesh": [
+    "impactSoft_medium_000.ogg",
+    "impactSoft_medium_001.ogg",
+    "impactSoft_medium_002.ogg"
+  ],
+  "bone": [
+    "impactPlate_light_000.ogg",
+    "impactPlate_light_001.ogg",
+    "impactPlate_light_002.ogg"
+  ],
+  "wood": [
+    "impactWood_medium_000.ogg",
+    "impactWood_medium_001.ogg",
+    "impactWood_medium_002.ogg"
+  ],
+  "metal": [
+    "impactMetal_medium_000.ogg",
+    "impactMetal_medium_001.ogg",
+    "impactMetal_medium_002.ogg"
+  ],
+  "spirit": [
+    "impactBell_heavy_000.ogg",
+    "impactBell_heavy_001.ogg",
+    "impactBell_heavy_002.ogg"
+  ],
+  "weight": [
+    "impactPunch_heavy_000.ogg",
+    "impactPunch_heavy_001.ogg",
+    "impactPunch_heavy_002.ogg"
+  ],
+  "blade-light": [
+    "v6-blade-light-1.ogg",
+    "v6-blade-light-2.ogg",
+    "v6-blade-light-3.ogg"
+  ],
+  "blade-heavy": [
+    "v6-blade-heavy-1.ogg",
+    "v6-blade-heavy-2.ogg",
+    "v6-blade-heavy-3.ogg"
+  ],
+  "blade-finish": [
+    "v6-blade-finish-1.ogg",
+    "v6-blade-finish-2.ogg",
+    "v6-blade-finish-3.ogg"
+  ],
+  "flesh-tear": [
+    "v6-flesh-tear-1.ogg",
+    "v6-flesh-tear-2.ogg",
+    "v6-flesh-tear-3.ogg"
+  ],
+  "flesh-heavy": [
+    "v6-flesh-heavy-1.ogg",
+    "v6-flesh-heavy-2.ogg",
+    "v6-flesh-heavy-3.ogg"
+  ],
+  "parry-ring": [
+    "v6-parry-ring-1.ogg",
+    "v6-parry-ring-2.ogg",
+    "v6-parry-ring-3.ogg"
+  ],
+  "shield-bash": [
+    "v6-shield-bash-1.ogg",
+    "v6-shield-bash-2.ogg",
+    "v6-shield-bash-3.ogg"
+  ],
+  "fire-burst": [
+    "v6-fire-burst-1.ogg",
+    "v6-fire-burst-2.ogg",
+    "v6-fire-burst-3.ogg"
+  ],
+  "ice-shatter": [
+    "v6-ice-shatter-1.ogg",
+    "v6-ice-shatter-2.ogg",
+    "v6-ice-shatter-3.ogg"
+  ],
+  "lightning-crack": [
+    "v6-lightning-crack-1.ogg",
+    "v6-lightning-crack-2.ogg",
+    "v6-lightning-crack-3.ogg"
+  ],
+  "danger-chime": [
+    "v6-danger-chime-1.ogg",
+    "v6-danger-chime-2.ogg",
+    "v6-danger-chime-3.ogg"
+  ],
+  "boss-roar": [
+    "v6-boss-roar-1.ogg",
+    "v6-boss-roar-2.ogg",
+    "v6-boss-roar-3.ogg"
+  ],
+  "boss-bell": [
+    "v6-boss-bell-1.ogg",
+    "v6-boss-bell-2.ogg",
+    "v6-boss-bell-3.ogg"
+  ],
+  "hero-hurt": [
+    "v6-hero-hurt-1.ogg",
+    "v6-hero-hurt-2.ogg",
+    "v6-hero-hurt-3.ogg"
+  ],
+  "hero-effort": [
+    "v6-hero-effort-1.ogg",
+    "v6-hero-effort-2.ogg",
+    "v6-hero-effort-3.ogg"
+  ]
+}

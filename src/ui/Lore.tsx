@@ -1,0 +1,10 @@
+import {stanceTally} from '../data/townLife';
+import {content} from '../data/content';
+import {runtime,type UiState} from '../game/Runtime';
+
+export function Lore({view}:{view:UiState}){
+ const c=runtime.campaign!,s=view.campaign!;
+ const stance=stanceTally(s.flags);
+ const recap=[c.seventhLampHome()&&'· 小禾已归家，守火庭第七盏窗灯重燃。',s.flags.bellRollFiled===true&&'· 弦生已抄录东岸二十九户名单。',s.flags.tideFerryHome===true&&'· 无名小码头的灯舟再次停靠。'].filter(Boolean) as string[];
+ return <div className="lore-content"><p className="lore-lead">王死了，替他作主的誓约仍在。你要穿过六处执念，把每个人的名字带回城里。</p><div style={{padding:'8px 10px',margin:'6px 0 12px',borderRadius:8,background:'rgba(15,23,42,.55)',border:'1px solid rgba(214,188,123,.28)',fontSize:12}}><b>立场倾向：{stance.label}</b>（守火之仁 {stance.mercy} · 断环之决 {stance.sever}{s.defeated.length>=5?' · 已激活终章祝福':' · 击败 5 位执誓者后生效'}）{recap.length>0&&<div style={{marginTop:4,color:'#cbd5e1'}}>{recap.map(line=><div key={line}>{line}</div>)}</div>}</div>{s.lore.length>0&&<div style={{marginBottom:12}}><h3>旅途回响（{s.lore.length}）</h3>{s.lore.map((t,i)=><p key={i} style={{fontSize:12,color:'#e2d5b7',margin:'3px 0'}}>「{t}」</p>)}</div>}{content.chronicles.map(ch=>{const locked=!!ch.requiresBoss&&!s.defeated.includes(ch.requiresBoss),choice=s.flags['chronicle_'+ch.id];return <article className="chronicle" key={ch.id}><span className="eyebrow">{content.regions[ch.region]?.name} · {locked?'未抵达':'旅途片段'}</span><h3>{ch.title}</h3>{locked?<p>前路还有尚未归来的消息。</p>:<>{ch.lines.map((l,i)=><p key={i}><b>{l.speaker}</b>　{l.text}</p>)}{choice?<p className="reply">{ch.choices.find(v=>v.id===choice)?.answer}</p>:<div className="story-choices">{ch.choices.map(v=><button key={v.id} onClick={()=>runtime.act(()=>c.resolveChronicle(ch.id,v.id))}>{v.label}</button>)}</div>}<small>{ch.codex}</small></>}</article>;})}<h3>执誓者</h3><div className="bestiary">{Object.values(content.bosses).map(b=><article key={b.id}><h4>{b.name}</h4><p>{b.lore||b.description||b.intro}</p><small>{b.counter}</small></article>)}</div></div>;
+}

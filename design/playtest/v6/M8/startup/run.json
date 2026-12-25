@@ -1,0 +1,733 @@
+{
+  "method": "Fresh Chromium context, per-URL HTTP gzip level 9, cache disabled. All external origins blocked. Capture title after native button is visible and assets currently in flight finish; network entries started by visibility cutoff only. Timings are local and not a mobile performance benchmark.",
+  "fixtureSHA": "c0809b826d9757da69ec00bc551e00dd2c3d1a855f1368a44c33b027aa9f5e26",
+  "runs": [
+    {
+      "name": "M12-desktop",
+      "screen": "1280x720",
+      "htmlSHA": "a6f77f3b3e588f5385a55903ae3300586e2a8059b8ff3769787e1f16d499b666",
+      "errors": [],
+      "network": [
+        {
+          "path": "/",
+          "raw": 3345,
+          "encoded": 1654,
+          "ms": 1027.5
+        },
+        {
+          "path": "/app/title-hd-B2MkDIYL.webp",
+          "raw": 332784,
+          "encoded": 332784,
+          "ms": 4.7
+        },
+        {
+          "path": "/app/game-Bz8w1Mba.js",
+          "raw": 1894062,
+          "encoded": 732200,
+          "ms": 47.5
+        },
+        {
+          "path": "/app/sheetPacks-B0TGnPwy.js",
+          "raw": 24932,
+          "encoded": 9297,
+          "ms": 47.6
+        },
+        {
+          "path": "/app/load-CmVR_TjX.js",
+          "raw": 1935590,
+          "encoded": 531533,
+          "ms": 96.8
+        },
+        {
+          "path": "/app/silhouettes-BY7kRlY-.js",
+          "raw": 229680,
+          "encoded": 52020,
+          "ms": 95.8
+        },
+        {
+          "path": "/app/game-C6gMcxUi.css",
+          "raw": 301323,
+          "encoded": 65149,
+          "ms": 9.6
+        },
+        {
+          "path": "/app/warm-BGPsGNgc.js",
+          "raw": 81,
+          "encoded": 101,
+          "ms": 96.7
+        },
+        {
+          "path": "/assets/manifest-v2.json",
+          "raw": 268805,
+          "encoded": 50362,
+          "ms": 99.1
+        },
+        {
+          "path": "/assets/bg-sanctuary-hd.webp",
+          "raw": 189742,
+          "encoded": 189742,
+          "ms": 99.3
+        },
+        {
+          "path": "/app/doors-37ff9570048ed3b1.bin",
+          "raw": 99102,
+          "encoded": 99102,
+          "ms": 2.2
+        },
+        {
+          "path": "/app/magic-cc2675dd42ba573e.bin",
+          "raw": 732784,
+          "encoded": 732784,
+          "ms": 3.1
+        },
+        {
+          "path": "/app/contact-32ccdb2b28f87f60.bin",
+          "raw": 358080,
+          "encoded": 358080,
+          "ms": 3.8
+        },
+        {
+          "path": "/app/ashen-serif-BdC3oVHE.woff",
+          "raw": 821088,
+          "encoded": 821088,
+          "ms": 9.5
+        },
+        {
+          "path": "/assets/overhaul/cutin-swordsman.webp",
+          "raw": 151414,
+          "encoded": 151414,
+          "ms": 18.8
+        },
+        {
+          "path": "/app/art-cinder_slash-DTA_h_8a.webp",
+          "raw": 1282,
+          "encoded": 1282,
+          "ms": 19
+        },
+        {
+          "path": "/app/art-sky_break-DRf8cM6X.webp",
+          "raw": 1604,
+          "encoded": 1604,
+          "ms": 19.3
+        },
+        {
+          "path": "/app/art-ashen_step-CzakKH8r.webp",
+          "raw": 1314,
+          "encoded": 1314,
+          "ms": 19.6
+        },
+        {
+          "path": "/app/art-reed_wave-DRQJXWT2.webp",
+          "raw": 1756,
+          "encoded": 1756,
+          "ms": 20
+        },
+        {
+          "path": "/app/barIcons-DZiX-Od2.js",
+          "raw": 126377,
+          "encoded": 90933,
+          "ms": 22.6
+        },
+        {
+          "path": "/assets/bg-sanctuary-hd.webp",
+          "raw": 189742,
+          "encoded": 189742,
+          "ms": 21.9
+        },
+        {
+          "path": "/app/charm-CRPgTIy2.webp",
+          "raw": 13680,
+          "encoded": 13680,
+          "ms": 2.4
+        }
+      ],
+      "readyMs": 1126.8999999761581,
+      "buttons": [
+        "全屏 ⛶",
+        "＋ 创建角色",
+        "演武场",
+        "暮灯地窟",
+        "进入游戏 →",
+        "导入备份",
+        "燕迟Lv. 1",
+        "泠砂星契法师",
+        "贺兰惩戒圣骑",
+        "墨灯幽影刺客",
+        "磐岳铁壁守卫",
+        "乌铎狂怒祭司",
+        "曜璃元素魔导士"
+      ],
+      "allBytes": 4427621,
+      "jsBytes": 1416084,
+      "title": "烬誓：无王之环",
+      "shot": "M12-desktop.png",
+      "shotSHA": "1726a38e92caa47dca49582a003ad8b9631d19965ee1dbe021249dfa53ddd7a9"
+    },
+    {
+      "name": "M8-desktop",
+      "screen": "1280x720",
+      "htmlSHA": "2ac97a70187b0261ea11c96a2a449fe583a8570cea1dd66cece006ede99a5022",
+      "errors": [],
+      "network": [
+        {
+          "path": "/",
+          "raw": 2599,
+          "encoded": 1354,
+          "ms": 45.8
+        },
+        {
+          "path": "/app/bg-sanctuary-hd-Cv06P30w.webp",
+          "raw": 189742,
+          "encoded": 189742,
+          "ms": 3.8
+        },
+        {
+          "path": "/app/auxiliaryArts-CfOfFLWq.js",
+          "raw": 275305,
+          "encoded": 97955,
+          "ms": 22
+        },
+        {
+          "path": "/app/game-DwVLqyVg.css",
+          "raw": 172046,
+          "encoded": 38556,
+          "ms": 24.7
+        },
+        {
+          "path": "/app/game-DmPqxn8C.js",
+          "raw": 617342,
+          "encoded": 225570,
+          "ms": 15.5
+        },
+        {
+          "path": "/app/title-roster-Cm47jA8C.js",
+          "raw": 8988,
+          "encoded": 4115,
+          "ms": 3.8
+        },
+        {
+          "path": "/app/titleAudio-Bs0h_iAc.js",
+          "raw": 2645,
+          "encoded": 1272,
+          "ms": 4.1
+        },
+        {
+          "path": "/app/company-B3HTYf4g.js",
+          "raw": 812,
+          "encoded": 570,
+          "ms": 4.4
+        },
+        {
+          "path": "/app/buildBadge-DT61rzgK.js",
+          "raw": 216,
+          "encoded": 217,
+          "ms": 5.5
+        },
+        {
+          "path": "/app/components-DZlt53qD.js",
+          "raw": 16540,
+          "encoded": 5506,
+          "ms": 6.2
+        },
+        {
+          "path": "/app/ProfessionSelect-COWH4UrX.js",
+          "raw": 1842,
+          "encoded": 998,
+          "ms": 6.8
+        },
+        {
+          "path": "/app/Title-idON26EC.css",
+          "raw": 10240,
+          "encoded": 3245,
+          "ms": 7.4
+        },
+        {
+          "path": "/app/charm-CRPgTIy2.webp",
+          "raw": 13680,
+          "encoded": 13680,
+          "ms": 5.3
+        },
+        {
+          "path": "/app/cutin-swordsman-ElxTmKlr.webp",
+          "raw": 11650,
+          "encoded": 11650,
+          "ms": 6.1
+        },
+        {
+          "path": "/assets/overhaul/cutin-swordsman.webp",
+          "raw": 151414,
+          "encoded": 151414,
+          "ms": 6.1
+        },
+        {
+          "path": "/app/art-cinder_slash-DTA_h_8a.webp",
+          "raw": 1282,
+          "encoded": 1282,
+          "ms": 6.2
+        },
+        {
+          "path": "/app/art-sky_break-DRf8cM6X.webp",
+          "raw": 1604,
+          "encoded": 1604,
+          "ms": 6.5
+        },
+        {
+          "path": "/app/face-swordsman-B-WjjEH2.webp",
+          "raw": 3762,
+          "encoded": 3762,
+          "ms": 6.9
+        },
+        {
+          "path": "/app/face-mage-cspA_Wvs.webp",
+          "raw": 4498,
+          "encoded": 4498,
+          "ms": 7.6
+        },
+        {
+          "path": "/app/art-ashen_step-CzakKH8r.webp",
+          "raw": 1314,
+          "encoded": 1314,
+          "ms": 7.9
+        },
+        {
+          "path": "/app/art-reed_wave-DRQJXWT2.webp",
+          "raw": 1756,
+          "encoded": 1756,
+          "ms": 10.7
+        },
+        {
+          "path": "/app/face-guardian-zSSezh-u.webp",
+          "raw": 3694,
+          "encoded": 3694,
+          "ms": 8.1
+        },
+        {
+          "path": "/app/face-priest-DgeAcwda.webp",
+          "raw": 3460,
+          "encoded": 3460,
+          "ms": 8.3
+        },
+        {
+          "path": "/app/face-paladin-CHtvBVLC.webp",
+          "raw": 4560,
+          "encoded": 4560,
+          "ms": 10.4
+        },
+        {
+          "path": "/app/face-assassin-CsjM-zAm.webp",
+          "raw": 2824,
+          "encoded": 2824,
+          "ms": 10.5
+        },
+        {
+          "path": "/app/face-elementalist-BiDULFhr.webp",
+          "raw": 3828,
+          "encoded": 3828,
+          "ms": 10.6
+        },
+        {
+          "path": "/app/cutin-swordsman-ElxTmKlr.webp",
+          "raw": 11650,
+          "encoded": 11650,
+          "ms": 8
+        },
+        {
+          "path": "/assets/overhaul/cutin-swordsman.webp",
+          "raw": 151414,
+          "encoded": 151414,
+          "ms": 8.6
+        },
+        {
+          "path": "/app/art-cinder_slash-DTA_h_8a.webp",
+          "raw": 1282,
+          "encoded": 1282,
+          "ms": 8.6
+        },
+        {
+          "path": "/app/art-sky_break-DRf8cM6X.webp",
+          "raw": 1604,
+          "encoded": 1604,
+          "ms": 10.6
+        },
+        {
+          "path": "/app/art-ashen_step-CzakKH8r.webp",
+          "raw": 1314,
+          "encoded": 1314,
+          "ms": 10.8
+        },
+        {
+          "path": "/app/art-reed_wave-DRQJXWT2.webp",
+          "raw": 1756,
+          "encoded": 1756,
+          "ms": 11.1
+        },
+        {
+          "path": "/app/face-swordsman-B-WjjEH2.webp",
+          "raw": 3762,
+          "encoded": 3762,
+          "ms": 12
+        },
+        {
+          "path": "/app/face-mage-cspA_Wvs.webp",
+          "raw": 4498,
+          "encoded": 4498,
+          "ms": 12.2
+        },
+        {
+          "path": "/app/face-paladin-CHtvBVLC.webp",
+          "raw": 4560,
+          "encoded": 4560,
+          "ms": 12.1
+        },
+        {
+          "path": "/app/face-assassin-CsjM-zAm.webp",
+          "raw": 2824,
+          "encoded": 2824,
+          "ms": 10.9
+        },
+        {
+          "path": "/app/face-guardian-zSSezh-u.webp",
+          "raw": 3694,
+          "encoded": 3694,
+          "ms": 11.3
+        },
+        {
+          "path": "/app/face-priest-DgeAcwda.webp",
+          "raw": 3460,
+          "encoded": 3460,
+          "ms": 12.4
+        },
+        {
+          "path": "/app/face-elementalist-BiDULFhr.webp",
+          "raw": 3828,
+          "encoded": 3828,
+          "ms": 11.9
+        },
+        {
+          "path": "/assets/bg-sanctuary-hd.webp",
+          "raw": 189742,
+          "encoded": 189742,
+          "ms": 24.5
+        },
+        {
+          "path": "/app/ashen-serif-BdC3oVHE.woff",
+          "raw": 821088,
+          "encoded": 821088,
+          "ms": 22.5
+        }
+      ],
+      "readyMs": 408.39999997615814,
+      "buttons": [
+        "全屏 ⛶",
+        "继续旅程 →",
+        "暮灯地窟快速刷宝",
+        "演武场七职业试玩",
+        "导入备份",
+        "燕迟Lv. 1",
+        "泠砂星契法师",
+        "贺兰惩戒圣骑",
+        "墨灯幽影刺客",
+        "磐岳铁壁守卫",
+        "乌铎狂怒祭司",
+        "曜璃元素魔导士"
+      ],
+      "allBytes": 1984902,
+      "jsBytes": 336203,
+      "title": "烬誓：无王之环",
+      "shot": "M8-desktop.png",
+      "shotSHA": "6216137bc089bb6890907b8972dba0d215aaa84cdd52a9f2ee984fae22d8fa0e",
+      "resumed": {
+        "screen": "play",
+        "room": "path",
+        "hero": 220,
+        "foes": 2,
+        "storagePresent": true
+      },
+      "resumedShot": "M8-desktop-continued.png",
+      "resumedSHA": "d4d56be8889b5bac0b8e8da600294b4c37d97722be2cb1f681b2814314dc6b8b"
+    },
+    {
+      "name": "M8-mobile-portrait",
+      "screen": "390x844 emulation",
+      "htmlSHA": "2ac97a70187b0261ea11c96a2a449fe583a8570cea1dd66cece006ede99a5022",
+      "errors": [],
+      "network": [
+        {
+          "path": "/",
+          "raw": 2599,
+          "encoded": 1354,
+          "ms": 45.8
+        },
+        {
+          "path": "/app/bg-sanctuary-hd-Cv06P30w.webp",
+          "raw": 189742,
+          "encoded": 189742,
+          "ms": 1.9
+        },
+        {
+          "path": "/app/auxiliaryArts-CfOfFLWq.js",
+          "raw": 275305,
+          "encoded": 97955,
+          "ms": 21.2
+        },
+        {
+          "path": "/app/game-DmPqxn8C.js",
+          "raw": 617342,
+          "encoded": 225570,
+          "ms": 16.5
+        },
+        {
+          "path": "/app/game-DwVLqyVg.css",
+          "raw": 172046,
+          "encoded": 38556,
+          "ms": 4.3
+        },
+        {
+          "path": "/app/title-roster-Cm47jA8C.js",
+          "raw": 8988,
+          "encoded": 4115,
+          "ms": 3.1
+        },
+        {
+          "path": "/app/titleAudio-Bs0h_iAc.js",
+          "raw": 2645,
+          "encoded": 1272,
+          "ms": 3.2
+        },
+        {
+          "path": "/app/company-B3HTYf4g.js",
+          "raw": 812,
+          "encoded": 570,
+          "ms": 3.9
+        },
+        {
+          "path": "/app/buildBadge-DT61rzgK.js",
+          "raw": 216,
+          "encoded": 217,
+          "ms": 4.3
+        },
+        {
+          "path": "/app/components-DZlt53qD.js",
+          "raw": 16540,
+          "encoded": 5506,
+          "ms": 4.7
+        },
+        {
+          "path": "/app/Title-idON26EC.css",
+          "raw": 10240,
+          "encoded": 3245,
+          "ms": 5.9
+        },
+        {
+          "path": "/app/ProfessionSelect-COWH4UrX.js",
+          "raw": 1842,
+          "encoded": 998,
+          "ms": 5.1
+        },
+        {
+          "path": "/app/charm-CRPgTIy2.webp",
+          "raw": 13680,
+          "encoded": 13680,
+          "ms": 3
+        },
+        {
+          "path": "/app/cutin-swordsman-ElxTmKlr.webp",
+          "raw": 11650,
+          "encoded": 11650,
+          "ms": 1.7
+        },
+        {
+          "path": "/assets/overhaul/cutin-swordsman.webp",
+          "raw": 151414,
+          "encoded": 151414,
+          "ms": 1.7
+        },
+        {
+          "path": "/app/art-cinder_slash-DTA_h_8a.webp",
+          "raw": 1282,
+          "encoded": 1282,
+          "ms": 2.7
+        },
+        {
+          "path": "/app/art-sky_break-DRf8cM6X.webp",
+          "raw": 1604,
+          "encoded": 1604,
+          "ms": 2.5
+        },
+        {
+          "path": "/app/art-ashen_step-CzakKH8r.webp",
+          "raw": 1314,
+          "encoded": 1314,
+          "ms": 3.3
+        },
+        {
+          "path": "/app/art-reed_wave-DRQJXWT2.webp",
+          "raw": 1756,
+          "encoded": 1756,
+          "ms": 3.5
+        },
+        {
+          "path": "/app/face-swordsman-B-WjjEH2.webp",
+          "raw": 3762,
+          "encoded": 3762,
+          "ms": 3.6
+        },
+        {
+          "path": "/app/face-mage-cspA_Wvs.webp",
+          "raw": 4498,
+          "encoded": 4498,
+          "ms": 3.6
+        },
+        {
+          "path": "/app/face-paladin-CHtvBVLC.webp",
+          "raw": 4560,
+          "encoded": 4560,
+          "ms": 3.7
+        },
+        {
+          "path": "/app/face-guardian-zSSezh-u.webp",
+          "raw": 3694,
+          "encoded": 3694,
+          "ms": 4.2
+        },
+        {
+          "path": "/app/face-priest-DgeAcwda.webp",
+          "raw": 3460,
+          "encoded": 3460,
+          "ms": 4.4
+        },
+        {
+          "path": "/app/face-elementalist-BiDULFhr.webp",
+          "raw": 3828,
+          "encoded": 3828,
+          "ms": 4.4
+        },
+        {
+          "path": "/app/face-assassin-CsjM-zAm.webp",
+          "raw": 2824,
+          "encoded": 2824,
+          "ms": 4.6
+        },
+        {
+          "path": "/app/cutin-swordsman-ElxTmKlr.webp",
+          "raw": 11650,
+          "encoded": 11650,
+          "ms": 4.2
+        },
+        {
+          "path": "/assets/overhaul/cutin-swordsman.webp",
+          "raw": 151414,
+          "encoded": 151414,
+          "ms": 5
+        },
+        {
+          "path": "/app/art-cinder_slash-DTA_h_8a.webp",
+          "raw": 1282,
+          "encoded": 1282,
+          "ms": 5.3
+        },
+        {
+          "path": "/app/art-sky_break-DRf8cM6X.webp",
+          "raw": 1604,
+          "encoded": 1604,
+          "ms": 5.3
+        },
+        {
+          "path": "/app/art-ashen_step-CzakKH8r.webp",
+          "raw": 1314,
+          "encoded": 1314,
+          "ms": 6
+        },
+        {
+          "path": "/app/art-reed_wave-DRQJXWT2.webp",
+          "raw": 1756,
+          "encoded": 1756,
+          "ms": 5.9
+        },
+        {
+          "path": "/app/face-swordsman-B-WjjEH2.webp",
+          "raw": 3762,
+          "encoded": 3762,
+          "ms": 6.1
+        },
+        {
+          "path": "/app/face-mage-cspA_Wvs.webp",
+          "raw": 4498,
+          "encoded": 4498,
+          "ms": 5.3
+        },
+        {
+          "path": "/app/face-paladin-CHtvBVLC.webp",
+          "raw": 4560,
+          "encoded": 4560,
+          "ms": 6.4
+        },
+        {
+          "path": "/app/face-assassin-CsjM-zAm.webp",
+          "raw": 2824,
+          "encoded": 2824,
+          "ms": 6.6
+        },
+        {
+          "path": "/app/face-guardian-zSSezh-u.webp",
+          "raw": 3694,
+          "encoded": 3694,
+          "ms": 6.1
+        },
+        {
+          "path": "/app/face-priest-DgeAcwda.webp",
+          "raw": 3460,
+          "encoded": 3460,
+          "ms": 6.6
+        },
+        {
+          "path": "/app/face-elementalist-BiDULFhr.webp",
+          "raw": 3828,
+          "encoded": 3828,
+          "ms": 6.8
+        },
+        {
+          "path": "/assets/bg-sanctuary-hd.webp",
+          "raw": 189742,
+          "encoded": 189742,
+          "ms": 15
+        },
+        {
+          "path": "/app/ashen-serif-BdC3oVHE.woff",
+          "raw": 821088,
+          "encoded": 821088,
+          "ms": 13.8
+        }
+      ],
+      "readyMs": 857.2999999523163,
+      "buttons": [
+        "全屏 ⛶",
+        "继续旅程 →",
+        "暮灯地窟快速刷宝",
+        "演武场七职业试玩",
+        "导入备份",
+        "燕迟Lv. 1",
+        "泠砂星契法师",
+        "贺兰惩戒圣骑",
+        "墨灯幽影刺客",
+        "磐岳铁壁守卫",
+        "乌铎狂怒祭司",
+        "曜璃元素魔导士"
+      ],
+      "allBytes": 1984902,
+      "jsBytes": 336203,
+      "title": "烬誓：无王之环",
+      "shot": "M8-mobile-portrait.png",
+      "shotSHA": "7b94f1a9c98547d0cc1de4acf79200a05dc7ae879cb8286ee3b5a9ecd556c3b8",
+      "resumed": {
+        "screen": "play",
+        "room": "path",
+        "hero": 220,
+        "foes": 2,
+        "storagePresent": true
+      },
+      "resumedShot": "M8-mobile-portrait-continued.png",
+      "resumedSHA": "7cdb0eea52c54cd99537aa75f4939b9cd8013287011a684d358bc4876fa97b23"
+    }
+  ]
+}

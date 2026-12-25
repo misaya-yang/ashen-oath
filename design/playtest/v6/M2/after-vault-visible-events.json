@@ -1,0 +1,1197 @@
+{
+  "phase": "after",
+  "sc": "vault",
+  "name": "ten-mob-vault-save.json",
+  "originalHash": "0011ee86c4ee81056f4b55f27d5601bfaa279bc29b3fdd0bf0b308f5c26eb71d",
+  "mutedFixtureHash": "ae33f0fb6c71d0b89c97699c8eceb7970520a7e97acc1cb5bff279116f28da18",
+  "gradeOff": false,
+  "origin": "http://localhost:8087",
+  "inputs": [
+    {
+      "at": 0,
+      "keys": [],
+      "ms": 16
+    },
+    {
+      "at": 16,
+      "keys": [],
+      "ms": 17
+    },
+    {
+      "at": 33,
+      "keys": [],
+      "ms": 17
+    },
+    {
+      "at": 50,
+      "keys": [],
+      "ms": 16
+    },
+    {
+      "at": 66,
+      "keys": [],
+      "ms": 17
+    },
+    {
+      "at": 83,
+      "keys": [],
+      "ms": 17
+    },
+    {
+      "at": 100,
+      "keys": [],
+      "ms": 16
+    },
+    {
+      "at": 116,
+      "keys": [],
+      "ms": 17
+    }
+  ],
+  "captures": [
+    {
+      "file": "after-vault-opening-visible.png",
+      "why": "No input, eight 60Hz ticks after room resume, before first hostile tell",
+      "time": 0.13333333333333333,
+      "room": "vault-1",
+      "site": "gloam-vault",
+      "paused": false,
+      "muted": true,
+      "softenBattlefield": true,
+      "player": {
+        "id": "player",
+        "def": "swordsman",
+        "team": "player",
+        "dir": 1,
+        "pose": "idle",
+        "action": null,
+        "x": 176,
+        "y": 445,
+        "z": 0,
+        "hp": 279,
+        "maxHp": 279,
+        "dead": false,
+        "boss": false,
+        "elite": false
+      },
+      "alive": 10,
+      "onCamera": 10,
+      "cam": {
+        "left": 0,
+        "top": 101,
+        "width": 1024,
+        "height": 576,
+        "zoom": 1.25
+      },
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720
+      },
+      "visible": {
+        "left": 0,
+        "top": 0,
+        "right": 1280,
+        "bottom": 720
+      },
+      "inAperture": 10,
+      "actors": [
+        {
+          "id": "vault-1/mob0",
+          "def": "vault-marauder",
+          "team": "enemy",
+          "role": "melee",
+          "dir": -1,
+          "pose": "run",
+          "action": null,
+          "x": 356.11389357632146,
+          "y": 449.01951458077593,
+          "z": 0,
+          "hp": 73,
+          "maxHp": 73,
+          "dead": false,
+          "boss": false,
+          "elite": false,
+          "ai": "接近"
+        },
+        {
+          "id": "vault-1/reserve0-0",
+          "def": "vault-marauder",
+          "team": "enemy",
+          "role": "melee",
+          "dir": -1,
+          "pose": "run",
+          "action": null,
+          "x": 382.2598276486384,
+          "y": 508.38341875271004,
+          "z": 0,
+          "hp": 50,
+          "maxHp": 50,
+          "dead": false,
+          "boss": false,
+          "elite": false,
+          "ai": "绕向侧翼"
+        },
+        {
+          "id": "vault-1/reserve0-3",
+          "def": "vault-marauder",
+          "team": "enemy",
+          "role": "melee",
+          "dir": -1,
+          "pose": "run",
+          "action": null,
+          "x": 443.707655715853,
+          "y": 389.97341132742713,
+          "z": 0,
+          "hp": 50,
+          "maxHp": 50,
+          "dead": false,
+          "boss": false,
+          "elite": false,
+          "ai": "接近"
+        },
+        {
+          "id": "vault-1/reserve0-1",
+          "def": "vault-hound",
+          "team": "enemy",
+          "role": "charger",
+          "dir": -1,
+          "pose": "run",
+          "action": null,
+          "x": 490.6102076211373,
+          "y": 432.03545156343034,
+          "z": 0,
+          "hp": 57,
+          "maxHp": 57,
+          "dead": false,
+          "boss": false,
+          "elite": false,
+          "ai": "绕向侧翼",
+          "windupCue": "rush"
+        },
+        {
+          "id": "vault-1/reserve0-4",
+          "def": "vault-hound",
+          "team": "enemy",
+          "role": "charger",
+          "dir": -1,
+          "pose": "run",
+          "action": null,
+          "x": 530.2659706106532,
+          "y": 505.4520625074417,
+          "z": 0,
+          "hp": 57,
+          "maxHp": 57,
+          "dead": false,
+          "boss": false,
+          "elite": false,
+          "ai": "绕向侧翼",
+          "windupCue": "rush"
+        },
+        {
+          "id": "vault-1/reserve0-6",
+          "def": "vault-hound",
+          "team": "enemy",
+          "role": "charger",
+          "dir": -1,
+          "pose": "run",
+          "action": null,
+          "x": 544.8089718219119,
+          "y": 387.61328145710144,
+          "z": 0,
+          "hp": 57,
+          "maxHp": 57,
+          "dead": false,
+          "boss": false,
+          "elite": false,
+          "ai": "绕向侧翼",
+          "windupCue": "rush"
+        },
+        {
+          "id": "vault-1/mob1",
+          "def": "vault-sentinel",
+          "team": "enemy",
+          "role": "shield",
+          "dir": -1,
+          "pose": "run",
+          "action": null,
+          "x": 609.5740079977776,
+          "y": 447.581565487044,
+          "z": 0,
+          "hp": 93,
+          "maxHp": 93,
+          "dead": false,
+          "boss": false,
+          "elite": false,
+          "ai": "接近",
+          "windupCue": "shield"
+        },
+        {
+          "id": "vault-1/mob2",
+          "def": "vault-marksman",
+          "team": "enemy",
+          "role": "ranged",
+          "dir": -1,
+          "pose": "run",
+          "action": null,
+          "x": 685,
+          "y": 525.7300266666671,
+          "z": 0,
+          "hp": 66,
+          "maxHp": 66,
+          "dead": false,
+          "boss": false,
+          "elite": false,
+          "ai": "错肩换线"
+        },
+        {
+          "id": "vault-1/reserve0-2",
+          "def": "vault-acolyte",
+          "team": "enemy",
+          "role": "caster",
+          "dir": -1,
+          "pose": "run",
+          "action": null,
+          "x": 726.106161917638,
+          "y": 395.2225018001245,
+          "z": 0,
+          "hp": 47,
+          "maxHp": 47,
+          "dead": false,
+          "boss": false,
+          "elite": false,
+          "ai": "换射位",
+          "windupCue": "lantern"
+        },
+        {
+          "id": "vault-1/reserve0-5",
+          "def": "vault-dirge",
+          "team": "enemy",
+          "role": "caster",
+          "dir": -1,
+          "pose": "run",
+          "action": null,
+          "x": 783.1948044649318,
+          "y": 457.0926772807591,
+          "z": 0,
+          "hp": 47,
+          "maxHp": 47,
+          "dead": false,
+          "boss": false,
+          "elite": false,
+          "ai": "换射位",
+          "windupCue": "lantern"
+        }
+      ],
+      "zones": [],
+      "marks": [],
+      "events": [],
+      "frames": [
+        {
+          "uid": "player",
+          "pose": "idle",
+          "action": null,
+          "geometry": {
+            "texture": "vault:actors",
+            "frame": 2,
+            "gpuTexture": "vault:actors",
+            "gpuFrame": "2",
+            "gpuSourceIndex": 0,
+            "clip": "vault:idle",
+            "footX": 176,
+            "footY": 445,
+            "bodyHeight": 132,
+            "originX": 126,
+            "originY": 240,
+            "scale": 0.6226415094339622,
+            "dir": 1,
+            "head": {
+              "x": 176,
+              "y": 312.67715276650074
+            },
+            "hand": {
+              "x": 204.64150943396226,
+              "y": 385.22641509433964
+            },
+            "tip": {
+              "x": 217.71698113207546,
+              "y": 357.8301886792453
+            },
+            "emit": {
+              "x": 217.71698113207546,
+              "y": 357.8301886792453
+            },
+            "source": {
+              "hand": [
+                172,
+                144
+              ],
+              "tip": [
+                193,
+                100
+              ],
+              "emit": [
+                193,
+                100
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "vault:actors",
+            "frame": "2",
+            "x": 176,
+            "y": 445,
+            "originX": 0.4921875,
+            "originY": 0.9375,
+            "scaleX": 0.6218800772794829,
+            "scaleY": 0.6241643737429209,
+            "flipX": false,
+            "visible": true
+          }
+        },
+        {
+          "uid": "vault-1/mob0",
+          "pose": "run",
+          "action": null,
+          "geometry": {
+            "texture": "vault:actors",
+            "frame": 10,
+            "gpuTexture": "vault:actors",
+            "gpuFrame": "10",
+            "gpuSourceIndex": 0,
+            "clip": "vault:run",
+            "footX": 356.8827790444077,
+            "footY": 449.1247387958428,
+            "bodyHeight": 108,
+            "originX": 126,
+            "originY": 240,
+            "scale": 0.5094339622641509,
+            "dir": -1,
+            "head": {
+              "x": 347.3988490832982,
+              "y": 342.1709419420308
+            },
+            "hand": {
+              "x": 367.5808922519549,
+              "y": 400.72851238074844
+            },
+            "tip": {
+              "x": 352.29787338403037,
+              "y": 420.0870029467862
+            },
+            "emit": {
+              "x": 352.29787338403037,
+              "y": 420.0870029467862
+            },
+            "source": {
+              "hand": [
+                105,
+                145
+              ],
+              "tip": [
+                135,
+                183
+              ],
+              "emit": [
+                135,
+                183
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "vault:actors",
+            "frame": "10",
+            "x": 356.8827790444077,
+            "y": 446.495437906347,
+            "originX": 0.5078125,
+            "originY": 0.9375,
+            "scaleX": 0.5094339622641509,
+            "scaleY": 0.49412590317705946,
+            "flipX": true,
+            "visible": true
+          }
+        },
+        {
+          "uid": "vault-1/reserve0-0",
+          "pose": "run",
+          "action": null,
+          "geometry": {
+            "texture": "vault:actors",
+            "frame": 10,
+            "gpuTexture": "vault:actors",
+            "gpuFrame": "10",
+            "gpuSourceIndex": 0,
+            "clip": "vault:run",
+            "footX": 383.02459417914724,
+            "footY": 508.26325855249985,
+            "bodyHeight": 108,
+            "originX": 126,
+            "originY": 240,
+            "scale": 0.5094339622641509,
+            "dir": -1,
+            "head": {
+              "x": 373.53932612318573,
+              "y": 401.3100358108918
+            },
+            "hand": {
+              "x": 393.7227073866944,
+              "y": 459.8670321374055
+            },
+            "tip": {
+              "x": 378.4396885187699,
+              "y": 479.22552270344323
+            },
+            "emit": {
+              "x": 378.4396885187699,
+              "y": 479.22552270344323
+            },
+            "source": {
+              "hand": [
+                105,
+                145
+              ],
+              "tip": [
+                135,
+                183
+              ],
+              "emit": [
+                135,
+                183
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "vault:actors",
+            "frame": "10",
+            "x": 383.02459417914724,
+            "y": 505.6320675063764,
+            "originX": 0.5078125,
+            "originY": 0.9375,
+            "scaleX": 0.5094339622641509,
+            "scaleY": 0.49411489849157253,
+            "flipX": true,
+            "visible": true
+          }
+        },
+        {
+          "uid": "vault-1/reserve0-3",
+          "pose": "run",
+          "action": null,
+          "geometry": {
+            "texture": "vault:actors",
+            "frame": 10,
+            "gpuTexture": "vault:actors",
+            "gpuFrame": "10",
+            "gpuSourceIndex": 0,
+            "clip": "vault:run",
+            "footX": 444.2608112086396,
+            "footY": 389.5696078176929,
+            "bodyHeight": 108,
+            "originX": 126,
+            "originY": 240,
+            "scale": 0.5094339622641509,
+            "dir": -1,
+            "head": {
+              "x": 434.74397722113486,
+              "y": 282.6299422169335
+            },
+            "hand": {
+              "x": 454.9589244161868,
+              "y": 341.1733814025985
+            },
+            "tip": {
+              "x": 439.6759055482623,
+              "y": 360.53187196863627
+            },
+            "emit": {
+              "x": 439.6759055482623,
+              "y": 360.53187196863627
+            },
+            "source": {
+              "hand": [
+                105,
+                145
+              ],
+              "tip": [
+                135,
+                183
+              ],
+              "emit": [
+                135,
+                183
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "vault:actors",
+            "frame": "10",
+            "x": 444.2608112086396,
+            "y": 386.8937984202231,
+            "originX": 0.5078125,
+            "originY": 0.9375,
+            "scaleX": 0.5094339622641509,
+            "scaleY": 0.49385512587996033,
+            "flipX": true,
+            "visible": true
+          }
+        },
+        {
+          "uid": "vault-1/reserve0-1",
+          "pose": "run",
+          "action": null,
+          "geometry": {
+            "texture": "vault:actors",
+            "frame": 14,
+            "gpuTexture": "vault:actors",
+            "gpuFrame": "14",
+            "gpuSourceIndex": 0,
+            "clip": "vault:run",
+            "footX": 491.34774827818615,
+            "footY": 432.57385624307597,
+            "bodyHeight": 66,
+            "originX": 126,
+            "originY": 240,
+            "scale": 0.42038216560509556,
+            "dir": -1,
+            "head": {
+              "x": 485.48774912332874,
+              "y": 366.16047038671314
+            },
+            "hand": {
+              "x": 461.0802323546193,
+              "y": 393.05793267619697
+            },
+            "tip": {
+              "x": 448.0483852208613,
+              "y": 401.4655759882989
+            },
+            "emit": {
+              "x": 448.0483852208613,
+              "y": 401.4655759882989
+            },
+            "source": {
+              "hand": [
+                198,
+                146
+              ],
+              "tip": [
+                229,
+                166
+              ],
+              "emit": [
+                229,
+                166
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "vault:actors",
+            "frame": "14",
+            "x": 491.34774827818615,
+            "y": 429.79570227586004,
+            "originX": 0.5078125,
+            "originY": 0.9375,
+            "scaleX": 0.42038216560509556,
+            "scaleY": 0.4070348926779798,
+            "flipX": true,
+            "visible": true
+          }
+        },
+        {
+          "uid": "vault-1/reserve0-4",
+          "pose": "run",
+          "action": null,
+          "geometry": {
+            "texture": "vault:actors",
+            "frame": 14,
+            "gpuTexture": "vault:actors",
+            "gpuFrame": "14",
+            "gpuSourceIndex": 0,
+            "clip": "vault:run",
+            "footX": 531.2475841776418,
+            "footY": 505.1946226003399,
+            "bodyHeight": 66,
+            "originX": 126,
+            "originY": 240,
+            "scale": 0.42038216560509556,
+            "dir": -1,
+            "head": {
+              "x": 525.3818952330621,
+              "y": 438.77855750551964
+            },
+            "hand": {
+              "x": 500.9800682540749,
+              "y": 465.67869903346093
+            },
+            "tip": {
+              "x": 487.94822112031693,
+              "y": 474.08634234556285
+            },
+            "emit": {
+              "x": 487.94822112031693,
+              "y": 474.08634234556285
+            },
+            "source": {
+              "hand": [
+                198,
+                146
+              ],
+              "tip": [
+                229,
+                166
+              ],
+              "emit": [
+                229,
+                166
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "vault:actors",
+            "frame": "14",
+            "x": 531.2475841776418,
+            "y": 502.40325939609113,
+            "originX": 0.5078125,
+            "originY": 0.9375,
+            "scaleX": 0.42038216560509556,
+            "scaleY": 0.4069714306474671,
+            "flipX": true,
+            "visible": true
+          }
+        },
+        {
+          "uid": "vault-1/reserve0-6",
+          "pose": "run",
+          "action": null,
+          "geometry": {
+            "texture": "vault:actors",
+            "frame": 14,
+            "gpuTexture": "vault:actors",
+            "gpuFrame": "14",
+            "gpuSourceIndex": 0,
+            "clip": "vault:run",
+            "footX": 545.7408666537832,
+            "footY": 387.95529597262555,
+            "bodyHeight": 66,
+            "originX": 126,
+            "originY": 240,
+            "scale": 0.42038216560509556,
+            "dir": -1,
+            "head": {
+              "x": 539.8770770377464,
+              "y": 321.54012529976467
+            },
+            "hand": {
+              "x": 515.4733507302163,
+              "y": 348.43937240574655
+            },
+            "tip": {
+              "x": 502.44150359645835,
+              "y": 356.8470157178485
+            },
+            "emit": {
+              "x": 502.44150359645835,
+              "y": 356.8470157178485
+            },
+            "source": {
+              "hand": [
+                198,
+                146
+              ],
+              "tip": [
+                229,
+                166
+              ],
+              "emit": [
+                229,
+                166
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "vault:actors",
+            "frame": "14",
+            "x": 545.7408666537832,
+            "y": 385.1683427377977,
+            "originX": 0.5078125,
+            "originY": 0.9375,
+            "scaleX": 0.42038216560509556,
+            "scaleY": 0.4069926177617004,
+            "flipX": true,
+            "visible": true
+          }
+        },
+        {
+          "uid": "vault-1/mob1",
+          "pose": "run",
+          "action": null,
+          "geometry": {
+            "texture": "vault:actors",
+            "frame": 11,
+            "gpuTexture": "vault:actors",
+            "gpuFrame": "11",
+            "gpuSourceIndex": 0,
+            "clip": "vault:run",
+            "footX": 610.1803200843366,
+            "footY": 447.634050239593,
+            "bodyHeight": 118.99999999999999,
+            "originX": 126,
+            "originY": 240,
+            "scale": 0.5483870967741935,
+            "dir": -1,
+            "head": {
+              "x": 600.0078856733261,
+              "y": 329.90044074793013
+            },
+            "hand": {
+              "x": 591.535158794014,
+              "y": 375.7953405621737
+            },
+            "tip": {
+              "x": 562.4706426649817,
+              "y": 367.56953411056077
+            },
+            "emit": {
+              "x": 562.4706426649817,
+              "y": 367.56953411056077
+            },
+            "source": {
+              "hand": [
+                160,
+                109
+              ],
+              "tip": [
+                213,
+                94
+              ],
+              "emit": [
+                213,
+                94
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "vault:actors",
+            "frame": "11",
+            "x": 610.1803200843366,
+            "y": 445.35867193937173,
+            "originX": 0.5078125,
+            "originY": 0.9375,
+            "scaleX": 0.5483870967741935,
+            "scaleY": 0.5341266613442354,
+            "flipX": true,
+            "visible": true
+          }
+        },
+        {
+          "uid": "vault-1/mob2",
+          "pose": "run",
+          "action": null,
+          "geometry": {
+            "texture": "vault:actors",
+            "frame": 12,
+            "gpuTexture": "vault:actors",
+            "gpuFrame": "12",
+            "gpuSourceIndex": 0,
+            "clip": "vault:run",
+            "footX": 685,
+            "footY": 525.247175466667,
+            "bodyHeight": 103,
+            "originX": 126,
+            "originY": 240,
+            "scale": 0.49282296650717705,
+            "dir": -1,
+            "head": {
+              "x": 676.0263960844853,
+              "y": 423.09759424203764
+            },
+            "hand": {
+              "x": 673.665071770335,
+              "y": 457.2376060886766
+            },
+            "tip": {
+              "x": 626.8468899521531,
+              "y": 458.71607498819816
+            },
+            "emit": {
+              "x": 626.8468899521531,
+              "y": 458.71607498819816
+            },
+            "source": {
+              "hand": [
+                149,
+                102
+              ],
+              "tip": [
+                244,
+                105
+              ],
+              "emit": [
+                244,
+                105
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "vault:actors",
+            "frame": "12",
+            "x": 685,
+            "y": 522.7232549565945,
+            "originX": 0.5078125,
+            "originY": 0.9375,
+            "scaleX": 0.49282296650717705,
+            "scaleY": 0.47860758373000795,
+            "flipX": true,
+            "visible": true
+          }
+        },
+        {
+          "uid": "vault-1/reserve0-2",
+          "pose": "run",
+          "action": null,
+          "geometry": {
+            "texture": "vault:actors",
+            "frame": 13,
+            "gpuTexture": "vault:actors",
+            "gpuFrame": "13",
+            "gpuSourceIndex": 0,
+            "clip": "vault:run",
+            "footX": 726.5513846313443,
+            "footY": 394.89748921911894,
+            "bodyHeight": 108,
+            "originX": 126,
+            "originY": 240,
+            "scale": 0.5070422535211268,
+            "dir": -1,
+            "head": {
+              "x": 717.2365240601788,
+              "y": 287.87153085638244
+            },
+            "hand": {
+              "x": 704.2415254764147,
+              "y": 335.06650330362595
+            },
+            "tip": {
+              "x": 685.480962096133,
+              "y": 345.20734837404854
+            },
+            "emit": {
+              "x": 685.480962096133,
+              "y": 345.20734837404854
+            },
+            "source": {
+              "hand": [
+                170,
+                122
+              ],
+              "tip": [
+                207,
+                142
+              ],
+              "emit": [
+                207,
+                142
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "vault:actors",
+            "frame": "13",
+            "x": 726.5513846313443,
+            "y": 392.50620860951443,
+            "originX": 0.5078125,
+            "originY": 0.9375,
+            "scaleX": 0.5070422535211268,
+            "scaleY": 0.49318533570289547,
+            "flipX": true,
+            "visible": true
+          }
+        },
+        {
+          "uid": "vault-1/reserve0-5",
+          "pose": "run",
+          "action": null,
+          "geometry": {
+            "texture": "motion:caster",
+            "frame": 5,
+            "gpuTexture": "motion:caster",
+            "gpuFrame": "5",
+            "gpuSourceIndex": 0,
+            "clip": "walk",
+            "footX": 783.7867089794903,
+            "footY": 456.93594715586846,
+            "bodyHeight": 134,
+            "originX": 96.5,
+            "originY": 165,
+            "scale": 1,
+            "dir": -1,
+            "head": {
+              "x": 783.7867089794903,
+              "y": 322.93594715586846
+            },
+            "hand": {
+              "x": 745.1867089794903,
+              "y": 342.83594715586844
+            },
+            "tip": {
+              "x": 736.7867089794903,
+              "y": 339.93594715586846
+            },
+            "emit": {
+              "x": 736.7867089794903,
+              "y": 339.93594715586846
+            },
+            "source": {
+              "hand": [
+                135.1,
+                50.900000000000006
+              ],
+              "tip": [
+                143.5,
+                48
+              ],
+              "emit": [
+                143.5,
+                48
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "motion:caster",
+            "frame": 5,
+            "x": 783.7867089794903,
+            "y": 456.93594715586846,
+            "originX": 0.5,
+            "originY": 0.8776595744680851,
+            "scaleX": 1,
+            "scaleY": 1,
+            "flipX": true,
+            "visible": true
+          }
+        }
+      ],
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "layers": []
+    }
+  ],
+  "trace": [
+    {
+      "t": 0.016666666666666666,
+      "n": 10,
+      "p": [
+        176,
+        445,
+        0
+      ],
+      "hp": 279,
+      "ecast": [],
+      "zones": [],
+      "events": []
+    },
+    {
+      "t": 0.03333333333333333,
+      "n": 10,
+      "p": [
+        176,
+        445,
+        0
+      ],
+      "hp": 279,
+      "ecast": [],
+      "zones": [],
+      "events": []
+    },
+    {
+      "t": 0.05,
+      "n": 10,
+      "p": [
+        176,
+        445,
+        0
+      ],
+      "hp": 279,
+      "ecast": [],
+      "zones": [],
+      "events": []
+    },
+    {
+      "t": 0.06666666666666667,
+      "n": 10,
+      "p": [
+        176,
+        445,
+        0
+      ],
+      "hp": 279,
+      "ecast": [],
+      "zones": [],
+      "events": []
+    },
+    {
+      "t": 0.08333333333333333,
+      "n": 10,
+      "p": [
+        176,
+        445,
+        0
+      ],
+      "hp": 279,
+      "ecast": [],
+      "zones": [],
+      "events": []
+    },
+    {
+      "t": 0.09999999999999999,
+      "n": 10,
+      "p": [
+        176,
+        445,
+        0
+      ],
+      "hp": 279,
+      "ecast": [],
+      "zones": [],
+      "events": []
+    },
+    {
+      "t": 0.11666666666666665,
+      "n": 10,
+      "p": [
+        176,
+        445,
+        0
+      ],
+      "hp": 279,
+      "ecast": [],
+      "zones": [],
+      "events": []
+    },
+    {
+      "t": 0.13333333333333333,
+      "n": 10,
+      "p": [
+        176,
+        445,
+        0
+      ],
+      "hp": 279,
+      "ecast": [],
+      "zones": [],
+      "events": []
+    }
+  ],
+  "errors": [],
+  "requests": [
+    "/",
+    "/app/title-hd-B2MkDIYL.webp",
+    "/app/game-CBs8ca61.js",
+    "/app/sheetPacks-B0TGnPwy.js",
+    "/app/load-D5OuVsaC.js",
+    "/app/silhouettes-BY7kRlY-.js",
+    "/app/game-B9DH-XdM.css",
+    "/app/warm-BGPsGNgc.js",
+    "/assets/manifest-v2.json",
+    "/assets/bg-sanctuary-hd.webp",
+    "/app/ashen-serif-BdC3oVHE.woff",
+    "/app/doors-37ff9570048ed3b1.bin",
+    "/assets/overhaul/cutin-guardian.webp",
+    "/app/art-guardian-1-Dz70gaBI.webp",
+    "/app/art-guardian-2-4VbwlXqy.webp",
+    "/app/art-guardian-8-CyCm2uih.webp",
+    "/app/barIcons-DZiX-Od2.js",
+    "/app/art-ice_mirror-Dpx1B7c6.webp",
+    "/assets/skills/slipstream.webp",
+    "/app/magic-cc2675dd42ba573e.bin",
+    "/app/contact-32ccdb2b28f87f60.bin",
+    "/assets/motion/caster.webp",
+    "/assets/motion/melee.webp",
+    "/assets/vault/stream/confluence-6f92fb5b1fda.webp",
+    "/assets/vault/enemy-roles.webp",
+    "/assets/vault/gargoyle.webp",
+    "/assets/vault/lagoon.webp",
+    "/assets/vault/paving.webp",
+    "/assets/vault/pier.webp",
+    "http://localhost:8087/41f71a18-0112-4738-8e9b-0b27deca8245",
+    "http://localhost:8087/e64bcd25-f385-41c1-9b86-2ef18dbcecbf",
+    "http://localhost:8087/de1f73c5-6ff3-424b-901c-7dab134a3812",
+    "http://localhost:8087/c18d0f52-d4aa-4206-b2ce-d46e73128444",
+    "http://localhost:8087/bef952d5-3d6f-4c53-a3e9-326af86f8673",
+    "http://localhost:8087/946afccc-c4f6-4cb6-9608-30622d3d3c98",
+    "http://localhost:8087/4fb6e9c4-09a5-40d8-860e-5d187701c766",
+    "/app/job-guardian-ee91df99fa7e16db.bin",
+    "/app/loot-669f10af72c66363.bin",
+    "/app/movement-8ef43c30a41b8d56.bin",
+    "/app/omens-16a627ef10013df6.bin",
+    "http://localhost:8087/d69cfb16-7197-476d-bfda-9f29d4aa9623",
+    "http://localhost:8087/b8f1c183-02c6-47b0-bca2-420006c3bbc9",
+    "http://localhost:8087/a760b9a6-7cb0-4f34-b49f-2437d0323eee",
+    "http://localhost:8087/4e217218-24be-4af2-832a-8e97a6bdecc2",
+    "http://localhost:8087/6d851956-fd14-451d-8869-02771a7dd8da",
+    "http://localhost:8087/2edfded1-6f51-430a-97b9-40b55b8dd68b",
+    "http://localhost:8087/c1c72f40-41d5-4987-a36e-6f1d380381df",
+    "http://localhost:8087/b6ec4ea9-4e23-4f63-a36b-77d8db6455cb",
+    "http://localhost:8087/d2eb04ed-0e75-4373-9317-4b67cd928d1f",
+    "http://localhost:8087/dc9119f2-b445-4145-89d5-f4f1eeb6b970",
+    "http://localhost:8087/02fb4c67-c4bb-4dde-92bb-0d69fcd4b155",
+    "http://localhost:8087/2781384a-4601-498f-a97c-adc8e564d0af",
+    "http://localhost:8087/b03dbe5d-7c02-4262-aef9-214edce138ba",
+    "http://localhost:8087/edb8faea-18fa-4204-a334-2d8117be7a3d",
+    "http://localhost:8087/f876b2b7-f710-4072-8d33-977e87a372ab",
+    "http://localhost:8087/1ffa61f4-e354-40ce-93aa-b9b26a38cfa9",
+    "http://localhost:8087/b2695c03-0548-4073-bda5-5577e7d005c8",
+    "http://localhost:8087/75bac0d4-efc5-4e08-a0ff-f2b2e0d72965",
+    "http://localhost:8087/7786077a-fd37-49dd-82cd-d30540b5ad9a",
+    "http://localhost:8087/6e8b78c2-2b45-4726-87e9-3068fc473222",
+    "http://localhost:8087/aa3b45e7-0fa3-48c6-8037-46b02010ed33",
+    "http://localhost:8087/e80e248f-a7c0-43fb-b9b7-0f55d1fbf6d6",
+    "http://localhost:8087/25c5696b-f2a1-4482-a114-557d2af54477",
+    "http://localhost:8087/9911f99b-ddec-41e5-b08b-20537fa26280",
+    "http://localhost:8087/c787384e-4168-4ad0-a6c0-d0bb3fe4d0c8",
+    "http://localhost:8087/684ec6f9-80b8-4dae-a053-8b649fd055c8",
+    "http://localhost:8087/7a71fefd-3986-4e0a-8cd7-eee6b3682c12",
+    "http://localhost:8087/a2d6b3d3-bfb4-4989-a700-3c670f6a6ab2",
+    "http://localhost:8087/99aba540-f85c-4b11-8b12-9538d3db86d2",
+    "http://localhost:8087/6a5e2ad3-fdcc-44f2-9f20-ef090418fb5e",
+    "http://localhost:8087/798e45e0-4386-4add-b324-23724d67a8e5",
+    "http://localhost:8087/401d7d8e-42c6-4f27-b843-9d6188a9322b",
+    "http://localhost:8087/1cbecabf-3155-4d4b-b487-14fc10a723a8",
+    "http://localhost:8087/b98af783-aa49-4d23-bee6-3b004d17116d",
+    "http://localhost:8087/fc972939-cb2d-4cbf-a15d-32fa2dc09401",
+    "http://localhost:8087/b90b0f3c-c9c2-4cd0-ad61-33ff4987ccc6",
+    "http://localhost:8087/96791512-b77d-4106-881c-707cc54ff3f0",
+    "http://localhost:8087/cf36709b-d5ad-4aaa-bdab-2e344e46e7e5",
+    "http://localhost:8087/51e7d3a9-f62d-441d-9b9b-72809057ace1",
+    "http://localhost:8087/e5b79947-392f-4f55-94ce-0b7a11003190",
+    "http://localhost:8087/155c5b6a-a0f0-45e3-939c-7408568c510d",
+    "http://localhost:8087/60ebcbad-f01a-433c-a8b6-6a8dcc877d75",
+    "http://localhost:8087/c667e053-18f2-4b66-842a-7d560117fc43",
+    "http://localhost:8087/abc84ba9-c604-4b74-b8e8-75db76a1e7a9",
+    "http://localhost:8087/adeedc84-7174-48f6-88f0-b1977a665511",
+    "http://localhost:8087/c18e0539-61ce-4cd0-82da-096ce26e83c9",
+    "http://localhost:8087/a7b1f1aa-c3a3-4faf-9ad9-7c4db960aee5",
+    "/assets/vault/busts/guardian.webp",
+    "/assets/icon-flask.webp"
+  ],
+  "outbound": [],
+  "build": {
+    "game": "/app/game-CBs8ca61.js",
+    "sha256": "f4b4d450b3869b8ab1e7a5825782bc372b372e4bf416f3b3cd54ae8cfe298ea0"
+  },
+  "failed": [],
+  "shaderMessages": [],
+  "bootTicks": 3
+}

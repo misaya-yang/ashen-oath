@@ -1,0 +1,431 @@
+{
+  "runner": "Vitest",
+  "testFiles": 14,
+  "pass": 88,
+  "fail": 0,
+  "skipped": 0,
+  "files": [
+    {
+      "path": "tests/v2/ashen-charge-readout.test.ts",
+      "tests": [
+        {
+          "name": "已退役的抱锋快拔不再出现；剑潮按实际准备进度显示，放招即撤掉",
+          "status": "passed"
+        },
+        {
+          "name": "低星辉显示普通棱光而非虚假的蓄满",
+          "status": "passed"
+        },
+        {
+          "name": "气力不足不会偷扣或假蓄力；回满后实际松手才付费",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "path": "tests/v2/ashen-class-opening-help.test.ts",
+      "tests": [
+        {
+          "name": "法师真实首房右键直接蓄光，纵深走位不偷换剑士技能；帮助只在玩家主动问时出现",
+          "status": "passed"
+        },
+        {
+          "name": "剑士真实首房方向加 J 的头刀相同，帮助正确区分点按、续按、双击横移和追跳",
+          "status": "passed"
+        },
+        {
+          "name": "凝霜针按当前装配键真实直射，不以 W/S 写成布栏变招；拆槽后帮助不声称不存在的技能",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "path": "tests/v2/ashen-distinct-touch-source.test.ts",
+      "tests": [
+        {
+          "name": "KeyA + TouchLeft keeps axis down until both release",
+          "status": "passed"
+        },
+        {
+          "name": "KeyD + TouchRight keeps axis down until both release",
+          "status": "passed"
+        },
+        {
+          "name": "KeyW + TouchUp keeps axis down until both release",
+          "status": "passed"
+        },
+        {
+          "name": "KeyS + TouchDown keeps axis down until both release",
+          "status": "passed"
+        },
+        {
+          "name": "touch skill input reads its held lane at press time independently of the next move",
+          "status": "passed"
+        },
+        {
+          "name": "releasing either device alone cannot commit sword charge or use a second light edge",
+          "status": "passed"
+        },
+        {
+          "name": "touch interaction and recovery still respond, do not repeat and clear with blur",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "path": "tests/v2/ashen-hotbar-skill-axis.test.ts",
+      "tests": [
+        {
+          "name": "swordsman 已装配的第 4 格按平台显示实际技能名、冷却与适用轴徽",
+          "status": "passed"
+        },
+        {
+          "name": "mage 已装配的第 4 格按平台显示实际技能名、冷却与适用轴徽",
+          "status": "passed"
+        },
+        {
+          "name": "换槽和卸下叩星电会实改键盘说明；手机只保留一个作战横幅",
+          "status": "passed"
+        },
+        {
+          "name": "swallow_blades 保留装配名但绝不借用已退役的单方向/地面变招",
+          "status": "passed"
+        },
+        {
+          "name": "moon_thrust 保留装配名但绝不借用已退役的单方向/地面变招",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "path": "tests/v2/ashen-idle-pad-disconnect.test.ts",
+      "tests": [
+        {
+          "name": "保住键盘持续的上移和同拍触控闪避；真失焦仍清",
+          "status": "passed"
+        },
+        {
+          "name": "键盘 J 蓄力遇静默手柄掉线不断；只有真实松 J 才出重刀",
+          "status": "passed"
+        },
+        {
+          "name": "只握住 X 时断连：不能伪造重刀，也不能遗留蓄力",
+          "status": "passed"
+        },
+        {
+          "name": "暂停期间只轮询且设备退役，恢复全清不会漏入按键；新鲜键盘输入仍立即开始",
+          "status": "passed"
+        },
+        {
+          "name": "真的松键也不能藏着已退役手柄的未执行缓冲；键盘新命令可照常执行",
+          "status": "passed"
+        },
+        {
+          "name": "下标较低的第二手柄不抢已选设备；同槽同型号的新包装对象真实松 X 仍释放满蓄",
+          "status": "passed"
+        },
+        {
+          "name": "同槽换接（同型号真实事件=false）只取消，不以新设备的中立作为松键",
+          "status": "passed"
+        },
+        {
+          "name": "同槽换接（同型号真实事件=true）只取消，不以新设备的中立作为松键",
+          "status": "passed"
+        },
+        {
+          "name": "与触控真共持 X：断连时不吞仍未执行的单一攻击边（已经半步采样=false）",
+          "status": "passed"
+        },
+        {
+          "name": "与触控真共持 X：断连时不吞仍未执行的单一攻击边（已经半步采样=true）",
+          "status": "passed"
+        },
+        {
+          "name": "手柄已正常松 X、触控仍持有，此时拔插不能退役半步内已交接的攻击",
+          "status": "passed"
+        },
+        {
+          "name": "只交接真正持续按住的一次 X：同帧早已抬离的旧按压不随它过户",
+          "status": "passed"
+        },
+        {
+          "name": "X 发起，J 在其掉线前共同按住；只在 J 实际松开扣九点出一刀",
+          "status": "passed"
+        },
+        {
+          "name": "键盘先发起再松掉，手柄最后持有，真断连不出假重刀",
+          "status": "passed"
+        },
+        {
+          "name": "断连后才按 J，即便同一次采样也不能继承旧蓄力进度",
+          "status": "passed"
+        },
+        {
+          "name": "同设备已经真正松 X 才断连，先于移除发生的释放不能被吞",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "path": "tests/v2/ashen-mouse-chord.test.ts",
+      "tests": [
+        {
+          "name": "starts a distinct left input under held right, and releases right before left",
+          "status": "passed"
+        },
+        {
+          "name": "preserves pressed/released heavy in a left-held packet",
+          "status": "passed"
+        },
+        {
+          "name": "never starts from ordinary dragging, other UI, or a touch pointer, and cancels inferred loss only",
+          "status": "passed"
+        },
+        {
+          "name": "mixed keyboard ownership survives both genuine left mouse release and pointer cancellation",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "path": "tests/v2/ashen-neutral-opposed-input.test.ts",
+      "tests": [
+        {
+          "name": "双触点 KeyA 与 KeyD 从首拍中和，松任一立即有仍按方向",
+          "status": "passed"
+        },
+        {
+          "name": "双触点 KeyS 与 KeyW 从首拍中和，松任一立即有仍按方向",
+          "status": "passed"
+        },
+        {
+          "name": "完成的单键短点仍只多一拍，且按键间出招保留当时的方向",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "path": "tests/v2/ashen-pad-stance.test.ts",
+      "tests": [
+        {
+          "name": "X 立即出普攻，随后蓄力，松开只出一次；手柄不再需要修饰键",
+          "status": "passed"
+        },
+        {
+          "name": "RB 固定至第二个主技能，View 与蓄力不会偷走技能键",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "path": "tests/v2/ashen-pointer-cancel-heavy.test.ts",
+      "tests": [
+        {
+          "name": "满蓄 swordsman 意外取消没有资源或延迟释放，新键盘移动不断",
+          "status": "passed"
+        },
+        {
+          "name": "满蓄 mage 意外取消没有资源或延迟释放，新键盘移动不断",
+          "status": "passed"
+        },
+        {
+          "name": "同采样触下又中断不造重击；独立 J 与真实首次普攻边均保留",
+          "status": "passed"
+        },
+        {
+          "name": "已真实抬起的蓄力与同采样后来的触下取消分开；只有第一次合法满刀",
+          "status": "passed"
+        },
+        {
+          "name": "反序：先 cancel 老满蓄，再次按下并真实松手，不可让后一个 release 救回旧满刀",
+          "status": "passed"
+        },
+        {
+          "name": "真正抬起已付费释放后，迟来的 cancel 不能撤回攻击/再次扣费",
+          "status": "passed"
+        },
+        {
+          "name": "触摸中断但 J 早已共同按住；仅 J 真实松开出一次满刀",
+          "status": "passed"
+        },
+        {
+          "name": "鼠标右键保留直接蓄力及独立终止契约：pointerup @33 帧",
+          "status": "passed"
+        },
+        {
+          "name": "鼠标右键保留直接蓄力及独立终止契约：pointerup @56 帧",
+          "status": "passed"
+        },
+        {
+          "name": "鼠标右键保留直接蓄力及独立终止契约：pointercancel @56 帧",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "path": "tests/v2/ashen-prism-strength-readout.test.ts",
+      "tests": [
+        {
+          "name": "mage 满蓄仅在真实的 0.82s 边界就绪；提前释放非满技、释放撤提示",
+          "status": "passed"
+        },
+        {
+          "name": "swordsman 满蓄仅在真实的 0.82s 边界就绪；提前释放非满技、释放撤提示",
+          "status": "passed"
+        },
+        {
+          "name": "实际满蓄前法力封顶：13.99 不会四舍五入伪报 14，真实补足才显示全强度",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "path": "tests/v2/skill-readout.test.ts",
+      "tests": [
+        {
+          "name": "never announces zero before actual availability and includes bounded numerical noise",
+          "status": "passed"
+        },
+        {
+          "name": "uses the real resource and reserves the discount for the confirm-only band",
+          "status": "passed"
+        },
+        {
+          "name": "reed_wave 不生成旧的上下组合技徽章或触摸横幅",
+          "status": "passed"
+        },
+        {
+          "name": "cinder_bolt 不生成旧的上下组合技徽章或触摸横幅",
+          "status": "passed"
+        },
+        {
+          "name": "sky_break 不生成旧的上下组合技徽章或触摸横幅",
+          "status": "passed"
+        },
+        {
+          "name": "ashen_step 不生成旧的上下组合技徽章或触摸横幅",
+          "status": "passed"
+        },
+        {
+          "name": "swallow_blades 不生成旧的上下组合技徽章或触摸横幅",
+          "status": "passed"
+        },
+        {
+          "name": "moon_thrust 不生成旧的上下组合技徽章或触摸横幅",
+          "status": "passed"
+        },
+        {
+          "name": "cinder_slash 不生成旧的上下组合技徽章或触摸横幅",
+          "status": "passed"
+        },
+        {
+          "name": "真实可用的叩星电横向截弓提示随装配/输入方式改变，不显示键盘名在触屏",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "path": "tests/v3/m2-controls.test.ts",
+      "tests": [
+        {
+          "name": "FR4.4 migrates both old 6-slot loadouts and each preset without losing learned skills or progress",
+          "status": "passed"
+        },
+        {
+          "name": "FR4.4 stays empty in an intentional ordinary gap on a previously saved 4+1 bar",
+          "status": "passed"
+        },
+        {
+          "name": "FR4.1 new keyboard edges dispatch ten slots, defense, movement and the new UI commands",
+          "status": "passed"
+        },
+        {
+          "name": "FR4.3 remaps persist across new controllers and never write into a campaign save",
+          "status": "passed"
+        },
+        {
+          "name": "FR4.1 D double-tap enters run until its actual release",
+          "status": "passed"
+        },
+        {
+          "name": "FR2.4: held J starts a real light immediately, without auto-spamming, then branches at 0.82s from charge",
+          "status": "passed"
+        },
+        {
+          "name": "FR2.4: right mouse directly charges and the mage still has separate tap and beam",
+          "status": "passed"
+        },
+        {
+          "name": "FR2.4 six quick J edges select the full chain without charging; a live double D + J lunges",
+          "status": "passed"
+        },
+        {
+          "name": "FR4.2 six real J contacts are identical while W is held, and W still moves after the chain",
+          "status": "passed"
+        },
+        {
+          "name": "FR2.5 J hit cancels to U, I cancels only once a skill starts attacking, and the precise contact waives the cancel tax",
+          "status": "passed"
+        },
+        {
+          "name": "FR4.1: standard pad buttons are remapped, d-pad never moves, stick full-tilt runs after 300 ms",
+          "status": "passed"
+        },
+        {
+          "name": "FR2.4: sword aerial hold plunges; interrupted and blurred holds never release a charged strike",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "path": "tests/v6/m1-touch-controls.test.ts",
+      "tests": [
+        {
+          "name": "diagonal stick motion, a second-finger attack and releasing the stick do not clear the attack",
+          "status": "passed"
+        },
+        {
+          "name": "portrait framing holds the hero and close threats in the visible aperture at both edges of a room",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "path": "tests/v5/technique-icons.test.ts",
+      "tests": [
+        {
+          "name": "swordsman 四种开局的实战十键图案互异，选人和进场后招式一致",
+          "status": "passed"
+        },
+        {
+          "name": "mage 四种开局的实战十键图案互异，选人和进场后招式一致",
+          "status": "passed"
+        },
+        {
+          "name": "paladin 四种开局的实战十键图案互异，选人和进场后招式一致",
+          "status": "passed"
+        },
+        {
+          "name": "assassin 四种开局的实战十键图案互异，选人和进场后招式一致",
+          "status": "passed"
+        },
+        {
+          "name": "guardian 四种开局的实战十键图案互异，选人和进场后招式一致",
+          "status": "passed"
+        },
+        {
+          "name": "priest 四种开局的实战十键图案互异，选人和进场后招式一致",
+          "status": "passed"
+        },
+        {
+          "name": "elementalist 四种开局的实战十键图案互异，选人和进场后招式一致",
+          "status": "passed"
+        },
+        {
+          "name": "传雷固定到 Y 后再换键，招式书和连招讲解一起显示新按键",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+
+> ashen-oath@3.0.0-rc.1 test
+> vitest run --maxWorkers=1 --reporter=json --outputFile=[M3 gate scratch]/baseline.json
+
+JSON report written to [M3 gate scratch]/baseline.json
+
+exit=1

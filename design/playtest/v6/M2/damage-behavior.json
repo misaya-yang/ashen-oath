@@ -1,0 +1,81 @@
+{
+  "stage": "V6-M2 / FR-M2.2",
+  "method": "Vitest recording canvas and WebGL font-cache adapters / actual input, CombatSystem, ActorView and production ImpactVfxPool. Browser pixel captures are separate evidence.",
+  "previous_commit": "f85c843",
+  "run_at_utc": "2026-12-22T14:02:48+00:00",
+  "command": "./node_modules/.bin/vitest run --maxWorkers=1 tests/v3/experience-flow.test.ts tests/v3/m1-hit-feel.test.ts tests/v6/m2-damage-feedback.test.ts tests/v6/m2-presentation-replay.test.ts tests/v4/polish-wave2.test.ts tests/v5/discipline-arts-play.test.ts tests/v5/discipline-ink.test.ts",
+  "total": 52,
+  "passed": 52,
+  "failed": 0,
+  "suites": [
+    {
+      "file": "tests/v4/polish-wave2.test.ts",
+      "status": "passed",
+      "tests": 5
+    },
+    {
+      "file": "tests/v3/experience-flow.test.ts",
+      "status": "passed",
+      "tests": 4
+    },
+    {
+      "file": "tests/v3/m1-hit-feel.test.ts",
+      "status": "passed",
+      "tests": 9
+    },
+    {
+      "file": "tests/v6/m2-damage-feedback.test.ts",
+      "status": "passed",
+      "tests": 8,
+      "cases": [
+        {
+          "case": "real light input → rendered enemy pose → bottom of the muted number is 18px above the crown, then parabolically drifts out and fades",
+          "result": "passed"
+        },
+        {
+          "case": "80ms is inclusive for repeat stacking; later totals may merge on their base row; no orphan, zero or numbers-disabled hits",
+          "result": "passed"
+        },
+        {
+          "case": "ordinary followups cannot erase a critical/counter/break/execution; simultaneous contacts fit distinct draw rows",
+          "result": "passed"
+        },
+        {
+          "case": "a real caught frontal swing flags the earned shield reversal; an unanswered hold does not",
+          "result": "passed"
+        },
+        {
+          "case": "a launched body reaching the top strip never gets its number or shoulder callout clamped down onto the airborne target",
+          "result": "passed"
+        },
+        {
+          "case": "the live WebGL font cache actually contains the glyphs for break, interception and both executions; no cell spills out of its atlas",
+          "result": "passed"
+        },
+        {
+          "case": "three actual targets in one 60 Hz contact step retain separate totals and nonoverlapping text envelopes",
+          "result": "passed"
+        },
+        {
+          "case": "a freshly painted weapon edge redirects the label from its true -18 anchor, not the hit or the weapon; once clear its lane stays stable",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m2-presentation-replay.test.ts",
+      "status": "passed",
+      "tests": 4
+    },
+    {
+      "file": "tests/v5/discipline-arts-play.test.ts",
+      "status": "passed",
+      "tests": 7
+    },
+    {
+      "file": "tests/v5/discipline-ink.test.ts",
+      "status": "passed",
+      "tests": 15
+    }
+  ]
+}

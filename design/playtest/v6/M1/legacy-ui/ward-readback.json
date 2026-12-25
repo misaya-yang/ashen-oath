@@ -1,0 +1,42 @@
+{
+  "fixture": "45154ddd3a4f381a035defcf6542429f040459da4dfe0129f4a6663c2b1afc25",
+  "settings": {
+    "reducedShake": false,
+    "reducedFlash": true,
+    "effects": false,
+    "muted": true
+  },
+  "mode": "real Fixed-Step valid Q3 preparation + production Runtime + React SSR, not physical browser/pixels",
+  "absorb": {
+    "heading": "receipt really appeared and uses true pool",
+    "n": 110,
+    "tHit": 1.8499999999999983,
+    "events": [
+      {
+        "x": 508.0319653470358,
+        "y": 527.4462936637475,
+        "z": 0,
+        "actorId": "player",
+        "targetId": "steps/mob1",
+        "moveId": "ward",
+        "phase": "ward-absorb",
+        "kind": "ward",
+        "element": "frost",
+        "amount": 18.48,
+        "data": {
+          "sourceMove": "drownedglider-1"
+        },
+        "actorClass": "mage",
+        "type": "action",
+        "id": 16,
+        "time": 1.8499999999999983
+      }
+    ],
+    "health": 364,
+    "remaining": 54.31999999999999
+  },
+  "naturalFurtherAbsorbsBeforeExpiryInThisCase": [],
+  "noOldCheckpointReceipt": true,
+  "sameLivePoolFromCheckpoint": true,
+  "realExpiredAt": 2.8166666666666615
+}

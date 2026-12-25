@@ -1,0 +1,30 @@
+{
+  "scope": "Air in-process actual fresh Campaign and input replays, repeated after final Scene/VFX bridge-only correction; not browser captures",
+  "firstCandidateBundle": "dce731a3fb180f040b3397129f08d3521856e2248a8c6864096c8dbef47654e4",
+  "finalBundle": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+  "firstArchiveSHA": "d9a871a252d91a2fcdc96f99a8b14c03dd9123e7ca99b68d91cc640b44e0cd70",
+  "repeatArchiveSHA": "a497328e29f9f9ac15bb8024910d3e85b2d8f782c9590e0bf464081835197f5d",
+  "allRows": 144,
+  "allRowFieldsEqual": false,
+  "allListedOutcomesEqual": true,
+  "comparedFields": [
+    "start",
+    "end",
+    "calls",
+    "seconds",
+    "playerDamage",
+    "didWin",
+    "dead",
+    "timeout",
+    "firstHit",
+    "phaseAt",
+    "wallFromFirstHit",
+    "eligibleFightSeconds",
+    "seed"
+  ],
+  "allDepartureHashesEqual": true,
+  "rawFieldsThatDiffer": {
+    "origin": 96
+  },
+  "note": "The only row-level difference is a file reference: the independent rerun wrote its new earned saves under a temporary directory. Hashes of all 24 earned save byte strings match; all 144 input tapes and all other row fields match."
+}

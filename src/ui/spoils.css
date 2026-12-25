@@ -1,0 +1,43 @@
+.results-screen[data-spoils] .result-intro{position:relative;min-height:0;overflow-y:auto;scrollbar-width:thin}
+.results-screen[data-spoils] .result-intro h1{font-size:40px;letter-spacing:2px;margin:10px 0}
+.results-screen[data-spoils] .result-intro>.result-grade{font-size:68px;line-height:1;margin:0;position:absolute;top:27px;right:10px;transform-origin:right center}
+.results-screen[data-spoils] .result-intro>.result-message{max-width:none;margin:6px 0 10px}
+.results-screen[data-spoils] .vault-clear-sheet{margin-top:14px}
+.results-screen .retry-difficulty>span{white-space:nowrap}
+.results-screen .retry-difficulty select{min-width:0;flex:1}
+.spoils{padding:10px 12px;background:linear-gradient(115deg,#251e19e8,#12161ee6);border-block:1px solid #bc96588a}
+.spoils-strip{display:flex;gap:6px;overflow-x:auto;padding:4px 3px 7px;scrollbar-width:thin}
+.spoils-strip button{flex:0 0 44px;position:relative;display:grid;place-items:center;height:45px;min-width:44px;padding:0;background:#100f12;border:1px solid currentColor;border-radius:3px}
+.spoils-strip button[aria-pressed=true]{background:#45311e;box-shadow:0 0 0 2px #ffeece,inset 0 0 14px #fdb95852}
+.spoils-strip button span{position:absolute;right:0;bottom:0;color:#a5ffd0;background:#102c20;font-size:12px;padding-inline:2px}
+.spoil-info{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:4px 6px;margin-top:3px;font-size:15px}
+.spoil-info small{color:#e2d0b7;white-space:nowrap;font-size:12px}
+.spoil-info p{grid-column:1/-1;font-size:12px;line-height:1.55;color:#eee1cc;margin:0}
+.spoil-info button.small{color:#ffdfa7;border-color:#cc985d;background:#48301c;min-width:72px;min-height:34px;font-size:13px;padding:4px 8px}
+.spoil-info .spoil-loss{color:#ffb18f}
+.native-expedition .results-screen[data-spoils] .result-intro{min-height:auto;overflow:visible}
+.native-expedition .results-screen[data-spoils] .result-intro h1{font-size:27px;letter-spacing:0;margin:12px 0}
+.native-expedition .results-screen[data-spoils] .result-intro>.result-grade{position:static;font-size:42px;margin:4px 0}
+.native-expedition .spoil-info button.small{min-height:44px}
+.native-expedition .spoils{padding:8px}
+.native-expedition .results-screen.full-panel{grid-auto-rows:max-content;align-content:start}
+.native-expedition .results-screen[data-spoils] .result-intro>p{margin:4px 0}
+.native-expedition .results-screen[data-spoils] .result-intro h1{margin:6px 0}
+.native-expedition .results-screen .result-detail footer{position:static}
+.native-expedition .results-screen .flip-rewards{border:1px solid #bc96585c;background:#130f0dbd;border-radius:4px;padding:8px}
+.native-expedition .results-screen .flip-rewards-head{flex-wrap:wrap}
+.ui-root .results-screen[data-vault-records] .result-detail{padding-top:0}
+.ui-root .results-screen[data-vault-records] .result-detail header{margin-bottom:10px}
+.ui-root .results-screen[data-vault-records] .reward-grid strong{font-size:26px;margin:4px 0}
+.ui-root .results-screen[data-vault-records] .result-body .flip-rewards-head{margin-bottom:7px}
+.ui-root .results-screen[data-vault-records] .result-body .flip-card{min-height:68px}
+/* Keep the fullscreen control in the debrief title row as the rewards scroll. */
+body:has(.game-fullscreen-control) .native-expedition:has(>.results-screen){
+ --result-top:calc(max(10px, env(safe-area-inset-top)) + 52px);
+ top:var(--result-top);
+}
+body:has(.game-fullscreen-control) .native-expedition .results-screen .result-intro>.eyebrow{
+ position:fixed;inset:0 0 auto;z-index:2;height:var(--result-top);display:flex;align-items:center;
+ padding:max(2px, env(safe-area-inset-top)) calc(112px + env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+ font-size:12px;letter-spacing:2px;background:#101720;border-bottom:1px solid #916b406e;
+}

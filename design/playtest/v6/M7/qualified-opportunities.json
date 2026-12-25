@@ -1,0 +1,8862 @@
+{
+ "notes": "Preregistered keyboard variants on original earned saves: seek nonzero effective refund for wind, positive healing for seal, nonlethal 25% echo; report all tested outcomes. No resource/health edit.",
+ "variants": {
+  "gale": [
+   {
+    "off": 0,
+    "winner": {
+     "one": true,
+     "at": 106,
+     "prowl": false,
+     "range": 57,
+     "start": 0,
+     "spendKey": "KeyU",
+     "spendAt": 158,
+     "again": 159
+    },
+    "attempts": [
+     {
+      "first": 112,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0
+      },
+      "samples": [
+       {
+        "f": 188,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 112,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 141
+      },
+      "samples": [
+       {
+        "f": 183,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 112,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 183,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 112,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 153
+      },
+      "samples": [
+       {
+        "f": 183,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 112,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 157
+      },
+      "samples": [
+       {
+        "f": 183,
+        "refund": 1.8992,
+        "st": 164.0896,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 112,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 161
+      },
+      "samples": [
+       {
+        "f": 183,
+        "refund": 5.944,
+        "st": 160.0448,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 112,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 166
+      },
+      "samples": [
+       {
+        "f": 183,
+        "refund": 5,
+        "st": 162,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 112,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 169
+      },
+      "samples": [
+       {
+        "f": 183,
+        "refund": 5,
+        "st": 162,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 112,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 172
+      },
+      "samples": [
+       {
+        "f": 183,
+        "refund": 5,
+        "st": 162,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 112,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 176
+      },
+      "samples": [
+       {
+        "f": 188,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 112,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 179
+      },
+      "samples": [
+       {
+        "f": 188,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 112,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 152
+      },
+      "samples": [
+       {
+        "f": 186,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 112,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 152,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 183,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 112,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 152,
+       "again": 159
+      },
+      "samples": [
+       {
+        "f": 185,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 112,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 158
+      },
+      "samples": [
+       {
+        "f": 186,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 112,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 158,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 186,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 112,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 158,
+       "again": 159
+      },
+      "samples": [
+       {
+        "f": 185,
+        "refund": 12,
+        "st": 152,
+        "cap": 167
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "off": 1,
+    "winner": {
+     "one": true,
+     "at": 106,
+     "prowl": false,
+     "range": 57,
+     "start": 0,
+     "spendKey": "KeyU",
+     "spendAt": 173
+    },
+    "attempts": [
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0
+      },
+      "samples": [
+       {
+        "f": 189,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 141
+      },
+      "samples": [
+       {
+        "f": 184,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 184,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 153
+      },
+      "samples": [
+       {
+        "f": 184,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 157
+      },
+      "samples": [
+       {
+        "f": 184,
+        "refund": 1.8992,
+        "st": 164.0896,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 161
+      },
+      "samples": [
+       {
+        "f": 184,
+        "refund": 5.944,
+        "st": 160.0448,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 166
+      },
+      "samples": [
+       {
+        "f": 184,
+        "refund": 5,
+        "st": 162,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 169
+      },
+      "samples": [
+       {
+        "f": 184,
+        "refund": 5,
+        "st": 162,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 172
+      },
+      "samples": [
+       {
+        "f": 184,
+        "refund": 5,
+        "st": 162,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 176
+      },
+      "samples": [
+       {
+        "f": 189,
+        "refund": 11,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 179
+      },
+      "samples": [
+       {
+        "f": 189,
+        "refund": 11,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 152
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 152,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 184,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 152,
+       "again": 159
+      },
+      "samples": [
+       {
+        "f": 186,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 158
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 158,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 158,
+       "again": 159
+      },
+      "samples": [
+       {
+        "f": 186,
+        "refund": 5,
+        "st": 162,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 145
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 145,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 186,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 145,
+       "again": 159
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 167
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 167,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 167,
+       "again": 159
+      },
+      "samples": [
+       {
+        "f": 184,
+        "refund": 3.9216,
+        "st": 162.0672,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 137
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 137,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 137,
+       "again": 159
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0.888,
+        "st": 165.1008,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 173
+      },
+      "samples": [
+       {
+        "f": 189,
+        "refund": 12,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "off": 2,
+    "winner": {
+     "one": true,
+     "at": 106,
+     "prowl": false,
+     "range": 57,
+     "start": 0,
+     "spendKey": "KeyU",
+     "spendAt": 173
+    },
+    "attempts": [
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0
+      },
+      "samples": [
+       {
+        "f": 189,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 141
+      },
+      "samples": [
+       {
+        "f": 184,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 184,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 153
+      },
+      "samples": [
+       {
+        "f": 184,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 157
+      },
+      "samples": [
+       {
+        "f": 184,
+        "refund": 2.9104,
+        "st": 163.0784,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 161
+      },
+      "samples": [
+       {
+        "f": 184,
+        "refund": 6.9552,
+        "st": 159.0336,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 166
+      },
+      "samples": [
+       {
+        "f": 184,
+        "refund": 5,
+        "st": 162,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 169
+      },
+      "samples": [
+       {
+        "f": 184,
+        "refund": 5,
+        "st": 162,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 172
+      },
+      "samples": [
+       {
+        "f": 189,
+        "refund": 11,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 176
+      },
+      "samples": [
+       {
+        "f": 189,
+        "refund": 11,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 179
+      },
+      "samples": [
+       {
+        "f": 189,
+        "refund": 11,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 152
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 152,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 184,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 152,
+       "again": 159
+      },
+      "samples": [
+       {
+        "f": 186,
+        "refund": 0,
+        "st": 166.0448,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 158
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 158,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 158,
+       "again": 159
+      },
+      "samples": [
+       {
+        "f": 186,
+        "refund": 5,
+        "st": 162,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 145
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 145,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 186,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 145,
+       "again": 159
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 167
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 167,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 167,
+       "again": 159
+      },
+      "samples": [
+       {
+        "f": 184,
+        "refund": 4.9328,
+        "st": 161.056,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 137
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 137,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 137,
+       "again": 159
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 1.8992,
+        "st": 164.0896,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 113,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 173
+      },
+      "samples": [
+       {
+        "f": 189,
+        "refund": 12,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "off": 3,
+    "winner": {
+     "one": true,
+     "at": 106,
+     "prowl": false,
+     "range": 57,
+     "start": 0,
+     "spendKey": "KeyU",
+     "spendAt": 173
+    },
+    "attempts": [
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0
+      },
+      "samples": [
+       {
+        "f": 190,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 141
+      },
+      "samples": [
+       {
+        "f": 185,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 185,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 153
+      },
+      "samples": [
+       {
+        "f": 185,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 157
+      },
+      "samples": [
+       {
+        "f": 185,
+        "refund": 2.9104,
+        "st": 163.0784,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 161
+      },
+      "samples": [
+       {
+        "f": 185,
+        "refund": 6.9552,
+        "st": 159.0336,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 166
+      },
+      "samples": [
+       {
+        "f": 185,
+        "refund": 5,
+        "st": 162,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 169
+      },
+      "samples": [
+       {
+        "f": 185,
+        "refund": 5,
+        "st": 162,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 172
+      },
+      "samples": [
+       {
+        "f": 190,
+        "refund": 11,
+        "st": 156,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 176
+      },
+      "samples": [
+       {
+        "f": 190,
+        "refund": 11,
+        "st": 156,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 179
+      },
+      "samples": [
+       {
+        "f": 190,
+        "refund": 11,
+        "st": 156,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 152
+      },
+      "samples": [
+       {
+        "f": 188,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 152,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 185,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 152,
+       "again": 159
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0,
+        "st": 166.0448,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 158
+      },
+      "samples": [
+       {
+        "f": 188,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 158,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 188,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 158,
+       "again": 159
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 5,
+        "st": 162,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 145
+      },
+      "samples": [
+       {
+        "f": 188,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 145,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 2.8656,
+        "st": 163.1232,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 145,
+       "again": 159
+      },
+      "samples": [
+       {
+        "f": 188,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 167
+      },
+      "samples": [
+       {
+        "f": 188,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 167,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 188,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 167,
+       "again": 159
+      },
+      "samples": [
+       {
+        "f": 185,
+        "refund": 4.9328,
+        "st": 161.056,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 137
+      },
+      "samples": [
+       {
+        "f": 188,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 137,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 188,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 137,
+       "again": 159
+      },
+      "samples": [
+       {
+        "f": 188,
+        "refund": 1.8992,
+        "st": 164.0896,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 173
+      },
+      "samples": [
+       {
+        "f": 190,
+        "refund": 12,
+        "st": 153,
+        "cap": 167
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "off": 4,
+    "winner": {
+     "one": true,
+     "at": 106,
+     "prowl": false,
+     "range": 57,
+     "start": 0,
+     "spendKey": "KeyU",
+     "spendAt": 173
+    },
+    "attempts": [
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0
+      },
+      "samples": [
+       {
+        "f": 190,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 141
+      },
+      "samples": [
+       {
+        "f": 185,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 185,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 153
+      },
+      "samples": [
+       {
+        "f": 185,
+        "refund": 0,
+        "st": 166.112,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 157
+      },
+      "samples": [
+       {
+        "f": 185,
+        "refund": 3.9216,
+        "st": 162.0672,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 161
+      },
+      "samples": [
+       {
+        "f": 185,
+        "refund": 7.9664,
+        "st": 158.0224,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 166
+      },
+      "samples": [
+       {
+        "f": 185,
+        "refund": 5,
+        "st": 162,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 169
+      },
+      "samples": [
+       {
+        "f": 185,
+        "refund": 5,
+        "st": 162,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 172
+      },
+      "samples": [
+       {
+        "f": 190,
+        "refund": 11,
+        "st": 156,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 176
+      },
+      "samples": [
+       {
+        "f": 190,
+        "refund": 11,
+        "st": 156,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "again": 179
+      },
+      "samples": [
+       {
+        "f": 190,
+        "refund": 11,
+        "st": 156,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 152
+      },
+      "samples": [
+       {
+        "f": 188,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 152,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 185,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 152,
+       "again": 159
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0.9552,
+        "st": 165.0336,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 158
+      },
+      "samples": [
+       {
+        "f": 188,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 158,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0,
+        "st": 157.056,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 158,
+       "again": 159
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 5,
+        "st": 162,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 145
+      },
+      "samples": [
+       {
+        "f": 188,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 145,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 145,
+       "again": 159
+      },
+      "samples": [
+       {
+        "f": 188,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 167
+      },
+      "samples": [
+       {
+        "f": 188,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 167,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 187,
+        "refund": 0,
+        "st": 157.056,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 167,
+       "again": 159
+      },
+      "samples": [
+       {
+        "f": 185,
+        "refund": 5.944,
+        "st": 160.0448,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 137
+      },
+      "samples": [
+       {
+        "f": 188,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 137,
+       "again": 146
+      },
+      "samples": [
+       {
+        "f": 188,
+        "refund": 0,
+        "st": 167,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 137,
+       "again": 159
+      },
+      "samples": [
+       {
+        "f": 188,
+        "refund": 2.9104,
+        "st": 163.0784,
+        "cap": 167
+       }
+      ]
+     },
+     {
+      "first": 114,
+      "config": {
+       "one": true,
+       "at": 106,
+       "prowl": false,
+       "range": 57,
+       "start": 0,
+       "spendKey": "KeyU",
+       "spendAt": 173
+      },
+      "samples": [
+       {
+        "f": 190,
+        "refund": 12,
+        "st": 153,
+        "cap": 167
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "reliquary": [
+   {
+    "off": 0,
+    "winner": {
+     "start": 0,
+     "beat": 8,
+     "light": 3,
+     "range": 62,
+     "order": [
+      6,
+      1,
+      0,
+      2,
+      3,
+      4,
+      9
+     ],
+     "hitDelay": 0
+    },
+    "attempts": [
+     {
+      "first": 477,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 477,
+        "reset": "swordsman_free",
+        "heal": 0,
+        "hp": 595,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": 477,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 477,
+        "reset": "swordsman_free",
+        "heal": 0,
+        "hp": 595,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": 317,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 317,
+        "reset": "cinder_slash",
+        "heal": 0,
+        "hp": 595,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": 150,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 150,
+        "reset": "aux_coal_hook",
+        "heal": 0,
+        "hp": 698,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": 394,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 62,
+       "order": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 394,
+        "reset": "aux_coal_hook",
+        "heal": 0,
+        "hp": 718,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": 286,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 62,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 286,
+        "reset": "cinder_slash",
+        "heal": 82.29999999999995,
+        "hp": 738,
+        "max": 823
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "off": 1,
+    "winner": {
+     "start": 0,
+     "beat": 8,
+     "light": 3,
+     "range": 62,
+     "order": [
+      6,
+      1,
+      0,
+      2,
+      3,
+      4,
+      9
+     ],
+     "hitDelay": 0
+    },
+    "attempts": [
+     {
+      "first": 296,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 296,
+        "reset": "ashen_step",
+        "heal": 0,
+        "hp": 640,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": 296,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 296,
+        "reset": "ashen_step",
+        "heal": 0,
+        "hp": 640,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": 313,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 313,
+        "reset": "aux_heel_quake",
+        "heal": 0,
+        "hp": 823,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": 403,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 403,
+        "reset": "reed_wave",
+        "heal": 0,
+        "hp": 595,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": 147,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 147,
+        "reset": "aux_coal_hook",
+        "heal": 0,
+        "hp": 698,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": 395,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 62,
+       "order": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 395,
+        "reset": "aux_coal_hook",
+        "heal": 0,
+        "hp": 718,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": 287,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 62,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 287,
+        "reset": "cinder_slash",
+        "heal": 82.29999999999995,
+        "hp": 738,
+        "max": 823
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "off": 2,
+    "winner": {
+     "start": 0,
+     "beat": 8,
+     "light": 3,
+     "range": 62,
+     "order": [
+      6,
+      1,
+      0,
+      2,
+      3,
+      4,
+      9
+     ],
+     "hitDelay": 0
+    },
+    "attempts": [
+     {
+      "first": 267,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 267,
+        "reset": "cinder_slash",
+        "heal": 0,
+        "hp": 823,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": 332,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 332,
+        "reset": "ashen_step",
+        "heal": 0,
+        "hp": 823,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": 267,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 267,
+        "reset": "cinder_slash",
+        "heal": 0,
+        "hp": 823,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": 438,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 438,
+        "reset": "ashen_step",
+        "heal": 0,
+        "hp": 609,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": 151,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 151,
+        "reset": "aux_coal_hook",
+        "heal": 0,
+        "hp": 698,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": 396,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 62,
+       "order": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 396,
+        "reset": "aux_coal_hook",
+        "heal": 0,
+        "hp": 718,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": 288,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 62,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 288,
+        "reset": "cinder_slash",
+        "heal": 82.29999999999995,
+        "hp": 738,
+        "max": 823
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "off": 3,
+    "winner": {
+     "start": 0,
+     "beat": 12,
+     "light": 3,
+     "range": 62,
+     "order": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "hitDelay": 0
+    },
+    "attempts": [
+     {
+      "first": 331,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 331,
+        "reset": "ashen_step",
+        "heal": 0,
+        "hp": 823,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": 331,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 331,
+        "reset": "ashen_step",
+        "heal": 0,
+        "hp": 823,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": 268,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 268,
+        "reset": "cinder_slash",
+        "heal": 0,
+        "hp": 823,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": 439,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 439,
+        "reset": "ashen_step",
+        "heal": 0,
+        "hp": 609,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": 669,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 669,
+        "reset": "aux_coal_hook",
+        "heal": 82.29999999999995,
+        "hp": 654,
+        "max": 823
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "off": 4,
+    "winner": {
+     "start": 0,
+     "beat": 12,
+     "light": 3,
+     "range": 62,
+     "order": [
+      0,
+      1,
+      2,
+      3,
+      6
+     ],
+     "hitDelay": 0
+    },
+    "attempts": [
+     {
+      "first": 282,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 282,
+        "reset": "ashen_step",
+        "heal": 0,
+        "hp": 823,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": 282,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 282,
+        "reset": "ashen_step",
+        "heal": 0,
+        "hp": 823,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": 269,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 269,
+        "reset": "cinder_slash",
+        "heal": 0,
+        "hp": 823,
+        "max": 823
+       }
+      ]
+     },
+     {
+      "first": 332,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 62,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 332,
+        "reset": "cinder_slash",
+        "heal": 82.29999999999995,
+        "hp": 738,
+        "max": 823
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "breaker": [
+   {
+    "off": 0,
+    "winner": {
+     "start": 0,
+     "beat": 15,
+     "light": 3,
+     "range": 100,
+     "order": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "hitDelay": 150
+    },
+    "attempts": [
+     {
+      "first": 650,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 668,
+        "echo": 88,
+        "base": 511,
+        "alive": false
+       }
+      ]
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": 650,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 668,
+        "echo": 88,
+        "base": 511,
+        "alive": false
+       }
+      ]
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": 649,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": 685,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": 622,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": 579,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": 626,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": 566,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": 669,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": 663,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": 663,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": 635,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": [
+       {
+        "f": 651,
+        "echo": 42,
+        "base": 169,
+        "alive": true
+       },
+       {
+        "f": 668,
+        "echo": 45,
+        "base": 181,
+        "alive": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "off": 1,
+    "winner": {
+     "start": 0,
+     "beat": 15,
+     "light": 3,
+     "range": 100,
+     "order": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "hitDelay": 150
+    },
+    "attempts": [
+     {
+      "first": 652,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 670,
+        "echo": 88,
+        "base": 511,
+        "alive": false
+       }
+      ]
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": 652,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 670,
+        "echo": 88,
+        "base": 511,
+        "alive": false
+       }
+      ]
+     },
+     {
+      "first": 494,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 512,
+        "echo": 15,
+        "base": 296,
+        "alive": false
+       }
+      ]
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": 649,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": 576,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": 620,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": 656,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": 622,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": 627,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": 567,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": 663,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": 664,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": 636,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": [
+       {
+        "f": 652,
+        "echo": 42,
+        "base": 169,
+        "alive": true
+       },
+       {
+        "f": 669,
+        "echo": 45,
+        "base": 181,
+        "alive": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "off": 2,
+    "winner": {
+     "start": 0,
+     "beat": 15,
+     "light": 3,
+     "range": 100,
+     "order": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "hitDelay": 150
+    },
+    "attempts": [
+     {
+      "first": 494,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": 494,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": 650,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": 576,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": 623,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": 562,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": 566,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": 665,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": 637,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": [
+       {
+        "f": 653,
+        "echo": 42,
+        "base": 169,
+        "alive": true
+       },
+       {
+        "f": 670,
+        "echo": 45,
+        "base": 181,
+        "alive": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "off": 3,
+    "winner": {
+     "start": 0,
+     "beat": 26,
+     "light": 3,
+     "range": 117,
+     "order": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "hitDelay": 269
+    },
+    "attempts": [
+     {
+      "first": 494,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": 494,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": 652,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": 559,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": 714,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": 666,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 75,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 92,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 117,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": 603,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 75,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 48
+      },
+      "samples": []
+     },
+     {
+      "first": 603,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 92,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 48
+      },
+      "samples": []
+     },
+     {
+      "first": 598,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 117,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 48
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 75,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 110
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 92,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 110
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 117,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 110
+      },
+      "samples": []
+     },
+     {
+      "first": 585,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 75,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 144
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 92,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 144
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 117,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 144
+      },
+      "samples": []
+     },
+     {
+      "first": 677,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 75,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 200
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 92,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 200
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 117,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 200
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 75,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 236
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 92,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 236
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 117,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 236
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 75,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 269
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 92,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 269
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 117,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 269
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 23,
+       "light": 3,
+       "range": 75,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 23,
+       "light": 3,
+       "range": 92,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 23,
+       "light": 3,
+       "range": 117,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 23,
+       "light": 3,
+       "range": 75,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 48
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 23,
+       "light": 3,
+       "range": 92,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 48
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 23,
+       "light": 3,
+       "range": 117,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 48
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 23,
+       "light": 3,
+       "range": 75,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 110
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 23,
+       "light": 3,
+       "range": 92,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 110
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 23,
+       "light": 3,
+       "range": 117,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 110
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 23,
+       "light": 3,
+       "range": 75,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 144
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 23,
+       "light": 3,
+       "range": 92,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 144
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 23,
+       "light": 3,
+       "range": 117,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 144
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 23,
+       "light": 3,
+       "range": 75,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 200
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 23,
+       "light": 3,
+       "range": 92,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 200
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 23,
+       "light": 3,
+       "range": 117,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 200
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 23,
+       "light": 3,
+       "range": 75,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 236
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 23,
+       "light": 3,
+       "range": 92,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 236
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 23,
+       "light": 3,
+       "range": 117,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 236
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 23,
+       "light": 3,
+       "range": 75,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 269
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 23,
+       "light": 3,
+       "range": 92,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 269
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 23,
+       "light": 3,
+       "range": 117,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 269
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 26,
+       "light": 3,
+       "range": 75,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 26,
+       "light": 3,
+       "range": 92,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 26,
+       "light": 3,
+       "range": 117,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 26,
+       "light": 3,
+       "range": 75,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 48
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 26,
+       "light": 3,
+       "range": 92,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 48
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 26,
+       "light": 3,
+       "range": 117,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 48
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 26,
+       "light": 3,
+       "range": 75,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 110
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 26,
+       "light": 3,
+       "range": 92,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 110
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 26,
+       "light": 3,
+       "range": 117,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 110
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 26,
+       "light": 3,
+       "range": 75,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 144
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 26,
+       "light": 3,
+       "range": 92,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 144
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 26,
+       "light": 3,
+       "range": 117,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 144
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 26,
+       "light": 3,
+       "range": 75,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 200
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 26,
+       "light": 3,
+       "range": 92,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 200
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 26,
+       "light": 3,
+       "range": 117,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 200
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 26,
+       "light": 3,
+       "range": 75,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 236
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 26,
+       "light": 3,
+       "range": 92,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 236
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 26,
+       "light": 3,
+       "range": 117,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 236
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 26,
+       "light": 3,
+       "range": 75,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 269
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 26,
+       "light": 3,
+       "range": 92,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 269
+      },
+      "samples": []
+     },
+     {
+      "first": 866,
+      "config": {
+       "start": 0,
+       "beat": 26,
+       "light": 3,
+       "range": 117,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 269
+      },
+      "samples": [
+       {
+        "f": 882,
+        "echo": 39,
+        "base": 157,
+        "alive": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "off": 4,
+    "winner": {
+     "start": 0,
+     "beat": 18,
+     "light": 3,
+     "range": 75,
+     "order": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "hitDelay": 48
+    },
+    "attempts": [
+     {
+      "first": 492,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 510,
+        "echo": 2,
+        "base": 314,
+        "alive": false
+       }
+      ]
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": 492,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": [
+       {
+        "f": 510,
+        "echo": 2,
+        "base": 314,
+        "alive": false
+       }
+      ]
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": 652,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": 578,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": 621,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": 588,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": 567,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 90
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": 714,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": 667,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 150
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 12,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 8,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        2,
+        0,
+        1,
+        6,
+        5,
+        7,
+        9
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        6,
+        1,
+        0,
+        2,
+        3,
+        4,
+        9
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        0,
+        1,
+        2,
+        3,
+        6
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 15,
+       "light": 3,
+       "range": 100,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 235
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 75,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 92,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": null,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 117,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 0
+      },
+      "samples": []
+     },
+     {
+      "first": 659,
+      "config": {
+       "start": 0,
+       "beat": 18,
+       "light": 3,
+       "range": 75,
+       "order": [
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "hitDelay": 48
+      },
+      "samples": [
+       {
+        "f": 675,
+        "echo": 37,
+        "base": 148,
+        "alive": true
+       },
+       {
+        "f": 708,
+        "echo": 29,
+        "base": 614,
+        "alive": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

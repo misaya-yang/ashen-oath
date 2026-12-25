@@ -1,0 +1,182 @@
+{
+  "kind": "sealed-candidate verification",
+  "methods": "All variants use actual native OfflineAudioContext, no system output. No modifications to runtime assets. The test-only export appends an export to the unchanged original bundle bytes to get its real Soundscape class; actual screenshot routes serve unmodified entry.",
+  "cases": [
+    {
+      "variant": "candidate",
+      "mode": "mix",
+      "seconds": 60,
+      "samplePeak": 0.6783873438835144,
+      "hash": "292cfeffc2abe54afa749f11879ce28bf7abf863c5ca4534c6e26119608d8822",
+      "decoded": {
+        "native": "suspended",
+        "virtual": "running",
+        "assetCount": 71,
+        "expectedSfx": 69,
+        "loadedSfx": 69,
+        "score": "playing"
+      },
+      "phase": [
+        [
+          1183,
+          19.716667,
+          true,
+          "return"
+        ],
+        [
+          3591,
+          59.85,
+          false,
+          null
+        ]
+      ],
+      "buffers": 267,
+      "oscillators": 367,
+      "cacheFallbacks": 0,
+      "bad": [],
+      "logs": []
+    },
+    {
+      "variant": "candidate",
+      "mode": "music",
+      "seconds": 60,
+      "samplePeak": 0.6815906167030334,
+      "hash": "200baaa169464baa0b88c755dfdf5cf3d4bfdcbcc5f140b042de81bd7af5f14a",
+      "decoded": {
+        "native": "suspended",
+        "virtual": "running",
+        "assetCount": 71,
+        "expectedSfx": 69,
+        "loadedSfx": 69,
+        "score": "playing"
+      },
+      "phase": [
+        [
+          1183,
+          19.716667,
+          true,
+          "return"
+        ],
+        [
+          3591,
+          59.85,
+          false,
+          null
+        ]
+      ],
+      "buffers": 74,
+      "oscillators": 0,
+      "cacheFallbacks": 0,
+      "bad": [],
+      "logs": []
+    },
+    {
+      "variant": "candidate",
+      "mode": "sfx",
+      "seconds": 60,
+      "samplePeak": 0.5337370038032532,
+      "hash": "fcbdd8f81115c1cd0545b51763ba792ea6f0116db54075a5e328b6cba741eb09",
+      "decoded": {
+        "native": "suspended",
+        "virtual": "running",
+        "assetCount": 69,
+        "expectedSfx": 69,
+        "loadedSfx": 69,
+        "score": "idle"
+      },
+      "phase": [
+        [
+          1183,
+          19.716667,
+          true,
+          "return"
+        ],
+        [
+          3591,
+          59.85,
+          false,
+          null
+        ]
+      ],
+      "buffers": 193,
+      "oscillators": 367,
+      "cacheFallbacks": 0,
+      "bad": [],
+      "logs": []
+    },
+    {
+      "variant": "candidate",
+      "mode": "score-demo",
+      "seconds": 10,
+      "samplePeak": 0.5773603320121765,
+      "hash": "16829d66574fbb6c13a87c968125b6591591f046048979963e8f2709516cc433",
+      "decoded": {
+        "native": "suspended",
+        "virtual": "running",
+        "assetCount": 70,
+        "expectedSfx": 69,
+        "loadedSfx": 69,
+        "score": "playing"
+      },
+      "phase": [],
+      "buffers": 5,
+      "oscillators": 0,
+      "cacheFallbacks": 0,
+      "bad": [],
+      "logs": []
+    },
+    {
+      "variant": "candidate",
+      "mode": "real browser-engage",
+      "served": "783fea577081b9e6c65f47b3c73adcca73190ced37efe73d01f83d84f9e9a5bd",
+      "shots": [
+        "engage-battle.png"
+      ],
+      "errors": [],
+      "bad": []
+    },
+    {
+      "variant": "candidate",
+      "mode": "real browser-phase",
+      "served": "783fea577081b9e6c65f47b3c73adcca73190ced37efe73d01f83d84f9e9a5bd",
+      "shots": [
+        "phase-oath.png"
+      ],
+      "errors": [],
+      "bad": []
+    },
+    {
+      "variant": "candidate",
+      "mode": "real browser-combo",
+      "served": "783fea577081b9e6c65f47b3c73adcca73190ced37efe73d01f83d84f9e9a5bd",
+      "shots": [
+        "combo-battle.png"
+      ],
+      "errors": [],
+      "bad": []
+    }
+  ],
+  "baseline": "422b165d9e2d1023ffc4d56dbdc9ec5396b6df1de6ed7278e12f912ff1daddb5",
+  "candidate": "783fea577081b9e6c65f47b3c73adcca73190ced37efe73d01f83d84f9e9a5bd",
+  "sourceSHA": "72d9d2a38ec7ba9026c3cd3a532e6519981189a732fa6876a91d53f9bf6dd4ec",
+  "registered": {},
+  "external": [],
+  "sourceCopies": {
+    "baseline": {
+      "entry": "game-DMON2zuq.js",
+      "sha256": "422b165d9e2d1023ffc4d56dbdc9ec5396b6df1de6ed7278e12f912ff1daddb5",
+      "appendOnly": "export { V7 as EvidenceSoundscape };",
+      "probeHash": "3e8a38383126b5b3485a3c726f7e2d4d5e778cd0a0f811979fda98641ea2f229",
+      "bytesUnchanged": 1955154,
+      "registeredFootageAssets": 24
+    },
+    "candidate": {
+      "entry": "game-0KGQZq6_.js",
+      "sha256": "783fea577081b9e6c65f47b3c73adcca73190ced37efe73d01f83d84f9e9a5bd",
+      "appendOnly": "export { d9 as EvidenceSoundscape };",
+      "probeHash": "95b71ec58025546547c97a3ecf16e6b5442f50e1525b767d7bd96475cb2bf51b",
+      "bytesUnchanged": 1968490,
+      "registeredFootageAssets": 75
+    }
+  }
+}

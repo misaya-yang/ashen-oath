@@ -1,0 +1,2507 @@
+{
+ "slug": "before-paladin-follow-desktop",
+ "variant": "before",
+ "role": "paladin",
+ "mode": "follow",
+ "viewport": "desktop",
+ "expected": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+ "origin": "http://127.0.0.1:8100",
+ "fixture": "from-town/paladin.json",
+ "fixtureSHA": "3a8b7f3e0c3d749d360c55c0dbea555868076eb052c0173923812b634eba9392",
+ "initialSave": {
+  "level": 1,
+  "route": "dungeon",
+  "job": "paladin",
+  "rawSHA": "3a8b7f3e0c3d749d360c55c0dbea555868076eb052c0173923812b634eba9392"
+ },
+ "scene": "Dungeon",
+ "images": [
+  {
+   "name": "opportunity",
+   "file": "before-paladin-follow-desktop--opportunity.png",
+   "sha256": "76449cefd62c39864fd369392b22df615ec4311c8b71ccfcb36e9e5987f3b732",
+   "sample": {
+    "f": 88,
+    "t": 1.35,
+    "p": {
+     "x": 251.3891018944724,
+     "y": 445,
+     "z": 0,
+     "dir": 1,
+     "act": {
+      "id": "paladin_fall",
+      "t": 0.26666666666666666,
+      "phase": "active"
+     },
+     "hp": 235,
+     "mp": 0,
+     "st": 110,
+     "cd": {
+      "paladin_blessing": 4.866666666666671,
+      "paladin_fall": 4.533333333333335
+     },
+     "pose": "cast"
+    },
+    "active": [],
+    "remain": null,
+    "dir": null,
+    "receipt": null,
+    "dom": {
+     "btn": [],
+     "hull": []
+    },
+    "view": [
+     1280,
+     720,
+     1280
+    ],
+    "canvas": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "touchHandle": null,
+    "allSkillBounds": [
+     [
+      "paladin_free",
+      [
+       367.45,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "paladin_rise",
+      [
+       435.45,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "paladin_flame",
+      [
+       503.45,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "paladin_vortex",
+      [
+       571.45,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "paladin_charge",
+      [
+       639.45,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "paladin_awakening",
+      [
+       711.45,
+       630.5,
+       58,
+       58
+      ]
+     ],
+     [
+      "paladin_fall",
+      [
+       786.45,
+       633,
+       54,
+       54
+      ]
+     ],
+     [
+      "paladin_cross",
+      [
+       846.45,
+       633,
+       54,
+       54
+      ]
+     ],
+     [
+      "paladin_blessing",
+      [
+       906.45,
+       633,
+       54,
+       54
+      ]
+     ],
+     [
+      "paladin_signature",
+      [
+       966.45,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ]
+    ],
+    "cluster": [],
+    "foot": null,
+    "enemies": 10
+   }
+  },
+  {
+   "name": "after-follow",
+   "file": "before-paladin-follow-desktop--after-follow.png",
+   "sha256": "b7b007521837d275d88e45c9b37aa52d06058f41c757b5a6fa58da57d3234d73",
+   "sample": {
+    "f": 96,
+    "t": 1.483333333333333,
+    "p": {
+     "x": 252.93074679975268,
+     "y": 445,
+     "z": 0,
+     "dir": 1,
+     "act": {
+      "id": "paladin_cross",
+      "t": 0.06666666666666667,
+      "phase": "startup"
+     },
+     "hp": 235,
+     "mp": 0,
+     "st": 99,
+     "cd": {
+      "paladin_blessing": 4.733333333333338,
+      "paladin_fall": 4.400000000000002,
+      "breath": 0.5833333333333331,
+      "paladin_cross": 5.933333333333334
+     },
+     "pose": "cast"
+    },
+    "active": [],
+    "remain": null,
+    "dir": null,
+    "receipt": null,
+    "dom": {
+     "btn": [],
+     "hull": []
+    },
+    "view": [
+     1280,
+     720,
+     1280
+    ],
+    "canvas": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "touchHandle": null,
+    "allSkillBounds": [
+     [
+      "paladin_free",
+      [
+       367.45,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "paladin_rise",
+      [
+       435.45,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "paladin_flame",
+      [
+       503.45,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "paladin_vortex",
+      [
+       571.45,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "paladin_charge",
+      [
+       639.45,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "paladin_awakening",
+      [
+       711.45,
+       630.5,
+       58,
+       58
+      ]
+     ],
+     [
+      "paladin_fall",
+      [
+       786.45,
+       633,
+       54,
+       54
+      ]
+     ],
+     [
+      "paladin_cross",
+      [
+       846.45,
+       633,
+       54,
+       54
+      ]
+     ],
+     [
+      "paladin_blessing",
+      [
+       906.45,
+       633,
+       54,
+       54
+      ]
+     ],
+     [
+      "paladin_signature",
+      [
+       966.45,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ]
+    ],
+    "cluster": [],
+    "foot": null,
+    "enemies": 10
+   }
+  },
+  {
+   "name": "skill-book",
+   "file": "before-paladin-follow-desktop--skill-book.png",
+   "sha256": "11504308357874afd33b7e19f57737f6ea23b0809040a1a355600dec72d10806",
+   "sample": {
+    "opened": true,
+    "role": "paladin",
+    "panels": [
+     {
+      "id": 1,
+      "kind": "skills"
+     }
+    ],
+    "dimensions": [
+     1280,
+     720,
+     1280
+    ],
+    "bounds": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "documentHeight": 720,
+    "actorRole": "paladin",
+    "headings": [
+     [
+      "职业招式",
+      [
+       40,
+       18.5,
+       172,
+       39
+      ]
+     ],
+     [
+      "惩戒圣骑",
+      [
+       42,
+       502.95,
+       398.8,
+       55.45
+      ]
+     ],
+     [
+      "普攻 · 6 段　/　传承 50 式",
+      [
+       42,
+       615.2,
+       398.8,
+       23
+      ]
+     ],
+     [
+      "举誓裂刃",
+      [
+       888.59,
+       241,
+       353.39,
+       37.75
+      ]
+     ]
+    ],
+    "controls": [
+     {
+      "t": "×",
+      "id": null,
+      "class": "icon-button",
+      "data": {},
+      "aria": "关闭面板",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1194,
+       15,
+       46,
+       46
+      ]
+     },
+     {
+      "t": "研习",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       486.39,
+       17,
+       36,
+       42
+      ]
+     },
+     {
+      "t": "连契与配装",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       548.39,
+       17.5,
+       90,
+       41
+      ]
+     },
+     {
+      "t": "基础",
+      "id": null,
+      "class": "selected",
+      "data": {},
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       80,
+       30,
+       41
+      ]
+     },
+     {
+      "t": "常驻",
+      "id": null,
+      "class": "",
+      "data": {
+       "quickPage": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       530.67,
+       80,
+       30,
+       41
+      ]
+     },
+     {
+      "t": "小招 33",
+      "id": null,
+      "class": "",
+      "data": {
+       "lessons": "true"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       584.55,
+       80,
+       50.56,
+       41
+      ]
+     },
+     {
+      "t": "本体进阶",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       658.97,
+       80,
+       60,
+       41
+      ]
+     },
+     {
+      "t": "觉醒",
+      "id": null,
+      "class": "",
+      "data": {
+       "awakenings": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       742.84,
+       80,
+       42.88,
+       41
+      ]
+     },
+     {
+      "t": "被动",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       809.59,
+       80,
+       30,
+       41
+      ]
+     },
+     {
+      "t": "举誓裂刃第 1 阶 ↑ ↑U",
+      "id": null,
+      "class": "selected",
+      "data": {
+       "art": "paladin_rise"
+      },
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       476.8,
+       136,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "燃誓裂波第 1 阶 → →I",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "paladin_flame"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       201,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "裁罪轮第 1 阶 ↓ →O",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "paladin_vortex"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       266,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "破令冲锋第 1 阶 ↓ ↓P",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "paladin_charge"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       331,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "天刑坠刃第 1 阶 ← ←1",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "paladin_fall"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       396,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "交焰裁线第 1 阶 → ↓2",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "paladin_cross"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       461,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "持烬圣祝第 1 阶 ← ↑3",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "paladin_blessing"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       526,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "升至第 2 阶 · 1 悟点",
+      "id": null,
+      "class": "primary small",
+      "data": {
+       "study": "paladin_rise"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       888.59,
+       466.75,
+       353.39,
+       44
+      ]
+     },
+     {
+      "t": "一",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "0"
+      },
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       888.59,
+       522.75,
+       39,
+       34
+      ]
+     },
+     {
+      "t": "二",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "1"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       937.59,
+       522.75,
+       39,
+       34
+      ]
+     },
+     {
+      "t": "三",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "2"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       986.59,
+       522.75,
+       39,
+       34
+      ]
+     },
+     {
+      "t": "四",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "3"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       1035.59,
+       522.75,
+       39,
+       34
+      ]
+     },
+     {
+      "t": "U 举誓裂刃",
+      "id": null,
+      "class": "",
+      "data": {
+       "bindSlot": "0"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       888.59,
+       588.75,
+       83.84,
+       52
+      ]
+     },
+     {
+      "t": "I 燃誓裂波",
+      "id": null,
+      "class": "",
+      "data": {
+       "bindSlot": "1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       978.44,
+       588.75,
+       83.86,
+       52
+      ]
+     },
+     {
+      "t": "O 裁罪轮",
+      "id": null,
+      "class": "",
+      "data": {
+       "bindSlot": "2"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1068.3,
+       588.75,
+       83.84,
+       52
+      ]
+     },
+     {
+      "t": "P 破令冲锋",
+      "id": null,
+      "class": "",
+      "data": {
+       "bindSlot": "3"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1158.14,
+       588.75,
+       83.84,
+       52
+      ]
+     },
+     {
+      "t": "↑ 回到研习",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1107.84,
+       746,
+       95.36,
+       42
+      ]
+     },
+     {
+      "t": "誓印三连裁炽印裁决末击挑空。伤害 +15%、破势 +14%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       76.8,
+       943.59,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "圣枪擒罪刺撞壁圣枪顶推更远。破势 +22%、暴击 +5%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       460.92,
+       943.59,
+       358.14,
+       66.5
+      ]
+     },
+     {
+      "t": "炽誓蓄势斩天罚反斩蓄力可移步。暴伤 +24%、伤害 +8%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       845.06,
+       943.59,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "逐光二段跃流光追跃可转向连跃三次。冷却 -7%、移速 +6%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       76.8,
+       1014.09,
+       358.13,
+       65.5
+      ]
+     },
+     {
+      "t": "燃誓裂波燃誓扩波扩大爆燃范围。暴击 +6%、冷却 -5%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       460.92,
+       1014.09,
+       358.14,
+       65.5
+      ]
+     },
+     {
+      "t": "持烬圣祝不灭誓旗誓旗扩大并持续八秒。伤害 +12%、移速 +5%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       845.06,
+       1014.09,
+       358.13,
+       65.5
+      ]
+     }
+    ],
+    "slots": [
+     "cinder_slash",
+     "sky_break",
+     "ashen_step",
+     "reed_wave",
+     null
+    ],
+    "workbench": 0,
+    "structure": {
+     "primary": [],
+     "secondary": [],
+     "awaken": [],
+     "trait": [],
+     "loop": [],
+     "schools": [],
+     "tier": []
+    },
+    "rows": [],
+    "text": "职业招式\n×\n研习\n连契与配装\n悟点 2\n誓阶 1　 /　贺兰\n惩戒圣骑\n\n「徽章折了。第十三声，我自己听。」\n\n普攻 · 6 段　/　传承 50 式\n\n燃锋 → 回戒 → 贯印 → 引烬 → 裁环 → 断禁\n\n基础\n常驻\n小招 33\n本体进阶\n觉醒\n被动\n举誓裂刃\n第 1 阶　↑ ↑\nU\n燃誓裂波\n第 1 阶　→ →\nI\n裁罪轮\n第 1 阶　↓ →\nO\n破令冲锋\n第 1 阶　↓ ↓\nP\n天刑坠刃\n第 1 阶　← ←\n1\n交焰裁线\n第 1 阶　→ ↓\n2\n持烬圣祝\n第 1 阶　← ↑\n3\n主动招式　/　第 1 阶\n举誓裂刃\n↑ ↑ + J　·　气力 11\n\n圣刃挑空，未近身时仍可用前方圣光接应；随后可将燃誓裂波接向空中。\n\n倍率\n154%\n破势\n0\n段数\n1\n冷却\n5.0 秒\n升至第 2 阶　·　1 悟点\n一\n二\n三\n四\nV 换页\n装配至\nU\n举誓裂刃\nI\n燃誓裂波\nO\n裁罪轮\nP\n破令冲锋\n惩戒圣骑　 /　贺兰\n↑ 回到研习\n\n誓阶 1 · 到 3 级可为两招编排连契，不消耗悟点。\n\n炉心印记\n已装配 0 / 0 · 誓阶 12 / 20 / 30 解锁\n誓印三连裁\n炽印裁决\n末击挑空。伤害 +15%、破势 +14%。\n圣枪擒罪刺\n撞壁圣枪\n顶推更远。破势 +22%、暴击 +5%。\n炽誓蓄势斩\n天罚反斩\n蓄力可移步。暴伤 +24%、伤害 +8%。\n逐光二段跃\n流光追跃\n可转向连跃三次。冷却 -7%、移速 +6%。\n燃誓裂波\n燃誓扩波\n扩大爆燃范围。暴击 +6%、冷却 -5%。\n持烬圣祝\n不灭誓旗\n誓旗扩大并持续八秒。伤害 +12%、移速 +5%。\n六段圣刃衔接，靠招架与终结技打出爆发。\n\n普攻 6 段　燃锋 → 回戒 → 贯印 → 引烬 → 裁环 → 断禁\n\n生命 ×1.08 · 攻击 ×1.01 · 移速 ×1 · 减伤 +5%\n\n轻点两次方向再按 J 手搓释放，伤害 +10%、消耗 -10%。"
+   }
+  }
+ ],
+ "checks": [],
+ "errors": [],
+ "net": [],
+ "external": [],
+ "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+ "originalSeconds": 0,
+ "initial": {
+  "f": 0,
+  "t": 0,
+  "p": {
+   "x": 176,
+   "y": 445,
+   "z": 0,
+   "dir": 1,
+   "act": null,
+   "hp": 238,
+   "mp": 0,
+   "st": 110,
+   "cd": {},
+   "pose": "idle"
+  },
+  "active": [],
+  "remain": null,
+  "dir": null,
+  "receipt": null,
+  "dom": {
+   "btn": [],
+   "hull": []
+  },
+  "view": [
+   1280,
+   720,
+   1280
+  ],
+  "canvas": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "stage": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "touchHandle": null,
+  "allSkillBounds": [
+   [
+    "paladin_free",
+    [
+     385.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "paladin_rise",
+    [
+     453.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "paladin_flame",
+    [
+     521.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "paladin_vortex",
+    [
+     589.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "paladin_charge",
+    [
+     657.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "paladin_awakening",
+    [
+     729.28,
+     630.5,
+     58,
+     58
+    ]
+   ],
+   [
+    "paladin_fall",
+    [
+     804.28,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ],
+   [
+    "paladin_cross",
+    [
+     852.39,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ],
+   [
+    "paladin_blessing",
+    [
+     900.5,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ],
+   [
+    "paladin_signature",
+    [
+     948.61,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ]
+  ],
+  "cluster": [],
+  "foot": null,
+  "enemies": 10
+ },
+ "renderer": {
+  "phaser": "4.2.1",
+  "type": 2,
+  "webgl": true,
+  "maxTextureSize": 8192,
+  "maxTextures": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "entrySettings": {
+  "reducedShake": false,
+  "reducedFlash": true,
+  "effects": true,
+  "muted": false
+ },
+ "plan": {
+  "file": "combat-tapes.json",
+  "offset": 0,
+  "readyAt": 82,
+  "fire": 91,
+  "predicted": [
+   91,
+   1.4166666666666665,
+   "cross-brand",
+   "paladin_cross",
+   "vault-1/mob0",
+   "旗印裁线"
+  ],
+  "physicalEdges": [
+   [
+    0,
+    [
+     "KeyD"
+    ]
+   ],
+   [
+    24,
+    [
+     "Digit3"
+    ]
+   ],
+   [
+    25,
+    []
+   ],
+   [
+    69,
+    [
+     "Digit1"
+    ]
+   ],
+   [
+    70,
+    []
+   ],
+   [
+    91,
+    [
+     "KeyD",
+     "Digit2"
+    ]
+   ],
+   [
+    92,
+    []
+   ]
+  ]
+ },
+ "modeSettings": {
+  "reducedShake": false,
+  "reducedFlash": true,
+  "effects": true,
+  "muted": false
+ },
+ "cues": {
+  "native": [
+   {
+    "id": 3,
+    "t": 0.41666666666666663,
+    "type": "action",
+    "phase": "start",
+    "kind": "cast",
+    "skill": "paladin_blessing",
+    "name": "持烬圣祝",
+    "detail": {
+     "startup": 0.18,
+     "active": 0.08,
+     "recovery": 0.16
+    },
+    "dir": 1
+   },
+   {
+    "id": 14,
+    "t": 1.0833333333333344,
+    "type": "action",
+    "phase": "start",
+    "kind": "cast",
+    "skill": "paladin_fall",
+    "name": "天刑坠刃",
+    "detail": {
+     "startup": 0.17,
+     "active": 0.1,
+     "recovery": 0.24
+    },
+    "dir": 1
+   },
+   {
+    "id": 22,
+    "t": 1.2833333333333337,
+    "type": "hit",
+    "skill": "paladin_fall",
+    "target": "vault-1/mob0",
+    "amount": 67,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 25,
+    "t": 1.2833333333333337,
+    "type": "hit",
+    "skill": "paladin_fall",
+    "target": "vault-1/reserve0-0",
+    "amount": 50,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 28,
+    "t": 1.2833333333333337,
+    "type": "hit",
+    "skill": "paladin_fall",
+    "target": "vault-1/reserve0-3",
+    "amount": 50,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 31,
+    "t": 1.2833333333333337,
+    "type": "hit",
+    "skill": "paladin_fall",
+    "target": "vault-1/reserve0-1",
+    "amount": 57,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-hound",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "flesh",
+     "counterHit": true,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 34,
+    "t": 1.2833333333333337,
+    "type": "hit",
+    "skill": "paladin_fall",
+    "target": "vault-1/reserve0-4",
+    "amount": 57,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-hound",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "flesh",
+     "counterHit": true,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 39,
+    "t": 1.4166666666666665,
+    "type": "action",
+    "phase": "start",
+    "kind": "cast",
+    "skill": "paladin_cross",
+    "name": "交焰裁线",
+    "detail": {
+     "startup": 0.23,
+     "active": 0.11,
+     "recovery": 0.18
+    },
+    "dir": 1
+   },
+   {
+    "id": 40,
+    "t": 1.4166666666666665,
+    "type": "action",
+    "phase": "class-link",
+    "kind": "cross-brand",
+    "skill": "paladin_cross",
+    "target": "vault-1/mob0",
+    "name": "旗印裁线",
+    "detail": {
+     "targetZ": 0
+    },
+    "dir": 1
+   }
+  ],
+  "timeline": [
+   {
+    "f": 0,
+    "t": 0,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 5,
+    "t": 0.08333333333333333,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 10,
+    "t": 0.16666666666666666,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 15,
+    "t": 0.24999999999999997,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 20,
+    "t": 0.3333333333333333,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 25,
+    "t": 0.41666666666666663,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 30,
+    "t": 0.49999999999999994,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 35,
+    "t": 0.5833333333333335,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 40,
+    "t": 0.6666666666666671,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 45,
+    "t": 0.7166666666666672,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 50,
+    "t": 0.7500000000000007,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 55,
+    "t": 0.8333333333333343,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 60,
+    "t": 0.9166666666666679,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 65,
+    "t": 1.0000000000000013,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 70,
+    "t": 1.0833333333333344,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 75,
+    "t": 1.1666666666666674,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 80,
+    "t": 1.2500000000000004,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 81,
+    "t": 1.266666666666667,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 82,
+    "t": 1.2833333333333337,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 83,
+    "t": 1.2833333333333337,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 84,
+    "t": 1.2833333333333337,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 85,
+    "t": 1.3000000000000003,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 86,
+    "t": 1.3166666666666669,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 87,
+    "t": 1.3333333333333335,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 88,
+    "t": 1.35,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 89,
+    "t": 1.3666666666666667,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 90,
+    "t": 1.3833333333333333,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 91,
+    "t": 1.4,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 92,
+    "t": 1.4166666666666665,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 93,
+    "t": 1.4333333333333331,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 94,
+    "t": 1.4499999999999997,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 95,
+    "t": 1.4666666666666663,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 96,
+    "t": 1.483333333333333,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 97,
+    "t": 1.4999999999999996,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 98,
+    "t": 1.5166666666666662,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 99,
+    "t": 1.5333333333333328,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 100,
+    "t": 1.5499999999999994,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 101,
+    "t": 1.566666666666666,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 102,
+    "t": 1.5833333333333326,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 103,
+    "t": 1.5999999999999992,
+    "ids": [],
+    "dom": [],
+    "line": []
+   }
+  ],
+  "ready": {
+   "f": 88,
+   "t": 1.35,
+   "p": {
+    "x": 251.3891018944724,
+    "y": 445,
+    "z": 0,
+    "dir": 1,
+    "act": {
+     "id": "paladin_fall",
+     "t": 0.26666666666666666,
+     "phase": "active"
+    },
+    "hp": 235,
+    "mp": 0,
+    "st": 110,
+    "cd": {
+     "paladin_blessing": 4.866666666666671,
+     "paladin_fall": 4.533333333333335
+    },
+    "pose": "cast"
+   },
+   "active": [],
+   "remain": null,
+   "dir": null,
+   "receipt": null,
+   "dom": {
+    "btn": [],
+    "hull": []
+   },
+   "view": [
+    1280,
+    720,
+    1280
+   ],
+   "canvas": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "stage": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "touchHandle": null,
+   "allSkillBounds": [
+    [
+     "paladin_free",
+     [
+      367.45,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "paladin_rise",
+     [
+      435.45,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "paladin_flame",
+     [
+      503.45,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "paladin_vortex",
+     [
+      571.45,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "paladin_charge",
+     [
+      639.45,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "paladin_awakening",
+     [
+      711.45,
+      630.5,
+      58,
+      58
+     ]
+    ],
+    [
+     "paladin_fall",
+     [
+      786.45,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "paladin_cross",
+     [
+      846.45,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "paladin_blessing",
+     [
+      906.45,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "paladin_signature",
+     [
+      966.45,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ]
+   ],
+   "cluster": [],
+   "foot": null,
+   "enemies": 10
+  },
+  "receipt": {
+   "f": 96,
+   "t": 1.483333333333333,
+   "p": {
+    "x": 252.93074679975268,
+    "y": 445,
+    "z": 0,
+    "dir": 1,
+    "act": {
+     "id": "paladin_cross",
+     "t": 0.06666666666666667,
+     "phase": "startup"
+    },
+    "hp": 235,
+    "mp": 0,
+    "st": 99,
+    "cd": {
+     "paladin_blessing": 4.733333333333338,
+     "paladin_fall": 4.400000000000002,
+     "breath": 0.5833333333333331,
+     "paladin_cross": 5.933333333333334
+    },
+    "pose": "cast"
+   },
+   "active": [],
+   "remain": null,
+   "dir": null,
+   "receipt": null,
+   "dom": {
+    "btn": [],
+    "hull": []
+   },
+   "view": [
+    1280,
+    720,
+    1280
+   ],
+   "canvas": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "stage": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "touchHandle": null,
+   "allSkillBounds": [
+    [
+     "paladin_free",
+     [
+      367.45,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "paladin_rise",
+     [
+      435.45,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "paladin_flame",
+     [
+      503.45,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "paladin_vortex",
+     [
+      571.45,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "paladin_charge",
+     [
+      639.45,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "paladin_awakening",
+     [
+      711.45,
+      630.5,
+      58,
+      58
+     ]
+    ],
+    [
+     "paladin_fall",
+     [
+      786.45,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "paladin_cross",
+     [
+      846.45,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "paladin_blessing",
+     [
+      906.45,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "paladin_signature",
+     [
+      966.45,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ]
+   ],
+   "cluster": [],
+   "foot": null,
+   "enemies": 10
+  },
+  "first": null,
+  "expired": null,
+  "payableFirst": null,
+  "unexpectedFrameJumps": []
+ },
+ "workshop": {
+  "entry": {
+   "opened": true,
+   "role": "paladin",
+   "panels": [
+    {
+     "id": 1,
+     "kind": "skills"
+    }
+   ],
+   "dimensions": [
+    1280,
+    720,
+    1280
+   ],
+   "bounds": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "documentHeight": 720,
+   "actorRole": "paladin",
+   "headings": [
+    [
+     "职业招式",
+     [
+      40,
+      18.5,
+      172,
+      39
+     ]
+    ],
+    [
+     "惩戒圣骑",
+     [
+      42,
+      502.95,
+      398.8,
+      55.45
+     ]
+    ],
+    [
+     "普攻 · 6 段　/　传承 50 式",
+     [
+      42,
+      615.2,
+      398.8,
+      23
+     ]
+    ],
+    [
+     "举誓裂刃",
+     [
+      888.59,
+      241,
+      353.39,
+      37.75
+     ]
+    ]
+   ],
+   "controls": [
+    {
+     "t": "×",
+     "id": null,
+     "class": "icon-button",
+     "data": {},
+     "aria": "关闭面板",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1194,
+      15,
+      46,
+      46
+     ]
+    },
+    {
+     "t": "研习",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      486.39,
+      17,
+      36,
+      42
+     ]
+    },
+    {
+     "t": "连契与配装",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      548.39,
+      17.5,
+      90,
+      41
+     ]
+    },
+    {
+     "t": "基础",
+     "id": null,
+     "class": "selected",
+     "data": {},
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      80,
+      30,
+      41
+     ]
+    },
+    {
+     "t": "常驻",
+     "id": null,
+     "class": "",
+     "data": {
+      "quickPage": "true"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      530.67,
+      80,
+      30,
+      41
+     ]
+    },
+    {
+     "t": "小招 33",
+     "id": null,
+     "class": "",
+     "data": {
+      "lessons": "true"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      584.55,
+      80,
+      50.56,
+      41
+     ]
+    },
+    {
+     "t": "本体进阶",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      658.97,
+      80,
+      60,
+      41
+     ]
+    },
+    {
+     "t": "觉醒",
+     "id": null,
+     "class": "",
+     "data": {
+      "awakenings": "true"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      742.84,
+      80,
+      42.88,
+      41
+     ]
+    },
+    {
+     "t": "被动",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      809.59,
+      80,
+      30,
+      41
+     ]
+    },
+    {
+     "t": "举誓裂刃第 1 阶 ↑ ↑U",
+     "id": null,
+     "class": "selected",
+     "data": {
+      "art": "paladin_rise"
+     },
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      476.8,
+      136,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "燃誓裂波第 1 阶 → →I",
+     "id": null,
+     "class": "",
+     "data": {
+      "art": "paladin_flame"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      201,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "裁罪轮第 1 阶 ↓ →O",
+     "id": null,
+     "class": "",
+     "data": {
+      "art": "paladin_vortex"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      266,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "破令冲锋第 1 阶 ↓ ↓P",
+     "id": null,
+     "class": "",
+     "data": {
+      "art": "paladin_charge"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      331,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "天刑坠刃第 1 阶 ← ←1",
+     "id": null,
+     "class": "",
+     "data": {
+      "art": "paladin_fall"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      396,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "交焰裁线第 1 阶 → ↓2",
+     "id": null,
+     "class": "",
+     "data": {
+      "art": "paladin_cross"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      461,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "持烬圣祝第 1 阶 ← ↑3",
+     "id": null,
+     "class": "",
+     "data": {
+      "art": "paladin_blessing"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      526,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "升至第 2 阶 · 1 悟点",
+     "id": null,
+     "class": "primary small",
+     "data": {
+      "study": "paladin_rise"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      888.59,
+      466.75,
+      353.39,
+      44
+     ]
+    },
+    {
+     "t": "一",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipPage": "0"
+     },
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      888.59,
+      522.75,
+      39,
+      34
+     ]
+    },
+    {
+     "t": "二",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipPage": "1"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      937.59,
+      522.75,
+      39,
+      34
+     ]
+    },
+    {
+     "t": "三",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipPage": "2"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      986.59,
+      522.75,
+      39,
+      34
+     ]
+    },
+    {
+     "t": "四",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipPage": "3"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      1035.59,
+      522.75,
+      39,
+      34
+     ]
+    },
+    {
+     "t": "U 举誓裂刃",
+     "id": null,
+     "class": "",
+     "data": {
+      "bindSlot": "0"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      888.59,
+      588.75,
+      83.84,
+      52
+     ]
+    },
+    {
+     "t": "I 燃誓裂波",
+     "id": null,
+     "class": "",
+     "data": {
+      "bindSlot": "1"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      978.44,
+      588.75,
+      83.86,
+      52
+     ]
+    },
+    {
+     "t": "O 裁罪轮",
+     "id": null,
+     "class": "",
+     "data": {
+      "bindSlot": "2"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1068.3,
+      588.75,
+      83.84,
+      52
+     ]
+    },
+    {
+     "t": "P 破令冲锋",
+     "id": null,
+     "class": "",
+     "data": {
+      "bindSlot": "3"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1158.14,
+      588.75,
+      83.84,
+      52
+     ]
+    },
+    {
+     "t": "↑ 回到研习",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1107.84,
+      746,
+      95.36,
+      42
+     ]
+    },
+    {
+     "t": "誓印三连裁炽印裁决末击挑空。伤害 +15%、破势 +14%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      76.8,
+      943.59,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "圣枪擒罪刺撞壁圣枪顶推更远。破势 +22%、暴击 +5%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      460.92,
+      943.59,
+      358.14,
+      66.5
+     ]
+    },
+    {
+     "t": "炽誓蓄势斩天罚反斩蓄力可移步。暴伤 +24%、伤害 +8%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      845.06,
+      943.59,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "逐光二段跃流光追跃可转向连跃三次。冷却 -7%、移速 +6%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      76.8,
+      1014.09,
+      358.13,
+      65.5
+     ]
+    },
+    {
+     "t": "燃誓裂波燃誓扩波扩大爆燃范围。暴击 +6%、冷却 -5%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      460.92,
+      1014.09,
+      358.14,
+      65.5
+     ]
+    },
+    {
+     "t": "持烬圣祝不灭誓旗誓旗扩大并持续八秒。伤害 +12%、移速 +5%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      845.06,
+      1014.09,
+      358.13,
+      65.5
+     ]
+    }
+   ],
+   "slots": [
+    "cinder_slash",
+    "sky_break",
+    "ashen_step",
+    "reed_wave",
+    null
+   ],
+   "workbench": 0,
+   "structure": {
+    "primary": [],
+    "secondary": [],
+    "awaken": [],
+    "trait": [],
+    "loop": [],
+    "schools": [],
+    "tier": []
+   },
+   "rows": [],
+   "text": "职业招式\n×\n研习\n连契与配装\n悟点 2\n誓阶 1　 /　贺兰\n惩戒圣骑\n\n「徽章折了。第十三声，我自己听。」\n\n普攻 · 6 段　/　传承 50 式\n\n燃锋 → 回戒 → 贯印 → 引烬 → 裁环 → 断禁\n\n基础\n常驻\n小招 33\n本体进阶\n觉醒\n被动\n举誓裂刃\n第 1 阶　↑ ↑\nU\n燃誓裂波\n第 1 阶　→ →\nI\n裁罪轮\n第 1 阶　↓ →\nO\n破令冲锋\n第 1 阶　↓ ↓\nP\n天刑坠刃\n第 1 阶　← ←\n1\n交焰裁线\n第 1 阶　→ ↓\n2\n持烬圣祝\n第 1 阶　← ↑\n3\n主动招式　/　第 1 阶\n举誓裂刃\n↑ ↑ + J　·　气力 11\n\n圣刃挑空，未近身时仍可用前方圣光接应；随后可将燃誓裂波接向空中。\n\n倍率\n154%\n破势\n0\n段数\n1\n冷却\n5.0 秒\n升至第 2 阶　·　1 悟点\n一\n二\n三\n四\nV 换页\n装配至\nU\n举誓裂刃\nI\n燃誓裂波\nO\n裁罪轮\nP\n破令冲锋\n惩戒圣骑　 /　贺兰\n↑ 回到研习\n\n誓阶 1 · 到 3 级可为两招编排连契，不消耗悟点。\n\n炉心印记\n已装配 0 / 0 · 誓阶 12 / 20 / 30 解锁\n誓印三连裁\n炽印裁决\n末击挑空。伤害 +15%、破势 +14%。\n圣枪擒罪刺\n撞壁圣枪\n顶推更远。破势 +22%、暴击 +5%。\n炽誓蓄势斩\n天罚反斩\n蓄力可移步。暴伤 +24%、伤害 +8%。\n逐光二段跃\n流光追跃\n可转向连跃三次。冷却 -7%、移速 +6%。\n燃誓裂波\n燃誓扩波\n扩大爆燃范围。暴击 +6%、冷却 -5%。\n持烬圣祝\n不灭誓旗\n誓旗扩大并持续八秒。伤害 +12%、移速 +5%。\n六段圣刃衔接，靠招架与终结技打出爆发。\n\n普攻 6 段　燃锋 → 回戒 → 贯印 → 引烬 → 裁环 → 断禁\n\n生命 ×1.08 · 攻击 ×1.01 · 移速 ×1 · 减伤 +5%\n\n轻点两次方向再按 J 手搓释放，伤害 +10%、消耗 -10%。"
+  }
+ }
+}

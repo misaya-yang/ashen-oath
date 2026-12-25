@@ -1,0 +1,798 @@
+{
+  "measurement": "1024-sample Hann / 256-hop stereo power, native 48kHz; a priori broad material bands, and upper three independently measured master peaks adjusted by actual pitch, +/- max(46.875 Hz, 6%). Matched registered starts on same physical route. Unlike acoustic tests, solo re-render music is not ducked and each bus is independently master-compressed. SFX contains all coincident game sounds; ratios are neither SNR of each individual sound nor perceptual thresholds. Final vs music-only power is not a stem decomposition.",
+  "groups": {
+    "danger-chime": {
+      "bandHz": [
+        500,
+        2000
+      ],
+      "windowMs": 160,
+      "n": 7,
+      "sfxOverMusicDb": {
+        "min": -2.139,
+        "q25": -1.121,
+        "median": 4.567,
+        "q75": 6.825,
+        "max": 16.99,
+        "greaterThanZeroDb": 4
+      },
+      "signatureDb": {
+        "min": 2.031,
+        "q25": 4.677,
+        "median": 7.988,
+        "q75": 11.487,
+        "max": 22.818,
+        "greaterThanZeroDb": 7
+      },
+      "finalOverMusicAtSignatureDb": {
+        "min": 2.806,
+        "q25": 4.898,
+        "median": 7.921,
+        "q75": 10.851,
+        "max": 22.041,
+        "greaterThanZeroDb": 7
+      },
+      "events": [
+        {
+          "frame": 227,
+          "file": "v6-danger-chime-1.ogg",
+          "rate": 0.977055,
+          "bands": -0.221,
+          "finalBands": 1.162,
+          "signature": 2.031,
+          "finalSignature": 2.806
+        },
+        {
+          "frame": 654,
+          "file": "v6-danger-chime-2.ogg",
+          "rate": 1.052263,
+          "bands": 4.594,
+          "finalBands": 4.59,
+          "signature": 10.002,
+          "finalSignature": 9.454
+        },
+        {
+          "frame": 937,
+          "file": "v6-danger-chime-3.ogg",
+          "rate": 0.954631,
+          "bands": -2.139,
+          "finalBands": 0.223,
+          "signature": 4.707,
+          "finalSignature": 4.985
+        },
+        {
+          "frame": 1557,
+          "file": "v6-danger-chime-1.ogg",
+          "rate": 0.940634,
+          "bands": 4.567,
+          "finalBands": 4.953,
+          "signature": 7.988,
+          "finalSignature": 7.921
+        },
+        {
+          "frame": 1979,
+          "file": "v6-danger-chime-2.ogg",
+          "rate": 0.946889,
+          "bands": 16.99,
+          "finalBands": 16.262,
+          "signature": 22.818,
+          "finalSignature": 22.041
+        },
+        {
+          "frame": 2535,
+          "file": "v6-danger-chime-3.ogg",
+          "rate": 0.987277,
+          "bands": -2.022,
+          "finalBands": 0.183,
+          "signature": 4.647,
+          "finalSignature": 4.811
+        },
+        {
+          "frame": 3391,
+          "file": "v6-danger-chime-2.ogg",
+          "rate": 1.054278,
+          "bands": 9.057,
+          "finalBands": 8.574,
+          "signature": 12.972,
+          "finalSignature": 12.248
+        }
+      ]
+    },
+    "shield-bash": {
+      "bandHz": [
+        50,
+        250
+      ],
+      "windowMs": 100,
+      "n": 58,
+      "sfxOverMusicDb": {
+        "min": -8.979,
+        "q25": -3.759,
+        "median": -1.708,
+        "q75": 0.086,
+        "max": 9.095,
+        "greaterThanZeroDb": 15
+      },
+      "signatureDb": {
+        "min": -8.923,
+        "q25": -4.948,
+        "median": -2.864,
+        "q75": -0.807,
+        "max": 7.835,
+        "greaterThanZeroDb": 7
+      },
+      "finalOverMusicAtSignatureDb": {
+        "min": -1.634,
+        "q25": 0.194,
+        "median": 0.752,
+        "q75": 1.718,
+        "max": 8.029,
+        "greaterThanZeroDb": 46
+      },
+      "events": [
+        {
+          "frame": 199,
+          "file": "v6-shield-bash-2.ogg",
+          "rate": 0.972365,
+          "bands": -8.979,
+          "finalBands": 0.334,
+          "signature": -8.923,
+          "finalSignature": 0.332
+        },
+        {
+          "frame": 227,
+          "file": "v6-shield-bash-1.ogg",
+          "rate": 1.017064,
+          "bands": -0.181,
+          "finalBands": -0.448,
+          "signature": -1.692,
+          "finalSignature": -1.187
+        },
+        {
+          "frame": 277,
+          "file": "v6-shield-bash-2.ogg",
+          "rate": 1.034507,
+          "bands": -6.362,
+          "finalBands": -0.035,
+          "signature": -5.389,
+          "finalSignature": 0.112
+        },
+        {
+          "frame": 366,
+          "file": "v6-shield-bash-3.ogg",
+          "rate": 1.117351,
+          "bands": 9.095,
+          "finalBands": 9.212,
+          "signature": 7.835,
+          "finalSignature": 8.029
+        },
+        {
+          "frame": 456,
+          "file": "v6-shield-bash-1.ogg",
+          "rate": 1.000751,
+          "bands": 2.162,
+          "finalBands": 3.726,
+          "signature": 1.704,
+          "finalSignature": 3.046
+        },
+        {
+          "frame": 545,
+          "file": "v6-shield-bash-2.ogg",
+          "rate": 1.0813,
+          "bands": -1.794,
+          "finalBands": 1.184,
+          "signature": -0.881,
+          "finalSignature": 1.655
+        },
+        {
+          "frame": 636,
+          "file": "v6-shield-bash-1.ogg",
+          "rate": 1.036419,
+          "bands": 0.167,
+          "finalBands": 2.308,
+          "signature": 2.09,
+          "finalSignature": 3.294
+        },
+        {
+          "frame": 695,
+          "file": "v6-shield-bash-2.ogg",
+          "rate": 0.978177,
+          "bands": -1.621,
+          "finalBands": 1.498,
+          "signature": -1.903,
+          "finalSignature": 1.097
+        },
+        {
+          "frame": 786,
+          "file": "v6-shield-bash-3.ogg",
+          "rate": 1.001252,
+          "bands": -2.527,
+          "finalBands": 0.236,
+          "signature": -2.802,
+          "finalSignature": -0.158
+        },
+        {
+          "frame": 815,
+          "file": "v6-shield-bash-2.ogg",
+          "rate": 1.107955,
+          "bands": -1.622,
+          "finalBands": -0.658,
+          "signature": -0.466,
+          "finalSignature": 0.264
+        },
+        {
+          "frame": 845,
+          "file": "v6-shield-bash-3.ogg",
+          "rate": 1.07015,
+          "bands": -0.39,
+          "finalBands": 0.882,
+          "signature": -0.119,
+          "finalSignature": 0.71
+        },
+        {
+          "frame": 906,
+          "file": "v6-shield-bash-1.ogg",
+          "rate": 1.015777,
+          "bands": -3.146,
+          "finalBands": 0.737,
+          "signature": -5.888,
+          "finalSignature": 0.224
+        },
+        {
+          "frame": 938,
+          "file": "v6-shield-bash-2.ogg",
+          "rate": 0.9834,
+          "bands": -4.872,
+          "finalBands": -1.908,
+          "signature": -3.99,
+          "finalSignature": -1.24
+        },
+        {
+          "frame": 1028,
+          "file": "v6-shield-bash-3.ogg",
+          "rate": 0.976348,
+          "bands": -0.58,
+          "finalBands": 2.31,
+          "signature": -0.235,
+          "finalSignature": 2.535
+        },
+        {
+          "frame": 1062,
+          "file": "v6-shield-bash-1.ogg",
+          "rate": 1.093967,
+          "bands": 0.139,
+          "finalBands": 2.512,
+          "signature": -0.612,
+          "finalSignature": 2.089
+        },
+        {
+          "frame": 1114,
+          "file": "v6-shield-bash-3.ogg",
+          "rate": 1.050067,
+          "bands": -0.849,
+          "finalBands": 1.611,
+          "signature": -2.025,
+          "finalSignature": 1.346
+        },
+        {
+          "frame": 1214,
+          "file": "v6-shield-bash-2.ogg",
+          "rate": 1.021926,
+          "bands": -1.512,
+          "finalBands": 1.841,
+          "signature": -2.835,
+          "finalSignature": 1.405
+        },
+        {
+          "frame": 1238,
+          "file": "v6-shield-bash-3.ogg",
+          "rate": 0.983741,
+          "bands": -2.141,
+          "finalBands": 1.131,
+          "signature": -3.75,
+          "finalSignature": 0.555
+        },
+        {
+          "frame": 1264,
+          "file": "v6-shield-bash-1.ogg",
+          "rate": 1.039789,
+          "bands": 0.621,
+          "finalBands": 2.802,
+          "signature": -0.296,
+          "finalSignature": 2.419
+        },
+        {
+          "frame": 1326,
+          "file": "v6-shield-bash-2.ogg",
+          "rate": 1.0062,
+          "bands": -5.277,
+          "finalBands": -0.214,
+          "signature": -5.285,
+          "finalSignature": -0.402
+        },
+        {
+          "frame": 1386,
+          "file": "v6-shield-bash-3.ogg",
+          "rate": 1.05639,
+          "bands": -5.244,
+          "finalBands": 0.701,
+          "signature": -6.374,
+          "finalSignature": 0.561
+        },
+        {
+          "frame": 1418,
+          "file": "v6-shield-bash-2.ogg",
+          "rate": 0.984338,
+          "bands": 2.321,
+          "finalBands": 3.28,
+          "signature": 0.547,
+          "finalSignature": 1.834
+        },
+        {
+          "frame": 1511,
+          "file": "v6-shield-bash-3.ogg",
+          "rate": 1.069644,
+          "bands": -2.757,
+          "finalBands": 1.135,
+          "signature": -3.685,
+          "finalSignature": 0.858
+        },
+        {
+          "frame": 1547,
+          "file": "v6-shield-bash-1.ogg",
+          "rate": 1.142937,
+          "bands": 0.206,
+          "finalBands": 2.58,
+          "signature": -2.893,
+          "finalSignature": 0.263
+        },
+        {
+          "frame": 1595,
+          "file": "v6-shield-bash-2.ogg",
+          "rate": 1.044351,
+          "bands": -5.127,
+          "finalBands": -0.733,
+          "signature": -6.275,
+          "finalSignature": -0.455
+        },
+        {
+          "frame": 1656,
+          "file": "v6-shield-bash-1.ogg",
+          "rate": 1.0779,
+          "bands": 0.449,
+          "finalBands": 3.108,
+          "signature": -0.285,
+          "finalSignature": 2.886
+        },
+        {
+          "frame": 1745,
+          "file": "v6-shield-bash-3.ogg",
+          "rate": 1.006109,
+          "bands": 0.475,
+          "finalBands": 2.202,
+          "signature": -0.46,
+          "finalSignature": 1.981
+        },
+        {
+          "frame": 1807,
+          "file": "v6-shield-bash-1.ogg",
+          "rate": 1.002133,
+          "bands": -3.776,
+          "finalBands": -0.208,
+          "signature": -5.103,
+          "finalSignature": -0.098
+        },
+        {
+          "frame": 1839,
+          "file": "v6-shield-bash-3.ogg",
+          "rate": 1.021006,
+          "bands": -3.794,
+          "finalBands": 0.254,
+          "signature": -3.978,
+          "finalSignature": 0.289
+        },
+        {
+          "frame": 1929,
+          "file": "v6-shield-bash-1.ogg",
+          "rate": 1.080827,
+          "bands": -2.554,
+          "finalBands": 1.122,
+          "signature": -6.738,
+          "finalSignature": 0.591
+        },
+        {
+          "frame": 1961,
+          "file": "v6-shield-bash-2.ogg",
+          "rate": 1.019956,
+          "bands": 2.194,
+          "finalBands": 3.594,
+          "signature": 0.842,
+          "finalSignature": 2.326
+        },
+        {
+          "frame": 2018,
+          "file": "v6-shield-bash-3.ogg",
+          "rate": 0.94202,
+          "bands": -0.074,
+          "finalBands": 2.777,
+          "signature": -1.82,
+          "finalSignature": 1.555
+        },
+        {
+          "frame": 2077,
+          "file": "v6-shield-bash-2.ogg",
+          "rate": 1.07842,
+          "bands": -7.292,
+          "finalBands": 0.069,
+          "signature": -6.959,
+          "finalSignature": 0.048
+        },
+        {
+          "frame": 2144,
+          "file": "v6-shield-bash-3.ogg",
+          "rate": 1.020396,
+          "bands": -2.81,
+          "finalBands": 1.883,
+          "signature": -3.354,
+          "finalSignature": 1.739
+        },
+        {
+          "frame": 2256,
+          "file": "v6-shield-bash-2.ogg",
+          "rate": 1.033131,
+          "bands": 0.664,
+          "finalBands": 2.272,
+          "signature": 0.02,
+          "finalSignature": 2.189
+        },
+        {
+          "frame": 2285,
+          "file": "v6-shield-bash-3.ogg",
+          "rate": 1.128875,
+          "bands": -5.553,
+          "finalBands": 0.528,
+          "signature": -6.452,
+          "finalSignature": 0.184
+        },
+        {
+          "frame": 2345,
+          "file": "v6-shield-bash-1.ogg",
+          "rate": 1.052456,
+          "bands": 4.601,
+          "finalBands": 4.782,
+          "signature": 2.873,
+          "finalSignature": 4.447
+        },
+        {
+          "frame": 2438,
+          "file": "v6-shield-bash-3.ogg",
+          "rate": 1.057582,
+          "bands": -2.086,
+          "finalBands": 1.658,
+          "signature": -2.41,
+          "finalSignature": 1.454
+        },
+        {
+          "frame": 2497,
+          "file": "v6-shield-bash-2.ogg",
+          "rate": 1.03742,
+          "bands": -6.016,
+          "finalBands": 0.341,
+          "signature": -6.265,
+          "finalSignature": 0.334
+        },
+        {
+          "frame": 2617,
+          "file": "v6-shield-bash-1.ogg",
+          "rate": 1.056485,
+          "bands": 0.808,
+          "finalBands": 2.16,
+          "signature": -0.782,
+          "finalSignature": 1.653
+        },
+        {
+          "frame": 2649,
+          "file": "v6-shield-bash-2.ogg",
+          "rate": 1.066258,
+          "bands": -2.724,
+          "finalBands": 1.929,
+          "signature": -2.91,
+          "finalSignature": 1.744
+        },
+        {
+          "frame": 2685,
+          "file": "v6-shield-bash-1.ogg",
+          "rate": 1.072772,
+          "bands": -4.619,
+          "finalBands": 0.675,
+          "signature": -6.911,
+          "finalSignature": 0.536
+        },
+        {
+          "frame": 2857,
+          "file": "v6-shield-bash-3.ogg",
+          "rate": 1.107737,
+          "bands": -0.94,
+          "finalBands": 2.545,
+          "signature": -2.507,
+          "finalSignature": 1.78
+        },
+        {
+          "frame": 2895,
+          "file": "v6-shield-bash-2.ogg",
+          "rate": 1.139232,
+          "bands": -1.597,
+          "finalBands": 0.397,
+          "signature": -3.855,
+          "finalSignature": -0.665
+        },
+        {
+          "frame": 2917,
+          "file": "v6-shield-bash-3.ogg",
+          "rate": 1.147045,
+          "bands": -1.386,
+          "finalBands": 0.725,
+          "signature": -2.939,
+          "finalSignature": 0.369
+        },
+        {
+          "frame": 2948,
+          "file": "v6-shield-bash-1.ogg",
+          "rate": 1.13733,
+          "bands": -2.561,
+          "finalBands": 0.249,
+          "signature": -4.304,
+          "finalSignature": -0.531
+        },
+        {
+          "frame": 3035,
+          "file": "v6-shield-bash-2.ogg",
+          "rate": 1.037875,
+          "bands": -3.474,
+          "finalBands": 1.786,
+          "signature": -4.575,
+          "finalSignature": 1.074
+        },
+        {
+          "frame": 3067,
+          "file": "v6-shield-bash-3.ogg",
+          "rate": 1.114843,
+          "bands": -1.606,
+          "finalBands": 0.149,
+          "signature": -2.264,
+          "finalSignature": -0.133
+        },
+        {
+          "frame": 3126,
+          "file": "v6-shield-bash-1.ogg",
+          "rate": 1.002236,
+          "bands": -3.047,
+          "finalBands": 0.347,
+          "signature": -4.508,
+          "finalSignature": -0.1
+        },
+        {
+          "frame": 3158,
+          "file": "v6-shield-bash-3.ogg",
+          "rate": 0.995271,
+          "bands": 1.181,
+          "finalBands": 2.723,
+          "signature": -2.434,
+          "finalSignature": 1.094
+        },
+        {
+          "frame": 3216,
+          "file": "v6-shield-bash-1.ogg",
+          "rate": 0.966181,
+          "bands": -0.369,
+          "finalBands": 2.148,
+          "signature": -2.61,
+          "finalSignature": 1.048
+        },
+        {
+          "frame": 3248,
+          "file": "v6-shield-bash-3.ogg",
+          "rate": 1.047601,
+          "bands": -3.976,
+          "finalBands": 0.955,
+          "signature": -4.263,
+          "finalSignature": 0.794
+        },
+        {
+          "frame": 3335,
+          "file": "v6-shield-bash-1.ogg",
+          "rate": 1.1396,
+          "bands": -1.217,
+          "finalBands": 0.998,
+          "signature": -1.878,
+          "finalSignature": -0.065
+        },
+        {
+          "frame": 3379,
+          "file": "v6-shield-bash-3.ogg",
+          "rate": 0.951621,
+          "bands": -6.432,
+          "finalBands": 0.642,
+          "signature": -7.593,
+          "finalSignature": 0.685
+        },
+        {
+          "frame": 3403,
+          "file": "v6-shield-bash-1.ogg",
+          "rate": 1.011153,
+          "bands": -2.633,
+          "finalBands": -0.587,
+          "signature": -5.072,
+          "finalSignature": -1.634
+        },
+        {
+          "frame": 3430,
+          "file": "v6-shield-bash-2.ogg",
+          "rate": 1.032545,
+          "bands": -3.709,
+          "finalBands": 1.132,
+          "signature": -4.305,
+          "finalSignature": 1.145
+        },
+        {
+          "frame": 3486,
+          "file": "v6-shield-bash-1.ogg",
+          "rate": 1.0373,
+          "bands": -4.505,
+          "finalBands": 0.462,
+          "signature": -6.585,
+          "finalSignature": 0.401
+        },
+        {
+          "frame": 3547,
+          "file": "v6-shield-bash-2.ogg",
+          "rate": 0.944656,
+          "bands": 0.842,
+          "finalBands": 2.378,
+          "signature": -0.938,
+          "finalSignature": 1.094
+        }
+      ]
+    },
+    "boss-bell": {
+      "bandHz": [
+        80,
+        500
+      ],
+      "windowMs": 280,
+      "n": 1,
+      "sfxOverMusicDb": {
+        "min": -2.291,
+        "q25": -2.291,
+        "median": -2.291,
+        "q75": -2.291,
+        "max": -2.291,
+        "greaterThanZeroDb": 0
+      },
+      "signatureDb": {
+        "min": -0.395,
+        "q25": -0.395,
+        "median": -0.395,
+        "q75": -0.395,
+        "max": -0.395,
+        "greaterThanZeroDb": 0
+      },
+      "finalOverMusicAtSignatureDb": {
+        "min": 1.455,
+        "q25": 1.455,
+        "median": 1.455,
+        "q75": 1.455,
+        "max": 1.455,
+        "greaterThanZeroDb": 1
+      },
+      "events": [
+        {
+          "frame": 1138,
+          "file": "v6-boss-bell-3.ogg",
+          "rate": 0.962381,
+          "bands": -2.291,
+          "finalBands": 0.256,
+          "signature": -0.395,
+          "finalSignature": 1.455
+        }
+      ]
+    },
+    "parry-ring": {
+      "bandHz": [
+        600,
+        2200
+      ],
+      "windowMs": 180,
+      "n": 7,
+      "sfxOverMusicDb": {
+        "min": -2.079,
+        "q25": 3.753,
+        "median": 6.191,
+        "q75": 8.216,
+        "max": 17.578,
+        "greaterThanZeroDb": 6
+      },
+      "signatureDb": {
+        "min": 4.994,
+        "q25": 6.57,
+        "median": 10.838,
+        "q75": 17.198,
+        "max": 21.099,
+        "greaterThanZeroDb": 7
+      },
+      "finalOverMusicAtSignatureDb": {
+        "min": 5.005,
+        "q25": 6.579,
+        "median": 10.676,
+        "q75": 17.169,
+        "max": 20.861,
+        "greaterThanZeroDb": 7
+      },
+      "events": [
+        {
+          "frame": 298,
+          "file": "v6-parry-ring-3.ogg",
+          "rate": 1.056642,
+          "bands": 8.936,
+          "finalBands": 8.925,
+          "signature": 17.474,
+          "finalSignature": 17.331
+        },
+        {
+          "frame": 381,
+          "file": "v6-parry-ring-1.ogg",
+          "rate": 0.941471,
+          "bands": 17.578,
+          "finalBands": 17.352,
+          "signature": 21.099,
+          "finalSignature": 20.861
+        },
+        {
+          "frame": 475,
+          "file": "v6-parry-ring-2.ogg",
+          "rate": 0.957904,
+          "bands": -2.079,
+          "finalBands": -0.474,
+          "signature": 4.994,
+          "finalSignature": 5.005
+        },
+        {
+          "frame": 563,
+          "file": "v6-parry-ring-1.ogg",
+          "rate": 1.037677,
+          "bands": 3.894,
+          "finalBands": 4.188,
+          "signature": 6.044,
+          "finalSignature": 6.137
+        },
+        {
+          "frame": 719,
+          "file": "v6-parry-ring-2.ogg",
+          "rate": 0.954504,
+          "bands": 3.612,
+          "finalBands": 3.76,
+          "signature": 10.838,
+          "finalSignature": 10.676
+        },
+        {
+          "frame": 1684,
+          "file": "v6-parry-ring-3.ogg",
+          "rate": 0.968015,
+          "bands": 6.191,
+          "finalBands": 6.094,
+          "signature": 7.096,
+          "finalSignature": 7.02
+        },
+        {
+          "frame": 3567,
+          "file": "v6-parry-ring-1.ogg",
+          "rate": 1.011663,
+          "bands": 7.497,
+          "finalBands": 7.791,
+          "signature": 16.923,
+          "finalSignature": 17.008
+        }
+      ]
+    }
+  }
+}

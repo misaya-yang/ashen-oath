@@ -1,0 +1,1485 @@
+{
+  "note": "All frames are test-only, no personal save. No native frame-rate tests. Any first-tick frame rejected by the paint guard is preserved as negative QA, not a visual pass. Screenshots in this index are full untampered browser rasters. Device: local Air; browser backend: see per-session renderer, not Metal/native-driver benchmark.",
+  "sourceBuilds": {
+    "before": "40be7aac430c2b1b6904e086c572daae531dc071567faab83ac2be9f7eaa7e00",
+    "after": "f4b4d450b3869b8ab1e7a5825782bc372b372e4bf416f3b3cd54ae8cfe298ea0"
+  },
+  "sessions": [
+    {
+      "sourceLog": "after-guard-events.json",
+      "scene": "guard",
+      "game": {
+        "game": "/app/game-CBs8ca61.js",
+        "sha256": "f4b4d450b3869b8ab1e7a5825782bc372b372e4bf416f3b3cd54ae8cfe298ea0"
+      },
+      "imageCount": 9,
+      "errors": {},
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    {
+      "sourceLog": "after-guard-portrait-events.json",
+      "scene": "guard-portrait",
+      "game": {
+        "game": "/app/game-CBs8ca61.js",
+        "sha256": "f4b4d450b3869b8ab1e7a5825782bc372b372e4bf416f3b3cd54ae8cfe298ea0"
+      },
+      "imageCount": 9,
+      "errors": {},
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    {
+      "sourceLog": "after-guard-portrait-visible-events.json",
+      "scene": "guard-portrait",
+      "game": {
+        "game": "/app/game-CBs8ca61.js",
+        "sha256": "f4b4d450b3869b8ab1e7a5825782bc372b372e4bf416f3b3cd54ae8cfe298ea0"
+      },
+      "imageCount": 1,
+      "errors": {},
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    {
+      "sourceLog": "after-guard-visible-events.json",
+      "scene": "guard",
+      "game": {
+        "game": "/app/game-CBs8ca61.js",
+        "sha256": "f4b4d450b3869b8ab1e7a5825782bc372b372e4bf416f3b3cd54ae8cfe298ea0"
+      },
+      "imageCount": 1,
+      "errors": {},
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    {
+      "sourceLog": "after-marshal-events.json",
+      "scene": "marshal",
+      "game": {
+        "game": "/app/game-CBs8ca61.js",
+        "sha256": "f4b4d450b3869b8ab1e7a5825782bc372b372e4bf416f3b3cd54ae8cfe298ea0"
+      },
+      "imageCount": 7,
+      "errors": {},
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    {
+      "sourceLog": "after-marshal-grade-off-events.json",
+      "scene": "marshal-grade-off",
+      "game": {
+        "game": "/app/game-CBs8ca61.js",
+        "sha256": "f4b4d450b3869b8ab1e7a5825782bc372b372e4bf416f3b3cd54ae8cfe298ea0"
+      },
+      "imageCount": 1,
+      "errors": {},
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    {
+      "sourceLog": "after-marshal-grade-off-visible-events.json",
+      "scene": "marshal-grade-off",
+      "game": {
+        "game": "/app/game-CBs8ca61.js",
+        "sha256": "f4b4d450b3869b8ab1e7a5825782bc372b372e4bf416f3b3cd54ae8cfe298ea0"
+      },
+      "imageCount": 1,
+      "errors": {},
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    {
+      "sourceLog": "after-marshal-visible-events.json",
+      "scene": "marshal",
+      "game": {
+        "game": "/app/game-CBs8ca61.js",
+        "sha256": "f4b4d450b3869b8ab1e7a5825782bc372b372e4bf416f3b3cd54ae8cfe298ea0"
+      },
+      "imageCount": 1,
+      "errors": {},
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    {
+      "sourceLog": "after-portrait-events.json",
+      "scene": "portrait",
+      "game": {
+        "game": "/app/game-CBs8ca61.js",
+        "sha256": "f4b4d450b3869b8ab1e7a5825782bc372b372e4bf416f3b3cd54ae8cfe298ea0"
+      },
+      "imageCount": 7,
+      "errors": {},
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    {
+      "sourceLog": "after-portrait-visible-events.json",
+      "scene": "portrait",
+      "game": {
+        "game": "/app/game-CBs8ca61.js",
+        "sha256": "f4b4d450b3869b8ab1e7a5825782bc372b372e4bf416f3b3cd54ae8cfe298ea0"
+      },
+      "imageCount": 1,
+      "errors": {},
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    {
+      "sourceLog": "after-vault-events.json",
+      "scene": "vault",
+      "game": {
+        "game": "/app/game-CBs8ca61.js",
+        "sha256": "f4b4d450b3869b8ab1e7a5825782bc372b372e4bf416f3b3cd54ae8cfe298ea0"
+      },
+      "imageCount": 7,
+      "errors": {},
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    {
+      "sourceLog": "after-vault-grade-off-events.json",
+      "scene": "vault-grade-off",
+      "game": {
+        "game": "/app/game-CBs8ca61.js",
+        "sha256": "f4b4d450b3869b8ab1e7a5825782bc372b372e4bf416f3b3cd54ae8cfe298ea0"
+      },
+      "imageCount": 1,
+      "errors": {},
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    {
+      "sourceLog": "after-vault-grade-off-visible-events.json",
+      "scene": "vault-grade-off",
+      "game": {
+        "game": "/app/game-CBs8ca61.js",
+        "sha256": "f4b4d450b3869b8ab1e7a5825782bc372b372e4bf416f3b3cd54ae8cfe298ea0"
+      },
+      "imageCount": 1,
+      "errors": {},
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    {
+      "sourceLog": "after-vault-visible-events.json",
+      "scene": "vault",
+      "game": {
+        "game": "/app/game-CBs8ca61.js",
+        "sha256": "f4b4d450b3869b8ab1e7a5825782bc372b372e4bf416f3b3cd54ae8cfe298ea0"
+      },
+      "imageCount": 1,
+      "errors": {},
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    {
+      "sourceLog": "before-guard-events.json",
+      "scene": "guard",
+      "game": {
+        "game": "/app/game-ecG74T1x.js",
+        "sha256": "40be7aac430c2b1b6904e086c572daae531dc071567faab83ac2be9f7eaa7e00"
+      },
+      "imageCount": 9,
+      "errors": {},
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    {
+      "sourceLog": "before-guard-portrait-events.json",
+      "scene": "guard-portrait",
+      "game": {
+        "game": "/app/game-ecG74T1x.js",
+        "sha256": "40be7aac430c2b1b6904e086c572daae531dc071567faab83ac2be9f7eaa7e00"
+      },
+      "imageCount": 9,
+      "errors": {},
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    {
+      "sourceLog": "before-marshal-events.json",
+      "scene": "marshal",
+      "game": {
+        "game": "/app/game-ecG74T1x.js",
+        "sha256": "40be7aac430c2b1b6904e086c572daae531dc071567faab83ac2be9f7eaa7e00"
+      },
+      "imageCount": 7,
+      "errors": {},
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    {
+      "sourceLog": "before-portrait-events.json",
+      "scene": "portrait",
+      "game": {
+        "game": "/app/game-ecG74T1x.js",
+        "sha256": "40be7aac430c2b1b6904e086c572daae531dc071567faab83ac2be9f7eaa7e00"
+      },
+      "imageCount": 7,
+      "errors": {},
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    {
+      "sourceLog": "before-vault-events.json",
+      "scene": "vault",
+      "game": {
+        "game": "/app/game-ecG74T1x.js",
+        "sha256": "40be7aac430c2b1b6904e086c572daae531dc071567faab83ac2be9f7eaa7e00"
+      },
+      "imageCount": 7,
+      "errors": {},
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      }
+    }
+  ],
+  "screenshots": {
+    "after-guard-establish.png": {
+      "sha256": "c9c74c1950945235ab0375bb747062b06da8a76384feb344f5bde8620ff19b8c",
+      "storageBytes": 161965,
+      "timeS": 1.1666666666666674,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-guard-approach.png": {
+      "sha256": "7622490ce5539b9afca30ad7c4474cfde0e4dbec5b72add102716b1ff3f4ae5b",
+      "storageBytes": 1032635,
+      "timeS": 1.3166666666666669,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-guard-tell-early.png": {
+      "sha256": "d20a043093e58ec663abcc2d192dc04ee20295c39f4d2f17c694681ae491b02c",
+      "storageBytes": 1022866,
+      "timeS": 1.8499999999999983,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-guard-tell-mid.png": {
+      "sha256": "b520f01548a89b54d072edc9008db6192e4fdf27c45d35d509ee711867eb876d",
+      "storageBytes": 1017668,
+      "timeS": 2.249999999999997,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-guard-tell-late.png": {
+      "sha256": "cd0f33f11d1e253bb47c8e75acc2615158dbad09ca249e309ca119b547885f36",
+      "storageBytes": 1019353,
+      "timeS": 2.5666666666666624,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-guard-second-entry.png": {
+      "sha256": "fb418e7bd05ce914d3106862d52f7d9d47743cb9a7834abdd3bfa234749c361e",
+      "storageBytes": 1015989,
+      "timeS": 2.8999999999999946,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-guard-second-guard.png": {
+      "sha256": "474ac94cdcf1a80d2c368dae9d90ebbfa70888cf9977244c962d4445a5586ba9",
+      "storageBytes": 1015091,
+      "timeS": 2.9499999999999944,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-guard-actual-parry.png": {
+      "sha256": "42ad376db88ed275c0ee0ba614b501efe9357af4e32d7b089979f69a42dffce5",
+      "storageBytes": 1045083,
+      "timeS": 3.049999999999994,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-guard-riposte.png": {
+      "sha256": "07f8b4609ab0c590b78aa6d2e29027780f43c0195236f2c9f9055d6371f970d5",
+      "storageBytes": 1034820,
+      "timeS": 3.1316666666666593,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-guard-portrait-establish.png": {
+      "sha256": "21eea95edca16cec0c334106780e56aead48a7097ed25c1d5c321122ff44f96d",
+      "storageBytes": 130834,
+      "timeS": 1.1666666666666674,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 1,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "after-guard-portrait-approach.png": {
+      "sha256": "ce8e3c591cd98095d5c2aec1e4f799a7edf4fc5f5695bc02d229cd5232c42b2d",
+      "storageBytes": 302011,
+      "timeS": 1.3166666666666669,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 1,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "after-guard-portrait-tell-early.png": {
+      "sha256": "3057ffc25520ca0187c8d56a0519ba585a31141a48b41bb7ee6b5b7d101a2d0b",
+      "storageBytes": 297849,
+      "timeS": 1.8499999999999983,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "after-guard-portrait-tell-mid.png": {
+      "sha256": "dbc05beec588ea28a5698a4466eb945e284042b75cbae43e841573cfc9e19457",
+      "storageBytes": 295787,
+      "timeS": 2.249999999999997,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "after-guard-portrait-tell-late.png": {
+      "sha256": "a47950bf09d2774ec856f3b1d7ddeaecf712be59fae9524df593f3de73c883d4",
+      "storageBytes": 296357,
+      "timeS": 2.5666666666666624,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "after-guard-portrait-second-entry.png": {
+      "sha256": "252d08426b3a0da75a84a394c95231990b63ae63f8c2573da553fffea69afc0a",
+      "storageBytes": 295645,
+      "timeS": 2.8999999999999946,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "after-guard-portrait-second-guard.png": {
+      "sha256": "0011b075c46c72fd293fb0182d10ac1199ec7d26a4b83338aa1a4dc09946f665",
+      "storageBytes": 295300,
+      "timeS": 2.9499999999999944,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "after-guard-portrait-actual-parry.png": {
+      "sha256": "8f3e278cf15cc54d384c2e2e77052e7e114943469b645a50ff5b97a3a571a2dc",
+      "storageBytes": 304872,
+      "timeS": 3.049999999999994,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "after-guard-portrait-riposte.png": {
+      "sha256": "285fd22006b31c9479805fe93f76bc816669e6e0a4581062a2de368dd8b57927",
+      "storageBytes": 304031,
+      "timeS": 3.1316666666666593,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "after-guard-portrait-opening-visible.png": {
+      "sha256": "e12dabc5f232b41170ad63f781a6b0be8e835205413ab949099deb76f24d9ebf",
+      "storageBytes": 243093,
+      "timeS": 1.3000000000000003,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "after-guard-opening-visible.png": {
+      "sha256": "ee9948207523cc3b7f083af3aacece428fd3bcfed115888cc6810943197ad44f",
+      "storageBytes": 1034094,
+      "timeS": 1.3000000000000003,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-marshal-establish.png": {
+      "sha256": "be55df474ec52632bc5a8087b65a5bdd83fa325273e0cdce118b7de8e2167543",
+      "storageBytes": 1162083,
+      "timeS": 0,
+      "totalLiving": 3,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-marshal-tell-early.png": {
+      "sha256": "0160a91672e3a8ec4343ade6af1bb049e82313d1d2ba0d2497b3d6cb6ee85cc6",
+      "storageBytes": 1114358,
+      "timeS": 0.3333333333333333,
+      "totalLiving": 3,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-marshal-other-shape.png": {
+      "sha256": "61f4d999f643f0840aae1aa875eba0f5377724d99e98a7a4c27ebfd2673c95bd",
+      "storageBytes": 1119982,
+      "timeS": 0.44999999999999996,
+      "totalLiving": 3,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-marshal-approach.png": {
+      "sha256": "8ee6d4c1cf9f43292277617675ea43614bf31e20153ae1de0087d9c5d47fad50",
+      "storageBytes": 1124256,
+      "timeS": 0.5833333333333335,
+      "totalLiving": 3,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-marshal-tell-mid.png": {
+      "sha256": "f83209d7d1a3d5b4430677d1a0cfd6ed090786b093a01a4a730299d39133d24f",
+      "storageBytes": 1125197,
+      "timeS": 0.6500000000000004,
+      "totalLiving": 3,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-marshal-tell-late.png": {
+      "sha256": "098bbe8ecd2599d5ffe021b875cfae3736bf56161fe0740b33f8027b2ebcacc5",
+      "storageBytes": 1121641,
+      "timeS": 0.9500000000000013,
+      "totalLiving": 3,
+      "onCamera": 3,
+      "inVisibleAperture": 3,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-marshal-overlap.png": {
+      "sha256": "f545d1c706c15fccc8dfde772d78b90c879919f18713f7663edff70b19d934c5",
+      "storageBytes": 1156585,
+      "timeS": 1.6833333333333322,
+      "totalLiving": 3,
+      "onCamera": 3,
+      "inVisibleAperture": 3,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-marshal-grade-off-establish.png": {
+      "sha256": "8c0d78261fda0bc35fe991abec55e2da24cad3e781df77f67f014969739d4841",
+      "storageBytes": 179555,
+      "timeS": 0,
+      "totalLiving": 3,
+      "onCamera": 3,
+      "inVisibleAperture": 3,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-marshal-grade-off-opening-visible.png": {
+      "sha256": "3865acc35b8f474f5614e8917e0e7646c48908b44bb5364eda2f1674807d22ba",
+      "storageBytes": 1228181,
+      "timeS": 0.11666666666666665,
+      "totalLiving": 3,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-marshal-opening-visible.png": {
+      "sha256": "b0f18e343facce4f14ce51b0f3a4d99d3ff2013ba838ba4a0e3fc64e95cae08f",
+      "storageBytes": 1128581,
+      "timeS": 0.13333333333333333,
+      "totalLiving": 3,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-portrait-establish.png": {
+      "sha256": "64f4eee02b22e4e6fb60eb63b773a514aa1bd2ca2611307f59f5c31ef4a44488",
+      "storageBytes": 144915,
+      "timeS": 0,
+      "totalLiving": 3,
+      "onCamera": 3,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "after-portrait-tell-early.png": {
+      "sha256": "003990baa3a642900823293a22634d94eb680b6be379f4c03efbd6bd2c8c35ce",
+      "storageBytes": 326404,
+      "timeS": 0.31666666666666665,
+      "totalLiving": 3,
+      "onCamera": 2,
+      "inVisibleAperture": 1,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "after-portrait-other-shape.png": {
+      "sha256": "96bdb71c7379c7fe2f17d0c43b4894aec0dc4d64d50e7d1d54717734b61a2fac",
+      "storageBytes": 326042,
+      "timeS": 0.49999999999999994,
+      "totalLiving": 3,
+      "onCamera": 2,
+      "inVisibleAperture": 1,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "after-portrait-approach.png": {
+      "sha256": "7b9e9590704dcf108d584d56eeb1c7d6d1a2d625e5d01927eda7e586bccd8403",
+      "storageBytes": 325368,
+      "timeS": 0.5666666666666668,
+      "totalLiving": 3,
+      "onCamera": 2,
+      "inVisibleAperture": 1,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "after-portrait-tell-mid.png": {
+      "sha256": "85e6f7fe6c0686f64dc721b78ede53b3679fa412d6fc52e41d85e3f19b20bd7b",
+      "storageBytes": 324144,
+      "timeS": 0.7000000000000005,
+      "totalLiving": 3,
+      "onCamera": 2,
+      "inVisibleAperture": 1,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "after-portrait-tell-late.png": {
+      "sha256": "908ba3caeb220ead826f3037c2ab6b6dee38ba25dd3927b2bdc72b58c03ef500",
+      "storageBytes": 325504,
+      "timeS": 0.9500000000000013,
+      "totalLiving": 3,
+      "onCamera": 3,
+      "inVisibleAperture": 1,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "after-portrait-overlap.png": {
+      "sha256": "b680f1492b3fb308815369530991b1abab77502ed4a909e00242fb27410d06fe",
+      "storageBytes": 335706,
+      "timeS": 1.6666666666666656,
+      "totalLiving": 3,
+      "onCamera": 3,
+      "inVisibleAperture": 1,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "after-portrait-opening-visible.png": {
+      "sha256": "406a74935af3ecf99f6546559c5137dfa8d41258118e0038a012c758968b1e3d",
+      "storageBytes": 264265,
+      "timeS": 0.11666666666666665,
+      "totalLiving": 3,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "after-vault-establish.png": {
+      "sha256": "fb80cc85ddc5ca16640bab01bf0bba42fa057bec3861f78c92469c4ed852511a",
+      "storageBytes": 153086,
+      "timeS": 0,
+      "totalLiving": 10,
+      "onCamera": 10,
+      "inVisibleAperture": 10,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-vault-crowd.png": {
+      "sha256": "b55e6d34b17e48860752c9c8723df642dfda6a86bd16a2e4ec62774e591afb47",
+      "storageBytes": 1079054,
+      "timeS": 0.4333333333333333,
+      "totalLiving": 10,
+      "onCamera": 10,
+      "inVisibleAperture": 10,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-vault-before-impact.png": {
+      "sha256": "2fb40781cc950aa22ad63679e61e17cb9ee174b9ed990e96f24f4d8b1ff1571d",
+      "storageBytes": 1077530,
+      "timeS": 0.5666666666666668,
+      "totalLiving": 10,
+      "onCamera": 10,
+      "inVisibleAperture": 10,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-vault-impact.png": {
+      "sha256": "a2da307195c294099be7b9475c5f43a0cca86ed546d78fa22205238d1a5338a5",
+      "storageBytes": 1072211,
+      "timeS": 0.6000000000000002,
+      "totalLiving": 10,
+      "onCamera": 10,
+      "inVisibleAperture": 10,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-vault-airborne.png": {
+      "sha256": "e8a8fa9175b92e4eddae2c5600453252b0a98e1fe7b53ad075a9dc091391c9aa",
+      "storageBytes": 1074688,
+      "timeS": 0.850000000000001,
+      "totalLiving": 10,
+      "onCamera": 10,
+      "inVisibleAperture": 10,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-vault-warning.png": {
+      "sha256": "ac76c413d3c01c994368acb3114ae21a2c68897b4480920971311ec2c274f46f",
+      "storageBytes": 1063762,
+      "timeS": 1.483333333333333,
+      "totalLiving": 10,
+      "onCamera": 10,
+      "inVisibleAperture": 10,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-vault-multiple.png": {
+      "sha256": "12ca124e9a620051fcd01a93a54abd1281eb2ca6f3bbffe8d9b86c7ab93675c5",
+      "storageBytes": 1071101,
+      "timeS": 1.866666666666665,
+      "totalLiving": 9,
+      "onCamera": 9,
+      "inVisibleAperture": 9,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-vault-grade-off-establish.png": {
+      "sha256": "c72d4571a4476ff6081acdd777cf3fda682c09a8731a8c16b1ad9adb32b67976",
+      "storageBytes": 1181669,
+      "timeS": 0,
+      "totalLiving": 10,
+      "onCamera": 10,
+      "inVisibleAperture": 10,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-vault-grade-off-opening-visible.png": {
+      "sha256": "5a84e66c112ac79e6f6cf899e9c7e53c1f1da92545cf22d7e0196a26e0f5db32",
+      "storageBytes": 1161717,
+      "timeS": 0.13333333333333333,
+      "totalLiving": 10,
+      "onCamera": 10,
+      "inVisibleAperture": 10,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "after-vault-opening-visible.png": {
+      "sha256": "44aae40116e6c92eb736c56b703cd5d9d635fbb1ce15ddc9041b71f61f61bc70",
+      "storageBytes": 1086081,
+      "timeS": 0.13333333333333333,
+      "totalLiving": 10,
+      "onCamera": 10,
+      "inVisibleAperture": 10,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "before-guard-establish.png": {
+      "sha256": "1913a108d65a46da0a24936ec89b31a353482dec42ddd54acb59734ffb71805c",
+      "storageBytes": 1099571,
+      "timeS": 1.1666666666666674,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "before-guard-approach.png": {
+      "sha256": "08627cc9d82e7c45776c3df5a4a3af3c4c813d947f6cb65234da48fbd37842ed",
+      "storageBytes": 1078736,
+      "timeS": 1.3166666666666669,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "before-guard-tell-early.png": {
+      "sha256": "7feb8a8483c0e5db698f5793d978de21dde821c29eb3de28820a30daa2daf5bb",
+      "storageBytes": 1082008,
+      "timeS": 1.8499999999999983,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "before-guard-tell-mid.png": {
+      "sha256": "e47ff1f17b2141710ee5342ec9966cec2fc403c5d9a38f6e810b2184c8991df1",
+      "storageBytes": 1076738,
+      "timeS": 2.249999999999997,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "before-guard-tell-late.png": {
+      "sha256": "ce248e5f1e9b4b7c21e07dafd1a24faf5b36e6a385f25f1e57e2662e25035062",
+      "storageBytes": 1077696,
+      "timeS": 2.5666666666666624,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "before-guard-second-entry.png": {
+      "sha256": "520ef48184ebf1ea054a7c5212b507c216f968d8ff933064df821235f16c4f2c",
+      "storageBytes": 1074713,
+      "timeS": 2.8999999999999946,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "before-guard-second-guard.png": {
+      "sha256": "ced2c9c0e6127fa9196b307a393cd98f065636da03525ada47b7b9068ce92d22",
+      "storageBytes": 1074441,
+      "timeS": 2.9499999999999944,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "before-guard-actual-parry.png": {
+      "sha256": "8e244bd1c5a3eee37cbaf4eea604dcced3cef5d1cdeceb13b3cb90635a35c201",
+      "storageBytes": 1085743,
+      "timeS": 3.049999999999994,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "before-guard-riposte.png": {
+      "sha256": "e8c3f456a48eb75dc4a02f1324c272e255c1c496b07daecafd564f081628ec81",
+      "storageBytes": 1079523,
+      "timeS": 3.1316666666666593,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "before-guard-portrait-establish.png": {
+      "sha256": "bf86530921c6b19999563052d2b9fff35478b5e0ac0fa6e002fbf11fd92f74b6",
+      "storageBytes": 130827,
+      "timeS": 1.1666666666666674,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 1,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "before-guard-portrait-approach.png": {
+      "sha256": "40de9b923c9a718e5eec5d03ee17dee50a2ca48e88e802ab7edf9978de02bfda",
+      "storageBytes": 244699,
+      "timeS": 1.3166666666666669,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "before-guard-portrait-tell-early.png": {
+      "sha256": "ec34920f769ad9460c1d375325b842a85a2c12f7683b0536a3db2c7a0c84ea14",
+      "storageBytes": 315010,
+      "timeS": 1.8499999999999983,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "before-guard-portrait-tell-mid.png": {
+      "sha256": "9a555b99d51b93be5c390b7b21041cf6a66c52d671144b853a09d8f4cf517038",
+      "storageBytes": 313086,
+      "timeS": 2.249999999999997,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "before-guard-portrait-tell-late.png": {
+      "sha256": "5a5be2fc974c3172ebf8293c753310012ad1fd27931ad77b94f09054bd6eeeef",
+      "storageBytes": 313578,
+      "timeS": 2.5666666666666624,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "before-guard-portrait-second-entry.png": {
+      "sha256": "68ab8771cd23388135ddade65713eeb41b37795fdd1e9fb75bd5f6e49fe75276",
+      "storageBytes": 312586,
+      "timeS": 2.8999999999999946,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "before-guard-portrait-second-guard.png": {
+      "sha256": "dbff7c287efeaa639de87f82f3fb42dd8fcba636874151854c149ef2098f4d69",
+      "storageBytes": 312646,
+      "timeS": 2.9499999999999944,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "before-guard-portrait-actual-parry.png": {
+      "sha256": "236be4c704f3de3cce0aa14626bed7b584da700170c6c88737aa6686917b8f90",
+      "storageBytes": 316288,
+      "timeS": 3.049999999999994,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "before-guard-portrait-riposte.png": {
+      "sha256": "9017a86ca5ce3b24358bb7295c2f22a09638875855b167ff9c3ccf7b614a98b8",
+      "storageBytes": 316875,
+      "timeS": 3.1316666666666593,
+      "totalLiving": 2,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "before-marshal-establish.png": {
+      "sha256": "04bc1b477809d1fd61421ed2702d422518d09995692e657b70ba483cbaa3427e",
+      "storageBytes": 1247464,
+      "timeS": 0,
+      "totalLiving": 3,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "before-marshal-tell-early.png": {
+      "sha256": "4031456496ce2ffe0a8ef833a52e42fd5be490d2fcbc0617c48134192bb5dfa8",
+      "storageBytes": 1202766,
+      "timeS": 0.3333333333333333,
+      "totalLiving": 3,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "before-marshal-other-shape.png": {
+      "sha256": "17db0428e3772c599d08ae1e9162a6e4354ee6f26f16e8138bc192971c9b3126",
+      "storageBytes": 1206362,
+      "timeS": 0.44999999999999996,
+      "totalLiving": 3,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "before-marshal-approach.png": {
+      "sha256": "174b2f5b0a87ed108ce74b61272938f47fa735b73570ca1cb5ccefc14586e852",
+      "storageBytes": 1208769,
+      "timeS": 0.5833333333333335,
+      "totalLiving": 3,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "before-marshal-tell-mid.png": {
+      "sha256": "43828c4463510ba12a825a5062a1343559f5da17c99b464c28e53f2b953dfc8c",
+      "storageBytes": 1210259,
+      "timeS": 0.6500000000000004,
+      "totalLiving": 3,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "before-marshal-tell-late.png": {
+      "sha256": "21aa33f53aaef2ead381ebc38244744df3193e8a21853f572e9087f43c3d27f2",
+      "storageBytes": 1209206,
+      "timeS": 0.9500000000000013,
+      "totalLiving": 3,
+      "onCamera": 3,
+      "inVisibleAperture": 3,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "before-marshal-overlap.png": {
+      "sha256": "22bcfffcd4f34c3906b604228f0c84db53c0b84def659887814d3183a3b84d62",
+      "storageBytes": 1238862,
+      "timeS": 1.6833333333333322,
+      "totalLiving": 3,
+      "onCamera": 3,
+      "inVisibleAperture": 3,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "before-portrait-establish.png": {
+      "sha256": "ac9ab47ab0210a563572a0dc2653a34da406ad3315b0e80cf606bd557de104c5",
+      "storageBytes": 235162,
+      "timeS": 0,
+      "totalLiving": 3,
+      "onCamera": 2,
+      "inVisibleAperture": 2,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "before-portrait-tell-early.png": {
+      "sha256": "fcf43113dfe0b06ccd79e94c26219ff0f5f445d99ca921db35d513e88365e969",
+      "storageBytes": 346731,
+      "timeS": 0.3333333333333333,
+      "totalLiving": 3,
+      "onCamera": 2,
+      "inVisibleAperture": 1,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "before-portrait-other-shape.png": {
+      "sha256": "fb565550116072688d309c45bb2ca5291ba244019a527596fcd8f253d8c0dc94",
+      "storageBytes": 346743,
+      "timeS": 0.44999999999999996,
+      "totalLiving": 3,
+      "onCamera": 2,
+      "inVisibleAperture": 1,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "before-portrait-approach.png": {
+      "sha256": "c134e365702bf954325eca96690c7416489249f31e9131f3ff011d7381f199f5",
+      "storageBytes": 346254,
+      "timeS": 0.5833333333333335,
+      "totalLiving": 3,
+      "onCamera": 2,
+      "inVisibleAperture": 1,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "before-portrait-tell-mid.png": {
+      "sha256": "38e6bf3066c1d1fc01957504bc54416e915c15d0fc480ddabeb1f24884466977",
+      "storageBytes": 345610,
+      "timeS": 0.6500000000000004,
+      "totalLiving": 3,
+      "onCamera": 2,
+      "inVisibleAperture": 1,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "before-portrait-tell-late.png": {
+      "sha256": "44d7d1ac64ff12b078764403d7cc2d28081b098ae5ef4dd159f40494afbe5954",
+      "storageBytes": 346316,
+      "timeS": 0.9500000000000013,
+      "totalLiving": 3,
+      "onCamera": 3,
+      "inVisibleAperture": 1,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "before-portrait-overlap.png": {
+      "sha256": "168ba5de7e6cb6b75fa771c764f22177e4ad989a68f173c8b980e67921fab564",
+      "storageBytes": 353871,
+      "timeS": 1.6833333333333322,
+      "totalLiving": 3,
+      "onCamera": 3,
+      "inVisibleAperture": 1,
+      "muted": true,
+      "pixelDimensions": [
+        390,
+        844
+      ]
+    },
+    "before-vault-establish.png": {
+      "sha256": "57859ad312af1a27774d1f8833abb23863417b0703801f7e9da66a87f4954e84",
+      "storageBytes": 1179255,
+      "timeS": 0,
+      "totalLiving": 10,
+      "onCamera": 10,
+      "inVisibleAperture": 10,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "before-vault-crowd.png": {
+      "sha256": "d0976d3afe9d0f16a5c32c70b89cc607bc73409ec3307a6feb79ed3de0f9bfa8",
+      "storageBytes": 1148784,
+      "timeS": 0.44999999999999996,
+      "totalLiving": 10,
+      "onCamera": 10,
+      "inVisibleAperture": 10,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "before-vault-before-impact.png": {
+      "sha256": "66c505c18dd644a895fea854ef0d4b99f59cd5a29e116a6e5a3a42030510879a",
+      "storageBytes": 1146766,
+      "timeS": 0.5833333333333335,
+      "totalLiving": 10,
+      "onCamera": 10,
+      "inVisibleAperture": 10,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "before-vault-impact.png": {
+      "sha256": "b527661b5c7040718cbdacadaa173f3321b0a8e56552f18ba5f8a916bb3eda2d",
+      "storageBytes": 1140286,
+      "timeS": 0.6166666666666669,
+      "totalLiving": 10,
+      "onCamera": 10,
+      "inVisibleAperture": 10,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "before-vault-airborne.png": {
+      "sha256": "b4fe155482f4ba7f405bb0db5d93bca77ac67166a70bc906e863626f5e7b1e32",
+      "storageBytes": 1139015,
+      "timeS": 0.8666666666666677,
+      "totalLiving": 10,
+      "onCamera": 10,
+      "inVisibleAperture": 10,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "before-vault-warning.png": {
+      "sha256": "70b42eb8272a71c8d79f1b8a2275464bbe36845fca40ca27ac48afb189c1d00b",
+      "storageBytes": 1125835,
+      "timeS": 1.5166666666666662,
+      "totalLiving": 10,
+      "onCamera": 10,
+      "inVisibleAperture": 10,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    },
+    "before-vault-multiple.png": {
+      "sha256": "ab2ec1426226ed7e3192624384f37cebb88c8059e29488fa17a79405c516e138",
+      "storageBytes": 1147291,
+      "timeS": 1.866666666666665,
+      "totalLiving": 9,
+      "onCamera": 9,
+      "inVisibleAperture": 9,
+      "muted": true,
+      "pixelDimensions": [
+        1280,
+        720
+      ]
+    }
+  },
+  "imageBytes": 66195380
+}

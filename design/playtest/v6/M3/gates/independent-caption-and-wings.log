@@ -1,0 +1,9 @@
+
+ RUN  v5.1.2 /Users/yang/misaya_project/Ashen_Oath_2.1_Play
+
+
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+   Start at  09:35:08
+   Duration  490ms (tests 54%, transform 23%, import 22%, worker 1%)
+

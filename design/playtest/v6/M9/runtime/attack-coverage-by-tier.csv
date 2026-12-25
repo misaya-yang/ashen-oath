@@ -1,0 +1,19 @@
+roster,definitions,beats,withRealHit,noDirectHit,controlledSecondary
+chronicle boss,12,120,119,1,20
+elite,12,24,23,1,0
+elite reserve,5,10,10,0,0
+field variant boss,6,123,118,5,8
+field variant elite,55,110,108,2,0
+field variant ordinary,13,26,26,0,0
+night bounty,30,422,411,11,9
+night captain,12,172,164,8,4
+night elite,12,24,24,0,0
+night marshal,6,99,94,5,8
+ordinary,29,52,49,3,0
+returnee boss,6,33,33,0,2
+returning story boss,6,134,119,15,20
+specialist,6,8,7,1,0
+story boss,6,134,119,15,20
+summoned,1,1,1,0,0
+vault boss,3,51,40,11,8
+vault elite,7,8,7,1,0

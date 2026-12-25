@@ -1,0 +1,2200 @@
+[
+  {
+    "file": "tests/v2/ashen-bailiff-beam.test.ts",
+    "fullName": "朱封审室 · 真实销名线的近身尾部和亮起一拍 同一个真冷档、两次绕章：旧尾外仍实际挨24，用绘制凸区域区分真可躲边",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "旧冷档在第 140、470 帧另有真伤令人物在梁命中帧无敌；隔离相同真梁测后侧 −17/-23、侧边和激活绘制的分界。助力轮廓按设置启用，前摇不能当成伤害。 对应见证：同一个真冷档、两次绕章：旧尾外仍实际挨24，用绘制凸区域区分真可躲边。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-bailiff-beam.test.ts",
+        "fullName": "朱封审室 · 真实销名线的近身尾部和亮起一拍 同一个真冷档、两次绕章：旧尾外仍实际挨24，用绘制凸区域区分真可躲边",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-bailiff-beam.test.ts",
+    "fullName": "朱封审室 · 真实销名线的近身尾部和亮起一拍 真实最后前摇不能画已放起的亮枪，真打所在拍仍绘梁；保持回血、伤害和出招均未新设",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "旧冷档在第 140、470 帧另有真伤令人物在梁命中帧无敌；隔离相同真梁测后侧 −17/-23、侧边和激活绘制的分界。助力轮廓按设置启用，前摇不能当成伤害。 对应见证：真实最后前摇不能画已放起的亮枪，真打所在拍仍绘梁；保持回血、伤害和出招均未新设。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-bailiff-beam.test.ts",
+        "fullName": "朱封审室 · 真实销名线的近身尾部和亮起一拍 真实最后前摇不能画已放起的亮枪，真打所在拍仍绘梁；保持回血、伤害和出招均未新设",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-bell-audible.test.ts",
+    "fullName": "同一前摇中多按一次火珠提早打崩架势：未敲的钟绝不预播，敲过的外钟不因稍晚打崩而消失",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "同一真实钟室的钟绳、外内拍、读对/安全错判/静音；原火珠台本已不破韧，改用相同存档、同前缀的受控真破韧，验证早破/外拍后破不再合成未敲钟声。 对应见证：同一前摇受控实击打崩架势：未敲的钟绝不预播，敲过的外钟不因稍晚打崩而消失。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-bell-audible.test.ts",
+        "fullName": "同一前摇受控实击打崩架势：未敲的钟绝不预播，敲过的外钟不因稍晚打崩而消失",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-bell-scythe-triplet.test.ts",
+    "fullName": "三镰各有真接触和收镰再举；站满仍吃旧伤，早格能中且不虚画后续挥",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "旧首次存档在新招序下无法保证三镰。隔离原生三击，检查近身命中、收镰空档、错时回入、提前格挡中止及收势追击。 对应见证：三镰各有真接触和收镰再举；站满仍吃旧伤，早格能中且不虚画后续挥。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-bell-scythe-triplet.test.ts",
+        "fullName": "三镰各有真接触和收镰再举；站满仍吃旧伤，早格能中且不虚画后续挥",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-bell-scythe-triplet.test.ts",
+    "fullName": "同一真前缀：收镰中窄进出无伤，三拍空完可追刀，跨进真正后刃仍吃伤",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "旧首次存档在新招序下无法保证三镰。隔离原生三击，检查近身命中、收镰空档、错时回入、提前格挡中止及收势追击。 对应见证：同一真前缀：收镰中窄进出无伤，三拍空完可追刀，跨进真正后刃仍吃伤。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-bell-scythe-triplet.test.ts",
+        "fullName": "同一真前缀：收镰中窄进出无伤，三拍空完可追刀，跨进真正后刃仍吃伤",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-censer-pulse-audio.test.ts",
+    "fullName": "墓市提灯祷告：先在司祭手里响链，真落炉才在锁点响，上一拍亮起的地印不先炸",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "增加后备波次后旧攻略录像中司祭在第172帧才锁定。用原首次职业装、真祭司与原招、真实付费双向雷梭；比较链声、锁地、落炉/失手/打断、声像/侧链及静音。 对应见证：墓市提灯祷告：先在司祭手里响链，真落炉才在锁点响，上一拍亮起的地印不先炸。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-censer-pulse-audio.test.ts",
+        "fullName": "墓市提灯祷告：先在司祭手里响链，真落炉才在锁点响，上一拍亮起的地印不先炸",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-censer-pulse-audio.test.ts",
+    "fullName": "同档同价雷梭只换出手方向：真拦断保留早链声，无地印脉冲、落炉或受伤；降低效果不漏声",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "增加后备波次后旧攻略录像中司祭在第172帧才锁定。用原首次职业装、真祭司与原招、真实付费双向雷梭；比较链声、锁地、落炉/失手/打断、声像/侧链及静音。 对应见证：同档同价雷梭只换出手方向：真拦断保留早链声，无地印脉冲、落炉或受伤；降低效果不漏声。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-censer-pulse-audio.test.ts",
+        "fullName": "同档同价雷梭只换出手方向：真拦断保留早链声，无地印脉冲、落炉或受伤；降低效果不漏声",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-choir-board-audio.test.ts",
+    "fullName": "二章无字唱席 · 告解板冲锋能从反向蛾扑里听出来 同一锁线被真倒炉拦在前摇，只有准备声；关闭友效不影响它，静音则两种路线都保持沉默",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "旧首次读档仍测真正迎面/走出和反向蛾；倒炉使用受控边界，由真贯步击杀后的尸体位移与真盾前沿相交/纵深走空决定只播起势或继续放音。 对应见证：同一锁线被真倒炉拦在前摇，只有准备声；关闭友效不影响它，静音则两种路线都保持沉默。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-choir-board-audio.test.ts",
+        "fullName": "二章无字唱席 · 告解板冲锋能从反向蛾扑里听出来 同一锁线被真倒炉拦在前摇，只有准备声；关闭友效不影响它，静音则两种路线都保持沉默",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-choir-lane.test.ts",
+    "fullName": "告解板只在它实际画出的冲线内命中 同样一记冲锋：正常站在红线内仍中原伤，迈过端头再回身可兑现落空",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：同样一记冲锋：正常站在红线内仍中原伤，迈过端头再回身可兑现落空。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-choir-lane.test.ts",
+        "fullName": "告解板只在它实际画出的冲线内命中 同样一记冲锋：正常站在红线内仍中原伤，迈过端头再回身可兑现落空",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-cinderbow-prep.test.ts",
+    "fullName": "首炭窑弓的实际木臂和已绷弦接管在屏内的打弓提醒；截掉就没有，箭与伤害仍真",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：首炭窑弓的实际木臂和已绷弦接管在屏内的打弓提醒；截掉就没有，箭与伤害仍真。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-cinderbow-prep.test.ts",
+        "fullName": "首炭窑弓的实际木臂和已绷弦接管在屏内的打弓提醒；截掉就没有，箭与伤害仍真",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-first-hound-guard-reply.test.ts",
+    "fullName": "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 鲜按无方向可接同一只 {}",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：鲜按无方向可接同一只 {}。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-first-hound-guard-reply.test.ts",
+        "fullName": "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 鲜按无方向可接同一只 {}",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-first-hound-guard-reply.test.ts",
+    "fullName": "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 鲜按无方向可接同一只 {\"mirror\":true}",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：鲜按无方向可接同一只 {\"mirror\":true}。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-first-hound-guard-reply.test.ts",
+        "fullName": "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 鲜按无方向可接同一只 {\"mirror\":true}",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-first-hound-guard-reply.test.ts",
+    "fullName": "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 鲜按无方向可接同一只 {\"dx\":-48}",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：鲜按无方向可接同一只 {\"dx\":-48}。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-first-hound-guard-reply.test.ts",
+        "fullName": "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 鲜按无方向可接同一只 {\"dx\":-48}",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-first-hound-guard-reply.test.ts",
+    "fullName": "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 鲜按无方向可接同一只 {\"delay\":18}",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：鲜按无方向可接同一只 {\"delay\":18}。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-first-hound-guard-reply.test.ts",
+        "fullName": "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 鲜按无方向可接同一只 {\"delay\":18}",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-first-hound-guard-reply.test.ts",
+    "fullName": "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 本来正脸和主动转回来不变",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：本来正脸和主动转回来不变。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-first-hound-guard-reply.test.ts",
+        "fullName": "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 本来正脸和主动转回来不变",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-first-pair-readable-handoff.test.ts",
+    "fullName": "标准首房：正面真斩与背后的真咬分开起势；不加地红框，不把两种真威胁删掉",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：标准首房：正面真斩与背后的真咬分开起势；不加地红框，不把两种真威胁删掉。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-first-pair-readable-handoff.test.ts",
+        "fullName": "标准首房：正面真斩与背后的真咬分开起势；不加地红框，不把两种真威胁删掉",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-first-pair-readable-handoff.test.ts",
+    "fullName": "相同落脚读刀后可横闪拔刀真抓收势；跟来的犬咬实际发出，却够不着",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：相同落脚读刀后可横闪拔刀真抓收势；跟来的犬咬实际发出，却够不着。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-first-pair-readable-handoff.test.ts",
+        "fullName": "相同落脚读刀后可横闪拔刀真抓收势；跟来的犬咬实际发出，却够不着",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-first-pair-readable-handoff.test.ts",
+    "fullName": "同脚站定格正面、再调刀截背犬也能进攻；光顾正面会被剩下的一只真咬",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：同脚站定格正面、再调刀截背犬也能进攻；光顾正面会被剩下的一只真咬。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-first-pair-readable-handoff.test.ts",
+        "fullName": "同脚站定格正面、再调刀截背犬也能进攻；光顾正面会被剩下的一只真咬",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-first-planted-cleaver.test.ts",
+    "fullName": "拾炭小径第一骨卒：站劈刀朝前，完整过肩再回身才赚反击 真剑士首档：以步走完整过肩，等最后有效拍结束，普通反向J吃真破绽",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：真剑士首档：以步走完整过肩，等最后有效拍结束，普通反向J吃真破绽。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-first-planted-cleaver.test.ts",
+        "fullName": "拾炭小径第一骨卒：站劈刀朝前，完整过肩再回身才赚反击 真剑士首档：以步走完整过肩，等最后有效拍结束，普通反向J吃真破绽",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-first-rime-fence.test.ts",
+    "fullName": "正式第一战：北侧漏过犬扑；南侧则脚位真实穿栏才碎冰、打断且可被雷消费",
+    "occurrence": 1,
+    "disposition": "archived",
+    "reason": "V2 初阶纵向按键造栏不是现行基础招；在真实初阶法师档比较上下键、落地/空中、实际法力、发射、贯穿、低特效/命中/被截停止。 对应见证：低阶冰针：上下移动不会造墙；未碰犬爪时敌招继续，不算冰冻或拦截。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-first-rime-fence.test.ts",
+        "fullName": "低阶冰针：上下移动不会造墙；未碰犬爪时敌招继续，不算冰冻或拦截",
+        "occurrence": 1
+      }
+    ],
+    "archivePath": "tests/archive/v6-M8/runtime-bd-sources/ashen-first-rime-fence.test.ts.txt",
+    "baselineSourceSHA256": "c7c58c017ae49f2555ed9c76dee46a84505c20d6c92f9ddf02c5b1c61e0e61db",
+    "spec": "docs/v6/v2-test-audit.md B-F/B-D；docs/v3/PRD-combat-overhaul.md FR2.4/4.1–4.4（方向/基础冰针）；FR-M8.4",
+    "activeContract": "V2 初阶纵向按键造栏不是现行基础招；在真实初阶法师档比较上下键、落地/空中、实际法力、发射、贯穿、低特效/命中/被截停止。",
+    "evidence": "design/playtest/v6/M8/gates/runtime-bd-and-audio.json"
+  },
+  {
+    "file": "tests/v2/ashen-first-rime-fence.test.ts",
+    "fullName": "原直针保留贯穿；布栏并非附送冰针，在空中也不能伪造落地冰栏",
+    "occurrence": 1,
+    "disposition": "archived",
+    "reason": "V2 初阶纵向按键造栏不是现行基础招；在真实初阶法师档比较上下键、落地/空中、实际法力、发射、贯穿、低特效/命中/被截停止。 对应见证：实进第一战先消耗一次，冰针穿过两个不同敌人；跳起施法不会暗造地面墙。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-first-rime-fence.test.ts",
+        "fullName": "实进第一战先消耗一次，冰针穿过两个不同敌人；跳起施法不会暗造地面墙",
+        "occurrence": 1
+      }
+    ],
+    "archivePath": "tests/archive/v6-M8/runtime-bd-sources/ashen-first-rime-fence.test.ts.txt",
+    "baselineSourceSHA256": "c7c58c017ae49f2555ed9c76dee46a84505c20d6c92f9ddf02c5b1c61e0e61db",
+    "spec": "docs/v6/v2-test-audit.md B-F/B-D；docs/v3/PRD-combat-overhaul.md FR2.4/4.1–4.4（方向/基础冰针）；FR-M8.4",
+    "activeContract": "V2 初阶纵向按键造栏不是现行基础招；在真实初阶法师档比较上下键、落地/空中、实际法力、发射、贯穿、低特效/命中/被截停止。",
+    "evidence": "design/playtest/v6/M8/gates/runtime-bd-and-audio.json"
+  },
+  {
+    "file": "tests/v2/ashen-first-rime-fence.test.ts",
+    "fullName": "关友方特效也画真实110纵深与透明冰棱；只消费真实踏碎事件",
+    "occurrence": 1,
+    "disposition": "archived",
+    "reason": "V2 初阶纵向按键造栏不是现行基础招；在真实初阶法师档比较上下键、落地/空中、实际法力、发射、贯穿、低特效/命中/被截停止。 对应见证：低特效的出手和箭轨使用同一个世界坐标：窄冰针不是旧纵深栏。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-first-rime-fence.test.ts",
+        "fullName": "低特效的出手和箭轨使用同一个世界坐标：窄冰针不是旧纵深栏",
+        "occurrence": 1
+      }
+    ],
+    "archivePath": "tests/archive/v6-M8/runtime-bd-sources/ashen-first-rime-fence.test.ts.txt",
+    "baselineSourceSHA256": "c7c58c017ae49f2555ed9c76dee46a84505c20d6c92f9ddf02c5b1c61e0e61db",
+    "spec": "docs/v6/v2-test-audit.md B-F/B-D；docs/v3/PRD-combat-overhaul.md FR2.4/4.1–4.4（方向/基础冰针）；FR-M8.4",
+    "activeContract": "V2 初阶纵向按键造栏不是现行基础招；在真实初阶法师档比较上下键、落地/空中、实际法力、发射、贯穿、低特效/命中/被截停止。",
+    "evidence": "design/playtest/v6/M8/gates/runtime-bd-and-audio.json"
+  },
+  {
+    "file": "tests/v2/ashen-first-rime-fence.test.ts",
+    "fullName": "E 直冰针只响实出杖，两个真布栏只响结冰；南线实际同拍伤犬才有裂响",
+    "occurrence": 1,
+    "disposition": "archived",
+    "reason": "V2 初阶纵向按键造栏不是现行基础招；在真实初阶法师档比较上下键、落地/空中、实际法力、发射、贯穿、低特效/命中/被截停止。 对应见证：友方冰针的破空声只响在真实出手一拍；错过敌人的冰针不存在结栏或碎冰声。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-first-rime-fence.test.ts",
+        "fullName": "友方冰针的破空声只响在真实出手一拍；错过敌人的冰针不存在结栏或碎冰声",
+        "occurrence": 1
+      }
+    ],
+    "archivePath": "tests/archive/v6-M8/runtime-bd-sources/ashen-first-rime-fence.test.ts.txt",
+    "baselineSourceSHA256": "c7c58c017ae49f2555ed9c76dee46a84505c20d6c92f9ddf02c5b1c61e0e61db",
+    "spec": "docs/v6/v2-test-audit.md B-F/B-D；docs/v3/PRD-combat-overhaul.md FR2.4/4.1–4.4（方向/基础冰针）；FR-M8.4",
+    "activeContract": "V2 初阶纵向按键造栏不是现行基础招；在真实初阶法师档比较上下键、落地/空中、实际法力、发射、贯穿、低特效/命中/被截停止。",
+    "evidence": "design/playtest/v6/M8/gates/runtime-bd-and-audio.json"
+  },
+  {
+    "file": "tests/v2/ashen-first-rime-fence.test.ts",
+    "fullName": "晚 E 扣费后真被截停不造栏，低 FX、减闪和静音不改变任何事件",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "V2 初阶纵向按键造栏不是现行基础招；在真实初阶法师档比较上下键、落地/空中、实际法力、发射、贯穿、低特效/命中/被截停止。 对应见证：晚 E 扣费后真被截停不造栏，低 FX、减闪和静音不改变任何事件。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-first-rime-fence.test.ts",
+        "fullName": "晚 E 扣费后真被截停不造栏，低 FX、减闪和静音不改变任何事件",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-first-rime-fence.test.ts",
+    "fullName": "与柴刀同拍真实出杖或结栏，原敌声和受击声都不被换掉",
+    "occurrence": 1,
+    "disposition": "archived",
+    "reason": "V2 初阶纵向按键造栏不是现行基础招；在真实初阶法师档比较上下键、落地/空中、实际法力、发射、贯穿、低特效/命中/被截停止。 对应见证：与柴刀同拍真实出杖，仍能分别听见双方实际命中；静默不改变判定。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-first-rime-fence.test.ts",
+        "fullName": "与柴刀同拍真实出杖，仍能分别听见双方实际命中；静默不改变判定",
+        "occurrence": 1
+      }
+    ],
+    "archivePath": "tests/archive/v6-M8/runtime-bd-sources/ashen-first-rime-fence.test.ts.txt",
+    "baselineSourceSHA256": "c7c58c017ae49f2555ed9c76dee46a84505c20d6c92f9ddf02c5b1c61e0e61db",
+    "spec": "docs/v6/v2-test-audit.md B-F/B-D；docs/v3/PRD-combat-overhaul.md FR2.4/4.1–4.4（方向/基础冰针）；FR-M8.4",
+    "activeContract": "V2 初阶纵向按键造栏不是现行基础招；在真实初阶法师档比较上下键、落地/空中、实际法力、发射、贯穿、低特效/命中/被截停止。",
+    "evidence": "design/playtest/v6/M8/gates/runtime-bd-and-audio.json"
+  },
+  {
+    "file": "tests/v2/ashen-first-rime-fence.test.ts",
+    "fullName": "低效果真 E 也有窄冰针；穿过两敌继续、失活即无，只有真实冰栏占纵深",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "V2 初阶纵向按键造栏不是现行基础招；在真实初阶法师档比较上下键、落地/空中、实际法力、发射、贯穿、低特效/命中/被截停止。 对应见证：低效果真 E 也有窄冰针；穿过两敌继续、失活即无，只有真实冰栏占纵深。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-first-rime-fence.test.ts",
+        "fullName": "低效果真 E 也有窄冰针；穿过两敌继续、失活即无，只有真实冰栏占纵深",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-foe-wave.test.ts",
+    "fullName": "首章冲线、追击破绽与盾兵 换道躲过赫尔锁定冲线，终点明显越过旧站位；无伤、可追、预警与动作同拍",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：换道躲过赫尔锁定冲线，终点明显越过旧站位；无伤、可追、预警与动作同拍。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-foe-wave.test.ts",
+        "fullName": "首章冲线、追击破绽与盾兵 换道躲过赫尔锁定冲线，终点明显越过旧站位；无伤、可追、预警与动作同拍",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-foe-wave.test.ts",
+    "fullName": "首章冲线、追击破绽与盾兵 站在赫尔冲线中仅受一次原有伤害，没有落空追击窗口",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：站在赫尔冲线中仅受一次原有伤害，没有落空追击窗口。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-foe-wave.test.ts",
+        "fullName": "首章冲线、追击破绽与盾兵 站在赫尔冲线中仅受一次原有伤害，没有落空追击窗口",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-foe-wave.test.ts",
+    "fullName": "第二本 · 第十三钟室的换位反击 誓相 1：走完内外钟再回切兑现破绽，站在安全间隙不白给",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：誓相 1：走完内外钟再回切兑现破绽，站在安全间隙不白给。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-foe-wave.test.ts",
+        "fullName": "第二本 · 第十三钟室的换位反击 誓相 1：走完内外钟再回切兑现破绽，站在安全间隙不白给",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-foe-wave.test.ts",
+    "fullName": "第二本 · 第十三钟室的换位反击 誓相 2：走完内外钟再回切兑现破绽，站在安全间隙不白给",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：誓相 2：走完内外钟再回切兑现破绽，站在安全间隙不白给。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-foe-wave.test.ts",
+        "fullName": "第二本 · 第十三钟室的换位反击 誓相 2：走完内外钟再回切兑现破绽，站在安全间隙不白给",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-frost-ranks-counter.test.ts",
+    "fullName": "only actual grounded footfalls under both successive flags buy one real opening",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：only actual grounded footfalls under both successive flags buy one real opening。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-frost-ranks-counter.test.ts",
+        "fullName": "only actual grounded footfalls under both successive flags buy one real opening",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-frost-ranks-opening-audio.test.ts",
+    "fullName": "两份真王门档：两次落地踩旗才有单声，判定听位在霜王而不是旗的横轴",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原两份真实首领存档继续用于踩旗、空跳、间隙和晚到；M5 开窗变为4.5秒。相同前缀的一次受控真破韧消去第二排，区别实际落地与纯传入的开窗事件。 对应见证：两份真王门档：两次落地踩旗才有单声，判定听位在霜王而不是旗的横轴。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-frost-ranks-opening-audio.test.ts",
+        "fullName": "两份真王门档：两次落地踩旗才有单声，判定听位在霜王而不是旗的横轴",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-frost-ranks-opening-audio.test.ts",
+    "fullName": "原生同剑档的真撞断第二列无声；不打断实有第二拍、挨刀也没有追击声",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原两份真实首领存档继续用于踩旗、空跳、间隙和晚到；M5 开窗变为4.5秒。相同前缀的一次受控真破韧消去第二排，区别实际落地与纯传入的开窗事件。 对应见证：原生同剑档的真撞断第二列无声；不打断实有第二拍、挨刀也没有追击声。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-frost-ranks-opening-audio.test.ts",
+        "fullName": "原生同剑档的真撞断第二列无声；不打断实有第二拍、挨刀也没有追击声",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-hel-thorn-aftershock.test.ts",
+    "fullName": "首章赫尔远根叩地两次真实余震 先避开主砸、返回原红边之外仍确实两次受伤；新红边和真接触一致",
+    "occurrence": 1,
+    "disposition": "archived",
+    "reason": "V3 赫尔采用已发布的 spike_eruption，旧余震动作不再用于首领。逐一比对三次读取脚点、裂隙的实际延迟与伤害；不动、移出或只躲一处效果不同。 对应见证：三次读脚各自锁定，静止吃两次真实伤害，受伤无敌不会刷第三次。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-hel-thorn-aftershock.test.ts",
+        "fullName": "首章 · 根刺破土三段追踪取样与命中 三次读脚各自锁定，静止吃两次真实伤害，受伤无敌不会刷第三次",
+        "occurrence": 1
+      }
+    ],
+    "archivePath": "tests/archive/v6-M8/runtime-bd-sources/ashen-hel-thorn-aftershock.test.ts.txt",
+    "baselineSourceSHA256": "694caa930c43fd42d0e2a36f3809af09a0c864d18d9e8c8402588d0c6fad4f28",
+    "spec": "docs/v3/PRD-combat-overhaul.md FR5.4–FR5.6：spike_eruption；docs/v6/PRD-v6-polish-master.md FR-M8.4",
+    "activeContract": "V3 赫尔采用已发布的 spike_eruption，旧余震动作不再用于首领。逐一比对三次读取脚点、裂隙的实际延迟与伤害；不动、移出或只躲一处效果不同。",
+    "evidence": "design/playtest/v6/M8/gates/runtime-bd-and-audio.json"
+  },
+  {
+    "file": "tests/v2/ashen-hel-thorn-aftershock.test.ts",
+    "fullName": "首章赫尔远根叩地两次真实余震 同档停在真实边界之外，两拍不伤；钟圣的原圆仍不套余震公式",
+    "occurrence": 1,
+    "disposition": "archived",
+    "reason": "V3 赫尔采用已发布的 spike_eruption，旧余震动作不再用于首领。逐一比对三次读取脚点、裂隙的实际延迟与伤害；不动、移出或只躲一处效果不同。 对应见证：持续撤出三枚追踪裂隙无伤，短侧步只避开部分，提示位置不会追着脚滑。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-hel-thorn-aftershock.test.ts",
+        "fullName": "首章 · 根刺破土三段追踪取样与命中 持续撤出三枚追踪裂隙无伤，短侧步只避开部分，提示位置不会追着脚滑",
+        "occurrence": 1
+      }
+    ],
+    "archivePath": "tests/archive/v6-M8/runtime-bd-sources/ashen-hel-thorn-aftershock.test.ts.txt",
+    "baselineSourceSHA256": "694caa930c43fd42d0e2a36f3809af09a0c864d18d9e8c8402588d0c6fad4f28",
+    "spec": "docs/v3/PRD-combat-overhaul.md FR5.4–FR5.6：spike_eruption；docs/v6/PRD-v6-polish-master.md FR-M8.4",
+    "activeContract": "V3 赫尔采用已发布的 spike_eruption，旧余震动作不再用于首领。逐一比对三次读取脚点、裂隙的实际延迟与伤害；不动、移出或只躲一处效果不同。",
+    "evidence": "design/playtest/v6/M8/gates/runtime-bd-and-audio.json"
+  },
+  {
+    "file": "tests/v2/ashen-herl-crown-choice.test.ts",
+    "fullName": "赫尔：向外脱离可避伤，向内穿过第二相棘环才能抢攻 一相仍可错开冲线，二相按真实前锋向内滚过才有0.7秒且拔斩兑现",
+    "occurrence": 1,
+    "disposition": "archived",
+    "reason": "V3 改为有方向缺口的 thorn_crown；实测相同半径内两条夹角、空跳及站住，对照真受伤而非旧 0.7 秒反击窗。 对应见证：缺口两侧实测：同一半径，偏角0.25无伤，偏角0.45被环锋打中。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-herl-crown-choice.test.ts",
+        "fullName": "赫尔二相 · 万棘加冕的真实缺口和环锋 缺口两侧实测：同一半径，偏角0.25无伤，偏角0.45被环锋打中",
+        "occurrence": 1
+      }
+    ],
+    "archivePath": "tests/archive/v6-M8/runtime-bd-sources/ashen-herl-crown-choice.test.ts.txt",
+    "baselineSourceSHA256": "1f87ac0b9b309383d027c4d784f2eccb5b5a3a56f6a3749707616b10c422aca2",
+    "spec": "docs/v3/PRD-combat-overhaul.md FR5.4–FR5.6：thorn_crown；FR-M8.4",
+    "activeContract": "V3 改为有方向缺口的 thorn_crown；实测相同半径内两条夹角、空跳及站住，对照真受伤而非旧 0.7 秒反击窗。",
+    "evidence": "design/playtest/v6/M8/gates/runtime-bd-and-audio.json"
+  },
+  {
+    "file": "tests/v2/ashen-herl-crown-choice.test.ts",
+    "fullName": "赫尔：向外脱离可避伤，向内穿过第二相棘环才能抢攻 仅垂直跳仍安全而无窗；过早、过晚、站在环上保留原有伤害",
+    "occurrence": 1,
+    "disposition": "archived",
+    "reason": "V3 改为有方向缺口的 thorn_crown；实测相同半径内两条夹角、空跳及站住，对照真受伤而非旧 0.7 秒反击窗。 对应见证：垂直起跳越过环锋不会凭空制造反击，原地吃伤；从缺口步行也安全。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-herl-crown-choice.test.ts",
+        "fullName": "赫尔二相 · 万棘加冕的真实缺口和环锋 垂直起跳越过环锋不会凭空制造反击，原地吃伤；从缺口步行也安全",
+        "occurrence": 1
+      }
+    ],
+    "archivePath": "tests/archive/v6-M8/runtime-bd-sources/ashen-herl-crown-choice.test.ts.txt",
+    "baselineSourceSHA256": "1f87ac0b9b309383d027c4d784f2eccb5b5a3a56f6a3749707616b10c422aca2",
+    "spec": "docs/v3/PRD-combat-overhaul.md FR5.4–FR5.6：thorn_crown；FR-M8.4",
+    "activeContract": "V3 改为有方向缺口的 thorn_crown；实测相同半径内两条夹角、空跳及站住，对照真受伤而非旧 0.7 秒反击窗。",
+    "evidence": "design/playtest/v6/M8/gates/runtime-bd-and-audio.json"
+  },
+  {
+    "file": "tests/v2/ashen-herl-ground-thrust-release.test.ts",
+    "fullName": "赫尔深根突刺 · 只在真正下砸的一帧激活脚下印 中心吃实砸28，抡杖仍在起势时不偷亮，再与真实砸格同时",
+    "occurrence": 1,
+    "disposition": "archived",
+    "reason": "赫尔旧圈砸不再列入实际 graph；验证继任 root_lunge 的锁线、冲刺、命中/侧移、真格挡，并与不能格挡的裂缝对照。 对应见证：提示贯穿四百像素，敌人实际突进后而非启手帧才伤害。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-herl-ground-thrust-release.test.ts",
+        "fullName": "赫尔新图谱：深根突刺从提示到真实位移 提示贯穿四百像素，敌人实际突进后而非启手帧才伤害",
+        "occurrence": 1
+      }
+    ],
+    "archivePath": "tests/archive/v6-M8/runtime-bd-sources/ashen-herl-ground-thrust-release.test.ts.txt",
+    "baselineSourceSHA256": "3784056af8b21ba69d98e25ea08b53636078dd4f4b4f89c36ee3cf5bdc5a7dec",
+    "spec": "docs/v3/PRD-combat-overhaul.md FR5.4–FR5.6：root_lunge；FR-M8.4",
+    "activeContract": "赫尔旧圈砸不再列入实际 graph；验证继任 root_lunge 的锁线、冲刺、命中/侧移、真格挡，并与不能格挡的裂缝对照。",
+    "evidence": "design/playtest/v6/M8/gates/runtime-bd-and-audio.json"
+  },
+  {
+    "file": "tests/v2/ashen-herl-ground-thrust-release.test.ts",
+    "fullName": "赫尔深根突刺 · 只在真正下砸的一帧激活脚下印 同一个锁地圈，再走一步出真边；走空不阻止真实下砸",
+    "occurrence": 1,
+    "disposition": "archived",
+    "reason": "赫尔旧圈砸不再列入实际 graph；验证继任 root_lunge 的锁线、冲刺、命中/侧移、真格挡，并与不能格挡的裂缝对照。 对应见证：错开真实冲锋线后原招仍释放，失手留下零点六秒追击窗。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-herl-ground-thrust-release.test.ts",
+        "fullName": "赫尔新图谱：深根突刺从提示到真实位移 错开真实冲锋线后原招仍释放，失手留下零点六秒追击窗",
+        "occurrence": 1
+      }
+    ],
+    "archivePath": "tests/archive/v6-M8/runtime-bd-sources/ashen-herl-ground-thrust-release.test.ts.txt",
+    "baselineSourceSHA256": "3784056af8b21ba69d98e25ea08b53636078dd4f4b4f89c36ee3cf5bdc5a7dec",
+    "spec": "docs/v3/PRD-combat-overhaul.md FR5.4–FR5.6：root_lunge；FR-M8.4",
+    "activeContract": "赫尔旧圈砸不再列入实际 graph；验证继任 root_lunge 的锁线、冲刺、命中/侧移、真格挡，并与不能格挡的裂缝对照。",
+    "evidence": "design/playtest/v6/M8/gates/runtime-bd-and-audio.json"
+  },
+  {
+    "file": "tests/v2/ashen-herl-ground-thrust-release.test.ts",
+    "fullName": "赫尔深根突刺 · 只在真正下砸的一帧激活脚下印 有效空间和非本招保持原样：宽走不伤，正L不可挡，远根与借寿仍实际发生",
+    "occurrence": 1,
+    "disposition": "archived",
+    "reason": "赫尔旧圈砸不再列入实际 graph；验证继任 root_lunge 的锁线、冲刺、命中/侧移、真格挡，并与不能格挡的裂缝对照。 对应见证：现行深根突刺可以精准格挡，根刺裂缝不能；不混淆两种招式。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-herl-ground-thrust-release.test.ts",
+        "fullName": "赫尔新图谱：深根突刺从提示到真实位移 现行深根突刺可以精准格挡，根刺裂缝不能；不混淆两种招式",
+        "occurrence": 1
+      }
+    ],
+    "archivePath": "tests/archive/v6-M8/runtime-bd-sources/ashen-herl-ground-thrust-release.test.ts.txt",
+    "baselineSourceSHA256": "3784056af8b21ba69d98e25ea08b53636078dd4f4b4f89c36ee3cf5bdc5a7dec",
+    "spec": "docs/v3/PRD-combat-overhaul.md FR5.4–FR5.6：root_lunge；FR-M8.4",
+    "activeContract": "赫尔旧圈砸不再列入实际 graph；验证继任 root_lunge 的锁线、冲刺、命中/侧移、真格挡，并与不能格挡的裂缝对照。",
+    "evidence": "design/playtest/v6/M8/gates/runtime-bd-and-audio.json"
+  },
+  {
+    "file": "tests/v2/ashen-herl-root-rite-audio.test.ts",
+    "fullName": "首王真正结根时木土由右侧结点传来，而非站桩挥砍；4.5秒后只在活脉冲裂地",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "旧 V2 移动/招序已不会触发根结。使用原角色装备隔离现役仪式，对照真实发根/站内站外、按时打碎/晚一拍、满血不回血、声像和静音。 对应见证：首王真正结根时木土由右侧结点传来，而非站桩挥砍；4.5秒后只在活脉冲裂地。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-herl-root-rite-audio.test.ts",
+        "fullName": "首王真正结根时木土由右侧结点传来，而非站桩挥砍；4.5秒后只在活脉冲裂地",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-herl-root-rite-audio.test.ts",
+    "fullName": "同一结点及时真打碎没有土裂、迟一固定拍原回血，满血法师绕开无回血仍是真土裂",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "旧 V2 移动/招序已不会触发根结。使用原角色装备隔离现役仪式，对照真实发根/站内站外、按时打碎/晚一拍、满血不回血、声像和静音。 对应见证：同一结点及时真打碎没有土裂、迟一固定拍原回血，满血法师绕开无回血仍是真土裂。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-herl-root-rite-audio.test.ts",
+        "fullName": "同一结点及时真打碎没有土裂、迟一固定拍原回血，满血法师绕开无回血仍是真土裂",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-herl-root-rite-audio.test.ts",
+    "fullName": "生根声必须有同拍真起式和实际生根，友效不影响，静音不生成音源",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "旧 V2 移动/招序已不会触发根结。使用原角色装备隔离现役仪式，对照真实发根/站内站外、按时打碎/晚一拍、满血不回血、声像和静音。 对应见证：生根声必须有同拍真起式和实际生根，友效不影响，静音不生成音源。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-herl-root-rite-audio.test.ts",
+        "fullName": "生根声必须有同拍真起式和实际生根，友效不影响，静音不生成音源",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-hollow-shield-recovery.test.ts",
+    "fullName": "真首次树洞：侧步让盾击落空，普通攻击的真实受击表现不提前重置盾防",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：真首次树洞：侧步让盾击落空，普通攻击的真实受击表现不提前重置盾防。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-hollow-shield-recovery.test.ts",
+        "fullName": "真首次树洞：侧步让盾击落空，普通攻击的真实受击表现不提前重置盾防",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-hollow-shield-recovery.test.ts",
+    "fullName": "同一条躲路等到原破绽结束，真正面晚攻仍架盾",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：同一条躲路等到原破绽结束，真正面晚攻仍架盾。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-hollow-shield-recovery.test.ts",
+        "fullName": "同一条躲路等到原破绽结束，真正面晚攻仍架盾",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-hook-shield-opening.test.ts",
+    "fullName": "真牵下盾架后短时可看见也来得及接挑，未牵与回架仍按旧盾判 rootguard/1：钩中十二拍后看到退架，可 E→J，过期仍挡",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：rootguard/1：钩中十二拍后看到退架，可 E→J，过期仍挡。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-hook-shield-opening.test.ts",
+        "fullName": "真牵下盾架后短时可看见也来得及接挑，未牵与回架仍按旧盾判 rootguard/1：钩中十二拍后看到退架，可 E→J，过期仍挡",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-hook-shield-opening.test.ts",
+    "fullName": "真牵下盾架后短时可看见也来得及接挑，未牵与回架仍按旧盾判 rootguard/-1：钩中十二拍后看到退架，可 E→J，过期仍挡",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：rootguard/-1：钩中十二拍后看到退架，可 E→J，过期仍挡。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-hook-shield-opening.test.ts",
+        "fullName": "真牵下盾架后短时可看见也来得及接挑，未牵与回架仍按旧盾判 rootguard/-1：钩中十二拍后看到退架，可 E→J，过期仍挡",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-hook-shield-opening.test.ts",
+    "fullName": "真牵下盾架后短时可看见也来得及接挑，未牵与回架仍按旧盾判 bellpilgrim/1：钩中十二拍后看到退架，可 E→J，过期仍挡",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：bellpilgrim/1：钩中十二拍后看到退架，可 E→J，过期仍挡。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-hook-shield-opening.test.ts",
+        "fullName": "真牵下盾架后短时可看见也来得及接挑，未牵与回架仍按旧盾判 bellpilgrim/1：钩中十二拍后看到退架，可 E→J，过期仍挡",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-hook-shield-opening.test.ts",
+    "fullName": "真牵下盾架后短时可看见也来得及接挑，未牵与回架仍按旧盾判 bellpilgrim/-1：钩中十二拍后看到退架，可 E→J，过期仍挡",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：bellpilgrim/-1：钩中十二拍后看到退架，可 E→J，过期仍挡。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-hook-shield-opening.test.ts",
+        "fullName": "真牵下盾架后短时可看见也来得及接挑，未牵与回架仍按旧盾判 bellpilgrim/-1：钩中十二拍后看到退架，可 E→J，过期仍挡",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-hook-shield-opening.test.ts",
+    "fullName": "真牵下盾架后短时可看见也来得及接挑，未牵与回架仍按旧盾判 无钩、偏线与未改造的后章盾不凭空开架",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：无钩、偏线与未改造的后章盾不凭空开架。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-hook-shield-opening.test.ts",
+        "fullName": "真牵下盾架后短时可看见也来得及接挑，未牵与回架仍按旧盾判 无钩、偏线与未改造的后章盾不凭空开架",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-hound-clearance.test.ts",
+    "fullName": "拾炭小径 · 低扑没有115u隐形竖墙 swordsman 真格和真K不被起跳偷换，窗口与拔刀规则仍走原路径",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：swordsman 真格和真K不被起跳偷换，窗口与拔刀规则仍走原路径。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-hound-clearance.test.ts",
+        "fullName": "拾炭小径 · 低扑没有115u隐形竖墙 swordsman 真格和真K不被起跳偷换，窗口与拔刀规则仍走原路径",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-hound-clearance.test.ts",
+    "fullName": "拾炭小径 · 低扑没有115u隐形竖墙 mage 真格和真K不被起跳偷换，窗口与拔刀规则仍走原路径",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：mage 真格和真K不被起跳偷换，窗口与拔刀规则仍走原路径。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-hound-clearance.test.ts",
+        "fullName": "拾炭小径 · 低扑没有115u隐形竖墙 mage 真格和真K不被起跳偷换，窗口与拔刀规则仍走原路径",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-hound-planted-turn.test.ts",
+    "fullName": "亡卒举柴刀时棘犬仍按原落脚伏扑；跨过玩家后，犬先真踩住八拍、再转向原地咬",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：亡卒举柴刀时棘犬仍按原落脚伏扑；跨过玩家后，犬先真踩住八拍、再转向原地咬。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-hound-planted-turn.test.ts",
+        "fullName": "亡卒举柴刀时棘犬仍按原落脚伏扑；跨过玩家后，犬先真踩住八拍、再转向原地咬",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-hound-planted-turn.test.ts",
+    "fullName": "同脚读爪：不动真吃14，抬脚换线等它咬空才实打反击59",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：同脚读爪：不动真吃14，抬脚换线等它咬空才实打反击59。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-hound-planted-turn.test.ts",
+        "fullName": "同脚读爪：不动真吃14，抬脚换线等它咬空才实打反击59",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-hound-planted-turn.test.ts",
+    "fullName": "同一前置脚也可稳挡正面再拿横刃；近爪没滑出，原反击能实际交叉中两只",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：同一前置脚也可稳挡正面再拿横刃；近爪没滑出，原反击能实际交叉中两只。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-hound-planted-turn.test.ts",
+        "fullName": "同一前置脚也可稳挡正面再拿横刃；近爪没滑出，原反击能实际交叉中两只",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-ice-charge-riposte.test.ts",
+    "fullName": "冰兽肩头真L接住但横深49.7；明确向它横踏才打中，普通/反向/长按不吞真正的反击",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "V3 横移不是旧横向 J 修正。同一冰肩命中前后真实格挡、脚位前移、收短范围、反向/抢按和回复窗口均通过实际接触验证。 对应见证：same shoulder parry at 49.7 depth: W/S on J cannot teleport into a retired cross-step; the truthful first normal or separately paid launcher still hits。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-ice-charge-riposte.test.ts",
+        "fullName": "same shoulder parry at 49.7 depth: W/S on J cannot teleport into a retired cross-step; the truthful first normal or separately paid launcher still hits",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-ice-charge-riposte.test.ts",
+    "fullName": "同章收短前冲的代价：先真后撤后仍在原刀内，长反能中，错用横踏则空；下方横踏也确实可选",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "V3 横移不是旧横向 J 修正。同一冰肩命中前后真实格挡、脚位前移、收短范围、反向/抢按和回复窗口均通过实际接触验证。 对应见证：real footwork before catching the charge gets a real pursuit counter; holding W/S on the attack edge cannot invent a second kind or refund the guard。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-ice-charge-riposte.test.ts",
+        "fullName": "real footwork before catching the charge gets a real pursuit counter; holding W/S on the attack edge cannot invent a second kind or refund the guard",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-ice-charge-riposte.test.ts",
+    "fullName": "抢按或背对着空L再横向J不生反击；已经在正确刀路的原反击保持",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "V3 横移不是旧横向 J 修正。同一冰肩命中前后真实格挡、脚位前移、收短范围、反向/抢按和回复窗口均通过实际接触验证。 对应见证：premature or backward guard never mints a counter; a real hit-confirmed guard still admits the ordinary near counter。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-ice-charge-riposte.test.ts",
+        "fullName": "premature or backward guard never mints a counter; a real hit-confirmed guard still admits the ordinary near counter",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-kiln-cleaver-cover.test.ts",
+    "fullName": "炭窑原弓箭打到正在挥的柴刀才会被截，不把闲站敌人当万能掩体 实进炭窑 sword：同锁线选身位，真刀挡住或正常吃15",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：实进炭窑 sword：同锁线选身位，真刀挡住或正常吃15。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-kiln-cleaver-cover.test.ts",
+        "fullName": "炭窑原弓箭打到正在挥的柴刀才会被截，不把闲站敌人当万能掩体 实进炭窑 sword：同锁线选身位，真刀挡住或正常吃15",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-kiln-cleaver-cover.test.ts",
+    "fullName": "炭窑原弓箭打到正在挥的柴刀才会被截，不把闲站敌人当万能掩体 实进炭窑 mage：同锁线选身位，真刀挡住或正常吃15",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：实进炭窑 mage：同锁线选身位，真刀挡住或正常吃15。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-kiln-cleaver-cover.test.ts",
+        "fullName": "炭窑原弓箭打到正在挥的柴刀才会被截，不把闲站敌人当万能掩体 实进炭窑 mage：同锁线选身位，真刀挡住或正常吃15",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-kiln-cleaver-cover.test.ts",
+    "fullName": "真炭窑 sword：旧线先亮但不先响，箭离弦只一次；刀挡、躲空、挨箭三种结局有各自的真声",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：真炭窑 sword：旧线先亮但不先响，箭离弦只一次；刀挡、躲空、挨箭三种结局有各自的真声。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-kiln-cleaver-cover.test.ts",
+        "fullName": "真炭窑 sword：旧线先亮但不先响，箭离弦只一次；刀挡、躲空、挨箭三种结局有各自的真声",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-kiln-cleaver-cover.test.ts",
+    "fullName": "真炭窑 mage：旧线先亮但不先响，箭离弦只一次；刀挡、躲空、挨箭三种结局有各自的真声",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：真炭窑 mage：旧线先亮但不先响，箭离弦只一次；刀挡、躲空、挨箭三种结局有各自的真声。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-kiln-cleaver-cover.test.ts",
+        "fullName": "真炭窑 mage：旧线先亮但不先响，箭离弦只一次；刀挡、躲空、挨箭三种结局有各自的真声",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-kiln-cleaver-cover.test.ts",
+    "fullName": "真实炭窑雷术破弓前摇，只有真破架原声，没有离弦",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：真实炭窑雷术破弓前摇，只有真破架原声，没有离弦。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-kiln-cleaver-cover.test.ts",
+        "fullName": "真实炭窑雷术破弓前摇，只有真破架原声，没有离弦",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-kiln-cleaver-cover.test.ts",
+    "fullName": "真同时出箭/柴刀起势/我方灯芯火命中，两个敌方来源都让开原命中，不借静音滑坡",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：真同时出箭/柴刀起势/我方灯芯火命中，两个敌方来源都让开原命中，不借静音滑坡。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-kiln-cleaver-cover.test.ts",
+        "fullName": "真同时出箭/柴刀起势/我方灯芯火命中，两个敌方来源都让开原命中，不借静音滑坡",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-kiln-forward-cleaver.test.ts",
+    "fullName": "真炭窑正向拖刀扫过后，近处身体和刀仍可读，整个人在背后才不被误击并可追斩",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：真炭窑正向拖刀扫过后，近处身体和刀仍可读，整个人在背后才不被误击并可追斩。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-kiln-forward-cleaver.test.ts",
+        "fullName": "真炭窑正向拖刀扫过后，近处身体和刀仍可读，整个人在背后才不被误击并可追斩",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-kiln-forward-cleaver.test.ts",
+    "fullName": "不是关掉远程：真刀接箭与错位挨箭，仍是同一口实发的枯弦箭",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：不是关掉远程：真刀接箭与错位挨箭，仍是同一口实发的枯弦箭。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-kiln-forward-cleaver.test.ts",
+        "fullName": "不是关掉远程：真刀接箭与错位挨箭，仍是同一口实发的枯弦箭",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-kiln-rime-wire.test.ts",
+    "fullName": "标准炭窑 Q=180：旧刀口位置不变，已放箭的实体穿第二导线才断、用掉第三跳",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "M7 炭窑移动时序与旧箭线不再重合。实际发射、付费施放五拍雷链，霜标点燃第二道；试验交点边缘、偏高、太早及迟到；截箭取消后续实弧，效果与声源只读真截点。 对应见证：实导线在身体之间截实箭（exact），消耗第三跳而不伤放箭者。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-kiln-rime-wire.test.ts",
+        "fullName": "实导线在身体之间截实箭（exact），消耗第三跳而不伤放箭者",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-kiln-rime-wire.test.ts",
+    "fullName": "标准炭窑 Q=-1：旧刀口位置不变，已放箭的实体穿第二导线才断、用掉第三跳",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "M7 炭窑移动时序与旧箭线不再重合。实际发射、付费施放五拍雷链，霜标点燃第二道；试验交点边缘、偏高、太早及迟到；截箭取消后续实弧，效果与声源只读真截点。 对应见证：实导线在身体之间截实箭（margin），消耗第三跳而不伤放箭者。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-kiln-rime-wire.test.ts",
+        "fullName": "实导线在身体之间截实箭（margin），消耗第三跳而不伤放箭者",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-kiln-rime-wire.test.ts",
+    "fullName": "偏线、没有真霜、太早或太晚，以及没有真第三受体的导线不吞旧箭",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "M7 炭窑移动时序与旧箭线不再重合。实际发射、付费施放五拍雷链，霜标点燃第二道；试验交点边缘、偏高、太早及迟到；截箭取消后续实弧，效果与声源只读真截点。 对应见证：旧炭窑实际入场仍放真实火箭；越高、碰端点、无霜、太早或太迟不切也不吞第三跳。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-kiln-rime-wire.test.ts",
+        "fullName": "旧炭窑实际入场仍放真实火箭；越高、碰端点、无霜、太早或太迟不切也不吞第三跳",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-kiln-rime-wire.test.ts",
+    "fullName": "截弧火花只读真截箭收据、钉在正飞弹的实际 x/y−z；高低效果都无鬼影",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "M7 炭窑移动时序与旧箭线不再重合。实际发射、付费施放五拍雷链，霜标点燃第二道；试验交点边缘、偏高、太早及迟到；截箭取消后续实弧，效果与声源只读真截点。 对应见证：截弧火花只读真截箭收据、钉在正飞弹的实际 x/y−z；高低效果都无鬼影。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-kiln-rime-wire.test.ts",
+        "fullName": "截弧火花只读真截箭收据、钉在正飞弹的实际 x/y−z；高低效果都无鬼影",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-kiln-rime-wire.test.ts",
+    "fullName": "炭窑仅实际截箭点响短脆裂，两种真接触保留原导线/伤，不给预报、空线或静音附加音",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "M7 炭窑移动时序与旧箭线不再重合。实际发射、付费施放五拍雷链，霜标点燃第二道；试验交点边缘、偏高、太早及迟到；截箭取消后续实弧，效果与声源只读真截点。 对应见证：炭窑仅实际截箭点响短脆裂，两种真接触保留原导线/伤，不给预报、空线或静音附加音。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-kiln-rime-wire.test.ts",
+        "fullName": "炭窑仅实际截箭点响短脆裂，两种真接触保留原导线/伤，不给预报、空线或静音附加音",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-lamp-footwork.test.ts",
+    "fullName": "首通回刷的一次真实K/J追犬：落步逐帧经过原有蓄势、到脚才回执，仍在原活跃帧碰到原刀口",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：首通回刷的一次真实K/J追犬：落步逐帧经过原有蓄势、到脚才回执，仍在原活跃帧碰到原刀口。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-lamp-footwork.test.ts",
+        "fullName": "首通回刷的一次真实K/J追犬：落步逐帧经过原有蓄势、到脚才回执，仍在原活跃帧碰到原刀口",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-lamp-footwork.test.ts",
+    "fullName": "空滚不触发，真正闪过后明确往反面拔剑仍是原普通起势",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：空滚不触发，真正闪过后明确往反面拔剑仍是原普通起势。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-lamp-footwork.test.ts",
+        "fullName": "空滚不触发，真正闪过后明确往反面拔剑仍是原普通起势",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-market-board-active-warning.test.ts",
+    "fullName": "真墓市告解板仍在起手时，地面轴不提前亮；真正出手和站在线内的原伤不变",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：真墓市告解板仍在起手时，地面轴不提前亮；真正出手和站在线内的原伤不变。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-market-board-active-warning.test.ts",
+        "fullName": "真墓市告解板仍在起手时，地面轴不提前亮；真正出手和站在线内的原伤不变",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-market-board-active-warning.test.ts",
+    "fullName": "晚回一步能读到真实末拍：收势之前回线实扣18，第一帧收势回线则无伤",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：晚回一步能读到真实末拍：收势之前回线实扣18，第一帧收势回线则无伤。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-market-board-active-warning.test.ts",
+        "fullName": "晚回一步能读到真实末拍：收势之前回线实扣18，第一帧收势回线则无伤",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-market-board-active-warning.test.ts",
+    "fullName": "已正规学装的冰镜仍在同一个真实最后冲撞拍扣盾，不变成减伤、闪避或假破绽",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：已正规学装的冰镜仍在同一个真实最后冲撞拍扣盾，不变成减伤、闪避或假破绽。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-market-board-active-warning.test.ts",
+        "fullName": "已正规学装的冰镜仍在同一个真实最后冲撞拍扣盾，不变成减伤、闪避或假破绽",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-market-committed-shield-back.test.ts",
+    "fullName": "真墓市同一掠火，起势正面挡；锁面冲锋的第二击从实体背外透入",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "旧自动攻击进盾角不同；镜像比较已锁冲锋迎面、真正过肩、护手和锋口在盾一侧以及非锁定前摇，真伤与格挡分开核算。 对应见证：真墓市同种付费掠火，盾相位与实际刀尖越过锁面才决定前后接触。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-market-committed-shield-back.test.ts",
+        "fullName": "真墓市同种付费掠火，盾相位与实际刀尖越过锁面才决定前后接触",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-market-committed-shield-back.test.ts",
+    "fullName": "背侧但对手还没锁到冲锋击发相位，旧挡10不改；反向与错纵深均不造碰撞",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "旧自动攻击进盾角不同；镜像比较已锁冲锋迎面、真正过肩、护手和锋口在盾一侧以及非锁定前摇，真伤与格挡分开核算。 对应见证：背侧但对手还没锁到冲锋击发相位，旧挡10不改；反向与错纵深均不造碰撞。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-market-committed-shield-back.test.ts",
+        "fullName": "背侧但对手还没锁到冲锋击发相位，旧挡10不改；反向与错纵深均不造碰撞",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-market-committed-shield-back.test.ts",
+    "fullName": "同一个实战盾手冲锋有效期，真正面仍用原盾挡",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "旧自动攻击进盾角不同；镜像比较已锁冲锋迎面、真正过肩、护手和锋口在盾一侧以及非锁定前摇，真伤与格挡分开核算。 对应见证：同一个实战盾手冲锋有效期，真正面仍用原盾挡。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-market-committed-shield-back.test.ts",
+        "fullName": "同一个实战盾手冲锋有效期，真正面仍用原盾挡",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-market-committed-shield-back.test.ts",
+    "fullName": "真近界姿态已经跨足，但护手和接触还在盾体中；不得假称背刺",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "旧自动攻击进盾角不同；镜像比较已锁冲锋迎面、真正过肩、护手和锋口在盾一侧以及非锁定前摇，真伤与格挡分开核算。 对应见证：真近界姿态已经跨足，但护手和接触还在盾体中；不得假称背刺。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-market-committed-shield-back.test.ts",
+        "fullName": "真近界姿态已经跨足，但护手和接触还在盾体中；不得假称背刺",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-mirror-choice-readback.test.ts",
+    "fullName": "真实反击选择能在动作中被读到，消耗和命中仍沿原规则 真C才提示，满挡精确该拍变为可选，提前换针才显示舍壳",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "旧只有主栏键名；真实学冰针可到数字辅助栏。按当前 remap 核对 1/2/3 与提示音/施放；提前、错键或没有护壳不能制造冷读。 对应见证：真C才提示，满挡精确该拍变为可选，提前换针才显示舍壳。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-mirror-choice-readback.test.ts",
+        "fullName": "真实反击选择能在动作中被读到，消耗和命中仍沿原规则 真C才提示，满挡精确该拍变为可选，提前换针才显示舍壳",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-mirror-choice-readback.test.ts",
+    "fullName": "真实反击选择能在动作中被读到，消耗和命中仍沿原规则 空放未挡、预输入、未装针不显示可反击；换V映射精确只提示V",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "旧只有主栏键名；真实学冰针可到数字辅助栏。按当前 remap 核对 1/2/3 与提示音/施放；提前、错键或没有护壳不能制造冷读。 对应见证：空放未挡、预输入、未装针不显示可反击；换V映射精确只提示V。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-mirror-choice-readback.test.ts",
+        "fullName": "真实反击选择能在动作中被读到，消耗和命中仍沿原规则 空放未挡、预输入、未装针不显示可反击；换V映射精确只提示V",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-mirror-choice-readback.test.ts",
+    "fullName": "真实反击选择能在动作中被读到，消耗和命中仍沿原规则 分散伏兵时保持护壳更值，等到普通取消绝不误显示已卖壳",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "旧只有主栏键名；真实学冰针可到数字辅助栏。按当前 remap 核对 1/2/3 与提示音/施放；提前、错键或没有护壳不能制造冷读。 对应见证：分散伏兵时保持护壳更值，等到普通取消绝不误显示已卖壳。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-mirror-choice-readback.test.ts",
+        "fullName": "真实反击选择能在动作中被读到，消耗和命中仍沿原规则 分散伏兵时保持护壳更值，等到普通取消绝不误显示已卖壳",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-mirror-cold-commitment.test.ts",
+    "fullName": "真二章墓市：可舍唯一剩余的盾换七拍真空档，贯穿三敌；普通出针保盾但只有远司祭命中",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "当前护壳数值和辅助栏改变，不可沿用旧冻结帧。用同一个真实墓市分叉实测接挡厚度、折壳消耗、后续吸收/承伤、早晚及别的法术。 对应见证：真实墓市：满挡后交出40.8护壳，同一拍出针；保盾分支还能接住下一击。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-mirror-cold-commitment.test.ts",
+        "fullName": "真实墓市：满挡后交出40.8护壳，同一拍出针；保盾分支还能接住下一击",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-mirror-cold-commitment.test.ts",
+    "fullName": "两个后续威胁都在时，保盾能挡实际司祭震击；盲目折盾同样空挥并吃原伤",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "当前护壳数值和辅助栏改变，不可沿用旧冻结帧。用同一个真实墓市分叉实测接挡厚度、折壳消耗、后续吸收/承伤、早晚及别的法术。 对应见证：两次后续威胁：保盾获两次吸收，盲目折盾没有命中并吃原伤。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-mirror-cold-commitment.test.ts",
+        "fullName": "两次后续威胁：保盾获两次吸收，盲目折盾没有命中并吃原伤",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-mirror-cold-commitment.test.ts",
+    "fullName": "预输入、太晚、盾已离手、斜向和别的法术都不误卖；跟随的是真正技能而非E按键",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "当前护壳数值和辅助栏改变，不可沿用旧冻结帧。用同一个真实墓市分叉实测接挡厚度、折壳消耗、后续吸收/承伤、早晚及别的法术。 对应见证：预输入、迟按、其他法术不能误卖；映射依技能身份，W/S不覆盖已明确的横向指令。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-mirror-cold-commitment.test.ts",
+        "fullName": "预输入、迟按、其他法术不能误卖；映射依技能身份，W/S不覆盖已明确的横向指令",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-mirror-fence-trade.test.ts",
+    "fullName": "真实雪沟：用活镜接住亡卒后交余壳给地面冰栏，拦下奔兽留在雷梭能扫到的同侧",
+    "occurrence": 1,
+    "disposition": "archived",
+    "reason": "现行冰针不允许纵向键默认卖盾换冰栏。真实雪沟横纵热键、实弹、同一护壳吸收、后续耗尽与承伤，保留机会成本对照。 对应见证：雪沟：纵深加热键不能把冰针换成地面冰栏，剩余霜壳仍挡住冲锋，雷梭仍实际命中。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-mirror-fence-trade.test.ts",
+        "fullName": "雪沟：纵深加热键不能把冰针换成地面冰栏，剩余霜壳仍挡住冲锋，雷梭仍实际命中",
+        "occurrence": 1
+      }
+    ],
+    "archivePath": "tests/archive/v6-M8/runtime-bd-sources/ashen-mirror-fence-trade.test.ts.txt",
+    "baselineSourceSHA256": "6035532414fe832a65d3f822a0a5c1988e47857c1ef57269a60cf67f4c06e9a4",
+    "spec": "docs/v6/v2-test-audit.md #119；docs/v3/PRD-combat-overhaul.md FR2.4/4.1–4.4；FR-M8.4",
+    "activeContract": "现行冰针不允许纵向键默认卖盾换冰栏。真实雪沟横纵热键、实弹、同一护壳吸收、后续耗尽与承伤，保留机会成本对照。",
+    "evidence": "design/playtest/v6/M8/gates/runtime-bd-and-audio.json"
+  },
+  {
+    "file": "tests/v2/ashen-mirror-fence-trade.test.ts",
+    "fullName": "读错时壳比栏值钱；早按、斜按、结束后均不吞余盾",
+    "occurrence": 1,
+    "disposition": "archived",
+    "reason": "现行冰针不允许纵向键默认卖盾换冰栏。真实雪沟横纵热键、实弹、同一护壳吸收、后续耗尽与承伤，保留机会成本对照。 对应见证：倒向另一侧也不消耗护壳；护壳不是无限免伤，后续伤害有真实收据。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-mirror-fence-trade.test.ts",
+        "fullName": "倒向另一侧也不消耗护壳；护壳不是无限免伤，后续伤害有真实收据",
+        "occurrence": 1
+      }
+    ],
+    "archivePath": "tests/archive/v6-M8/runtime-bd-sources/ashen-mirror-fence-trade.test.ts.txt",
+    "baselineSourceSHA256": "6035532414fe832a65d3f822a0a5c1988e47857c1ef57269a60cf67f4c06e9a4",
+    "spec": "docs/v6/v2-test-audit.md #119；docs/v3/PRD-combat-overhaul.md FR2.4/4.1–4.4；FR-M8.4",
+    "activeContract": "现行冰针不允许纵向键默认卖盾换冰栏。真实雪沟横纵热键、实弹、同一护壳吸收、后续耗尽与承伤，保留机会成本对照。",
+    "evidence": "design/playtest/v6/M8/gates/runtime-bd-and-audio.json"
+  },
+  {
+    "file": "tests/v2/ashen-moon-thrust-hold-lane.test.ts",
+    "fullName": "true out/back into the tide eye leaves a same-side J at the paid blade, not from multiplied damage",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "当前武器施放/位置与原潮汐拍不同；使用现行普通指令实测入眼后回线、实刺、落空/同线、有效开窗与取舍。 对应见证：real out-and-back: a paid thrust crosses the target during 4.5s stagger, light or heavy has its own contact。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-moon-thrust-hold-lane.test.ts",
+        "fullName": "real out-and-back: a paid thrust crosses the target during 4.5s stagger, light or heavy has its own contact",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-moon-thrust-hold-lane.test.ts",
+    "fullName": "a real far tide read needs to travel; paying for the short thrust does not grant a hit or cheeky opening",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "当前武器施放/位置与原潮汐拍不同；使用现行普通指令实测入眼后回线、实刺、落空/同线、有效开窗与取舍。 对应见证：far tide read allows travel, an extra step outside reach still misses, rim survival cannot create an opening。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-moon-thrust-hold-lane.test.ts",
+        "fullName": "far tide read allows travel, an extra step outside reach still misses, rim survival cannot create an opening",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-moon-thrust-hold-lane.test.ts",
+    "fullName": "at the actual first brine knight the plain thrust and the committed near-side thrust still share cost and damage",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "当前武器施放/位置与原潮汐拍不同；使用现行普通指令实测入眼后回线、实刺、落空/同线、有效开窗与取舍。 对应见证：earned first brine knight: direction on the spell edge cannot invent a different thrust; heavy takes a different incoming blow。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-moon-thrust-hold-lane.test.ts",
+        "fullName": "earned first brine knight: direction on the spell edge cannot invent a different thrust; heavy takes a different incoming blow",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-moon-thrust-hold-lane.test.ts",
+    "fullName": "keep the real long route for two bodies or for crossing an incoming harpoon",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "当前武器施放/位置与原潮汐拍不同；使用现行普通指令实测入眼后回线、实刺、落空/同线、有效开窗与取舍。 对应见证：the learned thrust crosses three distinct contacts and an incoming harpoon; idle light is genuinely hit。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-moon-thrust-hold-lane.test.ts",
+        "fullName": "the learned thrust crosses three distinct contacts and an incoming harpoon; idle light is genuinely hit",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-moth-landing.test.ts",
+    "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 标准种子 11：同一条亮线判攻，过早踩回挨打，站桩仍可清",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：标准种子 11：同一条亮线判攻，过早踩回挨打，站桩仍可清。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-moth-landing.test.ts",
+        "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 标准种子 11：同一条亮线判攻，过早踩回挨打，站桩仍可清",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-moth-landing.test.ts",
+    "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 标准种子 18：同一条亮线判攻，过早踩回挨打，站桩仍可清",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：标准种子 18：同一条亮线判攻，过早踩回挨打，站桩仍可清。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-moth-landing.test.ts",
+        "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 标准种子 18：同一条亮线判攻，过早踩回挨打，站桩仍可清",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-moth-landing.test.ts",
+    "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 标准种子 20：同一条亮线判攻，过早踩回挨打，站桩仍可清",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：标准种子 20：同一条亮线判攻，过早踩回挨打，站桩仍可清。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-moth-landing.test.ts",
+        "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 标准种子 20：同一条亮线判攻，过早踩回挨打，站桩仍可清",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-moth-landing.test.ts",
+    "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 标准种子 23：同一条亮线判攻，过早踩回挨打，站桩仍可清",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：标准种子 23：同一条亮线判攻，过早踩回挨打，站桩仍可清。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-moth-landing.test.ts",
+        "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 标准种子 23：同一条亮线判攻，过早踩回挨打，站桩仍可清",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-moth-landing.test.ts",
+    "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 标准种子 37：同一条亮线判攻，过早踩回挨打，站桩仍可清",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：标准种子 37：同一条亮线判攻，过早踩回挨打，站桩仍可清。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-moth-landing.test.ts",
+        "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 标准种子 37：同一条亮线判攻，过早踩回挨打，站桩仍可清",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-moth-landing.test.ts",
+    "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 标准种子 43：同一条亮线判攻，过早踩回挨打，站桩仍可清",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：标准种子 43：同一条亮线判攻，过早踩回挨打，站桩仍可清。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-moth-landing.test.ts",
+        "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 标准种子 43：同一条亮线判攻，过早踩回挨打，站桩仍可清",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-moth-landing.test.ts",
+    "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 标准种子 47：同一条亮线判攻，过早踩回挨打，站桩仍可清",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：标准种子 47：同一条亮线判攻，过早踩回挨打，站桩仍可清。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-moth-landing.test.ts",
+        "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 标准种子 47：同一条亮线判攻，过早踩回挨打，站桩仍可清",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-moth-landing.test.ts",
+    "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 空中起势不是无敌：提前抢中仍然是一条合法打法",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：空中起势不是无敌：提前抢中仍然是一条合法打法。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-moth-landing.test.ts",
+        "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 空中起势不是无敌：提前抢中仍然是一条合法打法",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-moth-landing.test.ts",
+    "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 标准默认二次出征种子 19：过早回线偶尔先撞上执刑人，等落地仍旧零伤",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：标准默认二次出征种子 19：过早回线偶尔先撞上执刑人，等落地避掉蛾伤，执刑人其余攻势另计。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-moth-landing.test.ts",
+        "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 标准默认二次出征种子 19：过早回线偶尔先撞上执刑人，等落地避掉蛾伤，执刑人其余攻势另计",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-moth-landing.test.ts",
+    "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 探索种子 18：不要求精确走位也能清，保留更长回斩窗口",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：探索种子 18：不要求精确走位也能清，保留更长回斩窗口。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-moth-landing.test.ts",
+        "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 探索种子 18：不要求精确走位也能清，保留更长回斩窗口",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-moth-landing.test.ts",
+    "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 探索种子 19：不要求精确走位也能清，保留更长回斩窗口",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：探索种子 19：不要求精确走位也能清，保留更长回斩窗口。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-moth-landing.test.ts",
+        "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 探索种子 19：不要求精确走位也能清，保留更长回斩窗口",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-moth-landing.test.ts",
+    "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 探索种子 23：不要求精确走位也能清，保留更长回斩窗口",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：探索种子 23：不要求精确走位也能清，保留更长回斩窗口。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-moth-landing.test.ts",
+        "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 探索种子 23：不要求精确走位也能清，保留更长回斩窗口",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-moth-landing.test.ts",
+    "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 探索种子 37：不要求精确走位也能清，保留更长回斩窗口",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：探索种子 37：不要求精确走位也能清，保留更长回斩窗口。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-moth-landing.test.ts",
+        "fullName": "铅封衣室 · 食音蛾亮线、落地、再回斩 探索种子 37：不要求精确走位也能清，保留更长回斩窗口",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-opening-lift-audio.test.ts",
+    "fullName": "首个实战房间 · 挑月听见的是自己的离地，不能当作大号普攻 同脚位真E带人上去再落下，空E只切空气；真普通揽月挑中，玩家依然站地",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原 W 重击揽月不再是现役输入。真实首房使用 U/I 槽位的挑月腾空/相反方向打空、当前普通重击不自抬和主动 Space 两种落地；保留中途静音不补播/原消耗/反馈验证。 对应见证：同脚位真挑月带人上去再落下，反向打空只切空气；当前W加重击仍站地。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-opening-lift-audio.test.ts",
+        "fullName": "首个实战房间 · 挑月听见的是自己的离地，不能当作大号普攻 同脚位真挑月带人上去再落下，反向打空只切空气；当前W加重击仍站地",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-opening-lift-audio.test.ts",
+    "fullName": "首个实战房间 · 挑月听见的是自己的离地，不能当作大号普攻 主动Space的真追跳用原落地，不借E身份；关友效照响，静音和中途静音都不补播",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原 W 重击揽月不再是现役输入。真实首房使用 U/I 槽位的挑月腾空/相反方向打空、当前普通重击不自抬和主动 Space 两种落地；保留中途静音不补播/原消耗/反馈验证。 对应见证：主动Space普通跳用原落地，不借E身份；关友效照响，静音和中途静音都不补播。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-opening-lift-audio.test.ts",
+        "fullName": "首个实战房间 · 挑月听见的是自己的离地，不能当作大号普攻 主动Space普通跳用原落地，不借E身份；关友效照响，静音和中途静音都不补播",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-organic-cleaver-anticipation.test.ts",
+    "fullName": "真实接触、攻击拍和所有其他身体姿态不换，只替换追割的显示起势",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：真实接触、攻击拍和所有其他身体姿态不换，只替换追割的显示起势。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-organic-cleaver-anticipation.test.ts",
+        "fullName": "真实接触、攻击拍和所有其他身体姿态不换，只替换追割的显示起势",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-phase-continuity.test.ts",
+    "fullName": "前两王换相不吞刀但继续保留原停攻 rootwarden 标准种子 18：相同前缀，换相期间有效攻击继续扣血，既有停攻和判定只走一次",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "v3/v6.3 以真正生效的半血跨相作为起点，V6 采用1.5秒演出及锁输入。检查 break、opening、血量跨阈、进出时间与未命中路径，不把旧半秒演出当现行为。 对应见证：rootwarden 标准 18：正常攻防跨过半血，90个实际输入帧无伤，解锁后能通关。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-phase-continuity.test.ts",
+        "fullName": "前两王 M3 换相：旧档位的真实战斗持续性 rootwarden 标准 18：正常攻防跨过半血，90个实际输入帧无伤，解锁后能通关",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-phase-continuity.test.ts",
+    "fullName": "前两王换相不吞刀但继续保留原停攻 rootwarden 标准种子 23：相同前缀，换相期间有效攻击继续扣血，既有停攻和判定只走一次",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "v3/v6.3 以真正生效的半血跨相作为起点，V6 采用1.5秒演出及锁输入。检查 break、opening、血量跨阈、进出时间与未命中路径，不把旧半秒演出当现行为。 对应见证：rootwarden 标准 23：正常攻防跨过半血，90个实际输入帧无伤，解锁后能通关。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-phase-continuity.test.ts",
+        "fullName": "前两王 M3 换相：旧档位的真实战斗持续性 rootwarden 标准 23：正常攻防跨过半血，90个实际输入帧无伤，解锁后能通关",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-phase-continuity.test.ts",
+    "fullName": "前两王换相不吞刀但继续保留原停攻 rootwarden 标准种子 37：相同前缀，换相期间有效攻击继续扣血，既有停攻和判定只走一次",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "v3/v6.3 以真正生效的半血跨相作为起点，V6 采用1.5秒演出及锁输入。检查 break、opening、血量跨阈、进出时间与未命中路径，不把旧半秒演出当现行为。 对应见证：rootwarden 标准 37：正常攻防跨过半血，90个实际输入帧无伤，解锁后能通关。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-phase-continuity.test.ts",
+        "fullName": "前两王 M3 换相：旧档位的真实战斗持续性 rootwarden 标准 37：正常攻防跨过半血，90个实际输入帧无伤，解锁后能通关",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-phase-continuity.test.ts",
+    "fullName": "前两王换相不吞刀但继续保留原停攻 bellsaint 标准种子 18：相同前缀，换相期间有效攻击继续扣血，既有停攻和判定只走一次",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "v3/v6.3 以真正生效的半血跨相作为起点，V6 采用1.5秒演出及锁输入。检查 break、opening、血量跨阈、进出时间与未命中路径，不把旧半秒演出当现行为。 对应见证：bellsaint 标准 18：正常攻防跨过半血，90个实际输入帧无伤，解锁后能通关。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-phase-continuity.test.ts",
+        "fullName": "前两王 M3 换相：旧档位的真实战斗持续性 bellsaint 标准 18：正常攻防跨过半血，90个实际输入帧无伤，解锁后能通关",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-phase-continuity.test.ts",
+    "fullName": "前两王换相不吞刀但继续保留原停攻 bellsaint 标准种子 23：相同前缀，换相期间有效攻击继续扣血，既有停攻和判定只走一次",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "v3/v6.3 以真正生效的半血跨相作为起点，V6 采用1.5秒演出及锁输入。检查 break、opening、血量跨阈、进出时间与未命中路径，不把旧半秒演出当现行为。 对应见证：bellsaint 标准 23：正常攻防跨过半血，90个实际输入帧无伤，解锁后能通关。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-phase-continuity.test.ts",
+        "fullName": "前两王 M3 换相：旧档位的真实战斗持续性 bellsaint 标准 23：正常攻防跨过半血，90个实际输入帧无伤，解锁后能通关",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-phase-continuity.test.ts",
+    "fullName": "前两王换相不吞刀但继续保留原停攻 bellsaint 标准种子 37：相同前缀，换相期间有效攻击继续扣血，既有停攻和判定只走一次",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "v3/v6.3 以真正生效的半血跨相作为起点，V6 采用1.5秒演出及锁输入。检查 break、opening、血量跨阈、进出时间与未命中路径，不把旧半秒演出当现行为。 对应见证：bellsaint 标准 37：正常攻防跨过半血，90个实际输入帧无伤，解锁后能通关。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-phase-continuity.test.ts",
+        "fullName": "前两王 M3 换相：旧档位的真实战斗持续性 bellsaint 标准 37：正常攻防跨过半血，90个实际输入帧无伤，解锁后能通关",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-phase-continuity.test.ts",
+    "fullName": "前两王换相不吞刀但继续保留原停攻 rootwarden 探索：正常挨一击后仍可恢复命中并通关，不要求药或额外控制",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "v3/v6.3 以真正生效的半血跨相作为起点，V6 采用1.5秒演出及锁输入。检查 break、opening、血量跨阈、进出时间与未命中路径，不把旧半秒演出当现行为。 对应见证：rootwarden 探索：承伤后照常出刀；无自动药、无二次换相。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-phase-continuity.test.ts",
+        "fullName": "前两王 M3 换相：旧档位的真实战斗持续性 rootwarden 探索：承伤后照常出刀；无自动药、无二次换相",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-phase-continuity.test.ts",
+    "fullName": "前两王换相不吞刀但继续保留原停攻 bellsaint 探索：正常挨一击后仍可恢复命中并通关，不要求药或额外控制",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "v3/v6.3 以真正生效的半血跨相作为起点，V6 采用1.5秒演出及锁输入。检查 break、opening、血量跨阈、进出时间与未命中路径，不把旧半秒演出当现行为。 对应见证：bellsaint 探索：承伤后照常出刀；无自动药、无二次换相。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-phase-continuity.test.ts",
+        "fullName": "前两王 M3 换相：旧档位的真实战斗持续性 bellsaint 探索：承伤后照常出刀；无自动药、无二次换相",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-phase-continuity.test.ts",
+    "fullName": "前两王换相不吞刀但继续保留原停攻 rootwarden 同一刀过半血又断架势，已赚的1.53秒硬直不能被.68秒演出覆盖",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "v3/v6.3 以真正生效的半血跨相作为起点，V6 采用1.5秒演出及锁输入。检查 break、opening、血量跨阈、进出时间与未命中路径，不把旧半秒演出当现行为。 对应见证：rootwarden 的 break 与门限同拍：第一刀有效，后续输入不造成二次阶段或场内提前出招。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-phase-continuity.test.ts",
+        "fullName": "前两王 M3 换相：旧档位的真实战斗持续性 rootwarden 的 break 与门限同拍：第一刀有效，后续输入不造成二次阶段或场内提前出招",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-phase-continuity.test.ts",
+    "fullName": "前两王换相不吞刀但继续保留原停攻 bellsaint 同一刀过半血又断架势，已赚的1.53秒硬直不能被.68秒演出覆盖",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "v3/v6.3 以真正生效的半血跨相作为起点，V6 采用1.5秒演出及锁输入。检查 break、opening、血量跨阈、进出时间与未命中路径，不把旧半秒演出当现行为。 对应见证：bellsaint 的 break 与门限同拍：第一刀有效，后续输入不造成二次阶段或场内提前出招。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-phase-continuity.test.ts",
+        "fullName": "前两王 M3 换相：旧档位的真实战斗持续性 bellsaint 的 break 与门限同拍：第一刀有效，后续输入不造成二次阶段或场内提前出招",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-phase-continuity.test.ts",
+    "fullName": "前两王换相不吞刀但继续保留原停攻 rootwarden 擦过半血时正在兑现的旧破绽不挤掉，真实首招不早于旧窗口结束",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "v3/v6.3 以真正生效的半血跨相作为起点，V6 采用1.5秒演出及锁输入。检查 break、opening、血量跨阈、进出时间与未命中路径，不把旧半秒演出当现行为。 对应见证：rootwarden 的 opening 与门限同拍：第一刀有效，后续输入不造成二次阶段或场内提前出招。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-phase-continuity.test.ts",
+        "fullName": "前两王 M3 换相：旧档位的真实战斗持续性 rootwarden 的 opening 与门限同拍：第一刀有效，后续输入不造成二次阶段或场内提前出招",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-phase-continuity.test.ts",
+    "fullName": "前两王换相不吞刀但继续保留原停攻 bellsaint 擦过半血时正在兑现的旧破绽不挤掉，真实首招不早于旧窗口结束",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "v3/v6.3 以真正生效的半血跨相作为起点，V6 采用1.5秒演出及锁输入。检查 break、opening、血量跨阈、进出时间与未命中路径，不把旧半秒演出当现行为。 对应见证：bellsaint 的 opening 与门限同拍：第一刀有效，后续输入不造成二次阶段或场内提前出招。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-phase-continuity.test.ts",
+        "fullName": "前两王 M3 换相：旧档位的真实战斗持续性 bellsaint 的 opening 与门限同拍：第一刀有效，后续输入不造成二次阶段或场内提前出招",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-rear-shield-cut.test.ts",
+    "fullName": "掠火到底从哪一侧碰到根卫 自然首次树洞，锁定盾击的实体背刃以同一实际接触结算",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：自然首次树洞，锁定盾击的实体背刃以同一实际接触结算。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-rear-shield-cut.test.ts",
+        "fullName": "掠火到底从哪一侧碰到根卫 自然首次树洞，锁定盾击的实体背刃以同一实际接触结算",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-rear-shield-cut.test.ts",
+    "fullName": "掠火到底从哪一侧碰到根卫 真实正面的第一刀照样被挡，既有背后破绽仍兑现",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：真实正面的第一刀照样被挡，既有背后破绽仍兑现。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-rear-shield-cut.test.ts",
+        "fullName": "掠火到底从哪一侧碰到根卫 真实正面的第一刀照样被挡，既有背后破绽仍兑现",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-rear-shield-cut.test.ts",
+    "fullName": "掠火到底从哪一侧碰到根卫 撞到中心或挥动跨域的模糊证据不移除原盾（contact 合成）",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：撞到中心或挥动跨域的模糊证据不移除原盾（contact 合成）。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-rear-shield-cut.test.ts",
+        "fullName": "掠火到底从哪一侧碰到根卫 撞到中心或挥动跨域的模糊证据不移除原盾（contact 合成）",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-rear-shield-cut.test.ts",
+    "fullName": "掠火到底从哪一侧碰到根卫 撞到中心或挥动跨域的模糊证据不移除原盾（hand 合成）",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：撞到中心或挥动跨域的模糊证据不移除原盾（hand 合成）。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-rear-shield-cut.test.ts",
+        "fullName": "掠火到底从哪一侧碰到根卫 撞到中心或挥动跨域的模糊证据不移除原盾（hand 合成）",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-rib-bridge-ice-cap.test.ts",
+    "fullName": "真肋桥只多一步换纵深就出线，返身一刀兑现收势；早一步停仍扣37",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：真肋桥只多一步换纵深就出线，返身一刀兑现收势；早一步停仍扣37。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-rib-bridge-ice-cap.test.ts",
+        "fullName": "真肋桥只多一步换纵深就出线，返身一刀兑现收势；早一步停仍扣37",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-rime-step-honest-shield.test.ts",
+    "fullName": "真二章正撞盾面：扣费、格挡伤触和敌人仍冲锋，不冒充打断，也不退回加炸落点",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：真二章正撞盾面：扣费、格挡伤触和敌人仍冲锋，不冒充打断，也不退回加炸落点。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-rime-step-honest-shield.test.ts",
+        "fullName": "真二章正撞盾面：扣费、格挡伤触和敌人仍冲锋，不冒充打断，也不退回加炸落点",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-rime-step-honest-shield.test.ts",
+    "fullName": "真首房同拍未先挨咬：迎过犬爪真截住、收掉落点而保留一次拦截反馈",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：真首房同拍未先挨咬：迎过犬爪真截住、收掉落点而保留一次拦截反馈。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-rime-step-honest-shield.test.ts",
+        "fullName": "真首房同拍未先挨咬：迎过犬爪真截住、收掉落点而保留一次拦截反馈",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-ringless-shoulder-reply.test.ts",
+    "fullName": "真终战第二相，肩后重合仍真架；中立鲜J用原反击，不改已经明确回身的物理命中",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "旧连段录像不保证入肩；用同一首领原招验证方向、前后脚位、真弹反后才能追击，提前/太迟不能取窗。 对应见证：真终战第二相，肩后重合仍真架；中立鲜J用原反击，不改已经明确回身的物理命中。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-ringless-shoulder-reply.test.ts",
+        "fullName": "真终战第二相，肩后重合仍真架；中立鲜J用原反击，不改已经明确回身的物理命中",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-ringless-shoulder-reply.test.ts",
+    "fullName": "未命中的L、预按旧J、窗口晚了和仍在普通正线的反击，各自保持原路径",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "旧连段录像不保证入肩；用同一首领原招验证方向、前后脚位、真弹反后才能追击，提前/太迟不能取窗。 对应见证：未命中的L、预按旧J、窗口晚了和仍在普通正线的反击，各自保持原路径。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-ringless-shoulder-reply.test.ts",
+        "fullName": "未命中的L、预按旧J、窗口晚了和仍在普通正线的反击，各自保持原路径",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-root-transfer-deadline.test.ts",
+    "fullName": "赫尔同根借寿：扣住真正的输血拍 最后一刀及时起手 #644：实际命中先于脉冲，打断回血并拿反击",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "Rite 仍在，原场地攻击时序已改。锁定真输血场而不是 anchor-life 清理计时；提前四拍、临界同拍、晚一/四拍与不打对照，验证治疗、无重复开启与真击破。 对应见证：最后一刀及时起手 #644：实际命中先于脉冲，打断回血并拿反击。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-root-transfer-deadline.test.ts",
+        "fullName": "赫尔同根借寿：扣住真正的输血拍 最后一刀及时起手 #644：实际命中先于脉冲，打断回血并拿反击",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-root-transfer-deadline.test.ts",
+    "fullName": "赫尔同根借寿：扣住真正的输血拍 最后一刀及时起手 #648：实际命中先于脉冲，打断回血并拿反击",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "Rite 仍在，原场地攻击时序已改。锁定真输血场而不是 anchor-life 清理计时；提前四拍、临界同拍、晚一/四拍与不打对照，验证治疗、无重复开启与真击破。 对应见证：最后一刀及时起手 #648：实际命中先于脉冲，打断回血并拿反击。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-root-transfer-deadline.test.ts",
+        "fullName": "赫尔同根借寿：扣住真正的输血拍 最后一刀及时起手 #648：实际命中先于脉冲，打断回血并拿反击",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-root-transfer-deadline.test.ts",
+    "fullName": "赫尔同根借寿：扣住真正的输血拍 金珠只走一次，下一拍真输血，不跟全局或清理时钟回绕",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "Rite 仍在，原场地攻击时序已改。锁定真输血场而不是 anchor-life 清理计时；提前四拍、临界同拍、晚一/四拍与不打对照，验证治疗、无重复开启与真击破。 对应见证：金珠只走一次，下一拍真输血，不跟全局或清理时钟回绕。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-root-transfer-deadline.test.ts",
+        "fullName": "赫尔同根借寿：扣住真正的输血拍 金珠只走一次，下一拍真输血，不跟全局或清理时钟回绕",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-root-transfer-deadline.test.ts",
+    "fullName": "赫尔同根借寿：扣住真正的输血拍 晚一拍、已经回血才挥或根本不挥（649）：不能再从枯根索取硬直",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "Rite 仍在，原场地攻击时序已改。锁定真输血场而不是 anchor-life 清理计时；提前四拍、临界同拍、晚一/四拍与不打对照，验证治疗、无重复开启与真击破。 对应见证：晚一拍、已经回血才挥或根本不挥（649）：不能再从枯根索取硬直。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-root-transfer-deadline.test.ts",
+        "fullName": "赫尔同根借寿：扣住真正的输血拍 晚一拍、已经回血才挥或根本不挥（649）：不能再从枯根索取硬直",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-root-transfer-deadline.test.ts",
+    "fullName": "赫尔同根借寿：扣住真正的输血拍 晚一拍、已经回血才挥或根本不挥（652）：不能再从枯根索取硬直",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "Rite 仍在，原场地攻击时序已改。锁定真输血场而不是 anchor-life 清理计时；提前四拍、临界同拍、晚一/四拍与不打对照，验证治疗、无重复开启与真击破。 对应见证：晚一拍、已经回血才挥或根本不挥（652）：不能再从枯根索取硬直。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-root-transfer-deadline.test.ts",
+        "fullName": "赫尔同根借寿：扣住真正的输血拍 晚一拍、已经回血才挥或根本不挥（652）：不能再从枯根索取硬直",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-root-transfer-deadline.test.ts",
+    "fullName": "赫尔同根借寿：扣住真正的输血拍 晚一拍、已经回血才挥或根本不挥（null）：不能再从枯根索取硬直",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "Rite 仍在，原场地攻击时序已改。锁定真输血场而不是 anchor-life 清理计时；提前四拍、临界同拍、晚一/四拍与不打对照，验证治疗、无重复开启与真击破。 对应见证：晚一拍、已经回血才挥或根本不挥（null）：不能再从枯根索取硬直。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-root-transfer-deadline.test.ts",
+        "fullName": "赫尔同根借寿：扣住真正的输血拍 晚一拍、已经回血才挥或根本不挥（null）：不能再从枯根索取硬直",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-script-moth-descending-clearance.test.ts",
+    "fullName": "抄钟回廊的食音蛾只击中仍在真实俯冲体高内的脚 同一俯冲下端，已整拍过顶的正常跳避开，落地真开窗，同手输入变实追斩",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：同一俯冲下端，已整拍过顶的正常跳避开，落地真开窗，同手输入变实追斩。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-script-moth-descending-clearance.test.ts",
+        "fullName": "抄钟回廊的食音蛾只击中仍在真实俯冲体高内的脚 同一俯冲下端，已整拍过顶的正常跳避开，落地真开窗，同手输入变实追斩",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-tidal-add-audio.test.ts",
+    "fullName": "真到第三誓二相：左右哀潮浮灵各有起势，亮圈先于真实释放；只在各自实际动环起点呼一次，不把受伤提前",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "三章真实存档重放到阶段2和召怪，按真实左侧起手重定分叉；两边声像随发招身体、未落地预告不播、真实受击与释放分开；离圈、同价打断、静音均对照。 对应见证：真到第三誓二相：左右哀潮浮灵各有起势，亮圈先于真实释放；只在各自实际动环起点呼一次，不把受伤提前。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-tidal-add-audio.test.ts",
+        "fullName": "真到第三誓二相：左右哀潮浮灵各有起势，亮圈先于真实释放；只在各自实际动环起点呼一次，不把受伤提前",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-tidal-add-audio.test.ts",
+    "fullName": "同一真左侧起势可走出外圈或打断：空放仍听见一次，真断没有释放声，友效与静音不改玩法",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "三章真实存档重放到阶段2和召怪，按真实左侧起手重定分叉；两边声像随发招身体、未落地预告不播、真实受击与释放分开；离圈、同价打断、静音均对照。 对应见证：同一真左侧起势可走出外圈或打断：空放仍听见一次，真断没有释放声，友效与静音不改玩法。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-tidal-add-audio.test.ts",
+        "fullName": "同一真左侧起势可走出外圈或打断：空放仍听见一次，真断没有释放声，友效与静音不改玩法",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-tidal-summon-dive-band.test.ts",
+    "fullName": "summoned dive honours its visible band, including the exact early/late side step",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：summoned dive honours its visible band, including the exact early/late side step。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-tidal-summon-dive-band.test.ts",
+        "fullName": "summoned dive honours its visible band, including the exact early/late side step",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-tidal-summon-dive-band.test.ts",
+    "fullName": "stationary centre still takes the true dive; feet fully past either end do not",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：stationary centre still takes the true dive; feet fully past either end do not。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-tidal-summon-dive-band.test.ts",
+        "fullName": "stationary centre still takes the true dive; feet fully past either end do not",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-tidalwidow-moon-spear-floor.test.ts",
+    "fullName": "倒月潮井 · 逆流月枪的危险区是落到站姿高度后的真实扫掠，不是从枪口画到墙的细线 同一正式入场，横压的旧安全假象、枪口附近的旧红区假象，以及外翼侧步都有对照",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：同一正式入场，横压的旧安全假象、枪口附近的旧红区假象，以及外翼侧步都有对照。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-tidalwidow-moon-spear-floor.test.ts",
+        "fullName": "倒月潮井 · 逆流月枪的危险区是落到站姿高度后的真实扫掠，不是从枪口画到墙的细线 同一正式入场，横压的旧安全假象、枪口附近的旧红区假象，以及外翼侧步都有对照",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-tidalwidow-moon-spear-floor.test.ts",
+    "fullName": "倒月潮井 · 逆流月枪的危险区是落到站姿高度后的真实扫掠，不是从枪口画到墙的细线 关友方特效仍画出与本波五条真实 3D 扫掠逐点同判据的三段脚带，外两翼只在空中越界",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：关友方特效仍画出与本波五条真实 3D 扫掠逐点同判据的三段脚带，外两翼只在空中越界。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-tidalwidow-moon-spear-floor.test.ts",
+        "fullName": "倒月潮井 · 逆流月枪的危险区是落到站姿高度后的真实扫掠，不是从枪口画到墙的细线 关友方特效仍画出与本波五条真实 3D 扫掠逐点同判据的三段脚带，外两翼只在空中越界",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-tide-audio.test.ts",
+    "fullName": "倒月潮井 · 首印、潮眼和末浪不共用一记风切 相同的首印已经响，V 雷枪后真转相取消末浪和潮眼，无预播；静音保持、友效关闭照响",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "新首领血量下旧V按键不触发过半血。用同一实得法师档和完整输入到第470帧，真实过半血伤害导致阶段2取消末浪，对照不干预者541帧安全眼/真末浪、静音和同拍单声。 对应见证：相同的首印已经响，付费开场后，受控过半血转相取消末浪和潮眼，无预播；静音保持、友效关闭照响。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-tide-audio.test.ts",
+        "fullName": "倒月潮井 · 首印、潮眼和末浪不共用一记风切 相同的首印已经响，付费开场后，受控过半血转相取消末浪和潮眼，无预播；静音保持、友效关闭照响",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-tide-opening.test.ts",
+    "fullName": "a real phase transition after the first pulse cannot turn a forecast into an opening",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：a real phase transition after the first pulse cannot turn a forecast into an opening。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-tide-opening.test.ts",
+        "fullName": "a real phase transition after the first pulse cannot turn a forecast into an opening",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-tide-opening.test.ts",
+    "fullName": "低特效真反击：末浪同拍孀后收镰俯冠，外沿无伤但不借反击姿势，绘制连贯回高位",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：低特效真反击：末浪同拍孀后收镰俯冠，外沿无伤但不借反击姿势，绘制连贯回高位。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-tide-opening.test.ts",
+        "fullName": "低特效真反击：末浪同拍孀后收镰俯冠，外沿无伤但不借反击姿势，绘制连贯回高位",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-vestry-second-beat-space.test.ts",
+    "fullName": "铅封衣室：首扑照旧，后续俯冲才为已锁定的真实第二挥留拍 同一首访 sword：读完两真刀、短回击得果，蛾仍随后俯冲",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：同一首访 sword：读完两真刀、短回击得果，蛾仍随后俯冲。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-vestry-second-beat-space.test.ts",
+        "fullName": "铅封衣室：首扑照旧，后续俯冲才为已锁定的真实第二挥留拍 同一首访 sword：读完两真刀、短回击得果，蛾仍随后俯冲",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-vestry-second-beat-space.test.ts",
+    "fullName": "铅封衣室：首扑照旧，后续俯冲才为已锁定的真实第二挥留拍 同一剑士真档的首次俯冲仍照原排程，贴线依旧吃原20",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：同一剑士真档的首次俯冲仍照原排程，贴线依旧吃原20。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-vestry-second-beat-space.test.ts",
+        "fullName": "铅封衣室：首扑照旧，后续俯冲才为已锁定的真实第二挥留拍 同一剑士真档的首次俯冲仍照原排程，贴线依旧吃原20",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-winter-well-ring-origin.test.ts",
+    "fullName": "寒井移走浮灵并不移走它已经定下的扩张环 反向牵引正在咏唱的浮灵，环仍由同一风起点击中、不是脚下的新位置",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：反向牵引正在咏唱的浮灵，环仍由同一风起点击中、不是脚下的新位置。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-winter-well-ring-origin.test.ts",
+        "fullName": "寒井移走浮灵并不移走它已经定下的扩张环 反向牵引正在咏唱的浮灵，环仍由同一风起点击中、不是脚下的新位置",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-winter-well-ring-origin.test.ts",
+    "fullName": "寒井移走浮灵并不移走它已经定下的扩张环 不施法和同方向施放火印均不凭空改变敌招预警或伤害窗口",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：不施法和同方向施放火印均不凭空改变敌招预警或伤害窗口。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-winter-well-ring-origin.test.ts",
+        "fullName": "寒井移走浮灵并不移走它已经定下的扩张环 不施法和同方向施放火印均不凭空改变敌招预警或伤害窗口",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-winter-well-withdrawal.test.ts",
+    "fullName": "真实潮井绕过近团向空道侧退，寒井才留在让出的地面；只侧退仍吃两招",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：真实潮井绕过近团向空道侧退，寒井才留在让出的地面；只侧退仍吃两招。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-winter-well-withdrawal.test.ts",
+        "fullName": "真实潮井绕过近团向空道侧退，寒井才留在让出的地面；只侧退仍吃两招",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-winter-well-withdrawal.test.ts",
+    "fullName": "反向走进近团和只轻点一次都不伪造撤步；早已发出的敌环照样造成真实伤害",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：反向走进近团和只轻点一次都不伪造撤步；早已发出的敌环照样造成真实伤害。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-winter-well-withdrawal.test.ts",
+        "fullName": "反向走进近团和只轻点一次都不伪造撤步；早已发出的敌环照样造成真实伤害",
+        "occurrence": 1
+      }
+    ]
+  },
+  {
+    "file": "tests/v2/ashen-winter-well-withdrawal.test.ts",
+    "fullName": "正常远处冻场仍生效，两个目标在前方覆盖时也不被侧退夺走",
+    "occurrence": 1,
+    "disposition": "migrated",
+    "reason": "原事件依赖 V2 的物理键、录制时钟或旧生成/首领动作基线。本例迁移当前真实输入/时间轴且仍检查反事实或边界，不依赖启动快照。 对应见证：正常远处冻场仍生效，两个目标在前方覆盖时也不被侧退夺走。",
+    "successors": [
+      {
+        "file": "tests/v2/ashen-winter-well-withdrawal.test.ts",
+        "fullName": "正常远处冻场仍生效，两个目标在前方覆盖时也不被侧退夺走",
+        "occurrence": 1
+      }
+    ]
+  }
+]

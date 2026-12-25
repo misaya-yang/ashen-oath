@@ -1,0 +1,45 @@
+
+> ashen-oath@3.0.0-rc.1 test
+> vitest run --maxWorkers=1 tests/v2/journey-input.test.ts
+
+
+ RUN  v5.1.2 /Users/yang/misaya_project/Ashen_Oath_2.1_Play
+
+ ❯ tests/v2/journey-input.test.ts (6 tests | 3 failed) 1572ms
+   ❯ 标准新档的真实输入、结算与二次出征 (6)
+     × swordsman 走四房首通、交任务、学两项新技能，并在第二本造成命中 254ms
+     × mage 走四房首通、交任务、学两项新技能，并在第二本造成命中 181ms
+     × 同一法师新档经任务、后勤和真实动作走到全部十二本、六位首领及末章选择 147ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v2/journey-input.test.ts > 标准新档的真实输入、结算与二次出征 > swordsman 走四房首通、交任务、学两项新技能，并在第二本造成命中
+Error: No open exit {"room":"choir","stats":{"room":"choir","outcome":"clear","secs":18.6,"hitsTaken":3,"damageTaken":63,"heals":2,"hp":340,"flasks":3,"dodges":5,"phase":1,"enemyWindups":{"bellsentinel-1":3,"moth-1":1,"censer-0":2,"bellpilgrim-1":2,"censer-1":1,"moth-0":1,"bellpilgrim-0":1,"bellsentinel-0":1,"patrol-hook":1},"hits":{"sky_break":7,"ground_1":4,"ground_2":1,"cinder_slash":7,"swallow_blades":8,"air_1":1,"air_3":1,"sword_pivot":2,"ember_hook":1}},"spawn":[],"slain":["choir/reserve0-100","choir/mob0","choir/reserve0-101","choir/mob2","choir/mob1","choir/reserve1-102","choir/reserve1-101","choir/mob4","choir/reserve1-103","choir/mob3","choir/reserve1-100","choir/reserve2-100","choir/reserve2-103","choir/reserve2-101","choir/mob5","choir/reserve2-102","choir/reserve2-0","choir/mob6"],"enc":{"wave":3,"total":3,"remaining":0,"nextIn":null,"arrivals":[]},"left":[],"events":{"musterBalanceV6":true,"musteredCompanies":true,"veteranPatrol":true,"marchingReserves":true,"districtRosterI":true,"last_cinder_pending":true},"complete":false,"field":{"pendingBlast":true,"target":{"uid":"choir/mob6","at":15.596666666667002},"bonds":[],"dew":[{"x":790.5605326283958,"y":358.12074561324255,"owner":"choir/reserve2-0","born":15.546666666666999}],"marks":[{"kind":"cinder","owner":"choir/reserve2-0","x":790.5605326283958,"y":358.12074561324255,"rx":120,"ry":80,"progress":0.05000000000000249,"live":false,"element":"fire","spent":false,"due":0.9499999999999993}]}}
+ ❯ fightRoom tests/v2/journey-input.test.ts:165:20
+
+ ❯ tests/v2/journey-input.test.ts:227:61
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/v2/journey-input.test.ts > 标准新档的真实输入、结算与二次出征 > mage 走四房首通、交任务、学两项新技能，并在第二本造成命中
+Error: No open exit {"room":"script","stats":{"room":"script","outcome":"clear","secs":10.7,"hitsTaken":1,"damageTaken":6,"heals":1,"hp":310,"flasks":3,"dodges":0,"phase":1,"enemyWindups":{"bellpilgrim-1":1,"censer-0":2,"wick_choirmaster-0":1,"patrol-hook":1,"moth-0":1},"hits":{"storm_lance":5,"cinder_bolt":7,"kiln_fan":8,"mage_spark":8,"rime_bolt":6,"mage_twin":6,"mage_orb":1}},"spawn":[],"slain":["script/reserve0-100","script/reserve0-102","script/reserve0-101","script/mob1","script/mob0","script/mob2","script/reserve1-100","script/reserve1-103","script/mob3","script/reserve1-101","script/reserve1-102","script/reserve1-104","script/mob4","script/reserve2-100","script/mob5","script/reserve2-101","script/mob6","script/reserve2-0"],"enc":{"wave":3,"total":3,"remaining":0,"nextIn":null,"arrivals":[]},"left":[],"events":{"musterBalanceV6":true,"musteredCompanies":true,"veteranPatrol":true,"marchingReserves":true,"districtRosterI":true,"last_cinder_pending":true},"complete":false,"field":{"pendingBlast":true,"target":{"uid":"script/reserve2-0","at":9.633333333333391},"bonds":[],"dew":[{"x":470.57466023226885,"y":389.32502309953566,"owner":"script/reserve2-0","born":9.633333333333391}],"marks":[{"kind":"shell","owner":"script/reserve2-0","x":473.77475263237943,"y":389.32502309953566,"rx":184,"ry":100,"progress":0.3385416666666835,"live":false,"element":"physical","spent":false,"due":0.8466666666666445},{"kind":"cinder","owner":"script/reserve2-0","x":470.57466023226885,"y":389.32502309953566,"rx":120,"ry":80,"progress":0,"live":false,"element":"fire","spent":false,"due":1}]}}
+ ❯ fightRoom tests/v2/journey-input.test.ts:165:20
+
+ ❯ tests/v2/journey-input.test.ts:227:61
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/v2/journey-input.test.ts > 标准新档的真实输入、结算与二次出征 > 同一法师新档经任务、后勤和真实动作走到全部十二本、六位首领及末章选择
+Error: No open exit {"room":"chief","stats":{"room":"chief","outcome":"clear","secs":2.2,"hitsTaken":0,"damageTaken":0,"heals":0,"hp":324,"flasks":3,"dodges":0,"phase":1,"enemyWindups":{},"hits":{"cinder_bolt":2,"rime_bolt":2,"mage_spark":1,"mage_twin":2,"mage_orb":1}},"spawn":[],"slain":["chief/mob0","chief/chief"],"left":[],"events":{"musterBalanceV6":true,"musteredCompanies":true,"marchingReserves":true,"districtRosterI":true,"release":true,"last_cinder_pending":true},"complete":false,"field":{"pendingBlast":true,"target":{"uid":"chief/chief","at":1.6999999999999988},"bonds":[],"dew":[{"x":738.5721034431804,"y":445.30542962318407,"owner":"chief/chief","born":1.6999999999999988}],"marks":[{"kind":"cinder","owner":"chief/chief","x":738.5721034431804,"y":445.30542962318407,"rx":120,"ry":80,"progress":0,"live":false,"element":"fire","spent":false,"due":1}]}}
+ ❯ fightRoom tests/v2/journey-input.test.ts:165:20
+
+ ❯ tests/v2/journey-input.test.ts:248:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+   Start at  10:47:17
+   Duration  1.78s (tests 91%, transform 5%, import 4%)
+

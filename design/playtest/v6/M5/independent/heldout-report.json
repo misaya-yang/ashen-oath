@@ -1,0 +1,6052 @@
+{
+ "剧情保证装备及序章技书": {
+  "before": {
+   "sealedController": "90a48a15280df2584989d2f1005231fd60a2b40da18183915ae079c18fd7ac7d",
+   "rawFileSha256": {
+    "23": "0caf51993b7a6ea97725ff581e8790dfe6a7d77258e5146ab5cfceab0985564f",
+    "71": "d7c5eebadbdf6de2cd19ffdf1e2ddf2aa656aef5b74484c9c5493caaadf73a65"
+   },
+   "runtime": {
+    "src/data/combatBalance.ts": "941dfe828ba35fd80cd3ba5a4f385d03095616c0f7f5af48d440957010d9fddf",
+    "src/data/regionalEncounters.ts": "f40548d743b71ca39d23f35f0ae4865c8f9b404b6799e000677712350e4eca63",
+    "src/domain/Campaign.ts": "26d3c8a7b1a0ac793158764e8641157314c29b976c5a38db82b0df78213d8503",
+    "src/game/combat/CombatSystem.ts": "f8508ff4a0a13355e7b379b34a340806c3fee112d3a0f01cfb66d94fa47dea73",
+    "src/game/ai/nightChief.ts": "61eea2e2e353cec1c7ca299514ea46c0719f521ddf15c1b6ffac94bd7ee5a12e",
+    "src/game/vfx/warningForecast.ts": "521c91bb0e6691b5acb855517ea8f994ae970558485213b94067acd4ef60187f"
+   }
+  },
+  "after": {
+   "sealedController": "90a48a15280df2584989d2f1005231fd60a2b40da18183915ae079c18fd7ac7d",
+   "rawFileSha256": {
+    "23": "d984d1c7c4c09573daf5641528c76f530fcb1f105c028f866dad6911843d0339",
+    "71": "ca2f5eca5566677254a5b6ce87ec7a02590c71531137aabc976ae2ecf181178d"
+   },
+   "runtime": {
+    "src/data/combatBalance.ts": "db82e917a890067f66cf3f8670285654a6ae6e8172766b532f211dc4cf51e57b",
+    "src/data/regionalEncounters.ts": "c2f7904166595b04022a95918a8501f633d6ccf2ab28a638b2a1bd1832005738",
+    "src/domain/Campaign.ts": "7e53050167b2ef33c84ca40d75e4b164d2532bf84cf2cbb50e1c338a9b82ca2e",
+    "src/game/combat/CombatSystem.ts": "8cf2830601784e20c15a079e28caced76ad95e887a3eef0bbf2df687449b4b60",
+    "src/game/ai/nightChief.ts": "e0af68274f1d43edcfd83e0d2322df5b95a44de8118b47e0e0e984952920be68",
+    "src/game/vfx/warningForecast.ts": "521c91bb0e6691b5acb855517ea8f994ae970558485213b94067acd4ef60187f"
+   }
+  },
+  "byBoss": {
+   "standard/rootcourt": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 11.361,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.861,
+      "allWallToOutcomeOrCensor": 14.168,
+      "allTrueInjuryPct": 27.711,
+      "winnerTrueInjuryPct": 27.711,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 11,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 9.4,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 10.9,
+      "allWallToOutcomeOrCensor": 12.852,
+      "allTrueInjuryPct": 0.0,
+      "winnerTrueInjuryPct": 0.0,
+      "cleanWins": 14,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 21,
+      "evadeActions": 1
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 12,
+       "death": 2
+      },
+      "wins": 12,
+      "winActiveSecs": 68.318,
+      "individualWinsInside40to75": 8,
+      "winContactWallSecs": 69.818,
+      "allWallToOutcomeOrCensor": 69.058,
+      "allTrueInjuryPct": 137.435,
+      "winnerTrueInjuryPct": 129.821,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 4,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 61.674,
+      "individualWinsInside40to75": 14,
+      "winContactWallSecs": 63.174,
+      "allWallToOutcomeOrCensor": 65.226,
+      "allTrueInjuryPct": 26.319,
+      "winnerTrueInjuryPct": 26.319,
+      "cleanWins": 2,
+      "atFullFinalHealthAfterTakingHits": 8,
+      "guardsLanded": 117,
+      "evadeActions": 37
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 2,
+      "both": 12,
+      "neither": 0
+     }
+    }
+   },
+   "standard/belltower": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 9.252,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 10.752,
+      "allWallToOutcomeOrCensor": 13.371,
+      "allTrueInjuryPct": 9.366,
+      "winnerTrueInjuryPct": 9.366,
+      "cleanWins": 7,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 8.731,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 10.231,
+      "allWallToOutcomeOrCensor": 13.026,
+      "allTrueInjuryPct": 1.702,
+      "winnerTrueInjuryPct": 1.702,
+      "cleanWins": 11,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 16,
+      "evadeActions": 0
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 64.025,
+      "individualWinsInside40to75": 14,
+      "winContactWallSecs": 65.525,
+      "allWallToOutcomeOrCensor": 68.144,
+      "allTrueInjuryPct": 90.053,
+      "winnerTrueInjuryPct": 90.053,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 8,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 59.764,
+      "individualWinsInside40to75": 14,
+      "winContactWallSecs": 61.264,
+      "allWallToOutcomeOrCensor": 64.06,
+      "allTrueInjuryPct": 14.502,
+      "winnerTrueInjuryPct": 14.502,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 14,
+      "guardsLanded": 110,
+      "evadeActions": 40
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    }
+   },
+   "standard/tidalwell": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 9.581,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 11.081,
+      "allWallToOutcomeOrCensor": 13.774,
+      "allTrueInjuryPct": 12.977,
+      "winnerTrueInjuryPct": 12.977,
+      "cleanWins": 4,
+      "atFullFinalHealthAfterTakingHits": 10,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 9.062,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 10.562,
+      "allWallToOutcomeOrCensor": 13.295,
+      "allTrueInjuryPct": 3.051,
+      "winnerTrueInjuryPct": 3.051,
+      "cleanWins": 10,
+      "atFullFinalHealthAfterTakingHits": 4,
+      "guardsLanded": 13,
+      "evadeActions": 2
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 71.637,
+      "individualWinsInside40to75": 9,
+      "winContactWallSecs": 73.137,
+      "allWallToOutcomeOrCensor": 75.83,
+      "allTrueInjuryPct": 89.209,
+      "winnerTrueInjuryPct": 89.209,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 4,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 66.58,
+      "individualWinsInside40to75": 14,
+      "winContactWallSecs": 68.08,
+      "allWallToOutcomeOrCensor": 70.813,
+      "allTrueInjuryPct": 22.512,
+      "winnerTrueInjuryPct": 22.512,
+      "cleanWins": 3,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 102,
+      "evadeActions": 49
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    }
+   },
+   "standard/bonepass": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 12.195,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.695,
+      "allWallToOutcomeOrCensor": 14.879,
+      "allTrueInjuryPct": 17.649,
+      "winnerTrueInjuryPct": 17.649,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 10,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 9.683,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 11.183,
+      "allWallToOutcomeOrCensor": 13.905,
+      "allTrueInjuryPct": 4.138,
+      "winnerTrueInjuryPct": 4.138,
+      "cleanWins": 9,
+      "atFullFinalHealthAfterTakingHits": 5,
+      "guardsLanded": 14,
+      "evadeActions": 3
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 68.017,
+      "individualWinsInside40to75": 11,
+      "winContactWallSecs": 69.517,
+      "allWallToOutcomeOrCensor": 70.7,
+      "allTrueInjuryPct": 86.503,
+      "winnerTrueInjuryPct": 86.503,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 1,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 62.88,
+      "individualWinsInside40to75": 14,
+      "winContactWallSecs": 64.38,
+      "allWallToOutcomeOrCensor": 67.101,
+      "allTrueInjuryPct": 14.303,
+      "winnerTrueInjuryPct": 14.303,
+      "cleanWins": 2,
+      "atFullFinalHealthAfterTakingHits": 10,
+      "guardsLanded": 85,
+      "evadeActions": 43
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    }
+   },
+   "standard/sunworks": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 11.431,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.931,
+      "allWallToOutcomeOrCensor": 14.114,
+      "allTrueInjuryPct": 31.305,
+      "winnerTrueInjuryPct": 31.305,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 6,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 8.692,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 10.192,
+      "allWallToOutcomeOrCensor": 13.239,
+      "allTrueInjuryPct": 2.837,
+      "winnerTrueInjuryPct": 2.837,
+      "cleanWins": 7,
+      "atFullFinalHealthAfterTakingHits": 6,
+      "guardsLanded": 23,
+      "evadeActions": 0
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 12,
+       "death": 2
+      },
+      "wins": 12,
+      "winActiveSecs": 68.015,
+      "individualWinsInside40to75": 11,
+      "winContactWallSecs": 69.515,
+      "allWallToOutcomeOrCensor": 71.123,
+      "allTrueInjuryPct": 121.713,
+      "winnerTrueInjuryPct": 112.691,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 4,
+      "guardsLanded": 1,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 60.549,
+      "individualWinsInside40to75": 14,
+      "winContactWallSecs": 62.049,
+      "allWallToOutcomeOrCensor": 65.096,
+      "allTrueInjuryPct": 16.542,
+      "winnerTrueInjuryPct": 16.542,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 11,
+      "guardsLanded": 132,
+      "evadeActions": 24
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 2,
+      "both": 12,
+      "neither": 0
+     }
+    }
+   },
+   "standard/hollowthrone": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 10.826,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.326,
+      "allWallToOutcomeOrCensor": 14.581,
+      "allTrueInjuryPct": 8.767,
+      "winnerTrueInjuryPct": 8.767,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 11,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 10.089,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 11.589,
+      "allWallToOutcomeOrCensor": 14.637,
+      "allTrueInjuryPct": 0.188,
+      "winnerTrueInjuryPct": 0.188,
+      "cleanWins": 13,
+      "atFullFinalHealthAfterTakingHits": 1,
+      "guardsLanded": 29,
+      "evadeActions": 3
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 72.752,
+      "individualWinsInside40to75": 7,
+      "winContactWallSecs": 74.252,
+      "allWallToOutcomeOrCensor": 76.507,
+      "allTrueInjuryPct": 73.736,
+      "winnerTrueInjuryPct": 73.736,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 4,
+      "guardsLanded": 1,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 67.705,
+      "individualWinsInside40to75": 14,
+      "winContactWallSecs": 69.205,
+      "allWallToOutcomeOrCensor": 72.252,
+      "allTrueInjuryPct": 17.843,
+      "winnerTrueInjuryPct": 17.843,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 6,
+      "guardsLanded": 154,
+      "evadeActions": 69
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/rootcourt": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 12.288,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.788,
+      "allWallToOutcomeOrCensor": 15.095,
+      "allTrueInjuryPct": 26.766,
+      "winnerTrueInjuryPct": 26.766,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 12,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 10.931,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.431,
+      "allWallToOutcomeOrCensor": 14.383,
+      "allTrueInjuryPct": 0.0,
+      "winnerTrueInjuryPct": 0.0,
+      "cleanWins": 14,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 21,
+      "evadeActions": 0
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 7,
+       "win": 7
+      },
+      "wins": 7,
+      "winActiveSecs": 82.281,
+      "individualWinsInside40to75": 2,
+      "winContactWallSecs": 83.781,
+      "allWallToOutcomeOrCensor": 73.993,
+      "allTrueInjuryPct": 200.926,
+      "winnerTrueInjuryPct": 177.776,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 2,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 74.126,
+      "individualWinsInside40to75": 5,
+      "winContactWallSecs": 75.626,
+      "allWallToOutcomeOrCensor": 77.679,
+      "allTrueInjuryPct": 44.626,
+      "winnerTrueInjuryPct": 44.626,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 4,
+      "guardsLanded": 153,
+      "evadeActions": 48
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 7,
+      "both": 7,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/belltower": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 10.827,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.327,
+      "allWallToOutcomeOrCensor": 14.799,
+      "allTrueInjuryPct": 21.568,
+      "winnerTrueInjuryPct": 21.568,
+      "cleanWins": 2,
+      "atFullFinalHealthAfterTakingHits": 9,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 10.642,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.142,
+      "allWallToOutcomeOrCensor": 15.318,
+      "allTrueInjuryPct": 2.614,
+      "winnerTrueInjuryPct": 2.614,
+      "cleanWins": 10,
+      "atFullFinalHealthAfterTakingHits": 4,
+      "guardsLanded": 26,
+      "evadeActions": 0
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 7,
+       "win": 7
+      },
+      "wins": 7,
+      "winActiveSecs": 75.798,
+      "individualWinsInside40to75": 3,
+      "winContactWallSecs": 77.298,
+      "allWallToOutcomeOrCensor": 58.749,
+      "allTrueInjuryPct": 168.186,
+      "winnerTrueInjuryPct": 188.075,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 72.117,
+      "individualWinsInside40to75": 8,
+      "winContactWallSecs": 73.617,
+      "allWallToOutcomeOrCensor": 76.793,
+      "allTrueInjuryPct": 37.928,
+      "winnerTrueInjuryPct": 37.928,
+      "cleanWins": 2,
+      "atFullFinalHealthAfterTakingHits": 5,
+      "guardsLanded": 150,
+      "evadeActions": 45
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 7,
+      "both": 7,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/tidalwell": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 11.924,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.424,
+      "allWallToOutcomeOrCensor": 15.612,
+      "allTrueInjuryPct": 31.837,
+      "winnerTrueInjuryPct": 31.837,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 10,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 10.814,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.314,
+      "allWallToOutcomeOrCensor": 15.355,
+      "allTrueInjuryPct": 2.735,
+      "winnerTrueInjuryPct": 2.735,
+      "cleanWins": 11,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 19,
+      "evadeActions": 5
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 8,
+       "win": 6
+      },
+      "wins": 6,
+      "winActiveSecs": 77.636,
+      "individualWinsInside40to75": 3,
+      "winContactWallSecs": 79.136,
+      "allWallToOutcomeOrCensor": 59.265,
+      "allTrueInjuryPct": 170.117,
+      "winnerTrueInjuryPct": 165.938,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 75.93,
+      "individualWinsInside40to75": 7,
+      "winContactWallSecs": 77.43,
+      "allWallToOutcomeOrCensor": 80.47,
+      "allTrueInjuryPct": 39.942,
+      "winnerTrueInjuryPct": 39.942,
+      "cleanWins": 3,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 156,
+      "evadeActions": 40
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 8,
+      "both": 6,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/bonepass": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 13.407,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 14.907,
+      "allWallToOutcomeOrCensor": 16.09,
+      "allTrueInjuryPct": 48.38,
+      "winnerTrueInjuryPct": 48.38,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 8,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 10.554,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.054,
+      "allWallToOutcomeOrCensor": 15.101,
+      "allTrueInjuryPct": 3.905,
+      "winnerTrueInjuryPct": 3.905,
+      "cleanWins": 10,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 14,
+      "evadeActions": 1
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 5,
+       "win": 9
+      },
+      "wins": 9,
+      "winActiveSecs": 77.696,
+      "individualWinsInside40to75": 4,
+      "winContactWallSecs": 79.196,
+      "allWallToOutcomeOrCensor": 70.07,
+      "allTrueInjuryPct": 195.195,
+      "winnerTrueInjuryPct": 188.336,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 1,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 74.546,
+      "individualWinsInside40to75": 7,
+      "winContactWallSecs": 76.046,
+      "allWallToOutcomeOrCensor": 79.094,
+      "allTrueInjuryPct": 33.685,
+      "winnerTrueInjuryPct": 33.685,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 138,
+      "evadeActions": 50
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 5,
+      "both": 9,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/sunworks": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 2,
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 12.808,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 14.308,
+      "allWallToOutcomeOrCensor": 14.56,
+      "allTrueInjuryPct": 59.508,
+      "winnerTrueInjuryPct": 52.759,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 10.496,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 11.996,
+      "allWallToOutcomeOrCensor": 15.044,
+      "allTrueInjuryPct": 3.213,
+      "winnerTrueInjuryPct": 3.213,
+      "cleanWins": 9,
+      "atFullFinalHealthAfterTakingHits": 5,
+      "guardsLanded": 22,
+      "evadeActions": 0
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 2,
+      "both": 12,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 9,
+       "win": 5
+      },
+      "wins": 5,
+      "winActiveSecs": 86.74,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 88.24,
+      "allWallToOutcomeOrCensor": 59.33,
+      "allTrueInjuryPct": 172.582,
+      "winnerTrueInjuryPct": 177.285,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 3,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 70.499,
+      "individualWinsInside40to75": 10,
+      "winContactWallSecs": 71.999,
+      "allWallToOutcomeOrCensor": 75.046,
+      "allTrueInjuryPct": 23.941,
+      "winnerTrueInjuryPct": 23.941,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 174,
+      "evadeActions": 19
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 9,
+      "both": 5,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/hollowthrone": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 13.077,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 14.577,
+      "allWallToOutcomeOrCensor": 16.242,
+      "allTrueInjuryPct": 34.918,
+      "winnerTrueInjuryPct": 34.918,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 10,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 11.454,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.954,
+      "allWallToOutcomeOrCensor": 16.23,
+      "allTrueInjuryPct": 1.501,
+      "winnerTrueInjuryPct": 1.501,
+      "cleanWins": 11,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 35,
+      "evadeActions": 5
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 8,
+       "win": 6
+      },
+      "wins": 6,
+      "winActiveSecs": 75.186,
+      "individualWinsInside40to75": 3,
+      "winContactWallSecs": 76.686,
+      "allWallToOutcomeOrCensor": 54.237,
+      "allTrueInjuryPct": 149.165,
+      "winnerTrueInjuryPct": 158.577,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 2,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 68.581,
+      "individualWinsInside40to75": 12,
+      "winContactWallSecs": 70.081,
+      "allWallToOutcomeOrCensor": 73.357,
+      "allTrueInjuryPct": 36.52,
+      "winnerTrueInjuryPct": 36.52,
+      "cleanWins": 2,
+      "atFullFinalHealthAfterTakingHits": 6,
+      "guardsLanded": 178,
+      "evadeActions": 69
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 8,
+      "both": 6,
+      "neither": 0
+     }
+    }
+   }
+  },
+  "byDifficulty": {
+   "standard": {
+    "before": {
+     "attack": {
+      "n": 84,
+      "outcomes": {
+       "win": 84
+      },
+      "wins": 84,
+      "winActiveSecs": 10.774,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.274,
+      "allWallToOutcomeOrCensor": 14.148,
+      "allTrueInjuryPct": 17.963,
+      "winnerTrueInjuryPct": 17.963,
+      "cleanWins": 12,
+      "atFullFinalHealthAfterTakingHits": 55,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 84,
+      "outcomes": {
+       "win": 84
+      },
+      "wins": 84,
+      "winActiveSecs": 9.276,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 10.776,
+      "allWallToOutcomeOrCensor": 13.492,
+      "allTrueInjuryPct": 1.986,
+      "winnerTrueInjuryPct": 1.986,
+      "cleanWins": 64,
+      "atFullFinalHealthAfterTakingHits": 19,
+      "guardsLanded": 116,
+      "evadeActions": 9
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 84,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 84,
+      "outcomes": {
+       "win": 80,
+       "death": 4
+      },
+      "wins": 80,
+      "winActiveSecs": 68.825,
+      "individualWinsInside40to75": 60,
+      "winContactWallSecs": 70.325,
+      "allWallToOutcomeOrCensor": 71.894,
+      "allTrueInjuryPct": 99.775,
+      "winnerTrueInjuryPct": 95.79,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 31,
+      "guardsLanded": 3,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 84,
+      "outcomes": {
+       "win": 84
+      },
+      "wins": 84,
+      "winActiveSecs": 63.192,
+      "individualWinsInside40to75": 84,
+      "winContactWallSecs": 64.692,
+      "allWallToOutcomeOrCensor": 67.425,
+      "allTrueInjuryPct": 18.67,
+      "winnerTrueInjuryPct": 18.67,
+      "cleanWins": 8,
+      "atFullFinalHealthAfterTakingHits": 56,
+      "guardsLanded": 700,
+      "evadeActions": 262
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 4,
+      "both": 80,
+      "neither": 0
+     }
+    }
+   },
+   "challenge": {
+    "before": {
+     "attack": {
+      "n": 84,
+      "outcomes": {
+       "win": 82,
+       "death": 2
+      },
+      "wins": 82,
+      "winActiveSecs": 12.378,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.878,
+      "allWallToOutcomeOrCensor": 15.4,
+      "allTrueInjuryPct": 37.163,
+      "winnerTrueInjuryPct": 35.63,
+      "cleanWins": 4,
+      "atFullFinalHealthAfterTakingHits": 52,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 84,
+      "outcomes": {
+       "win": 84
+      },
+      "wins": 84,
+      "winActiveSecs": 10.815,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.315,
+      "allWallToOutcomeOrCensor": 15.238,
+      "allTrueInjuryPct": 2.328,
+      "winnerTrueInjuryPct": 2.328,
+      "cleanWins": 65,
+      "atFullFinalHealthAfterTakingHits": 18,
+      "guardsLanded": 137,
+      "evadeActions": 11
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 2,
+      "both": 82,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 84,
+      "outcomes": {
+       "death": 44,
+       "win": 40
+      },
+      "wins": 40,
+      "winActiveSecs": 78.911,
+      "individualWinsInside40to75": 15,
+      "winContactWallSecs": 80.411,
+      "allWallToOutcomeOrCensor": 62.607,
+      "allTrueInjuryPct": 176.029,
+      "winnerTrueInjuryPct": 177.238,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 2,
+      "guardsLanded": 6,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 84,
+      "outcomes": {
+       "win": 84
+      },
+      "wins": 84,
+      "winActiveSecs": 72.633,
+      "individualWinsInside40to75": 49,
+      "winContactWallSecs": 74.133,
+      "allWallToOutcomeOrCensor": 77.073,
+      "allTrueInjuryPct": 36.107,
+      "winnerTrueInjuryPct": 36.107,
+      "cleanWins": 9,
+      "atFullFinalHealthAfterTakingHits": 28,
+      "guardsLanded": 949,
+      "evadeActions": 271
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 44,
+      "both": 40,
+      "neither": 0
+     }
+    }
+   }
+  },
+  "byJob": {
+   "standard/swordsman": {
+    "before": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 11.26,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.76,
+      "allWallToOutcomeOrCensor": 14.587,
+      "allTrueInjuryPct": 22.727,
+      "winnerTrueInjuryPct": 22.727,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 10.661,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.161,
+      "allWallToOutcomeOrCensor": 14.658,
+      "allTrueInjuryPct": 0.22,
+      "winnerTrueInjuryPct": 0.22,
+      "cleanWins": 11,
+      "atFullFinalHealthAfterTakingHits": 1,
+      "guardsLanded": 24,
+      "evadeActions": 2
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 12,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 73.16,
+      "individualWinsInside40to75": 7,
+      "winContactWallSecs": 74.66,
+      "allWallToOutcomeOrCensor": 76.507,
+      "allTrueInjuryPct": 141.873,
+      "winnerTrueInjuryPct": 141.873,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 1,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 68.538,
+      "individualWinsInside40to75": 12,
+      "winContactWallSecs": 70.038,
+      "allWallToOutcomeOrCensor": 72.551,
+      "allTrueInjuryPct": 17.541,
+      "winnerTrueInjuryPct": 17.541,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 116,
+      "evadeActions": 59
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 12,
+      "neither": 0
+     }
+    }
+   },
+   "standard/mage": {
+    "before": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 10.281,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 11.781,
+      "allWallToOutcomeOrCensor": 13.55,
+      "allTrueInjuryPct": 31.243,
+      "winnerTrueInjuryPct": 31.243,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 8.796,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 10.296,
+      "allWallToOutcomeOrCensor": 12.59,
+      "allTrueInjuryPct": 2.465,
+      "winnerTrueInjuryPct": 2.465,
+      "cleanWins": 8,
+      "atFullFinalHealthAfterTakingHits": 4,
+      "guardsLanded": 24,
+      "evadeActions": 3
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 12,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "death": 2,
+       "win": 10
+      },
+      "wins": 10,
+      "winActiveSecs": 65.332,
+      "individualWinsInside40to75": 8,
+      "winContactWallSecs": 66.832,
+      "allWallToOutcomeOrCensor": 69.669,
+      "allTrueInjuryPct": 115.816,
+      "winnerTrueInjuryPct": 99.399,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 60.14,
+      "individualWinsInside40to75": 12,
+      "winContactWallSecs": 61.64,
+      "allWallToOutcomeOrCensor": 63.951,
+      "allTrueInjuryPct": 16.353,
+      "winnerTrueInjuryPct": 16.353,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 9,
+      "guardsLanded": 102,
+      "evadeActions": 15
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 2,
+      "both": 10,
+      "neither": 0
+     }
+    }
+   },
+   "standard/assassin": {
+    "before": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 9.321,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 10.821,
+      "allWallToOutcomeOrCensor": 12.69,
+      "allTrueInjuryPct": 22.021,
+      "winnerTrueInjuryPct": 22.021,
+      "cleanWins": 3,
+      "atFullFinalHealthAfterTakingHits": 4,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 8.135,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 9.635,
+      "allWallToOutcomeOrCensor": 12.124,
+      "allTrueInjuryPct": 3.328,
+      "winnerTrueInjuryPct": 3.328,
+      "cleanWins": 10,
+      "atFullFinalHealthAfterTakingHits": 1,
+      "guardsLanded": 9,
+      "evadeActions": 0
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 12,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 57.928,
+      "individualWinsInside40to75": 12,
+      "winContactWallSecs": 59.428,
+      "allWallToOutcomeOrCensor": 61.317,
+      "allTrueInjuryPct": 75.05,
+      "winnerTrueInjuryPct": 75.05,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 10,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 56.263,
+      "individualWinsInside40to75": 12,
+      "winContactWallSecs": 57.763,
+      "allWallToOutcomeOrCensor": 60.268,
+      "allTrueInjuryPct": 12.125,
+      "winnerTrueInjuryPct": 12.125,
+      "cleanWins": 3,
+      "atFullFinalHealthAfterTakingHits": 9,
+      "guardsLanded": 46,
+      "evadeActions": 28
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 12,
+      "neither": 0
+     }
+    }
+   },
+   "standard/priest": {
+    "before": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 11.8,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.3,
+      "allWallToOutcomeOrCensor": 15.169,
+      "allTrueInjuryPct": 9.96,
+      "winnerTrueInjuryPct": 9.96,
+      "cleanWins": 3,
+      "atFullFinalHealthAfterTakingHits": 9,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 10.103,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 11.603,
+      "allWallToOutcomeOrCensor": 14.653,
+      "allTrueInjuryPct": 2.155,
+      "winnerTrueInjuryPct": 2.155,
+      "cleanWins": 9,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 13,
+      "evadeActions": 1
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 12,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 74.993,
+      "individualWinsInside40to75": 5,
+      "winContactWallSecs": 76.493,
+      "allWallToOutcomeOrCensor": 78.462,
+      "allTrueInjuryPct": 101.411,
+      "winnerTrueInjuryPct": 101.411,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 8,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 65.501,
+      "individualWinsInside40to75": 12,
+      "winContactWallSecs": 67.001,
+      "allWallToOutcomeOrCensor": 70.068,
+      "allTrueInjuryPct": 28.577,
+      "winnerTrueInjuryPct": 28.577,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 10,
+      "guardsLanded": 116,
+      "evadeActions": 51
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 12,
+      "neither": 0
+     }
+    }
+   },
+   "standard/paladin": {
+    "before": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 10.261,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 11.761,
+      "allWallToOutcomeOrCensor": 13.781,
+      "allTrueInjuryPct": 10.76,
+      "winnerTrueInjuryPct": 10.76,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 11,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 8.489,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 9.989,
+      "allWallToOutcomeOrCensor": 12.844,
+      "allTrueInjuryPct": 0.428,
+      "winnerTrueInjuryPct": 0.428,
+      "cleanWins": 10,
+      "atFullFinalHealthAfterTakingHits": 2,
+      "guardsLanded": 11,
+      "evadeActions": 2
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 12,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "win": 11,
+       "death": 1
+      },
+      "wins": 11,
+      "winActiveSecs": 72.87,
+      "individualWinsInside40to75": 9,
+      "winContactWallSecs": 74.37,
+      "allWallToOutcomeOrCensor": 75.96,
+      "allTrueInjuryPct": 132.98,
+      "winnerTrueInjuryPct": 128.117,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 64.517,
+      "individualWinsInside40to75": 12,
+      "winContactWallSecs": 66.017,
+      "allWallToOutcomeOrCensor": 68.889,
+      "allTrueInjuryPct": 25.134,
+      "winnerTrueInjuryPct": 25.134,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 109,
+      "evadeActions": 51
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 1,
+      "both": 11,
+      "neither": 0
+     }
+    }
+   },
+   "standard/elementalist": {
+    "before": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 9.838,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 11.338,
+      "allWallToOutcomeOrCensor": 13.215,
+      "allTrueInjuryPct": 23.589,
+      "winnerTrueInjuryPct": 23.589,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 12,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 8.653,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 10.153,
+      "allWallToOutcomeOrCensor": 12.722,
+      "allTrueInjuryPct": 5.307,
+      "winnerTrueInjuryPct": 5.307,
+      "cleanWins": 4,
+      "atFullFinalHealthAfterTakingHits": 8,
+      "guardsLanded": 15,
+      "evadeActions": 1
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 12,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "win": 11,
+       "death": 1
+      },
+      "wins": 11,
+      "winActiveSecs": 64.189,
+      "individualWinsInside40to75": 11,
+      "winContactWallSecs": 65.689,
+      "allWallToOutcomeOrCensor": 65.185,
+      "allTrueInjuryPct": 104.508,
+      "winnerTrueInjuryPct": 101.678,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 2,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 60.665,
+      "individualWinsInside40to75": 12,
+      "winContactWallSecs": 62.165,
+      "allWallToOutcomeOrCensor": 64.751,
+      "allTrueInjuryPct": 27.099,
+      "winnerTrueInjuryPct": 27.099,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 101,
+      "evadeActions": 14
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 1,
+      "both": 11,
+      "neither": 0
+     }
+    }
+   },
+   "standard/guardian": {
+    "before": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 12.661,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 14.161,
+      "allWallToOutcomeOrCensor": 16.042,
+      "allTrueInjuryPct": 5.439,
+      "winnerTrueInjuryPct": 5.439,
+      "cleanWins": 4,
+      "atFullFinalHealthAfterTakingHits": 5,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 10.097,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 11.597,
+      "allWallToOutcomeOrCensor": 14.856,
+      "allTrueInjuryPct": 0.0,
+      "winnerTrueInjuryPct": 0.0,
+      "cleanWins": 12,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 20,
+      "evadeActions": 0
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 12,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 72.675,
+      "individualWinsInside40to75": 8,
+      "winContactWallSecs": 74.175,
+      "allWallToOutcomeOrCensor": 76.156,
+      "allTrueInjuryPct": 26.786,
+      "winnerTrueInjuryPct": 26.786,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 3,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 66.719,
+      "individualWinsInside40to75": 12,
+      "winContactWallSecs": 68.219,
+      "allWallToOutcomeOrCensor": 71.494,
+      "allTrueInjuryPct": 3.861,
+      "winnerTrueInjuryPct": 3.861,
+      "cleanWins": 4,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 110,
+      "evadeActions": 44
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 12,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/swordsman": {
+    "before": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "win": 10,
+       "death": 2
+      },
+      "wins": 10,
+      "winActiveSecs": 12.872,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 14.372,
+      "allWallToOutcomeOrCensor": 14.885,
+      "allTrueInjuryPct": 47.775,
+      "winnerTrueInjuryPct": 37.33,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 4,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 12.419,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.919,
+      "allWallToOutcomeOrCensor": 16.783,
+      "allTrueInjuryPct": 0.0,
+      "winnerTrueInjuryPct": 0.0,
+      "cleanWins": 12,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 30,
+      "evadeActions": 2
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 2,
+      "both": 10,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "death": 12
+      },
+      "wins": 0,
+      "winActiveSecs": null,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": null,
+      "allWallToOutcomeOrCensor": 51.579,
+      "allTrueInjuryPct": 194.568,
+      "winnerTrueInjuryPct": null,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 80.429,
+      "individualWinsInside40to75": 1,
+      "winContactWallSecs": 81.929,
+      "allWallToOutcomeOrCensor": 84.81,
+      "allTrueInjuryPct": 42.365,
+      "winnerTrueInjuryPct": 42.365,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 2,
+      "guardsLanded": 165,
+      "evadeActions": 53
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 12,
+      "both": 0,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/mage": {
+    "before": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 11.465,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.965,
+      "allWallToOutcomeOrCensor": 14.557,
+      "allTrueInjuryPct": 45.844,
+      "winnerTrueInjuryPct": 45.844,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 8,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 9.599,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 11.099,
+      "allWallToOutcomeOrCensor": 13.538,
+      "allTrueInjuryPct": 2.605,
+      "winnerTrueInjuryPct": 2.605,
+      "cleanWins": 7,
+      "atFullFinalHealthAfterTakingHits": 5,
+      "guardsLanded": 27,
+      "evadeActions": 0
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 12,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "death": 4,
+       "win": 8
+      },
+      "wins": 8,
+      "winActiveSecs": 77.002,
+      "individualWinsInside40to75": 5,
+      "winContactWallSecs": 78.502,
+      "allWallToOutcomeOrCensor": 74.508,
+      "allTrueInjuryPct": 201.887,
+      "winnerTrueInjuryPct": 191.874,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 70.033,
+      "individualWinsInside40to75": 10,
+      "winContactWallSecs": 71.533,
+      "allWallToOutcomeOrCensor": 73.989,
+      "allTrueInjuryPct": 54.8,
+      "winnerTrueInjuryPct": 54.8,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 134,
+      "evadeActions": 16
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 4,
+      "both": 8,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/assassin": {
+    "before": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 10.419,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 11.919,
+      "allWallToOutcomeOrCensor": 13.789,
+      "allTrueInjuryPct": 32.43,
+      "winnerTrueInjuryPct": 32.43,
+      "cleanWins": 2,
+      "atFullFinalHealthAfterTakingHits": 5,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 9.039,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 10.539,
+      "allWallToOutcomeOrCensor": 13.172,
+      "allTrueInjuryPct": 3.208,
+      "winnerTrueInjuryPct": 3.208,
+      "cleanWins": 9,
+      "atFullFinalHealthAfterTakingHits": 2,
+      "guardsLanded": 11,
+      "evadeActions": 0
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 12,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "win": 7,
+       "death": 5
+      },
+      "wins": 7,
+      "winActiveSecs": 69.369,
+      "individualWinsInside40to75": 7,
+      "winContactWallSecs": 70.869,
+      "allWallToOutcomeOrCensor": 59.175,
+      "allTrueInjuryPct": 181.879,
+      "winnerTrueInjuryPct": 195.215,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 61.414,
+      "individualWinsInside40to75": 12,
+      "winContactWallSecs": 62.914,
+      "allWallToOutcomeOrCensor": 65.564,
+      "allTrueInjuryPct": 26.084,
+      "winnerTrueInjuryPct": 26.084,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 8,
+      "guardsLanded": 58,
+      "evadeActions": 28
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 5,
+      "both": 7,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/priest": {
+    "before": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 13.501,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 15.001,
+      "allWallToOutcomeOrCensor": 16.71,
+      "allTrueInjuryPct": 30.631,
+      "winnerTrueInjuryPct": 30.631,
+      "cleanWins": 2,
+      "atFullFinalHealthAfterTakingHits": 9,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 12.126,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.626,
+      "allWallToOutcomeOrCensor": 16.863,
+      "allTrueInjuryPct": 2.064,
+      "winnerTrueInjuryPct": 2.064,
+      "cleanWins": 10,
+      "atFullFinalHealthAfterTakingHits": 2,
+      "guardsLanded": 19,
+      "evadeActions": 4
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 12,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "win": 5,
+       "death": 7
+      },
+      "wins": 5,
+      "winActiveSecs": 83.677,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 85.177,
+      "allWallToOutcomeOrCensor": 58.604,
+      "allTrueInjuryPct": 192.578,
+      "winnerTrueInjuryPct": 220.39,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 1,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 76.675,
+      "individualWinsInside40to75": 5,
+      "winContactWallSecs": 78.175,
+      "allWallToOutcomeOrCensor": 81.428,
+      "allTrueInjuryPct": 49.73,
+      "winnerTrueInjuryPct": 49.73,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 9,
+      "guardsLanded": 149,
+      "evadeActions": 46
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 7,
+      "both": 5,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/paladin": {
+    "before": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 12.882,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 14.382,
+      "allWallToOutcomeOrCensor": 16.057,
+      "allTrueInjuryPct": 36.727,
+      "winnerTrueInjuryPct": 36.727,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 10.671,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.171,
+      "allWallToOutcomeOrCensor": 15.371,
+      "allTrueInjuryPct": 1.934,
+      "winnerTrueInjuryPct": 1.934,
+      "cleanWins": 8,
+      "atFullFinalHealthAfterTakingHits": 4,
+      "guardsLanded": 18,
+      "evadeActions": 5
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 12,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "death": 11,
+       "win": 1
+      },
+      "wins": 1,
+      "winActiveSecs": 84.2,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 85.7,
+      "allWallToOutcomeOrCensor": 40.896,
+      "allTrueInjuryPct": 155.38,
+      "winnerTrueInjuryPct": 216.269,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 73.754,
+      "individualWinsInside40to75": 6,
+      "winContactWallSecs": 75.254,
+      "allWallToOutcomeOrCensor": 78.471,
+      "allTrueInjuryPct": 31.85,
+      "winnerTrueInjuryPct": 31.85,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 157,
+      "evadeActions": 60
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 11,
+      "both": 1,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/elementalist": {
+    "before": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 11.661,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.161,
+      "allWallToOutcomeOrCensor": 14.869,
+      "allTrueInjuryPct": 36.414,
+      "winnerTrueInjuryPct": 36.414,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 11,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 10.037,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 11.537,
+      "allWallToOutcomeOrCensor": 14.257,
+      "allTrueInjuryPct": 6.485,
+      "winnerTrueInjuryPct": 6.485,
+      "cleanWins": 7,
+      "atFullFinalHealthAfterTakingHits": 5,
+      "guardsLanded": 16,
+      "evadeActions": 0
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 12,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "death": 5,
+       "win": 7
+      },
+      "wins": 7,
+      "winActiveSecs": 75.098,
+      "individualWinsInside40to75": 3,
+      "winContactWallSecs": 76.598,
+      "allWallToOutcomeOrCensor": 64.84,
+      "allTrueInjuryPct": 181.301,
+      "winnerTrueInjuryPct": 196.357,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 69.454,
+      "individualWinsInside40to75": 12,
+      "winContactWallSecs": 70.954,
+      "allWallToOutcomeOrCensor": 73.69,
+      "allTrueInjuryPct": 44.499,
+      "winnerTrueInjuryPct": 44.499,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 2,
+      "guardsLanded": 127,
+      "evadeActions": 20
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 5,
+      "both": 7,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/guardian": {
+    "before": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 13.931,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 15.431,
+      "allWallToOutcomeOrCensor": 16.931,
+      "allTrueInjuryPct": 30.319,
+      "winnerTrueInjuryPct": 30.319,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 8,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 11.814,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.314,
+      "allWallToOutcomeOrCensor": 16.686,
+      "allTrueInjuryPct": 0.0,
+      "winnerTrueInjuryPct": 0.0,
+      "cleanWins": 12,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 16,
+      "evadeActions": 0
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 12,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 85.549,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 87.049,
+      "allWallToOutcomeOrCensor": 88.649,
+      "allTrueInjuryPct": 124.607,
+      "winnerTrueInjuryPct": 124.607,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 1,
+      "guardsLanded": 6,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 12,
+      "outcomes": {
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 76.672,
+      "individualWinsInside40to75": 3,
+      "winContactWallSecs": 78.172,
+      "allWallToOutcomeOrCensor": 81.561,
+      "allTrueInjuryPct": 3.421,
+      "winnerTrueInjuryPct": 3.421,
+      "cleanWins": 6,
+      "atFullFinalHealthAfterTakingHits": 1,
+      "guardsLanded": 159,
+      "evadeActions": 48
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 12,
+      "neither": 0
+     }
+    }
+   }
+  },
+  "holdout23vs71Differences": {
+   "before": {
+    "outcome": 0,
+    "frames": 154,
+    "trueHpLoss": 63,
+    "endingBossHp": 1,
+    "endingHeroHp": 31,
+    "parries": 31,
+    "evades": 10,
+    "playerHits": 138,
+    "pairs": 168,
+    "anyMeasuredDifference": 159
+   },
+   "after": {
+    "outcome": 14,
+    "frames": 167,
+    "trueHpLoss": 156,
+    "endingBossHp": 31,
+    "endingHeroHp": 101,
+    "parries": 78,
+    "evades": 71,
+    "playerHits": 164,
+    "pairs": 168,
+    "anyMeasuredDifference": 168
+   }
+  }
+ },
+ "推荐誓阶初始装备/原有默认技书": {
+  "before": {
+   "sealedController": "90a48a15280df2584989d2f1005231fd60a2b40da18183915ae079c18fd7ac7d",
+   "rawFileSha256": {
+    "23": "39938e41056bc03b2741a0da4edfef16b6852bca11aa819551fa2acee762502f",
+    "71": "2fe7dc481722d4214c2e202bf1c0f90c9946a877a89aac4e931337da56b03cc5"
+   },
+   "runtime": {
+    "src/data/combatBalance.ts": "941dfe828ba35fd80cd3ba5a4f385d03095616c0f7f5af48d440957010d9fddf",
+    "src/data/regionalEncounters.ts": "f40548d743b71ca39d23f35f0ae4865c8f9b404b6799e000677712350e4eca63",
+    "src/domain/Campaign.ts": "26d3c8a7b1a0ac793158764e8641157314c29b976c5a38db82b0df78213d8503",
+    "src/game/combat/CombatSystem.ts": "f8508ff4a0a13355e7b379b34a340806c3fee112d3a0f01cfb66d94fa47dea73",
+    "src/game/ai/nightChief.ts": "61eea2e2e353cec1c7ca299514ea46c0719f521ddf15c1b6ffac94bd7ee5a12e",
+    "src/game/vfx/warningForecast.ts": "521c91bb0e6691b5acb855517ea8f994ae970558485213b94067acd4ef60187f"
+   }
+  },
+  "after": {
+   "sealedController": "90a48a15280df2584989d2f1005231fd60a2b40da18183915ae079c18fd7ac7d",
+   "rawFileSha256": {
+    "23": "2f60b877f274858c3d83ce3908906860806e7b9a08a56e3cc0562aaa25c29dfa",
+    "71": "552c46455c5c7514e82e7734d6678a342d551a0c16d1a31008f1bf1a13a1dcb8"
+   },
+   "runtime": {
+    "src/data/combatBalance.ts": "db82e917a890067f66cf3f8670285654a6ae6e8172766b532f211dc4cf51e57b",
+    "src/data/regionalEncounters.ts": "c2f7904166595b04022a95918a8501f633d6ccf2ab28a638b2a1bd1832005738",
+    "src/domain/Campaign.ts": "7e53050167b2ef33c84ca40d75e4b164d2532bf84cf2cbb50e1c338a9b82ca2e",
+    "src/game/combat/CombatSystem.ts": "8cf2830601784e20c15a079e28caced76ad95e887a3eef0bbf2df687449b4b60",
+    "src/game/ai/nightChief.ts": "e0af68274f1d43edcfd83e0d2322df5b95a44de8118b47e0e0e984952920be68",
+    "src/game/vfx/warningForecast.ts": "521c91bb0e6691b5acb855517ea8f994ae970558485213b94067acd4ef60187f"
+   }
+  },
+  "byBoss": {
+   "standard/rootcourt": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 11.879,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.379,
+      "allWallToOutcomeOrCensor": 14.686,
+      "allTrueInjuryPct": 33.958,
+      "winnerTrueInjuryPct": 33.958,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 10,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 10.301,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 11.801,
+      "allWallToOutcomeOrCensor": 13.763,
+      "allTrueInjuryPct": 1.454,
+      "winnerTrueInjuryPct": 1.454,
+      "cleanWins": 11,
+      "atFullFinalHealthAfterTakingHits": 2,
+      "guardsLanded": 20,
+      "evadeActions": 2
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 5,
+       "win": 9
+      },
+      "wins": 9,
+      "winActiveSecs": 75.928,
+      "individualWinsInside40to75": 5,
+      "winContactWallSecs": 77.428,
+      "allWallToOutcomeOrCensor": 73.701,
+      "allTrueInjuryPct": 143.005,
+      "winnerTrueInjuryPct": 109.911,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 68.549,
+      "individualWinsInside40to75": 9,
+      "winContactWallSecs": 70.049,
+      "allWallToOutcomeOrCensor": 72.111,
+      "allTrueInjuryPct": 30.17,
+      "winnerTrueInjuryPct": 30.17,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 8,
+      "guardsLanded": 141,
+      "evadeActions": 41
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 5,
+      "both": 9,
+      "neither": 0
+     }
+    }
+   },
+   "standard/belltower": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 9.508,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 11.008,
+      "allWallToOutcomeOrCensor": 13.627,
+      "allTrueInjuryPct": 10.946,
+      "winnerTrueInjuryPct": 10.946,
+      "cleanWins": 6,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 9.039,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 10.539,
+      "allWallToOutcomeOrCensor": 13.335,
+      "allTrueInjuryPct": 1.841,
+      "winnerTrueInjuryPct": 1.841,
+      "cleanWins": 11,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 16,
+      "evadeActions": 0
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 71.301,
+      "individualWinsInside40to75": 8,
+      "winContactWallSecs": 72.801,
+      "allWallToOutcomeOrCensor": 75.42,
+      "allTrueInjuryPct": 119.499,
+      "winnerTrueInjuryPct": 119.499,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 66.3,
+      "individualWinsInside40to75": 11,
+      "winContactWallSecs": 67.8,
+      "allWallToOutcomeOrCensor": 70.595,
+      "allTrueInjuryPct": 20.489,
+      "winnerTrueInjuryPct": 20.489,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 10,
+      "guardsLanded": 128,
+      "evadeActions": 44
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    }
+   },
+   "standard/tidalwell": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 10.086,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 11.586,
+      "allWallToOutcomeOrCensor": 14.279,
+      "allTrueInjuryPct": 11.462,
+      "winnerTrueInjuryPct": 11.462,
+      "cleanWins": 3,
+      "atFullFinalHealthAfterTakingHits": 9,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 9.835,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 11.335,
+      "allWallToOutcomeOrCensor": 14.068,
+      "allTrueInjuryPct": 1.762,
+      "winnerTrueInjuryPct": 1.762,
+      "cleanWins": 11,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 16,
+      "evadeActions": 1
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 78.196,
+      "individualWinsInside40to75": 6,
+      "winContactWallSecs": 79.696,
+      "allWallToOutcomeOrCensor": 82.389,
+      "allTrueInjuryPct": 102.844,
+      "winnerTrueInjuryPct": 102.844,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 6,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 75.836,
+      "individualWinsInside40to75": 6,
+      "winContactWallSecs": 77.336,
+      "allWallToOutcomeOrCensor": 80.069,
+      "allTrueInjuryPct": 28.668,
+      "winnerTrueInjuryPct": 28.668,
+      "cleanWins": 4,
+      "atFullFinalHealthAfterTakingHits": 6,
+      "guardsLanded": 136,
+      "evadeActions": 51
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    }
+   },
+   "standard/bonepass": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 12.995,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 14.495,
+      "allWallToOutcomeOrCensor": 15.679,
+      "allTrueInjuryPct": 26.223,
+      "winnerTrueInjuryPct": 26.223,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 11,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 9.877,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 11.377,
+      "allWallToOutcomeOrCensor": 14.099,
+      "allTrueInjuryPct": 5.132,
+      "winnerTrueInjuryPct": 5.132,
+      "cleanWins": 8,
+      "atFullFinalHealthAfterTakingHits": 6,
+      "guardsLanded": 15,
+      "evadeActions": 3
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 74.99,
+      "individualWinsInside40to75": 8,
+      "winContactWallSecs": 76.49,
+      "allWallToOutcomeOrCensor": 77.674,
+      "allTrueInjuryPct": 123.293,
+      "winnerTrueInjuryPct": 123.293,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 71.633,
+      "individualWinsInside40to75": 8,
+      "winContactWallSecs": 73.133,
+      "allWallToOutcomeOrCensor": 75.855,
+      "allTrueInjuryPct": 22.076,
+      "winnerTrueInjuryPct": 22.076,
+      "cleanWins": 3,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 102,
+      "evadeActions": 46
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    }
+   },
+   "standard/sunworks": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 12.931,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 14.431,
+      "allWallToOutcomeOrCensor": 15.614,
+      "allTrueInjuryPct": 40.549,
+      "winnerTrueInjuryPct": 40.549,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 9,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 10.255,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 11.755,
+      "allWallToOutcomeOrCensor": 14.802,
+      "allTrueInjuryPct": 4.636,
+      "winnerTrueInjuryPct": 4.636,
+      "cleanWins": 5,
+      "atFullFinalHealthAfterTakingHits": 9,
+      "guardsLanded": 28,
+      "evadeActions": 1
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 6,
+       "win": 7,
+       "censored": 1
+      },
+      "wins": 7,
+      "winActiveSecs": 83.448,
+      "individualWinsInside40to75": 1,
+      "winContactWallSecs": 84.948,
+      "allWallToOutcomeOrCensor": 77.156,
+      "allTrueInjuryPct": 181.155,
+      "winnerTrueInjuryPct": 195.342,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 1,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 79.118,
+      "individualWinsInside40to75": 7,
+      "winContactWallSecs": 80.618,
+      "allWallToOutcomeOrCensor": 83.665,
+      "allTrueInjuryPct": 20.766,
+      "winnerTrueInjuryPct": 20.766,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 12,
+      "guardsLanded": 193,
+      "evadeActions": 37
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 7,
+      "both": 7,
+      "neither": 0
+     }
+    }
+   },
+   "standard/hollowthrone": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 12.018,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.518,
+      "allWallToOutcomeOrCensor": 15.773,
+      "allTrueInjuryPct": 13.269,
+      "winnerTrueInjuryPct": 13.269,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 14,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 11.308,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.808,
+      "allWallToOutcomeOrCensor": 15.856,
+      "allTrueInjuryPct": 2.141,
+      "winnerTrueInjuryPct": 2.141,
+      "cleanWins": 10,
+      "atFullFinalHealthAfterTakingHits": 4,
+      "guardsLanded": 31,
+      "evadeActions": 6
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 89.506,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 91.006,
+      "allWallToOutcomeOrCensor": 93.261,
+      "allTrueInjuryPct": 127.511,
+      "winnerTrueInjuryPct": 127.511,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 6,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 85.17,
+      "individualWinsInside40to75": 2,
+      "winContactWallSecs": 86.67,
+      "allWallToOutcomeOrCensor": 89.718,
+      "allTrueInjuryPct": 28.595,
+      "winnerTrueInjuryPct": 28.595,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 11,
+      "guardsLanded": 201,
+      "evadeActions": 103
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    }
+   },
+   "standard/frontier_night07": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 11.956,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.456,
+      "allWallToOutcomeOrCensor": 15.465,
+      "allTrueInjuryPct": 23.162,
+      "winnerTrueInjuryPct": 23.162,
+      "cleanWins": 3,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 10.71,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.21,
+      "allWallToOutcomeOrCensor": 14.219,
+      "allTrueInjuryPct": 1.364,
+      "winnerTrueInjuryPct": 1.364,
+      "cleanWins": 12,
+      "atFullFinalHealthAfterTakingHits": 2,
+      "guardsLanded": 10,
+      "evadeActions": 17
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 12,
+       "win": 2
+      },
+      "wins": 2,
+      "winActiveSecs": 81.042,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 82.542,
+      "allWallToOutcomeOrCensor": 46.911,
+      "allTrueInjuryPct": 167.752,
+      "winnerTrueInjuryPct": 212.105,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 58.927,
+      "individualWinsInside40to75": 13,
+      "winContactWallSecs": 60.427,
+      "allWallToOutcomeOrCensor": 62.437,
+      "allTrueInjuryPct": 48.552,
+      "winnerTrueInjuryPct": 48.552,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 11,
+      "guardsLanded": 128,
+      "evadeActions": 77
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 12,
+      "both": 2,
+      "neither": 0
+     }
+    }
+   },
+   "standard/frontier_night17": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 11.417,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.917,
+      "allWallToOutcomeOrCensor": 14.167,
+      "allTrueInjuryPct": 36.451,
+      "winnerTrueInjuryPct": 36.451,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 8,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 9.014,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 10.514,
+      "allWallToOutcomeOrCensor": 13.317,
+      "allTrueInjuryPct": 6.017,
+      "winnerTrueInjuryPct": 6.017,
+      "cleanWins": 6,
+      "atFullFinalHealthAfterTakingHits": 6,
+      "guardsLanded": 5,
+      "evadeActions": 25
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 10,
+       "win": 4
+      },
+      "wins": 4,
+      "winActiveSecs": 42.071,
+      "individualWinsInside40to75": 2,
+      "winContactWallSecs": 43.571,
+      "allWallToOutcomeOrCensor": 37.469,
+      "allTrueInjuryPct": 158.672,
+      "winnerTrueInjuryPct": 96.366,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 41.781,
+      "individualWinsInside40to75": 8,
+      "winContactWallSecs": 43.281,
+      "allWallToOutcomeOrCensor": 46.083,
+      "allTrueInjuryPct": 61.638,
+      "winnerTrueInjuryPct": 61.638,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 4,
+      "guardsLanded": 26,
+      "evadeActions": 96
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 10,
+      "both": 4,
+      "neither": 0
+     }
+    }
+   },
+   "standard/frontier_night27": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 14.25,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 15.75,
+      "allWallToOutcomeOrCensor": 16.917,
+      "allTrueInjuryPct": 35.522,
+      "winnerTrueInjuryPct": 35.522,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 8,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 10.84,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.34,
+      "allWallToOutcomeOrCensor": 15.062,
+      "allTrueInjuryPct": 3.714,
+      "winnerTrueInjuryPct": 3.714,
+      "cleanWins": 9,
+      "atFullFinalHealthAfterTakingHits": 5,
+      "guardsLanded": 14,
+      "evadeActions": 28
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 12,
+       "win": 2
+      },
+      "wins": 2,
+      "winActiveSecs": 70.533,
+      "individualWinsInside40to75": 2,
+      "winContactWallSecs": 72.033,
+      "allWallToOutcomeOrCensor": 44.827,
+      "allTrueInjuryPct": 164.563,
+      "winnerTrueInjuryPct": 77.694,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 53.442,
+      "individualWinsInside40to75": 14,
+      "winContactWallSecs": 54.942,
+      "allWallToOutcomeOrCensor": 57.663,
+      "allTrueInjuryPct": 27.411,
+      "winnerTrueInjuryPct": 27.411,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 11,
+      "guardsLanded": 103,
+      "evadeActions": 104
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 12,
+      "both": 2,
+      "neither": 0
+     }
+    }
+   },
+   "standard/frontier_night37": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 9.058,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 10.558,
+      "allWallToOutcomeOrCensor": 13.251,
+      "allTrueInjuryPct": 18.548,
+      "winnerTrueInjuryPct": 18.548,
+      "cleanWins": 2,
+      "atFullFinalHealthAfterTakingHits": 6,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 9.133,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 10.633,
+      "allWallToOutcomeOrCensor": 13.312,
+      "allTrueInjuryPct": 2.638,
+      "winnerTrueInjuryPct": 2.638,
+      "cleanWins": 9,
+      "atFullFinalHealthAfterTakingHits": 5,
+      "guardsLanded": 15,
+      "evadeActions": 10
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 4,
+       "death": 10
+      },
+      "wins": 4,
+      "winActiveSecs": 45.146,
+      "individualWinsInside40to75": 3,
+      "winContactWallSecs": 46.646,
+      "allWallToOutcomeOrCensor": 38.225,
+      "allTrueInjuryPct": 143.598,
+      "winnerTrueInjuryPct": 106.27,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 1,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 40.338,
+      "individualWinsInside40to75": 6,
+      "winContactWallSecs": 41.838,
+      "allWallToOutcomeOrCensor": 44.517,
+      "allTrueInjuryPct": 25.567,
+      "winnerTrueInjuryPct": 25.567,
+      "cleanWins": 2,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 67,
+      "evadeActions": 52
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 10,
+      "both": 4,
+      "neither": 0
+     }
+    }
+   },
+   "standard/frontier_night47": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 13.487,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 14.987,
+      "allWallToOutcomeOrCensor": 17.168,
+      "allTrueInjuryPct": 29.4,
+      "winnerTrueInjuryPct": 29.4,
+      "cleanWins": 2,
+      "atFullFinalHealthAfterTakingHits": 5,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 11.679,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.179,
+      "allWallToOutcomeOrCensor": 15.36,
+      "allTrueInjuryPct": 4.002,
+      "winnerTrueInjuryPct": 4.002,
+      "cleanWins": 7,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 4,
+      "evadeActions": 27
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 13,
+       "win": 1
+      },
+      "wins": 1,
+      "winActiveSecs": 46.85,
+      "individualWinsInside40to75": 1,
+      "winContactWallSecs": 48.35,
+      "allWallToOutcomeOrCensor": 51.337,
+      "allTrueInjuryPct": 167.233,
+      "winnerTrueInjuryPct": 126.588,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 58.255,
+      "individualWinsInside40to75": 13,
+      "winContactWallSecs": 59.755,
+      "allWallToOutcomeOrCensor": 61.936,
+      "allTrueInjuryPct": 42.517,
+      "winnerTrueInjuryPct": 42.517,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 10,
+      "guardsLanded": 27,
+      "evadeActions": 123
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 13,
+      "both": 1,
+      "neither": 0
+     }
+    }
+   },
+   "standard/frontier_night57": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 14.226,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 15.726,
+      "allWallToOutcomeOrCensor": 17.726,
+      "allTrueInjuryPct": 33.402,
+      "winnerTrueInjuryPct": 33.402,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 8,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 10.627,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.127,
+      "allWallToOutcomeOrCensor": 14.887,
+      "allTrueInjuryPct": 3.407,
+      "winnerTrueInjuryPct": 3.407,
+      "cleanWins": 8,
+      "atFullFinalHealthAfterTakingHits": 6,
+      "guardsLanded": 22,
+      "evadeActions": 28
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 14
+      },
+      "wins": 0,
+      "winActiveSecs": null,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": null,
+      "allWallToOutcomeOrCensor": 51.583,
+      "allTrueInjuryPct": 181.629,
+      "winnerTrueInjuryPct": null,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 57.176,
+      "individualWinsInside40to75": 13,
+      "winContactWallSecs": 58.676,
+      "allWallToOutcomeOrCensor": 61.436,
+      "allTrueInjuryPct": 35.574,
+      "winnerTrueInjuryPct": 35.574,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 8,
+      "guardsLanded": 145,
+      "evadeActions": 92
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 14,
+      "both": 0,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/rootcourt": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 14.105,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 15.605,
+      "allWallToOutcomeOrCensor": 16.912,
+      "allTrueInjuryPct": 34.049,
+      "winnerTrueInjuryPct": 34.049,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 10,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 12.431,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.931,
+      "allWallToOutcomeOrCensor": 15.893,
+      "allTrueInjuryPct": 3.233,
+      "winnerTrueInjuryPct": 3.233,
+      "cleanWins": 10,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 20,
+      "evadeActions": 3
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 9,
+       "win": 5
+      },
+      "wins": 5,
+      "winActiveSecs": 96.6,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 98.1,
+      "allWallToOutcomeOrCensor": 74.563,
+      "allTrueInjuryPct": 203.016,
+      "winnerTrueInjuryPct": 178.559,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 2,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 78.843,
+      "individualWinsInside40to75": 5,
+      "winContactWallSecs": 80.343,
+      "allWallToOutcomeOrCensor": 82.405,
+      "allTrueInjuryPct": 59.425,
+      "winnerTrueInjuryPct": 59.425,
+      "cleanWins": 2,
+      "atFullFinalHealthAfterTakingHits": 9,
+      "guardsLanded": 158,
+      "evadeActions": 61
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 9,
+      "both": 5,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/belltower": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 11.268,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.768,
+      "allWallToOutcomeOrCensor": 15.239,
+      "allTrueInjuryPct": 26.395,
+      "winnerTrueInjuryPct": 26.395,
+      "cleanWins": 2,
+      "atFullFinalHealthAfterTakingHits": 9,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 11.31,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.81,
+      "allWallToOutcomeOrCensor": 15.986,
+      "allTrueInjuryPct": 1.009,
+      "winnerTrueInjuryPct": 1.009,
+      "cleanWins": 13,
+      "atFullFinalHealthAfterTakingHits": 1,
+      "guardsLanded": 30,
+      "evadeActions": 1
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 11,
+       "win": 3
+      },
+      "wins": 3,
+      "winActiveSecs": 95.422,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 96.922,
+      "allWallToOutcomeOrCensor": 47.0,
+      "allTrueInjuryPct": 165.963,
+      "winnerTrueInjuryPct": 244.153,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 1,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 79.86,
+      "individualWinsInside40to75": 6,
+      "winContactWallSecs": 81.36,
+      "allWallToOutcomeOrCensor": 84.536,
+      "allTrueInjuryPct": 39.569,
+      "winnerTrueInjuryPct": 39.569,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 10,
+      "guardsLanded": 178,
+      "evadeActions": 58
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 11,
+      "both": 3,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/tidalwell": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 12.265,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.765,
+      "allWallToOutcomeOrCensor": 15.954,
+      "allTrueInjuryPct": 34.475,
+      "winnerTrueInjuryPct": 34.475,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 10,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 11.252,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.752,
+      "allWallToOutcomeOrCensor": 15.793,
+      "allTrueInjuryPct": 3.466,
+      "winnerTrueInjuryPct": 3.466,
+      "cleanWins": 10,
+      "atFullFinalHealthAfterTakingHits": 4,
+      "guardsLanded": 24,
+      "evadeActions": 4
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 10,
+       "win": 4
+      },
+      "wins": 4,
+      "winActiveSecs": 92.85,
+      "individualWinsInside40to75": 1,
+      "winContactWallSecs": 94.35,
+      "allWallToOutcomeOrCensor": 62.293,
+      "allTrueInjuryPct": 180.74,
+      "winnerTrueInjuryPct": 175.771,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 81.918,
+      "individualWinsInside40to75": 4,
+      "winContactWallSecs": 83.418,
+      "allWallToOutcomeOrCensor": 86.458,
+      "allTrueInjuryPct": 35.023,
+      "winnerTrueInjuryPct": 35.023,
+      "cleanWins": 2,
+      "atFullFinalHealthAfterTakingHits": 5,
+      "guardsLanded": 184,
+      "evadeActions": 55
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 10,
+      "both": 4,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/bonepass": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 13.794,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 15.294,
+      "allWallToOutcomeOrCensor": 16.477,
+      "allTrueInjuryPct": 52.565,
+      "winnerTrueInjuryPct": 52.565,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 8,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 11.701,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.201,
+      "allWallToOutcomeOrCensor": 16.249,
+      "allTrueInjuryPct": 5.613,
+      "winnerTrueInjuryPct": 5.613,
+      "cleanWins": 8,
+      "atFullFinalHealthAfterTakingHits": 6,
+      "guardsLanded": 22,
+      "evadeActions": 3
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 11,
+       "win": 3
+      },
+      "wins": 3,
+      "winActiveSecs": 75.561,
+      "individualWinsInside40to75": 1,
+      "winContactWallSecs": 77.061,
+      "allWallToOutcomeOrCensor": 34.321,
+      "allTrueInjuryPct": 156.081,
+      "winnerTrueInjuryPct": 251.403,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 82.613,
+      "individualWinsInside40to75": 5,
+      "winContactWallSecs": 84.113,
+      "allWallToOutcomeOrCensor": 87.161,
+      "allTrueInjuryPct": 45.227,
+      "winnerTrueInjuryPct": 45.227,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 10,
+      "guardsLanded": 154,
+      "evadeActions": 65
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 11,
+      "both": 3,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/sunworks": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 2,
+       "win": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 14.342,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 15.842,
+      "allWallToOutcomeOrCensor": 15.874,
+      "allTrueInjuryPct": 69.668,
+      "winnerTrueInjuryPct": 64.612,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 12.288,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.788,
+      "allWallToOutcomeOrCensor": 16.836,
+      "allTrueInjuryPct": 3.626,
+      "winnerTrueInjuryPct": 3.626,
+      "cleanWins": 8,
+      "atFullFinalHealthAfterTakingHits": 5,
+      "guardsLanded": 33,
+      "evadeActions": 0
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 2,
+      "both": 12,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 12,
+       "win": 1,
+       "censored": 1
+      },
+      "wins": 1,
+      "winActiveSecs": 98.583,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 100.083,
+      "allWallToOutcomeOrCensor": 38.324,
+      "allTrueInjuryPct": 163.73,
+      "winnerTrueInjuryPct": 344.745,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 90.319,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 91.819,
+      "allWallToOutcomeOrCensor": 94.867,
+      "allTrueInjuryPct": 30.91,
+      "winnerTrueInjuryPct": 30.91,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 11,
+      "guardsLanded": 233,
+      "evadeActions": 31
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 13,
+      "both": 1,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/hollowthrone": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 15.483,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 16.983,
+      "allWallToOutcomeOrCensor": 18.648,
+      "allTrueInjuryPct": 49.401,
+      "winnerTrueInjuryPct": 49.401,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 9,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 13.21,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 14.71,
+      "allWallToOutcomeOrCensor": 17.986,
+      "allTrueInjuryPct": 1.069,
+      "winnerTrueInjuryPct": 1.069,
+      "cleanWins": 11,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 43,
+      "evadeActions": 10
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 13,
+       "win": 1
+      },
+      "wins": 1,
+      "winActiveSecs": 77.3,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 78.8,
+      "allWallToOutcomeOrCensor": 38.812,
+      "allTrueInjuryPct": 145.235,
+      "winnerTrueInjuryPct": 234.883,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 86.095,
+      "individualWinsInside40to75": 2,
+      "winContactWallSecs": 87.595,
+      "allWallToOutcomeOrCensor": 90.871,
+      "allTrueInjuryPct": 43.864,
+      "winnerTrueInjuryPct": 43.864,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 10,
+      "guardsLanded": 227,
+      "evadeActions": 111
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 13,
+      "both": 1,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/frontier_night07": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 13,
+       "death": 1
+      },
+      "wins": 13,
+      "winActiveSecs": 14.219,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 15.719,
+      "allWallToOutcomeOrCensor": 17.838,
+      "allTrueInjuryPct": 66.17,
+      "winnerTrueInjuryPct": 61.104,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 1,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 13.099,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 14.599,
+      "allWallToOutcomeOrCensor": 16.525,
+      "allTrueInjuryPct": 11.989,
+      "winnerTrueInjuryPct": 11.989,
+      "cleanWins": 6,
+      "atFullFinalHealthAfterTakingHits": 2,
+      "guardsLanded": 27,
+      "evadeActions": 25
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 1,
+      "both": 13,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 13,
+       "win": 1
+      },
+      "wins": 1,
+      "winActiveSecs": 76.233,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 77.733,
+      "allWallToOutcomeOrCensor": 45.283,
+      "allTrueInjuryPct": 138.664,
+      "winnerTrueInjuryPct": 89.756,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 60.161,
+      "individualWinsInside40to75": 14,
+      "winContactWallSecs": 61.661,
+      "allWallToOutcomeOrCensor": 63.587,
+      "allTrueInjuryPct": 22.156,
+      "winnerTrueInjuryPct": 22.156,
+      "cleanWins": 2,
+      "atFullFinalHealthAfterTakingHits": 8,
+      "guardsLanded": 140,
+      "evadeActions": 79
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 13,
+      "both": 1,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/frontier_night17": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 13,
+       "death": 1
+      },
+      "wins": 13,
+      "winActiveSecs": 13.24,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 14.74,
+      "allWallToOutcomeOrCensor": 15.881,
+      "allTrueInjuryPct": 64.672,
+      "winnerTrueInjuryPct": 61.955,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 10.035,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 11.535,
+      "allWallToOutcomeOrCensor": 14.289,
+      "allTrueInjuryPct": 2.579,
+      "winnerTrueInjuryPct": 2.579,
+      "cleanWins": 11,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 19,
+      "evadeActions": 17
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 1,
+      "both": 13,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 9,
+       "win": 5
+      },
+      "wins": 5,
+      "winActiveSecs": 47.943,
+      "individualWinsInside40to75": 3,
+      "winContactWallSecs": 49.443,
+      "allWallToOutcomeOrCensor": 37.337,
+      "allTrueInjuryPct": 125.732,
+      "winnerTrueInjuryPct": 92.065,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 2,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 45.744,
+      "individualWinsInside40to75": 11,
+      "winContactWallSecs": 47.244,
+      "allWallToOutcomeOrCensor": 49.999,
+      "allTrueInjuryPct": 26.884,
+      "winnerTrueInjuryPct": 26.884,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 5,
+      "guardsLanded": 58,
+      "evadeActions": 75
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 9,
+      "both": 5,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/frontier_night27": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 5,
+       "win": 9
+      },
+      "wins": 9,
+      "winActiveSecs": 14.017,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 15.517,
+      "allWallToOutcomeOrCensor": 16.502,
+      "allTrueInjuryPct": 88.455,
+      "winnerTrueInjuryPct": 72.359,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 2,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 13.239,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 14.739,
+      "allWallToOutcomeOrCensor": 17.396,
+      "allTrueInjuryPct": 18.062,
+      "winnerTrueInjuryPct": 18.062,
+      "cleanWins": 5,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 28,
+      "evadeActions": 32
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 5,
+      "both": 9,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 14
+      },
+      "wins": 0,
+      "winActiveSecs": null,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": null,
+      "allWallToOutcomeOrCensor": 45.907,
+      "allTrueInjuryPct": 158.936,
+      "winnerTrueInjuryPct": null,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 55.826,
+      "individualWinsInside40to75": 14,
+      "winContactWallSecs": 57.326,
+      "allWallToOutcomeOrCensor": 59.983,
+      "allTrueInjuryPct": 23.451,
+      "winnerTrueInjuryPct": 23.451,
+      "cleanWins": 3,
+      "atFullFinalHealthAfterTakingHits": 10,
+      "guardsLanded": 135,
+      "evadeActions": 100
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 14,
+      "both": 0,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/frontier_night37": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 11.499,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.999,
+      "allWallToOutcomeOrCensor": 15.075,
+      "allTrueInjuryPct": 38.011,
+      "winnerTrueInjuryPct": 38.011,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 4,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 10.495,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 11.995,
+      "allWallToOutcomeOrCensor": 14.71,
+      "allTrueInjuryPct": 10.334,
+      "winnerTrueInjuryPct": 10.334,
+      "cleanWins": 7,
+      "atFullFinalHealthAfterTakingHits": 5,
+      "guardsLanded": 15,
+      "evadeActions": 8
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 14,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 11,
+       "win": 3
+      },
+      "wins": 3,
+      "winActiveSecs": 50.389,
+      "individualWinsInside40to75": 2,
+      "winContactWallSecs": 51.889,
+      "allWallToOutcomeOrCensor": 35.696,
+      "allTrueInjuryPct": 121.593,
+      "winnerTrueInjuryPct": 87.617,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 45.987,
+      "individualWinsInside40to75": 10,
+      "winContactWallSecs": 47.487,
+      "allWallToOutcomeOrCensor": 50.201,
+      "allTrueInjuryPct": 18.046,
+      "winnerTrueInjuryPct": 18.046,
+      "cleanWins": 4,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 88,
+      "evadeActions": 48
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 11,
+      "both": 3,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/frontier_night47": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 7,
+       "win": 7
+      },
+      "wins": 7,
+      "winActiveSecs": 16.748,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 18.248,
+      "allWallToOutcomeOrCensor": 19.312,
+      "allTrueInjuryPct": 95.925,
+      "winnerTrueInjuryPct": 67.398,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 14.145,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 15.645,
+      "allWallToOutcomeOrCensor": 17.826,
+      "allTrueInjuryPct": 6.146,
+      "winnerTrueInjuryPct": 6.146,
+      "cleanWins": 7,
+      "atFullFinalHealthAfterTakingHits": 6,
+      "guardsLanded": 22,
+      "evadeActions": 17
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 7,
+      "both": 7,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 13,
+       "win": 1
+      },
+      "wins": 1,
+      "winActiveSecs": 70.933,
+      "individualWinsInside40to75": 1,
+      "winContactWallSecs": 72.433,
+      "allWallToOutcomeOrCensor": 39.407,
+      "allTrueInjuryPct": 132.176,
+      "winnerTrueInjuryPct": 80.102,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 13,
+       "death": 1
+      },
+      "wins": 13,
+      "winActiveSecs": 60.392,
+      "individualWinsInside40to75": 12,
+      "winContactWallSecs": 61.892,
+      "allWallToOutcomeOrCensor": 61.86,
+      "allTrueInjuryPct": 25.613,
+      "winnerTrueInjuryPct": 19.891,
+      "cleanWins": 2,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 58,
+      "evadeActions": 119
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 12,
+      "both": 1,
+      "neither": 1
+     }
+    }
+   },
+   "challenge/frontier_night57": {
+    "before": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "win": 13,
+       "death": 1
+      },
+      "wins": 13,
+      "winActiveSecs": 19.559,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 21.059,
+      "allWallToOutcomeOrCensor": 22.911,
+      "allTrueInjuryPct": 86.807,
+      "winnerTrueInjuryPct": 84.148,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 1,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 13.824,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 15.324,
+      "allWallToOutcomeOrCensor": 18.083,
+      "allTrueInjuryPct": 9.567,
+      "winnerTrueInjuryPct": 9.567,
+      "cleanWins": 8,
+      "atFullFinalHealthAfterTakingHits": 5,
+      "guardsLanded": 33,
+      "evadeActions": 28
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 1,
+      "both": 13,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 14,
+      "outcomes": {
+       "death": 13,
+       "win": 1
+      },
+      "wins": 1,
+      "winActiveSecs": 95.583,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 97.083,
+      "allWallToOutcomeOrCensor": 56.823,
+      "allTrueInjuryPct": 149.099,
+      "winnerTrueInjuryPct": 133.396,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 14,
+      "outcomes": {
+       "win": 14
+      },
+      "wins": 14,
+      "winActiveSecs": 59.342,
+      "individualWinsInside40to75": 14,
+      "winContactWallSecs": 60.842,
+      "allWallToOutcomeOrCensor": 63.601,
+      "allTrueInjuryPct": 38.823,
+      "winnerTrueInjuryPct": 38.823,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 162,
+      "evadeActions": 75
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 13,
+      "both": 1,
+      "neither": 0
+     }
+    }
+   }
+  },
+  "byDifficulty": {
+   "standard": {
+    "before": {
+     "attack": {
+      "n": 168,
+      "outcomes": {
+       "win": 168
+      },
+      "wins": 168,
+      "winActiveSecs": 11.984,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.484,
+      "allWallToOutcomeOrCensor": 15.363,
+      "allTrueInjuryPct": 26.074,
+      "winnerTrueInjuryPct": 26.074,
+      "cleanWins": 16,
+      "atFullFinalHealthAfterTakingHits": 102,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 168,
+      "outcomes": {
+       "win": 168
+      },
+      "wins": 168,
+      "winActiveSecs": 10.218,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 11.718,
+      "allWallToOutcomeOrCensor": 14.34,
+      "allTrueInjuryPct": 3.176,
+      "winnerTrueInjuryPct": 3.176,
+      "cleanWins": 107,
+      "atFullFinalHealthAfterTakingHits": 58,
+      "guardsLanded": 196,
+      "evadeActions": 148
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 168,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 168,
+      "outcomes": {
+       "death": 82,
+       "win": 85,
+       "censored": 1
+      },
+      "wins": 85,
+      "winActiveSecs": 74.85,
+      "individualWinsInside40to75": 36,
+      "winContactWallSecs": 76.35,
+      "allWallToOutcomeOrCensor": 62.496,
+      "allTrueInjuryPct": 148.396,
+      "winnerTrueInjuryPct": 123.499,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 23,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 168,
+      "outcomes": {
+       "win": 168
+      },
+      "wins": 168,
+      "winActiveSecs": 63.044,
+      "individualWinsInside40to75": 110,
+      "winContactWallSecs": 64.544,
+      "allWallToOutcomeOrCensor": 67.174,
+      "allTrueInjuryPct": 32.669,
+      "winnerTrueInjuryPct": 32.669,
+      "cleanWins": 13,
+      "atFullFinalHealthAfterTakingHits": 105,
+      "guardsLanded": 1397,
+      "evadeActions": 866
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 83,
+      "both": 85,
+      "neither": 0
+     }
+    }
+   },
+   "challenge": {
+    "before": {
+     "attack": {
+      "n": 168,
+      "outcomes": {
+       "win": 151,
+       "death": 17
+      },
+      "wins": 151,
+      "winActiveSecs": 14.07,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 15.57,
+      "allWallToOutcomeOrCensor": 17.219,
+      "allTrueInjuryPct": 58.883,
+      "winnerTrueInjuryPct": 52.19,
+      "cleanWins": 6,
+      "atFullFinalHealthAfterTakingHits": 64,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 168,
+      "outcomes": {
+       "win": 168
+      },
+      "wins": 168,
+      "winActiveSecs": 12.252,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.752,
+      "allWallToOutcomeOrCensor": 16.464,
+      "allTrueInjuryPct": 6.391,
+      "winnerTrueInjuryPct": 6.391,
+      "cleanWins": 104,
+      "atFullFinalHealthAfterTakingHits": 46,
+      "guardsLanded": 316,
+      "evadeActions": 148
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 17,
+      "both": 151,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 168,
+      "outcomes": {
+       "death": 139,
+       "win": 28,
+       "censored": 1
+      },
+      "wins": 28,
+      "winActiveSecs": 77.745,
+      "individualWinsInside40to75": 8,
+      "winContactWallSecs": 79.245,
+      "allWallToOutcomeOrCensor": 46.314,
+      "allTrueInjuryPct": 153.414,
+      "winnerTrueInjuryPct": 167.45,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 8,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 168,
+      "outcomes": {
+       "win": 167,
+       "death": 1
+      },
+      "wins": 167,
+      "winActiveSecs": 68.976,
+      "individualWinsInside40to75": 97,
+      "winContactWallSecs": 70.476,
+      "allWallToOutcomeOrCensor": 72.961,
+      "allTrueInjuryPct": 34.083,
+      "winnerTrueInjuryPct": 33.688,
+      "cleanWins": 17,
+      "atFullFinalHealthAfterTakingHits": 99,
+      "guardsLanded": 1775,
+      "evadeActions": 877
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 139,
+      "both": 28,
+      "neither": 1
+     }
+    }
+   }
+  },
+  "byJob": {
+   "standard/swordsman": {
+    "before": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 13.306,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 14.806,
+      "allWallToOutcomeOrCensor": 16.601,
+      "allTrueInjuryPct": 33.472,
+      "winnerTrueInjuryPct": 33.472,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 9,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 11.533,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.033,
+      "allWallToOutcomeOrCensor": 15.42,
+      "allTrueInjuryPct": 3.85,
+      "winnerTrueInjuryPct": 3.85,
+      "cleanWins": 14,
+      "atFullFinalHealthAfterTakingHits": 8,
+      "guardsLanded": 37,
+      "evadeActions": 19
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 24,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "death": 15,
+       "win": 9
+      },
+      "wins": 9,
+      "winActiveSecs": 84.143,
+      "individualWinsInside40to75": 1,
+      "winContactWallSecs": 85.643,
+      "allWallToOutcomeOrCensor": 63.176,
+      "allTrueInjuryPct": 183.419,
+      "winnerTrueInjuryPct": 179.295,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 1,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 71.069,
+      "individualWinsInside40to75": 14,
+      "winContactWallSecs": 72.569,
+      "allWallToOutcomeOrCensor": 74.965,
+      "allTrueInjuryPct": 38.353,
+      "winnerTrueInjuryPct": 38.353,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 15,
+      "guardsLanded": 227,
+      "evadeActions": 181
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 15,
+      "both": 9,
+      "neither": 0
+     }
+    }
+   },
+   "standard/mage": {
+    "before": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 11.487,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.987,
+      "allWallToOutcomeOrCensor": 14.721,
+      "allTrueInjuryPct": 37.297,
+      "winnerTrueInjuryPct": 37.297,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 17,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 9.321,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 10.821,
+      "allWallToOutcomeOrCensor": 13.06,
+      "allTrueInjuryPct": 3.506,
+      "winnerTrueInjuryPct": 3.506,
+      "cleanWins": 14,
+      "atFullFinalHealthAfterTakingHits": 10,
+      "guardsLanded": 37,
+      "evadeActions": 3
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 24,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "death": 11,
+       "win": 13
+      },
+      "wins": 13,
+      "winActiveSecs": 65.227,
+      "individualWinsInside40to75": 5,
+      "winContactWallSecs": 66.727,
+      "allWallToOutcomeOrCensor": 57.692,
+      "allTrueInjuryPct": 165.793,
+      "winnerTrueInjuryPct": 156.502,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 58.033,
+      "individualWinsInside40to75": 16,
+      "winContactWallSecs": 59.533,
+      "allWallToOutcomeOrCensor": 61.781,
+      "allTrueInjuryPct": 33.942,
+      "winnerTrueInjuryPct": 33.942,
+      "cleanWins": 2,
+      "atFullFinalHealthAfterTakingHits": 11,
+      "guardsLanded": 214,
+      "evadeActions": 32
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 11,
+      "both": 13,
+      "neither": 0
+     }
+    }
+   },
+   "standard/assassin": {
+    "before": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 9.673,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 11.173,
+      "allWallToOutcomeOrCensor": 13.024,
+      "allTrueInjuryPct": 29.021,
+      "winnerTrueInjuryPct": 29.021,
+      "cleanWins": 4,
+      "atFullFinalHealthAfterTakingHits": 13,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 8.65,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 10.15,
+      "allWallToOutcomeOrCensor": 12.612,
+      "allTrueInjuryPct": 4.615,
+      "winnerTrueInjuryPct": 4.615,
+      "cleanWins": 16,
+      "atFullFinalHealthAfterTakingHits": 8,
+      "guardsLanded": 19,
+      "evadeActions": 27
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 24,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "win": 11,
+       "death": 13
+      },
+      "wins": 11,
+      "winActiveSecs": 62.571,
+      "individualWinsInside40to75": 9,
+      "winContactWallSecs": 64.071,
+      "allWallToOutcomeOrCensor": 46.927,
+      "allTrueInjuryPct": 125.68,
+      "winnerTrueInjuryPct": 98.533,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 5,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 49.074,
+      "individualWinsInside40to75": 19,
+      "winContactWallSecs": 50.574,
+      "allWallToOutcomeOrCensor": 53.044,
+      "allTrueInjuryPct": 21.553,
+      "winnerTrueInjuryPct": 21.553,
+      "cleanWins": 4,
+      "atFullFinalHealthAfterTakingHits": 13,
+      "guardsLanded": 85,
+      "evadeActions": 101
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 13,
+      "both": 11,
+      "neither": 0
+     }
+    }
+   },
+   "standard/priest": {
+    "before": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 13.8,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 15.3,
+      "allWallToOutcomeOrCensor": 17.26,
+      "allTrueInjuryPct": 19.844,
+      "winnerTrueInjuryPct": 19.844,
+      "cleanWins": 2,
+      "atFullFinalHealthAfterTakingHits": 20,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 11.694,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.194,
+      "allWallToOutcomeOrCensor": 16.141,
+      "allTrueInjuryPct": 1.775,
+      "winnerTrueInjuryPct": 1.775,
+      "cleanWins": 16,
+      "atFullFinalHealthAfterTakingHits": 8,
+      "guardsLanded": 27,
+      "evadeActions": 41
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 24,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "win": 12,
+       "death": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 88.006,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 89.506,
+      "allWallToOutcomeOrCensor": 71.494,
+      "allTrueInjuryPct": 161.637,
+      "winnerTrueInjuryPct": 119.217,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 68.407,
+      "individualWinsInside40to75": 14,
+      "winContactWallSecs": 69.907,
+      "allWallToOutcomeOrCensor": 72.862,
+      "allTrueInjuryPct": 45.58,
+      "winnerTrueInjuryPct": 45.58,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 23,
+      "guardsLanded": 228,
+      "evadeActions": 190
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 12,
+      "both": 12,
+      "neither": 0
+     }
+    }
+   },
+   "standard/paladin": {
+    "before": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 10.644,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.144,
+      "allWallToOutcomeOrCensor": 14.13,
+      "allTrueInjuryPct": 24.133,
+      "winnerTrueInjuryPct": 24.133,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 13,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 9.255,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 10.755,
+      "allWallToOutcomeOrCensor": 13.508,
+      "allTrueInjuryPct": 2.385,
+      "winnerTrueInjuryPct": 2.385,
+      "cleanWins": 15,
+      "atFullFinalHealthAfterTakingHits": 8,
+      "guardsLanded": 26,
+      "evadeActions": 29
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 24,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "win": 12,
+       "death": 12
+      },
+      "wins": 12,
+      "winActiveSecs": 71.889,
+      "individualWinsInside40to75": 8,
+      "winContactWallSecs": 73.389,
+      "allWallToOutcomeOrCensor": 57.608,
+      "allTrueInjuryPct": 153.689,
+      "winnerTrueInjuryPct": 141.588,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 2,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 58.817,
+      "individualWinsInside40to75": 19,
+      "winContactWallSecs": 60.317,
+      "allWallToOutcomeOrCensor": 63.078,
+      "allTrueInjuryPct": 34.359,
+      "winnerTrueInjuryPct": 34.359,
+      "cleanWins": 2,
+      "atFullFinalHealthAfterTakingHits": 11,
+      "guardsLanded": 174,
+      "evadeActions": 134
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 12,
+      "both": 12,
+      "neither": 0
+     }
+    }
+   },
+   "standard/elementalist": {
+    "before": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 11.822,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.322,
+      "allWallToOutcomeOrCensor": 15.178,
+      "allTrueInjuryPct": 33.623,
+      "winnerTrueInjuryPct": 33.623,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 15,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 9.207,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 10.707,
+      "allWallToOutcomeOrCensor": 13.235,
+      "allTrueInjuryPct": 6.098,
+      "winnerTrueInjuryPct": 6.098,
+      "cleanWins": 8,
+      "atFullFinalHealthAfterTakingHits": 16,
+      "guardsLanded": 24,
+      "evadeActions": 3
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 24,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "death": 13,
+       "win": 11
+      },
+      "wins": 11,
+      "winActiveSecs": 74.659,
+      "individualWinsInside40to75": 7,
+      "winContactWallSecs": 76.159,
+      "allWallToOutcomeOrCensor": 56.356,
+      "allTrueInjuryPct": 168.959,
+      "winnerTrueInjuryPct": 167.279,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 1,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 60.197,
+      "individualWinsInside40to75": 17,
+      "winContactWallSecs": 61.697,
+      "allWallToOutcomeOrCensor": 64.233,
+      "allTrueInjuryPct": 45.288,
+      "winnerTrueInjuryPct": 45.288,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 17,
+      "guardsLanded": 217,
+      "evadeActions": 31
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 13,
+      "both": 11,
+      "neither": 0
+     }
+    }
+   },
+   "standard/guardian": {
+    "before": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 13.157,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 14.657,
+      "allWallToOutcomeOrCensor": 16.625,
+      "allTrueInjuryPct": 5.129,
+      "winnerTrueInjuryPct": 5.129,
+      "cleanWins": 9,
+      "atFullFinalHealthAfterTakingHits": 15,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 11.869,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.369,
+      "allWallToOutcomeOrCensor": 16.403,
+      "allTrueInjuryPct": 0.0,
+      "winnerTrueInjuryPct": 0.0,
+      "cleanWins": 24,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 26,
+      "evadeActions": 26
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 24,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "win": 17,
+       "death": 6,
+       "censored": 1
+      },
+      "wins": 17,
+      "winActiveSecs": 78.163,
+      "individualWinsInside40to75": 6,
+      "winContactWallSecs": 79.663,
+      "allWallToOutcomeOrCensor": 84.221,
+      "allTrueInjuryPct": 79.596,
+      "winnerTrueInjuryPct": 46.8,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 75.71,
+      "individualWinsInside40to75": 11,
+      "winContactWallSecs": 77.21,
+      "allWallToOutcomeOrCensor": 80.253,
+      "allTrueInjuryPct": 9.607,
+      "winnerTrueInjuryPct": 9.607,
+      "cleanWins": 3,
+      "atFullFinalHealthAfterTakingHits": 15,
+      "guardsLanded": 252,
+      "evadeActions": 197
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 7,
+      "both": 17,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/swordsman": {
+    "before": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "win": 18,
+       "death": 6
+      },
+      "wins": 18,
+      "winActiveSecs": 15.278,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 16.778,
+      "allWallToOutcomeOrCensor": 17.497,
+      "allTrueInjuryPct": 72.153,
+      "winnerTrueInjuryPct": 59.732,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 2,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 13.666,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 15.166,
+      "allWallToOutcomeOrCensor": 17.759,
+      "allTrueInjuryPct": 3.356,
+      "winnerTrueInjuryPct": 3.356,
+      "cleanWins": 19,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 60,
+      "evadeActions": 21
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 6,
+      "both": 18,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "death": 24
+      },
+      "wins": 0,
+      "winActiveSecs": null,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": null,
+      "allWallToOutcomeOrCensor": 35.324,
+      "allTrueInjuryPct": 151.618,
+      "winnerTrueInjuryPct": null,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 23,
+       "death": 1
+      },
+      "wins": 23,
+      "winActiveSecs": 78.542,
+      "individualWinsInside40to75": 11,
+      "winContactWallSecs": 80.042,
+      "allWallToOutcomeOrCensor": 80.596,
+      "allTrueInjuryPct": 42.967,
+      "winnerTrueInjuryPct": 40.487,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 19,
+      "guardsLanded": 298,
+      "evadeActions": 172
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 23,
+      "both": 0,
+      "neither": 1
+     }
+    }
+   },
+   "challenge/mage": {
+    "before": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "win": 18,
+       "death": 6
+      },
+      "wins": 18,
+      "winActiveSecs": 12.066,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.566,
+      "allWallToOutcomeOrCensor": 16.223,
+      "allTrueInjuryPct": 75.051,
+      "winnerTrueInjuryPct": 59.095,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 11,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 11.476,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.976,
+      "allWallToOutcomeOrCensor": 15.267,
+      "allTrueInjuryPct": 12.26,
+      "winnerTrueInjuryPct": 12.26,
+      "cleanWins": 12,
+      "atFullFinalHealthAfterTakingHits": 6,
+      "guardsLanded": 53,
+      "evadeActions": 3
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 6,
+      "both": 18,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "death": 17,
+       "win": 7
+      },
+      "wins": 7,
+      "winActiveSecs": 59.552,
+      "individualWinsInside40to75": 2,
+      "winContactWallSecs": 61.052,
+      "allWallToOutcomeOrCensor": 48.597,
+      "allTrueInjuryPct": 163.571,
+      "winnerTrueInjuryPct": 175.258,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 62.062,
+      "individualWinsInside40to75": 17,
+      "winContactWallSecs": 63.562,
+      "allWallToOutcomeOrCensor": 65.86,
+      "allTrueInjuryPct": 37.804,
+      "winnerTrueInjuryPct": 37.804,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 10,
+      "guardsLanded": 239,
+      "evadeActions": 36
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 17,
+      "both": 7,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/assassin": {
+    "before": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "win": 22,
+       "death": 2
+      },
+      "wins": 22,
+      "winActiveSecs": 10.605,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.105,
+      "allWallToOutcomeOrCensor": 14.152,
+      "allTrueInjuryPct": 54.377,
+      "winnerTrueInjuryPct": 47.696,
+      "cleanWins": 2,
+      "atFullFinalHealthAfterTakingHits": 8,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 9.357,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 10.857,
+      "allWallToOutcomeOrCensor": 13.344,
+      "allTrueInjuryPct": 3.752,
+      "winnerTrueInjuryPct": 3.752,
+      "cleanWins": 18,
+      "atFullFinalHealthAfterTakingHits": 5,
+      "guardsLanded": 22,
+      "evadeActions": 34
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 2,
+      "both": 22,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "death": 23,
+       "win": 1
+      },
+      "wins": 1,
+      "winActiveSecs": 76.217,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 77.717,
+      "allWallToOutcomeOrCensor": 37.931,
+      "allTrueInjuryPct": 154.602,
+      "winnerTrueInjuryPct": 281.653,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 55.86,
+      "individualWinsInside40to75": 18,
+      "winContactWallSecs": 57.36,
+      "allWallToOutcomeOrCensor": 59.856,
+      "allTrueInjuryPct": 24.491,
+      "winnerTrueInjuryPct": 24.491,
+      "cleanWins": 4,
+      "atFullFinalHealthAfterTakingHits": 10,
+      "guardsLanded": 133,
+      "evadeActions": 100
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 23,
+      "both": 1,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/priest": {
+    "before": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 16.711,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 18.211,
+      "allWallToOutcomeOrCensor": 19.978,
+      "allTrueInjuryPct": 53.52,
+      "winnerTrueInjuryPct": 53.52,
+      "cleanWins": 2,
+      "atFullFinalHealthAfterTakingHits": 10,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 14.077,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 15.577,
+      "allWallToOutcomeOrCensor": 18.594,
+      "allTrueInjuryPct": 6.419,
+      "winnerTrueInjuryPct": 6.419,
+      "cleanWins": 10,
+      "atFullFinalHealthAfterTakingHits": 13,
+      "guardsLanded": 53,
+      "evadeActions": 30
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 24,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "win": 6,
+       "death": 18
+      },
+      "wins": 6,
+      "winActiveSecs": 88.306,
+      "individualWinsInside40to75": 1,
+      "winContactWallSecs": 89.806,
+      "allWallToOutcomeOrCensor": 52.577,
+      "allTrueInjuryPct": 170.213,
+      "winnerTrueInjuryPct": 230.36,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 3,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 74.623,
+      "individualWinsInside40to75": 12,
+      "winContactWallSecs": 76.123,
+      "allWallToOutcomeOrCensor": 79.148,
+      "allTrueInjuryPct": 42.153,
+      "winnerTrueInjuryPct": 42.153,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 21,
+      "guardsLanded": 279,
+      "evadeActions": 192
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 18,
+      "both": 6,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/paladin": {
+    "before": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 13.133,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 14.633,
+      "allWallToOutcomeOrCensor": 16.371,
+      "allTrueInjuryPct": 61.821,
+      "winnerTrueInjuryPct": 61.821,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 8,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 11.042,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 12.542,
+      "allWallToOutcomeOrCensor": 15.528,
+      "allTrueInjuryPct": 6.328,
+      "winnerTrueInjuryPct": 6.328,
+      "cleanWins": 11,
+      "atFullFinalHealthAfterTakingHits": 10,
+      "guardsLanded": 45,
+      "evadeActions": 18
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 24,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "win": 1,
+       "death": 23
+      },
+      "wins": 1,
+      "winActiveSecs": 85.8,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 87.3,
+      "allWallToOutcomeOrCensor": 37.117,
+      "allTrueInjuryPct": 150.585,
+      "winnerTrueInjuryPct": 278.639,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 64.982,
+      "individualWinsInside40to75": 12,
+      "winContactWallSecs": 66.482,
+      "allWallToOutcomeOrCensor": 69.476,
+      "allTrueInjuryPct": 45.259,
+      "winnerTrueInjuryPct": 45.259,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 14,
+      "guardsLanded": 222,
+      "evadeActions": 172
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 23,
+      "both": 1,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/elementalist": {
+    "before": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "win": 21,
+       "death": 3
+      },
+      "wins": 21,
+      "winActiveSecs": 13.511,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 15.011,
+      "allWallToOutcomeOrCensor": 16.608,
+      "allTrueInjuryPct": 68.337,
+      "winnerTrueInjuryPct": 60.864,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 7,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 11.519,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 13.019,
+      "allWallToOutcomeOrCensor": 15.61,
+      "allTrueInjuryPct": 12.622,
+      "winnerTrueInjuryPct": 12.622,
+      "cleanWins": 10,
+      "atFullFinalHealthAfterTakingHits": 9,
+      "guardsLanded": 43,
+      "evadeActions": 2
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 3,
+      "both": 21,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "death": 23,
+       "win": 1
+      },
+      "wins": 1,
+      "winActiveSecs": 98.583,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 100.083,
+      "allWallToOutcomeOrCensor": 40.594,
+      "allTrueInjuryPct": 160.978,
+      "winnerTrueInjuryPct": 344.745,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 65.151,
+      "individualWinsInside40to75": 16,
+      "winContactWallSecs": 66.651,
+      "allWallToOutcomeOrCensor": 69.25,
+      "allTrueInjuryPct": 39.735,
+      "winnerTrueInjuryPct": 39.735,
+      "cleanWins": 1,
+      "atFullFinalHealthAfterTakingHits": 13,
+      "guardsLanded": 291,
+      "evadeActions": 24
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 23,
+      "both": 1,
+      "neither": 0
+     }
+    }
+   },
+   "challenge/guardian": {
+    "before": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 16.626,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 18.126,
+      "allWallToOutcomeOrCensor": 19.702,
+      "allTrueInjuryPct": 26.921,
+      "winnerTrueInjuryPct": 26.921,
+      "cleanWins": 2,
+      "atFullFinalHealthAfterTakingHits": 18,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 14.628,
+      "individualWinsInside40to75": 0,
+      "winContactWallSecs": 16.128,
+      "allWallToOutcomeOrCensor": 19.148,
+      "allTrueInjuryPct": 0.0,
+      "winnerTrueInjuryPct": 0.0,
+      "cleanWins": 24,
+      "atFullFinalHealthAfterTakingHits": 0,
+      "guardsLanded": 40,
+      "evadeActions": 40
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 0,
+      "both": 24,
+      "neither": 0
+     }
+    },
+    "after": {
+     "attack": {
+      "n": 24,
+      "outcomes": {
+       "win": 12,
+       "death": 11,
+       "censored": 1
+      },
+      "wins": 12,
+      "winActiveSecs": 80.797,
+      "individualWinsInside40to75": 5,
+      "winContactWallSecs": 82.297,
+      "allWallToOutcomeOrCensor": 72.056,
+      "allTrueInjuryPct": 122.328,
+      "winnerTrueInjuryPct": 97.883,
+      "cleanWins": 0,
+      "atFullFinalHealthAfterTakingHits": 5,
+      "guardsLanded": 0,
+      "evadeActions": 0
+     },
+     "timed": {
+      "n": 24,
+      "outcomes": {
+       "win": 24
+      },
+      "wins": 24,
+      "winActiveSecs": 82.011,
+      "individualWinsInside40to75": 11,
+      "winContactWallSecs": 83.511,
+      "allWallToOutcomeOrCensor": 86.539,
+      "allTrueInjuryPct": 6.169,
+      "winnerTrueInjuryPct": 6.169,
+      "cleanWins": 10,
+      "atFullFinalHealthAfterTakingHits": 12,
+      "guardsLanded": 313,
+      "evadeActions": 181
+     },
+     "paired": {
+      "attackOnly": 0,
+      "timedOnly": 12,
+      "both": 12,
+      "neither": 0
+     }
+    }
+   }
+  },
+  "holdout23vs71Differences": {
+   "before": {
+    "outcome": 5,
+    "frames": 311,
+    "trueHpLoss": 162,
+    "endingBossHp": 11,
+    "endingHeroHp": 90,
+    "parries": 79,
+    "evades": 50,
+    "playerHits": 292,
+    "pairs": 336,
+    "anyMeasuredDifference": 323
+   },
+   "after": {
+    "outcome": 24,
+    "frames": 333,
+    "trueHpLoss": 322,
+    "endingBossHp": 123,
+    "endingHeroHp": 135,
+    "parries": 150,
+    "evades": 138,
+    "playerHits": 322,
+    "pairs": 336,
+    "anyMeasuredDifference": 336
+   }
+  }
+ }
+}

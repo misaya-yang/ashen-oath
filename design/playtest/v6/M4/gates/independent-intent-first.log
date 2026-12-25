@@ -1,0 +1,35 @@
+
+ RUN  v5.1.2 /Users/yang/misaya_project/Ashen_Oath_2.1_Play
+
+ ❯ tests/v6/m4-audio-independent-intent.test.ts (2 tests | 2 failed) 43ms
+   ❯ M4 independent • persisted audio intent survives live phase and stale decoder boundaries (2)
+     × a real muted, separately volume-adjusted phase-two save restores the boss score without replaying combat cues or losing volume on pause/unmute 39ms
+     × a late decoder from the old room cannot overwrite a newer score, and no resolved buffer can wake audio after hard-stop 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v6/m4-audio-independent-intent.test.ts > M4 independent • persisted audio intent survives live phase and stale decoder boundaries > a real muted, separately volume-adjusted phase-two save restores the boss score without replaying combat cues or losing volume on pause/unmute
+TypeError: sound.setScore is not a function
+ ❯ tests/v6/m4-audio-independent-intent.test.ts:58:112
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/v6/m4-audio-independent-intent.test.ts > M4 independent • persisted audio intent survives live phase and stale decoder boundaries > a late decoder from the old room cannot overwrite a newer score, and no resolved buffer can wake audio after hard-stop
+TypeError: sound.setScore is not a function
+ ❯ tests/v6/m4-audio-independent-intent.test.ts:79:120
+     77|   const p=audioProbe();let sound:Soundscape|undefined;
+     78|   try{
+     79|    p.block(pathFor('town'));p.block(pathFor('boss'));sound=new Soundsc…
+       |                                                                                                                        ^
+     80|    expect(await settleAudio(()=>p.fetches.includes(pathFor('town')))).…
+     81|    p.advance(.22);sound.setScore('boss',true);sound.update(1/60,false)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  09:53:39
+   Duration  321ms (transform 50%, import 33%, tests 17%, worker 1%)
+

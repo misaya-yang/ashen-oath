@@ -1,0 +1,170 @@
+[
+  {
+    "label": "sample-01.png",
+    "source": "after-guard-portrait-second-entry.png",
+    "sha256": "252d08426b3a0da75a84a394c95231990b63ae63f8c2573da553fffea69afc0a",
+    "time": 2.8999999999999946,
+    "camera": {
+      "left": 0,
+      "top": 101,
+      "width": 1024,
+      "height": 576,
+      "zoom": 1.25
+    },
+    "muted": true
+  },
+  {
+    "label": "sample-02.png",
+    "source": "after-guard-establish.png",
+    "sha256": "c9c74c1950945235ab0375bb747062b06da8a76384feb344f5bde8620ff19b8c",
+    "time": 1.1666666666666674,
+    "camera": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720,
+      "zoom": 1.25
+    },
+    "muted": true
+  },
+  {
+    "label": "sample-03.png",
+    "source": "after-portrait-establish.png",
+    "sha256": "64f4eee02b22e4e6fb60eb63b773a514aa1bd2ca2611307f59f5c31ef4a44488",
+    "time": 0,
+    "camera": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720,
+      "zoom": 1.12
+    },
+    "muted": true
+  },
+  {
+    "label": "sample-04.png",
+    "source": "after-guard-second-guard.png",
+    "sha256": "474ac94cdcf1a80d2c368dae9d90ebbfa70888cf9977244c962d4445a5586ba9",
+    "time": 2.9499999999999944,
+    "camera": {
+      "left": 0,
+      "top": 101,
+      "width": 1024,
+      "height": 576,
+      "zoom": 1.25
+    },
+    "muted": true
+  },
+  {
+    "label": "sample-05.png",
+    "source": "after-guard-tell-late.png",
+    "sha256": "cd0f33f11d1e253bb47c8e75acc2615158dbad09ca249e309ca119b547885f36",
+    "time": 2.5666666666666624,
+    "camera": {
+      "left": 0,
+      "top": 101,
+      "width": 1024,
+      "height": 576,
+      "zoom": 1.25
+    },
+    "muted": true
+  },
+  {
+    "label": "sample-06.png",
+    "source": "after-marshal-tell-late.png",
+    "sha256": "098bbe8ecd2599d5ffe021b875cfae3736bf56161fe0740b33f8027b2ebcacc5",
+    "time": 0.9500000000000013,
+    "camera": {
+      "left": 1.9421430743099108,
+      "top": 69.32637801337108,
+      "width": 1142.8571428571427,
+      "height": 642.8571428571428,
+      "zoom": 1.12
+    },
+    "muted": true
+  },
+  {
+    "label": "sample-07.png",
+    "source": "after-guard-portrait-establish.png",
+    "sha256": "21eea95edca16cec0c334106780e56aead48a7097ed25c1d5c321122ff44f96d",
+    "time": 1.1666666666666674,
+    "camera": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720,
+      "zoom": 1.25
+    },
+    "muted": true
+  },
+  {
+    "label": "sample-08.png",
+    "source": "after-portrait-tell-late.png",
+    "sha256": "908ba3caeb220ead826f3037c2ab6b6dee38ba25dd3927b2bdc72b58c03ef500",
+    "time": 0.9500000000000013,
+    "camera": {
+      "left": 8.460297651941687,
+      "top": 65.29859532423143,
+      "width": 1142.8571428571427,
+      "height": 642.8571428571428,
+      "zoom": 1.12
+    },
+    "muted": true
+  },
+  {
+    "label": "sample-09.png",
+    "source": "after-guard-second-entry.png",
+    "sha256": "fb418e7bd05ce914d3106862d52f7d9d47743cb9a7834abdd3bfa234749c361e",
+    "time": 2.8999999999999946,
+    "camera": {
+      "left": 0,
+      "top": 101,
+      "width": 1024,
+      "height": 576,
+      "zoom": 1.25
+    },
+    "muted": true
+  },
+  {
+    "label": "sample-10.png",
+    "source": "after-guard-portrait-second-guard.png",
+    "sha256": "0011b075c46c72fd293fb0182d10ac1199ec7d26a4b83338aa1a4dc09946f665",
+    "time": 2.9499999999999944,
+    "camera": {
+      "left": 0,
+      "top": 101,
+      "width": 1024,
+      "height": 576,
+      "zoom": 1.25
+    },
+    "muted": true
+  },
+  {
+    "label": "sample-11.png",
+    "source": "after-marshal-establish.png",
+    "sha256": "be55df474ec52632bc5a8087b65a5bdd83fa325273e0cdce118b7de8e2167543",
+    "time": 0,
+    "camera": {
+      "left": 0,
+      "top": 67.57142857142861,
+      "width": 1142.8571428571427,
+      "height": 642.8571428571428,
+      "zoom": 1.12
+    },
+    "muted": true
+  },
+  {
+    "label": "sample-12.png",
+    "source": "after-guard-portrait-tell-late.png",
+    "sha256": "a47950bf09d2774ec856f3b1d7ddeaecf712be59fae9524df593f3de73c883d4",
+    "time": 2.5666666666666624,
+    "camera": {
+      "left": 0,
+      "top": 101,
+      "width": 1024,
+      "height": 576,
+      "zoom": 1.25
+    },
+    "muted": true
+  }
+]

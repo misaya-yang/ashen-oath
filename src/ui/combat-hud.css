@@ -1,0 +1,365 @@
+/* Small, local HUD layers. The simulation owns every value and timing cue;
+   there is no second clock, continuous shimmer or full-stage filter here. */
+.hud .hud-meter i {
+ width:100%;transform-origin:left center;transition:transform 90ms linear;
+}
+.hud .boss-hud .hud-meter.poise i {transition:none}
+.hud .boss-hud {
+ --phase-ink:#ded0aa;--phase-line:#ab916b77;
+ --cue:#ebd4ad;--cue-bg:#241e18;
+ left:50%;top:13px;transform:translateX(-50%);width:410px;padding:8px 15px 6px;
+ background:linear-gradient(180deg,#100d14ee,#100d14ca 68%,#100d1400);
+ border-top:1px solid var(--phase-line);text-align:center;
+}
+.hud .boss-hud[data-boss-phase="2"] {
+ --phase-ink:#f1c382;--phase-line:#d69e689c;
+ background:linear-gradient(180deg,#251718ef,#180f13ca 68%,#110e1300);
+}
+.hud .boss-hud .boss-heading {
+ display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 7px;text-align:left;
+}
+.hud .boss-heading strong {color:#fff0d2;font:20px/1.1 Ashen,serif;letter-spacing:.025em}
+.hud .boss-heading .boss-phase {
+ color:var(--phase-ink);text-align:right;font:12px/1.18 Ashen,serif;
+}
+.hud .boss-phase i {
+ display:inline-block;width:.45em;height:.45em;margin:0 .55em .15em 0;
+ border:1px solid currentColor;transform:rotate(45deg);
+}
+.hud .boss-hud[data-boss-phase="2"] .boss-phase i {background:currentColor;box-shadow:0 0 6px #d9a26988}
+.hud .boss-hud .hud-meter.health {height:10px;margin:0 0 3px;border-color:#db9a7e51;background:#1f1419}
+.hud .boss-hud .hud-meter.health i {background:linear-gradient(90deg,#864047,#cf7567)}
+.hud .boss-hud .hud-meter.poise {height:4px;margin:0 0 6px;border:0;background:#382a23}
+.hud .boss-hud .hud-meter.poise i {background:linear-gradient(90deg,#9f825e,#efe0b5)}
+.hud .boss-hud[data-boss-cue=transition] .boss-heading strong {color:var(--cue)}
+.hud .boss-hud .boss-callout {
+ display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;
+ gap:2px .65em;margin:0;padding:3px 9px 4px;max-width:100%;
+ color:var(--cue);background:var(--cue-bg);border:1px solid color-mix(in srgb,var(--cue),transparent 58%);
+ font:14px/1.24 Ashen,serif;
+}
+.hud .boss-cue-response,.hud .boss-window {color:#fff1d7;font-family:system-ui,sans-serif;font-size:.87em}
+.hud .boss-window {
+ padding:0 .32em;background:#0d1715;color:var(--cue);font-weight:650;
+ font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.hud .boss-callout i {
+ display:inline-block;width:.35em;height:.35em;margin-right:.55em;margin-bottom:.14em;
+ transform:rotate(45deg);background:currentColor;
+}
+.hud .boss-hud[data-boss-cue=idle] .boss-callout {display:none}
+.hud .boss-hud [data-boss-parry=true] {--cue:#cde1f6;--cue-bg:#162732}
+.hud .boss-hud [data-boss-parry=true] i {background:none;border:1px solid currentColor}
+.hud .boss-hud[data-boss-cue=danger] {--cue:#ffd3bb;--cue-bg:#482122}
+.hud .boss-hud[data-boss-cue=danger] .boss-callout i {
+ width:0;height:0;transform:none;background:none;
+ border-inline:.29em solid transparent;border-bottom:.53em solid var(--cue);
+}
+.hud .boss-hud:is([data-boss-cue=execute],[data-boss-cue=approach],[data-boss-cue=opening]) {
+ --cue:#cbf2d5;--cue-bg:#19332d;
+}
+.hud .boss-hud[data-boss-cue=transition] {--cue:#e1dcfb;--cue-bg:#2c263c}
+.hotbar .hot-slot .slot-readout {
+ display:inline-flex;align-items:baseline;justify-content:center;gap:2px;z-index:2;
+ font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1;
+}
+.hotbar .slot-readout small {font:10px/1 sans-serif;color:#eadcc6}
+.hud .hotbar .hot-slot[data-skill-state=cooldown] .slot-readout {
+ top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);
+ font:600 23px/1 Georgia,serif;font-variant-numeric:tabular-nums;
+ padding:3px 5px 4px;color:#fff5df;background:#100e13e8;border-bottom:1px solid #cab18c;
+}
+.hud .hotbar .hot-slot[data-skill-state=cooldown] .skill-icon {opacity:.46}
+.hud .hotbar .auxiliary-hotbar [data-skill-state=cooldown] .slot-readout {font-size:18px}
+.hotbar .hot-slot[data-skill-state=resource] .slot-readout,
+.hotbar .hot-slot[data-skill-state=confirm] .slot-readout {padding:3px 5px}
+.hotbar button:focus-visible {outline:3px solid #fff4c5;outline-offset:4px;z-index:5}
+.hud .hotbar kbd {font-variant-numeric:tabular-nums}
+@media(pointer:coarse) {
+ .touch-hotbar .hot-slot[data-skill-state=cooldown] .slot-readout {
+  top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);
+  font:700 15px/1 system-ui,sans-serif;padding:3px;background:#100e13ec;color:#fff5df;
+ }
+ .touch-hotbar .slot-readout small {font-size:8px}
+}
+@media(max-width:650px) and (max-height:420px) {
+ .hud .boss-hud {width:440px;top:8px}
+ .hud .boss-hud .boss-callout {font-size:21px}
+}
+@media(prefers-reduced-motion:reduce) {.hud .hud-meter i {transition:none}}
+/* Resource names precede the tracks, so colour is not the only distinction.
+   Preserve the health track, the avatar silhouette and the space for hints. */
+.hud .player-vitals .resource-row {
+ display:flex;align-items:center;gap:5px;width:93%;height:12px;
+}
+.hud .resource-row>span {
+ width:25px;flex:none;text-align:center;font:10px/1 system-ui,sans-serif;
+ letter-spacing:.07em;color:#eee1c4;text-shadow:0 1px 2px #080606;
+}
+.hud .player-vitals .resource-row .hud-meter {
+ width:auto;height:8px;margin:0;flex:1;
+}
+.hud .player-vitals .resource-row .hud-meter.mana {margin-right:12px}
+@media(pointer:coarse) {
+ .hud .boss-hud .boss-callout {
+  white-space:normal;text-wrap:balance;
+  font-size:clamp(15px,calc(11px / var(--stage-scale,1)),44px);
+ }
+ .hud .boss-cue-response,.hud .boss-window {font-size:1em}
+ .hud .boss-heading strong {font-size:clamp(19px,calc(10px / var(--stage-scale,1)),35px)}
+ .hud .boss-heading .boss-phase {font-size:clamp(13px,calc(9px / var(--stage-scale,1)),32px)}
+}
+/* Key and touch targets should not move under a finger: the generic button's
+   one-pixel depressed transform is for menus. Use the rim for press feedback. */
+.touch-controls .touch-hotbar button:active:not(:disabled) {transform:none;border-color:#f1d498}
+
+/* Combat-only composition. Leave town inventory and its mission board intact. */
+.hud[data-battle] .player-hud {width:337px;top:12px;left:17px;padding:0 15px 5px 0;align-items:flex-start}
+.hud[data-battle] .level-medallion {width:80px;height:80px}
+.hud[data-battle] .level-medallion b {width:21px;height:21px;left:29px}
+.hud[data-battle] .level-medallion b span {font-size:14px}
+.hud[data-battle] .player-vitals {width:234px;padding-top:4px}
+.hud[data-battle] .vital-label {margin:0 11px 4px 8px}
+.hud[data-battle] .vital-label strong {font-size:16px}
+.hud[data-battle] .player-vitals .hud-meter.health {height:14px;margin-bottom:3px}
+.hud[data-battle] .player-vitals .resource-row .hud-meter {height:9px}
+.hud[data-battle] .stored-power {margin:2px 0 0 6px}
+.hud[data-battle] .location-hud {top:15px;right:100px;padding:0 0 6px;width:296px;contain:layout style}
+.hud .goal-capsule {pointer-events:auto;background:linear-gradient(95deg,#15141b96,#1b1413eb);border:1px solid #b996605c;border-radius:3px;color:#eddcc1}
+.hud .goal-capsule summary {display:flex;align-items:center;gap:9px;padding:7px 11px;font-size:13px;cursor:pointer;list-style:none}
+.hud .goal-capsule summary::-webkit-details-marker {display:none}
+.hud .goal-capsule summary::after {content:'';width:6px;height:6px;border:solid #ddbc82;border-width:0 1px 1px 0;transform:rotate(45deg);flex:none}
+.hud .goal-capsule[open] summary::after {transform:rotate(225deg)}
+.hud .goal-capsule summary b {font:16px Ashen,serif;color:#f7dbab;white-space:nowrap;max-width:125px;overflow:hidden;text-overflow:ellipsis}
+.hud .goal-capsule summary span {font-size:12px;flex:1;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud .goal-capsule[open] {padding:0 12px 12px;background:#101016f7}
+.hud .goal-capsule[open] summary {margin:0 -12px 5px}
+.hud .goal-capsule[open] .location-title {padding-top:6px}
+.hud .goal-capsule[open]>small {font-size:12px;color:#f4d391}
+.hud[data-battle] .location-hud nav {margin-top:6px}
+.hud[data-battle] .location-hud:has(details[open]) {z-index:5}
+.hud[data-battle] .encounter-hud {left:60%;padding:0 4px 8px;top:19px;min-width:144px}
+.hud[data-battle] .encounter-hud>div:first-child {gap:7px}
+.hud[data-battle] .encounter-hud strong {font-size:16px}
+.hud[data-battle] .encounter-pips::before,.hud[data-battle] .encounter-pips::after {width:28px}
+.hud[data-battle] .encounter-pips {margin-top:6px}
+.hud .target-ribbon {position:absolute;top:13px;left:27%;width:312px;padding:6px 10px 7px;background:linear-gradient(105deg,#12101aee,#191619c9 86%,#17161b52);border-left:2px solid #a88b69;box-shadow:0 1px 12px #0003;transition:opacity .24s linear}
+.hud .target-ribbon[data-elite] {border-color:#f9c476;background:linear-gradient(105deg,#211419f2,#21151dd9 86%,#22141b68)}
+.hud .target-ribbon[data-fading] {opacity:.08}
+.hud:has(.endless-edict) .target-ribbon {top:87px;left:24px}
+.hud:has(.vault-draft) .target-ribbon {display:none}
+.target-title,.target-values,.ailment-row,.oath-buffs {display:flex;align-items:center}
+.target-title {gap:5px;margin-bottom:5px;white-space:nowrap;color:#f9e6be}
+.target-title strong {font:16px/1.25 Ashen,serif;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.target-title span {font-size:11px;color:#efcd96;padding:1px 4px;background:#473120aa;border:1px solid #cb9f5c6e}
+.target-title em {margin-left:auto;font:12px Ashen,serif;color:#7fe2ee}
+.target-title em[data-armor] {color:#ffb594}
+.target-values>div {flex:1}
+.target-values .bar.health.hud-meter {height:10px;margin-bottom:3px;padding:0;border:0}
+.target-values .bar.health i {background:linear-gradient(180deg,#df796c,#a8323a)}
+.target-values .bar.poise.hud-meter {height:4px;margin:0;border:0;padding:0}
+.target-values .bar.poise i {background:linear-gradient(90deg,#c79350,#f4e0aa);transition:none}
+.ailment-row:empty {display:none}
+.ailment-row,.oath-buffs {gap:4px;margin-left:7px}
+.ailment-row i,.oath-buffs i {height:21px;width:21px;border-radius:50%;display:grid;place-items:center}
+.ailment-row b,.oath-buffs b {display:grid;place-items:center;background:#15171b;font:12px Ashen,serif;height:17px;width:17px;border-radius:50%}
+.ailment-row [data-active] {box-shadow:0 0 6px currentColor}
+.oath-buffs {min-height:24px;margin-top:3px;color:#e5ca98}
+.oath-buffs span {position:relative;display:inline-flex;margin-right:5px;pointer-events:auto}
+.oath-buffs small {position:absolute;bottom:-2px;right:-4px;font:11px Georgia,serif;background:#161112;color:#ffe4b2;padding:0 1px}
+.oath-buffs strong {font:12px Ashen,serif}
+.hud .boss-hud .boss-lives {display:grid;grid-template-columns:1fr auto;gap:9px;align-items:center;position:relative}
+.hud .boss-lives b {font:italic 700 17px/1 Georgia,serif;color:#ffe6b5;min-width:2em;text-align:right}
+.hud .boss-hud .boss-lives .bar.health {height:15px;position:relative;margin:0;box-shadow:0 0 0 1px #120d09,inset 0 0 0 16px #211422b8}
+.hud .boss-lives .hud-meter.health i {position:absolute;left:0;top:0;transition:none}
+.hud .boss-hud .boss-lives i.lost-life {background:#fff7dd}
+.hud .boss-hud .boss-lives i.current-life {background:linear-gradient(#fff4d175,transparent 28%,#2b0f2644 76%,#fff5d944)}
+.hud .boss-hud .boss-lives .life-track {position:absolute;bottom:0;left:0;right:0;height:3px;background:#130f18}
+.hud .boss-hud .boss-lives .life-track i {background:#ffc28b}
+.hud .boss-hud .boss-lives .life-track i.life-history {background:#fffcec}
+.hud .boss-hud .boss-lives+.bar.poise {margin:4px 42px 6px 0}
+.hud .style-track {display:block;width:100%;height:2px;background:#5a4535;margin-top:6px}
+.hud .style-track i {display:block;background:#f6d49b;height:100%;transform-origin:left}
+.hud .combo-counter [data-style-rank^="S"] {color:#ffcd77;text-shadow:0 1px 6px #3b2013,0 0 20px #e6723996}
+.hud .combo-counter [data-style-rank="SSS"] {font-size:51px}
+.hud[data-low-health] .vital-label span {color:#ff9f92}
+.danger-vignette {position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 66px 10px #bf182b8c;animation:health-pulse 1.6s ease-in-out infinite alternate}
+.hud[data-soft-flash] .danger-vignette {animation:none;box-shadow:inset 0 0 37px 6px #b7132954}
+.hotbar .hot-slot[data-cd-ready] {animation:cooldown-spark .25s ease-out}
+.hotbar .hot-slot[data-shortfall] {animation:shortfall .24s ease-in-out}
+.hotbar .hot-slot[data-cd-ready][data-soft] {animation:none;outline:2px solid #e3c597}
+@keyframes health-pulse {from{opacity:.44}to{opacity:.88}}
+@keyframes cooldown-spark {35%{translate:0 -6px;box-shadow:0 0 0 2px #fff0bd,0 0 14px #ffd065}}
+@keyframes shortfall {22%,67%{translate:3px 0}44%,85%{translate:-3px 0}}
+@media(prefers-reduced-motion:reduce) {
+ .danger-vignette,.hotbar .hot-slot[data-cd-ready],.hotbar .hot-slot[data-shortfall] {animation:none}
+ .hotbar .hot-slot[data-shortfall] {outline:2px solid #f98273}
+ .hotbar .hot-slot[data-cd-ready] {outline:2px solid #e3c597}
+}
+@media(max-height:500px) and (orientation:landscape) {
+ .hud .goal-capsule summary {min-height:52px}
+ .hud .goal-capsule summary span,.hud .goal-capsule summary b,.target-title strong {font-size:19px}
+ .target-title span,.target-title em {font-size:15px}
+}
+
+/* Leave the right-hand approach and the boss's weapon visible. */
+.ui-root .hud[data-battle]:has(.boss-hud) .combo-counter{
+ left:32px;right:auto;top:144px;gap:10px;transform-origin:left center
+}
+.ui-root .hud[data-battle]:has(.boss-hud) .combo-counter [data-style-rank]{font-size:36px}
+
+/* Leave a gutter between the fixed-width central meter and the objective
+   even when the latter expands into a full brief or the player remaps keys. */
+.ui-root .hud[data-battle] .location-hud[data-duel]{width:296px;right:100px}
+.ui-root .hud[data-battle] .location-hud[data-duel] .goal-capsule summary b{max-width:138px}
+
+/* Backtracking remains available during a fight. Keep the key readable
+   without dropping an opaque modal over the player's dodge lane. */
+.hud[data-battle] .interact-hint[data-action="back"] {
+ padding:5px 28px;gap:8px;color:#f4debb;letter-spacing:.08em;
+ background:linear-gradient(90deg,transparent,#110e0bc4 19%,#110e0be6 52%,#110e0bc4 81%,transparent);
+ border:0;border-radius:0;box-shadow:none;text-shadow:0 1px 4px #000;
+}
+.hud[data-battle] .interact-hint[data-action="back"] kbd {
+ color:#ffdb94;border:0;background:none;box-shadow:none;border-bottom:1px solid #bf9258;
+}
+
+/* In the field leave the action in front of the player clear. Number keys
+   use layout dimensions (not a transform on a full-size placeholder). */
+.ui-root .hud[data-battle] .hotbar.has-auxiliary {
+ gap:8px;padding-bottom:24px;bottom:12px
+}
+.ui-root .hud[data-battle] .hotbar.has-auxiliary::before,
+.ui-root .hud[data-battle] .hotbar.has-auxiliary::after {display:none}
+.ui-root .hud[data-battle] .hotbar.has-auxiliary>.hot-slot {width:52px;height:52px}
+.ui-root .hud[data-battle] .hotbar.has-auxiliary>[data-combat-slot="4"] {width:58px;height:58px;margin:0 0 1px 4px}
+.ui-root .hud[data-battle] .hotbar.has-auxiliary>.flask-slot,
+.ui-root .hud[data-battle] .hotbar.has-auxiliary>.assist-slot {width:44px;height:44px}
+.ui-root .hud[data-battle] .hotbar.has-auxiliary .auxiliary-hotbar {gap:6px;padding:2px 0 2px 8px}
+.ui-root .hud[data-battle] .hotbar .auxiliary-hotbar .hot-slot {--aux-size:54px;width:var(--aux-size);height:var(--aux-size);opacity:1}
+.ui-root .hud[data-battle] .hotbar .auxiliary-hotbar .hot-slot[data-aux-idle] {
+ width:calc(var(--aux-size) * .78);height:calc(var(--aux-size) * .78);opacity:.65
+}
+.ui-root .hud[data-battle] .hotbar.has-auxiliary .slot-title {top:calc(100% + 14px);bottom:auto;left:-3px;right:-3px}
+.ui-root .hud[data-battle] .hotbar.has-auxiliary>[data-combat-slot="4"] .slot-title {top:calc(100% + 13px);left:-6px;right:-16px}
+.ui-root .hud[data-battle] .hotbar.has-auxiliary .slot-title b {font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.ui-root .hud[data-battle] .hotbar.has-auxiliary .auxiliary-hotbar .slot-title {top:calc(100% + 14px);left:-2px;right:-2px}
+.ui-root .hud[data-battle] .hotbar.has-auxiliary .auxiliary-hotbar .slot-title b {font-size:10px}
+.ui-root .hud[data-battle] .hotbar .slot-title small {display:none}
+.ui-root .hud[data-battle] .field-controls .field-links {gap:7px}
+.ui-root .hud .control-hints button.field-keys-toggle {
+ display:inline-flex;width:auto;align-items:center;gap:4px;align-self:flex-start;pointer-events:auto;
+ padding:2px 6px;color:#f4dbad;font-size:12px;line-height:16px;white-space:nowrap;
+ border:1px solid #cda77466;border-radius:3px;background:#16171bdd;text-decoration:none
+}
+.field-keys-toggle b {font:bold 12px/15px Georgia,serif;color:#f9d99c}
+.ui-root .hud[data-battle] .field-controls[data-folded] {width:max-content}
+.ui-root .hud[data-battle] .location-hud {width:284px;padding-bottom:2px}
+.ui-root .hud[data-battle] .location-hud nav {margin-top:2px}
+.ui-root .hud .desktop-meter {position:absolute;right:18px;top:115px;z-index:40;pointer-events:auto}
+.desktop-meter summary {display:flex;align-items:center;gap:9px;cursor:pointer;background:#15151bdb;border:1px solid #90734b;color:#e9d6aa;font:13px/20px system-ui;padding:2px 8px}
+.desktop-meter summary small {font-size:11px;color:#c4b18e}
+.desktop-meter summary::after {content:'⌄'}
+.desktop-meter[open] summary::after {content:'⌃'}
+
+/* V7-M2: Companion bond tier pip (1/2/3) on the Assist slot */
+.hud[data-assist-tier] .assist-slot {position:relative}
+.hud .assist-slot .partner-face {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:inherit;z-index:0;pointer-events:none}
+.hud .assist-slot > span,.hud .assist-slot > kbd {position:relative;z-index:2}
+.hud[data-assist-tier] .assist-slot::after {
+ position:absolute;top:-4px;right:-4px;z-index:4;pointer-events:none;
+ min-width:15px;height:15px;padding:0 3px;border-radius:999px;
+ display:grid;place-items:center;
+ font:700 10px/1 Georgia,serif;color:#120d08;
+ background:linear-gradient(180deg,#e9cf97,#b98d48);
+ border:1px solid #fff0cb;box-shadow:0 1px 4px #000a;
+}
+.hud[data-assist-tier="1"] .assist-slot::after {content:'1';background:#35302a;color:#e7d5b1;border-color:#9e855c}
+.hud[data-assist-tier="2"] .assist-slot::after {content:'2'}
+.hud[data-assist-tier="3"] .assist-slot::after {content:'3';background:linear-gradient(180deg,#ffe6a3,#e09a3c);box-shadow:0 0 8px #f5b951bb}
+
+/* V7-M2: <=0.35s non-blocking side-edge Dual Oath portrait cut-in strip.
+   Docked strictly at the top-left side edge so center arena & ground tells stay 100% clear. */
+.hud .dual-oath-cutin {
+ position:absolute;left:14px;top:106px;z-index:36;pointer-events:none;
+ display:flex;align-items:center;gap:10px;max-width:308px;
+ padding:5px 14px 5px 8px;overflow:hidden;
+ background:linear-gradient(95deg,#120e16f2,#281910e8 64%,#120e1600);
+ border-left:3px solid #f4c672;border-top:1px solid #d9ab6266;border-bottom:1px solid #d9ab6244;
+ box-shadow:0 6px 20px #0008;
+ animation:dual-oath-strip .34s cubic-bezier(.16,1,.3,1) both;
+}
+.hud .dual-oath-portraits {display:flex;align-items:center;flex:none}
+.hud .dual-oath-portraits img {
+ width:44px;height:44px;object-fit:cover;object-position:50% 18%;
+ border-radius:4px;border:1px solid #ecc67d;background:#0e0c12;
+ box-shadow:0 2px 8px #0009;
+}
+.hud .dual-oath-partner {margin-left:-10px;border-color:#ffdf99}
+.hud .dual-oath-copy {display:grid;gap:1px;min-width:0}
+.hud .dual-oath-copy small {font:600 10px/1.15 system-ui,sans-serif;color:#f5cf86;letter-spacing:.08em}
+.hud .dual-oath-copy b {font:600 16px/1.15 Ashen,serif;color:#fff4da;text-shadow:0 1px 6px #000}
+.hud .dual-oath-copy span {font:11px/1.2 system-ui,sans-serif;color:#e3d2b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes dual-oath-strip {
+ 0%{opacity:0;transform:translateX(-18px)}
+ 16%{opacity:1;transform:translateX(0)}
+ 80%{opacity:1;transform:translateX(0)}
+ 100%{opacity:0;transform:translateX(-10px)}
+}
+.hud .dual-oath-cutin.is-soft {animation:none;opacity:.96}
+@media(prefers-reduced-motion:reduce) {.hud .dual-oath-cutin {animation:none}}
+@media(max-width:740px) {
+ .hud .dual-oath-cutin {left:8px;top:64px;max-width:248px;padding:4px 10px 4px 6px;gap:7px}
+ .hud .dual-oath-portraits img {width:34px;height:34px}
+ .hud .dual-oath-copy b {font-size:14px}
+}
+
+/* V7-M4: Compact single-row 4-badge status strip directly below player vitals
+   (zero extra vertical height bloat; sits inline alongside fallback BuffReadout). */
+.hud .v7-vitals-status {
+ display:flex;align-items:center;gap:4px;flex-wrap:nowrap;
+ min-height:22px;max-height:24px;margin-top:2px;overflow:hidden;
+}
+.hud .v7-vitals-status .oath-buffs {margin:0;min-height:0;flex:0 1 auto}
+.hud .v7-status-strip {
+ display:inline-flex;align-items:center;gap:4px;flex-wrap:nowrap;flex:0 0 auto;
+}
+.hud .v7-status-badge {
+ display:inline-flex;align-items:center;gap:3px;height:19px;padding:0 5px;
+ border-radius:2px;background:rgba(16,13,12,.86);
+ border:1px solid color-mix(in srgb,var(--badge-tone,#e6c27a),transparent 42%);
+ color:#f4e8d2;font:600 10.5px/1 system-ui,sans-serif;white-space:nowrap;
+ font-variant-numeric:tabular-nums;
+}
+.hud .v7-status-badge i {
+ width:6px;height:6px;border-radius:50%;flex:none;
+ background:var(--badge-tone,#e6c27a);box-shadow:0 0 5px var(--badge-tone,#e6c27a);
+}
+.hud .v7-status-badge small {
+ color:var(--badge-tone,#f7de9c);font:700 10px/1 Georgia,serif;margin-left:1px;
+}
+
+/* V7-M4: Crisp <=4-char Elemental Reaction Callout Pop (<=0.85s, non-blocking) */
+.hud .v7-reaction-pop {
+ position:absolute;left:50%;top:102px;transform:translateX(-50%);z-index:34;
+ pointer-events:none;display:inline-flex;align-items:center;gap:5px;
+ padding:2px 11px 3px;border-radius:2px;
+ background:linear-gradient(95deg,rgba(15,12,11,.92),rgba(24,18,14,.86));
+ border:1px solid var(--rx-color,#f7de9c);
+ box-shadow:0 3px 14px rgba(0,0,0,.62),0 0 12px color-mix(in srgb,var(--rx-color,#f7de9c),transparent 58%);
+ color:var(--rx-color,#f7de9c);font:700 16px/1.15 Ashen,serif;letter-spacing:.12em;
+ text-shadow:0 1px 6px #000;
+ animation:v7-rx-pop 140ms cubic-bezier(.2,1.35,.4,1) both;
+}
+.hud .v7-reaction-pop i {
+ width:6px;height:6px;transform:rotate(45deg);background:var(--rx-color,#f7de9c);flex:none;
+}
+@keyframes v7-rx-pop {
+ 0%{opacity:0;transform:translate(-50%,6px) scale(.86)}
+ 100%{opacity:1;transform:translate(-50%,0) scale(1)}
+}
+.hud .v7-reaction-pop.is-soft {animation:none}
+@media(prefers-reduced-motion:reduce) {.hud .v7-reaction-pop {animation:none}}
+@media(max-width:740px) {
+ .hud .v7-reaction-pop {top:70px;font-size:14px;padding:2px 9px}
+}

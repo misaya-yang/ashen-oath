@@ -1,0 +1,21 @@
+{
+  "fixture": "45154ddd3a4f381a035defcf6542429f040459da4dfe0129f4a6663c2b1afc25",
+  "hits": [
+    {
+      "n": 138,
+      "time": 2.3166666666666633,
+      "amount": 26.4,
+      "from": "steps/mob0",
+      "until": 3.266666666666663,
+      "remaining": 46.4
+    },
+    {
+      "n": 166,
+      "time": 2.7833333333333283,
+      "amount": 18.48,
+      "from": "steps/mob1",
+      "until": 3.266666666666663,
+      "remaining": 27.919999999999998
+    }
+  ]
+}

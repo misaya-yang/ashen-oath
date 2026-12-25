@@ -1,0 +1,19 @@
+{
+ "M8PassedStillPassing": 2585,
+ "changesToM8Identities": [],
+ "newPassing": 9,
+ "total": 2597,
+ "pass": 2594,
+ "failed": 0,
+ "originalPending": 3,
+ "pending": [
+  "v2/ashen-root-echo-salvage.test.ts :: 已救出小禾的树洞余响才叠两类铜扣；首通和其他房维持 真旧二刷收据不改写或追补 #1",
+  "v2/ashen-root-trial-exit.test.ts :: CIV: 一房试印收尾不成为通关、不加奖励、不改正式路径 从原生二刷清场真档可见并只带回真正已有的一份铜扣 #1",
+  "v2/ashen-vestry-salvage.test.ts :: 只有下门铅封衣室的精英和清场叠领，原页仍一次 旧版本合法少领不会在刷新、返回时补造；原页真档保持原数 #1"
+ ],
+ "index": "6a671c04726aeab270857697170b52175f32ab2ed883e5b2fbf40aa53496d877",
+ "gameJS": {
+  "game-CoRoTI7p.js": "761b502e589f8131c2b01a7578d70f8d63158f7455426efc5098fa02b9d5f88c"
+ },
+ "source": "Raw Vitest JSON, compressed without path or stdout rewriting"
+}

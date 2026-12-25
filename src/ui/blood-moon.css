@@ -1,0 +1,71 @@
+.blood-moon-hud {
+  position: absolute;
+  top: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 394px;
+  padding: 7px 16px 8px 64px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 13px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid #ab4b59;
+  background: linear-gradient(115deg,#321520f2,#1b111bf2);
+  color: #ffe6dc;
+  box-shadow: 0 4px 16px #090308a8;
+}
+.blood-moon-title {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 7px;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.blood-moon-hud progress {
+  grid-column: 1/-1;
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin-block: 5px 6px;
+  appearance: none;
+  border: 0;
+  background: #281820;
+}
+.blood-moon-hud progress::-webkit-progress-bar { background: #281820; }
+.blood-moon-hud progress::-webkit-progress-value { background: linear-gradient(90deg,#ae2543,#f7a5a1); }
+.blood-moon-hud progress::-moz-progress-bar { background: #e5677b; }
+.blood-moon-hud small { color: #f6c5bd; font-size: 11px; }
+.blood-moon-hud kbd { height: 16px; font-size: 9px; }
+.blood-moon-command { text-align: right; white-space: nowrap; }
+.hot-slot[data-skill-state=blood-moon] {
+  background: radial-gradient(ellipse at center,#802638,#2b1521 75%);
+  border-color: #f7a5a1;
+  box-shadow: 0 0 10px #ab4b5970;
+}
+.blood-moon-icon, .blood-moon-hud::before {
+  background: url('/assets/vault/invocations.webp') 100% 100% / 300% 200% no-repeat;
+  pointer-events: none;
+}
+.blood-moon-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #240c14;
+}
+.blood-moon-hud::before {
+  content: "";
+  position: absolute;
+  width: 53px;
+  height: 53px;
+  top: 50%;
+  left: 6px;
+  transform: translateY(-50%);
+}
+.hud .boss-hud .bar.poise i { transition: none; }
+.hud .boss-hud [data-boss-danger=true] { color: #ffb391; font-weight: 700; }
+.hud .player-vitals .currency [data-combat-status] { color: #ffdea0; font-variant-numeric: tabular-nums; }
+.hud .player-vitals .currency [data-combat-status=risk] { color: #ffa396; }

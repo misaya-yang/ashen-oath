@@ -1,0 +1,2852 @@
+{
+ "job": "elementalist",
+ "skill": "elementalist_orb",
+ "sourceVersion": "M5 bd32e1d",
+ "realDoor": "from-town/elementalist.json",
+ "fixedAim": "same W/W two taps, at f68 direct U or J. No target/health/cost override. J-alone and free depth walking controls included.",
+ "actualResourceForDirect": 10,
+ "actualResourceForManual": 9,
+ "directCD": 4,
+ "manualCD": 4,
+ "firstSameTargetHit": [
+  [
+   97,
+   1.5499999999999994,
+   "hit",
+   null,
+   null,
+   "elementalist_orb",
+   "vault-1/mob0",
+   40,
+   {
+    "secondary": false,
+    "targetVisual": "vault-marauder",
+    "opening": false,
+    "blocked": false,
+    "impact": "break",
+    "feel": "break",
+    "material": "bone",
+    "counterHit": false,
+    "backAttack": false,
+    "crit": false,
+    "otg": false,
+    "shatter": false,
+    "shock": false,
+    "executionFinale": false
+   }
+  ],
+  [
+   97,
+   1.5499999999999994,
+   "hit",
+   null,
+   null,
+   "elementalist_orb",
+   "vault-1/mob0",
+   45,
+   {
+    "secondary": false,
+    "targetVisual": "vault-marauder",
+    "opening": false,
+    "blocked": false,
+    "impact": "break",
+    "feel": "break",
+    "material": "bone",
+    "counterHit": false,
+    "backAttack": false,
+    "crit": false,
+    "otg": false,
+    "shatter": false,
+    "shock": false,
+    "executionFinale": false
+   }
+  ]
+ ],
+ "limitation": "Rounded individual damage is not an exact multiplicative oracle, especially for a kill/crit; full formula checked separately via native behaviour. M5 has no off switch; three “off” arms there are explicit absence controls, not disabled mode.",
+ "arms": [
+  {
+   "arm": "slot",
+   "role": "elementalist",
+   "skill": "elementalist_orb",
+   "enabledRealSetting": null,
+   "initial": {
+    "x": 176,
+    "y": 445,
+    "h": 202,
+    "m": 100,
+    "st": 110,
+    "cd": 0
+   },
+   "first": {
+    "frame": 81,
+    "pre": {
+     "mp": 100,
+     "cd": 0
+    },
+    "post": {
+     "f": 81,
+     "t": 1.2833333333333337,
+     "x": 152.92079546764884,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 90,
+     "st": 110,
+     "cd": 4,
+     "act": "elementalist_orb"
+    },
+    "events": [
+     {
+      "f": 81,
+      "t": 1.2833333333333337,
+      "x": 152.92079546764884,
+      "y": 424.41236000000015,
+      "z": 0,
+      "actorId": "player",
+      "moveId": "elementalist_orb",
+      "kind": "cast",
+      "phase": "start",
+      "dir": 1,
+      "text": "熔辉陨球",
+      "duration": 0.41300000000000003,
+      "targetX": 297.68563267721686,
+      "targetY": 445.58856781313216,
+      "element": "fire",
+      "data": {
+       "startup": 0.155,
+       "active": 0.088,
+       "recovery": 0.17
+      },
+      "actorClass": "elementalist",
+      "type": "action",
+      "id": 9,
+      "time": 1.2833333333333337
+     }
+    ]
+   },
+   "physicalEdges": [
+    [
+     42,
+     [
+      "KeyW"
+     ]
+    ],
+    [
+     45,
+     []
+    ],
+    [
+     54,
+     [
+      "KeyW"
+     ]
+    ],
+    [
+     57,
+     []
+    ],
+    [
+     68,
+     [
+      "KeyU"
+     ]
+    ],
+    [
+     69,
+     []
+    ]
+   ],
+   "timeline": [
+    {
+     "f": 0,
+     "t": 0.016666666666666666,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 10,
+     "t": 0.18333333333333332,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 20,
+     "t": 0.35,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 30,
+     "t": 0.5166666666666666,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 40,
+     "t": 0.6833333333333338,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 50,
+     "t": 0.850000000000001,
+     "x": 176,
+     "y": 434.7061800000001,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 60,
+     "t": 1.016666666666668,
+     "x": 176,
+     "y": 424.41236000000015,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 67,
+     "t": 1.100000000000001,
+     "x": 176,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 68,
+     "t": 1.100000000000001,
+     "x": 176,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 69,
+     "t": 1.100000000000001,
+     "x": 176,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 70,
+     "t": 1.100000000000001,
+     "x": 176,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 75,
+     "t": 1.183333333333334,
+     "x": 161.40251357097773,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 80,
+     "t": 1.266666666666667,
+     "x": 153.90791414347177,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 90,
+     "t": 1.4333333333333331,
+     "x": 148.084503536684,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 90,
+     "st": 110,
+     "cd": 3.8500000000000005,
+     "act": "elementalist_orb"
+    },
+    {
+     "f": 100,
+     "t": 1.566666666666666,
+     "x": 146.7173897858841,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 90.76666666666665,
+     "st": 110,
+     "cd": 3.715666666666668,
+     "act": "elementalist_orb"
+    },
+    {
+     "f": 110,
+     "t": 1.733333333333332,
+     "x": 146.18910189447246,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 92.68333333333328,
+     "st": 110,
+     "cd": 3.539000000000003
+    },
+    {
+     "f": 120,
+     "t": 1.8999999999999981,
+     "x": 146.04984671819517,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 94.59999999999991,
+     "st": 110,
+     "cd": 3.362333333333338
+    },
+    {
+     "f": 130,
+     "t": 2.066666666666664,
+     "x": 146.01313945226065,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 96.51666666666654,
+     "st": 110,
+     "cd": 3.185666666666673
+    },
+    {
+     "f": 140,
+     "t": 2.2333333333333303,
+     "x": 146.00346352201225,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 98.43333333333317,
+     "st": 110,
+     "cd": 3.009000000000008
+    }
+   ],
+   "events": [
+    [
+     81,
+     1.2833333333333337,
+     "action",
+     "cast",
+     "start",
+     "elementalist_orb",
+     null,
+     null,
+     {
+      "startup": 0.155,
+      "active": 0.088,
+      "recovery": 0.17
+     }
+    ],
+    [
+     97,
+     1.5499999999999994,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/mob0",
+     40,
+     {
+      "secondary": false,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "break",
+      "feel": "break",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     97,
+     1.5499999999999994,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-0",
+     24,
+     {
+      "secondary": false,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "break",
+      "feel": "break",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     97,
+     1.5499999999999994,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-3",
+     24,
+     {
+      "secondary": false,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "break",
+      "feel": "break",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     97,
+     1.5499999999999994,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-1",
+     30,
+     {
+      "secondary": false,
+      "targetVisual": "vault-hound",
+      "opening": false,
+      "blocked": false,
+      "impact": "break",
+      "feel": "break",
+      "material": "flesh",
+      "counterHit": true,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     97,
+     1.5499999999999994,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-4",
+     30,
+     {
+      "secondary": false,
+      "targetVisual": "vault-hound",
+      "opening": false,
+      "blocked": false,
+      "impact": "break",
+      "feel": "break",
+      "material": "flesh",
+      "counterHit": true,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     110,
+     1.733333333333332,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/mob0",
+     9,
+     {
+      "secondary": true,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     110,
+     1.733333333333332,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-0",
+     9,
+     {
+      "secondary": true,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     110,
+     1.733333333333332,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-3",
+     9,
+     {
+      "secondary": true,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     110,
+     1.733333333333332,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-1",
+     9,
+     {
+      "secondary": true,
+      "targetVisual": "vault-hound",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "flesh",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     110,
+     1.733333333333332,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-4",
+     9,
+     {
+      "secondary": true,
+      "targetVisual": "vault-hound",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "flesh",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     110,
+     1.733333333333332,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-6",
+     9,
+     {
+      "secondary": true,
+      "targetVisual": "vault-hound",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "flesh",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     131,
+     2.083333333333331,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/mob0",
+     3,
+     {
+      "secondary": true,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     131,
+     2.083333333333331,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-0",
+     3,
+     {
+      "secondary": true,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     131,
+     2.083333333333331,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-3",
+     3,
+     {
+      "secondary": true,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     131,
+     2.083333333333331,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-1",
+     3,
+     {
+      "secondary": true,
+      "targetVisual": "vault-hound",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "flesh",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     131,
+     2.083333333333331,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-4",
+     3,
+     {
+      "secondary": true,
+      "targetVisual": "vault-hound",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "flesh",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ]
+   ]
+  },
+  {
+   "arm": "manual",
+   "role": "elementalist",
+   "skill": "elementalist_orb",
+   "enabledRealSetting": null,
+   "initial": {
+    "x": 176,
+    "y": 445,
+    "h": 202,
+    "m": 100,
+    "st": 110,
+    "cd": 0
+   },
+   "first": {
+    "frame": 81,
+    "pre": {
+     "mp": 100,
+     "cd": 0
+    },
+    "post": {
+     "f": 81,
+     "t": 1.2833333333333337,
+     "x": 152.92079546764884,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 91,
+     "st": 110,
+     "cd": 4,
+     "act": "elementalist_orb"
+    },
+    "events": [
+     {
+      "f": 81,
+      "t": 1.2833333333333337,
+      "x": 152.92079546764884,
+      "y": 424.41236000000015,
+      "z": 0,
+      "actorId": "player",
+      "moveId": "elementalist_orb",
+      "kind": "cast",
+      "phase": "start",
+      "dir": 1,
+      "text": "熔辉陨球",
+      "duration": 0.41300000000000003,
+      "targetX": 297.68563267721686,
+      "targetY": 445.58856781313216,
+      "element": "fire",
+      "data": {
+       "startup": 0.155,
+       "active": 0.088,
+       "recovery": 0.17
+      },
+      "actorClass": "elementalist",
+      "type": "action",
+      "id": 9,
+      "time": 1.2833333333333337
+     },
+     {
+      "f": 81,
+      "t": 1.2833333333333337,
+      "x": 152.92079546764884,
+      "y": 424.41236000000015,
+      "z": 0,
+      "actorId": "player",
+      "moveId": "elementalist_orb",
+      "kind": "manual-command",
+      "text": "手搓 · 熔辉陨球",
+      "actorClass": "elementalist",
+      "type": "message",
+      "id": 10,
+      "time": 1.2833333333333337
+     }
+    ]
+   },
+   "physicalEdges": [
+    [
+     42,
+     [
+      "KeyW"
+     ]
+    ],
+    [
+     45,
+     []
+    ],
+    [
+     54,
+     [
+      "KeyW"
+     ]
+    ],
+    [
+     57,
+     []
+    ],
+    [
+     68,
+     [
+      "KeyJ"
+     ]
+    ],
+    [
+     69,
+     []
+    ]
+   ],
+   "timeline": [
+    {
+     "f": 0,
+     "t": 0.016666666666666666,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 10,
+     "t": 0.18333333333333332,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 20,
+     "t": 0.35,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 30,
+     "t": 0.5166666666666666,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 40,
+     "t": 0.6833333333333338,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 50,
+     "t": 0.850000000000001,
+     "x": 176,
+     "y": 434.7061800000001,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 60,
+     "t": 1.016666666666668,
+     "x": 176,
+     "y": 424.41236000000015,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 67,
+     "t": 1.100000000000001,
+     "x": 176,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 68,
+     "t": 1.100000000000001,
+     "x": 176,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 69,
+     "t": 1.100000000000001,
+     "x": 176,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 70,
+     "t": 1.100000000000001,
+     "x": 176,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 75,
+     "t": 1.183333333333334,
+     "x": 161.40251357097773,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 80,
+     "t": 1.266666666666667,
+     "x": 153.90791414347177,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 90,
+     "t": 1.4333333333333331,
+     "x": 148.084503536684,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 91,
+     "st": 110,
+     "cd": 3.8500000000000005,
+     "act": "elementalist_orb"
+    },
+    {
+     "f": 100,
+     "t": 1.566666666666666,
+     "x": 146.7173897858841,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 91.76666666666665,
+     "st": 110,
+     "cd": 3.715666666666668,
+     "act": "elementalist_orb"
+    },
+    {
+     "f": 110,
+     "t": 1.733333333333332,
+     "x": 146.18910189447246,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 93.68333333333328,
+     "st": 110,
+     "cd": 3.539000000000003
+    },
+    {
+     "f": 120,
+     "t": 1.8999999999999981,
+     "x": 146.04984671819517,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 95.59999999999991,
+     "st": 110,
+     "cd": 3.362333333333338
+    },
+    {
+     "f": 130,
+     "t": 2.066666666666664,
+     "x": 146.01313945226065,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 97.51666666666654,
+     "st": 110,
+     "cd": 3.185666666666673
+    },
+    {
+     "f": 140,
+     "t": 2.2333333333333303,
+     "x": 146.00346352201225,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 99.43333333333317,
+     "st": 110,
+     "cd": 3.009000000000008
+    }
+   ],
+   "events": [
+    [
+     81,
+     1.2833333333333337,
+     "action",
+     "cast",
+     "start",
+     "elementalist_orb",
+     null,
+     null,
+     {
+      "startup": 0.155,
+      "active": 0.088,
+      "recovery": 0.17
+     }
+    ],
+    [
+     81,
+     1.2833333333333337,
+     "message",
+     "manual-command",
+     null,
+     "elementalist_orb",
+     null,
+     null,
+     null
+    ],
+    [
+     97,
+     1.5499999999999994,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/mob0",
+     45,
+     {
+      "secondary": false,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "break",
+      "feel": "break",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     97,
+     1.5499999999999994,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-0",
+     26,
+     {
+      "secondary": false,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "break",
+      "feel": "break",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     97,
+     1.5499999999999994,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-3",
+     26,
+     {
+      "secondary": false,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "break",
+      "feel": "break",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     97,
+     1.5499999999999994,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-1",
+     32,
+     {
+      "secondary": false,
+      "targetVisual": "vault-hound",
+      "opening": false,
+      "blocked": false,
+      "impact": "break",
+      "feel": "break",
+      "material": "flesh",
+      "counterHit": true,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     97,
+     1.5499999999999994,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-4",
+     32,
+     {
+      "secondary": false,
+      "targetVisual": "vault-hound",
+      "opening": false,
+      "blocked": false,
+      "impact": "break",
+      "feel": "break",
+      "material": "flesh",
+      "counterHit": true,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     110,
+     1.733333333333332,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/mob0",
+     10,
+     {
+      "secondary": true,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     110,
+     1.733333333333332,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-0",
+     10,
+     {
+      "secondary": true,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     110,
+     1.733333333333332,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-3",
+     10,
+     {
+      "secondary": true,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     110,
+     1.733333333333332,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-1",
+     10,
+     {
+      "secondary": true,
+      "targetVisual": "vault-hound",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "flesh",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     110,
+     1.733333333333332,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-4",
+     10,
+     {
+      "secondary": true,
+      "targetVisual": "vault-hound",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "flesh",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     110,
+     1.733333333333332,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-6",
+     10,
+     {
+      "secondary": true,
+      "targetVisual": "vault-hound",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "flesh",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     131,
+     2.083333333333331,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/mob0",
+     3,
+     {
+      "secondary": true,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     131,
+     2.083333333333331,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-0",
+     3,
+     {
+      "secondary": true,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     131,
+     2.083333333333331,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-3",
+     3,
+     {
+      "secondary": true,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     131,
+     2.083333333333331,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-1",
+     3,
+     {
+      "secondary": true,
+      "targetVisual": "vault-hound",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "flesh",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     131,
+     2.083333333333331,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-4",
+     3,
+     {
+      "secondary": true,
+      "targetVisual": "vault-hound",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "flesh",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ]
+   ]
+  },
+  {
+   "arm": "offManual",
+   "role": "elementalist",
+   "skill": "elementalist_orb",
+   "enabledRealSetting": null,
+   "initial": {
+    "x": 176,
+    "y": 445,
+    "h": 202,
+    "m": 100,
+    "st": 110,
+    "cd": 0
+   },
+   "first": {
+    "frame": 81,
+    "pre": {
+     "mp": 100,
+     "cd": 0
+    },
+    "post": {
+     "f": 81,
+     "t": 1.2833333333333337,
+     "x": 152.92079546764884,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 91,
+     "st": 110,
+     "cd": 4,
+     "act": "elementalist_orb"
+    },
+    "events": [
+     {
+      "f": 81,
+      "t": 1.2833333333333337,
+      "x": 152.92079546764884,
+      "y": 424.41236000000015,
+      "z": 0,
+      "actorId": "player",
+      "moveId": "elementalist_orb",
+      "kind": "cast",
+      "phase": "start",
+      "dir": 1,
+      "text": "熔辉陨球",
+      "duration": 0.41300000000000003,
+      "targetX": 297.68563267721686,
+      "targetY": 445.58856781313216,
+      "element": "fire",
+      "data": {
+       "startup": 0.155,
+       "active": 0.088,
+       "recovery": 0.17
+      },
+      "actorClass": "elementalist",
+      "type": "action",
+      "id": 9,
+      "time": 1.2833333333333337
+     },
+     {
+      "f": 81,
+      "t": 1.2833333333333337,
+      "x": 152.92079546764884,
+      "y": 424.41236000000015,
+      "z": 0,
+      "actorId": "player",
+      "moveId": "elementalist_orb",
+      "kind": "manual-command",
+      "text": "手搓 · 熔辉陨球",
+      "actorClass": "elementalist",
+      "type": "message",
+      "id": 10,
+      "time": 1.2833333333333337
+     }
+    ]
+   },
+   "physicalEdges": [
+    [
+     42,
+     [
+      "KeyW"
+     ]
+    ],
+    [
+     45,
+     []
+    ],
+    [
+     54,
+     [
+      "KeyW"
+     ]
+    ],
+    [
+     57,
+     []
+    ],
+    [
+     68,
+     [
+      "KeyJ"
+     ]
+    ],
+    [
+     69,
+     []
+    ]
+   ],
+   "timeline": [
+    {
+     "f": 0,
+     "t": 0.016666666666666666,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 10,
+     "t": 0.18333333333333332,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 20,
+     "t": 0.35,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 30,
+     "t": 0.5166666666666666,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 40,
+     "t": 0.6833333333333338,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 50,
+     "t": 0.850000000000001,
+     "x": 176,
+     "y": 434.7061800000001,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 60,
+     "t": 1.016666666666668,
+     "x": 176,
+     "y": 424.41236000000015,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 67,
+     "t": 1.100000000000001,
+     "x": 176,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 68,
+     "t": 1.100000000000001,
+     "x": 176,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 69,
+     "t": 1.100000000000001,
+     "x": 176,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 70,
+     "t": 1.100000000000001,
+     "x": 176,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 75,
+     "t": 1.183333333333334,
+     "x": 161.40251357097773,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 80,
+     "t": 1.266666666666667,
+     "x": 153.90791414347177,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 90,
+     "t": 1.4333333333333331,
+     "x": 148.084503536684,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 91,
+     "st": 110,
+     "cd": 3.8500000000000005,
+     "act": "elementalist_orb"
+    },
+    {
+     "f": 100,
+     "t": 1.566666666666666,
+     "x": 146.7173897858841,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 91.76666666666665,
+     "st": 110,
+     "cd": 3.715666666666668,
+     "act": "elementalist_orb"
+    },
+    {
+     "f": 110,
+     "t": 1.733333333333332,
+     "x": 146.18910189447246,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 93.68333333333328,
+     "st": 110,
+     "cd": 3.539000000000003
+    },
+    {
+     "f": 120,
+     "t": 1.8999999999999981,
+     "x": 146.04984671819517,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 95.59999999999991,
+     "st": 110,
+     "cd": 3.362333333333338
+    },
+    {
+     "f": 130,
+     "t": 2.066666666666664,
+     "x": 146.01313945226065,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 97.51666666666654,
+     "st": 110,
+     "cd": 3.185666666666673
+    },
+    {
+     "f": 140,
+     "t": 2.2333333333333303,
+     "x": 146.00346352201225,
+     "y": 424.41236000000015,
+     "h": 192,
+     "m": 99.43333333333317,
+     "st": 110,
+     "cd": 3.009000000000008
+    }
+   ],
+   "events": [
+    [
+     81,
+     1.2833333333333337,
+     "action",
+     "cast",
+     "start",
+     "elementalist_orb",
+     null,
+     null,
+     {
+      "startup": 0.155,
+      "active": 0.088,
+      "recovery": 0.17
+     }
+    ],
+    [
+     81,
+     1.2833333333333337,
+     "message",
+     "manual-command",
+     null,
+     "elementalist_orb",
+     null,
+     null,
+     null
+    ],
+    [
+     97,
+     1.5499999999999994,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/mob0",
+     45,
+     {
+      "secondary": false,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "break",
+      "feel": "break",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     97,
+     1.5499999999999994,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-0",
+     26,
+     {
+      "secondary": false,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "break",
+      "feel": "break",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     97,
+     1.5499999999999994,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-3",
+     26,
+     {
+      "secondary": false,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "break",
+      "feel": "break",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     97,
+     1.5499999999999994,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-1",
+     32,
+     {
+      "secondary": false,
+      "targetVisual": "vault-hound",
+      "opening": false,
+      "blocked": false,
+      "impact": "break",
+      "feel": "break",
+      "material": "flesh",
+      "counterHit": true,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     97,
+     1.5499999999999994,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-4",
+     32,
+     {
+      "secondary": false,
+      "targetVisual": "vault-hound",
+      "opening": false,
+      "blocked": false,
+      "impact": "break",
+      "feel": "break",
+      "material": "flesh",
+      "counterHit": true,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     110,
+     1.733333333333332,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/mob0",
+     10,
+     {
+      "secondary": true,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     110,
+     1.733333333333332,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-0",
+     10,
+     {
+      "secondary": true,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     110,
+     1.733333333333332,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-3",
+     10,
+     {
+      "secondary": true,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     110,
+     1.733333333333332,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-1",
+     10,
+     {
+      "secondary": true,
+      "targetVisual": "vault-hound",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "flesh",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     110,
+     1.733333333333332,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-4",
+     10,
+     {
+      "secondary": true,
+      "targetVisual": "vault-hound",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "flesh",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     110,
+     1.733333333333332,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-6",
+     10,
+     {
+      "secondary": true,
+      "targetVisual": "vault-hound",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "flesh",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     131,
+     2.083333333333331,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/mob0",
+     3,
+     {
+      "secondary": true,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     131,
+     2.083333333333331,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-0",
+     3,
+     {
+      "secondary": true,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     131,
+     2.083333333333331,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-3",
+     3,
+     {
+      "secondary": true,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     131,
+     2.083333333333331,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-1",
+     3,
+     {
+      "secondary": true,
+      "targetVisual": "vault-hound",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "flesh",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     131,
+     2.083333333333331,
+     "hit",
+     null,
+     null,
+     "elementalist_orb",
+     "vault-1/reserve0-4",
+     3,
+     {
+      "secondary": true,
+      "targetVisual": "vault-hound",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "flesh",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ]
+   ]
+  },
+  {
+   "arm": "offMove",
+   "role": "elementalist",
+   "skill": "elementalist_orb",
+   "enabledRealSetting": null,
+   "initial": {
+    "x": 176,
+    "y": 445,
+    "h": 202,
+    "m": 100,
+    "st": 110,
+    "cd": 0
+   },
+   "first": null,
+   "physicalEdges": [
+    [
+     13,
+     [
+      "KeyW"
+     ]
+    ],
+    [
+     36,
+     []
+    ],
+    [
+     58,
+     [
+      "KeyS"
+     ]
+    ],
+    [
+     91,
+     []
+    ]
+   ],
+   "timeline": [
+    {
+     "f": 0,
+     "t": 0.016666666666666666,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 10,
+     "t": 0.18333333333333332,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 20,
+     "t": 0.35,
+     "x": 176,
+     "y": 417.54981333333353,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 30,
+     "t": 0.5166666666666666,
+     "x": 176,
+     "y": 383.23708000000045,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 40,
+     "t": 0.6833333333333338,
+     "x": 176,
+     "y": 366.0807133333339,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 50,
+     "t": 0.850000000000001,
+     "x": 176,
+     "y": 366.0807133333339,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 60,
+     "t": 1.016666666666668,
+     "x": 176,
+     "y": 376.37453333333383,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 67,
+     "t": 1.1333333333333342,
+     "x": 176,
+     "y": 400.393446666667,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 68,
+     "t": 1.1500000000000008,
+     "x": 176,
+     "y": 403.8247200000003,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 69,
+     "t": 1.1666666666666674,
+     "x": 176,
+     "y": 407.2559933333336,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 70,
+     "t": 1.183333333333334,
+     "x": 176,
+     "y": 410.6872666666669,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 75,
+     "t": 1.266666666666667,
+     "x": 176,
+     "y": 427.84363333333346,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 80,
+     "t": 1.35,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 90,
+     "t": 1.5166666666666662,
+     "x": 176,
+     "y": 479.3127333333331,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 100,
+     "t": 1.6833333333333322,
+     "x": 176,
+     "y": 479.3127333333331,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 110,
+     "t": 1.8499999999999983,
+     "x": 176,
+     "y": 479.3127333333331,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 120,
+     "t": 2.0166666666666644,
+     "x": 176,
+     "y": 479.3127333333331,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 130,
+     "t": 2.1833333333333305,
+     "x": 176,
+     "y": 479.3127333333331,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 140,
+     "t": 2.3499999999999965,
+     "x": 176,
+     "y": 479.3127333333331,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    }
+   ],
+   "events": []
+  },
+  {
+   "arm": "offLight",
+   "role": "elementalist",
+   "skill": "elementalist_orb",
+   "enabledRealSetting": null,
+   "initial": {
+    "x": 176,
+    "y": 445,
+    "h": 202,
+    "m": 100,
+    "st": 110,
+    "cd": 0
+   },
+   "first": null,
+   "physicalEdges": [
+    [
+     68,
+     [
+      "KeyJ"
+     ]
+    ],
+    [
+     69,
+     []
+    ]
+   ],
+   "timeline": [
+    {
+     "f": 0,
+     "t": 0.016666666666666666,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 10,
+     "t": 0.18333333333333332,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 20,
+     "t": 0.35,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 30,
+     "t": 0.5166666666666666,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 40,
+     "t": 0.6833333333333338,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 50,
+     "t": 0.850000000000001,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 60,
+     "t": 1.016666666666668,
+     "x": 176,
+     "y": 445,
+     "h": 202,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 67,
+     "t": 1.100000000000001,
+     "x": 176,
+     "y": 445,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 68,
+     "t": 1.100000000000001,
+     "x": 176,
+     "y": 445,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 69,
+     "t": 1.100000000000001,
+     "x": 176,
+     "y": 445,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 70,
+     "t": 1.100000000000001,
+     "x": 176,
+     "y": 445,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 75,
+     "t": 1.183333333333334,
+     "x": 161.40251357097773,
+     "y": 445,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 80,
+     "t": 1.266666666666667,
+     "x": 153.90791414347177,
+     "y": 445,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 90,
+     "t": 1.4333333333333331,
+     "x": 148.084503536684,
+     "y": 445,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0,
+     "act": "elementalist_normal_1"
+    },
+    {
+     "f": 100,
+     "t": 1.566666666666666,
+     "x": 146.7173897858841,
+     "y": 445,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0,
+     "act": "elementalist_normal_1"
+    },
+    {
+     "f": 110,
+     "t": 1.733333333333332,
+     "x": 146.18910189447246,
+     "y": 445,
+     "h": 192,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 120,
+     "t": 1.8833333333333315,
+     "x": 146.0569563960767,
+     "y": 445,
+     "h": 183,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 130,
+     "t": 1.9833333333333312,
+     "x": 129.53682531959333,
+     "y": 445,
+     "h": 183,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    },
+    {
+     "f": 140,
+     "t": 2.1499999999999972,
+     "x": 119.6102112664908,
+     "y": 445,
+     "h": 183,
+     "m": 100,
+     "st": 110,
+     "cd": 0
+    }
+   ],
+   "events": [
+    [
+     81,
+     1.2833333333333337,
+     "action",
+     "light",
+     "start",
+     "elementalist_normal_1",
+     null,
+     null,
+     {
+      "startup": 0.078,
+      "active": 0.08,
+      "recovery": 0.145
+     }
+    ],
+    [
+     95,
+     1.5166666666666662,
+     "hit",
+     null,
+     null,
+     "elementalist_normal_1",
+     "vault-1/mob0",
+     21,
+     {
+      "secondary": false,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "break",
+      "feel": "break",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false,
+      "normalStage": 1
+     }
+    ],
+    [
+     95,
+     1.5166666666666662,
+     "hit",
+     null,
+     null,
+     "elementalist_normal_1",
+     "vault-1/reserve0-3",
+     12,
+     {
+      "secondary": false,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "break",
+      "feel": "break",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false,
+      "normalStage": 1
+     }
+    ],
+    [
+     134,
+     2.0499999999999976,
+     "hit",
+     null,
+     null,
+     "elementalist_normal_1",
+     "vault-1/mob0",
+     3,
+     {
+      "secondary": true,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ],
+    [
+     134,
+     2.0499999999999976,
+     "hit",
+     null,
+     null,
+     "elementalist_normal_1",
+     "vault-1/reserve0-3",
+     3,
+     {
+      "secondary": true,
+      "targetVisual": "vault-marauder",
+      "opening": false,
+      "blocked": false,
+      "impact": "tap",
+      "feel": "light",
+      "material": "bone",
+      "counterHit": false,
+      "backAttack": false,
+      "crit": false,
+      "otg": false,
+      "shatter": false,
+      "shock": false,
+      "executionFinale": false
+     }
+    ]
+   ]
+  }
+ ],
+ "passes": true
+}

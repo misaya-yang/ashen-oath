@@ -1,0 +1,34 @@
+
+ RUN  v5.1.2 /Users/yang/misaya_project/Ashen_Oath_2.1_Play
+
+ ↓ tests/v3/midroom-tactics.test.ts > swordsman clears both chambers on an earned standard campaign loadout
+ × tests/v3/midroom-tactics.test.ts > mage clears both chambers on an earned standard campaign loadout 78ms
+   → {"live":["steps/reserve1-101","steps/mob5","steps/mob6","steps/reserve2-0","steps/reserve2-100","steps/reserve2-101","steps/reserve2-102"],"observed":[["kill","grunt",null,"steps/reserve0-101"],["kill","grunt",null,"steps/reserve0-100"],["kill","grunt",null,"steps/mob1"],["kill","grunt",null,"steps/reserve0-103"],["kill","grunt",null,"steps/reserve0-102"],["kill","ranged",null,"steps/mob0"],["kill","elite",null,"steps/mob2"],["action","formation-rout","break","steps/mob2"],["message","formation-rout",null,null],["kill","grunt",null,"steps/reserve1-100"],["kill","grunt",null,"steps/reserve1-102"],["kill","grunt",null,"steps/mob3"],["kill","grunt",null,"steps/mob4"],["action","formation-rout","flee","steps/reserve1-101"],["kill","grunt",null,"steps/reserve2-101"],["kill","grunt",null,"steps/mob5"],["kill","grunt",null,"steps/reserve2-100"],["kill","grunt",null,"steps/reserve2-102"],["kill","ranged",null,"steps/mob6"],["kill","elite",null,"steps/reserve2-0"]],"region":"steps","last":"{\"i\":0,\"h\":436,\"x\":179.01517873970278,\"y\":442.7084641578259,\"e\":[[\"harpooner\",205,799.0920748929565,383.66278532814175],[\"drownedglider\",169,544.5120116301231,488.9137684899899]],\"room\":\"steps\"}"}: expected false to be true // Object.is equality
+ ↓ tests/v3/midroom-tactics.test.ts > guardian clears both chambers on an earned standard campaign loadout
+ ↓ tests/v3/midroom-tactics.test.ts > straight-line entry without responding to the marked gate loses ground and stamina instead of taking the safe line
+ ↓ tests/v3/midroom-tactics.test.ts > old in-flight expeditions are unmodified even on one of these exact rooms
+ ↓ tests/v3/midroom-tactics.test.ts > same paid bolt on the same blind straight approach: while the cord is intact the runner really takes less damage than the old encounter
+ ↓ tests/v3/midroom-tactics.test.ts > a saved ongoing chart never drops the player into a wave on its first restored frame
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v3/midroom-tactics.test.ts > mage clears both chambers on an earned standard campaign loadout
+AssertionError: {"live":["steps/reserve1-101","steps/mob5","steps/mob6","steps/reserve2-0","steps/reserve2-100","steps/reserve2-101","steps/reserve2-102"],"observed":[["kill","grunt",null,"steps/reserve0-101"],["kill","grunt",null,"steps/reserve0-100"],["kill","grunt",null,"steps/mob1"],["kill","grunt",null,"steps/reserve0-103"],["kill","grunt",null,"steps/reserve0-102"],["kill","ranged",null,"steps/mob0"],["kill","elite",null,"steps/mob2"],["action","formation-rout","break","steps/mob2"],["message","formation-rout",null,null],["kill","grunt",null,"steps/reserve1-100"],["kill","grunt",null,"steps/reserve1-102"],["kill","grunt",null,"steps/mob3"],["kill","grunt",null,"steps/mob4"],["action","formation-rout","flee","steps/reserve1-101"],["kill","grunt",null,"steps/reserve2-101"],["kill","grunt",null,"steps/mob5"],["kill","grunt",null,"steps/reserve2-100"],["kill","grunt",null,"steps/reserve2-102"],["kill","ranged",null,"steps/mob6"],["kill","elite",null,"steps/reserve2-0"]],"region":"steps","last":"{\"i\":0,\"h\":436,\"x\":179.01517873970278,\"y\":442.7084641578259,\"e\":[[\"harpooner\",205,799.0920748929565,383.66278532814175],[\"drownedglider\",169,544.5120116301231,488.9137684899899]],\"room\":\"steps\"}"}: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/v3/midroom-tactics.test.ts:78:263
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  10:46:45
+   Duration  610ms (transform 63%, import 20%, tests 16%)
+

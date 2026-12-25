@@ -1,0 +1,2808 @@
+{
+  "variant": "candidate",
+  "mode": "music",
+  "sampleRate": 48000,
+  "samplesPerChannel": 2880000,
+  "channels": 2,
+  "seconds": 60,
+  "samplePeak": 0.6815906167030334,
+  "peakNativeTimeErrorMs": 2,
+  "firstState": {
+    "native": "suspended",
+    "virtual": "running",
+    "assetCount": 71,
+    "expectedSfx": 69,
+    "loadedSfx": 69,
+    "score": "playing"
+  },
+  "fullMusicScore": true,
+  "recording": "Native OfflineAudioContext stereo Float32, pristine unity capture output; no system audio context, no post normalization.",
+  "rngSeed": "0xabb167 for sample variation only, combat already captured",
+  "fetched": {},
+  "unrecognizedAudio": [],
+  "decoded": {
+    "assets/audio/bgm/boss-phase-drum.ogg": {
+      "bytesHash": "884df5fb64c7634aee826a0d87e0eb5362550a32e812148df0fdbe4775293a02",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 31968
+    },
+    "assets/audio/sfx/drawKnife1.ogg": {
+      "bytesHash": "276403e72c3b71c47bc24db3083970c23f8e5551ffa78f436f83483c56f3f0bb",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 20160
+    },
+    "assets/audio/sfx/knifeSlice.ogg": {
+      "bytesHash": "4cd96dc630bed9840c15f1dd2306da2cc56a4da26a5d3f1a03c5a7265ac5e54f",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 29248
+    },
+    "assets/audio/sfx/knifeSlice2.ogg": {
+      "bytesHash": "6c2064d0ef988d1ec3d56868e823ea8823a5cac00f2742560052633529407def",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 27968
+    },
+    "assets/audio/sfx/impactPunch_medium_001.ogg": {
+      "bytesHash": "e71d23abcc3f10d9d6bc9615b2a431fff70b12333a5fcdd9964457564ace4349",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 19435
+    },
+    "assets/audio/sfx/impactPunch_medium_002.ogg": {
+      "bytesHash": "6492f9ccbc8d24dcef607bb1b48790b7870961474561f7fe5601e1c73a3018ef",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 26540
+    },
+    "assets/audio/sfx/impactSoft_medium_002.ogg": {
+      "bytesHash": "5069e3571a77d7f7aae9ef71d0364aa245fb7d64a7c8cc9956f221d03088c089",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 7453
+    },
+    "assets/audio/sfx/impactPunch_medium_000.ogg": {
+      "bytesHash": "486988aa2d6440ffc4c62a0e8ccf3c23673ba84424bd4723378d451b7255eb5c",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 21664
+    },
+    "assets/audio/sfx/impactSoft_medium_001.ogg": {
+      "bytesHash": "7642a4fd43e547afe4f7adfadb3dabb681c0ff512f52c1674bae30a726841faf",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 9682
+    },
+    "assets/audio/sfx/impactSoft_medium_000.ogg": {
+      "bytesHash": "7d3ba0bb5e60a11b5d3e558c141303dcf494256675fbf753c0d252d2cf0481e3",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 6339
+    },
+    "assets/audio/sfx/impactPlate_light_002.ogg": {
+      "bytesHash": "8ac5869ea434cf0d364872774efe70b2d666a4f02ba35ddfc1e051d336721be8",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 24171
+    },
+    "assets/audio/sfx/impactWood_medium_002.ogg": {
+      "bytesHash": "3f3f1917428b828f733a963167833c707bf88296ff158e1559c57c5cb813d799",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 16370
+    },
+    "assets/audio/sfx/impactWood_medium_001.ogg": {
+      "bytesHash": "15271dbe8e2872dbb0ff1aeb7b12b2d2b92b7c1951c88532b9ab9158c36dfc73",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 16370
+    },
+    "assets/audio/sfx/impactPlate_light_000.ogg": {
+      "bytesHash": "6e797cf8a5bfc52d7ed5eb47c227974c1cf2a674954fec5b539cea7d62c7282c",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 26401
+    },
+    "assets/audio/sfx/impactMetal_medium_002.ogg": {
+      "bytesHash": "7e89ce2ca0dbda95ea2b78d4b50791cab35c10d20e9f5ccd45dd0b00e99ff548",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 6339
+    },
+    "assets/audio/sfx/impactMetal_medium_001.ogg": {
+      "bytesHash": "e8a9eaba7c4d27422e4eeb3e6c7100d5d7dc0f83e005efc98c960adcc5265337",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 7732
+    },
+    "assets/audio/sfx/impactWood_medium_000.ogg": {
+      "bytesHash": "1723a9fd25103ed41af06054814e84e65f4a772bac86ab2dc927da93d9592ff5",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 16370
+    },
+    "assets/audio/sfx/impactPlate_light_001.ogg": {
+      "bytesHash": "947915c2eb6ac57ee08fd3a48b297fd108d69abc72076e79882c21cad0eef56e",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 31973
+    },
+    "assets/audio/sfx/impactMetal_medium_000.ogg": {
+      "bytesHash": "a96f879fec0864a8938e0c745b6996a6c5679c16a234ce31a01cc995e8401003",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 13444
+    },
+    "assets/audio/sfx/impactPunch_heavy_000.ogg": {
+      "bytesHash": "b33a8f14068aec24ec69ba85e5e87fdc41228975f6a1a3e44a6e7d6fc3d9f8d8",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 31973
+    },
+    "assets/audio/sfx/impactPunch_heavy_002.ogg": {
+      "bytesHash": "7993dd4c156b9979ad69f17be5ebe31850b16039a3857f8477141be54dfee1b3",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 22639
+    },
+    "assets/audio/sfx/v6-blade-light-1.ogg": {
+      "bytesHash": "bf6414221afb2c58f6a804119bd03ffa7c41682e55fb7fc71880f1e95bf6d7a1",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 9600
+    },
+    "assets/audio/sfx/v6-blade-light-3.ogg": {
+      "bytesHash": "e256d995e12430e4e7f76c948f4d90a6bec60dc0152fed2c5666943a5d1c7901",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 8640
+    },
+    "assets/audio/sfx/v6-blade-light-2.ogg": {
+      "bytesHash": "59d3c9b55fd3636b820923684d66e3ff611c5aedf823489dbe76d16830fcb542",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 11520
+    },
+    "assets/audio/sfx/v6-blade-heavy-1.ogg": {
+      "bytesHash": "e930aa6623dae906fece6ee19a83452d0aa0b4a52aa4754ebab28612cba0be14",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 16800
+    },
+    "assets/audio/sfx/v6-blade-heavy-2.ogg": {
+      "bytesHash": "4cb9d075cb94f4cdaab04d43180538f9369a5d161de7d37136d3e309d1620ad0",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 19200
+    },
+    "assets/audio/sfx/impactBell_heavy_002.ogg": {
+      "bytesHash": "a4171ed1a4a17fb858a38de1c59b5b42e50d8f046c525706c0e3ac8671f189f5",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 33506
+    },
+    "assets/audio/sfx/impactPunch_heavy_001.ogg": {
+      "bytesHash": "f92f5cb6ba4ff2766497292ffd90865654317eeca976f5652e0708dbdcdc0dd9",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 25983
+    },
+    "assets/audio/sfx/v6-blade-heavy-3.ogg": {
+      "bytesHash": "e4ab2044c6846046062113919e60ab32adaf1cbba567390660a64294884b8e21",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 15360
+    },
+    "assets/audio/sfx/impactBell_heavy_000.ogg": {
+      "bytesHash": "94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 71401
+    },
+    "assets/audio/sfx/v6-blade-finish-1.ogg": {
+      "bytesHash": "a0b24ca47af6c8808a8ab13fab11ea3f60ffd35ee4b2f955b0c44e514c921c0c",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 23520
+    },
+    "assets/audio/sfx/v6-blade-finish-2.ogg": {
+      "bytesHash": "2cc6a21e31e39d2f5ad8df9e82a14320025ebdbe10cd2191cb23256107fa4c10",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 21120
+    },
+    "assets/audio/sfx/v6-flesh-tear-1.ogg": {
+      "bytesHash": "227ad7ed1359157fd5ece1f6e332f399f254051f1fde453e4aa2ad2295412883",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 7680
+    },
+    "assets/audio/sfx/v6-flesh-tear-2.ogg": {
+      "bytesHash": "a9f98c6f6cebf5a072205aba52e0755ce1e49f18416cb772b959017e8b2ed227",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 9120
+    },
+    "assets/audio/sfx/v6-flesh-tear-3.ogg": {
+      "bytesHash": "46bc00262ebd5b184ebb5eddbd5b4ae8e78dc0abe9f9f291ea431ed9538fc0cb",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 7200
+    },
+    "assets/audio/sfx/v6-flesh-heavy-1.ogg": {
+      "bytesHash": "8cb57750fa2f8ebdca0618207eed4e476434650ea7cd9722b8ba5b3b2f04783d",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 15840
+    },
+    "assets/audio/sfx/v6-blade-finish-3.ogg": {
+      "bytesHash": "2bf332f71a4afce0910c81e1351d8bde863a0dc54db8d12d00d4553348f1c602",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 25440
+    },
+    "assets/audio/sfx/v6-flesh-heavy-2.ogg": {
+      "bytesHash": "3d8835bc2bc8a29de29b762bed8fc9a93fcc6c227df4939c234479b06bb8731c",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 16800
+    },
+    "assets/audio/sfx/v6-flesh-heavy-3.ogg": {
+      "bytesHash": "355203bf5b591855e997cda1c707ac5069d6c0f2714258561b7aea4d2d15a97c",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 14400
+    },
+    "assets/audio/sfx/v6-parry-ring-1.ogg": {
+      "bytesHash": "cdac277892e72ac60cfbb2f73ae215980a1e0fbc6fdc470631112ee8eb15db12",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 36480
+    },
+    "assets/audio/sfx/impactBell_heavy_001.ogg": {
+      "bytesHash": "9df61e3ae9a83dc65e5a1fd3ed19d480876f3b22b963a1b9ef6fa293592dcec4",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 84636
+    },
+    "assets/audio/sfx/v6-shield-bash-1.ogg": {
+      "bytesHash": "00270ba7174ba76d7213fcdbca94bdc88a41e7c6f90448bc9977c6a59134e0f2",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 17760
+    },
+    "assets/audio/sfx/v6-shield-bash-2.ogg": {
+      "bytesHash": "a1041efae2ffda53064d09a36ec89050b5d6bde263701fd27ecebaaf05c565ff",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 19200
+    },
+    "assets/audio/sfx/v6-fire-burst-2.ogg": {
+      "bytesHash": "0eecc89cc60c53e1899332657e4605dec019d071f89505976a759a4a60a5c465",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 25920
+    },
+    "assets/audio/sfx/v6-shield-bash-3.ogg": {
+      "bytesHash": "9b7145d79103c55929cfacd837ff01b4de12ca7236798d0aedc5dbccce97c92b",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 15360
+    },
+    "assets/audio/sfx/v6-parry-ring-3.ogg": {
+      "bytesHash": "069e811dcc7009ce019f2acc9845703dfb5910fc79024d36861b05e3f1cbf730",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 38400
+    },
+    "assets/audio/sfx/v6-fire-burst-3.ogg": {
+      "bytesHash": "99cdb4ca107e59b8902eb4bd5d48ccdfcd49ae8597e979803f96e100da977f12",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 21120
+    },
+    "assets/audio/sfx/v6-parry-ring-2.ogg": {
+      "bytesHash": "3b4a08d77ad74d702dc6901cf3ad22e909a80d5b9387f5b91646bf578ab042bf",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 43680
+    },
+    "assets/audio/sfx/v6-fire-burst-1.ogg": {
+      "bytesHash": "6584d5cdeb8e951f3aa92d417f7f4e4a35f174106615c4e6dec3390b3504acef",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 24000
+    },
+    "assets/audio/sfx/v6-lightning-crack-3.ogg": {
+      "bytesHash": "359f86fae9943ffd7ac557d41e893f19adc7784ec1010076f5b4407153b617fe",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 11040
+    },
+    "assets/audio/sfx/v6-lightning-crack-1.ogg": {
+      "bytesHash": "bf7cb00ec31de9b968ef0c548ec8c93b6c5385db590ff9831397bc11b813a29e",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 13920
+    },
+    "assets/audio/sfx/v6-lightning-crack-2.ogg": {
+      "bytesHash": "b1ba2f2bfe3c82111802b4fbb657b11333635d115501f6507651fcfc08a541be",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 15840
+    },
+    "assets/audio/sfx/v6-ice-shatter-2.ogg": {
+      "bytesHash": "0ab826ddb5b529d14d84f4be26045d8821c516fbfca2908d851f7490b06d43dd",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 24960
+    },
+    "assets/audio/sfx/v6-ice-shatter-1.ogg": {
+      "bytesHash": "eb3ef75f6ae4f005cb80c2df1947b4d30877878a62b42be66ba00e74729441f9",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 21600
+    },
+    "assets/audio/sfx/v6-ice-shatter-3.ogg": {
+      "bytesHash": "8bcb79bd5e7f2003f5cd41656961fd0b571be2b4a73d49bb29098d01690d1c47",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 19680
+    },
+    "assets/audio/sfx/v6-danger-chime-2.ogg": {
+      "bytesHash": "f7056d53c5d19075f49f4a83c3db76bef75e98ccfd013bfdc367c551d9d864b8",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 27840
+    },
+    "assets/audio/sfx/v6-danger-chime-3.ogg": {
+      "bytesHash": "a536a3e9a9025b05709f8de8c53bd0f515d31220e9b71a1a3d1cc6fa1606aac7",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 32640
+    },
+    "assets/audio/sfx/v6-danger-chime-1.ogg": {
+      "bytesHash": "2caabc76250e7205bc8f874281bf7ccd918ba96206709bcee7c87a6eaffc439c",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 29760
+    },
+    "assets/audio/sfx/v6-boss-roar-3.ogg": {
+      "bytesHash": "270d73fb13f6e0e6a40da4907212873b345ba7bd9ca578f9d80b7ccbc29daaa2",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 41280
+    },
+    "assets/audio/sfx/v6-boss-roar-1.ogg": {
+      "bytesHash": "c3e125cbaaece1988d90c00ce9c7eb1aed4d3f85f13faa041db899b1c492b5e3",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 44640
+    },
+    "assets/audio/sfx/v6-hero-hurt-1.ogg": {
+      "bytesHash": "a9fc311282dc357828ac4f30dd455e36fd534c0032fc880a626fcb04959864ef",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 13440
+    },
+    "assets/audio/sfx/v6-hero-hurt-2.ogg": {
+      "bytesHash": "4f1f448f5e53fe30bc88a0ddfa185b2902daabfccf78e9145d1d2d0ee28ee02d",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 15360
+    },
+    "assets/audio/sfx/v6-boss-roar-2.ogg": {
+      "bytesHash": "da4e9ae8878293e52e4aaec1196ab81aaed55f3db0efd97b568abffe5d418ad7",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 49920
+    },
+    "assets/audio/sfx/v6-boss-bell-1.ogg": {
+      "bytesHash": "c641910bb34a7343842119df7ffc2cf323fee6481e4ac64a28323c28631516b3",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 52800
+    },
+    "assets/audio/sfx/v6-hero-hurt-3.ogg": {
+      "bytesHash": "ebeca2a2761b9a05f98c58ab8c4f1374f9fa65df8e914b79d518bf74e93fa4a6",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 12480
+    },
+    "assets/audio/sfx/v6-hero-effort-2.ogg": {
+      "bytesHash": "8c87e89a2acede88be5220c77b04cf388c94f6c9535ad2548aa7438342b846d7",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 16320
+    },
+    "assets/audio/sfx/v6-boss-bell-2.ogg": {
+      "bytesHash": "043fededd4cb1f847b2ec62f1538c6550b973d39f73554d05a80aa480c189452",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 55680
+    },
+    "assets/audio/sfx/v6-hero-effort-3.ogg": {
+      "bytesHash": "b3bf54878b71d1a662d18b58bb4db1cf75ac2f4380440deeef931bf2e8d33a0b",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 20160
+    },
+    "assets/audio/sfx/v6-boss-bell-3.ogg": {
+      "bytesHash": "b6ad14061263823a09dc9b78fe6e5a08c7230a0a90ad9ab89beff959e8becfd2",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 49920
+    },
+    "assets/audio/sfx/v6-hero-effort-1.ogg": {
+      "bytesHash": "1c4d1ce810a76e041f91e6402fe6123ea78a27701a965bac4ce2ccee0ab12f0c",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 18720
+    },
+    "assets/audio/bgm/bgm-boss.ogg": {
+      "bytesHash": "73f3d092e8ea6cb47acc966fa29a58701d3f67896054f3ba56a2b1eafc8d68cc",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 1280000
+    }
+  },
+  "started": {
+    "assets/audio/bgm/bgm-boss.ogg": 1,
+    "assets/audio/bgm/boss-phase-drum.ogg": 73
+  },
+  "starts": [
+    [
+      -1,
+      0,
+      "assets/audio/bgm/bgm-boss.ogg",
+      1,
+      0,
+      26.666667,
+      true
+    ],
+    [
+      1183,
+      19.801917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      1218,
+      20.426917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      1268,
+      21.26025,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      1281,
+      21.468583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      1318,
+      22.093583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      1368,
+      22.926917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      1381,
+      23.13525,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      1418,
+      23.76025,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      1468,
+      24.593583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      1481,
+      24.801917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      1518,
+      25.426917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      1568,
+      26.26025,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      1581,
+      26.468583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      1618,
+      27.093583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      1668,
+      27.926917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      1681,
+      28.13525,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      1718,
+      28.76025,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      1768,
+      29.593583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      1781,
+      29.801917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      1818,
+      30.426917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      1868,
+      31.26025,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      1881,
+      31.468583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      1918,
+      32.093583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      1968,
+      32.926917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      1981,
+      33.13525,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      2018,
+      33.76025,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      2068,
+      34.593583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      2081,
+      34.801917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      2118,
+      35.426917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      2168,
+      36.26025,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      2181,
+      36.468583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      2218,
+      37.093583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      2268,
+      37.926917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      2281,
+      38.13525,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      2318,
+      38.76025,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      2368,
+      39.593583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      2381,
+      39.801917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      2418,
+      40.426917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      2468,
+      41.26025,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      2481,
+      41.468583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      2518,
+      42.093583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      2568,
+      42.926917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      2581,
+      43.13525,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      2618,
+      43.76025,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      2668,
+      44.593583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      2681,
+      44.801917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      2718,
+      45.426917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      2768,
+      46.26025,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      2781,
+      46.468583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      2818,
+      47.093583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      2868,
+      47.926917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      2881,
+      48.13525,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      2918,
+      48.76025,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      2968,
+      49.593583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      2981,
+      49.801917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      3018,
+      50.426917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      3068,
+      51.26025,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      3081,
+      51.468583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      3118,
+      52.093583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      3168,
+      52.926917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      3181,
+      53.13525,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      3218,
+      53.76025,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      3268,
+      54.593583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      3281,
+      54.801917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      3318,
+      55.426917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      3368,
+      56.26025,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      3381,
+      56.468583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      3418,
+      57.093583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      3468,
+      57.926917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      3481,
+      58.13525,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ],
+    [
+      3518,
+      58.76025,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.94,
+      0,
+      0,
+      false
+    ],
+    [
+      3568,
+      59.593583,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      0.96,
+      0,
+      0,
+      false
+    ],
+    [
+      3581,
+      59.801917,
+      "assets/audio/bgm/boss-phase-drum.ogg",
+      1.045,
+      0,
+      0,
+      false
+    ]
+  ],
+  "oscillators": 0,
+  "noise": 0,
+  "queue": [
+    [
+      0,
+      0,
+      0,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      60,
+      1,
+      1,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      120,
+      2,
+      2,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      180,
+      3,
+      3,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      240,
+      4,
+      4,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      300,
+      5,
+      5,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      360,
+      6,
+      6,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      420,
+      7,
+      7,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      480,
+      8,
+      8,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      540,
+      9,
+      9,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      600,
+      10,
+      10,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      660,
+      11,
+      11,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      720,
+      12,
+      12,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      780,
+      13,
+      13,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      840,
+      14,
+      14,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      900,
+      15,
+      15,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      960,
+      16,
+      16,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1020,
+      17,
+      17,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1080,
+      18,
+      18,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1117,
+      18.616667,
+      18.616,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1118,
+      18.633333,
+      18.632,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1119,
+      18.65,
+      18.648,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1120,
+      18.666667,
+      18.666667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1121,
+      18.683333,
+      18.682667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1122,
+      18.7,
+      18.698667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1123,
+      18.716667,
+      18.714667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1124,
+      18.733333,
+      18.733333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1125,
+      18.75,
+      18.749333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1126,
+      18.766667,
+      18.765333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1127,
+      18.783333,
+      18.781333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1128,
+      18.8,
+      18.8,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1129,
+      18.816667,
+      18.816,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1130,
+      18.833333,
+      18.832,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1131,
+      18.85,
+      18.848,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1132,
+      18.866667,
+      18.866667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1133,
+      18.883333,
+      18.882667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1134,
+      18.9,
+      18.898667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1135,
+      18.916667,
+      18.914667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1136,
+      18.933333,
+      18.933333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1137,
+      18.95,
+      18.949333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1138,
+      18.966667,
+      18.965333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1139,
+      18.983333,
+      18.981333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1140,
+      19,
+      19,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1141,
+      19.016667,
+      19.016,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1142,
+      19.033333,
+      19.032,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1143,
+      19.05,
+      19.048,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1144,
+      19.066667,
+      19.066667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1145,
+      19.083333,
+      19.082667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1146,
+      19.1,
+      19.098667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1147,
+      19.116667,
+      19.114667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1148,
+      19.133333,
+      19.133333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1149,
+      19.15,
+      19.149333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1150,
+      19.166667,
+      19.165333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1151,
+      19.183333,
+      19.181333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1152,
+      19.2,
+      19.2,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1153,
+      19.216667,
+      19.216,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1154,
+      19.233333,
+      19.232,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1155,
+      19.25,
+      19.248,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1156,
+      19.266667,
+      19.266667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1157,
+      19.283333,
+      19.282667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1158,
+      19.3,
+      19.298667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1159,
+      19.316667,
+      19.314667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1160,
+      19.333333,
+      19.333333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1161,
+      19.35,
+      19.349333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1162,
+      19.366667,
+      19.365333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1163,
+      19.383333,
+      19.381333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1164,
+      19.4,
+      19.4,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1165,
+      19.416667,
+      19.416,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1166,
+      19.433333,
+      19.432,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1167,
+      19.45,
+      19.448,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1168,
+      19.466667,
+      19.466667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1169,
+      19.483333,
+      19.482667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1170,
+      19.5,
+      19.498667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1171,
+      19.516667,
+      19.514667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1172,
+      19.533333,
+      19.533333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1173,
+      19.55,
+      19.549333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1174,
+      19.566667,
+      19.565333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1175,
+      19.583333,
+      19.581333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1176,
+      19.6,
+      19.6,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1177,
+      19.616667,
+      19.616,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1178,
+      19.633333,
+      19.632,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1179,
+      19.65,
+      19.648,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1180,
+      19.666667,
+      19.666667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1181,
+      19.683333,
+      19.682667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1182,
+      19.7,
+      19.698667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1183,
+      19.716667,
+      19.714667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      3400,
+      "music"
+    ],
+    [
+      1184,
+      19.733333,
+      19.733333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      5027.306640625,
+      "music"
+    ],
+    [
+      1185,
+      19.75,
+      19.749333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      6366.16259765625,
+      "music"
+    ],
+    [
+      1186,
+      19.766667,
+      19.765333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      7515.7900390625,
+      "music"
+    ],
+    [
+      1187,
+      19.783333,
+      19.781333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      8502.9287109375,
+      "music"
+    ],
+    [
+      1188,
+      19.8,
+      19.8,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      9479.6826171875,
+      "music"
+    ],
+    [
+      1189,
+      19.816667,
+      19.816,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      10189.2431640625,
+      "music"
+    ],
+    [
+      1190,
+      19.833333,
+      19.832,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      10798.525390625,
+      "music"
+    ],
+    [
+      1191,
+      19.85,
+      19.848,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      11321.685546875,
+      "music"
+    ],
+    [
+      1192,
+      19.866667,
+      19.866667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      11839.3447265625,
+      "music"
+    ],
+    [
+      1193,
+      19.883333,
+      19.882667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      12215.39453125,
+      "music"
+    ],
+    [
+      1194,
+      19.9,
+      19.898667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      12538.2978515625,
+      "music"
+    ],
+    [
+      1195,
+      19.916667,
+      19.914667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      12815.560546875,
+      "music"
+    ],
+    [
+      1196,
+      19.933333,
+      19.933333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      13089.904296875,
+      "music"
+    ],
+    [
+      1197,
+      19.95,
+      19.949333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      13289.2080078125,
+      "music"
+    ],
+    [
+      1198,
+      19.966667,
+      19.965333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      13460.3408203125,
+      "music"
+    ],
+    [
+      1199,
+      19.983333,
+      19.981333,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      13607.287109375,
+      "music"
+    ],
+    [
+      1200,
+      20,
+      20,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      13752.6806640625,
+      "music"
+    ],
+    [
+      1201,
+      20.016667,
+      20.016,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      13858.3095703125,
+      "music"
+    ],
+    [
+      1202,
+      20.033333,
+      20.032,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      13949.0009765625,
+      "music"
+    ],
+    [
+      1203,
+      20.05,
+      20.048,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14026.8759765625,
+      "music"
+    ],
+    [
+      1204,
+      20.066667,
+      20.066667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14103.94140625,
+      "music"
+    ],
+    [
+      1205,
+      20.083333,
+      20.082667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14159.9140625,
+      "music"
+    ],
+    [
+      1206,
+      20.1,
+      20.098667,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14207.984375,
+      "music"
+    ],
+    [
+      1260,
+      21,
+      21,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      1320,
+      22,
+      22,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      1380,
+      23,
+      23,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      1440,
+      24,
+      24,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      1500,
+      25,
+      25,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      1560,
+      26,
+      26,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      1620,
+      27,
+      27,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      1680,
+      28,
+      28,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      1740,
+      29,
+      29,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      1800,
+      30,
+      30,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      1860,
+      31,
+      31,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      1920,
+      32,
+      32,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      1980,
+      33,
+      33,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      2040,
+      34,
+      34,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      2100,
+      35,
+      35,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      2160,
+      36,
+      36,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      2220,
+      37,
+      37,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      2280,
+      38,
+      38,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      2340,
+      39,
+      39,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      2400,
+      40,
+      40,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      2460,
+      41,
+      41,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      2520,
+      42,
+      42,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      2580,
+      43,
+      43,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      2640,
+      44,
+      44,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      2700,
+      45,
+      45,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      2760,
+      46,
+      46,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      2820,
+      47,
+      47,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      2880,
+      48,
+      48,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      2940,
+      49,
+      49,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      3000,
+      50,
+      50,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      3060,
+      51,
+      51,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      3120,
+      52,
+      52,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      3180,
+      53,
+      53,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      3240,
+      54,
+      54,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      3300,
+      55,
+      55,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      3360,
+      56,
+      56,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      3420,
+      57,
+      57,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      3480,
+      58,
+      58,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ],
+    [
+      3540,
+      59,
+      59,
+      0.74,
+      0,
+      "playing",
+      "boss",
+      14500,
+      "music"
+    ]
+  ],
+  "phase": [
+    [
+      1183,
+      19.716667,
+      true,
+      "return"
+    ],
+    [
+      3591,
+      59.85,
+      false,
+      null
+    ]
+  ],
+  "gains": [
+    [
+      1183,
+      19.716667,
+      "scoreFilter-boss",
+      14500,
+      19.716667,
+      0.105
+    ],
+    [
+      3591,
+      59.85,
+      "scoreFilter-boss",
+      3400,
+      59.85,
+      0.105
+    ]
+  ],
+  "bgm": [
+    [
+      -1,
+      0,
+      "boss",
+      "playing",
+      0,
+      1.82,
+      0.6,
+      "assets/audio/bgm/bgm-boss.ogg"
+    ]
+  ],
+  "gate": [],
+  "sourceFallbacks": 0,
+  "waveSHA256": "200baaa169464baa0b88c755dfdf5cf3d4bfdcbcc5f140b042de81bd7af5f14a",
+  "file": "candidate-music.wav",
+  "bytes": 23040044,
+  "consoleErrors": [],
+  "httpErrors": [],
+  "entrySHA": "783fea577081b9e6c65f47b3c73adcca73190ced37efe73d01f83d84f9e9a5bd",
+  "probeSHA": "95b71ec58025546547c97a3ecf16e6b5442f50e1525b767d7bd96475cb2bf51b"
+}

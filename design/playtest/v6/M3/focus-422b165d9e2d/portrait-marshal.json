@@ -1,0 +1,703 @@
+{
+  "type": "portrait",
+  "name": "marshal",
+  "origin": "http://127.0.0.1:8093",
+  "fixture": "../M2/marshal-save.json",
+  "sourceSHA": "5da339b4ed7b878efb578264cd709c7d3665c54059f546c461e37f528d04009e",
+  "release": "422b165d9e2d1023ffc4d56dbdc9ec5396b6df1de6ed7278e12f912ff1daddb5",
+  "served": "422b165d9e2d1023ffc4d56dbdc9ec5396b6df1de6ed7278e12f912ff1daddb5",
+  "errors": [],
+  "shader": [],
+  "http": [],
+  "external": [],
+  "image": [
+    {
+      "file": "portrait-marshal-settled.png",
+      "sha256": "abed6b2bef4a6eba2e066673229d14bbc7661c47c8fcadcc17b473674dc8872e",
+      "meta": {
+        "actualAfterMs": 3017.7
+      }
+    }
+  ],
+  "fail": [],
+  "trace": {
+    "samples": [
+      {
+        "i": 0,
+        "raf": 2224.3,
+        "observed": 2226.099999964237,
+        "scene": "Title",
+        "screen": "title",
+        "paused": false,
+        "t": null,
+        "playVisible": false,
+        "canvas": [
+          0,
+          312.3125,
+          390,
+          219.375
+        ],
+        "stage": [
+          0,
+          312.3125,
+          390,
+          219.375
+        ],
+        "touchPlay": false,
+        "inert": false,
+        "visible": [
+          0,
+          312.3125,
+          390,
+          219.375
+        ]
+      },
+      {
+        "i": 1,
+        "raf": 2241,
+        "observed": 2246.7999999523163,
+        "scene": "Title",
+        "screen": "play",
+        "paused": true,
+        "t": null,
+        "playVisible": false,
+        "canvas": [
+          0,
+          312.3125,
+          390,
+          219.375
+        ],
+        "stage": [
+          0,
+          312.3125,
+          390,
+          219.375
+        ],
+        "touchPlay": false,
+        "inert": true,
+        "visible": [
+          0,
+          312.3125,
+          390,
+          219.375
+        ]
+      },
+      {
+        "i": 2,
+        "raf": 4224.3,
+        "observed": 4239.399999976158,
+        "scene": "Title",
+        "screen": "play",
+        "paused": true,
+        "t": null,
+        "playVisible": false,
+        "canvas": [
+          0,
+          312.3125,
+          390,
+          219.375
+        ],
+        "stage": [
+          0,
+          312.3125,
+          390,
+          219.375
+        ],
+        "touchPlay": false,
+        "inert": true,
+        "visible": [
+          0,
+          312.3125,
+          390,
+          219.375
+        ]
+      },
+      {
+        "i": 3,
+        "raf": 4240.3,
+        "observed": 4246.399999976158,
+        "scene": "Title",
+        "screen": "play",
+        "paused": true,
+        "t": null,
+        "playVisible": false,
+        "canvas": [
+          0,
+          312.3125,
+          390,
+          219.375
+        ],
+        "stage": [
+          0,
+          312.3125,
+          390,
+          219.375
+        ],
+        "touchPlay": false,
+        "inert": true,
+        "visible": [
+          0,
+          312.3125,
+          390,
+          219.375
+        ]
+      },
+      {
+        "i": 4,
+        "raf": 4690.9,
+        "observed": 4720.799999952316,
+        "scene": "Title",
+        "screen": "play",
+        "paused": true,
+        "t": null,
+        "playVisible": false,
+        "canvas": [
+          0,
+          312.3125,
+          390,
+          219.375
+        ],
+        "stage": [
+          0,
+          312.3125,
+          390,
+          219.375
+        ],
+        "touchPlay": false,
+        "inert": true,
+        "visible": [
+          0,
+          312.3125,
+          390,
+          219.375
+        ]
+      },
+      {
+        "i": 5,
+        "raf": 4706.6,
+        "observed": 4957.399999976158,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 0,
+        "playVisible": true,
+        "canvas": [
+          -9.46875,
+          211,
+          720.1875,
+          405.109375
+        ],
+        "stage": [
+          0,
+          211,
+          390,
+          405.109375
+        ],
+        "touchPlay": true,
+        "inert": false,
+        "visible": [
+          0,
+          211,
+          390,
+          405.109375
+        ]
+      },
+      {
+        "i": 6,
+        "raf": 4957.6,
+        "observed": 4968.099999964237,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 0.08333333333333333,
+        "playVisible": true,
+        "canvas": [
+          -9.46875,
+          211,
+          720.1875,
+          405.109375
+        ],
+        "stage": [
+          0,
+          211,
+          390,
+          405.109375
+        ],
+        "touchPlay": true,
+        "inert": false,
+        "visible": [
+          0,
+          211,
+          390,
+          405.109375
+        ]
+      },
+      {
+        "i": 7,
+        "raf": 4974.3,
+        "observed": 4976.099999964237,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 0.09999999999999999,
+        "playVisible": true,
+        "canvas": [
+          -9.46875,
+          211,
+          720.1875,
+          405.109375
+        ],
+        "stage": [
+          0,
+          211,
+          390,
+          405.109375
+        ],
+        "touchPlay": true,
+        "inert": false,
+        "visible": [
+          0,
+          211,
+          390,
+          405.109375
+        ]
+      },
+      {
+        "i": 8,
+        "raf": 4990.9,
+        "observed": 4992.599999964237,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 0.11666666666666665,
+        "playVisible": true,
+        "canvas": [
+          -9.46875,
+          211,
+          720.1875,
+          405.109375
+        ],
+        "stage": [
+          0,
+          211,
+          390,
+          405.109375
+        ],
+        "touchPlay": true,
+        "inert": false,
+        "visible": [
+          0,
+          211,
+          390,
+          405.109375
+        ]
+      },
+      {
+        "i": 9,
+        "raf": 7724.3,
+        "observed": 7745.799999952316,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 0.19999999999999998,
+        "playVisible": true,
+        "canvas": [
+          -9.46875,
+          211,
+          720.1875,
+          405.109375
+        ],
+        "stage": [
+          0,
+          211,
+          390,
+          405.109375
+        ],
+        "touchPlay": true,
+        "inert": false,
+        "visible": [
+          0,
+          211,
+          390,
+          405.109375
+        ]
+      }
+    ],
+    "events": [],
+    "done": true,
+    "timeOrigin": 1797950566773.4
+  },
+  "renderer": {
+    "phaser": "4.2.1",
+    "type": 2,
+    "webgl": true,
+    "maxTextureSize": 8192,
+    "maxTextures": 4,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "measurement": {
+    "firstVisibleIndex": 5,
+    "firstVisible": {
+      "i": 5,
+      "raf": 4706.6,
+      "observed": 4957.399999976158,
+      "scene": "Dungeon",
+      "screen": "play",
+      "paused": false,
+      "t": 0,
+      "playVisible": true,
+      "canvas": [
+        -9.46875,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": true,
+      "inert": false,
+      "visible": [
+        0,
+        211,
+        390,
+        405.109375
+      ]
+    },
+    "firstFit": {
+      "i": 5,
+      "raf": 4706.6,
+      "observed": 4957.399999976158,
+      "scene": "Dungeon",
+      "screen": "play",
+      "paused": false,
+      "t": 0,
+      "playVisible": true,
+      "canvas": [
+        -9.46875,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": true,
+      "inert": false,
+      "visible": [
+        0,
+        211,
+        390,
+        405.109375
+      ]
+    },
+    "firstFitDelayMs": 0,
+    "matchingFirst": true,
+    "firstEight": [
+      [
+        5,
+        0,
+        390,
+        405.109375,
+        405.109375,
+        405.109375
+      ],
+      [
+        6,
+        251,
+        390,
+        405.109375,
+        405.109375,
+        405.109375
+      ],
+      [
+        7,
+        267.6999999999998,
+        390,
+        405.109375,
+        405.109375,
+        405.109375
+      ],
+      [
+        8,
+        284.2999999999993,
+        390,
+        405.109375,
+        405.109375,
+        405.109375
+      ],
+      [
+        9,
+        3017.7,
+        390,
+        405.109375,
+        405.109375,
+        405.109375
+      ]
+    ],
+    "last": {
+      "i": 9,
+      "raf": 7724.3,
+      "observed": 7745.799999952316,
+      "scene": "Dungeon",
+      "screen": "play",
+      "paused": false,
+      "t": 0.19999999999999998,
+      "playVisible": true,
+      "canvas": [
+        -9.46875,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": true,
+      "inert": false,
+      "visible": [
+        0,
+        211,
+        390,
+        405.109375
+      ]
+    },
+    "imagesAreCompositorFrames": true,
+    "filmError": null
+  },
+  "film": [
+    {
+      "file": "portrait-marshal-compositor-01.jpg",
+      "sha256": "aa6603c27f10607998691cc83a991dc6bf558cba4da2dc67e05afe1a03777368",
+      "msFromFirstVisibleRAF": -13.757080078125,
+      "meta": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 390,
+        "deviceHeight": 844,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1797950571.466243
+      }
+    },
+    {
+      "file": "portrait-marshal-compositor-02.jpg",
+      "sha256": "9ad59ed8e60febc2d09bd42f43aae01b5135816afaa75d068ad94c7b732a5236",
+      "msFromFirstVisibleRAF": 9.27685546875,
+      "meta": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 390,
+        "deviceHeight": 844,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1797950571.489277
+      }
+    },
+    {
+      "file": "portrait-marshal-compositor-03.jpg",
+      "sha256": "bd336c1cbc62711e74a798453e98486063b32d56c1c00e97b4be4f9d6f26ab13",
+      "msFromFirstVisibleRAF": 21.118896484375,
+      "meta": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 390,
+        "deviceHeight": 844,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1797950571.501119
+      }
+    },
+    {
+      "file": "portrait-marshal-compositor-04.jpg",
+      "sha256": "338e14ff60962b74da1f1d498d34ee1fb019c630939690c3233143b2c677b866",
+      "msFromFirstVisibleRAF": 29.639892578125,
+      "meta": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 390,
+        "deviceHeight": 844,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1797950571.50964
+      }
+    },
+    {
+      "file": "portrait-marshal-compositor-05.jpg",
+      "sha256": "2dfe72d7cbd2fb827f5b78d2ef80222711e572927a79262b122f26f6c5ea1872",
+      "msFromFirstVisibleRAF": 38.723876953125,
+      "meta": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 390,
+        "deviceHeight": 844,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1797950571.518724
+      }
+    },
+    {
+      "file": "portrait-marshal-compositor-06.jpg",
+      "sha256": "1fb01b91bd344868f3be7efa5735bc2e5e171c36fae591795a0ab464587f54ee",
+      "msFromFirstVisibleRAF": 84.805908203125,
+      "meta": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 390,
+        "deviceHeight": 844,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1797950571.564806
+      }
+    },
+    {
+      "file": "portrait-marshal-compositor-07.jpg",
+      "sha256": "b4a2fc3be79b10e067996adc638d8311e5ed03e9d7a6a9aef84ae7edba483512",
+      "msFromFirstVisibleRAF": 138.885009765625,
+      "meta": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 390,
+        "deviceHeight": 844,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1797950571.618885
+      }
+    },
+    {
+      "file": "portrait-marshal-compositor-08.jpg",
+      "sha256": "c7d1c3668f48df7181e1f133b949fd0f11baa7f7055ef4a0fd97a757cb7da583",
+      "msFromFirstVisibleRAF": 147.43603515625,
+      "meta": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 390,
+        "deviceHeight": 844,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1797950571.627436
+      }
+    },
+    {
+      "file": "portrait-marshal-compositor-09.jpg",
+      "sha256": "0505c29efae61a4b235b65c951d0898e814a9a5e6a92f9218decb04d9f7ad493",
+      "msFromFirstVisibleRAF": 152.7109375,
+      "meta": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 390,
+        "deviceHeight": 844,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1797950571.632711
+      }
+    },
+    {
+      "file": "portrait-marshal-compositor-10.jpg",
+      "sha256": "c60697bb1619954cd635867874d9a1616cf3709a4267de024314e0347a259d14",
+      "msFromFirstVisibleRAF": 157.114013671875,
+      "meta": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 390,
+        "deviceHeight": 844,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1797950571.637114
+      }
+    },
+    {
+      "file": "portrait-marshal-compositor-11.jpg",
+      "sha256": "3258feff69c4a1d55b9106a1d9b356dc93cc4b8d9c23ff1e6fa807958653a934",
+      "msFromFirstVisibleRAF": 184.6240234375,
+      "meta": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 390,
+        "deviceHeight": 844,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1797950571.664624
+      }
+    },
+    {
+      "file": "portrait-marshal-compositor-12.jpg",
+      "sha256": "469a50bbed7e805edb0304b1399a6cf75fc7b9cefb35f4daf1f51ae23718ad9c",
+      "msFromFirstVisibleRAF": 191.552001953125,
+      "meta": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 390,
+        "deviceHeight": 844,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1797950571.671552
+      }
+    },
+    {
+      "file": "portrait-marshal-compositor-13.jpg",
+      "sha256": "680a0c6bc0a2c78076c8c35b6959fe235499a9fb260c375c4e7ac7973cb5733d",
+      "msFromFirstVisibleRAF": 206.4189453125,
+      "meta": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 390,
+        "deviceHeight": 844,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1797950571.686419
+      }
+    },
+    {
+      "file": "portrait-marshal-compositor-14.jpg",
+      "sha256": "c59ad01fcecd904c37a5f8cc634808b6ecef4b123ac2239f113cc4392bc3181f",
+      "msFromFirstVisibleRAF": 222.490966796875,
+      "meta": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 390,
+        "deviceHeight": 844,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1797950571.702491
+      }
+    },
+    {
+      "file": "portrait-marshal-compositor-15.jpg",
+      "sha256": "5c6fbea8f5e7655a0187dd212fedb87fd4453976e91189bed67db9dad8ee002f",
+      "msFromFirstVisibleRAF": 238.991943359375,
+      "meta": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 390,
+        "deviceHeight": 844,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1797950571.718992
+      }
+    },
+    {
+      "file": "portrait-marshal-compositor-16.jpg",
+      "sha256": "3e39218991582ab874f0a98042bc71f23359e1acdc819ba9defbf5bad544cfe4",
+      "msFromFirstVisibleRAF": 258.8310546875,
+      "meta": {
+        "offsetTop": 0,
+        "pageScaleFactor": 1,
+        "deviceWidth": 390,
+        "deviceHeight": 844,
+        "scrollOffsetX": 0,
+        "scrollOffsetY": 0,
+        "timestamp": 1797950571.738831
+      }
+    }
+  ]
+}

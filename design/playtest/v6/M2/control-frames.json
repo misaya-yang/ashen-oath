@@ -1,0 +1,347 @@
+{
+  "rules": "The same criteria were written before looking at any replacement controls. Non-HUD central band in geometric visible world; SD Yprime >=8, fraction of horizontal steps >=3 at least .055, live actor and canvas >=94% of viewport width. Independent eye check requires floor and figures. Initial raw frames are retained even when rejected. This checks paint availability rather than artistic quality.",
+  "frames": {
+    "after-guard-establish.png": {
+      "roi": [
+        153,
+        302,
+        1126,
+        561
+      ],
+      "stdY": 0.0,
+      "edgeFraction": 0.0,
+      "visiblePixelsAcross": 1280,
+      "screenWidth": 1280,
+      "livingActors": 2,
+      "painted": false,
+      "source": "after-guard-establish.png",
+      "time": 1.1666666666666674,
+      "pendingZones": 0,
+      "sha256": "c9c74c1950945235ab0375bb747062b06da8a76384feb344f5bde8620ff19b8c"
+    },
+    "after-guard-portrait-establish.png": {
+      "roi": [
+        26,
+        303,
+        197,
+        382
+      ],
+      "stdY": 0.0,
+      "edgeFraction": 0.0,
+      "visiblePixelsAcross": 224.91,
+      "screenWidth": 390,
+      "livingActors": 2,
+      "painted": false,
+      "source": "after-guard-portrait-establish.png",
+      "time": 1.1666666666666674,
+      "pendingZones": 0,
+      "sha256": "21eea95edca16cec0c334106780e56aead48a7097ed25c1d5c321122ff44f96d"
+    },
+    "after-guard-portrait-opening-visible.png": {
+      "roi": [
+        44,
+        303,
+        323,
+        382
+      ],
+      "stdY": 15.26,
+      "edgeFraction": 0.1809,
+      "visiblePixelsAcross": 367.66,
+      "screenWidth": 390,
+      "livingActors": 2,
+      "painted": true,
+      "source": "after-guard-portrait-opening-visible.png",
+      "time": 1.3000000000000003,
+      "pendingZones": 0,
+      "sha256": "e12dabc5f232b41170ad63f781a6b0be8e835205413ab949099deb76f24d9ebf"
+    },
+    "after-guard-opening-visible.png": {
+      "roi": [
+        153,
+        302,
+        1126,
+        561
+      ],
+      "stdY": 16.943,
+      "edgeFraction": 0.1259,
+      "visiblePixelsAcross": 1280,
+      "screenWidth": 1280,
+      "livingActors": 2,
+      "painted": true,
+      "source": "after-guard-opening-visible.png",
+      "time": 1.3000000000000003,
+      "pendingZones": 0,
+      "sha256": "ee9948207523cc3b7f083af3aacece428fd3bcfed115888cc6810943197ad44f"
+    },
+    "after-marshal-establish.png": {
+      "roi": [
+        153,
+        302,
+        1126,
+        561
+      ],
+      "stdY": 18.76,
+      "edgeFraction": 0.1428,
+      "visiblePixelsAcross": 1280,
+      "screenWidth": 1280,
+      "livingActors": 3,
+      "painted": true,
+      "source": "after-marshal-establish.png",
+      "time": 0,
+      "pendingZones": 0,
+      "sha256": "be55df474ec52632bc5a8087b65a5bdd83fa325273e0cdce118b7de8e2167543"
+    },
+    "after-marshal-grade-off-establish.png": {
+      "roi": [
+        153,
+        302,
+        1126,
+        561
+      ],
+      "stdY": 0.0,
+      "edgeFraction": 0.0,
+      "visiblePixelsAcross": 1280,
+      "screenWidth": 1280,
+      "livingActors": 3,
+      "painted": false,
+      "source": "after-marshal-grade-off-establish.png",
+      "time": 0,
+      "pendingZones": 0,
+      "sha256": "8c0d78261fda0bc35fe991abec55e2da24cad3e781df77f67f014969739d4841"
+    },
+    "after-marshal-grade-off-opening-visible.png": {
+      "roi": [
+        153,
+        302,
+        1126,
+        561
+      ],
+      "stdY": 19.052,
+      "edgeFraction": 0.1637,
+      "visiblePixelsAcross": 1280,
+      "screenWidth": 1280,
+      "livingActors": 3,
+      "painted": true,
+      "source": "after-marshal-grade-off-opening-visible.png",
+      "time": 0.11666666666666665,
+      "pendingZones": 0,
+      "sha256": "3865acc35b8f474f5614e8917e0e7646c48908b44bb5364eda2f1674807d22ba"
+    },
+    "after-marshal-opening-visible.png": {
+      "roi": [
+        153,
+        302,
+        1126,
+        561
+      ],
+      "stdY": 18.778,
+      "edgeFraction": 0.141,
+      "visiblePixelsAcross": 1280,
+      "screenWidth": 1280,
+      "livingActors": 3,
+      "painted": true,
+      "source": "after-marshal-opening-visible.png",
+      "time": 0.13333333333333333,
+      "pendingZones": 0,
+      "sha256": "b0f18e343facce4f14ce51b0f3a4d99d3ff2013ba838ba4a0e3fc64e95cae08f"
+    },
+    "after-portrait-establish.png": {
+      "roi": [
+        26,
+        303,
+        197,
+        382
+      ],
+      "stdY": 0.0,
+      "edgeFraction": 0.0,
+      "visiblePixelsAcross": 224.91,
+      "screenWidth": 390,
+      "livingActors": 3,
+      "painted": false,
+      "source": "after-portrait-establish.png",
+      "time": 0,
+      "pendingZones": 0,
+      "sha256": "64f4eee02b22e4e6fb60eb63b773a514aa1bd2ca2611307f59f5c31ef4a44488"
+    },
+    "after-portrait-opening-visible.png": {
+      "roi": [
+        45,
+        303,
+        334,
+        382
+      ],
+      "stdY": 16.951,
+      "edgeFraction": 0.2175,
+      "visiblePixelsAcross": 380.53,
+      "screenWidth": 390,
+      "livingActors": 3,
+      "painted": true,
+      "source": "after-portrait-opening-visible.png",
+      "time": 0.11666666666666665,
+      "pendingZones": 0,
+      "sha256": "406a74935af3ecf99f6546559c5137dfa8d41258118e0038a012c758968b1e3d"
+    },
+    "after-vault-establish.png": {
+      "roi": [
+        153,
+        302,
+        1126,
+        561
+      ],
+      "stdY": 0.0,
+      "edgeFraction": 0.0,
+      "visiblePixelsAcross": 1280,
+      "screenWidth": 1280,
+      "livingActors": 10,
+      "painted": false,
+      "source": "after-vault-establish.png",
+      "time": 0,
+      "pendingZones": 0,
+      "sha256": "fb80cc85ddc5ca16640bab01bf0bba42fa057bec3861f78c92469c4ed852511a"
+    },
+    "after-vault-grade-off-establish.png": {
+      "roi": [
+        153,
+        302,
+        1126,
+        561
+      ],
+      "stdY": 19.206,
+      "edgeFraction": 0.2697,
+      "visiblePixelsAcross": 1280,
+      "screenWidth": 1280,
+      "livingActors": 10,
+      "painted": true,
+      "source": "after-vault-grade-off-establish.png",
+      "time": 0,
+      "pendingZones": 0,
+      "sha256": "c72d4571a4476ff6081acdd777cf3fda682c09a8731a8c16b1ad9adb32b67976"
+    },
+    "after-vault-grade-off-opening-visible.png": {
+      "roi": [
+        153,
+        302,
+        1126,
+        561
+      ],
+      "stdY": 19.541,
+      "edgeFraction": 0.2562,
+      "visiblePixelsAcross": 1280,
+      "screenWidth": 1280,
+      "livingActors": 10,
+      "painted": true,
+      "source": "after-vault-grade-off-opening-visible.png",
+      "time": 0.13333333333333333,
+      "pendingZones": 0,
+      "sha256": "5a84e66c112ac79e6f6cf899e9c7e53c1f1da92545cf22d7e0196a26e0f5db32"
+    },
+    "after-vault-opening-visible.png": {
+      "roi": [
+        153,
+        302,
+        1126,
+        561
+      ],
+      "stdY": 19.605,
+      "edgeFraction": 0.2303,
+      "visiblePixelsAcross": 1280,
+      "screenWidth": 1280,
+      "livingActors": 10,
+      "painted": true,
+      "source": "after-vault-opening-visible.png",
+      "time": 0.13333333333333333,
+      "pendingZones": 0,
+      "sha256": "44aae40116e6c92eb736c56b703cd5d9d635fbb1ce15ddc9041b71f61f61bc70"
+    },
+    "before-guard-establish.png": {
+      "roi": [
+        153,
+        302,
+        1126,
+        561
+      ],
+      "stdY": 15.445,
+      "edgeFraction": 0.1524,
+      "visiblePixelsAcross": 1280,
+      "screenWidth": 1280,
+      "livingActors": 2,
+      "painted": true,
+      "source": "before-guard-establish.png",
+      "time": 1.1666666666666674,
+      "pendingZones": 0,
+      "sha256": "1913a108d65a46da0a24936ec89b31a353482dec42ddd54acb59734ffb71805c"
+    },
+    "before-guard-portrait-establish.png": {
+      "roi": [
+        26,
+        303,
+        197,
+        382
+      ],
+      "stdY": 0.0,
+      "edgeFraction": 0.0,
+      "visiblePixelsAcross": 224.91,
+      "screenWidth": 390,
+      "livingActors": 2,
+      "painted": false,
+      "source": "before-guard-portrait-establish.png",
+      "time": 1.1666666666666674,
+      "pendingZones": 0,
+      "sha256": "bf86530921c6b19999563052d2b9fff35478b5e0ac0fa6e002fbf11fd92f74b6"
+    },
+    "before-marshal-establish.png": {
+      "roi": [
+        153,
+        302,
+        1126,
+        561
+      ],
+      "stdY": 17.925,
+      "edgeFraction": 0.1653,
+      "visiblePixelsAcross": 1280,
+      "screenWidth": 1280,
+      "livingActors": 3,
+      "painted": true,
+      "source": "before-marshal-establish.png",
+      "time": 0,
+      "pendingZones": 0,
+      "sha256": "04bc1b477809d1fd61421ed2702d422518d09995692e657b70ba483cbaa3427e"
+    },
+    "before-portrait-establish.png": {
+      "roi": [
+        26,
+        303,
+        197,
+        382
+      ],
+      "stdY": 15.11,
+      "edgeFraction": 0.3938,
+      "visiblePixelsAcross": 224.91,
+      "screenWidth": 390,
+      "livingActors": 3,
+      "painted": false,
+      "source": "before-portrait-establish.png",
+      "time": 0,
+      "pendingZones": 0,
+      "sha256": "ac9ab47ab0210a563572a0dc2653a34da406ad3315b0e80cf606bd557de104c5"
+    },
+    "before-vault-establish.png": {
+      "roi": [
+        153,
+        302,
+        1126,
+        561
+      ],
+      "stdY": 18.082,
+      "edgeFraction": 0.269,
+      "visiblePixelsAcross": 1280,
+      "screenWidth": 1280,
+      "livingActors": 10,
+      "painted": true,
+      "source": "before-vault-establish.png",
+      "time": 0,
+      "pendingZones": 0,
+      "sha256": "57859ad312af1a27774d1f8833abb23863417b0703801f7e9da66a87f4954e84"
+    }
+  }
+}

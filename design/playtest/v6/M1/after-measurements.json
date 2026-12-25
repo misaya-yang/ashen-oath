@@ -1,0 +1,2146 @@
+[
+  {
+    "tag": "desktop",
+    "route": "vault",
+    "title": [
+      "开始旅程 →",
+      "暮灯地窟快速刷宝",
+      "演武场七职业试玩"
+    ],
+    "titleChecks": {
+      "primaryRects": [
+        {
+          "text": "开始旅程\n→",
+          "inside": true,
+          "x": 76.796875,
+          "y": 431.359375,
+          "w": 174.078125,
+          "h": 54
+        },
+        {
+          "text": "暮灯地窟\n快速刷宝",
+          "inside": true,
+          "x": 268.78125,
+          "y": 431.359375,
+          "w": 99.9375,
+          "h": 54
+        },
+        {
+          "text": "演武场\n七职业试玩",
+          "inside": true,
+          "x": 386.625,
+          "y": 431.359375,
+          "w": 99.9375,
+          "h": 54
+        }
+      ],
+      "horizontalOverflow": false,
+      "professionFocus": "swordsman",
+      "practiceFocusRestored": "practiceGame",
+      "rosterNext": {
+        "focus": "hero-1",
+        "selected": "hero-1",
+        "scene": "Title"
+      },
+      "afterHoverSelected": "hero-1",
+      "rosterEnterScene": "Title"
+    },
+    "initial": {
+      "screen": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "coarse": false,
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720
+      },
+      "canvasRaw": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720
+      },
+      "clippedArena": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720
+      },
+      "arenaHeightPercent": 100,
+      "hudUnionPixels": 138384.64,
+      "effectiveViewportAreaPercent": 84.98,
+      "boxes": [
+        {
+          "name": "player-hud swordsman",
+          "box": {
+            "x": 17,
+            "y": 12,
+            "w": 337,
+            "h": 85
+          }
+        },
+        {
+          "name": "location-hud",
+          "box": {
+            "x": 906,
+            "y": 15,
+            "w": 284,
+            "h": 70
+          }
+        },
+        {
+          "name": "dungeon-minimap",
+          "box": {
+            "x": 1068,
+            "y": 104,
+            "w": 198,
+            "h": 53.39
+          }
+        },
+        {
+          "name": "encounter-hud",
+          "box": {
+            "x": 632,
+            "y": 19,
+            "w": 144,
+            "h": 47
+          }
+        },
+        {
+          "name": "control-hints field-controls",
+          "box": {
+            "x": 18,
+            "y": 625,
+            "w": 177.45,
+            "h": 71
+          }
+        },
+        {
+          "name": "hotbar has-free-art has-auxiliary",
+          "box": {
+            "x": 333.28,
+            "y": 630,
+            "w": 657.44,
+            "h": 78
+          }
+        },
+        {
+          "name": "dnf-exp-ribbon",
+          "box": {
+            "x": 0,
+            "y": 715,
+            "w": 1280,
+            "h": 5
+          }
+        },
+        {
+          "name": "BUTTON",
+          "box": {
+            "x": 1207.75,
+            "y": 10,
+            "w": 62.25,
+            "h": 36
+          }
+        }
+      ],
+      "field": [
+        {
+          "name": "战斗操作",
+          "cls": "control-hints field-controls",
+          "x": 18,
+          "y": 625,
+          "w": 177.45,
+          "h": 71
+        }
+      ],
+      "camera": {
+        "left": 0,
+        "top": 101,
+        "width": 1024,
+        "height": 576,
+        "zoom": 1.25
+      },
+      "heroFootCss": {
+        "x": 220,
+        "y": 430
+      },
+      "footInPlayableAperture": true,
+      "aux": [
+        {
+          "name": "副栏招式\n1\n铁壁攻城\n2\n盾根脉冲\n3\n逆击圣壁\n4\n回城门",
+          "cls": "auxiliary-hotbar",
+          "x": 795.28,
+          "y": 636.94,
+          "w": 195.44,
+          "h": 46.11
+        }
+      ],
+      "core": [],
+      "touchButtons": [],
+      "sticks": [],
+      "training": false,
+      "scene": "Dungeon",
+      "frameTime": 0.3833333333333333,
+      "player": {
+        "hp": 279,
+        "x": 176,
+        "y": 445,
+        "pose": "idle",
+        "action": null
+      },
+      "enemies": [
+        {
+          "uid": "vault-1/mob0",
+          "hp": 73
+        },
+        {
+          "uid": "vault-1/reserve0-0",
+          "hp": 50
+        },
+        {
+          "uid": "vault-1/reserve0-3",
+          "hp": 50
+        },
+        {
+          "uid": "vault-1/reserve0-1",
+          "hp": 57
+        },
+        {
+          "uid": "vault-1/reserve0-4",
+          "hp": 57
+        },
+        {
+          "uid": "vault-1/reserve0-6",
+          "hp": 57
+        },
+        {
+          "uid": "vault-1/mob1",
+          "hp": 93
+        },
+        {
+          "uid": "vault-1/mob2",
+          "hp": 66
+        },
+        {
+          "uid": "vault-1/reserve0-2",
+          "hp": 47
+        },
+        {
+          "uid": "vault-1/reserve0-5",
+          "hp": 47
+        }
+      ],
+      "saveKeys": [
+        "ashen_oath_v2_lastHero",
+        "ashen_oath_v2_hero_5"
+      ]
+    },
+    "active": {
+      "screen": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "coarse": false,
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720
+      },
+      "canvasRaw": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720
+      },
+      "clippedArena": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720
+      },
+      "arenaHeightPercent": 100,
+      "hudUnionPixels": 153879.39,
+      "effectiveViewportAreaPercent": 83.3,
+      "boxes": [
+        {
+          "name": "target-ribbon",
+          "box": {
+            "x": 345.59,
+            "y": 13,
+            "w": 312,
+            "h": 55
+          }
+        },
+        {
+          "name": "player-hud swordsman",
+          "box": {
+            "x": 17,
+            "y": 12,
+            "w": 337,
+            "h": 85
+          }
+        },
+        {
+          "name": "location-hud",
+          "box": {
+            "x": 906,
+            "y": 15,
+            "w": 284,
+            "h": 70
+          }
+        },
+        {
+          "name": "dungeon-minimap",
+          "box": {
+            "x": 1068,
+            "y": 104,
+            "w": 198,
+            "h": 53.39
+          }
+        },
+        {
+          "name": "encounter-hud",
+          "box": {
+            "x": 632,
+            "y": 19,
+            "w": 144,
+            "h": 47
+          }
+        },
+        {
+          "name": "control-hints field-controls",
+          "box": {
+            "x": 18,
+            "y": 625,
+            "w": 177.45,
+            "h": 71
+          }
+        },
+        {
+          "name": "hotbar has-free-art has-auxiliary",
+          "box": {
+            "x": 333.28,
+            "y": 630,
+            "w": 657.44,
+            "h": 78
+          }
+        },
+        {
+          "name": "dnf-exp-ribbon",
+          "box": {
+            "x": 0,
+            "y": 715,
+            "w": 1280,
+            "h": 5
+          }
+        },
+        {
+          "name": "BUTTON",
+          "box": {
+            "x": 1207.75,
+            "y": 10,
+            "w": 62.25,
+            "h": 36
+          }
+        }
+      ],
+      "field": [
+        {
+          "name": "战斗操作",
+          "cls": "control-hints field-controls",
+          "x": 18,
+          "y": 625,
+          "w": 177.45,
+          "h": 71
+        }
+      ],
+      "camera": {
+        "left": 28.776624262481505,
+        "top": 113.96766796645039,
+        "width": 973.4301158229575,
+        "height": 547.5544401504136,
+        "zoom": 1.3149377435460399
+      },
+      "heroFootCss": {
+        "x": 280.69,
+        "y": 435.29
+      },
+      "footInPlayableAperture": true,
+      "aux": [
+        {
+          "name": "副栏招式\n1\n铁壁攻城\n2\n盾根脉冲\n3\n逆击圣壁\n4\n回城门",
+          "cls": "auxiliary-hotbar",
+          "x": 795.28,
+          "y": 636.94,
+          "w": 195.44,
+          "h": 46.11
+        }
+      ],
+      "core": [],
+      "touchButtons": [],
+      "sticks": [],
+      "training": false,
+      "scene": "Dungeon",
+      "frameTime": 0.8166666666666675,
+      "player": {
+        "hp": 279,
+        "x": 242.24147195163155,
+        "y": 445,
+        "pose": "attack",
+        "action": "guardian_normal_1"
+      },
+      "enemies": [
+        {
+          "uid": "vault-1/mob0",
+          "hp": 43
+        },
+        {
+          "uid": "vault-1/reserve0-0",
+          "hp": 50
+        },
+        {
+          "uid": "vault-1/reserve0-3",
+          "hp": 50
+        },
+        {
+          "uid": "vault-1/reserve0-1",
+          "hp": 57
+        },
+        {
+          "uid": "vault-1/reserve0-4",
+          "hp": 57
+        },
+        {
+          "uid": "vault-1/reserve0-6",
+          "hp": 57
+        },
+        {
+          "uid": "vault-1/mob1",
+          "hp": 93
+        },
+        {
+          "uid": "vault-1/mob2",
+          "hp": 66
+        },
+        {
+          "uid": "vault-1/reserve0-2",
+          "hp": 47
+        },
+        {
+          "uid": "vault-1/reserve0-5",
+          "hp": 47
+        }
+      ],
+      "saveKeys": [
+        "ashen_oath_v2_lastHero",
+        "ashen_oath_v2_hero_5"
+      ]
+    },
+    "interactions": {},
+    "errors": [],
+    "failed": [],
+    "outbound": []
+  },
+  {
+    "tag": "desktop",
+    "route": "training",
+    "title": [
+      "开始旅程 →",
+      "暮灯地窟快速刷宝",
+      "演武场七职业试玩"
+    ],
+    "titleChecks": {},
+    "initial": {
+      "screen": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "coarse": false,
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720
+      },
+      "canvasRaw": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720
+      },
+      "clippedArena": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720
+      },
+      "arenaHeightPercent": 100,
+      "hudUnionPixels": 136678.33,
+      "effectiveViewportAreaPercent": 85.17,
+      "boxes": [
+        {
+          "name": "player-hud swordsman",
+          "box": {
+            "x": 17,
+            "y": 12,
+            "w": 337,
+            "h": 85
+          }
+        },
+        {
+          "name": "location-hud",
+          "box": {
+            "x": 906,
+            "y": 15,
+            "w": 284,
+            "h": 70
+          }
+        },
+        {
+          "name": "desktop-meter",
+          "box": {
+            "x": 1120.42,
+            "y": 115,
+            "w": 141.58,
+            "h": 26
+          }
+        },
+        {
+          "name": "control-hints field-controls",
+          "box": {
+            "x": 18,
+            "y": 625,
+            "w": 177.45,
+            "h": 71
+          }
+        },
+        {
+          "name": "hotbar has-free-art has-auxiliary",
+          "box": {
+            "x": 333.28,
+            "y": 630,
+            "w": 657.44,
+            "h": 78
+          }
+        },
+        {
+          "name": "training-tools",
+          "box": {
+            "x": 1118,
+            "y": 568,
+            "w": 148,
+            "h": 124
+          }
+        },
+        {
+          "name": "BUTTON",
+          "box": {
+            "x": 1207.75,
+            "y": 10,
+            "w": 62.25,
+            "h": 36
+          }
+        }
+      ],
+      "field": [
+        {
+          "name": "战斗操作",
+          "cls": "control-hints field-controls",
+          "x": 18,
+          "y": 625,
+          "w": 177.45,
+          "h": 71
+        }
+      ],
+      "camera": {
+        "left": 0,
+        "top": 101,
+        "width": 1024,
+        "height": 576,
+        "zoom": 1.25
+      },
+      "heroFootCss": {
+        "x": 220,
+        "y": 430
+      },
+      "footInPlayableAperture": true,
+      "aux": [
+        {
+          "name": "副栏招式\n1\n逆击圣壁\n2\n轮壁飞盾\n3\n天垒落印\n4\n回城门",
+          "cls": "auxiliary-hotbar",
+          "x": 795.28,
+          "y": 636.94,
+          "w": 195.44,
+          "h": 46.11
+        }
+      ],
+      "core": [],
+      "touchButtons": [],
+      "sticks": [],
+      "training": true,
+      "scene": "Training",
+      "frameTime": 0.41666666666666663,
+      "player": {
+        "hp": 279,
+        "x": 176,
+        "y": 445,
+        "pose": "idle",
+        "action": null
+      },
+      "enemies": [
+        {
+          "uid": "practice-front",
+          "hp": 100
+        },
+        {
+          "uid": "practice-rear",
+          "hp": 245
+        },
+        {
+          "uid": "practice-range",
+          "hp": 75
+        }
+      ],
+      "saveKeys": []
+    },
+    "active": {
+      "screen": [
+        1280,
+        720
+      ],
+      "dpr": 1,
+      "coarse": false,
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720
+      },
+      "canvasRaw": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720
+      },
+      "clippedArena": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720
+      },
+      "arenaHeightPercent": 100,
+      "hudUnionPixels": 136678.33,
+      "effectiveViewportAreaPercent": 85.17,
+      "boxes": [
+        {
+          "name": "player-hud swordsman",
+          "box": {
+            "x": 17,
+            "y": 12,
+            "w": 337,
+            "h": 85
+          }
+        },
+        {
+          "name": "location-hud",
+          "box": {
+            "x": 906,
+            "y": 15,
+            "w": 284,
+            "h": 70
+          }
+        },
+        {
+          "name": "desktop-meter",
+          "box": {
+            "x": 1120.42,
+            "y": 115,
+            "w": 141.58,
+            "h": 26
+          }
+        },
+        {
+          "name": "control-hints field-controls",
+          "box": {
+            "x": 18,
+            "y": 625,
+            "w": 177.45,
+            "h": 71
+          }
+        },
+        {
+          "name": "hotbar has-free-art has-auxiliary",
+          "box": {
+            "x": 333.28,
+            "y": 630,
+            "w": 657.44,
+            "h": 78
+          }
+        },
+        {
+          "name": "training-tools",
+          "box": {
+            "x": 1118,
+            "y": 568,
+            "w": 148,
+            "h": 124
+          }
+        },
+        {
+          "name": "BUTTON",
+          "box": {
+            "x": 1207.75,
+            "y": 10,
+            "w": 62.25,
+            "h": 36
+          }
+        }
+      ],
+      "field": [
+        {
+          "name": "战斗操作",
+          "cls": "control-hints field-controls",
+          "x": 18,
+          "y": 625,
+          "w": 177.45,
+          "h": 71
+        }
+      ],
+      "camera": {
+        "left": 0,
+        "top": 101,
+        "width": 1024,
+        "height": 576,
+        "zoom": 1.25
+      },
+      "heroFootCss": {
+        "x": 321.21,
+        "y": 430
+      },
+      "footInPlayableAperture": true,
+      "aux": [
+        {
+          "name": "副栏招式\n1\n逆击圣壁\n2\n轮壁飞盾\n3\n天垒落印\n4\n回城门",
+          "cls": "auxiliary-hotbar",
+          "x": 795.28,
+          "y": 636.94,
+          "w": 195.44,
+          "h": 46.11
+        }
+      ],
+      "core": [],
+      "touchButtons": [],
+      "sticks": [],
+      "training": true,
+      "scene": "Training",
+      "frameTime": 0.8833333333333344,
+      "player": {
+        "hp": 279,
+        "x": 256.9691250000001,
+        "y": 445,
+        "pose": "attack",
+        "action": "guardian_normal_1"
+      },
+      "enemies": [
+        {
+          "uid": "practice-front",
+          "hp": 100
+        },
+        {
+          "uid": "practice-rear",
+          "hp": 245
+        },
+        {
+          "uid": "practice-range",
+          "hp": 75
+        }
+      ],
+      "saveKeys": []
+    },
+    "interactions": {
+      "helpBefore": "true",
+      "helpAfterF1": "false",
+      "helpAfterSecondF1": "true",
+      "meterFolded": true,
+      "meterOpened": true,
+      "meterClosed": true,
+      "auxBefore": [
+        {
+          "slot": "5",
+          "skill": "guardian_reflect",
+          "key": "1",
+          "w": 42.109375,
+          "h": 42.109375,
+          "opacity": "0.65",
+          "idle": true
+        },
+        {
+          "slot": "6",
+          "skill": "guardian_boomerang",
+          "key": "2",
+          "w": 42.109375,
+          "h": 42.109375,
+          "opacity": "0.65",
+          "idle": true
+        },
+        {
+          "slot": "7",
+          "skill": "guardian_drop",
+          "key": "3",
+          "w": 42.109375,
+          "h": 42.109375,
+          "opacity": "0.65",
+          "idle": true
+        },
+        {
+          "slot": "8",
+          "skill": "guardian_signature",
+          "key": "4",
+          "w": 42.109375,
+          "h": 42.109375,
+          "opacity": "0.65",
+          "idle": true
+        }
+      ],
+      "auxAfter": [
+        {
+          "slot": "5",
+          "skill": "guardian_reflect",
+          "key": "1",
+          "w": 42.109375,
+          "h": 42.109375,
+          "opacity": "0.65",
+          "idle": true,
+          "state": "equipment"
+        },
+        {
+          "slot": "6",
+          "skill": "guardian_boomerang",
+          "key": "2",
+          "w": 54,
+          "h": 54,
+          "opacity": "1",
+          "idle": false,
+          "state": "equipment"
+        },
+        {
+          "slot": "7",
+          "skill": "guardian_drop",
+          "key": "3",
+          "w": 42.109375,
+          "h": 42.109375,
+          "opacity": "0.65",
+          "idle": true
+        },
+        {
+          "slot": "8",
+          "skill": "guardian_signature",
+          "key": "4",
+          "w": 42.109375,
+          "h": 42.109375,
+          "opacity": "0.65",
+          "idle": true
+        }
+      ]
+    },
+    "errors": [],
+    "failed": [],
+    "outbound": []
+  },
+  {
+    "tag": "portrait",
+    "route": "vault",
+    "title": [
+      "开始旅程 →",
+      "暮灯地窟快速刷宝",
+      "演武场七职业试玩"
+    ],
+    "titleChecks": {
+      "primaryRects": [
+        {
+          "text": "开始旅程\n→",
+          "inside": true,
+          "x": 20.46875,
+          "y": 614.9375,
+          "w": 191.84375,
+          "h": 50.625
+        },
+        {
+          "text": "暮灯地窟\n快速刷宝",
+          "inside": true,
+          "x": 220.3125,
+          "y": 614.9375,
+          "w": 72.796875,
+          "h": 50.625
+        },
+        {
+          "text": "演武场\n七职业试玩",
+          "inside": true,
+          "x": 301.109375,
+          "y": 614.9375,
+          "w": 68.421875,
+          "h": 50.625
+        }
+      ],
+      "horizontalOverflow": false
+    },
+    "initial": {
+      "screen": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "coarse": true,
+      "stage": {
+        "x": 0,
+        "y": 211,
+        "w": 390,
+        "h": 405.11
+      },
+      "canvasRaw": {
+        "x": 0,
+        "y": 211,
+        "w": 720.19,
+        "h": 405.11
+      },
+      "clippedArena": {
+        "x": 0,
+        "y": 211,
+        "w": 390,
+        "h": 405.11
+      },
+      "arenaHeightPercent": 48,
+      "hudUnionPixels": 4020.68,
+      "effectiveViewportAreaPercent": 46.78,
+      "boxes": [
+        {
+          "name": "location-hud",
+          "box": {
+            "x": 276.05,
+            "y": 215.57,
+            "w": 86.53,
+            "h": 21.02
+          }
+        },
+        {
+          "name": "dungeon-minimap",
+          "box": {
+            "x": 325.41,
+            "y": 242.69,
+            "w": 60.33,
+            "h": 16.27
+          }
+        },
+        {
+          "name": "encounter-hud",
+          "box": {
+            "x": 192.56,
+            "y": 216.79,
+            "w": 43.88,
+            "h": 14.32
+          }
+        },
+        {
+          "name": "dnf-exp-ribbon",
+          "box": {
+            "x": 0,
+            "y": 614.59,
+            "w": 390,
+            "h": 1.52
+          }
+        }
+      ],
+      "field": [],
+      "camera": {
+        "left": 0,
+        "top": 101,
+        "width": 1024,
+        "height": 576,
+        "zoom": 1.25
+      },
+      "heroFootCss": {
+        "x": 123.78,
+        "y": 452.94
+      },
+      "footInPlayableAperture": true,
+      "aux": [],
+      "core": [
+        {
+          "name": "移动摇杆，拖动或按方向键",
+          "cls": "v6-stick",
+          "x": 12,
+          "y": 685.41,
+          "w": 93.59,
+          "h": 93.59
+        },
+        {
+          "name": "跳跃",
+          "cls": "",
+          "x": 285.72,
+          "y": 686.72,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "闪避",
+          "cls": "",
+          "x": 334,
+          "y": 686.72,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "招架",
+          "cls": "",
+          "x": 285.72,
+          "y": 735,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "轻击 / 按住蓄力",
+          "cls": "v6-attack",
+          "x": 334,
+          "y": 735,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "壁门震击",
+          "cls": "hot-slot ",
+          "x": 36.03,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "刻光壁垒",
+          "cls": "hot-slot ",
+          "x": 89.73,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "擒敌砸盾",
+          "cls": "hot-slot ",
+          "x": 143.44,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "铁山崩撞",
+          "cls": "hot-slot ",
+          "x": 197.14,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "圣盾 · 永固山门",
+          "cls": "hot-slot ",
+          "x": 250.84,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "使用圣露瓶",
+          "cls": "flask-slot",
+          "x": 304.55,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        }
+      ],
+      "touchButtons": [
+        {
+          "name": "关闭横屏提示",
+          "cls": "",
+          "x": 112.83,
+          "y": 3,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "跳跃",
+          "cls": "",
+          "x": 285.72,
+          "y": 686.72,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "闪避",
+          "cls": "",
+          "x": 334,
+          "y": 686.72,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "招架",
+          "cls": "",
+          "x": 285.72,
+          "y": 735,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "轻击 / 按住蓄力",
+          "cls": "v6-attack",
+          "x": 334,
+          "y": 735,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "壁门震击",
+          "cls": "hot-slot ",
+          "x": 36.03,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "刻光壁垒",
+          "cls": "hot-slot ",
+          "x": 89.73,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "擒敌砸盾",
+          "cls": "hot-slot ",
+          "x": 143.44,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "铁山崩撞",
+          "cls": "hot-slot ",
+          "x": 197.14,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "圣盾 · 永固山门",
+          "cls": "hot-slot ",
+          "x": 250.84,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "使用圣露瓶",
+          "cls": "flask-slot",
+          "x": 304.55,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "展开副栏",
+          "cls": "v6-drawer-toggle",
+          "x": 159,
+          "y": 725,
+          "w": 72,
+          "h": 44
+        }
+      ],
+      "sticks": [
+        {
+          "name": "移动摇杆，拖动或按方向键",
+          "cls": "v6-stick",
+          "x": 12,
+          "y": 685.41,
+          "w": 93.59,
+          "h": 93.59
+        }
+      ],
+      "training": false,
+      "scene": "Dungeon",
+      "frameTime": 0.39999999999999997,
+      "player": {
+        "hp": 279,
+        "x": 176,
+        "y": 445,
+        "pose": "idle",
+        "action": null
+      },
+      "enemies": [
+        {
+          "uid": "vault-1/mob0",
+          "hp": 73
+        },
+        {
+          "uid": "vault-1/reserve0-0",
+          "hp": 50
+        },
+        {
+          "uid": "vault-1/reserve0-3",
+          "hp": 50
+        },
+        {
+          "uid": "vault-1/reserve0-1",
+          "hp": 57
+        },
+        {
+          "uid": "vault-1/reserve0-4",
+          "hp": 57
+        },
+        {
+          "uid": "vault-1/reserve0-6",
+          "hp": 57
+        },
+        {
+          "uid": "vault-1/mob1",
+          "hp": 93
+        },
+        {
+          "uid": "vault-1/mob2",
+          "hp": 66
+        },
+        {
+          "uid": "vault-1/reserve0-2",
+          "hp": 47
+        },
+        {
+          "uid": "vault-1/reserve0-5",
+          "hp": 47
+        }
+      ],
+      "saveKeys": [
+        "ashen_oath_v2_lastHero",
+        "ashen_oath_v2_hero_5"
+      ]
+    },
+    "active": {
+      "screen": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "coarse": true,
+      "stage": {
+        "x": 0,
+        "y": 211,
+        "w": 390,
+        "h": 405.11
+      },
+      "canvasRaw": {
+        "x": 0,
+        "y": 211,
+        "w": 720.19,
+        "h": 405.11
+      },
+      "clippedArena": {
+        "x": 0,
+        "y": 211,
+        "w": 390,
+        "h": 405.11
+      },
+      "arenaHeightPercent": 48,
+      "hudUnionPixels": 4020.68,
+      "effectiveViewportAreaPercent": 46.78,
+      "boxes": [
+        {
+          "name": "location-hud",
+          "box": {
+            "x": 276.05,
+            "y": 215.57,
+            "w": 86.53,
+            "h": 21.02
+          }
+        },
+        {
+          "name": "dungeon-minimap",
+          "box": {
+            "x": 325.41,
+            "y": 242.69,
+            "w": 60.33,
+            "h": 16.27
+          }
+        },
+        {
+          "name": "encounter-hud",
+          "box": {
+            "x": 192.56,
+            "y": 216.79,
+            "w": 43.88,
+            "h": 14.32
+          }
+        },
+        {
+          "name": "dnf-exp-ribbon",
+          "box": {
+            "x": 0,
+            "y": 614.59,
+            "w": 390,
+            "h": 1.52
+          }
+        }
+      ],
+      "field": [],
+      "camera": {
+        "left": 0,
+        "top": 101,
+        "width": 1024,
+        "height": 576,
+        "zoom": 1.25
+      },
+      "heroFootCss": {
+        "x": 127.53,
+        "y": 452.94
+      },
+      "footInPlayableAperture": true,
+      "aux": [],
+      "core": [
+        {
+          "name": "移动摇杆，拖动或按方向键",
+          "cls": "v6-stick",
+          "x": 12,
+          "y": 685.41,
+          "w": 93.59,
+          "h": 93.59
+        },
+        {
+          "name": "跳跃",
+          "cls": "",
+          "x": 285.72,
+          "y": 686.72,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "闪避",
+          "cls": "",
+          "x": 334,
+          "y": 686.72,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "招架",
+          "cls": "",
+          "x": 285.72,
+          "y": 735,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "轻击 / 按住蓄力",
+          "cls": "v6-attack",
+          "x": 334,
+          "y": 735.33,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "壁门震击",
+          "cls": "hot-slot ",
+          "x": 36.03,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "刻光壁垒",
+          "cls": "hot-slot ",
+          "x": 89.73,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "擒敌砸盾",
+          "cls": "hot-slot ",
+          "x": 143.44,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "铁山崩撞",
+          "cls": "hot-slot ",
+          "x": 197.14,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "圣盾 · 永固山门",
+          "cls": "hot-slot ",
+          "x": 250.84,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "使用圣露瓶",
+          "cls": "flask-slot",
+          "x": 304.55,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        }
+      ],
+      "touchButtons": [
+        {
+          "name": "关闭横屏提示",
+          "cls": "",
+          "x": 112.83,
+          "y": 3,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "跳跃",
+          "cls": "",
+          "x": 285.72,
+          "y": 686.72,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "闪避",
+          "cls": "",
+          "x": 334,
+          "y": 686.72,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "招架",
+          "cls": "",
+          "x": 285.72,
+          "y": 735,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "轻击 / 按住蓄力",
+          "cls": "v6-attack",
+          "x": 334,
+          "y": 735.33,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "壁门震击",
+          "cls": "hot-slot ",
+          "x": 36.03,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "刻光壁垒",
+          "cls": "hot-slot ",
+          "x": 89.73,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "擒敌砸盾",
+          "cls": "hot-slot ",
+          "x": 143.44,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "铁山崩撞",
+          "cls": "hot-slot ",
+          "x": 197.14,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "圣盾 · 永固山门",
+          "cls": "hot-slot ",
+          "x": 250.84,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "使用圣露瓶",
+          "cls": "flask-slot",
+          "x": 304.55,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "展开副栏",
+          "cls": "v6-drawer-toggle",
+          "x": 159,
+          "y": 725,
+          "w": 72,
+          "h": 44
+        }
+      ],
+      "sticks": [
+        {
+          "name": "移动摇杆，拖动或按方向键",
+          "cls": "v6-stick",
+          "x": 12,
+          "y": 685.41,
+          "w": 93.59,
+          "h": 93.59
+        }
+      ],
+      "training": false,
+      "scene": "Dungeon",
+      "frameTime": 0.5833333333333335,
+      "player": {
+        "hp": 279,
+        "x": 181.33333333333331,
+        "y": 445,
+        "pose": "attack",
+        "action": "guardian_normal_1"
+      },
+      "enemies": [
+        {
+          "uid": "vault-1/mob0",
+          "hp": 73
+        },
+        {
+          "uid": "vault-1/reserve0-0",
+          "hp": 50
+        },
+        {
+          "uid": "vault-1/reserve0-3",
+          "hp": 50
+        },
+        {
+          "uid": "vault-1/reserve0-1",
+          "hp": 57
+        },
+        {
+          "uid": "vault-1/reserve0-4",
+          "hp": 57
+        },
+        {
+          "uid": "vault-1/reserve0-6",
+          "hp": 57
+        },
+        {
+          "uid": "vault-1/mob1",
+          "hp": 93
+        },
+        {
+          "uid": "vault-1/mob2",
+          "hp": 66
+        },
+        {
+          "uid": "vault-1/reserve0-2",
+          "hp": 47
+        },
+        {
+          "uid": "vault-1/reserve0-5",
+          "hp": 47
+        }
+      ],
+      "saveKeys": [
+        "ashen_oath_v2_lastHero",
+        "ashen_oath_v2_hero_5"
+      ]
+    },
+    "interactions": {},
+    "errors": [],
+    "failed": [],
+    "outbound": []
+  },
+  {
+    "tag": "portrait",
+    "route": "training",
+    "title": [
+      "开始旅程 →",
+      "暮灯地窟快速刷宝",
+      "演武场七职业试玩"
+    ],
+    "titleChecks": {},
+    "initial": {
+      "screen": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "coarse": true,
+      "stage": {
+        "x": 0,
+        "y": 211,
+        "w": 390,
+        "h": 405.11
+      },
+      "canvasRaw": {
+        "x": -22.34,
+        "y": 211,
+        "w": 720.19,
+        "h": 405.11
+      },
+      "clippedArena": {
+        "x": 0,
+        "y": 211,
+        "w": 390,
+        "h": 405.11
+      },
+      "arenaHeightPercent": 48,
+      "hudUnionPixels": 0,
+      "effectiveViewportAreaPercent": 48,
+      "boxes": [],
+      "field": [],
+      "camera": {
+        "left": 0,
+        "top": 101,
+        "width": 1024,
+        "height": 576,
+        "zoom": 1.25
+      },
+      "heroFootCss": {
+        "x": 101.44,
+        "y": 452.94
+      },
+      "footInPlayableAperture": true,
+      "aux": [],
+      "core": [
+        {
+          "name": "移动摇杆，拖动或按方向键",
+          "cls": "v6-stick",
+          "x": 12,
+          "y": 685.41,
+          "w": 93.59,
+          "h": 93.59
+        },
+        {
+          "name": "跳跃",
+          "cls": "",
+          "x": 285.72,
+          "y": 686.72,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "闪避",
+          "cls": "",
+          "x": 334,
+          "y": 686.72,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "招架",
+          "cls": "",
+          "x": 285.72,
+          "y": 735,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "轻击 / 按住蓄力",
+          "cls": "v6-attack",
+          "x": 334,
+          "y": 735,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "壁门震击",
+          "cls": "hot-slot ",
+          "x": 36.03,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "刻光壁垒",
+          "cls": "hot-slot ",
+          "x": 89.73,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "铁壁攻城",
+          "cls": "hot-slot ",
+          "x": 143.44,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "盾根脉冲",
+          "cls": "hot-slot ",
+          "x": 197.14,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "圣盾 · 永固山门",
+          "cls": "hot-slot ",
+          "x": 250.84,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "使用圣露瓶",
+          "cls": "flask-slot",
+          "x": 304.55,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        }
+      ],
+      "touchButtons": [
+        {
+          "name": "关闭横屏提示",
+          "cls": "",
+          "x": 112.83,
+          "y": 3,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "跳跃",
+          "cls": "",
+          "x": 285.72,
+          "y": 686.72,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "闪避",
+          "cls": "",
+          "x": 334,
+          "y": 686.72,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "招架",
+          "cls": "",
+          "x": 285.72,
+          "y": 735,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "轻击 / 按住蓄力",
+          "cls": "v6-attack",
+          "x": 334,
+          "y": 735,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "壁门震击",
+          "cls": "hot-slot ",
+          "x": 36.03,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "刻光壁垒",
+          "cls": "hot-slot ",
+          "x": 89.73,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "铁壁攻城",
+          "cls": "hot-slot ",
+          "x": 143.44,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "盾根脉冲",
+          "cls": "hot-slot ",
+          "x": 197.14,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "圣盾 · 永固山门",
+          "cls": "hot-slot ",
+          "x": 250.84,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "使用圣露瓶",
+          "cls": "flask-slot",
+          "x": 304.55,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "展开副栏",
+          "cls": "v6-drawer-toggle",
+          "x": 159,
+          "y": 725,
+          "w": 72,
+          "h": 44
+        }
+      ],
+      "sticks": [
+        {
+          "name": "移动摇杆，拖动或按方向键",
+          "cls": "v6-stick",
+          "x": 12,
+          "y": 685.41,
+          "w": 93.59,
+          "h": 93.59
+        }
+      ],
+      "training": true,
+      "scene": "Training",
+      "frameTime": 0.41666666666666663,
+      "player": {
+        "hp": 279,
+        "x": 176,
+        "y": 445,
+        "pose": "idle",
+        "action": null
+      },
+      "enemies": [
+        {
+          "uid": "practice-front",
+          "hp": 100
+        },
+        {
+          "uid": "practice-rear",
+          "hp": 245
+        },
+        {
+          "uid": "practice-range",
+          "hp": 75
+        }
+      ],
+      "saveKeys": []
+    },
+    "active": {
+      "screen": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "coarse": true,
+      "stage": {
+        "x": 0,
+        "y": 211,
+        "w": 390,
+        "h": 405.11
+      },
+      "canvasRaw": {
+        "x": -24.86,
+        "y": 211,
+        "w": 720.19,
+        "h": 405.11
+      },
+      "clippedArena": {
+        "x": 0,
+        "y": 211,
+        "w": 390,
+        "h": 405.11
+      },
+      "arenaHeightPercent": 48,
+      "hudUnionPixels": 0,
+      "effectiveViewportAreaPercent": 48,
+      "boxes": [],
+      "field": [],
+      "camera": {
+        "left": 0,
+        "top": 101,
+        "width": 1024,
+        "height": 576,
+        "zoom": 1.25
+      },
+      "heroFootCss": {
+        "x": 101.42,
+        "y": 452.94
+      },
+      "footInPlayableAperture": true,
+      "aux": [],
+      "core": [
+        {
+          "name": "移动摇杆，拖动或按方向键",
+          "cls": "v6-stick",
+          "x": 12,
+          "y": 685.41,
+          "w": 93.59,
+          "h": 93.59
+        },
+        {
+          "name": "跳跃",
+          "cls": "",
+          "x": 285.72,
+          "y": 686.72,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "闪避",
+          "cls": "",
+          "x": 334,
+          "y": 686.72,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "招架",
+          "cls": "",
+          "x": 285.72,
+          "y": 735,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "轻击 / 按住蓄力",
+          "cls": "v6-attack",
+          "x": 334,
+          "y": 735.34,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "壁门震击",
+          "cls": "hot-slot ",
+          "x": 36.03,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "刻光壁垒",
+          "cls": "hot-slot ",
+          "x": 89.73,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "铁壁攻城",
+          "cls": "hot-slot ",
+          "x": 143.44,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "盾根脉冲",
+          "cls": "hot-slot ",
+          "x": 197.14,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "圣盾 · 永固山门",
+          "cls": "hot-slot ",
+          "x": 250.84,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "使用圣露瓶",
+          "cls": "flask-slot",
+          "x": 304.55,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        }
+      ],
+      "touchButtons": [
+        {
+          "name": "关闭横屏提示",
+          "cls": "",
+          "x": 112.83,
+          "y": 3,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "跳跃",
+          "cls": "",
+          "x": 285.72,
+          "y": 686.72,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "闪避",
+          "cls": "",
+          "x": 334,
+          "y": 686.72,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "招架",
+          "cls": "",
+          "x": 285.72,
+          "y": 735,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "轻击 / 按住蓄力",
+          "cls": "v6-attack",
+          "x": 334,
+          "y": 735.34,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "壁门震击",
+          "cls": "hot-slot ",
+          "x": 36.03,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "刻光壁垒",
+          "cls": "hot-slot ",
+          "x": 89.73,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "铁壁攻城",
+          "cls": "hot-slot ",
+          "x": 143.44,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "盾根脉冲",
+          "cls": "hot-slot ",
+          "x": 197.14,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "圣盾 · 永固山门",
+          "cls": "hot-slot ",
+          "x": 250.84,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "使用圣露瓶",
+          "cls": "flask-slot",
+          "x": 304.55,
+          "y": 792,
+          "w": 49.42,
+          "h": 49.42
+        },
+        {
+          "name": "展开副栏",
+          "cls": "v6-drawer-toggle",
+          "x": 159,
+          "y": 725,
+          "w": 72,
+          "h": 44
+        }
+      ],
+      "sticks": [
+        {
+          "name": "移动摇杆，拖动或按方向键",
+          "cls": "v6-stick",
+          "x": 12,
+          "y": 685.41,
+          "w": 93.59,
+          "h": 93.59
+        }
+      ],
+      "training": true,
+      "scene": "Training",
+      "frameTime": 0.6000000000000002,
+      "player": {
+        "hp": 279,
+        "x": 179.55555555555557,
+        "y": 445,
+        "pose": "attack",
+        "action": "guardian_normal_1"
+      },
+      "enemies": [
+        {
+          "uid": "practice-front",
+          "hp": 100
+        },
+        {
+          "uid": "practice-rear",
+          "hp": 245
+        },
+        {
+          "uid": "practice-range",
+          "hp": 75
+        }
+      ],
+      "saveKeys": []
+    },
+    "interactions": {
+      "landscapeTipShown": true,
+      "landscapeTipDismissed": true,
+      "drawerHiddenBefore": true,
+      "drawerExpanded": true,
+      "drawerNames": [
+        "锁关锁关起手",
+        "逆击圣壁逆击圣壁铁壁守卫",
+        "轮壁飞盾轮壁飞盾铁壁守卫",
+        "天垒落印天垒落印铁壁守卫",
+        "回城门回城门专属技",
+        "招式手册",
+        "暂停"
+      ],
+      "drawerClosed": true,
+      "touchDrag": {
+        "start": {
+          "x": 196.00000000000003,
+          "y": 445,
+          "t": 0.9166666666666679
+        },
+        "end": {
+          "x": 302.7779999999998,
+          "y": 445,
+          "t": 1.566666666666666
+        },
+        "deltaX": 106.78,
+        "released": true
+      }
+    },
+    "errors": [],
+    "failed": [],
+    "outbound": []
+  }
+]

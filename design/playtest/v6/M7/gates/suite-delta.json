@@ -1,0 +1,403 @@
+{
+  "scope": "npm test default; all v2–v6, identical configured discovery, original case name + file + duplicate ordinal. No skips added. Nonzero full-suite status remains visible.",
+  "rawRemovedByExactName": [
+    {
+      "file": "tests/v4/links.test.ts",
+      "title": "two pieces are passive, four-piece fire burns once and reliquary breaks more poise on the marked victim",
+      "instance": 1
+    },
+    {
+      "file": "tests/v4/links.test.ts",
+      "title": "alternating star shots refund a running skill, never the awakening cooldown",
+      "instance": 1
+    },
+    {
+      "file": "tests/v4/links.test.ts",
+      "title": "a counter after a real parry raises a short vigil ward that expires",
+      "instance": 1
+    },
+    {
+      "file": "tests/v4/links.test.ts",
+      "title": "an advancing normal after a dodge refunds stamina on the first enemy only",
+      "instance": 1
+    },
+    {
+      "file": "tests/v4/links.test.ts",
+      "title": "a back hit primes a separate heavy strike rather than multiplying its own damage",
+      "instance": 1
+    }
+  ],
+  "rawAddedByExactName": [
+    {
+      "file": "tests/v4/links.test.ts",
+      "title": "two pieces are passive; a real charged release creates a three-second fire trail and a broken elite pays reliquary exactly once",
+      "instance": 1
+    },
+    {
+      "file": "tests/v4/links.test.ts",
+      "title": "an actual paired star reaction sends one matching arrow and removes 0.6 seconds from each skill including awakening, not dodge",
+      "instance": 1
+    },
+    {
+      "file": "tests/v4/links.test.ts",
+      "title": "actual parries at 0, 1 and over 3 seconds release two vigil waves, covering each nearby foe once without creating a ward",
+      "instance": 1
+    },
+    {
+      "file": "tests/v4/links.test.ts",
+      "title": "a perfect dodge leaves a stationary wind echo that pays twelve stamina only once at its 1.2-second explosion",
+      "instance": 1
+    },
+    {
+      "file": "tests/v4/links.test.ts",
+      "title": "a naturally earned blood moon echoes a later paid skill at 25% after the hit, never by priming an ordinary back attack",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-commercial-gear-ledger.test.ts",
+      "title": "M6 swordsman merchant and imported-vault receipts keep paid power for swordsman after cold read/export/import",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-commercial-gear-ledger.test.ts",
+      "title": "M6 swordsman merchant and imported-vault receipts keep paid power for mage after cold read/export/import",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-commercial-gear-ledger.test.ts",
+      "title": "M6 swordsman merchant and imported-vault receipts keep paid power for paladin after cold read/export/import",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-commercial-gear-ledger.test.ts",
+      "title": "M6 swordsman merchant and imported-vault receipts keep paid power for assassin after cold read/export/import",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-commercial-gear-ledger.test.ts",
+      "title": "M6 swordsman merchant and imported-vault receipts keep paid power for guardian after cold read/export/import",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-commercial-gear-ledger.test.ts",
+      "title": "M6 swordsman merchant and imported-vault receipts keep paid power for priest after cold read/export/import",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-commercial-gear-ledger.test.ts",
+      "title": "M6 swordsman merchant and imported-vault receipts keep paid power for elementalist after cold read/export/import",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-commercial-gear-ledger.test.ts",
+      "title": "M6 mage merchant and imported-vault receipts keep paid power for swordsman after cold read/export/import",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-commercial-gear-ledger.test.ts",
+      "title": "M6 mage merchant and imported-vault receipts keep paid power for mage after cold read/export/import",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-commercial-gear-ledger.test.ts",
+      "title": "M6 mage merchant and imported-vault receipts keep paid power for paladin after cold read/export/import",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-commercial-gear-ledger.test.ts",
+      "title": "M6 mage merchant and imported-vault receipts keep paid power for assassin after cold read/export/import",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-commercial-gear-ledger.test.ts",
+      "title": "M6 mage merchant and imported-vault receipts keep paid power for guardian after cold read/export/import",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-commercial-gear-ledger.test.ts",
+      "title": "M6 mage merchant and imported-vault receipts keep paid power for priest after cold read/export/import",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-commercial-gear-ledger.test.ts",
+      "title": "M6 mage merchant and imported-vault receipts keep paid power for elementalist after cold read/export/import",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-commercial-gear-ledger.test.ts",
+      "title": "merging a raw old vault into a real old campaign transfers exactly seven earned relics, never two starter wardrobes or a second wallet",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-commercial-gear-ledger.test.ts",
+      "title": "one smith purchase, one temper and one paid reroll alter the exact signed item without replacing its signature, charging twice or touching other gear",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-equipment-workbench.test.ts",
+      "title": "gear opens the same real five slots, original signatures and supplies; reading and filtering never writes",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-equipment-workbench.test.ts",
+      "title": "inventory opens the same real five slots, original signatures and supplies; reading and filtering never writes",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-equipment-workbench.test.ts",
+      "title": "clicking equip, enhance and reroll costs exactly once and the same signed piece survives a cold restart",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-equipment-workbench.test.ts",
+      "title": "hearth displays four-piece signature only as equipped at four, and reverts to numeric two-piece when one slot is removed",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-equipment-workbench.test.ts",
+      "title": "vigil displays four-piece signature only as equipped at four, and reverts to numeric two-piece when one slot is removed",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-equipment-workbench.test.ts",
+      "title": "gale displays four-piece signature only as equipped at four, and reverts to numeric two-piece when one slot is removed",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-equipment-workbench.test.ts",
+      "title": "reliquary displays four-piece signature only as equipped at four, and reverts to numeric two-piece when one slot is removed",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-equipment-workbench.test.ts",
+      "title": "astral displays four-piece signature only as equipped at four, and reverts to numeric two-piece when one slot is removed",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-equipment-workbench.test.ts",
+      "title": "breaker displays four-piece signature only as equipped at four, and reverts to numeric two-piece when one slot is removed",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-equipment-workbench.test.ts",
+      "title": "an active expedition can identify the same signed item but cannot move or pay to temper it",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-equipment-workbench.test.ts",
+      "title": "the real smith sells one signed weapon, the same live item opens from its receipt, and a second checkout is unavailable",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-equipment-workbench.test.ts",
+      "title": "a fresh journey shows five slots with base weapon and coat, not three invented gold starter rewards",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-equipment-workbench.test.ts",
+      "title": "renders the exact paid family strength on cold read, while generic loot of the very same family keeps its standard text",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-four-piece-boundaries.test.ts",
+      "title": "counts fifteen crits in the same still-live combo, not 15 ordinary hits, and never lets its own echo carry the critical chain",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-four-piece-boundaries.test.ts",
+      "title": "a fully absorbed small hit never rings; overflow requires real remaining HP damage, has same ICD as actual parry and cannot be caused by DOT",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-four-piece-boundaries.test.ts",
+      "title": "four → five keeps unspent wind; removing the fourth item cancels its remaining damage/refund; re-equipping cannot mint a new old evasion",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-four-piece-boundaries.test.ts",
+      "title": "only a committed real charged release or final stage leaves fire, and it cannot build on enemies with active immunity",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-four-piece-boundaries.test.ts",
+      "title": "delayed echo is paid in actual final contact damage, not listed gear power, preserves target immunity even if the original hit succeeded",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-four-piece-boundaries.test.ts",
+      "title": "six sober cues remain locally distinguishable even with all effects off; after removal unrelated fields and enemy warnings are untouched",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-four-piece-boundaries.test.ts",
+      "title": "a delayed quarter uses the original actual damage once even if the target has a 40% mitigation tether",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-resonance-reload.test.ts",
+      "title": "already earned four-piece work a real charged trail resumes from pulse two across two cold encounter restores and never repeats the initial award",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-resonance-reload.test.ts",
+      "title": "already earned four-piece work a half-lived dodge echo pays once after a cold restore; a second load after expiry yields neither hit nor stamina",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-resonance-reload.test.ts",
+      "title": "already earned four-piece work fourteen actual critical contacts cannot echo; the fifteenth in the same combo enables one delayed hit per swing and an expired combo starts at zero",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-resonance-reload.test.ts",
+      "title": "already earned four-piece work a real ally shield that covers all damage never releases a bell wave; only a later contact that actually overflows can do it",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-resonance-reload.test.ts",
+      "title": "already earned four-piece work a loadout below four pieces or a corrupt off-map origin cannot smuggle a saved refund into the encounter",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-resonance-reload.test.ts",
+      "title": "a public M6 loot-roller wardrobe worn in town produces a genuine AI parry in a main-story room, survives pause and an ashen_oath_v2 relaunch without a second payout",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-story-relics.test.ts",
+      "title": "FR-M7.1: the same five equipped IDs govern commerce, save data and actual combat all named originals have one distinct signature entry and one immutable real effect; initial basic clothes and blades never mint free legendaries",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-story-relics.test.ts",
+      "title": "FR-M7.1: the same five equipped IDs govern commerce, save data and actual combat converts v1 level/stock/forging once, preserves both base-class weapons; no original is credited again after removal and reload",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-story-relics.test.ts",
+      "title": "FR-M7.1: the same five equipped IDs govern commerce, save data and actual combat full legacy warehouse plus signed catalogue including a pre-existing id collision is lossless; one free regular space still accepts loot",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-story-relics.test.ts",
+      "title": "FR-M7.1: the same five equipped IDs govern commerce, save data and actual combat old saved outfits retain both v2 ledgers on each body; empty v2 preset slots resolve to real signed pieces, then new presets can leave them genuinely empty",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-story-relics.test.ts",
+      "title": "FR-M7.1: the same five equipped IDs govern commerce, save data and actual combat the legacy dual-worn flat lives on one physical relic: removal, crafting, selection and rejected duplicate purchases never collect it twice",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-story-relics.test.ts",
+      "title": "FR-M7.1: the same five equipped IDs govern commerce, save data and actual combat paid pity carries across a read but a guaranteed enhancement consumes it and cannot guarantee the next level again",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-story-relics.test.ts",
+      "title": "FR-M7.1: the same five equipped IDs govern commerce, save data and actual combat vault union keeps main identity and higher paid level, copies a missing affix and never loans old combined body stats to the other campaign",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-story-relics.test.ts",
+      "title": "FR-M7.1: the same five equipped IDs govern commerce, save data and actual combat only the active body supplies a signed family and the highest same-family magnitude wins; ordinary legendaries keep their old floor",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-story-relics.test.ts",
+      "title": "FR-M7.1: the same five equipped IDs govern commerce, save data and actual combat smith Bell blade cancels 1.5 s of a real current non-awakening cooldown on an enemy windup; ordinary J against idle gets no credit",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-story-relics.test.ts",
+      "title": "FR-M7.1: the same five equipped IDs govern commerce, save data and actual combat original smith-purchased Dawn directly boosts a real bound heavy hit by 34%, not a tap or generic 26%; unequipping revokes the signature",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-visible-combo-across-doors.test.ts",
+      "title": "counts real criticals in one combo from bossrush to next room and through a full save reload, with no old floor attacks",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-visible-combo-across-doors.test.ts",
+      "title": "counts real criticals in one combo from dungeon to next room and through a full save reload, with no old floor attacks",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m7-visible-combo-across-doors.test.ts",
+      "title": "counts real criticals in one combo from endless to next room and through a full save reload, with no old floor attacks",
+      "instance": 1
+    }
+  ],
+  "explicitSpecTitleMigrations": [
+    {
+      "file": "tests/v4/links.test.ts",
+      "oldName": "two pieces are passive, four-piece fire burns once and reliquary breaks more poise on the marked victim",
+      "newName": "two pieces are passive; a real charged release creates a three-second fire trail and a broken elite pays reliquary exactly once",
+      "reason": "FR-M7.2(1,4): the one-time torch and marked-victim relic now pay six damaging fire ticks with real break efficiency, and an elite/boss break immediately resets the shortest non-ultimate spell and heals 10%.",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "tests/v4/links.test.ts",
+      "oldName": "alternating star shots refund a running skill, never the awakening cooldown",
+      "newName": "an actual paired star reaction sends one matching arrow and removes 0.6 seconds from each skill including awakening, not dodge",
+      "reason": "FR-M7.2(5): a real elemental reaction fires a matching bolt and removes 0.6 s from every active-skill timer; awakening is a skill and the dodge timer is not.",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "tests/v4/links.test.ts",
+      "oldName": "a counter after a real parry raises a short vigil ward that expires",
+      "newName": "actual parries at 0, 1 and over 3 seconds release two vigil waves, covering each nearby foe once without creating a ward",
+      "reason": "FR-M7.2(2): a successful parry or shield overflow pays a real bell shockwave once per 3 s; the obsolete self-refreshing guard no longer exists.",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "tests/v4/links.test.ts",
+      "oldName": "an advancing normal after a dodge refunds stamina on the first enemy only",
+      "newName": "a perfect dodge leaves a stationary wind echo that pays twelve stamina only once at its 1.2-second explosion",
+      "reason": "FR-M7.2(3): shift alone never pays; a verified incoming strike dodged at the real window schedules one stationary 1.2 s echo with 12 stamina.",
+      "before": "passed",
+      "after": "passed"
+    },
+    {
+      "file": "tests/v4/links.test.ts",
+      "oldName": "a back hit primes a separate heavy strike rather than multiplying its own damage",
+      "newName": "a naturally earned blood moon echoes a later paid skill at 25% after the hit, never by priming an ordinary back attack",
+      "reason": "FR-M7.2(6): an ordinary back hit does not prime the player. Blood Moon or a 15-critical chain creates a counted delayed 25% copy of the qualifying direct action, never recursive.",
+      "before": "passed",
+      "after": "passed"
+    }
+  ],
+  "baselineCommit": "04aff415159f268f750bf1aa7319176dcaf9958f",
+  "candidateParent": "3ed1386be3653e31a51bd2303f7b440643325c01",
+  "command": "npm test -- --maxWorkers=1 --reporter=json",
+  "baselineExit": 1,
+  "candidateExit": 1,
+  "baseline": {
+    "total": 2678,
+    "passed": 2098,
+    "failed": 575,
+    "skipped": 5,
+    "files": 445,
+    "failedFiles": 176
+  },
+  "workingTree": {
+    "total": 2733,
+    "passed": 2153,
+    "failed": 575,
+    "skipped": 5,
+    "files": 451,
+    "failedFiles": 176
+  },
+  "previousPassingRegressions": [],
+  "newlyIntroducedFailingCases": [],
+  "removedCases": [],
+  "newlySkipped": [],
+  "fixedTests": [],
+  "remainingFailedCasesByVersion": {
+    "v2": 575
+  }
+}

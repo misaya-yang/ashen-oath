@@ -1,0 +1,1541 @@
+{
+ "variant": "after",
+ "mode": "paid",
+ "id": "bell_blade",
+ "viewport": "desktop",
+ "fixture": "independent/legacy/paid-guardian.json",
+ "focusId": "bell_blade",
+ "focusName": "告解银刃",
+ "slug": "after-paid-bell_blade-desktop",
+ "raw": "3803ea338494d3a8899d1e45b501310db4697b2419891724d74583b7ef55596f",
+ "origin": "http://127.0.0.1:8101",
+ "expected": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071",
+ "served": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071",
+ "checks": [],
+ "errors": [],
+ "external": [],
+ "net": [],
+ "images": [
+  {
+   "label": "inventory-entry",
+   "file": "after-paid-bell_blade-desktop--inventory-entry.jpg",
+   "sha": "c023aa99a65116cc5d7fff9b30907b438a624f833d9935e8f7c70b6ecb083571",
+   "frameOrElement": {
+    "view": [
+     1280,
+     720
+    ],
+    "doc": [
+     1280,
+     720
+    ],
+    "modal": [
+     1,
+     61,
+     1278,
+     658
+    ],
+    "panel": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "scroll": [
+     0,
+     1301,
+     1278,
+     658
+    ]
+   }
+  },
+  {
+   "label": "signed-details",
+   "file": "after-paid-bell_blade-desktop--signed-details.jpg",
+   "sha": "e47873b6d53cd074308fcd8429bca5039493b344bdf914b00cb62b413f4d7c6e",
+   "frameOrElement": {
+    "id": "story:bell_blade",
+    "h": "告解银刃评分 272",
+    "legend": {
+     "id": "bell_verdict",
+     "name": "固定传奇 · 银刃叩钟",
+     "text": "固定传奇 · 银刃叩钟\n\n破招时，剩余冷却最长的非觉醒主动技缩短 1.5 秒。\n\n同类金效取最高值，不相加；洗练不改变署名与传奇。",
+     "color": "rgb(255, 224, 155)",
+     "rect": [
+      572.3,
+      237.59,
+      638.7,
+      79.69
+     ],
+     "centerReceives": true
+    },
+    "region": {
+     "rect": [
+      559.3,
+      61,
+      664.7,
+      1031.36
+     ],
+     "centerReceives": true
+    },
+    "compare": "攻击 -30.9 · 生命上限 -19 · 移速 -8 · 架势伤害 -18.4 个百分点 · 冷却缩减 -2.4 个百分点",
+    "actions": [
+     {
+      "text": "装备",
+      "enabled": true,
+      "rect": [
+       572.3,
+       351.28,
+       46,
+       34
+      ],
+      "centerReceives": true
+     },
+     {
+      "text": "强化至 +1",
+      "enabled": true,
+      "rect": [
+       623.3,
+       351.28,
+       79.44,
+       34
+      ],
+      "centerReceives": true
+     },
+     {
+      "text": "洗练词条 (4 铭尘)",
+      "enabled": true,
+      "rect": [
+       707.73,
+       351.28,
+       123.14,
+       34
+      ],
+      "centerReceives": true
+     }
+    ]
+   }
+  },
+  {
+   "label": "forged-and-rerolled",
+   "file": "after-paid-bell_blade-desktop--forged-and-rerolled.jpg",
+   "sha": "92c967fb0532df728cc469d2a9b1c55a98e483799cff79da2d622d6b6acf81f2",
+   "frameOrElement": {
+    "equipped": {
+     "weapon": "story:bell_blade",
+     "charm": "[\"run-9\",\"chief/chief\"]",
+     "coat": "[\"run-10\",\"chief/chief\"]",
+     "boots": "[\"run-11\",\"chief/chief\"]",
+     "greaves": "[\"run-12\",\"chief/chief\"]"
+    },
+    "oldSlots": {
+     "weapon": "[\"run-7\",\"chief/chief\"]",
+     "charm": "[\"run-9\",\"chief/chief\"]",
+     "coat": "[\"run-10\",\"chief/chief\"]",
+     "boots": "[\"run-11\",\"chief/chief\"]",
+     "greaves": "[\"run-12\",\"chief/chief\"]"
+    },
+    "materialsBefore": {
+     "iron": 32,
+     "dust": 14,
+     "cores": 6
+    },
+    "gearBefore": {
+     "id": "story:bell_blade",
+     "storyId": "bell_blade",
+     "slot": "weapon",
+     "rarity": "epic",
+     "setId": "vigil",
+     "uniqueEffectId": "bell_verdict",
+     "roll": 0.5,
+     "level": 0
+    },
+    "gearEnhanced": {
+     "id": "story:bell_blade",
+     "storyId": "bell_blade",
+     "slot": "weapon",
+     "rarity": "epic",
+     "setId": "vigil",
+     "uniqueEffectId": "bell_verdict",
+     "roll": 0.5,
+     "level": 1
+    },
+    "materialsEnhanced": {
+     "iron": 30,
+     "dust": 14,
+     "cores": 6
+    },
+    "gearRerolled": {
+     "id": "story:bell_blade",
+     "storyId": "bell_blade",
+     "slot": "weapon",
+     "rarity": "epic",
+     "setId": "vigil",
+     "uniqueEffectId": "bell_verdict",
+     "roll": 0.5,
+     "level": 1,
+     "affixes": {
+      "attackPct": 2.9,
+      "elemDmgPct": 7.3,
+      "staminaRegenPct": 8.7
+     }
+    },
+    "materialsRerolled": {
+     "iron": 30,
+     "dust": 10,
+     "cores": 6
+    },
+    "legendAfter": {
+     "id": "bell_verdict",
+     "name": "固定传奇 · 银刃叩钟",
+     "text": "固定传奇 · 银刃叩钟\n\n破招时，剩余冷却最长的非觉醒主动技缩短 1.5 秒。\n\n同类金效取最高值，不相加；洗练不改变署名与传奇。",
+     "color": "rgb(255, 224, 155)",
+     "rect": [
+      572.3,
+      301.98,
+      638.7,
+      79.69
+     ],
+     "centerReceives": true
+    }
+   }
+  }
+ ],
+ "entry": {
+  "f": null,
+  "sets": {
+   "astral": 5
+  },
+  "settings": {
+   "reducedShake": false,
+   "reducedFlash": true,
+   "effects": true,
+   "muted": false
+  },
+  "stage": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "canvas": [
+   0,
+   0,
+   1280,
+   720
+  ]
+ },
+ "renderer": {
+  "phaser": "4.2.1",
+  "type": 2,
+  "webgl": true,
+  "maxTextureSize": 8192,
+  "maxTextures": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "property": {
+  "pre": {
+   "items": [
+    {
+     "id": "[\"run-10\",\"chief/chief\"]",
+     "slot": "coat",
+     "rarity": "epic",
+     "roll": 0.9441790322307497,
+     "level": 0,
+     "setId": "astral",
+     "locked": true,
+     "affixes": {
+      "maxHp": 21.6,
+      "defensePct": 3.2,
+      "manaRegenPct": 15.5
+     },
+     "legacyStory": {
+      "swordsman": "sunlight_coat",
+      "mage": "sunlight_coat"
+     }
+    },
+    {
+     "id": "[\"run-11\",\"chief/chief\"]",
+     "slot": "boots",
+     "rarity": "rare",
+     "roll": 0.006553407991304994,
+     "level": 0,
+     "setId": "astral",
+     "affixes": {
+      "defensePct": 2.5,
+      "poisePct": 7.7
+     }
+    },
+    {
+     "id": "[\"run-12\",\"chief/chief\"]",
+     "slot": "greaves",
+     "rarity": "epic",
+     "roll": 0.3239037517923862,
+     "level": 0,
+     "setId": "astral",
+     "affixes": {
+      "critDmgPct": 7.3,
+      "cdrPct": 3.2,
+      "manaRegenPct": 12.9
+     }
+    },
+    {
+     "id": "[\"run-7\",\"chief/chief\"]",
+     "slot": "weapon",
+     "rarity": "epic",
+     "roll": 0.7375182474497706,
+     "level": 1,
+     "setId": "astral",
+     "form": "storm",
+     "affixes": {
+      "maxHp": 20.6,
+      "poisePct": 7,
+      "maxMana": 14.6
+     },
+     "legacyStory": {
+      "swordsman": "dawn_greatsword",
+      "mage": "tide_astrolabe"
+     }
+    },
+    {
+     "id": "[\"run-8\",\"chief/chief\"]",
+     "slot": "coat",
+     "rarity": "rare",
+     "roll": 0.26451850635930896,
+     "level": 0,
+     "setId": "astral",
+     "affixes": {
+      "critPct": 2.9,
+      "maxMana": 19.8
+     }
+    },
+    {
+     "id": "[\"run-9\",\"chief/chief\"]",
+     "slot": "charm",
+     "rarity": "epic",
+     "roll": 0.5971781320404261,
+     "level": 1,
+     "setId": "astral",
+     "uniqueEffectId": "oath_eternal",
+     "affixes": {
+      "attackPct": 3.4,
+      "speedPct": 5.8,
+      "poisePct": 10.3
+     },
+     "legacyStory": {
+      "swordsman": "moon_pendant",
+      "mage": "moon_pendant"
+     }
+    },
+    {
+     "id": "story:bell_blade",
+     "storyId": "bell_blade",
+     "slot": "weapon",
+     "rarity": "epic",
+     "setId": "vigil",
+     "uniqueEffectId": "bell_verdict",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:bell_rod",
+     "storyId": "bell_rod",
+     "slot": "weapon",
+     "rarity": "epic",
+     "setId": "vigil",
+     "uniqueEffectId": "bell_verdict",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:camp_clasp",
+     "storyId": "camp_clasp",
+     "slot": "charm",
+     "rarity": "epic",
+     "setId": "hearth",
+     "uniqueEffectId": "ember_chain",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:dawn_greatsword",
+     "storyId": "dawn_greatsword",
+     "slot": "weapon",
+     "rarity": "epic",
+     "setId": "breaker",
+     "uniqueEffectId": "dawn_draw",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:ebb_mesh",
+     "storyId": "ebb_mesh",
+     "slot": "coat",
+     "rarity": "epic",
+     "setId": "astral",
+     "uniqueEffectId": "frost_echo",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:empty_crown",
+     "storyId": "empty_crown",
+     "slot": "charm",
+     "rarity": "epic",
+     "setId": "breaker",
+     "uniqueEffectId": "executioner_seal",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:foundry_coat",
+     "storyId": "foundry_coat",
+     "slot": "coat",
+     "rarity": "epic",
+     "setId": "breaker",
+     "uniqueEffectId": "titan_grip",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:moon_pendant",
+     "storyId": "moon_pendant",
+     "slot": "charm",
+     "rarity": "epic",
+     "setId": "astral",
+     "uniqueEffectId": "frost_echo",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:southbound_ribbon",
+     "storyId": "southbound_ribbon",
+     "slot": "charm",
+     "rarity": "epic",
+     "setId": "gale",
+     "uniqueEffectId": "shadow_step",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:sunlight_coat",
+     "storyId": "sunlight_coat",
+     "slot": "coat",
+     "rarity": "epic",
+     "setId": "hearth",
+     "uniqueEffectId": "ember_chain",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:tide_astrolabe",
+     "storyId": "tide_astrolabe",
+     "slot": "weapon",
+     "rarity": "epic",
+     "setId": "astral",
+     "uniqueEffectId": "frost_echo",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:tongue_wrap",
+     "storyId": "tongue_wrap",
+     "slot": "charm",
+     "rarity": "epic",
+     "setId": "vigil",
+     "uniqueEffectId": "bell_verdict",
+     "roll": 0.5,
+     "level": 0
+    }
+   ],
+   "materials": {
+    "iron": 32,
+    "dust": 14,
+    "cores": 6
+   },
+   "slots": {
+    "weapon": "[\"run-7\",\"chief/chief\"]",
+    "charm": "[\"run-9\",\"chief/chief\"]",
+    "coat": "[\"run-10\",\"chief/chief\"]",
+    "boots": "[\"run-11\",\"chief/chief\"]",
+    "greaves": "[\"run-12\",\"chief/chief\"]"
+   },
+   "oath": {
+    "id": "[\"run-9\",\"chief/chief\"]",
+    "kind": "siphon"
+   },
+   "pages": {
+    "I": {
+     "equipped": {
+      "weapon": "[\"run-7\",\"chief/chief\"]",
+      "coat": "[\"run-10\",\"chief/chief\"]",
+      "greaves": "[\"run-12\",\"chief/chief\"]",
+      "boots": "[\"run-11\",\"chief/chief\"]",
+      "charm": "[\"run-9\",\"chief/chief\"]"
+     },
+     "oath": {
+      "id": "[\"run-9\",\"chief/chief\"]",
+      "kind": "siphon"
+     }
+    },
+    "II": {
+     "equipped": {
+      "weapon": "[\"run-7\",\"chief/chief\"]",
+      "coat": "[\"run-10\",\"chief/chief\"]",
+      "boots": "[\"run-11\",\"chief/chief\"]",
+      "charm": "[\"run-9\",\"chief/chief\"]"
+     },
+     "oath": {
+      "id": "[\"run-9\",\"chief/chief\"]",
+      "kind": "siphon"
+     }
+    }
+   },
+   "coins": 26812,
+   "inventory": {
+    "pilgrim_sword": 1,
+    "pilgrim_staff": 1,
+    "pilgrim_coat": 1,
+    "soot_token": 3,
+    "camp_clasp": 1,
+    "rootseal": 1,
+    "bell_chip": 4,
+    "tongue_wrap": 1,
+    "bellseal": 1,
+    "salt_bead": 4,
+    "ebb_mesh": 1,
+    "tideseal": 1,
+    "bone_pin": 4,
+    "southbound_ribbon": 1,
+    "boneseal": 1,
+    "sun_rivet": 4,
+    "foundry_coat": 1,
+    "sunseal": 1,
+    "black_foil": 10,
+    "empty_crown": 1,
+    "brokenring": 1,
+    "bell_blade": 1,
+    "dawn_greatsword": 1,
+    "bell_rod": 1,
+    "tide_astrolabe": 1,
+    "sunlight_coat": 1,
+    "moon_pendant": 1
+   },
+   "forge": {
+    "weapon": 5,
+    "armor": 5,
+    "flask": 0
+   }
+  },
+  "oldItemCount": 6,
+  "existingFieldsRetained": true,
+  "existingSlotsRetained": true
+ },
+ "opening": {
+  "panel": "inventory",
+  "unified": true,
+  "visible": true,
+  "layout": {
+   "view": [
+    1280,
+    720
+   ],
+   "doc": [
+    1280,
+    720
+   ],
+   "modal": [
+    1,
+    61,
+    1278,
+    658
+   ],
+   "panel": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "scroll": [
+    0,
+    1301,
+    1278,
+    658
+   ]
+  },
+  "slots": [
+   {
+    "id": "weapon",
+    "text": "武器 +1\n星律 · 疾风城门塔盾\n5",
+    "aria": "武器 · 星律 · 疾风城门塔盾，5 件，只看武器",
+    "rect": [
+     56,
+     211,
+     227.19,
+     55
+    ],
+    "centerReceives": true
+   },
+   {
+    "id": "coat",
+    "text": "上衣\n星律 · 护心甲\n5",
+    "aria": "上衣 · 星律 · 护心甲，5 件，只看上衣",
+    "rect": [
+     291.19,
+     211,
+     227.2,
+     55
+    ],
+    "centerReceives": true
+   },
+   {
+    "id": "greaves",
+    "text": "护腿\n星律 · 缚铁胫甲\n1",
+    "aria": "护腿 · 星律 · 缚铁胫甲，1 件，只看护腿",
+    "rect": [
+     526.39,
+     211,
+     227.2,
+     55
+    ],
+    "centerReceives": true
+   },
+   {
+    "id": "boots",
+    "text": "战靴\n星律 · 铆皮战靴\n1",
+    "aria": "战靴 · 星律 · 铆皮战靴，1 件，只看战靴",
+    "rect": [
+     761.59,
+     211,
+     227.2,
+     55
+    ],
+    "centerReceives": true
+   },
+   {
+    "id": "charm",
+    "text": "护符 +1\n星律 · 封火坠\n6",
+    "aria": "护符 · 星律 · 封火坠，6 件，只看护符",
+    "rect": [
+     996.8,
+     211,
+     227.19,
+     55
+    ],
+    "centerReceives": true
+   }
+  ],
+  "sources": [
+   [
+    "all",
+    "true",
+    {
+     "rect": [
+      69,
+      354,
+      152.42,
+      36
+     ],
+     "centerReceives": true
+    }
+   ],
+   [
+    "signed",
+    "false",
+    {
+     "rect": [
+      225.42,
+      354,
+      152.44,
+      36
+     ],
+     "centerReceives": true
+    }
+   ],
+   [
+    "loot",
+    "false",
+    {
+     "rect": [
+      381.86,
+      354,
+      152.44,
+      36
+     ],
+     "centerReceives": true
+    }
+   ]
+  ],
+  "rows": [
+   [
+    "[\"run-7\",\"chief/chief\"]",
+    null,
+    "星律 · 疾风城门塔盾 +1\n已装备"
+   ],
+   [
+    "[\"run-9\",\"chief/chief\"]",
+    null,
+    "星律 · 封火坠 +1\n已装备"
+   ],
+   [
+    "[\"run-10\",\"chief/chief\"]",
+    null,
+    "🔒 星律 · 护心甲\n已装备"
+   ],
+   [
+    "[\"run-12\",\"chief/chief\"]",
+    null,
+    "星律 · 缚铁胫甲\n已装备"
+   ],
+   [
+    "story:camp_clasp",
+    "camp_clasp",
+    "署名守灯铜环"
+   ],
+   [
+    "story:tongue_wrap",
+    "tongue_wrap",
+    "署名铜舌护腕"
+   ],
+   [
+    "story:ebb_mesh",
+    "ebb_mesh",
+    "署名退潮软甲"
+   ],
+   [
+    "story:southbound_ribbon",
+    "southbound_ribbon",
+    "署名南归绶带"
+   ],
+   [
+    "story:foundry_coat",
+    "foundry_coat",
+    "署名炉脊肩甲"
+   ],
+   [
+    "story:empty_crown",
+    "empty_crown",
+    "署名无冠环扣"
+   ],
+   [
+    "story:bell_blade",
+    "bell_blade",
+    "署名告解银刃"
+   ],
+   [
+    "story:dawn_greatsword",
+    "dawn_greatsword",
+    "署名拂晓"
+   ],
+   [
+    "story:bell_rod",
+    "bell_rod",
+    "署名鸣银杖"
+   ],
+   [
+    "story:tide_astrolabe",
+    "tide_astrolabe",
+    "署名测潮星盘"
+   ],
+   [
+    "story:sunlight_coat",
+    "sunlight_coat",
+    "署名余日披风"
+   ],
+   [
+    "story:moon_pendant",
+    "moon_pendant",
+    "署名记名月坠"
+   ],
+   [
+    "[\"run-8\",\"chief/chief\"]",
+    null,
+    "星律 · 护心甲"
+   ],
+   [
+    "[\"run-11\",\"chief/chief\"]",
+    null,
+    "星律 · 铆皮战靴\n已装备"
+   ]
+  ],
+  "details": {
+   "id": "[\"run-7\",\"chief/chief\"]",
+   "h": "星律 · 疾风城门塔盾 +1评分 747",
+   "legend": null,
+   "region": {
+    "rect": [
+     559.3,
+     310,
+     664.7,
+     963.86
+    ],
+    "centerReceives": false
+   },
+   "actions": [
+    {
+     "text": "卸下",
+     "enabled": true,
+     "rect": [
+      572.3,
+      597.78,
+      48,
+      34
+     ],
+     "centerReceives": true
+    },
+    {
+     "text": "强化至 +2",
+     "enabled": true,
+     "rect": [
+      731.3,
+      597.78,
+      79.44,
+      34
+     ],
+     "centerReceives": true
+    },
+    {
+     "text": "洗练词条 (4 铭尘)",
+     "enabled": true,
+     "rect": [
+      815.73,
+      597.78,
+      123.14,
+      34
+     ],
+     "centerReceives": true
+    }
+   ]
+  },
+  "old": {
+   "storyEq": 0,
+   "relicLink": true,
+   "oldItemButtons": [],
+   "relicStrip": 5
+  },
+  "actor": {
+   "classId": "swordsman",
+   "role": "guardian",
+   "hp": 1192,
+   "forge": {
+    "weapon": 5,
+    "armor": 5,
+    "flask": 0
+   },
+   "rawCurrency": 26812
+  },
+  "inventory": {
+   "pilgrim_sword": 1,
+   "pilgrim_staff": 1,
+   "pilgrim_coat": 1,
+   "soot_token": 3,
+   "camp_clasp": 1,
+   "rootseal": 1,
+   "bell_chip": 4,
+   "tongue_wrap": 1,
+   "bellseal": 1,
+   "salt_bead": 4,
+   "ebb_mesh": 1,
+   "tideseal": 1,
+   "bone_pin": 4,
+   "southbound_ribbon": 1,
+   "boneseal": 1,
+   "sun_rivet": 4,
+   "foundry_coat": 1,
+   "sunseal": 1,
+   "black_foil": 10,
+   "empty_crown": 1,
+   "brokenring": 1,
+   "bell_blade": 1,
+   "dawn_greatsword": 1,
+   "bell_rod": 1,
+   "tide_astrolabe": 1,
+   "sunlight_coat": 1,
+   "moon_pendant": 1
+  },
+  "books": {
+   "swordsman": {
+    "points": 47,
+    "skills": {
+     "cinder_slash": 1,
+     "sky_break": 1,
+     "ashen_step": 1,
+     "reed_wave": 1
+    },
+    "equipped": [
+     "cinder_slash",
+     "sky_break",
+     "ashen_step",
+     "reed_wave",
+     null
+    ],
+    "weapon": "dawn_greatsword",
+    "builds": [
+     null,
+     null,
+     null
+    ]
+   },
+   "mage": {
+    "points": 45,
+    "skills": {
+     "cinder_bolt": 1,
+     "rime_bolt": 1,
+     "spark_chain": 1,
+     "rime_step": 1,
+     "ice_mirror": 1,
+     "storm_lance": 1
+    },
+    "equipped": [
+     "cinder_bolt",
+     "rime_bolt",
+     "spark_chain",
+     "rime_step",
+     null
+    ],
+    "weapon": "tide_astrolabe",
+    "builds": [
+     [
+      "cinder_bolt",
+      "rime_bolt",
+      "spark_chain",
+      "rime_step",
+      null
+     ],
+     null,
+     null
+    ]
+   }
+  },
+  "equipment": {
+   "armor": "sunlight_coat",
+   "charm": "moon_pendant"
+  },
+  "gear": {
+   "version": 1,
+   "materials": {
+    "iron": 32,
+    "dust": 14,
+    "cores": 6
+   },
+   "equipped": {
+    "weapon": "[\"run-7\",\"chief/chief\"]",
+    "charm": "[\"run-9\",\"chief/chief\"]",
+    "coat": "[\"run-10\",\"chief/chief\"]",
+    "boots": "[\"run-11\",\"chief/chief\"]",
+    "greaves": "[\"run-12\",\"chief/chief\"]"
+   },
+   "pages": {
+    "I": {
+     "equipped": {
+      "weapon": "[\"run-7\",\"chief/chief\"]",
+      "coat": "[\"run-10\",\"chief/chief\"]",
+      "greaves": "[\"run-12\",\"chief/chief\"]",
+      "boots": "[\"run-11\",\"chief/chief\"]",
+      "charm": "[\"run-9\",\"chief/chief\"]"
+     },
+     "oath": {
+      "id": "[\"run-9\",\"chief/chief\"]",
+      "kind": "siphon"
+     }
+    },
+    "II": {
+     "equipped": {
+      "weapon": "[\"run-7\",\"chief/chief\"]",
+      "coat": "[\"run-10\",\"chief/chief\"]",
+      "boots": "[\"run-11\",\"chief/chief\"]",
+      "charm": "[\"run-9\",\"chief/chief\"]"
+     },
+     "oath": {
+      "id": "[\"run-9\",\"chief/chief\"]",
+      "kind": "siphon"
+     }
+    }
+   },
+   "oath": {
+    "id": "[\"run-9\",\"chief/chief\"]",
+    "kind": "siphon"
+   },
+   "storyUnified": true,
+   "items": [
+    {
+     "id": "[\"run-10\",\"chief/chief\"]",
+     "slot": "coat",
+     "rarity": "epic",
+     "roll": 0.9441790322307497,
+     "level": 0,
+     "setId": "astral",
+     "locked": true,
+     "affixes": {
+      "maxHp": 21.6,
+      "defensePct": 3.2,
+      "manaRegenPct": 15.5
+     },
+     "legacyStory": {
+      "swordsman": "sunlight_coat",
+      "mage": "sunlight_coat"
+     }
+    },
+    {
+     "id": "[\"run-11\",\"chief/chief\"]",
+     "slot": "boots",
+     "rarity": "rare",
+     "roll": 0.006553407991304994,
+     "level": 0,
+     "setId": "astral",
+     "affixes": {
+      "defensePct": 2.5,
+      "poisePct": 7.7
+     }
+    },
+    {
+     "id": "[\"run-12\",\"chief/chief\"]",
+     "slot": "greaves",
+     "rarity": "epic",
+     "roll": 0.3239037517923862,
+     "level": 0,
+     "setId": "astral",
+     "affixes": {
+      "critDmgPct": 7.3,
+      "cdrPct": 3.2,
+      "manaRegenPct": 12.9
+     }
+    },
+    {
+     "id": "[\"run-7\",\"chief/chief\"]",
+     "slot": "weapon",
+     "rarity": "epic",
+     "roll": 0.7375182474497706,
+     "level": 1,
+     "setId": "astral",
+     "form": "storm",
+     "affixes": {
+      "maxHp": 20.6,
+      "poisePct": 7,
+      "maxMana": 14.6
+     },
+     "legacyStory": {
+      "swordsman": "dawn_greatsword",
+      "mage": "tide_astrolabe"
+     }
+    },
+    {
+     "id": "[\"run-8\",\"chief/chief\"]",
+     "slot": "coat",
+     "rarity": "rare",
+     "roll": 0.26451850635930896,
+     "level": 0,
+     "setId": "astral",
+     "affixes": {
+      "critPct": 2.9,
+      "maxMana": 19.8
+     }
+    },
+    {
+     "id": "[\"run-9\",\"chief/chief\"]",
+     "slot": "charm",
+     "rarity": "epic",
+     "roll": 0.5971781320404261,
+     "level": 1,
+     "setId": "astral",
+     "uniqueEffectId": "oath_eternal",
+     "affixes": {
+      "attackPct": 3.4,
+      "speedPct": 5.8,
+      "poisePct": 10.3
+     },
+     "legacyStory": {
+      "swordsman": "moon_pendant",
+      "mage": "moon_pendant"
+     }
+    },
+    {
+     "id": "story:bell_blade",
+     "storyId": "bell_blade",
+     "slot": "weapon",
+     "rarity": "epic",
+     "setId": "vigil",
+     "uniqueEffectId": "bell_verdict",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:bell_rod",
+     "storyId": "bell_rod",
+     "slot": "weapon",
+     "rarity": "epic",
+     "setId": "vigil",
+     "uniqueEffectId": "bell_verdict",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:camp_clasp",
+     "storyId": "camp_clasp",
+     "slot": "charm",
+     "rarity": "epic",
+     "setId": "hearth",
+     "uniqueEffectId": "ember_chain",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:dawn_greatsword",
+     "storyId": "dawn_greatsword",
+     "slot": "weapon",
+     "rarity": "epic",
+     "setId": "breaker",
+     "uniqueEffectId": "dawn_draw",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:ebb_mesh",
+     "storyId": "ebb_mesh",
+     "slot": "coat",
+     "rarity": "epic",
+     "setId": "astral",
+     "uniqueEffectId": "frost_echo",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:empty_crown",
+     "storyId": "empty_crown",
+     "slot": "charm",
+     "rarity": "epic",
+     "setId": "breaker",
+     "uniqueEffectId": "executioner_seal",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:foundry_coat",
+     "storyId": "foundry_coat",
+     "slot": "coat",
+     "rarity": "epic",
+     "setId": "breaker",
+     "uniqueEffectId": "titan_grip",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:moon_pendant",
+     "storyId": "moon_pendant",
+     "slot": "charm",
+     "rarity": "epic",
+     "setId": "astral",
+     "uniqueEffectId": "frost_echo",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:southbound_ribbon",
+     "storyId": "southbound_ribbon",
+     "slot": "charm",
+     "rarity": "epic",
+     "setId": "gale",
+     "uniqueEffectId": "shadow_step",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:sunlight_coat",
+     "storyId": "sunlight_coat",
+     "slot": "coat",
+     "rarity": "epic",
+     "setId": "hearth",
+     "uniqueEffectId": "ember_chain",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:tide_astrolabe",
+     "storyId": "tide_astrolabe",
+     "slot": "weapon",
+     "rarity": "epic",
+     "setId": "astral",
+     "uniqueEffectId": "frost_echo",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:tongue_wrap",
+     "storyId": "tongue_wrap",
+     "slot": "charm",
+     "rarity": "epic",
+     "setId": "vigil",
+     "uniqueEffectId": "bell_verdict",
+     "roll": 0.5,
+     "level": 0
+    }
+   ]
+  },
+  "panelText": "行囊与锻造\n×\n五部位行囊\n\n12 件署名珍藏　·　掉落装备 6/80\n\n炉铁\n32\n铭尘\n14\n余烬核心\n6\n铭录残页\n0\n本城锻炉专精：武器强化与温锻 -15%，遗物继承 -30% 炉铁\n契铭：饮烬 · 星律 · 封火坠 · 已生效\n装备 18\n物资与角色\n套装与精炼 · 猎印 6\n图鉴定向合成（残页 0/12）\n武器 +1\n星律 · 疾风城门塔盾\n5\n上衣\n星律 · 护心甲\n5\n护腿\n星律 · 缚铁胫甲\n1\n战靴\n星律 · 铆皮战靴\n1\n护符 +1\n星律 · 封火坠\n6",
+  "nearby": []
+ },
+ "ordinary": [
+  "[\"run-7\",\"chief/chief\"]",
+  "[\"run-9\",\"chief/chief\"]",
+  "[\"run-10\",\"chief/chief\"]",
+  "[\"run-12\",\"chief/chief\"]",
+  "[\"run-8\",\"chief/chief\"]",
+  "[\"run-11\",\"chief/chief\"]"
+ ],
+ "examples": [
+  {
+   "id": "dawn_greatsword",
+   "expected": [
+    "天明居合",
+    "34%"
+   ],
+   "legend": {
+    "id": "dawn_draw",
+    "name": "固定传奇 · 天明居合",
+    "text": "固定传奇 · 天明居合\n\n蓄势释放类技能、剑士重击和拔刀伤害加成 +34%；冷却缩减 +5%。\n\n同类金效取最高值，不相加；洗练不改变署名与传奇。",
+    "color": "rgb(255, 224, 155)",
+    "rect": [
+     572.3,
+     68.59,
+     638.7,
+     79.69
+    ],
+    "centerReceives": true
+   },
+   "slot": "weapon",
+   "layout": {
+    "view": [
+     1280,
+     720
+    ],
+    "doc": [
+     1280,
+     720
+    ],
+    "modal": [
+     1,
+     61,
+     1278,
+     658
+    ],
+    "panel": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "scroll": [
+     418,
+     1388,
+     1278,
+     658
+    ]
+   }
+  },
+  {
+   "id": "tide_astrolabe",
+   "expected": [
+    "三环回潮",
+    "32%"
+   ],
+   "legend": {
+    "id": "frost_echo",
+    "name": "固定传奇 · 三环回潮",
+    "text": "固定传奇 · 三环回潮\n\n重击或技能击碎冰冻时，恢复 32% 最大气力与星辉；非觉醒主动技冷却各缩短 1 秒。\n\n同类金效取最高值，不相加；洗练不改变署名与传奇。",
+    "color": "rgb(255, 224, 155)",
+    "rect": [
+     572.3,
+     104.39,
+     638.7,
+     79.69
+    ],
+    "centerReceives": true
+   },
+   "slot": "weapon",
+   "layout": {
+    "view": [
+     1280,
+     720
+    ],
+    "doc": [
+     1280,
+     720
+    ],
+    "modal": [
+     1,
+     61,
+     1278,
+     658
+    ],
+    "panel": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "scroll": [
+     418,
+     1379,
+     1278,
+     658
+    ]
+   }
+  },
+  {
+   "id": "bell_blade",
+   "expected": [
+    "银刃叩钟",
+    "1.5"
+   ],
+   "legend": {
+    "id": "bell_verdict",
+    "name": "固定传奇 · 银刃叩钟",
+    "text": "固定传奇 · 银刃叩钟\n\n破招时，剩余冷却最长的非觉醒主动技缩短 1.5 秒。\n\n同类金效取最高值，不相加；洗练不改变署名与传奇。",
+    "color": "rgb(255, 224, 155)",
+    "rect": [
+     572.3,
+     68.59,
+     638.7,
+     79.69
+    ],
+    "centerReceives": true
+   },
+   "slot": "weapon",
+   "layout": {
+    "view": [
+     1280,
+     720
+    ],
+    "doc": [
+     1280,
+     720
+    ],
+    "modal": [
+     1,
+     61,
+     1278,
+     658
+    ],
+    "panel": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "scroll": [
+     418,
+     1368,
+     1278,
+     658
+    ]
+   }
+  }
+ ],
+ "search": {
+  "key": "告解银刃",
+  "rows": [
+   [
+    "story:bell_blade",
+    "bell_blade",
+    "署名告解银刃"
+   ]
+  ]
+ },
+ "signedBefore": {
+  "id": "story:bell_blade",
+  "h": "告解银刃评分 272",
+  "legend": {
+   "id": "bell_verdict",
+   "name": "固定传奇 · 银刃叩钟",
+   "text": "固定传奇 · 银刃叩钟\n\n破招时，剩余冷却最长的非觉醒主动技缩短 1.5 秒。\n\n同类金效取最高值，不相加；洗练不改变署名与传奇。",
+   "color": "rgb(255, 224, 155)",
+   "rect": [
+    572.3,
+    237.59,
+    638.7,
+    79.69
+   ],
+   "centerReceives": true
+  },
+  "region": {
+   "rect": [
+    559.3,
+    61,
+    664.7,
+    1031.36
+   ],
+   "centerReceives": true
+  },
+  "compare": "攻击 -30.9 · 生命上限 -19 · 移速 -8 · 架势伤害 -18.4 个百分点 · 冷却缩减 -2.4 个百分点",
+  "actions": [
+   {
+    "text": "装备",
+    "enabled": true,
+    "rect": [
+     572.3,
+     351.28,
+     46,
+     34
+    ],
+    "centerReceives": true
+   },
+   {
+    "text": "强化至 +1",
+    "enabled": true,
+    "rect": [
+     623.3,
+     351.28,
+     79.44,
+     34
+    ],
+    "centerReceives": true
+   },
+   {
+    "text": "洗练词条 (4 铭尘)",
+    "enabled": true,
+    "rect": [
+     707.73,
+     351.28,
+     123.14,
+     34
+    ],
+    "centerReceives": true
+   }
+  ]
+ },
+ "changed": {
+  "equipped": {
+   "weapon": "story:bell_blade",
+   "charm": "[\"run-9\",\"chief/chief\"]",
+   "coat": "[\"run-10\",\"chief/chief\"]",
+   "boots": "[\"run-11\",\"chief/chief\"]",
+   "greaves": "[\"run-12\",\"chief/chief\"]"
+  },
+  "oldSlots": {
+   "weapon": "[\"run-7\",\"chief/chief\"]",
+   "charm": "[\"run-9\",\"chief/chief\"]",
+   "coat": "[\"run-10\",\"chief/chief\"]",
+   "boots": "[\"run-11\",\"chief/chief\"]",
+   "greaves": "[\"run-12\",\"chief/chief\"]"
+  },
+  "materialsBefore": {
+   "iron": 32,
+   "dust": 14,
+   "cores": 6
+  },
+  "gearBefore": {
+   "id": "story:bell_blade",
+   "storyId": "bell_blade",
+   "slot": "weapon",
+   "rarity": "epic",
+   "setId": "vigil",
+   "uniqueEffectId": "bell_verdict",
+   "roll": 0.5,
+   "level": 0
+  },
+  "gearEnhanced": {
+   "id": "story:bell_blade",
+   "storyId": "bell_blade",
+   "slot": "weapon",
+   "rarity": "epic",
+   "setId": "vigil",
+   "uniqueEffectId": "bell_verdict",
+   "roll": 0.5,
+   "level": 1
+  },
+  "materialsEnhanced": {
+   "iron": 30,
+   "dust": 14,
+   "cores": 6
+  },
+  "gearRerolled": {
+   "id": "story:bell_blade",
+   "storyId": "bell_blade",
+   "slot": "weapon",
+   "rarity": "epic",
+   "setId": "vigil",
+   "uniqueEffectId": "bell_verdict",
+   "roll": 0.5,
+   "level": 1,
+   "affixes": {
+    "attackPct": 2.9,
+    "elemDmgPct": 7.3,
+    "staminaRegenPct": 8.7
+   }
+  },
+  "materialsRerolled": {
+   "iron": 30,
+   "dust": 10,
+   "cores": 6
+  },
+  "legendAfter": {
+   "id": "bell_verdict",
+   "name": "固定传奇 · 银刃叩钟",
+   "text": "固定传奇 · 银刃叩钟\n\n破招时，剩余冷却最长的非觉醒主动技缩短 1.5 秒。\n\n同类金效取最高值，不相加；洗练不改变署名与传奇。",
+   "color": "rgb(255, 224, 155)",
+   "rect": [
+    572.3,
+    301.98,
+    638.7,
+    79.69
+   ],
+   "centerReceives": true
+  }
+ },
+ "coldRepeat": {
+  "item": {
+   "id": "story:bell_blade",
+   "slot": "weapon",
+   "rarity": "epic",
+   "roll": 0.5,
+   "level": 1,
+   "setId": "vigil",
+   "uniqueEffectId": "bell_verdict",
+   "storyId": "bell_blade",
+   "affixes": {
+    "attackPct": 2.9,
+    "staminaRegenPct": 8.7,
+    "elemDmgPct": 7.3
+   }
+  },
+  "count": 18,
+  "materials": {
+   "iron": 30,
+   "dust": 10,
+   "cores": 6
+  },
+  "pages": {
+   "I": {
+    "equipped": {
+     "weapon": "[\"run-7\",\"chief/chief\"]",
+     "coat": "[\"run-10\",\"chief/chief\"]",
+     "greaves": "[\"run-12\",\"chief/chief\"]",
+     "boots": "[\"run-11\",\"chief/chief\"]",
+     "charm": "[\"run-9\",\"chief/chief\"]"
+    },
+    "oath": {
+     "id": "[\"run-9\",\"chief/chief\"]",
+     "kind": "siphon"
+    }
+   },
+   "II": {
+    "equipped": {
+     "weapon": "[\"run-7\",\"chief/chief\"]",
+     "coat": "[\"run-10\",\"chief/chief\"]",
+     "boots": "[\"run-11\",\"chief/chief\"]",
+     "charm": "[\"run-9\",\"chief/chief\"]"
+    },
+    "oath": {
+     "id": "[\"run-9\",\"chief/chief\"]",
+     "kind": "siphon"
+    }
+   }
+  },
+  "oath": {
+   "id": "[\"run-9\",\"chief/chief\"]",
+   "kind": "siphon"
+  },
+  "slot": "story:bell_blade",
+  "uniqueSignedIds": 12
+ }
+}

@@ -1,0 +1,459 @@
+{
+  "source": "V6-M5 candidate Air/one worker; recording engine input and real Dungeon.create restore, not a pixel/graphics benchmark.",
+  "passed": 99,
+  "failed": 0,
+  "suites": [
+    {
+      "file": "tests/v2/ashen-first-room-threshold.test.ts",
+      "passed": 4,
+      "failed": 0,
+      "cases": [
+        {
+          "name": "fresh standard mage clears the entire real encounter on the threshold without automatically leaving the strike behind",
+          "status": "passed"
+        },
+        {
+          "name": "fresh standard sword clears away from the threshold and the first walk into the open way is not blocked",
+          "status": "passed"
+        },
+        {
+          "name": "leaving and walking back lifts a gate held by arrival before unlock; reload on the open threshold needs explicit interaction once",
+          "status": "passed"
+        },
+        {
+          "name": "mutable scene marks publish real lock and interaction changes without aliasing the previous HUD snapshot",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/v2/ashen-repeat-quest-track.test.ts",
+      "passed": 3,
+      "failed": 0,
+      "cases": [
+        {
+          "name": "练配装回刷不能改掉另一张图的委托追踪 已交首委托的法师用主栏火弹击杀二刷赫尔：掉落照发，回城冷启地图仍选七灯渡桥",
+          "status": "passed"
+        },
+        {
+          "name": "练配装回刷不能改掉另一张图的委托追踪 第一次令已接的主线可交付时，仍追踪新到手的交付目标",
+          "status": "passed"
+        },
+        {
+          "name": "练配装回刷不能改掉另一张图的委托追踪 主线已可交付但选择留着以后交，再刷一次也不盖掉手动追踪",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/v5/night-patrol.test.ts",
+      "passed": 18,
+      "failed": 0,
+      "cases": [
+        {
+          "name": "army 0 combines its front and rear, punishing a stationary target with a readable response",
+          "status": "passed"
+        },
+        {
+          "name": "army 1 combines its front and rear, punishing a stationary target with a readable response",
+          "status": "passed"
+        },
+        {
+          "name": "army 2 combines its front and rear, punishing a stationary target with a readable response",
+          "status": "passed"
+        },
+        {
+          "name": "army 3 combines its front and rear, punishing a stationary target with a readable response",
+          "status": "passed"
+        },
+        {
+          "name": "army 4 combines its front and rear, punishing a stationary target with a readable response",
+          "status": "passed"
+        },
+        {
+          "name": "army 5 combines its front and rear, punishing a stationary target with a readable response",
+          "status": "passed"
+        },
+        {
+          "name": "army 0 loses the committed strike if either soldier falls before impact",
+          "status": "passed"
+        },
+        {
+          "name": "army 1 loses the committed strike if either soldier falls before impact",
+          "status": "passed"
+        },
+        {
+          "name": "army 2 loses the committed strike if either soldier falls before impact",
+          "status": "passed"
+        },
+        {
+          "name": "army 3 loses the committed strike if either soldier falls before impact",
+          "status": "passed"
+        },
+        {
+          "name": "army 4 loses the committed strike if either soldier falls before impact",
+          "status": "passed"
+        },
+        {
+          "name": "army 5 loses the committed strike if either soldier falls before impact",
+          "status": "passed"
+        },
+        {
+          "name": "army 0 keeps its second formation until the banner is actually removed",
+          "status": "passed"
+        },
+        {
+          "name": "army 1 keeps its second formation until the banner is actually removed",
+          "status": "passed"
+        },
+        {
+          "name": "army 2 keeps its second formation until the banner is actually removed",
+          "status": "passed"
+        },
+        {
+          "name": "army 3 keeps its second formation until the banner is actually removed",
+          "status": "passed"
+        },
+        {
+          "name": "army 4 keeps its second formation until the banner is actually removed",
+          "status": "passed"
+        },
+        {
+          "name": "army 5 keeps its second formation until the banner is actually removed",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/v5/room-formations.test.ts",
+      "passed": 11,
+      "failed": 0,
+      "cases": [
+        {
+          "name": "explore opens each night hunt with a full, separated live formation",
+          "status": "passed"
+        },
+        {
+          "name": "standard opens each night hunt with a full, separated live formation",
+          "status": "passed"
+        },
+        {
+          "name": "challenge opens each night hunt with a full, separated live formation",
+          "status": "passed"
+        },
+        {
+          "name": "army 0 can be gathered into an opening quake, while the rear still commits an attack",
+          "status": "passed"
+        },
+        {
+          "name": "army 1 can be gathered into an opening quake, while the rear still commits an attack",
+          "status": "passed"
+        },
+        {
+          "name": "army 2 can be gathered into an opening quake, while the rear still commits an attack",
+          "status": "passed"
+        },
+        {
+          "name": "army 3 can be gathered into an opening quake, while the rear still commits an attack",
+          "status": "passed"
+        },
+        {
+          "name": "army 4 can be gathered into an opening quake, while the rear still commits an attack",
+          "status": "passed"
+        },
+        {
+          "name": "army 5 can be gathered into an opening quake, while the rear still commits an attack",
+          "status": "passed"
+        },
+        {
+          "name": "new reserves survive a partial save, gate the next pack and cannot mint extra room rewards or bounty credit",
+          "status": "passed"
+        },
+        {
+          "name": "the next packed wave is announced once and lands clear of a fighter on the original spawn",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m1-entry-lifecycle.test.ts",
+      "passed": 25,
+      "failed": 0,
+      "cases": [
+        {
+          "name": "continues a four-chapter original v2 slot without writing or dropping its inventory, claims or active spellbook",
+          "status": "passed"
+        },
+        {
+          "name": "continues the selected legacy mid-room checkpoint, not slot zero, without resetting its fight or paying again",
+          "status": "passed"
+        },
+        {
+          "name": "lets a new character skip the prologue but not claim rescue loot, without affecting a neighbouring veteran",
+          "status": "passed"
+        },
+        {
+          "name": "does not create a save or change the chosen hero if prologue asset loading fails",
+          "status": "passed"
+        },
+        {
+          "name": "rehearsing swordsman from the title cannot write a single story, vault or selection key",
+          "status": "passed"
+        },
+        {
+          "name": "rehearsing mage from the title cannot write a single story, vault or selection key",
+          "status": "passed"
+        },
+        {
+          "name": "rehearsing paladin from the title cannot write a single story, vault or selection key",
+          "status": "passed"
+        },
+        {
+          "name": "rehearsing assassin from the title cannot write a single story, vault or selection key",
+          "status": "passed"
+        },
+        {
+          "name": "rehearsing guardian from the title cannot write a single story, vault or selection key",
+          "status": "passed"
+        },
+        {
+          "name": "rehearsing priest from the title cannot write a single story, vault or selection key",
+          "status": "passed"
+        },
+        {
+          "name": "rehearsing elementalist from the title cannot write a single story, vault or selection key",
+          "status": "passed"
+        },
+        {
+          "name": "stores a first Quick Vault in the chosen main slot on arrival and resumes the same run instead of generating a new one",
+          "status": "passed"
+        },
+        {
+          "name": "does not discard an in-flight expedition to enter Quick Vault",
+          "status": "passed"
+        },
+        {
+          "name": "does not discard an unclaimed result to enter Quick Vault",
+          "status": "passed"
+        },
+        {
+          "name": "keeps a vault-only result pending on Quick Vault; Continue then adopts its exact character, settled run and inventory",
+          "status": "passed"
+        },
+        {
+          "name": "uses Continue Journey to claim a legacy vault-only result in the adopted story, not the read-only legacy source",
+          "status": "passed"
+        },
+        {
+          "name": "does not overwrite a raced character when a new Quick Vault finishes loading",
+          "status": "passed"
+        },
+        {
+          "name": "does not reset a damaged occupied slot while opening a quick vault",
+          "status": "passed"
+        },
+        {
+          "name": "preserves recoverable original bytes when quick encounters invalid v2 plus a valid fallback v1",
+          "status": "passed"
+        },
+        {
+          "name": "preserves recoverable original bytes when import encounters invalid v2 plus a valid fallback v1",
+          "status": "passed"
+        },
+        {
+          "name": "persists an earned first chamber once and never counts simply reloading or entering the next chamber as another battle",
+          "status": "passed"
+        },
+        {
+          "name": "imports old spoils durably once, without changing hero level, story, baseline save, other slots or legacy source",
+          "status": "passed"
+        },
+        {
+          "name": "never pretends a rejected disk write has imported loot; after storage recovers, the same import is still claimable",
+          "status": "passed"
+        },
+        {
+          "name": "does not drop two different items that independently received the same run and spawn identifier",
+          "status": "passed"
+        },
+        {
+          "name": "keeps unclaimed items available when bag and overflow are full; freeing one slot transfers exactly one without repaying currency",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m3-earned-phase-replay.test.ts",
+      "passed": 30,
+      "failed": 0,
+      "cases": [
+        {
+          "name": "M3 · earned old campaign under the actual twelve threshold hits rootwarden: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · earned old campaign under the actual twelve threshold hits bellsaint: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · earned old campaign under the actual twelve threshold hits frontier_night07: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · earned old campaign under the actual twelve threshold hits tidalwidow: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · earned old campaign under the actual twelve threshold hits frostking: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · earned old campaign under the actual twelve threshold hits sunbeast: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · earned old campaign under the actual twelve threshold hits ringless: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · earned old campaign under the actual twelve threshold hits frontier_night17: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · earned old campaign under the actual twelve threshold hits frontier_night27: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · earned old campaign under the actual twelve threshold hits frontier_night37: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · earned old campaign under the actual twelve threshold hits frontier_night47: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · earned old campaign under the actual twelve threshold hits frontier_night57: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · earned old campaign under the actual twelve threshold hits twelve distinct silhouettes and voices at the actual midpoint; shared officer art does not opt in",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · earned old campaign under the actual twelve threshold hits one real tap held across a long shift; same crowd with no tap never jumps",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · earned old campaign under the actual twelve threshold hits real damage entry point: an actual living rank-and-file ally cannot deal damage during the shift, then can after it",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · independent return-of-control probes a held jump and one tap both lift exactly once; released directions do not launch a ghost run",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · independent return-of-control probes rootwarden: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · independent return-of-control probes bellsaint: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · independent return-of-control probes frontier_night07: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · independent return-of-control probes tidalwidow: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · independent return-of-control probes frostking: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · independent return-of-control probes sunbeast: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · independent return-of-control probes ringless: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · independent return-of-control probes frontier_night17: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · independent return-of-control probes frontier_night27: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · independent return-of-control probes frontier_night37: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · independent return-of-control probes frontier_night47: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · independent return-of-control probes frontier_night57: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut",
+          "status": "passed"
+        },
+        {
+          "name": "M3 · independent return-of-control probes the tide-marshal aide’s locked chain resolves during immunity. Keep its footprint, not a false last-warning cue; the later physical hit is real",
+          "status": "passed"
+        },
+        {
+          "name": "same tide marshal, slightly earlier physical follow-up: preserve a real red cue before unlock for the chain that will hit just after it",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m5-formation-rout.test.ts",
+      "passed": 7,
+      "failed": 0,
+      "cases": [
+        {
+          "name": "a real level-one departure: prioritize the live officer, break once, flee without a kill, save/reload and open the next gate",
+          "status": "passed"
+        },
+        {
+          "name": "front-facing actual shield loses its normal 24% block; one real unshielded contact gains exactly 50%",
+          "status": "passed"
+        },
+        {
+          "name": "35% exactly does not flee, one HP below does; an outright kill still resolves one actual kill",
+          "status": "passed"
+        },
+        {
+          "name": "one formation clock expires at 6.00 combat seconds; survivors cannot attack during it and a second officer will not refresh it",
+          "status": "passed"
+        },
+        {
+          "name": "unmarked old departures and waves without a core are untouched; forged paid, future-wave and duplicate flee outcomes never pay",
+          "status": "passed"
+        },
+        {
+          "name": "an already committed real attack stops on the actual standard break; a paid flanker keeps deciding",
+          "status": "passed"
+        },
+        {
+          "name": "a paid rank-and-file death cannot trigger rout; forged future-commander saves and unearned flee receipts are ignored",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m5-scene-rout-reload.test.ts",
+      "passed": 1,
+      "failed": 0,
+      "cases": [
+        {
+          "name": "Dungeon.create cold-loads the native spent officer and carries the remaining rout to the real reserves, not six seconds or zero",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

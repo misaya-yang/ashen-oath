@@ -1,0 +1,35 @@
+{
+  "url": "http://localhost:8080",
+  "viewport": [
+    1280,
+    720
+  ],
+  "status": "pass",
+  "errors": [],
+  "fixtures": {
+    "story": "dafa88117154770ceb22d7414a05a59e0b3d489f91ab7a78bc111fb40a7cacc7",
+    "vault": "f3e76fb6daf63d728d56aefccd5fd289e75bb0e55ae9a71761a29f5060f47700"
+  },
+  "import": {
+    "beforeRunes": 15246,
+    "afterRunes": 15804,
+    "importedRelics": 7,
+    "reloadPersisted": true,
+    "oldSourceUnchanged": true
+  },
+  "rehearsal": {
+    "job": "elementalist",
+    "actualActionRecorded": true,
+    "allSaveKeysByteIdentical": true,
+    "keysCompared": [
+      "ashen_oath_v2",
+      "ashen_oath_v2_vault"
+    ]
+  },
+  "continueTown": {
+    "level": 13,
+    "town": "frostwatch",
+    "runes": 15804,
+    "trackedQuest": "q5"
+  }
+}

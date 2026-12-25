@@ -1,0 +1,207 @@
+{
+  "scope": "All default test suites including tests/v2 through tests/v6; no exclusions or newly skipped cases",
+  "baselineCommit": "9c0f1c4135f229a55da642c6893dcec07fb5e3d3",
+  "baseline": {
+    "total": 2410,
+    "passed": 1668,
+    "failed": 737,
+    "pending": 5,
+    "files": 410,
+    "failedFiles": 217
+  },
+  "workingTree": {
+    "total": 2452,
+    "passed": 1866,
+    "failed": 581,
+    "pending": 5,
+    "files": 413,
+    "failedFiles": 179
+  },
+  "beforePassNowNotPass": [
+    {
+      "file": "v2/ashen-first-room-threshold.test.ts",
+      "title": "leaving and walking back lifts a gate held by arrival before unlock; reload on the open threshold needs G once",
+      "status": "missing"
+    },
+    {
+      "file": "v2/ashen-first-room-threshold.test.ts",
+      "title": "mutable scene marks publish real lock and G changes without aliasing the previous HUD snapshot",
+      "status": "missing"
+    },
+    {
+      "file": "v2/ashen-pointer-cancel-heavy.test.ts",
+      "title": "鼠标右键使用同一终止契约：pointercancel",
+      "status": "missing"
+    }
+  ],
+  "newOrRenamedFailingNames": [
+    {
+      "file": "v2/ashen-folded-branch-identity.test.ts",
+      "title": "无真正招架时，错按早K或纯破势不产生折枝"
+    }
+  ],
+  "removedTestFiles": [],
+  "newTestFiles": [
+    "v6/m1-combat-hud.test.ts",
+    "v6/m1-entry-lifecycle.test.ts",
+    "v6/m1-touch-controls.test.ts"
+  ],
+  "versionCounts": {
+    "v2": {
+      "passed": 564,
+      "failed": 581,
+      "skipped": 5
+    },
+    "v4": {
+      "passed": 268
+    },
+    "v3": {
+      "passed": 393
+    },
+    "v6": {
+      "passed": 30
+    },
+    "v5": {
+      "passed": 611
+    }
+  },
+  "remainingFailuresByAuditClass": {
+    "B-S": 49,
+    "B-K": 145,
+    "B-D": 141,
+    "B-F": 85,
+    "B-V": 137,
+    "A": 24
+  },
+  "remainingA": [
+    [
+      "v2/ashen-folded-branch-identity.test.ts",
+      "swordsman 架A后普通破B仍可对B处决但不能借A的折枝"
+    ],
+    [
+      "v2/ashen-folded-branch-identity.test.ts",
+      "mage 架A后普通破B仍可对B处决但不能借A的折枝"
+    ],
+    [
+      "v2/ashen-folded-branch-identity.test.ts",
+      "先擦B再同拍命中A时，物理剑扇两命中全保留，但弧必须从A起"
+    ],
+    [
+      "v2/ashen-folded-branch-identity.test.ts",
+      "swordsman 架A后由另一招重新破A，原招架处决已被普通窗口替代，不借印"
+    ],
+    [
+      "v2/ashen-folded-branch-identity.test.ts",
+      "mage 架A后由另一招重新破A，原招架处决已被普通窗口替代，不借印"
+    ],
+    [
+      "v2/ashen-folded-branch-identity.test.ts",
+      "剥离A后的B→A两次独立破势不能复活原折枝"
+    ],
+    [
+      "v2/ashen-folded-branch-identity.test.ts",
+      "付费C自身同步追伤若打崩原敌，仍属于同一次成功招架"
+    ],
+    [
+      "v2/ashen-folded-branch-identity.test.ts",
+      "已失效的A不会从普通破势B或复位跨场中复活"
+    ],
+    [
+      "v2/ashen-folded-branch-identity.test.ts",
+      "已绑定的J在实际接触前受击中断，后续普通B不可延迟偷印"
+    ],
+    [
+      "v2/ashen-folded-branch-identity.test.ts",
+      "下一次在冷却后真实接住B，会盖掉尚在倒计时的A并正确从B分枝"
+    ],
+    [
+      "v2/ashen-folded-branch-identity.test.ts",
+      "无真正招架时，错按早K或纯破势不产生折枝"
+    ],
+    [
+      "v2/ashen-folded-branch-identity.test.ts",
+      "持J政策不变：普通目标允许，首领必须新鲜按 (false为首领)"
+    ],
+    [
+      "v2/ashen-folded-branch-identity.test.ts",
+      "A正主的合法旁扫击破B，可开B普通反击而不能再发一次折枝"
+    ],
+    [
+      "v2/ashen-light-chain-practice.test.ts",
+      "普通敌的真实盾挡和第六刀破盾各异；打开读数不改双方任意一拍"
+    ],
+    [
+      "v2/ashen-light-chain-practice.test.ts",
+      "同样六次真出招，错深度仍在结果中留两次挥空、不给虚假破盾"
+    ],
+    [
+      "v2/ashen-tide-ferry-route.test.ts",
+      "实际败给潮后后重跑：旧灯标不带入，不送首通，不改任务；新的房内难度与战利品照旧"
+    ],
+    [
+      "v2/ashen-tide-ferry-route.test.ts",
+      "已交委托可正常重跑灯舟，永久故事不代替该轮灯，首通、印和交付都不重复"
+    ],
+    [
+      "v2/combat.test.ts",
+      "六段轻击不消耗气力；首次命中在有效帧，横向刀尖不能碰到异纵深/高空敌人"
+    ],
+    [
+      "v2/combat.test.ts",
+      "第三段中立贯步不自动穿过近身，主动贯穿与空旷、错层目标仍保留原位移"
+    ],
+    [
+      "v2/combat.test.ts",
+      "重斩/满蓄能波/斜向突刺分别提交；穿透飞行不自动追踪异道怪"
+    ],
+    [
+      "v2/combat.test.ts",
+      "挑空命中后可以追跳，空中J真实击中，S+I在触地前不结算下劈"
+    ],
+    [
+      "v2/combat.test.ts",
+      "大招五段飞剑、局部终结、传播冲击与余韵都有独立时间，超出阵地的敌人不受伤"
+    ],
+    [
+      "v2/combat.test.ts",
+      "根结不动会回补首领生命；近身击破根结可取消待发的伤害和回血"
+    ],
+    [
+      "v2/combat.test.ts",
+      "招架面对来袭方向，破势可接一次处决；架势恢复保护阻止同一次处决无限刷新"
+    ]
+  ],
+  "fullRawGzip": {
+    "baseline-full-vitest.json.gz": "43e084fcb864dc85c47b5d410dd51366d70f22f249aa01cd2cafbf90ecba80e6",
+    "working-full-vitest.json.gz": "b06854f87c6e6665493fb5e8df9c57969b2f88bfaa86aa1be08b87e947cadb92"
+  },
+  "renamedPassingContractsVerified": [
+    {
+      "file": "v2/ashen-first-room-threshold.test.ts",
+      "before": "leaving and walking back lifts a gate held by arrival before unlock; reload on the open threshold needs G once",
+      "after": "leaving and walking back lifts a gate held by arrival before unlock; reload on the open threshold needs explicit interaction once",
+      "why": "Same reentry / single explicit confirm; current interaction binding instead of obsolete G."
+    },
+    {
+      "file": "v2/ashen-first-room-threshold.test.ts",
+      "before": "mutable scene marks publish real lock and G changes without aliasing the previous HUD snapshot",
+      "after": "mutable scene marks publish real lock and interaction changes without aliasing the previous HUD snapshot",
+      "why": "Actual input, same scene marks/previous snapshot non-alias checks."
+    },
+    {
+      "file": "v2/ashen-pointer-cancel-heavy.test.ts",
+      "before": "鼠标右键使用同一终止契约：pointercancel",
+      "after": "鼠标右键保留直接蓄力及独立终止契约：pointercancel @56 帧",
+      "why": "Former 33-frame early cancel now tested after a fully charged 56 frames; still requires heavy-cancel, no heavy release and no subsequent hit."
+    }
+  ],
+  "samePriorPassingSemanticsNowRed": [],
+  "renamedFailureVerified": {
+    "file": "v2/ashen-folded-branch-identity.test.ts",
+    "before": "无真正招架时，错按早L或纯破势不产生折枝",
+    "after": "无真正招架时，错按早K或纯破势不产生折枝",
+    "bothStatus": "failed"
+  },
+  "m1UiEntryOrFocusFailures": [],
+  "defaultTestExitCode": 1
+}

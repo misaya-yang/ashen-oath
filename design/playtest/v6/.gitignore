@@ -1,0 +1,6 @@
+# Archived V6 raw replay outputs. Existing tracked, referenced evidence stays tracked.
+# This rule deliberately does not apply to V7, test fixtures, source art or audio.
+*.png
+*.jpg
+*.wav
+*.mp4

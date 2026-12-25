@@ -1,0 +1,271 @@
+.night-board{
+ display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 34%;gap:0 20px;min-height:0;
+ color:#f6e8d2;--thin:color-mix(in srgb,var(--war) 32%,transparent)
+}
+.night-armies{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-block:1px solid #c799595c}
+.night-board .night-armies button{
+ display:flex;align-items:center;justify-content:center;position:relative;
+ padding:0;gap:8px;border:0;border-radius:0;background:none;
+ min-width:0;height:86px;font:19px Ashen,serif;text-align:left;outline-offset:-3px
+}
+.night-armies img{width:42%;height:100%;object-fit:contain;object-position:center bottom;filter:saturate(.78);pointer-events:none}
+.night-armies span{white-space:nowrap;line-height:1.4}
+.night-armies small{display:block;font:12px/2 system-ui;color:#cfbea3}
+.night-board .night-armies button:is(:hover,[aria-pressed=true]){
+ color:#ffedc9;background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--war) 29%,transparent),transparent 78%);
+ box-shadow:inset 0 -2px var(--war)
+}
+.night-armies [aria-pressed=true] img{filter:drop-shadow(0 0 6px #fbc37645)}
+.night-armies [aria-pressed=true] small{color:var(--war)}
+.night-land{
+ isolation:isolate;position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;
+ min-height:0;overflow:hidden;container:legion / size
+}
+.night-vista,.night-land::before{
+ position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;pointer-events:none
+}
+.night-land::before{
+ content:'';z-index:-1;background:linear-gradient(90deg,#0b0d12ed,#110e10ad 40%,transparent 86%),
+ linear-gradient(#10101750,transparent 42%,#0c0d15b0 72%,#0b0c10f8)
+}
+.night-hero{position:relative;min-height:0;display:flex;align-items:center}
+.night-lord{
+ position:absolute;height:104%;width:51%;top:0;right:0;object-fit:contain;object-position:65% center;
+ filter:drop-shadow(3px 10px 11px #09070b9c);pointer-events:none
+}
+.night-officer{display:grid;place-items:center;container-type:size}
+.night-officer span{display:block;width:min(108cqw,104cqh);transform:translateY(-6%);aspect-ratio:1;background-size:400% 100%;background-repeat:no-repeat}
+.night-hero header{position:relative;width:50%;padding-left:4.4%;text-shadow:0 2px 6px #000}
+.night-hero header span{font-size:14px;letter-spacing:.07em;color:var(--war)}
+.night-hero h2{font:clamp(29px,6cqw,51px)/1.25 Ashen,serif;letter-spacing:.07em;margin:.22em 0;color:#fff2d9}
+.night-hero p{font:17px/1.75 Ashen,serif;margin:0 0 .45em;color:#efdfc6}
+.night-board .night-summons{
+ padding:0;background:none;border:0;
+ font:clamp(13px,2.2cqw,18px)/1.6 Ashen,serif;color:var(--war);text-align:left;letter-spacing:.03em
+}
+.night-board .night-summons:hover,.night-board .night-summons i{color:var(--war);background:none}
+.night-hero .night-witness{
+ display:block;margin:.8em 0 0;padding-left:.75em;border-left:1px solid var(--war);
+ color:#efe6d3;font:15px/1.5 system-ui;text-shadow:0 1px 5px #010102,0 0 14px #000
+}
+.night-witness strong{display:block;font:16px/1.5 Ashen,serif;color:var(--war)}
+@container legion (width < 690px) or (height < 460px){
+ .night-hero .night-witness{font-size:13px;margin-top:5px;line-height:1.42}
+ .night-witness strong{font-size:13px;line-height:1.42}
+}
+@container legion (width < 450px) or (height < 280px){
+ .night-hero .night-witness{font-size:12px;line-height:1.35;padding-left:5px}
+ .night-witness strong{font-size:12px;display:inline}
+ .night-hero h2{margin:3px 0}
+}
+.night-land nav{
+ position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:2px 1.5%;
+ background:linear-gradient(transparent,#09091094 38%,#0b0d11c9)
+}
+.night-board svg{width:28px;flex:none;fill:none;stroke:var(--war);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.night-land nav button{
+ border:0;background:none;display:flex;align-items:center;justify-content:center;gap:10px;
+ padding:6px 0;height:70px;font:18px Ashen,serif;color:#e8dece;text-shadow:0 2px 5px #000;
+ outline-offset:-2px;position:relative
+}
+.night-land nav small{display:block;color:#cbbda9;font:12px/1.8 system-ui}
+.night-land nav [data-availability="未开放"] svg{stroke:#bcad9c}
+.night-land nav [data-availability="已破"] small{color:#92ddcf}
+.night-land nav button:is(:hover,[aria-pressed=true]){
+ color:#fff1cc;background:radial-gradient(ellipse closest-side,var(--thin),transparent)
+}
+.night-land nav button[aria-pressed=true]::after{
+ content:'';position:absolute;bottom:1px;height:2px;inset-inline:0;background:linear-gradient(90deg,transparent,var(--war),transparent)
+}
+.night-land nav [aria-pressed=true] svg{filter:drop-shadow(0 0 6px var(--war));stroke:#fff5db}
+.night-orders{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;min-height:0;padding-top:16px}
+.night-scroll{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;outline-offset:-2px;padding-right:6px}
+.night-rank{display:flex;justify-content:space-between;align-items:center;color:var(--war);font-size:14px}
+.night-scroll h2{font:28px/1.25 Ashen,serif;letter-spacing:.08em;margin:7px 0}
+.night-scroll p{font:15px/1.6 system-ui;color:#e8ded2;margin:7px 0}
+.night-unit{display:flow-root}
+.night-unit .night-lead{
+ float:right;width:68px;height:68px;background-size:300% 200%;background-position:0 0;
+ margin:-5px 0 0 6px;filter:drop-shadow(0 4px 4px #0008)
+}
+.night-scroll p strong{display:block;font:16px/1.6 Ashen,serif;color:var(--war)}
+.night-board .night-tell{display:flex;align-items:center;gap:15px;color:var(--war);margin:10px 0;padding:8px 0;border-block:1px solid var(--thin)}
+.night-tell b{display:block;font:17px/1.4 Ashen,serif;color:#fff0d8}
+.night-send{border-top:1px solid var(--thin);padding:10px 0 2px}
+.night-prizes,.night-go{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.night-prizes{font-size:14px;color:#efdfc2}
+.night-prizes strong{font:16px Ashen,serif;color:#ffe2a4}
+.night-send>small{display:block;margin:4px 0 8px;color:#cfc4b4}
+.night-board .night-go select{
+ width:24%;min-width:78px;font-size:15px;color:#efd9af;background:#131212;padding:7px;border:0;
+ border-bottom:1px solid #99794d;border-radius:0;min-height:44px
+}
+.night-board .night-go button.primary{
+ border:0;border-radius:0;min-height:46px;padding:5px 10px;font:17px Ashen,serif;
+ background:linear-gradient(100deg,#d7ac70,#f8deab 44%,#c49558);
+ clip-path:polygon(0 50%,9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%);
+ color:#241908;outline-offset:-5px
+}
+.night-board .night-go button:disabled{background:#292320;opacity:1;color:#eed3a8}
+.night-board .night-go button:hover:enabled{filter:brightness(1.12)}
+@container legion (width < 690px) or (height < 455px){
+ .night-hero header span{font-size:12px;letter-spacing:0}
+ .night-hero h2{font-size:27px;letter-spacing:1px}
+ .night-hero p{font-size:14px;line-height:1.5}
+ .night-land nav button{font-size:15px;gap:4px;height:60px}
+ .night-land nav small{font-size:11px}
+ .night-land nav svg{width:20px}
+}
+@container legion (width < 525px){
+ .night-land nav button{flex-direction:column;gap:2px;padding:1px 0;height:70px;font-size:14px}
+ .night-land nav svg{width:18px}
+ .night-land nav small{line-height:1.3}
+ .night-hero header{width:53%}
+ .night-hero h2{font-size:22px}
+}
+@container legion (height < 357px){
+ .night-hero p{display:none}
+ .night-hero header{padding-left:3%}
+ .night-hero h2{font-size:21px}
+ .night-land nav button{height:60px}
+}
+@container atlas (width < 1030px) or (height < 535px){
+ .night-board{grid-template-columns:minmax(0,1fr) max(300px,39%);gap:0 12px}
+ .night-board .night-armies button{height:62px;font-size:15px;gap:4px}
+ .night-armies small{font-size:11px;line-height:1.4}
+ .night-orders{padding-top:8px}
+ .night-rank{font-size:12px}
+ .night-scroll h2{font-size:22px;margin:4px 0}
+ .night-scroll p{font-size:13px;line-height:1.48;margin:6px 0}
+ .night-unit .night-lead{width:52px;height:52px}
+ .night-scroll p strong{font-size:14px}
+ .night-board .night-tell{padding:5px 0;margin:5px 0;gap:8px}
+ .night-tell b{font-size:15px}
+ .night-send{padding:6px 0 0}
+ .night-prizes,.night-prizes strong{font-size:13px;gap:4px}
+ .night-board .night-go button.primary{font-size:15px}
+}
+@container atlas (width < 696px){
+ .night-board{grid-template:auto minmax(236px,36%) minmax(0,1fr) / minmax(0,1fr)}
+ .night-armies{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .night-board .night-armies button{height:51px;font-size:14px;gap:0}
+ .night-armies img{width:40%}
+ .night-armies small{font-size:10px}
+ .night-armies [aria-pressed=true] img{filter:none}
+ .night-board .night-go button.primary{min-height:44px}
+ .night-hero header span{font-size:11px}
+}
+@container atlas (width < 696px) and (height < 634px){
+ .night-board{overflow:auto;grid-template-rows:auto 240px 300px}
+}
+@container atlas (width >= 696px) and (height < 380px){
+ .night-board .night-armies button{height:48px}
+ .night-land nav button{height:54px}
+ .night-orders{padding:3px 0 0}
+ .night-send>small{display:none}
+ .night-send{padding:4px 0 0}
+ .night-go{margin-top:4px}
+}
+@container atlas (width >= 696px) and (height < 320px){
+ .night-board{overflow:auto;grid-template-rows:auto 245px}
+}
+@media(max-width:700px){
+ .world-screen .page-header .map-tabs:has(#showNight){gap:7px;padding:0;flex-wrap:nowrap}
+ .world-screen .page-header .map-tabs:has(#showNight) button{font-size:13px;white-space:nowrap;padding:2px}
+ .world-screen .page-header:has(#showNight){padding-inline:0;gap:5px}
+}
+
+.hud .dnf-boss-intro[data-night-entrance] .dnf-boss-slab{position:relative;padding-left:92px}
+.dnf-boss-intro[data-night-entrance] img{
+ position:absolute;width:128px;height:110px;object-fit:contain;bottom:0;left:6%;
+ filter:drop-shadow(2px 3px 6px #050508)
+}
+.night-receipt,.night-memorial>div{display:flex;align-items:center;gap:10px}
+.night-receipt{
+ margin:10px 0;padding:5px 0 6px;border-block:1px solid #c8a76159;
+ background:linear-gradient(90deg,#c9954d17,transparent)
+}
+.night-receipt img,.night-memorial img{width:70px;height:90px;object-fit:contain}
+.night-receipt strong,.night-memorial summary{font:16px Ashen,serif;color:#f2d093}
+.results-screen .night-receipt p,.night-memorial p{font:14px/1.5 system-ui;color:#e1d8c9;margin:4px 0}
+.night-receipt small{font-size:12px;color:#c8dfd9}
+.night-memorial{margin-bottom:8px;border-bottom:1px solid #b693655c;padding:4px 0 9px}
+.night-memorial summary{cursor:pointer;line-height:2;min-height:40px}
+.night-memorial button{font-size:14px}
+@media(max-width:600px){
+ .night-receipt img,.night-memorial img{width:50px;height:72px}
+ .night-receipt strong,.night-memorial summary{font-size:14px}
+ .results-screen .night-receipt p,.night-memorial p{font-size:13px}
+}
+@container atlas (width < 376px){
+ .world-screen.atlas-screen .page-header .map-tabs:has(#showNight){gap:4px}
+ .world-screen.atlas-screen .page-header .map-tabs:has(#showNight) button{font-size:12px;padding:1px}
+ .night-land nav button{font-size:13px}
+}
+@container atlas (width < 340px){
+ .world-screen.atlas-screen .page-header:has(#showNight){
+  display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:0
+ }
+ .world-screen.atlas-screen .page-header:has(#showNight)>div{display:block}
+ .world-screen.atlas-screen .page-header .map-tabs:has(#showNight){
+  grid-column:1/-1;grid-row:2;justify-content:space-around
+ }
+ .world-screen.atlas-screen .page-header .map-tabs:has(#showNight) button{font-size:14px}
+ .night-land nav button{font-size:12px;letter-spacing:-.06em}
+ .night-board .night-armies button{font-size:12px}
+ .night-hero header span{letter-spacing:0;font-size:10px}
+ .night-hero h2{font-size:19px}
+}
+
+@container atlas (width >= 696px) and (height < 535px){
+ .night-board{grid-template-columns:minmax(0,1fr) 42%}
+ .night-board .night-armies button{height:52px}
+ .night-scroll h2{font-size:19px;line-height:1.2;margin:3px 0}
+ .night-scroll p{font-size:13px;line-height:1.4;margin:3px 0}
+ .night-scroll .night-unit strong{display:inline;padding-right:.6em;line-height:1.4;font-size:13px}
+ .night-board .night-tell{padding:5px 0;margin:4px 0}
+ .night-tell b{font:14px/1.4 system-ui}
+ .night-tell small{display:block;font-size:12px;line-height:1.25}
+ .night-board .night-tell>div{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:auto 1fr;gap:2px 11px;width:100%}
+ .night-unit .night-lead{height:46px;width:46px;margin-top:0}
+}
+@container atlas (width >= 696px) and (height < 410px){
+ .night-board .night-armies button{height:45px}
+ .night-orders{padding-top:4px}
+ .night-scroll h2{font-size:17px}
+ .night-scroll p{font-size:12px;line-height:1.35}
+ .night-board .night-tell{padding:3px 0;margin:2px 0}
+ .night-tell b{font:13px/1.3 system-ui}
+ .night-scroll .night-unit strong{font-size:12px}
+ .night-send>small{display:none}
+}
+
+/* Leave the merchant's prices inside the first view, above the retry dock. */
+.ui-root .results-screen[data-night-result]{padding-block:40px}
+.ui-root .results-screen[data-night-result] .result-detail header{margin-bottom:10px}
+.ui-root .results-screen[data-night-result] .result-detail header h2{margin-bottom:10px}
+.ui-root .results-screen[data-night-result] .reward-grid strong{margin:3px 0 5px;font-size:25px}
+.ui-root .results-screen[data-night-result] .result-stats{margin:12px 0;padding:10px 0;gap:8px}
+.ui-root .results-screen[data-night-result] .roaming-trader{margin-top:8px;padding-top:7px}
+.ui-root .results-screen[data-night-result] .roaming-trader button{gap:3px;padding:6px}
+.ui-root .results-screen[data-night-result] .roaming-trader button b{font-size:14px}
+
+/* The command column stays in the first view. Expanding optional warrants scrolls
+   locally on short portrait displays; it never covers the permanent deploy dock. */
+.night-route-picker{position:relative;min-height:0;max-height:68cqh;overflow:auto;overscroll-behavior:contain;background:linear-gradient(90deg,#101217ed,#171314c7);scrollbar-width:thin}
+.night-route-picker p{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0 2%;padding:6px 0 3px;font:13px/1.4 system-ui;color:#eadbc5}
+.night-route-picker p strong,.night-bounties summary{color:var(--war)}
+.night-route-picker p span,.night-bounties small{font-size:12px;color:#c6beb1}
+.night-route-picker .night-command-posts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.night-route-picker nav button{min-height:44px;height:52px}
+.night-route-picker nav button span{min-width:0}
+.night-bounties{border-top:1px solid var(--thin)}
+.night-bounties summary{padding:0 3%;font:14px/44px system-ui;cursor:pointer;outline-offset:-3px}
+.night-bounties summary small{padding-left:.8em}
+.night-bounties nav{grid-template-columns:repeat(auto-fit,minmax(76px,1fr))}
+@container legion (width < 525px){
+ .night-route-picker nav button{height:48px;flex-direction:row}
+ .night-route-picker nav small,.night-route-picker p span{font-size:10px}
+ .night-route-picker nav svg{width:14px}
+ .night-route-picker p{font-size:11px;gap:4px 6px}
+}

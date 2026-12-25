@@ -1,0 +1,57 @@
+{
+  "status": "fail",
+  "origin": "http://localhost:8080",
+  "viewport": [
+    1280,
+    720
+  ],
+  "inputFixture": "tests/v2/fixtures/ctq-mage-post-q4.raw.json",
+  "fixtureSha256": "dafa88117154770ceb22d7414a05a59e0b3d489f91ab7a78bc111fb40a7cacc7",
+  "errors": [],
+  "failedRequests": [],
+  "nonlocal": [],
+  "started": {
+    "scene": "Town",
+    "town": "frostwatch"
+  },
+  "labels": [
+    "主线",
+    "悬赏战册",
+    "无尽地窟"
+  ],
+  "selected": {
+    "story": {
+      "id": "expedition-story",
+      "tab": "showStory",
+      "head": "断索钟廊",
+      "scrollWidth": 1240,
+      "clientWidth": 1240,
+      "region": "bellcrypt"
+    },
+    "night": {
+      "id": "expedition-night",
+      "tab": "showNight",
+      "head": "仪典官弦柩",
+      "scrollWidth": 1240,
+      "clientWidth": 1240,
+      "army": "1",
+      "seat": "frontier_night17"
+    },
+    "vault": {
+      "id": "expedition-vault",
+      "tab": "showDelves",
+      "head": "星轨重合，今夜再赴旧约",
+      "scrollWidth": 1210,
+      "clientWidth": 1210,
+      "mode": "daily"
+    }
+  },
+  "selectionSurvivedTabChanges": true,
+  "saveKeysCompared": [
+    "ashen_oath_v2",
+    "ashen_oath_v2_lastHero"
+  ],
+  "browsingDidNotChangeSaveBytes": true,
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'WorldMap' !== 'Town'\n",
+  "visibleText": "烬誓\n返回标题\n归城\n正在进入霜骸边境\n\n在演武场试招，不会消耗旅途中的补给。\n\n0%"
+}

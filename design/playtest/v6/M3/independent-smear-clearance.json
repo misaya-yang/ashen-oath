@@ -1,0 +1,46 @@
+{
+  "method": "Presentation geometry only. Controlled 80px radius, 90-degree/one-frame swing; test reads actual ink triangles separately from the product clearance mask. Counts cover positions, not unique game frames.",
+  "sampled": 1160,
+  "checks": [
+    {
+      "dir": 1,
+      "quiet": false,
+      "emittedTriangles": 24,
+      "sampled": 290,
+      "missed": 0,
+      "innerLabelBlocked": true,
+      "centreSpaceOpen": true,
+      "farSideOpen": true
+    },
+    {
+      "dir": 1,
+      "quiet": true,
+      "emittedTriangles": 24,
+      "sampled": 290,
+      "missed": 0,
+      "innerLabelBlocked": true,
+      "centreSpaceOpen": true,
+      "farSideOpen": true
+    },
+    {
+      "dir": -1,
+      "quiet": false,
+      "emittedTriangles": 24,
+      "sampled": 290,
+      "missed": 0,
+      "innerLabelBlocked": true,
+      "centreSpaceOpen": true,
+      "farSideOpen": true
+    },
+    {
+      "dir": -1,
+      "quiet": true,
+      "emittedTriangles": 24,
+      "sampled": 290,
+      "missed": 0,
+      "innerLabelBlocked": true,
+      "centreSpaceOpen": true,
+      "farSideOpen": true
+    }
+  ]
+}

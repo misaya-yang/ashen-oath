@@ -1,0 +1,275 @@
+{
+  "method": "Exact production bytes of actual module graph parsed by es-module-lexer; gzip level 9 per URL, not re-compressed together. M8 includes dynamically loaded, always-visible first roster. Excludes fonts, images, idle prefetch and browser request policies; see real network separately.",
+  "tools": {
+    "node": "v24.14.0",
+    "lock": "ca4daf67dc9a2e7dce6113a2a51df5061a3734d7d72aa4685f7d119b9a37d183"
+  },
+  "rows": [
+    {
+      "label": "M12 pre-development 7c6b054",
+      "entry": {
+        "name": "app/game-FnLFwOus.js",
+        "raw": 1810844,
+        "gzip9": 697749,
+        "sha256": "05980ee32acce92e8728d6727f8de6c9c296987e572aeed8e82b05f5cc8a7e9b"
+      },
+      "firstScreen": [
+        {
+          "name": "app/game-FnLFwOus.js",
+          "raw": 1810844,
+          "gzip9": 697749,
+          "sha256": "05980ee32acce92e8728d6727f8de6c9c296987e572aeed8e82b05f5cc8a7e9b"
+        },
+        {
+          "name": "app/load-dAgOlPEW.js",
+          "raw": 1923532,
+          "gzip9": 526648,
+          "sha256": "fa59ce278635d89c02a40c9bc68a0d281456b1d9ea1d9edd4a0e3c0ed0e0fb80"
+        },
+        {
+          "name": "app/sheetPacks-B0TGnPwy.js",
+          "raw": 24932,
+          "gzip9": 9297,
+          "sha256": "e0b260c64fcbbcbfdf0bafaa39d10bdc4f2a8548da9eeba8776914bedb912282"
+        },
+        {
+          "name": "app/silhouettes-BGXU0Pjb.js",
+          "raw": 200760,
+          "gzip9": 43304,
+          "sha256": "4f38ba4c34d937092fd126fdbc732e0b3ec812849ed36c6c59092d85d1ac0f4e"
+        },
+        {
+          "name": "app/warm-BGPsGNgc.js",
+          "raw": 81,
+          "gzip9": 101,
+          "sha256": "12252373584bd9ca784a523bf24432a4601b0037fd2a066c348a185eca6264f9"
+        }
+      ],
+      "staticRaw": 3960149,
+      "staticGzip9": 1277099,
+      "groups": {}
+    },
+    {
+      "label": "M12 shipped 9c0f1c4",
+      "entry": {
+        "name": "app/game-Bz8w1Mba.js",
+        "raw": 1894062,
+        "gzip9": 732200,
+        "sha256": "24979a64a1c536f726ddf753a1348484e479e42d2e5b1d3e5f81169de7f0e764"
+      },
+      "firstScreen": [
+        {
+          "name": "app/game-Bz8w1Mba.js",
+          "raw": 1894062,
+          "gzip9": 732200,
+          "sha256": "24979a64a1c536f726ddf753a1348484e479e42d2e5b1d3e5f81169de7f0e764"
+        },
+        {
+          "name": "app/load-CmVR_TjX.js",
+          "raw": 1935590,
+          "gzip9": 531533,
+          "sha256": "c5ca63e50392aa102f8e9016745938f45acaea64ee85382185e7244474161aba"
+        },
+        {
+          "name": "app/sheetPacks-B0TGnPwy.js",
+          "raw": 24932,
+          "gzip9": 9297,
+          "sha256": "e0b260c64fcbbcbfdf0bafaa39d10bdc4f2a8548da9eeba8776914bedb912282"
+        },
+        {
+          "name": "app/silhouettes-BY7kRlY-.js",
+          "raw": 229680,
+          "gzip9": 52020,
+          "sha256": "725cb0d83f87d1449fa3f522f8388343fbf48091e1844be07a5152b8b1c70a6f"
+        },
+        {
+          "name": "app/warm-BGPsGNgc.js",
+          "raw": 81,
+          "gzip9": 101,
+          "sha256": "12252373584bd9ca784a523bf24432a4601b0037fd2a066c348a185eca6264f9"
+        }
+      ],
+      "staticRaw": 4084345,
+      "staticGzip9": 1325151,
+      "groups": {}
+    },
+    {
+      "label": "M7 e0af548",
+      "entry": {
+        "name": "app/game-CjYM1z6G.js",
+        "raw": 2009925,
+        "gzip9": 775496,
+        "sha256": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071"
+      },
+      "firstScreen": [
+        {
+          "name": "app/game-CjYM1z6G.js",
+          "raw": 2009925,
+          "gzip9": 775496,
+          "sha256": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071"
+        },
+        {
+          "name": "app/load-B_taZ_aC.js",
+          "raw": 1939237,
+          "gzip9": 532654,
+          "sha256": "1a0339c4d632ae5e6614b0c836f7ecb76680614111005086c277065bed235ef8"
+        },
+        {
+          "name": "app/sheetPacks-B0TGnPwy.js",
+          "raw": 24932,
+          "gzip9": 9297,
+          "sha256": "e0b260c64fcbbcbfdf0bafaa39d10bdc4f2a8548da9eeba8776914bedb912282"
+        },
+        {
+          "name": "app/silhouettes-BY7kRlY-.js",
+          "raw": 229680,
+          "gzip9": 52020,
+          "sha256": "725cb0d83f87d1449fa3f522f8388343fbf48091e1844be07a5152b8b1c70a6f"
+        },
+        {
+          "name": "app/warm-BGPsGNgc.js",
+          "raw": 81,
+          "gzip9": 101,
+          "sha256": "12252373584bd9ca784a523bf24432a4601b0037fd2a066c348a185eca6264f9"
+        }
+      ],
+      "staticRaw": 4203855,
+      "staticGzip9": 1369568,
+      "groups": {}
+    },
+    {
+      "label": "M8 candidate",
+      "entry": {
+        "name": "app/game-B5EG4iuv.js",
+        "raw": 617299,
+        "gzip9": 225561,
+        "sha256": "56cc5a6b22632cb70ff654d9e7e2e6f2098f837346bc2d59aee2ccaf2a212dcd"
+      },
+      "firstScreen": [
+        {
+          "name": "app/ProfessionSelect-DUNI_K4N.js",
+          "raw": 1842,
+          "gzip9": 998,
+          "sha256": "c19fbef550ab937d46548d0209a0d42dacc75d2ead35caedbbd9063ea8c95add"
+        },
+        {
+          "name": "app/auxiliaryArts-D10NDv2u.js",
+          "raw": 275227,
+          "gzip9": 97892,
+          "sha256": "f822ce23a6cb43b6e0b8f1ebf08498bb80c79bb42890d04164492fd01a1f7cb6"
+        },
+        {
+          "name": "app/buildBadge-DT61rzgK.js",
+          "raw": 216,
+          "gzip9": 217,
+          "sha256": "cdff6b794deb9f3fc8d9ac54d108b4b4286d3e346701dba5d47e2a519f99b001"
+        },
+        {
+          "name": "app/company-B3HTYf4g.js",
+          "raw": 812,
+          "gzip9": 570,
+          "sha256": "94f6234be149d37be2a09f838c9797d5e8146850ca209ad900dab150692eec20"
+        },
+        {
+          "name": "app/components-Bg09eSh8.js",
+          "raw": 16540,
+          "gzip9": 5508,
+          "sha256": "674e034209e07dba8e2f052dccae79b98cfc2fc1b96ce876a5e17b2e59612c99"
+        },
+        {
+          "name": "app/game-B5EG4iuv.js",
+          "raw": 617299,
+          "gzip9": 225561,
+          "sha256": "56cc5a6b22632cb70ff654d9e7e2e6f2098f837346bc2d59aee2ccaf2a212dcd"
+        },
+        {
+          "name": "app/title-roster-93ySH0II.js",
+          "raw": 8988,
+          "gzip9": 4114,
+          "sha256": "2471f22d1fe2d0da8be6502b4b003dbcf865d31d4d6d06ed0ecc566b1ab27f5f"
+        },
+        {
+          "name": "app/titleAudio-D32jXlEt.js",
+          "raw": 2645,
+          "gzip9": 1272,
+          "sha256": "597223abdb255f59ede1f08b887a4227e9964fc3e484bdeb2e7b37185dcd3ff9"
+        }
+      ],
+      "staticRaw": 923569,
+      "staticGzip9": 336132,
+      "groups": {
+        "src/ui/Title.tsx": {
+          "name": "app/title-roster-93ySH0II.js",
+          "raw": 8988,
+          "gzip9": 4114,
+          "sha256": "2471f22d1fe2d0da8be6502b4b003dbcf865d31d4d6d06ed0ecc566b1ab27f5f"
+        },
+        "src/ui/JourneyPaths.tsx": {
+          "name": "app/practice-roster-Cb8vjlfw.js",
+          "raw": 7543,
+          "gzip9": 3802,
+          "sha256": "e73f38e0b0018800e849a6d52063090b34cc92ff7ffa4ca556d97a53f6618f34"
+        },
+        "src/game/PhaserHost.tsx": {
+          "name": "app/combat-core-YIqi_fxz.js",
+          "raw": 961900,
+          "gzip9": 345318,
+          "sha256": "805c1487c7e8eeb6d22456ec21c91f344dd30ed7d2640a065094a7c602e4f206"
+        },
+        "src/ui/WorldMap.tsx": {
+          "name": "app/town-map-Deguk4hT.js",
+          "raw": 25172,
+          "gzip9": 10544,
+          "sha256": "400048855ff553bc03e258cf64641d2112a262b0b007c265fe680d668e95582b"
+        },
+        "src/ui/Panels.tsx": {
+          "name": "app/town-panels-DrxkBM0T.js",
+          "raw": 116367,
+          "gzip9": 40795,
+          "sha256": "a10116772c483cb19ac8fe9d9a662ccc30e64e8ec06830544eeb8c779a5177b2"
+        },
+        "src/ui/NightBoard.tsx": {
+          "name": "app/night-warbook-CeieSa0S.js",
+          "raw": 5985,
+          "gzip9": 2686,
+          "sha256": "09bfa8a71add7773b9bcfcfa49d73190b536bd9937f2f64dace1f7f4f6061caa"
+        },
+        "src/ui/Lore.tsx": {
+          "name": "app/lore-codex-BmEsSBLJ.js",
+          "raw": 2525,
+          "gzip9": 1395,
+          "sha256": "ec0ac8727f109e78efab82e818526d6415f6898809c16ec67091b54a43f63eda"
+        },
+        "src/ui/Results.tsx": {
+          "name": "app/expedition-results-oT0iOZ9b.js",
+          "raw": 21789,
+          "gzip9": 9058,
+          "sha256": "5398fdce68b761b89460d911b21143ba2d529fab7a196f840dfb9dc1b7ba57a2"
+        },
+        "src/game/audio/impactBank.ts": {
+          "name": "app/impactBank-zI5_Ixlu.js",
+          "raw": 653617,
+          "gzip9": 378984,
+          "sha256": "6510a4ad0fec98fa8db8e6e12e623dd5c776f8c7bb1327e614693a5a77b21e13"
+        }
+      }
+    }
+  ],
+  "delta": [
+    {
+      "against": "M12 pre-development 7c6b054",
+      "entryPercentLess": 67.67304575140918,
+      "mandatoryGzipPercentLess": 73.6800357685661
+    },
+    {
+      "against": "M12 shipped 9c0f1c4",
+      "entryPercentLess": 69.19407265774379,
+      "mandatoryGzipPercentLess": 74.6344378867012
+    },
+    {
+      "against": "M7 e0af548",
+      "entryPercentLess": 70.91396989797497,
+      "mandatoryGzipPercentLess": 75.45707843641206
+    }
+  ]
+}

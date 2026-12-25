@@ -1,0 +1,3 @@
+.district-order{display:grid;grid-template-columns:clamp(44px,6vw,76px) minmax(0,1fr);gap:12px;border:1px solid #897654;border-radius:5px;padding:10px;background:linear-gradient(125deg,#2c2b27,#18232c);margin:8px 0 14px;}
+.district-order h3{margin:4px 0 6px;}.district-order p{margin:0 0 6px;line-height:1.55;}.district-order small{display:block;color:#e6c38b;margin-bottom:7px;}.district-miniature{object-fit:contain;object-position:center bottom;width:100%;height:122px;align-self:end;}
+@media(max-width:540px){.district-order{grid-template-columns:minmax(0,1fr);}.district-miniature{display:none;}}

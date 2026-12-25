@@ -1,0 +1,21 @@
+{
+  "scope": "Project JSON in tests/design/docs/tools from checked-out files plus all reachable Git versions (up to 1MB); exact SHA-256, not approximation. No personal browser storage accessed.",
+  "workingJSONs": 583,
+  "distinctReachableBlobPaths": 744,
+  "matches": {
+    "229a46d9943e85800dfdfa68367e1f3e62af403f737c5e3525f829d46d60cfd9": [],
+    "c7185f4b9b2bafdb1f8ca4f2e29bab10b2eb58a35bac29ef26f07c9243f44b6d": [],
+    "69860e114198663d80272bd33065ee17b2d23a2d29b12dc4e3eb67c0e96a84f7": [
+      "tests/v2/fixtures/vestry-first-mage-double-cut.raw.json",
+      "d60236adbf900a25077b175be1d8508d0ac29045:tests/v2/fixtures/vestry-first-mage-double-cut.raw.json"
+    ],
+    "1b34cd442bbc7171d70df7325453cf48bd24397a5e2750c172f643b9769ea199": []
+  },
+  "scopedAshenTemporaryProjectSaveFilesScanned": 307,
+  "temporaryProjectMatches": {
+    "1b34cd442bbc7171d70df7325453cf48bd24397a5e2750c172f643b9769ea199": 0,
+    "69860e114198663d80272bd33065ee17b2d23a2d29b12dc4e3eb67c0e96a84f7": 4,
+    "229a46d9943e85800dfdfa68367e1f3e62af403f737c5e3525f829d46d60cfd9": 0,
+    "c7185f4b9b2bafdb1f8ca4f2e29bab10b2eb58a35bac29ef26f07c9243f44b6d": 0
+  }
+}

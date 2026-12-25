@@ -1,0 +1,150 @@
+{
+  "method": "All statistics from independently decoded delivery Ogg; audio-only ebur128=peak=true, 48 kHz stereo, no playback device.",
+  "tracks": {
+    "town": {
+      "title": "守火庭 · 木灰下的灯",
+      "bpm": 66,
+      "time_signature": "3/4",
+      "bars": 12,
+      "events": 93,
+      "downbeat_offset_samples": 686,
+      "samples": 1570909,
+      "seconds": 32.727271,
+      "bytes": 462722,
+      "sha256": "72d16d2d5f4621e1c2b0072192e13703b104f15ba485a8c0e378d9e91788d4bc",
+      "ogg_file_average_kbps": 113.11,
+      "stream": {
+        "codec_name": "opus",
+        "sample_rate": "48000",
+        "channels": 2
+      },
+      "lufs_I": -17.0,
+      "dBTP": -5.1,
+      "channel_correlation": 0.6125,
+      "decoded_splice_step": 0.0010983,
+      "local_20ms_adjacent_step_p99": 0.0025783,
+      "full_song_adjacent_step_p99": 0.0301874,
+      "decoded_seam_pass": true
+    },
+    "dungeon": {
+      "title": "过闸 · 没寄出的回声",
+      "bpm": 100,
+      "time_signature": "4/4",
+      "bars": 16,
+      "events": 217,
+      "downbeat_offset_samples": 587,
+      "samples": 1843200,
+      "seconds": 38.4,
+      "bytes": 542972,
+      "sha256": "9a550cc24a95ef5db6a3b4d2c40042571244b7720c8645ab0d561e42f66d2b30",
+      "ogg_file_average_kbps": 113.12,
+      "stream": {
+        "codec_name": "opus",
+        "sample_rate": "48000",
+        "channels": 2
+      },
+      "lufs_I": -17.6,
+      "dBTP": -3.2,
+      "channel_correlation": 0.7083,
+      "decoded_splice_step": 0.0038252,
+      "local_20ms_adjacent_step_p99": 0.0338902,
+      "full_song_adjacent_step_p99": 0.0284773,
+      "decoded_seam_pass": true
+    },
+    "vault": {
+      "title": "夜幢 · 五步一钟",
+      "bpm": 80,
+      "time_signature": "5/4",
+      "bars": 12,
+      "events": 88,
+      "downbeat_offset_samples": 2159157,
+      "samples": 2160000,
+      "seconds": 45.0,
+      "bytes": 636215,
+      "sha256": "9eb45d976d68dcb096d54ce3ad83ce56bd3106e4bb10e639c483ae80667d2179",
+      "ogg_file_average_kbps": 113.1,
+      "stream": {
+        "codec_name": "opus",
+        "sample_rate": "48000",
+        "channels": 2
+      },
+      "lufs_I": -18.0,
+      "dBTP": -5.0,
+      "channel_correlation": 0.642,
+      "decoded_splice_step": 0.0082186,
+      "local_20ms_adjacent_step_p99": 0.0180215,
+      "full_song_adjacent_step_p99": 0.0121599,
+      "decoded_seam_pass": true
+    },
+    "boss": {
+      "title": "破誓 · 赤冠之潮",
+      "bpm": 144,
+      "time_signature": "4/4",
+      "bars": 16,
+      "events": 319,
+      "downbeat_offset_samples": 492,
+      "samples": 1280000,
+      "seconds": 26.666667,
+      "bytes": 377108,
+      "sha256": "73f3d092e8ea6cb47acc966fa29a58701d3f67896054f3ba56a2b1eafc8d68cc",
+      "ogg_file_average_kbps": 113.13,
+      "stream": {
+        "codec_name": "opus",
+        "sample_rate": "48000",
+        "channels": 2
+      },
+      "lufs_I": -15.4,
+      "dBTP": -2.8,
+      "channel_correlation": 0.748,
+      "decoded_splice_step": 0.0080475,
+      "local_20ms_adjacent_step_p99": 0.0428167,
+      "full_song_adjacent_step_p99": 0.039214,
+      "decoded_seam_pass": true
+    },
+    "ending": {
+      "title": "余火 · 第七扇窗",
+      "bpm": 72,
+      "time_signature": "4/4",
+      "bars": 12,
+      "events": 91,
+      "downbeat_offset_samples": 1919821,
+      "samples": 1920000,
+      "seconds": 40.0,
+      "bytes": 565580,
+      "sha256": "74458c8c9402dcce446584949ae19c81c3e41e4185b9ad3a1096f178f032b4ac",
+      "ogg_file_average_kbps": 113.12,
+      "stream": {
+        "codec_name": "opus",
+        "sample_rate": "48000",
+        "channels": 2
+      },
+      "lufs_I": -16.8,
+      "dBTP": -5.9,
+      "channel_correlation": 0.6931,
+      "decoded_splice_step": 0.0014558,
+      "local_20ms_adjacent_step_p99": 0.0048249,
+      "full_song_adjacent_step_p99": 0.0484759,
+      "decoded_seam_pass": true
+    }
+  },
+  "accent": {
+    "path": "assets/audio/bgm/boss-phase-drum.ogg",
+    "kind": "non-looping original boss accent",
+    "samples": 31968,
+    "seconds": 0.666,
+    "bytes": 9782,
+    "sha256": "884df5fb64c7634aee826a0d87e0eb5362550a32e812148df0fdbe4775293a02",
+    "ogg_file_average_kbps": 117.5,
+    "stream": {
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 2
+    },
+    "lufs_I": -14.9,
+    "dBTP": -2.5,
+    "channel_correlation": 0.9714,
+    "decoded_splice_step": 0.0016837,
+    "local_20ms_adjacent_step_p99": 0.0631819,
+    "full_song_adjacent_step_p99": 0.0302573
+  }
+}

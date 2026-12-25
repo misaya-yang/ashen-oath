@@ -1,0 +1,224 @@
+.v7-vows-panel {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(212, 169, 98, 0.34);
+  background: linear-gradient(180deg, rgba(19, 15, 13, 0.94), rgba(11, 9, 9, 0.96));
+  color: #efe6d4;
+}
+
+.v7-vows-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.v7-vows-kicker {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: #b79c73;
+}
+
+.v7-vows-gauge {
+  font-size: 14px;
+  color: #f6e7cb;
+}
+
+.v7-vows-gauge em {
+  font-style: normal;
+  font-size: 17px;
+  color: #fb923c;
+}
+
+.v7-vows-gauge small {
+  font-weight: 400;
+  color: #b8aa96;
+}
+
+.v7-vows-odds {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #fde68a;
+  flex-wrap: wrap;
+}
+
+.v7-vows-clear {
+  padding: 3px 8px;
+  font-size: 11px;
+  border-radius: 4px;
+  border: 1px solid rgba(251, 146, 60, 0.45);
+  background: rgba(251, 146, 60, 0.12);
+  color: #fed7aa;
+  cursor: pointer;
+}
+
+.v7-vows-meter {
+  margin: 8px 0;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.v7-vows-meter i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #d97706, #fb923c, #f43f5e);
+  transition: width 130ms ease-out;
+}
+
+.v7-vows-ladder {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.v7-vow-step {
+  padding: 5px 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(180, 154, 112, 0.22);
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 11px;
+}
+
+.v7-vow-step[data-armed] {
+  border-color: rgba(251, 146, 60, 0.58);
+  background: rgba(251, 146, 60, 0.1);
+}
+
+.v7-vow-step[data-claimed] {
+  border-color: rgba(74, 222, 128, 0.48);
+  background: rgba(74, 222, 128, 0.08);
+}
+
+.v7-vow-step b {
+  display: block;
+  color: #f8e9cb;
+  font-size: 11px;
+}
+
+.v7-vow-step small {
+  display: block;
+  color: #b7a994;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.v7-vows-status-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: #cbbba3;
+  margin-bottom: 8px;
+  padding: 5px 7px;
+  border-radius: 4px;
+  background: rgba(212, 169, 98, 0.07);
+}
+
+.v7-vows-status-row [data-true-aether-ready] {
+  color: #f5d0fe;
+  font-weight: 600;
+}
+
+.v7-vows-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.v7-vow-card {
+  text-align: left;
+  padding: 7px 9px;
+  min-height: 44px;
+  border-radius: 5px;
+  border: 1px solid rgba(180, 154, 112, 0.24);
+  background: rgba(24, 19, 17, 0.84);
+  color: #efe6d4;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+
+.v7-vow-card:hover {
+  border-color: rgba(232, 193, 122, 0.56);
+}
+
+.v7-vow-card.is-active {
+  border-color: #fb923c;
+  background: linear-gradient(135deg, rgba(251, 146, 60, 0.18), rgba(32, 22, 18, 0.94));
+  box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.28);
+}
+
+.v7-vow-card-top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.v7-vow-tag {
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 10px;
+  background: rgba(212, 169, 98, 0.16);
+  color: #e8c98e;
+}
+
+.v7-vow-heat {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fdba74;
+}
+
+.v7-vow-summary {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #dfd3be;
+}
+
+.v7-vow-counter {
+  font-size: 10px;
+  color: #7dd3fc;
+}
+
+.v7-vows-drawer {
+  margin-top: 8px;
+}
+
+.v7-vows-drawer > summary {
+  cursor: pointer;
+  padding: 7px 10px;
+  border-radius: 5px;
+  border: 1px solid rgba(212, 169, 98, 0.36);
+  background: rgba(212, 169, 98, 0.08);
+  color: #f6e7cb;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .v7-vows-ladder,
+  .v7-vows-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v7-vows-meter i,
+  .v7-vow-card {
+    transition: none;
+  }
+}

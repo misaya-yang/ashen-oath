@@ -1,0 +1,6608 @@
+{
+ "case": "boss",
+ "variant": "candidate",
+ "target": "frostking",
+ "departure": "fresh-standard",
+ "file": "design/playtest/v6/M5/origins/candidate/frostking-standard.json",
+ "origin": "http://127.0.0.1:8097",
+ "expected": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+ "fixture": "design/playtest/v6/M5/origins/candidate/frostking-standard.json",
+ "fixtureSHA": "74ff4ff7ca06e6dddc58905c53d159dcb86c8877fb155d3cf999c73de2146ead",
+ "fixtureProgress": {
+  "lv": 14,
+  "job": "mage",
+  "site": "bonepass",
+  "room": "chief",
+  "checkpointTime": 0
+ },
+ "errors": [],
+ "fail": [],
+ "http": [],
+ "external": [],
+ "images": [
+  {
+   "file": "boss-candidate-entry.png",
+   "sha256": "f20cec9f899eca5d3f05d7b93d16351ce73aa49c150b39e3a3046903bb36a6c7",
+   "meta": {
+    "milestones": [],
+    "interact": null,
+    "width": 1420,
+    "clear": false,
+    "ready": true,
+    "scene": "Dungeon",
+    "screen": "play",
+    "pause": [],
+    "world": 0,
+    "combo": 96,
+    "phase": null,
+    "p": {
+     "id": "player",
+     "def": "mage",
+     "boss": false,
+     "lead": null,
+     "alive": true,
+     "hp": 548,
+     "max": 548,
+     "x": 176,
+     "y": 445,
+     "z": 0,
+     "dir": 1,
+     "stamina": 136,
+     "maxStamina": 136,
+     "phase": 1,
+     "st": {},
+     "pose": "idle",
+     "act": null,
+     "cd": {
+      "rime_bolt": 0.23466666666666414,
+      "spark_chain": 2.3583333333333325,
+      "rime_step": 5.391
+     }
+    },
+    "a": [
+     {
+      "id": "chief/chief",
+      "def": "frostking",
+      "boss": true,
+      "lead": null,
+      "alive": true,
+      "hp": 36356,
+      "max": 36356,
+      "x": 925,
+      "y": 448,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0
+      },
+      "pose": "idle",
+      "act": null,
+      "cd": {}
+     }
+    ],
+    "zones": [],
+    "contains": {
+     "site": "bonepass",
+     "room": "chief",
+     "slain": [],
+     "earned": {
+      "xp": 1010,
+      "runes": 1010,
+      "sp": 1,
+      "drops": {
+       "bone_pin": 3
+      }
+     },
+     "kills": 96,
+     "difficulty": "standard",
+     "seconds": 0,
+     "flags": {
+      "musterBalanceV6": true,
+      "musteredCompanies": true,
+      "veteranPatrol": true,
+      "marchingReserves": true,
+      "districtRosterI": true,
+      "chartedFieldTacticsI": true
+     },
+     "progress": null
+    },
+    "result": null,
+    "text": [
+     "霜骸王·罗德第一誓相36,356 / 36,356×10"
+    ],
+    "rect": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "camera": [
+     0,
+     0,
+     1.12
+    ],
+    "audio": {
+     "state": "running",
+     "sampleRate": 48000,
+     "currentTime": 2.6293333333333333
+    },
+    "voice": null,
+    "log": []
+   }
+  },
+  {
+   "file": "boss-candidate-first-combo.png",
+   "sha256": "049dd54727e996d65c8aabe2c6e372463a20c72fb49416a75f075e3191599596",
+   "meta": {
+    "milestones": [],
+    "interact": null,
+    "width": 1420,
+    "clear": false,
+    "ready": true,
+    "scene": "Dungeon",
+    "screen": "play",
+    "pause": [],
+    "world": 2.6499999999999955,
+    "combo": 101,
+    "phase": null,
+    "p": {
+     "id": "player",
+     "def": "mage",
+     "boss": false,
+     "lead": null,
+     "alive": true,
+     "hp": 507,
+     "max": 548,
+     "x": 784.1727919802148,
+     "y": 445,
+     "z": 0,
+     "dir": 1,
+     "stamina": 136,
+     "maxStamina": 136,
+     "phase": 1,
+     "st": {
+      "ward": 0,
+      "counter": 0,
+      "weaponGlow": 3,
+      "veilSpent": 0,
+      "shadowVeil": 0,
+      "stealth": 0,
+      "down": 0,
+      "stand": 0,
+      "reboundWindow": 0,
+      "manaDelay": 0.0033333333333333756,
+      "linkCount": 1,
+      "linkWindow": 2.383333333333334,
+      "marks": 1
+     },
+     "pose": "cast",
+     "act": {
+      "id": "spark_chain",
+      "t": 0.21666666666666665,
+      "startup": 0.145,
+      "phase": "active"
+     },
+     "cd": {
+      "rime_bolt": 2.9066666666666654,
+      "spark_chain": 4.244333333333333,
+      "rime_step": 2.2639999999999914,
+      "cinder_bolt": 2.154333333333331,
+      "focus-mage_spark": 0.0533333333333334
+     }
+    },
+    "a": [
+     {
+      "id": "chief/chief",
+      "def": "frostking",
+      "boss": true,
+      "lead": null,
+      "alive": true,
+      "hp": 35737,
+      "max": 36356,
+      "x": 925,
+      "y": 448,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "opening": 0,
+       "rootBound": 0,
+       "foregroundRead": 0.4,
+       "fireStacks": 95,
+       "fireBuildup": 0.5277777777777778,
+       "burn": 2.1333333333333346,
+       "frostStacks": 60,
+       "frostBuildup": 0.3333333333333333,
+       "slow": 0,
+       "skillFrost": 0,
+       "skillFrostTime": 0,
+       "slowPower": 0.15,
+       "lightningStacks": 60,
+       "lightningBuildup": 0.3333333333333333
+      },
+      "pose": "windup",
+      "act": {
+       "id": "frostking-advance",
+       "t": 0.35,
+       "startup": 0.56,
+       "parry": true,
+       "phase": "startup"
+      },
+      "cd": {}
+     }
+    ],
+    "zones": [
+     [
+      925,
+      448,
+      0.1933333333333334,
+      150,
+      65,
+      "#df8258"
+     ]
+    ],
+    "contains": {
+     "site": "bonepass",
+     "room": "chief",
+     "slain": [],
+     "earned": {
+      "xp": 1010,
+      "runes": 1010,
+      "sp": 1,
+      "drops": {
+       "bone_pin": 3
+      }
+     },
+     "kills": 96,
+     "difficulty": "standard",
+     "seconds": 2.8666666666666614,
+     "flags": {
+      "musterBalanceV6": true,
+      "musteredCompanies": true,
+      "veteranPatrol": true,
+      "marchingReserves": true,
+      "districtRosterI": true,
+      "chartedFieldTacticsI": true
+     },
+     "progress": null
+    },
+    "result": null,
+    "text": [
+     "霜骸王·罗德焚霜电第一誓相35,788 / 36,356×10雪旗下的突阵◇"
+    ],
+    "rect": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "camera": [
+     277.14285714285734,
+     67.5627547488308,
+     1.12
+    ],
+    "audio": {
+     "state": "running",
+     "sampleRate": 48000,
+     "currentTime": 8.677333333333333
+    },
+    "voice": null,
+    "log": [
+     [
+      1.183333333333334,
+      "shake",
+      null,
+      null,
+      "chief/chief",
+      null,
+      6,
+      null
+     ],
+     [
+      1.9333333333333313,
+      "action",
+      "cast",
+      "start",
+      "player",
+      null,
+      null,
+      "cinder_bolt"
+     ],
+     [
+      2.0499999999999976,
+      "action",
+      "bolt",
+      "strike",
+      "player",
+      null,
+      null,
+      "cinder_bolt"
+     ],
+     [
+      2.0499999999999976,
+      "projectile",
+      "bolt",
+      "release",
+      "player",
+      null,
+      null,
+      "cinder_bolt"
+     ],
+     [
+      2.2166666666666637,
+      "action",
+      "mage_spark",
+      "cancel",
+      "player",
+      null,
+      null,
+      "cinder_bolt"
+     ],
+     [
+      2.2166666666666637,
+      "action",
+      "light",
+      "start",
+      "player",
+      null,
+      null,
+      "mage_spark"
+     ],
+     [
+      2.28333333333333,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      204,
+      "cinder_bolt"
+     ],
+     [
+      2.28333333333333,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      7,
+      null
+     ],
+     [
+      2.28333333333333,
+      "zone",
+      "burst",
+      "burst",
+      "player",
+      null,
+      null,
+      "cinder_bolt"
+     ],
+     [
+      2.2999999999999967,
+      "action",
+      "bolt",
+      "strike",
+      "player",
+      null,
+      null,
+      "mage_spark"
+     ],
+     [
+      2.2999999999999967,
+      "projectile",
+      "bolt",
+      "release",
+      "player",
+      null,
+      null,
+      "mage_spark"
+     ],
+     [
+      2.2999999999999967,
+      "action",
+      "charge",
+      "windup",
+      "chief/chief",
+      null,
+      null,
+      "frostking-advance"
+     ],
+     [
+      2.2999999999999967,
+      "zone",
+      "tell-charge",
+      "mark",
+      "chief/chief",
+      null,
+      null,
+      "frostking-advance"
+     ],
+     [
+      2.3166666666666633,
+      "action",
+      "rime_bolt",
+      "cancel",
+      "player",
+      null,
+      null,
+      "mage_spark"
+     ],
+     [
+      2.3166666666666633,
+      "action",
+      "cast",
+      "start",
+      "player",
+      null,
+      null,
+      "rime_bolt"
+     ],
+     [
+      2.3999999999999964,
+      "action",
+      "bolt",
+      "strike",
+      "player",
+      null,
+      null,
+      "rime_bolt"
+     ],
+     [
+      2.3999999999999964,
+      "projectile",
+      "bolt",
+      "release",
+      "player",
+      null,
+      null,
+      "rime_bolt"
+     ],
+     [
+      2.4333333333333296,
+      "action",
+      "spark_chain",
+      "cancel",
+      "player",
+      null,
+      null,
+      "rime_bolt"
+     ],
+     [
+      2.4333333333333296,
+      "action",
+      "cast",
+      "start",
+      "player",
+      null,
+      null,
+      "spark_chain"
+     ],
+     [
+      2.4333333333333296,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      85,
+      "mage_spark"
+     ],
+     [
+      2.4333333333333296,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      4,
+      null
+     ],
+     [
+      2.4833333333333294,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      159,
+      "rime_bolt"
+     ],
+     [
+      2.4833333333333294,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      7,
+      null
+     ],
+     [
+      2.583333333333329,
+      "action",
+      "chain",
+      "strike",
+      "player",
+      null,
+      null,
+      "spark_chain"
+     ],
+     [
+      2.583333333333329,
+      "zone",
+      "chain",
+      "mark",
+      "player",
+      null,
+      null,
+      "spark_chain"
+     ],
+     [
+      2.583333333333329,
+      "zone",
+      "chain",
+      "pulse",
+      "player",
+      null,
+      null,
+      "spark_chain"
+     ],
+     [
+      2.583333333333329,
+      "projectile",
+      "chain",
+      "arc",
+      "player",
+      "chief/chief",
+      null,
+      "spark_chain"
+     ],
+     [
+      2.583333333333329,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      120,
+      "spark_chain"
+     ],
+     [
+      2.583333333333329,
+      "zone",
+      "shatter",
+      "mark",
+      "player",
+      null,
+      null,
+      "spark_chain"
+     ],
+     [
+      2.583333333333329,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      7,
+      null
+     ],
+     [
+      2.6499999999999955,
+      "zone",
+      "shatter",
+      "pulse",
+      "player",
+      null,
+      null,
+      "spark_chain"
+     ],
+     [
+      2.6499999999999955,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      51,
+      "spark_chain"
+     ]
+    ]
+   }
+  },
+  {
+   "file": "boss-candidate-phase.png",
+   "sha256": "b6f8cb00147a8ffc4967a04c85321d87bac90258aea47d3aa341293b36bc872a",
+   "meta": {
+    "milestones": [],
+    "interact": null,
+    "width": 1420,
+    "clear": false,
+    "ready": true,
+    "scene": "Dungeon",
+    "screen": "play",
+    "pause": [],
+    "world": 22.198348336762713,
+    "combo": 256,
+    "phase": {
+     "s": "break",
+     "t": 0.6333333333333336
+    },
+    "p": {
+     "id": "player",
+     "def": "mage",
+     "boss": false,
+     "lead": null,
+     "alive": true,
+     "hp": 548,
+     "max": 548,
+     "x": 487.8212044265315,
+     "y": 343.3262498438311,
+     "z": 0,
+     "dir": -1,
+     "stamina": 136,
+     "maxStamina": 136,
+     "phase": 1,
+     "st": {
+      "ward": 0,
+      "counter": 0,
+      "weaponGlow": 3,
+      "veilSpent": 0,
+      "shadowVeil": 0,
+      "stealth": 0,
+      "down": 0,
+      "stand": 0,
+      "reboundWindow": 0,
+      "manaDelay": 0.02165166323731134,
+      "linkCount": 0,
+      "linkWindow": 0,
+      "marks": 0,
+      "linkStart": 21.833333333333375,
+      "staminaDelay": 0,
+      "turn": 0,
+      "guard": 0,
+      "cleanStep": 0
+     },
+     "pose": "cast",
+     "act": {
+      "id": "rime_bolt",
+      "t": 0.24198497085048026,
+      "startup": 0.075,
+      "phase": "recovery"
+     },
+     "cd": {
+      "rime_bolt": 3.065948962620032,
+      "spark_chain": 1.0436156292866874,
+      "rime_step": 0,
+      "cinder_bolt": 2.628282295953365,
+      "focus-mage_spark": 0,
+      "breath": 0.3349849965706446,
+      "dodge": 0,
+      "focus-mage_twin": 0,
+      "focus-mage_orb": 0
+     }
+    },
+    "a": [
+     {
+      "id": "chief/chief",
+      "def": "frostking",
+      "boss": true,
+      "lead": null,
+      "alive": true,
+      "hp": 21086,
+      "max": 36356,
+      "x": 411.88456725945275,
+      "y": 341.8828386766769,
+      "z": 0,
+      "dir": 1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 2,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "opening": 0,
+       "rootBound": 0,
+       "foregroundRead": 0.1849849965706449,
+       "fireStacks": 130,
+       "fireBuildup": 0.5349794238683127,
+       "burn": 2.2849849965706404,
+       "frostStacks": 140,
+       "frostBuildup": 0.5761316872427983,
+       "slow": 1.434984996570645,
+       "skillFrost": 1,
+       "skillFrostTime": 1.434984996570645,
+       "slowPower": 0.15,
+       "lightningStacks": 70,
+       "lightningBuildup": 0.28806584362139914,
+       "fireResist": 2.4000000000000057,
+       "igniteNext": 0.3166666666666676,
+       "ignited": 1.9000000000000057,
+       "frostResist": 1.9333333333333407,
+       "frozen": 0,
+       "lightningResist": 1.5500000000000087,
+       "shocked": 1.5500000000000087,
+       "shockDelay": 0.06333333333333334,
+       "bossTransition": 0.8666666666666664
+      },
+      "pose": "ritual",
+      "act": null,
+      "cd": {}
+     }
+    ],
+    "zones": [],
+    "contains": {
+     "site": "bonepass",
+     "room": "chief",
+     "slain": [],
+     "earned": {
+      "xp": 1010,
+      "runes": 1010,
+      "sp": 1,
+      "drops": {
+       "bone_pin": 3
+      }
+     },
+     "kills": 96,
+     "difficulty": "standard",
+     "seconds": 26.0499999999998,
+     "flags": {
+      "musterBalanceV6": true,
+      "musteredCompanies": true,
+      "veteranPatrol": true,
+      "marchingReserves": true,
+      "districtRosterI": true,
+      "chartedFieldTacticsI": true
+     },
+     "progress": null
+    },
+    "result": null,
+    "text": [
+     "SSS · 血月觉醒4.3 sG 血月 · 苍穹断灭W → S → J · 手搓伤害 +10%",
+     "霜骸王·罗德焚霜电巨神归骨21,086 / 36,356×6誓相更迭"
+    ],
+    "rect": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "camera": [
+     38.44349864579476,
+     95.97519550676401,
+     1.2544000000000002
+    ],
+    "audio": {
+     "state": "running",
+     "sampleRate": 48000,
+     "currentTime": 33.008
+    },
+    "voice": [
+     {
+      "text": "谁写的归令？",
+      "visible": true,
+      "alpha": 1,
+      "cssBounds": {
+       "left": 253.37400000000002,
+       "right": 428.99000000000007,
+       "top": 103.00999999999996,
+       "bottom": 143.0504480957031
+      }
+     }
+    ],
+    "log": [
+     [
+      21.083333333333417,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      4,
+      null
+     ],
+     [
+      21.083333333333417,
+      "zone",
+      "burst",
+      "burst",
+      "player",
+      null,
+      null,
+      "mage_orb"
+     ],
+     [
+      21.100000000000083,
+      "action",
+      "mage_blink",
+      "cancel",
+      "player",
+      null,
+      null,
+      "mage_orb"
+     ],
+     [
+      21.100000000000083,
+      "action",
+      "defense",
+      "start",
+      "player",
+      null,
+      null,
+      "mage_blink"
+     ],
+     [
+      21.11666666666675,
+      "action",
+      "defense",
+      "strike",
+      "player",
+      null,
+      null,
+      "mage_blink"
+     ],
+     [
+      21.11666666666675,
+      "action",
+      null,
+      "blink",
+      "player",
+      null,
+      null,
+      "mage_blink"
+     ],
+     [
+      21.15000000000008,
+      "zone",
+      "tell-slam",
+      "pulse",
+      "chief/chief",
+      null,
+      null,
+      "frostking-0"
+     ],
+     [
+      21.166666666666746,
+      "action",
+      "slam",
+      "strike",
+      "chief/chief",
+      null,
+      null,
+      "frostking-0"
+     ],
+     [
+      21.166666666666746,
+      "action",
+      null,
+      "evade",
+      "player",
+      "chief/chief",
+      null,
+      "mage_blink"
+     ],
+     [
+      21.316666666666737,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      27,
+      "status_ignite"
+     ],
+     [
+      21.450000000000063,
+      "action",
+      null,
+      "end",
+      "player",
+      null,
+      null,
+      "mage_blink"
+     ],
+     [
+      21.46666666666673,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      18,
+      "cinder_bolt"
+     ],
+     [
+      21.766666666666712,
+      "action",
+      "light",
+      "start",
+      "player",
+      null,
+      null,
+      "mage_spark"
+     ],
+     [
+      21.81666666666671,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      27,
+      "status_ignite"
+     ],
+     [
+      21.833333333333375,
+      "action",
+      "bolt",
+      "strike",
+      "player",
+      null,
+      null,
+      "mage_spark"
+     ],
+     [
+      21.833333333333375,
+      "projectile",
+      "bolt",
+      "release",
+      "player",
+      null,
+      null,
+      "mage_spark"
+     ],
+     [
+      21.833333333333375,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      128,
+      "mage_spark"
+     ],
+     [
+      21.833333333333375,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      4,
+      null
+     ],
+     [
+      21.883333333333372,
+      "action",
+      "cinder_bolt",
+      "cancel",
+      "player",
+      null,
+      null,
+      "mage_spark"
+     ],
+     [
+      21.883333333333372,
+      "action",
+      "cast",
+      "start",
+      "player",
+      null,
+      null,
+      "cinder_bolt"
+     ],
+     [
+      21.983333333333366,
+      "action",
+      "bolt",
+      "strike",
+      "player",
+      null,
+      null,
+      "cinder_bolt"
+     ],
+     [
+      21.983333333333366,
+      "projectile",
+      "bolt",
+      "release",
+      "player",
+      null,
+      null,
+      "cinder_bolt"
+     ],
+     [
+      21.983333333333366,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      321,
+      "cinder_bolt"
+     ],
+     [
+      21.983333333333366,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      6,
+      null
+     ],
+     [
+      21.983333333333366,
+      "zone",
+      "burst",
+      "burst",
+      "player",
+      null,
+      null,
+      "cinder_bolt"
+     ],
+     [
+      21.983333333333366,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      4,
+      "cinder_bolt"
+     ],
+     [
+      22.000000000000032,
+      "action",
+      "rime_bolt",
+      "cancel",
+      "player",
+      null,
+      null,
+      "cinder_bolt"
+     ],
+     [
+      22.000000000000032,
+      "action",
+      "cast",
+      "start",
+      "player",
+      null,
+      null,
+      "rime_bolt"
+     ],
+     [
+      22.000000000000032,
+      "phase",
+      "boss-transition",
+      "2",
+      "chief/chief",
+      null,
+      null,
+      null
+     ],
+     [
+      22.06250000000003,
+      "action",
+      "bolt",
+      "strike",
+      "player",
+      null,
+      null,
+      "rime_bolt"
+     ],
+     [
+      22.06250000000003,
+      "projectile",
+      "bolt",
+      "release",
+      "player",
+      null,
+      null,
+      "rime_bolt"
+     ],
+     [
+      22.08333333333336,
+      "sound",
+      "oath-phase-impact",
+      null,
+      "chief/chief",
+      null,
+      null,
+      "frostking"
+     ]
+    ]
+   }
+  },
+  {
+   "file": "boss-candidate-final-fifth.png",
+   "sha256": "53688e82033b5619ec9e4fb3bd820ca5d9a8e9a445c08323174aef872a2559f1",
+   "meta": {
+    "milestones": [],
+    "interact": {
+     "kind": "back",
+     "id": "camp",
+     "name": "返回上一房间",
+     "x": 90,
+     "y": 445,
+     "open": true
+    },
+    "width": 1420,
+    "clear": false,
+    "ready": true,
+    "scene": "Dungeon",
+    "screen": "play",
+    "pause": [],
+    "world": 45.69833333333208,
+    "combo": 417,
+    "phase": null,
+    "p": {
+     "id": "player",
+     "def": "mage",
+     "boss": false,
+     "lead": null,
+     "alive": true,
+     "hp": 548,
+     "max": 548,
+     "x": 38,
+     "y": 400.83622309965483,
+     "z": 0,
+     "dir": -1,
+     "stamina": 136,
+     "maxStamina": 136,
+     "phase": 1,
+     "st": {
+      "ward": 0,
+      "counter": 0,
+      "weaponGlow": 3,
+      "veilSpent": 0,
+      "shadowVeil": 0,
+      "stealth": 0,
+      "down": 0,
+      "stand": 0,
+      "reboundWindow": 0,
+      "manaDelay": 0,
+      "linkCount": 2,
+      "linkWindow": 2.6,
+      "marks": 2,
+      "linkStart": 45.69833333333208,
+      "staminaDelay": 0,
+      "turn": 0,
+      "guard": 0,
+      "cleanStep": 0,
+      "iceSlide": 0
+     },
+     "pose": "cast",
+     "act": {
+      "id": "mage_orb",
+      "t": 0.10166666666666666,
+      "startup": 0.1,
+      "phase": "active"
+     },
+     "cd": {
+      "rime_bolt": 0.45133333333332804,
+      "spark_chain": 1.8086666666666655,
+      "rime_step": 1.872999999999995,
+      "cinder_bolt": 1.8509999999999982,
+      "focus-mage_spark": 0,
+      "breath": 0,
+      "dodge": 0,
+      "focus-mage_twin": 0.13666666666666671,
+      "focus-mage_orb": 0.27
+     }
+    },
+    "a": [
+     {
+      "id": "chief/chief",
+      "def": "frostking",
+      "boss": true,
+      "lead": null,
+      "alive": true,
+      "hp": 6684,
+      "max": 36356,
+      "x": 40,
+      "y": 401.6017983613737,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 2,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "opening": 3.766666666666673,
+       "rootBound": 0,
+       "foregroundRead": 0.4,
+       "fireStacks": 95,
+       "fireBuildup": 0.3909465020576131,
+       "burn": 2.0500000000000016,
+       "frostStacks": 140,
+       "frostBuildup": 0.5761316872427983,
+       "slow": 0,
+       "skillFrost": 0,
+       "skillFrostTime": 0,
+       "slowPower": 0.15,
+       "lightningStacks": 70,
+       "lightningBuildup": 0.28806584362139914,
+       "fireResist": 1.1500000000000101,
+       "igniteNext": 0.15000000000000085,
+       "ignited": 0.6500000000000078,
+       "frostResist": 1.766666666666671,
+       "frozen": 0,
+       "lightningResist": 0.6666666666666763,
+       "shocked": 0.6666666666666763,
+       "shockDelay": 0.08,
+       "bossTransition": 0,
+       "heavyRecoil": 0,
+       "bossCollapse": 3.766666666666673,
+       "breakGuard": 4.036666666666672
+      },
+      "pose": "knockdown",
+      "act": null,
+      "cd": {}
+     }
+    ],
+    "zones": [],
+    "contains": {
+     "site": "bonepass",
+     "room": "chief",
+     "slain": [],
+     "earned": {
+      "xp": 1010,
+      "runes": 1010,
+      "sp": 1,
+      "drops": {
+       "bone_pin": 3
+      }
+     },
+     "kills": 96,
+     "difficulty": "standard",
+     "seconds": 53.56666666666491,
+     "flags": {
+      "musterBalanceV6": true,
+      "musteredCompanies": true,
+      "veteranPatrol": true,
+      "marchingReserves": true,
+      "districtRosterI": true,
+      "chartedFieldTacticsI": true,
+      "prop:chief:0": true
+     },
+     "progress": null
+    },
+    "result": null,
+    "text": [
+     "SSS · 血月觉醒9.5 sG 血月 · 苍穹断灭W → S → J · 手搓伤害 +10%",
+     "霜骸王·罗德焚霜电巨神归骨6,900 / 36,356×2立即处决3.8 s"
+    ],
+    "rect": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "camera": [
+     1.3632984848861724,
+     69.99613262705498,
+     1.1273416847942164
+    ],
+    "audio": {
+     "state": "running",
+     "sampleRate": 48000,
+     "currentTime": 63.552
+    },
+    "voice": null,
+    "log": [
+     [
+      45.16499999999878,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      16,
+      "cinder_bolt"
+     ],
+     [
+      45.16499999999878,
+      "heal",
+      null,
+      null,
+      "player",
+      null,
+      38,
+      "blood_moon_finisher"
+     ],
+     [
+      45.16499999999878,
+      "action",
+      "blood-moon",
+      "surge",
+      "player",
+      null,
+      null,
+      "blood_moon_finisher"
+     ],
+     [
+      45.16499999999878,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      13,
+      null
+     ],
+     [
+      45.248333333332106,
+      "action",
+      "bolt",
+      "strike",
+      "player",
+      null,
+      null,
+      "cinder_bolt"
+     ],
+     [
+      45.248333333332106,
+      "projectile",
+      "bolt",
+      "release",
+      "player",
+      null,
+      null,
+      "cinder_bolt"
+     ],
+     [
+      45.248333333332106,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      283,
+      "cinder_bolt"
+     ],
+     [
+      45.248333333332106,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      6,
+      null
+     ],
+     [
+      45.248333333332106,
+      "zone",
+      "burst",
+      "burst",
+      "player",
+      null,
+      null,
+      "cinder_bolt"
+     ],
+     [
+      45.331666666665434,
+      "action",
+      "mage_spark",
+      "cancel",
+      "player",
+      null,
+      null,
+      "cinder_bolt"
+     ],
+     [
+      45.331666666665434,
+      "action",
+      "light",
+      "start",
+      "player",
+      null,
+      null,
+      "mage_spark"
+     ],
+     [
+      45.3483333333321,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      27,
+      "status_ignite"
+     ],
+     [
+      45.3983333333321,
+      "action",
+      "bolt",
+      "strike",
+      "player",
+      null,
+      null,
+      "mage_spark"
+     ],
+     [
+      45.3983333333321,
+      "projectile",
+      "bolt",
+      "release",
+      "player",
+      null,
+      null,
+      "mage_spark"
+     ],
+     [
+      45.481666666665426,
+      "action",
+      "mage_twin",
+      "cancel",
+      "player",
+      null,
+      null,
+      "mage_spark"
+     ],
+     [
+      45.481666666665426,
+      "action",
+      "light",
+      "start",
+      "player",
+      null,
+      null,
+      "mage_twin"
+     ],
+     [
+      45.564999999998754,
+      "action",
+      "fan",
+      "strike",
+      "player",
+      null,
+      null,
+      "mage_twin"
+     ],
+     [
+      45.564999999998754,
+      "projectile",
+      "fan",
+      "release",
+      "player",
+      null,
+      null,
+      "mage_twin"
+     ],
+     [
+      45.564999999998754,
+      "projectile",
+      "fan",
+      "release",
+      "player",
+      null,
+      null,
+      "mage_twin"
+     ],
+     [
+      45.564999999998754,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      90,
+      "mage_twin"
+     ],
+     [
+      45.564999999998754,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      4,
+      null
+     ],
+     [
+      45.564999999998754,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      117,
+      "mage_twin"
+     ],
+     [
+      45.564999999998754,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      4,
+      null
+     ],
+     [
+      45.61499999999875,
+      "action",
+      "mage_orb",
+      "cancel",
+      "player",
+      null,
+      null,
+      "mage_twin"
+     ],
+     [
+      45.61499999999875,
+      "action",
+      "light",
+      "start",
+      "player",
+      null,
+      null,
+      "mage_orb"
+     ],
+     [
+      45.681666666665414,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      22,
+      "cinder_bolt"
+     ],
+     [
+      45.69833333333208,
+      "action",
+      "orb",
+      "strike",
+      "player",
+      null,
+      null,
+      "mage_orb"
+     ],
+     [
+      45.69833333333208,
+      "projectile",
+      "orb",
+      "release",
+      "player",
+      null,
+      null,
+      "mage_orb"
+     ],
+     [
+      45.69833333333208,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      216,
+      "mage_orb"
+     ],
+     [
+      45.69833333333208,
+      "zone",
+      "shatter",
+      "mark",
+      "player",
+      null,
+      null,
+      "mage_orb"
+     ],
+     [
+      45.69833333333208,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      4,
+      null
+     ],
+     [
+      45.69833333333208,
+      "zone",
+      "burst",
+      "burst",
+      "player",
+      null,
+      null,
+      "mage_orb"
+     ]
+    ]
+   }
+  },
+  {
+   "file": "boss-candidate-terminal.png",
+   "sha256": "8f9b34eeba78bb1dea717dd1812f12e0ec5ec6db010ddb078dcba1502b1effd1",
+   "meta": {
+    "milestones": [
+     [
+      2011,
+      52.46499999999836,
+      "kill",
+      null,
+      null,
+      "chief/chief"
+     ]
+    ],
+    "interact": null,
+    "width": 1420,
+    "clear": true,
+    "ready": true,
+    "scene": "Dungeon",
+    "screen": "play",
+    "pause": [],
+    "world": 52.46499999999836,
+    "combo": 480,
+    "phase": null,
+    "p": {
+     "id": "player",
+     "def": "mage",
+     "boss": false,
+     "lead": null,
+     "alive": true,
+     "hp": 572,
+     "max": 572,
+     "x": 42,
+     "y": 393.2970548863216,
+     "z": 0,
+     "dir": -1,
+     "stamina": 138,
+     "maxStamina": 138,
+     "phase": 1,
+     "st": {
+      "ward": 0,
+      "counter": 0,
+      "weaponGlow": 3,
+      "veilSpent": 0,
+      "shadowVeil": 0,
+      "stealth": 0,
+      "down": 0,
+      "stand": 0,
+      "reboundWindow": 0,
+      "manaDelay": 0,
+      "linkCount": 2,
+      "linkWindow": 2.6,
+      "marks": 3,
+      "linkStart": 52.46499999999836,
+      "staminaDelay": 0,
+      "turn": 0,
+      "guard": 0,
+      "cleanStep": 0,
+      "iceSlide": 0,
+      "crossReady": 0,
+      "crossRest": 0.7666666666666708,
+      "crossReply": 0
+     },
+     "pose": "cast",
+     "act": {
+      "id": "mage_twin",
+      "t": 0.10166666666666666,
+      "startup": 0.084,
+      "phase": "active"
+     },
+     "cd": {
+      "rime_bolt": 0.3923333333333282,
+      "spark_chain": 1.946333333333329,
+      "rime_step": 3.6233333333333295,
+      "cinder_bolt": 0,
+      "focus-mage_spark": 0.13666666666666671,
+      "breath": 0,
+      "dodge": 0,
+      "focus-mage_twin": 0.27,
+      "focus-mage_orb": 0
+     }
+    },
+    "a": [
+     {
+      "id": "chief/chief",
+      "def": "frostking",
+      "boss": true,
+      "lead": null,
+      "alive": false,
+      "hp": 0,
+      "max": 36356,
+      "x": 40,
+      "y": 401.6017983613737,
+      "z": 0,
+      "dir": 1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 2,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "opening": 0,
+       "rootBound": 0,
+       "foregroundRead": 0.4,
+       "fireStacks": 105,
+       "fireBuildup": 0.43209876543209874,
+       "burn": 0.8666666666666716,
+       "frostStacks": 105,
+       "frostBuildup": 0.43209876543209874,
+       "slow": 1.2333333333333347,
+       "skillFrost": 0,
+       "skillFrostTime": 0,
+       "slowPower": 0.15,
+       "lightningStacks": 35,
+       "lightningBuildup": 0.14403292181069957,
+       "fireResist": 2.3666666666666725,
+       "igniteNext": 0.36666666666666703,
+       "ignited": 1.8666666666666725,
+       "frostResist": 3.1666666666666696,
+       "frozen": 0.26666666666666566,
+       "lightningResist": 3.3000000000000025,
+       "shocked": 3.3000000000000025,
+       "shockDelay": 0.08,
+       "bossTransition": 0,
+       "heavyRecoil": 0,
+       "bossCollapse": 0,
+       "breakGuard": 0
+      },
+      "pose": "dead",
+      "act": null,
+      "cd": {}
+     }
+    ],
+    "zones": [],
+    "contains": {
+     "site": "bonepass",
+     "room": "chief",
+     "slain": [
+      "chief/chief"
+     ],
+     "earned": {
+      "xp": 2060,
+      "runes": 5261,
+      "sp": 4,
+      "drops": {
+       "bone_pin": 4,
+       "southbound_ribbon": 1,
+       "boneseal": 1
+      }
+     },
+     "kills": 97,
+     "difficulty": "standard",
+     "seconds": 61.44999999999779,
+     "flags": {
+      "musterBalanceV6": true,
+      "musteredCompanies": true,
+      "veteranPatrol": true,
+      "marchingReserves": true,
+      "districtRosterI": true,
+      "chartedFieldTacticsI": true,
+      "prop:chief:0": true
+     },
+     "progress": {
+      "xp": 2060,
+      "runes": 5261,
+      "sp": 4,
+      "drops": {
+       "bone_pin": 4,
+       "southbound_ribbon": 1,
+       "boneseal": 1
+      },
+      "runId": "run-8",
+      "dungeon": "bonepass",
+      "town": "frostwatch",
+      "reason": "victory",
+      "grade": "SSS",
+      "peakStyle": 1000,
+      "first": true,
+      "bonusXP": 540,
+      "bonusRunes": 351,
+      "entryLevel": 13,
+      "level": 15,
+      "visited": 4,
+      "totalRooms": 7,
+      "maxCombo": 480,
+      "damageTaken": 79,
+      "seconds": 61.44999999999779,
+      "mission": "q4"
+     }
+    },
+    "result": {
+     "xp": 2060,
+     "runes": 5261,
+     "sp": 4,
+     "drops": {
+      "bone_pin": 4,
+      "southbound_ribbon": 1,
+      "boneseal": 1
+     },
+     "runId": "run-8",
+     "dungeon": "bonepass",
+     "town": "frostwatch",
+     "reason": "victory",
+     "grade": "SSS",
+     "peakStyle": 1000,
+     "first": true,
+     "bonusXP": 540,
+     "bonusRunes": 351,
+     "entryLevel": 13,
+     "level": 15,
+     "visited": 4,
+     "totalRooms": 7,
+     "maxCombo": 480,
+     "damageTaken": 79,
+     "seconds": 61.44999999999779,
+     "mission": "q4"
+    },
+    "text": [
+     "SSS · 血月觉醒2.7 sG 血月 · 苍穹断灭W → S → J · 手搓伤害 +10%"
+    ],
+    "rect": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "camera": [
+     5.09201839456955,
+     73.51366198255755,
+     1.1387083487456273
+    ],
+    "audio": {
+     "state": "running",
+     "sampleRate": 48000,
+     "currentTime": 72.91733333333333
+    },
+    "voice": null,
+    "log": [
+     [
+      51.96499999999839,
+      "action",
+      "light",
+      "start",
+      "player",
+      null,
+      null,
+      "mage_twin"
+     ],
+     [
+      52.04833333333172,
+      "action",
+      "fan",
+      "strike",
+      "player",
+      null,
+      null,
+      "mage_twin"
+     ],
+     [
+      52.04833333333172,
+      "projectile",
+      "fan",
+      "release",
+      "player",
+      null,
+      null,
+      "mage_twin"
+     ],
+     [
+      52.04833333333172,
+      "projectile",
+      "fan",
+      "release",
+      "player",
+      null,
+      null,
+      "mage_twin"
+     ],
+     [
+      52.04833333333172,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      70,
+      "mage_twin"
+     ],
+     [
+      52.04833333333172,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      4,
+      null
+     ],
+     [
+      52.04833333333172,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      86,
+      "mage_twin"
+     ],
+     [
+      52.04833333333172,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      4,
+      null
+     ],
+     [
+      52.098333333331716,
+      "action",
+      "mage_orb",
+      "cancel",
+      "player",
+      null,
+      null,
+      "mage_twin"
+     ],
+     [
+      52.098333333331716,
+      "action",
+      "light",
+      "start",
+      "player",
+      null,
+      null,
+      "mage_orb"
+     ],
+     [
+      52.181666666665045,
+      "action",
+      "orb",
+      "strike",
+      "player",
+      null,
+      null,
+      "mage_orb"
+     ],
+     [
+      52.181666666665045,
+      "projectile",
+      "orb",
+      "release",
+      "player",
+      null,
+      null,
+      "mage_orb"
+     ],
+     [
+      52.181666666665045,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      163,
+      "mage_orb"
+     ],
+     [
+      52.181666666665045,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      4,
+      null
+     ],
+     [
+      52.181666666665045,
+      "zone",
+      "burst",
+      "burst",
+      "player",
+      null,
+      null,
+      "mage_orb"
+     ],
+     [
+      52.26499999999837,
+      "action",
+      "mage_spark",
+      "cancel",
+      "player",
+      null,
+      null,
+      "mage_orb"
+     ],
+     [
+      52.26499999999837,
+      "action",
+      "light",
+      "start",
+      "player",
+      null,
+      null,
+      "mage_spark"
+     ],
+     [
+      52.331666666665036,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      27,
+      "status_ignite"
+     ],
+     [
+      52.331666666665036,
+      "action",
+      "bolt",
+      "strike",
+      "player",
+      null,
+      null,
+      "mage_spark"
+     ],
+     [
+      52.331666666665036,
+      "projectile",
+      "bolt",
+      "release",
+      "player",
+      null,
+      null,
+      "mage_spark"
+     ],
+     [
+      52.331666666665036,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      114,
+      "mage_spark"
+     ],
+     [
+      52.331666666665036,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      4,
+      null
+     ],
+     [
+      52.38166666666503,
+      "action",
+      "mage_twin",
+      "cancel",
+      "player",
+      null,
+      null,
+      "mage_spark"
+     ],
+     [
+      52.38166666666503,
+      "action",
+      "light",
+      "start",
+      "player",
+      null,
+      null,
+      "mage_twin"
+     ],
+     [
+      52.448333333331696,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      16,
+      "cinder_bolt"
+     ],
+     [
+      52.46499999999836,
+      "action",
+      "fan",
+      "strike",
+      "player",
+      null,
+      null,
+      "mage_twin"
+     ],
+     [
+      52.46499999999836,
+      "projectile",
+      "fan",
+      "release",
+      "player",
+      null,
+      null,
+      "mage_twin"
+     ],
+     [
+      52.46499999999836,
+      "projectile",
+      "fan",
+      "release",
+      "player",
+      null,
+      null,
+      "mage_twin"
+     ],
+     [
+      52.46499999999836,
+      "hit",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      66,
+      "mage_twin"
+     ],
+     [
+      52.46499999999836,
+      "kill",
+      null,
+      null,
+      "player",
+      "chief/chief",
+      null,
+      "mage_twin"
+     ],
+     [
+      52.46499999999836,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      4,
+      null
+     ],
+     [
+      52.46499999999836,
+      "clear",
+      "room_clear",
+      null,
+      "player",
+      null,
+      null,
+      null
+     ]
+    ]
+   }
+  }
+ ],
+ "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+ "renderer": {
+  "phaser": "4.2.1",
+  "type": 2,
+  "webgl": true,
+  "maxTextureSize": 8192,
+  "maxTextures": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "entry": {
+  "t": 0,
+  "h": 548,
+  "s": 0,
+  "b": 36356,
+  "phase": 0,
+  "role": [],
+  "camera": [
+   0,
+   0,
+   1.12
+  ]
+ },
+ "fixtureMatchesScope": true,
+ "guide": {
+  "cohort": "frostking",
+  "gear": {
+   "job": "mage",
+   "heroLevel": 14,
+   "entryLevel": 13,
+   "siteSuggested": 10,
+   "equipment": {
+    "armor": "pilgrim_coat",
+    "charm": null
+   },
+   "forge": {
+    "weapon": 3,
+    "armor": 2,
+    "flask": 0
+   },
+   "gear": [],
+   "slots": [
+    "cinder_bolt",
+    "rime_bolt",
+    "spark_chain",
+    "rime_step",
+    null
+   ],
+   "maxHp": 548,
+   "attack": 85.5
+  },
+  "route": "design/playtest/v6/M5/origins/candidate/frostking-standard.json",
+  "phase0": null,
+  "entryHP": 36356
+ },
+ "observations": [
+  [
+   144,
+   {
+    "t": 0.13333333333333333,
+    "h": 548,
+    "s": 0,
+    "b": 36356,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     67.57142857142861,
+     1.12
+    ]
+   }
+  ],
+  [
+   1152,
+   {
+    "t": 1.1500000000000008,
+    "h": 548,
+    "s": 0,
+    "b": 36356,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     44.86979629406221,
+     67.57142857142861,
+     1.12
+    ]
+   }
+  ],
+  [
+   2160,
+   {
+    "t": 2.066666666666664,
+    "h": 507,
+    "s": 0,
+    "b": 36356,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     181.32184416136965,
+     67.57142857142861,
+     1.12
+    ]
+   }
+  ],
+  [
+   3168,
+   {
+    "t": 2.916666666666661,
+    "h": 507,
+    "s": 0,
+    "b": 35641,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     277.14285714285734,
+     67.57142857142861,
+     1.12
+    ]
+   }
+  ],
+  [
+   4176,
+   {
+    "t": 3.849999999999991,
+    "h": 507,
+    "s": 0,
+    "b": 35324,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     47.15365912369714,
+     67.66722420367961,
+     1.1214578604105805
+    ]
+   }
+  ],
+  [
+   5184,
+   {
+    "t": 4.649999999999989,
+    "h": 507,
+    "s": 0,
+    "b": 34564,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     2.8919754581658026,
+     67.57142857142861,
+     1.12
+    ]
+   }
+  ],
+  [
+   6192,
+   {
+    "t": 5.433333333333319,
+    "h": 507,
+    "s": 0,
+    "b": 33554,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     86.85429328106602,
+     67.57142857142861,
+     1.12
+    ]
+   }
+  ],
+  [
+   7200,
+   {
+    "t": 6.333333333333316,
+    "h": 507,
+    "s": 0,
+    "b": 32995,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     96.94660932946897,
+     67.57142857142861,
+     1.12
+    ]
+   }
+  ],
+  [
+   8208,
+   {
+    "t": 7.299999999999979,
+    "h": 507,
+    "s": 0,
+    "b": 32724,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     108.32819568615082,
+     67.57142857142861,
+     1.12
+    ]
+   }
+  ],
+  [
+   9216,
+   {
+    "t": 8.266666666666657,
+    "h": 507,
+    "s": 0,
+    "b": 32534,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0.1201897475473288,
+     67.57142857142861,
+     1.12
+    ]
+   }
+  ],
+  [
+   10224,
+   {
+    "t": 9.100000000000032,
+    "h": 507,
+    "s": 0,
+    "b": 32093,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     3.3439897336149897,
+     70.44803724032175,
+     1.1296895354198695
+    ]
+   }
+  ],
+  [
+   11232,
+   {
+    "t": 9.950000000000074,
+    "h": 507,
+    "s": 0,
+    "b": 31487,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     23.21187895581454,
+     70.81796874034677,
+     1.1314278137416915
+    ]
+   }
+  ],
+  [
+   12240,
+   {
+    "t": 10.933333333333456,
+    "h": 507,
+    "s": 0,
+    "b": 31287,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     143.4317479188437,
+     66.6316429478943,
+     1.12
+    ]
+   }
+  ],
+  [
+   13248,
+   {
+    "t": 11.766666666666831,
+    "h": 507,
+    "s": 0,
+    "b": 30215,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     189.48878687491265,
+     65.04233007145274,
+     1.12
+    ]
+   }
+  ],
+  [
+   14256,
+   {
+    "t": 12.616666666666873,
+    "h": 507,
+    "s": 0,
+    "b": 29770,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     188.11898570505673,
+     66.56536902454184,
+     1.12
+    ]
+   }
+  ],
+  [
+   15264,
+   {
+    "t": 13.400000000000245,
+    "h": 507,
+    "s": 0,
+    "b": 28829,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     271.26016897686577,
+     66.56536902214748,
+     1.12
+    ]
+   }
+  ],
+  [
+   16272,
+   {
+    "t": 14.350000000000293,
+    "h": 507,
+    "s": 0,
+    "b": 28565,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     94.44763756925897,
+     66.56536902214702,
+     1.12
+    ]
+   }
+  ],
+  [
+   17280,
+   {
+    "t": 15.166666666667,
+    "h": 507,
+    "s": 0,
+    "b": 27653,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     82.07299933771503,
+     69.81190919106518,
+     1.1314278137416915
+    ]
+   }
+  ],
+  [
+   18288,
+   {
+    "t": 16.116666666667033,
+    "h": 507,
+    "s": 0,
+    "b": 27353,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     274.82717729314345,
+     66.56536902214702,
+     1.12
+    ]
+   }
+  ],
+  [
+   19296,
+   {
+    "t": 16.816666666666993,
+    "h": 548,
+    "s": 0,
+    "b": 26711,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     118.10069035681454,
+     66.56536902214702,
+     1.12
+    ]
+   }
+  ],
+  [
+   20304,
+   {
+    "t": 17.716666666666942,
+    "h": 548,
+    "s": 0,
+    "b": 26068,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     10.259362109922904,
+     66.56536902214702,
+     1.12
+    ]
+   }
+  ],
+  [
+   21312,
+   {
+    "t": 18.650000000000222,
+    "h": 548,
+    "s": 0,
+    "b": 25650,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     18.42155704730908,
+     62.29426715607343,
+     1.12
+    ]
+   }
+  ],
+  [
+   22320,
+   {
+    "t": 19.500000000000174,
+    "h": 548,
+    "s": 0,
+    "b": 24295,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     61.88291688612651,
+     1.12
+    ]
+   }
+  ],
+  [
+   23328,
+   {
+    "t": 20.25000000000013,
+    "h": 548,
+    "s": 0,
+    "b": 22775,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     61.968948283769805,
+     1.1227629224325064
+    ]
+   }
+  ],
+  [
+   24336,
+   {
+    "t": 21.06666666666675,
+    "h": 548,
+    "s": 0,
+    "b": 21807,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     61.88283867667974,
+     1.12
+    ]
+   }
+  ],
+  [
+   25344,
+   {
+    "t": 21.983333333333366,
+    "h": 548,
+    "s": 0,
+    "b": 21086,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     61.70344888816061,
+     1.12
+    ]
+   }
+  ],
+  [
+   25488,
+   {
+    "t": 22.016666666666698,
+    "h": 548,
+    "s": 0,
+    "b": 21086,
+    "phase": 0.06666666666666667,
+    "role": [],
+    "camera": [
+     3.840983217079952,
+     65.47373960362859,
+     1.1327709750566894
+    ]
+   }
+  ],
+  [
+   25632,
+   {
+    "t": 22.05000000000003,
+    "h": 548,
+    "s": 0,
+    "b": 21086,
+    "phase": 0.19999999999999998,
+    "role": [],
+    "camera": [
+     23.153278699753173,
+     83.47637773508433,
+     1.2015020408163266
+    ]
+   }
+  ],
+  [
+   25776,
+   {
+    "t": 22.087500000000027,
+    "h": 548,
+    "s": 0,
+    "b": 21086,
+    "phase": 0.35,
+    "role": [],
+    "camera": [
+     37.77308904579468,
+     95.97519550676401,
+     1.2544000000000002
+    ]
+   }
+  ],
+  [
+   25920,
+   {
+    "t": 22.133437500000024,
+    "h": 548,
+    "s": 0,
+    "b": 21086,
+    "phase": 0.49999999999999994,
+    "role": [],
+    "camera": [
+     38.44349864579476,
+     95.97519550676401,
+     1.2544000000000002
+    ]
+   }
+  ],
+  [
+   26064,
+   {
+    "t": 22.198348336762713,
+    "h": 548,
+    "s": 0,
+    "b": 21086,
+    "phase": 0.6333333333333336,
+    "role": [],
+    "camera": [
+     38.44349864579476,
+     95.97519550676401,
+     1.2544000000000002
+    ]
+   }
+  ],
+  [
+   26208,
+   {
+    "t": 22.280833333333348,
+    "h": 548,
+    "s": 0,
+    "b": 21086,
+    "phase": 0.7833333333333341,
+    "role": [],
+    "camera": [
+     38.44349864579476,
+     95.97519550676401,
+     1.2544000000000002
+    ]
+   }
+  ],
+  [
+   26352,
+   {
+    "t": 22.363333333333337,
+    "h": 548,
+    "s": 0,
+    "b": 21086,
+    "phase": 0.9333333333333346,
+    "role": [],
+    "camera": [
+     38.44349864579476,
+     95.97519550676401,
+     1.2544000000000002
+    ]
+   }
+  ],
+  [
+   26496,
+   {
+    "t": 22.43666666666666,
+    "h": 548,
+    "s": 0,
+    "b": 21086,
+    "phase": 1.0666666666666678,
+    "role": [],
+    "camera": [
+     38.44349864579476,
+     95.97519550676401,
+     1.2544000000000002
+    ]
+   }
+  ],
+  [
+   26640,
+   {
+    "t": 22.52298149956596,
+    "h": 548,
+    "s": 0,
+    "b": 21086,
+    "phase": 1.2166666666666672,
+    "role": [],
+    "camera": [
+     31.635579201227188,
+     89.58253624103543,
+     1.2267694444444444
+    ]
+   }
+  ],
+  [
+   26784,
+   {
+    "t": 22.637222222222213,
+    "h": 548,
+    "s": 0,
+    "b": 21086,
+    "phase": 1.3666666666666667,
+    "role": [],
+    "camera": [
+     11.335196419572071,
+     71.49130228834514,
+     1.1548444444444446
+    ]
+   }
+  ],
+  [
+   27360,
+   {
+    "t": 23.13166666666664,
+    "h": 548,
+    "s": 0,
+    "b": 20761,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0.26349901770561246,
+     61.8828386766769,
+     1.12
+    ]
+   }
+  ],
+  [
+   28368,
+   {
+    "t": 23.898333333333262,
+    "h": 548,
+    "s": 0,
+    "b": 19512,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0.7798871779561978,
+     61.84745035044381,
+     1.12
+    ]
+   }
+  ],
+  [
+   29376,
+   {
+    "t": 24.814999999999877,
+    "h": 548,
+    "s": 0,
+    "b": 18855,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     6.405193096202424,
+     69.81762529897583,
+     1.1337374795292068
+    ]
+   }
+  ],
+  [
+   30384,
+   {
+    "t": 25.631666666666497,
+    "h": 548,
+    "s": 0,
+    "b": 17545,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0.11975992078521358,
+     66.50467915991072,
+     1.1219444319710041
+    ]
+   }
+  ],
+  [
+   31392,
+   {
+    "t": 26.414999999999786,
+    "h": 548,
+    "s": 0,
+    "b": 16498,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     65.92744380165544,
+     1.12
+    ]
+   }
+  ],
+  [
+   32400,
+   {
+    "t": 27.314999999999735,
+    "h": 548,
+    "s": 0,
+    "b": 15988,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     65.92744380182029,
+     1.12
+    ]
+   }
+  ],
+  [
+   33408,
+   {
+    "t": 28.248333333333015,
+    "h": 548,
+    "s": 0,
+    "b": 15516,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     67.5684677595429,
+     1.12
+    ]
+   }
+  ],
+  [
+   34416,
+   {
+    "t": 29.031666666666304,
+    "h": 548,
+    "s": 0,
+    "b": 14579,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0.15294060449446079,
+     67.5714280086006,
+     1.12
+    ]
+   }
+  ],
+  [
+   35424,
+   {
+    "t": 29.931666666666253,
+    "h": 548,
+    "s": 0,
+    "b": 14065,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     8.269135440597438,
+     71.72027425366758,
+     1.1346708676307085
+    ]
+   }
+  ],
+  [
+   36432,
+   {
+    "t": 30.748333333332873,
+    "h": 548,
+    "s": 0,
+    "b": 13303,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     67.57142857142861,
+     1.12
+    ]
+   }
+  ],
+  [
+   37440,
+   {
+    "t": 31.764999999999482,
+    "h": 548,
+    "s": 0,
+    "b": 13235,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     67.57142857142861,
+     1.12
+    ]
+   }
+  ],
+  [
+   38448,
+   {
+    "t": 32.71499999999943,
+    "h": 548,
+    "s": 0,
+    "b": 12985,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     68.6409540107062,
+     1.12
+    ]
+   }
+  ],
+  [
+   39456,
+   {
+    "t": 33.63166666666604,
+    "h": 510,
+    "s": 0,
+    "b": 12985,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     67.57142857142861,
+     1.12
+    ]
+   }
+  ],
+  [
+   40464,
+   {
+    "t": 34.481666666665994,
+    "h": 510,
+    "s": 0,
+    "b": 12369,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     8.134241524295476,
+     71.13310721560913,
+     1.1332776471172363
+    ]
+   }
+  ],
+  [
+   41472,
+   {
+    "t": 35.43166666666594,
+    "h": 510,
+    "s": 0,
+    "b": 12020,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     67.57142857142861,
+     1.12
+    ]
+   }
+  ],
+  [
+   42480,
+   {
+    "t": 36.31499999999922,
+    "h": 510,
+    "s": 0,
+    "b": 11455,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     67.72555829051788,
+     1.12
+    ]
+   }
+  ],
+  [
+   43488,
+   {
+    "t": 37.2983333333325,
+    "h": 510,
+    "s": 0,
+    "b": 11389,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     67.57142857142861,
+     1.12
+    ]
+   }
+  ],
+  [
+   44496,
+   {
+    "t": 38.23166666666578,
+    "h": 510,
+    "s": 0,
+    "b": 11018,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     67.57142857142861,
+     1.12
+    ]
+   }
+  ],
+  [
+   45504,
+   {
+    "t": 39.0483333333324,
+    "h": 510,
+    "s": 0,
+    "b": 10138,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     68.78054365226797,
+     1.1263853653998632
+    ]
+   }
+  ],
+  [
+   46512,
+   {
+    "t": 40.03166666666568,
+    "h": 510,
+    "s": 0,
+    "b": 10115,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     67.57142857142861,
+     1.12
+    ]
+   }
+  ],
+  [
+   47520,
+   {
+    "t": 40.93166666666563,
+    "h": 510,
+    "s": 0,
+    "b": 9613,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     68.28279788774807,
+     1.12
+    ]
+   }
+  ],
+  [
+   48528,
+   {
+    "t": 41.798333333332245,
+    "h": 510,
+    "s": 0,
+    "b": 9186,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     67.57142857142861,
+     1.12
+    ]
+   }
+  ],
+  [
+   49536,
+   {
+    "t": 42.71499999999886,
+    "h": 510,
+    "s": 0,
+    "b": 8876,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     67.09148871400907,
+     1.12
+    ]
+   }
+  ],
+  [
+   50544,
+   {
+    "t": 43.53166666666548,
+    "h": 510,
+    "s": 0,
+    "b": 8160,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     6.3026771062310445,
+     71.59530967859303,
+     1.1339982669729525
+    ]
+   }
+  ],
+  [
+   51552,
+   {
+    "t": 44.46499999999876,
+    "h": 510,
+    "s": 0,
+    "b": 7840,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     67.57142857142861,
+     1.12
+    ]
+   }
+  ],
+  [
+   52560,
+   {
+    "t": 45.03166666666545,
+    "h": 510,
+    "s": 0,
+    "b": 7455,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     1.8311000719999129,
+     68.6014223619286,
+     1.1236004936534492
+    ]
+   }
+  ],
+  [
+   53568,
+   {
+    "t": 45.69833333333208,
+    "h": 548,
+    "s": 0,
+    "b": 6684,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     1.3632984848861724,
+     69.99613262705498,
+     1.1273416847942164
+    ]
+   }
+  ],
+  [
+   54576,
+   {
+    "t": 46.63166666666536,
+    "h": 548,
+    "s": 0,
+    "b": 6123,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     67.57142857142861,
+     1.12
+    ]
+   }
+  ],
+  [
+   55584,
+   {
+    "t": 47.464999999998646,
+    "h": 548,
+    "s": 0,
+    "b": 5113,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     67.57142857142861,
+     1.12
+    ]
+   }
+  ],
+  [
+   56592,
+   {
+    "t": 48.2649999999986,
+    "h": 548,
+    "s": 0,
+    "b": 3815,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     67.28768696471025,
+     1.12
+    ]
+   }
+  ],
+  [
+   57600,
+   {
+    "t": 49.13166666666522,
+    "h": 548,
+    "s": 0,
+    "b": 3007,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     67.57142857142861,
+     1.12
+    ]
+   }
+  ],
+  [
+   58608,
+   {
+    "t": 49.998333333331836,
+    "h": 548,
+    "s": 0,
+    "b": 2099,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     67.57142857142861,
+     1.12
+    ]
+   }
+  ],
+  [
+   59616,
+   {
+    "t": 50.91499999999845,
+    "h": 548,
+    "s": 0,
+    "b": 1802,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     67.57142857142861,
+     1.12
+    ]
+   }
+  ],
+  [
+   60624,
+   {
+    "t": 51.7649999999984,
+    "h": 548,
+    "s": 0,
+    "b": 774,
+    "phase": 0,
+    "role": [],
+    "camera": [
+     0,
+     66.80841510561186,
+     1.12
+    ]
+   }
+  ]
+ ],
+ "keys": [
+  [
+   0,
+   [
+    "KeyD"
+   ],
+   []
+  ],
+  [
+   144,
+   [
+    "KeyD"
+   ],
+   []
+  ],
+  [
+   288,
+   [
+    "KeyD"
+   ],
+   []
+  ],
+  [
+   432,
+   [
+    "KeyD"
+   ],
+   []
+  ],
+  [
+   576,
+   [
+    "KeyD"
+   ],
+   []
+  ],
+  [
+   720,
+   [
+    "KeyD"
+   ],
+   []
+  ],
+  [
+   864,
+   [
+    "KeyD"
+   ],
+   []
+  ],
+  [
+   1008,
+   [
+    "KeyD"
+   ],
+   []
+  ],
+  [
+   1152,
+   [
+    "KeyD"
+   ],
+   []
+  ],
+  [
+   1296,
+   [
+    "KeyD"
+   ],
+   []
+  ],
+  [
+   1440,
+   [
+    "KeyD"
+   ],
+   []
+  ],
+  [
+   1584,
+   [
+    "KeyD"
+   ],
+   []
+  ],
+  [
+   1728,
+   [
+    "KeyD"
+   ],
+   []
+  ],
+  [
+   1872,
+   [
+    "KeyD"
+   ],
+   []
+  ],
+  [
+   2016,
+   [
+    "KeyD"
+   ],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   2160,
+   [
+    "KeyD"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   2304,
+   [
+    "KeyD"
+   ],
+   [
+    "KeyI"
+   ]
+  ],
+  [
+   2448,
+   [
+    "KeyD"
+   ],
+   [
+    "KeyO"
+   ]
+  ],
+  [
+   2592,
+   [
+    "KeyD"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   2736,
+   [
+    "KeyD"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   2880,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   3024,
+   [
+    "KeyS"
+   ],
+   [
+    "ShiftLeft"
+   ]
+  ],
+  [
+   3168,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   3312,
+   [
+    "KeyA",
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   3456,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   3600,
+   [
+    "KeyA",
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   3744,
+   [
+    "KeyA",
+    "KeyW"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   3888,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   4032,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   4176,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   4320,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   4464,
+   [],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   4608,
+   [],
+   [
+    "KeyP"
+   ]
+  ],
+  [
+   4752,
+   [
+    "KeyD"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   4896,
+   [
+    "KeyD"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   5040,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   5184,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   5328,
+   [],
+   [
+    "KeyI"
+   ]
+  ],
+  [
+   5472,
+   [],
+   [
+    "KeyI"
+   ]
+  ],
+  [
+   5616,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   5760,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   5904,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   6048,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   6192,
+   [],
+   [
+    "KeyO"
+   ]
+  ],
+  [
+   6336,
+   [
+    "KeyW"
+   ],
+   [
+    "ShiftLeft"
+   ]
+  ],
+  [
+   6480,
+   [
+    "KeyS"
+   ],
+   [
+    "ShiftLeft"
+   ]
+  ],
+  [
+   6624,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   6768,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   6912,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   7056,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   7200,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   7344,
+   [
+    "KeyW"
+   ],
+   [
+    "ShiftLeft"
+   ]
+  ],
+  [
+   7488,
+   [
+    "KeyS"
+   ],
+   []
+  ],
+  [
+   7632,
+   [
+    "KeyS"
+   ],
+   []
+  ],
+  [
+   7776,
+   [
+    "KeyS"
+   ],
+   []
+  ],
+  [
+   7920,
+   [
+    "KeyS"
+   ],
+   []
+  ],
+  [
+   8064,
+   [
+    "KeyS"
+   ],
+   []
+  ],
+  [
+   8208,
+   [
+    "KeyS"
+   ],
+   []
+  ],
+  [
+   8352,
+   [
+    "KeyS"
+   ],
+   [
+    "KeyI"
+   ]
+  ],
+  [
+   8496,
+   [
+    "KeyA",
+    "KeyS"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   8640,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   8784,
+   [
+    "KeyW"
+   ],
+   [
+    "ShiftLeft"
+   ]
+  ],
+  [
+   8928,
+   [
+    "KeyS"
+   ],
+   [
+    "ShiftLeft"
+   ]
+  ],
+  [
+   9072,
+   [
+    "KeyS"
+   ],
+   []
+  ],
+  [
+   9216,
+   [
+    "KeyS"
+   ],
+   []
+  ],
+  [
+   9360,
+   [
+    "KeyS"
+   ],
+   []
+  ],
+  [
+   9504,
+   [
+    "KeyS"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   9648,
+   [
+    "KeyS"
+   ],
+   [
+    "KeyP"
+   ]
+  ],
+  [
+   9792,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   9936,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   10080,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   10224,
+   [],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   10368,
+   [
+    "KeyD"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   10512,
+   [
+    "KeyA"
+   ],
+   [
+    "KeyO"
+   ]
+  ],
+  [
+   10656,
+   [
+    "KeyD"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   10800,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   10944,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   11088,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   11232,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   11376,
+   [
+    "KeyW"
+   ],
+   [
+    "ShiftLeft"
+   ]
+  ],
+  [
+   11520,
+   [
+    "KeyS"
+   ],
+   [
+    "KeyK"
+   ]
+  ],
+  [
+   11664,
+   [
+    "KeyS"
+   ],
+   []
+  ],
+  [
+   11808,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyI"
+   ]
+  ],
+  [
+   11952,
+   [
+    "KeyD",
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   12096,
+   [
+    "KeyD",
+    "KeyW"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   12240,
+   [
+    "KeyD",
+    "KeyW"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   12384,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   12528,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   12672,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   12816,
+   [],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   12960,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   13104,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   13248,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   13392,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   13536,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   13680,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   13824,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   13968,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   14112,
+   [],
+   [
+    "KeyI"
+   ]
+  ],
+  [
+   14256,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   14400,
+   [],
+   [
+    "KeyO"
+   ]
+  ],
+  [
+   14544,
+   [],
+   [
+    "KeyO"
+   ]
+  ],
+  [
+   14688,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   14832,
+   [],
+   [
+    "KeyP"
+   ]
+  ],
+  [
+   14976,
+   [],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   15120,
+   [
+    "KeyA",
+    "KeyS"
+   ],
+   [
+    "ShiftLeft"
+   ]
+  ],
+  [
+   15264,
+   [
+    "KeyW"
+   ],
+   [
+    "ShiftLeft"
+   ]
+  ],
+  [
+   15408,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   15552,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   15696,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   15840,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   15984,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   16128,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   16272,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   16416,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   16560,
+   [],
+   [
+    "KeyI"
+   ]
+  ],
+  [
+   16704,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   16848,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   16992,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   17136,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   17280,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   17424,
+   [],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   17568,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   17712,
+   [
+    "KeyD"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   17856,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   18000,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   18144,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   18288,
+   [],
+   [
+    "KeyO"
+   ]
+  ],
+  [
+   18432,
+   [
+    "KeyA"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   18576,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   18720,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   18864,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   19008,
+   [
+    "KeyS"
+   ],
+   [
+    "ShiftLeft"
+   ]
+  ],
+  [
+   19152,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   19296,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   19440,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   19584,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   19728,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyI"
+   ]
+  ],
+  [
+   19872,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   20016,
+   [],
+   [
+    "KeyP"
+   ]
+  ],
+  [
+   20160,
+   [
+    "KeyD"
+   ],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   20304,
+   [
+    "KeyD"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   20448,
+   [
+    "KeyD"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   20592,
+   [
+    "KeyS"
+   ],
+   [
+    "ShiftLeft"
+   ]
+  ],
+  [
+   20736,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyK"
+   ]
+  ],
+  [
+   20880,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   21024,
+   [
+    "KeyA",
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   21168,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   21312,
+   [
+    "KeyA",
+    "KeyW"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   21456,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   21600,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   21744,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   21888,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   22032,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   22176,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   22320,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   22464,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   22608,
+   [],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   22752,
+   [],
+   [
+    "KeyI"
+   ]
+  ],
+  [
+   22896,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   23040,
+   [],
+   [
+    "KeyO"
+   ]
+  ],
+  [
+   23184,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   23328,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   23472,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   23616,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   23760,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   23904,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   24048,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   24192,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   24336,
+   [
+    "KeyS"
+   ],
+   [
+    "ShiftLeft"
+   ]
+  ],
+  [
+   24480,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   24624,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   24768,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   24912,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   25056,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   25200,
+   [],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   25344,
+   [],
+   [
+    "KeyI"
+   ]
+  ],
+  [
+   25488,
+   [],
+   []
+  ],
+  [
+   25632,
+   [],
+   []
+  ],
+  [
+   25776,
+   [],
+   []
+  ],
+  [
+   25920,
+   [],
+   []
+  ],
+  [
+   26064,
+   [],
+   []
+  ],
+  [
+   26208,
+   [],
+   []
+  ],
+  [
+   26352,
+   [],
+   []
+  ],
+  [
+   26496,
+   [],
+   []
+  ],
+  [
+   26640,
+   [],
+   []
+  ],
+  [
+   26784,
+   [],
+   []
+  ],
+  [
+   26928,
+   [],
+   [
+    "KeyP"
+   ]
+  ],
+  [
+   27072,
+   [
+    "KeyD"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   27216,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   27360,
+   [],
+   [
+    "KeyO"
+   ]
+  ],
+  [
+   27504,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   27648,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   27792,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   27936,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   28080,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   28224,
+   [
+    "KeyS"
+   ],
+   [
+    "ShiftLeft"
+   ]
+  ],
+  [
+   28368,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   28512,
+   [
+    "KeyA",
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   28656,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   28800,
+   [
+    "KeyA",
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   28944,
+   [
+    "KeyA",
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   29088,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   29232,
+   [],
+   [
+    "KeyI"
+   ]
+  ],
+  [
+   29376,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   29520,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   29664,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   29808,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   29952,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   30096,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   30240,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   30384,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   30528,
+   [],
+   [
+    "KeyO"
+   ]
+  ],
+  [
+   30672,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   30816,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   30960,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   31104,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   31248,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   31392,
+   [],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   31536,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   31680,
+   [
+    "KeyS"
+   ],
+   [
+    "ShiftLeft"
+   ]
+  ],
+  [
+   31824,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   31968,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   32112,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   32256,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   32400,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   32544,
+   [
+    "KeyW"
+   ],
+   [
+    "ShiftLeft"
+   ]
+  ],
+  [
+   32688,
+   [
+    "KeyS"
+   ],
+   [
+    "KeyI"
+   ]
+  ],
+  [
+   32832,
+   [
+    "KeyS"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   32976,
+   [
+    "KeyS"
+   ],
+   []
+  ],
+  [
+   33120,
+   [
+    "KeyS"
+   ],
+   [
+    "KeyI"
+   ]
+  ],
+  [
+   33264,
+   [
+    "KeyS"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   33408,
+   [],
+   [
+    "KeyP"
+   ]
+  ],
+  [
+   33552,
+   [
+    "KeyD"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   33696,
+   [
+    "KeyD"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   33840,
+   [],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   33984,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   34128,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   34272,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   34416,
+   [
+    "KeyS"
+   ],
+   [
+    "ShiftLeft"
+   ]
+  ],
+  [
+   34560,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   34704,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   34848,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   34992,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   35136,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyO"
+   ]
+  ],
+  [
+   35280,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   35424,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   35568,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   35712,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   35856,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   36000,
+   [],
+   [
+    "KeyI"
+   ]
+  ],
+  [
+   36144,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   36288,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   36432,
+   [
+    "KeyS"
+   ],
+   [
+    "ShiftLeft"
+   ]
+  ],
+  [
+   36576,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   36720,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   36864,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   37008,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   37152,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   37296,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   37440,
+   [
+    "KeyA"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   37584,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   37728,
+   [
+    "KeyD"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   37872,
+   [
+    "KeyA"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   38016,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   38160,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   38304,
+   [],
+   [
+    "KeyP"
+   ]
+  ],
+  [
+   38448,
+   [
+    "KeyS"
+   ],
+   [
+    "ShiftLeft"
+   ]
+  ],
+  [
+   38592,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   38736,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   38880,
+   [
+    "KeyD",
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   39024,
+   [
+    "KeyD",
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   39168,
+   [
+    "KeyD",
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   39312,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   39456,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyI"
+   ]
+  ],
+  [
+   39600,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyO"
+   ]
+  ],
+  [
+   39744,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   39888,
+   [
+    "KeyA"
+   ],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   40032,
+   [],
+   [
+    "KeyP"
+   ]
+  ],
+  [
+   40176,
+   [
+    "KeyD"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   40320,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   40464,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   40608,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   40752,
+   [
+    "KeyS"
+   ],
+   [
+    "ShiftLeft"
+   ]
+  ],
+  [
+   40896,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   41040,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   41184,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   41328,
+   [
+    "KeyA",
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   41472,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   41616,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   41760,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   41904,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   42048,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   42192,
+   [],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   42336,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   42480,
+   [],
+   [
+    "KeyI"
+   ]
+  ],
+  [
+   42624,
+   [],
+   [
+    "KeyI"
+   ]
+  ],
+  [
+   42768,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   42912,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   43056,
+   [
+    "KeyS"
+   ],
+   [
+    "ShiftLeft"
+   ]
+  ],
+  [
+   43200,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyK"
+   ]
+  ],
+  [
+   43344,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   43488,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   43632,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   43776,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyO"
+   ]
+  ],
+  [
+   43920,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   44064,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   44208,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   44352,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   44496,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   44640,
+   [],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   44784,
+   [],
+   [
+    "KeyP"
+   ]
+  ],
+  [
+   44928,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   45072,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   45216,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   45360,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   45504,
+   [],
+   [
+    "KeyI"
+   ]
+  ],
+  [
+   45648,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   45792,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   45936,
+   [
+    "KeyS"
+   ],
+   [
+    "ShiftLeft"
+   ]
+  ],
+  [
+   46080,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   46224,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   46368,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   46512,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   46656,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   46800,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   46944,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   47088,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   47232,
+   [],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   47376,
+   [],
+   [
+    "KeyO"
+   ]
+  ],
+  [
+   47520,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   47664,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   47808,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   47952,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   48096,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   48240,
+   [],
+   [
+    "KeyI"
+   ]
+  ],
+  [
+   48384,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   48528,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   48672,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   48816,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   48960,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   49104,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   49248,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   49392,
+   [],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   49536,
+   [],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   49680,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   49824,
+   [],
+   [
+    "KeyP"
+   ]
+  ],
+  [
+   49968,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   50112,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   50256,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   50400,
+   [
+    "KeyS"
+   ],
+   [
+    "ShiftLeft"
+   ]
+  ],
+  [
+   50544,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   50688,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   50832,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   50976,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   51120,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyI"
+   ]
+  ],
+  [
+   51264,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyO"
+   ]
+  ],
+  [
+   51408,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   51552,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   51696,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   51840,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   51984,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   52128,
+   [],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   52272,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   52416,
+   [],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   52560,
+   [],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   52704,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   52848,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   52992,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   53136,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   53280,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   53424,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   53568,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   53712,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   53856,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   54000,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   54144,
+   [],
+   [
+    "KeyI"
+   ]
+  ],
+  [
+   54288,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   54432,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   54576,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   54720,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   54864,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   55008,
+   [],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   55152,
+   [],
+   [
+    "KeyO"
+   ]
+  ],
+  [
+   55296,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   55440,
+   [],
+   [
+    "KeyP"
+   ]
+  ],
+  [
+   55584,
+   [],
+   [
+    "KeyP"
+   ]
+  ],
+  [
+   55728,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   55872,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   56016,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   56160,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   56304,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   56448,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   56592,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   56736,
+   [],
+   [
+    "KeyI"
+   ]
+  ],
+  [
+   56880,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   57024,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   57168,
+   [],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   57312,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   57456,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   57600,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   57744,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   57888,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   58032,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   58176,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   58320,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   58464,
+   [
+    "KeyS"
+   ],
+   [
+    "ShiftLeft"
+   ]
+  ],
+  [
+   58608,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyK"
+   ]
+  ],
+  [
+   58752,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   58896,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   59040,
+   [
+    "KeyW"
+   ],
+   []
+  ],
+  [
+   59184,
+   [
+    "KeyW"
+   ],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   59328,
+   [],
+   [
+    "KeyU"
+   ]
+  ],
+  [
+   59472,
+   [],
+   [
+    "KeyI"
+   ]
+  ],
+  [
+   59616,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   59760,
+   [],
+   [
+    "KeyO"
+   ]
+  ],
+  [
+   59904,
+   [],
+   [
+    "KeyP"
+   ]
+  ],
+  [
+   60048,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   60192,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   60336,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   60480,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   60624,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   60768,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   60912,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   61056,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   61200,
+   [],
+   [
+    "KeyJ"
+   ]
+  ],
+  [
+   61344,
+   [],
+   [
+    "KeyJ"
+   ]
+  ]
+ ],
+ "entryBossId": "chief/chief",
+ "first": {
+  "t": 2.3166666666666633,
+  "h": 507,
+  "s": 0,
+  "b": 36152,
+  "phase": 0,
+  "role": [],
+  "camera": [
+   252.76076182000656,
+   71.46868706134615,
+   1.1337833612329065
+  ]
+ },
+ "low": true,
+ "outcome": {
+  "victory": true,
+  "defeat": false,
+  "terminalCreditedTo": "observed boss death / actual payout",
+  "entryHealth": 36356,
+  "firstOutgoingAtMs": 2448,
+  "endOrCutoffAtMs": 61488,
+  "terminalObserved": true,
+  "finalPlayerHP": 572,
+  "finalBossHP": 0,
+  "gameResult": {
+   "xp": 2060,
+   "runes": 5261,
+   "sp": 4,
+   "drops": {
+    "bone_pin": 4,
+    "southbound_ribbon": 1,
+    "boneseal": 1
+   },
+   "runId": "run-8",
+   "dungeon": "bonepass",
+   "town": "frostwatch",
+   "reason": "victory",
+   "grade": "SSS",
+   "peakStyle": 1000,
+   "first": true,
+   "bonusXP": 540,
+   "bonusRunes": 351,
+   "entryLevel": 13,
+   "level": 15,
+   "visited": 4,
+   "totalRooms": 7,
+   "maxCombo": 480,
+   "damageTaken": 79,
+   "seconds": 61.44999999999779,
+   "mission": "q4"
+  },
+  "phaseSeen": true,
+  "bracketedCinematicInputMs": {
+   "lastBefore": 25344,
+   "first": 25488,
+   "last": 26784,
+   "firstAfter": 26928
+  },
+  "firstToTerminalMs": 59040,
+  "firstHitToBossKillMs": 59040,
+  "processElapsedSeconds": 68.7514,
+  "limitation": "Input response every 144ms virtual; load network pre-roll excluded, comparison with in-process 60Hz controller not promised to be frame-identical. Terminal known from actor/game record, not inferred from a missing picture."
+ }
+}

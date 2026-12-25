@@ -1,0 +1,348 @@
+{
+  "settings": {
+    "off": {
+      "effects": false,
+      "reducedFlash": false,
+      "muted": true
+    },
+    "default": {
+      "effects": true,
+      "reducedFlash": true,
+      "muted": true
+    },
+    "full": {
+      "effects": true,
+      "reducedFlash": false,
+      "muted": true
+    }
+  },
+  "method": "Actual selected full-setting anchor; closest available comparison of same move by time, action progress, body and camera. The photos are only called registered when exactTickAndRay passes. Pixel changes from all global effects are not an isolated effect size. Native 1:1 identical crop, no interpolation or altered colors. All raw per-frame source SHAs in separate case files.",
+  "rows": [
+    {
+      "actor": "dash",
+      "preRegisteredFullFrame": "dodge-4",
+      "chosenFiles": {
+        "off": "effects-dash-off-dodge-4.png",
+        "default": "effects-dash-default-dodge-4.png",
+        "full": "effects-dash-full-dodge-4.png"
+      },
+      "tByOption": {
+        "off": 0.4333333333333333,
+        "default": 0.4333333333333333,
+        "full": 0.4333333333333333
+      },
+      "room": "../M2/ten-mob-vault-save.json",
+      "oneCropForAllThree": [
+        186,
+        255,
+        538,
+        497
+      ],
+      "pixelDifference": {
+        "off": {
+          "match": {
+            "t": 0.0,
+            "actionAge": 0.0,
+            "xy": 0.0,
+            "z": 0,
+            "cameraPixels": 0.0,
+            "sameMove": true,
+            "sameCell": true,
+            "exactTickAndRay": true,
+            "withinOneTick": true,
+            "score": 0.0
+          },
+          "meanRGBAbsDifferenceInCrop": [
+            7.196010987978963,
+            8.590404301277236,
+            8.683144722013523
+          ],
+          "changedMaxChannelAtLeast24": 14240,
+          "nonzeroPixels": 18732
+        },
+        "default": {
+          "match": {
+            "t": 0.0,
+            "actionAge": 0.0,
+            "xy": 0.0,
+            "z": 0,
+            "cameraPixels": 0.0,
+            "sameMove": true,
+            "sameCell": true,
+            "exactTickAndRay": true,
+            "withinOneTick": true,
+            "score": 0.0
+          },
+          "meanRGBAbsDifferenceInCrop": [
+            3.733306724267468,
+            4.299598516153268,
+            4.369482531930879
+          ],
+          "changedMaxChannelAtLeast24": 3952,
+          "nonzeroPixels": 18015
+        }
+      }
+    },
+    {
+      "actor": "dash",
+      "preRegisteredFullFrame": "hit-1",
+      "chosenFiles": {
+        "off": "effects-dash-off-hit-1.png",
+        "default": "effects-dash-default-hit-1.png",
+        "full": "effects-dash-full-hit-1.png"
+      },
+      "tByOption": {
+        "off": 1.1333333333333342,
+        "default": 1.1333333333333342,
+        "full": 1.1333333333333342
+      },
+      "room": "../M2/ten-mob-vault-save.json",
+      "oneCropForAllThree": [
+        346,
+        292,
+        698,
+        534
+      ],
+      "pixelDifference": {
+        "off": {
+          "match": {
+            "t": 0.0,
+            "actionAge": 0.0,
+            "xy": 0.0,
+            "z": 0,
+            "cameraPixels": 0.0,
+            "sameMove": true,
+            "sameCell": true,
+            "exactTickAndRay": true,
+            "withinOneTick": true,
+            "score": 0.0
+          },
+          "meanRGBAbsDifferenceInCrop": [
+            15.20453371525169,
+            12.753873966942148,
+            6.7173882419233655
+          ],
+          "changedMaxChannelAtLeast24": 14061,
+          "nonzeroPixels": 22453
+        },
+        "default": {
+          "match": {
+            "t": 0.0,
+            "actionAge": 0.0,
+            "xy": 0.0,
+            "z": 0,
+            "cameraPixels": 0.0,
+            "sameMove": true,
+            "sameCell": true,
+            "exactTickAndRay": true,
+            "withinOneTick": true,
+            "score": 0.0
+          },
+          "meanRGBAbsDifferenceInCrop": [
+            6.59645003756574,
+            5.383264462809917,
+            2.67374154770849
+          ],
+          "changedMaxChannelAtLeast24": 10097,
+          "nonzeroPixels": 20410
+        }
+      }
+    },
+    {
+      "actor": "blade",
+      "preRegisteredFullFrame": "ground_4-4",
+      "chosenFiles": {
+        "off": "effects-blade-off-ground_4-4.png",
+        "default": "effects-blade-default-ground_4-4.png",
+        "full": "effects-blade-full-ground_4-4.png"
+      },
+      "tByOption": {
+        "off": 1.5999999999999992,
+        "default": 1.5999999999999992,
+        "full": 1.5999999999999992
+      },
+      "room": "../../../../tests/v2/fixtures/first-rootcourt-path-entry.raw.json",
+      "oneCropForAllThree": [
+        202,
+        217,
+        554,
+        459
+      ],
+      "pixelDifference": {
+        "off": {
+          "match": {
+            "t": 0.0,
+            "actionAge": 0.0,
+            "xy": 0.0,
+            "z": 0,
+            "cameraPixels": 0.0,
+            "sameMove": true,
+            "sameCell": true,
+            "exactTickAndRay": true,
+            "withinOneTick": true,
+            "score": 0.0
+          },
+          "meanRGBAbsDifferenceInCrop": [
+            21.053695529676936,
+            14.377934823441022,
+            4.253627441773103
+          ],
+          "changedMaxChannelAtLeast24": 30061,
+          "nonzeroPixels": 37074
+        },
+        "default": {
+          "match": {
+            "t": 0.0,
+            "actionAge": 0.0,
+            "xy": 0.0,
+            "z": 0,
+            "cameraPixels": 0.0,
+            "sameMove": true,
+            "sameCell": true,
+            "exactTickAndRay": true,
+            "withinOneTick": true,
+            "score": 0.0
+          },
+          "meanRGBAbsDifferenceInCrop": [
+            9.12364998121713,
+            6.037002253944403,
+            1.4975230090157776
+          ],
+          "changedMaxChannelAtLeast24": 8600,
+          "nonzeroPixels": 35309
+        }
+      }
+    },
+    {
+      "actor": "blade",
+      "preRegisteredFullFrame": "ground_6-2",
+      "chosenFiles": {
+        "off": "effects-blade-off-ground_6-4.png",
+        "default": "effects-blade-default-ground_6-2.png",
+        "full": "effects-blade-full-ground_6-2.png"
+      },
+      "tByOption": {
+        "off": 2.2999999999999967,
+        "default": 2.2999999999999967,
+        "full": 2.2999999999999967
+      },
+      "room": "../../../../tests/v2/fixtures/first-rootcourt-path-entry.raw.json",
+      "oneCropForAllThree": [
+        281,
+        234,
+        633,
+        476
+      ],
+      "pixelDifference": {
+        "off": {
+          "match": {
+            "t": 0.0,
+            "actionAge": 0.0,
+            "xy": 0.0,
+            "z": 0,
+            "cameraPixels": 4.590197724123245,
+            "sameMove": true,
+            "sameCell": true,
+            "exactTickAndRay": false,
+            "withinOneTick": false,
+            "score": 0.918039544824649
+          },
+          "meanRGBAbsDifferenceInCrop": [
+            71.24376643501127,
+            51.90319778362134,
+            41.88123356498873
+          ],
+          "changedMaxChannelAtLeast24": 55372,
+          "nonzeroPixels": 84670
+        },
+        "default": {
+          "match": {
+            "t": 0.0,
+            "actionAge": 0.0,
+            "xy": 0.0,
+            "z": 0,
+            "cameraPixels": 0.0,
+            "sameMove": true,
+            "sameCell": true,
+            "exactTickAndRay": true,
+            "withinOneTick": true,
+            "score": 0.0
+          },
+          "meanRGBAbsDifferenceInCrop": [
+            25.847189613072878,
+            20.464946468820436,
+            16.908539162283997
+          ],
+          "changedMaxChannelAtLeast24": 40030,
+          "nonzeroPixels": 60426
+        }
+      }
+    },
+    {
+      "actor": "blade",
+      "preRegisteredFullFrame": "sword_heavy-2",
+      "chosenFiles": {
+        "off": "effects-blade-off-sword_heavy-2.png",
+        "default": "effects-blade-default-sword_heavy-2.png",
+        "full": "effects-blade-full-sword_heavy-2.png"
+      },
+      "tByOption": {
+        "off": 2.9966666666666613,
+        "default": 2.9966666666666613,
+        "full": 2.9966666666666613
+      },
+      "room": "../../../../tests/v2/fixtures/first-rootcourt-path-entry.raw.json",
+      "oneCropForAllThree": [
+        301,
+        216,
+        653,
+        458
+      ],
+      "pixelDifference": {
+        "off": {
+          "match": {
+            "t": 0.0,
+            "actionAge": 0.0,
+            "xy": 0.0,
+            "z": 0,
+            "cameraPixels": 0.0,
+            "sameMove": true,
+            "sameCell": true,
+            "exactTickAndRay": true,
+            "withinOneTick": true,
+            "score": 0.0
+          },
+          "meanRGBAbsDifferenceInCrop": [
+            55.34059212997746,
+            31.954979808414727,
+            16.691420924117207
+          ],
+          "changedMaxChannelAtLeast24": 41076,
+          "nonzeroPixels": 48868
+        },
+        "default": {
+          "match": {
+            "t": 0.0,
+            "actionAge": 0.0,
+            "xy": 0.0,
+            "z": 0,
+            "cameraPixels": 0.0,
+            "sameMove": true,
+            "sameCell": true,
+            "exactTickAndRay": true,
+            "withinOneTick": true,
+            "score": 0.0
+          },
+          "meanRGBAbsDifferenceInCrop": [
+            26.91274182945154,
+            16.40545172802404,
+            8.717270848985725
+          ],
+          "changedMaxChannelAtLeast24": 35607,
+          "nonzeroPixels": 48659
+        }
+      }
+    }
+  ],
+  "missing": []
+}

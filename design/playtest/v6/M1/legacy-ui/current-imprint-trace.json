@@ -1,0 +1,1159 @@
+[
+  {
+    "f": {
+      "hero": "swordsman",
+      "file": "sword",
+      "sha": "b117679cfc921a95d14c76b5f59e26e5dddede283111b47bbc52cc45dbc53f95",
+      "imprint": "pursuit",
+      "key": "ShiftLeft",
+      "guardFrame": 171,
+      "jFrame": 179,
+      "hint": "Shift → J",
+      "cue": "追灯印已追步。",
+      "lack": "未记录折枝印连中",
+      "skills": [
+        "ember_hook",
+        "swallow_blades"
+      ]
+    },
+    "choice": "pursuit",
+    "use": true,
+    "t": 233,
+    "frontTrace": [
+      [
+        178,
+        "action",
+        "dodge",
+        "path/mob1",
+        null,
+        "evade",
+        null
+      ],
+      [
+        184,
+        "action",
+        "pursuit",
+        "path/mob1",
+        null,
+        "imprint-pursuit",
+        null
+      ],
+      [
+        185,
+        "hit",
+        "sword_draw",
+        "path/mob1",
+        78,
+        null,
+        null
+      ],
+      [
+        185,
+        "kill",
+        "sword_draw",
+        "path/mob1",
+        null,
+        null,
+        "grunt"
+      ]
+    ],
+    "frontInputs": [
+      [
+        0,
+        "KeyD",
+        true
+      ],
+      [
+        52,
+        "KeyD",
+        false
+      ],
+      [
+        171,
+        "ShiftLeft",
+        true
+      ],
+      [
+        171,
+        "ShiftLeft",
+        false
+      ],
+      [
+        179,
+        "KeyJ",
+        true
+      ],
+      [
+        179,
+        "KeyJ",
+        false
+      ]
+    ],
+    "player0": 292,
+    "known0": "[4,184,1857,{\"pilgrim_sword\":1,\"pilgrim_staff\":1,\"pilgrim_coat\":1,\"soot_token\":4,\"camp_clasp\":1,\"rootseal\":1},{\"rootcourt\":1},{\"settled:run-1\":true,\"first:rootcourt\":true,\"quest:q1\":true},{\"q1\":\"complete\"},{\"xp\":0,\"runes\":0,\"sp\":0,\"drops\":{}}]",
+    "trace": [
+      [
+        178,
+        "action",
+        "dodge",
+        "path/mob1",
+        null,
+        "evade",
+        null
+      ],
+      [
+        184,
+        "action",
+        "pursuit",
+        "path/mob1",
+        null,
+        "imprint-pursuit",
+        null
+      ],
+      [
+        185,
+        "hit",
+        "sword_draw",
+        "path/mob1",
+        78,
+        null,
+        null
+      ],
+      [
+        185,
+        "kill",
+        "sword_draw",
+        "path/mob1",
+        null,
+        null,
+        "grunt"
+      ],
+      [
+        221,
+        "hit",
+        "ground_1",
+        "path/mob0",
+        33,
+        null,
+        null
+      ],
+      [
+        232,
+        "hit",
+        "cinder_slash",
+        "path/mob0",
+        67,
+        null,
+        null
+      ],
+      [
+        232,
+        "kill",
+        "cinder_slash",
+        "path/mob0",
+        null,
+        null,
+        "grunt"
+      ]
+    ],
+    "inputs": [
+      [
+        0,
+        "KeyD",
+        true
+      ],
+      [
+        52,
+        "KeyD",
+        false
+      ],
+      [
+        171,
+        "ShiftLeft",
+        true
+      ],
+      [
+        171,
+        "ShiftLeft",
+        false
+      ],
+      [
+        179,
+        "KeyJ",
+        true
+      ],
+      [
+        179,
+        "KeyJ",
+        false
+      ],
+      [
+        214,
+        "KeyW",
+        true
+      ],
+      [
+        217,
+        "KeyJ",
+        true
+      ],
+      [
+        217,
+        "KeyU",
+        true
+      ],
+      [
+        217,
+        "KeyU",
+        false
+      ],
+      [
+        220,
+        "KeyW",
+        false
+      ]
+    ],
+    "markers": [
+      [
+        184,
+        "path/mob1",
+        "pursuit"
+      ]
+    ],
+    "coldHash": "f283c3c19bc343c8f948be7bd9c820a2ec8764a0f2629e8f609f1d8bd2b6eddc",
+    "futureHint": "<span data-root-trial-hint=\"pursuit\">闪过一击，松方向立刻轻击追步（Shift → J）。",
+    "readback": "<span data-root-trial-record=\"used\">追灯印已追步。",
+    "receipt": {
+      "xp": 70,
+      "runes": 70,
+      "sp": 0,
+      "drops": {
+        "soot_token": 1
+      },
+      "runId": "run-2",
+      "dungeon": "rootcourt",
+      "town": "sanctuary",
+      "reason": "retreat",
+      "grade": "撤离",
+      "peakStyle": 321,
+      "first": false,
+      "bonusXP": 0,
+      "bonusRunes": 0,
+      "entryLevel": 4,
+      "level": 4,
+      "visited": 1,
+      "totalRooms": 5,
+      "maxCombo": 3,
+      "damageTaken": 0,
+      "seconds": 3.8833333333333244,
+      "mission": "q1"
+    },
+    "inventory": "[4,254,1927,{\"pilgrim_sword\":1,\"pilgrim_staff\":1,\"pilgrim_coat\":1,\"soot_token\":5,\"camp_clasp\":1,\"rootseal\":1},{\"rootcourt\":1},{\"settled:run-1\":true,\"first:rootcourt\":true,\"quest:q1\":true},{\"q1\":\"complete\"},{\"xp\":70,\"runes\":70,\"sp\":0,\"drops\":{\"soot_token\":1}}]",
+    "newRun": "run-3"
+  },
+  {
+    "f": {
+      "hero": "swordsman",
+      "file": "sword",
+      "sha": "b117679cfc921a95d14c76b5f59e26e5dddede283111b47bbc52cc45dbc53f95",
+      "imprint": "pursuit",
+      "key": "ShiftLeft",
+      "guardFrame": 171,
+      "jFrame": 179,
+      "hint": "Shift → J",
+      "cue": "追灯印已追步。",
+      "lack": "未记录折枝印连中",
+      "skills": [
+        "ember_hook",
+        "swallow_blades"
+      ]
+    },
+    "choice": "counter",
+    "use": false,
+    "t": 266,
+    "frontTrace": [
+      [
+        178,
+        "action",
+        "dodge",
+        "path/mob1",
+        null,
+        "evade",
+        null
+      ]
+    ],
+    "frontInputs": [
+      [
+        0,
+        "KeyD",
+        true
+      ],
+      [
+        52,
+        "KeyD",
+        false
+      ],
+      [
+        171,
+        "ShiftLeft",
+        true
+      ],
+      [
+        171,
+        "ShiftLeft",
+        false
+      ],
+      [
+        179,
+        "KeyJ",
+        true
+      ],
+      [
+        179,
+        "KeyJ",
+        false
+      ]
+    ],
+    "player0": 292,
+    "known0": "[4,184,1857,{\"pilgrim_sword\":1,\"pilgrim_staff\":1,\"pilgrim_coat\":1,\"soot_token\":4,\"camp_clasp\":1,\"rootseal\":1},{\"rootcourt\":1},{\"settled:run-1\":true,\"first:rootcourt\":true,\"quest:q1\":true},{\"q1\":\"complete\"},{\"xp\":0,\"runes\":0,\"sp\":0,\"drops\":{}}]",
+    "trace": [
+      [
+        178,
+        "action",
+        "dodge",
+        "path/mob1",
+        null,
+        "evade",
+        null
+      ],
+      [
+        219,
+        "hit",
+        "ground_1",
+        "path/mob0",
+        39,
+        null,
+        null
+      ],
+      [
+        230,
+        "hit",
+        "cinder_slash",
+        "path/mob0",
+        61,
+        null,
+        null
+      ],
+      [
+        230,
+        "kill",
+        "cinder_slash",
+        "path/mob0",
+        null,
+        null,
+        "grunt"
+      ],
+      [
+        243,
+        "hit",
+        "cinder_slash",
+        "path/mob1",
+        46,
+        null,
+        null
+      ],
+      [
+        265,
+        "hit",
+        "sword_lunge",
+        "path/mob1",
+        32,
+        null,
+        null
+      ],
+      [
+        265,
+        "kill",
+        "sword_lunge",
+        "path/mob1",
+        null,
+        null,
+        "grunt"
+      ]
+    ],
+    "inputs": [
+      [
+        0,
+        "KeyD",
+        true
+      ],
+      [
+        52,
+        "KeyD",
+        false
+      ],
+      [
+        171,
+        "ShiftLeft",
+        true
+      ],
+      [
+        171,
+        "ShiftLeft",
+        false
+      ],
+      [
+        179,
+        "KeyJ",
+        true
+      ],
+      [
+        179,
+        "KeyJ",
+        false
+      ],
+      [
+        214,
+        "KeyA",
+        true
+      ],
+      [
+        214,
+        "KeyW",
+        true
+      ],
+      [
+        215,
+        "KeyA",
+        false
+      ],
+      [
+        215,
+        "KeyJ",
+        true
+      ],
+      [
+        215,
+        "KeyU",
+        true
+      ],
+      [
+        215,
+        "KeyU",
+        false
+      ],
+      [
+        216,
+        "KeyW",
+        false
+      ],
+      [
+        231,
+        "KeyA",
+        true
+      ],
+      [
+        231,
+        "KeyW",
+        true
+      ],
+      [
+        231,
+        "KeyJ",
+        false
+      ],
+      [
+        241,
+        "KeyW",
+        false
+      ],
+      [
+        259,
+        "KeyJ",
+        true
+      ],
+      [
+        265,
+        "KeyA",
+        false
+      ]
+    ],
+    "markers": [],
+    "coldHash": "5d8b1186c9eaf3587c95febd64dee3f888eeb409cae1507d625393ef9987078e",
+    "futureHint": "<span data-root-trial-hint=\"counter\">留住近旁敌。面向荆犬，招架接轻击（K → J）。",
+    "readback": "<span data-root-trial-record=\"unused\">未记录折枝印连中，下次可留着旁敌再招架反击。",
+    "receipt": {
+      "xp": 70,
+      "runes": 70,
+      "sp": 0,
+      "drops": {
+        "soot_token": 1
+      },
+      "runId": "run-2",
+      "dungeon": "rootcourt",
+      "town": "sanctuary",
+      "reason": "retreat",
+      "grade": "撤离",
+      "peakStyle": 341,
+      "first": false,
+      "bonusXP": 0,
+      "bonusRunes": 0,
+      "entryLevel": 4,
+      "level": 4,
+      "visited": 1,
+      "totalRooms": 5,
+      "maxCombo": 4,
+      "damageTaken": 0,
+      "seconds": 4.433333333333323,
+      "mission": "q1"
+    },
+    "inventory": "[4,254,1927,{\"pilgrim_sword\":1,\"pilgrim_staff\":1,\"pilgrim_coat\":1,\"soot_token\":5,\"camp_clasp\":1,\"rootseal\":1},{\"rootcourt\":1},{\"settled:run-1\":true,\"first:rootcourt\":true,\"quest:q1\":true},{\"q1\":\"complete\"},{\"xp\":70,\"runes\":70,\"sp\":0,\"drops\":{\"soot_token\":1}}]",
+    "newRun": "run-3"
+  },
+  {
+    "f": {
+      "hero": "mage",
+      "file": "mage",
+      "sha": "d5473ace330851ae019f614c38e395e8a6c536cffd914a27d3d31785493919c2",
+      "imprint": "counter",
+      "key": "KeyK",
+      "guardFrame": 175,
+      "jFrame": 187,
+      "hint": "K → J",
+      "cue": "折枝印已连中旁敌。",
+      "lack": "未记录追灯印追步",
+      "skills": [
+        "kiln_fan",
+        "ice_mirror"
+      ]
+    },
+    "choice": "counter",
+    "use": true,
+    "t": 386,
+    "frontTrace": [
+      [
+        186,
+        "parry",
+        "thornhound-0",
+        "path/mob1",
+        null,
+        null,
+        null
+      ],
+      [
+        210,
+        "hit",
+        "mage_riposte",
+        "path/mob1",
+        69,
+        null,
+        null
+      ],
+      [
+        210,
+        "hit",
+        "counter",
+        "path/mob0",
+        19,
+        null,
+        null
+      ],
+      [
+        210,
+        "projectile",
+        "counter",
+        "path/mob0",
+        null,
+        "arc",
+        "imprint-counter"
+      ]
+    ],
+    "frontInputs": [
+      [
+        0,
+        "KeyD",
+        true
+      ],
+      [
+        52,
+        "KeyD",
+        false
+      ],
+      [
+        175,
+        "KeyK",
+        true
+      ],
+      [
+        175,
+        "KeyK",
+        false
+      ],
+      [
+        187,
+        "KeyJ",
+        true
+      ],
+      [
+        187,
+        "KeyJ",
+        false
+      ]
+    ],
+    "player0": 292,
+    "known0": "[4,69,1742,{\"pilgrim_sword\":1,\"pilgrim_staff\":1,\"pilgrim_coat\":1,\"soot_token\":3,\"camp_clasp\":1,\"rootseal\":1},{\"rootcourt\":1},{\"settled:run-1\":true,\"first:rootcourt\":true,\"quest:q1\":true},{\"q1\":\"complete\"},{\"xp\":0,\"runes\":0,\"sp\":0,\"drops\":{}}]",
+    "trace": [
+      [
+        186,
+        "parry",
+        "thornhound-0",
+        "path/mob1",
+        null,
+        null,
+        null
+      ],
+      [
+        210,
+        "hit",
+        "mage_riposte",
+        "path/mob1",
+        69,
+        null,
+        null
+      ],
+      [
+        210,
+        "hit",
+        "counter",
+        "path/mob0",
+        19,
+        null,
+        null
+      ],
+      [
+        210,
+        "projectile",
+        "counter",
+        "path/mob0",
+        null,
+        "arc",
+        "imprint-counter"
+      ],
+      [
+        230,
+        "hit",
+        "cinder_bolt",
+        "path/mob1",
+        9,
+        null,
+        null
+      ],
+      [
+        230,
+        "kill",
+        "cinder_bolt",
+        "path/mob1",
+        null,
+        null,
+        "grunt"
+      ],
+      [
+        230,
+        "hit",
+        "cinder_bolt",
+        "path/mob0",
+        36,
+        null,
+        null
+      ],
+      [
+        243,
+        "hit",
+        "mage_spark",
+        "path/mob0",
+        27,
+        null,
+        null
+      ],
+      [
+        266,
+        "hit",
+        "cinder_bolt",
+        "path/mob0",
+        4,
+        null,
+        null
+      ],
+      [
+        297,
+        "hit",
+        "cinder_bolt",
+        "path/mob0",
+        4,
+        null,
+        null
+      ],
+      [
+        328,
+        "hit",
+        "cinder_bolt",
+        "path/mob0",
+        4,
+        null,
+        null
+      ],
+      [
+        330,
+        "hit",
+        "ashbone-0",
+        "player",
+        14,
+        null,
+        null
+      ],
+      [
+        364,
+        "hit",
+        "cinder_bolt",
+        "path/mob0",
+        5,
+        null,
+        null
+      ],
+      [
+        385,
+        "hit",
+        "cinder_bolt",
+        "path/mob0",
+        1,
+        null,
+        null
+      ],
+      [
+        385,
+        "kill",
+        "cinder_bolt",
+        "path/mob0",
+        null,
+        null,
+        "grunt"
+      ]
+    ],
+    "inputs": [
+      [
+        0,
+        "KeyD",
+        true
+      ],
+      [
+        52,
+        "KeyD",
+        false
+      ],
+      [
+        175,
+        "KeyK",
+        true
+      ],
+      [
+        175,
+        "KeyK",
+        false
+      ],
+      [
+        187,
+        "KeyJ",
+        true
+      ],
+      [
+        187,
+        "KeyJ",
+        false
+      ],
+      [
+        214,
+        "KeyJ",
+        true
+      ],
+      [
+        214,
+        "KeyU",
+        true
+      ],
+      [
+        214,
+        "KeyU",
+        false
+      ],
+      [
+        231,
+        "KeyW",
+        true
+      ],
+      [
+        231,
+        "KeyJ",
+        false
+      ],
+      [
+        237,
+        "KeyJ",
+        true
+      ],
+      [
+        248,
+        "KeyW",
+        false
+      ],
+      [
+        378,
+        "KeyU",
+        true
+      ],
+      [
+        378,
+        "KeyU",
+        false
+      ]
+    ],
+    "markers": [
+      [
+        210,
+        "path/mob0",
+        "counter"
+      ]
+    ],
+    "coldHash": "0b56aedc9d4e1b8c000a82d5992cedb49a44492127578f01e93074c6878bef4e",
+    "futureHint": "<span data-root-trial-hint=\"counter\">留住近旁敌。面向荆犬，招架接轻击（K → J）。",
+    "readback": "<span data-root-trial-record=\"used\">折枝印已连中旁敌。",
+    "receipt": {
+      "xp": 70,
+      "runes": 70,
+      "sp": 0,
+      "drops": {
+        "soot_token": 1
+      },
+      "runId": "run-2",
+      "dungeon": "rootcourt",
+      "town": "sanctuary",
+      "reason": "retreat",
+      "grade": "撤离",
+      "peakStyle": 541,
+      "first": false,
+      "bonusXP": 0,
+      "bonusRunes": 0,
+      "entryLevel": 4,
+      "level": 4,
+      "visited": 1,
+      "totalRooms": 5,
+      "maxCombo": 10,
+      "damageTaken": 14,
+      "seconds": 6.433333333333316,
+      "mission": "q1"
+    },
+    "inventory": "[4,139,1812,{\"pilgrim_sword\":1,\"pilgrim_staff\":1,\"pilgrim_coat\":1,\"soot_token\":4,\"camp_clasp\":1,\"rootseal\":1},{\"rootcourt\":1},{\"settled:run-1\":true,\"first:rootcourt\":true,\"quest:q1\":true},{\"q1\":\"complete\"},{\"xp\":70,\"runes\":70,\"sp\":0,\"drops\":{\"soot_token\":1}}]",
+    "newRun": "run-3"
+  },
+  {
+    "f": {
+      "hero": "mage",
+      "file": "mage",
+      "sha": "d5473ace330851ae019f614c38e395e8a6c536cffd914a27d3d31785493919c2",
+      "imprint": "counter",
+      "key": "KeyK",
+      "guardFrame": 175,
+      "jFrame": 187,
+      "hint": "K → J",
+      "cue": "折枝印已连中旁敌。",
+      "lack": "未记录追灯印追步",
+      "skills": [
+        "kiln_fan",
+        "ice_mirror"
+      ]
+    },
+    "choice": "pursuit",
+    "use": false,
+    "t": 386,
+    "frontTrace": [
+      [
+        186,
+        "parry",
+        "thornhound-0",
+        "path/mob1",
+        null,
+        null,
+        null
+      ],
+      [
+        210,
+        "hit",
+        "mage_riposte",
+        "path/mob1",
+        69,
+        null,
+        null
+      ]
+    ],
+    "frontInputs": [
+      [
+        0,
+        "KeyD",
+        true
+      ],
+      [
+        52,
+        "KeyD",
+        false
+      ],
+      [
+        175,
+        "KeyK",
+        true
+      ],
+      [
+        175,
+        "KeyK",
+        false
+      ],
+      [
+        187,
+        "KeyJ",
+        true
+      ],
+      [
+        187,
+        "KeyJ",
+        false
+      ]
+    ],
+    "player0": 292,
+    "known0": "[4,69,1742,{\"pilgrim_sword\":1,\"pilgrim_staff\":1,\"pilgrim_coat\":1,\"soot_token\":3,\"camp_clasp\":1,\"rootseal\":1},{\"rootcourt\":1},{\"settled:run-1\":true,\"first:rootcourt\":true,\"quest:q1\":true},{\"q1\":\"complete\"},{\"xp\":0,\"runes\":0,\"sp\":0,\"drops\":{}}]",
+    "trace": [
+      [
+        186,
+        "parry",
+        "thornhound-0",
+        "path/mob1",
+        null,
+        null,
+        null
+      ],
+      [
+        210,
+        "hit",
+        "mage_riposte",
+        "path/mob1",
+        69,
+        null,
+        null
+      ],
+      [
+        230,
+        "hit",
+        "cinder_bolt",
+        "path/mob1",
+        9,
+        null,
+        null
+      ],
+      [
+        230,
+        "kill",
+        "cinder_bolt",
+        "path/mob1",
+        null,
+        null,
+        "grunt"
+      ],
+      [
+        230,
+        "hit",
+        "cinder_bolt",
+        "path/mob0",
+        36,
+        null,
+        null
+      ],
+      [
+        243,
+        "hit",
+        "mage_spark",
+        "path/mob0",
+        27,
+        null,
+        null
+      ],
+      [
+        266,
+        "hit",
+        "cinder_bolt",
+        "path/mob0",
+        4,
+        null,
+        null
+      ],
+      [
+        297,
+        "hit",
+        "cinder_bolt",
+        "path/mob0",
+        4,
+        null,
+        null
+      ],
+      [
+        328,
+        "hit",
+        "cinder_bolt",
+        "path/mob0",
+        4,
+        null,
+        null
+      ],
+      [
+        330,
+        "hit",
+        "ashbone-0",
+        "player",
+        14,
+        null,
+        null
+      ],
+      [
+        364,
+        "hit",
+        "cinder_bolt",
+        "path/mob0",
+        5,
+        null,
+        null
+      ],
+      [
+        385,
+        "hit",
+        "cinder_bolt",
+        "path/mob0",
+        20,
+        null,
+        null
+      ],
+      [
+        385,
+        "kill",
+        "cinder_bolt",
+        "path/mob0",
+        null,
+        null,
+        "grunt"
+      ]
+    ],
+    "inputs": [
+      [
+        0,
+        "KeyD",
+        true
+      ],
+      [
+        52,
+        "KeyD",
+        false
+      ],
+      [
+        175,
+        "KeyK",
+        true
+      ],
+      [
+        175,
+        "KeyK",
+        false
+      ],
+      [
+        187,
+        "KeyJ",
+        true
+      ],
+      [
+        187,
+        "KeyJ",
+        false
+      ],
+      [
+        214,
+        "KeyJ",
+        true
+      ],
+      [
+        214,
+        "KeyU",
+        true
+      ],
+      [
+        214,
+        "KeyU",
+        false
+      ],
+      [
+        231,
+        "KeyW",
+        true
+      ],
+      [
+        231,
+        "KeyJ",
+        false
+      ],
+      [
+        237,
+        "KeyJ",
+        true
+      ],
+      [
+        248,
+        "KeyW",
+        false
+      ],
+      [
+        378,
+        "KeyU",
+        true
+      ],
+      [
+        378,
+        "KeyU",
+        false
+      ]
+    ],
+    "markers": [],
+    "coldHash": "30a41f79a811d5823271952de66f92c781d2ee28d8f206618ec173b76dcbead1",
+    "futureHint": "<span data-root-trial-hint=\"pursuit\">闪过一击，松方向立刻轻击追步（Shift → J）。",
+    "readback": "<span data-root-trial-record=\"unused\">未记录追灯印追步，下次可试闪避后接轻击。",
+    "receipt": {
+      "xp": 70,
+      "runes": 70,
+      "sp": 0,
+      "drops": {
+        "soot_token": 1
+      },
+      "runId": "run-2",
+      "dungeon": "rootcourt",
+      "town": "sanctuary",
+      "reason": "retreat",
+      "grade": "撤离",
+      "peakStyle": 511,
+      "first": false,
+      "bonusXP": 0,
+      "bonusRunes": 0,
+      "entryLevel": 4,
+      "level": 4,
+      "visited": 1,
+      "totalRooms": 5,
+      "maxCombo": 9,
+      "damageTaken": 14,
+      "seconds": 6.433333333333316,
+      "mission": "q1"
+    },
+    "inventory": "[4,139,1812,{\"pilgrim_sword\":1,\"pilgrim_staff\":1,\"pilgrim_coat\":1,\"soot_token\":4,\"camp_clasp\":1,\"rootseal\":1},{\"rootcourt\":1},{\"settled:run-1\":true,\"first:rootcourt\":true,\"quest:q1\":true},{\"q1\":\"complete\"},{\"xp\":70,\"runes\":70,\"sp\":0,\"drops\":{\"soot_token\":1}}]",
+    "newRun": "run-3"
+  }
+]

@@ -1,0 +1,162 @@
+{
+ "source": "design/playtest/v6/M2/ten-mob-vault-save.json",
+ "sourceSHA": "0011ee86c4ee81056f4b55f27d5601bfaa279bc29b3fdd0bf0b308f5c26eb71d",
+ "observation": "Native CPU movement+combat observations; no actual browser or human reaction test here. 0/1 use the exact same default tape; later tapes are predeclared from legitimate actions and only switch for that *initial* offset. Phase/collision state never written. No deliberate frame-search during real browser acceptance.",
+ "rows": [
+  {
+   "offset": 0,
+   "plan": "shield-browser-plan.json",
+   "sha256": "2ff413b87d643e843397bc81012549f71591835fb8645f03ddc9fa8a31d8d117",
+   "events": [
+    {
+     "f": 146,
+     "phase": "strain",
+     "cost": 17,
+     "attack": "vault-acolyte-strike",
+     "stamina": 39.79999999999991,
+     "hp": 279
+    },
+    {
+     "f": 219,
+     "phase": "break",
+     "cost": 23.9999999999999,
+     "attack": "cold-censer",
+     "stamina": 0,
+     "hp": 279
+    }
+   ],
+   "first": [
+    219,
+    3.433333333333326
+   ],
+   "clear": [
+    260,
+    4.033333333333324
+   ]
+  },
+  {
+   "offset": 1,
+   "plan": "shield-browser-plan.json",
+   "sha256": "2ff413b87d643e843397bc81012549f71591835fb8645f03ddc9fa8a31d8d117",
+   "events": [
+    {
+     "f": 146,
+     "phase": "strain",
+     "cost": 17,
+     "attack": "vault-acolyte-strike",
+     "stamina": 39.79999999999991,
+     "hp": 279
+    },
+    {
+     "f": 218,
+     "phase": "break",
+     "cost": 23.9999999999999,
+     "attack": "cold-censer",
+     "stamina": 0,
+     "hp": 279
+    }
+   ],
+   "first": [
+    218,
+    3.4166666666666594
+   ],
+   "clear": [
+    259,
+    4.016666666666658
+   ]
+  },
+  {
+   "offset": 2,
+   "plan": "probe/guard-at-initial-tick-2.json",
+   "sha256": "5e78a476f0cc52a3abf7f38340fa598f647f2809f4604f3fcdc6d0af5168be43",
+   "events": [
+    {
+     "f": 172,
+     "phase": "strain",
+     "cost": 17,
+     "attack": "cold-censer",
+     "stamina": 56.199999999999974,
+     "hp": 279
+    },
+    {
+     "f": 323,
+     "phase": "break",
+     "cost": 16.799999999999915,
+     "attack": "vault-acolyte-strike",
+     "stamina": 0,
+     "hp": 279
+    }
+   ],
+   "first": [
+    323,
+    4.616666666666656
+   ],
+   "clear": [
+    359,
+    5.2166666666666535
+   ]
+  },
+  {
+   "offset": 3,
+   "plan": "probe/guard-at-initial-tick-3.json",
+   "sha256": "dcd8965ab87ec049867e8a5edd6048338e2513d9b35eec019831d82bd1941688",
+   "events": [
+    {
+     "f": 142,
+     "phase": "strain",
+     "cost": 17,
+     "attack": "vault-acolyte-strike",
+     "stamina": 73,
+     "hp": 272
+    },
+    {
+     "f": 317,
+     "phase": "break",
+     "cost": 12.39999999999992,
+     "attack": "vault-acolyte-strike",
+     "stamina": 0,
+     "hp": 272
+    }
+   ],
+   "first": [
+    317,
+    4.849999999999988
+   ],
+   "clear": [
+    353,
+    5.449999999999986
+   ]
+  },
+  {
+   "offset": 4,
+   "plan": "probe/guard-at-initial-tick-4.json",
+   "sha256": "e41d12dc5e631c142c372f8d71326066936a9e7a8499e6e4f83ccef0d17d5f02",
+   "events": [
+    {
+     "f": 143,
+     "phase": "strain",
+     "cost": 17,
+     "attack": "vault-acolyte-strike",
+     "stamina": 73,
+     "hp": 272
+    },
+    {
+     "f": 319,
+     "phase": "break",
+     "cost": 12.39999999999992,
+     "attack": "vault-acolyte-strike",
+     "stamina": 0,
+     "hp": 272
+    }
+   ],
+   "first": [
+    319,
+    4.883333333333321
+   ],
+   "clear": [
+    355,
+    5.483333333333319
+   ]
+  }
+ ]
+}

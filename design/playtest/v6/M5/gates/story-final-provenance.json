@@ -1,0 +1,28 @@
+{
+  "formalSimulationSource": "M5 frozen combat; official first bundle game-OV5Y6fpn.js (dce731a3fb180f040b3397129f08d3521856e2248a8c6864096c8dbef47654e4); headless room replays are not browser captures. Final bundle pure view-dependency repair; combat logic unchanged.",
+  "finalBundle": {
+    "file": "build/app/game-yNtsm49U.js",
+    "sha256": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5"
+  },
+  "unchangedReference": "c08c364",
+  "sourceSha256": {
+    "src/data/combatBalance.ts": "db82e917a890067f66cf3f8670285654a6ae6e8172766b532f211dc4cf51e57b",
+    "src/data/regionalEncounters.ts": "c2f7904166595b04022a95918a8501f633d6ccf2ab28a638b2a1bd1832005738",
+    "src/domain/Campaign.ts": "7e53050167b2ef33c84ca40d75e4b164d2532bf84cf2cbb50e1c338a9b82ca2e",
+    "src/game/combat/CombatSystem.ts": "8cf2830601784e20c15a079e28caced76ad95e887a3eef0bbf2df687449b4b60",
+    "tools/sim-story-bosses.mjs": "4230187e8c48657de40db20e4518cddb01bc89aab1fe81fbe9da17cafa1d3316",
+    "tests/v6/m5-story-duels.test.ts": "9a5f502a4db956ead3a23c2842a3cb02dd13f523e8d8668491b580bc475ea7c5",
+    "tests/v2/ashen-q3-lastferry-receipt.test.ts": "5969595cbb20955b9a8f8c403f1cc6ed662f01e1b11e4849bcdee15adaee7bbc",
+    "tests/v2/ashen-tide-ferry-route.test.ts": "e20e49f7ee67f2c02021fb7b2a4191c7a128ad91aa922a89c0a778ca0b5513da"
+  },
+  "dataSha256": {
+    "gates/story-baseline.json": "9d221a3bbc249108addcc3fc2f3eaf7804db63388f92b2aaf5cd6cee0b186e2e",
+    "gates/story-current.json": "d0b17d0a4358875517de65055ca494f3ae39ef7854fb2570b582cb0b5a64fcae",
+    "gates/story-starter.json": "005cca495d3d0b41acb99249e6f7a7c5e618da0a297adc37dbf166187aaa498b",
+    "independent/baseline-story-route-7.json": "b341ffead72a717731de4edff690bda0467640f8de5ce5d2f911562d87c7421d",
+    "independent/candidate-story-route-final-7.json": "66f50c2cdf226922f10119d78c7cbd464ce76b6d8e1c3ad443d037d321910f9c",
+    "independent/heldout-report.json": "247a360a4eda7ce38fcbca271de9fc58ca5b402b71e5745972f051af706ecc8e",
+    "STORY-DUELS.md": "f6524613f364cf544a93773e83b5f772ca7a435930b1afa62a5321c6731eb485"
+  },
+  "semantics": "144ms decision / 60Hz true combat; first contact to end minus actual phase presentation; holdout never used for balancing"
+}

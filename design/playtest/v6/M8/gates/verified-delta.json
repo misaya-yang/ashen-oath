@@ -1,0 +1,67 @@
+{
+  "m7Commit": "e0af54849dc4cd4c88826e21704b37937216de90",
+  "m7GreenUnchangedIdentities": 2153,
+  "m7HistoricalFailuresExplained": 575,
+  "historicalDisposition": {
+    "migrated": 369,
+    "archived": 206
+  },
+  "historic5Conditional": [
+    [
+      [
+        "tests/v2/ashen-root-echo-salvage.test.ts",
+        "已救出小禾的树洞余响才叠两类铜扣；首通和其他房维持 真旧二刷收据不改写或追补",
+        1
+      ],
+      "skipped"
+    ],
+    [
+      [
+        "tests/v2/ashen-root-trial-exit.test.ts",
+        "CIV: 一房试印收尾不成为通关、不加奖励、不改正式路径 从原生二刷清场真档可见并只带回真正已有的一份铜扣",
+        1
+      ],
+      "skipped"
+    ],
+    [
+      [
+        "tests/v2/ashen-vestry-salvage.test.ts",
+        "只有下门铅封衣室的精英和清场叠领，原页仍一次 真触屏档固定 60 Hz (elite first=true)：对两名敌人实打实，撤离/冷读不重复",
+        1
+      ],
+      "passed"
+    ],
+    [
+      [
+        "tests/v2/ashen-vestry-salvage.test.ts",
+        "只有下门铅封衣室的精英和清场叠领，原页仍一次 真触屏档固定 60 Hz (elite first=false)：对两名敌人实打实，撤离/冷读不重复",
+        1
+      ],
+      "passed"
+    ],
+    [
+      [
+        "tests/v2/ashen-vestry-salvage.test.ts",
+        "只有下门铅封衣室的精英和清场叠领，原页仍一次 旧版本合法少领不会在刷新、返回时补造；原页真档保持原数",
+        1
+      ],
+      "skipped"
+    ]
+  ],
+  "newHistoricalGreenRegression": 0,
+  "newSkip": 0,
+  "suite": {
+    "numTotalTestSuites": 590,
+    "numPassedTestSuites": 590,
+    "numFailedTestSuites": 0,
+    "numPendingTestSuites": 0,
+    "numTotalTests": 2588,
+    "numPassedTests": 2585,
+    "numFailedTests": 0,
+    "numPendingTests": 3,
+    "numTodoTests": 0,
+    "success": true
+  },
+  "npmExit": 0,
+  "candidateReceiptSHA256": "0d81028abe41a2b31dbf92a43963494e5c2436b795fc5d63190464ef4994b7c0"
+}

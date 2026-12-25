@@ -1,0 +1,31 @@
+.tower-map select{width:100%;font:16px Ashen,serif;color:#ffe7b1;background:#131923;padding:7px;border:1px solid #b69a67}
+.tower-marks{display:flex;flex-wrap:wrap;gap:4px 11px;font-size:12px;color:#bcc7d2}
+.tower-marks [data-earned]{color:#ffce7c}
+.tower-fire{pointer-events:auto;position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);display:grid;grid-template-columns:1fr 1fr;gap:10px;width:630px;padding:24px;color:#ffedc8;background:radial-gradient(ellipse at top,#58351cf2,#0e121afc 70%);box-shadow:inset 0 0 0 4px #0e1116,inset 0 0 0 5px #a68043,0 12px 44px #09070599;border:1px solid #e0be83}
+.tower-fire h3,.tower-fire>small{grid-column:1/-1;text-align:center;margin:0}
+.tower-fire h3{font:24px/1.45 Ashen,serif;letter-spacing:2px}
+.tower-fire button{display:grid;gap:8px;text-align:left;white-space:normal;padding:17px;background:linear-gradient(120deg,#224043,#14202a);border:1px solid #658d87;color:#e2ece9;font-size:14px}
+.tower-fire [data-tower-risk]{background:linear-gradient(120deg,#612914,#25171b);border-color:#c9874c;color:#ffddac}
+.tower-fire b{font:21px Ashen,serif}
+.tower-fire button:is(:hover,:focus-visible):enabled{border-color:#ffe3a1;filter:brightness(1.2)}
+.tower-fire.mobile-fire{position:fixed;z-index:14;max-width:94vw;max-height:86dvh;overflow:auto;top:50%;padding:16px}
+@media(max-width:600px){.mobile-fire{grid-template-columns:1fr}.mobile-fire button{padding:12px}.mobile-fire h3{font-size:19px}}
+
+@media(orientation:portrait){
+ body:has(.mobile-fire) .portrait-notice .toast{top:14dvh;bottom:auto;max-height:12dvh;overflow:auto}
+}
+.tower-fire .tower-target{grid-column:1/-1;text-align:center;border-block:1px solid #ae86495c;padding:12px 0;color:#f1cf94}
+.tower-fire .tower-target b{font-size:17px}
+.tower-fire .tower-target p{font:14px/1.5 system-ui,sans-serif;color:#dad3c6;margin:5px 0 9px}
+.tower-target div{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.tower-fire .tower-target button{display:block;min-height:40px;padding:4px 2px;text-align:center;background:none;border:0;border-bottom:1px solid #d2b2796b}
+.tower-fire .tower-target button[aria-pressed=true]{color:#ffe4ab;border-color:#ffda8d;background:linear-gradient(transparent,#bd772845)}
+.tower-fire.mobile-fire{overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+@media(max-width:540px){.tower-target div{grid-template-columns:repeat(3,1fr)}}
+@media(max-height:490px){.tower-fire.mobile-fire{top:50%;max-height:95dvh;padding-block:10px;gap:7px}.tower-fire.mobile-fire .tower-target{padding:5px 0}}
+/* A fast clear can leave both Blood Moon and a loot receipt active while
+   the brazier is open. Reserve a separate row for each, including on reload. */
+.ui-root .hud:has(.tower-fire) .blood-moon-hud{top:14px}
+.ui-root:has(.hud[data-battle] .tower-fire)>.toast[role="status"]:not(.toast-menu){
+ top:auto;bottom:151px;left:50%;width:max-content;max-width:540px;height:auto
+}

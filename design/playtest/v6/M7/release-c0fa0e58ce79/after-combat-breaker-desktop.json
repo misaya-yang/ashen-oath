@@ -1,0 +1,3027 @@
+{
+ "variant": "after",
+ "mode": "combat",
+ "id": "breaker",
+ "viewport": "desktop",
+ "fixture": "earned/breaker.json",
+ "set": "breaker",
+ "count": 4,
+ "slug": "after-combat-breaker-desktop",
+ "raw": "1903bb63860e00ae01902a1a4790b62c3c3d60a5990f650e09cf80107f380593",
+ "origin": "http://127.0.0.1:8101",
+ "expected": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071",
+ "served": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071",
+ "checks": [],
+ "errors": [],
+ "external": [],
+ "net": [],
+ "images": [
+  {
+   "label": "active-field",
+   "file": "after-combat-breaker-desktop--active-field.jpg",
+   "sha": "ebd2d68346645c158df0667447ac3d54caad0d04a56ac0753ae0535668e4677a",
+   "frameOrElement": {
+    "f": 643,
+    "t": 8.681666666666672,
+    "p": {
+     "x": 689.4135139526744,
+     "y": 445,
+     "z": 0,
+     "hp": 881,
+     "maxHp": 881,
+     "st": 158,
+     "maxSt": 158,
+     "mp": 152.721325,
+     "cd": {
+      "aux_brazier_fan": 2.5723333333333285,
+      "aux_frost_sink": 0,
+      "focus-mage_spark": 0,
+      "storm_lance": 4.223000000000009,
+      "breath": 0.04999999999999971,
+      "mage_signature": 1.5150999999999952,
+      "mage_free": 0,
+      "focus-mage_twin": 0.1866666666666667,
+      "focus-mage_orb": 0
+     },
+     "pose": "cast",
+     "act": "mage_twin",
+     "setPulse": 0.7566666666666664
+    },
+    "fields": [
+     {
+      "id": -1,
+      "x": 590.074977148082,
+      "y": 443.1597352501373,
+      "r": 37,
+      "t": 0.41666666666666663,
+      "left": 0.14,
+      "source": "set-breaker-echo"
+     }
+    ],
+    "shots": [],
+    "combo": 40,
+    "moon": 9.233333333333295,
+    "sets": {
+     "breaker": 4
+    },
+    "settings": {
+     "effects": true,
+     "reducedFlash": true
+    },
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "canvas": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "alive": [
+     [
+      "rush-1/chief",
+      300,
+      590.074977148082,
+      443.1597352501373
+     ]
+    ],
+    "hud": [
+     "SSS\n40 连击\n总伤 3,897"
+    ]
+   },
+   "projection": {
+    "world": [
+     590.074977148082,
+     443.1597352501373,
+     0
+    ],
+    "source": "set-breaker-echo",
+    "screen": [
+     658.412995004444,
+     421.37467459231556
+    ],
+    "scale": [
+     1.1332385745126186,
+     1.1332385745126186
+    ],
+    "camera": [
+     9.073756564310997,
+     71.32746262074886,
+     1129.5062035375036,
+     635.3472394898457
+    ],
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ]
+   }
+  },
+  {
+   "label": "consequence",
+   "file": "after-combat-breaker-desktop--consequence.jpg",
+   "sha": "b69016c55c8e2a62a8002ec70fc561a9854dbb4491d33ef46a2c137d35f410db",
+   "frameOrElement": {
+    "f": 652,
+    "t": 8.83166666666668,
+    "p": {
+     "x": 689.4137061121294,
+     "y": 445,
+     "z": 0,
+     "hp": 881,
+     "maxHp": 881,
+     "st": 158,
+     "maxSt": 158,
+     "mp": 137,
+     "cd": {
+      "aux_brazier_fan": 2.395333333333328,
+      "aux_frost_sink": 6.382,
+      "focus-mage_spark": 0,
+      "storm_lance": 4.046000000000008,
+      "breath": 0.5499999999999997,
+      "mage_signature": 1.3380999999999947,
+      "mage_free": 0,
+      "focus-mage_twin": 0.036666666666666736,
+      "focus-mage_orb": 0
+     },
+     "pose": "cast",
+     "act": "aux_frost_sink",
+     "setPulse": 0.6066666666666659
+    },
+    "fields": [],
+    "shots": [],
+    "combo": 40,
+    "moon": 9.083333333333288,
+    "sets": {
+     "breaker": 4
+    },
+    "settings": {
+     "effects": true,
+     "reducedFlash": true
+    },
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "canvas": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "alive": [
+     [
+      "rush-1/chief",
+      258,
+      590.074977148082,
+      443.1597352501373
+     ]
+    ],
+    "hud": [
+     "SSS\n40 连击\n总伤 3,897"
+    ]
+   },
+   "projection": null
+  }
+ ],
+ "entry": {
+  "f": 0,
+  "t": 0,
+  "p": {
+   "x": 176,
+   "y": 445,
+   "z": 0,
+   "hp": 881,
+   "maxHp": 881,
+   "st": 158,
+   "maxSt": 158,
+   "mp": 153,
+   "cd": {},
+   "pose": "idle"
+  },
+  "fields": [],
+  "shots": [],
+  "combo": 0,
+  "sets": {
+   "breaker": 4
+  },
+  "settings": {
+   "effects": true,
+   "reducedFlash": true
+  },
+  "stage": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "canvas": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "alive": [
+   [
+    "rush-1/chief",
+    4197,
+    990,
+    448
+   ]
+  ],
+  "hud": []
+ },
+ "renderer": {
+  "phaser": "4.2.1",
+  "type": 2,
+  "webgl": true,
+  "maxTextureSize": 8192,
+  "maxTextures": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "plan": {
+  "off": 0,
+  "expectedReceipt": 635,
+  "frames": 696,
+  "set": "breaker",
+  "cardinality": 4,
+  "keysSHA": "3d25219ecf6a0ec21f1811bf609d259ad9da4a9316a3ab1e7d63adf0f59458cc"
+ },
+ "battle": {
+  "receipt": {
+   "f": 636,
+   "t": 8.598333333333334,
+   "e": {
+    "id": 237,
+    "type": "action",
+    "t": 8.598333333333334,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "set-breaker",
+    "element": "sword",
+    "kind": "breaker",
+    "phase": "resonance",
+    "data": {
+     "resonance": "breaker",
+     "sourceMove": "mage_twin",
+     "base": 169,
+     "fraction": 0.25,
+     "trigger": "moon"
+    },
+    "x": 590.074977148082,
+    "y": 443.1597352501373,
+    "z": 0,
+    "name": "穷追回响"
+   },
+   "frame": {
+    "f": 636,
+    "t": 8.598333333333334,
+    "p": {
+     "x": 689.4132533422733,
+     "y": 445,
+     "z": 0,
+     "hp": 881,
+     "maxHp": 881,
+     "st": 158,
+     "maxSt": 158,
+     "mp": 151.69495,
+     "cd": {
+      "aux_brazier_fan": 2.670666666666662,
+      "aux_frost_sink": 0.0720999999999738,
+      "focus-mage_spark": 0.036666666666666736,
+      "storm_lance": 4.321333333333342,
+      "breath": 0.13333333333333303,
+      "mage_signature": 1.6134333333333288,
+      "mage_free": 0,
+      "focus-mage_twin": 0.27,
+      "focus-mage_orb": 0
+     },
+     "pose": "cast",
+     "act": "mage_twin",
+     "setPulse": 0.84
+    },
+    "fields": [
+     {
+      "id": -1,
+      "x": 590.074977148082,
+      "y": 443.1597352501373,
+      "r": 37,
+      "t": 0.06944444444444445,
+      "left": 0.22333333333333333,
+      "source": "set-breaker-echo"
+     }
+    ],
+    "shots": [],
+    "combo": 40,
+    "moon": 9.316666666666633,
+    "sets": {
+     "breaker": 4
+    },
+    "settings": {
+     "effects": true,
+     "reducedFlash": true
+    },
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "canvas": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "alive": [
+     [
+      "rush-1/chief",
+      300,
+      590.074977148082,
+      443.1597352501373
+     ]
+    ],
+    "hud": [
+     "SS\n38 连击\n总伤 3,380"
+    ]
+   }
+  },
+  "fieldFirst": {
+   "f": 636,
+   "field": {
+    "id": -1,
+    "x": 590.074977148082,
+    "y": 443.1597352501373,
+    "r": 37,
+    "t": 0.06944444444444445,
+    "left": 0.22333333333333333,
+    "source": "set-breaker-echo"
+   }
+  },
+  "paid": {
+   "f": 652,
+   "t": 8.83166666666668,
+   "e": {
+    "id": 246,
+    "type": "hit",
+    "t": 8.83166666666668,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "set-breaker-echo",
+    "element": "sword",
+    "amount": 42,
+    "data": {
+     "secondary": true,
+     "targetVisual": "rootwarden",
+     "opening": true,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "sharedImpact": true
+    },
+    "x": 590.074977148082,
+    "y": 443.1597352501373,
+    "z": 57
+   },
+   "frame": {
+    "f": 652,
+    "t": 8.83166666666668,
+    "p": {
+     "x": 689.4137061121294,
+     "y": 445,
+     "z": 0,
+     "hp": 881,
+     "maxHp": 881,
+     "st": 158,
+     "maxSt": 158,
+     "mp": 137,
+     "cd": {
+      "aux_brazier_fan": 2.395333333333328,
+      "aux_frost_sink": 6.382,
+      "focus-mage_spark": 0,
+      "storm_lance": 4.046000000000008,
+      "breath": 0.5499999999999997,
+      "mage_signature": 1.3380999999999947,
+      "mage_free": 0,
+      "focus-mage_twin": 0.036666666666666736,
+      "focus-mage_orb": 0
+     },
+     "pose": "cast",
+     "act": "aux_frost_sink",
+     "setPulse": 0.6066666666666659
+    },
+    "fields": [],
+    "shots": [],
+    "combo": 40,
+    "moon": 9.083333333333288,
+    "sets": {
+     "breaker": 4
+    },
+    "settings": {
+     "effects": true,
+     "reducedFlash": true
+    },
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "canvas": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "alive": [
+     [
+      "rush-1/chief",
+      258,
+      590.074977148082,
+      443.1597352501373
+     ]
+    ],
+    "hud": [
+     "SSS\n40 连击\n总伤 3,897"
+    ]
+   }
+  },
+  "paymentCount": 2,
+  "result": {
+   "f": 652,
+   "t": 8.83166666666668,
+   "p": {
+    "x": 689.4137061121294,
+    "y": 445,
+    "z": 0,
+    "hp": 881,
+    "maxHp": 881,
+    "st": 158,
+    "maxSt": 158,
+    "mp": 137,
+    "cd": {
+     "aux_brazier_fan": 2.395333333333328,
+     "aux_frost_sink": 6.382,
+     "focus-mage_spark": 0,
+     "storm_lance": 4.046000000000008,
+     "breath": 0.5499999999999997,
+     "mage_signature": 1.3380999999999947,
+     "mage_free": 0,
+     "focus-mage_twin": 0.036666666666666736,
+     "focus-mage_orb": 0
+    },
+    "pose": "cast",
+    "act": "aux_frost_sink",
+    "setPulse": 0.6066666666666659
+   }
+  },
+  "trace": [
+   {
+    "f": 0,
+    "t": 0,
+    "hp": 881,
+    "st": 158,
+    "mp": 153,
+    "xy": [
+     176,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 12,
+    "t": 0.19999999999999998,
+    "hp": 881,
+    "st": 158,
+    "mp": 153,
+    "xy": [
+     230.5988000000001,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 24,
+    "t": 0.39999999999999997,
+    "hp": 881,
+    "st": 158,
+    "mp": 153,
+    "xy": [
+     285.1976,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 36,
+    "t": 0.6000000000000002,
+    "hp": 881,
+    "st": 158,
+    "mp": 153,
+    "xy": [
+     339.7963999999998,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 48,
+    "t": 0.8000000000000008,
+    "hp": 881,
+    "st": 158,
+    "mp": 153,
+    "xy": [
+     394.39519999999953,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 60,
+    "t": 1.0000000000000013,
+    "hp": 881,
+    "st": 158,
+    "mp": 153,
+    "xy": [
+     448.9939999999993,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 72,
+    "t": 1.2000000000000006,
+    "hp": 881,
+    "st": 158,
+    "mp": 153,
+    "xy": [
+     503.59279999999904,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 84,
+    "t": 1.4,
+    "hp": 881,
+    "st": 158,
+    "mp": 153,
+    "xy": [
+     558.1915999999989,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 96,
+    "t": 1.5999999999999992,
+    "hp": 881,
+    "st": 158,
+    "mp": 153,
+    "xy": [
+     612.7903999999986,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 108,
+    "t": 1.7999999999999985,
+    "hp": 881,
+    "st": 158,
+    "mp": 153,
+    "xy": [
+     667.3891999999984,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 120,
+    "t": 1.9999999999999978,
+    "hp": 881,
+    "st": 158,
+    "mp": 153,
+    "xy": [
+     721.9879999999981,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 132,
+    "t": 2.166666666666664,
+    "hp": 819,
+    "st": 158,
+    "mp": 153,
+    "xy": [
+     767.4869999999979,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 144,
+    "t": 2.3166666666666633,
+    "hp": 819,
+    "st": 158,
+    "mp": 153,
+    "xy": [
+     746.522826357364,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 156,
+    "t": 2.5166666666666626,
+    "hp": 819,
+    "st": 158,
+    "mp": 140,
+    "xy": [
+     742.2232378787545,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 168,
+    "t": 2.716666666666662,
+    "hp": 819,
+    "st": 158,
+    "mp": 108.7,
+    "xy": [
+     775.7104881970895,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 180,
+    "t": 2.883333333333328,
+    "hp": 819,
+    "st": 158,
+    "mp": 108.7,
+    "xy": [
+     804.5586161498608,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 192,
+    "t": 3.016666666666661,
+    "hp": 798,
+    "st": 158,
+    "mp": 115.136925,
+    "xy": [
+     821.9665572544321,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 204,
+    "t": 3.1666666666666603,
+    "hp": 798,
+    "st": 158,
+    "mp": 116.98440000000001,
+    "xy": [
+     801.0023836117982,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 216,
+    "t": 3.3666666666666596,
+    "hp": 798,
+    "st": 158,
+    "mp": 104.44770000000001,
+    "xy": [
+     790.8789231331888,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 228,
+    "t": 3.5499999999999923,
+    "hp": 798,
+    "st": 158,
+    "mp": 104.44770000000001,
+    "xy": [
+     757.4441792602365,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 240,
+    "t": 3.6999999999999917,
+    "hp": 798,
+    "st": 158,
+    "mp": 110.88462500000001,
+    "xy": [
+     729.7778856450408,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 252,
+    "t": 3.849999999999991,
+    "hp": 798,
+    "st": 158,
+    "mp": 109.08990000000001,
+    "xy": [
+     761.762062765927,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 264,
+    "t": 3.9041666666666597,
+    "hp": 798,
+    "st": 158,
+    "mp": 109.08990000000001,
+    "xy": [
+     761.7490535362296,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 276,
+    "t": 3.954166666666662,
+    "hp": 798,
+    "st": 158,
+    "mp": 109.34649374999998,
+    "xy": [
+     761.741285525873,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 288,
+    "t": 4.02194444444444,
+    "hp": 798,
+    "st": 158,
+    "mp": 110.18127874999998,
+    "xy": [
+     757.7279923696374,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 300,
+    "t": 4.129166666666659,
+    "hp": 798,
+    "st": 158,
+    "mp": 111.50188125,
+    "xy": [
+     737.106551958424,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 312,
+    "t": 4.239166666666655,
+    "hp": 798,
+    "st": 158,
+    "mp": 112.85669625000004,
+    "xy": [
+     705.573420012412,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 324,
+    "t": 4.349496256510402,
+    "hp": 798,
+    "st": 158,
+    "mp": 114.21557064331054,
+    "xy": [
+     689.8070502939192,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 336,
+    "t": 4.489379069010401,
+    "hp": 798,
+    "st": 158,
+    "mp": 115.93843730346676,
+    "xy": [
+     689.8065871977947,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 348,
+    "t": 4.68166666666665,
+    "hp": 798,
+    "st": 158,
+    "mp": 107.89619749999996,
+    "xy": [
+     689.8064077833358,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 360,
+    "t": 4.881666666666649,
+    "hp": 798,
+    "st": 158,
+    "mp": 108.10147249999996,
+    "xy": [
+     689.8063684846561,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 372,
+    "t": 5.0316666666666485,
+    "hp": 798,
+    "st": 158,
+    "mp": 109.94894749999996,
+    "xy": [
+     689.8063615375477,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 384,
+    "t": 5.148333333333315,
+    "hp": 780,
+    "st": 158,
+    "mp": 111.38587249999996,
+    "xy": [
+     696.828509929637,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 396,
+    "t": 5.348333333333314,
+    "hp": 780,
+    "st": 158,
+    "mp": 113.84917249999997,
+    "xy": [
+     715.1672121440988,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 408,
+    "t": 5.548333333333313,
+    "hp": 780,
+    "st": 158,
+    "mp": 121.31247249999997,
+    "xy": [
+     700.0003869857393,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 420,
+    "t": 5.698333333333313,
+    "hp": 764,
+    "st": 158,
+    "mp": 123.15994749999997,
+    "xy": [
+     688.0753444040312,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 432,
+    "t": 5.831666666666646,
+    "hp": 764,
+    "st": 158,
+    "mp": 124.80214749999998,
+    "xy": [
+     707.7507307980687,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 444,
+    "t": 6.031666666666645,
+    "hp": 764,
+    "st": 158,
+    "mp": 127.26544749999998,
+    "xy": [
+     715.9908408673471,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 456,
+    "t": 6.198333333333311,
+    "hp": 764,
+    "st": 158,
+    "mp": 134.31819749999997,
+    "xy": [
+     689.2218573173687,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 468,
+    "t": 6.364999999999977,
+    "hp": 764,
+    "st": 158,
+    "mp": 141.37094749999997,
+    "xy": [
+     689.6264879842158,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 480,
+    "t": 6.531666666666643,
+    "hp": 764,
+    "st": 158,
+    "mp": 148.42369749999997,
+    "xy": [
+     689.7331474699907,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 492,
+    "t": 6.6483333333333094,
+    "hp": 744,
+    "st": 158,
+    "mp": 149.86062249999998,
+    "xy": [
+     699.6393275287105,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 504,
+    "t": 6.848333333333309,
+    "hp": 744,
+    "st": 158,
+    "mp": 152.32392249999998,
+    "xy": [
+     715.6888704126812,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 516,
+    "t": 7.048333333333308,
+    "hp": 744,
+    "st": 158,
+    "mp": 140,
+    "xy": [
+     695.1459799563606,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 528,
+    "t": 7.214999999999974,
+    "hp": 744,
+    "st": 158,
+    "mp": 140.41055,
+    "xy": [
+     689.459836218586,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 540,
+    "t": 7.33166666666664,
+    "hp": 726,
+    "st": 158,
+    "mp": 141.847475,
+    "xy": [
+     706.00693905179,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 552,
+    "t": 7.53166666666664,
+    "hp": 726,
+    "st": 158,
+    "mp": 144.310775,
+    "xy": [
+     716.7652693766244,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 564,
+    "t": 7.698333333333306,
+    "hp": 726,
+    "st": 158,
+    "mp": 151.363525,
+    "xy": [
+     691.8412900294222,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 576,
+    "t": 7.898333333333305,
+    "hp": 726,
+    "st": 158,
+    "mp": 153,
+    "xy": [
+     689.2689504354914,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 588,
+    "t": 7.914999999999972,
+    "hp": 858,
+    "st": 158,
+    "mp": 153,
+    "xy": [
+     689.2870301446982,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 600,
+    "t": 8.064999999999975,
+    "hp": 858,
+    "st": 158,
+    "mp": 153,
+    "xy": [
+     689.3756099212663,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 612,
+    "t": 8.23166666666665,
+    "hp": 869.46,
+    "st": 158,
+    "mp": 138,
+    "xy": [
+     689.4037250564695,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 624,
+    "t": 8.398333333333325,
+    "hp": 872.4000000000001,
+    "st": 158,
+    "mp": 144.23165,
+    "xy": [
+     689.4111361256466,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 636,
+    "t": 8.598333333333334,
+    "hp": 881,
+    "st": 158,
+    "mp": 151.69495,
+    "xy": [
+     689.4132533422733,
+     445,
+     0
+    ],
+    "live": [
+     "set-breaker-echo",
+     0.06944444444444445,
+     0.22333333333333333
+    ],
+    "bolt": null
+   },
+   {
+    "f": 637,
+    "t": 8.598333333333334,
+    "hp": 881,
+    "st": 158,
+    "mp": 151.69495,
+    "xy": [
+     689.4132533422733,
+     445,
+     0
+    ],
+    "live": [
+     "set-breaker-echo",
+     0.06944444444444445,
+     0.22333333333333333
+    ],
+    "bolt": null
+   },
+   {
+    "f": 638,
+    "t": 8.598333333333334,
+    "hp": 881,
+    "st": 158,
+    "mp": 151.69495,
+    "xy": [
+     689.4132533422733,
+     445,
+     0
+    ],
+    "live": [
+     "set-breaker-echo",
+     0.06944444444444445,
+     0.22333333333333333
+    ],
+    "bolt": null
+   },
+   {
+    "f": 639,
+    "t": 8.615000000000002,
+    "hp": 881,
+    "st": 158,
+    "mp": 151.900225,
+    "xy": [
+     689.413320198574,
+     445,
+     0
+    ],
+    "live": [
+     "set-breaker-echo",
+     0.1388888888888889,
+     0.20666666666666667
+    ],
+    "bolt": null
+   },
+   {
+    "f": 640,
+    "t": 8.63166666666667,
+    "hp": 881,
+    "st": 158,
+    "mp": 152.1055,
+    "xy": [
+     689.4133787094245,
+     445,
+     0
+    ],
+    "live": [
+     "set-breaker-echo",
+     0.20833333333333334,
+     0.19
+    ],
+    "bolt": null
+   },
+   {
+    "f": 641,
+    "t": 8.648333333333337,
+    "hp": 881,
+    "st": 158,
+    "mp": 152.310775,
+    "xy": [
+     689.4134299165597,
+     445,
+     0
+    ],
+    "live": [
+     "set-breaker-echo",
+     0.2777777777777778,
+     0.17333333333333334
+    ],
+    "bolt": null
+   },
+   {
+    "f": 642,
+    "t": 8.665000000000004,
+    "hp": 881,
+    "st": 158,
+    "mp": 152.51605,
+    "xy": [
+     689.4134747316783,
+     445,
+     0
+    ],
+    "live": [
+     "set-breaker-echo",
+     0.3472222222222222,
+     0.15666666666666668
+    ],
+    "bolt": null
+   },
+   {
+    "f": 643,
+    "t": 8.681666666666672,
+    "hp": 881,
+    "st": 158,
+    "mp": 152.721325,
+    "xy": [
+     689.4135139526744,
+     445,
+     0
+    ],
+    "live": [
+     "set-breaker-echo",
+     0.41666666666666663,
+     0.14
+    ],
+    "bolt": null
+   },
+   {
+    "f": 644,
+    "t": 8.69833333333334,
+    "hp": 881,
+    "st": 158,
+    "mp": 152.9266,
+    "xy": [
+     689.4135482778437,
+     445,
+     0
+    ],
+    "live": [
+     "set-breaker-echo",
+     0.4861111111111111,
+     0.12333333333333334
+    ],
+    "bolt": null
+   },
+   {
+    "f": 645,
+    "t": 8.715000000000007,
+    "hp": 881,
+    "st": 158,
+    "mp": 153,
+    "xy": [
+     689.413578318316,
+     445,
+     0
+    ],
+    "live": [
+     "set-breaker-echo",
+     0.5555555555555556,
+     0.10666666666666666
+    ],
+    "bolt": null
+   },
+   {
+    "f": 646,
+    "t": 8.731666666666674,
+    "hp": 881,
+    "st": 158,
+    "mp": 137,
+    "xy": [
+     689.4136046089359,
+     445,
+     0
+    ],
+    "live": [
+     "set-breaker-echo",
+     0.625,
+     0.09
+    ],
+    "bolt": null
+   },
+   {
+    "f": 647,
+    "t": 8.748333333333342,
+    "hp": 881,
+    "st": 158,
+    "mp": 137,
+    "xy": [
+     689.413627617785,
+     445,
+     0
+    ],
+    "live": [
+     "set-breaker-echo",
+     0.6944444444444444,
+     0.07333333333333333
+    ],
+    "bolt": null
+   },
+   {
+    "f": 648,
+    "t": 8.76500000000001,
+    "hp": 881,
+    "st": 158,
+    "mp": 137,
+    "xy": [
+     689.4136477545158,
+     445,
+     0
+    ],
+    "live": [
+     "set-breaker-echo",
+     0.7638888888888888,
+     0.05666666666666667
+    ],
+    "bolt": null
+   },
+   {
+    "f": 649,
+    "t": 8.781666666666677,
+    "hp": 881,
+    "st": 158,
+    "mp": 137,
+    "xy": [
+     689.4136653776453,
+     445,
+     0
+    ],
+    "live": [
+     "set-breaker-echo",
+     0.8333333333333333,
+     0.04000000000000001
+    ],
+    "bolt": null
+   },
+   {
+    "f": 650,
+    "t": 8.798333333333344,
+    "hp": 881,
+    "st": 158,
+    "mp": 137,
+    "xy": [
+     689.4136808009381,
+     445,
+     0
+    ],
+    "live": [
+     "set-breaker-echo",
+     0.9027777777777777,
+     0.023333333333333345
+    ],
+    "bolt": null
+   },
+   {
+    "f": 655,
+    "t": 8.848333333333347,
+    "hp": 881,
+    "st": 158,
+    "mp": 137,
+    "xy": [
+     689.4137164506717,
+     445,
+     0
+    ],
+    "live": [
+     "set-breaker-echo",
+     0.06944444444444445,
+     0.22333333333333333
+    ],
+    "bolt": null
+   },
+   {
+    "f": 660,
+    "t": 8.931666666666684,
+    "hp": 881,
+    "st": 158,
+    "mp": 137,
+    "xy": [
+     689.4137517204541,
+     445,
+     0
+    ],
+    "live": [
+     "set-breaker-echo",
+     0.41666666666666663,
+     0.14
+    ],
+    "bolt": null
+   },
+   {
+    "f": 665,
+    "t": 9.015000000000022,
+    "hp": 881,
+    "st": 158,
+    "mp": 127,
+    "xy": [
+     689.4137698285641,
+     445,
+     0
+    ],
+    "live": [
+     "set-breaker-echo",
+     0.7638888888888888,
+     0.05666666666666667
+    ],
+    "bolt": null
+   },
+   {
+    "f": 672,
+    "t": 9.131666666666694,
+    "hp": 881,
+    "st": 158,
+    "mp": 127,
+    "xy": [
+     689.4137814217573,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 684,
+    "t": 9.198333333333364,
+    "hp": 881,
+    "st": 158,
+    "mp": 135.41055,
+    "xy": [
+     689.4137845275112,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   }
+  ],
+  "rawEvents": [
+   {
+    "id": 32,
+    "type": "hit",
+    "t": 2.8166666666666615,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "aux_brazier_fan",
+    "element": "fire",
+    "amount": 77,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": true,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 924,
+    "y": 421.011225113534,
+    "z": 60
+   },
+   {
+    "id": 34,
+    "type": "hit",
+    "t": 2.8166666666666615,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "aux_brazier_fan",
+    "element": "fire",
+    "amount": 77,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": true,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 924,
+    "y": 433.16564743494206,
+    "z": 60
+   },
+   {
+    "id": 36,
+    "type": "hit",
+    "t": 2.8166666666666615,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "aux_brazier_fan",
+    "element": "fire",
+    "amount": 77,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": true,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "buildup": "fire"
+    },
+    "x": 924,
+    "y": 445,
+    "z": 60
+   },
+   {
+    "id": 38,
+    "type": "hit",
+    "t": 2.8166666666666615,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "aux_brazier_fan",
+    "element": "fire",
+    "amount": 82,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": true,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 924,
+    "y": 456.83435256505794,
+    "z": 60
+   },
+   {
+    "id": 40,
+    "type": "hit",
+    "t": 2.8166666666666615,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "aux_brazier_fan",
+    "element": "fire",
+    "amount": 82,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": true,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 924,
+    "y": 468.988774886466,
+    "z": 60
+   },
+   {
+    "id": 43,
+    "type": "hit",
+    "t": 2.8166666666666615,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "aux_frost_sink",
+    "element": "frost",
+    "amount": 120,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": true,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 990,
+    "y": 448,
+    "z": 44
+   },
+   {
+    "id": 51,
+    "type": "hit",
+    "t": 2.9833333333333276,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "mage_spark",
+    "element": "fire",
+    "amount": 406,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": true,
+     "backAttack": false,
+     "crit": true,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "normalStage": 1
+    },
+    "x": 882.0235277770624,
+    "y": 445,
+    "z": 121.56765432098766
+   },
+   {
+    "id": 58,
+    "type": "hit",
+    "t": 3.3166666666666598,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "status_ignite",
+    "element": "fire",
+    "amount": 64,
+    "data": {
+     "secondary": true,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 642.2391105635486,
+    "y": 443.7910741305542,
+    "z": 57
+   },
+   {
+    "id": 62,
+    "type": "hit",
+    "t": 3.5499999999999923,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "storm_lance",
+    "element": "lightning",
+    "amount": 636,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": true,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 648.074977148082,
+    "y": 445,
+    "z": 79.0360209037052
+   },
+   {
+    "id": 63,
+    "type": "zone",
+    "t": 3.5499999999999923,
+    "from": "player",
+    "move": "storm_lance",
+    "element": "frost",
+    "kind": "shatter",
+    "phase": "mark",
+    "x": 590.074977148082,
+    "y": 443.1597352501373
+   },
+   {
+    "id": 68,
+    "type": "zone",
+    "t": 3.6166666666666587,
+    "from": "player",
+    "move": "storm_lance",
+    "element": "frost",
+    "kind": "shatter",
+    "phase": "pulse",
+    "data": {
+     "beat": 1
+    },
+    "x": 590.074977148082,
+    "y": 443.1597352501373
+   },
+   {
+    "id": 69,
+    "type": "hit",
+    "t": 3.6166666666666587,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "storm_lance",
+    "element": "frost",
+    "amount": 146,
+    "data": {
+     "secondary": true,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 590.074977148082,
+    "y": 443.1597352501373,
+    "z": 44
+   },
+   {
+    "id": 72,
+    "type": "hit",
+    "t": 3.6999999999999917,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "mage_spark",
+    "element": "fire",
+    "amount": 222,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": true,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "normalStage": 1
+    },
+    "x": 648.074977148082,
+    "y": 444.40359277232085,
+    "z": 106.79361680051458
+   },
+   {
+    "id": 77,
+    "type": "hit",
+    "t": 3.816666666666658,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "status_ignite",
+    "element": "fire",
+    "amount": 64,
+    "data": {
+     "secondary": true,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 590.074977148082,
+    "y": 443.1597352501373,
+    "z": 57
+   },
+   {
+    "id": 78,
+    "type": "hit",
+    "t": 3.849999999999991,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "mage_signature",
+    "element": "arcane",
+    "amount": 46,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": true,
+     "crit": true,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "link": "凝星",
+     "bodyArt": true
+    },
+    "x": 445.762062765927,
+    "y": 445,
+    "z": 47
+   },
+   {
+    "id": 94,
+    "type": "hit",
+    "t": 4.9483333333333155,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "mage_free",
+    "element": "frost",
+    "amount": 31,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": true,
+     "impact": "guard",
+     "feel": "guard",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 618.6726915358344,
+    "y": 443.1597352501373,
+    "z": 84.83783950617284
+   },
+   {
+    "id": 97,
+    "type": "hit",
+    "t": 5.014999999999982,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "mage_free",
+    "element": "frost",
+    "amount": 31,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": true,
+     "impact": "guard",
+     "feel": "guard",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 618.6726915358344,
+    "y": 443.1597352501373,
+    "z": 84.83783950617284
+   },
+   {
+    "id": 101,
+    "type": "hit",
+    "t": 5.081666666666648,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "status_ignite",
+    "element": "fire",
+    "amount": 64,
+    "data": {
+     "secondary": true,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 590.074977148082,
+    "y": 443.1597352501373,
+    "z": 57
+   },
+   {
+    "id": 113,
+    "type": "hit",
+    "t": 5.548333333333313,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "mage_spark",
+    "element": "fire",
+    "amount": 39,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": true,
+     "impact": "guard",
+     "feel": "guard",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "normalStage": 1
+    },
+    "x": 639.95362772648,
+    "y": 445,
+    "z": 121.56765432098766
+   },
+   {
+    "id": 115,
+    "type": "hit",
+    "t": 5.581666666666647,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "status_ignite",
+    "element": "fire",
+    "amount": 64,
+    "data": {
+     "secondary": true,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 590.074977148082,
+    "y": 443.1597352501373,
+    "z": 57
+   },
+   {
+    "id": 126,
+    "type": "hit",
+    "t": 6.081666666666645,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "status_ignite",
+    "element": "fire",
+    "amount": 64,
+    "data": {
+     "secondary": true,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 590.074977148082,
+    "y": 443.1597352501373,
+    "z": 57
+   },
+   {
+    "id": 130,
+    "type": "hit",
+    "t": 6.131666666666645,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "mage_spark",
+    "element": "fire",
+    "amount": 39,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": true,
+     "impact": "guard",
+     "feel": "guard",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "normalStage": 1
+    },
+    "x": 638.2226120499347,
+    "y": 445,
+    "z": 121.56765432098766
+   },
+   {
+    "id": 137,
+    "type": "hit",
+    "t": 6.298333333333311,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "mage_twin",
+    "element": "frost",
+    "amount": 22,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": true,
+     "impact": "guard",
+     "feel": "guard",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "normalStage": 2
+    },
+    "x": 639.8010390108317,
+    "y": 445,
+    "z": 81.36435185185186
+   },
+   {
+    "id": 139,
+    "type": "hit",
+    "t": 6.298333333333311,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "mage_twin",
+    "element": "frost",
+    "amount": 22,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": true,
+     "impact": "guard",
+     "feel": "guard",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "normalStage": 2
+    },
+    "x": 639.8010390108317,
+    "y": 445,
+    "z": 81.36435185185186
+   },
+   {
+    "id": 145,
+    "type": "hit",
+    "t": 6.464999999999977,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "mage_orb",
+    "element": "lightning",
+    "amount": 58,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": true,
+     "impact": "guard",
+     "feel": "guard",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "normalStage": 3
+    },
+    "x": 658.074977148082,
+    "y": 444.90251588043014,
+    "z": 107.9847359612381
+   },
+   {
+    "id": 150,
+    "type": "hit",
+    "t": 6.581666666666643,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "status_ignite",
+    "element": "fire",
+    "amount": 64,
+    "data": {
+     "secondary": true,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 590.074977148082,
+    "y": 443.1597352501373,
+    "z": 57
+   },
+   {
+    "id": 159,
+    "type": "hit",
+    "t": 7.081666666666641,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "status_ignite",
+    "element": "fire",
+    "amount": 64,
+    "data": {
+     "secondary": true,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 590.074977148082,
+    "y": 443.1597352501373,
+    "z": 57
+   },
+   {
+    "id": 167,
+    "type": "hit",
+    "t": 7.081666666666641,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "aux_brazier_fan",
+    "element": "fire",
+    "amount": 20,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": true,
+     "impact": "guard",
+     "feel": "guard",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 629.0013102105603,
+    "y": 445,
+    "z": 121.56765432098766
+   },
+   {
+    "id": 169,
+    "type": "hit",
+    "t": 7.081666666666641,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "aux_brazier_fan",
+    "element": "fire",
+    "amount": 20,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": true,
+     "impact": "guard",
+     "feel": "guard",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 629.0013102105603,
+    "y": 445,
+    "z": 121.56765432098766
+   },
+   {
+    "id": 171,
+    "type": "hit",
+    "t": 7.081666666666641,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "aux_brazier_fan",
+    "element": "fire",
+    "amount": 20,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": true,
+     "impact": "guard",
+     "feel": "guard",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 629.0013102105603,
+    "y": 445,
+    "z": 121.56765432098766
+   },
+   {
+    "id": 173,
+    "type": "hit",
+    "t": 7.081666666666641,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "aux_brazier_fan",
+    "element": "fire",
+    "amount": 20,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": true,
+     "impact": "guard",
+     "feel": "guard",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 629.0013102105603,
+    "y": 445,
+    "z": 121.56765432098766
+   },
+   {
+    "id": 175,
+    "type": "hit",
+    "t": 7.081666666666641,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "aux_brazier_fan",
+    "element": "fire",
+    "amount": 20,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": true,
+     "impact": "guard",
+     "feel": "guard",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 629.0013102105603,
+    "y": 445,
+    "z": 121.56765432098766
+   },
+   {
+    "id": 180,
+    "type": "hit",
+    "t": 7.214999999999974,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "mirror-kiln",
+    "element": "fire",
+    "amount": 115,
+    "data": {
+     "secondary": true,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 590.074977148082,
+    "y": 443.1597352501373,
+    "z": 44
+   },
+   {
+    "id": 189,
+    "type": "hit",
+    "t": 7.53166666666664,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "mirror-kiln",
+    "element": "fire",
+    "amount": 115,
+    "data": {
+     "secondary": true,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 590.074977148082,
+    "y": 443.1597352501373,
+    "z": 44
+   },
+   {
+    "id": 193,
+    "type": "hit",
+    "t": 7.681666666666639,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "mage_spark",
+    "element": "fire",
+    "amount": 36,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": true,
+     "impact": "guard",
+     "feel": "guard",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "normalStage": 1
+    },
+    "x": 634.8370997626284,
+    "y": 445,
+    "z": 121.56765432098766
+   },
+   {
+    "id": 200,
+    "type": "hit",
+    "t": 7.914999999999972,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "mage_twin",
+    "element": "frost",
+    "amount": 20,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": true,
+     "impact": "guard",
+     "feel": "guard",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "normalStage": 2
+    },
+    "x": 639.5636350829698,
+    "y": 445,
+    "z": 81.36435185185186
+   },
+   {
+    "id": 202,
+    "type": "hit",
+    "t": 7.914999999999972,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "mage_twin",
+    "element": "frost",
+    "amount": 20,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": true,
+     "impact": "guard",
+     "feel": "guard",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "normalStage": 2
+    },
+    "x": 639.5636350829698,
+    "y": 445,
+    "z": 81.36435185185186
+   },
+   {
+    "id": 204,
+    "type": "action",
+    "t": 7.914999999999972,
+    "from": "player",
+    "move": "blood_moon_finisher",
+    "kind": "blood-moon",
+    "phase": "surge",
+    "x": 689.2870301446982,
+    "y": 445,
+    "z": 0,
+    "name": "SSS 血月觉醒"
+   },
+   {
+    "id": 211,
+    "type": "hit",
+    "t": 8.048333333333307,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "mage_orb",
+    "element": "lightning",
+    "amount": 73,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": true,
+     "impact": "guard",
+     "feel": "guard",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "normalStage": 3
+    },
+    "x": 658.074977148082,
+    "y": 444.9107114456985,
+    "z": 108.2480086586895
+   },
+   {
+    "id": 218,
+    "type": "hit",
+    "t": 8.181666666666647,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "storm_lance",
+    "element": "lightning",
+    "amount": 191,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": true,
+     "impact": "guard",
+     "feel": "guard",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 638.5896395898342,
+    "y": 445,
+    "z": 127.84817901234567
+   },
+   {
+    "id": 226,
+    "type": "hit",
+    "t": 8.36499999999999,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "mage_spark",
+    "element": "fire",
+    "amount": 49,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": false,
+     "blocked": true,
+     "impact": "guard",
+     "feel": "guard",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "normalStage": 1
+    },
+    "x": 629.3635661540349,
+    "y": 445,
+    "z": 121.56765432098766
+   },
+   {
+    "id": 236,
+    "type": "hit",
+    "t": 8.598333333333334,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "mage_twin",
+    "element": "frost",
+    "amount": 169,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": true,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "normalStage": 2
+    },
+    "x": 639.6898582805449,
+    "y": 445,
+    "z": 81.36435185185186
+   },
+   {
+    "id": 237,
+    "type": "action",
+    "t": 8.598333333333334,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "set-breaker",
+    "element": "sword",
+    "kind": "breaker",
+    "phase": "resonance",
+    "data": {
+     "resonance": "breaker",
+     "sourceMove": "mage_twin",
+     "base": 169,
+     "fraction": 0.25,
+     "trigger": "moon"
+    },
+    "x": 590.074977148082,
+    "y": 443.1597352501373,
+    "z": 0,
+    "name": "穷追回响"
+   },
+   {
+    "id": 239,
+    "type": "hit",
+    "t": 8.598333333333334,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "mage_twin",
+    "element": "frost",
+    "amount": 348,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": true,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": true,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "normalStage": 2
+    },
+    "x": 639.6898582805449,
+    "y": 445,
+    "z": 81.36435185185186
+   },
+   {
+    "id": 246,
+    "type": "hit",
+    "t": 8.83166666666668,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "set-breaker-echo",
+    "element": "sword",
+    "amount": 42,
+    "data": {
+     "secondary": true,
+     "targetVisual": "rootwarden",
+     "opening": true,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "sharedImpact": true
+    },
+    "x": 590.074977148082,
+    "y": 443.1597352501373,
+    "z": 57
+   },
+   {
+    "id": 248,
+    "type": "hit",
+    "t": 8.848333333333347,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "aux_frost_sink",
+    "element": "frost",
+    "amount": 181,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": true,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "buildup": "frost"
+    },
+    "x": 590.074977148082,
+    "y": 443.1597352501373,
+    "z": 44
+   },
+   {
+    "id": 249,
+    "type": "action",
+    "t": 8.848333333333347,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "set-breaker",
+    "element": "sword",
+    "kind": "breaker",
+    "phase": "resonance",
+    "data": {
+     "resonance": "breaker",
+     "sourceMove": "aux_frost_sink",
+     "base": 181,
+     "fraction": 0.25,
+     "trigger": "moon"
+    },
+    "x": 590.074977148082,
+    "y": 443.1597352501373,
+    "z": 0,
+    "name": "穷追回响"
+   },
+   {
+    "id": 255,
+    "type": "hit",
+    "t": 9.081666666666692,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "set-breaker-echo",
+    "element": "sword",
+    "amount": 45,
+    "data": {
+     "secondary": true,
+     "targetVisual": "rootwarden",
+     "opening": true,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "sharedImpact": true
+    },
+    "x": 590.074977148082,
+    "y": 443.1597352501373,
+    "z": 57
+   },
+   {
+    "id": 261,
+    "type": "hit",
+    "t": 9.198333333333364,
+    "to": "rush-1/chief",
+    "from": "player",
+    "move": "mage_free",
+    "element": "frost",
+    "amount": 32,
+    "data": {
+     "secondary": false,
+     "targetVisual": "rootwarden",
+     "opening": true,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "wood",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": true,
+     "otg": false,
+     "shatter": true,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 618.280111688005,
+    "y": 443.1597352501373,
+    "z": 84.83783950617284
+   }
+  ],
+  "unexpectedFrameAdvances": [],
+  "final": {
+   "f": 691,
+   "t": 9.201666666666698,
+   "p": {
+    "x": 689.4137846375532,
+    "y": 445,
+    "z": 0,
+    "hp": 881,
+    "maxHp": 881,
+    "st": 158,
+    "maxSt": 158,
+    "mp": 135.451605,
+    "cd": {
+     "aux_brazier_fan": 1.9587333333333268,
+     "aux_frost_sink": 5.9453999999999985,
+     "focus-mage_spark": 0,
+     "storm_lance": 3.609400000000007,
+     "breath": 0.1799999999999997,
+     "mage_signature": 0.9014999999999935,
+     "mage_free": 4.001066666666666,
+     "focus-mage_twin": 0,
+     "focus-mage_orb": 0
+    },
+    "pose": "cast",
+    "act": "mage_free",
+    "setPulse": 0.4866666666666656
+   },
+   "fields": [],
+   "shots": [],
+   "combo": 42,
+   "moon": 8.713333333333269,
+   "sets": {
+    "breaker": 4
+   },
+   "settings": {
+    "effects": true,
+    "reducedFlash": true
+   },
+   "stage": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "canvas": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "alive": [],
+   "hud": [
+    "SSS\n42 连击\n总伤 4,110"
+   ]
+  }
+ }
+}

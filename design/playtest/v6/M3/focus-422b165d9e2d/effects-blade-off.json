@@ -1,0 +1,4880 @@
+{
+  "type": "effects",
+  "name": "blade-off",
+  "origin": "http://127.0.0.1:8093",
+  "fixture": "../../../../tests/v2/fixtures/first-rootcourt-path-entry.raw.json",
+  "sourceSHA": "c0809b826d9757da69ec00bc551e00dd2c3d1a855f1368a44c33b027aa9f5e26",
+  "release": "422b165d9e2d1023ffc4d56dbdc9ec5396b6df1de6ed7278e12f912ff1daddb5",
+  "served": "422b165d9e2d1023ffc4d56dbdc9ec5396b6df1de6ed7278e12f912ff1daddb5",
+  "errors": [],
+  "shader": [],
+  "http": [],
+  "external": [],
+  "image": [
+    {
+      "file": "effects-blade-off-hit-0.png",
+      "sha256": "b31c396ad4490ee2c8ae3e2029d6d1c5ffa869c2f3b8c299e1cfbbffa0dbaf92",
+      "meta": {
+        "input": 68,
+        "actual": {
+          "ready": true,
+          "t": 1.2000000000000006,
+          "settings": {
+            "effects": false,
+            "reducedFlash": false,
+            "muted": true
+          },
+          "camera": {
+            "x": 8.130578209350574,
+            "y": 99.71365801241438,
+            "w": 1021.8393396678682,
+            "h": 574.7846285631758,
+            "zoom": 1.2526431018168107
+          },
+          "canvas": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "player": {
+            "uid": "player",
+            "feet": [
+              244.28927116342237,
+              445,
+              0
+            ],
+            "hp": 220,
+            "pose": "attack",
+            "source": {
+              "texture": "actor:v3_hero_sword:ground_3",
+              "frame": "2",
+              "x": 247.34780774878823,
+              "y": 445,
+              "originX": 0.2889273356401384,
+              "originY": 0.8980044345898004,
+              "scaleX": 0.4198298937244241,
+              "scaleY": 0.32260936185600275,
+              "flipX": false,
+              "visible": true
+            },
+            "head": {
+              "x": 252.4882143276162,
+              "y": 315.4129502414722
+            },
+            "hand": {
+              "x": 357.13345998236514,
+              "y": 378.32505562335916
+            },
+            "tip": {
+              "x": 413.77874410101344,
+              "y": 380.2491747221745
+            }
+          },
+          "foe": {
+            "uid": "path/mob0",
+            "feet": [
+              365.97767422464153,
+              444.79913692104793,
+              0
+            ],
+            "hp": 70,
+            "pose": "hurt",
+            "source": {
+              "texture": "actor:melee:hurt",
+              "frame": "0",
+              "x": 373.25041921142537,
+              "y": 443.3828380860915,
+              "originX": 0.5,
+              "originY": 0.875,
+              "scaleX": 0.40912685185185194,
+              "scaleY": 0.3397685185185185,
+              "flipX": true,
+              "visible": true
+            },
+            "head": {
+              "x": 397.7810089858714,
+              "y": 336.06575002310944
+            },
+            "hand": {
+              "x": 336.8145260764934,
+              "y": 368.70997025438123
+            },
+            "tip": {
+              "x": 277.5467482987156,
+              "y": 367.1079332173442
+            }
+          },
+          "a": {
+            "id": "ground_3",
+            "phase": "active",
+            "elapsed": 0.11666666666666665,
+            "startup": 0.096,
+            "duration": 0.355
+          },
+          "last": {
+            "id": 9,
+            "time": 1.2000000000000006,
+            "target": "path/mob0",
+            "move": "ground_3",
+            "amount": 30
+          }
+        },
+        "simulationOrigin": {
+          "recorded": [
+            68,
+            1.16667,
+            "attack",
+            "ground_3",
+            "active",
+            244.289,
+            445,
+            0,
+            220
+          ]
+        }
+      }
+    },
+    {
+      "file": "effects-blade-off-hit-1.png",
+      "sha256": "a1b6731c7f5cda011ac9057cedcee56ff52d3dae9efa8e9558d7fa09674d36df",
+      "meta": {
+        "input": 69,
+        "actual": {
+          "ready": true,
+          "t": 1.2000000000000006,
+          "settings": {
+            "effects": false,
+            "reducedFlash": false,
+            "muted": true
+          },
+          "camera": {
+            "x": 4.108305975871133,
+            "y": 103.86300041363012,
+            "w": 1019.0202931721075,
+            "h": 573.1989149093105,
+            "zoom": 1.2561084490432364
+          },
+          "canvas": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "player": {
+            "uid": "player",
+            "feet": [
+              244.28927116342237,
+              445,
+              0
+            ],
+            "hp": 220,
+            "pose": "attack",
+            "source": {
+              "texture": "actor:v3_hero_sword:ground_3",
+              "frame": "2",
+              "x": 246.60634433415407,
+              "y": 445,
+              "originX": 0.2889273356401384,
+              "originY": 0.8980044345898004,
+              "scaleX": 0.4138177338657,
+              "scaleY": 0.32713767986739883,
+              "flipX": false,
+              "visible": true
+            },
+            "head": {
+              "x": 251.81890441641073,
+              "y": 313.59399691634474
+            },
+            "hand": {
+              "x": 354.899587554968,
+              "y": 377.2688419000435
+            },
+            "tip": {
+              "x": 410.7340473927548,
+              "y": 379.15626567054
+            }
+          },
+          "foe": {
+            "uid": "path/mob0",
+            "feet": [
+              365.97767422464153,
+              444.79913692104793,
+              0
+            ],
+            "hp": 70,
+            "pose": "hurt",
+            "source": {
+              "texture": "actor:melee:hurt",
+              "frame": "0",
+              "x": 367.2817469280579,
+              "y": 445.17390466939594,
+              "originX": 0.5,
+              "originY": 0.875,
+              "scaleX": 0.4018972182408154,
+              "scaleY": 0.3495382936685678,
+              "flipX": true,
+              "visible": true
+            },
+            "head": {
+              "x": 392.5176944191029,
+              "y": 334.7709985774071
+            },
+            "hand": {
+              "x": 336.8145260764934,
+              "y": 368.70997025438123
+            },
+            "tip": {
+              "x": 277.5467482987156,
+              "y": 367.1079332173442
+            }
+          },
+          "a": {
+            "id": "ground_3",
+            "phase": "active",
+            "elapsed": 0.11666666666666665,
+            "startup": 0.096,
+            "duration": 0.355
+          },
+          "last": {
+            "id": 9,
+            "time": 1.2000000000000006,
+            "target": "path/mob0",
+            "move": "ground_3",
+            "amount": 30
+          }
+        },
+        "simulationOrigin": {
+          "recorded": [
+            69,
+            1.18333,
+            "attack",
+            "ground_3",
+            "active",
+            246.187,
+            445,
+            0,
+            220
+          ]
+        }
+      }
+    },
+    {
+      "file": "effects-blade-off-hit-2.png",
+      "sha256": "bd0af8a077844b52abf22ea1dbbb07d9738170878f9974bd0ac47bd7f4c67fbb",
+      "meta": {
+        "input": 70,
+        "actual": {
+          "ready": true,
+          "t": 1.2000000000000006,
+          "settings": {
+            "effects": false,
+            "reducedFlash": false,
+            "muted": true
+          },
+          "camera": {
+            "x": 7.714494793471658,
+            "y": 102.0398965981986,
+            "w": 1016.4624624746561,
+            "h": 571.760135141994,
+            "zoom": 1.2592693259756405
+          },
+          "canvas": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "player": {
+            "uid": "player",
+            "feet": [
+              244.28927116342237,
+              445,
+              0
+            ],
+            "hp": 220,
+            "pose": "attack",
+            "source": {
+              "texture": "actor:v3_hero_sword:ground_3",
+              "frame": "2",
+              "x": 245.86488091951992,
+              "y": 445,
+              "originX": 0.2889273356401384,
+              "originY": 0.8980044345898004,
+              "scaleX": 0.407805574006976,
+              "scaleY": 0.3316659978787949,
+              "flipX": false,
+              "visible": true
+            },
+            "head": {
+              "x": 251.14959450520527,
+              "y": 311.77504359121724
+            },
+            "hand": {
+              "x": 352.6657151275709,
+              "y": 376.2126281767279
+            },
+            "tip": {
+              "x": 407.68935068449616,
+              "y": 378.0633566189056
+            }
+          },
+          "foe": {
+            "uid": "path/mob0",
+            "feet": [
+              365.97767422464153,
+              444.79913692104793,
+              0
+            ],
+            "hp": 70,
+            "pose": "hurt",
+            "source": {
+              "texture": "actor:melee:hurt",
+              "frame": "0",
+              "x": 373.8569089691813,
+              "y": 444.79913692104793,
+              "originX": 0.5,
+              "originY": 0.875,
+              "scaleX": 0.3956822700488718,
+              "scaleY": 0.3579368723063295,
+              "flipX": true,
+              "visible": true
+            },
+            "head": {
+              "x": 399.69921660256574,
+              "y": 331.7435100672813
+            },
+            "hand": {
+              "x": 336.8145260764934,
+              "y": 368.70997025438123
+            },
+            "tip": {
+              "x": 277.5467482987156,
+              "y": 367.1079332173442
+            }
+          },
+          "a": {
+            "id": "ground_3",
+            "phase": "active",
+            "elapsed": 0.11666666666666665,
+            "startup": 0.096,
+            "duration": 0.355
+          },
+          "last": {
+            "id": 9,
+            "time": 1.2000000000000006,
+            "target": "path/mob0",
+            "move": "ground_3",
+            "amount": 30
+          }
+        },
+        "simulationOrigin": {
+          "recorded": [
+            70,
+            1.18333,
+            "attack",
+            "ground_3",
+            "active",
+            246.187,
+            445,
+            0,
+            220
+          ]
+        }
+      }
+    },
+    {
+      "file": "effects-blade-off-hit-5.png",
+      "sha256": "078db240fda80847b1e22215b3a4190340d86c746ec36a8a217a34f819e8703c",
+      "meta": {
+        "input": 73,
+        "actual": {
+          "ready": true,
+          "t": 1.2333333333333338,
+          "settings": {
+            "effects": false,
+            "reducedFlash": false,
+            "muted": true
+          },
+          "camera": {
+            "x": 6.389360669530561,
+            "y": 103.98119073029835,
+            "w": 1012.8960561089264,
+            "h": 569.7540315612711,
+            "zoom": 1.2637032124669951
+          },
+          "canvas": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "player": {
+            "uid": "player",
+            "feet": [
+              247.59846084200996,
+              445,
+              0
+            ],
+            "hp": 220,
+            "pose": "attack",
+            "source": {
+              "texture": "actor:v3_hero_sword:ground_3",
+              "frame": "2",
+              "x": 247.31620642824808,
+              "y": 445,
+              "originX": 0.2889273356401384,
+              "originY": 0.8980044345898004,
+              "scaleX": 0.39027108076638084,
+              "scaleY": 0.34604732719381814,
+              "flipX": false,
+              "visible": true
+            },
+            "head": {
+              "x": 251.85397251260994,
+              "y": 305.96300455093007
+            },
+            "hand": {
+              "x": 349.2657259559898,
+              "y": 372.1563904245026
+            },
+            "tip": {
+              "x": 401.935571848259,
+              "y": 373.5291505389853
+            }
+          },
+          "foe": {
+            "uid": "path/mob0",
+            "feet": [
+              370.65910745734857,
+              444.79913692104793,
+              0
+            ],
+            "hp": 70,
+            "pose": "hurt",
+            "source": {
+              "texture": "actor:melee:hurt",
+              "frame": "0",
+              "x": 370.5627617727434,
+              "y": 444.79913692104793,
+              "originX": 0.5,
+              "originY": 0.875,
+              "scaleX": 0.3809693314720256,
+              "scaleY": 0.37781922173449994,
+              "flipX": true,
+              "visible": true
+            },
+            "head": {
+              "x": 385.4178355736974,
+              "y": 323.29039608981657
+            },
+            "hand": {
+              "x": 341.05897938648724,
+              "y": 368.70997025438123
+            },
+            "tip": {
+              "x": 281.79120160870946,
+              "y": 367.1079332173442
+            }
+          },
+          "a": {
+            "id": "ground_3",
+            "phase": "active",
+            "elapsed": 0.15,
+            "startup": 0.096,
+            "duration": 0.355
+          },
+          "last": {
+            "id": 9,
+            "time": 1.2000000000000006,
+            "target": "path/mob0",
+            "move": "ground_3",
+            "amount": 30
+          }
+        },
+        "simulationOrigin": {
+          "recorded": [
+            73,
+            1.2,
+            "attack",
+            "ground_3",
+            "active",
+            247.598,
+            445,
+            0,
+            220
+          ]
+        }
+      }
+    },
+    {
+      "file": "effects-blade-off-ground_4-0.png",
+      "sha256": "1fac8767e989882249b9208744c59555f20eacf8beca2291999d9be3f9d5b73a",
+      "meta": {
+        "input": 91,
+        "actual": {
+          "ready": true,
+          "t": 1.5333333333333328,
+          "settings": {
+            "effects": false,
+            "reducedFlash": false,
+            "muted": true
+          },
+          "camera": {
+            "x": 0,
+            "y": 101,
+            "w": 1024,
+            "h": 576,
+            "zoom": 1.25
+          },
+          "canvas": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "player": {
+            "uid": "player",
+            "feet": [
+              259.76283224400873,
+              445,
+              0
+            ],
+            "hp": 220,
+            "pose": "attack",
+            "source": {
+              "texture": "actor:v3_hero_sword:ground_4",
+              "frame": "2",
+              "x": 257.35788608365294,
+              "y": 445,
+              "originX": 0.3882113821138211,
+              "originY": 0.9466666666666667,
+              "scaleX": 0.3695780837157558,
+              "scaleY": 0.3301855096648589,
+              "flipX": false,
+              "visible": true
+            },
+            "head": {
+              "x": 244.76786558473358,
+              "y": 305.9001327811793
+            },
+            "hand": {
+              "x": 307.16876907868846,
+              "y": 351.6401451233246
+            },
+            "tip": {
+              "x": 331.64909895056354,
+              "y": 314.6132162114503
+            }
+          },
+          "foe": {
+            "uid": "path/mob0",
+            "feet": [
+              366.3884311248639,
+              444.8887524157694,
+              0
+            ],
+            "hp": 70,
+            "pose": "run",
+            "source": {
+              "texture": "actor:melee:walk",
+              "frame": "1",
+              "x": 367.494061773545,
+              "y": 444.8839932008127,
+              "originX": 0.5,
+              "originY": 0.875,
+              "scaleX": 0.37962962962962965,
+              "scaleY": 0.37962962962962965,
+              "flipX": true,
+              "visible": true
+            },
+            "head": {
+              "x": 367.494061773545,
+              "y": 321.8839932008127
+            },
+            "hand": {
+              "x": 339.79248769947094,
+              "y": 371.36491912673864
+            },
+            "tip": {
+              "x": 284.2982284402117,
+              "y": 364.89603023784974
+            }
+          },
+          "a": {
+            "id": "ground_4",
+            "phase": "active",
+            "elapsed": 0.11666666666666665,
+            "startup": 0.11,
+            "duration": 0.362,
+            "stamp": "launcher"
+          },
+          "last": {
+            "id": 9,
+            "time": 1.2000000000000006,
+            "target": "path/mob0",
+            "move": "ground_3",
+            "amount": 30
+          }
+        },
+        "simulationOrigin": {
+          "recorded": [
+            91,
+            1.5,
+            "attack",
+            "ground_4",
+            "active",
+            259.763,
+            445,
+            0,
+            220
+          ]
+        }
+      }
+    },
+    {
+      "file": "effects-blade-off-ground_4-2.png",
+      "sha256": "8939fd30eae0cc54ddede5692534ccbad8d56b74975108eaffccf1404491d33a",
+      "meta": {
+        "input": 93,
+        "actual": {
+          "ready": true,
+          "t": 1.566666666666666,
+          "settings": {
+            "effects": false,
+            "reducedFlash": false,
+            "muted": true
+          },
+          "camera": {
+            "x": 0,
+            "y": 101,
+            "w": 1024,
+            "h": 576,
+            "zoom": 1.25
+          },
+          "canvas": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "player": {
+            "uid": "player",
+            "feet": [
+              263.36196078431374,
+              445,
+              0
+            ],
+            "hp": 220,
+            "pose": "attack",
+            "source": {
+              "texture": "actor:v3_hero_sword:ground_4",
+              "frame": "2",
+              "x": 261.7530283224401,
+              "y": 445,
+              "originX": 0.3882113821138211,
+              "originY": 0.9466666666666667,
+              "scaleX": 0.3665937978028091,
+              "scaleY": 0.33316979557780557,
+              "flipX": false,
+              "visible": true
+            },
+            "head": {
+              "x": 250.96993430470485,
+              "y": 304.4823075051299
+            },
+            "hand": {
+              "x": 312.3076924932829,
+              "y": 351.56849706145505
+            },
+            "tip": {
+              "x": 337.04497405347774,
+              "y": 314.5845189199366
+            }
+          },
+          "foe": {
+            "uid": "path/mob0",
+            "feet": [
+              363.91374459217025,
+              444.8984191817229,
+              0
+            ],
+            "hp": 70,
+            "pose": "run",
+            "source": {
+              "texture": "actor:melee:walk",
+              "frame": "1",
+              "x": 365.1619152731209,
+              "y": 444.8936956201673,
+              "originX": 0.5,
+              "originY": 0.875,
+              "scaleX": 0.37962962962962965,
+              "scaleY": 0.37962962962962965,
+              "flipX": true,
+              "visible": true
+            },
+            "head": {
+              "x": 365.1619152731209,
+              "y": 321.8936956201673
+            },
+            "hand": {
+              "x": 337.4603411990468,
+              "y": 371.37462154609324
+            },
+            "tip": {
+              "x": 281.96608193978756,
+              "y": 364.90573265720434
+            }
+          },
+          "a": {
+            "id": "ground_4",
+            "phase": "active",
+            "elapsed": 0.15,
+            "startup": 0.11,
+            "duration": 0.362,
+            "stamp": "launcher"
+          },
+          "last": {
+            "id": 9,
+            "time": 1.2000000000000006,
+            "target": "path/mob0",
+            "move": "ground_3",
+            "amount": 30
+          }
+        },
+        "simulationOrigin": {
+          "recorded": [
+            93,
+            1.53333,
+            "attack",
+            "ground_4",
+            "active",
+            263.362,
+            445,
+            0,
+            220
+          ]
+        }
+      }
+    },
+    {
+      "file": "effects-blade-off-ground_4-4.png",
+      "sha256": "99d06f065641917ca3a2f29cc1e12341276e3a1d71a60f5ab2932f03ac7ff31a",
+      "meta": {
+        "input": 95,
+        "actual": {
+          "ready": true,
+          "t": 1.5999999999999992,
+          "settings": {
+            "effects": false,
+            "reducedFlash": false,
+            "muted": true
+          },
+          "camera": {
+            "x": 0,
+            "y": 101,
+            "w": 1024,
+            "h": 576,
+            "zoom": 1.25
+          },
+          "canvas": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "player": {
+            "uid": "player",
+            "feet": [
+              265.4360348583878,
+              445,
+              0
+            ],
+            "hp": 220,
+            "pose": "attack",
+            "source": {
+              "texture": "actor:v3_hero_sword:ground_4",
+              "frame": "3",
+              "x": 265.3344662309368,
+              "y": 445,
+              "originX": 0.3882113821138211,
+              "originY": 0.9466666666666667,
+              "scaleX": 0.36360951188986235,
+              "scaleY": 0.3361540814907523,
+              "flipX": false,
+              "visible": true
+            },
+            "head": {
+              "x": 256.39474236832336,
+              "y": 303.08812321706097
+            },
+            "hand": {
+              "x": 316.85615681198504,
+              "y": 320.1622281937825
+            },
+            "tip": {
+              "x": 348.2693617073434,
+              "y": 298.310952395634
+            }
+          },
+          "foe": {
+            "uid": "path/mob0",
+            "feet": [
+              361.36291352091433,
+              444.90724597816467,
+              0
+            ],
+            "hp": 70,
+            "pose": "run",
+            "source": {
+              "texture": "actor:melee:walk",
+              "frame": "1",
+              "x": 361.516958553823,
+              "y": 444.90672840389834,
+              "originX": 0.5,
+              "originY": 0.875,
+              "scaleX": 0.37962962962962965,
+              "scaleY": 0.37962962962962965,
+              "flipX": true,
+              "visible": true
+            },
+            "head": {
+              "x": 361.516958553823,
+              "y": 321.90672840389834
+            },
+            "hand": {
+              "x": 333.8153844797489,
+              "y": 371.3876543298243
+            },
+            "tip": {
+              "x": 278.32112522048965,
+              "y": 364.9187654409354
+            }
+          },
+          "a": {
+            "id": "ground_4",
+            "phase": "active",
+            "elapsed": 0.18333333333333332,
+            "startup": 0.11,
+            "duration": 0.362,
+            "stamp": "launcher"
+          },
+          "last": {
+            "id": 9,
+            "time": 1.2000000000000006,
+            "target": "path/mob0",
+            "move": "ground_3",
+            "amount": 30
+          }
+        },
+        "simulationOrigin": {
+          "recorded": [
+            95,
+            1.56667,
+            "attack",
+            "ground_4",
+            "active",
+            265.436,
+            445,
+            0,
+            220
+          ]
+        }
+      }
+    },
+    {
+      "file": "effects-blade-off-ground_4-5.png",
+      "sha256": "ec7f2b334e31dfcab490bb82c5e2e3bb54ccca700bf6d80cca7901d0ff1b4524",
+      "meta": {
+        "input": 96,
+        "actual": {
+          "ready": true,
+          "t": 1.6166666666666658,
+          "settings": {
+            "effects": false,
+            "reducedFlash": false,
+            "muted": true
+          },
+          "camera": {
+            "x": 0,
+            "y": 101,
+            "w": 1024,
+            "h": 576,
+            "zoom": 1.25
+          },
+          "canvas": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "player": {
+            "uid": "player",
+            "feet": [
+              265.90117647058827,
+              445,
+              0
+            ],
+            "hp": 220,
+            "pose": "attack",
+            "source": {
+              "texture": "actor:v3_hero_sword:ground_4",
+              "frame": "3",
+              "x": 265.8267538126362,
+              "y": 445,
+              "originX": 0.3882113821138211,
+              "originY": 0.9466666666666667,
+              "scaleX": 0.362117368933389,
+              "scaleY": 0.3376462244472257,
+              "flipX": false,
+              "visible": true
+            },
+            "head": {
+              "x": 257.8222844595579,
+              "y": 302.40012530355654
+            },
+            "hand": {
+              "x": 317.9278772119959,
+              "y": 319.99327571162536
+            },
+            "tip": {
+              "x": 349.3507549234432,
+              "y": 298.27694828516996
+            }
+          },
+          "foe": {
+            "uid": "path/mob0",
+            "feet": [
+              360.06468911773806,
+              444.9113674494467,
+              0
+            ],
+            "hp": 70,
+            "pose": "run",
+            "source": {
+              "texture": "actor:melee:walk",
+              "frame": "1",
+              "x": 360.27240502224623,
+              "y": 444.9107080140416,
+              "originX": 0.5,
+              "originY": 0.875,
+              "scaleX": 0.37962962962962965,
+              "scaleY": 0.37962962962962965,
+              "flipX": true,
+              "visible": true
+            },
+            "head": {
+              "x": 360.27240502224623,
+              "y": 321.9107080140416
+            },
+            "hand": {
+              "x": 332.57083094817216,
+              "y": 371.3916339399675
+            },
+            "tip": {
+              "x": 277.0765716889129,
+              "y": 364.9227450510786
+            }
+          },
+          "a": {
+            "id": "ground_4",
+            "phase": "active",
+            "elapsed": 0.19999999999999998,
+            "startup": 0.11,
+            "duration": 0.362,
+            "stamp": "launcher"
+          },
+          "last": {
+            "id": 9,
+            "time": 1.2000000000000006,
+            "target": "path/mob0",
+            "move": "ground_3",
+            "amount": 30
+          }
+        },
+        "simulationOrigin": {
+          "recorded": [
+            96,
+            1.58333,
+            "attack",
+            "ground_4",
+            "active",
+            265.901,
+            445,
+            0,
+            220
+          ]
+        }
+      }
+    },
+    {
+      "file": "effects-blade-off-ground_6-0.png",
+      "sha256": "852494f337ea013f21b0684bf74c3510781a82394f795cf12ed6939ad8d680d8",
+      "meta": {
+        "input": 140,
+        "actual": {
+          "ready": true,
+          "t": 2.2999999999999967,
+          "settings": {
+            "effects": false,
+            "reducedFlash": false,
+            "muted": true
+          },
+          "camera": {
+            "x": 15.184350314202902,
+            "y": 104.54862803838569,
+            "w": 1016.8330843397025,
+            "h": 571.9686099410826,
+            "zoom": 1.2588103393893693
+          },
+          "canvas": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "player": {
+            "uid": "player",
+            "feet": [
+              300.48041666666677,
+              444.9355214031117,
+              0
+            ],
+            "hp": 220,
+            "pose": "attack",
+            "source": {
+              "texture": "actor:v3_hero_sword:ground_6",
+              "frame": "3",
+              "x": 306.5832738095239,
+              "y": 444.9355214031117,
+              "originX": 0.39206349206349206,
+              "originY": 0.9515738498789347,
+              "scaleX": 0.44707149807692304,
+              "scaleY": 0.32126867157509154,
+              "flipX": false,
+              "visible": true
+            },
+            "head": {
+              "x": 318.864338657058,
+              "y": 320.2440709297168
+            },
+            "hand": {
+              "x": 412.8000174662814,
+              "y": 429.24830615905466
+            },
+            "tip": {
+              "x": 462.3678044240146,
+              "y": 459.63334823469927
+            }
+          },
+          "foe": {
+            "uid": "path/mob0",
+            "feet": [
+              391.1549870761824,
+              444.9355214031117,
+              0
+            ],
+            "hp": 0,
+            "pose": "dead",
+            "source": {
+              "texture": "actor:melee:down",
+              "frame": "0",
+              "x": 391.1549870761824,
+              "y": 444.9355214031117,
+              "originX": 0.5,
+              "originY": 0.875,
+              "scaleX": 0.37962962962962965,
+              "scaleY": 0.37962962962962965,
+              "flipX": true,
+              "visible": true
+            },
+            "head": {
+              "x": 404.0119880581038,
+              "y": 322.6093282728141
+            },
+            "hand": {
+              "x": 350.4510981872935,
+              "y": 392.93005844014874
+            },
+            "tip": {
+              "x": 297.8154500391454,
+              "y": 380.1289473290376
+            }
+          },
+          "a": {
+            "id": "ground_6",
+            "phase": "active",
+            "elapsed": 0.16666666666666666,
+            "startup": 0.157,
+            "duration": 0.523,
+            "stamp": "heavy"
+          },
+          "last": {
+            "id": 25,
+            "time": 2.2999999999999967,
+            "target": "path/mob0",
+            "move": "ground_6",
+            "amount": 29
+          }
+        },
+        "simulationOrigin": {
+          "recorded": [
+            140,
+            2.26667,
+            "attack",
+            "ground_6",
+            "active",
+            300.48,
+            444.936,
+            0,
+            220
+          ]
+        }
+      }
+    },
+    {
+      "file": "effects-blade-off-ground_6-2.png",
+      "sha256": "4b054cfb133a1788b4946138e67e921095bbef03b2a0a70b04e6ff305f9ba75a",
+      "meta": {
+        "input": 142,
+        "actual": {
+          "ready": true,
+          "t": 2.2999999999999967,
+          "settings": {
+            "effects": false,
+            "reducedFlash": false,
+            "muted": true
+          },
+          "camera": {
+            "x": 15.070426025935376,
+            "y": 109.3120677403482,
+            "w": 999.2991218464899,
+            "h": 562.1057560386506,
+            "zoom": 1.2808977532521346
+          },
+          "canvas": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "player": {
+            "uid": "player",
+            "feet": [
+              300.48041666666677,
+              444.9355214031117,
+              0
+            ],
+            "hp": 220,
+            "pose": "attack",
+            "source": {
+              "texture": "actor:v3_hero_sword:ground_6",
+              "frame": "3",
+              "x": 304.3889880952382,
+              "y": 444.9355214031117,
+              "originX": 0.39206349206349206,
+              "originY": 0.9515738498789347,
+              "scaleX": 0.43393441089743584,
+              "scaleY": 0.3310382762637362,
+              "flipX": false,
+              "visible": true
+            },
+            "head": {
+              "x": 317.04351341163084,
+              "y": 316.452272080466
+            },
+            "hand": {
+              "x": 407.63709464372425,
+              "y": 428.1607532922166
+            },
+            "tip": {
+              "x": 455.59959401519035,
+              "y": 459.16322116073775
+            }
+          },
+          "foe": {
+            "uid": "path/mob0",
+            "feet": [
+              391.1549870761824,
+              444.9355214031117,
+              0
+            ],
+            "hp": 0,
+            "pose": "dead",
+            "source": {
+              "texture": "actor:melee:down",
+              "frame": "0",
+              "x": 391.1549870761824,
+              "y": 444.9355214031117,
+              "originX": 0.5,
+              "originY": 0.875,
+              "scaleX": 0.37962962962962965,
+              "scaleY": 0.37962962962962965,
+              "flipX": true,
+              "visible": true
+            },
+            "head": {
+              "x": 404.0119880581038,
+              "y": 322.6093282728141
+            },
+            "hand": {
+              "x": 350.4510981872935,
+              "y": 392.93005844014874
+            },
+            "tip": {
+              "x": 297.8154500391454,
+              "y": 380.1289473290376
+            }
+          },
+          "a": {
+            "id": "ground_6",
+            "phase": "active",
+            "elapsed": 0.16666666666666666,
+            "startup": 0.157,
+            "duration": 0.523,
+            "stamp": "heavy"
+          },
+          "last": {
+            "id": 25,
+            "time": 2.2999999999999967,
+            "target": "path/mob0",
+            "move": "ground_6",
+            "amount": 29
+          }
+        },
+        "simulationOrigin": {
+          "recorded": [
+            142,
+            2.26667,
+            "attack",
+            "ground_6",
+            "active",
+            300.48,
+            444.936,
+            0,
+            220
+          ]
+        }
+      }
+    },
+    {
+      "file": "effects-blade-off-ground_6-4.png",
+      "sha256": "898ff7533641cb8e6664a76d6804a916c448827d3ee53377bbe8e36b9b9ae14d",
+      "meta": {
+        "input": 144,
+        "actual": {
+          "ready": true,
+          "t": 2.2999999999999967,
+          "settings": {
+            "effects": false,
+            "reducedFlash": false,
+            "muted": true
+          },
+          "camera": {
+            "x": 19.93184529106918,
+            "y": 110.51324783335275,
+            "w": 988.0552247822236,
+            "h": 555.7810639400008,
+            "zoom": 1.2954741474922353
+          },
+          "canvas": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "player": {
+            "uid": "player",
+            "feet": [
+              300.48041666666677,
+              444.9355214031117,
+              0
+            ],
+            "hp": 220,
+            "pose": "attack",
+            "source": {
+              "texture": "actor:v3_hero_sword:ground_6",
+              "frame": "3",
+              "x": 301.09755952380965,
+              "y": 444.9355214031117,
+              "originX": 0.39206349206349206,
+              "originY": 0.9515738498789347,
+              "scaleX": 0.4142287801282051,
+              "scaleY": 0.3456926832967033,
+              "flipX": false,
+              "visible": true
+            },
+            "head": {
+              "x": 314.3122755434903,
+              "y": 310.76457380658974
+            },
+            "hand": {
+              "x": 399.8927104098885,
+              "y": 426.5294239919596
+            },
+            "tip": {
+              "x": 445.4472784019542,
+              "y": 458.4580305497955
+            }
+          },
+          "foe": {
+            "uid": "path/mob0",
+            "feet": [
+              391.1549870761824,
+              444.9355214031117,
+              0
+            ],
+            "hp": 0,
+            "pose": "dead",
+            "source": {
+              "texture": "actor:melee:down",
+              "frame": "0",
+              "x": 391.1549870761824,
+              "y": 444.9355214031117,
+              "originX": 0.5,
+              "originY": 0.875,
+              "scaleX": 0.37962962962962965,
+              "scaleY": 0.37962962962962965,
+              "flipX": true,
+              "visible": true
+            },
+            "head": {
+              "x": 392.7223428295264,
+              "y": 321.945508003883
+            },
+            "hand": {
+              "x": 350.4510981872935,
+              "y": 392.93005844014874
+            },
+            "tip": {
+              "x": 297.8154500391454,
+              "y": 380.1289473290376
+            }
+          },
+          "a": {
+            "id": "ground_6",
+            "phase": "active",
+            "elapsed": 0.16666666666666666,
+            "startup": 0.157,
+            "duration": 0.523,
+            "stamp": "heavy"
+          },
+          "last": {
+            "id": 25,
+            "time": 2.2999999999999967,
+            "target": "path/mob0",
+            "move": "ground_6",
+            "amount": 29
+          }
+        },
+        "simulationOrigin": {
+          "recorded": [
+            144,
+            2.26667,
+            "attack",
+            "ground_6",
+            "active",
+            300.48,
+            444.936,
+            0,
+            220
+          ]
+        }
+      }
+    },
+    {
+      "file": "effects-blade-off-sword_heavy-0.png",
+      "sha256": "4a01b74b8e825bf53b0003a253ab6e9c1cf8b22a206356db5d953107d1affbd4",
+      "meta": {
+        "input": 194,
+        "actual": {
+          "ready": true,
+          "t": 2.963333333333328,
+          "settings": {
+            "effects": false,
+            "reducedFlash": false,
+            "muted": true
+          },
+          "camera": {
+            "x": 0,
+            "y": 101,
+            "w": 1024,
+            "h": 576,
+            "zoom": 1.25
+          },
+          "canvas": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "player": {
+            "uid": "player",
+            "feet": [
+              350.69358311111125,
+              444.9355214031117,
+              0
+            ],
+            "hp": 220,
+            "pose": "heavy",
+            "source": {
+              "texture": "actor:v3_hero_sword:sword_heavy",
+              "frame": "1",
+              "x": 348.83529511111124,
+              "y": 444.9355214031117,
+              "originX": 0.4683333333333333,
+              "originY": 0.9862258953168044,
+              "scaleX": 0.4169014084507042,
+              "scaleY": 0.4169014084507042,
+              "flipX": false,
+              "visible": true
+            },
+            "head": {
+              "x": 348.83529511111124,
+              "y": 296.9355214031117
+            },
+            "hand": {
+              "x": 334.6606472237873,
+              "y": 352.3834087270553
+            },
+            "tip": {
+              "x": 389.69163313928027,
+              "y": 356.1355214031117
+            }
+          },
+          "foe": {
+            "uid": "path/mob0",
+            "feet": [
+              463.4554939469175,
+              444.9355214031117,
+              0
+            ],
+            "hp": 0,
+            "pose": "dead",
+            "source": {
+              "texture": "actor:melee:down",
+              "frame": "2",
+              "x": 463.4554939469175,
+              "y": 444.9355214031117,
+              "originX": 0.5,
+              "originY": 0.875,
+              "scaleX": 0.37962962962962965,
+              "scaleY": 0.37962962962962965,
+              "flipX": true,
+              "visible": true
+            },
+            "head": {
+              "x": 463.4554939469175,
+              "y": 321.9355214031117
+            },
+            "hand": {
+              "x": 432.071512465436,
+              "y": 430.3653362179265
+            },
+            "tip": {
+              "x": 382.0780865395101,
+              "y": 427.6320028845932
+            }
+          },
+          "a": {
+            "id": "sword_heavy",
+            "phase": "active",
+            "elapsed": 0.18333333333333332,
+            "startup": 0.148,
+            "duration": 0.46799999999999997,
+            "stamp": "heavy"
+          },
+          "last": {
+            "id": 25,
+            "time": 2.2999999999999967,
+            "target": "path/mob0",
+            "move": "ground_6",
+            "amount": 29
+          }
+        },
+        "simulationOrigin": {
+          "recorded": [
+            194,
+            2.93,
+            "heavy",
+            "sword_heavy",
+            "active",
+            350.694,
+            444.936,
+            0,
+            220
+          ]
+        }
+      }
+    },
+    {
+      "file": "effects-blade-off-sword_heavy-2.png",
+      "sha256": "51793a13e41ca2f3b4ec44ead6998d9552afddfb6fd4f656fbcb4176de82539e",
+      "meta": {
+        "input": 196,
+        "actual": {
+          "ready": true,
+          "t": 2.9966666666666613,
+          "settings": {
+            "effects": false,
+            "reducedFlash": false,
+            "muted": true
+          },
+          "camera": {
+            "x": 0,
+            "y": 101,
+            "w": 1024,
+            "h": 576,
+            "zoom": 1.25
+          },
+          "canvas": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "player": {
+            "uid": "player",
+            "feet": [
+              360.8759831111112,
+              444.9355214031117,
+              0
+            ],
+            "hp": 220,
+            "pose": "heavy",
+            "source": {
+              "texture": "actor:v3_hero_sword:sword_heavy",
+              "frame": "2",
+              "x": 359.52964355555565,
+              "y": 444.9355214031117,
+              "originX": 0.4683333333333333,
+              "originY": 0.9862258953168044,
+              "scaleX": 0.4169014084507042,
+              "scaleY": 0.4169014084507042,
+              "flipX": false,
+              "visible": true
+            },
+            "head": {
+              "x": 359.52964355555565,
+              "y": 296.9355214031117
+            },
+            "hand": {
+              "x": 362.4479534147106,
+              "y": 344.0453805580413
+            },
+            "tip": {
+              "x": 404.138094259781,
+              "y": 325.7017185862103
+            }
+          },
+          "foe": {
+            "uid": "path/mob0",
+            "feet": [
+              463.4554939469175,
+              444.9355214031117,
+              0
+            ],
+            "hp": 0,
+            "pose": "dead",
+            "source": {
+              "texture": "actor:melee:down",
+              "frame": "2",
+              "x": 463.4554939469175,
+              "y": 444.9355214031117,
+              "originX": 0.5,
+              "originY": 0.875,
+              "scaleX": 0.37962962962962965,
+              "scaleY": 0.37962962962962965,
+              "flipX": true,
+              "visible": true
+            },
+            "head": {
+              "x": 463.4554939469175,
+              "y": 321.9355214031117
+            },
+            "hand": {
+              "x": 432.071512465436,
+              "y": 430.3653362179265
+            },
+            "tip": {
+              "x": 382.0780865395101,
+              "y": 427.6320028845932
+            }
+          },
+          "a": {
+            "id": "sword_heavy",
+            "phase": "active",
+            "elapsed": 0.21666666666666665,
+            "startup": 0.148,
+            "duration": 0.46799999999999997,
+            "stamp": "heavy"
+          },
+          "last": {
+            "id": 25,
+            "time": 2.2999999999999967,
+            "target": "path/mob0",
+            "move": "ground_6",
+            "amount": 29
+          }
+        },
+        "simulationOrigin": {
+          "recorded": [
+            196,
+            2.96333,
+            "heavy",
+            "sword_heavy",
+            "active",
+            360.876,
+            444.936,
+            0,
+            220
+          ]
+        }
+      }
+    },
+    {
+      "file": "effects-blade-off-sword_heavy-3.png",
+      "sha256": "a193b69164b82f1059ae81adb73fdc8ea1b7bfdf917cf590818df3c3b61a9f22",
+      "meta": {
+        "input": 197,
+        "actual": {
+          "ready": true,
+          "t": 3.013333333333328,
+          "settings": {
+            "effects": false,
+            "reducedFlash": false,
+            "muted": true
+          },
+          "camera": {
+            "x": 0,
+            "y": 101,
+            "w": 1024,
+            "h": 576,
+            "zoom": 1.25
+          },
+          "canvas": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "player": {
+            "uid": "player",
+            "feet": [
+              363.3155164444446,
+              444.9355214031117,
+              0
+            ],
+            "hp": 220,
+            "pose": "heavy",
+            "source": {
+              "texture": "actor:v3_hero_sword:sword_heavy",
+              "frame": "2",
+              "x": 362.4372844444446,
+              "y": 444.9355214031117,
+              "originX": 0.4683333333333333,
+              "originY": 0.9862258953168044,
+              "scaleX": 0.4169014084507042,
+              "scaleY": 0.4169014084507042,
+              "flipX": false,
+              "visible": true
+            },
+            "head": {
+              "x": 362.4372844444446,
+              "y": 296.9355214031117
+            },
+            "hand": {
+              "x": 365.3555943035995,
+              "y": 344.0453805580413
+            },
+            "tip": {
+              "x": 407.0457351486699,
+              "y": 325.7017185862103
+            }
+          },
+          "foe": {
+            "uid": "path/mob0",
+            "feet": [
+              463.4554939469175,
+              444.9355214031117,
+              0
+            ],
+            "hp": 0,
+            "pose": "dead",
+            "source": {
+              "texture": "actor:melee:down",
+              "frame": "2",
+              "x": 463.4554939469175,
+              "y": 444.9355214031117,
+              "originX": 0.5,
+              "originY": 0.875,
+              "scaleX": 0.37962962962962965,
+              "scaleY": 0.37962962962962965,
+              "flipX": true,
+              "visible": true
+            },
+            "head": {
+              "x": 463.4554939469175,
+              "y": 321.9355214031117
+            },
+            "hand": {
+              "x": 432.071512465436,
+              "y": 430.3653362179265
+            },
+            "tip": {
+              "x": 382.0780865395101,
+              "y": 427.6320028845932
+            }
+          },
+          "a": {
+            "id": "sword_heavy",
+            "phase": "active",
+            "elapsed": 0.2333333333333333,
+            "startup": 0.148,
+            "duration": 0.46799999999999997,
+            "stamp": "heavy"
+          },
+          "last": {
+            "id": 25,
+            "time": 2.2999999999999967,
+            "target": "path/mob0",
+            "move": "ground_6",
+            "amount": 29
+          }
+        },
+        "simulationOrigin": {
+          "recorded": [
+            197,
+            2.98,
+            "heavy",
+            "sword_heavy",
+            "active",
+            363.316,
+            444.936,
+            0,
+            220
+          ]
+        }
+      }
+    }
+  ],
+  "fail": [],
+  "renderer": {
+    "phaser": "4.2.1",
+    "type": 2,
+    "webgl": true,
+    "maxTextureSize": 8192,
+    "maxTextures": 4,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "settings": {
+    "effects": false,
+    "reducedFlash": false,
+    "muted": true
+  },
+  "controlTimelineStart": {
+    "actual": 0.05,
+    "requested": 0.05
+  },
+  "states": [
+    {
+      "i": 0,
+      "t": 0.06666666666666667,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        176,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 1,
+      "t": 0.08333333333333333,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        176,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 2,
+      "t": 0.09999999999999999,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        176,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 3,
+      "t": 0.11666666666666665,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        176,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 4,
+      "t": 0.13333333333333333,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        176,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 5,
+      "t": 0.15,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        176,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 6,
+      "t": 0.16666666666666666,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        176,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 7,
+      "t": 0.18333333333333332,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        176,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 8,
+      "t": 0.19999999999999998,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        176,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 9,
+      "t": 0.21666666666666665,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        176,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 10,
+      "t": 0.2333333333333333,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        176,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 11,
+      "t": 0.24999999999999997,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        176,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 12,
+      "t": 0.26666666666666666,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        176,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 13,
+      "t": 0.2833333333333333,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        176,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 14,
+      "t": 0.3,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        176,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 15,
+      "t": 0.31666666666666665,
+      "a": "ground_1",
+      "phase": "startup",
+      "e": 0,
+      "pose": "attack",
+      "foot": [
+        176,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 16,
+      "t": 0.3333333333333333,
+      "a": "ground_1",
+      "phase": "startup",
+      "e": 0.016666666666666666,
+      "pose": "attack",
+      "foot": [
+        176.71604938271605,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 17,
+      "t": 0.35,
+      "a": "ground_1",
+      "phase": "startup",
+      "e": 0.03333333333333333,
+      "pose": "attack",
+      "foot": [
+        178.8641975308642,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 18,
+      "t": 0.36666666666666664,
+      "a": "ground_1",
+      "phase": "startup",
+      "e": 0.05,
+      "pose": "attack",
+      "foot": [
+        182.44444444444446,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 19,
+      "t": 0.3833333333333333,
+      "a": "ground_1",
+      "phase": "active",
+      "e": 0.06666666666666667,
+      "pose": "attack",
+      "foot": [
+        186.379627438089,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 20,
+      "t": 0.39999999999999997,
+      "a": "ground_1",
+      "phase": "active",
+      "e": 0.08333333333333333,
+      "pose": "attack",
+      "foot": [
+        188.69915406530794,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 21,
+      "t": 0.41666666666666663,
+      "a": "ground_1",
+      "phase": "active",
+      "e": 0.09999999999999999,
+      "pose": "attack",
+      "foot": [
+        190.40504930966472,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 22,
+      "t": 0.41666666666666663,
+      "a": "ground_1",
+      "phase": "active",
+      "e": 0.09999999999999999,
+      "pose": "attack",
+      "foot": [
+        190.40504930966472,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 23,
+      "t": 0.44999999999999996,
+      "a": "ground_1",
+      "phase": "active",
+      "e": 0.13333333333333333,
+      "pose": "attack",
+      "foot": [
+        191.97594564979184,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 24,
+      "t": 0.4666666666666666,
+      "a": "ground_1",
+      "phase": "recovery",
+      "e": 0.15,
+      "pose": "attack",
+      "foot": [
+        192.00000000000003,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 25,
+      "t": 0.4833333333333333,
+      "a": "ground_1",
+      "phase": "recovery",
+      "e": 0.16666666666666666,
+      "pose": "attack",
+      "foot": [
+        192.00000000000003,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 26,
+      "t": 0.49999999999999994,
+      "a": "ground_1",
+      "phase": "recovery",
+      "e": 0.18333333333333332,
+      "pose": "attack",
+      "foot": [
+        192.00000000000003,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 27,
+      "t": 0.5166666666666666,
+      "a": "ground_1",
+      "phase": "recovery",
+      "e": 0.19999999999999998,
+      "pose": "attack",
+      "foot": [
+        192.00000000000003,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 28,
+      "t": 0.5333333333333333,
+      "a": "ground_1",
+      "phase": "recovery",
+      "e": 0.21666666666666665,
+      "pose": "attack",
+      "foot": [
+        192.00000000000003,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 29,
+      "t": 0.55,
+      "a": "ground_1",
+      "phase": "recovery",
+      "e": 0.2333333333333333,
+      "pose": "attack",
+      "foot": [
+        192.00000000000003,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 30,
+      "t": 0.5666666666666668,
+      "a": "ground_1",
+      "phase": "recovery",
+      "e": 0.24999999999999997,
+      "pose": "attack",
+      "foot": [
+        192.00000000000003,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 31,
+      "t": 0.5833333333333335,
+      "a": "ground_1",
+      "phase": "recovery",
+      "e": 0.26666666666666666,
+      "pose": "attack",
+      "foot": [
+        192.00000000000003,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 32,
+      "t": 0.6000000000000002,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "attack",
+      "foot": [
+        192.00000000000003,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 33,
+      "t": 0.6166666666666669,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        192.00000000000003,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 34,
+      "t": 0.6333333333333336,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        192.00000000000003,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 35,
+      "t": 0.6500000000000004,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        192.00000000000003,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 36,
+      "t": 0.6666666666666671,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        192.00000000000003,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 37,
+      "t": 0.6833333333333338,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        192.00000000000003,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 38,
+      "t": 0.7000000000000005,
+      "a": "ground_2",
+      "phase": "startup",
+      "e": 0,
+      "pose": "attack",
+      "foot": [
+        192.00000000000003,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 39,
+      "t": 0.7166666666666672,
+      "a": "ground_2",
+      "phase": "startup",
+      "e": 0.016666666666666666,
+      "pose": "attack",
+      "foot": [
+        192.80297456587954,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 40,
+      "t": 0.733333333333334,
+      "a": "ground_2",
+      "phase": "startup",
+      "e": 0.03333333333333333,
+      "pose": "attack",
+      "foot": [
+        195.2118982635181,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 41,
+      "t": 0.7500000000000007,
+      "a": "ground_2",
+      "phase": "startup",
+      "e": 0.05,
+      "pose": "attack",
+      "foot": [
+        199.22677109291567,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 42,
+      "t": 0.7666666666666674,
+      "a": "ground_2",
+      "phase": "active",
+      "e": 0.06666666666666667,
+      "pose": "attack",
+      "foot": [
+        201.89696424251227,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 43,
+      "t": 0.7833333333333341,
+      "a": "ground_2",
+      "phase": "active",
+      "e": 0.08333333333333333,
+      "pose": "attack",
+      "foot": [
+        203.63248463734462,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 44,
+      "t": 0.8000000000000008,
+      "a": "ground_2",
+      "phase": "active",
+      "e": 0.09999999999999999,
+      "pose": "attack",
+      "foot": [
+        204.89381913194956,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 45,
+      "t": 0.8166666666666675,
+      "a": "ground_2",
+      "phase": "active",
+      "e": 0.11666666666666665,
+      "pose": "attack",
+      "foot": [
+        205.68096772632705,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 46,
+      "t": 0.8166666666666675,
+      "a": "ground_2",
+      "phase": "active",
+      "e": 0.11666666666666665,
+      "pose": "attack",
+      "foot": [
+        205.68096772632705,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 47,
+      "t": 0.850000000000001,
+      "a": "ground_2",
+      "phase": "recovery",
+      "e": 0.15,
+      "pose": "attack",
+      "foot": [
+        206.00000000000006,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 48,
+      "t": 0.8666666666666677,
+      "a": "ground_2",
+      "phase": "recovery",
+      "e": 0.16666666666666666,
+      "pose": "attack",
+      "foot": [
+        206.00000000000006,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 49,
+      "t": 0.8833333333333344,
+      "a": "ground_2",
+      "phase": "recovery",
+      "e": 0.18333333333333332,
+      "pose": "attack",
+      "foot": [
+        206.00000000000006,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 50,
+      "t": 0.9000000000000011,
+      "a": "ground_2",
+      "phase": "recovery",
+      "e": 0.19999999999999998,
+      "pose": "attack",
+      "foot": [
+        206.00000000000006,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 51,
+      "t": 0.9166666666666679,
+      "a": "ground_2",
+      "phase": "recovery",
+      "e": 0.21666666666666665,
+      "pose": "attack",
+      "foot": [
+        206.00000000000006,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 52,
+      "t": 0.9333333333333346,
+      "a": "ground_2",
+      "phase": "recovery",
+      "e": 0.2333333333333333,
+      "pose": "attack",
+      "foot": [
+        206.00000000000006,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 53,
+      "t": 0.9500000000000013,
+      "a": "ground_2",
+      "phase": "recovery",
+      "e": 0.24999999999999997,
+      "pose": "attack",
+      "foot": [
+        206.00000000000006,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 54,
+      "t": 0.966666666666668,
+      "a": "ground_2",
+      "phase": "recovery",
+      "e": 0.26666666666666666,
+      "pose": "attack",
+      "foot": [
+        206.00000000000006,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 55,
+      "t": 0.9833333333333347,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "attack",
+      "foot": [
+        206.00000000000006,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 56,
+      "t": 1.0000000000000013,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        206.00000000000006,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 57,
+      "t": 1.016666666666668,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        206.00000000000006,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 58,
+      "t": 1.0333333333333345,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        206.00000000000006,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 59,
+      "t": 1.0500000000000012,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        206.00000000000006,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 60,
+      "t": 1.0666666666666678,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        206.00000000000006,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 61,
+      "t": 1.0833333333333344,
+      "a": "ground_3",
+      "phase": "startup",
+      "e": 0,
+      "pose": "attack",
+      "foot": [
+        206.00000000000006,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 62,
+      "t": 1.100000000000001,
+      "a": "ground_3",
+      "phase": "startup",
+      "e": 0.016666666666666666,
+      "pose": "attack",
+      "foot": [
+        207.06276523919757,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 63,
+      "t": 1.1166666666666676,
+      "a": "ground_3",
+      "phase": "startup",
+      "e": 0.03333333333333333,
+      "pose": "attack",
+      "foot": [
+        210.25106095679016,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 64,
+      "t": 1.1333333333333342,
+      "a": "ground_3",
+      "phase": "startup",
+      "e": 0.05,
+      "pose": "attack",
+      "foot": [
+        215.5648871527778,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 65,
+      "t": 1.1500000000000008,
+      "a": "ground_3",
+      "phase": "startup",
+      "e": 0.06666666666666667,
+      "pose": "attack",
+      "foot": [
+        223.0042438271605,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 66,
+      "t": 1.1666666666666674,
+      "a": "ground_3",
+      "phase": "startup",
+      "e": 0.08333333333333333,
+      "pose": "attack",
+      "foot": [
+        232.56913097993828,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 67,
+      "t": 1.183333333333334,
+      "a": "ground_3",
+      "phase": "active",
+      "e": 0.09999999999999999,
+      "pose": "attack",
+      "foot": [
+        241.90470801267543,
+        445,
+        0
+      ]
+    },
+    {
+      "i": 68,
+      "t": 1.2000000000000006,
+      "a": "ground_3",
+      "phase": "active",
+      "e": 0.11666666666666665,
+      "pose": "attack",
+      "foot": [
+        244.28927116342237,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 69,
+      "t": 1.2000000000000006,
+      "a": "ground_3",
+      "phase": "active",
+      "e": 0.11666666666666665,
+      "pose": "attack",
+      "foot": [
+        244.28927116342237,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 70,
+      "t": 1.2000000000000006,
+      "a": "ground_3",
+      "phase": "active",
+      "e": 0.11666666666666665,
+      "pose": "attack",
+      "foot": [
+        244.28927116342237,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 71,
+      "t": 1.2000000000000006,
+      "a": "ground_3",
+      "phase": "active",
+      "e": 0.11666666666666665,
+      "pose": "attack",
+      "foot": [
+        244.28927116342237,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 72,
+      "t": 1.2166666666666672,
+      "a": "ground_3",
+      "phase": "active",
+      "e": 0.13333333333333333,
+      "pose": "attack",
+      "foot": [
+        246.18718877320055,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 73,
+      "t": 1.2333333333333338,
+      "a": "ground_3",
+      "phase": "active",
+      "e": 0.15,
+      "pose": "attack",
+      "foot": [
+        247.59846084200996,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 74,
+      "t": 1.2500000000000004,
+      "a": "ground_3",
+      "phase": "active",
+      "e": 0.16666666666666666,
+      "pose": "attack",
+      "foot": [
+        248.5230873698506,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 75,
+      "t": 1.266666666666667,
+      "a": "ground_3",
+      "phase": "active",
+      "e": 0.18333333333333332,
+      "pose": "attack",
+      "foot": [
+        248.96106835672248,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 76,
+      "t": 1.2833333333333337,
+      "a": "ground_3",
+      "phase": "recovery",
+      "e": 0.19999999999999998,
+      "pose": "attack",
+      "foot": [
+        248.99999999999997,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 77,
+      "t": 1.3000000000000003,
+      "a": "ground_3",
+      "phase": "recovery",
+      "e": 0.21666666666666665,
+      "pose": "attack",
+      "foot": [
+        248.99999999999997,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 78,
+      "t": 1.3166666666666669,
+      "a": "ground_3",
+      "phase": "recovery",
+      "e": 0.2333333333333333,
+      "pose": "attack",
+      "foot": [
+        248.99999999999997,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 79,
+      "t": 1.3333333333333335,
+      "a": "ground_3",
+      "phase": "recovery",
+      "e": 0.24999999999999997,
+      "pose": "attack",
+      "foot": [
+        248.99999999999997,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 80,
+      "t": 1.35,
+      "a": "ground_3",
+      "phase": "recovery",
+      "e": 0.26666666666666666,
+      "pose": "attack",
+      "foot": [
+        248.99999999999997,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 81,
+      "t": 1.3666666666666667,
+      "a": "ground_3",
+      "phase": "recovery",
+      "e": 0.2833333333333333,
+      "pose": "attack",
+      "foot": [
+        248.99999999999997,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 82,
+      "t": 1.3833333333333333,
+      "a": "ground_3",
+      "phase": "recovery",
+      "e": 0.3,
+      "pose": "attack",
+      "foot": [
+        248.99999999999997,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 83,
+      "t": 1.4,
+      "a": "ground_3",
+      "phase": "recovery",
+      "e": 0.31666666666666665,
+      "pose": "attack",
+      "foot": [
+        248.99999999999997,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 84,
+      "t": 1.4166666666666665,
+      "a": "ground_4",
+      "phase": "startup",
+      "e": 0,
+      "pose": "attack",
+      "foot": [
+        248.99999999999997,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 85,
+      "t": 1.4333333333333331,
+      "a": "ground_4",
+      "phase": "startup",
+      "e": 0.016666666666666666,
+      "pose": "attack",
+      "foot": [
+        249.22635445362715,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 86,
+      "t": 1.4499999999999997,
+      "a": "ground_4",
+      "phase": "startup",
+      "e": 0.03333333333333333,
+      "pose": "attack",
+      "foot": [
+        249.9054178145087,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 87,
+      "t": 1.4666666666666663,
+      "a": "ground_4",
+      "phase": "startup",
+      "e": 0.05,
+      "pose": "attack",
+      "foot": [
+        251.0371900826446,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 88,
+      "t": 1.483333333333333,
+      "a": "ground_4",
+      "phase": "startup",
+      "e": 0.06666666666666667,
+      "pose": "attack",
+      "foot": [
+        252.62167125803487,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 89,
+      "t": 1.4999999999999996,
+      "a": "ground_4",
+      "phase": "startup",
+      "e": 0.08333333333333333,
+      "pose": "attack",
+      "foot": [
+        254.6588613406795,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 90,
+      "t": 1.5166666666666662,
+      "a": "ground_4",
+      "phase": "startup",
+      "e": 0.09999999999999999,
+      "pose": "attack",
+      "foot": [
+        257.1487603305785,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 91,
+      "t": 1.5333333333333328,
+      "a": "ground_4",
+      "phase": "active",
+      "e": 0.11666666666666665,
+      "pose": "attack",
+      "foot": [
+        259.76283224400873,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 92,
+      "t": 1.5499999999999994,
+      "a": "ground_4",
+      "phase": "active",
+      "e": 0.13333333333333333,
+      "pose": "attack",
+      "foot": [
+        261.7530283224401,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 93,
+      "t": 1.566666666666666,
+      "a": "ground_4",
+      "phase": "active",
+      "e": 0.15,
+      "pose": "attack",
+      "foot": [
+        263.36196078431374,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 94,
+      "t": 1.566666666666666,
+      "a": "ground_4",
+      "phase": "active",
+      "e": 0.15,
+      "pose": "attack",
+      "foot": [
+        263.36196078431374,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 95,
+      "t": 1.5999999999999992,
+      "a": "ground_4",
+      "phase": "active",
+      "e": 0.18333333333333332,
+      "pose": "attack",
+      "foot": [
+        265.4360348583878,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 96,
+      "t": 1.6166666666666658,
+      "a": "ground_4",
+      "phase": "active",
+      "e": 0.19999999999999998,
+      "pose": "attack",
+      "foot": [
+        265.90117647058827,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 97,
+      "t": 1.6333333333333324,
+      "a": "ground_4",
+      "phase": "recovery",
+      "e": 0.21666666666666665,
+      "pose": "attack",
+      "foot": [
+        266.00000000000006,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 98,
+      "t": 1.649999999999999,
+      "a": "ground_4",
+      "phase": "recovery",
+      "e": 0.2333333333333333,
+      "pose": "attack",
+      "foot": [
+        266.00000000000006,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 99,
+      "t": 1.6666666666666656,
+      "a": "ground_4",
+      "phase": "recovery",
+      "e": 0.24999999999999997,
+      "pose": "attack",
+      "foot": [
+        266.00000000000006,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 100,
+      "t": 1.6833333333333322,
+      "a": "ground_4",
+      "phase": "recovery",
+      "e": 0.26666666666666666,
+      "pose": "attack",
+      "foot": [
+        266.00000000000006,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 101,
+      "t": 1.6999999999999988,
+      "a": "ground_4",
+      "phase": "recovery",
+      "e": 0.2833333333333333,
+      "pose": "attack",
+      "foot": [
+        266.00000000000006,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 102,
+      "t": 1.7166666666666655,
+      "a": "ground_4",
+      "phase": "recovery",
+      "e": 0.3,
+      "pose": "attack",
+      "foot": [
+        266.00000000000006,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 103,
+      "t": 1.733333333333332,
+      "a": "ground_4",
+      "phase": "recovery",
+      "e": 0.31666666666666665,
+      "pose": "attack",
+      "foot": [
+        266.00000000000006,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 104,
+      "t": 1.7499999999999987,
+      "a": "ground_4",
+      "phase": "recovery",
+      "e": 0.3333333333333333,
+      "pose": "attack",
+      "foot": [
+        266.00000000000006,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 105,
+      "t": 1.7666666666666653,
+      "a": "ground_4",
+      "phase": "recovery",
+      "e": 0.35,
+      "pose": "attack",
+      "foot": [
+        266.00000000000006,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 106,
+      "t": 1.7833333333333319,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "attack",
+      "foot": [
+        266.00000000000006,
+        445,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 107,
+      "t": 1.7999999999999985,
+      "a": "ground_5",
+      "phase": "startup",
+      "e": 0,
+      "pose": "attack",
+      "foot": [
+        266.00000000000006,
+        444.9355214031117,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 108,
+      "t": 1.816666666666665,
+      "a": "ground_5",
+      "phase": "startup",
+      "e": 0.016666666666666666,
+      "pose": "attack",
+      "foot": [
+        266.72335600907036,
+        444.9355214031117,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 109,
+      "t": 1.8333333333333317,
+      "a": "ground_5",
+      "phase": "startup",
+      "e": 0.03333333333333333,
+      "pose": "attack",
+      "foot": [
+        268.89342403628126,
+        444.9355214031117,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 110,
+      "t": 1.8499999999999983,
+      "a": "ground_5",
+      "phase": "startup",
+      "e": 0.05,
+      "pose": "attack",
+      "foot": [
+        272.5102040816327,
+        444.9355214031117,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 111,
+      "t": 1.866666666666665,
+      "a": "ground_5",
+      "phase": "startup",
+      "e": 0.06666666666666667,
+      "pose": "attack",
+      "foot": [
+        277.57369614512476,
+        444.9355214031117,
+        0
+      ],
+      "hit": 9
+    },
+    {
+      "i": 112,
+      "t": 1.8833333333333315,
+      "a": "ground_5",
+      "phase": "active",
+      "e": 0.08333333333333333,
+      "pose": "attack",
+      "foot": [
+        280.8290476190477,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 113,
+      "t": 1.8833333333333315,
+      "a": "ground_5",
+      "phase": "active",
+      "e": 0.08333333333333333,
+      "pose": "attack",
+      "foot": [
+        280.8290476190477,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 114,
+      "t": 1.8833333333333315,
+      "a": "ground_5",
+      "phase": "active",
+      "e": 0.08333333333333333,
+      "pose": "attack",
+      "foot": [
+        280.8290476190477,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 115,
+      "t": 1.8833333333333315,
+      "a": "ground_5",
+      "phase": "active",
+      "e": 0.08333333333333333,
+      "pose": "attack",
+      "foot": [
+        280.8290476190477,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 116,
+      "t": 1.8999999999999981,
+      "a": "ground_5",
+      "phase": "active",
+      "e": 0.09999999999999999,
+      "pose": "attack",
+      "foot": [
+        283.04705357142865,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 117,
+      "t": 1.9166666666666647,
+      "a": "ground_5",
+      "phase": "active",
+      "e": 0.11666666666666665,
+      "pose": "attack",
+      "foot": [
+        284.8558333333334,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 118,
+      "t": 1.9166666666666647,
+      "a": "ground_5",
+      "phase": "active",
+      "e": 0.11666666666666665,
+      "pose": "attack",
+      "foot": [
+        284.8558333333334,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 119,
+      "t": 1.949999999999998,
+      "a": "ground_5",
+      "phase": "active",
+      "e": 0.15,
+      "pose": "attack",
+      "foot": [
+        287.24571428571437,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 120,
+      "t": 1.9666666666666646,
+      "a": "ground_5",
+      "phase": "active",
+      "e": 0.16666666666666666,
+      "pose": "attack",
+      "foot": [
+        287.8268154761906,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 121,
+      "t": 1.9833333333333312,
+      "a": "ground_5",
+      "phase": "recovery",
+      "e": 0.18333333333333332,
+      "pose": "attack",
+      "foot": [
+        288.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 122,
+      "t": 1.9999999999999978,
+      "a": "ground_5",
+      "phase": "recovery",
+      "e": 0.19999999999999998,
+      "pose": "attack",
+      "foot": [
+        288.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 123,
+      "t": 2.0166666666666644,
+      "a": "ground_5",
+      "phase": "recovery",
+      "e": 0.21666666666666665,
+      "pose": "attack",
+      "foot": [
+        288.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 124,
+      "t": 2.033333333333331,
+      "a": "ground_5",
+      "phase": "recovery",
+      "e": 0.2333333333333333,
+      "pose": "attack",
+      "foot": [
+        288.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 125,
+      "t": 2.0499999999999976,
+      "a": "ground_5",
+      "phase": "recovery",
+      "e": 0.24999999999999997,
+      "pose": "attack",
+      "foot": [
+        288.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 126,
+      "t": 2.066666666666664,
+      "a": "ground_5",
+      "phase": "recovery",
+      "e": 0.26666666666666666,
+      "pose": "attack",
+      "foot": [
+        288.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 127,
+      "t": 2.083333333333331,
+      "a": "ground_5",
+      "phase": "recovery",
+      "e": 0.2833333333333333,
+      "pose": "attack",
+      "foot": [
+        288.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 128,
+      "t": 2.0999999999999974,
+      "a": "ground_5",
+      "phase": "recovery",
+      "e": 0.3,
+      "pose": "attack",
+      "foot": [
+        288.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 129,
+      "t": 2.116666666666664,
+      "a": "ground_5",
+      "phase": "recovery",
+      "e": 0.31666666666666665,
+      "pose": "attack",
+      "foot": [
+        288.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 130,
+      "t": 2.1333333333333306,
+      "a": "ground_6",
+      "phase": "startup",
+      "e": 0,
+      "pose": "attack",
+      "foot": [
+        288.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 131,
+      "t": 2.1499999999999972,
+      "a": "ground_6",
+      "phase": "startup",
+      "e": 0.016666666666666666,
+      "pose": "attack",
+      "foot": [
+        283.61851159034916,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 132,
+      "t": 2.166666666666664,
+      "a": "ground_6",
+      "phase": "startup",
+      "e": 0.03333333333333333,
+      "pose": "attack",
+      "foot": [
+        275.36759142036266,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 133,
+      "t": 2.1833333333333305,
+      "a": "ground_6",
+      "phase": "startup",
+      "e": 0.05,
+      "pose": "attack",
+      "foot": [
+        267.60545359354427,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 134,
+      "t": 2.199999999999997,
+      "a": "ground_6",
+      "phase": "startup",
+      "e": 0.06666666666666667,
+      "pose": "attack",
+      "foot": [
+        264.66410721039693,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 135,
+      "t": 2.2166666666666637,
+      "a": "ground_6",
+      "phase": "startup",
+      "e": 0.08333333333333333,
+      "pose": "attack",
+      "foot": [
+        267.56250688335217,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 136,
+      "t": 2.2333333333333303,
+      "a": "ground_6",
+      "phase": "startup",
+      "e": 0.09999999999999999,
+      "pose": "attack",
+      "foot": [
+        273.7127380352181,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 137,
+      "t": 2.249999999999997,
+      "a": "ground_6",
+      "phase": "startup",
+      "e": 0.11666666666666665,
+      "pose": "attack",
+      "foot": [
+        281.46780306825656,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 138,
+      "t": 2.2666666666666635,
+      "a": "ground_6",
+      "phase": "startup",
+      "e": 0.13333333333333333,
+      "pose": "attack",
+      "foot": [
+        289.1479251908838,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 139,
+      "t": 2.28333333333333,
+      "a": "ground_6",
+      "phase": "startup",
+      "e": 0.15,
+      "pose": "attack",
+      "foot": [
+        295.04727852523007,
+        444.9355214031117,
+        0
+      ],
+      "hit": 19
+    },
+    {
+      "i": 140,
+      "t": 2.2999999999999967,
+      "a": "ground_6",
+      "phase": "active",
+      "e": 0.16666666666666666,
+      "pose": "attack",
+      "foot": [
+        300.48041666666677,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 141,
+      "t": 2.2999999999999967,
+      "a": "ground_6",
+      "phase": "active",
+      "e": 0.16666666666666666,
+      "pose": "attack",
+      "foot": [
+        300.48041666666677,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 142,
+      "t": 2.2999999999999967,
+      "a": "ground_6",
+      "phase": "active",
+      "e": 0.16666666666666666,
+      "pose": "attack",
+      "foot": [
+        300.48041666666677,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 143,
+      "t": 2.2999999999999967,
+      "a": "ground_6",
+      "phase": "active",
+      "e": 0.16666666666666666,
+      "pose": "attack",
+      "foot": [
+        300.48041666666677,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 144,
+      "t": 2.2999999999999967,
+      "a": "ground_6",
+      "phase": "active",
+      "e": 0.16666666666666666,
+      "pose": "attack",
+      "foot": [
+        300.48041666666677,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 145,
+      "t": 2.2999999999999967,
+      "a": "ground_6",
+      "phase": "active",
+      "e": 0.16666666666666666,
+      "pose": "attack",
+      "foot": [
+        300.48041666666677,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 146,
+      "t": 2.2999999999999967,
+      "a": "ground_6",
+      "phase": "active",
+      "e": 0.16666666666666666,
+      "pose": "attack",
+      "foot": [
+        300.48041666666677,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 147,
+      "t": 2.2999999999999967,
+      "a": "ground_6",
+      "phase": "active",
+      "e": 0.16666666666666666,
+      "pose": "attack",
+      "foot": [
+        300.48041666666677,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 148,
+      "t": 2.2999999999999967,
+      "a": "ground_6",
+      "phase": "active",
+      "e": 0.16666666666666666,
+      "pose": "attack",
+      "foot": [
+        300.48041666666677,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 149,
+      "t": 2.2999999999999967,
+      "a": "ground_6",
+      "phase": "active",
+      "e": 0.16666666666666666,
+      "pose": "attack",
+      "foot": [
+        300.48041666666677,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 150,
+      "t": 2.30583333333333,
+      "a": "ground_6",
+      "phase": "active",
+      "e": 0.1725,
+      "pose": "attack",
+      "foot": [
+        302.6700278686089,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 151,
+      "t": 2.3116666666666634,
+      "a": "ground_6",
+      "phase": "active",
+      "e": 0.17833333333333332,
+      "pose": "attack",
+      "foot": [
+        304.7361315893778,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 152,
+      "t": 2.317499999999997,
+      "a": "ground_6",
+      "phase": "active",
+      "e": 0.18416666666666665,
+      "pose": "attack",
+      "foot": [
+        306.67872782897354,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 153,
+      "t": 2.32333333333333,
+      "a": "ground_6",
+      "phase": "active",
+      "e": 0.18999999999999997,
+      "pose": "attack",
+      "foot": [
+        308.4978165873961,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 154,
+      "t": 2.3291666666666635,
+      "a": "ground_6",
+      "phase": "active",
+      "e": 0.1958333333333333,
+      "pose": "attack",
+      "foot": [
+        310.19339786464536,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 155,
+      "t": 2.334999999999997,
+      "a": "ground_6",
+      "phase": "active",
+      "e": 0.20166666666666663,
+      "pose": "attack",
+      "foot": [
+        311.76547166072146,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 156,
+      "t": 2.34083333333333,
+      "a": "ground_6",
+      "phase": "active",
+      "e": 0.20749999999999996,
+      "pose": "attack",
+      "foot": [
+        313.21403797562436,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 157,
+      "t": 2.3466666666666636,
+      "a": "ground_6",
+      "phase": "active",
+      "e": 0.2133333333333333,
+      "pose": "attack",
+      "foot": [
+        314.5390968093541,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 158,
+      "t": 2.36333333333333,
+      "a": "ground_6",
+      "phase": "active",
+      "e": 0.22999999999999995,
+      "pose": "attack",
+      "foot": [
+        317.6444277645661,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 159,
+      "t": 2.379999999999997,
+      "a": "ground_6",
+      "phase": "active",
+      "e": 0.24666666666666662,
+      "pose": "attack",
+      "foot": [
+        319.74153438367034,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 160,
+      "t": 2.3966666666666634,
+      "a": "ground_6",
+      "phase": "active",
+      "e": 0.2633333333333333,
+      "pose": "attack",
+      "foot": [
+        320.8304166666668,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 161,
+      "t": 2.41333333333333,
+      "a": "ground_6",
+      "phase": "recovery",
+      "e": 0.27999999999999997,
+      "pose": "attack",
+      "foot": [
+        321.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 162,
+      "t": 2.4299999999999966,
+      "a": "ground_6",
+      "phase": "recovery",
+      "e": 0.29666666666666663,
+      "pose": "attack",
+      "foot": [
+        321.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 163,
+      "t": 2.446666666666663,
+      "a": "ground_6",
+      "phase": "recovery",
+      "e": 0.3133333333333333,
+      "pose": "attack",
+      "foot": [
+        321.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 164,
+      "t": 2.46333333333333,
+      "a": "ground_6",
+      "phase": "recovery",
+      "e": 0.32999999999999996,
+      "pose": "attack",
+      "foot": [
+        321.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 165,
+      "t": 2.4799999999999964,
+      "a": "ground_6",
+      "phase": "recovery",
+      "e": 0.3466666666666666,
+      "pose": "attack",
+      "foot": [
+        321.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 166,
+      "t": 2.4799999999999964,
+      "a": "ground_6",
+      "phase": "recovery",
+      "e": 0.3466666666666666,
+      "pose": "attack",
+      "foot": [
+        321.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 167,
+      "t": 2.5133333333333296,
+      "a": "ground_6",
+      "phase": "recovery",
+      "e": 0.37999999999999995,
+      "pose": "attack",
+      "foot": [
+        321.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 168,
+      "t": 2.5299999999999963,
+      "a": "ground_6",
+      "phase": "recovery",
+      "e": 0.3966666666666666,
+      "pose": "attack",
+      "foot": [
+        321.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 169,
+      "t": 2.546666666666663,
+      "a": "ground_6",
+      "phase": "recovery",
+      "e": 0.4133333333333333,
+      "pose": "attack",
+      "foot": [
+        321.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 170,
+      "t": 2.5633333333333295,
+      "a": "ground_6",
+      "phase": "recovery",
+      "e": 0.42999999999999994,
+      "pose": "attack",
+      "foot": [
+        321.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 171,
+      "t": 2.579999999999996,
+      "a": "ground_6",
+      "phase": "recovery",
+      "e": 0.4466666666666666,
+      "pose": "attack",
+      "foot": [
+        321.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 172,
+      "t": 2.5966666666666627,
+      "a": "ground_6",
+      "phase": "recovery",
+      "e": 0.46333333333333326,
+      "pose": "attack",
+      "foot": [
+        321.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 173,
+      "t": 2.6133333333333293,
+      "a": "ground_6",
+      "phase": "recovery",
+      "e": 0.4799999999999999,
+      "pose": "attack",
+      "foot": [
+        321.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 174,
+      "t": 2.629999999999996,
+      "a": "sword_charge",
+      "phase": "active",
+      "e": 0,
+      "pose": "charge",
+      "foot": [
+        321.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 175,
+      "t": 2.6466666666666625,
+      "a": "sword_charge",
+      "phase": "active",
+      "e": 0.016666666666666666,
+      "pose": "charge",
+      "foot": [
+        321.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 176,
+      "t": 2.663333333333329,
+      "a": "sword_charge",
+      "phase": "active",
+      "e": 0.03333333333333333,
+      "pose": "charge",
+      "foot": [
+        321.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 177,
+      "t": 2.6799999999999957,
+      "a": "sword_charge",
+      "phase": "active",
+      "e": 0.05,
+      "pose": "charge",
+      "foot": [
+        321.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 178,
+      "t": 2.6966666666666623,
+      "a": "sword_charge",
+      "phase": "active",
+      "e": 0.06666666666666667,
+      "pose": "charge",
+      "foot": [
+        321.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 179,
+      "t": 2.713333333333329,
+      "a": "sword_charge",
+      "phase": "active",
+      "e": 0.08333333333333333,
+      "pose": "charge",
+      "foot": [
+        321.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 180,
+      "t": 2.7299999999999955,
+      "a": "sword_charge",
+      "phase": "active",
+      "e": 0.09999999999999999,
+      "pose": "charge",
+      "foot": [
+        321.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 181,
+      "t": 2.746666666666662,
+      "a": "sword_charge",
+      "phase": "active",
+      "e": 0.11666666666666665,
+      "pose": "charge",
+      "foot": [
+        321.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 182,
+      "t": 2.7633333333333288,
+      "a": "sword_charge",
+      "phase": "active",
+      "e": 0.13333333333333333,
+      "pose": "charge",
+      "foot": [
+        321.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 183,
+      "t": 2.7799999999999954,
+      "a": "sword_charge",
+      "phase": "active",
+      "e": 0.13333333333333333,
+      "pose": "charge",
+      "foot": [
+        321.0000000000001,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 184,
+      "t": 2.796666666666662,
+      "a": "sword_heavy",
+      "phase": "startup",
+      "e": 0.016666666666666666,
+      "pose": "heavy",
+      "foot": [
+        319.80102285144545,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 185,
+      "t": 2.8133333333333286,
+      "a": "sword_heavy",
+      "phase": "startup",
+      "e": 0.03333333333333333,
+      "pose": "heavy",
+      "foot": [
+        319.0516756530118,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 186,
+      "t": 2.829999999999995,
+      "a": "sword_heavy",
+      "phase": "startup",
+      "e": 0.05,
+      "pose": "heavy",
+      "foot": [
+        318.89745802633223,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 187,
+      "t": 2.846666666666662,
+      "a": "sword_heavy",
+      "phase": "startup",
+      "e": 0.06666666666666667,
+      "pose": "heavy",
+      "foot": [
+        319.44527792765876,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 188,
+      "t": 2.8633333333333284,
+      "a": "sword_heavy",
+      "phase": "startup",
+      "e": 0.08333333333333333,
+      "pose": "heavy",
+      "foot": [
+        320.7502097775728,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 189,
+      "t": 2.879999999999995,
+      "a": "sword_heavy",
+      "phase": "startup",
+      "e": 0.09999999999999999,
+      "pose": "heavy",
+      "foot": [
+        322.8086728140358,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 190,
+      "t": 2.879999999999995,
+      "a": "sword_heavy",
+      "phase": "startup",
+      "e": 0.09999999999999999,
+      "pose": "heavy",
+      "foot": [
+        322.8086728140358,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 191,
+      "t": 2.9133333333333282,
+      "a": "sword_heavy",
+      "phase": "startup",
+      "e": 0.13333333333333333,
+      "pose": "heavy",
+      "foot": [
+        328.88846484779043,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 192,
+      "t": 2.929999999999995,
+      "a": "sword_heavy",
+      "phase": "startup",
+      "e": 0.15,
+      "pose": "heavy",
+      "foot": [
+        333.44007200000016,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 193,
+      "t": 2.9466666666666614,
+      "a": "sword_heavy",
+      "phase": "startup",
+      "e": 0.16666666666666666,
+      "pose": "heavy",
+      "foot": [
+        342.9507164444446,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 194,
+      "t": 2.963333333333328,
+      "a": "sword_heavy",
+      "phase": "active",
+      "e": 0.18333333333333332,
+      "pose": "heavy",
+      "foot": [
+        350.69358311111125,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 195,
+      "t": 2.9799999999999947,
+      "a": "sword_heavy",
+      "phase": "active",
+      "e": 0.19999999999999998,
+      "pose": "heavy",
+      "foot": [
+        356.66867200000013,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 196,
+      "t": 2.9966666666666613,
+      "a": "sword_heavy",
+      "phase": "active",
+      "e": 0.21666666666666665,
+      "pose": "heavy",
+      "foot": [
+        360.8759831111112,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 197,
+      "t": 3.013333333333328,
+      "a": "sword_heavy",
+      "phase": "active",
+      "e": 0.2333333333333333,
+      "pose": "heavy",
+      "foot": [
+        363.3155164444446,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 198,
+      "t": 3.0299999999999945,
+      "a": "sword_heavy",
+      "phase": "recovery",
+      "e": 0.24999999999999997,
+      "pose": "heavy",
+      "foot": [
+        364.00000000000017,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 199,
+      "t": 3.046666666666661,
+      "a": "sword_heavy",
+      "phase": "recovery",
+      "e": 0.26666666666666666,
+      "pose": "heavy",
+      "foot": [
+        364.00000000000017,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 200,
+      "t": 3.0633333333333277,
+      "a": "sword_heavy",
+      "phase": "recovery",
+      "e": 0.2833333333333333,
+      "pose": "heavy",
+      "foot": [
+        364.00000000000017,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 201,
+      "t": 3.0799999999999943,
+      "a": "sword_heavy",
+      "phase": "recovery",
+      "e": 0.3,
+      "pose": "heavy",
+      "foot": [
+        364.00000000000017,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 202,
+      "t": 3.096666666666661,
+      "a": "sword_heavy",
+      "phase": "recovery",
+      "e": 0.31666666666666665,
+      "pose": "heavy",
+      "foot": [
+        364.00000000000017,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 203,
+      "t": 3.1133333333333275,
+      "a": "sword_heavy",
+      "phase": "recovery",
+      "e": 0.3333333333333333,
+      "pose": "heavy",
+      "foot": [
+        364.00000000000017,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 204,
+      "t": 3.129999999999994,
+      "a": "sword_heavy",
+      "phase": "recovery",
+      "e": 0.35,
+      "pose": "heavy",
+      "foot": [
+        364.00000000000017,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 205,
+      "t": 3.1466666666666607,
+      "a": "sword_heavy",
+      "phase": "recovery",
+      "e": 0.36666666666666664,
+      "pose": "heavy",
+      "foot": [
+        364.00000000000017,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 206,
+      "t": 3.1633333333333273,
+      "a": "sword_heavy",
+      "phase": "recovery",
+      "e": 0.3833333333333333,
+      "pose": "heavy",
+      "foot": [
+        364.00000000000017,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 207,
+      "t": 3.179999999999994,
+      "a": "sword_heavy",
+      "phase": "recovery",
+      "e": 0.39999999999999997,
+      "pose": "heavy",
+      "foot": [
+        364.00000000000017,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 208,
+      "t": 3.1966666666666606,
+      "a": "sword_heavy",
+      "phase": "recovery",
+      "e": 0.41666666666666663,
+      "pose": "heavy",
+      "foot": [
+        364.00000000000017,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 209,
+      "t": 3.213333333333327,
+      "a": "sword_heavy",
+      "phase": "recovery",
+      "e": 0.4333333333333333,
+      "pose": "heavy",
+      "foot": [
+        364.00000000000017,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 210,
+      "t": 3.2299999999999938,
+      "a": "sword_heavy",
+      "phase": "recovery",
+      "e": 0.44999999999999996,
+      "pose": "heavy",
+      "foot": [
+        364.00000000000017,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 211,
+      "t": 3.2466666666666604,
+      "a": "sword_heavy",
+      "phase": "recovery",
+      "e": 0.4666666666666666,
+      "pose": "heavy",
+      "foot": [
+        364.00000000000017,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 212,
+      "t": 3.263333333333327,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "heavy",
+      "foot": [
+        364.00000000000017,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 213,
+      "t": 3.2799999999999936,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        364.00000000000017,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 214,
+      "t": 3.2799999999999936,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        364.00000000000017,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 215,
+      "t": 3.313333333333327,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        364.00000000000017,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 216,
+      "t": 3.3299999999999934,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        364.00000000000017,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 217,
+      "t": 3.34666666666666,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        364.00000000000017,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 218,
+      "t": 3.3633333333333266,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        364.00000000000017,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 219,
+      "t": 3.3799999999999932,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        364.00000000000017,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    },
+    {
+      "i": 220,
+      "t": 3.39666666666666,
+      "a": null,
+      "phase": null,
+      "e": null,
+      "pose": "idle",
+      "foot": [
+        364.00000000000017,
+        444.9355214031117,
+        0
+      ],
+      "hit": 25
+    }
+  ],
+  "realKeys": [
+    [
+      15,
+      [
+        "KeyJ"
+      ]
+    ],
+    [
+      18,
+      []
+    ],
+    [
+      38,
+      [
+        "KeyJ"
+      ]
+    ],
+    [
+      41,
+      []
+    ],
+    [
+      61,
+      [
+        "KeyJ"
+      ]
+    ],
+    [
+      64,
+      []
+    ],
+    [
+      84,
+      [
+        "KeyJ"
+      ]
+    ],
+    [
+      87,
+      []
+    ],
+    [
+      107,
+      [
+        "KeyJ"
+      ]
+    ],
+    [
+      110,
+      []
+    ],
+    [
+      130,
+      [
+        "KeyJ"
+      ]
+    ],
+    [
+      133,
+      []
+    ],
+    [
+      174,
+      [
+        "MouseHeavy"
+      ]
+    ],
+    [
+      183,
+      []
+    ]
+  ],
+  "selectedMissing": []
+}

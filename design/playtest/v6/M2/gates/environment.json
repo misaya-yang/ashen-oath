@@ -1,0 +1,12 @@
+{
+  "platform": "darwin",
+  "architecture": "arm64",
+  "node": "v24.14.0",
+  "vitest": "5.1.2",
+  "vite": "8.4.0",
+  "phaser": "4.2.1",
+  "configuredTestWorkers": 1,
+  "productionEntry": "build/app/game-DxQ8wkhj.js",
+  "productionEntrySHA256": "5bf4933e287c9664d4836dac694c2c4cb81bda46c008925171e6e5cf308ef09f",
+  "note": "CLI verification on Air. Does not measure rendered frames, screen pixels, runtime delivery latency, or GPU frame rate."
+}

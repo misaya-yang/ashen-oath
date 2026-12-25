@@ -1,0 +1,39 @@
+{
+ "review": [
+  [
+   "details[data-heritage-school=\"1\"] summary",
+   "school-two",
+   true
+  ],
+  [
+   "details[data-heritage-school=\"2\"] summary",
+   "school-three",
+   false
+  ],
+  [
+   "button[data-secondary-slot=\"1\"]",
+   "quick-second",
+   false
+  ],
+  [
+   ".quick-archive > summary",
+   "reveal-legacy-quick-archive",
+   false
+  ],
+  [
+   "button[data-quick-index=\"2\"]",
+   "old-third-quick",
+   false
+  ],
+  [
+   "button[data-awakenings]",
+   "both-awakenings",
+   true
+  ],
+  [
+   "button[data-lessons]",
+   "additional-techniques",
+   false
+  ]
+ ]
+}

@@ -1,0 +1,7 @@
+
+> ashen-oath@3.0.0-rc.1 test
+> vitest run --maxWorkers=1 --reporter=json --outputFile=[M4 gate scratch]/behavior.json tests/v2/ashen-audio-mixed-impact.test.ts tests/v2/ashen-frostseer-floor-audio.test.ts tests/v3/combat-voice-receipts.test.ts tests/v6/m1-combat-hud.test.ts tests/v6/m1-entry-lifecycle.test.ts tests/v6/m1-touch-controls.test.ts tests/v6/m2-actor-rim.test.ts tests/v6/m2-damage-feedback.test.ts tests/v6/m2-ground-forecast.test.ts tests/v6/m2-presentation-replay.test.ts tests/v6/m2-stage-separation.test.ts tests/v6/m3-actor-motion.test.ts tests/v6/m3-contact-smear-audit.test.ts tests/v6/m3-earned-phase-replay.test.ts tests/v6/m3-enemy-contact.test.ts tests/v6/m3-phase-caption-layout.test.ts tests/v6/m3-phase-clock.test.ts tests/v6/m3-phase-wing-span.test.ts tests/v6/m3-weapon-smear.test.ts tests/v6/m4-audio-independent-intent.test.ts tests/v6/m4-foley-coverage.test.ts tests/v6/m4-foley-integration.test.ts tests/v6/m4-offline-media.test.ts tests/v6/m4-scene-score.test.ts tests/v6/m4-score-integration.test.ts tests/v6/m4-score-player.test.ts
+
+JSON report written to [M4 gate scratch]/behavior.json
+
+exit=0

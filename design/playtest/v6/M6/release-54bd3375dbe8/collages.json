@@ -1,0 +1,60 @@
+{
+  "seven-bench": [
+    "before-swordsman-follow-desktop--skill-book.png",
+    "after-swordsman-follow-desktop--skill-book.png",
+    "before-mage-follow-desktop--skill-book.png",
+    "after-mage-follow-desktop--skill-book.png",
+    "before-paladin-follow-desktop--skill-book.png",
+    "after-paladin-follow-desktop--skill-book.png",
+    "before-assassin-follow-desktop--skill-book.png",
+    "after-assassin-follow-desktop--skill-book.png",
+    "before-guardian-follow-desktop--skill-book.png",
+    "after-guardian-follow-desktop--skill-book.png",
+    "before-priest-follow-desktop--skill-book.png",
+    "after-priest-follow-desktop--skill-book.png",
+    "before-elementalist-follow-desktop--skill-book.png",
+    "after-elementalist-follow-desktop--skill-book.png"
+  ],
+  "seven-link": [
+    "after-swordsman-follow-desktop--opportunity.png",
+    "after-swordsman-follow-desktop--after-follow.png",
+    "after-mage-follow-desktop--opportunity.png",
+    "after-mage-follow-desktop--after-follow.png",
+    "after-paladin-follow-desktop--opportunity.png",
+    "after-paladin-follow-desktop--after-follow.png",
+    "after-assassin-follow-desktop--opportunity.png",
+    "after-assassin-follow-desktop--after-follow.png",
+    "after-guardian-follow-desktop--opportunity.png",
+    "after-guardian-follow-desktop--after-follow.png",
+    "after-priest-follow-desktop--opportunity.png",
+    "after-priest-follow-desktop--after-follow.png",
+    "after-elementalist-follow-desktop--opportunity.png",
+    "after-elementalist-follow-desktop--after-follow.png"
+  ],
+  "portrait": [
+    "before-guardian-follow-phone--opportunity.png",
+    "before-guardian-follow-phone--after-follow.png",
+    "after-guardian-follow-phone--opportunity.png",
+    "after-guardian-follow-phone--after-follow.png",
+    "before-priest-follow-phone--opportunity.png",
+    "before-priest-follow-phone--after-follow.png",
+    "after-priest-follow-phone--opportunity.png",
+    "after-priest-follow-phone--after-follow.png"
+  ],
+  "command": [
+    "before-elementalist-commandSlot-desktop--first-physical-hit.png",
+    "before-elementalist-commandManual-desktop--first-physical-hit.png",
+    "after-elementalist-commandSlot-desktop--first-physical-hit.png",
+    "after-elementalist-commandManual-desktop--first-physical-hit.png",
+    "after-elementalist-commandOff-desktop--settings-off.png",
+    "after-elementalist-commandOff-desktop--ordinary-attack.png"
+  ],
+  "old-profiles": [
+    "before-swordsman-savedBook-desktop--workbench-entry.png",
+    "after-swordsman-savedBook-desktop--workbench-entry.png",
+    "after-swordsman-savedBook-desktop--school-two.png",
+    "before-guardian-savedBook-phone--workbench-entry.png",
+    "after-guardian-savedBook-phone--workbench-entry.png",
+    "after-guardian-savedBook-phone--both-awakenings.png"
+  ]
+}

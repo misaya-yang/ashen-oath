@@ -1,0 +1,13 @@
+{
+  "baseline": "04aff415159f268f750bf1aa7319176dcaf9958f",
+  "before": "f2e84c97be4245bcabd5f5e406f91142fa7cee7b",
+  "after": "3ed1386be3653e31a51bd2303f7b440643325c01",
+  "committedPathsBetween": [
+    "docs/v6/M9-ENEMY-COMBAT-POLISH.md"
+  ],
+  "committedPathsComparedToM6": [
+    "docs/v6/M9-ENEMY-COMBAT-POLISH.md"
+  ],
+  "testInputsAndProductionUnchanged": true,
+  "explanation": "During the two single-worker test commands only the branch pointer advanced for separate M9 planning. The listed M9 documentation file is not in the build/test inputs. All counts, input file lists, algorithms and their computed digests are byte-for-byte equal. Actual git revisions at both ends are retained in the freeze records, not rewritten."
+}

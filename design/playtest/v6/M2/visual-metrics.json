@@ -1,0 +1,265 @@
+{
+  "method": "Original preregistered ROI pairs, not cherry-picked. Matched Yprime>=140, n>=32, correlation>=.84, no HUD overlap. Median percentage change only when all requirements met. Compare ground high-frequency after normalizing brightness. Marshal center contains narrative HUD; right contains map/rim/actors, excluded from bright-pixel proof.",
+  "tables": {
+    "crowd-pixel-metrics.json": {
+      "far-left": {
+        "comparable": true,
+        "registeredR": 0.9998,
+        "YprimeP99PctDrop": 17.52,
+        "groundRelativeHighFrequencyPctChange": null,
+        "registeredHighSampleCount": 0,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": false
+      },
+      "far-center": {
+        "comparable": true,
+        "registeredR": 0.9997,
+        "YprimeP99PctDrop": 17.43,
+        "groundRelativeHighFrequencyPctChange": null,
+        "registeredHighSampleCount": 23,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": false
+      },
+      "far-right": {
+        "comparable": true,
+        "registeredR": 0.9985,
+        "YprimeP99PctDrop": 17.05,
+        "groundRelativeHighFrequencyPctChange": null,
+        "registeredHighSampleCount": 3,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": false
+      },
+      "far-wide": {
+        "comparable": true,
+        "registeredR": 0.9998,
+        "YprimeP99PctDrop": 17.38,
+        "groundRelativeHighFrequencyPctChange": null,
+        "registeredHighSampleCount": 96,
+        "highlightMedianPctDrop": 17.84,
+        "userInterfaceOrForefrontMayOverlay": false
+      },
+      "floor-left": {
+        "comparable": true,
+        "registeredR": 0.9656,
+        "YprimeP99PctDrop": 10.98,
+        "groundRelativeHighFrequencyPctChange": -44.83,
+        "registeredHighSampleCount": 0,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": false
+      },
+      "floor-center": {
+        "comparable": true,
+        "registeredR": 0.9537,
+        "YprimeP99PctDrop": 10.85,
+        "groundRelativeHighFrequencyPctChange": -56.25,
+        "registeredHighSampleCount": 0,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": false
+      },
+      "floor-right": {
+        "comparable": true,
+        "registeredR": 0.9726,
+        "YprimeP99PctDrop": 9.01,
+        "groundRelativeHighFrequencyPctChange": -41.67,
+        "registeredHighSampleCount": 0,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": false
+      }
+    },
+    "same-build-grade-metrics.json": {
+      "far-left": {
+        "comparable": true,
+        "registeredR": 0.9999,
+        "YprimeP99PctDrop": 17.76,
+        "groundRelativeHighFrequencyPctChange": null,
+        "registeredHighSampleCount": 4,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": false
+      },
+      "far-center": {
+        "comparable": true,
+        "registeredR": 0.9998,
+        "YprimeP99PctDrop": 17.52,
+        "groundRelativeHighFrequencyPctChange": null,
+        "registeredHighSampleCount": 76,
+        "highlightMedianPctDrop": 17.88,
+        "userInterfaceOrForefrontMayOverlay": false
+      },
+      "far-right": {
+        "comparable": true,
+        "registeredR": 0.9986,
+        "YprimeP99PctDrop": 17.37,
+        "groundRelativeHighFrequencyPctChange": null,
+        "registeredHighSampleCount": 24,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": false
+      },
+      "far-wide": {
+        "comparable": true,
+        "registeredR": 0.9998,
+        "YprimeP99PctDrop": 17.62,
+        "groundRelativeHighFrequencyPctChange": null,
+        "registeredHighSampleCount": 360,
+        "highlightMedianPctDrop": 17.86,
+        "userInterfaceOrForefrontMayOverlay": false
+      },
+      "floor-left": {
+        "comparable": true,
+        "registeredR": 0.9657,
+        "YprimeP99PctDrop": 10.84,
+        "groundRelativeHighFrequencyPctChange": -43.33,
+        "registeredHighSampleCount": 0,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": false
+      },
+      "floor-center": {
+        "comparable": true,
+        "registeredR": 0.9544,
+        "YprimeP99PctDrop": 10.52,
+        "groundRelativeHighFrequencyPctChange": -57.58,
+        "registeredHighSampleCount": 0,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": false
+      },
+      "floor-right": {
+        "comparable": true,
+        "registeredR": 0.9723,
+        "YprimeP99PctDrop": 8.82,
+        "groundRelativeHighFrequencyPctChange": -43.24,
+        "registeredHighSampleCount": 0,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": false
+      }
+    },
+    "marshal-pixel-metrics.json": {
+      "far-left": {
+        "comparable": true,
+        "registeredR": 0.9997,
+        "YprimeP99PctDrop": 16.41,
+        "groundRelativeHighFrequencyPctChange": null,
+        "registeredHighSampleCount": 0,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": false
+      },
+      "far-center": {
+        "comparable": true,
+        "registeredR": 0.9896,
+        "YprimeP99PctDrop": 0.0,
+        "groundRelativeHighFrequencyPctChange": null,
+        "registeredHighSampleCount": 465,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": true
+      },
+      "far-right": {
+        "comparable": true,
+        "registeredR": 0.8428,
+        "YprimeP99PctDrop": -8.14,
+        "groundRelativeHighFrequencyPctChange": null,
+        "registeredHighSampleCount": 0,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": true
+      },
+      "far-wide": {
+        "comparable": true,
+        "registeredR": 0.9917,
+        "YprimeP99PctDrop": 10.71,
+        "groundRelativeHighFrequencyPctChange": null,
+        "registeredHighSampleCount": 487,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": true
+      },
+      "floor-left": {
+        "comparable": true,
+        "registeredR": 0.9788,
+        "YprimeP99PctDrop": 9.18,
+        "groundRelativeHighFrequencyPctChange": -27.78,
+        "registeredHighSampleCount": 0,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": false
+      },
+      "floor-center": {
+        "comparable": true,
+        "registeredR": 0.9727,
+        "YprimeP99PctDrop": 9.62,
+        "groundRelativeHighFrequencyPctChange": -48.0,
+        "registeredHighSampleCount": 0,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": false
+      },
+      "floor-right": {
+        "comparable": true,
+        "registeredR": 0.9553,
+        "YprimeP99PctDrop": 16.74,
+        "groundRelativeHighFrequencyPctChange": -52.17,
+        "registeredHighSampleCount": 0,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": false
+      }
+    },
+    "same-build-marshal-grade-metrics.json": {
+      "far-left": {
+        "comparable": true,
+        "registeredR": 0.9995,
+        "YprimeP99PctDrop": 17.48,
+        "groundRelativeHighFrequencyPctChange": null,
+        "registeredHighSampleCount": 0,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": false
+      },
+      "far-center": {
+        "comparable": true,
+        "registeredR": 0.9892,
+        "YprimeP99PctDrop": 0.22,
+        "groundRelativeHighFrequencyPctChange": null,
+        "registeredHighSampleCount": 530,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": true
+      },
+      "far-right": {
+        "comparable": true,
+        "registeredR": 0.9974,
+        "YprimeP99PctDrop": 14.97,
+        "groundRelativeHighFrequencyPctChange": null,
+        "registeredHighSampleCount": 0,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": true
+      },
+      "far-wide": {
+        "comparable": true,
+        "registeredR": 0.9903,
+        "YprimeP99PctDrop": 0.0,
+        "groundRelativeHighFrequencyPctChange": null,
+        "registeredHighSampleCount": 2168,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": true
+      },
+      "floor-left": {
+        "comparable": true,
+        "registeredR": 0.9799,
+        "YprimeP99PctDrop": 10.07,
+        "groundRelativeHighFrequencyPctChange": -27.78,
+        "registeredHighSampleCount": 0,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": false
+      },
+      "floor-center": {
+        "comparable": true,
+        "registeredR": 0.9726,
+        "YprimeP99PctDrop": 10.67,
+        "groundRelativeHighFrequencyPctChange": -48.0,
+        "registeredHighSampleCount": 0,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": false
+      },
+      "floor-right": {
+        "comparable": true,
+        "registeredR": 0.955,
+        "YprimeP99PctDrop": 17.95,
+        "groundRelativeHighFrequencyPctChange": -54.17,
+        "registeredHighSampleCount": 0,
+        "highlightMedianPctDrop": null,
+        "userInterfaceOrForefrontMayOverlay": false
+      }
+    }
+  }
+}

@@ -1,0 +1,1260 @@
+{
+  "phase": "after",
+  "outtag": "layout-before",
+  "sc": "guard-portrait",
+  "name": "../../../../tests/v2/fixtures/vestry-first-mage-double-cut.raw.json",
+  "originalHash": "69860e114198663d80272bd33065ee17b2d23a2d29b12dc4e3eb67c0e96a84f7",
+  "mutedFixtureHash": "7468d46ec4a7df6e74bf9a0ab0c1c4e16e87879b6de2eecbb555f58eea4a193a",
+  "gradeOff": false,
+  "origin": "http://localhost:8090",
+  "inputs": [],
+  "captures": [
+    {
+      "file": "layout-before-guard-portrait-settled.png",
+      "why": "Live unmodified wall-clock Chromium no-input portrait after >=1 second; not a frame-rate benchmark",
+      "time": 2.1499999999999972,
+      "room": "vestry",
+      "site": "belltower",
+      "paused": false,
+      "muted": true,
+      "softenBattlefield": true,
+      "player": {
+        "id": "player",
+        "def": "mage",
+        "team": "player",
+        "dir": 1,
+        "pose": "idle",
+        "action": null,
+        "x": 176,
+        "y": 445,
+        "z": 0,
+        "hp": 187,
+        "maxHp": 292,
+        "dead": false,
+        "boss": false,
+        "elite": false
+      },
+      "alive": 2,
+      "onCamera": 2,
+      "cam": {
+        "left": 0,
+        "top": 101,
+        "width": 1024,
+        "height": 576,
+        "zoom": 1.25
+      },
+      "canvas": {
+        "x": -22.34375,
+        "y": 211,
+        "w": 720.1875,
+        "h": 405.109375
+      },
+      "clip": {
+        "x": 0,
+        "y": 211,
+        "w": 390,
+        "h": 405.109375
+      },
+      "visible": {
+        "left": 0,
+        "top": 211,
+        "right": 390,
+        "bottom": 616.109375
+      },
+      "inAperture": 1,
+      "actors": [
+        {
+          "id": "vestry/mob0",
+          "def": "bellsentinel",
+          "team": "enemy",
+          "role": "melee",
+          "dir": -1,
+          "pose": "run",
+          "action": null,
+          "x": 454.8768729319205,
+          "y": 444.9610535276295,
+          "z": 0,
+          "hp": 330,
+          "maxHp": 330,
+          "dead": false,
+          "boss": false,
+          "elite": true,
+          "ai": "接近"
+        },
+        {
+          "id": "vestry/mob1",
+          "def": "moth",
+          "team": "enemy",
+          "role": "flier",
+          "dir": -1,
+          "pose": "run",
+          "action": null,
+          "x": 624.2494729007116,
+          "y": 445.07229123712244,
+          "z": 61.90625660076364,
+          "hp": 105,
+          "maxHp": 105,
+          "dead": false,
+          "boss": false,
+          "elite": false,
+          "ai": "接近"
+        }
+      ],
+      "zones": [],
+      "marks": [],
+      "events": [],
+      "frames": [
+        {
+          "uid": "player",
+          "pose": "idle",
+          "action": null,
+          "geometry": {
+            "texture": "actor:mage:idle",
+            "frame": 0,
+            "gpuTexture": "actor:mage:idle",
+            "gpuFrame": "0",
+            "gpuSourceIndex": 0,
+            "clip": "idle",
+            "footX": 176,
+            "footY": 445,
+            "bodyHeight": 143,
+            "originX": 256,
+            "originY": 448,
+            "scale": 0.44135802469135804,
+            "dir": 1,
+            "head": {
+              "x": 176,
+              "y": 302
+            },
+            "hand": {
+              "x": 194.66944444444445,
+              "y": 344.75876543209876
+            },
+            "tip": {
+              "x": 196.34219135802468,
+              "y": 311.2243827160494
+            },
+            "emit": {
+              "x": 212.20459876543208,
+              "y": 342.243024691358
+            },
+            "source": {
+              "hand": [
+                298.3,
+                220.88
+              ],
+              "tip": [
+                302.09,
+                144.9
+              ],
+              "emit": [
+                338.03,
+                215.18
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "actor:mage:idle",
+            "frame": "0",
+            "x": 176,
+            "y": 445,
+            "originX": 0.5,
+            "originY": 0.875,
+            "scaleX": 0.44135802469135804,
+            "scaleY": 0.44135802469135804,
+            "flipX": false,
+            "visible": true
+          }
+        },
+        {
+          "uid": "vestry/mob0",
+          "pose": "run",
+          "action": null,
+          "geometry": {
+            "texture": "motion:melee",
+            "frame": 10,
+            "gpuTexture": "motion:melee",
+            "gpuFrame": "10",
+            "gpuSourceIndex": 0,
+            "clip": "walk",
+            "footX": 456.03653780568635,
+            "footY": 444.95956491255413,
+            "bodyHeight": 157.44,
+            "originX": 128,
+            "originY": 165,
+            "scale": 1.1749253731343283,
+            "dir": -1,
+            "head": {
+              "x": 456.03653780568635,
+              "y": 287.51956491255413
+            },
+            "hand": {
+              "x": 442.642388551955,
+              "y": 361.18738580807656
+            },
+            "tip": {
+              "x": 366.7422094474774,
+              "y": 368.58941565882276
+            },
+            "emit": {
+              "x": 366.7422094474774,
+              "y": 368.58941565882276
+            },
+            "source": {
+              "hand": [
+                139.4,
+                93.7
+              ],
+              "tip": [
+                204,
+                100
+              ],
+              "emit": [
+                204,
+                100
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "motion:melee",
+            "frame": 10,
+            "x": 456.03653780568635,
+            "y": 444.95956491255413,
+            "originX": 0.5,
+            "originY": 0.8776595744680851,
+            "scaleX": 1.1749253731343283,
+            "scaleY": 1.1749253731343283,
+            "flipX": true,
+            "visible": true
+          }
+        },
+        {
+          "uid": "vestry/mob1",
+          "pose": "run",
+          "action": null,
+          "geometry": {
+            "texture": "motion:flier",
+            "frame": 9,
+            "gpuTexture": "motion:flier",
+            "gpuFrame": "9",
+            "gpuSourceIndex": 0,
+            "clip": "walk",
+            "footX": 626.0386629595441,
+            "footY": 383.1897770386694,
+            "bodyHeight": 74.25,
+            "originX": 109.5,
+            "originY": 165,
+            "scale": 0.5541044776119403,
+            "dir": -1,
+            "head": {
+              "x": 626.0386629595441,
+              "y": 308.9397770386694
+            },
+            "hand": {
+              "x": 663.5515360938725,
+              "y": 327.77932927747537
+            },
+            "tip": {
+              "x": 669.2588122132755,
+              "y": 327.77932927747537
+            },
+            "emit": {
+              "x": 669.2588122132755,
+              "y": 327.77932927747537
+            },
+            "source": {
+              "hand": [
+                41.8,
+                65
+              ],
+              "tip": [
+                31.5,
+                65
+              ],
+              "emit": [
+                31.5,
+                65
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "motion:flier",
+            "frame": 9,
+            "x": 626.0386629595441,
+            "y": 383.1897770386694,
+            "originX": 0.5,
+            "originY": 0.8776595744680851,
+            "scaleX": 0.5541044776119403,
+            "scaleY": 0.5541044776119403,
+            "flipX": true,
+            "visible": true
+          }
+        }
+      ],
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "layers": []
+    }
+  ],
+  "trace": [],
+  "errors": [],
+  "requests": [
+    "/",
+    "/app/title-hd-B2MkDIYL.webp",
+    "/app/game-CBs8ca61.js",
+    "/app/sheetPacks-B0TGnPwy.js",
+    "/app/load-D5OuVsaC.js",
+    "/app/silhouettes-BY7kRlY-.js",
+    "/app/game-B9DH-XdM.css",
+    "/app/warm-BGPsGNgc.js",
+    "/assets/manifest-v2.json",
+    "/assets/bg-sanctuary-hd.webp",
+    "/app/doors-37ff9570048ed3b1.bin",
+    "/app/magic-cc2675dd42ba573e.bin",
+    "/app/contact-32ccdb2b28f87f60.bin",
+    "/app/ashen-serif-BdC3oVHE.woff",
+    "/assets/overhaul/cutin-mage.webp",
+    "/app/art-cinder_bolt-BstxT70z.webp",
+    "/app/art-rime_bolt-Bb8TqDva.webp",
+    "/app/art-spark_chain-nAdN9zwL.webp",
+    "/app/art-rime_step-DmC-Un_c.webp",
+    "/app/barIcons-DZiX-Od2.js",
+    "/assets/world/bell-vestry-stage.webp",
+    "/assets/motion/flier.webp",
+    "/assets/motion/melee.webp",
+    "/assets/world/lead-seal-desk.webp",
+    "/assets/world/lead-seal-desk-open.webp",
+    "/app/mage-73a38658b2badd7c.bin",
+    "/app/surface-e389a1e9433c8373.bin",
+    "http://localhost:8090/0a889c93-9905-4b68-83a3-34b210af6964",
+    "http://localhost:8090/4ba14d53-3f48-41b1-90ff-17593681fe89",
+    "http://localhost:8090/04fb9da0-50f2-4125-a6bf-2516810d9b26",
+    "http://localhost:8090/fd9d59e1-a08c-460c-88a7-fdd36acddfd2",
+    "http://localhost:8090/88062521-9330-4ee6-bee5-dc53e3474383",
+    "http://localhost:8090/a5f6cbf8-658e-4bc4-aa2c-a30020607ea2",
+    "http://localhost:8090/e548309e-67de-4135-a143-35c1e8a9f9e5",
+    "http://localhost:8090/8defda9b-7801-4485-9557-fc77617aab45",
+    "http://localhost:8090/f619fc48-f98f-41f6-95b5-6630b7745646",
+    "http://localhost:8090/4117cefd-5998-4a4b-89f0-75d332915c9d",
+    "http://localhost:8090/375c376f-7c3e-49a9-a422-5cf110940777",
+    "http://localhost:8090/ffd224dc-d601-4af8-86cb-82ed21c2391c",
+    "http://localhost:8090/7a2c1ae9-7f81-44b5-9d12-c5d83bf43522",
+    "http://localhost:8090/6dd3ee13-52a8-4165-938a-e4f262bc72b2",
+    "http://localhost:8090/dc4687ec-5d2d-4583-8b50-360283b3bd4f",
+    "http://localhost:8090/5acfeead-0d74-495c-9d0b-ad47d33944e4",
+    "http://localhost:8090/9dd12933-e25e-4dbc-a1ff-d37a383b3640",
+    "http://localhost:8090/5f46f2a1-204f-417a-a501-b77f3b997e14",
+    "http://localhost:8090/7a2491e4-15a7-4518-801f-ef478e8b9ead",
+    "http://localhost:8090/7e6245ad-d914-4bc3-beff-1a9aff1eaced",
+    "http://localhost:8090/c41d0d69-ffed-4442-9b8e-529383d300ee",
+    "http://localhost:8090/ec113307-01fd-4547-b065-ad2c86b542e8",
+    "http://localhost:8090/84df2a86-94cc-4e76-8658-040cf2172e87",
+    "http://localhost:8090/10a5cc9d-1786-47f1-b6c4-4f76bc712580",
+    "http://localhost:8090/ef2d4571-6f6c-47dc-88d3-7a36748a9b01",
+    "http://localhost:8090/7fe9404f-be14-42ad-8313-3826f511bc04",
+    "http://localhost:8090/01115ef7-6151-48e8-a949-321e501c5cde",
+    "http://localhost:8090/b67ea7a2-570f-46c4-88c8-6ab4fb89c7eb",
+    "http://localhost:8090/8ffe02e2-16a4-433d-92a5-1a0cd75889bf",
+    "http://localhost:8090/f8dd1a4d-e367-4c41-85c3-aee522788590",
+    "http://localhost:8090/79c3a407-d986-4b2e-aa9c-79297017fc5c",
+    "http://localhost:8090/89edf04d-1434-40d1-9724-082dc188ed00",
+    "http://localhost:8090/b75c05c1-2616-43f7-bf2c-1a3a3d9371e0",
+    "/app/loot-669f10af72c66363.bin",
+    "http://localhost:8090/b2171a76-aa06-4f1f-8597-0d465cf029ad",
+    "http://localhost:8090/5432459f-da75-4729-9921-1b99ff4c2b90",
+    "http://localhost:8090/d2fcfb5c-20e2-409d-a90c-2171ece8414e",
+    "http://localhost:8090/e342d60f-c472-4826-bea0-33433c99156d",
+    "http://localhost:8090/eefac759-33e4-4fae-aefe-dbecd406fc52",
+    "http://localhost:8090/f9820663-0276-44f3-a8c4-7396b1b77cb1",
+    "http://localhost:8090/9912be5c-25d7-4342-b090-1e82b95603da",
+    "http://localhost:8090/cea5f758-c9e9-48f1-a5ff-9e420da8838d",
+    "http://localhost:8090/40631ba6-28c9-4753-a3e6-c16af8223b0c",
+    "http://localhost:8090/aaca81bc-f40d-4453-af5d-acbd0da28da8",
+    "http://localhost:8090/1169558b-4934-4673-bfb5-853431b4a2bf",
+    "http://localhost:8090/5d649f9e-7e4e-4070-bc80-d45daec912b3",
+    "http://localhost:8090/ce0f3a38-17e0-4368-810e-a5b15108586d",
+    "http://localhost:8090/5988ca84-6d1a-43e9-b507-0368c3fb3aec",
+    "http://localhost:8090/95945c55-e2fe-4a71-90e3-5479b83c7e8d",
+    "http://localhost:8090/006b27b1-a4c4-4fbe-bdb9-7ed9c27634cd",
+    "http://localhost:8090/f0214330-294c-4f50-bce9-ec94d485b72c",
+    "http://localhost:8090/81063add-2782-48c5-b9c0-a9fe491822cb",
+    "http://localhost:8090/08b5eeee-b95e-4fd2-a699-d1d690ab4383",
+    "http://localhost:8090/5c923473-5396-4696-b75f-4aa36716dcd6",
+    "http://localhost:8090/5acb06ec-250d-4287-a024-98c80a4e96c7",
+    "http://localhost:8090/88965632-b7a0-46bb-8437-d2e8f91d931d",
+    "http://localhost:8090/f84e898b-5465-405b-9dcd-ce4c29fb3e2e",
+    "http://localhost:8090/0289cca9-27bf-401e-92a7-f8fcc07eb765",
+    "http://localhost:8090/4d6119fe-97d2-4307-8e53-2e17a33005c9",
+    "http://localhost:8090/5e0f20bf-1e75-4767-b42a-314f8447073d",
+    "http://localhost:8090/f9925610-e3f1-43ba-bd8a-28dd07612c8e",
+    "http://localhost:8090/439a87bf-e0fc-45c8-8598-336e6b72d3ec",
+    "http://localhost:8090/a4fdea2c-2033-4883-9baa-40579e54b261",
+    "http://localhost:8090/c6d74592-e8b7-4c9b-931a-5d3dfd7d68a6",
+    "http://localhost:8090/edb85938-3a29-4878-9fdb-9ac464fd0895",
+    "http://localhost:8090/34c48470-75fa-4a7c-9ef9-e9f9efc72d49",
+    "/assets/overhaul/role-ink/mage.webp",
+    "http://localhost:8090/29571228-382e-4907-83ba-cf7c514cfc32",
+    "http://localhost:8090/914ee9d6-0b01-4662-bad1-cdccc61a61c4",
+    "http://localhost:8090/c9555927-f47a-4bb0-9adb-f11c4552a4e5",
+    "http://localhost:8090/310d16cf-3c97-4223-896a-7c2303ef143a",
+    "http://localhost:8090/542cdcb8-eec7-40cf-b4ae-652ba99e6b77",
+    "http://localhost:8090/8d887acb-31dd-4cc4-902f-2ee15ef13507",
+    "http://localhost:8090/00f55388-8a62-440e-9dc3-cd602275ed4d",
+    "http://localhost:8090/f782a9df-deb3-4fe4-95b2-6cbba4d1ea32",
+    "http://localhost:8090/de165338-f655-4182-889e-431164de4a4e",
+    "http://localhost:8090/8d8d0d7f-6f93-4e4f-982d-3d79b511abfc",
+    "http://localhost:8090/b167b411-1b39-4b45-8a15-f73fcd48f55a",
+    "http://localhost:8090/1e424439-72bd-4e0d-9433-453f31b9efcc",
+    "http://localhost:8090/1642a2b0-ff9a-4910-bae8-506491066677",
+    "http://localhost:8090/f1fa09d1-d622-4298-9061-b4493fbdb375",
+    "http://localhost:8090/cb9baead-6646-47f2-9457-e41219771f81",
+    "http://localhost:8090/666d85a8-1925-4509-9af1-97737ff058dd",
+    "http://localhost:8090/d713f42e-87b3-4566-9c5a-46b1a0fea06d",
+    "http://localhost:8090/ee4d147f-87c8-48e0-93f6-cc32c728e64a",
+    "http://localhost:8090/8aeed0f0-97ff-43d5-a5ea-ca217bef27e0",
+    "http://localhost:8090/fceafa08-104a-49b3-a3a2-12e230b85457",
+    "http://localhost:8090/92cb22ff-f0f0-48a0-ba49-867f474bb477",
+    "/app/omens-16a627ef10013df6.bin",
+    "http://localhost:8090/9a724229-a36a-4e78-97ea-16afb17137bc",
+    "http://localhost:8090/c2331572-fad8-4808-bfcf-07de4e63d5eb",
+    "http://localhost:8090/8cc62ce7-95d1-4f58-ab77-a5fd63a0a6ee",
+    "http://localhost:8090/99d60abb-1550-4b26-bd90-0f64bbf218c7",
+    "http://localhost:8090/078f5c97-bab3-4b18-b25f-664418375dd7",
+    "http://localhost:8090/e53408db-f9ef-45e1-bc16-c8b7ef181daf",
+    "/assets/vault/busts/mage.webp",
+    "/assets/icon-flask.webp",
+    "/assets/bg-bellcrypt-hd.webp"
+  ],
+  "outbound": [],
+  "build": {
+    "game": "/app/game-CBs8ca61.js",
+    "sha256": "f4b4d450b3869b8ab1e7a5825782bc372b372e4bf416f3b3cd54ae8cfe298ea0"
+  },
+  "failed": [],
+  "shaderMessages": [],
+  "viewportTimeline": [
+    {
+      "ms": 538.2,
+      "t": 1.2333333333333338,
+      "rect": [
+        -165.09375,
+        211,
+        390,
+        219.375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 0
+    },
+    {
+      "ms": 637.4,
+      "t": 1.3166666666666669,
+      "rect": [
+        -22.34375,
+        211,
+        390,
+        219.375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 99.19999999999993
+    },
+    {
+      "ms": 654.8,
+      "t": 1.3333333333333335,
+      "rect": [
+        -22.34375,
+        211,
+        390,
+        219.375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 116.59999999999991
+    },
+    {
+      "ms": 671.6,
+      "t": 1.3666666666666667,
+      "rect": [
+        -22.34375,
+        211,
+        390,
+        219.375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 133.39999999999998
+    },
+    {
+      "ms": 888.2,
+      "t": 1.4499999999999997,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 350
+    },
+    {
+      "ms": 921.3,
+      "t": 1.4666666666666663,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 383.0999999999999
+    },
+    {
+      "ms": 938.2,
+      "t": 1.4999999999999996,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 400
+    },
+    {
+      "ms": 954.9,
+      "t": 1.5166666666666662,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 416.69999999999993
+    },
+    {
+      "ms": 971.6,
+      "t": 1.5333333333333328,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 433.4
+    },
+    {
+      "ms": 1021.6,
+      "t": 1.5833333333333326,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 483.4
+    },
+    {
+      "ms": 1054.9,
+      "t": 1.6166666666666658,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 516.7
+    },
+    {
+      "ms": 1071.5,
+      "t": 1.6333333333333324,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 533.3
+    },
+    {
+      "ms": 1088.2,
+      "t": 1.649999999999999,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 550
+    },
+    {
+      "ms": 1104.1,
+      "t": 1.649999999999999,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 565.8999999999999
+    },
+    {
+      "ms": 1121.5,
+      "t": 1.6833333333333322,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 583.3
+    },
+    {
+      "ms": 1138.2,
+      "t": 1.6999999999999988,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 600
+    },
+    {
+      "ms": 1154.8,
+      "t": 1.7166666666666655,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 616.5999999999999
+    },
+    {
+      "ms": 1171.5,
+      "t": 1.733333333333332,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 633.3
+    },
+    {
+      "ms": 1188.2,
+      "t": 1.7499999999999987,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 650
+    },
+    {
+      "ms": 1204.8,
+      "t": 1.7666666666666653,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 666.5999999999999
+    },
+    {
+      "ms": 1221.5,
+      "t": 1.7833333333333319,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 683.3
+    },
+    {
+      "ms": 1238.2,
+      "t": 1.7999999999999985,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 700
+    },
+    {
+      "ms": 1254.9,
+      "t": 1.816666666666665,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 716.7
+    },
+    {
+      "ms": 1271.5,
+      "t": 1.8333333333333317,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 733.3
+    },
+    {
+      "ms": 1288.2,
+      "t": 1.8499999999999983,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 750
+    },
+    {
+      "ms": 1304.9,
+      "t": 1.866666666666665,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 766.7
+    },
+    {
+      "ms": 1321.6,
+      "t": 1.8833333333333315,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 783.3999999999999
+    },
+    {
+      "ms": 1338.2,
+      "t": 1.8999999999999981,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 800
+    },
+    {
+      "ms": 1354.9,
+      "t": 1.9166666666666647,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 816.7
+    },
+    {
+      "ms": 1371,
+      "t": 1.9166666666666647,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 832.8
+    },
+    {
+      "ms": 1388.3,
+      "t": 1.949999999999998,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 850.0999999999999
+    },
+    {
+      "ms": 1404.6,
+      "t": 1.949999999999998,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 866.3999999999999
+    },
+    {
+      "ms": 1420.9,
+      "t": 1.9666666666666646,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 882.7
+    },
+    {
+      "ms": 1438.2,
+      "t": 1.9999999999999978,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 900
+    },
+    {
+      "ms": 1454.8,
+      "t": 2.0166666666666644,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 916.5999999999999
+    },
+    {
+      "ms": 1471,
+      "t": 2.0166666666666644,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 932.8
+    },
+    {
+      "ms": 1488.2,
+      "t": 2.0499999999999976,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 950
+    },
+    {
+      "ms": 1504.9,
+      "t": 2.066666666666664,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 966.7
+    },
+    {
+      "ms": 1521.5,
+      "t": 2.083333333333331,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 983.3
+    },
+    {
+      "ms": 1538.1,
+      "t": 2.0999999999999974,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 999.8999999999999
+    },
+    {
+      "ms": 1554.5,
+      "t": 2.0999999999999974,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 1016.3
+    },
+    {
+      "ms": 1571.5,
+      "t": 2.1333333333333306,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 1033.3
+    },
+    {
+      "ms": 1588.2,
+      "t": 2.1499999999999972,
+      "rect": [
+        -22.34375,
+        211,
+        720.1875,
+        405.109375
+      ],
+      "stage": [
+        0,
+        211,
+        390,
+        405.109375
+      ],
+      "touchPlay": "true",
+      "overlay": false,
+      "wallSinceFirstMs": 1050
+    }
+  ]
+}

@@ -1,0 +1,399 @@
+{
+  "type": "natural",
+  "name": "frostking",
+  "origin": "http://127.0.0.1:8093",
+  "fixture": "frostking-contact-earned.json",
+  "sourceSHA": "abb1f71be5cbe6c71ecc25940e60d770cdc45bdfa062396210ed442aecc16376",
+  "release": "422b165d9e2d1023ffc4d56dbdc9ec5396b6df1de6ed7278e12f912ff1daddb5",
+  "served": "422b165d9e2d1023ffc4d56dbdc9ec5396b6df1de6ed7278e12f912ff1daddb5",
+  "errors": [],
+  "shader": [],
+  "http": [],
+  "external": [],
+  "image": [],
+  "fail": [
+    "Not all 3 stages / one authentic sound event observed on native rAF"
+  ],
+  "trace": {
+    "samples": [
+      {
+        "i": 0,
+        "raf": 368.9,
+        "observed": 369.60000002384186,
+        "scene": "Title",
+        "screen": "title",
+        "paused": false,
+        "t": null,
+        "playVisible": false
+      },
+      {
+        "i": 1,
+        "raf": 385.5,
+        "observed": 388.39999997615814,
+        "scene": "Title",
+        "screen": "play",
+        "paused": true,
+        "t": null,
+        "playVisible": false
+      },
+      {
+        "i": 2,
+        "raf": 402.2,
+        "observed": 410.19999998807907,
+        "scene": "Title",
+        "screen": "play",
+        "paused": true,
+        "t": null,
+        "playVisible": false
+      },
+      {
+        "i": 3,
+        "raf": 502.2,
+        "observed": 645.1000000238419,
+        "scene": "Title",
+        "screen": "play",
+        "paused": true,
+        "t": null,
+        "playVisible": false
+      },
+      {
+        "i": 4,
+        "raf": 635.6,
+        "observed": 668.3999999761581,
+        "scene": "Title",
+        "screen": "play",
+        "paused": true,
+        "t": null,
+        "playVisible": false
+      },
+      {
+        "i": 5,
+        "raf": 684.5,
+        "observed": 765.1999999880791,
+        "scene": "Title",
+        "screen": "play",
+        "paused": true,
+        "t": null,
+        "playVisible": false
+      },
+      {
+        "i": 6,
+        "raf": 752.2,
+        "observed": 790.3000000119209,
+        "scene": "Title",
+        "screen": "play",
+        "paused": true,
+        "t": null,
+        "playVisible": false
+      },
+      {
+        "i": 7,
+        "raf": 785.4,
+        "observed": 800.5,
+        "scene": "Title",
+        "screen": "play",
+        "paused": true,
+        "t": null,
+        "playVisible": false
+      },
+      {
+        "i": 8,
+        "raf": 802.2,
+        "observed": 831.6999999880791,
+        "scene": "Title",
+        "screen": "play",
+        "paused": true,
+        "t": null,
+        "playVisible": false
+      },
+      {
+        "i": 9,
+        "raf": 818.8,
+        "observed": 832.8000000119209,
+        "scene": "Title",
+        "screen": "play",
+        "paused": true,
+        "t": null,
+        "playVisible": false
+      },
+      {
+        "i": 10,
+        "raf": 835.6,
+        "observed": 981.8000000119209,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 4.033333333333324,
+        "playVisible": true,
+        "boss": {
+          "id": "frostking",
+          "phase": 2,
+          "hp": 1680
+        },
+        "heroHp": 483,
+        "bt": {
+          "e": 0,
+          "k": "draw",
+          "scale": 0.25,
+          "zoom": 1,
+          "id": "frostking"
+        }
+      },
+      {
+        "i": 11,
+        "raf": 967.9,
+        "observed": 987.6000000238419,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 4.0541666666666565,
+        "playVisible": true,
+        "boss": {
+          "id": "frostking",
+          "phase": 2,
+          "hp": 1680
+        },
+        "heroHp": 483,
+        "bt": {
+          "e": 0.13229999999999995,
+          "k": "draw",
+          "scale": 0.25,
+          "zoom": 1.03847580352,
+          "id": "frostking"
+        }
+      },
+      {
+        "i": 12,
+        "raf": 985.5,
+        "observed": 989.3999999761581,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 4.058333333333323,
+        "playVisible": true,
+        "boss": {
+          "id": "frostking",
+          "phase": 2,
+          "hp": 1680
+        },
+        "heroHp": 483,
+        "bt": {
+          "e": 0.1489666666666666,
+          "k": "draw",
+          "scale": 0.25,
+          "zoom": 1.0467101920655133,
+          "id": "frostking"
+        }
+      },
+      {
+        "i": 13,
+        "raf": 1002.2,
+        "observed": 1334.199999988079,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 4.062499999999989,
+        "playVisible": true,
+        "boss": {
+          "id": "frostking",
+          "phase": 2,
+          "hp": 1680
+        },
+        "heroHp": 483,
+        "bt": {
+          "e": 0.16563333333333327,
+          "k": "draw",
+          "scale": 0.25,
+          "zoom": 1.05518745719023,
+          "id": "frostking"
+        }
+      },
+      {
+        "i": 14,
+        "raf": 3285.5,
+        "observed": 3551.800000011921,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 4.145833333333322,
+        "playVisible": true,
+        "boss": {
+          "id": "frostking",
+          "phase": 2,
+          "hp": 1680
+        },
+        "heroHp": 483,
+        "bt": null
+      },
+      {
+        "i": 15,
+        "raf": 3552.1,
+        "observed": 3554.300000011921,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 4.229166666666655,
+        "playVisible": true,
+        "boss": {
+          "id": "frostking",
+          "phase": 2,
+          "hp": 1680
+        },
+        "heroHp": 483,
+        "bt": null
+      },
+      {
+        "i": 16,
+        "raf": 3568.9,
+        "observed": 3586.300000011921,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 4.245833333333322,
+        "playVisible": true,
+        "boss": {
+          "id": "frostking",
+          "phase": 2,
+          "hp": 1680
+        },
+        "heroHp": 483,
+        "bt": null
+      }
+    ],
+    "events": [
+      {
+        "sample": 10,
+        "raf": 835.6,
+        "eventId": 1,
+        "sim": 4.033333333333324,
+        "type": "phase",
+        "kind": "boss-transition",
+        "actor": "chief/chief",
+        "phase": "2"
+      },
+      {
+        "sample": 14,
+        "raf": 3285.5,
+        "eventId": 2,
+        "sim": 4.062499999999989,
+        "type": "sound",
+        "kind": "oath-phase-impact",
+        "actor": "chief/chief"
+      }
+    ],
+    "done": true,
+    "timeOrigin": 1797950578278.8
+  },
+  "renderer": {
+    "phaser": "4.2.1",
+    "type": 2,
+    "webgl": true,
+    "maxTextureSize": 8192,
+    "maxTextures": 4,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "measurement": {
+    "before": {
+      "i": 9,
+      "raf": 818.8,
+      "observed": 832.8000000119209,
+      "scene": "Title",
+      "screen": "play",
+      "paused": true,
+      "t": null,
+      "playVisible": false
+    },
+    "first": {
+      "i": 10,
+      "raf": 835.6,
+      "observed": 981.8000000119209,
+      "scene": "Dungeon",
+      "screen": "play",
+      "paused": false,
+      "t": 4.033333333333324,
+      "playVisible": true,
+      "boss": {
+        "id": "frostking",
+        "phase": 2,
+        "hp": 1680
+      },
+      "heroHp": 483,
+      "bt": {
+        "e": 0,
+        "k": "draw",
+        "scale": 0.25,
+        "zoom": 1,
+        "id": "frostking"
+      }
+    },
+    "last": {
+      "i": 13,
+      "raf": 1002.2,
+      "observed": 1334.199999988079,
+      "scene": "Dungeon",
+      "screen": "play",
+      "paused": false,
+      "t": 4.062499999999989,
+      "playVisible": true,
+      "boss": {
+        "id": "frostking",
+        "phase": 2,
+        "hp": 1680
+      },
+      "heroHp": 483,
+      "bt": {
+        "e": 0.16563333333333327,
+        "k": "draw",
+        "scale": 0.25,
+        "zoom": 1.05518745719023,
+        "id": "frostking"
+      }
+    },
+    "clear": {
+      "i": 14,
+      "raf": 3285.5,
+      "observed": 3551.800000011921,
+      "scene": "Dungeon",
+      "screen": "play",
+      "paused": false,
+      "t": 4.145833333333322,
+      "playVisible": true,
+      "boss": {
+        "id": "frostking",
+        "phase": 2,
+        "hp": 1680
+      },
+      "heroHp": 483,
+      "bt": null
+    },
+    "firstToFirstClearMs": 2449.9,
+    "sampledDurationBoundsMs": [
+      166.60000000000002,
+      2466.7
+    ],
+    "sampleStages": [
+      "draw"
+    ],
+    "playerHpBounds": [
+      483,
+      483
+    ],
+    "phaseObservations": 4,
+    "rafGapsMs": [
+      132.29999999999995,
+      17.600000000000023,
+      16.700000000000045
+    ],
+    "recordedPulses": 1,
+    "visiblePlayOnly": {
+      "firstActiveRAF": 10,
+      "lastActiveRAF": 13,
+      "firstVisibleClearRAF": 14,
+      "firstVisibleToClearMs": 2449.9,
+      "sampledElapsedAtFirstVisible": 0,
+      "stages": [
+        "draw"
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+
+ RUN  v5.1.2 /Users/yang/misaya_project/Ashen_Oath_2.1_Play
+
+ ✓ tests/v6/m3-contact-smear-audit.test.ts > a physical heavy from the old first-room checkpoint actually hits its enemy: the swept steel is held, not repainted with a new trail during hitstop 30ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > rootwarden: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 34ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > bellsaint: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 12ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > frontier_night07: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 19ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > tidalwidow: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 8ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > frostking: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 8ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > sunbeast: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 13ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > ringless: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 8ms
+ ✓ tests/v6/m3-weapon-smear.test.ts > six real keyboard edges run all six live sword actions; only the launcher and finisher submit a wide, shaded tip arc under numbers and danger 33ms
+ ✓ tests/v6/m3-weapon-smear.test.ts > physical gear acquires the receipt from its own chain length and actual final registered art; spell volleys and fist-only J do not 63ms
+ ✓ tests/v6/m3-weapon-smear.test.ts > a real mouse-heavy release draws without an enemy, quiet mode dims the same ribbons, disabled effects submit nothing 27ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > frontier_night17: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 12ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > frontier_night27: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 14ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > frontier_night37: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 12ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > frontier_night47: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 17ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > frontier_night57: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 26ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > twelve distinct silhouettes and voices at the actual midpoint; shared officer art does not opt in 80ms
+ ✓ tests/v6/m3-weapon-smear.test.ts > interpolates around the live hand, keeps hitstop still, honors the font clearance and does not bridge cancels, facing breaks, or teleports 17ms
+ ✓ tests/v6/m3-weapon-smear.test.ts > accepts the empty center but protects a number fully inside a heavy smear, not only the bright outer lip 8ms
+ ✓ tests/v6/m3-weapon-smear.test.ts > during real heavy/launcher contacts flying numbers stay above, outside the lip and the full painted two-color band 94ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > one real tap held across a long shift; same crowd with no tap never jumps 16ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > real damage entry point: an actual living rank-and-file ally cannot deal damage during the shift, then can after it 8ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · independent return-of-control probes > a held jump and one tap both lift exactly once; released directions do not launch a ghost run 69ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · independent return-of-control probes > rootwarden: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut 4ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · independent return-of-control probes > bellsaint: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut 5ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · independent return-of-control probes > frontier_night07: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut 10ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · independent return-of-control probes > tidalwidow: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut 5ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · independent return-of-control probes > frostking: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut 4ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · independent return-of-control probes > sunbeast: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut 5ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · independent return-of-control probes > ringless: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut 4ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · independent return-of-control probes > frontier_night17: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut 7ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · independent return-of-control probes > frontier_night27: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut 5ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · independent return-of-control probes > frontier_night37: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut 6ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · independent return-of-control probes > frontier_night47: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut 7ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · independent return-of-control probes > frontier_night57: first genuine post-cut strike has a windup; no unearned hit or parry window during the cut 10ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · independent return-of-control probes > the tide-marshal aide’s locked chain resolves during immunity. Keep its footprint, not a false last-warning cue; the later physical hit is real 6ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > same tide marshal, slightly earlier physical follow-up: preserve a real red cue before unlock for the chain that will hit just after it 5ms
+
+ Test Files  3 passed (3)
+      Tests  37 passed (37)
+   Start at  09:23:59
+   Duration  682ms (tests 54%, transform 24%, import 22%)
+

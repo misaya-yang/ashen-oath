@@ -1,0 +1,9 @@
+# M8 per-case trace requirements
+
+The immutable M7 baseline is in [m7-debt-roster.json](m7-debt-roster.json); [m7-debt-owners.tsv](m7-debt-owners.tsv) gives exclusive file ownership, including all mixed files. Preserve every already-green case unless explicitly individually tested and reconciled. Never broaden Vitest exclusions, reduce thresholds, add skip, or silently drop a case. A previous red means **investigate**, not permission to discard.
+
+Each owner records one JSON entry per M7 failed identity in `design/playtest/v6/M8/legacy/<owner>.json` (array). Required keys: `file` (old repo-relative path), `fullName` (old verbatim Vitest fullName), `occurrence` (1-based for duplicate titles), `disposition` (`retained`, `migrated` or `archived`), `reason` (why original failed, product behavior to preserve and what changed), `successors` (array of {`file`, `fullName`, `occurrence`} exact runnable behavior identities). Retained/migrated tests may keep their original identity if their live semantics are asserted. A passing match alone isn't protection: document the positive check and at least the original negative/timing/cost/identity edge, as relevant.
+
+For each genuinely retired item supply also `archivePath` (non-executable archival source), `baselineSourceSHA256` (committed original complete source), `spec` (exact PRD section), `activeContract` (how successor preserves current effect), and link to candidate passing receipts. File-level archive is not appropriate when any green/protected assertions are left there unported. Preserve archived old source verbatim; retain immutable per-case names even when a newer test uses another title. Do not use empty, tautological or suite/file-count checks as a successor. No approval is inferred for unrelated refactors.
+
+Original 5 conditional private-fixture skips are inventoried separately; they are not failures or executable checks. Keep their provenance and fixtures honest.

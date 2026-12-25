@@ -1,0 +1,31 @@
+{
+  "scope": "npm test default; all v2–v6, identical configured discovery, original case name + file + duplicate ordinal. No skips added. Nonzero full-suite status remains visible.",
+  "baselineCommit": "c08c3642f9c70ffae8b731290b7f9570cd2603e3",
+  "command": "npm test -- --maxWorkers=1 --reporter=json",
+  "baselineExit": 1,
+  "candidateExit": 1,
+  "baseline": {
+    "total": 2573,
+    "passed": 1993,
+    "failed": 575,
+    "skipped": 5,
+    "files": 433,
+    "failedFiles": 176
+  },
+  "workingTree": {
+    "total": 2610,
+    "passed": 2030,
+    "failed": 575,
+    "skipped": 5,
+    "files": 440,
+    "failedFiles": 176
+  },
+  "previousPassingRegressions": [],
+  "newlyIntroducedFailingCases": [],
+  "removedCases": [],
+  "newlySkipped": [],
+  "fixedTests": [],
+  "remainingFailedCasesByVersion": {
+    "v2": 575
+  }
+}

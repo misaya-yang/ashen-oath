@@ -1,0 +1,50 @@
+{
+  "context": "isolated EGL pbuffer; no browser, no Phaser scene, no screenshots of gameplay or inference about desktop fps",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+  "shader_sha256": "7ed213cbbe40fbcb5fc3251caa79658b5b0c4ab016a9beb6867b710087ef631d",
+  "shader_linked": true,
+  "egl_version": "1.5",
+  "synthetic": {
+    "exterior_nontransparent_pixels": 604,
+    "width_measured_at_8_of_255_left_right_bottom_top_px": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "opacity_equivalent_rim_width_left_right_px": [
+      1.522,
+      1.526
+    ],
+    "alpha_at_opaque_interior_max": 0,
+    "directional_key_left_vs_fill_right_premultiplied_rgba": [
+      [
+        255,
+        223,
+        146,
+        255
+      ],
+      [
+        126,
+        79,
+        39,
+        173
+      ]
+    ]
+  },
+  "packed_art": {
+    "frame": "actor:hero_sword:idle/0",
+    "atlas_sha256": "2abde6b330ca061845eff8b6b6fee6b3def4d96e8234bbab5fb77fe532f33034",
+    "source_crop": {
+      "x": 1,
+      "y": 1,
+      "w": 209,
+      "h": 330
+    },
+    "original_nontransparent_edge_px": 4855,
+    "flipped_nontransparent_edge_px": 4863,
+    "pixels_changed_by_filling_other_atlas_cells": 0,
+    "mirrored_pixels_changed_by_filling_other_atlas_cells": 0
+  },
+  "gl_error": 0
+}

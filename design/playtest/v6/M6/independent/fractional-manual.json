@@ -1,0 +1,1691 @@
+{
+ "source": {
+  "src/game/combat/ClassFollows.ts": "4f8e89fd31411cc596c3e6df75728ac07dfed3a0981b3357f27bc664ee6f750b",
+  "src/game/combat/CombatSystem.ts": "915bcf9d6f93a1f64398f130349447716ac2824108d5964252e8ada1f417946b",
+  "src/game/combat/bindings.ts": "82669a6b3f655970eb069507c8e2837eb3b144ce0d97473ab3e851e48d7f51cc",
+  "src/data/professions.ts": "13298dbc5a81761230a6feba963a661ab1d3ab486a30eb0a65c421b3b41ae122"
+ },
+ "script": "ec284beca1eddbc94550171f58f74a0bfe8dceadcd5fe2b9d4738989f36c10b5",
+ "manual": [
+  {
+   "job": "swordsman",
+   "button": {
+    "supported": true,
+    "at": 11,
+    "move": "cinder_slash",
+    "manual": [],
+    "firstHit": [
+     19,
+     "cinder_slash",
+     "adversary",
+     53,
+     false
+    ],
+    "hits": [
+     [
+      19,
+      "cinder_slash",
+      "adversary",
+      53,
+      false
+     ]
+    ],
+    "stamina": 96,
+    "mana": 0,
+    "delta": {
+     "stamina": 14,
+     "mana": 0
+    },
+    "cooldown": 3.8,
+    "positions": [
+     445,
+     438.33733,
+     445,
+     445,
+     445
+    ]
+   },
+   "chord": {
+    "supported": true,
+    "at": 11,
+    "move": "cinder_slash",
+    "manual": [
+     "cinder_slash"
+    ],
+    "firstHit": [
+     19,
+     "cinder_slash",
+     "adversary",
+     57,
+     false
+    ],
+    "hits": [
+     [
+      19,
+      "cinder_slash",
+      "adversary",
+      57,
+      false
+     ]
+    ],
+    "stamina": 100.9,
+    "mana": 0,
+    "delta": {
+     "stamina": 9.1,
+     "mana": 0
+    },
+    "cooldown": 3.04,
+    "positions": [
+     445,
+     438.33733,
+     445,
+     445,
+     445
+    ]
+   },
+   "heldWS": {
+    "supported": true,
+    "at": 56,
+    "move": "ground_1",
+    "manual": [],
+    "firstHit": [
+     60,
+     "ground_1",
+     "adversary",
+     23,
+     false
+    ],
+    "hits": [
+     [
+      60,
+      "ground_1",
+      "adversary",
+      23,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     441.66867,
+     418.34933,
+     375.042,
+     428.34333,
+     438.33733
+    ]
+   },
+   "walkOnly": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.66867,
+     418.34933,
+     378.37333,
+     464.988,
+     464.988
+    ]
+   },
+   "offChord": {
+    "supported": true,
+    "at": 11,
+    "move": "ground_1",
+    "manual": [],
+    "firstHit": [
+     15,
+     "ground_1",
+     "adversary",
+     23,
+     false
+    ],
+    "hits": [
+     [
+      15,
+      "ground_1",
+      "adversary",
+      23,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     438.33733,
+     445,
+     445,
+     445
+    ]
+   },
+   "offWalk": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.66867,
+     418.34933,
+     378.37333,
+     464.988,
+     464.988
+    ]
+   },
+   "offLight": {
+    "supported": true,
+    "at": 11,
+    "move": "ground_1",
+    "manual": [],
+    "firstHit": [
+     15,
+     "ground_1",
+     "adversary",
+     23,
+     false
+    ],
+    "hits": [
+     [
+      15,
+      "ground_1",
+      "adversary",
+      23,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     445,
+     445,
+     445,
+     445
+    ]
+   }
+  },
+  {
+   "job": "mage",
+   "button": {
+    "supported": true,
+    "at": 11,
+    "move": "cinder_bolt",
+    "manual": [],
+    "firstHit": [
+     18,
+     "cinder_bolt",
+     "adversary",
+     38,
+     false
+    ],
+    "hits": [
+     [
+      18,
+      "cinder_bolt",
+      "adversary",
+      38,
+      false
+     ],
+     [
+      52,
+      "cinder_bolt",
+      "adversary",
+      3,
+      true
+     ],
+     [
+      83,
+      "cinder_bolt",
+      "adversary",
+      3,
+      true
+     ]
+    ],
+    "stamina": 110,
+    "mana": 90,
+    "delta": {
+     "stamina": 0,
+     "mana": 10
+    },
+    "cooldown": 3,
+    "positions": [
+     445,
+     438.33733,
+     438.33733,
+     438.33733,
+     438.33733
+    ]
+   },
+   "chord": {
+    "supported": true,
+    "at": 11,
+    "move": "cinder_bolt",
+    "manual": [
+     "cinder_bolt"
+    ],
+    "firstHit": [
+     18,
+     "cinder_bolt",
+     "adversary",
+     41,
+     false
+    ],
+    "hits": [
+     [
+      18,
+      "cinder_bolt",
+      "adversary",
+      41,
+      false
+     ],
+     [
+      52,
+      "cinder_bolt",
+      "adversary",
+      3,
+      true
+     ],
+     [
+      83,
+      "cinder_bolt",
+      "adversary",
+      3,
+      true
+     ]
+    ],
+    "stamina": 110,
+    "mana": 93.5,
+    "delta": {
+     "stamina": 0,
+     "mana": 6.5
+    },
+    "cooldown": 2.4,
+    "positions": [
+     445,
+     438.33733,
+     438.33733,
+     438.33733,
+     438.33733
+    ]
+   },
+   "heldWS": {
+    "supported": true,
+    "at": 56,
+    "move": "mage_spark",
+    "manual": [],
+    "firstHit": [
+     62,
+     "mage_spark",
+     "adversary",
+     19,
+     false
+    ],
+    "hits": [
+     [
+      62,
+      "mage_spark",
+      "adversary",
+      19,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 100,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     441.66867,
+     418.34933,
+     375.042,
+     428.34333,
+     438.33733
+    ]
+   },
+   "walkOnly": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.66867,
+     418.34933,
+     378.37333,
+     464.988,
+     464.988
+    ]
+   },
+   "offChord": {
+    "supported": true,
+    "at": 11,
+    "move": "mage_spark",
+    "manual": [],
+    "firstHit": [
+     17,
+     "mage_spark",
+     "adversary",
+     19,
+     false
+    ],
+    "hits": [
+     [
+      17,
+      "mage_spark",
+      "adversary",
+      19,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 100,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     438.33733,
+     438.33733,
+     438.33733,
+     438.33733
+    ]
+   },
+   "offWalk": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.66867,
+     418.34933,
+     378.37333,
+     464.988,
+     464.988
+    ]
+   },
+   "offLight": {
+    "supported": true,
+    "at": 11,
+    "move": "mage_spark",
+    "manual": [],
+    "firstHit": [
+     17,
+     "mage_spark",
+     "adversary",
+     19,
+     false
+    ],
+    "hits": [
+     [
+      17,
+      "mage_spark",
+      "adversary",
+      19,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 100,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     445,
+     445,
+     445,
+     445
+    ]
+   }
+  },
+  {
+   "job": "paladin",
+   "button": {
+    "supported": true,
+    "at": 11,
+    "move": "paladin_rise",
+    "manual": [],
+    "firstHit": [
+     17,
+     "paladin_rise",
+     "adversary",
+     39,
+     false
+    ],
+    "hits": [
+     [
+      17,
+      "paladin_rise",
+      "adversary",
+      39,
+      false
+     ],
+     [
+      31,
+      "paladin_rise",
+      "adversary",
+      10,
+      true
+     ]
+    ],
+    "stamina": 99,
+    "mana": 0,
+    "delta": {
+     "stamina": 11,
+     "mana": 0
+    },
+    "cooldown": 5,
+    "positions": [
+     445,
+     438.33733,
+     445,
+     445,
+     445
+    ]
+   },
+   "chord": {
+    "supported": true,
+    "at": 11,
+    "move": "paladin_rise",
+    "manual": [
+     "paladin_rise"
+    ],
+    "firstHit": [
+     17,
+     "paladin_rise",
+     "adversary",
+     42,
+     false
+    ],
+    "hits": [
+     [
+      17,
+      "paladin_rise",
+      "adversary",
+      42,
+      false
+     ],
+     [
+      31,
+      "paladin_rise",
+      "adversary",
+      10,
+      true
+     ]
+    ],
+    "stamina": 102.85,
+    "mana": 0,
+    "delta": {
+     "stamina": 7.15,
+     "mana": 0
+    },
+    "cooldown": 4,
+    "positions": [
+     445,
+     438.33733,
+     445,
+     445,
+     445
+    ]
+   },
+   "heldWS": {
+    "supported": true,
+    "at": 56,
+    "move": "paladin_normal_1",
+    "manual": [],
+    "firstHit": [
+     60,
+     "paladin_normal_1",
+     "adversary",
+     24,
+     false
+    ],
+    "hits": [
+     [
+      60,
+      "paladin_normal_1",
+      "adversary",
+      24,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     441.66867,
+     418.34933,
+     375.042,
+     428.34333,
+     438.33733
+    ]
+   },
+   "walkOnly": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.66867,
+     418.34933,
+     378.37333,
+     464.988,
+     464.988
+    ]
+   },
+   "offChord": {
+    "supported": true,
+    "at": 11,
+    "move": "paladin_normal_1",
+    "manual": [],
+    "firstHit": [
+     15,
+     "paladin_normal_1",
+     "adversary",
+     24,
+     false
+    ],
+    "hits": [
+     [
+      15,
+      "paladin_normal_1",
+      "adversary",
+      24,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     438.33733,
+     445,
+     445,
+     445
+    ]
+   },
+   "offWalk": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.66867,
+     418.34933,
+     378.37333,
+     464.988,
+     464.988
+    ]
+   },
+   "offLight": {
+    "supported": true,
+    "at": 11,
+    "move": "paladin_normal_1",
+    "manual": [],
+    "firstHit": [
+     15,
+     "paladin_normal_1",
+     "adversary",
+     24,
+     false
+    ],
+    "hits": [
+     [
+      15,
+      "paladin_normal_1",
+      "adversary",
+      24,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     445,
+     445,
+     445,
+     445
+    ]
+   }
+  },
+  {
+   "job": "assassin",
+   "button": {
+    "supported": true,
+    "at": 11,
+    "move": "assassin_rise",
+    "manual": [],
+    "firstHit": [
+     16,
+     "assassin_rise",
+     "adversary",
+     31,
+     false
+    ],
+    "hits": [
+     [
+      16,
+      "assassin_rise",
+      "adversary",
+      31,
+      false
+     ],
+     [
+      33,
+      "assassin_rise",
+      "adversary",
+      8,
+      true
+     ]
+    ],
+    "stamina": 99,
+    "mana": 0,
+    "delta": {
+     "stamina": 11,
+     "mana": 0
+    },
+    "cooldown": 4,
+    "positions": [
+     445,
+     437.27131,
+     445,
+     445,
+     445
+    ]
+   },
+   "chord": {
+    "supported": true,
+    "at": 11,
+    "move": "assassin_rise",
+    "manual": [
+     "assassin_rise"
+    ],
+    "firstHit": [
+     16,
+     "assassin_rise",
+     "adversary",
+     34,
+     false
+    ],
+    "hits": [
+     [
+      16,
+      "assassin_rise",
+      "adversary",
+      34,
+      false
+     ],
+     [
+      33,
+      "assassin_rise",
+      "adversary",
+      8,
+      true
+     ]
+    ],
+    "stamina": 102.85,
+    "mana": 0,
+    "delta": {
+     "stamina": 7.15,
+     "mana": 0
+    },
+    "cooldown": 3.2,
+    "positions": [
+     445,
+     437.27131,
+     445,
+     445,
+     445
+    ]
+   },
+   "heldWS": {
+    "supported": true,
+    "at": 56,
+    "move": "assassin_normal_1",
+    "manual": [],
+    "firstHit": [
+     59,
+     "assassin_normal_1",
+     "adversary",
+     18,
+     false
+    ],
+    "hits": [
+     [
+      59,
+      "assassin_normal_1",
+      "adversary",
+      18,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     441.13565,
+     414.08523,
+     363.84872,
+     425.67827,
+     437.27131
+    ]
+   },
+   "walkOnly": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.13565,
+     414.08523,
+     367.71307,
+     468.18608,
+     468.18608
+    ]
+   },
+   "offChord": {
+    "supported": true,
+    "at": 11,
+    "move": "assassin_normal_1",
+    "manual": [],
+    "firstHit": [
+     14,
+     "assassin_normal_1",
+     "adversary",
+     18,
+     false
+    ],
+    "hits": [
+     [
+      14,
+      "assassin_normal_1",
+      "adversary",
+      18,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     437.27131,
+     437.27131,
+     437.27131,
+     437.27131
+    ]
+   },
+   "offWalk": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.13565,
+     414.08523,
+     367.71307,
+     468.18608,
+     468.18608
+    ]
+   },
+   "offLight": {
+    "supported": true,
+    "at": 11,
+    "move": "assassin_normal_1",
+    "manual": [],
+    "firstHit": [
+     14,
+     "assassin_normal_1",
+     "adversary",
+     18,
+     false
+    ],
+    "hits": [
+     [
+      14,
+      "assassin_normal_1",
+      "adversary",
+      18,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     445,
+     445,
+     445,
+     445
+    ]
+   }
+  },
+  {
+   "job": "guardian",
+   "button": {
+    "supported": true,
+    "at": 11,
+    "move": "guardian_crush",
+    "manual": [],
+    "firstHit": [
+     19,
+     "guardian_crush",
+     "adversary",
+     37,
+     false
+    ],
+    "hits": [
+     [
+      19,
+      "guardian_crush",
+      "adversary",
+      37,
+      false
+     ],
+     [
+      29,
+      "guardian_crush",
+      "adversary",
+      9,
+      true
+     ]
+    ],
+    "stamina": 99,
+    "mana": 0,
+    "delta": {
+     "stamina": 11,
+     "mana": 0
+    },
+    "cooldown": 4,
+    "positions": [
+     445,
+     439.20348,
+     445,
+     445,
+     445
+    ]
+   },
+   "chord": {
+    "supported": true,
+    "at": 11,
+    "move": "guardian_crush",
+    "manual": [
+     "guardian_crush"
+    ],
+    "firstHit": [
+     19,
+     "guardian_crush",
+     "adversary",
+     40,
+     false
+    ],
+    "hits": [
+     [
+      19,
+      "guardian_crush",
+      "adversary",
+      40,
+      false
+     ],
+     [
+      29,
+      "guardian_crush",
+      "adversary",
+      10,
+      true
+     ]
+    ],
+    "stamina": 102.85,
+    "mana": 0,
+    "delta": {
+     "stamina": 7.15,
+     "mana": 0
+    },
+    "cooldown": 3.2,
+    "positions": [
+     445,
+     439.20348,
+     445,
+     445,
+     445
+    ]
+   },
+   "heldWS": {
+    "supported": true,
+    "at": 56,
+    "move": "guardian_normal_1",
+    "manual": [],
+    "firstHit": [
+     61,
+     "guardian_normal_1",
+     "adversary",
+     24,
+     false
+    ],
+    "hits": [
+     [
+      61,
+      "guardian_normal_1",
+      "adversary",
+      24,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     442.10174,
+     421.81392,
+     384.13654,
+     430.5087,
+     439.20348
+    ]
+   },
+   "walkOnly": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     442.10174,
+     421.81392,
+     387.0348,
+     462.38956,
+     462.38956
+    ]
+   },
+   "offChord": {
+    "supported": true,
+    "at": 11,
+    "move": "guardian_normal_1",
+    "manual": [],
+    "firstHit": [
+     16,
+     "guardian_normal_1",
+     "adversary",
+     24,
+     false
+    ],
+    "hits": [
+     [
+      16,
+      "guardian_normal_1",
+      "adversary",
+      24,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     439.20348,
+     439.20348,
+     439.20348,
+     439.20348
+    ]
+   },
+   "offWalk": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     442.10174,
+     421.81392,
+     387.0348,
+     462.38956,
+     462.38956
+    ]
+   },
+   "offLight": {
+    "supported": true,
+    "at": 11,
+    "move": "guardian_normal_1",
+    "manual": [],
+    "firstHit": [
+     16,
+     "guardian_normal_1",
+     "adversary",
+     24,
+     false
+    ],
+    "hits": [
+     [
+      16,
+      "guardian_normal_1",
+      "adversary",
+      24,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     445,
+     445,
+     445,
+     445
+    ]
+   }
+  },
+  {
+   "job": "priest",
+   "button": {
+    "supported": true,
+    "at": 11,
+    "move": "priest_quake",
+    "manual": [],
+    "firstHit": [
+     24,
+     "priest_quake",
+     "adversary",
+     34,
+     false
+    ],
+    "hits": [
+     [
+      24,
+      "priest_quake",
+      "adversary",
+      34,
+      false
+     ]
+    ],
+    "stamina": 99,
+    "mana": 0,
+    "delta": {
+     "stamina": 11,
+     "mana": 0
+    },
+    "cooldown": 5,
+    "positions": [
+     445,
+     438.93697,
+     438.93697,
+     438.93697,
+     438.93697
+    ]
+   },
+   "chord": {
+    "supported": true,
+    "at": 11,
+    "move": "priest_quake",
+    "manual": [
+     "priest_quake"
+    ],
+    "firstHit": [
+     24,
+     "priest_quake",
+     "adversary",
+     37,
+     false
+    ],
+    "hits": [
+     [
+      24,
+      "priest_quake",
+      "adversary",
+      37,
+      false
+     ]
+    ],
+    "stamina": 102.85,
+    "mana": 0,
+    "delta": {
+     "stamina": 7.15,
+     "mana": 0
+    },
+    "cooldown": 4,
+    "positions": [
+     445,
+     438.93697,
+     438.93697,
+     438.93697,
+     438.93697
+    ]
+   },
+   "heldWS": {
+    "supported": true,
+    "at": 56,
+    "move": "priest_normal_1",
+    "manual": [],
+    "firstHit": [
+     62,
+     "priest_normal_1",
+     "adversary",
+     23,
+     false
+    ],
+    "hits": [
+     [
+      62,
+      "priest_normal_1",
+      "adversary",
+      23,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     441.96849,
+     420.74789,
+     381.33822,
+     429.84243,
+     438.93697
+    ]
+   },
+   "walkOnly": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.96849,
+     420.74789,
+     384.36973,
+     463.18908,
+     463.18908
+    ]
+   },
+   "offChord": {
+    "supported": true,
+    "at": 11,
+    "move": "priest_normal_1",
+    "manual": [],
+    "firstHit": [
+     17,
+     "priest_normal_1",
+     "adversary",
+     23,
+     false
+    ],
+    "hits": [
+     [
+      17,
+      "priest_normal_1",
+      "adversary",
+      23,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     438.93697,
+     438.93697,
+     438.93697,
+     438.93697
+    ]
+   },
+   "offWalk": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.96849,
+     420.74789,
+     384.36973,
+     463.18908,
+     463.18908
+    ]
+   },
+   "offLight": {
+    "supported": true,
+    "at": 11,
+    "move": "priest_normal_1",
+    "manual": [],
+    "firstHit": [
+     17,
+     "priest_normal_1",
+     "adversary",
+     23,
+     false
+    ],
+    "hits": [
+     [
+      17,
+      "priest_normal_1",
+      "adversary",
+      23,
+      false
+     ]
+    ],
+    "stamina": 110,
+    "mana": 0,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     445,
+     445,
+     445,
+     445
+    ]
+   }
+  },
+  {
+   "job": "elementalist",
+   "button": {
+    "supported": true,
+    "at": 11,
+    "move": "elementalist_orb",
+    "manual": [],
+    "firstHit": [
+     21,
+     "elementalist_orb",
+     "adversary",
+     36,
+     false
+    ],
+    "hits": [
+     [
+      21,
+      "elementalist_orb",
+      "adversary",
+      36,
+      false
+     ],
+     [
+      34,
+      "elementalist_orb",
+      "adversary",
+      9,
+      true
+     ],
+     [
+      55,
+      "elementalist_orb",
+      "adversary",
+      3,
+      true
+     ],
+     [
+      86,
+      "elementalist_orb",
+      "adversary",
+      3,
+      true
+     ]
+    ],
+    "stamina": 110,
+    "mana": 90,
+    "delta": {
+     "stamina": 0,
+     "mana": 10
+    },
+    "cooldown": 4,
+    "positions": [
+     445,
+     438.13745,
+     438.13745,
+     438.13745,
+     438.13745
+    ]
+   },
+   "chord": {
+    "supported": true,
+    "at": 11,
+    "move": "elementalist_orb",
+    "manual": [
+     "elementalist_orb"
+    ],
+    "firstHit": [
+     21,
+     "elementalist_orb",
+     "adversary",
+     38,
+     false
+    ],
+    "hits": [
+     [
+      21,
+      "elementalist_orb",
+      "adversary",
+      38,
+      false
+     ],
+     [
+      34,
+      "elementalist_orb",
+      "adversary",
+      10,
+      true
+     ],
+     [
+      55,
+      "elementalist_orb",
+      "adversary",
+      3,
+      true
+     ],
+     [
+      86,
+      "elementalist_orb",
+      "adversary",
+      3,
+      true
+     ]
+    ],
+    "stamina": 110,
+    "mana": 93.5,
+    "delta": {
+     "stamina": 0,
+     "mana": 6.5
+    },
+    "cooldown": 3.2,
+    "positions": [
+     445,
+     438.13745,
+     438.13745,
+     438.13745,
+     438.13745
+    ]
+   },
+   "heldWS": {
+    "supported": true,
+    "at": 56,
+    "move": "elementalist_normal_1",
+    "manual": [],
+    "firstHit": [
+     65,
+     "elementalist_normal_1",
+     "adversary",
+     18,
+     false
+    ],
+    "hits": [
+     [
+      65,
+      "elementalist_normal_1",
+      "adversary",
+      18,
+      false
+     ],
+     [
+      99,
+      "elementalist_normal_1",
+      "adversary",
+      3,
+      true
+     ]
+    ],
+    "stamina": 110,
+    "mana": 100,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     441.56873,
+     417.54981,
+     372.94326,
+     427.84363,
+     438.13745
+    ]
+   },
+   "walkOnly": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.56873,
+     417.54981,
+     376.37453,
+     465.58764,
+     465.58764
+    ]
+   },
+   "offChord": {
+    "supported": true,
+    "at": 11,
+    "move": "elementalist_normal_1",
+    "manual": [],
+    "firstHit": [
+     20,
+     "elementalist_normal_1",
+     "adversary",
+     18,
+     false
+    ],
+    "hits": [
+     [
+      20,
+      "elementalist_normal_1",
+      "adversary",
+      18,
+      false
+     ],
+     [
+      54,
+      "elementalist_normal_1",
+      "adversary",
+      3,
+      true
+     ],
+     [
+      85,
+      "elementalist_normal_1",
+      "adversary",
+      3,
+      true
+     ]
+    ],
+    "stamina": 110,
+    "mana": 100,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     438.13745,
+     438.13745,
+     438.13745,
+     438.13745
+    ]
+   },
+   "offWalk": {
+    "supported": true,
+    "at": null,
+    "move": null,
+    "manual": [],
+    "firstHit": null,
+    "hits": [],
+    "delta": null,
+    "cooldown": null,
+    "positions": [
+     441.56873,
+     417.54981,
+     376.37453,
+     465.58764,
+     465.58764
+    ]
+   },
+   "offLight": {
+    "supported": true,
+    "at": 11,
+    "move": "elementalist_normal_1",
+    "manual": [],
+    "firstHit": [
+     20,
+     "elementalist_normal_1",
+     "adversary",
+     18,
+     false
+    ],
+    "hits": [
+     [
+      20,
+      "elementalist_normal_1",
+      "adversary",
+      18,
+      false
+     ],
+     [
+      54,
+      "elementalist_normal_1",
+      "adversary",
+      3,
+      true
+     ],
+     [
+      85,
+      "elementalist_normal_1",
+      "adversary",
+      3,
+      true
+     ]
+    ],
+    "stamina": 110,
+    "mana": 100,
+    "delta": {
+     "stamina": 0,
+     "mana": 0
+    },
+    "cooldown": null,
+    "positions": [
+     445,
+     445,
+     445,
+     445,
+     445
+    ]
+   }
+  }
+ ]
+}

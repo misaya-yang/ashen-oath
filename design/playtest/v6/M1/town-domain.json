@@ -1,0 +1,74 @@
+{
+  "scope": "Domain/Runtime, not a Chromium transition retake",
+  "total": 15,
+  "pass": 15,
+  "fail": 0,
+  "suites": {
+    "tests/v2/ashen-frostwatch-route-handshake.test.ts": [
+      {
+        "case": "mage 真交付冷档：同台追加支线不抢主线，明确选择查看任一地图不出发、不改追踪",
+        "status": "passed"
+      },
+      {
+        "case": "swordsman 真交付冷档：同台追加支线不抢主线，明确选择查看任一地图不出发、不改追踪",
+        "status": "passed"
+      },
+      {
+        "case": "mage 支线先接仍独立可走，重试只重开已选路线，不凭浏览完成主线",
+        "status": "passed"
+      },
+      {
+        "case": "swordsman 支线先接仍独立可走，重试只重开已选路线，不凭浏览完成主线",
+        "status": "passed"
+      },
+      {
+        "case": "mage 支线先接受后才明确接受白骨军径：保留显式追踪和地图确认语义",
+        "status": "passed"
+      },
+      {
+        "case": "swordsman 支线先接受后才明确接受白骨军径：保留显式追踪和地图确认语义",
+        "status": "passed"
+      }
+    ],
+    "tests/v2/ashen-repeat-quest-track.test.ts": [
+      {
+        "case": "练配装回刷不能改掉另一张图的委托追踪 已交首委托的法师用主栏火弹击杀二刷赫尔：掉落照发，回城冷启地图仍选七灯渡桥",
+        "status": "passed"
+      },
+      {
+        "case": "练配装回刷不能改掉另一张图的委托追踪 第一次令已接的主线可交付时，仍追踪新到手的交付目标",
+        "status": "passed"
+      },
+      {
+        "case": "练配装回刷不能改掉另一张图的委托追踪 主线已可交付但选择留着以后交，再刷一次也不盖掉手动追踪",
+        "status": "passed"
+      }
+    ],
+    "tests/v2/ashen-world-map-handoff-atomic.test.ts": [
+      {
+        "case": "舆图的页面可先渲染，出发/驿路/返回只可在场景挂接后消费 first enterDungeon 未挂接不误写且晚一帧可执行一次",
+        "status": "passed"
+      },
+      {
+        "case": "舆图的页面可先渲染，出发/驿路/返回只可在场景挂接后消费 mage travel 未挂接不误写且晚一帧可执行一次",
+        "status": "passed"
+      },
+      {
+        "case": "舆图的页面可先渲染，出发/驿路/返回只可在场景挂接后消费 late travel 未挂接不误写且晚一帧可执行一次",
+        "status": "passed"
+      },
+      {
+        "case": "舆图的页面可先渲染，出发/驿路/返回只可在场景挂接后消费 mage closeMap 未挂接不误写且晚一帧可执行一次",
+        "status": "passed"
+      },
+      {
+        "case": "舆图的页面可先渲染，出发/驿路/返回只可在场景挂接后消费 late closeMap 未挂接不误写且晚一帧可执行一次",
+        "status": "passed"
+      },
+      {
+        "case": "舆图的页面可先渲染，出发/驿路/返回只可在场景挂接后消费 过期地图事件在 Town 或非 map 屏不改存档、不改画面，合法热键关闭仍可走 closeMap",
+        "status": "passed"
+      }
+    ]
+  }
+}

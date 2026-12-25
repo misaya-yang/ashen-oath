@@ -1,0 +1,382 @@
+{
+  "fixtureVersion": "M5 bd32e1d",
+  "sourceBundle": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+  "rows": [
+    {
+      "role": "swordsman",
+      "origin": "origins/swordsman.json",
+      "sha": "8e3505fa517d5379b786fe7f644ee8ded9db3fcdd30e79c0d9e750f450d4b84b",
+      "sourceAction": "Official title quick-vault / Campaign.newVaultGame, unmodified as written, then ordinary continue/cold read",
+      "seed": 3111278296,
+      "entry": "vault-1",
+      "site": "gloam-vault",
+      "setup": {
+        "def": "swordsman",
+        "stats": {
+          "maxHp": 220,
+          "maxStamina": 110,
+          "maxMana": 0,
+          "attack": 25,
+          "defense": 0,
+          "speed": 263,
+          "staminaRegen": 48,
+          "manaRegen": 0,
+          "poise": 1,
+          "critChance": 0,
+          "critDamage": 0,
+          "cdr": 0,
+          "elemDamage": 0
+        },
+        "skills": [
+          "cinder_slash",
+          "sky_break",
+          "ashen_step",
+          "swordsman_adv_1",
+          null,
+          "reed_wave",
+          "swordsman_adv_2",
+          "aux_coal_hook",
+          "swordsman_signature",
+          "swordsman_free"
+        ],
+        "learned": {
+          "cinder_slash": 1,
+          "sky_break": 1,
+          "ashen_step": 1,
+          "reed_wave": 1,
+          "swordsman_adv_1": 1,
+          "swordsman_adv_2": 1
+        },
+        "bank": null
+      }
+    },
+    {
+      "role": "mage",
+      "origin": "origins/mage.json",
+      "sha": "66fb99f1dbf6611b34c0396cbd4ab3a60ecdd5311408f90ed40b8db0228b6213",
+      "sourceAction": "Official title quick-vault / Campaign.newVaultGame, unmodified as written, then ordinary continue/cold read",
+      "seed": 3111278296,
+      "entry": "vault-1",
+      "site": "gloam-vault",
+      "setup": {
+        "def": "mage",
+        "stats": {
+          "maxHp": 220,
+          "maxStamina": 110,
+          "maxMana": 100,
+          "attack": 25,
+          "defense": 0,
+          "speed": 263,
+          "staminaRegen": 48,
+          "manaRegen": 11.5,
+          "poise": 1,
+          "critChance": 0,
+          "critDamage": 0,
+          "cdr": 0,
+          "elemDamage": 0
+        },
+        "skills": [
+          "mage_adv_1",
+          "rime_bolt",
+          "mage_adv_2",
+          "rime_step",
+          null,
+          "cinder_bolt",
+          "spark_chain",
+          "aux_brazier_fan",
+          "mage_signature",
+          "mage_free"
+        ],
+        "learned": {
+          "cinder_bolt": 1,
+          "rime_bolt": 1,
+          "spark_chain": 1,
+          "rime_step": 1,
+          "mage_adv_1": 1,
+          "mage_adv_2": 1
+        },
+        "bank": null
+      }
+    },
+    {
+      "role": "paladin",
+      "origin": "origins/paladin.json",
+      "sha": "1212e5a74e8b280997fd1e2d89f7fc39316942d85d63fdc271c1ab9ea6b3ca35",
+      "sourceAction": "Official title quick-vault / Campaign.newVaultGame, unmodified as written, then ordinary continue/cold read",
+      "seed": 3111278296,
+      "entry": "vault-1",
+      "site": "gloam-vault",
+      "setup": {
+        "def": "paladin",
+        "stats": {
+          "maxHp": 238,
+          "maxStamina": 110,
+          "maxMana": 0,
+          "attack": 25.25,
+          "defense": 0.050000000000000044,
+          "speed": 263,
+          "staminaRegen": 48,
+          "manaRegen": 0,
+          "poise": 1,
+          "critChance": 0,
+          "critDamage": 0,
+          "cdr": 0,
+          "elemDamage": 0
+        },
+        "skills": [
+          "paladin_rise",
+          "paladin_flame",
+          "paladin_adv_2",
+          "paladin_adv_1",
+          "paladin_awakening",
+          "paladin_vortex",
+          "paladin_charge",
+          "paladin_fall",
+          "paladin_signature",
+          "paladin_free"
+        ],
+        "learned": {
+          "cinder_slash": 1,
+          "sky_break": 1,
+          "ashen_step": 1,
+          "reed_wave": 1,
+          "paladin_rise": 1,
+          "paladin_flame": 1,
+          "paladin_vortex": 1,
+          "paladin_charge": 1,
+          "paladin_fall": 1,
+          "paladin_cross": 1,
+          "paladin_blessing": 1,
+          "paladin_awakening": 1,
+          "paladin_adv_1": 1,
+          "paladin_adv_2": 1
+        },
+        "bank": null
+      }
+    },
+    {
+      "role": "assassin",
+      "origin": "origins/assassin.json",
+      "sha": "442825b4808668daba3a01aca599b3d7e98d24c648541eeee894152cfe4bc7af",
+      "sourceAction": "Official title quick-vault / Campaign.newVaultGame, unmodified as written, then ordinary continue/cold read",
+      "seed": 3111278296,
+      "entry": "vault-1",
+      "site": "gloam-vault",
+      "setup": {
+        "def": "assassin",
+        "stats": {
+          "maxHp": 189,
+          "maxStamina": 110,
+          "maxMana": 0,
+          "attack": 24.5,
+          "defense": 0,
+          "speed": 305.08,
+          "staminaRegen": 48,
+          "manaRegen": 0,
+          "poise": 1,
+          "critChance": 0,
+          "critDamage": 0,
+          "cdr": 0,
+          "elemDamage": 0
+        },
+        "skills": [
+          "assassin_rise",
+          "assassin_backstab",
+          "assassin_adv_2",
+          "assassin_adv_1",
+          "assassin_awakening",
+          "assassin_lotus",
+          "assassin_decoy",
+          "assassin_flurry",
+          "assassin_signature",
+          "assassin_free"
+        ],
+        "learned": {
+          "cinder_slash": 1,
+          "sky_break": 1,
+          "ashen_step": 1,
+          "reed_wave": 1,
+          "assassin_rise": 1,
+          "assassin_backstab": 1,
+          "assassin_lotus": 1,
+          "assassin_decoy": 1,
+          "assassin_flurry": 1,
+          "assassin_fan": 1,
+          "assassin_cross": 1,
+          "assassin_awakening": 1,
+          "assassin_adv_1": 1,
+          "assassin_adv_2": 1
+        },
+        "bank": null
+      }
+    },
+    {
+      "role": "guardian",
+      "origin": "origins/guardian.json",
+      "sha": "13c0811a59e333d3b481f0a8feb1df5324f57960a4bf763710848e16cb2d2494",
+      "sourceAction": "Official title quick-vault / Campaign.newVaultGame, unmodified as written, then ordinary continue/cold read",
+      "seed": 3111278296,
+      "entry": "vault-1",
+      "site": "gloam-vault",
+      "setup": {
+        "def": "guardian",
+        "stats": {
+          "maxHp": 279,
+          "maxStamina": 110,
+          "maxMana": 0,
+          "attack": 24.75,
+          "defense": 0.22999999999999998,
+          "speed": 228.81,
+          "staminaRegen": 48,
+          "manaRegen": 0,
+          "poise": 1,
+          "critChance": 0,
+          "critDamage": 0,
+          "cdr": 0,
+          "elemDamage": 0
+        },
+        "skills": [
+          "guardian_crush",
+          "guardian_wall",
+          "guardian_adv_2",
+          "guardian_adv_1",
+          "guardian_awakening",
+          "guardian_ram",
+          "guardian_fault",
+          "guardian_reflect",
+          "guardian_signature",
+          "guardian_free"
+        ],
+        "learned": {
+          "cinder_slash": 1,
+          "sky_break": 1,
+          "ashen_step": 1,
+          "reed_wave": 1,
+          "guardian_crush": 1,
+          "guardian_wall": 1,
+          "guardian_ram": 1,
+          "guardian_fault": 1,
+          "guardian_reflect": 1,
+          "guardian_boomerang": 1,
+          "guardian_drop": 1,
+          "guardian_awakening": 1,
+          "guardian_adv_1": 1,
+          "guardian_adv_2": 1
+        },
+        "bank": null
+      }
+    },
+    {
+      "role": "priest",
+      "origin": "origins/priest.json",
+      "sha": "9ae2af1af9b2912edc4d2645523a814047dffcde52c54fd0db3ffab2624d14f9",
+      "sourceAction": "Official title quick-vault / Campaign.newVaultGame, unmodified as written, then ordinary continue/cold read",
+      "seed": 3111278296,
+      "entry": "vault-1",
+      "site": "gloam-vault",
+      "setup": {
+        "def": "priest",
+        "stats": {
+          "maxHp": 262,
+          "maxStamina": 110,
+          "maxMana": 0,
+          "attack": 23.5,
+          "defense": 0.07999999999999996,
+          "speed": 239.33,
+          "staminaRegen": 48,
+          "manaRegen": 0,
+          "poise": 1,
+          "critChance": 0,
+          "critDamage": 0,
+          "cdr": 0,
+          "elemDamage": 0
+        },
+        "skills": [
+          "priest_quake",
+          "priest_hook",
+          "priest_adv_2",
+          "priest_adv_1",
+          "priest_awakening",
+          "priest_shoulder",
+          "priest_banner",
+          "priest_meteor",
+          "priest_signature",
+          "priest_free"
+        ],
+        "learned": {
+          "cinder_slash": 1,
+          "sky_break": 1,
+          "ashen_step": 1,
+          "reed_wave": 1,
+          "priest_quake": 1,
+          "priest_hook": 1,
+          "priest_shoulder": 1,
+          "priest_banner": 1,
+          "priest_meteor": 1,
+          "priest_rage": 1,
+          "priest_spin": 1,
+          "priest_awakening": 1,
+          "priest_adv_1": 1,
+          "priest_adv_2": 1
+        },
+        "bank": null
+      }
+    },
+    {
+      "role": "elementalist",
+      "origin": "origins/elementalist.json",
+      "sha": "85ab79f72d9f9d97f7fbea012f5d741f4ce40429570e547459b02b7955d81ffa",
+      "sourceAction": "Official title quick-vault / Campaign.newVaultGame, unmodified as written, then ordinary continue/cold read",
+      "seed": 3111278296,
+      "entry": "vault-1",
+      "site": "gloam-vault",
+      "setup": {
+        "def": "elementalist",
+        "stats": {
+          "maxHp": 202,
+          "maxStamina": 110,
+          "maxMana": 100,
+          "attack": 25,
+          "defense": 0.040000000000000036,
+          "speed": 270.89,
+          "staminaRegen": 48,
+          "manaRegen": 11.5,
+          "poise": 1,
+          "critChance": 0,
+          "critDamage": 0,
+          "cdr": 0,
+          "elemDamage": 0
+        },
+        "skills": [
+          "elementalist_orb",
+          "elementalist_spike",
+          "elementalist_adv_2",
+          "elementalist_adv_1",
+          "elementalist_awakening",
+          "elementalist_thunder",
+          "elementalist_well",
+          "elementalist_meteor",
+          "elementalist_signature",
+          "elementalist_free"
+        ],
+        "learned": {
+          "cinder_bolt": 1,
+          "rime_bolt": 1,
+          "spark_chain": 1,
+          "rime_step": 1,
+          "elementalist_orb": 1,
+          "elementalist_spike": 1,
+          "elementalist_thunder": 1,
+          "elementalist_well": 1,
+          "elementalist_meteor": 1,
+          "elementalist_lance": 1,
+          "elementalist_blink": 1,
+          "elementalist_awakening": 1,
+          "elementalist_adv_1": 1,
+          "elementalist_adv_2": 1
+        },
+        "bank": null
+      }
+    }
+  ]
+}

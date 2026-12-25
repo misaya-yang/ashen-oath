@@ -1,0 +1,106 @@
+.hud .vault-draft{position:absolute;top:129px;left:50%;width:842px;transform:translateX(-50%);pointer-events:auto;text-shadow:0 1px 5px #000}
+.draft-heading{display:flex;align-items:center;justify-content:center;gap:14px;color:#f4dcac;margin:0 auto 7px;background:linear-gradient(90deg,transparent,#0c111cd9 33%,#0c111cd9 67%,transparent);height:34px}
+.draft-heading b{font:19px Ashen,serif;letter-spacing:4px}
+.draft-heading span{font-size:13px;color:#ccc0aa}
+.draft-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.draft-choices button{position:relative;display:flex;gap:6px;align-items:center;min-height:100px;text-align:left;padding:10px 14px 10px 2px;color:var(--hue);border:1px solid #a98b5e;border-radius:1px;background:radial-gradient(ellipse at left,color-mix(in srgb,var(--hue) 15%,transparent),transparent 68%),linear-gradient(115deg,#161822fa,#090e17fa);box-shadow:0 7px 17px #06061280,inset 0 0 0 3px #0b0c0e,inset 0 0 0 4px #8d73454a}
+.draft-choices button:is(:hover,:focus-visible){transform:translateY(-3px);border-color:var(--hue);box-shadow:0 0 16px color-mix(in srgb,var(--hue) 35%,transparent),inset 0 0 24px #89685238}
+.draft-choices i,.vault-boons i{display:block;flex:none;background:url('/assets/vault/crescendo.webp') no-repeat;background-size:400% 300%;width:77px;height:77px}
+.draft-choices span{display:block;flex:1;line-height:1.15}
+.draft-choices b{font:21px Ashen,serif;letter-spacing:3px}
+.draft-choices em{font:12px Ashen,serif;color:#d3be99;margin-left:9px}
+.draft-choices small{display:block;margin-top:5px;font-size:13px;line-height:1.55;color:#e5dfd2}
+.draft-choices kbd{float:right;color:#efdbac}
+.hud .vault-boons{position:absolute;right:21px;top:124px;display:flex;gap:8px;pointer-events:auto}
+.vault-boons span{display:flex;align-items:center;gap:3px;font:13px Ashen,serif;color:#ffeaca;text-shadow:0 1px 4px #000;background:linear-gradient(90deg,#080b10a6,transparent);padding-right:4px}
+.vault-boons i{width:29px;height:29px}
+.title-screen .title-actions #quickVault{height:63px;flex-direction:column;align-items:center;display:flex;gap:3px;position:relative}
+.title-actions #quickVault b{font:600 21px Ashen,serif;letter-spacing:4px}
+.title-actions #quickVault small{font:12px Ashen,serif;letter-spacing:2px}
+.title-screen .title-actions #quickVault::after,.title-screen .title-actions #quickVault::before{top:27px}
+.title-screen .title-copy .title-story{margin-bottom:22px}
+.title-screen .title-copy .title-footer{margin-top:20px}
+.path-select .quick-vault-actions{display:flex;justify-content:flex-end;gap:12px}
+.title-screen .title-actions #quickVault small{color:#493014;max-width:none;white-space:nowrap}
+.ui-root .hud:has(.vault-draft) .combo-counter{top:315px}
+.ui-root .hud:has(.vault-draft) .blood-moon-hud{top:17px}
+.ui-root .hud:has(.vault-draft) .encounter-hud{display:none}
+/* Both vertical insets would stretch this receipt over the three choices.
+   Override the regular HUD toast; keep the receipt below the draft. */
+.ui-root:has(.hud .vault-draft) > .toast[role="status"]:not(.toast-menu){
+ top:auto;bottom:144px;left:50%;height:auto;width:max-content;max-width:460px;
+ padding:6px 17px;font:14px/1.45 Ashen,serif;
+}
+.hud .vault-draft{top:151px;z-index:6;width:824px}
+.vault-draft .draft-choices button{border-color:color-mix(in srgb,var(--hue) 65%,#897765)}
+.ui-root:has(.vault-draft) .vault-boons{top:117px}
+.hud .endless-edict{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:max-content;max-width:498px;display:grid;align-items:center;text-align:center;gap:2px;padding:5px 12px;color:#f3ead7;background:linear-gradient(90deg,#18151be8,#171b23eb);border-left:2px solid #d9ad60;pointer-events:none;font:13px/1.4 Ashen,serif;white-space:normal;text-shadow:0 1px 3px #000}
+.endless-edict strong{color:#f4c77b;white-space:nowrap;letter-spacing:2px;font-size:16px}
+.endless-edict strong small{font:11px/1.4 sans-serif;letter-spacing:0;color:#ddd1ba}
+.ui-root .hud:has(.endless-edict) .encounter-hud{display:none}
+.endless-edict[data-endless-edict="watch"],.endless-edict[data-endless-edict="hold"]{border-left-color:#92d4d8}
+.endless-edict[data-endless-edict="missed"]{border-left-color:#89939c}
+.vault-boons .edict-gift{border-bottom:1px solid #c3aa6b;color:#fff1c2}
+.vault-boons .edict-gift small{font:10px/1 sans-serif;color:#e1ccb1}
+
+.ui-root .hud:has(.vault-draft) .endless-edict{top:99px}
+
+/* The upper row is the blessing itself. Its partner and actual trigger stay
+   together so that selecting an unpaired blessing remains a deliberate choice. */
+.hud .vault-draft .draft-choices button{display:grid;grid-template-columns:72px 1fr;grid-template-rows:86px auto;padding:5px 10px 8px 4px;gap:3px}
+.vault-draft .draft-choices button>i{width:70px;height:70px}
+.pair-recipe{grid-column:1/-1;display:flex;align-items:center;gap:7px;color:var(--spirit);padding:7px 0 0 4px;border-top:1px solid #baa16947}
+.draft-choices .pair-recipe i,.vault-boons .pair-mark i{background-repeat:no-repeat;background-size:300% 200%;width:56px;height:56px}
+.pair-recipe strong{font:600 15px Ashen,serif}
+.draft-choices .pair-recipe small{margin-top:3px;line-height:1.4;font-size:12px;color:#d5d2cf}
+.hud .draft-choices [data-resonance]{box-shadow:inset 0 0 0 2px #18140b,inset 0 0 0 3px #dcbb72,0 0 20px #e3b35135;border-color:#f1d592}
+.draft-choices [data-resonance] .pair-recipe{background:linear-gradient(90deg,transparent,#eac16e21,transparent)}
+.vault-boons .pair-mark{display:inline-flex;align-items:center;gap:2px;border-bottom:1px solid currentColor;font:600 15px Ashen,serif}
+.vault-boons .pair-mark i{width:34px;height:34px}
+.ui-root .hud:has(.vault-draft) .combo-counter{top:394px}
+.book-reserves,.book-reserves span{display:flex;align-items:center;gap:9px}
+.book-reserves{flex-wrap:wrap;padding:7px 0;column-gap:18px;color:#e2d3b9;font-size:13px}
+.book-reserves .skill-icon{width:25px;height:25px}
+.book-reserves kbd,.book-reserves strong{color:#a2eada}
+
+/* V7-M3 Red-Cost vs Gold-Reward 3-Choose-1 Cursed Bargain Altar */
+.hud .cursed-bargain{top:138px;width:856px;max-width:calc(100% - 28px);z-index:8}
+.cursed-bargain .bargain-heading{justify-content:space-between;padding:0 14px;height:40px;border-bottom:1px solid #a855f766;background:linear-gradient(90deg,#1a0a18eb,#12101af5 50%,#1a140aeb)}
+.cursed-bargain .bargain-heading b{color:#e9d5ff;letter-spacing:4px}
+.cursed-bargain .bargain-heading span{color:#d8c4a6;font-size:13px}
+.bargain-leave{min-height:32px;padding:4px 12px;border:1px solid #9c8663;border-radius:2px;background:#19161ee6;color:#e5d6bd;font:13px Ashen,serif;cursor:pointer}
+.bargain-leave:is(:hover,:focus-visible){border-color:#f3d28e;color:#fff5db;background:#261f29}
+.bargain-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bargain-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:12px 13px;text-align:left;border:1px solid #9b5169;border-radius:2px;background:linear-gradient(155deg,#1d0d16fa 0%,#121019fa 52%,#1c150bfa 100%);box-shadow:0 8px 20px #05050da6,inset 0 0 0 2px #0c0a10,inset 0 0 0 3px #c084fc29;color:#f5ebd6;cursor:pointer;transition:transform 120ms ease,border-color 120ms ease,box-shadow 120ms ease}
+.bargain-card:is(:hover,:focus-visible){transform:translateY(-3px);border-color:#f5c86b;box-shadow:0 0 18px #ef444440,0 0 22px #fbbf2433,inset 0 0 0 2px #0c0a10}
+.bargain-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bargain-card-top b{font:600 19px Ashen,serif;letter-spacing:2px;color:#fae8ff}
+.bargain-card-top kbd{padding:1px 6px;border:1px solid #b59867;border-radius:2px;color:#fde68a;font-size:12px;background:#14121b}
+.bargain-split{display:grid;grid-template-columns:1fr;gap:7px}
+.bargain-cost,.bargain-reward{padding:7px 9px;border-radius:2px;line-height:1.4}
+.bargain-cost{border-left:3px solid #ef4444;background:linear-gradient(90deg,#3d0c16cc,#1d0c1488)}
+.bargain-cost em{display:block;font:600 11px Ashen,serif;letter-spacing:1.5px;color:#fca5a5;font-style:normal}
+.bargain-cost span{display:block;margin-top:2px;font-size:13px;color:#fee2e2}
+.bargain-reward{border-left:3px solid #f59e0b;background:linear-gradient(90deg,#3a2809cc,#1a140a88)}
+.bargain-reward em{display:block;font:600 11px Ashen,serif;letter-spacing:1.5px;color:#fcd34d;font-style:normal}
+.bargain-reward span{display:block;margin-top:2px;font-size:13px;color:#fef3c7}
+.bargain-flavor{margin:2px 0 0;font-size:12px;line-height:1.4;color:#bfb29c;font-style:italic}
+.bargain-reopen-wrap{position:absolute;top:140px;left:50%;transform:translateX(-50%);pointer-events:auto;z-index:8}
+.bargain-reopen-btn{min-height:40px;padding:6px 16px;border:1px solid #c084fc;background:#1a0f22eb;color:#f3e8ff;font:14px Ashen,serif;cursor:pointer}
+
+/* Portrait / touch native Portal layout: single-thumb reachable */
+.touch-bargain[data-open]{border-color:#c084fc;background:linear-gradient(155deg,#1d0e19f7,#0f111af7)}
+.touch-bargain .bargain-header strong{color:#f3e8ff}
+.touch-bargain .bargain-header p{color:#d8c3a5}
+.touch-bargain .bargain-choices{grid-template-columns:1fr;gap:8px}
+.touch-bargain .bargain-card{padding:9px 10px;min-height:44px}
+.touch-bargain .bargain-card:is(:hover,:focus-visible){transform:none}
+.touch-bargain .bargain-split{grid-template-columns:1fr 1fr;gap:6px}
+.touch-bargain .bargain-cost,.touch-bargain .bargain-reward{padding:6px 7px}
+.touch-bargain .bargain-cost span,.touch-bargain .bargain-reward span{font-size:12px}
+.touch-bargain .bargain-footer{margin-top:8px;display:flex;justify-content:stretch}
+.touch-bargain .bargain-leave{width:100%;min-height:44px;font-size:14px;border-color:#b89c72;background:#1c1721}
+.touch-bargain-return{border-color:#c084fc;color:#f3e8ff;background:#1f1229eb}
+@media(prefers-reduced-motion:reduce){
+ .bargain-card{transition:none}
+}

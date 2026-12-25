@@ -1,0 +1,13 @@
+
+> ashen-oath@3.0.0-rc.1 test
+> vitest run --maxWorkers=1 tests/v2/journey-input.test.ts tests/v5/frost-clasp.test.ts
+
+
+ RUN  v5.1.2 /Users/yang/misaya_project/Ashen_Oath_2.1_Play
+
+
+ Test Files  2 passed (2)
+      Tests  7 passed (7)
+   Start at  10:47:28
+   Duration  3.21s (tests 93%, import 4%, transform 3%)
+

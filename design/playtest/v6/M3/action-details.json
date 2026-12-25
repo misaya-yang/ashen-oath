@@ -1,0 +1,132 @@
+[
+  {
+    "label": "Dodge: residue window",
+    "leg": "PRE",
+    "cropOnOriginal": [
+      204,
+      263,
+      576,
+      489
+    ],
+    "source": "baseline-frames-motion-dodge-plus-6.png",
+    "sourceSHA": "1dc033b64d3974826f1d5a144ba9e6ee32197a4e98f4a8600dabaa8e2d4ef59d",
+    "t": 0.39999999999999997
+  },
+  {
+    "label": "Dodge: residue window",
+    "leg": "M3",
+    "cropOnOriginal": [
+      204,
+      263,
+      576,
+      489
+    ],
+    "source": "candidate-frames-motion-dodge-plus-6.png",
+    "sourceSHA": "0ca9229fa8fea7c5e4189ab737dc33ee80190ab3b990eb3f2d71419a26edeaef",
+    "t": 0.41666666666666663
+  },
+  {
+    "label": "Contact: after one sampled frame",
+    "leg": "PRE",
+    "cropOnOriginal": [
+      367,
+      298,
+      739,
+      524
+    ],
+    "source": "baseline-frames-motion-hit-plus-one.png",
+    "sourceSHA": "f16fd01da04447ad96c6ae3689cf16bf6cf84cedd4f525de437b710e372b0dc6",
+    "t": 1.0833333333333344
+  },
+  {
+    "label": "Contact: after one sampled frame",
+    "leg": "M3",
+    "cropOnOriginal": [
+      367,
+      298,
+      739,
+      524
+    ],
+    "source": "candidate-frames-motion-hit-plus-one.png",
+    "sourceSHA": "b4cec9bc74de1050b0a73f2e4df43c22afc4cc514b27c56af70e36493121a5b5",
+    "t": 1.100000000000001
+  },
+  {
+    "label": "Sword: fourth active cut",
+    "leg": "PRE",
+    "cropOnOriginal": [
+      189,
+      229,
+      561,
+      455
+    ],
+    "source": "baseline-frames-blade-smear-ground_4-2.png",
+    "sourceSHA": "a5f7b6b4237200f93123d222c970d9fcab197f62d16ccbbebdf304ca74937cef",
+    "t": 1.5166666666666662
+  },
+  {
+    "label": "Sword: fourth active cut",
+    "leg": "M3",
+    "cropOnOriginal": [
+      189,
+      229,
+      561,
+      455
+    ],
+    "source": "candidate-frames-blade-smear-ground_4-2.png",
+    "sourceSHA": "8577c4866e069be5b4f0c2650aeb04dba1cc71a513ce7ce7225b804defbbc093",
+    "t": 1.5333333333333328
+  },
+  {
+    "label": "Airborne: lift",
+    "leg": "PRE",
+    "cropOnOriginal": [
+      34,
+      208,
+      406,
+      434
+    ],
+    "source": "baseline-frames-dive-jump-plus-2.png",
+    "sourceSHA": "57848d94ecef030ad0d108d72a4dc2dc09fabdc758050367373ef27e4ed5e1d9",
+    "t": 1.7999999999999985
+  },
+  {
+    "label": "Airborne: lift",
+    "leg": "M3",
+    "cropOnOriginal": [
+      34,
+      208,
+      406,
+      434
+    ],
+    "source": "candidate-frames-dive-jump-plus-2.png",
+    "sourceSHA": "cd7d4de66e47f858a95c9ce49231356fe867d276e60adce119095de7b519d1a8",
+    "t": 1.7999999999999985
+  },
+  {
+    "label": "Grave plunge: landing",
+    "leg": "PRE",
+    "cropOnOriginal": [
+      34,
+      224,
+      406,
+      450
+    ],
+    "source": "baseline-frames-dive-heavy-landing-plus-2.png",
+    "sourceSHA": "fe444530d7e36d90a6207fddf4e754ccadcc5e481bcc2d06f92ade4156ebce34",
+    "t": 2.4333333333333296
+  },
+  {
+    "label": "Grave plunge: landing",
+    "leg": "M3",
+    "cropOnOriginal": [
+      34,
+      224,
+      406,
+      450
+    ],
+    "source": "candidate-frames-dive-heavy-landing-plus-2.png",
+    "sourceSHA": "f89c3b9f0e4410edf7949796352c3787d341fb29ad0b716a4db36c3306983145",
+    "t": 2.416666666666663
+  }
+]

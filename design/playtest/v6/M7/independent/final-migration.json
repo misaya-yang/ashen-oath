@@ -1,0 +1,1459 @@
+{
+ "source": {
+  "src/domain/progression.ts": "563bd5de46fe222d537a9cde507aea54d5305c0a610dc7993c19e2dfdff5f8c5",
+  "src/domain/gear.ts": "f99bc4575dc80de6894752938d0c0236671a6898a04215b7bececc2de3387225",
+  "src/domain/Campaign.ts": "a473c8b3be833748f1e12751094d6da223b4c5710a99bc4189bd20c0a090c4fc",
+  "src/save/migrate.ts": "4567d48915b66e39a3aa976fb5fb38acbc4452d9cfcfa7912dfeda01eca2e974"
+ },
+ "script": "e75f806ba1288eb2c0b3c4ecf565cf7352cfcc9e11a692bbc087a6049b2f84a5",
+ "profiles": {
+  "paid-swordsman": {
+   "coldWrites": 0,
+   "wanted": [
+    "bell_blade",
+    "bell_rod",
+    "camp_clasp",
+    "dawn_greatsword",
+    "ebb_mesh",
+    "empty_crown",
+    "foundry_coat",
+    "moon_pendant",
+    "southbound_ribbon",
+    "sunlight_coat",
+    "tide_astrolabe",
+    "tongue_wrap"
+   ],
+   "legend": [
+    [
+     "camp_clasp",
+     "story:camp_clasp",
+     "charm",
+     "hearth",
+     "ember_chain"
+    ],
+    [
+     "tongue_wrap",
+     "story:tongue_wrap",
+     "charm",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "ebb_mesh",
+     "story:ebb_mesh",
+     "coat",
+     "astral",
+     "frost_echo"
+    ],
+    [
+     "southbound_ribbon",
+     "story:southbound_ribbon",
+     "charm",
+     "gale",
+     "shadow_step"
+    ],
+    [
+     "foundry_coat",
+     "story:foundry_coat",
+     "coat",
+     "breaker",
+     "titan_grip"
+    ],
+    [
+     "empty_crown",
+     "story:empty_crown",
+     "charm",
+     "breaker",
+     "executioner_seal"
+    ],
+    [
+     "bell_blade",
+     "story:bell_blade",
+     "weapon",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "dawn_greatsword",
+     "story:dawn_greatsword",
+     "weapon",
+     "breaker",
+     "dawn_draw"
+    ],
+    [
+     "bell_rod",
+     "story:bell_rod",
+     "weapon",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "tide_astrolabe",
+     "story:tide_astrolabe",
+     "weapon",
+     "astral",
+     "frost_echo"
+    ],
+    [
+     "sunlight_coat",
+     "story:sunlight_coat",
+     "coat",
+     "hearth",
+     "ember_chain"
+    ],
+    [
+     "moon_pendant",
+     "story:moon_pendant",
+     "charm",
+     "astral",
+     "frost_echo"
+    ]
+   ],
+   "statsDelta": {
+    "maxHp": 0,
+    "maxStamina": 0,
+    "maxMana": 0,
+    "attack": 0,
+    "defense": 0,
+    "speed": 0,
+    "staminaRegen": 0,
+    "manaRegen": 0,
+    "poise": 0,
+    "critChance": 0,
+    "critDamage": 0,
+    "cdr": 0,
+    "elemDamage": 0
+   },
+   "sameItemIds": 6,
+   "equippedNow": {
+    "weapon": "[\"run-7\",\"chief/chief\"]",
+    "charm": "[\"run-9\",\"chief/chief\"]",
+    "coat": "[\"run-10\",\"chief/chief\"]",
+    "boots": "[\"run-11\",\"chief/chief\"]",
+    "greaves": "[\"run-12\",\"chief/chief\"]"
+   },
+   "afterClassChange": {
+    "sword": {
+     "maxHp": 955,
+     "maxStamina": 166,
+     "maxMana": 0,
+     "attack": 193.952,
+     "defense": 0.331,
+     "speed": 295.08599999999996,
+     "staminaRegen": 50.112,
+     "manaRegen": 0,
+     "poise": 1.5828,
+     "critChance": 0.07,
+     "critDamage": 0.253,
+     "cdr": 0.226,
+     "elemDamage": 0.26
+    },
+    "mage": {
+     "maxHp": 955,
+     "maxStamina": 166,
+     "maxMana": 189,
+     "attack": 193.952,
+     "defense": 0.331,
+     "speed": 295.08599999999996,
+     "staminaRegen": 50.112,
+     "manaRegen": 17.526,
+     "poise": 1.5828,
+     "critChance": 0.07,
+     "critDamage": 0.253,
+     "cdr": 0.226,
+     "elemDamage": 0.26
+    },
+    "sameBack": true
+   }
+  },
+  "paid-mage": {
+   "coldWrites": 0,
+   "wanted": [
+    "bell_blade",
+    "bell_rod",
+    "camp_clasp",
+    "dawn_greatsword",
+    "ebb_mesh",
+    "empty_crown",
+    "foundry_coat",
+    "moon_pendant",
+    "southbound_ribbon",
+    "sunlight_coat",
+    "tide_astrolabe",
+    "tongue_wrap"
+   ],
+   "legend": [
+    [
+     "camp_clasp",
+     "story:camp_clasp",
+     "charm",
+     "hearth",
+     "ember_chain"
+    ],
+    [
+     "tongue_wrap",
+     "story:tongue_wrap",
+     "charm",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "ebb_mesh",
+     "story:ebb_mesh",
+     "coat",
+     "astral",
+     "frost_echo"
+    ],
+    [
+     "southbound_ribbon",
+     "story:southbound_ribbon",
+     "charm",
+     "gale",
+     "shadow_step"
+    ],
+    [
+     "foundry_coat",
+     "story:foundry_coat",
+     "coat",
+     "breaker",
+     "titan_grip"
+    ],
+    [
+     "empty_crown",
+     "story:empty_crown",
+     "charm",
+     "breaker",
+     "executioner_seal"
+    ],
+    [
+     "bell_blade",
+     "story:bell_blade",
+     "weapon",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "dawn_greatsword",
+     "story:dawn_greatsword",
+     "weapon",
+     "breaker",
+     "dawn_draw"
+    ],
+    [
+     "bell_rod",
+     "story:bell_rod",
+     "weapon",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "tide_astrolabe",
+     "story:tide_astrolabe",
+     "weapon",
+     "astral",
+     "frost_echo"
+    ],
+    [
+     "sunlight_coat",
+     "story:sunlight_coat",
+     "coat",
+     "hearth",
+     "ember_chain"
+    ],
+    [
+     "moon_pendant",
+     "story:moon_pendant",
+     "charm",
+     "astral",
+     "frost_echo"
+    ]
+   ],
+   "statsDelta": {
+    "maxHp": 0,
+    "maxStamina": 0,
+    "maxMana": 0,
+    "attack": 0,
+    "defense": 0,
+    "speed": 0,
+    "staminaRegen": 0,
+    "manaRegen": 0,
+    "poise": 0,
+    "critChance": 0,
+    "critDamage": 0,
+    "cdr": 0,
+    "elemDamage": 0
+   },
+   "sameItemIds": 6,
+   "equippedNow": {
+    "weapon": "[\"run-7\",\"chief/chief\"]",
+    "charm": "[\"run-9\",\"chief/chief\"]",
+    "coat": "[\"run-10\",\"chief/chief\"]",
+    "boots": "[\"run-11\",\"chief/chief\"]",
+    "greaves": "[\"run-12\",\"chief/chief\"]"
+   },
+   "afterClassChange": {
+    "sword": {
+     "maxHp": 955,
+     "maxStamina": 166,
+     "maxMana": 0,
+     "attack": 193.952,
+     "defense": 0.331,
+     "speed": 295.08599999999996,
+     "staminaRegen": 50.112,
+     "manaRegen": 0,
+     "poise": 1.5828,
+     "critChance": 0.07,
+     "critDamage": 0.253,
+     "cdr": 0.226,
+     "elemDamage": 0.26
+    },
+    "mage": {
+     "maxHp": 955,
+     "maxStamina": 166,
+     "maxMana": 189,
+     "attack": 193.952,
+     "defense": 0.331,
+     "speed": 295.08599999999996,
+     "staminaRegen": 50.112,
+     "manaRegen": 17.526,
+     "poise": 1.5828,
+     "critChance": 0.07,
+     "critDamage": 0.253,
+     "cdr": 0.226,
+     "elemDamage": 0.26
+    },
+    "sameBack": true
+   }
+  },
+  "paid-paladin": {
+   "coldWrites": 0,
+   "wanted": [
+    "bell_blade",
+    "bell_rod",
+    "camp_clasp",
+    "dawn_greatsword",
+    "ebb_mesh",
+    "empty_crown",
+    "foundry_coat",
+    "moon_pendant",
+    "southbound_ribbon",
+    "sunlight_coat",
+    "tide_astrolabe",
+    "tongue_wrap"
+   ],
+   "legend": [
+    [
+     "camp_clasp",
+     "story:camp_clasp",
+     "charm",
+     "hearth",
+     "ember_chain"
+    ],
+    [
+     "tongue_wrap",
+     "story:tongue_wrap",
+     "charm",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "ebb_mesh",
+     "story:ebb_mesh",
+     "coat",
+     "astral",
+     "frost_echo"
+    ],
+    [
+     "southbound_ribbon",
+     "story:southbound_ribbon",
+     "charm",
+     "gale",
+     "shadow_step"
+    ],
+    [
+     "foundry_coat",
+     "story:foundry_coat",
+     "coat",
+     "breaker",
+     "titan_grip"
+    ],
+    [
+     "empty_crown",
+     "story:empty_crown",
+     "charm",
+     "breaker",
+     "executioner_seal"
+    ],
+    [
+     "bell_blade",
+     "story:bell_blade",
+     "weapon",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "dawn_greatsword",
+     "story:dawn_greatsword",
+     "weapon",
+     "breaker",
+     "dawn_draw"
+    ],
+    [
+     "bell_rod",
+     "story:bell_rod",
+     "weapon",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "tide_astrolabe",
+     "story:tide_astrolabe",
+     "weapon",
+     "astral",
+     "frost_echo"
+    ],
+    [
+     "sunlight_coat",
+     "story:sunlight_coat",
+     "coat",
+     "hearth",
+     "ember_chain"
+    ],
+    [
+     "moon_pendant",
+     "story:moon_pendant",
+     "charm",
+     "astral",
+     "frost_echo"
+    ]
+   ],
+   "statsDelta": {
+    "maxHp": 0,
+    "maxStamina": 0,
+    "maxMana": 0,
+    "attack": 0,
+    "defense": 0,
+    "speed": 0,
+    "staminaRegen": 0,
+    "manaRegen": 0,
+    "poise": 0,
+    "critChance": 0,
+    "critDamage": 0,
+    "cdr": 0,
+    "elemDamage": 0
+   },
+   "sameItemIds": 6,
+   "equippedNow": {
+    "weapon": "[\"run-7\",\"chief/chief\"]",
+    "charm": "[\"run-9\",\"chief/chief\"]",
+    "coat": "[\"run-10\",\"chief/chief\"]",
+    "boots": "[\"run-11\",\"chief/chief\"]",
+    "greaves": "[\"run-12\",\"chief/chief\"]"
+   },
+   "afterClassChange": {
+    "sword": {
+     "maxHp": 955,
+     "maxStamina": 166,
+     "maxMana": 0,
+     "attack": 193.952,
+     "defense": 0.331,
+     "speed": 295.08599999999996,
+     "staminaRegen": 50.112,
+     "manaRegen": 0,
+     "poise": 1.5828,
+     "critChance": 0.07,
+     "critDamage": 0.253,
+     "cdr": 0.226,
+     "elemDamage": 0.26
+    },
+    "mage": {
+     "maxHp": 955,
+     "maxStamina": 166,
+     "maxMana": 189,
+     "attack": 193.952,
+     "defense": 0.331,
+     "speed": 295.08599999999996,
+     "staminaRegen": 50.112,
+     "manaRegen": 17.526,
+     "poise": 1.5828,
+     "critChance": 0.07,
+     "critDamage": 0.253,
+     "cdr": 0.226,
+     "elemDamage": 0.26
+    },
+    "sameBack": true
+   }
+  },
+  "paid-assassin": {
+   "coldWrites": 0,
+   "wanted": [
+    "bell_blade",
+    "bell_rod",
+    "camp_clasp",
+    "dawn_greatsword",
+    "ebb_mesh",
+    "empty_crown",
+    "foundry_coat",
+    "moon_pendant",
+    "southbound_ribbon",
+    "sunlight_coat",
+    "tide_astrolabe",
+    "tongue_wrap"
+   ],
+   "legend": [
+    [
+     "camp_clasp",
+     "story:camp_clasp",
+     "charm",
+     "hearth",
+     "ember_chain"
+    ],
+    [
+     "tongue_wrap",
+     "story:tongue_wrap",
+     "charm",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "ebb_mesh",
+     "story:ebb_mesh",
+     "coat",
+     "astral",
+     "frost_echo"
+    ],
+    [
+     "southbound_ribbon",
+     "story:southbound_ribbon",
+     "charm",
+     "gale",
+     "shadow_step"
+    ],
+    [
+     "foundry_coat",
+     "story:foundry_coat",
+     "coat",
+     "breaker",
+     "titan_grip"
+    ],
+    [
+     "empty_crown",
+     "story:empty_crown",
+     "charm",
+     "breaker",
+     "executioner_seal"
+    ],
+    [
+     "bell_blade",
+     "story:bell_blade",
+     "weapon",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "dawn_greatsword",
+     "story:dawn_greatsword",
+     "weapon",
+     "breaker",
+     "dawn_draw"
+    ],
+    [
+     "bell_rod",
+     "story:bell_rod",
+     "weapon",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "tide_astrolabe",
+     "story:tide_astrolabe",
+     "weapon",
+     "astral",
+     "frost_echo"
+    ],
+    [
+     "sunlight_coat",
+     "story:sunlight_coat",
+     "coat",
+     "hearth",
+     "ember_chain"
+    ],
+    [
+     "moon_pendant",
+     "story:moon_pendant",
+     "charm",
+     "astral",
+     "frost_echo"
+    ]
+   ],
+   "statsDelta": {
+    "maxHp": 0,
+    "maxStamina": 0,
+    "maxMana": 0,
+    "attack": 0,
+    "defense": 0,
+    "speed": 0,
+    "staminaRegen": 0,
+    "manaRegen": 0,
+    "poise": 0,
+    "critChance": 0,
+    "critDamage": 0,
+    "cdr": 0,
+    "elemDamage": 0
+   },
+   "sameItemIds": 6,
+   "equippedNow": {
+    "weapon": "[\"run-7\",\"chief/chief\"]",
+    "charm": "[\"run-9\",\"chief/chief\"]",
+    "coat": "[\"run-10\",\"chief/chief\"]",
+    "boots": "[\"run-11\",\"chief/chief\"]",
+    "greaves": "[\"run-12\",\"chief/chief\"]"
+   },
+   "afterClassChange": {
+    "sword": {
+     "maxHp": 955,
+     "maxStamina": 166,
+     "maxMana": 0,
+     "attack": 193.952,
+     "defense": 0.331,
+     "speed": 295.08599999999996,
+     "staminaRegen": 50.112,
+     "manaRegen": 0,
+     "poise": 1.5828,
+     "critChance": 0.07,
+     "critDamage": 0.253,
+     "cdr": 0.226,
+     "elemDamage": 0.26
+    },
+    "mage": {
+     "maxHp": 955,
+     "maxStamina": 166,
+     "maxMana": 189,
+     "attack": 193.952,
+     "defense": 0.331,
+     "speed": 295.08599999999996,
+     "staminaRegen": 50.112,
+     "manaRegen": 17.526,
+     "poise": 1.5828,
+     "critChance": 0.07,
+     "critDamage": 0.253,
+     "cdr": 0.226,
+     "elemDamage": 0.26
+    },
+    "sameBack": true
+   }
+  },
+  "paid-guardian": {
+   "coldWrites": 0,
+   "wanted": [
+    "bell_blade",
+    "bell_rod",
+    "camp_clasp",
+    "dawn_greatsword",
+    "ebb_mesh",
+    "empty_crown",
+    "foundry_coat",
+    "moon_pendant",
+    "southbound_ribbon",
+    "sunlight_coat",
+    "tide_astrolabe",
+    "tongue_wrap"
+   ],
+   "legend": [
+    [
+     "camp_clasp",
+     "story:camp_clasp",
+     "charm",
+     "hearth",
+     "ember_chain"
+    ],
+    [
+     "tongue_wrap",
+     "story:tongue_wrap",
+     "charm",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "ebb_mesh",
+     "story:ebb_mesh",
+     "coat",
+     "astral",
+     "frost_echo"
+    ],
+    [
+     "southbound_ribbon",
+     "story:southbound_ribbon",
+     "charm",
+     "gale",
+     "shadow_step"
+    ],
+    [
+     "foundry_coat",
+     "story:foundry_coat",
+     "coat",
+     "breaker",
+     "titan_grip"
+    ],
+    [
+     "empty_crown",
+     "story:empty_crown",
+     "charm",
+     "breaker",
+     "executioner_seal"
+    ],
+    [
+     "bell_blade",
+     "story:bell_blade",
+     "weapon",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "dawn_greatsword",
+     "story:dawn_greatsword",
+     "weapon",
+     "breaker",
+     "dawn_draw"
+    ],
+    [
+     "bell_rod",
+     "story:bell_rod",
+     "weapon",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "tide_astrolabe",
+     "story:tide_astrolabe",
+     "weapon",
+     "astral",
+     "frost_echo"
+    ],
+    [
+     "sunlight_coat",
+     "story:sunlight_coat",
+     "coat",
+     "hearth",
+     "ember_chain"
+    ],
+    [
+     "moon_pendant",
+     "story:moon_pendant",
+     "charm",
+     "astral",
+     "frost_echo"
+    ]
+   ],
+   "statsDelta": {
+    "maxHp": 0,
+    "maxStamina": 0,
+    "maxMana": 0,
+    "attack": 0,
+    "defense": 0,
+    "speed": 0,
+    "staminaRegen": 0,
+    "manaRegen": 0,
+    "poise": 0,
+    "critChance": 0,
+    "critDamage": 0,
+    "cdr": 0,
+    "elemDamage": 0
+   },
+   "sameItemIds": 6,
+   "equippedNow": {
+    "weapon": "[\"run-7\",\"chief/chief\"]",
+    "charm": "[\"run-9\",\"chief/chief\"]",
+    "coat": "[\"run-10\",\"chief/chief\"]",
+    "boots": "[\"run-11\",\"chief/chief\"]",
+    "greaves": "[\"run-12\",\"chief/chief\"]"
+   },
+   "afterClassChange": {
+    "sword": {
+     "maxHp": 955,
+     "maxStamina": 166,
+     "maxMana": 0,
+     "attack": 193.952,
+     "defense": 0.331,
+     "speed": 295.08599999999996,
+     "staminaRegen": 50.112,
+     "manaRegen": 0,
+     "poise": 1.5828,
+     "critChance": 0.07,
+     "critDamage": 0.253,
+     "cdr": 0.226,
+     "elemDamage": 0.26
+    },
+    "mage": {
+     "maxHp": 955,
+     "maxStamina": 166,
+     "maxMana": 189,
+     "attack": 193.952,
+     "defense": 0.331,
+     "speed": 295.08599999999996,
+     "staminaRegen": 50.112,
+     "manaRegen": 17.526,
+     "poise": 1.5828,
+     "critChance": 0.07,
+     "critDamage": 0.253,
+     "cdr": 0.226,
+     "elemDamage": 0.26
+    },
+    "sameBack": true
+   }
+  },
+  "paid-priest": {
+   "coldWrites": 0,
+   "wanted": [
+    "bell_blade",
+    "bell_rod",
+    "camp_clasp",
+    "dawn_greatsword",
+    "ebb_mesh",
+    "empty_crown",
+    "foundry_coat",
+    "moon_pendant",
+    "southbound_ribbon",
+    "sunlight_coat",
+    "tide_astrolabe",
+    "tongue_wrap"
+   ],
+   "legend": [
+    [
+     "camp_clasp",
+     "story:camp_clasp",
+     "charm",
+     "hearth",
+     "ember_chain"
+    ],
+    [
+     "tongue_wrap",
+     "story:tongue_wrap",
+     "charm",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "ebb_mesh",
+     "story:ebb_mesh",
+     "coat",
+     "astral",
+     "frost_echo"
+    ],
+    [
+     "southbound_ribbon",
+     "story:southbound_ribbon",
+     "charm",
+     "gale",
+     "shadow_step"
+    ],
+    [
+     "foundry_coat",
+     "story:foundry_coat",
+     "coat",
+     "breaker",
+     "titan_grip"
+    ],
+    [
+     "empty_crown",
+     "story:empty_crown",
+     "charm",
+     "breaker",
+     "executioner_seal"
+    ],
+    [
+     "bell_blade",
+     "story:bell_blade",
+     "weapon",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "dawn_greatsword",
+     "story:dawn_greatsword",
+     "weapon",
+     "breaker",
+     "dawn_draw"
+    ],
+    [
+     "bell_rod",
+     "story:bell_rod",
+     "weapon",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "tide_astrolabe",
+     "story:tide_astrolabe",
+     "weapon",
+     "astral",
+     "frost_echo"
+    ],
+    [
+     "sunlight_coat",
+     "story:sunlight_coat",
+     "coat",
+     "hearth",
+     "ember_chain"
+    ],
+    [
+     "moon_pendant",
+     "story:moon_pendant",
+     "charm",
+     "astral",
+     "frost_echo"
+    ]
+   ],
+   "statsDelta": {
+    "maxHp": 0,
+    "maxStamina": 0,
+    "maxMana": 0,
+    "attack": 0,
+    "defense": 0,
+    "speed": 0,
+    "staminaRegen": 0,
+    "manaRegen": 0,
+    "poise": 0,
+    "critChance": 0,
+    "critDamage": 0,
+    "cdr": 0,
+    "elemDamage": 0
+   },
+   "sameItemIds": 6,
+   "equippedNow": {
+    "weapon": "[\"run-7\",\"chief/chief\"]",
+    "charm": "[\"run-9\",\"chief/chief\"]",
+    "coat": "[\"run-10\",\"chief/chief\"]",
+    "boots": "[\"run-11\",\"chief/chief\"]",
+    "greaves": "[\"run-12\",\"chief/chief\"]"
+   },
+   "afterClassChange": {
+    "sword": {
+     "maxHp": 955,
+     "maxStamina": 166,
+     "maxMana": 0,
+     "attack": 193.952,
+     "defense": 0.331,
+     "speed": 295.08599999999996,
+     "staminaRegen": 50.112,
+     "manaRegen": 0,
+     "poise": 1.5828,
+     "critChance": 0.07,
+     "critDamage": 0.253,
+     "cdr": 0.226,
+     "elemDamage": 0.26
+    },
+    "mage": {
+     "maxHp": 955,
+     "maxStamina": 166,
+     "maxMana": 189,
+     "attack": 193.952,
+     "defense": 0.331,
+     "speed": 295.08599999999996,
+     "staminaRegen": 50.112,
+     "manaRegen": 17.526,
+     "poise": 1.5828,
+     "critChance": 0.07,
+     "critDamage": 0.253,
+     "cdr": 0.226,
+     "elemDamage": 0.26
+    },
+    "sameBack": true
+   }
+  },
+  "paid-elementalist": {
+   "coldWrites": 0,
+   "wanted": [
+    "bell_blade",
+    "bell_rod",
+    "camp_clasp",
+    "dawn_greatsword",
+    "ebb_mesh",
+    "empty_crown",
+    "foundry_coat",
+    "moon_pendant",
+    "southbound_ribbon",
+    "sunlight_coat",
+    "tide_astrolabe",
+    "tongue_wrap"
+   ],
+   "legend": [
+    [
+     "camp_clasp",
+     "story:camp_clasp",
+     "charm",
+     "hearth",
+     "ember_chain"
+    ],
+    [
+     "tongue_wrap",
+     "story:tongue_wrap",
+     "charm",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "ebb_mesh",
+     "story:ebb_mesh",
+     "coat",
+     "astral",
+     "frost_echo"
+    ],
+    [
+     "southbound_ribbon",
+     "story:southbound_ribbon",
+     "charm",
+     "gale",
+     "shadow_step"
+    ],
+    [
+     "foundry_coat",
+     "story:foundry_coat",
+     "coat",
+     "breaker",
+     "titan_grip"
+    ],
+    [
+     "empty_crown",
+     "story:empty_crown",
+     "charm",
+     "breaker",
+     "executioner_seal"
+    ],
+    [
+     "bell_blade",
+     "story:bell_blade",
+     "weapon",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "dawn_greatsword",
+     "story:dawn_greatsword",
+     "weapon",
+     "breaker",
+     "dawn_draw"
+    ],
+    [
+     "bell_rod",
+     "story:bell_rod",
+     "weapon",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "tide_astrolabe",
+     "story:tide_astrolabe",
+     "weapon",
+     "astral",
+     "frost_echo"
+    ],
+    [
+     "sunlight_coat",
+     "story:sunlight_coat",
+     "coat",
+     "hearth",
+     "ember_chain"
+    ],
+    [
+     "moon_pendant",
+     "story:moon_pendant",
+     "charm",
+     "astral",
+     "frost_echo"
+    ]
+   ],
+   "statsDelta": {
+    "maxHp": 0,
+    "maxStamina": 0,
+    "maxMana": 0,
+    "attack": 0,
+    "defense": 0,
+    "speed": 0,
+    "staminaRegen": 0,
+    "manaRegen": 0,
+    "poise": 0,
+    "critChance": 0,
+    "critDamage": 0,
+    "cdr": 0,
+    "elemDamage": 0
+   },
+   "sameItemIds": 6,
+   "equippedNow": {
+    "weapon": "[\"run-7\",\"chief/chief\"]",
+    "charm": "[\"run-9\",\"chief/chief\"]",
+    "coat": "[\"run-10\",\"chief/chief\"]",
+    "boots": "[\"run-11\",\"chief/chief\"]",
+    "greaves": "[\"run-12\",\"chief/chief\"]"
+   },
+   "afterClassChange": {
+    "sword": {
+     "maxHp": 955,
+     "maxStamina": 166,
+     "maxMana": 0,
+     "attack": 193.952,
+     "defense": 0.331,
+     "speed": 295.08599999999996,
+     "staminaRegen": 50.112,
+     "manaRegen": 0,
+     "poise": 1.5828,
+     "critChance": 0.07,
+     "critDamage": 0.253,
+     "cdr": 0.226,
+     "elemDamage": 0.26
+    },
+    "mage": {
+     "maxHp": 955,
+     "maxStamina": 166,
+     "maxMana": 189,
+     "attack": 193.952,
+     "defense": 0.331,
+     "speed": 295.08599999999996,
+     "staminaRegen": 50.112,
+     "manaRegen": 17.526,
+     "poise": 1.5828,
+     "critChance": 0.07,
+     "critDamage": 0.253,
+     "cdr": 0.226,
+     "elemDamage": 0.26
+    },
+    "sameBack": true
+   }
+  },
+  "crafted-mail": {
+   "coldWrites": 0,
+   "wanted": [
+    "camp_clasp",
+    "ebb_mesh",
+    "hinge_mail",
+    "lamp_wick",
+    "salt_scarf",
+    "tongue_wrap",
+    "witness_clasp"
+   ],
+   "legend": [
+    [
+     "camp_clasp",
+     "story:camp_clasp",
+     "charm",
+     "hearth",
+     "ember_chain"
+    ],
+    [
+     "lamp_wick",
+     "story:lamp_wick",
+     "charm",
+     "hearth",
+     "ember_chain"
+    ],
+    [
+     "tongue_wrap",
+     "story:tongue_wrap",
+     "charm",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "witness_clasp",
+     "story:witness_clasp",
+     "charm",
+     "reliquary",
+     "executioner_seal"
+    ],
+    [
+     "ebb_mesh",
+     "story:ebb_mesh",
+     "coat",
+     "astral",
+     "frost_echo"
+    ],
+    [
+     "salt_scarf",
+     "story:salt_scarf",
+     "charm",
+     "astral",
+     "frost_echo"
+    ],
+    [
+     "hinge_mail",
+     "story:hinge_mail",
+     "coat",
+     "vigil",
+     "bell_verdict"
+    ]
+   ],
+   "statsDelta": {
+    "maxHp": 0,
+    "maxStamina": 0,
+    "maxMana": 0,
+    "attack": 0,
+    "defense": 0,
+    "speed": 0,
+    "staminaRegen": 0,
+    "manaRegen": 0,
+    "poise": 0,
+    "critChance": 0,
+    "critDamage": 0,
+    "cdr": 0,
+    "elemDamage": 0
+   },
+   "sameItemIds": 0
+  },
+  "capacity-80-plus-20": {
+   "coldWrites": 0,
+   "wanted": [
+    "bell_blade",
+    "bell_rod",
+    "camp_clasp",
+    "dawn_greatsword",
+    "ebb_mesh",
+    "empty_crown",
+    "foundry_coat",
+    "moon_pendant",
+    "southbound_ribbon",
+    "sunlight_coat",
+    "tide_astrolabe",
+    "tongue_wrap"
+   ],
+   "legend": [
+    [
+     "camp_clasp",
+     "story:camp_clasp",
+     "charm",
+     "hearth",
+     "ember_chain"
+    ],
+    [
+     "tongue_wrap",
+     "story:tongue_wrap",
+     "charm",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "ebb_mesh",
+     "story:ebb_mesh",
+     "coat",
+     "astral",
+     "frost_echo"
+    ],
+    [
+     "southbound_ribbon",
+     "story:southbound_ribbon",
+     "charm",
+     "gale",
+     "shadow_step"
+    ],
+    [
+     "foundry_coat",
+     "story:foundry_coat",
+     "coat",
+     "breaker",
+     "titan_grip"
+    ],
+    [
+     "empty_crown",
+     "story:empty_crown",
+     "charm",
+     "breaker",
+     "executioner_seal"
+    ],
+    [
+     "bell_blade",
+     "story:bell_blade",
+     "weapon",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "dawn_greatsword",
+     "story:dawn_greatsword",
+     "weapon",
+     "breaker",
+     "dawn_draw"
+    ],
+    [
+     "bell_rod",
+     "story:bell_rod",
+     "weapon",
+     "vigil",
+     "bell_verdict"
+    ],
+    [
+     "tide_astrolabe",
+     "story:tide_astrolabe",
+     "weapon",
+     "astral",
+     "frost_echo"
+    ],
+    [
+     "sunlight_coat",
+     "story:sunlight_coat",
+     "coat",
+     "hearth",
+     "ember_chain"
+    ],
+    [
+     "moon_pendant",
+     "story:moon_pendant",
+     "charm",
+     "astral",
+     "frost_echo"
+    ]
+   ],
+   "statsDelta": {
+    "maxHp": 0,
+    "maxStamina": 0,
+    "maxMana": 0,
+    "attack": 0,
+    "defense": 0,
+    "speed": 0,
+    "staminaRegen": 0,
+    "manaRegen": 0,
+    "poise": 0,
+    "critChance": 0,
+    "critDamage": 0,
+    "cdr": 0,
+    "elemDamage": 0
+   },
+   "sameItemIds": 100,
+   "equippedNow": {
+    "weapon": "[\"run-7\",\"chief/chief\"]",
+    "charm": "[\"run-9\",\"chief/chief\"]",
+    "coat": "[\"run-10\",\"chief/chief\"]",
+    "boots": "[\"run-11\",\"chief/chief\"]",
+    "greaves": "[\"run-12\",\"chief/chief\"]"
+   }
+  }
+ },
+ "failures": [],
+ "sameOriginMerge": {
+  "first": {
+   "mergedItems": 6,
+   "mergedRunes": 26812,
+   "mergedSeals": 6,
+   "mergedMaterials": 52,
+   "mergedBest": false,
+   "pending": false
+  },
+  "second": {
+   "mergedItems": 0,
+   "mergedRunes": 0,
+   "mergedSeals": 0,
+   "mergedMaterials": 0,
+   "mergedBest": false,
+   "pending": false
+  },
+  "duplicates": [],
+  "untouchedVault": true,
+  "stable": true,
+  "mainStoryCount": 12,
+  "rawSourceHash": "b5387cbe0ea5902f77837ba00141f2d4a71ae5b93543691776a74ebb2359a8ba"
+ },
+ "sourceOnlyLegend": {
+  "originHas": false,
+  "first": {
+   "mergedItems": 4,
+   "mergedRunes": 11741,
+   "mergedSeals": 0,
+   "mergedMaterials": 0,
+   "mergedBest": false,
+   "pending": false
+  },
+  "mainHas": true,
+  "rawVaultPreserved": true
+ },
+ "upgradedVault": {
+  "before": 0,
+  "source": 2,
+  "after": 2,
+  "retainedMainRoll": true,
+  "privateSourceUnchanged": true,
+  "physicalImports": 6,
+  "first": {
+   "mergedItems": 6,
+   "mergedRunes": 26812,
+   "mergedSeals": 6,
+   "mergedMaterials": 43,
+   "mergedBest": false,
+   "pending": false
+  },
+  "second": {
+   "mergedItems": 0,
+   "mergedRunes": 0,
+   "mergedSeals": 0,
+   "mergedMaterials": 0,
+   "mergedBest": false,
+   "pending": false
+  }
+ },
+ "unequip": {
+  "weapon": {
+   "old": "[\"run-7\",\"chief/chief\"]",
+   "signed": "story:dawn_greatsword",
+   "stat": "attack",
+   "combined": 192.01248,
+   "withoutOldFlat": 165.528,
+   "stripped": 150.145875,
+   "signedOnly": 174.169215,
+   "restored": 192.01248
+  },
+  "coat": {
+   "old": "[\"run-10\",\"chief/chief\"]",
+   "signed": "story:sunlight_coat",
+   "stat": "maxHp",
+   "combined": 1192,
+   "withoutOldFlat": 1102,
+   "stripped": 1063,
+   "signedOnly": 1152,
+   "restored": 1192
+  },
+  "charm": {
+   "old": "[\"run-9\",\"chief/chief\"]",
+   "signed": "story:moon_pendant",
+   "stat": "maxHp",
+   "combined": 1192,
+   "withoutOldFlat": 1130,
+   "stripped": 1273,
+   "signedOnly": 1343,
+   "restored": 1192
+  }
+ },
+ "legacyV1": {
+  "wroteV2": [
+   "ashen_oath_v2"
+  ],
+  "unchangedV1": true,
+  "runes": 2300,
+  "gear": [
+   "camp_clasp",
+   "tongue_wrap",
+   "ebb_mesh",
+   "southbound_ribbon",
+   "foundry_coat",
+   "empty_crown",
+   "bell_blade",
+   "dawn_greatsword",
+   "bell_rod",
+   "tide_astrolabe",
+   "sunlight_coat",
+   "moon_pendant"
+  ],
+  "weapon": "测潮星盘",
+  "stats": {
+   "maxHp": 971,
+   "maxStamina": 160,
+   "maxMana": 174,
+   "attack": 149.5,
+   "defense": 0.16,
+   "speed": 263,
+   "staminaRegen": 48,
+   "manaRegen": 11.5,
+   "poise": 1.2,
+   "critChance": 0,
+   "critDamage": 0,
+   "cdr": 0,
+   "elemDamage": 0.1
+  }
+ }
+}

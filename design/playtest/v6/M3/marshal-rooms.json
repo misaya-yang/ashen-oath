@@ -1,0 +1,110 @@
+{
+  "scope": "All six real army rank-7 seats; lower clear receipts were constructed via Campaign ledger, not played on screen. Boss health is not set here.",
+  "rows": [
+    {
+      "file": "seed-rooms/frontier_night07.json",
+      "sha256": "5da339b4ed7b878efb578264cd709c7d3665c54059f546c461e37f528d04009e",
+      "boss": "frontier_night07",
+      "room": "chief",
+      "from": "tests/v2/fixtures/cxrp-mage-native-ending.raw.json",
+      "sourceSha": "dc3abeafa1df6342fbab294748c3e3ecf9c35b7a73af8b50906030510ac19037",
+      "setupLedger": [
+        "frontier_night00",
+        "frontier_night01",
+        "frontier_night02",
+        "frontier_night03",
+        "frontier_night04",
+        "frontier_night05"
+      ]
+    },
+    {
+      "file": "seed-rooms/frontier_night17.json",
+      "sha256": "399eda9dc35c5da5d02895b3406a0259d29c56868ef3f4e532264dc7d51550a4",
+      "boss": "frontier_night17",
+      "room": "chief",
+      "from": "tests/v2/fixtures/cxrp-mage-native-ending.raw.json",
+      "sourceSha": "dc3abeafa1df6342fbab294748c3e3ecf9c35b7a73af8b50906030510ac19037",
+      "setupLedger": [
+        "frontier_night10",
+        "frontier_night11",
+        "frontier_night12",
+        "frontier_night13",
+        "frontier_night14",
+        "frontier_night15"
+      ]
+    },
+    {
+      "file": "seed-rooms/frontier_night27.json",
+      "sha256": "269c9aad062ae4ce30be5de0b6a8fd33c1786b857c85bc608e278d266f71ef10",
+      "boss": "frontier_night27",
+      "room": "chief",
+      "from": "tests/v2/fixtures/cxrp-mage-native-ending.raw.json",
+      "sourceSha": "dc3abeafa1df6342fbab294748c3e3ecf9c35b7a73af8b50906030510ac19037",
+      "setupLedger": [
+        "frontier_night20",
+        "frontier_night21",
+        "frontier_night22",
+        "frontier_night23",
+        "frontier_night24",
+        "frontier_night25"
+      ]
+    },
+    {
+      "file": "seed-rooms/frontier_night37.json",
+      "sha256": "489db318d585405ea55ecaa0d6baa3f5b1ea3c0668ddfdf951208c745a4e71fb",
+      "boss": "frontier_night37",
+      "room": "chief",
+      "from": "tests/v2/fixtures/cxrp-mage-native-ending.raw.json",
+      "sourceSha": "dc3abeafa1df6342fbab294748c3e3ecf9c35b7a73af8b50906030510ac19037",
+      "setupLedger": [
+        "frontier_night30",
+        "frontier_night31",
+        "frontier_night32",
+        "frontier_night33",
+        "frontier_night34",
+        "frontier_night35"
+      ]
+    },
+    {
+      "file": "seed-rooms/sunbeast.json",
+      "sha256": "7e8aa8f80928ace5cd17c718e6b3fe5fee24ec349662a450bc526b33ddac3d71",
+      "boss": "sunbeast",
+      "room": "chief",
+      "from": "tests/v2/fixtures/cxrp-mage-native-ending.raw.json",
+      "sourceSha": "dc3abeafa1df6342fbab294748c3e3ecf9c35b7a73af8b50906030510ac19037",
+      "setupLedger": []
+    },
+    {
+      "file": "seed-rooms/frontier_night47.json",
+      "sha256": "3751c3f885d3c51d4e2fc07629c17b8e476da2f6281ae326f6ff31b4a434e290",
+      "boss": "frontier_night47",
+      "room": "chief",
+      "from": "tests/v2/fixtures/cxrp-mage-native-ending.raw.json",
+      "sourceSha": "dc3abeafa1df6342fbab294748c3e3ecf9c35b7a73af8b50906030510ac19037",
+      "setupLedger": [
+        "frontier_night40",
+        "frontier_night41",
+        "frontier_night42",
+        "frontier_night43",
+        "frontier_night44",
+        "frontier_night45"
+      ]
+    },
+    {
+      "file": "seed-rooms/frontier_night57.json",
+      "sha256": "72d9d2a38ec7ba9026c3cd3a532e6519981189a732fa6876a91d53f9bf6dd4ec",
+      "boss": "frontier_night57",
+      "room": "chief",
+      "from": "tests/v2/fixtures/cxrp-mage-native-ending.raw.json",
+      "sourceSha": "dc3abeafa1df6342fbab294748c3e3ecf9c35b7a73af8b50906030510ac19037",
+      "setupLedger": [
+        "frontier_night50",
+        "frontier_night51",
+        "frontier_night52",
+        "frontier_night53",
+        "frontier_night54",
+        "frontier_night55"
+      ]
+    }
+  ]
+}

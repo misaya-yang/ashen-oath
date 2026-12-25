@@ -1,0 +1,23 @@
+.results-screen[data-chapter-witness] .result-intro h1 {
+  margin: 24px 0 12px;
+  font-size: 39px;
+  letter-spacing: .05em;
+}
+
+.results-screen[data-chapter-witness] .result-grade {
+  margin: 14px 0 20px;
+  font-size: 121px;
+  line-height: 1.05;
+}
+
+.result-intro > .chapter-witness {
+  max-width: 350px;
+  margin: 0 0 16px;
+  padding: 8px 14px;
+  border-left: 2px solid #b89a66;
+  background: linear-gradient(90deg, #b89a661e, transparent);
+  color: #e1d1b4;
+  font: 15px/1.85 Ashen, serif;
+}
+.vault-epilogue{display:block;max-width:27em;line-height:1.55;color:#ead3a3;text-wrap:balance}
+.results-screen:has(.vault-epilogue) .result-intro h1{font-size:34px;letter-spacing:.05em}

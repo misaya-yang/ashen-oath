@@ -1,0 +1,291 @@
+{
+ "source": {
+  "src/game/combat/ClassFollows.ts": "4f8e89fd31411cc596c3e6df75728ac07dfed3a0981b3357f27bc664ee6f750b",
+  "src/game/combat/CombatSystem.ts": "44504f527611294cceeede784df2720fea01a613cf728bf755a6c599793f7d67",
+  "src/game/combat/bindings.ts": "82669a6b3f655970eb069507c8e2837eb3b144ce0d97473ab3e851e48d7f51cc",
+  "src/data/professions.ts": "13298dbc5a81761230a6feba963a661ab1d3ab486a30eb0a65c421b3b41ae122"
+ },
+ "script": "8aa614450934ec9dee7f061592be286fc8f3ab64e2b13eba8d26a2a3a6795572",
+ "left": [
+  {
+   "role": "swordsman",
+   "kind": "hook-lift",
+   "initialFacingAfterTurn": -1,
+   "heldNoncombatWalkX": -52.59999999999991,
+   "correct": {
+    "seen": {
+     "dir": -1,
+     "follow": "left",
+     "ms": 984,
+     "target": 375.40769205190236,
+     "player": 447.4000000000001
+    },
+    "hits": [
+     [
+      64,
+      "action",
+      "class-link",
+      "hook-lift",
+      "aux_heel_quake",
+      "player",
+      "adversary",
+      null,
+      "收索挑空",
+      11,
+      1.05
+     ]
+    ]
+   },
+   "wrong": {
+    "seen": {
+     "dir": -1,
+     "follow": "left",
+     "ms": 984,
+     "target": 375.40769205190236,
+     "player": 447.4000000000001
+    },
+    "hits": []
+   }
+  },
+  {
+   "role": "mage",
+   "kind": "well-lead",
+   "initialFacingAfterTurn": -1,
+   "heldNoncombatWalkX": -52.59999999999991,
+   "correct": {
+    "seen": {
+     "dir": -1,
+     "follow": "left",
+     "ms": 1117,
+     "target": 169.05206610311345,
+     "player": 447.4000000000001
+    },
+    "hits": [
+     [
+      62,
+      "action",
+      "class-link",
+      "well-lead",
+      "aux_frost_sink",
+      "player",
+      "adversary",
+      null,
+      "移井",
+      9,
+      1.01667
+     ]
+    ]
+   },
+   "wrong": {
+    "seen": {
+     "dir": -1,
+     "follow": "left",
+     "ms": 1117,
+     "target": 169.05206610311345,
+     "player": 447.4000000000001
+    },
+    "hits": []
+   }
+  },
+  {
+   "role": "paladin",
+   "kind": "cross-brand",
+   "initialFacingAfterTurn": -1,
+   "heldNoncombatWalkX": -52.59999999999991,
+   "correct": {
+    "seen": {
+     "dir": -1,
+     "follow": "left",
+     "ms": 334,
+     "target": 347.5718827586431,
+     "player": 447.4000000000001
+    },
+    "hits": [
+     [
+      101,
+      "action",
+      "class-link",
+      "cross-brand",
+      "paladin_cross",
+      "player",
+      "adversary",
+      null,
+      "旗印裁线",
+      16,
+      1.66667
+     ]
+    ]
+   },
+   "wrong": {
+    "seen": {
+     "dir": -1,
+     "follow": "left",
+     "ms": 334,
+     "target": 347.5718827586431,
+     "player": 447.4000000000001
+    },
+    "hits": []
+   }
+  },
+  {
+   "role": "assassin",
+   "kind": "turn-fan",
+   "initialFacingAfterTurn": -1,
+   "heldNoncombatWalkX": -61.016000000000304,
+   "correct": {
+    "seen": {
+     "dir": -1,
+     "follow": "neutral",
+     "ms": 900,
+     "target": 304.1369349161948,
+     "player": 233.9839999999997
+    },
+    "hits": [
+     [
+      62,
+      "action",
+      "class-link",
+      "turn-fan",
+      "assassin_fan",
+      "player",
+      "adversary",
+      null,
+      "回身飞锋",
+      13,
+      1
+     ]
+    ]
+   },
+   "wrong": {
+    "seen": {
+     "dir": -1,
+     "follow": "neutral",
+     "ms": 900,
+     "target": 304.1369349161948,
+     "player": 233.9839999999997
+    },
+    "hits": []
+   }
+  },
+  {
+   "role": "guardian",
+   "kind": "shield-mark",
+   "initialFacingAfterTurn": -1,
+   "heldNoncombatWalkX": -45.761999999999716,
+   "correct": {
+    "seen": {
+     "dir": -1,
+     "follow": "left",
+     "ms": 517,
+     "target": 301.0315572502553,
+     "player": 454.2380000000003
+    },
+    "hits": [
+     [
+      94,
+      "action",
+      "class-link",
+      "shield-mark",
+      "guardian_drop",
+      "player",
+      "adversary",
+      null,
+      "追盾落印",
+      12,
+      1.53333
+     ]
+    ]
+   },
+   "wrong": {
+    "seen": {
+     "dir": -1,
+     "follow": "left",
+     "ms": 517,
+     "target": 301.0315572502553,
+     "player": 454.2380000000003
+    },
+    "hits": []
+   }
+  },
+  {
+   "role": "priest",
+   "kind": "chain-anvil",
+   "initialFacingAfterTurn": -1,
+   "heldNoncombatWalkX": -47.865999999999985,
+   "correct": {
+    "seen": {
+     "dir": -1,
+     "follow": "left",
+     "ms": 1034,
+     "target": 380.2520629333085,
+     "player": 452.134
+    },
+    "hits": [
+     [
+      66,
+      "action",
+      "class-link",
+      "chain-anvil",
+      "priest_quake",
+      "player",
+      "adversary",
+      null,
+      "落链钉砧",
+      11,
+      1.08333
+     ]
+    ]
+   },
+   "wrong": {
+    "seen": {
+     "dir": -1,
+     "follow": "left",
+     "ms": 1034,
+     "target": 380.2520629333085,
+     "player": 452.134
+    },
+    "hits": []
+   }
+  },
+  {
+   "role": "elementalist",
+   "kind": "frost-arc",
+   "initialFacingAfterTurn": -1,
+   "heldNoncombatWalkX": -54.17800000000011,
+   "correct": {
+    "seen": {
+     "dir": -1,
+     "follow": "left",
+     "ms": 1117,
+     "target": 217.47406610311324,
+     "player": 445.8219999999999
+    },
+    "hits": [
+     [
+      61,
+      "action",
+      "class-link",
+      "frost-arc",
+      "elementalist_blink",
+      "player",
+      "adversary",
+      null,
+      "沿霜迁步",
+      9,
+      1
+     ]
+    ]
+   },
+   "wrong": {
+    "seen": {
+     "dir": -1,
+     "follow": "left",
+     "ms": 1117,
+     "target": 217.47406610311324,
+     "player": 445.8219999999999
+    },
+    "hits": []
+   }
+  }
+ ]
+}

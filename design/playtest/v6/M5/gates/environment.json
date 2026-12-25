@@ -1,0 +1,13 @@
+{
+  "platform": "darwin",
+  "architecture": "arm64",
+  "node": "v24.14.0",
+  "vitest": "5.1.2",
+  "vite": "8.4.0",
+  "phaser": "4.2.1",
+  "configuredTestWorkers": 1,
+  "note": "Air CLI. Captures/replays are documented separately; no claim of GPU FPS from CLI gates.",
+  "baselineFrom": "c08c3642f9c70ffae8b731290b7f9570cd2603e3:design/playtest/v6/M4/gates/working-full-vitest.json.gz",
+  "productionEntry": "build/app/game-yNtsm49U.js",
+  "productionEntrySHA256": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5"
+}

@@ -1,0 +1,2168 @@
+{
+ "method": "Candidate formal Campaign.load from genuine earlier version save, native scene seed, real InputController edges. Chosen for short reproducible signal, not natural discovery probability. Runtime only. Separate browser required.",
+ "all": [
+  {
+   "fixture": "tests/v2/fixtures/tidalwell-steps-first-earned-harpoon.raw.json",
+   "plan": "still",
+   "move": "company-cover",
+   "t": 606,
+   "from": "steps/mob2",
+   "to": "steps/mob0",
+   "world": 9.783333333333399,
+   "px": 57.63969839130431,
+   "py": 445,
+   "hp": 269
+  },
+  {
+   "fixture": "tests/v2/fixtures/tidalwell-steps-first-earned-harpoon.raw.json",
+   "plan": "still",
+   "move": "company-yield",
+   "t": 696,
+   "from": "steps/mob1",
+   "to": "steps/mob2",
+   "world": 11.200000000000136,
+   "px": 38,
+   "py": 445,
+   "hp": 244
+  },
+  {
+   "fixture": "tests/v2/fixtures/tidalwell-steps-first-earned-harpoon.raw.json",
+   "plan": "flank",
+   "move": "company-cover",
+   "t": 287,
+   "from": "steps/mob2",
+   "to": "steps/mob0",
+   "world": 4.799999999999988,
+   "px": 689.1599484724192,
+   "py": 445.2355608390393,
+   "hp": 364
+  },
+  {
+   "fixture": "tests/v2/fixtures/tidalwell-steps-first-earned-harpoon.raw.json",
+   "plan": "flank",
+   "move": "company-yield",
+   "t": 612,
+   "from": "steps/mob0",
+   "to": "steps/mob2",
+   "world": 10.016666666666744,
+   "px": 887.989266483061,
+   "py": 522.3097757243042,
+   "hp": 308
+  },
+  {
+   "fixture": "tests/v2/fixtures/tidalwell-steps-first-earned-harpoon.raw.json",
+   "plan": "press-bow",
+   "move": "company-cover",
+   "t": 606,
+   "from": "steps/mob2",
+   "to": "steps/mob0",
+   "world": 9.783333333333399,
+   "px": 57.63969839130431,
+   "py": 445,
+   "hp": 269
+  },
+  {
+   "fixture": "tests/v2/fixtures/tidalwell-steps-first-earned-harpoon.raw.json",
+   "plan": "press-bow",
+   "move": "company-yield",
+   "t": 696,
+   "from": "steps/mob1",
+   "to": "steps/mob2",
+   "world": 11.200000000000136,
+   "px": 38,
+   "py": 445,
+   "hp": 244
+  },
+  {
+   "fixture": "tests/v2/fixtures/tidalwell-steps-first-earned-harpoon.raw.json",
+   "plan": "cross",
+   "move": "company-yield",
+   "t": 607,
+   "from": "steps/mob2",
+   "to": "steps/mob1",
+   "world": 9.883333333333404,
+   "px": 518.6331823477072,
+   "py": 475.2473333333321,
+   "hp": 295
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-rootcourt-path-entry.raw.json",
+   "plan": "still",
+   "move": "company-yield",
+   "t": 266,
+   "from": "path/mob0",
+   "to": "path/mob1",
+   "world": 4.383333333333323,
+   "px": 146.010063878837,
+   "py": 445,
+   "hp": 206
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-rootcourt-path-entry.raw.json",
+   "plan": "flank",
+   "move": "company-yield",
+   "t": 232,
+   "from": "path/mob1",
+   "to": "path/mob0",
+   "world": 3.899999999999991,
+   "px": 688.8499999999991,
+   "py": 445,
+   "hp": 220
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-rootcourt-path-entry.raw.json",
+   "plan": "press-bow",
+   "move": "company-yield",
+   "t": 266,
+   "from": "path/mob0",
+   "to": "path/mob1",
+   "world": 4.383333333333323,
+   "px": 146.010063878837,
+   "py": 445,
+   "hp": 206
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-rootcourt-path-entry.raw.json",
+   "plan": "cross",
+   "move": "company-yield",
+   "t": 232,
+   "from": "path/mob1",
+   "to": "path/mob0",
+   "world": 3.899999999999991,
+   "px": 548.5833333333327,
+   "py": 475.2473333333321,
+   "hp": 220
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-mage-market-winghold.raw.json",
+   "plan": "still",
+   "move": "company-yield",
+   "t": 615,
+   "from": "market/mob1",
+   "to": "market/mob0",
+   "world": 9.933333333333406,
+   "px": 227.24561513905437,
+   "py": 445,
+   "hp": 169
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-mage-market-winghold.raw.json",
+   "plan": "flank",
+   "move": "company-yield",
+   "t": 732,
+   "from": "market/mob1",
+   "to": "market/mob0",
+   "world": 12.050000000000178,
+   "px": 827.9893772188437,
+   "py": 522.3097757243042,
+   "hp": 206
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-mage-market-winghold.raw.json",
+   "plan": "press-bow",
+   "move": "company-yield",
+   "t": 615,
+   "from": "market/mob1",
+   "to": "market/mob0",
+   "world": 9.933333333333406,
+   "px": 227.24561513905437,
+   "py": 445,
+   "hp": 169
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-mage-market-winghold.raw.json",
+   "plan": "cross",
+   "move": "company-yield",
+   "t": 319,
+   "from": "market/mob1",
+   "to": "market/mob0",
+   "world": 5.499999999999986,
+   "px": 548.5833333333327,
+   "py": 475.2473333333321,
+   "hp": 292
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-sword-bell-choir-standard.raw.json",
+   "plan": "still",
+   "move": "company-yield",
+   "t": 525,
+   "from": "choir/mob0",
+   "to": "choir/mob2",
+   "world": 8.633333333333342,
+   "px": 235.98192468604603,
+   "py": 445,
+   "hp": 138
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-sword-bell-choir-standard.raw.json",
+   "plan": "flank",
+   "move": "company-yield",
+   "t": 296,
+   "from": "choir/mob2",
+   "to": "choir/mob0",
+   "world": 5.066666666666654,
+   "px": 731.6629457128311,
+   "py": 488.89898031324003,
+   "hp": 201
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-sword-bell-choir-standard.raw.json",
+   "plan": "press-bow",
+   "move": "company-yield",
+   "t": 525,
+   "from": "choir/mob0",
+   "to": "choir/mob2",
+   "world": 8.633333333333342,
+   "px": 235.98192468604603,
+   "py": 445,
+   "hp": 138
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-sword-bell-choir-standard.raw.json",
+   "plan": "cross",
+   "move": "company-yield",
+   "t": 685,
+   "from": "choir/mob0",
+   "to": "choir/mob2",
+   "world": 11.216666666666804,
+   "px": 399.22966692576165,
+   "py": 475.2473333333321,
+   "hp": 113
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-mage-bell-script-r-depth.raw.json",
+   "plan": "still",
+   "move": "company-yield",
+   "t": 705,
+   "from": "script/mob1",
+   "to": "script/mob2",
+   "world": 11.433333333333481,
+   "px": 38,
+   "py": 445,
+   "hp": 143
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-mage-bell-script-r-depth.raw.json",
+   "plan": "press-bow",
+   "move": "company-yield",
+   "t": 705,
+   "from": "script/mob1",
+   "to": "script/mob2",
+   "world": 11.433333333333481,
+   "px": 38,
+   "py": 445,
+   "hp": 143
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-mage-bell-script-r-depth.raw.json",
+   "plan": "cross",
+   "move": "company-yield",
+   "t": 731,
+   "from": "script/mob1",
+   "to": "script/mob2",
+   "world": 11.866666666666836,
+   "px": 667.7035234318187,
+   "py": 475.2473333333321,
+   "hp": 149
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-sword-bell-vestry-natural-cpu.raw.json",
+   "plan": "flank",
+   "move": "company-yield",
+   "t": 447,
+   "from": "vestry/mob0",
+   "to": "vestry/mob1",
+   "world": 7.299999999999979,
+   "px": 764.9979492219251,
+   "py": 518.0264528270409,
+   "hp": 280
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-sword-bell-vestry-natural-cpu.raw.json",
+   "plan": "cross",
+   "move": "company-yield",
+   "t": 198,
+   "from": "vestry/mob0",
+   "to": "vestry/mob1",
+   "world": 3.2333333333333267,
+   "px": 518.5836475369607,
+   "py": 415.01800000000026,
+   "hp": 293
+  },
+  {
+   "fixture": "tests/v2/fixtures/earned-native-sword-ribs.raw.json",
+   "plan": "still",
+   "move": "company-yield",
+   "t": 599,
+   "from": "ribs/mob1",
+   "to": "ribs/mob2",
+   "world": 9.650000000000059,
+   "px": 67.98850070195459,
+   "py": 445,
+   "hp": 160
+  },
+  {
+   "fixture": "tests/v2/fixtures/earned-native-sword-ribs.raw.json",
+   "plan": "flank",
+   "move": "company-yield",
+   "t": 286,
+   "from": "ribs/mob2",
+   "to": "ribs/mob1",
+   "world": 4.766666666666655,
+   "px": 630.0732251380967,
+   "py": 445,
+   "hp": 307
+  },
+  {
+   "fixture": "tests/v2/fixtures/earned-native-sword-ribs.raw.json",
+   "plan": "press-bow",
+   "move": "company-yield",
+   "t": 599,
+   "from": "ribs/mob1",
+   "to": "ribs/mob2",
+   "world": 9.650000000000059,
+   "px": 67.98850070195459,
+   "py": 445,
+   "hp": 160
+  },
+  {
+   "fixture": "tests/v2/fixtures/earned-native-sword-ribs.raw.json",
+   "plan": "cross",
+   "move": "company-yield",
+   "t": 284,
+   "from": "ribs/mob2",
+   "to": "ribs/mob1",
+   "world": 4.816666666666655,
+   "px": 518.5863645153877,
+   "py": 425.27733333333254,
+   "hp": 333
+  },
+  {
+   "fixture": "tests/v2/fixtures/earned-native-sword-camp.raw.json",
+   "plan": "still",
+   "move": "company-yield",
+   "t": 213,
+   "from": "camp/mob0",
+   "to": "camp/mob1",
+   "world": 3.6166666666666587,
+   "px": 146.0001411807906,
+   "py": 445,
+   "hp": 296
+  },
+  {
+   "fixture": "tests/v2/fixtures/earned-native-sword-camp.raw.json",
+   "plan": "flank",
+   "move": "company-yield",
+   "t": 152,
+   "from": "camp/mob3",
+   "to": "camp/mob1",
+   "world": 2.6833333333333287,
+   "px": 688.8499999999991,
+   "py": 445,
+   "hp": 323
+  },
+  {
+   "fixture": "tests/v2/fixtures/earned-native-sword-camp.raw.json",
+   "plan": "press-bow",
+   "move": "company-yield",
+   "t": 213,
+   "from": "camp/mob0",
+   "to": "camp/mob1",
+   "world": 3.6166666666666587,
+   "px": 146.0001411807906,
+   "py": 445,
+   "hp": 296
+  },
+  {
+   "fixture": "tests/v2/fixtures/earned-native-sword-camp.raw.json",
+   "plan": "cross",
+   "move": "company-yield",
+   "t": 154,
+   "from": "camp/mob3",
+   "to": "camp/mob1",
+   "world": 2.716666666666662,
+   "px": 548.5833333333327,
+   "py": 332,
+   "hp": 323
+  },
+  {
+   "fixture": "design/playtest/v6/M3/dive-earned.json",
+   "plan": "flank",
+   "move": "company-yield",
+   "t": 248,
+   "from": "kiln/mob2",
+   "to": "kiln/mob0",
+   "world": 4.166666666666657,
+   "px": 688.8499999999991,
+   "py": 445,
+   "hp": 292
+  },
+  {
+   "fixture": "design/playtest/v6/M3/dive-earned.json",
+   "plan": "press-bow",
+   "move": "company-yield",
+   "t": 387,
+   "from": "kiln/mob1",
+   "to": "kiln/mob0",
+   "world": 6.3166666666666496,
+   "px": 741.7847902967633,
+   "py": 378.36473344548847,
+   "hp": 266
+  },
+  {
+   "fixture": "tests/v2/fixtures/tidalwell-sluice-mage-real-entry.raw.json",
+   "plan": "flank",
+   "move": "company-yield",
+   "t": 575,
+   "from": "sluice/mob2",
+   "to": "sluice/mob0",
+   "world": 9.316666666666709,
+   "px": 797.7732679512507,
+   "py": 522.3097757243042,
+   "hp": 342
+  },
+  {
+   "fixture": "tests/v2/fixtures/tidalwell-sluice-mage-real-entry.raw.json",
+   "plan": "cross",
+   "move": "company-yield",
+   "t": 608,
+   "from": "sluice/mob0",
+   "to": "sluice/mob2",
+   "world": 9.900000000000071,
+   "px": 578.6307755601161,
+   "py": 475.2473333333321,
+   "hp": 336
+  },
+  {
+   "fixture": "design/playtest/v6/M2/ten-mob-vault-save.json",
+   "plan": "still",
+   "move": "company-yield",
+   "t": 63,
+   "from": "vault-1/reserve0-3",
+   "to": "vault-1/reserve0-1",
+   "world": 1.0666666666666678,
+   "px": 176,
+   "py": 445,
+   "hp": 279
+  },
+  {
+   "fixture": "design/playtest/v6/M2/ten-mob-vault-save.json",
+   "plan": "flank",
+   "move": "company-yield",
+   "t": 40,
+   "from": "vault-1/reserve0-3",
+   "to": "vault-1/reserve0-1",
+   "world": 0.6833333333333338,
+   "px": 332.3534999999996,
+   "py": 445,
+   "hp": 279
+  },
+  {
+   "fixture": "design/playtest/v6/M2/ten-mob-vault-save.json",
+   "plan": "press-bow",
+   "move": "company-yield",
+   "t": 63,
+   "from": "vault-1/reserve0-3",
+   "to": "vault-1/reserve0-1",
+   "world": 1.0666666666666678,
+   "px": 176,
+   "py": 445,
+   "hp": 279
+  },
+  {
+   "fixture": "design/playtest/v6/M2/ten-mob-vault-save.json",
+   "plan": "cross",
+   "move": "company-yield",
+   "t": 40,
+   "from": "vault-1/reserve0-3",
+   "to": "vault-1/reserve0-1",
+   "world": 0.6833333333333338,
+   "px": 332.3534999999996,
+   "py": 445,
+   "hp": 279
+  },
+  {
+   "fixture": "tests/v2/fixtures/bmsv-mage-first-kiln.raw.json",
+   "plan": "flank",
+   "move": "company-yield",
+   "t": 257,
+   "from": "kiln/mob1",
+   "to": "kiln/mob0",
+   "world": 4.416666666666656,
+   "px": 688.8499999999991,
+   "py": 445,
+   "hp": 220
+  },
+  {
+   "fixture": "tests/v2/fixtures/bmsv-mage-first-kiln.raw.json",
+   "plan": "press-bow",
+   "move": "company-yield",
+   "t": 384,
+   "from": "kiln/mob1",
+   "to": "kiln/mob0",
+   "world": 6.366666666666649,
+   "px": 755.107219928326,
+   "py": 378.36473344548847,
+   "hp": 194
+  },
+  {
+   "fixture": "tests/v2/fixtures/bmsv-swordsman-first-kiln.raw.json",
+   "plan": "flank",
+   "move": "company-yield",
+   "t": 257,
+   "from": "kiln/mob1",
+   "to": "kiln/mob0",
+   "world": 4.416666666666656,
+   "px": 688.8499999999991,
+   "py": 445,
+   "hp": 220
+  },
+  {
+   "fixture": "tests/v2/fixtures/bmsv-swordsman-first-kiln.raw.json",
+   "plan": "press-bow",
+   "move": "company-yield",
+   "t": 384,
+   "from": "kiln/mob1",
+   "to": "kiln/mob0",
+   "world": 6.366666666666649,
+   "px": 755.107219928326,
+   "py": 378.36473344548847,
+   "hp": 194
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-mage-kiln-earned-low-mana.raw.json",
+   "plan": "flank",
+   "move": "company-bow-loose",
+   "t": 170,
+   "from": "kiln/mob1",
+   "world": 11.166666666666801,
+   "px": 550.8499999999992,
+   "py": 445,
+   "hp": 191
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-mage-kiln-earned-low-mana.raw.json",
+   "plan": "flank",
+   "move": "company-yield",
+   "t": 540,
+   "from": "kiln/mob2",
+   "to": "kiln/mob0",
+   "world": 17.050000000000313,
+   "px": 764.5861674535113,
+   "py": 522.3097757243042,
+   "hp": 150
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-mage-kiln-earned-low-mana.raw.json",
+   "plan": "press-bow",
+   "move": "company-yield",
+   "t": 239,
+   "from": "kiln/mob2",
+   "to": "kiln/mob0",
+   "world": 12.150000000000183,
+   "px": 436.6026388551319,
+   "py": 398.1977663610404,
+   "hp": 165
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-mage-kiln-earned-low-mana.raw.json",
+   "plan": "cross",
+   "move": "company-yield",
+   "t": 161,
+   "from": "kiln/mob2",
+   "to": "kiln/mob0",
+   "world": 10.933333333333456,
+   "px": 380.74883026595563,
+   "py": 371.7106666666673,
+   "hp": 176
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-mage-kiln-frost-mark.raw.json",
+   "plan": "flank",
+   "move": "company-yield",
+   "t": 325,
+   "from": "kiln/mob1",
+   "to": "kiln/mob2",
+   "world": 5.583333333333319,
+   "px": 797.9893148464527,
+   "py": 522.3097757243042,
+   "hp": 206
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-mage-kiln-frost-mark.raw.json",
+   "plan": "press-bow",
+   "move": "company-yield",
+   "t": 372,
+   "from": "kiln/mob1",
+   "to": "kiln/mob0",
+   "world": 6.283333333333316,
+   "px": 737.4041486232312,
+   "py": 381.69606677882183,
+   "hp": 194
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-mage-kiln-frost-mark.raw.json",
+   "plan": "press-bow",
+   "move": "company-bow-loose",
+   "t": 733,
+   "from": "kiln/mob1",
+   "world": 12.133333333333516,
+   "px": 1035.1832984752048,
+   "py": 358.6259248655524,
+   "hp": 171
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-sword-kiln-rise-retreat.raw.json",
+   "plan": "flank",
+   "move": "company-yield",
+   "t": 257,
+   "from": "kiln/mob1",
+   "to": "kiln/mob0",
+   "world": 4.383333333333323,
+   "px": 688.8499999999991,
+   "py": 445,
+   "hp": 220
+  },
+  {
+   "fixture": "tests/v2/fixtures/first-sword-kiln-rise-retreat.raw.json",
+   "plan": "press-bow",
+   "move": "company-yield",
+   "t": 387,
+   "from": "kiln/mob1",
+   "to": "kiln/mob0",
+   "world": 6.383333333333316,
+   "px": 752.8271496261983,
+   "py": 378.36473344548847,
+   "hp": 194
+  },
+  {
+   "fixture": "tests/v2/fixtures/real-learned-kiln-replay.raw.json",
+   "plan": "flank",
+   "move": "company-yield",
+   "t": 248,
+   "from": "kiln/mob2",
+   "to": "kiln/mob0",
+   "world": 4.166666666666657,
+   "px": 688.8499999999991,
+   "py": 445,
+   "hp": 292
+  },
+  {
+   "fixture": "tests/v2/fixtures/real-learned-kiln-replay.raw.json",
+   "plan": "press-bow",
+   "move": "company-yield",
+   "t": 387,
+   "from": "kiln/mob1",
+   "to": "kiln/mob0",
+   "world": 6.3166666666666496,
+   "px": 741.7847902967633,
+   "py": 378.36473344548847,
+   "hp": 266
+  }
+ ],
+ "plans": {
+  "company-cover": {
+   "fixture": "tests/v2/fixtures/tidalwell-steps-first-earned-harpoon.raw.json",
+   "sha256": "81c3139b52e421df6726a357403e4e788aa3e0b3bfeb3a4e57e2c5feb04d3769",
+   "plan": "flank",
+   "firstTick": 287,
+   "first": {
+    "move": "company-cover",
+    "t": 287,
+    "from": "steps/mob2",
+    "to": "steps/mob0",
+    "world": 4.799999999999988,
+    "px": 689.1599484724192,
+    "py": 445.2355608390393,
+    "hp": 364
+   },
+   "offsets": [
+    {
+     "plan": "flank",
+     "offset": 0,
+     "foes": [
+      [
+       "steps/mob0",
+       "harpooner"
+      ],
+      [
+       "steps/mob1",
+       "drownedglider"
+      ],
+      [
+       "steps/mob2",
+       "brineknight"
+      ]
+     ],
+     "baseTime": 0,
+     "room": "steps",
+     "seed": 20,
+     "signals": [
+      {
+       "move": "company-cover",
+       "t": 287,
+       "from": "steps/mob2",
+       "to": "steps/mob0",
+       "world": 4.799999999999988,
+       "px": 689.1599484724192,
+       "py": 445.2355608390393,
+       "hp": 364
+      },
+      {
+       "move": "company-yield",
+       "t": 612,
+       "from": "steps/mob0",
+       "to": "steps/mob2",
+       "world": 10.016666666666744,
+       "px": 887.989266483061,
+       "py": 522.3097757243042,
+       "hp": 308
+      }
+     ],
+     "edges": [
+      [
+       0,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       117,
+       []
+      ],
+      [
+       287,
+       [
+        "KeyD",
+        "KeyS",
+        "ShiftLeft"
+       ]
+      ],
+      [
+       288,
+       [
+        "KeyD",
+        "KeyS"
+       ]
+      ],
+      [
+       291,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       313,
+       []
+      ],
+      [
+       314,
+       [
+        "KeyA",
+        "KeyJ"
+       ]
+      ],
+      [
+       316,
+       []
+      ]
+     ]
+    },
+    {
+     "plan": "flank",
+     "offset": 1,
+     "foes": [
+      [
+       "steps/mob0",
+       "harpooner"
+      ],
+      [
+       "steps/mob1",
+       "drownedglider"
+      ],
+      [
+       "steps/mob2",
+       "brineknight"
+      ]
+     ],
+     "baseTime": 0,
+     "room": "steps",
+     "seed": 20,
+     "signals": [
+      {
+       "move": "company-cover",
+       "t": 287,
+       "from": "steps/mob2",
+       "to": "steps/mob0",
+       "world": 4.816666666666655,
+       "px": 689.1599484724192,
+       "py": 445.2355608390393,
+       "hp": 364
+      },
+      {
+       "move": "company-yield",
+       "t": 605,
+       "from": "steps/mob0",
+       "to": "steps/mob2",
+       "world": 9.950000000000074,
+       "px": 887.9892533016924,
+       "py": 522.3097757243042,
+       "hp": 308
+      }
+     ],
+     "edges": [
+      [
+       0,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       117,
+       []
+      ],
+      [
+       287,
+       [
+        "KeyD",
+        "KeyS",
+        "ShiftLeft"
+       ]
+      ],
+      [
+       288,
+       [
+        "KeyD",
+        "KeyS"
+       ]
+      ],
+      [
+       291,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       313,
+       []
+      ],
+      [
+       314,
+       [
+        "KeyA",
+        "KeyJ"
+       ]
+      ],
+      [
+       316,
+       []
+      ]
+     ]
+    },
+    {
+     "plan": "flank",
+     "offset": 2,
+     "foes": [
+      [
+       "steps/mob0",
+       "harpooner"
+      ],
+      [
+       "steps/mob1",
+       "drownedglider"
+      ],
+      [
+       "steps/mob2",
+       "brineknight"
+      ]
+     ],
+     "baseTime": 0,
+     "room": "steps",
+     "seed": 20,
+     "signals": [
+      {
+       "move": "company-cover",
+       "t": 287,
+       "from": "steps/mob2",
+       "to": "steps/mob0",
+       "world": 4.8333333333333215,
+       "px": 689.1599484724192,
+       "py": 445.2355608390393,
+       "hp": 364
+      },
+      {
+       "move": "company-yield",
+       "t": 608,
+       "from": "steps/mob0",
+       "to": "steps/mob2",
+       "world": 10.016666666666744,
+       "px": 887.9892626988601,
+       "py": 522.3097757243042,
+       "hp": 308
+      }
+     ],
+     "edges": [
+      [
+       0,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       117,
+       []
+      ],
+      [
+       287,
+       [
+        "KeyD",
+        "KeyS",
+        "ShiftLeft"
+       ]
+      ],
+      [
+       288,
+       [
+        "KeyD",
+        "KeyS"
+       ]
+      ],
+      [
+       291,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       313,
+       []
+      ],
+      [
+       314,
+       [
+        "KeyA",
+        "KeyJ"
+       ]
+      ],
+      [
+       316,
+       []
+      ]
+     ]
+    },
+    {
+     "plan": "flank",
+     "offset": 3,
+     "foes": [
+      [
+       "steps/mob0",
+       "harpooner"
+      ],
+      [
+       "steps/mob1",
+       "drownedglider"
+      ],
+      [
+       "steps/mob2",
+       "brineknight"
+      ]
+     ],
+     "baseTime": 0,
+     "room": "steps",
+     "seed": 20,
+     "signals": [
+      {
+       "move": "company-cover",
+       "t": 288,
+       "from": "steps/mob2",
+       "to": "steps/mob0",
+       "world": 4.866666666666655,
+       "px": 807.5567294029927,
+       "py": 521.8386540462257,
+       "hp": 364
+      },
+      {
+       "move": "company-yield",
+       "t": 610,
+       "from": "steps/mob0",
+       "to": "steps/mob2",
+       "world": 10.066666666666746,
+       "px": 887.9892650838914,
+       "py": 522.3097757243042,
+       "hp": 308
+      }
+     ],
+     "edges": [
+      [
+       0,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       117,
+       []
+      ],
+      [
+       287,
+       [
+        "KeyD",
+        "KeyS",
+        "ShiftLeft"
+       ]
+      ],
+      [
+       288,
+       [
+        "KeyD",
+        "KeyS"
+       ]
+      ],
+      [
+       291,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       313,
+       []
+      ],
+      [
+       314,
+       [
+        "KeyA",
+        "KeyJ"
+       ]
+      ],
+      [
+       316,
+       []
+      ]
+     ]
+    },
+    {
+     "plan": "flank",
+     "offset": 4,
+     "foes": [
+      [
+       "steps/mob0",
+       "harpooner"
+      ],
+      [
+       "steps/mob1",
+       "drownedglider"
+      ],
+      [
+       "steps/mob2",
+       "brineknight"
+      ]
+     ],
+     "baseTime": 0,
+     "room": "steps",
+     "seed": 20,
+     "signals": [
+      {
+       "move": "company-cover",
+       "t": 288,
+       "from": "steps/mob2",
+       "to": "steps/mob0",
+       "world": 4.883333333333321,
+       "px": 807.5567294029927,
+       "py": 521.8386540462257,
+       "hp": 364
+      },
+      {
+       "move": "company-yield",
+       "t": 612,
+       "from": "steps/mob0",
+       "to": "steps/mob2",
+       "world": 10.116666666666749,
+       "px": 887.98926899797,
+       "py": 522.3097757243042,
+       "hp": 308
+      }
+     ],
+     "edges": [
+      [
+       0,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       117,
+       []
+      ],
+      [
+       287,
+       [
+        "KeyD",
+        "KeyS",
+        "ShiftLeft"
+       ]
+      ],
+      [
+       288,
+       [
+        "KeyD",
+        "KeyS"
+       ]
+      ],
+      [
+       291,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       313,
+       []
+      ],
+      [
+       314,
+       [
+        "KeyA",
+        "KeyJ"
+       ]
+      ],
+      [
+       316,
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  "company-yield": {
+   "fixture": "design/playtest/v6/M2/ten-mob-vault-save.json",
+   "sha256": "0011ee86c4ee81056f4b55f27d5601bfaa279bc29b3fdd0bf0b308f5c26eb71d",
+   "plan": "flank",
+   "firstTick": 40,
+   "first": {
+    "move": "company-yield",
+    "t": 40,
+    "from": "vault-1/reserve0-3",
+    "to": "vault-1/reserve0-1",
+    "world": 0.6833333333333338,
+    "px": 332.3534999999996,
+    "py": 445,
+    "hp": 279
+   },
+   "offsets": [
+    {
+     "plan": "flank",
+     "offset": 0,
+     "foes": [
+      [
+       "vault-1/mob0",
+       "vault-marauder"
+      ],
+      [
+       "vault-1/reserve0-0",
+       "vault-marauder"
+      ],
+      [
+       "vault-1/reserve0-3",
+       "vault-marauder"
+      ],
+      [
+       "vault-1/reserve0-1",
+       "vault-hound"
+      ],
+      [
+       "vault-1/reserve0-4",
+       "vault-hound"
+      ],
+      [
+       "vault-1/reserve0-6",
+       "vault-hound"
+      ],
+      [
+       "vault-1/mob1",
+       "vault-sentinel"
+      ],
+      [
+       "vault-1/mob2",
+       "vault-marksman"
+      ],
+      [
+       "vault-1/reserve0-2",
+       "vault-acolyte"
+      ],
+      [
+       "vault-1/reserve0-5",
+       "vault-dirge"
+      ]
+     ],
+     "baseTime": 0,
+     "room": "vault-1",
+     "seed": 3111278296,
+     "signals": [
+      {
+       "move": "company-yield",
+       "t": 40,
+       "from": "vault-1/reserve0-3",
+       "to": "vault-1/reserve0-1",
+       "world": 0.6833333333333338,
+       "px": 332.3534999999996,
+       "py": 445,
+       "hp": 279
+      }
+     ],
+     "edges": [
+      [
+       0,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       117,
+       []
+      ],
+      [
+       287,
+       [
+        "KeyD",
+        "KeyS",
+        "ShiftLeft"
+       ]
+      ],
+      [
+       288,
+       [
+        "KeyD",
+        "KeyS"
+       ]
+      ],
+      [
+       291,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       313,
+       []
+      ],
+      [
+       314,
+       [
+        "KeyA",
+        "KeyJ"
+       ]
+      ],
+      [
+       316,
+       []
+      ]
+     ]
+    },
+    {
+     "plan": "flank",
+     "offset": 1,
+     "foes": [
+      [
+       "vault-1/mob0",
+       "vault-marauder"
+      ],
+      [
+       "vault-1/reserve0-0",
+       "vault-marauder"
+      ],
+      [
+       "vault-1/reserve0-3",
+       "vault-marauder"
+      ],
+      [
+       "vault-1/reserve0-1",
+       "vault-hound"
+      ],
+      [
+       "vault-1/reserve0-4",
+       "vault-hound"
+      ],
+      [
+       "vault-1/reserve0-6",
+       "vault-hound"
+      ],
+      [
+       "vault-1/mob1",
+       "vault-sentinel"
+      ],
+      [
+       "vault-1/mob2",
+       "vault-marksman"
+      ],
+      [
+       "vault-1/reserve0-2",
+       "vault-acolyte"
+      ],
+      [
+       "vault-1/reserve0-5",
+       "vault-dirge"
+      ]
+     ],
+     "baseTime": 0,
+     "room": "vault-1",
+     "seed": 3111278296,
+     "signals": [
+      {
+       "move": "company-yield",
+       "t": 41,
+       "from": "vault-1/reserve0-3",
+       "to": "vault-1/reserve0-1",
+       "world": 0.7166666666666672,
+       "px": 336.1669999999996,
+       "py": 445,
+       "hp": 279
+      }
+     ],
+     "edges": [
+      [
+       0,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       117,
+       []
+      ],
+      [
+       287,
+       [
+        "KeyD",
+        "KeyS",
+        "ShiftLeft"
+       ]
+      ],
+      [
+       288,
+       [
+        "KeyD",
+        "KeyS"
+       ]
+      ],
+      [
+       291,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       313,
+       []
+      ],
+      [
+       314,
+       [
+        "KeyA",
+        "KeyJ"
+       ]
+      ],
+      [
+       316,
+       []
+      ]
+     ]
+    },
+    {
+     "plan": "flank",
+     "offset": 2,
+     "foes": [
+      [
+       "vault-1/mob0",
+       "vault-marauder"
+      ],
+      [
+       "vault-1/reserve0-0",
+       "vault-marauder"
+      ],
+      [
+       "vault-1/reserve0-3",
+       "vault-marauder"
+      ],
+      [
+       "vault-1/reserve0-1",
+       "vault-hound"
+      ],
+      [
+       "vault-1/reserve0-4",
+       "vault-hound"
+      ],
+      [
+       "vault-1/reserve0-6",
+       "vault-hound"
+      ],
+      [
+       "vault-1/mob1",
+       "vault-sentinel"
+      ],
+      [
+       "vault-1/mob2",
+       "vault-marksman"
+      ],
+      [
+       "vault-1/reserve0-2",
+       "vault-acolyte"
+      ],
+      [
+       "vault-1/reserve0-5",
+       "vault-dirge"
+      ]
+     ],
+     "baseTime": 0,
+     "room": "vault-1",
+     "seed": 3111278296,
+     "signals": [
+      {
+       "move": "company-yield",
+       "t": 42,
+       "from": "vault-1/reserve0-3",
+       "to": "vault-1/reserve0-1",
+       "world": 0.7500000000000007,
+       "px": 339.98049999999955,
+       "py": 445,
+       "hp": 279
+      }
+     ],
+     "edges": [
+      [
+       0,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       117,
+       []
+      ],
+      [
+       287,
+       [
+        "KeyD",
+        "KeyS",
+        "ShiftLeft"
+       ]
+      ],
+      [
+       288,
+       [
+        "KeyD",
+        "KeyS"
+       ]
+      ],
+      [
+       291,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       313,
+       []
+      ],
+      [
+       314,
+       [
+        "KeyA",
+        "KeyJ"
+       ]
+      ],
+      [
+       316,
+       []
+      ]
+     ]
+    },
+    {
+     "plan": "flank",
+     "offset": 3,
+     "foes": [
+      [
+       "vault-1/mob0",
+       "vault-marauder"
+      ],
+      [
+       "vault-1/reserve0-0",
+       "vault-marauder"
+      ],
+      [
+       "vault-1/reserve0-3",
+       "vault-marauder"
+      ],
+      [
+       "vault-1/reserve0-1",
+       "vault-hound"
+      ],
+      [
+       "vault-1/reserve0-4",
+       "vault-hound"
+      ],
+      [
+       "vault-1/reserve0-6",
+       "vault-hound"
+      ],
+      [
+       "vault-1/mob1",
+       "vault-sentinel"
+      ],
+      [
+       "vault-1/mob2",
+       "vault-marksman"
+      ],
+      [
+       "vault-1/reserve0-2",
+       "vault-acolyte"
+      ],
+      [
+       "vault-1/reserve0-5",
+       "vault-dirge"
+      ]
+     ],
+     "baseTime": 0,
+     "room": "vault-1",
+     "seed": 3111278296,
+     "signals": [
+      {
+       "move": "company-yield",
+       "t": 42,
+       "from": "vault-1/reserve0-3",
+       "to": "vault-1/reserve0-1",
+       "world": 0.7666666666666674,
+       "px": 339.98049999999955,
+       "py": 445,
+       "hp": 279
+      }
+     ],
+     "edges": [
+      [
+       0,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       117,
+       []
+      ],
+      [
+       287,
+       [
+        "KeyD",
+        "KeyS",
+        "ShiftLeft"
+       ]
+      ],
+      [
+       288,
+       [
+        "KeyD",
+        "KeyS"
+       ]
+      ],
+      [
+       291,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       313,
+       []
+      ],
+      [
+       314,
+       [
+        "KeyA",
+        "KeyJ"
+       ]
+      ],
+      [
+       316,
+       []
+      ]
+     ]
+    },
+    {
+     "plan": "flank",
+     "offset": 4,
+     "foes": [
+      [
+       "vault-1/mob0",
+       "vault-marauder"
+      ],
+      [
+       "vault-1/reserve0-0",
+       "vault-marauder"
+      ],
+      [
+       "vault-1/reserve0-3",
+       "vault-marauder"
+      ],
+      [
+       "vault-1/reserve0-1",
+       "vault-hound"
+      ],
+      [
+       "vault-1/reserve0-4",
+       "vault-hound"
+      ],
+      [
+       "vault-1/reserve0-6",
+       "vault-hound"
+      ],
+      [
+       "vault-1/mob1",
+       "vault-sentinel"
+      ],
+      [
+       "vault-1/mob2",
+       "vault-marksman"
+      ],
+      [
+       "vault-1/reserve0-2",
+       "vault-acolyte"
+      ],
+      [
+       "vault-1/reserve0-5",
+       "vault-dirge"
+      ]
+     ],
+     "baseTime": 0,
+     "room": "vault-1",
+     "seed": 3111278296,
+     "signals": [
+      {
+       "move": "company-yield",
+       "t": 75,
+       "from": "vault-1/reserve0-0",
+       "to": "vault-1/reserve0-1",
+       "world": 1.2500000000000004,
+       "px": 379.6937198004168,
+       "py": 445,
+       "hp": 271
+      }
+     ],
+     "edges": [
+      [
+       0,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       117,
+       []
+      ],
+      [
+       287,
+       [
+        "KeyD",
+        "KeyS",
+        "ShiftLeft"
+       ]
+      ],
+      [
+       288,
+       [
+        "KeyD",
+        "KeyS"
+       ]
+      ],
+      [
+       291,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       313,
+       []
+      ],
+      [
+       314,
+       [
+        "KeyA",
+        "KeyJ"
+       ]
+      ],
+      [
+       316,
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  "company-bow-loose": {
+   "fixture": "tests/v2/fixtures/first-mage-kiln-earned-low-mana.raw.json",
+   "sha256": "83a7b7e4ef34f30482c85cf9caf0042bf50e2f59ae06edf64f81435b4abbd8f1",
+   "plan": "flank",
+   "firstTick": 170,
+   "first": {
+    "move": "company-bow-loose",
+    "t": 170,
+    "from": "kiln/mob1",
+    "world": 11.166666666666801,
+    "px": 550.8499999999992,
+    "py": 445,
+    "hp": 191
+   },
+   "offsets": [
+    {
+     "plan": "flank",
+     "offset": 0,
+     "foes": [
+      [
+       "kiln/mob0",
+       "ashbone"
+      ],
+      [
+       "kiln/mob1",
+       "cinderbow"
+      ],
+      [
+       "kiln/mob2",
+       "ashbone"
+      ]
+     ],
+     "baseTime": 8.31666666666666,
+     "room": "kiln",
+     "seed": 18,
+     "signals": [
+      {
+       "move": "company-bow-loose",
+       "t": 170,
+       "from": "kiln/mob1",
+       "world": 11.166666666666801,
+       "px": 550.8499999999992,
+       "py": 445,
+       "hp": 191
+      },
+      {
+       "move": "company-yield",
+       "t": 540,
+       "from": "kiln/mob2",
+       "to": "kiln/mob0",
+       "world": 17.050000000000313,
+       "px": 764.5861674535113,
+       "py": 522.3097757243042,
+       "hp": 150
+      }
+     ],
+     "edges": [
+      [
+       0,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       117,
+       []
+      ],
+      [
+       287,
+       [
+        "KeyD",
+        "KeyS",
+        "ShiftLeft"
+       ]
+      ],
+      [
+       288,
+       [
+        "KeyD",
+        "KeyS"
+       ]
+      ],
+      [
+       291,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       313,
+       []
+      ],
+      [
+       314,
+       [
+        "KeyA",
+        "KeyJ"
+       ]
+      ],
+      [
+       316,
+       []
+      ]
+     ]
+    },
+    {
+     "plan": "flank",
+     "offset": 1,
+     "foes": [
+      [
+       "kiln/mob0",
+       "ashbone"
+      ],
+      [
+       "kiln/mob1",
+       "cinderbow"
+      ],
+      [
+       "kiln/mob2",
+       "ashbone"
+      ]
+     ],
+     "baseTime": 8.31666666666666,
+     "room": "kiln",
+     "seed": 18,
+     "signals": [
+      {
+       "move": "company-bow-loose",
+       "t": 169,
+       "from": "kiln/mob1",
+       "world": 11.166666666666801,
+       "px": 550.8499999999992,
+       "py": 445,
+       "hp": 191
+      },
+      {
+       "move": "company-yield",
+       "t": 528,
+       "from": "kiln/mob2",
+       "to": "kiln/mob0",
+       "world": 16.86666666666699,
+       "px": 763.5574925255685,
+       "py": 521.3675323681471,
+       "hp": 149
+      }
+     ],
+     "edges": [
+      [
+       0,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       117,
+       []
+      ],
+      [
+       287,
+       [
+        "KeyD",
+        "KeyS",
+        "ShiftLeft"
+       ]
+      ],
+      [
+       288,
+       [
+        "KeyD",
+        "KeyS"
+       ]
+      ],
+      [
+       291,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       313,
+       []
+      ],
+      [
+       314,
+       [
+        "KeyA",
+        "KeyJ"
+       ]
+      ],
+      [
+       316,
+       []
+      ]
+     ]
+    },
+    {
+     "plan": "flank",
+     "offset": 2,
+     "foes": [
+      [
+       "kiln/mob0",
+       "ashbone"
+      ],
+      [
+       "kiln/mob1",
+       "cinderbow"
+      ],
+      [
+       "kiln/mob2",
+       "ashbone"
+      ]
+     ],
+     "baseTime": 8.31666666666666,
+     "room": "kiln",
+     "seed": 18,
+     "signals": [
+      {
+       "move": "company-bow-loose",
+       "t": 168,
+       "from": "kiln/mob1",
+       "world": 11.166666666666801,
+       "px": 550.8499999999992,
+       "py": 445,
+       "hp": 191
+      },
+      {
+       "move": "company-yield",
+       "t": 527,
+       "from": "kiln/mob2",
+       "to": "kiln/mob0",
+       "world": 16.86666666666699,
+       "px": 763.9958258589019,
+       "py": 521.3675323681471,
+       "hp": 149
+      }
+     ],
+     "edges": [
+      [
+       0,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       117,
+       []
+      ],
+      [
+       287,
+       [
+        "KeyD",
+        "KeyS",
+        "ShiftLeft"
+       ]
+      ],
+      [
+       288,
+       [
+        "KeyD",
+        "KeyS"
+       ]
+      ],
+      [
+       291,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       313,
+       []
+      ],
+      [
+       314,
+       [
+        "KeyA",
+        "KeyJ"
+       ]
+      ],
+      [
+       316,
+       []
+      ]
+     ]
+    },
+    {
+     "plan": "flank",
+     "offset": 3,
+     "foes": [
+      [
+       "kiln/mob0",
+       "ashbone"
+      ],
+      [
+       "kiln/mob1",
+       "cinderbow"
+      ],
+      [
+       "kiln/mob2",
+       "ashbone"
+      ]
+     ],
+     "baseTime": 8.31666666666666,
+     "room": "kiln",
+     "seed": 18,
+     "signals": [
+      {
+       "move": "company-bow-loose",
+       "t": 167,
+       "from": "kiln/mob1",
+       "world": 11.166666666666801,
+       "px": 550.8499999999992,
+       "py": 445,
+       "hp": 191
+      },
+      {
+       "move": "company-yield",
+       "t": 527,
+       "from": "kiln/mob2",
+       "to": "kiln/mob0",
+       "world": 16.883333333333656,
+       "px": 764.4341592215171,
+       "py": 521.3675323681471,
+       "hp": 149
+      }
+     ],
+     "edges": [
+      [
+       0,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       117,
+       []
+      ],
+      [
+       287,
+       [
+        "KeyD",
+        "KeyS",
+        "ShiftLeft"
+       ]
+      ],
+      [
+       288,
+       [
+        "KeyD",
+        "KeyS"
+       ]
+      ],
+      [
+       291,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       313,
+       []
+      ],
+      [
+       314,
+       [
+        "KeyA",
+        "KeyJ"
+       ]
+      ],
+      [
+       316,
+       []
+      ]
+     ]
+    },
+    {
+     "plan": "flank",
+     "offset": 4,
+     "foes": [
+      [
+       "kiln/mob0",
+       "ashbone"
+      ],
+      [
+       "kiln/mob1",
+       "cinderbow"
+      ],
+      [
+       "kiln/mob2",
+       "ashbone"
+      ]
+     ],
+     "baseTime": 8.31666666666666,
+     "room": "kiln",
+     "seed": 18,
+     "signals": [
+      {
+       "move": "company-bow-loose",
+       "t": 166,
+       "from": "kiln/mob1",
+       "world": 11.166666666666801,
+       "px": 550.8499999999992,
+       "py": 445,
+       "hp": 191
+      },
+      {
+       "move": "company-yield",
+       "t": 526,
+       "from": "kiln/mob2",
+       "to": "kiln/mob0",
+       "world": 16.883333333333656,
+       "px": 764.8724925548505,
+       "py": 521.3675323681471,
+       "hp": 149
+      }
+     ],
+     "edges": [
+      [
+       0,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       117,
+       []
+      ],
+      [
+       287,
+       [
+        "KeyD",
+        "KeyS",
+        "ShiftLeft"
+       ]
+      ],
+      [
+       288,
+       [
+        "KeyD",
+        "KeyS"
+       ]
+      ],
+      [
+       291,
+       [
+        "KeyD"
+       ]
+      ],
+      [
+       313,
+       []
+      ],
+      [
+       314,
+       [
+        "KeyA",
+        "KeyJ"
+       ]
+      ],
+      [
+       316,
+       []
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

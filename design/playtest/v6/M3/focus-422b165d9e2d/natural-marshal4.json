@@ -1,0 +1,1265 @@
+{
+  "type": "natural",
+  "name": "marshal4",
+  "origin": "http://127.0.0.1:8093",
+  "fixture": "marshal4-contact-earned.json",
+  "sourceSHA": "b8c13b4c2e84b00a5fff6fa071556d55f146e8d31e3566f1b1f0e8528cc1367b",
+  "release": "422b165d9e2d1023ffc4d56dbdc9ec5396b6df1de6ed7278e12f912ff1daddb5",
+  "served": "422b165d9e2d1023ffc4d56dbdc9ec5396b6df1de6ed7278e12f912ff1daddb5",
+  "errors": [],
+  "shader": [],
+  "http": [],
+  "external": [],
+  "image": [],
+  "fail": [],
+  "trace": {
+    "samples": [
+      {
+        "i": 0,
+        "raf": 415.2,
+        "observed": 418.80000001192093,
+        "scene": "Title",
+        "screen": "play",
+        "paused": true,
+        "t": null,
+        "playVisible": false
+      },
+      {
+        "i": 1,
+        "raf": 448.6,
+        "observed": 489.69999998807907,
+        "scene": "Title",
+        "screen": "play",
+        "paused": true,
+        "t": null,
+        "playVisible": false
+      },
+      {
+        "i": 2,
+        "raf": 548.6,
+        "observed": 593.6000000238419,
+        "scene": "Title",
+        "screen": "play",
+        "paused": true,
+        "t": null,
+        "playVisible": false
+      },
+      {
+        "i": 3,
+        "raf": 581.9,
+        "observed": 669.3999999761581,
+        "scene": "Title",
+        "screen": "play",
+        "paused": true,
+        "t": null,
+        "playVisible": false
+      },
+      {
+        "i": 4,
+        "raf": 665.2,
+        "observed": 674.8000000119209,
+        "scene": "Title",
+        "screen": "play",
+        "paused": true,
+        "t": null,
+        "playVisible": false
+      },
+      {
+        "i": 5,
+        "raf": 681,
+        "observed": 739.3999999761581,
+        "scene": "Title",
+        "screen": "play",
+        "paused": true,
+        "t": null,
+        "playVisible": false
+      },
+      {
+        "i": 6,
+        "raf": 731.9,
+        "observed": 742,
+        "scene": "Title",
+        "screen": "play",
+        "paused": true,
+        "t": null,
+        "playVisible": false
+      },
+      {
+        "i": 7,
+        "raf": 748.5,
+        "observed": 907.3000000119209,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.483333333333316,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 1,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": null
+      },
+      {
+        "i": 8,
+        "raf": 898.6,
+        "observed": 924.5,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.516666666666648,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 0.06666666666666667,
+          "k": "draw",
+          "scale": 0.25,
+          "zoom": 1.0114026563006155,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 9,
+        "raf": 931.9,
+        "observed": 1119.5,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.524999999999981,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 0.09999999999999999,
+          "k": "draw",
+          "scale": 0.25,
+          "zoom": 1.0237900874635568,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 10,
+        "raf": 1165.3,
+        "observed": 1235.6000000238419,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.545833333333313,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 0.3333999999999999,
+          "k": "draw",
+          "scale": 0.25,
+          "zoom": 1.1192157964090963,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 11,
+        "raf": 1231.9,
+        "observed": 1241.199999988079,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.562883427778416,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 0.40006666666666657,
+          "k": "break",
+          "scale": 0.27227780740082297,
+          "zoom": 1.12,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 12,
+        "raf": 1248.6,
+        "observed": 1250.300000011921,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.567547107929197,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 0.41673333333333323,
+          "k": "break",
+          "scale": 0.28792924279176946,
+          "zoom": 1.12,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 13,
+        "raf": 1348.5,
+        "observed": 1354.6000000238419,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.597872640096002,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 0.5167333333333333,
+          "k": "break",
+          "scale": 0.42499587982880654,
+          "zoom": 1.12,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 14,
+        "raf": 1398.6,
+        "observed": 1404.5,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.620892896680035,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 0.5667333333333334,
+          "k": "break",
+          "scale": 0.4934958650139919,
+          "zoom": 1.12,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 15,
+        "raf": 1431.9,
+        "observed": 1437.1000000238419,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.637949370479541,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 0.6000666666666669,
+          "k": "break",
+          "scale": 0.5278333036971194,
+          "zoom": 1.12,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 16,
+        "raf": 1465.2,
+        "observed": 1466.8999999761581,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.65591706480031,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 0.6334000000000003,
+          "k": "break",
+          "scale": 0.5473460510222223,
+          "zoom": 1.12,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 17,
+        "raf": 1498.6,
+        "observed": 1508.199999988079,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.6742355723320514,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 0.6667333333333337,
+          "k": "break",
+          "scale": 0.55,
+          "zoom": 1.12,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 18,
+        "raf": 1530.9,
+        "observed": 1536,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.692568905665384,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 0.7000666666666672,
+          "k": "break",
+          "scale": 0.55,
+          "zoom": 1.12,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 19,
+        "raf": 1564.2,
+        "observed": 1575,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.710902238998717,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 0.7334000000000006,
+          "k": "break",
+          "scale": 0.55,
+          "zoom": 1.12,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 20,
+        "raf": 1598.6,
+        "observed": 1601.300000011921,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.729235572332049,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 0.766733333333334,
+          "k": "break",
+          "scale": 0.55,
+          "zoom": 1.12,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 21,
+        "raf": 1615.2,
+        "observed": 1629.1000000238419,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.738402238998716,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 0.7834000000000008,
+          "k": "break",
+          "scale": 0.55,
+          "zoom": 1.12,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 22,
+        "raf": 1665.2,
+        "observed": 1668.3999999761581,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.765902238998715,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 0.8334000000000009,
+          "k": "break",
+          "scale": 0.55,
+          "zoom": 1.12,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 23,
+        "raf": 1681.2,
+        "observed": 1695.5,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.775068905665381,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 0.8500666666666676,
+          "k": "break",
+          "scale": 0.55,
+          "zoom": 1.12,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 24,
+        "raf": 1715.3,
+        "observed": 1723.699999988079,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.793402238998714,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 0.8834000000000011,
+          "k": "break",
+          "scale": 0.55,
+          "zoom": 1.12,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 25,
+        "raf": 1748.6,
+        "observed": 1762.6000000238419,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.811735572332046,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 0.9167333333333345,
+          "k": "break",
+          "scale": 0.55,
+          "zoom": 1.12,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 26,
+        "raf": 1781.3,
+        "observed": 1787.800000011921,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.83006890566538,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 0.950066666666668,
+          "k": "break",
+          "scale": 0.55,
+          "zoom": 1.12,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 27,
+        "raf": 1798.6,
+        "observed": 1814.6000000238419,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.839235572332046,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 0.9667333333333347,
+          "k": "break",
+          "scale": 0.55,
+          "zoom": 1.12,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 28,
+        "raf": 1848.6,
+        "observed": 1851.6000000238419,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.866735572332045,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 1.0167333333333346,
+          "k": "break",
+          "scale": 0.55,
+          "zoom": 1.12,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 29,
+        "raf": 1865.2,
+        "observed": 1874.800000011921,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.8759022389987114,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 1.0334000000000012,
+          "k": "break",
+          "scale": 0.55,
+          "zoom": 1.12,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 30,
+        "raf": 1881.9,
+        "observed": 1898.800000011921,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.885068905665378,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 1.0500666666666678,
+          "k": "break",
+          "scale": 0.55,
+          "zoom": 1.12,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 31,
+        "raf": 1931.9,
+        "observed": 1934.699999988079,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.912568905666211,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 1.1000666666666676,
+          "k": "return",
+          "scale": 0.5500000374958334,
+          "zoom": 1.119999990001111,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 32,
+        "raf": 1948.6,
+        "observed": 1959.1000000238419,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.921748474407461,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 1.1167333333333342,
+          "k": "return",
+          "scale": 0.552296648954167,
+          "zoom": 1.1193875602788887,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 33,
+        "raf": 1981.7,
+        "observed": 1983.699999988079,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.940399786212878,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 1.1500666666666675,
+          "k": "return",
+          "scale": 0.569385184370834,
+          "zoom": 1.114830617501111,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 34,
+        "raf": 2015.3,
+        "observed": 2020.5,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.959863667254407,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 1.1834000000000007,
+          "k": "return",
+          "scale": 0.6005299697875007,
+          "zoom": 1.1065253413899998,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 35,
+        "raf": 2030.9,
+        "observed": 2044.699999988079,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.970034533478295,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 1.2000666666666673,
+          "k": "return",
+          "scale": 0.6203968937458341,
+          "zoom": 1.101227495001111,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 36,
+        "raf": 2065.2,
+        "observed": 2069.300000011921,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 6.991465575665656,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 1.2334000000000005,
+          "k": "return",
+          "scale": 0.6667666791625007,
+          "zoom": 1.08886221889,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 37,
+        "raf": 2098.6,
+        "observed": 2104.5,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 7.014555020422462,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 1.2667333333333337,
+          "k": "return",
+          "scale": 0.7193802145791672,
+          "zoom": 1.0748319427788888,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 38,
+        "raf": 2131.6,
+        "observed": 2134,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 7.039458909415378,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 1.300066666666667,
+          "k": "return",
+          "scale": 0.7751124999958338,
+          "zoom": 1.059970000001111,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 39,
+        "raf": 2181.9,
+        "observed": 2185.5,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 7.080301819337045,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 1.3500666666666667,
+          "k": "return",
+          "scale": 0.8577226468708334,
+          "zoom": 1.0379406275011112,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 40,
+        "raf": 2215.2,
+        "observed": 2232,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 7.109740907461906,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 1.3834,
+          "k": "return",
+          "scale": 0.9075799322874999,
+          "zoom": 1.02464535139,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 41,
+        "raf": 2248.6,
+        "observed": 2258.800000011921,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 7.140720273156212,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 1.4167333333333332,
+          "k": "return",
+          "scale": 0.9496184677041666,
+          "zoom": 1.013435075278889,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 42,
+        "raf": 2281.9,
+        "observed": 2284.600000023842,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 7.172927208086628,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 1.4500666666666664,
+          "k": "return",
+          "scale": 0.9807132531208331,
+          "zoom": 1.005143132501111,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 43,
+        "raf": 2314.8,
+        "observed": 2321.699999988079,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 7.205944837253156,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": {
+          "e": 1.4833999999999996,
+          "k": "return",
+          "scale": 0.9977392885374999,
+          "zoom": 1.00060285639,
+          "id": "frontier_night47"
+        }
+      },
+      {
+        "i": 44,
+        "raf": 2331.9,
+        "observed": 2349.300000011921,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 7.2225322389987126,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": null
+      },
+      {
+        "i": 45,
+        "raf": 2381.9,
+        "observed": 2392.800000011921,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 7.272532238998712,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": null
+      },
+      {
+        "i": 46,
+        "raf": 2398.5,
+        "observed": 2413.899999976158,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 7.289198905665379,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": null
+      },
+      {
+        "i": 47,
+        "raf": 2431.9,
+        "observed": 2440.800000011921,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 7.322532238998712,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": null
+      },
+      {
+        "i": 48,
+        "raf": 2465.2,
+        "observed": 2481.800000011921,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 7.355865572332045,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": null
+      },
+      {
+        "i": 49,
+        "raf": 2515.2,
+        "observed": 2533.899999976158,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 7.405865572332045,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": null
+      },
+      {
+        "i": 50,
+        "raf": 2548.5,
+        "observed": 2557.300000011921,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 7.4391989056653784,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": null
+      },
+      {
+        "i": 51,
+        "raf": 2598.6,
+        "observed": 2603.600000023842,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 7.489198905665378,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": null
+      },
+      {
+        "i": 52,
+        "raf": 2615.2,
+        "observed": 2629.199999988079,
+        "scene": "Dungeon",
+        "screen": "play",
+        "paused": false,
+        "t": 7.505865572332045,
+        "playVisible": true,
+        "boss": {
+          "id": "frontier_night47",
+          "phase": 2,
+          "hp": 3850
+        },
+        "heroHp": 772,
+        "bt": null
+      }
+    ],
+    "events": [
+      {
+        "sample": 8,
+        "raf": 898.6,
+        "eventId": 1,
+        "sim": 6.499999999999982,
+        "type": "phase",
+        "kind": "boss-transition",
+        "actor": "chief/chief",
+        "phase": "2"
+      },
+      {
+        "sample": 11,
+        "raf": 1231.9,
+        "eventId": 2,
+        "sim": 6.545833333333313,
+        "type": "sound",
+        "kind": "oath-phase-impact",
+        "actor": "chief/chief"
+      }
+    ],
+    "done": true,
+    "timeOrigin": 1797950582215.8
+  },
+  "renderer": {
+    "phaser": "4.2.1",
+    "type": 2,
+    "webgl": true,
+    "maxTextureSize": 8192,
+    "maxTextures": 4,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "measurement": {
+    "before": {
+      "i": 7,
+      "raf": 748.5,
+      "observed": 907.3000000119209,
+      "scene": "Dungeon",
+      "screen": "play",
+      "paused": false,
+      "t": 6.483333333333316,
+      "playVisible": true,
+      "boss": {
+        "id": "frontier_night47",
+        "phase": 1,
+        "hp": 3850
+      },
+      "heroHp": 772,
+      "bt": null
+    },
+    "first": {
+      "i": 8,
+      "raf": 898.6,
+      "observed": 924.5,
+      "scene": "Dungeon",
+      "screen": "play",
+      "paused": false,
+      "t": 6.516666666666648,
+      "playVisible": true,
+      "boss": {
+        "id": "frontier_night47",
+        "phase": 2,
+        "hp": 3850
+      },
+      "heroHp": 772,
+      "bt": {
+        "e": 0.06666666666666667,
+        "k": "draw",
+        "scale": 0.25,
+        "zoom": 1.0114026563006155,
+        "id": "frontier_night47"
+      }
+    },
+    "last": {
+      "i": 43,
+      "raf": 2314.8,
+      "observed": 2321.699999988079,
+      "scene": "Dungeon",
+      "screen": "play",
+      "paused": false,
+      "t": 7.205944837253156,
+      "playVisible": true,
+      "boss": {
+        "id": "frontier_night47",
+        "phase": 2,
+        "hp": 3850
+      },
+      "heroHp": 772,
+      "bt": {
+        "e": 1.4833999999999996,
+        "k": "return",
+        "scale": 0.9977392885374999,
+        "zoom": 1.00060285639,
+        "id": "frontier_night47"
+      }
+    },
+    "clear": {
+      "i": 44,
+      "raf": 2331.9,
+      "observed": 2349.300000011921,
+      "scene": "Dungeon",
+      "screen": "play",
+      "paused": false,
+      "t": 7.2225322389987126,
+      "playVisible": true,
+      "boss": {
+        "id": "frontier_night47",
+        "phase": 2,
+        "hp": 3850
+      },
+      "heroHp": 772,
+      "bt": null
+    },
+    "firstToFirstClearMs": 1433.3000000000002,
+    "sampledDurationBoundsMs": [
+      1416.2000000000003,
+      1583.4
+    ],
+    "sampleStages": [
+      "draw",
+      "break",
+      "return"
+    ],
+    "playerHpBounds": [
+      772,
+      772
+    ],
+    "phaseObservations": 36,
+    "rafGapsMs": [
+      33.299999999999955,
+      233.39999999999998,
+      66.60000000000014,
+      16.699999999999818,
+      99.90000000000009,
+      50.09999999999991,
+      33.30000000000018,
+      33.299999999999955,
+      33.399999999999864,
+      32.30000000000018,
+      33.299999999999955,
+      34.399999999999864,
+      16.600000000000136,
+      50,
+      16,
+      34.09999999999991,
+      33.299999999999955,
+      32.700000000000045,
+      17.299999999999955,
+      50,
+      16.600000000000136,
+      16.700000000000045,
+      50,
+      16.699999999999818,
+      33.100000000000136,
+      33.59999999999991,
+      15.600000000000136,
+      34.29999999999973,
+      33.40000000000009,
+      33,
+      50.30000000000018,
+      33.29999999999973,
+      33.40000000000009,
+      33.30000000000018,
+      32.90000000000009
+    ],
+    "recordedPulses": 1,
+    "visiblePlayOnly": {
+      "firstActiveRAF": 8,
+      "lastActiveRAF": 43,
+      "firstVisibleClearRAF": 44,
+      "firstVisibleToClearMs": 1433.3000000000002,
+      "sampledElapsedAtFirstVisible": 0.06666666666666667,
+      "stages": [
+        "draw",
+        "break",
+        "return"
+      ]
+    }
+  }
+}

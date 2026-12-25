@@ -1,0 +1,42 @@
+seed=7 | decision=144ms | recommended rank, starter gear, no assist or flasks
+Injury = cumulative HP damage / max HP before healing. Mean(s) = all wall times. Raw JSON also records net per-tick HP decreases, active contact seconds excluding the phase lock and simultaneous KOs. Timeout = 150s (censored, not victories).
+
+standard | Attack only
+Army:Lv              Wins     Loss  Both KO  Timeout    Clean   Injury    Parry    Evade  Mean(s)
+0:12                  3/7        4        0        0        0   158.6%        0        0    51.16
+1:15                  4/7        3        0        0        0   155.6%        0        0    38.95
+2:18                  1/7        6        0        0        0   163.1%        0        0    43.10
+3:21                  2/7        5        0        0        0   141.7%        0        0    39.11
+4:24                  3/7        4        0        0        0   172.0%        0        0    54.90
+5:27                  1/7        6        0        0        0   173.2%        0        0    47.98
+Total               14/42       28        0        0        0   160.7%        0        0    45.87
+
+standard | Attack + timed defense
+Army:Lv              Wins     Loss  Both KO  Timeout    Clean   Injury    Parry    Evade  Mean(s)
+0:12                  7/7        0        0        0        0    26.9%       85       46    64.21
+1:15                  7/7        0        0        0        0    51.8%       18       37    45.99
+2:18                  7/7        0        0        0        1    40.6%       61       64    61.09
+3:21                  7/7        0        0        0        3     8.9%       37       26    44.95
+4:24                  3/7        4        0        0        0    96.5%       13       40    56.55
+5:27                  7/7        0        0        0        1    25.3%       97       42    60.94
+Total               38/42        4        0        0        5    41.7%      311      255    55.62
+
+challenge | Attack only
+Army:Lv              Wins     Loss  Both KO  Timeout    Clean   Injury    Parry    Evade  Mean(s)
+0:12                  2/7        5        0        0        0   135.1%        0        0    51.28
+1:15                  2/7        5        0        0        0   139.5%        0        0    38.16
+2:18                  0/7        7        0        0        0   153.3%        0        0    45.49
+3:21                  3/7        4        0        0        0   103.8%        0        0    39.25
+4:24                  1/7        6        0        0        0   130.2%        0        0    47.78
+5:27                  1/7        6        0        0        0   131.8%        0        0    50.79
+Total                9/42       33        0        0        0   132.3%        0        0    45.46
+
+challenge | Attack + timed defense
+Army:Lv              Wins     Loss  Both KO  Timeout    Clean   Injury    Parry    Evade  Mean(s)
+0:12                  6/7        1        0        0        0    32.3%       82       39    61.26
+1:15                  7/7        0        0        0        0    56.9%       23       33    50.26
+2:18                  4/7        3        0        0        0    66.0%       55       55    55.44
+3:21                  7/7        0        0        0        2    25.2%       46       42    50.39
+4:24                  7/7        0        0        0        0    46.3%       32       59    71.81
+5:27                  7/7        0        0        0        0    34.0%       97       48    66.43
+Total               38/42        4        0        0        2    43.5%      335      276    59.26

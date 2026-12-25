@@ -1,0 +1,727 @@
+/* V7-M1 ChronicleJournal — 3-in-1 unified obsidian & antique-gold codex.
+   Self-contained inside the lazy ChronicleJournal chunk (0 KB added to game-*.css). */
+
+.chronicle-journal {
+  --cj-obsidian: #0d1016;
+  --cj-card: rgba(18, 20, 26, 0.86);
+  --cj-gold: #d9b472;
+  --cj-gold-bright: #f6ddb0;
+  --cj-hair: rgba(212, 174, 108, 0.28);
+  --cj-crimson: #dd735b;
+  --cj-jade: #8ecab8;
+  --cj-parchment: #ece2cf;
+  --cj-muted: #afa38d;
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: var(--cj-parchment);
+}
+
+/* 3-tab navigation bar */
+.chronicle-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  border-bottom: 1px solid var(--cj-hair);
+  padding-bottom: 2px;
+}
+
+.chronicle-tabs button {
+  position: relative;
+  min-height: 44px;
+  padding: 8px 6px 12px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--cj-muted);
+  font: 500 17px/1.3 Ashen, 'Noto Serif SC', serif;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+}
+
+.chronicle-tabs button small {
+  margin-left: 8px;
+  font: 400 11px/1 system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  color: #8f8470;
+}
+
+.chronicle-tabs button:hover,
+.chronicle-tabs button[aria-selected="true"] {
+  color: var(--cj-gold-bright);
+  background: none;
+  text-shadow: 0 0 12px rgba(235, 186, 94, 0.36);
+}
+
+.chronicle-tabs button[aria-selected="true"]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cj-gold-bright), transparent);
+}
+
+/* Section headings */
+.chronicle-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chronicle-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--cj-hair);
+  padding-bottom: 6px;
+}
+
+.chronicle-section-head h3 {
+  margin: 0;
+  font: 500 19px/1.3 Ashen, 'Noto Serif SC', serif;
+  letter-spacing: 0.14em;
+  color: var(--cj-gold-bright);
+}
+
+.chronicle-section-head span {
+  font-size: 12px;
+  color: var(--cj-muted);
+}
+
+/* Tab 1: 6-Act Campaign Spine */
+.chronicle-spine {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.chronicle-act-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 10px;
+  border: 1px solid var(--cj-hair);
+  border-top: 2px solid rgba(176, 152, 110, 0.3);
+  background: linear-gradient(160deg, rgba(28, 25, 22, 0.72), rgba(12, 14, 19, 0.92));
+}
+
+.chronicle-act-node[data-state="complete"] {
+  border-top-color: var(--cj-jade);
+  background: linear-gradient(160deg, rgba(25, 42, 38, 0.42), rgba(12, 15, 20, 0.92));
+}
+
+.chronicle-act-node[data-state="active"] {
+  border-color: rgba(235, 194, 118, 0.62);
+  border-top-color: var(--cj-gold-bright);
+  background: linear-gradient(160deg, rgba(78, 55, 24, 0.42), rgba(14, 16, 22, 0.94));
+}
+
+.chronicle-act-node[data-state="locked"] {
+  opacity: 0.56;
+}
+
+.chronicle-act-num {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--cj-gold);
+}
+
+.chronicle-act-node strong {
+  font: 500 16px/1.25 Ashen, 'Noto Serif SC', serif;
+  color: var(--cj-gold-bright);
+}
+
+.chronicle-act-node small {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--cj-muted);
+}
+
+.chronicle-act-status {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 11px;
+  color: var(--cj-gold);
+}
+
+.chronicle-act-node[data-state="complete"] .chronicle-act-status {
+  color: var(--cj-jade);
+}
+
+/* Tab 1: 5 Oath Dilemmas recap */
+.chronicle-oath-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 10px;
+}
+
+.chronicle-oath-card {
+  padding: 12px 14px;
+  border: 1px solid var(--cj-hair);
+  border-left: 2px solid var(--cj-gold);
+  background: linear-gradient(120deg, rgba(34, 28, 21, 0.66), rgba(12, 14, 19, 0.9));
+}
+
+.chronicle-oath-card[data-tag="断环"] {
+  border-left-color: var(--cj-crimson);
+}
+
+.chronicle-oath-card[data-tag="隐藏"] {
+  border-left-color: #f8d784;
+}
+
+.chronicle-oath-card[data-chosen="false"] {
+  opacity: 0.68;
+  border-left-color: rgba(164, 148, 118, 0.34);
+}
+
+.chronicle-oath-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.chronicle-oath-top strong {
+  font: 500 15px/1.3 Ashen, 'Noto Serif SC', serif;
+  color: var(--cj-gold-bright);
+}
+
+.chronicle-stance-pill {
+  font-size: 11px;
+  padding: 2px 7px;
+  letter-spacing: 0.1em;
+  border: 1px solid var(--cj-hair);
+  color: var(--cj-gold-bright);
+  background: rgba(68, 49, 22, 0.65);
+}
+
+.chronicle-stance-pill[data-tag="断环"] {
+  border-color: rgba(221, 115, 91, 0.6);
+  color: #ffc3b0;
+  background: rgba(78, 28, 24, 0.72);
+}
+
+.chronicle-stance-pill[data-tag="隐藏"] {
+  border-color: #f5ce79;
+  color: #fff3c7;
+  background: rgba(114, 82, 26, 0.8);
+}
+
+.chronicle-oath-choice {
+  margin: 0 0 4px;
+  font: 500 14px/1.5 Ashen, 'Noto Serif SC', serif;
+  color: var(--cj-parchment);
+}
+
+.chronicle-oath-card p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--cj-muted);
+}
+
+/* Tab 1: Quest list */
+.chronicle-quests-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.chronicle-quest-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--cj-hair);
+  background: var(--cj-card);
+}
+
+.chronicle-quest-card.ready {
+  border-color: rgba(142, 202, 184, 0.65);
+}
+
+.chronicle-quest-card.complete {
+  opacity: 0.68;
+}
+
+.chronicle-quest-card.locked {
+  opacity: 0.48;
+}
+
+.chronicle-quest-card h4 {
+  margin: 2px 0;
+  font: 500 17px/1.3 Ashen, 'Noto Serif SC', serif;
+  color: var(--cj-gold-bright);
+}
+
+.chronicle-quest-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #d6ccba;
+}
+
+.chronicle-quest-reward {
+  font-size: 12px;
+  color: var(--cj-gold);
+}
+
+.chronicle-quest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* Tab 2: Core 5 NPCs & 7 Oath Company Companions */
+.chronicle-blessing-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border: 1px solid rgba(235, 194, 118, 0.56);
+  background: linear-gradient(95deg, rgba(96, 66, 28, 0.36), rgba(16, 18, 24, 0.88));
+}
+
+.chronicle-blessing-banner strong {
+  font: 500 15px/1.3 Ashen, 'Noto Serif SC', serif;
+  color: var(--cj-gold-bright);
+}
+
+.chronicle-blessing-banner span {
+  font-size: 13px;
+  color: var(--cj-parchment);
+}
+
+.chronicle-npc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 12px;
+}
+
+.chronicle-npc-card {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--cj-hair);
+  background: linear-gradient(125deg, rgba(28, 24, 20, 0.72), rgba(12, 14, 19, 0.92));
+}
+
+.chronicle-npc-card[data-active-blessing="true"] {
+  border-color: rgba(242, 204, 128, 0.78);
+  box-shadow: inset 0 0 22px rgba(217, 165, 82, 0.14);
+}
+
+.chronicle-npc-portrait {
+  width: 88px;
+  height: 88px;
+  border: 1px solid rgba(217, 180, 114, 0.52);
+  background-color: #0b0d12;
+  background-repeat: no-repeat;
+  background-size: 200% 200%;
+  background-position: 0% 0%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.chronicle-npc-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.chronicle-npc-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chronicle-npc-head h4 {
+  margin: 0;
+  font: 500 17px/1.25 Ashen, 'Noto Serif SC', serif;
+  color: var(--cj-gold-bright);
+}
+
+.chronicle-npc-head span {
+  font-size: 12px;
+  color: var(--cj-gold);
+}
+
+.chronicle-npc-role {
+  font-size: 12px;
+  color: var(--cj-muted);
+}
+
+.chronicle-bond-track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--cj-muted);
+}
+
+.chronicle-bond-pips {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.chronicle-bond-pips i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  border: 1px solid rgba(217, 180, 114, 0.45);
+  background: transparent;
+}
+
+.chronicle-bond-pips i[data-lit="true"] {
+  border-color: var(--cj-gold-bright);
+  background: var(--cj-gold-bright);
+  box-shadow: 0 0 6px rgba(242, 198, 112, 0.6);
+}
+
+.chronicle-affinity-meter {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.chronicle-affinity-meter i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #b8823c, #f3d28f);
+}
+
+.chronicle-npc-blessing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #d9ceb9;
+  padding-top: 4px;
+  border-top: 1px solid rgba(212, 174, 108, 0.16);
+}
+
+.chronicle-company-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 10px;
+}
+
+.chronicle-company-card {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--cj-hair);
+  background: var(--cj-card);
+}
+
+.chronicle-company-card[data-role="lead"],
+.chronicle-company-card[data-role="assist"] {
+  border-color: rgba(235, 194, 118, 0.62);
+}
+
+.chronicle-company-card img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 180, 114, 0.56);
+  background: #0b0d12;
+}
+
+.chronicle-company-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chronicle-company-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.chronicle-company-top strong {
+  font: 500 16px/1.2 Ashen, 'Noto Serif SC', serif;
+  color: var(--cj-gold-bright);
+}
+
+.chronicle-company-badge {
+  font-size: 11px;
+  padding: 1px 7px;
+  border: 1px solid var(--cj-hair);
+  color: var(--cj-gold);
+}
+
+.chronicle-company-card[data-role="assist"] .chronicle-company-badge {
+  border-color: var(--cj-jade);
+  color: var(--cj-jade);
+}
+
+.chronicle-company-vow {
+  margin: 0;
+  font: 400 13px/1.5 Ashen, 'Noto Serif SC', serif;
+  color: var(--cj-parchment);
+}
+
+.chronicle-company-assist {
+  font-size: 12px;
+  color: var(--cj-muted);
+}
+
+/* Tab 3: Stance Compass */
+.chronicle-compass {
+  padding: 16px 18px;
+  border: 1px solid var(--cj-hair);
+  background: linear-gradient(125deg, rgba(38, 30, 21, 0.65), rgba(12, 14, 19, 0.94));
+}
+
+.chronicle-compass-labels {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.chronicle-compass-labels b {
+  font: 500 16px/1.3 Ashen, 'Noto Serif SC', serif;
+  color: var(--cj-gold-bright);
+}
+
+.chronicle-compass-labels span {
+  font-size: 12px;
+  color: var(--cj-muted);
+}
+
+.chronicle-compass-bar {
+  position: relative;
+  height: 10px;
+  border: 1px solid var(--cj-hair);
+  background: linear-gradient(90deg, rgba(217, 174, 98, 0.42), rgba(20, 22, 28, 0.9) 50%, rgba(217, 102, 74, 0.42));
+  margin: 8px 0 10px;
+}
+
+.chronicle-compass-needle {
+  position: absolute;
+  top: -4px;
+  width: 10px;
+  height: 16px;
+  transform: translateX(-50%);
+  background: var(--cj-gold-bright);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  box-shadow: 0 0 10px rgba(246, 214, 146, 0.8);
+}
+
+.chronicle-compass-poles {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.chronicle-compass-poles .pole-mercy {
+  color: var(--cj-gold-bright);
+}
+
+.chronicle-compass-poles .pole-sever {
+  color: #f3a691;
+}
+
+.chronicle-world-notes {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(212, 174, 108, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: #ddd2be;
+}
+
+/* Tab 3: Echoes, Chronicles & Bestiary */
+.chronicle-echo-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 8px;
+}
+
+.chronicle-echo-item {
+  margin: 0;
+  padding: 10px 14px;
+  border-left: 2px solid var(--cj-gold);
+  background: rgba(18, 20, 26, 0.72);
+  font: 400 13px/1.6 Ashen, 'Noto Serif SC', serif;
+  color: #e6dac3;
+}
+
+.chronicle-entry {
+  padding: 16px 18px;
+  border: 1px solid var(--cj-hair);
+  background: var(--cj-card);
+}
+
+.chronicle-entry h4 {
+  margin: 6px 0 10px;
+  font: 500 20px/1.3 Ashen, 'Noto Serif SC', serif;
+  color: var(--cj-gold-bright);
+}
+
+.chronicle-entry p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #d9d0c0;
+}
+
+.chronicle-entry p b {
+  color: var(--cj-gold-bright);
+  margin-right: 6px;
+}
+
+.chronicle-entry .chronicle-codex-note {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--cj-muted);
+}
+
+.chronicle-legacy-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 4px;
+}
+
+.chronicle-bestiary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 12px;
+}
+
+.chronicle-boss-card {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--cj-hair);
+  background: linear-gradient(135deg, rgba(28, 23, 20, 0.74), rgba(11, 13, 18, 0.94));
+}
+
+.chronicle-boss-art {
+  width: 96px;
+  height: 96px;
+  border: 1px solid rgba(217, 180, 114, 0.36);
+  background: radial-gradient(circle at 50% 42%, rgba(92, 62, 34, 0.34), #090b10 80%);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.chronicle-boss-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.chronicle-boss-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chronicle-boss-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.chronicle-boss-head h4 {
+  margin: 0;
+  font: 500 17px/1.25 Ashen, 'Noto Serif SC', serif;
+  color: var(--cj-gold-bright);
+}
+
+.chronicle-boss-head span {
+  font-size: 11px;
+  color: var(--cj-muted);
+}
+
+.chronicle-boss-head span[data-defeated="true"] {
+  color: var(--cj-jade);
+}
+
+.chronicle-boss-body p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #d6ccba;
+}
+
+.chronicle-boss-counter {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--cj-gold);
+  padding-top: 4px;
+  border-top: 1px solid rgba(212, 174, 108, 0.16);
+}
+
+@media (max-width: 860px) {
+  .chronicle-spine {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .chronicle-quests-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .chronicle-tabs {
+    gap: 4px 14px;
+  }
+  .chronicle-tabs button {
+    font-size: 15px;
+    min-height: 44px;
+  }
+  .chronicle-spine {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .chronicle-npc-card,
+  .chronicle-boss-card {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px;
+  }
+  .chronicle-npc-portrait {
+    width: 72px;
+    height: 72px;
+  }
+  .chronicle-boss-art {
+    width: 72px;
+    height: 72px;
+  }
+}

@@ -1,0 +1,1917 @@
+{
+ "slug": "before-elementalist-commandManual-desktop",
+ "variant": "before",
+ "role": "elementalist",
+ "mode": "commandManual",
+ "viewport": "desktop",
+ "expected": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+ "origin": "http://127.0.0.1:8100",
+ "fixture": "from-town/elementalist.json",
+ "fixtureSHA": "0a6a4e5e8bd6d6f57d75c9c1092ad45bac36700622837597160920aacf560a81",
+ "initialSave": {
+  "level": 1,
+  "route": "dungeon",
+  "job": "elementalist",
+  "rawSHA": "0a6a4e5e8bd6d6f57d75c9c1092ad45bac36700622837597160920aacf560a81"
+ },
+ "scene": "Dungeon",
+ "images": [
+  {
+   "name": "cast",
+   "file": "before-elementalist-commandManual-desktop--cast.png",
+   "sha256": "c83a808fd823f0660b4eb3cb4816be8c6d7f6ce1811eb01a906efa0a706c7bc6",
+   "sample": {
+    "f": 82,
+    "t": 1.2833333333333337,
+    "p": {
+     "x": 152.92079546764884,
+     "y": 424.41236000000015,
+     "z": 0,
+     "dir": 1,
+     "act": {
+      "id": "elementalist_orb",
+      "t": 0,
+      "phase": "startup"
+     },
+     "hp": 192,
+     "mp": 91,
+     "st": 110,
+     "cd": {
+      "elementalist_orb": 4
+     },
+     "pose": "cast"
+    },
+    "active": [],
+    "remain": null,
+    "dir": null,
+    "receipt": null,
+    "dom": {
+     "btn": [],
+     "hull": []
+    },
+    "view": [
+     1280,
+     720,
+     1280
+    ],
+    "canvas": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "touchHandle": null,
+    "allSkillBounds": [
+     [
+      "elementalist_free",
+      [
+       385.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "elementalist_orb",
+      [
+       453.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "elementalist_spike",
+      [
+       521.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "elementalist_thunder",
+      [
+       589.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "elementalist_well",
+      [
+       657.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "elementalist_awakening",
+      [
+       729.28,
+       630.5,
+       58,
+       58
+      ]
+     ],
+     [
+      "elementalist_meteor",
+      [
+       804.28,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "elementalist_lance",
+      [
+       852.39,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "elementalist_blink",
+      [
+       900.5,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "elementalist_signature",
+      [
+       948.61,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ]
+    ],
+    "cluster": [],
+    "foot": null,
+    "enemies": 10
+   }
+  },
+  {
+   "name": "first-physical-hit",
+   "file": "before-elementalist-commandManual-desktop--first-physical-hit.png",
+   "sha256": "d4872ed957872d98594cf63fd29e06f084e351d444d7fe1f0683e0c7a710444d",
+   "sample": {
+    "f": 98,
+    "t": 1.5499999999999994,
+    "p": {
+     "x": 146.81971167341874,
+     "y": 424.41236000000015,
+     "z": 0,
+     "dir": 1,
+     "act": {
+      "id": "elementalist_orb",
+      "t": 0.26666666666666666,
+      "phase": "recovery"
+     },
+     "hp": 192,
+     "mp": 91.57499999999999,
+     "st": 110,
+     "cd": {
+      "elementalist_orb": 3.7333333333333343
+     },
+     "pose": "cast"
+    },
+    "active": [],
+    "remain": null,
+    "dir": null,
+    "receipt": null,
+    "dom": {
+     "btn": [],
+     "hull": []
+    },
+    "view": [
+     1280,
+     720,
+     1280
+    ],
+    "canvas": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "touchHandle": null,
+    "allSkillBounds": [
+     [
+      "elementalist_free",
+      [
+       385.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "elementalist_orb",
+      [
+       453.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "elementalist_spike",
+      [
+       521.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "elementalist_thunder",
+      [
+       589.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "elementalist_well",
+      [
+       657.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "elementalist_awakening",
+      [
+       729.28,
+       630.5,
+       58,
+       58
+      ]
+     ],
+     [
+      "elementalist_meteor",
+      [
+       804.28,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "elementalist_lance",
+      [
+       852.39,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "elementalist_blink",
+      [
+       900.5,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "elementalist_signature",
+      [
+       948.61,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ]
+    ],
+    "cluster": [],
+    "foot": null,
+    "enemies": 10
+   }
+  }
+ ],
+ "checks": [],
+ "errors": [],
+ "net": [],
+ "external": [],
+ "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+ "originalSeconds": 0,
+ "initial": {
+  "f": 0,
+  "t": 0,
+  "p": {
+   "x": 176,
+   "y": 445,
+   "z": 0,
+   "dir": 1,
+   "act": null,
+   "hp": 202,
+   "mp": 100,
+   "st": 110,
+   "cd": {},
+   "pose": "idle"
+  },
+  "active": [],
+  "remain": null,
+  "dir": null,
+  "receipt": null,
+  "dom": {
+   "btn": [],
+   "hull": []
+  },
+  "view": [
+   1280,
+   720,
+   1280
+  ],
+  "canvas": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "stage": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "touchHandle": null,
+  "allSkillBounds": [
+   [
+    "elementalist_free",
+    [
+     385.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "elementalist_orb",
+    [
+     453.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "elementalist_spike",
+    [
+     521.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "elementalist_thunder",
+    [
+     589.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "elementalist_well",
+    [
+     657.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "elementalist_awakening",
+    [
+     729.28,
+     630.5,
+     58,
+     58
+    ]
+   ],
+   [
+    "elementalist_meteor",
+    [
+     804.28,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ],
+   [
+    "elementalist_lance",
+    [
+     852.39,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ],
+   [
+    "elementalist_blink",
+    [
+     900.5,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ],
+   [
+    "elementalist_signature",
+    [
+     948.61,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ]
+  ],
+  "cluster": [],
+  "foot": null,
+  "enemies": 10
+ },
+ "renderer": {
+  "phaser": "4.2.1",
+  "type": 2,
+  "webgl": true,
+  "maxTextureSize": 8192,
+  "maxTextures": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "entrySettings": {
+  "reducedShake": false,
+  "reducedFlash": true,
+  "effects": true,
+  "muted": false
+ },
+ "results": {
+  "first": {
+   "f": 81,
+   "manaBefore": 100,
+   "manaAfter": 91,
+   "paid": 9,
+   "cd": 4,
+   "hudAtCombatTick": [
+    [
+     "91",
+     "100",
+     "scaleX(0.91)"
+    ]
+   ],
+   "xy": [
+    152.92079546764884,
+    424.41236000000015
+   ]
+  },
+  "hit": {
+   "f": 97,
+   "id": 15,
+   "t": 1.5499999999999994,
+   "type": "hit",
+   "skill": "elementalist_orb",
+   "target": "vault-1/mob0",
+   "amount": 45,
+   "detail": {
+    "secondary": false,
+    "targetVisual": "vault-marauder",
+    "opening": false,
+    "blocked": false,
+    "impact": "break",
+    "feel": "break",
+    "material": "bone",
+    "counterHit": false,
+    "backAttack": false,
+    "crit": false,
+    "otg": false,
+    "shatter": false,
+    "shock": false,
+    "executionFinale": false
+   },
+   "dir": 1
+  },
+  "offLight": null,
+  "events": [
+   {
+    "id": 9,
+    "t": 1.2833333333333337,
+    "type": "action",
+    "phase": "start",
+    "kind": "cast",
+    "skill": "elementalist_orb",
+    "name": "熔辉陨球",
+    "detail": {
+     "startup": 0.155,
+     "active": 0.088,
+     "recovery": 0.17
+    },
+    "dir": 1
+   },
+   {
+    "id": 10,
+    "t": 1.2833333333333337,
+    "type": "message",
+    "kind": "manual-command",
+    "skill": "elementalist_orb",
+    "name": "手搓 · 熔辉陨球"
+   },
+   {
+    "id": 15,
+    "t": 1.5499999999999994,
+    "type": "hit",
+    "skill": "elementalist_orb",
+    "target": "vault-1/mob0",
+    "amount": 45,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 20,
+    "t": 1.5499999999999994,
+    "type": "hit",
+    "skill": "elementalist_orb",
+    "target": "vault-1/reserve0-0",
+    "amount": 26,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": -1
+   },
+   {
+    "id": 23,
+    "t": 1.5499999999999994,
+    "type": "hit",
+    "skill": "elementalist_orb",
+    "target": "vault-1/reserve0-3",
+    "amount": 26,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 26,
+    "t": 1.5499999999999994,
+    "type": "hit",
+    "skill": "elementalist_orb",
+    "target": "vault-1/reserve0-1",
+    "amount": 32,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-hound",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "flesh",
+     "counterHit": true,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 29,
+    "t": 1.5499999999999994,
+    "type": "hit",
+    "skill": "elementalist_orb",
+    "target": "vault-1/reserve0-4",
+    "amount": 32,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-hound",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "flesh",
+     "counterHit": true,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 34,
+    "t": 1.733333333333332,
+    "type": "hit",
+    "skill": "elementalist_orb",
+    "target": "vault-1/mob0",
+    "amount": 10,
+    "detail": {
+     "secondary": true,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 35,
+    "t": 1.733333333333332,
+    "type": "hit",
+    "skill": "elementalist_orb",
+    "target": "vault-1/reserve0-0",
+    "amount": 10,
+    "detail": {
+     "secondary": true,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": -1
+   },
+   {
+    "id": 36,
+    "t": 1.733333333333332,
+    "type": "hit",
+    "skill": "elementalist_orb",
+    "target": "vault-1/reserve0-3",
+    "amount": 10,
+    "detail": {
+     "secondary": true,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 37,
+    "t": 1.733333333333332,
+    "type": "hit",
+    "skill": "elementalist_orb",
+    "target": "vault-1/reserve0-1",
+    "amount": 10,
+    "detail": {
+     "secondary": true,
+     "targetVisual": "vault-hound",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 38,
+    "t": 1.733333333333332,
+    "type": "hit",
+    "skill": "elementalist_orb",
+    "target": "vault-1/reserve0-4",
+    "amount": 10,
+    "detail": {
+     "secondary": true,
+     "targetVisual": "vault-hound",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 39,
+    "t": 1.733333333333332,
+    "type": "hit",
+    "skill": "elementalist_orb",
+    "target": "vault-1/reserve0-6",
+    "amount": 10,
+    "detail": {
+     "secondary": true,
+     "targetVisual": "vault-hound",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 42,
+    "t": 2.083333333333331,
+    "type": "hit",
+    "skill": "elementalist_orb",
+    "target": "vault-1/mob0",
+    "amount": 3,
+    "detail": {
+     "secondary": true,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 43,
+    "t": 2.083333333333331,
+    "type": "hit",
+    "skill": "elementalist_orb",
+    "target": "vault-1/reserve0-0",
+    "amount": 3,
+    "detail": {
+     "secondary": true,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": -1
+   },
+   {
+    "id": 44,
+    "t": 2.083333333333331,
+    "type": "hit",
+    "skill": "elementalist_orb",
+    "target": "vault-1/reserve0-3",
+    "amount": 3,
+    "detail": {
+     "secondary": true,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 45,
+    "t": 2.083333333333331,
+    "type": "hit",
+    "skill": "elementalist_orb",
+    "target": "vault-1/reserve0-1",
+    "amount": 3,
+    "detail": {
+     "secondary": true,
+     "targetVisual": "vault-hound",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 46,
+    "t": 2.083333333333331,
+    "type": "hit",
+    "skill": "elementalist_orb",
+    "target": "vault-1/reserve0-4",
+    "amount": 3,
+    "detail": {
+     "secondary": true,
+     "targetVisual": "vault-hound",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 51,
+    "t": 2.5999999999999956,
+    "type": "hit",
+    "skill": "elementalist_orb",
+    "target": "vault-1/mob0",
+    "amount": 3,
+    "detail": {
+     "secondary": true,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 52,
+    "t": 2.5999999999999956,
+    "type": "hit",
+    "skill": "elementalist_orb",
+    "target": "vault-1/reserve0-0",
+    "amount": 3,
+    "detail": {
+     "secondary": true,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": -1
+   },
+   {
+    "id": 53,
+    "t": 2.5999999999999956,
+    "type": "hit",
+    "skill": "elementalist_orb",
+    "target": "vault-1/reserve0-3",
+    "amount": 3,
+    "detail": {
+     "secondary": true,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 54,
+    "t": 2.5999999999999956,
+    "type": "hit",
+    "skill": "elementalist_orb",
+    "target": "vault-1/reserve0-1",
+    "amount": 3,
+    "detail": {
+     "secondary": true,
+     "targetVisual": "vault-hound",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 55,
+    "t": 2.5999999999999956,
+    "type": "hit",
+    "skill": "elementalist_orb",
+    "target": "vault-1/reserve0-4",
+    "amount": 3,
+    "detail": {
+     "secondary": true,
+     "targetVisual": "vault-hound",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   }
+  ],
+  "keys": [
+   [
+    42,
+    [
+     "KeyW"
+    ]
+   ],
+   [
+    45,
+    []
+   ],
+   [
+    54,
+    [
+     "KeyW"
+    ]
+   ],
+   [
+    57,
+    []
+   ],
+   [
+    68,
+    [
+     "KeyJ"
+    ]
+   ],
+   [
+    69,
+    []
+   ]
+  ],
+  "points": [
+   [
+    0,
+    0.016666666666666666,
+    445,
+    100,
+    0,
+    null
+   ],
+   [
+    7,
+    0.13333333333333333,
+    445,
+    100,
+    0,
+    null
+   ],
+   [
+    14,
+    0.24999999999999997,
+    445,
+    100,
+    0,
+    null
+   ],
+   [
+    21,
+    0.36666666666666664,
+    445,
+    100,
+    0,
+    null
+   ],
+   [
+    28,
+    0.4833333333333333,
+    445,
+    100,
+    0,
+    null
+   ],
+   [
+    35,
+    0.6000000000000002,
+    445,
+    100,
+    0,
+    null
+   ],
+   [
+    42,
+    0.7166666666666672,
+    441.5687266666667,
+    100,
+    0,
+    null
+   ],
+   [
+    49,
+    0.8333333333333343,
+    434.7061800000001,
+    100,
+    0,
+    null
+   ],
+   [
+    56,
+    0.9500000000000013,
+    424.41236000000015,
+    100,
+    0,
+    null
+   ],
+   [
+    63,
+    1.0666666666666678,
+    424.41236000000015,
+    100,
+    0,
+    null
+   ],
+   [
+    66,
+    1.100000000000001,
+    424.41236000000015,
+    100,
+    0,
+    null
+   ],
+   [
+    67,
+    1.100000000000001,
+    424.41236000000015,
+    100,
+    0,
+    null
+   ],
+   [
+    68,
+    1.100000000000001,
+    424.41236000000015,
+    100,
+    0,
+    null
+   ],
+   [
+    69,
+    1.100000000000001,
+    424.41236000000015,
+    100,
+    0,
+    null
+   ],
+   [
+    70,
+    1.100000000000001,
+    424.41236000000015,
+    100,
+    0,
+    null
+   ],
+   [
+    71,
+    1.1166666666666676,
+    424.41236000000015,
+    100,
+    0,
+    null
+   ],
+   [
+    72,
+    1.1333333333333342,
+    424.41236000000015,
+    100,
+    0,
+    null
+   ],
+   [
+    73,
+    1.1500000000000008,
+    424.41236000000015,
+    100,
+    0,
+    null
+   ],
+   [
+    77,
+    1.2166666666666672,
+    424.41236000000015,
+    100,
+    0,
+    null
+   ],
+   [
+    84,
+    1.3333333333333335,
+    424.41236000000015,
+    91,
+    3.95,
+    "elementalist_orb"
+   ],
+   [
+    91,
+    1.4499999999999997,
+    424.41236000000015,
+    91,
+    3.833333333333334,
+    "elementalist_orb"
+   ],
+   [
+    98,
+    1.5499999999999994,
+    424.41236000000015,
+    91.57499999999999,
+    3.7333333333333343,
+    "elementalist_orb"
+   ],
+   [
+    105,
+    1.649999999999999,
+    424.41236000000015,
+    92.72499999999997,
+    3.6273333333333353,
+    "elementalist_orb"
+   ],
+   [
+    112,
+    1.7666666666666653,
+    424.41236000000015,
+    94.0666666666666,
+    3.50366666666667,
+    null
+   ],
+   [
+    119,
+    1.8833333333333315,
+    424.41236000000015,
+    95.40833333333325,
+    3.3800000000000043,
+    null
+   ],
+   [
+    126,
+    1.9999999999999978,
+    424.41236000000015,
+    96.74999999999989,
+    3.256333333333339,
+    null
+   ],
+   [
+    133,
+    2.116666666666664,
+    424.41236000000015,
+    98.09166666666653,
+    3.1326666666666734,
+    null
+   ],
+   [
+    140,
+    2.2333333333333303,
+    424.41236000000015,
+    99.43333333333317,
+    3.009000000000008,
+    null
+   ],
+   [
+    147,
+    2.3499999999999965,
+    424.41236000000015,
+    100,
+    2.8853333333333424,
+    null
+   ],
+   [
+    154,
+    2.466666666666663,
+    424.41236000000015,
+    100,
+    2.761666666666677,
+    null
+   ],
+   [
+    161,
+    2.583333333333329,
+    424.41236000000015,
+    100,
+    2.6380000000000114,
+    null
+   ],
+   [
+    168,
+    2.6999999999999953,
+    424.41236000000015,
+    100,
+    2.514333333333346,
+    null
+   ],
+   [
+    175,
+    2.7833333333333283,
+    424.41236000000015,
+    100,
+    2.4260000000000135,
+    null
+   ],
+   [
+    182,
+    2.8499999999999948,
+    424.41236000000015,
+    100,
+    2.3553333333333475,
+    null
+   ],
+   [
+    189,
+    2.966666666666661,
+    424.41236000000015,
+    100,
+    2.231666666666682,
+    null
+   ]
+  ],
+  "hudMeterFrames": [
+   [
+    65,
+    100,
+    [
+     [
+      "100",
+      "100",
+      "scaleX(1)"
+     ]
+    ]
+   ],
+   [
+    66,
+    100,
+    [
+     [
+      "100",
+      "100",
+      "scaleX(1)"
+     ]
+    ]
+   ],
+   [
+    67,
+    100,
+    [
+     [
+      "100",
+      "100",
+      "scaleX(1)"
+     ]
+    ]
+   ],
+   [
+    68,
+    100,
+    [
+     [
+      "100",
+      "100",
+      "scaleX(1)"
+     ]
+    ]
+   ],
+   [
+    69,
+    100,
+    [
+     [
+      "100",
+      "100",
+      "scaleX(1)"
+     ]
+    ]
+   ],
+   [
+    70,
+    100,
+    [
+     [
+      "100",
+      "100",
+      "scaleX(1)"
+     ]
+    ]
+   ],
+   [
+    71,
+    100,
+    [
+     [
+      "100",
+      "100",
+      "scaleX(1)"
+     ]
+    ]
+   ],
+   [
+    72,
+    100,
+    [
+     [
+      "100",
+      "100",
+      "scaleX(1)"
+     ]
+    ]
+   ],
+   [
+    73,
+    100,
+    [
+     [
+      "100",
+      "100",
+      "scaleX(1)"
+     ]
+    ]
+   ],
+   [
+    74,
+    100,
+    [
+     [
+      "100",
+      "100",
+      "scaleX(1)"
+     ]
+    ]
+   ],
+   [
+    75,
+    100,
+    [
+     [
+      "100",
+      "100",
+      "scaleX(1)"
+     ]
+    ]
+   ],
+   [
+    76,
+    100,
+    [
+     [
+      "100",
+      "100",
+      "scaleX(1)"
+     ]
+    ]
+   ],
+   [
+    77,
+    100,
+    [
+     [
+      "100",
+      "100",
+      "scaleX(1)"
+     ]
+    ]
+   ],
+   [
+    78,
+    100,
+    [
+     [
+      "100",
+      "100",
+      "scaleX(1)"
+     ]
+    ]
+   ],
+   [
+    79,
+    100,
+    [
+     [
+      "100",
+      "100",
+      "scaleX(1)"
+     ]
+    ]
+   ],
+   [
+    80,
+    100,
+    [
+     [
+      "100",
+      "100",
+      "scaleX(1)"
+     ]
+    ]
+   ],
+   [
+    81,
+    91,
+    [
+     [
+      "91",
+      "100",
+      "scaleX(0.91)"
+     ]
+    ]
+   ],
+   [
+    82,
+    91,
+    [
+     [
+      "91",
+      "100",
+      "scaleX(0.91)"
+     ]
+    ]
+   ],
+   [
+    83,
+    91,
+    [
+     [
+      "91",
+      "100",
+      "scaleX(0.91)"
+     ]
+    ]
+   ],
+   [
+    84,
+    91,
+    [
+     [
+      "91",
+      "100",
+      "scaleX(0.91)"
+     ]
+    ]
+   ],
+   [
+    85,
+    91,
+    [
+     [
+      "91",
+      "100",
+      "scaleX(0.91)"
+     ]
+    ]
+   ],
+   [
+    86,
+    91,
+    [
+     [
+      "91",
+      "100",
+      "scaleX(0.91)"
+     ]
+    ]
+   ],
+   [
+    87,
+    91,
+    [
+     [
+      "91",
+      "100",
+      "scaleX(0.91)"
+     ]
+    ]
+   ],
+   [
+    88,
+    91,
+    [
+     [
+      "91",
+      "100",
+      "scaleX(0.91)"
+     ]
+    ]
+   ],
+   [
+    89,
+    91,
+    [
+     [
+      "91",
+      "100",
+      "scaleX(0.91)"
+     ]
+    ]
+   ],
+   [
+    90,
+    91,
+    [
+     [
+      "91",
+      "100",
+      "scaleX(0.91)"
+     ]
+    ]
+   ],
+   [
+    91,
+    91,
+    [
+     [
+      "91",
+      "100",
+      "scaleX(0.91)"
+     ]
+    ]
+   ],
+   [
+    92,
+    91,
+    [
+     [
+      "91",
+      "100",
+      "scaleX(0.91)"
+     ]
+    ]
+   ],
+   [
+    93,
+    91,
+    [
+     [
+      "91",
+      "100",
+      "scaleX(0.91)"
+     ]
+    ]
+   ],
+   [
+    94,
+    91,
+    [
+     [
+      "91",
+      "100",
+      "scaleX(0.91)"
+     ]
+    ]
+   ],
+   [
+    95,
+    91.19166666666666,
+    [
+     [
+      "91",
+      "100",
+      "scaleX(0.91)"
+     ]
+    ]
+   ],
+   [
+    96,
+    91.38333333333333,
+    [
+     [
+      "91",
+      "100",
+      "scaleX(0.91)"
+     ]
+    ]
+   ],
+   [
+    97,
+    91.57499999999999,
+    [
+     [
+      "92",
+      "100",
+      "scaleX(0.91575)"
+     ]
+    ]
+   ],
+   [
+    98,
+    91.57499999999999,
+    [
+     [
+      "92",
+      "100",
+      "scaleX(0.91575)"
+     ]
+    ]
+   ],
+   [
+    99,
+    91.57499999999999,
+    [
+     [
+      "92",
+      "100",
+      "scaleX(0.91575)"
+     ]
+    ]
+   ]
+  ],
+  "final": {
+   "f": 190,
+   "t": 2.966666666666661,
+   "p": {
+    "x": 122.92083799048571,
+    "y": 424.41236000000015,
+    "z": 0,
+    "dir": 1,
+    "act": null,
+    "hp": 183,
+    "mp": 100,
+    "st": 110,
+    "cd": {
+     "elementalist_orb": 2.231666666666682
+    },
+    "pose": "idle"
+   },
+   "active": [],
+   "remain": null,
+   "dir": null,
+   "receipt": null,
+   "dom": {
+    "btn": [],
+    "hull": []
+   },
+   "view": [
+    1280,
+    720,
+    1280
+   ],
+   "canvas": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "stage": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "touchHandle": null,
+   "allSkillBounds": [
+    [
+     "elementalist_free",
+     [
+      385.28,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "elementalist_orb",
+     [
+      453.28,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "elementalist_spike",
+     [
+      521.28,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "elementalist_thunder",
+     [
+      589.28,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "elementalist_well",
+     [
+      657.28,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "elementalist_awakening",
+     [
+      729.28,
+      630.5,
+      58,
+      58
+     ]
+    ],
+    [
+     "elementalist_meteor",
+     [
+      804.28,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "elementalist_lance",
+     [
+      852.39,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "elementalist_blink",
+     [
+      900.5,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "elementalist_signature",
+     [
+      948.61,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ]
+   ],
+   "cluster": [],
+   "foot": null,
+   "enemies": 10
+  },
+  "hudLast": [
+   [
+    "100",
+    "100",
+    "scaleX(1)"
+   ]
+  ]
+ }
+}

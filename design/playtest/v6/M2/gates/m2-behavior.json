@@ -1,0 +1,1161 @@
+{
+  "scope": "Every new M2 behavior file, all preserved M1 tests, plus neighboring legacy combat, warning and guard tests; not the full default suite.",
+  "args": [
+    "tests/v2/ashen-bell-direction-readout.test.ts",
+    "tests/v2/ashen-bell-sounded.test.ts",
+    "tests/v2/ashen-bell-true-core-cue.test.ts",
+    "tests/v2/ashen-bell-witness.test.ts",
+    "tests/v2/ashen-bolt-commitment.test.ts",
+    "tests/v2/ashen-charge-readout.test.ts",
+    "tests/v2/ashen-herl-ritual-ground.test.ts",
+    "tests/v2/ashen-ice-charge-opt-in-help.test.ts",
+    "tests/v2/ashen-ice-charge-readable-ground.test.ts",
+    "tests/v2/ashen-legacy-charge-lane.test.ts",
+    "tests/v2/ashen-steps-guard-throw.test.ts",
+    "tests/v3/bell-evidence.test.ts",
+    "tests/v3/bell-rite.test.ts",
+    "tests/v3/boss-hud-encounter.test.ts",
+    "tests/v3/herl-wall-charge.test.ts",
+    "tests/v3/starter-art-footprints.test.ts",
+    "tests/v4/boss-ritual-counter.test.ts",
+    "tests/v4/foe-impact-read.test.ts",
+    "tests/v4/pack-counterplay.test.ts",
+    "tests/v5/etched-lanes.test.ts",
+    "tests/v5/night-marshals.test.ts",
+    "tests/v6/m1-combat-hud.test.ts",
+    "tests/v6/m1-entry-lifecycle.test.ts",
+    "tests/v6/m1-touch-controls.test.ts",
+    "tests/v6/m2-actor-rim.test.ts",
+    "tests/v6/m2-damage-feedback.test.ts",
+    "tests/v6/m2-ground-forecast.test.ts",
+    "tests/v6/m2-presentation-replay.test.ts",
+    "tests/v6/m2-stage-separation.test.ts"
+  ],
+  "summary": {
+    "total": 162,
+    "passed": 162,
+    "failed": 0,
+    "skipped": 0,
+    "files": 29,
+    "failedFiles": 0
+  },
+  "testResults": [
+    {
+      "file": "tests/v2/ashen-bell-direction-readout.test.ts",
+      "cases": [
+        {
+          "title": "外、内、尾顺序来自最近未鸣的真实钟，不从Boss相位预判",
+          "fullName": "钟圣读数同场景都只教本拍，不靠颜色猜反击资格 外、内、尾顺序来自最近未鸣的真实钟，不从Boss相位预判",
+          "status": "passed",
+          "duration": 0.7324160000000006
+        },
+        {
+          "title": "已经开窗、破势、别的来源、已鸣余波与未到的拍不抢走原Boss状态",
+          "fullName": "钟圣读数同场景都只教本拍，不靠颜色猜反击资格 已经开窗、破势、别的来源、已鸣余波与未到的拍不抢走原Boss状态",
+          "status": "passed",
+          "duration": 0.19375000000000142
+        }
+      ]
+    },
+    {
+      "file": "tests/v2/ashen-bell-sounded.test.ts",
+      "cases": [
+        {
+          "title": "钟圈只在记真实脉冲后失去预警优先，且不截短伤害或场尾",
+          "fullName": "钟圈只在记真实脉冲后失去预警优先，且不截短伤害或场尾",
+          "status": "passed",
+          "duration": 1.2352500000000006
+        }
+      ]
+    },
+    {
+      "file": "tests/v2/ashen-bell-true-core-cue.test.ts",
+      "cases": [
+        {
+          "title": "只画小钟心真实边界，尺寸和两外圈红色警告分开",
+          "fullName": "钟圣外钟的青色虚边标得是真反击资格，而不是外环整片安全区 只画小钟心真实边界，尺寸和两外圈红色警告分开",
+          "status": "passed",
+          "duration": 1.616624999999999
+        },
+        {
+          "title": "内钟、已敲击、读错前拍或太远未来都不叠反击线",
+          "fullName": "钟圣外钟的青色虚边标得是真反击资格，而不是外环整片安全区 内钟、已敲击、读错前拍或太远未来都不叠反击线",
+          "status": "passed",
+          "duration": 0.34233300000001066
+        }
+      ]
+    },
+    {
+      "file": "tests/v2/ashen-bell-witness.test.ts",
+      "cases": [
+        {
+          "title": "直走回廊，不取原页也能胜利交付并开通沉月水都",
+          "fullName": "灰港证词与第十三钟室 直走回廊，不取原页也能胜利交付并开通沉月水都",
+          "status": "passed",
+          "duration": 14.167084000000003
+        },
+        {
+          "title": "选铅封衣室才有开匣行动；战后拾取有即时奖励，转场、刷新及正式交付连贯",
+          "fullName": "灰港证词与第十三钟室 选铅封衣室才有开匣行动；战后拾取有即时奖励，转场、刷新及正式交付连贯",
+          "status": "passed",
+          "duration": 4.610457999999994
+        },
+        {
+          "title": "与更新前相同的房间与敌位读档后仍可通关，撤退后不重发证物或强制交付",
+          "fullName": "灰港证词与第十三钟室 与更新前相同的房间与敌位读档后仍可通关，撤退后不重发证物或强制交付",
+          "status": "passed",
+          "duration": 4.35270899999999
+        }
+      ]
+    },
+    {
+      "file": "tests/v2/ashen-bolt-commitment.test.ts",
+      "cases": [
+        {
+          "title": "cinderbow 镜像=false 斜线=false：射击不追踪，贴外沿与完全出包络的结果不同",
+          "fullName": "枯弦箭和钟圣三箭：预告中心、画中发射口、实际固定射速同源 cinderbow 镜像=false 斜线=false：射击不追踪，贴外沿与完全出包络的结果不同",
+          "status": "passed",
+          "duration": 16.179665999999997
+        },
+        {
+          "title": "cinderbow 镜像=true 斜线=true：射击不追踪，贴外沿与完全出包络的结果不同",
+          "fullName": "枯弦箭和钟圣三箭：预告中心、画中发射口、实际固定射速同源 cinderbow 镜像=true 斜线=true：射击不追踪，贴外沿与完全出包络的结果不同",
+          "status": "passed",
+          "duration": 6.032166000000004
+        },
+        {
+          "title": "bellsaint 镜像=false 斜线=false：射击不追踪，贴外沿与完全出包络的结果不同",
+          "fullName": "枯弦箭和钟圣三箭：预告中心、画中发射口、实际固定射速同源 bellsaint 镜像=false 斜线=false：射击不追踪，贴外沿与完全出包络的结果不同",
+          "status": "passed",
+          "duration": 7.898707999999999
+        },
+        {
+          "title": "bellsaint 镜像=true 斜线=true：射击不追踪，贴外沿与完全出包络的结果不同",
+          "fullName": "枯弦箭和钟圣三箭：预告中心、画中发射口、实际固定射速同源 bellsaint 镜像=true 斜线=true：射击不追踪，贴外沿与完全出包络的结果不同",
+          "status": "passed",
+          "duration": 6.148666000000006
+        }
+      ]
+    },
+    {
+      "file": "tests/v2/ashen-charge-readout.test.ts",
+      "cases": [
+        {
+          "title": "已退役的抱锋快拔不再出现；剑潮按实际准备进度显示，放招即撤掉",
+          "fullName": "抱锋/合棱状态从动作固定步的真实阈值读出 已退役的抱锋快拔不再出现；剑潮按实际准备进度显示，放招即撤掉",
+          "status": "passed",
+          "duration": 7.280709000000002
+        },
+        {
+          "title": "低星辉显示普通棱光而非虚假的蓄满",
+          "fullName": "抱锋/合棱状态从动作固定步的真实阈值读出 低星辉显示普通棱光而非虚假的蓄满",
+          "status": "passed",
+          "duration": 0.9320000000000022
+        },
+        {
+          "title": "气力不足不会偷扣或假蓄力；回满后实际松手才付费",
+          "fullName": "抱锋/合棱状态从动作固定步的真实阈值读出 气力不足不会偷扣或假蓄力；回满后实际松手才付费",
+          "status": "passed",
+          "duration": 10.162333000000004
+        }
+      ]
+    },
+    {
+      "file": "tests/v2/ashen-herl-ritual-ground.test.ts",
+      "cases": [
+        {
+          "title": "赫尔真门：旧假绿圈内侧仍中22，真椭圆界外9u不伤；绿圈消而真金结始终存在到实际消耗",
+          "fullName": "赫尔真门：旧假绿圈内侧仍中22，真椭圆界外9u不伤；绿圈消而真金结始终存在到实际消耗",
+          "status": "passed",
+          "duration": 284.151792
+        },
+        {
+          "title": "按键真破坏：中断同拍撤圈，无假破土、假回血或锁地",
+          "fullName": "按键真破坏：中断同拍撤圈，无假破土、假回血或锁地",
+          "status": "passed",
+          "duration": 58.081792000000064
+        }
+      ]
+    },
+    {
+      "file": "tests/v2/ashen-ice-charge-opt-in-help.test.ts",
+      "cases": [
+        {
+          "title": "真Q3交付后先不打扰月港，正式走到赤穗身边才可在主动问的帮助中看到双解",
+          "fullName": "真Q3交付后先不打扰月港，正式走到赤穗身边才可在主动问的帮助中看到双解",
+          "status": "passed",
+          "duration": 12.185249999999996
+        },
+        {
+          "title": "同章真实当前两职：swordsman 首房有裂冰奔兽，只有正式地面剑士帮助显示这条",
+          "fullName": "同章真实当前两职：swordsman 首房有裂冰奔兽，只有正式地面剑士帮助显示这条",
+          "status": "passed",
+          "duration": 7.862749999999977
+        },
+        {
+          "title": "同章真实当前两职：mage 首房有裂冰奔兽，只有正式地面剑士帮助显示这条",
+          "fullName": "同章真实当前两职：mage 首房有裂冰奔兽，只有正式地面剑士帮助显示这条",
+          "status": "passed",
+          "duration": 4.735791999999975
+        },
+        {
+          "title": "剑士新档的正常帮助不提前塞进第四章提示",
+          "fullName": "剑士新档的正常帮助不提前塞进第四章提示",
+          "status": "passed",
+          "duration": 1.6267919999999947
+        },
+        {
+          "title": "实际Q4交付冷档：swordsman 的Q5在赤穗处可直接接，没接前不让出发，接后仍默认日核冶场",
+          "fullName": "实际Q4交付冷档：swordsman 的Q5在赤穗处可直接接，没接前不让出发，接后仍默认日核冶场",
+          "status": "passed",
+          "duration": 6.729666999999978
+        },
+        {
+          "title": "实际Q4交付冷档：mage 的Q5在赤穗处可直接接，没接前不让出发，接后仍默认日核冶场",
+          "fullName": "实际Q4交付冷档：mage 的Q5在赤穗处可直接接，没接前不让出发，接后仍默认日核冶场",
+          "status": "passed",
+          "duration": 4.194207999999975
+        }
+      ]
+    },
+    {
+      "file": "tests/v2/ashen-ice-charge-readable-ground.test.ts",
+      "cases": [
+        {
+          "title": "真雪沟低/全效：窄冰轨的原端盖外无碰撞，轨中实伤与移动接触描边逐拍一致",
+          "fullName": "真雪沟低/全效：窄冰轨的原端盖外无碰撞，轨中实伤与移动接触描边逐拍一致",
+          "status": "passed",
+          "duration": 182.31349999999998
+        },
+        {
+          "title": "仅雪沟这一只奔兽；轮廓端盖、两侧和实际触及都使用既定坐标",
+          "fullName": "仅雪沟这一只奔兽；轮廓端盖、两侧和实际触及都使用既定坐标",
+          "status": "passed",
+          "duration": 0.2529159999999706
+        }
+      ]
+    },
+    {
+      "file": "tests/v2/ashen-legacy-charge-lane.test.ts",
+      "cases": [
+        {
+          "title": "只在旧横向裁边时原射线延到合法墙，已抵达的纵边不能出界",
+          "fullName": "首章两种旧冲锋，端头与左右真墙 只在旧横向裁边时原射线延到合法墙，已抵达的纵边不能出界",
+          "status": "passed",
+          "duration": 0.8954999999999984
+        },
+        {
+          "title": "ashbone 镜像=false：不改变身体轨迹，线外不命中，墙线可读且不留免伤缝",
+          "fullName": "首章两种旧冲锋，端头与左右真墙 ashbone 镜像=false：不改变身体轨迹，线外不命中，墙线可读且不留免伤缝",
+          "status": "passed",
+          "duration": 15.321375000000003
+        },
+        {
+          "title": "ashbone 镜像=true：不改变身体轨迹，线外不命中，墙线可读且不留免伤缝",
+          "fullName": "首章两种旧冲锋，端头与左右真墙 ashbone 镜像=true：不改变身体轨迹，线外不命中，墙线可读且不留免伤缝",
+          "status": "passed",
+          "duration": 6.665750000000003
+        },
+        {
+          "title": "rootguard 镜像=false：不改变身体轨迹，线外不命中，墙线可读且不留免伤缝",
+          "fullName": "首章两种旧冲锋，端头与左右真墙 rootguard 镜像=false：不改变身体轨迹，线外不命中，墙线可读且不留免伤缝",
+          "status": "passed",
+          "duration": 6.4170409999999976
+        },
+        {
+          "title": "rootguard 镜像=true：不改变身体轨迹，线外不命中，墙线可读且不留免伤缝",
+          "fullName": "首章两种旧冲锋，端头与左右真墙 rootguard 镜像=true：不改变身体轨迹，线外不命中，墙线可读且不留免伤缝",
+          "status": "passed",
+          "duration": 6.03345800000001
+        }
+      ]
+    },
+    {
+      "file": "tests/v2/ashen-steps-guard-throw.test.ts",
+      "cases": [
+        {
+          "title": "真井阶第二支叉已锁，侧闪穿盾反身 J 才能趁敌方分工打到实体背面",
+          "fullName": "真井阶第二支叉已锁，侧闪穿盾反身 J 才能趁敌方分工打到实体背面",
+          "status": "passed",
+          "duration": 26.88454200000001
+        },
+        {
+          "title": "同一首段不穿盾，真正面仍挡；护叉不取消浮灵的实伤或后方投掷",
+          "fullName": "同一首段不穿盾，真正面仍挡；护叉不取消浮灵的实伤或后方投掷",
+          "status": "passed",
+          "duration": 11.803166999999988
+        },
+        {
+          "title": "第一支叉没有前卫就不凭空站定，第二支离手后停止护叉并再次面对对手",
+          "fullName": "第一支叉没有前卫就不凭空站定，第二支离手后停止护叉并再次面对对手",
+          "status": "passed",
+          "duration": 12.316082999999992
+        }
+      ]
+    },
+    {
+      "file": "tests/v3/bell-evidence.test.ts",
+      "cases": [
+        {
+          "title": "弦生能从旧档分辨原页，交付才把名字抄进港簿 · sword-bell-chief-before-hook",
+          "fullName": "弦生能从旧档分辨原页，交付才把名字抄进港簿 · sword-bell-chief-before-hook",
+          "status": "passed",
+          "duration": 3.514125000000007
+        },
+        {
+          "title": "弦生能从旧档分辨原页，交付才把名字抄进港簿 · first-mage-bell-chief-audio",
+          "fullName": "弦生能从旧档分辨原页，交付才把名字抄进港簿 · first-mage-bell-chief-audio",
+          "status": "passed",
+          "duration": 0.49450000000000216
+        }
+      ]
+    },
+    {
+      "file": "tests/v3/bell-rite.test.ts",
+      "cases": [
+        {
+          "title": "第二誓相空出整拍，尾钟才判定是否回到钟边 · 回位 true",
+          "fullName": "第二誓相空出整拍，尾钟才判定是否回到钟边 · 回位 true",
+          "status": "passed",
+          "duration": 30.77499999999999
+        },
+        {
+          "title": "第二誓相空出整拍，尾钟才判定是否回到钟边 · 回位 false",
+          "fullName": "第二誓相空出整拍，尾钟才判定是否回到钟边 · 回位 false",
+          "status": "passed",
+          "duration": 23.008583
+        }
+      ]
+    },
+    {
+      "file": "tests/v3/boss-hud-encounter.test.ts",
+      "cases": [
+        {
+          "title": "offers guard and dodge on a live parryable charge and stops those cues after the actual catch",
+          "fullName": "offers guard and dodge on a live parryable charge and stops those cues after the actual catch",
+          "status": "passed",
+          "duration": 10.578916000000007
+        },
+        {
+          "title": "offers only dodge on the real root-spike danger and clears that prompt on release",
+          "fullName": "offers only dodge on the real root-spike danger and clears that prompt on release",
+          "status": "passed",
+          "duration": 1.8689159999999987
+        },
+        {
+          "title": "counts down the earned wall opening and removes it with the actual recovery",
+          "fullName": "counts down the earned wall opening and removes it with the actual recovery",
+          "status": "passed",
+          "duration": 2.5117079999999987
+        },
+        {
+          "title": "offers E for the full collapse including the last input frame, then restores poise",
+          "fullName": "offers E for the full collapse including the last input frame, then restores poise",
+          "status": "passed",
+          "duration": 5.3123330000000095
+        }
+      ]
+    },
+    {
+      "file": "tests/v3/herl-wall-charge.test.ts",
+      "cases": [
+        {
+          "title": "first contact with the left wall keeps the charge speed, ray and a single non-execution opening",
+          "fullName": "first contact with the left wall keeps the charge speed, ray and a single non-execution opening",
+          "status": "passed",
+          "duration": 13.380625000000009
+        },
+        {
+          "title": "first contact with the right wall keeps the charge speed, ray and a single non-execution opening",
+          "fullName": "first contact with the right wall keeps the charge speed, ray and a single non-execution opening",
+          "status": "passed",
+          "duration": 4.448791999999997
+        },
+        {
+          "title": "first contact with the north wall keeps the charge speed, ray and a single non-execution opening",
+          "fullName": "first contact with the north wall keeps the charge speed, ray and a single non-execution opening",
+          "status": "passed",
+          "duration": 3.931874999999991
+        },
+        {
+          "title": "first contact with the south wall keeps the charge speed, ray and a single non-execution opening",
+          "fullName": "first contact with the south wall keeps the charge speed, ray and a single non-execution opening",
+          "status": "passed",
+          "duration": 3.472333000000006
+        },
+        {
+          "title": "first contact with the corner (depth edge first) wall keeps the charge speed, ray and a single non-execution opening",
+          "fullName": "first contact with the corner (depth edge first) wall keeps the charge speed, ray and a single non-execution opening",
+          "status": "passed",
+          "duration": 3.105333999999999
+        },
+        {
+          "title": "first contact with the left at exactly full travel wall keeps the charge speed, ray and a single non-execution opening",
+          "fullName": "first contact with the left at exactly full travel wall keeps the charge speed, ray and a single non-execution opening",
+          "status": "passed",
+          "duration": 3.238125000000011
+        },
+        {
+          "title": "against or beyond the outward rail (x=40): no snap, active damage tick or nonfinite state",
+          "fullName": "against or beyond the outward rail (x=40): no snap, active damage tick or nonfinite state",
+          "status": "passed",
+          "duration": 3.702083000000016
+        },
+        {
+          "title": "against or beyond the outward rail (x=39): no snap, active damage tick or nonfinite state",
+          "fullName": "against or beyond the outward rail (x=39): no snap, active damage tick or nonfinite state",
+          "status": "passed",
+          "duration": 3.2604589999999973
+        },
+        {
+          "title": "a free-field charge keeps its full travel; it can damage the target, but grants no wall kneel",
+          "fullName": "a free-field charge keeps its full travel; it can damage the target, but grants no wall kneel",
+          "status": "passed",
+          "duration": 6.091667000000001
+        },
+        {
+          "title": "a recorded wall target does not crash when the real move is parried before impact",
+          "fullName": "a recorded wall target does not crash when the real move is parried before impact",
+          "status": "passed",
+          "duration": 4.439291999999995
+        }
+      ]
+    },
+    {
+      "file": "tests/v3/starter-art-footprints.test.ts",
+      "cases": [
+        {
+          "title": "Cinder Slash reaches a fan outside the sword, with one hit per foe and no reach behind the caster",
+          "fullName": "Cinder Slash reaches a fan outside the sword, with one hit per foe and no reach behind the caster",
+          "status": "passed",
+          "duration": 15.945374999999999
+        },
+        {
+          "title": "Sky Break lifts an adjacent lane and gives the swordsman a real aerial chase",
+          "fullName": "Sky Break lifts an adjacent lane and gives the swordsman a real aerial chase",
+          "status": "passed",
+          "duration": 0.9806669999999968
+        },
+        {
+          "title": "the rising wave reaches the second rank after the front without catching enemies behind or beyond it",
+          "fullName": "the rising wave reaches the second rank after the front without catching enemies behind or beyond it",
+          "status": "passed",
+          "duration": 2.485500000000002
+        },
+        {
+          "title": "Ashen Step advances through the formation and cuts a second lane",
+          "fullName": "Ashen Step advances through the formation and cuts a second lane",
+          "status": "passed",
+          "duration": 2.7645829999999876
+        },
+        {
+          "title": "Reed Wave cuts multiple aligned opponents, gathering a nearby side lane before it passes",
+          "fullName": "Reed Wave cuts multiple aligned opponents, gathering a nearby side lane before it passes",
+          "status": "passed",
+          "duration": 4.783917000000002
+        },
+        {
+          "title": "Cinder Bolt bursts on contact, scorching the enemy beside its first target",
+          "fullName": "Cinder Bolt bursts on contact, scorching the enemy beside its first target",
+          "status": "passed",
+          "duration": 4.212167000000008
+        },
+        {
+          "title": "Rime Bolt marks all three bodies it pierces, including a target along the wide edge",
+          "fullName": "Rime Bolt marks all three bodies it pierces, including a target along the wide edge",
+          "status": "passed",
+          "duration": 2.6229580000000112
+        },
+        {
+          "title": "Spark Chain reaches five fresh bodies in a pack and still hits a duel just once",
+          "fullName": "Spark Chain reaches five fresh bodies in a pack and still hits a duel just once",
+          "status": "passed",
+          "duration": 6.326334000000003
+        },
+        {
+          "title": "Frost Step freezes both the escape point and the landing without hitting the same overlapping body twice",
+          "fullName": "Frost Step freezes both the escape point and the landing without hitting the same overlapping body twice",
+          "status": "passed",
+          "duration": 5.678041000000007
+        },
+        {
+          "title": "The auxiliary hook pulls the distant lead enemy into reach without moving the swordsman",
+          "fullName": "The auxiliary hook pulls the distant lead enemy into reach without moving the swordsman",
+          "status": "passed",
+          "duration": 2.076166999999998
+        },
+        {
+          "title": "The auxiliary quake clears both sides and reaches the deep lane",
+          "fullName": "The auxiliary quake clears both sides and reaches the deep lane",
+          "status": "passed",
+          "duration": 2.805082999999996
+        },
+        {
+          "title": "the former homing slot only deals damage at the blade, without creating projectiles",
+          "fullName": "the former homing slot only deals damage at the blade, without creating projectiles",
+          "status": "passed",
+          "duration": 3.599125000000015
+        },
+        {
+          "title": "The auxiliary fire fan releases five bolts and lands on three spread lanes",
+          "fullName": "The auxiliary fire fan releases five bolts and lands on three spread lanes",
+          "status": "passed",
+          "duration": 2.7316249999999798
+        },
+        {
+          "title": "The auxiliary shell produces a live personal ward and leaves nearby opponents untouched",
+          "fullName": "The auxiliary shell produces a live personal ward and leaves nearby opponents untouched",
+          "status": "passed",
+          "duration": 0.5240829999999903
+        },
+        {
+          "title": "The auxiliary ice vortex pulls both flanks into range of the follow-up attack",
+          "fullName": "The auxiliary ice vortex pulls both flanks into range of the follow-up attack",
+          "status": "passed",
+          "duration": 2.1506669999999986
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m1-combat-hud.test.ts",
+      "cases": [
+        {
+          "title": "clears three actual combat rooms, never counting waves, re-entry or reloads; the fourth room starts folded",
+          "fullName": "clears three actual combat rooms, never counting waves, re-entry or reloads; the fourth room starts folded",
+          "status": "passed",
+          "duration": 31.897666999999984
+        },
+        {
+          "title": "loads v2 without the field, uses recorded clears as a lower bound, and never writes during the read",
+          "fullName": "loads v2 without the field, uses recorded clears as a lower bound, and never writes during the read",
+          "status": "passed",
+          "duration": 0.2600410000000011
+        },
+        {
+          "title": "keeps detailed signals for the manual but shows only the current short floor action and expiry",
+          "fullName": "keeps detailed signals for the manual but shows only the current short floor action and expiry",
+          "status": "passed",
+          "duration": 0.8200410000000034
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m1-entry-lifecycle.test.ts",
+      "cases": [
+        {
+          "title": "continues a four-chapter original v2 slot without writing or dropping its inventory, claims or active spellbook",
+          "fullName": "continues a four-chapter original v2 slot without writing or dropping its inventory, claims or active spellbook",
+          "status": "passed",
+          "duration": 17.506
+        },
+        {
+          "title": "continues the selected legacy mid-room checkpoint, not slot zero, without resetting its fight or paying again",
+          "fullName": "continues the selected legacy mid-room checkpoint, not slot zero, without resetting its fight or paying again",
+          "status": "passed",
+          "duration": 5.695208000000008
+        },
+        {
+          "title": "lets a new character skip the prologue but not claim rescue loot, without affecting a neighbouring veteran",
+          "fullName": "lets a new character skip the prologue but not claim rescue loot, without affecting a neighbouring veteran",
+          "status": "passed",
+          "duration": 6.285916999999998
+        },
+        {
+          "title": "does not create a save or change the chosen hero if prologue asset loading fails",
+          "fullName": "does not create a save or change the chosen hero if prologue asset loading fails",
+          "status": "passed",
+          "duration": 5.597291999999996
+        },
+        {
+          "title": "rehearsing swordsman from the title cannot write a single story, vault or selection key",
+          "fullName": "rehearsing swordsman from the title cannot write a single story, vault or selection key",
+          "status": "passed",
+          "duration": 5.731083000000012
+        },
+        {
+          "title": "rehearsing mage from the title cannot write a single story, vault or selection key",
+          "fullName": "rehearsing mage from the title cannot write a single story, vault or selection key",
+          "status": "passed",
+          "duration": 6.055875
+        },
+        {
+          "title": "rehearsing paladin from the title cannot write a single story, vault or selection key",
+          "fullName": "rehearsing paladin from the title cannot write a single story, vault or selection key",
+          "status": "passed",
+          "duration": 5.0426669999999945
+        },
+        {
+          "title": "rehearsing assassin from the title cannot write a single story, vault or selection key",
+          "fullName": "rehearsing assassin from the title cannot write a single story, vault or selection key",
+          "status": "passed",
+          "duration": 6.28866699999999
+        },
+        {
+          "title": "rehearsing guardian from the title cannot write a single story, vault or selection key",
+          "fullName": "rehearsing guardian from the title cannot write a single story, vault or selection key",
+          "status": "passed",
+          "duration": 4.742625000000004
+        },
+        {
+          "title": "rehearsing priest from the title cannot write a single story, vault or selection key",
+          "fullName": "rehearsing priest from the title cannot write a single story, vault or selection key",
+          "status": "passed",
+          "duration": 4.899417
+        },
+        {
+          "title": "rehearsing elementalist from the title cannot write a single story, vault or selection key",
+          "fullName": "rehearsing elementalist from the title cannot write a single story, vault or selection key",
+          "status": "passed",
+          "duration": 5.023124999999993
+        },
+        {
+          "title": "stores a first Quick Vault in the chosen main slot on arrival and resumes the same run instead of generating a new one",
+          "fullName": "stores a first Quick Vault in the chosen main slot on arrival and resumes the same run instead of generating a new one",
+          "status": "passed",
+          "duration": 8.203624999999988
+        },
+        {
+          "title": "does not discard an in-flight expedition to enter Quick Vault",
+          "fullName": "does not discard an in-flight expedition to enter Quick Vault",
+          "status": "passed",
+          "duration": 5.968291999999991
+        },
+        {
+          "title": "does not discard an unclaimed result to enter Quick Vault",
+          "fullName": "does not discard an unclaimed result to enter Quick Vault",
+          "status": "passed",
+          "duration": 4.871000000000009
+        },
+        {
+          "title": "keeps a vault-only result pending on Quick Vault; Continue then adopts its exact character, settled run and inventory",
+          "fullName": "keeps a vault-only result pending on Quick Vault; Continue then adopts its exact character, settled run and inventory",
+          "status": "passed",
+          "duration": 6.072458000000012
+        },
+        {
+          "title": "uses Continue Journey to claim a legacy vault-only result in the adopted story, not the read-only legacy source",
+          "fullName": "uses Continue Journey to claim a legacy vault-only result in the adopted story, not the read-only legacy source",
+          "status": "passed",
+          "duration": 5.3323330000000055
+        },
+        {
+          "title": "does not overwrite a raced character when a new Quick Vault finishes loading",
+          "fullName": "does not overwrite a raced character when a new Quick Vault finishes loading",
+          "status": "passed",
+          "duration": 6.311583000000013
+        },
+        {
+          "title": "does not reset a damaged occupied slot while opening a quick vault",
+          "fullName": "does not reset a damaged occupied slot while opening a quick vault",
+          "status": "passed",
+          "duration": 4.735750000000024
+        },
+        {
+          "title": "preserves recoverable original bytes when quick encounters invalid v2 plus a valid fallback v1",
+          "fullName": "preserves recoverable original bytes when quick encounters invalid v2 plus a valid fallback v1",
+          "status": "passed",
+          "duration": 4.826209000000006
+        },
+        {
+          "title": "preserves recoverable original bytes when import encounters invalid v2 plus a valid fallback v1",
+          "fullName": "preserves recoverable original bytes when import encounters invalid v2 plus a valid fallback v1",
+          "status": "passed",
+          "duration": 4.965582999999981
+        },
+        {
+          "title": "persists an earned first chamber once and never counts simply reloading or entering the next chamber as another battle",
+          "fullName": "persists an earned first chamber once and never counts simply reloading or entering the next chamber as another battle",
+          "status": "passed",
+          "duration": 7.6642909999999915
+        },
+        {
+          "title": "imports old spoils durably once, without changing hero level, story, baseline save, other slots or legacy source",
+          "fullName": "imports old spoils durably once, without changing hero level, story, baseline save, other slots or legacy source",
+          "status": "passed",
+          "duration": 5.878208000000001
+        },
+        {
+          "title": "never pretends a rejected disk write has imported loot; after storage recovers, the same import is still claimable",
+          "fullName": "never pretends a rejected disk write has imported loot; after storage recovers, the same import is still claimable",
+          "status": "passed",
+          "duration": 5.392291999999998
+        },
+        {
+          "title": "does not drop two different items that independently received the same run and spawn identifier",
+          "fullName": "does not drop two different items that independently received the same run and spawn identifier",
+          "status": "passed",
+          "duration": 5.204249999999973
+        },
+        {
+          "title": "keeps unclaimed items available when bag and overflow are full; freeing one slot transfers exactly one without repaying currency",
+          "fullName": "keeps unclaimed items available when bag and overflow are full; freeing one slot transfers exactly one without repaying currency",
+          "status": "passed",
+          "duration": 9.611707999999993
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m1-touch-controls.test.ts",
+      "cases": [
+        {
+          "title": "diagonal stick motion, a second-finger attack and releasing the stick do not clear the attack",
+          "fullName": "diagonal stick motion, a second-finger attack and releasing the stick do not clear the attack",
+          "status": "passed",
+          "duration": 2.1042500000000075
+        },
+        {
+          "title": "portrait framing holds the hero and close threats in the visible aperture at both edges of a room",
+          "fullName": "portrait framing holds the hero and close threats in the visible aperture at both edges of a room",
+          "status": "passed",
+          "duration": 1.0300000000000011
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m2-actor-rim.test.ts",
+      "cases": [
+        {
+          "title": "keys combat-only rims to real roster ranks; no standard-mob copies or changed death/town material",
+          "fullName": "keys combat-only rims to real roster ranks; no standard-mob copies or changed death/town material",
+          "status": "passed",
+          "duration": 6.274540999999999
+        },
+        {
+          "title": "on real key input follows left/right and remains planted while the jumping body rises, including reduced FX",
+          "fullName": "on real key input follows left/right and remains planted while the jumping body rises, including reduced FX",
+          "status": "passed",
+          "duration": 10.018957999999998
+        },
+        {
+          "title": "recovers only the exterior of a covered painted cel; the source, depth ordering, bearings and every interior pixel are preserved",
+          "fullName": "recovers only the exterior of a covered painted cel; the source, depth ordering, bearings and every interior pixel are preserved",
+          "status": "passed",
+          "duration": 1.0419589999999914
+        },
+        {
+          "title": "when a mask page cannot be made, a tiny crown cue survives foreground coverage without lifting the ground bearing",
+          "fullName": "when a mask page cannot be made, a tiny crown cue survives foreground coverage without lifting the ground bearing",
+          "status": "passed",
+          "duration": 0.3571659999999781
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m2-damage-feedback.test.ts",
+      "cases": [
+        {
+          "title": "real light input → rendered enemy pose → bottom of the muted number is 18px above the crown, then parabolically drifts out and fades",
+          "fullName": "real light input → rendered enemy pose → bottom of the muted number is 18px above the crown, then parabolically drifts out and fades",
+          "status": "passed",
+          "duration": 13.003625
+        },
+        {
+          "title": "80ms is inclusive for repeat stacking; later totals may merge on their base row; no orphan, zero or numbers-disabled hits",
+          "fullName": "80ms is inclusive for repeat stacking; later totals may merge on their base row; no orphan, zero or numbers-disabled hits",
+          "status": "passed",
+          "duration": 2.1476669999999984
+        },
+        {
+          "title": "ordinary followups cannot erase a critical/counter/break/execution; simultaneous contacts fit distinct draw rows",
+          "fullName": "ordinary followups cannot erase a critical/counter/break/execution; simultaneous contacts fit distinct draw rows",
+          "status": "passed",
+          "duration": 2.404332999999994
+        },
+        {
+          "title": "a real caught frontal swing flags the earned shield reversal; an unanswered hold does not",
+          "fullName": "a real caught frontal swing flags the earned shield reversal; an unanswered hold does not",
+          "status": "passed",
+          "duration": 6.385709000000006
+        },
+        {
+          "title": "a launched body reaching the top strip never gets its number or shoulder callout clamped down onto the airborne target",
+          "fullName": "a launched body reaching the top strip never gets its number or shoulder callout clamped down onto the airborne target",
+          "status": "passed",
+          "duration": 1.5587079999999958
+        },
+        {
+          "title": "the live WebGL font cache actually contains the glyphs for break, interception and both executions; no cell spills out of its atlas",
+          "fullName": "the live WebGL font cache actually contains the glyphs for break, interception and both executions; no cell spills out of its atlas",
+          "status": "passed",
+          "duration": 1.6709999999999923
+        },
+        {
+          "title": "three actual targets in one 60 Hz contact step retain separate totals and nonoverlapping text envelopes",
+          "fullName": "three actual targets in one 60 Hz contact step retain separate totals and nonoverlapping text envelopes",
+          "status": "passed",
+          "duration": 0.8655830000000151
+        },
+        {
+          "title": "a freshly painted weapon edge redirects the label from its true -18 anchor, not the hit or the weapon; once clear its lane stays stable",
+          "fullName": "a freshly painted weapon edge redirects the label from its true -18 anchor, not the hit or the weapon; once clear its lane stays stable",
+          "status": "passed",
+          "duration": 1.7542080000000055
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m2-ground-forecast.test.ts",
+      "cases": [
+        {
+          "title": "the outline remains fixed; a disk expands at .25 and .75 of its radius, not inverse or squared time",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 the outline remains fixed; a disk expands at .25 and .75 of its radius, not inverse or squared time",
+          "status": "passed",
+          "duration": 1.5917089999999945
+        },
+        {
+          "title": "directional corridor fills from its actual committed end, not screen left or the new hero position",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 directional corridor fills from its actual committed end, not screen left or the new hero position",
+          "status": "passed",
+          "duration": 0.27308299999999974
+        },
+        {
+          "title": "180ms inclusive dangerous contact has a contracting cue; the very next pre-window tick does not; harmless/authored noncontact marks do not draw",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 180ms inclusive dangerous contact has a contracting cue; the very next pre-window tick does not; harmless/authored noncontact marks do not draw",
+          "status": "passed",
+          "duration": 0.6089999999999947
+        },
+        {
+          "title": "no gold based on a paint colour: honor online caster, real guard window, facing, occupied lane & actual invulnerability",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 no gold based on a paint colour: honor online caster, real guard window, facing, occupied lane & actual invulnerability",
+          "status": "passed",
+          "duration": 0.2670829999999995
+        },
+        {
+          "title": "guard height is strict at the live sample, not at keydown: a glancing descent can enter later in the same swing",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 guard height is strict at the live sample, not at keydown: a glancing descent can enter later in the same swing",
+          "status": "passed",
+          "duration": 0.31204199999999105
+        },
+        {
+          "title": "honors safe eye at cue time and in the actual tessellated wash; ritual rings never fill their safe core",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 honors safe eye at cue time and in the actual tessellated wash; ritual rings never fill their safe core",
+          "status": "passed",
+          "duration": 0.5079160000000087
+        },
+        {
+          "title": "a mark is never a projectile parry at release across the room; air-overflight cannot claim a gold flash",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 a mark is never a projectile parry at release across the room; air-overflight cannot claim a gold flash",
+          "status": "passed",
+          "duration": 0.269999999999996
+        },
+        {
+          "title": "geometric guards and teeth remain distinct in reduced-flash. Alarm sits over friendly fullscreen flash and labels",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 geometric guards and teeth remain distinct in reduced-flash. Alarm sits over friendly fullscreen flash and labels",
+          "status": "passed",
+          "duration": 0.6760409999999979
+        },
+        {
+          "title": "vault field gate genuinely catches a guard facing away; horizontal volleys need facing, vertical volleys forbid it",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 vault field gate genuinely catches a guard facing away; horizontal volleys need facing, vertical volleys forbid it",
+          "status": "passed",
+          "duration": 0.1314999999999884
+        },
+        {
+          "title": "long charges take time to arrive; a distant cell is not gold at ignition, then can still be warned during actual travel",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 long charges take time to arrive; a distant cell is not gold at ignition, then can still be warned during actual travel",
+          "status": "passed",
+          "duration": 0.22508299999999792
+        },
+        {
+          "title": "a released nova has physical travel time, respects the true crown opening; repeated field beats restart only their own fill",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 a released nova has physical travel time, respects the true crown opening; repeated field beats restart only their own fill",
+          "status": "passed",
+          "duration": 0.18387500000000045
+        },
+        {
+          "title": "repeated ordinary combo reads the ACTUAL future beat; no new warning after the last registered stroke",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 repeated ordinary combo reads the ACTUAL future beat; no new warning after the last registered stroke",
+          "status": "passed",
+          "duration": 0.09975000000000023
+        },
+        {
+          "title": "a real unguardable enemy, even if painted gold, enters red only in the final 180ms on the authoritative clock",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 a real unguardable enemy, even if painted gold, enters red only in the final 180ms on the authoritative clock",
+          "status": "passed",
+          "duration": 9.292915999999991
+        },
+        {
+          "title": "on a production ordinary enemy, the first highlighted frame can actually parry the same strike; refusing K takes damage",
+          "fullName": "V6 双层地面预警：用真实底图、击中语义和时钟，不借用颜色和渲染时钟 on a production ordinary enemy, the first highlighted frame can actually parry the same strike; refusing K takes damage",
+          "status": "passed",
+          "duration": 4.789166999999992
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m2-presentation-replay.test.ts",
+      "cases": [
+        {
+          "title": "stand: full / quiet / hidden gives identical body solves, hit decisions and reloadable campaign bytes",
+          "fullName": "V6-M2 · presentation is not authority: old room, real draws, real keys stand: full / quiet / hidden gives identical body solves, hit decisions and reloadable campaign bytes",
+          "status": "passed",
+          "duration": 64.726875
+        },
+        {
+          "title": "guard: full / quiet / hidden gives identical body solves, hit decisions and reloadable campaign bytes",
+          "fullName": "V6-M2 · presentation is not authority: old room, real draws, real keys guard: full / quiet / hidden gives identical body solves, hit decisions and reloadable campaign bytes",
+          "status": "passed",
+          "duration": 42.932625
+        },
+        {
+          "title": "first marrow hound pounce: 180ms teeth mean leave this disk, not time K (inside/outside in both directions)",
+          "fullName": "first marrow hound pounce: 180ms teeth mean leave this disk, not time K (inside/outside in both directions)",
+          "status": "passed",
+          "duration": 14.435666999999995
+        },
+        {
+          "title": "the real low hound never offers a gold guard on a bite that the current jump clears; the ground trace still has a window",
+          "fullName": "the real low hound never offers a gold guard on a bite that the current jump clears; the ground trace still has a window",
+          "status": "passed",
+          "duration": 29.563542000000012
+        }
+      ]
+    },
+    {
+      "file": "tests/v6/m2-stage-separation.test.ts",
+      "cases": [
+        {
+          "title": "same off / on switch affects only painted rooms, does not move authored landmarks, and preserves projection phase while scrolling",
+          "fullName": "same off / on switch affects only painted rooms, does not move authored landmarks, and preserves projection phase while scrolling",
+          "status": "passed",
+          "duration": 2.0770000000000124
+        },
+        {
+          "title": "single-piece boss/survey art is never stretched or blurred above the rear walk lane",
+          "fullName": "single-piece boss/survey art is never stretched or blurred above the rear walk lane",
+          "status": "passed",
+          "duration": 0.27649999999999864
+        },
+        {
+          "title": "field atmosphere preserves shadow detail and holds authored bright paint within the specified peak range",
+          "fullName": "field atmosphere preserves shadow detail and holds authored bright paint within the specified peak range",
+          "status": "passed",
+          "duration": 0.2531659999999931
+        },
+        {
+          "title": "the player can restore native artwork and keep that choice with their existing v2 hero",
+          "fullName": "the player can restore native artwork and keep that choice with their existing v2 hero",
+          "status": "passed",
+          "duration": 1.410749999999993
+        },
+        {
+          "title": "walking, bosses, jump apex and returning to ground retain an honest stable landing anchor",
+          "fullName": "walking, bosses, jump apex and returning to ground retain an honest stable landing anchor",
+          "status": "passed",
+          "duration": 0.20058299999999463
+        }
+      ]
+    },
+    {
+      "file": "tests/v4/boss-ritual-counter.test.ts",
+      "cases": [
+        {
+          "title": "Herl’s two marked cracks stay locked; a player who reads both earns a punish without an execution",
+          "fullName": "Herl’s two marked cracks stay locked; a player who reads both earns a punish without an execution",
+          "status": "passed",
+          "duration": 21.558459
+        },
+        {
+          "title": "The Castellan locks the actual doorway: fleeing works, idling takes damage, a timed guard wins an opening",
+          "fullName": "The Castellan locks the actual doorway: fleeing works, idling takes damage, a timed guard wins an opening",
+          "status": "passed",
+          "duration": 7.087999999999994
+        },
+        {
+          "title": "The Choirmaster only triggers the lit lantern, losing a strike when that lantern is broken",
+          "fullName": "The Choirmaster only triggers the lit lantern, losing a strike when that lantern is broken",
+          "status": "passed",
+          "duration": 1.9667500000000047
+        },
+        {
+          "title": "The Beast’s three fixed earthquake bands do not follow the player or grant a false opening for one read",
+          "fullName": "The Beast’s three fixed earthquake bands do not follow the player or grant a false opening for one read",
+          "status": "passed",
+          "duration": 7.244833
+        },
+        {
+          "title": "Difficulty changes cadence, not danger footprint or boss HP",
+          "fullName": "Difficulty changes cadence, not danger footprint or boss HP",
+          "status": "passed",
+          "duration": 16.341082999999998
+        }
+      ]
+    },
+    {
+      "file": "tests/v4/foe-impact-read.test.ts",
+      "cases": [
+        {
+          "title": "separates a guarded light, a body hit and a real posture break without shaking back toward the weapon",
+          "fullName": "separates a guarded light, a body hit and a real posture break without shaking back toward the weapon",
+          "status": "passed",
+          "duration": 1.2992920000000012
+        }
+      ]
+    },
+    {
+      "file": "tests/v4/pack-counterplay.test.ts",
+      "cases": [
+        {
+          "title": "弩手不再往斜挡弩线的盾后挤，遮挡侧 -1",
+          "fullName": "阵形和借火 弩手不再往斜挡弩线的盾后挤，遮挡侧 -1",
+          "status": "passed",
+          "duration": 10.412916999999993
+        },
+        {
+          "title": "弩手不再往斜挡弩线的盾后挤，遮挡侧 1",
+          "fullName": "阵形和借火 弩手不再往斜挡弩线的盾后挤，遮挡侧 1",
+          "status": "passed",
+          "duration": 2.8609170000000006
+        },
+        {
+          "title": "同侧三人只让一个绕背，队友占据另一侧后有人守正面",
+          "fullName": "阵形和借火 同侧三人只让一个绕背，队友占据另一侧后有人守正面",
+          "status": "passed",
+          "duration": 7.616333000000012
+        },
+        {
+          "title": "点燃后撤出，借陶瓮撬开盾；同一把剑正面命中，不送伤害或额外击杀",
+          "fullName": "阵形和借火 点燃后撤出，借陶瓮撬开盾；同一把剑正面命中，不送伤害或额外击杀",
+          "status": "passed",
+          "duration": 4.821750000000009
+        },
+        {
+          "title": "爆瓮只影响圈内普通敌人，出圈的玩家和圈外小怪、精英不受波及",
+          "fullName": "阵形和借火 爆瓮只影响圈内普通敌人，出圈的玩家和圈外小怪、精英不受波及",
+          "status": "passed",
+          "duration": 5.09537499999999
+        }
+      ]
+    },
+    {
+      "file": "tests/v5/etched-lanes.test.ts",
+      "cases": [
+        {
+          "title": "night 17 leaves wall cuts open and its painted tracks separate the same dodge and hit at full and reduced detail",
+          "fullName": "night 17 leaves wall cuts open and its painted tracks separate the same dodge and hit at full and reduced detail",
+          "status": "passed",
+          "duration": 15.345584000000017
+        },
+        {
+          "title": "night 37 leaves wall cuts open and its painted tracks separate the same dodge and hit at full and reduced detail",
+          "fullName": "night 37 leaves wall cuts open and its painted tracks separate the same dodge and hit at full and reduced detail",
+          "status": "passed",
+          "duration": 4.3535420000000045
+        },
+        {
+          "title": "night 57 leaves wall cuts open and its painted tracks separate the same dodge and hit at full and reduced detail",
+          "fullName": "night 57 leaves wall cuts open and its painted tracks separate the same dodge and hit at full and reduced detail",
+          "status": "passed",
+          "duration": 3.424749999999989
+        },
+        {
+          "title": "an illustrated officer conducts the opening cast solely through the painted grip and emitter",
+          "fullName": "an illustrated officer conducts the opening cast solely through the painted grip and emitter",
+          "status": "passed",
+          "duration": 2.200333999999998
+        },
+        {
+          "title": "a close guard rings and glints on the lit edge before contact, never on the overlapping heavy rite",
+          "fullName": "a close guard rings and glints on the lit edge before contact, never on the overlapping heavy rite",
+          "status": "passed",
+          "duration": 20.409582999999998
+        },
+        {
+          "title": "the tongs and ink patrols strike through each actual grip rather than a fixed point in front of the soldier",
+          "fullName": "the tongs and ink patrols strike through each actual grip rather than a fixed point in front of the soldier",
+          "status": "passed",
+          "duration": 3.1732909999999777
+        }
+      ]
+    },
+    {
+      "file": "tests/v5/night-marshals.test.ts",
+      "cases": [
+        {
+          "title": "army 0: defeat 嗅血三扑 and 百爪焚径 with movement alone",
+          "fullName": "army 0: defeat 嗅血三扑 and 百爪焚径 with movement alone",
+          "status": "passed",
+          "duration": 16.189125000000004
+        },
+        {
+          "title": "army 1: defeat 送丧回音 and 逆奏丧钟 with movement alone",
+          "fullName": "army 1: defeat 送丧回音 and 逆奏丧钟 with movement alone",
+          "status": "passed",
+          "duration": 7.088166000000001
+        },
+        {
+          "title": "army 2: defeat 掠舷沉钩 and 断锚牵潮 with movement alone",
+          "fullName": "army 2: defeat 掠舷沉钩 and 断锚牵潮 with movement alone",
+          "status": "passed",
+          "duration": 7.153125000000003
+        },
+        {
+          "title": "army 3: defeat 三羽钉雪 and 回旗雪阵 with movement alone",
+          "fullName": "army 3: defeat 三羽钉雪 and 回旗雪阵 with movement alone",
+          "status": "passed",
+          "duration": 5.458250000000021
+        },
+        {
+          "title": "army 4: defeat 裂砧溅火 and 倾炉淬心 with movement alone",
+          "fullName": "army 4: defeat 裂砧溅火 and 倾炉淬心 with movement alone",
+          "status": "passed",
+          "duration": 6.573915999999997
+        },
+        {
+          "title": "army 5: defeat 横竖封名 and 夺名绝笔 with movement alone",
+          "fullName": "army 5: defeat 横竖封名 and 夺名绝笔 with movement alone",
+          "status": "passed",
+          "duration": 7.235624999999999
+        },
+        {
+          "title": "the captain responds to the player closing after the anchor tell, rather than firing the same volley",
+          "fullName": "the captain responds to the player closing after the anchor tell, rather than firing the same volley",
+          "status": "passed",
+          "duration": 4.004166999999995
+        },
+        {
+          "title": "emptying poise during the edict grants a short opening without the ritual reward",
+          "fullName": "emptying poise during the edict grants a short opening without the ritual reward",
+          "status": "passed",
+          "duration": 1.454624999999993
+        },
+        {
+          "title": "three lunges move the wolf and take separate fixed readings when a runner doubles back",
+          "fullName": "three lunges move the wolf and take separate fixed readings when a runner doubles back",
+          "status": "passed",
+          "duration": 2.8674170000000174
+        },
+        {
+          "title": "a hidden opponent cannot suppress the rally, and the rally cannot locate them",
+          "fullName": "a hidden opponent cannot suppress the rally, and the rally cannot locate them",
+          "status": "passed",
+          "duration": 4.614541000000003
+        },
+        {
+          "title": "the close guard can be parried on the gold cue, while eating it seals leech and never grants a break",
+          "fullName": "the close guard can be parried on the gold cue, while eating it seals leech and never grants a break",
+          "status": "passed",
+          "duration": 12.147834000000017
+        },
+        {
+          "title": "enter on the bell: only a fresh close strike earns the break, not a buffered swing, assist or late jab",
+          "fullName": "enter on the bell: only a fresh close strike earns the break, not a buffered swing, assist or late jab",
+          "status": "passed",
+          "duration": 6.4646669999999915
+        },
+        {
+          "title": "missing an order invites a range read; only a connecting weapon earns a second pursuit",
+          "fullName": "missing an order invites a range read; only a connecting weapon earns a second pursuit",
+          "status": "passed",
+          "duration": 23.726
+        },
+        {
+          "title": "after a close call a player can roll through the guard and strike the exposed back",
+          "fullName": "after a close call a player can roll through the guard and strike the exposed back",
+          "status": "passed",
+          "duration": 7.443833000000012
+        }
+      ]
+    }
+  ]
+}

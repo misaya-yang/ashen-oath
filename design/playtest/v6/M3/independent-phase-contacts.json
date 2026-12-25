@@ -1,0 +1,648 @@
+{
+  "scope": "Independently replayed M2-earned offline checkpoints through real Campaign, bindings, combat and events on Air. Indices are 1/60 input ticks since true HP threshold, not monitor timing. Source was captured before correction of the tide-marshal harmless-chain cue; strike/damage timings are verified by the final 30-case gate.",
+  "firstPostCut": [
+    {
+      "boss": "rootwarden",
+      "wind": [
+        91,
+        "root_flail"
+      ],
+      "strike": [
+        123,
+        "root_flail"
+      ],
+      "firstHeroDamage": [
+        123,
+        "root_flail",
+        "chief/chief",
+        21
+      ]
+    },
+    {
+      "boss": "bellsaint",
+      "wind": [
+        102,
+        "bellsaint-rite"
+      ],
+      "strike": [
+        173,
+        "bellsaint-rite"
+      ],
+      "firstHeroDamage": [
+        248,
+        "bellsaint-rite",
+        "chief/chief",
+        29
+      ]
+    },
+    {
+      "boss": "frontier_night07",
+      "wind": [
+        91,
+        "frontier_night07-rite"
+      ],
+      "strike": [
+        160,
+        "frontier_night07-rite"
+      ],
+      "firstHeroDamage": [
+        160,
+        "frontier_night07-rite",
+        "chief/chief",
+        57
+      ]
+    },
+    {
+      "boss": "tidalwidow",
+      "wind": [
+        104,
+        "tidalwidow-rite"
+      ],
+      "strike": [
+        175,
+        "tidalwidow-rite"
+      ],
+      "firstHeroDamage": [
+        180,
+        "tidalwidow-rite",
+        "chief/chief",
+        28
+      ]
+    },
+    {
+      "boss": "frostking",
+      "wind": [
+        104,
+        "frostking-rite"
+      ],
+      "strike": [
+        175,
+        "frostking-rite"
+      ],
+      "firstHeroDamage": [
+        181,
+        "frostking-rite",
+        "chief/chief",
+        37
+      ]
+    },
+    {
+      "boss": "sunbeast",
+      "wind": [
+        90,
+        "watch-line"
+      ],
+      "strike": [
+        162,
+        "sunbeast-rite"
+      ],
+      "firstHeroDamage": [
+        210,
+        "field-star",
+        "chief/chief",
+        46
+      ]
+    },
+    {
+      "boss": "ringless",
+      "wind": [
+        104,
+        "ringless-rite"
+      ],
+      "strike": [
+        180,
+        "ringless-rite"
+      ],
+      "firstHeroDamage": [
+        155,
+        "field-rift",
+        "chief/chief",
+        38
+      ]
+    },
+    {
+      "boss": "frontier_night17",
+      "wind": [
+        91,
+        "frontier_night17-rite"
+      ],
+      "strike": [
+        178,
+        "frontier_night17-rite"
+      ],
+      "firstHeroDamage": [
+        106,
+        "night-lead-1",
+        "chief/mob0",
+        21
+      ]
+    },
+    {
+      "boss": "frontier_night27",
+      "wind": [
+        91,
+        "frontier_night27-rite"
+      ],
+      "strike": [
+        163,
+        "frontier_night27-rite"
+      ],
+      "firstHeroDamage": [
+        100,
+        "night-check-2",
+        "chief/mob0",
+        18
+      ]
+    },
+    {
+      "boss": "frontier_night37",
+      "wind": [
+        91,
+        "frontier_night37-rite"
+      ],
+      "strike": [
+        157,
+        "frontier_night37-rite"
+      ],
+      "firstHeroDamage": [
+        157,
+        "frontier_night37-rite",
+        "chief/chief",
+        65
+      ]
+    },
+    {
+      "boss": "frontier_night47",
+      "wind": [
+        91,
+        "frontier_night47-rite"
+      ],
+      "strike": [
+        191,
+        "frontier_night47-rite"
+      ],
+      "firstHeroDamage": [
+        191,
+        "frontier_night47-rite",
+        "chief/chief",
+        77
+      ]
+    },
+    {
+      "boss": "frontier_night57",
+      "wind": [
+        91,
+        "frontier_night57-rite"
+      ],
+      "strike": [
+        163,
+        "frontier_night57-rite"
+      ],
+      "firstHeroDamage": [
+        100,
+        "night-lead-5",
+        "chief/mob0",
+        22
+      ]
+    }
+  ],
+  "heldAndReleasedDirections": [
+    {
+      "mode": "holdJump",
+      "jumps": [
+        91
+      ],
+      "watch": [
+        [
+          10,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          12,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          44,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          60,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          89,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          90,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          91,
+          494.5,
+          "1.0",
+          -1
+        ],
+        [
+          111,
+          494.5,
+          "104.9",
+          -1
+        ],
+        [
+          129,
+          494.5,
+          "77.8",
+          -1
+        ],
+        [
+          149,
+          494.5,
+          "0.0",
+          -1
+        ]
+      ]
+    },
+    {
+      "mode": "tapJump",
+      "jumps": [
+        91
+      ],
+      "watch": [
+        [
+          10,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          12,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          44,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          60,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          89,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          90,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          91,
+          494.5,
+          "1.0",
+          -1
+        ],
+        [
+          111,
+          494.5,
+          "104.9",
+          -1
+        ],
+        [
+          129,
+          494.5,
+          "77.8",
+          -1
+        ],
+        [
+          149,
+          494.5,
+          "0.0",
+          -1
+        ]
+      ]
+    },
+    {
+      "mode": "noInput",
+      "jumps": [],
+      "watch": [
+        [
+          10,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          12,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          44,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          60,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          89,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          90,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          91,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          111,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          129,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          149,
+          494.5,
+          "0.0",
+          -1
+        ]
+      ]
+    },
+    {
+      "mode": "holdRight",
+      "jumps": [],
+      "watch": [
+        [
+          10,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          12,
+          496.3,
+          "0.0",
+          -1
+        ],
+        [
+          44,
+          546.5,
+          "0.0",
+          1
+        ],
+        [
+          60,
+          595.7,
+          "0.0",
+          1
+        ],
+        [
+          89,
+          712.4,
+          "0.0",
+          1
+        ],
+        [
+          90,
+          718,
+          "0.0",
+          1
+        ],
+        [
+          91,
+          721.6,
+          "0.0",
+          1
+        ],
+        [
+          111,
+          794.7,
+          "0.0",
+          1
+        ],
+        [
+          129,
+          897.1,
+          "0.0",
+          1
+        ],
+        [
+          149,
+          1010.9,
+          "0.0",
+          1
+        ]
+      ]
+    },
+    {
+      "mode": "shortRight",
+      "jumps": [],
+      "watch": [
+        [
+          10,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          12,
+          496.3,
+          "0.0",
+          -1
+        ],
+        [
+          44,
+          546.5,
+          "0.0",
+          1
+        ],
+        [
+          60,
+          546.5,
+          "0.0",
+          1
+        ],
+        [
+          89,
+          546.5,
+          "0.0",
+          1
+        ],
+        [
+          90,
+          546.5,
+          "0.0",
+          1
+        ],
+        [
+          91,
+          546.5,
+          "0.0",
+          1
+        ],
+        [
+          111,
+          546.5,
+          "0.0",
+          1
+        ],
+        [
+          129,
+          546.5,
+          "0.0",
+          1
+        ],
+        [
+          149,
+          546.5,
+          "0.0",
+          1
+        ]
+      ]
+    },
+    {
+      "mode": "holdLeft",
+      "jumps": [],
+      "watch": [
+        [
+          10,
+          494.5,
+          "0.0",
+          -1
+        ],
+        [
+          12,
+          491.7,
+          "0.0",
+          -1
+        ],
+        [
+          44,
+          415.4,
+          "0.0",
+          -1
+        ],
+        [
+          60,
+          340.6,
+          "0.0",
+          -1
+        ],
+        [
+          89,
+          163.2,
+          "0.0",
+          -1
+        ],
+        [
+          90,
+          154.7,
+          "0.0",
+          -1
+        ],
+        [
+          91,
+          149.3,
+          "0.0",
+          -1
+        ],
+        [
+          111,
+          38,
+          "0.0",
+          -1
+        ],
+        [
+          129,
+          38,
+          "0.0",
+          -1
+        ],
+        [
+          149,
+          38,
+          "0.0",
+          -1
+        ]
+      ]
+    }
+  ],
+  "controlsProbeColumns": [
+    "tick",
+    "player.x",
+    "player.z",
+    "player.facing"
+  ],
+  "boatRepair": {
+    "sameInput": {
+      "redBefore": [
+        72,
+        85
+      ],
+      "spent": 86,
+      "redAfter": [],
+      "actualNextHit": [
+        100,
+        "night-check-2",
+        18
+      ]
+    },
+    "advancedThreeTicks": {
+      "redAfter": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89
+      ],
+      "actualChainHit": [
+        95,
+        "field-chain"
+      ]
+    }
+  },
+  "firstFailureEvidence": "gates/independent-phase-first-red.log"
+}

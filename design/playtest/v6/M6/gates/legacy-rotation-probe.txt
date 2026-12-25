@@ -1,0 +1,11 @@
+M5 bd32e1d vs M6 candidate — identical seven case lines at 20s / 4.5s (byte comparison).
+Lv.25 | Rank 1 U/I/O/P + J | 20s wall clock | 4.5s opening | 无王者·埃瑟 Lv.16 HP 5650
+swordsman      690.9 DPS -8.1% | 3057 (54.1%)
+mage           828.8 DPS 10.2% | 2921 (51.7%)
+paladin        772.1 DPS 2.6% | 3010 (53.3%)
+assassin       746.8 DPS -0.7% | 3176 (56.2%)
+guardian       652.8 DPS -13.2% | 3031 (53.6%)
+priest         737.3 DPS -2.0% | 2618 (46.3%)
+elementalist   836.4 DPS 11.2% | 2969 (52.5%)
+
+Replayed node tools/sim-balance.mjs; baseline and candidate both exit 1 at DPS spread >12%. The static direct U/I/O/P + J rotation is unchanged. A 56.2% 4.5s assassin opening also exceeds the old 55% cap; the first failing assertion exits before the second. The skill economy gate does not silently retune either limit.

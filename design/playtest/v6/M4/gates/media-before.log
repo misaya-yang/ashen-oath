@@ -1,0 +1,66 @@
+
+> ashen-oath@3.0.0-rc.1 test
+> vitest run --maxWorkers=1 --reporter=dot tests/v6/m4-offline-media.test.ts
+
+
+ RUN  v5.1.2 /Users/yang/misaya_project/Ashen_Oath_2.1_Play
+
+xxx
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v6/m4-offline-media.test.ts > M4 • distributable local recordings, not labels or generated runtime stand-ins > the five distinct complete stereo Ogg programmes meet the 4 MB and per-file budgets
+AssertionError: expected [] to deeply equal [ …(5) ]
+
+- Expected
++ Received
+
+- [
+-   "assets/audio/bgm/bgm-boss.ogg",
+-   "assets/audio/bgm/bgm-dungeon.ogg",
+-   "assets/audio/bgm/bgm-ending.ogg",
+-   "assets/audio/bgm/bgm-town.ogg",
+-   "assets/audio/bgm/bgm-vault.ogg",
+- ]
++ []
+
+ ❯ tests/v6/m4-offline-media.test.ts:12:80
+     10| describe('M4 • distributable local recordings, not labels or generated…
+     11|  it('the five distinct complete stereo Ogg programmes meet the 4 MB an…
+     12|   const files=localClips().filter(n=>n.includes('/bgm/'));expect(files…
+       |                                                                                ^
+     13|   const sizes:number[]=[],digests=new Set<string>();
+     14|   for(const f of files){const bytes=fileBytes(f),ogg=clipFormat(bytes)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/v6/m4-offline-media.test.ts > M4 • distributable local recordings, not labels or generated runtime stand-ins > preserves the 24 previous recordings byte-for-byte and ships at least 30 more distinct complete playable streams
+AssertionError: expected 0 to be greater than or equal to 30
+ ❯ tests/v6/m4-offline-media.test.ts:25:23
+     23|   const h=createHash('sha256');for(const f of old)h.update(basename(f)…
+     24|   expect(old).toHaveLength(24);expect(h.digest('hex')).toBe('e484b5e91…
+     25|   expect(next.length).toBeGreaterThanOrEqual(30);
+       |                       ^
+     26|   const decoded=next.map(f=>{const bytes=fileBytes(f),m=clipFormat(byt…
+     27|    expect(m.duration,f).toBeLessThan(6);expect(m.channels,f).toBeGreat…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/v6/m4-offline-media.test.ts > M4 • distributable local recordings, not labels or generated runtime stand-ins > every catalogue SHA and length refers to real bytes the offline launcher can actually serve
+AssertionError: expected 24 to be greater than or equal to 59
+ ❯ tests/v6/m4-offline-media.test.ts:33:97
+     31|  });
+     32|  it('every catalogue SHA and length refers to real bytes the offline l…
+     33|   const rows=inventory.files.filter(e=>e.kind==='audio'),files=localCl…
+       |                                                                                                 ^
+     34|   for(const f of files){const record=rows.find(r=>r.path===f),bytes=fi…
+     35|    expect(record,f).toBeDefined();expect(record!.sha256,f).toBe(sha(by…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  09:50:09
+   Duration  123ms (transform 69%, import 17%, tests 11%, worker 3%)
+

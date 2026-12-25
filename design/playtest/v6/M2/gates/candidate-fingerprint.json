@@ -1,0 +1,22 @@
+{
+  "baseCommit": "f85c8430b04945247bd602355f30317684e6b456",
+  "inputs": [
+    "src",
+    "tests",
+    "assets",
+    "tools",
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "index.html",
+    "animation-preview.html"
+  ],
+  "sourceAndTestFileCount": 1778,
+  "frozenSourceAndTestSHA256": "02709a6eab24dc9a17dd749e329d6e9442fb86b7def479c7a352f88ef780ab65",
+  "algorithm": "Sorted git ls-files -co --exclude-standard over inputs; SHA-256 of concatenated UTF-8 path, NUL, and raw 32-byte SHA-256 of each file.",
+  "unchangedAcrossFourGates": true,
+  "productionEntry": "build/app/game-DxQ8wkhj.js",
+  "productionEntrySHA256": "5bf4933e287c9664d4836dac694c2c4cb81bda46c008925171e6e5cf308ef09f"
+}

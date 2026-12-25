@@ -1,0 +1,84 @@
+{
+  "simulationHz": 60,
+  "input": "Native InputController key transitions; fixed production CombatSystem plus seeded encounter/first-room game snapshots. No manually inserted hit or status events.",
+  "audio": "Real Soundscape and ImpactSamples schedule a source into a non-hardware Web Audio graph adapter. Local bytes are digest-matched. This report establishes route reachability, not a listening or loudness test. Companion combat-foley-assets.json reports all 45 actual files decoded by native FFmpeg.",
+  "variantAudit": "15/15 event families covered below; 45/45 distinct takes also reached their real bus under controlled variant selection. Bad-take and missing-family fallback tested.",
+  "reproduce": "ASHEN_REPORT_FOLEY=1 npx vitest run tests/v6/m4-foley-coverage.test.ts --reporter=verbose",
+  "firstWitness": {
+    "blade-light": {
+      "program": "blade",
+      "frame": 19,
+      "event": "action/ground_1/cut/strike"
+    },
+    "blade-heavy": {
+      "program": "blade",
+      "frame": 91,
+      "event": "action/ground_4/rise/strike"
+    },
+    "blade-finish": {
+      "program": "blade",
+      "frame": 140,
+      "event": "action/ground_6/heavy/strike;hit/ground_6/bone/path/mob0"
+    },
+    "flesh-tear": {
+      "program": "hound",
+      "frame": 236,
+      "event": "hit/ground_1/flesh/path/mob1"
+    },
+    "fire-burst": {
+      "program": "bell",
+      "frame": 6,
+      "event": "action/mage_spark/bolt/strike;hit/mage_spark/flesh/chief/chief"
+    },
+    "ice-shatter": {
+      "program": "bell",
+      "frame": 18,
+      "event": "action/mage_twin/fan/strike;hit/mage_twin/flesh/chief/chief;hit/mage_twin/flesh/chief/chief"
+    },
+    "lightning-crack": {
+      "program": "bell",
+      "frame": 30,
+      "event": "action/mage_orb/orb/strike;hit/mage_orb/flesh/chief/chief"
+    },
+    "boss-bell": {
+      "program": "bell",
+      "frame": 104,
+      "event": "sound/bellsaint/oath-phase-impact"
+    },
+    "boss-roar": {
+      "program": "frost",
+      "frame": 103,
+      "event": "sound/frostking/oath-phase-impact"
+    },
+    "parry-ring": {
+      "program": "guard",
+      "frame": 112,
+      "event": "action/bellsentinel-1/combo/strike;action/mage_ward/parry;parry/bellsentinel-1/vestry/mob0"
+    },
+    "hero-hurt": {
+      "program": "guard",
+      "frame": 242,
+      "event": "action/bellsentinel-0/melee/strike;hit/bellsentinel-0/flesh/player"
+    },
+    "danger-chime": {
+      "program": "vault/bombardier-vent",
+      "frame": 62,
+      "event": "sound/vault-bombardier-strike/enemy-danger/prepare"
+    },
+    "flesh-heavy": {
+      "program": "swordsman/KeyJ",
+      "frame": 125,
+      "event": "action/ground_6/heavy/strike;hit/ground_6/flesh/training/hound"
+    },
+    "shield-bash": {
+      "program": "guardian/KeyJ",
+      "frame": 5,
+      "event": "action/guardian_normal_1/shield-drive/strike;hit/guardian_normal_1/flesh/training/hound"
+    },
+    "hero-effort": {
+      "program": "swordsman/KeyG",
+      "frame": 0,
+      "event": "action/oath_wake/cast/start;action/oath_wake/awakening/formation"
+    }
+  }
+}

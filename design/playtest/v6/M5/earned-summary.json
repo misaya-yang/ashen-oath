@@ -1,0 +1,2610 @@
+{
+ "method": [
+  "All twelve authentic profiles start from the same original bytes across variants. Standard/challenge use retreat and actual renewed route with fought approach rooms; archived in-progress rooms separately measure frozen v5 restore.",
+  "Every ability strictly through physically allowed default keys. The adaptive sample takes a decision every 144ms on a 60Hz time grid. All results stop after 120s, death or defeat. The frame stopwatch includes presentation and hitstop; simulation clock is separately archived.",
+  "All-policy damage is sum of actually lost health across every frame / initial maxHP. Partial heals or recovery may make this number exceed 100%. Initial wound is not counted twice.",
+  "Paired frozen input replays repeat original input until its end then release all controls. Those results test deterministic/compatibility differences, not 40–75s skill targets."
+ ],
+ "originalBaseline": "c08c364",
+ "candidate": "See gates/environment.json and pinned browser witness.",
+ "freshDepartures": {
+  "M4": {
+   "total": 24,
+   "reached": 24,
+   "incomplete": []
+  },
+  "M5": {
+   "total": 24,
+   "reached": 24,
+   "incomplete": []
+  }
+ },
+ "summary": [
+  {
+   "version": "M4",
+   "status": "legacy-standard",
+   "strategy": "attack",
+   "n": 12,
+   "win": 12,
+   "deadIncludingTrade": 0,
+   "timeout": 0,
+   "successRatePct": 100.0,
+   "winMeanFirstHitToKillSeconds": 10.553,
+   "winMeanActionableSeconds": 9.053,
+   "winMeanControlToKillSeconds": 12.528,
+   "allEndOr120Seconds": 12.528,
+   "allAccumulatedPlayerHPLossPct": 23.671,
+   "winsOnlyAccumulatedPlayerHPLossPct": 23.671,
+   "allPhased": 12,
+   "noHitWins": 2
+  },
+  {
+   "version": "M4",
+   "status": "legacy-standard",
+   "strategy": "defense",
+   "n": 12,
+   "win": 12,
+   "deadIncludingTrade": 0,
+   "timeout": 0,
+   "successRatePct": 100.0,
+   "winMeanFirstHitToKillSeconds": 10.656,
+   "winMeanActionableSeconds": 9.156,
+   "winMeanControlToKillSeconds": 12.568,
+   "allEndOr120Seconds": 12.568,
+   "allAccumulatedPlayerHPLossPct": 9.761,
+   "winsOnlyAccumulatedPlayerHPLossPct": 9.761,
+   "allPhased": 12,
+   "noHitWins": 2
+  },
+  {
+   "version": "M4",
+   "status": "fresh-standard",
+   "strategy": "attack",
+   "n": 12,
+   "win": 12,
+   "deadIncludingTrade": 0,
+   "timeout": 0,
+   "successRatePct": 100.0,
+   "winMeanFirstHitToKillSeconds": 12.044,
+   "winMeanActionableSeconds": 10.544,
+   "winMeanControlToKillSeconds": 13.865,
+   "allEndOr120Seconds": 13.865,
+   "allAccumulatedPlayerHPLossPct": 32.859,
+   "winsOnlyAccumulatedPlayerHPLossPct": 32.859,
+   "allPhased": 12,
+   "noHitWins": 0
+  },
+  {
+   "version": "M4",
+   "status": "fresh-standard",
+   "strategy": "defense",
+   "n": 12,
+   "win": 12,
+   "deadIncludingTrade": 0,
+   "timeout": 0,
+   "successRatePct": 100.0,
+   "winMeanFirstHitToKillSeconds": 11.756,
+   "winMeanActionableSeconds": 10.256,
+   "winMeanControlToKillSeconds": 13.551,
+   "allEndOr120Seconds": 13.551,
+   "allAccumulatedPlayerHPLossPct": 6.018,
+   "winsOnlyAccumulatedPlayerHPLossPct": 6.018,
+   "allPhased": 12,
+   "noHitWins": 6
+  },
+  {
+   "version": "M4",
+   "status": "fresh-challenge",
+   "strategy": "attack",
+   "n": 12,
+   "win": 10,
+   "deadIncludingTrade": 2,
+   "timeout": 0,
+   "successRatePct": 83.33,
+   "winMeanFirstHitToKillSeconds": 12.193,
+   "winMeanActionableSeconds": 10.693,
+   "winMeanControlToKillSeconds": 14.045,
+   "allEndOr120Seconds": 14.371,
+   "allAccumulatedPlayerHPLossPct": 60.145,
+   "winsOnlyAccumulatedPlayerHPLossPct": 53.217,
+   "allPhased": 12,
+   "noHitWins": 0
+  },
+  {
+   "version": "M4",
+   "status": "fresh-challenge",
+   "strategy": "defense",
+   "n": 12,
+   "win": 12,
+   "deadIncludingTrade": 0,
+   "timeout": 0,
+   "successRatePct": 100.0,
+   "winMeanFirstHitToKillSeconds": 14.688,
+   "winMeanActionableSeconds": 13.188,
+   "winMeanControlToKillSeconds": 16.517,
+   "allEndOr120Seconds": 16.517,
+   "allAccumulatedPlayerHPLossPct": 23.413,
+   "winsOnlyAccumulatedPlayerHPLossPct": 23.413,
+   "allPhased": 12,
+   "noHitWins": 1
+  },
+  {
+   "version": "M5",
+   "status": "legacy-standard",
+   "strategy": "attack",
+   "n": 12,
+   "win": 12,
+   "deadIncludingTrade": 0,
+   "timeout": 0,
+   "successRatePct": 100.0,
+   "winMeanFirstHitToKillSeconds": 10.553,
+   "winMeanActionableSeconds": 9.053,
+   "winMeanControlToKillSeconds": 12.528,
+   "allEndOr120Seconds": 12.528,
+   "allAccumulatedPlayerHPLossPct": 23.671,
+   "winsOnlyAccumulatedPlayerHPLossPct": 23.671,
+   "allPhased": 12,
+   "noHitWins": 2
+  },
+  {
+   "version": "M5",
+   "status": "legacy-standard",
+   "strategy": "defense",
+   "n": 12,
+   "win": 12,
+   "deadIncludingTrade": 0,
+   "timeout": 0,
+   "successRatePct": 100.0,
+   "winMeanFirstHitToKillSeconds": 10.656,
+   "winMeanActionableSeconds": 9.156,
+   "winMeanControlToKillSeconds": 12.568,
+   "allEndOr120Seconds": 12.568,
+   "allAccumulatedPlayerHPLossPct": 9.761,
+   "winsOnlyAccumulatedPlayerHPLossPct": 9.761,
+   "allPhased": 12,
+   "noHitWins": 2
+  },
+  {
+   "version": "M5",
+   "status": "fresh-standard",
+   "strategy": "attack",
+   "n": 12,
+   "win": 7,
+   "deadIncludingTrade": 5,
+   "timeout": 0,
+   "successRatePct": 58.33,
+   "winMeanFirstHitToKillSeconds": 56.912,
+   "winMeanActionableSeconds": 55.412,
+   "winMeanControlToKillSeconds": 58.812,
+   "allEndOr120Seconds": 48.685,
+   "allAccumulatedPlayerHPLossPct": 134.843,
+   "winsOnlyAccumulatedPlayerHPLossPct": 121.583,
+   "allPhased": 11,
+   "noHitWins": 0
+  },
+  {
+   "version": "M5",
+   "status": "fresh-standard",
+   "strategy": "defense",
+   "n": 12,
+   "win": 12,
+   "deadIncludingTrade": 0,
+   "timeout": 0,
+   "successRatePct": 100.0,
+   "winMeanFirstHitToKillSeconds": 60.768,
+   "winMeanActionableSeconds": 59.268,
+   "winMeanControlToKillSeconds": 62.568,
+   "allEndOr120Seconds": 62.568,
+   "allAccumulatedPlayerHPLossPct": 36.548,
+   "winsOnlyAccumulatedPlayerHPLossPct": 36.548,
+   "allPhased": 12,
+   "noHitWins": 0
+  },
+  {
+   "version": "M5",
+   "status": "fresh-challenge",
+   "strategy": "attack",
+   "n": 12,
+   "win": 1,
+   "deadIncludingTrade": 11,
+   "timeout": 0,
+   "successRatePct": 8.33,
+   "winMeanFirstHitToKillSeconds": 48.733,
+   "winMeanActionableSeconds": 47.233,
+   "winMeanControlToKillSeconds": 50.55,
+   "allEndOr120Seconds": 35.881,
+   "allAccumulatedPlayerHPLossPct": 137.689,
+   "winsOnlyAccumulatedPlayerHPLossPct": 159.24,
+   "allPhased": 10,
+   "noHitWins": 0
+  },
+  {
+   "version": "M5",
+   "status": "fresh-challenge",
+   "strategy": "defense",
+   "n": 12,
+   "win": 10,
+   "deadIncludingTrade": 2,
+   "timeout": 0,
+   "successRatePct": 83.33,
+   "winMeanFirstHitToKillSeconds": 59.822,
+   "winMeanActionableSeconds": 58.322,
+   "winMeanControlToKillSeconds": 61.683,
+   "allEndOr120Seconds": 58.561,
+   "allAccumulatedPlayerHPLossPct": 70.513,
+   "winsOnlyAccumulatedPlayerHPLossPct": 61.539,
+   "allPhased": 11,
+   "noHitWins": 0
+  }
+ ],
+ "replayedOriginalInputs": [
+  {
+   "version": "M5",
+   "status": "legacy-standard",
+   "strategy": "attack",
+   "n": 12,
+   "win": 12,
+   "deadIncludingTrade": 0,
+   "timeout": 0,
+   "successRatePct": 100.0,
+   "winMeanFirstHitToKillSeconds": 10.553,
+   "winMeanActionableSeconds": 9.053,
+   "winMeanControlToKillSeconds": 12.528,
+   "allEndOr120Seconds": 12.528,
+   "allAccumulatedPlayerHPLossPct": 23.671,
+   "winsOnlyAccumulatedPlayerHPLossPct": 23.671,
+   "allPhased": 12,
+   "noHitWins": 2
+  },
+  {
+   "version": "M5",
+   "status": "legacy-standard",
+   "strategy": "defense",
+   "n": 12,
+   "win": 12,
+   "deadIncludingTrade": 0,
+   "timeout": 0,
+   "successRatePct": 100.0,
+   "winMeanFirstHitToKillSeconds": 10.656,
+   "winMeanActionableSeconds": 9.156,
+   "winMeanControlToKillSeconds": 12.568,
+   "allEndOr120Seconds": 12.568,
+   "allAccumulatedPlayerHPLossPct": 9.761,
+   "winsOnlyAccumulatedPlayerHPLossPct": 9.761,
+   "allPhased": 12,
+   "noHitWins": 2
+  },
+  {
+   "version": "M5",
+   "status": "fresh-standard",
+   "strategy": "attack",
+   "n": 12,
+   "win": 0,
+   "deadIncludingTrade": 12,
+   "timeout": 0,
+   "successRatePct": 0.0,
+   "winMeanFirstHitToKillSeconds": null,
+   "winMeanActionableSeconds": null,
+   "winMeanControlToKillSeconds": null,
+   "allEndOr120Seconds": 36.215,
+   "allAccumulatedPlayerHPLossPct": 115.871,
+   "winsOnlyAccumulatedPlayerHPLossPct": null,
+   "allPhased": 0,
+   "noHitWins": 0
+  },
+  {
+   "version": "M5",
+   "status": "fresh-standard",
+   "strategy": "defense",
+   "n": 12,
+   "win": 0,
+   "deadIncludingTrade": 12,
+   "timeout": 0,
+   "successRatePct": 0.0,
+   "winMeanFirstHitToKillSeconds": null,
+   "winMeanActionableSeconds": null,
+   "winMeanControlToKillSeconds": null,
+   "allEndOr120Seconds": 42.379,
+   "allAccumulatedPlayerHPLossPct": 104.239,
+   "winsOnlyAccumulatedPlayerHPLossPct": null,
+   "allPhased": 0,
+   "noHitWins": 0
+  },
+  {
+   "version": "M5",
+   "status": "fresh-challenge",
+   "strategy": "attack",
+   "n": 12,
+   "win": 0,
+   "deadIncludingTrade": 12,
+   "timeout": 0,
+   "successRatePct": 0.0,
+   "winMeanFirstHitToKillSeconds": null,
+   "winMeanActionableSeconds": null,
+   "winMeanControlToKillSeconds": null,
+   "allEndOr120Seconds": 24.447,
+   "allAccumulatedPlayerHPLossPct": 103.027,
+   "winsOnlyAccumulatedPlayerHPLossPct": null,
+   "allPhased": 0,
+   "noHitWins": 0
+  },
+  {
+   "version": "M5",
+   "status": "fresh-challenge",
+   "strategy": "defense",
+   "n": 12,
+   "win": 0,
+   "deadIncludingTrade": 12,
+   "timeout": 0,
+   "successRatePct": 0.0,
+   "winMeanFirstHitToKillSeconds": null,
+   "winMeanActionableSeconds": null,
+   "winMeanControlToKillSeconds": null,
+   "allEndOr120Seconds": 27.765,
+   "allAccumulatedPlayerHPLossPct": 104.041,
+   "winsOnlyAccumulatedPlayerHPLossPct": null,
+   "allPhased": 0,
+   "noHitWins": 0
+  }
+ ],
+ "originalActiveSavesCompatibility": [
+  {
+   "id": "rootwarden",
+   "policy": "attack",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  },
+  {
+   "id": "bellsaint",
+   "policy": "attack",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  },
+  {
+   "id": "marshal",
+   "policy": "attack",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  },
+  {
+   "id": "tidalwidow",
+   "policy": "attack",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  },
+  {
+   "id": "frostking",
+   "policy": "attack",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  },
+  {
+   "id": "sunbeast",
+   "policy": "attack",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  },
+  {
+   "id": "ringless",
+   "policy": "attack",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  },
+  {
+   "id": "marshal1",
+   "policy": "attack",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  },
+  {
+   "id": "marshal2",
+   "policy": "attack",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  },
+  {
+   "id": "marshal3",
+   "policy": "attack",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  },
+  {
+   "id": "marshal4",
+   "policy": "attack",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  },
+  {
+   "id": "marshal5",
+   "policy": "attack",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  },
+  {
+   "id": "rootwarden",
+   "policy": "defense",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  },
+  {
+   "id": "bellsaint",
+   "policy": "defense",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  },
+  {
+   "id": "marshal",
+   "policy": "defense",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  },
+  {
+   "id": "tidalwidow",
+   "policy": "defense",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  },
+  {
+   "id": "frostking",
+   "policy": "defense",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  },
+  {
+   "id": "sunbeast",
+   "policy": "defense",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  },
+  {
+   "id": "ringless",
+   "policy": "defense",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  },
+  {
+   "id": "marshal1",
+   "policy": "defense",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  },
+  {
+   "id": "marshal2",
+   "policy": "defense",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  },
+  {
+   "id": "marshal3",
+   "policy": "defense",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  },
+  {
+   "id": "marshal4",
+   "policy": "defense",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  },
+  {
+   "id": "marshal5",
+   "policy": "defense",
+   "sameOriginalBytes": true,
+   "sameReadouts": [],
+   "baselineOutcome": "win",
+   "candidateOutcome": "win"
+  }
+ ],
+ "freshEach": [
+  {
+   "id": "rootwarden",
+   "diff": "standard",
+   "policy": "attack",
+   "class": "mage",
+   "level": [
+    3,
+    3
+   ],
+   "hp": [
+    2039,
+    12885
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    14.1333,
+    63.1167
+   ],
+   "actionableTTK": [
+    12.6333,
+    61.6167
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    15.2833,
+    64.3833
+   ],
+   "injuryPct": [
+    66.32,
+    149.31
+   ],
+   "phaseSnapshots": [
+    324,
+    1144
+   ]
+  },
+  {
+   "id": "bellsaint",
+   "diff": "standard",
+   "policy": "attack",
+   "class": "mage",
+   "level": [
+    7,
+    7
+   ],
+   "hp": [
+    2977,
+    22575
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    8.5833,
+    68.55
+   ],
+   "actionableTTK": [
+    7.0833,
+    67.05
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    10.4,
+    70.3667
+   ],
+   "injuryPct": [
+    5.77,
+    181.32
+   ],
+   "phaseSnapshots": [
+    303,
+    1337
+   ]
+  },
+  {
+   "id": "marshal",
+   "diff": "standard",
+   "policy": "attack",
+   "class": "mage",
+   "level": [
+    21,
+    21
+   ],
+   "hp": [
+    4996,
+    26229
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "death"
+   ],
+   "wonTTKFirstSec": [
+    18.0167,
+    null
+   ],
+   "actionableTTK": [
+    16.5167,
+    null
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    19.3,
+    41.7833
+   ],
+   "injuryPct": [
+    57.71,
+    185.71
+   ],
+   "phaseSnapshots": [
+    463,
+    2062
+   ]
+  },
+  {
+   "id": "tidalwidow",
+   "diff": "standard",
+   "policy": "attack",
+   "class": "mage",
+   "level": [
+    11,
+    11
+   ],
+   "hp": [
+    4120,
+    31554
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    9.0667,
+    45.15
+   ],
+   "actionableTTK": [
+    7.5667,
+    43.65
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    10.8167,
+    46.8
+   ],
+   "injuryPct": [
+    11.34,
+    76.26
+   ],
+   "phaseSnapshots": [
+    292,
+    1400
+   ]
+  },
+  {
+   "id": "frostking",
+   "diff": "standard",
+   "policy": "attack",
+   "class": "mage",
+   "level": [
+    14,
+    14
+   ],
+   "hp": [
+    5168,
+    36356
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    8.6167,
+    42.9
+   ],
+   "actionableTTK": [
+    7.1167,
+    41.4
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    10.9833,
+    45.2667
+   ],
+   "injuryPct": [
+    21.35,
+    64.42
+   ],
+   "phaseSnapshots": [
+    376,
+    1311
+   ]
+  },
+  {
+   "id": "sunbeast",
+   "diff": "standard",
+   "policy": "attack",
+   "class": "mage",
+   "level": [
+    20,
+    20
+   ],
+   "hp": [
+    7149,
+    49547
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    11,
+    54.6167
+   ],
+   "actionableTTK": [
+    9.5,
+    53.1167
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    13.3667,
+    56.9833
+   ],
+   "injuryPct": [
+    31.07,
+    100.17
+   ],
+   "phaseSnapshots": [
+    441,
+    1414
+   ]
+  },
+  {
+   "id": "ringless",
+   "diff": "standard",
+   "policy": "attack",
+   "class": "swordsman",
+   "level": [
+    18,
+    18
+   ],
+   "hp": [
+    7944,
+    57845
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    14.8833,
+    88.1833
+   ],
+   "actionableTTK": [
+    13.3833,
+    86.6833
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    17.1333,
+    90.4333
+   ],
+   "injuryPct": [
+    21.66,
+    158.79
+   ],
+   "phaseSnapshots": [
+    625,
+    2154
+   ]
+  },
+  {
+   "id": "marshal1",
+   "diff": "standard",
+   "policy": "attack",
+   "class": "mage",
+   "level": [
+    22,
+    22
+   ],
+   "hp": [
+    5404,
+    28371
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "death"
+   ],
+   "wonTTKFirstSec": [
+    7.0333,
+    null
+   ],
+   "actionableTTK": [
+    5.5333,
+    null
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    9.4833,
+    34.3833
+   ],
+   "injuryPct": [
+    15.81,
+    127.82
+   ],
+   "phaseSnapshots": [
+    316,
+    1142
+   ]
+  },
+  {
+   "id": "marshal2",
+   "diff": "standard",
+   "policy": "attack",
+   "class": "mage",
+   "level": [
+    23,
+    23
+   ],
+   "hp": [
+    5710,
+    29978
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "death"
+   ],
+   "wonTTKFirstSec": [
+    8.6333,
+    null
+   ],
+   "actionableTTK": [
+    7.1333,
+    null
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    10.4333,
+    35.4833
+   ],
+   "injuryPct": [
+    16.84,
+    155.89
+   ],
+   "phaseSnapshots": [
+    220,
+    1866
+   ]
+  },
+  {
+   "id": "marshal3",
+   "diff": "standard",
+   "policy": "attack",
+   "class": "mage",
+   "level": [
+    24,
+    24
+   ],
+   "hp": [
+    6220,
+    32655
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    7.65,
+    35.8667
+   ],
+   "actionableTTK": [
+    6.15,
+    34.3667
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    9.2333,
+    37.45
+   ],
+   "injuryPct": [
+    8.16,
+    120.81
+   ],
+   "phaseSnapshots": [
+    244,
+    1222
+   ]
+  },
+  {
+   "id": "marshal4",
+   "diff": "standard",
+   "policy": "attack",
+   "class": "mage",
+   "level": [
+    25,
+    25
+   ],
+   "hp": [
+    6526,
+    34262
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "death"
+   ],
+   "wonTTKFirstSec": [
+    16.8333,
+    null
+   ],
+   "actionableTTK": [
+    15.3333,
+    null
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    18.05,
+    39.1
+   ],
+   "injuryPct": [
+    53.52,
+    189.35
+   ],
+   "phaseSnapshots": [
+    512,
+    1974
+   ]
+  },
+  {
+   "id": "marshal5",
+   "diff": "standard",
+   "policy": "attack",
+   "class": "mage",
+   "level": [
+    26,
+    26
+   ],
+   "hp": [
+    7138,
+    37475
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "death"
+   ],
+   "wonTTKFirstSec": [
+    20.0833,
+    null
+   ],
+   "actionableTTK": [
+    18.5833,
+    null
+   ],
+   "unplayableOathFrames": [
+    90,
+    0
+   ],
+   "allControlToEndSec": [
+    21.9,
+    21.7833
+   ],
+   "injuryPct": [
+    84.76,
+    108.27
+   ],
+   "phaseSnapshots": [
+    607,
+    null
+   ]
+  },
+  {
+   "id": "rootwarden",
+   "diff": "standard",
+   "policy": "defense",
+   "class": "mage",
+   "level": [
+    3,
+    3
+   ],
+   "hp": [
+    2039,
+    12885
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    11.3667,
+    70.0833
+   ],
+   "actionableTTK": [
+    9.8667,
+    68.5833
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    12.5167,
+    71.35
+   ],
+   "injuryPct": [
+    7.54,
+    66.42
+   ],
+   "phaseSnapshots": [
+    281,
+    1796
+   ]
+  },
+  {
+   "id": "bellsaint",
+   "diff": "standard",
+   "policy": "defense",
+   "class": "mage",
+   "level": [
+    7,
+    7
+   ],
+   "hp": [
+    2977,
+    22575
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    8.8333,
+    50.4167
+   ],
+   "actionableTTK": [
+    7.3333,
+    48.9167
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    10.65,
+    52.2333
+   ],
+   "injuryPct": [
+    5.77,
+    32.14
+   ],
+   "phaseSnapshots": [
+    303,
+    1223
+   ]
+  },
+  {
+   "id": "marshal",
+   "diff": "standard",
+   "policy": "defense",
+   "class": "mage",
+   "level": [
+    21,
+    21
+   ],
+   "hp": [
+    4996,
+    26229
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    12.9167,
+    52.9667
+   ],
+   "actionableTTK": [
+    11.4167,
+    51.4667
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    14.3833,
+    54.4333
+   ],
+   "injuryPct": [
+    3.43,
+    24.43
+   ],
+   "phaseSnapshots": [
+    465,
+    2548
+   ]
+  },
+  {
+   "id": "tidalwidow",
+   "diff": "standard",
+   "policy": "defense",
+   "class": "mage",
+   "level": [
+    11,
+    11
+   ],
+   "hp": [
+    4120,
+    31554
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    11.6167,
+    53.0167
+   ],
+   "actionableTTK": [
+    10.1167,
+    51.5167
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    13.3667,
+    54.6667
+   ],
+   "injuryPct": [
+    0,
+    14.08
+   ],
+   "phaseSnapshots": [
+    302,
+    1614
+   ]
+  },
+  {
+   "id": "frostking",
+   "diff": "standard",
+   "policy": "defense",
+   "class": "mage",
+   "level": [
+    14,
+    14
+   ],
+   "hp": [
+    5168,
+    36356
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    11.9333,
+    54.65
+   ],
+   "actionableTTK": [
+    10.4333,
+    53.15
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    14.3,
+    57.0167
+   ],
+   "injuryPct": [
+    14.42,
+    21.53
+   ],
+   "phaseSnapshots": [
+    343,
+    1636
+   ]
+  },
+  {
+   "id": "sunbeast",
+   "diff": "standard",
+   "policy": "defense",
+   "class": "mage",
+   "level": [
+    20,
+    20
+   ],
+   "hp": [
+    7149,
+    49547
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    13.0333,
+    61.1
+   ],
+   "actionableTTK": [
+    11.5333,
+    59.6
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    15.4,
+    63.4667
+   ],
+   "injuryPct": [
+    25.44,
+    76.33
+   ],
+   "phaseSnapshots": [
+    623,
+    2046
+   ]
+  },
+  {
+   "id": "ringless",
+   "diff": "standard",
+   "policy": "defense",
+   "class": "swordsman",
+   "level": [
+    18,
+    18
+   ],
+   "hp": [
+    7944,
+    57845
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    15.2333,
+    90.3667
+   ],
+   "actionableTTK": [
+    13.7333,
+    88.8667
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    17.4833,
+    92.6167
+   ],
+   "injuryPct": [
+    15.61,
+    47.61
+   ],
+   "phaseSnapshots": [
+    579,
+    2144
+   ]
+  },
+  {
+   "id": "marshal1",
+   "diff": "standard",
+   "policy": "defense",
+   "class": "mage",
+   "level": [
+    22,
+    22
+   ],
+   "hp": [
+    5404,
+    28371
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    7.6167,
+    31.6667
+   ],
+   "actionableTTK": [
+    6.1167,
+    30.1667
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    9.5833,
+    33.5333
+   ],
+   "injuryPct": [
+    0,
+    30.25
+   ],
+   "phaseSnapshots": [
+    295,
+    1033
+   ]
+  },
+  {
+   "id": "marshal2",
+   "diff": "standard",
+   "policy": "defense",
+   "class": "mage",
+   "level": [
+    23,
+    23
+   ],
+   "hp": [
+    5710,
+    29978
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    7.85,
+    49.6167
+   ],
+   "actionableTTK": [
+    6.35,
+    48.1167
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    9.6,
+    51.5333
+   ],
+   "injuryPct": [
+    0,
+    30.32
+   ],
+   "phaseSnapshots": [
+    301,
+    2383
+   ]
+  },
+  {
+   "id": "marshal3",
+   "diff": "standard",
+   "policy": "defense",
+   "class": "mage",
+   "level": [
+    24,
+    24
+   ],
+   "hp": [
+    6220,
+    32655
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    11.5667,
+    41.0833
+   ],
+   "actionableTTK": [
+    10.0667,
+    39.5833
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    13.2,
+    42.7167
+   ],
+   "injuryPct": [
+    0,
+    4.4
+   ],
+   "phaseSnapshots": [
+    263,
+    1246
+   ]
+  },
+  {
+   "id": "marshal4",
+   "diff": "standard",
+   "policy": "defense",
+   "class": "mage",
+   "level": [
+    25,
+    25
+   ],
+   "hp": [
+    6526,
+    34262
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    14.3667,
+    81.2167
+   ],
+   "actionableTTK": [
+    12.8667,
+    79.7167
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    15.5833,
+    82.6333
+   ],
+   "injuryPct": [
+    0,
+    43.97
+   ],
+   "phaseSnapshots": [
+    572,
+    2875
+   ]
+  },
+  {
+   "id": "marshal5",
+   "diff": "standard",
+   "policy": "defense",
+   "class": "mage",
+   "level": [
+    26,
+    26
+   ],
+   "hp": [
+    7138,
+    37475
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    14.7333,
+    93.0333
+   ],
+   "actionableTTK": [
+    13.2333,
+    91.5333
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    16.55,
+    94.6167
+   ],
+   "injuryPct": [
+    0,
+    47.1
+   ],
+   "phaseSnapshots": [
+    581,
+    3857
+   ]
+  },
+  {
+   "id": "rootwarden",
+   "diff": "challenge",
+   "policy": "attack",
+   "class": "mage",
+   "level": [
+    3,
+    3
+   ],
+   "hp": [
+    2604,
+    14610
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "death"
+   ],
+   "wonTTKFirstSec": [
+    12.7667,
+    null
+   ],
+   "actionableTTK": [
+    11.2667,
+    null
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    13.9167,
+    66.55
+   ],
+   "injuryPct": [
+    35.52,
+    193.02
+   ],
+   "phaseSnapshots": [
+    247,
+    1187
+   ]
+  },
+  {
+   "id": "bellsaint",
+   "diff": "challenge",
+   "policy": "attack",
+   "class": "mage",
+   "level": [
+    7,
+    7
+   ],
+   "hp": [
+    3776,
+    25588
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "death"
+   ],
+   "wonTTKFirstSec": [
+    7.6833,
+    null
+   ],
+   "actionableTTK": [
+    6.1833,
+    null
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    9.5,
+    36.3333
+   ],
+   "injuryPct": [
+    6.32,
+    110.99
+   ],
+   "phaseSnapshots": [
+    244,
+    1222
+   ]
+  },
+  {
+   "id": "marshal",
+   "diff": "challenge",
+   "policy": "attack",
+   "class": "mage",
+   "level": [
+    21,
+    21
+   ],
+   "hp": [
+    6345,
+    29187
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "death"
+   ],
+   "wonTTKFirstSec": [
+    12.75,
+    null
+   ],
+   "actionableTTK": [
+    11.25,
+    null
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    14.2833,
+    40.7333
+   ],
+   "injuryPct": [
+    85.86,
+    147.0
+   ],
+   "phaseSnapshots": [
+    419,
+    2039
+   ]
+  },
+  {
+   "id": "tidalwidow",
+   "diff": "challenge",
+   "policy": "attack",
+   "class": "mage",
+   "level": [
+    11,
+    11
+   ],
+   "hp": [
+    5192,
+    35043
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    10.2333,
+    48.7333
+   ],
+   "actionableTTK": [
+    8.7333,
+    47.2333
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    12.05,
+    50.55
+   ],
+   "injuryPct": [
+    36.76,
+    159.24
+   ],
+   "phaseSnapshots": [
+    342,
+    1152
+   ]
+  },
+  {
+   "id": "frostking",
+   "diff": "challenge",
+   "policy": "attack",
+   "class": "mage",
+   "level": [
+    14,
+    14
+   ],
+   "hp": [
+    6514,
+    41186
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "death"
+   ],
+   "wonTTKFirstSec": [
+    10.7333,
+    null
+   ],
+   "actionableTTK": [
+    9.2333,
+    null
+   ],
+   "unplayableOathFrames": [
+    90,
+    0
+   ],
+   "allControlToEndSec": [
+    13.1167,
+    9.3
+   ],
+   "injuryPct": [
+    41.42,
+    82.66
+   ],
+   "phaseSnapshots": [
+    368,
+    null
+   ]
+  },
+  {
+   "id": "sunbeast",
+   "diff": "challenge",
+   "policy": "attack",
+   "class": "mage",
+   "level": [
+    20,
+    20
+   ],
+   "hp": [
+    8806,
+    56032
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "death"
+   ],
+   "wonTTKFirstSec": [
+    11.5833,
+    null
+   ],
+   "actionableTTK": [
+    10.0833,
+    null
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    14.0333,
+    44
+   ],
+   "injuryPct": [
+    51.33,
+    169.67
+   ],
+   "phaseSnapshots": [
+    468,
+    1611
+   ]
+  },
+  {
+   "id": "ringless",
+   "diff": "challenge",
+   "policy": "attack",
+   "class": "swordsman",
+   "level": [
+    18,
+    18
+   ],
+   "hp": [
+    10147,
+    58409
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "death"
+   ],
+   "wonTTKFirstSec": [
+    17.85,
+    null
+   ],
+   "actionableTTK": [
+    16.35,
+    null
+   ],
+   "unplayableOathFrames": [
+    90,
+    0
+   ],
+   "allControlToEndSec": [
+    19.8333,
+    14.5333
+   ],
+   "injuryPct": [
+    83.28,
+    80.63
+   ],
+   "phaseSnapshots": [
+    446,
+    null
+   ]
+  },
+  {
+   "id": "marshal1",
+   "diff": "challenge",
+   "policy": "attack",
+   "class": "mage",
+   "level": [
+    22,
+    22
+   ],
+   "hp": [
+    6863,
+    31570
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "death"
+   ],
+   "wonTTKFirstSec": [
+    8.65,
+    null
+   ],
+   "actionableTTK": [
+    7.15,
+    null
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    10.7,
+    25.2667
+   ],
+   "injuryPct": [
+    44.06,
+    100.83
+   ],
+   "phaseSnapshots": [
+    281,
+    1329
+   ]
+  },
+  {
+   "id": "marshal2",
+   "diff": "challenge",
+   "policy": "attack",
+   "class": "mage",
+   "level": [
+    23,
+    23
+   ],
+   "hp": [
+    7252,
+    33358
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "death",
+    "death"
+   ],
+   "wonTTKFirstSec": [
+    null,
+    null
+   ],
+   "actionableTTK": [
+    null,
+    null
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    15.5833,
+    37.1333
+   ],
+   "injuryPct": [
+    89.57,
+    149.2
+   ],
+   "phaseSnapshots": [
+    393,
+    2060
+   ]
+  },
+  {
+   "id": "marshal3",
+   "diff": "challenge",
+   "policy": "attack",
+   "class": "mage",
+   "level": [
+    24,
+    24
+   ],
+   "hp": [
+    7899,
+    36337
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "death"
+   ],
+   "wonTTKFirstSec": [
+    13.7,
+    null
+   ],
+   "actionableTTK": [
+    12.2,
+    null
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    15.35,
+    25.5333
+   ],
+   "injuryPct": [
+    62.82,
+    106.71
+   ],
+   "phaseSnapshots": [
+    382,
+    1354
+   ]
+  },
+  {
+   "id": "marshal4",
+   "diff": "challenge",
+   "policy": "attack",
+   "class": "mage",
+   "level": [
+    25,
+    25
+   ],
+   "hp": [
+    8288,
+    38125
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "death"
+   ],
+   "wonTTKFirstSec": [
+    15.9833,
+    null
+   ],
+   "actionableTTK": [
+    14.4833,
+    null
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    17.6667,
+    42.5
+   ],
+   "injuryPct": [
+    84.8,
+    183.54
+   ],
+   "phaseSnapshots": [
+    444,
+    2254
+   ]
+  },
+  {
+   "id": "marshal5",
+   "diff": "challenge",
+   "policy": "attack",
+   "class": "mage",
+   "level": [
+    26,
+    26
+   ],
+   "hp": [
+    9065,
+    41700
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "death",
+    "death"
+   ],
+   "wonTTKFirstSec": [
+    null,
+    null
+   ],
+   "actionableTTK": [
+    null,
+    null
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    16.4167,
+    38.1333
+   ],
+   "injuryPct": [
+    100,
+    168.78
+   ],
+   "phaseSnapshots": [
+    677,
+    1968
+   ]
+  },
+  {
+   "id": "rootwarden",
+   "diff": "challenge",
+   "policy": "defense",
+   "class": "mage",
+   "level": [
+    3,
+    3
+   ],
+   "hp": [
+    2604,
+    14610
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    12.5667,
+    64.9
+   ],
+   "actionableTTK": [
+    11.0667,
+    63.4
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    13.7167,
+    66.1667
+   ],
+   "injuryPct": [
+    30.3,
+    83.58
+   ],
+   "phaseSnapshots": [
+    247,
+    1711
+   ]
+  },
+  {
+   "id": "bellsaint",
+   "diff": "challenge",
+   "policy": "defense",
+   "class": "mage",
+   "level": [
+    7,
+    7
+   ],
+   "hp": [
+    3776,
+    25588
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    10.4833,
+    59.1
+   ],
+   "actionableTTK": [
+    8.9833,
+    57.6
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    12.3,
+    60.9167
+   ],
+   "injuryPct": [
+    0,
+    82.97
+   ],
+   "phaseSnapshots": [
+    244,
+    1506
+   ]
+  },
+  {
+   "id": "marshal",
+   "diff": "challenge",
+   "policy": "defense",
+   "class": "mage",
+   "level": [
+    21,
+    21
+   ],
+   "hp": [
+    6345,
+    29187
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    17.9167,
+    48.4833
+   ],
+   "actionableTTK": [
+    16.4167,
+    46.9833
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    19.45,
+    49.95
+   ],
+   "injuryPct": [
+    7.14,
+    15.0
+   ],
+   "phaseSnapshots": [
+    552,
+    1753
+   ]
+  },
+  {
+   "id": "tidalwidow",
+   "diff": "challenge",
+   "policy": "defense",
+   "class": "mage",
+   "level": [
+    11,
+    11
+   ],
+   "hp": [
+    5192,
+    35043
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    10.6667,
+    62.4167
+   ],
+   "actionableTTK": [
+    9.1667,
+    60.9167
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    12.4833,
+    64.2333
+   ],
+   "injuryPct": [
+    25.0,
+    139.29
+   ],
+   "phaseSnapshots": [
+    349,
+    1605
+   ]
+  },
+  {
+   "id": "frostking",
+   "diff": "challenge",
+   "policy": "defense",
+   "class": "mage",
+   "level": [
+    14,
+    14
+   ],
+   "hp": [
+    6514,
+    41186
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    11.4667,
+    50.8667
+   ],
+   "actionableTTK": [
+    9.9667,
+    49.3667
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    13.85,
+    53.7
+   ],
+   "injuryPct": [
+    34.49,
+    97.45
+   ],
+   "phaseSnapshots": [
+    462,
+    1282
+   ]
+  },
+  {
+   "id": "sunbeast",
+   "diff": "challenge",
+   "policy": "defense",
+   "class": "mage",
+   "level": [
+    20,
+    20
+   ],
+   "hp": [
+    8806,
+    56032
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    13.1167,
+    79.7333
+   ],
+   "actionableTTK": [
+    11.6167,
+    78.2333
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    15.5667,
+    82.1833
+   ],
+   "injuryPct": [
+    33.28,
+    111.09
+   ],
+   "phaseSnapshots": [
+    486,
+    2141
+   ]
+  },
+  {
+   "id": "ringless",
+   "diff": "challenge",
+   "policy": "defense",
+   "class": "swordsman",
+   "level": [
+    18,
+    18
+   ],
+   "hp": [
+    10147,
+    58409
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "death"
+   ],
+   "wonTTKFirstSec": [
+    18.2,
+    null
+   ],
+   "actionableTTK": [
+    16.7,
+    null
+   ],
+   "unplayableOathFrames": [
+    90,
+    0
+   ],
+   "allControlToEndSec": [
+    20.1833,
+    28.8167
+   ],
+   "injuryPct": [
+    82.64,
+    80.63
+   ],
+   "phaseSnapshots": [
+    421,
+    null
+   ]
+  },
+  {
+   "id": "marshal1",
+   "diff": "challenge",
+   "policy": "defense",
+   "class": "mage",
+   "level": [
+    22,
+    22
+   ],
+   "hp": [
+    6863,
+    31570
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    9.2333,
+    38.4667
+   ],
+   "actionableTTK": [
+    7.7333,
+    36.9667
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    11.1,
+    40.3333
+   ],
+   "injuryPct": [
+    2.07,
+    43.78
+   ],
+   "phaseSnapshots": [
+    217,
+    1442
+   ]
+  },
+  {
+   "id": "marshal2",
+   "diff": "challenge",
+   "policy": "defense",
+   "class": "mage",
+   "level": [
+    23,
+    23
+   ],
+   "hp": [
+    7252,
+    33358
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "death"
+   ],
+   "wonTTKFirstSec": [
+    19.7833,
+    null
+   ],
+   "actionableTTK": [
+    18.2833,
+    null
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    21.5833,
+    57.0833
+   ],
+   "injuryPct": [
+    24.47,
+    150.13
+   ],
+   "phaseSnapshots": [
+    344,
+    1982
+   ]
+  },
+  {
+   "id": "marshal3",
+   "diff": "challenge",
+   "policy": "defense",
+   "class": "mage",
+   "level": [
+    24,
+    24
+   ],
+   "hp": [
+    7899,
+    36337
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    12.7833,
+    50.4667
+   ],
+   "actionableTTK": [
+    11.2833,
+    48.9667
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    14.4333,
+    52.1
+   ],
+   "injuryPct": [
+    8.29,
+    6.61
+   ],
+   "phaseSnapshots": [
+    407,
+    1707
+   ]
+  },
+  {
+   "id": "marshal4",
+   "diff": "challenge",
+   "policy": "defense",
+   "class": "mage",
+   "level": [
+    25,
+    25
+   ],
+   "hp": [
+    8288,
+    38125
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    16.7167,
+    67.5
+   ],
+   "actionableTTK": [
+    15.2167,
+    66
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    18.4,
+    69.2
+   ],
+   "injuryPct": [
+    28.27,
+    25.38
+   ],
+   "phaseSnapshots": [
+    444,
+    2036
+   ]
+  },
+  {
+   "id": "marshal5",
+   "diff": "challenge",
+   "policy": "defense",
+   "class": "mage",
+   "level": [
+    26,
+    26
+   ],
+   "hp": [
+    9065,
+    41700
+   ],
+   "sameGear": true,
+   "outcomes": [
+    "win",
+    "win"
+   ],
+   "wonTTKFirstSec": [
+    23.3167,
+    76.2833
+   ],
+   "actionableTTK": [
+    21.8167,
+    74.7833
+   ],
+   "unplayableOathFrames": [
+    90,
+    90
+   ],
+   "allControlToEndSec": [
+    25.1333,
+    78.05
+   ],
+   "injuryPct": [
+    5.0,
+    10.24
+   ],
+   "phaseSnapshots": [
+    849,
+    2700
+   ]
+  }
+ ]
+}

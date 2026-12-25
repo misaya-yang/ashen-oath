@@ -1,0 +1,58 @@
+{
+  "method": "Fixed real keys replayed from long-earned save. Actual last hit pushes HP below definition threshold while actor phase still 1; official checkpoint written immediately. Second fresh Campaign cold-loads those untouched bytes; no input after reload. Newly recorded f0 phase belongs to enemy system, not an injected phase, cue or HP value.",
+  "rows": [
+    {
+      "name": "frostking",
+      "previousEarnedSave": "8b8913fc6fb56ea4ae50f1822a74610ab47a3eec8ecee861dbefec16f1c51fef",
+      "newSaved": "abb1f71be5cbe6c71ecc25940e60d770cdc45bdfa062396210ed442aecc16376",
+      "thisPartitionDerivedSameBytes": true,
+      "inputTick": 76,
+      "initialPhase": 1,
+      "maxHp": 3450,
+      "threshold": 0.5,
+      "lastActualHit": {
+        "f": 76,
+        "t": 4.016666666666658,
+        "amount": 218,
+        "move": "cinder_bolt",
+        "enteredHP": 1898,
+        "hp": 1680
+      },
+      "subsequentRealEventsWithNoKeys": [
+        {
+          "frame": 0,
+          "time": 4.033333333333324,
+          "type": "phase",
+          "bossTrack": false
+        }
+      ]
+    },
+    {
+      "name": "marshal4",
+      "previousEarnedSave": "624e5cae50f3f0e4f58ab846d8a414dc3d4ffafbbfed19938cb534d2e00464a9",
+      "newSaved": "b8c13b4c2e84b00a5fff6fa071556d55f146e8d31e3566f1b1f0e8528cc1367b",
+      "thisPartitionDerivedSameBytes": true,
+      "inputTick": 64,
+      "initialPhase": 1,
+      "maxHp": 6526,
+      "threshold": 0.59,
+      "lastActualHit": {
+        "f": 64,
+        "t": 6.483333333333316,
+        "amount": 89,
+        "move": "mage_spark",
+        "enteredHP": 3939,
+        "hp": 3850
+      },
+      "subsequentRealEventsWithNoKeys": [
+        {
+          "frame": 0,
+          "time": 6.499999999999982,
+          "type": "phase",
+          "kind": "boss-transition",
+          "bossTrack": false
+        }
+      ]
+    }
+  ]
+}

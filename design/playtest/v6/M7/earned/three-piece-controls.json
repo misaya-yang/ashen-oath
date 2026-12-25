@@ -1,0 +1,74 @@
+[
+ {
+  "set": "hearth",
+  "slotRemoved": [
+   "greaves",
+   "[\"run-61\",\"vault-1/mob0\"]"
+  ],
+  "setOrigin": "4a6cc1165a7af1fcbce30e31e110459cdeed5c4b9674f0510ad0a1a6d74a43d0",
+  "shortSHA": "eb392c2316ab14e17ed669548819d871b49d74e9402544b0bd24e258e2cf4395",
+  "fourSHA": "1776862b451a41138f1d55300e597f68f4c3c356e53b76d302fa615f342a5cb6",
+  "room": "vault-1",
+  "seed": 3154538827
+ },
+ {
+  "set": "vigil",
+  "slotRemoved": [
+   "weapon",
+   "[\"run-56\",\"vault-1/mob2\"]"
+  ],
+  "setOrigin": "fe6f27c6118d472fe88b85ced5361eb26de54957ff9d3aa44377ac99be719464",
+  "shortSHA": "181aec54f8b476769467b70a3f9e3cccee13cbdc2d60c02a6f27fde039cb8109",
+  "fourSHA": "65d8dcf9562655a7e90b2063d435f8baee3b281e84b164103e2933027f8c1143",
+  "room": "vault-1",
+  "seed": 3154538827
+ },
+ {
+  "set": "gale",
+  "slotRemoved": [
+   "coat",
+   "[\"run-21\",\"vault-1/mob1\"]"
+  ],
+  "setOrigin": "7a8b25465424a4c247d9c3d84b01db847720acc5aa732f049b3e5dceeb6865aa",
+  "shortSHA": "f71b46183893182c781146c54719d482b4902404cada17cfe6e337e1c030407d",
+  "fourSHA": "37b51bd34e953f02a2dc9d875c46b046a546a187ce26b6662f9c01345ee2f6ed",
+  "room": "vault-1",
+  "seed": 3154538827
+ },
+ {
+  "set": "reliquary",
+  "slotRemoved": [
+   "weapon",
+   "[\"run-57\",\"vault-1/mob1\"]"
+  ],
+  "setOrigin": "7c19893b16527a238b83a410dde0c4df8f0102aed86601d711b973f0f6ed228b",
+  "shortSHA": "875105d13107ddc48f9ebc584bbd219482446ac14e05524bcc3633e25b412a31",
+  "fourSHA": "77c6b7af6b7253ad9920ad39884eb1ec0ba9629b4cb5f783af5a5cc57bf9ed0e",
+  "room": "lift",
+  "seed": 88
+ },
+ {
+  "set": "astral",
+  "slotRemoved": [
+   "charm",
+   "[\"run-40\",\"vault-1/mob2\"]"
+  ],
+  "setOrigin": "864bc0eeb012c93caf3ede3c703c77105aadeff25e4b361ef4f3ddc06604aca3",
+  "shortSHA": "a44a0e906a5ed213e4ad5100ab88d2108694056546ac88de85e99511021d72b0",
+  "fourSHA": "855a38d103d3b317a50250daa25683ac38461ec9f6bd8bcfcba6ae6562180572",
+  "room": "vault-1",
+  "seed": 3154538827
+ },
+ {
+  "set": "breaker",
+  "slotRemoved": [
+   "weapon",
+   "[\"run-70\",\"vault-1/mob3\"]"
+  ],
+  "setOrigin": "757de5bbcf171afdf0e2d6e1c6ad58071fbd3724e0b0b7861a2a847004b6b3be",
+  "shortSHA": "07bb49a48b3e52d4108c0818d7c68abd141cd9c171eecd4569ab83931affc510",
+  "fourSHA": "1903bb63860e00ae01902a1a4790b62c3c3d60a5990f650e09cf80107f380593",
+  "room": "rush-1",
+  "seed": 2012774927
+ }
+]

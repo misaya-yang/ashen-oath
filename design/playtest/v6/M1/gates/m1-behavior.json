@@ -1,0 +1,458 @@
+{
+  "scope": "M1 UI, entry, input, focus, save/quest receipt, v6 and neighboring protected checks; preserved mixed combat assertions are enumerated separately. Not the default full suite.",
+  "args": [
+    "npm",
+    "test",
+    "--",
+    "--maxWorkers=1",
+    "tests/v2/ashen-charge-readout.test.ts",
+    "tests/v2/ashen-class-opening-help.test.ts",
+    "tests/v2/ashen-dialog-tab-recovery.test.ts",
+    "tests/v2/ashen-distinct-touch-source.test.ts",
+    "tests/v2/ashen-effect-preferences.test.ts",
+    "tests/v2/ashen-explicit-first-learn.test.ts",
+    "tests/v2/ashen-first-imprint-receipt.test.ts",
+    "tests/v2/ashen-first-room-threshold.test.ts",
+    "tests/v2/ashen-frost-overlap.test.ts",
+    "tests/v2/ashen-growth-guide.test.ts",
+    "tests/v2/ashen-hotbar-skill-axis.test.ts",
+    "tests/v2/ashen-ice-charge-opt-in-help.test.ts",
+    "tests/v2/ashen-idle-pad-disconnect.test.ts",
+    "tests/v2/ashen-learn-keeps-slot-intent.test.ts",
+    "tests/v2/ashen-mouse-chord.test.ts",
+    "tests/v2/ashen-neutral-opposed-input.test.ts",
+    "tests/v2/ashen-opening-use-readout.test.ts",
+    "tests/v2/ashen-pad-stance.test.ts",
+    "tests/v2/ashen-paid-step-tutorial.test.ts",
+    "tests/v2/ashen-paid-ward-checkpoint.test.ts",
+    "tests/v2/ashen-pointer-cancel-heavy.test.ts",
+    "tests/v2/ashen-practice-current-loadout.test.ts",
+    "tests/v2/ashen-practice-return-focus.test.ts",
+    "tests/v2/ashen-prepared-ward-crossing.test.ts",
+    "tests/v2/ashen-prism-strength-readout.test.ts",
+    "tests/v2/ashen-q2-rollover-build.test.ts",
+    "tests/v2/ashen-q3-lastferry-receipt.test.ts",
+    "tests/v2/ashen-rank-loadout-continuity.test.ts",
+    "tests/v2/ashen-repeat-quest-track.test.ts",
+    "tests/v2/ashen-report-keeps-expedition-focus.test.ts",
+    "tests/v2/ashen-respec-receipt.test.ts",
+    "tests/v2/ashen-result-handoff-atomic.test.ts",
+    "tests/v2/ashen-retry-prep-real-cast.test.ts",
+    "tests/v2/ashen-root-echo-salvage.test.ts",
+    "tests/v2/ashen-root-imprint.test.ts",
+    "tests/v2/ashen-touch-hotbar-press.test.ts",
+    "tests/v2/ashen-town-quest-guidance.test.ts",
+    "tests/v2/ashen-trial-imprint-readback.test.ts",
+    "tests/v2/ashen-vestry-double-cut.test.ts",
+    "tests/v2/ashen-ward-accessible-receipt.test.ts",
+    "tests/v2/combat-integration-21.test.ts",
+    "tests/v2/skill-readout.test.ts",
+    "tests/v3/deliberate-controls.test.ts",
+    "tests/v3/field-manual-bindings.test.ts",
+    "tests/v3/m2-controls.test.ts",
+    "tests/v5/technique-icons.test.ts",
+    "tests/v6/m1-combat-hud.test.ts",
+    "tests/v6/m1-entry-lifecycle.test.ts",
+    "tests/v6/m1-touch-controls.test.ts"
+  ],
+  "exitCode": 0,
+  "cases": 277,
+  "passed": 276,
+  "failures": 0,
+  "historicalMissingFixtureSkips": 1,
+  "totalFiles": 49,
+  "files": [
+    {
+      "file": "tests/v3/deliberate-controls.test.ts",
+      "counts": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v3/field-manual-bindings.test.ts",
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v3/m2-controls.test.ts",
+      "counts": {
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-charge-readout.test.ts",
+      "counts": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-class-opening-help.test.ts",
+      "counts": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-dialog-tab-recovery.test.ts",
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-distinct-touch-source.test.ts",
+      "counts": {
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-effect-preferences.test.ts",
+      "counts": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-explicit-first-learn.test.ts",
+      "counts": {
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-first-imprint-receipt.test.ts",
+      "counts": {
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-first-room-threshold.test.ts",
+      "counts": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-frost-overlap.test.ts",
+      "counts": {
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-growth-guide.test.ts",
+      "counts": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-hotbar-skill-axis.test.ts",
+      "counts": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-ice-charge-opt-in-help.test.ts",
+      "counts": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-idle-pad-disconnect.test.ts",
+      "counts": {
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-learn-keeps-slot-intent.test.ts",
+      "counts": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-mouse-chord.test.ts",
+      "counts": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-neutral-opposed-input.test.ts",
+      "counts": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-opening-use-readout.test.ts",
+      "counts": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-pad-stance.test.ts",
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-paid-step-tutorial.test.ts",
+      "counts": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-paid-ward-checkpoint.test.ts",
+      "counts": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-pointer-cancel-heavy.test.ts",
+      "counts": {
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-practice-current-loadout.test.ts",
+      "counts": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-practice-return-focus.test.ts",
+      "counts": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-prepared-ward-crossing.test.ts",
+      "counts": {
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-prism-strength-readout.test.ts",
+      "counts": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-q2-rollover-build.test.ts",
+      "counts": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-q3-lastferry-receipt.test.ts",
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-rank-loadout-continuity.test.ts",
+      "counts": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-repeat-quest-track.test.ts",
+      "counts": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-report-keeps-expedition-focus.test.ts",
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-respec-receipt.test.ts",
+      "counts": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-result-handoff-atomic.test.ts",
+      "counts": {
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-retry-prep-real-cast.test.ts",
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-root-echo-salvage.test.ts",
+      "counts": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 1
+      }
+    },
+    {
+      "file": "tests/v2/ashen-root-imprint.test.ts",
+      "counts": {
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-touch-hotbar-press.test.ts",
+      "counts": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-town-quest-guidance.test.ts",
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-trial-imprint-readback.test.ts",
+      "counts": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-vestry-double-cut.test.ts",
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/ashen-ward-accessible-receipt.test.ts",
+      "counts": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/combat-integration-21.test.ts",
+      "counts": {
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v2/skill-readout.test.ts",
+      "counts": {
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v6/m1-combat-hud.test.ts",
+      "counts": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v6/m1-entry-lifecycle.test.ts",
+      "counts": {
+        "passed": 25,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v6/m1-touch-controls.test.ts",
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "file": "tests/v5/technique-icons.test.ts",
+      "counts": {
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  ]
+}

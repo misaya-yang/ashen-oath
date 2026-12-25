@@ -1,0 +1,13 @@
+{
+  "commit": "04aff415159f268f750bf1aa7319176dcaf9958f",
+  "blob": "design/playtest/v6/M6/gates/working-full-vitest.json.gz",
+  "gitObject": "9783eb4c8ab63df14fae0271a7bf343a1440399e",
+  "gzipSHA256": "8b303a9117a2c688cd4b0b9ae5feece1bf54f37e753e9d2b9eca3d0c7f93e981",
+  "actualFiles": 445,
+  "summary": {
+    "numTotalTests": 2678,
+    "numPassedTests": 2098,
+    "numFailedTests": 575,
+    "numPendingTests": 5
+  }
+}

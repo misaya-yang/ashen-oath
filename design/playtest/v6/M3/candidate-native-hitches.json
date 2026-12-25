@@ -1,0 +1,981 @@
+{
+  "method": "Air native Node process, actual performance.now timestamps and real setTimeout; production displayTickBudget, 12 CombatSystems and per-tick InputController from committed earned fixtures. Wall samples are timer observations on the CPU, not browser rAF, render FPS, audio output, or images. Interval brackets first/last active samples (± sampling gap).",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v24.14.0",
+  "tag": "candidate",
+  "simSource": "f8508ff4a0a13355e7b379b34a340806c3fee112d3a0f01cfb66d94fa47dea73",
+  "scenePacingSource": "90a9de7df83b512b13b3733604df5e0fb7b40e6089de7b371f618d9c434486b9",
+  "realScheduledSamples": 284,
+  "timerGapMs": {
+    "p50": 16.713,
+    "p95": 17.524,
+    "max": 174.857
+  },
+  "excessElapsedSeconds": 0.274,
+  "scheduledRealHitches": [
+    {
+      "start": 1650.83,
+      "actualPauseMs": 172.349,
+      "liveAtStart": [
+        "rootwarden",
+        "bellsaint",
+        "tidalwidow",
+        "frostking",
+        "sunbeast",
+        "frontier_night47"
+      ]
+    },
+    {
+      "start": 2657.764,
+      "actualPauseMs": 173.07,
+      "liveAtStart": [
+        "rootwarden",
+        "bellsaint",
+        "frontier_night07",
+        "tidalwidow",
+        "frostking",
+        "sunbeast",
+        "ringless",
+        "frontier_night17",
+        "frontier_night27",
+        "frontier_night37",
+        "frontier_night47"
+      ]
+    },
+    {
+      "start": 3664.91,
+      "actualPauseMs": 173.058,
+      "liveAtStart": [
+        "frontier_night07",
+        "frontier_night57"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "rootwarden",
+      "fixtureSha": "b87161d7526fcc08637c5eac0626292d22c722c64dc8783c071f974c953d86e7",
+      "phaseEvent": {
+        "frame": 98,
+        "at": 1650.226,
+        "game": 4.733,
+        "reportedDuration": 1.5,
+        "heroHp": 197,
+        "enemyHp": 724
+      },
+      "first": {
+        "wall": 1650.226,
+        "game": 4.733,
+        "previousWall": 1633.502,
+        "firstElapsed": 0
+      },
+      "stages": [
+        {
+          "stage": "draw",
+          "at": 1650.226,
+          "elapsed": 0,
+          "scale": 0.25,
+          "zoom": 1
+        },
+        {
+          "stage": "break",
+          "at": 2023.446,
+          "elapsed": 0.357,
+          "scale": 0.251,
+          "zoom": 1.12
+        },
+        {
+          "stage": "return",
+          "at": 2832.005,
+          "elapsed": 1.166,
+          "scale": 0.582,
+          "zoom": 1.111
+        }
+      ],
+      "impact": [
+        {
+          "kind": "oath-phase-impact",
+          "type": "sound",
+          "at": 2023.446,
+          "game": 4.796,
+          "frame": 114
+        }
+      ],
+      "last": {
+        "wall": 3164.659,
+        "game": 5.424,
+        "elapsed": 1.499,
+        "scale": 1,
+        "zoom": 1
+      },
+      "cleared": {
+        "wall": 3181.596,
+        "game": 5.425,
+        "nextPhase": 2
+      },
+      "observations": 73,
+      "elapsedMs": 1531.37,
+      "intervalMs": [
+        1514.433,
+        1548.094
+      ],
+      "worldDeltaSeconds": 0.692,
+      "zoom": [
+        1,
+        1.12
+      ],
+      "playerHpRangeDuring": [
+        197,
+        197
+      ]
+    },
+    {
+      "id": "bellsaint",
+      "fixtureSha": "7d3a17872fd65b23b1ba67f9fd2dc97b18ac16ae5f0966054cb3a6712d5cabd1",
+      "phaseEvent": {
+        "frame": 83,
+        "at": 1400.202,
+        "game": 4.1,
+        "reportedDuration": 1.5,
+        "heroHp": 297,
+        "enemyHp": 1017
+      },
+      "first": {
+        "wall": 1400.202,
+        "game": 4.1,
+        "previousWall": 1384.387,
+        "firstElapsed": 0
+      },
+      "stages": [
+        {
+          "stage": "draw",
+          "at": 1400.202,
+          "elapsed": 0,
+          "scale": 0.25,
+          "zoom": 1
+        },
+        {
+          "stage": "break",
+          "at": 1824.366,
+          "elapsed": 0.424,
+          "scale": 0.296,
+          "zoom": 1.12
+        },
+        {
+          "stage": "return",
+          "at": 2524.05,
+          "elapsed": 1.107,
+          "scale": 0.55,
+          "zoom": 1.12
+        }
+      ],
+      "impact": [
+        {
+          "kind": "oath-phase-impact",
+          "type": "sound",
+          "at": 1824.366,
+          "game": 4.162,
+          "frame": 99
+        }
+      ],
+      "last": {
+        "wall": 2914.84,
+        "game": 4.772,
+        "elapsed": 1.499,
+        "scale": 1,
+        "zoom": 1
+      },
+      "cleared": {
+        "wall": 2931.79,
+        "game": 4.773,
+        "nextPhase": 2
+      },
+      "observations": 73,
+      "elapsedMs": 1531.588,
+      "intervalMs": [
+        1514.638,
+        1547.403
+      ],
+      "worldDeltaSeconds": 0.673,
+      "zoom": [
+        1,
+        1.12
+      ],
+      "playerHpRangeDuring": [
+        297,
+        297
+      ]
+    },
+    {
+      "id": "frontier_night07",
+      "fixtureSha": "521bdaf209e4e71b7937724f455dc73807f2fe5ed9eef4c9ec07375725332965",
+      "phaseEvent": {
+        "frame": 127,
+        "at": 2239.975,
+        "game": 7.467,
+        "reportedDuration": 1.5,
+        "heroHp": 700,
+        "enemyHp": 2887
+      },
+      "first": {
+        "wall": 2239.975,
+        "game": 7.467,
+        "previousWall": 2223.393,
+        "firstElapsed": 0
+      },
+      "stages": [
+        {
+          "stage": "draw",
+          "at": 2239.975,
+          "elapsed": 0,
+          "scale": 0.25,
+          "zoom": 1
+        },
+        {
+          "stage": "break",
+          "at": 2588.96,
+          "elapsed": 0.35,
+          "scale": 0.25,
+          "zoom": 1.12
+        },
+        {
+          "stage": "return",
+          "at": 3346.747,
+          "elapsed": 1.108,
+          "scale": 0.551,
+          "zoom": 1.12
+        }
+      ],
+      "impact": [
+        {
+          "kind": "oath-phase-impact",
+          "type": "sound",
+          "at": 2588.96,
+          "game": 7.55,
+          "frame": 148
+        }
+      ],
+      "last": {
+        "wall": 3664.296,
+        "game": 8.126,
+        "elapsed": 1.425,
+        "scale": 0.958,
+        "zoom": 1.011
+      },
+      "cleared": {
+        "wall": 3839.153,
+        "game": 8.209,
+        "nextPhase": 2
+      },
+      "observations": 77,
+      "elapsedMs": 1599.178,
+      "intervalMs": [
+        1424.321,
+        1615.76
+      ],
+      "worldDeltaSeconds": 0.742,
+      "zoom": [
+        1,
+        1.12
+      ],
+      "playerHpRangeDuring": [
+        700,
+        700
+      ]
+    },
+    {
+      "id": "tidalwidow",
+      "fixtureSha": "893c07df40eb35b2feb79479c576bfa87ece2444e03ed987b402062bdb481708",
+      "phaseEvent": {
+        "frame": 71,
+        "at": 1200.282,
+        "game": 3.667,
+        "reportedDuration": 1.5,
+        "heroHp": 402,
+        "enemyHp": 1312
+      },
+      "first": {
+        "wall": 1200.282,
+        "game": 3.667,
+        "previousWall": 1184.376,
+        "firstElapsed": 0
+      },
+      "stages": [
+        {
+          "stage": "draw",
+          "at": 1200.282,
+          "elapsed": 0,
+          "scale": 0.25,
+          "zoom": 1
+        },
+        {
+          "stage": "break",
+          "at": 1551.032,
+          "elapsed": 0.35,
+          "scale": 0.25,
+          "zoom": 1.12
+        },
+        {
+          "stage": "return",
+          "at": 2323.739,
+          "elapsed": 1.107,
+          "scale": 0.55,
+          "zoom": 1.12
+        }
+      ],
+      "impact": [
+        {
+          "kind": "oath-phase-impact",
+          "type": "sound",
+          "at": 1551.032,
+          "game": 3.75,
+          "frame": 92
+        }
+      ],
+      "last": {
+        "wall": 2657.168,
+        "game": 4.337,
+        "elapsed": 1.441,
+        "scale": 0.973,
+        "zoom": 1.007
+      },
+      "cleared": {
+        "wall": 2832.005,
+        "game": 4.421,
+        "nextPhase": 2
+      },
+      "observations": 79,
+      "elapsedMs": 1631.723,
+      "intervalMs": [
+        1456.886,
+        1647.629
+      ],
+      "worldDeltaSeconds": 0.754,
+      "zoom": [
+        1,
+        1.12
+      ],
+      "playerHpRangeDuring": [
+        402,
+        402
+      ]
+    },
+    {
+      "id": "frostking",
+      "fixtureSha": "8b8913fc6fb56ea4ae50f1822a74610ab47a3eec8ecee861dbefec16f1c51fef",
+      "phaseEvent": {
+        "frame": 82,
+        "at": 1384.387,
+        "game": 4.033,
+        "reportedDuration": 1.5,
+        "heroHp": 483,
+        "enemyHp": 1680
+      },
+      "first": {
+        "wall": 1384.387,
+        "game": 4.033,
+        "previousWall": 1367.531,
+        "firstElapsed": 0
+      },
+      "stages": [
+        {
+          "stage": "draw",
+          "at": 1384.387,
+          "elapsed": 0,
+          "scale": 0.25,
+          "zoom": 1
+        },
+        {
+          "stage": "break",
+          "at": 1824.366,
+          "elapsed": 0.441,
+          "scale": 0.316,
+          "zoom": 1.12
+        },
+        {
+          "stage": "return",
+          "at": 2490.909,
+          "elapsed": 1.107,
+          "scale": 0.55,
+          "zoom": 1.12
+        }
+      ],
+      "impact": [
+        {
+          "kind": "oath-phase-impact",
+          "type": "sound",
+          "at": 1824.366,
+          "game": 4.1,
+          "frame": 99
+        }
+      ],
+      "last": {
+        "wall": 2897.974,
+        "game": 4.703,
+        "elapsed": 1.499,
+        "scale": 1,
+        "zoom": 1
+      },
+      "cleared": {
+        "wall": 2914.84,
+        "game": 4.704,
+        "nextPhase": 2
+      },
+      "observations": 73,
+      "elapsedMs": 1530.453,
+      "intervalMs": [
+        1513.587,
+        1547.309
+      ],
+      "worldDeltaSeconds": 0.671,
+      "zoom": [
+        1,
+        1.12
+      ],
+      "playerHpRangeDuring": [
+        483,
+        483
+      ]
+    },
+    {
+      "id": "sunbeast",
+      "fixtureSha": "98a24ac684f724812d13757c2cd6732cfc2c421bae50cc729e2defd6bcc7a017",
+      "phaseEvent": {
+        "frame": 76,
+        "at": 1283.909,
+        "game": 5.867,
+        "reportedDuration": 1.5,
+        "heroHp": 466,
+        "enemyHp": 4032
+      },
+      "first": {
+        "wall": 1283.909,
+        "game": 5.867,
+        "previousWall": 1267.208,
+        "firstElapsed": 0
+      },
+      "stages": [
+        {
+          "stage": "draw",
+          "at": 1283.909,
+          "elapsed": 0,
+          "scale": 0.25,
+          "zoom": 1
+        },
+        {
+          "stage": "break",
+          "at": 1633.502,
+          "elapsed": 0.35,
+          "scale": 0.25,
+          "zoom": 1.12
+        },
+        {
+          "stage": "return",
+          "at": 2406.605,
+          "elapsed": 1.107,
+          "scale": 0.55,
+          "zoom": 1.12
+        }
+      ],
+      "impact": [
+        {
+          "kind": "oath-phase-impact",
+          "type": "sound",
+          "at": 1633.502,
+          "game": 5.95,
+          "frame": 97
+        }
+      ],
+      "last": {
+        "wall": 2657.168,
+        "game": 6.47,
+        "elapsed": 1.357,
+        "scale": 0.869,
+        "zoom": 1.035
+      },
+      "cleared": {
+        "wall": 2832.005,
+        "game": 6.537,
+        "nextPhase": 2
+      },
+      "observations": 74,
+      "elapsedMs": 1548.096,
+      "intervalMs": [
+        1373.259,
+        1564.797
+      ],
+      "worldDeltaSeconds": 0.67,
+      "zoom": [
+        1,
+        1.12
+      ],
+      "playerHpRangeDuring": [
+        466,
+        466
+      ]
+    },
+    {
+      "id": "ringless",
+      "fixtureSha": "0c40fa8c640f005e6d01692c6f175da91853c46312dfaa083b6ec31951745fa8",
+      "phaseEvent": {
+        "frame": 109,
+        "at": 1940.915,
+        "game": 8.377,
+        "reportedDuration": 1.5,
+        "heroHp": 572,
+        "enemyHp": 2794
+      },
+      "first": {
+        "wall": 1940.915,
+        "game": 8.381,
+        "previousWall": 1924,
+        "firstElapsed": 0.017
+      },
+      "stages": [
+        {
+          "stage": "draw",
+          "at": 1940.915,
+          "elapsed": 0.017,
+          "scale": 0.25,
+          "zoom": 1.001
+        },
+        {
+          "stage": "break",
+          "at": 2274.203,
+          "elapsed": 0.35,
+          "scale": 0.25,
+          "zoom": 1.12
+        },
+        {
+          "stage": "return",
+          "at": 3046.972,
+          "elapsed": 1.108,
+          "scale": 0.551,
+          "zoom": 1.12
+        }
+      ],
+      "impact": [
+        {
+          "kind": "oath-phase-impact",
+          "type": "sound",
+          "at": 2274.203,
+          "game": 8.46,
+          "frame": 130
+        }
+      ],
+      "last": {
+        "wall": 3431.621,
+        "game": 9.083,
+        "elapsed": 1.492,
+        "scale": 0.999,
+        "zoom": 1
+      },
+      "cleared": {
+        "wall": 3448.234,
+        "game": 9.091,
+        "nextPhase": 2
+      },
+      "observations": 81,
+      "elapsedMs": 1507.319,
+      "intervalMs": [
+        1490.706,
+        1524.234
+      ],
+      "worldDeltaSeconds": 0.71,
+      "zoom": [
+        1,
+        1.12
+      ],
+      "playerHpRangeDuring": [
+        572,
+        572
+      ]
+    },
+    {
+      "id": "frontier_night17",
+      "fixtureSha": "ed85b0690ee186d8af0bf78377aa4c510a75d76014c041537ed5e51a092b3df2",
+      "phaseEvent": {
+        "frame": 110,
+        "at": 1940.915,
+        "game": 6.867,
+        "reportedDuration": 1.5,
+        "heroHp": 464,
+        "enemyHp": 3128
+      },
+      "first": {
+        "wall": 1940.915,
+        "game": 6.867,
+        "previousWall": 1924,
+        "firstElapsed": 0
+      },
+      "stages": [
+        {
+          "stage": "draw",
+          "at": 1940.915,
+          "elapsed": 0,
+          "scale": 0.25,
+          "zoom": 1
+        },
+        {
+          "stage": "break",
+          "at": 2307.422,
+          "elapsed": 0.35,
+          "scale": 0.25,
+          "zoom": 1.12
+        },
+        {
+          "stage": "return",
+          "at": 3064.636,
+          "elapsed": 1.108,
+          "scale": 0.551,
+          "zoom": 1.12
+        }
+      ],
+      "impact": [
+        {
+          "kind": "oath-phase-impact",
+          "type": "sound",
+          "at": 2307.422,
+          "game": 6.95,
+          "frame": 131
+        }
+      ],
+      "last": {
+        "wall": 3448.234,
+        "game": 7.573,
+        "elapsed": 1.492,
+        "scale": 0.999,
+        "zoom": 1
+      },
+      "cleared": {
+        "wall": 3465.062,
+        "game": 7.581,
+        "nextPhase": 2
+      },
+      "observations": 82,
+      "elapsedMs": 1524.147,
+      "intervalMs": [
+        1507.319,
+        1541.062
+      ],
+      "worldDeltaSeconds": 0.714,
+      "zoom": [
+        1,
+        1.12
+      ],
+      "playerHpRangeDuring": [
+        464,
+        464
+      ]
+    },
+    {
+      "id": "frontier_night27",
+      "fixtureSha": "0cfe077d28e0728316ab59011f6ed0228f0d7d8399ccc5ad520cc20cf12f8131",
+      "phaseEvent": {
+        "frame": 117,
+        "at": 2073.512,
+        "game": 7,
+        "reportedDuration": 1.5,
+        "heroHp": 705.96,
+        "enemyHp": 3368
+      },
+      "first": {
+        "wall": 2073.512,
+        "game": 7,
+        "previousWall": 2056.8,
+        "firstElapsed": 0
+      },
+      "stages": [
+        {
+          "stage": "draw",
+          "at": 2073.512,
+          "elapsed": 0,
+          "scale": 0.25,
+          "zoom": 1
+        },
+        {
+          "stage": "break",
+          "at": 2424.248,
+          "elapsed": 0.367,
+          "scale": 0.253,
+          "zoom": 1.12
+        },
+        {
+          "stage": "return",
+          "at": 3181.596,
+          "elapsed": 1.108,
+          "scale": 0.551,
+          "zoom": 1.12
+        }
+      ],
+      "impact": [
+        {
+          "kind": "oath-phase-impact",
+          "type": "sound",
+          "at": 2424.248,
+          "game": 7.083,
+          "frame": 138
+        }
+      ],
+      "last": {
+        "wall": 3564.974,
+        "game": 7.707,
+        "elapsed": 1.492,
+        "scale": 0.999,
+        "zoom": 1
+      },
+      "cleared": {
+        "wall": 3581.79,
+        "game": 7.716,
+        "nextPhase": 2
+      },
+      "observations": 81,
+      "elapsedMs": 1508.278,
+      "intervalMs": [
+        1491.462,
+        1524.99
+      ],
+      "worldDeltaSeconds": 0.716,
+      "zoom": [
+        1,
+        1.12
+      ],
+      "playerHpRangeDuring": [
+        705.96,
+        705.96
+      ]
+    },
+    {
+      "id": "frontier_night37",
+      "fixtureSha": "c3d14d3bb555efe894dc0db22841e7d5530557efeaf15bb4bdeeeec47c47cc80",
+      "phaseEvent": {
+        "frame": 100,
+        "at": 1824.366,
+        "game": 6.217,
+        "reportedDuration": 1.5,
+        "heroHp": 764.64,
+        "enemyHp": 3609
+      },
+      "first": {
+        "wall": 1824.366,
+        "game": 6.229,
+        "previousWall": 1650.226,
+        "firstElapsed": 0.05
+      },
+      "stages": [
+        {
+          "stage": "draw",
+          "at": 1824.366,
+          "elapsed": 0.05,
+          "scale": 0.25,
+          "zoom": 1.007
+        },
+        {
+          "stage": "break",
+          "at": 2140.28,
+          "elapsed": 0.35,
+          "scale": 0.25,
+          "zoom": 1.12
+        },
+        {
+          "stage": "return",
+          "at": 2897.974,
+          "elapsed": 1.108,
+          "scale": 0.551,
+          "zoom": 1.12
+        }
+      ],
+      "impact": [
+        {
+          "kind": "oath-phase-impact",
+          "type": "sound",
+          "at": 2140.28,
+          "game": 6.3,
+          "frame": 121
+        }
+      ],
+      "last": {
+        "wall": 3281.835,
+        "game": 6.923,
+        "elapsed": 1.492,
+        "scale": 0.999,
+        "zoom": 1
+      },
+      "cleared": {
+        "wall": 3297.598,
+        "game": 6.931,
+        "nextPhase": 2
+      },
+      "observations": 79,
+      "elapsedMs": 1473.232,
+      "intervalMs": [
+        1457.469,
+        1647.372
+      ],
+      "worldDeltaSeconds": 0.702,
+      "zoom": [
+        1,
+        1.12
+      ],
+      "playerHpRangeDuring": [
+        764.64,
+        764.64
+      ]
+    },
+    {
+      "id": "frontier_night47",
+      "fixtureSha": "624e5cae50f3f0e4f58ab846d8a414dc3d4ffafbbfed19938cb534d2e00464a9",
+      "phaseEvent": {
+        "frame": 77,
+        "at": 1300.975,
+        "game": 6.5,
+        "reportedDuration": 1.5,
+        "heroHp": 772,
+        "enemyHp": 3850
+      },
+      "first": {
+        "wall": 1300.975,
+        "game": 6.5,
+        "previousWall": 1283.909,
+        "firstElapsed": 0
+      },
+      "stages": [
+        {
+          "stage": "draw",
+          "at": 1300.975,
+          "elapsed": 0,
+          "scale": 0.25,
+          "zoom": 1
+        },
+        {
+          "stage": "break",
+          "at": 1650.226,
+          "elapsed": 0.35,
+          "scale": 0.25,
+          "zoom": 1.12
+        },
+        {
+          "stage": "return",
+          "at": 2424.248,
+          "elapsed": 1.124,
+          "scale": 0.555,
+          "zoom": 1.119
+        }
+      ],
+      "impact": [
+        {
+          "kind": "oath-phase-impact",
+          "type": "sound",
+          "at": 1650.226,
+          "game": 6.583,
+          "frame": 98
+        }
+      ],
+      "last": {
+        "wall": 2657.168,
+        "game": 7.09,
+        "elapsed": 1.341,
+        "scale": 0.843,
+        "zoom": 1.042
+      },
+      "cleared": {
+        "wall": 2832.005,
+        "game": 7.157,
+        "nextPhase": 2
+      },
+      "observations": 73,
+      "elapsedMs": 1531.03,
+      "intervalMs": [
+        1356.193,
+        1548.096
+      ],
+      "worldDeltaSeconds": 0.657,
+      "zoom": [
+        1,
+        1.12
+      ],
+      "playerHpRangeDuring": [
+        772,
+        772
+      ]
+    },
+    {
+      "id": "frontier_night57",
+      "fixtureSha": "f9c9768d04b79315546fe02050a7b4089a5e2a9917a4c4b243a9e9e0e41c853b",
+      "phaseEvent": {
+        "frame": 193,
+        "at": 3431.621,
+        "game": 9.9,
+        "reportedDuration": 1.5,
+        "heroHp": 796,
+        "enemyHp": 4211
+      },
+      "first": {
+        "wall": 3431.621,
+        "game": 9.9,
+        "previousWall": 3414.917,
+        "firstElapsed": 0
+      },
+      "stages": [
+        {
+          "stage": "draw",
+          "at": 3431.621,
+          "elapsed": 0,
+          "scale": 0.25,
+          "zoom": 1
+        },
+        {
+          "stage": "break",
+          "at": 3839.153,
+          "elapsed": 0.408,
+          "scale": 0.279,
+          "zoom": 1.12
+        },
+        {
+          "stage": "return",
+          "at": 4538.274,
+          "elapsed": 1.108,
+          "scale": 0.551,
+          "zoom": 1.12
+        }
+      ],
+      "impact": [
+        {
+          "kind": "oath-phase-impact",
+          "type": "sound",
+          "at": 3839.153,
+          "game": 9.963,
+          "frame": 209
+        }
+      ],
+      "last": {
+        "wall": 4922.312,
+        "game": 10.634,
+        "elapsed": 1.492,
+        "scale": 0.999,
+        "zoom": 1
+      },
+      "cleared": {
+        "wall": 4938.134,
+        "game": 10.642,
+        "nextPhase": 2
+      },
+      "observations": 81,
+      "elapsedMs": 1506.513,
+      "intervalMs": [
+        1490.691,
+        1523.217
+      ],
+      "worldDeltaSeconds": 0.742,
+      "zoom": [
+        1,
+        1.12
+      ],
+      "playerHpRangeDuring": [
+        796,
+        796
+      ]
+    }
+  ]
+}

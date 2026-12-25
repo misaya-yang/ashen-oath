@@ -1,0 +1,571 @@
+{
+  "phase": "after",
+  "sc": "marshal-grade-off",
+  "name": "marshal-save.json",
+  "originalHash": "5da339b4ed7b878efb578264cd709c7d3665c54059f546c461e37f528d04009e",
+  "mutedFixtureHash": "ca7fb1fda803164f226bdc7a99d6005d58e3ae4676d1b0b225a067dbd8ddfca8",
+  "gradeOff": true,
+  "origin": "http://localhost:8087",
+  "inputs": [],
+  "captures": [
+    {
+      "file": "after-marshal-grade-off-establish.png",
+      "why": "Opening, before any input",
+      "time": 0,
+      "room": "chief",
+      "site": "frontier_night07",
+      "paused": false,
+      "muted": true,
+      "softenBattlefield": false,
+      "player": {
+        "id": "player",
+        "def": "mage",
+        "team": "player",
+        "dir": 1,
+        "pose": "idle",
+        "action": null,
+        "x": 176,
+        "y": 445,
+        "z": 0,
+        "hp": 700,
+        "maxHp": 700,
+        "dead": false,
+        "boss": false,
+        "elite": false
+      },
+      "alive": 3,
+      "onCamera": 3,
+      "cam": {
+        "left": 0,
+        "top": 0,
+        "width": 1280,
+        "height": 720,
+        "zoom": 1.12
+      },
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720
+      },
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720
+      },
+      "visible": {
+        "left": 0,
+        "top": 0,
+        "right": 1280,
+        "bottom": 720
+      },
+      "inAperture": 3,
+      "actors": [
+        {
+          "id": "chief/mob0",
+          "def": "ashbone",
+          "team": "enemy",
+          "role": "charger",
+          "dir": -1,
+          "pose": "idle",
+          "action": null,
+          "x": 533,
+          "y": 507,
+          "z": 0,
+          "hp": 302,
+          "maxHp": 302,
+          "dead": false,
+          "boss": false,
+          "elite": true,
+          "windupCue": "rush"
+        },
+        {
+          "id": "chief/mob1",
+          "def": "cinderbow",
+          "team": "enemy",
+          "role": "ranged",
+          "dir": -1,
+          "pose": "idle",
+          "action": null,
+          "x": 1208,
+          "y": 383,
+          "z": 0,
+          "hp": 210,
+          "maxHp": 210,
+          "dead": false,
+          "boss": false,
+          "elite": true,
+          "windupCue": "lantern"
+        },
+        {
+          "id": "chief/chief",
+          "def": "frontier_night07",
+          "team": "enemy",
+          "role": "boss",
+          "dir": -1,
+          "pose": "idle",
+          "action": null,
+          "x": 925,
+          "y": 448,
+          "z": 0,
+          "hp": 4894,
+          "maxHp": 4894,
+          "dead": false,
+          "boss": true,
+          "elite": true
+        }
+      ],
+      "zones": [],
+      "marks": [],
+      "events": [],
+      "frames": [
+        {
+          "uid": "player",
+          "pose": "idle",
+          "action": null,
+          "geometry": {
+            "texture": "actor:mage:idle",
+            "frame": 0,
+            "gpuTexture": "actor:mage:idle",
+            "gpuFrame": "0",
+            "gpuSourceIndex": 0,
+            "clip": "idle",
+            "footX": 176,
+            "footY": 445,
+            "bodyHeight": 143,
+            "originX": 256,
+            "originY": 448,
+            "scale": 0.44135802469135804,
+            "dir": 1,
+            "head": {
+              "x": 176,
+              "y": 302
+            },
+            "hand": {
+              "x": 194.66944444444445,
+              "y": 344.75876543209876
+            },
+            "tip": {
+              "x": 196.34219135802468,
+              "y": 311.2243827160494
+            },
+            "emit": {
+              "x": 212.20459876543208,
+              "y": 342.243024691358
+            },
+            "source": {
+              "hand": [
+                298.3,
+                220.88
+              ],
+              "tip": [
+                302.09,
+                144.9
+              ],
+              "emit": [
+                338.03,
+                215.18
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "actor:mage:idle",
+            "frame": "0",
+            "x": 176,
+            "y": 445,
+            "originX": 0.5,
+            "originY": 0.875,
+            "scaleX": 0.44135802469135804,
+            "scaleY": 0.44135802469135804,
+            "flipX": false,
+            "visible": true
+          }
+        },
+        {
+          "uid": "chief/mob0",
+          "pose": "idle",
+          "action": null,
+          "geometry": {
+            "texture": "actor:night-lead-0",
+            "frame": 0,
+            "gpuTexture": "actor:night-lead-0",
+            "gpuFrame": "0",
+            "gpuSourceIndex": 0,
+            "clip": "vault:idle",
+            "footX": 533,
+            "footY": 507,
+            "bodyHeight": 111.00000000000001,
+            "originX": 119,
+            "originY": 251,
+            "scale": 0.7161290322580646,
+            "dir": -1,
+            "head": {
+              "x": 533,
+              "y": 395.6588336766991
+            },
+            "hand": {
+              "x": 501.49032258064517,
+              "y": 446.8451612903226
+            },
+            "tip": {
+              "x": 472.1290322580645,
+              "y": 421.06451612903226
+            },
+            "emit": {
+              "x": 472.1290322580645,
+              "y": 421.06451612903226
+            },
+            "source": {
+              "hand": [
+                75,
+                167
+              ],
+              "tip": [
+                34,
+                131
+              ],
+              "emit": [
+                34,
+                131
+              ]
+            },
+            "inkSockets": {
+              "hand": {
+                "x": 501.5426200763976,
+                "y": 446.66027115382406
+              },
+              "tip": {
+                "x": 472.23006151122263,
+                "y": 420.80038736260576
+              },
+              "emit": {
+                "x": 472.23006151122263,
+                "y": 420.80038736260576
+              }
+            }
+          },
+          "sprite": {
+            "texture": "actor:night-lead-0",
+            "frame": 0,
+            "x": 533,
+            "y": 507,
+            "originX": 0.46484375,
+            "originY": 0.98046875,
+            "scaleX": 0.7149404528091453,
+            "scaleY": 0.7183301053116186,
+            "flipX": false,
+            "visible": true
+          }
+        },
+        {
+          "uid": "chief/mob1",
+          "pose": "idle",
+          "action": null,
+          "geometry": {
+            "texture": "actor:ranged:idle",
+            "frame": 0,
+            "gpuTexture": "actor:ranged:idle",
+            "gpuFrame": "0",
+            "gpuSourceIndex": 0,
+            "clip": "idle",
+            "footX": 1208,
+            "footY": 383,
+            "bodyHeight": 123,
+            "originX": 256,
+            "originY": 448,
+            "scale": 0.37962962962962965,
+            "dir": -1,
+            "head": {
+              "x": 1208,
+              "y": 260
+            },
+            "hand": {
+              "x": 1163.3517592592593,
+              "y": 310.1604629629629
+            },
+            "tip": {
+              "x": 1146.3367592592592,
+              "y": 307.90546296296293
+            },
+            "emit": {
+              "x": 1146.3367592592592,
+              "y": 307.90546296296293
+            },
+            "source": {
+              "hand": [
+                373.61,
+                256.13
+              ],
+              "tip": [
+                418.43,
+                250.19
+              ],
+              "emit": [
+                418.43,
+                250.19
+              ]
+            }
+          },
+          "sprite": {
+            "texture": "actor:ranged:idle",
+            "frame": "0",
+            "x": 1208,
+            "y": 383,
+            "originX": 0.5,
+            "originY": 0.875,
+            "scaleX": 0.37962962962962965,
+            "scaleY": 0.37962962962962965,
+            "flipX": true,
+            "visible": true
+          }
+        },
+        {
+          "uid": "chief/chief",
+          "pose": "idle",
+          "action": null,
+          "geometry": {
+            "texture": "actor:night-lord-0",
+            "frame": 0,
+            "gpuTexture": "actor:night-lord-0",
+            "gpuFrame": "0",
+            "gpuSourceIndex": 0,
+            "clip": "vault:idle",
+            "footX": 925,
+            "footY": 448,
+            "bodyHeight": 184,
+            "originX": 175,
+            "originY": 376,
+            "scale": 0.6411149825783972,
+            "dir": -1,
+            "head": {
+              "x": 925,
+              "y": 264
+            },
+            "hand": {
+              "x": 890.3797909407665,
+              "y": 381.3240418118467
+            },
+            "tip": {
+              "x": 849.9895470383275,
+              "y": 357.602787456446
+            },
+            "emit": {
+              "x": 849.9895470383275,
+              "y": 357.602787456446
+            },
+            "source": {
+              "hand": [
+                121,
+                272
+              ],
+              "tip": [
+                58,
+                235
+              ],
+              "emit": [
+                58,
+                235
+              ]
+            },
+            "inkSockets": {
+              "hand": {
+                "x": 890.3797909407665,
+                "y": 381.3240418118467
+              },
+              "tip": {
+                "x": 849.9895470383275,
+                "y": 357.602787456446
+              },
+              "emit": {
+                "x": 849.9895470383275,
+                "y": 357.602787456446
+              }
+            }
+          },
+          "sprite": {
+            "texture": "actor:night-lord-0",
+            "frame": 0,
+            "x": 925,
+            "y": 448,
+            "originX": 0.4557291666666667,
+            "originY": 0.9791666666666666,
+            "scaleX": 0.6411149825783972,
+            "scaleY": 0.6411149825783972,
+            "flipX": false,
+            "visible": true
+          }
+        }
+      ],
+      "renderer": {
+        "phaser": "4.2.1",
+        "type": 2,
+        "webgl": true,
+        "maxTextureSize": 8192,
+        "maxTextures": 4,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "layers": [
+        {
+          "name": "stage:far-paint",
+          "frame": "__BASE",
+          "x": 0,
+          "y": -41.05,
+          "width": 1513,
+          "height": 587.2430830039526,
+          "screenX": -76.80000000000007,
+          "screenY": -89.17600000000004,
+          "travel": 0
+        }
+      ]
+    }
+  ],
+  "trace": [],
+  "errors": [],
+  "requests": [
+    "/",
+    "/app/title-hd-B2MkDIYL.webp",
+    "/app/game-CBs8ca61.js",
+    "/app/sheetPacks-B0TGnPwy.js",
+    "/app/load-D5OuVsaC.js",
+    "/app/silhouettes-BY7kRlY-.js",
+    "/app/game-B9DH-XdM.css",
+    "/app/warm-BGPsGNgc.js",
+    "/assets/manifest-v2.json",
+    "/assets/bg-sanctuary-hd.webp",
+    "/app/doors-37ff9570048ed3b1.bin",
+    "/app/magic-cc2675dd42ba573e.bin",
+    "/app/contact-32ccdb2b28f87f60.bin",
+    "/app/ashen-serif-BdC3oVHE.woff",
+    "/assets/overhaul/cutin-mage.webp",
+    "/app/art-cinder_bolt-BstxT70z.webp",
+    "/app/art-rime_bolt-Bb8TqDva.webp",
+    "/app/art-spark_chain-nAdN9zwL.webp",
+    "/app/art-rime_step-DmC-Un_c.webp",
+    "/app/barIcons-DZiX-Od2.js",
+    "/assets/armies/lead-0.webp",
+    "/assets/armies/rig-0.webp",
+    "/assets/armies/court-0.webp",
+    "/app/mage-73a38658b2badd7c.bin",
+    "/app/ranged-3a1324c1980abd18.bin",
+    "/app/surface-e389a1e9433c8373.bin",
+    "http://localhost:8087/1d57dfd5-97c6-4d3b-b98e-88d6ca757c91",
+    "http://localhost:8087/399efda7-8229-460c-a39e-00c907ff0b81",
+    "http://localhost:8087/5aa58215-535b-41ec-b7b7-30517e4c69af",
+    "http://localhost:8087/6622203e-502f-4f09-9628-0c4aebff502c",
+    "http://localhost:8087/dbfabe6c-6a2c-4a26-b4c6-c75dbe0f50d4",
+    "http://localhost:8087/8bc3d11c-aac9-4553-b8aa-d9540f68a182",
+    "http://localhost:8087/994e3e10-5cfc-45fd-a072-4c1d606db0db",
+    "http://localhost:8087/d0d6628b-d863-4055-8eac-b4a6babf38d8",
+    "http://localhost:8087/b0a7abb7-880a-43b1-875d-f702fdd07389",
+    "http://localhost:8087/4b4d6c83-128a-44fa-bee9-240463db747a",
+    "http://localhost:8087/919ac7b4-82b2-4862-b944-b10e3cb15804",
+    "http://localhost:8087/c8624fc8-91a1-4024-8a72-b69dc3e032f8",
+    "http://localhost:8087/eea261b0-31d7-41a8-b1af-82d3feb705a7",
+    "http://localhost:8087/5c4ca6b3-6513-45b6-86d8-d69e116219c1",
+    "http://localhost:8087/30973a7a-13d9-444b-a5c2-abbc9bd9db2f",
+    "http://localhost:8087/1ccfba02-4cd1-4510-9dbb-57a86a84aab5",
+    "http://localhost:8087/3c8f509b-0f16-473b-bebb-a134109f5bb1",
+    "http://localhost:8087/59e8c521-aba2-4c70-b78a-fde4cce88926",
+    "http://localhost:8087/4cedce37-3fe2-4bba-9842-e4c678974655",
+    "http://localhost:8087/1f018c30-4470-434a-977c-e27104732f3b",
+    "http://localhost:8087/dea48010-c2e0-4ebe-a1ed-dd71c7fa75fb",
+    "http://localhost:8087/6c016c2c-403c-40ec-ae6b-96d4fade73bf",
+    "http://localhost:8087/d8f07465-c146-4e7d-9cec-aee43e1abd61",
+    "http://localhost:8087/83c0c2e9-825c-4423-a8cd-9467679645fc",
+    "http://localhost:8087/9f90849a-0c50-403e-90b1-4f03e5273411",
+    "http://localhost:8087/49625d19-4ddf-4fa9-9f17-5616974a1146",
+    "http://localhost:8087/b5b80fec-1a6a-4983-9e1f-5dc8f09016f4",
+    "http://localhost:8087/a31d3de9-553d-4087-9687-630b06a9289d",
+    "http://localhost:8087/ded8beac-4afb-4beb-b3b0-0ca391ece9ab",
+    "http://localhost:8087/db688c03-92f4-4550-b590-298748f02740",
+    "http://localhost:8087/f4b263af-b7d1-4a93-8a61-443f2d1f00b8",
+    "http://localhost:8087/6ace2c23-90a1-4547-9a64-2a9a1a79b6db",
+    "http://localhost:8087/78e48af0-4c09-4712-a270-ca6ce3b3cf1c",
+    "http://localhost:8087/574dd4a6-ae20-41c8-b94c-f1d7e40b73a1",
+    "http://localhost:8087/cb611e7d-23bc-47e2-872c-5274e5f81ee6",
+    "http://localhost:8087/26345534-9b00-45a0-92e2-65f1fd71987b",
+    "http://localhost:8087/f8ddae99-7c85-40a2-97fd-047c71659f50",
+    "http://localhost:8087/675db349-c3e4-4320-acff-c264d19c5073",
+    "http://localhost:8087/9d6fe868-b97d-4618-b903-7627d243b73c",
+    "http://localhost:8087/b4938348-618a-4d09-9cce-eb599c7edf52",
+    "http://localhost:8087/5ec6c1b0-295a-4939-a585-6bb7c634b19a",
+    "http://localhost:8087/1eaba9a4-779b-46ef-b39c-6a7a88b02ae0",
+    "http://localhost:8087/f95078d5-b28f-4323-92ed-83f6163be827",
+    "http://localhost:8087/20266491-5c99-46a3-b3ae-35246863b618",
+    "http://localhost:8087/965e556c-08a2-44eb-818c-d32c2818ab9a",
+    "http://localhost:8087/9bbc69a9-a456-472f-b599-4a0d131d6fd3",
+    "http://localhost:8087/4ad754ab-70fe-4762-b615-45c34e50732a",
+    "http://localhost:8087/9ed1d480-c1d8-4a6f-92ae-22de9267f149",
+    "http://localhost:8087/0b4a825e-bbac-4882-8762-da61725cfb27",
+    "http://localhost:8087/09d2c3c6-2f72-438e-869f-33924dd90dcd",
+    "http://localhost:8087/e217a705-5e89-49a4-8317-c5a2ec6f404d",
+    "http://localhost:8087/62dcf3e2-1b1c-417f-a0e3-658e20c84279",
+    "http://localhost:8087/31e6b30e-22f9-490d-9016-2669822cd492",
+    "http://localhost:8087/d162a692-1d5b-4c0e-b0a1-af76e7e29539",
+    "http://localhost:8087/bd293e00-e26c-4481-9a43-391bc8561d2a",
+    "http://localhost:8087/1b4df8e9-d0aa-45dd-8d21-13acc846c243",
+    "http://localhost:8087/78f9d894-7ed7-4a88-915f-31ad9922b0ef",
+    "http://localhost:8087/2858fc59-e5c4-428e-b1b8-fee7cc591ee8",
+    "http://localhost:8087/e587827c-c56c-4cc3-8ab7-ec5794ca8fcd",
+    "http://localhost:8087/db68e2f9-cf99-4d9b-83d2-c121ba691f21",
+    "http://localhost:8087/902c50e7-8215-4985-a402-2f00a178d0af",
+    "http://localhost:8087/43ff3c49-61c6-4725-92ca-5fd38bc06e82",
+    "http://localhost:8087/98c38b03-519c-44e9-a0c2-37981bae18ab",
+    "http://localhost:8087/6ae18c4d-6ccd-4591-a1ca-6ca77849ecc4",
+    "http://localhost:8087/1e93625a-c446-4d7a-bf3d-247049c74132",
+    "http://localhost:8087/fd74c4c2-5318-4f94-8c7d-a53d74c76d48",
+    "http://localhost:8087/2ee71295-941c-4866-a6ae-78ebb3c07032",
+    "/assets/overhaul/role-ink/mage.webp",
+    "http://localhost:8087/b4e9bfb3-d3d7-42c0-8b7e-6b278271dfd3",
+    "http://localhost:8087/6d37f1ed-317d-4a26-955c-541c49147248",
+    "http://localhost:8087/dcca882a-c46a-471c-8a9f-4933aa1f4fb4",
+    "http://localhost:8087/1d3e702e-3c06-4945-9f25-b9dc87e9daec",
+    "http://localhost:8087/279f28f8-59a5-4439-a7cc-2c1cbceb64d7",
+    "http://localhost:8087/7ec9c6b8-4c1c-4e40-9e9b-2479488cc196",
+    "http://localhost:8087/1bd97b5a-a63f-4b84-9df0-134c6dadc603",
+    "http://localhost:8087/c86de2b6-648e-48ec-b062-b7047b808901",
+    "http://localhost:8087/e7d91e8f-d6f2-4816-bc44-46c2ebdb6722",
+    "/app/loot-669f10af72c66363.bin",
+    "/app/omens-16a627ef10013df6.bin",
+    "http://localhost:8087/1e1bf6ad-f87b-45b1-920f-8cb67bda68f2",
+    "http://localhost:8087/8fe16aea-f278-4ff8-9f69-d8d0a86e4e6b",
+    "http://localhost:8087/7242e17d-5350-4bb5-b3be-cb062c02bb30",
+    "http://localhost:8087/d18a9b30-b47b-47ac-92b2-804890b41565",
+    "http://localhost:8087/ae91ecb2-6610-4f60-a1c7-772fccc8b988",
+    "http://localhost:8087/0cb2a348-5636-4be3-8035-9011a4d268a4",
+    "http://localhost:8087/59bf6524-904c-4b08-93b8-75ebf8ac8724",
+    "http://localhost:8087/fd5c0133-a64a-48ff-8f3f-c48083a678cf",
+    "http://localhost:8087/366d73b2-b563-4bf7-b069-5c0b8537c40f",
+    "http://localhost:8087/c12fa595-8af2-4231-b9ab-6cb486b08390",
+    "http://localhost:8087/891afb28-c71a-4b16-857b-0247d751e16e",
+    "http://localhost:8087/640c90cc-24aa-4d2d-a6c9-14e9189be39d",
+    "http://localhost:8087/ac9b5864-19ba-499c-9576-7a35a6bed25d",
+    "http://localhost:8087/bf8d434f-c793-43ef-ab37-d2d33a846509",
+    "http://localhost:8087/9114df87-dffd-4734-985c-347824dc8cc5",
+    "http://localhost:8087/977c7732-4821-495b-9eca-2a4251d56e7d",
+    "http://localhost:8087/71fae326-1557-4120-9916-4fbc974ead8c",
+    "http://localhost:8087/e25e8e64-5e80-40b0-bd87-1544d72e446a",
+    "http://localhost:8087/87081c7b-fa0b-4610-9207-82c8596c6b61",
+    "http://localhost:8087/2a691013-73f7-4541-8a2b-40949574f067",
+    "http://localhost:8087/f66fd16d-1b0c-4b19-ae8b-34914d18acc8",
+    "http://localhost:8087/417c9146-5474-476a-a8da-828e21c31042",
+    "http://localhost:8087/e0dfa415-8752-4e20-9934-5b65a17a5539",
+    "http://localhost:8087/73fefdaa-8c8a-4603-89cb-46252eca4d4f",
+    "http://localhost:8087/9d4c22cb-94e1-485b-9d7c-84ef10b2154f",
+    "http://localhost:8087/0b0e1863-de6c-4126-a9c2-9d4961d12803",
+    "/assets/vault/busts/mage.webp",
+    "/assets/icon-flask.webp",
+    "/assets/skills/storm_lance.webp",
+    "/assets/armies/lord-0.webp",
+    "/assets/skills/meridian.webp"
+  ],
+  "outbound": [],
+  "build": {
+    "game": "/app/game-CBs8ca61.js",
+    "sha256": "f4b4d450b3869b8ab1e7a5825782bc372b372e4bf416f3b3cd54ae8cfe298ea0"
+  },
+  "failed": [],
+  "shaderMessages": [],
+  "bootTicks": 4
+}

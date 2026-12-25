@@ -1,0 +1,45 @@
+
+> ashen-oath@3.0.0-rc.1 test
+> vitest run --maxWorkers=1 tests/v2/journey-input.test.ts tests/v5/frost-clasp.test.ts
+
+
+ RUN  v5.1.2 /Users/yang/misaya_project/Ashen_Oath_2.1_Play
+
+ ❯ tests/v2/journey-input.test.ts (6 tests | 3 failed) 1788ms
+   ❯ 标准新档的真实输入、结算与二次出征 (6)
+     × swordsman 走四房首通、交任务、学两项新技能，并在第二本造成命中 340ms
+     × mage 走四房首通、交任务、学两项新技能，并在第二本造成命中 230ms
+     × 同一法师新档经任务、后勤和真实动作走到全部十二本、六位首领及末章选择 188ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v2/journey-input.test.ts > 标准新档的真实输入、结算与二次出征 > swordsman 走四房首通、交任务、学两项新技能，并在第二本造成命中
+Error: No open exit in choir
+ ❯ fightRoom tests/v2/journey-input.test.ts:165:20
+
+ ❯ tests/v2/journey-input.test.ts:227:61
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/v2/journey-input.test.ts > 标准新档的真实输入、结算与二次出征 > mage 走四房首通、交任务、学两项新技能，并在第二本造成命中
+Error: No open exit in script
+ ❯ fightRoom tests/v2/journey-input.test.ts:165:20
+
+ ❯ tests/v2/journey-input.test.ts:227:61
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/v2/journey-input.test.ts > 标准新档的真实输入、结算与二次出征 > 同一法师新档经任务、后勤和真实动作走到全部十二本、六位首领及末章选择
+Error: No open exit in chief
+ ❯ fightRoom tests/v2/journey-input.test.ts:165:20
+
+ ❯ tests/v2/journey-input.test.ts:248:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 4 passed (7)
+   Start at  10:47:00
+   Duration  2.46s (tests 78%, transform 13%, import 9%)
+

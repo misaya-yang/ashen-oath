@@ -1,0 +1,214 @@
+{
+ "source": "replay-native-guard-plans.mjs; not renderer evidence",
+ "runs": [
+  {
+   "offset": 0,
+   "fixtureSHA": "0011ee86c4ee81056f4b55f27d5601bfaa279bc29b3fdd0bf0b308f5c26eb71d",
+   "plan": "probe/guard-native-scene-plan-0.json",
+   "planSHA": "d87615c1544555fb53bb34adfde8badfb5255c566529277296724040734cf0b4",
+   "sceneSeed": 3111278296,
+   "native": [
+    {
+     "relFrame": 146,
+     "t": 2.2166666666666637,
+     "source": "vault-1/reserve0-2",
+     "move": "vault-acolyte-strike",
+     "chain": 1,
+     "paid": 17,
+     "phase": "strain"
+    },
+    {
+     "relFrame": 181,
+     "t": 2.799999999999995,
+     "source": "vault-1/reserve0-5",
+     "move": "cold-censer",
+     "chain": 2,
+     "paid": 28,
+     "phase": "strain"
+    },
+    {
+     "relFrame": 355,
+     "t": 5.2999999999999865,
+     "source": "vault-1/reserve0-2",
+     "move": "vault-acolyte-strike",
+     "chain": 1,
+     "paid": 16.799999999999997,
+     "phase": "break"
+    }
+   ],
+   "onset": {
+    "relFrame": 355,
+    "t": 5.2999999999999865,
+    "hp": 279,
+    "stamina": 0
+   },
+   "release": {
+    "relFrame": 391,
+    "t": 5.899999999999984,
+    "hp": 279
+   },
+   "worldSeconds": 0.5999999999999979,
+   "maxFraction": 0.28
+  },
+  {
+   "offset": 1,
+   "fixtureSHA": "0011ee86c4ee81056f4b55f27d5601bfaa279bc29b3fdd0bf0b308f5c26eb71d",
+   "plan": "probe/guard-native-scene-plan-1.json",
+   "planSHA": "6d68db21f1c2571f61fe511acca58f247d36a5f5e8695a8594ef75627b26cd11",
+   "sceneSeed": 3111278296,
+   "native": [
+    {
+     "relFrame": 145,
+     "t": 2.2166666666666637,
+     "source": "vault-1/reserve0-2",
+     "move": "vault-acolyte-strike",
+     "chain": 1,
+     "paid": 17,
+     "phase": "strain"
+    },
+    {
+     "relFrame": 245,
+     "t": 3.8833333333333244,
+     "source": "vault-1/reserve0-5",
+     "move": "cold-censer",
+     "chain": 2,
+     "paid": 15.799999999999944,
+     "phase": "break"
+    }
+   ],
+   "onset": {
+    "relFrame": 245,
+    "t": 3.8833333333333244,
+    "hp": 279,
+    "stamina": 0
+   },
+   "release": {
+    "relFrame": 286,
+    "t": 4.483333333333323,
+    "hp": 272
+   },
+   "worldSeconds": 0.5999999999999983,
+   "maxFraction": 0.28
+  },
+  {
+   "offset": 2,
+   "fixtureSHA": "0011ee86c4ee81056f4b55f27d5601bfaa279bc29b3fdd0bf0b308f5c26eb71d",
+   "plan": "probe/guard-native-scene-plan-2.json",
+   "planSHA": "59681d00ff357f84b45feb1f8677dd4ea882abdf968e4d0c92aec9e303cc23ff",
+   "sceneSeed": 3111278296,
+   "native": [
+    {
+     "relFrame": 160,
+     "t": 2.3499999999999965,
+     "source": "vault-1/reserve0-5",
+     "move": "cold-censer",
+     "chain": 1,
+     "paid": 17,
+     "phase": "strain"
+    },
+    {
+     "relFrame": 274,
+     "t": 4.083333333333324,
+     "source": "vault-1/reserve0-2",
+     "move": "vault-acolyte-strike",
+     "chain": 2,
+     "paid": 11.999999999999986,
+     "phase": "break"
+    }
+   ],
+   "onset": {
+    "relFrame": 274,
+    "t": 4.083333333333324,
+    "hp": 279,
+    "stamina": 0
+   },
+   "release": {
+    "relFrame": 315,
+    "t": 4.683333333333322,
+    "hp": 272
+   },
+   "worldSeconds": 0.5999999999999979,
+   "maxFraction": 0.28
+  },
+  {
+   "offset": 3,
+   "fixtureSHA": "0011ee86c4ee81056f4b55f27d5601bfaa279bc29b3fdd0bf0b308f5c26eb71d",
+   "plan": "probe/guard-native-scene-plan-3.json",
+   "planSHA": "84b3219c83afd39ddcb4df875eeae8e73bb0ec0953134dee656acc3f65ca274b",
+   "sceneSeed": 3111278296,
+   "native": [
+    {
+     "relFrame": 160,
+     "t": 2.366666666666663,
+     "source": "vault-1/reserve0-5",
+     "move": "cold-censer",
+     "chain": 1,
+     "paid": 17,
+     "phase": "strain"
+    },
+    {
+     "relFrame": 269,
+     "t": 4.183333333333324,
+     "source": "vault-1/reserve0-2",
+     "move": "vault-acolyte-strike",
+     "chain": 2,
+     "paid": 26.599999999999945,
+     "phase": "break"
+    }
+   ],
+   "onset": {
+    "relFrame": 269,
+    "t": 4.183333333333324,
+    "hp": 279,
+    "stamina": 0
+   },
+   "release": {
+    "relFrame": 305,
+    "t": 4.783333333333322,
+    "hp": 279
+   },
+   "worldSeconds": 0.5999999999999979,
+   "maxFraction": 0.28
+  },
+  {
+   "offset": 4,
+   "fixtureSHA": "0011ee86c4ee81056f4b55f27d5601bfaa279bc29b3fdd0bf0b308f5c26eb71d",
+   "plan": "probe/guard-native-scene-plan-4.json",
+   "planSHA": "ebadd48f1c817785a89da9ca1029f8fe4a9f17ae9ff12ef4c9d615055612584c",
+   "sceneSeed": 3111278296,
+   "native": [
+    {
+     "relFrame": 166,
+     "t": 2.3499999999999965,
+     "source": "vault-1/reserve0-5",
+     "move": "cold-censer",
+     "chain": 1,
+     "paid": 17,
+     "phase": "strain"
+    },
+    {
+     "relFrame": 263,
+     "t": 3.9666666666666575,
+     "source": "vault-1/reserve0-2",
+     "move": "vault-acolyte-strike",
+     "chain": 2,
+     "paid": 21.7999999999999,
+     "phase": "break"
+    }
+   ],
+   "onset": {
+    "relFrame": 263,
+    "t": 3.9666666666666575,
+    "hp": 279,
+    "stamina": 0
+   },
+   "release": {
+    "relFrame": 299,
+    "t": 4.566666666666656,
+    "hp": 279
+   },
+   "worldSeconds": 0.5999999999999983,
+   "maxFraction": 0.28
+  }
+ ]
+}

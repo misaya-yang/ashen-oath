@@ -1,0 +1,4171 @@
+{
+ "slug": "after-mage-follow-desktop",
+ "variant": "after",
+ "role": "mage",
+ "mode": "follow",
+ "viewport": "desktop",
+ "expected": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+ "origin": "http://127.0.0.1:8101",
+ "fixture": "from-town/mage.json",
+ "fixtureSHA": "5b90e776ffd870ca21dd3fdeca0873b63f86f6a199d074552d3b15578aa7e844",
+ "initialSave": {
+  "level": 1,
+  "route": "dungeon",
+  "job": "mage",
+  "rawSHA": "5b90e776ffd870ca21dd3fdeca0873b63f86f6a199d074552d3b15578aa7e844"
+ },
+ "scene": "Dungeon",
+ "images": [
+  {
+   "name": "opportunity",
+   "file": "after-mage-follow-desktop--opportunity.png",
+   "sha256": "1b681619cc52e902f2d8ecd1442a4f58c0ac822c5ebd8cd5ac3debed59067668",
+   "sample": {
+    "f": 32,
+    "t": 0.5333333333333333,
+    "p": {
+     "x": 176,
+     "y": 445,
+     "z": 0,
+     "dir": 1,
+     "act": {
+      "id": "mage_spark",
+      "t": 0.11666666666666665,
+      "phase": "active"
+     },
+     "hp": 220,
+     "mp": 100,
+     "st": 110,
+     "cd": {
+      "focus-mage_spark": 0.27
+     },
+     "pose": "cast"
+    },
+    "active": [
+     "aux_frost_sink"
+    ],
+    "remain": {
+     "aux_frost_sink": 1500
+    },
+    "dir": {
+     "aux_frost_sink": "right"
+    },
+    "receipt": null,
+    "dom": {
+     "btn": [
+      {
+       "id": "aux_frost_sink",
+       "slot": "7",
+       "drawer": null,
+       "reserve": null,
+       "visible": true,
+       "box": [
+        894.55,
+        633,
+        54,
+        54
+       ],
+       "name": "3 凝霜涡",
+       "rim": true,
+       "rimAnimation": "none",
+       "iconAnimation": "none",
+       "soft": true,
+       "border": "rgb(186, 155, 104)"
+      }
+     ],
+     "hull": []
+    },
+    "view": [
+     1280,
+     720,
+     1280
+    ],
+    "canvas": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "touchHandle": null,
+    "allSkillBounds": [
+     [
+      "mage_free",
+      [
+       379.34,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "cinder_bolt",
+      [
+       447.34,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "rime_bolt",
+      [
+       515.34,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "spark_chain",
+      [
+       583.34,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "rime_step",
+      [
+       651.34,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "aux_dawn_well",
+      [
+       723.34,
+       630.5,
+       58,
+       58
+      ]
+     ],
+     [
+      "aux_brazier_fan",
+      [
+       798.34,
+       633,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "aux_frost_shell",
+      [
+       846.45,
+       633,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "aux_frost_sink",
+      [
+       894.55,
+       633,
+       54,
+       54
+      ]
+     ],
+     [
+      "mage_signature",
+      [
+       954.55,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ]
+    ],
+    "cluster": [],
+    "foot": {
+     "x": 212.94975195671526,
+     "y": 431.8940277059977
+    },
+    "enemies": 10
+   }
+  },
+  {
+   "name": "after-follow",
+   "file": "after-mage-follow-desktop--after-follow.png",
+   "sha256": "c32c321441ab1d3a24f6d3e3e0909f3ce282e7e4062a2a762d9e0ede0b09cc7f",
+   "sample": {
+    "f": 42,
+    "t": 0.6666666666666671,
+    "p": {
+     "x": 178.80533333333332,
+     "y": 445,
+     "z": 0,
+     "dir": 1,
+     "act": {
+      "id": "aux_frost_sink",
+      "t": 0,
+      "phase": "startup"
+     },
+     "hp": 220,
+     "mp": 84,
+     "st": 110,
+     "cd": {
+      "focus-mage_spark": 0.13666666666666671,
+      "breath": 0.65,
+      "aux_frost_sink": 6.5
+     },
+     "pose": "cast"
+    },
+    "active": [],
+    "remain": null,
+    "dir": null,
+    "receipt": {
+     "id": 9,
+     "name": "移井",
+     "until": 1.8666666666666671
+    },
+    "dom": {
+     "btn": [],
+     "hull": [
+      {
+       "name": "◆ 连携 · 移井",
+       "id": "9",
+       "place": "combo-counter",
+       "visible": true,
+       "box": [
+        1143.2,
+        203,
+        96.8,
+        21.59
+       ],
+       "parent": [
+        1143.2,
+        198,
+        96.8,
+        26.59
+       ]
+      }
+     ]
+    },
+    "view": [
+     1280,
+     720,
+     1280
+    ],
+    "canvas": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "touchHandle": null,
+    "allSkillBounds": [
+     [
+      "mage_free",
+      [
+       379.34,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "cinder_bolt",
+      [
+       447.34,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "rime_bolt",
+      [
+       515.34,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "spark_chain",
+      [
+       583.34,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "rime_step",
+      [
+       651.34,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "aux_dawn_well",
+      [
+       723.34,
+       630.5,
+       58,
+       58
+      ]
+     ],
+     [
+      "aux_brazier_fan",
+      [
+       798.34,
+       633,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "aux_frost_shell",
+      [
+       846.45,
+       633,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "aux_frost_sink",
+      [
+       894.55,
+       633,
+       54,
+       54
+      ]
+     ],
+     [
+      "mage_signature",
+      [
+       954.55,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ]
+    ],
+    "cluster": [],
+    "foot": null,
+    "enemies": 10
+   }
+  },
+  {
+   "name": "skill-book",
+   "file": "after-mage-follow-desktop--skill-book.png",
+   "sha256": "0841cb8916e4b85f59c7058e9aa2f7bb2842972afa460fc19003e3692535b52a",
+   "sample": {
+    "opened": true,
+    "role": "mage",
+    "panels": [
+     {
+      "id": 1,
+      "kind": "skills"
+     }
+    ],
+    "dimensions": [
+     1280,
+     720,
+     1280
+    ],
+    "bounds": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "documentHeight": 720,
+    "actorRole": "mage",
+    "headings": [
+     [
+      "技能传承",
+      [
+       40,
+       18.5,
+       172,
+       39
+      ]
+     ],
+     [
+      "星契法师",
+      [
+       25.59,
+       350.75,
+       409.61,
+       55.45
+      ]
+     ],
+     [
+      "灯芯火",
+      [
+       888.59,
+       241,
+       353.39,
+       37.75
+      ]
+     ]
+    ],
+    "controls": [
+     {
+      "t": "×",
+      "id": null,
+      "class": "icon-button",
+      "data": {},
+      "aria": "关闭面板",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1194,
+       15,
+       46,
+       46
+      ]
+     },
+     {
+      "t": "研习",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       486.39,
+       17,
+       36,
+       42
+      ]
+     },
+     {
+      "t": "连契与配装",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       548.39,
+       17.5,
+       90,
+       41
+      ]
+     },
+     {
+      "t": "U灯芯火",
+      "id": null,
+      "class": "",
+      "data": {
+       "primarySlot": "0"
+      },
+      "aria": "U 槽 · 灯芯火",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       25.59,
+       590,
+       78.72,
+       60
+      ]
+     },
+     {
+      "t": "I凝霜针",
+      "id": null,
+      "class": "",
+      "data": {
+       "primarySlot": "1"
+      },
+      "aria": "I 槽 · 凝霜针",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       108.31,
+       590,
+       78.72,
+       60
+      ]
+     },
+     {
+      "t": "O叩星电",
+      "id": null,
+      "class": "",
+      "data": {
+       "primarySlot": "2"
+      },
+      "aria": "O 槽 · 叩星电",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       191.03,
+       590,
+       78.72,
+       60
+      ]
+     },
+     {
+      "t": "P折镜步",
+      "id": null,
+      "class": "",
+      "data": {
+       "primarySlot": "3"
+      },
+      "aria": "P 槽 · 折镜步",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       273.75,
+       590,
+       78.72,
+       60
+      ]
+     },
+     {
+      "t": "G晨星涌泉",
+      "id": null,
+      "class": "",
+      "data": {
+       "awakeningSlot": "true"
+      },
+      "aria": "G 槽 · 晨星涌泉",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       356.47,
+       590,
+       78.73,
+       60
+      ]
+     },
+     {
+      "t": "1 烛火扇",
+      "id": null,
+      "class": "",
+      "data": {
+       "secondarySlot": "0"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       55.05,
+       660,
+       74.38,
+       32
+      ]
+     },
+     {
+      "t": "2 薄霜护幕",
+      "id": null,
+      "class": "",
+      "data": {
+       "secondarySlot": "1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       133.42,
+       660,
+       86.38,
+       32
+      ]
+     },
+     {
+      "t": "流派",
+      "id": null,
+      "class": "selected",
+      "data": {
+       "curriculumTab": "流派"
+      },
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       476.8,
+       80,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "本体进阶",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "本体进阶"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       517.8,
+       80,
+       56,
+       34
+      ]
+     },
+     {
+      "t": "小招 15",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "小招 15",
+       "lessons": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       586.8,
+       80,
+       46,
+       34
+      ]
+     },
+     {
+      "t": "被动",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "被动"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       645.8,
+       80,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "觉醒",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "觉醒",
+       "awakenings": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       686.8,
+       80,
+       40.02,
+       34
+      ]
+     },
+     {
+      "t": "常驻",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "常驻",
+       "quickPage": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       739.81,
+       80,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "点燃灯芯火第 1 阶U",
+      "id": null,
+      "class": "skill-card selected ",
+      "data": {
+       "skill": "cinder_bolt"
+      },
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       476.8,
+       227,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "近身扇面开炉扇誓阶 2",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "kiln_fan"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       292,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "慢弹爆裂走火珠誓阶 3",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "ember_orb"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       357,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "定点浮空引炉柱誓阶 5",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "hearth_pillar"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       422,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "持续封路燎原印誓阶 7",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "ash_carpet"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       487,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "近身焚烧赤莲开誓阶 9",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "furnace_bloom"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       552,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "长距灼射日隙誓阶 11",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "sun_needle"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       617,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "一觉焚星落誓阶 16",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "falling_sun"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       682,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "升至 2 阶 · 1 悟点",
+      "id": null,
+      "class": "primary learn-button",
+      "data": {
+       "learn": "cinder_bolt"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       888.59,
+       497.75,
+       353.39,
+       44
+      ]
+     },
+     {
+      "t": "一",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "0"
+      },
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       888.59,
+       553.75,
+       39,
+       34
+      ]
+     },
+     {
+      "t": "二",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "1"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       937.59,
+       553.75,
+       39,
+       34
+      ]
+     },
+     {
+      "t": "三",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "2"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       986.59,
+       553.75,
+       39,
+       34
+      ]
+     },
+     {
+      "t": "四",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "3"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       1035.59,
+       553.75,
+       39,
+       34
+      ]
+     },
+     {
+      "t": "U灯芯火",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipSkill": "cinder_bolt",
+       "slot": "0"
+      },
+      "aria": "U",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       888.59,
+       621.75,
+       56.39,
+       52.67
+      ]
+     },
+     {
+      "t": "I凝霜针",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipSkill": "cinder_bolt",
+       "slot": "1"
+      },
+      "aria": "I",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       947.98,
+       621.75,
+       56.41,
+       52.67
+      ]
+     },
+     {
+      "t": "O叩星电",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipSkill": "cinder_bolt",
+       "slot": "2"
+      },
+      "aria": "O",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1007.39,
+       621.75,
+       56.39,
+       52.67
+      ]
+     },
+     {
+      "t": "P折镜步",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipSkill": "cinder_bolt",
+       "slot": "3"
+      },
+      "aria": "P",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1066.78,
+       621.75,
+       56.41,
+       52.67
+      ]
+     },
+     {
+      "t": "G空槽",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipSkill": "cinder_bolt",
+       "slot": "4"
+      },
+      "aria": "G",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1126.19,
+       621.75,
+       56.39,
+       52.67
+      ]
+     },
+     {
+      "t": "↑ 回到研习",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1107.84,
+       746,
+       95.36,
+       42
+      ]
+     },
+     {
+      "t": "寒井脱手寒渊扩大井口并增强牵引。冷却 -7%、暴击 +4%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       76.8,
+       943.59,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "叩星电过载雷链可跨远敌跳七道。技战术伤害 +14%、暴伤 +12%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       460.92,
+       943.59,
+       358.14,
+       66.5
+      ]
+     },
+     {
+      "t": "星轨三重奏三色辉光三弹均可穿三敌。破势 +16%、移速 +5%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       845.06,
+       943.59,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "极星凝束炮凝核星炮蓄力可移步。暴伤 +24%、冷却 -5%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       76.8,
+       1014.09,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "重力星枷深井重力远距牵锁并扩大震波。破势 +22%、伤害 +10%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       460.92,
+       1014.09,
+       358.14,
+       66.5
+      ]
+     },
+     {
+      "t": "雷翼滑翔冲迅雷双翼可转向连冲三次。移速 +8%、冷却 -6%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       845.06,
+       1014.09,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "保存",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildSave": "0"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       131.17,
+       1123.59,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "套用",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildLoad": "0"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       183.17,
+       1123.59,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "保存",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildSave": "1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       307.03,
+       1123.59,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "套用",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildLoad": "1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       359.03,
+       1123.59,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "保存",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildSave": "2"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       482.88,
+       1123.59,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "套用",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildLoad": "2"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       534.88,
+       1123.59,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "重修传承",
+      "id": null,
+      "class": "",
+      "data": {
+       "bookReset": "review"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1135.2,
+       1255.59,
+       68,
+       31
+      ]
+     }
+    ],
+    "slots": [
+     "cinder_bolt",
+     "rime_bolt",
+     "spark_chain",
+     "rime_step",
+     null
+    ],
+    "workbench": 1,
+    "structure": {
+     "primary": [
+      [
+       "U 槽 · 灯芯火",
+       [
+        25.59,
+        590,
+        78.72,
+        60
+       ],
+       true
+      ],
+      [
+       "I 槽 · 凝霜针",
+       [
+        108.31,
+        590,
+        78.72,
+        60
+       ],
+       true
+      ],
+      [
+       "O 槽 · 叩星电",
+       [
+        191.03,
+        590,
+        78.72,
+        60
+       ],
+       true
+      ],
+      [
+       "P 槽 · 折镜步",
+       [
+        273.75,
+        590,
+        78.72,
+        60
+       ],
+       true
+      ]
+     ],
+     "secondary": [
+      [
+       "1 烛火扇",
+       [
+        55.05,
+        660,
+        74.38,
+        32
+       ],
+       true
+      ],
+      [
+       "2 薄霜护幕",
+       [
+        133.42,
+        660,
+        86.38,
+        32
+       ],
+       true
+      ]
+     ],
+     "awaken": [
+      [
+       "G 槽 · 晨星涌泉",
+       [
+        356.47,
+        590,
+        78.73,
+        60
+       ],
+       true
+      ]
+     ],
+     "trait": [
+      [
+       "职业特性星辉与控场落涡定线\nJ 法弹命中\nA / D 按住面向\n3 放冰涡\n\n法弹命中后，朝面向按住方向再放冰涡。冰涡落在命中点和旁边敌人之间，能同时卷入两路。",
+       [
+        25.59,
+        449,
+        409.61,
+        109
+       ]
+      ]
+     ],
+     "loop": [
+      "J 法弹命中",
+      "A / D 按住面向",
+      "3 放冰涡"
+     ],
+     "schools": [
+      [
+       "炎术 · 燃地爆发\n8 式\n用火封路，等敌人踏进爆点",
+       8,
+       true
+      ],
+      [
+       "霜术 · 定身控场\n8 式\n减速聚敌，留出施法距离",
+       8,
+       false
+      ],
+      [
+       "雷术 · 贯线传导\n8 式\n让雷穿过密集的敌阵",
+       8,
+       false
+      ]
+     ],
+     "tier": []
+    },
+    "rows": [
+     [
+      "<button data-primary-slot=\"0\" title=\"灯芯火\" aria-label=\"U 槽 · 灯芯火\"><kbd>U</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRkwFAABXRUJQVlA4IEAFAABwFgCdASpAAEAAPm0qkUWkIiGXDt1UQAbEtgBOnIAcgdepCbP9",
+      [
+       25.59,
+       590,
+       78.72,
+       60
+      ]
+     ],
+     [
+      "<button data-primary-slot=\"1\" title=\"凝霜针\" aria-label=\"I 槽 · 凝霜针\"><kbd>I</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRl4FAABXRUJQVlA4IFIFAADQFgCdASpAAEAAPm0oj0WkIqEY/VW0QAbEsQBYj3tDQkJ2drpB",
+      [
+       108.31,
+       590,
+       78.72,
+       60
+      ]
+     ],
+     [
+      "<button data-primary-slot=\"2\" title=\"叩星电\" aria-label=\"O 槽 · 叩星电\"><kbd>O</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRjAGAABXRUJQVlA4ICQGAACQGACdASpAAEAAPmUmjkWkIiEa/owAQAZEtgBOmUJDQkgWLqsR",
+      [
+       191.03,
+       590,
+       78.72,
+       60
+      ]
+     ],
+     [
+      "<button data-primary-slot=\"3\" title=\"折镜步\" aria-label=\"P 槽 · 折镜步\"><kbd>P</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRhIHAABXRUJQVlA4IAYHAADQHACdASpAAEAAPmEmjkWkIiEb/f0AQAYEtABOmUJEykJ1x/L7",
+      [
+       273.75,
+       590,
+       78.72,
+       60
+      ]
+     ],
+     [
+      "<button data-awakening-slot=\"true\" title=\"晨星涌泉\" aria-label=\"G 槽 · 晨星涌泉\"><kbd>G</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRvYGAABXRUJQVlA4IOoGAAAQHACdASpAAEAAPmEii0WkIiEb/q4AQAYEtgBOmVn9k",
+      [
+       356.47,
+       590,
+       78.73,
+       60
+      ]
+     ],
+     [
+      "<button type=\"button\" data-secondary-slot=\"0\"><kbd>1</kbd> 烛火扇</button>",
+      [
+       55.05,
+       660,
+       74.38,
+       32
+      ]
+     ],
+     [
+      "<button type=\"button\" data-secondary-slot=\"1\"><kbd>2</kbd> 薄霜护幕</button>",
+      [
+       133.42,
+       660,
+       86.38,
+       32
+      ]
+     ]
+    ],
+    "text": "技能传承\n×\n研习\n连契与配装\n悟点 2\n誓阶 1　 /　泠砂\n星契法师\n\n「师父教我算潮汐，没教我替人改星图。」\n\n职业特性星辉与控场落涡定线\nJ 法弹命中\nA / D 按住面向\n3 放冰涡\n\n法弹命中后，朝面向按住方向再放冰涡。冰涡落在命中点和旁边敌人之间，能同时卷入两路。\n\n主技能\n4 槽\n觉醒\nU\n灯芯火\nI\n凝霜针\nO\n叩星电\nP\n折镜步\nG\n晨星涌泉\n副槽\n1 烛火扇\n2 薄霜护幕\n流派\n本体进阶\n小招 15\n被动\n觉醒\n常驻\n招式筛选\n全部\n已习得\n可领悟\n炎术 · 燃地爆发\n8 式\n用火封路，等敌人踏进爆点\n点燃\n灯芯火\n第 1 阶\nU\n近身扇面\n开炉扇\n誓阶 2\n慢弹爆裂\n走火珠\n誓阶 3\n定点浮空\n引炉柱\n誓阶 5\n持续封路\n燎原印\n誓阶 7\n近身焚烧\n赤莲开\n誓阶 9\n长距灼射\n日隙\n誓阶 11\n一觉\n焚星落\n誓阶 16\n霜术 · 定身控场\n8 式\n减速聚敌，留出施法距离\n雷术 · 贯线传导\n8 式\n让雷穿过密集的敌阵\n炎术 · 点燃\n灯芯火\n1 / 3 阶 · U 槽\n\n火弹触敌炸开，波及身边敌人并点燃。直接施放会借近敌瞄准，也可对准合适纵深施放。\n\n手搓 ↑ ↑ 松开方向再按 J · 冷却 −20% · 消耗 −35% · 伤害 +8%\n基础星辉\n10\n当前冷却\n3.0 秒\n倍率 / 破势\n150% / 20\n解锁誓阶\n1\n升至 2 阶 · 1 悟点\n一\n二\n三\n四\nV 换页\nU 槽已装 · 有招则互换\nU\n灯芯火\nI\n凝霜针\nO\n叩星电\nP\n折镜步\nG\n空槽\n星契法师　 /　泠砂\n↑ 回到研习\n\n誓阶 1 · 到 3 级可为两招编排连契，不消耗悟点。\n\n炉心印记\n已装配 0 / 0 · 誓阶 12 / 20 / 30 解锁\n寒井\n脱手寒渊\n扩大井口并增强牵引。冷却 -7%、暴击 +4%。\n叩星电\n过载雷链\n可跨远敌跳七道。技战术伤害 +14%、暴伤 +12%。\n星轨三重奏\n三色辉光\n三弹均可穿三敌。破势 +16%、移速 +5%。\n极星凝束炮\n凝核星炮\n蓄力可移步。暴伤 +24%、冷却 -5%。\n重力星枷\n深井重力\n远距牵锁并扩大震波。破势 +22%、伤害 +10%。\n雷翼滑翔冲\n迅雷双翼\n可转向连冲三次。移速 +8%、冷却 -6%。\n配装 1\n保存\n套用\n配装 2\n保存\n套用\n配装 3\n保存\n套用\n霜雷连携：I凝霜针 → O叩星电。先用冰针命中，再趁霜标还在接雷，下一跳更远。\n被动传承常驻；四个普通槽和觉醒槽随时更换。已装备技能移入另一槽时会交换位置。\n重修传承"
+   }
+  }
+ ],
+ "checks": [],
+ "errors": [],
+ "net": [],
+ "external": [],
+ "served": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+ "originalSeconds": 0,
+ "initial": {
+  "f": 0,
+  "t": 0,
+  "p": {
+   "x": 176,
+   "y": 445,
+   "z": 0,
+   "dir": 1,
+   "act": null,
+   "hp": 220,
+   "mp": 100,
+   "st": 110,
+   "cd": {},
+   "pose": "idle"
+  },
+  "active": [],
+  "remain": null,
+  "dir": null,
+  "receipt": null,
+  "dom": {
+   "btn": [],
+   "hull": []
+  },
+  "view": [
+   1280,
+   720,
+   1280
+  ],
+  "canvas": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "stage": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "touchHandle": null,
+  "allSkillBounds": [
+   [
+    "mage_free",
+    [
+     385.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "cinder_bolt",
+    [
+     453.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "rime_bolt",
+    [
+     521.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "spark_chain",
+    [
+     589.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "rime_step",
+    [
+     657.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "aux_dawn_well",
+    [
+     729.28,
+     630.5,
+     58,
+     58
+    ]
+   ],
+   [
+    "aux_brazier_fan",
+    [
+     804.28,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ],
+   [
+    "aux_frost_shell",
+    [
+     852.39,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ],
+   [
+    "aux_frost_sink",
+    [
+     900.5,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ],
+   [
+    "mage_signature",
+    [
+     948.61,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ]
+  ],
+  "cluster": [],
+  "foot": null,
+  "enemies": 10
+ },
+ "renderer": {
+  "phaser": "4.2.1",
+  "type": 2,
+  "webgl": true,
+  "maxTextureSize": 8192,
+  "maxTextures": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "entrySettings": {
+  "reducedShake": false,
+  "reducedFlash": true,
+  "effects": true,
+  "muted": false
+ },
+ "plan": {
+  "file": "combat-tapes.json",
+  "offset": 0,
+  "readyAt": 32,
+  "fire": 41,
+  "predicted": [
+   41,
+   0.6666666666666671,
+   "well-lead",
+   "aux_frost_sink",
+   "vault-1/mob0",
+   "移井"
+  ],
+  "physicalEdges": [
+   [
+    24,
+    [
+     "KeyJ"
+    ]
+   ],
+   [
+    25,
+    []
+   ],
+   [
+    41,
+    [
+     "KeyD",
+     "Digit3"
+    ]
+   ],
+   [
+    42,
+    []
+   ]
+  ]
+ },
+ "modeSettings": {
+  "reducedShake": false,
+  "reducedFlash": true,
+  "effects": true,
+  "muted": false
+ },
+ "cues": {
+  "native": [
+   {
+    "id": 1,
+    "t": 0.41666666666666663,
+    "type": "action",
+    "phase": "start",
+    "kind": "light",
+    "skill": "mage_spark",
+    "name": "点星",
+    "detail": {
+     "startup": 0.067,
+     "active": 0.076,
+     "recovery": 0.135
+    },
+    "dir": 1
+   },
+   {
+    "id": 4,
+    "t": 0.5333333333333333,
+    "type": "hit",
+    "skill": "mage_spark",
+    "target": "vault-1/mob0",
+    "amount": 19,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "normalStage": 1
+    },
+    "dir": 1
+   },
+   {
+    "id": 6,
+    "t": 0.5333333333333333,
+    "type": "action",
+    "phase": "class-link-ready",
+    "kind": "well-lead",
+    "skill": "aux_frost_sink",
+    "name": "移井",
+    "dir": 1
+   },
+   {
+    "id": 8,
+    "t": 0.6666666666666671,
+    "type": "action",
+    "phase": "start",
+    "kind": "cast",
+    "skill": "aux_frost_sink",
+    "name": "凝霜涡",
+    "detail": {
+     "startup": 0.102,
+     "active": 0.086,
+     "recovery": 0.17
+    },
+    "dir": 1
+   },
+   {
+    "id": 9,
+    "t": 0.6666666666666671,
+    "type": "action",
+    "phase": "class-link",
+    "kind": "well-lead",
+    "skill": "aux_frost_sink",
+    "target": "vault-1/mob0",
+    "name": "移井",
+    "detail": {
+     "targetZ": 0
+    },
+    "dir": 1
+   },
+   {
+    "id": 15,
+    "t": 0.8000000000000008,
+    "type": "hit",
+    "skill": "aux_frost_sink",
+    "target": "vault-1/mob0",
+    "amount": 14,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "bone",
+     "counterHit": true,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": -1
+   },
+   {
+    "id": 18,
+    "t": 0.8000000000000008,
+    "type": "hit",
+    "skill": "aux_frost_sink",
+    "target": "vault-1/reserve0-0",
+    "amount": 11,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": -1
+   },
+   {
+    "id": 20,
+    "t": 0.8000000000000008,
+    "type": "hit",
+    "skill": "aux_frost_sink",
+    "target": "vault-1/reserve0-3",
+    "amount": 11,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 22,
+    "t": 0.8000000000000008,
+    "type": "hit",
+    "skill": "aux_frost_sink",
+    "target": "vault-1/reserve0-1",
+    "amount": 11,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-hound",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 24,
+    "t": 0.8000000000000008,
+    "type": "hit",
+    "skill": "aux_frost_sink",
+    "target": "vault-1/reserve0-4",
+    "amount": 11,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-hound",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 26,
+    "t": 0.8000000000000008,
+    "type": "hit",
+    "skill": "aux_frost_sink",
+    "target": "vault-1/reserve0-6",
+    "amount": 11,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-hound",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 32,
+    "t": 1.5499999999999994,
+    "type": "hit",
+    "skill": "aux_frost_sink",
+    "target": "vault-1/mob0",
+    "amount": 11,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "buildup": "frost"
+    },
+    "dir": 1
+   },
+   {
+    "id": 34,
+    "t": 1.5499999999999994,
+    "type": "hit",
+    "skill": "aux_frost_sink",
+    "target": "vault-1/reserve0-0",
+    "amount": 11,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "buildup": "frost"
+    },
+    "dir": 1
+   },
+   {
+    "id": 37,
+    "t": 1.5499999999999994,
+    "type": "hit",
+    "skill": "aux_frost_sink",
+    "target": "vault-1/reserve0-3",
+    "amount": 11,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "buildup": "frost"
+    },
+    "dir": 1
+   },
+   {
+    "id": 40,
+    "t": 1.5499999999999994,
+    "type": "hit",
+    "skill": "aux_frost_sink",
+    "target": "vault-1/reserve0-1",
+    "amount": 14,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-hound",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "flesh",
+     "counterHit": true,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "buildup": "frost"
+    },
+    "dir": 1
+   },
+   {
+    "id": 43,
+    "t": 1.5499999999999994,
+    "type": "hit",
+    "skill": "aux_frost_sink",
+    "target": "vault-1/reserve0-4",
+    "amount": 11,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-hound",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "buildup": "frost"
+    },
+    "dir": 1
+   },
+   {
+    "id": 46,
+    "t": 1.5499999999999994,
+    "type": "hit",
+    "skill": "aux_frost_sink",
+    "target": "vault-1/reserve0-6",
+    "amount": 12,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-hound",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "buildup": "frost"
+    },
+    "dir": 1
+   },
+   {
+    "id": 49,
+    "t": 1.5499999999999994,
+    "type": "hit",
+    "skill": "aux_frost_sink",
+    "target": "vault-1/mob1",
+    "amount": 2,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-sentinel",
+     "opening": false,
+     "blocked": true,
+     "impact": "guard",
+     "feel": "guard",
+     "material": "metal",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   }
+  ],
+  "timeline": [
+   {
+    "f": 0,
+    "t": 0,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 5,
+    "t": 0.08333333333333333,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 10,
+    "t": 0.16666666666666666,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 15,
+    "t": 0.24999999999999997,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 20,
+    "t": 0.3333333333333333,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 25,
+    "t": 0.41666666666666663,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 30,
+    "t": 0.49999999999999994,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 31,
+    "t": 0.5166666666666666,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 32,
+    "t": 0.5333333333333333,
+    "ids": [
+     "aux_frost_sink"
+    ],
+    "remain": 1500,
+    "dom": [
+     "aux_frost_sink"
+    ],
+    "line": []
+   },
+   {
+    "f": 33,
+    "t": 0.5333333333333333,
+    "ids": [
+     "aux_frost_sink"
+    ],
+    "remain": 1500,
+    "dom": [
+     "aux_frost_sink"
+    ],
+    "line": []
+   },
+   {
+    "f": 34,
+    "t": 0.5333333333333333,
+    "ids": [
+     "aux_frost_sink"
+    ],
+    "remain": 1500,
+    "dom": [
+     "aux_frost_sink"
+    ],
+    "line": []
+   },
+   {
+    "f": 35,
+    "t": 0.55,
+    "ids": [
+     "aux_frost_sink"
+    ],
+    "remain": 1484,
+    "dom": [
+     "aux_frost_sink"
+    ],
+    "line": []
+   },
+   {
+    "f": 36,
+    "t": 0.5666666666666668,
+    "ids": [
+     "aux_frost_sink"
+    ],
+    "remain": 1467,
+    "dom": [
+     "aux_frost_sink"
+    ],
+    "line": []
+   },
+   {
+    "f": 37,
+    "t": 0.5833333333333335,
+    "ids": [
+     "aux_frost_sink"
+    ],
+    "remain": 1450,
+    "dom": [
+     "aux_frost_sink"
+    ],
+    "line": []
+   },
+   {
+    "f": 38,
+    "t": 0.6000000000000002,
+    "ids": [
+     "aux_frost_sink"
+    ],
+    "remain": 1434,
+    "dom": [
+     "aux_frost_sink"
+    ],
+    "line": []
+   },
+   {
+    "f": 39,
+    "t": 0.6166666666666669,
+    "ids": [
+     "aux_frost_sink"
+    ],
+    "remain": 1417,
+    "dom": [
+     "aux_frost_sink"
+    ],
+    "line": []
+   },
+   {
+    "f": 40,
+    "t": 0.6333333333333336,
+    "ids": [
+     "aux_frost_sink"
+    ],
+    "remain": 1400,
+    "dom": [
+     "aux_frost_sink"
+    ],
+    "line": []
+   },
+   {
+    "f": 41,
+    "t": 0.6500000000000004,
+    "ids": [
+     "aux_frost_sink"
+    ],
+    "remain": 1384,
+    "dom": [
+     "aux_frost_sink"
+    ],
+    "line": []
+   },
+   {
+    "f": 42,
+    "t": 0.6666666666666671,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 43,
+    "t": 0.6833333333333338,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 44,
+    "t": 0.7000000000000005,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 45,
+    "t": 0.7166666666666672,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 46,
+    "t": 0.733333333333334,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 47,
+    "t": 0.7500000000000007,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 48,
+    "t": 0.7666666666666674,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 49,
+    "t": 0.7833333333333341,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 50,
+    "t": 0.8000000000000008,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 51,
+    "t": 0.8000000000000008,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 52,
+    "t": 0.8000000000000008,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 53,
+    "t": 0.8166666666666675,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 55,
+    "t": 0.850000000000001,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 60,
+    "t": 0.9333333333333346,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 65,
+    "t": 1.016666666666668,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 70,
+    "t": 1.100000000000001,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 75,
+    "t": 1.183333333333334,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 80,
+    "t": 1.266666666666667,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 85,
+    "t": 1.35,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 90,
+    "t": 1.4333333333333331,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 95,
+    "t": 1.5166666666666662,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 100,
+    "t": 1.5833333333333326,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 105,
+    "t": 1.6666666666666656,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 110,
+    "t": 1.7499999999999987,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 115,
+    "t": 1.8333333333333317,
+    "ids": [],
+    "receipt": "移井",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 移井"
+    ]
+   },
+   {
+    "f": 120,
+    "t": 1.9166666666666647,
+    "ids": [],
+    "dom": [],
+    "line": []
+   }
+  ],
+  "ready": {
+   "f": 32,
+   "t": 0.5333333333333333,
+   "p": {
+    "x": 176,
+    "y": 445,
+    "z": 0,
+    "dir": 1,
+    "act": {
+     "id": "mage_spark",
+     "t": 0.11666666666666665,
+     "phase": "active"
+    },
+    "hp": 220,
+    "mp": 100,
+    "st": 110,
+    "cd": {
+     "focus-mage_spark": 0.27
+    },
+    "pose": "cast"
+   },
+   "active": [
+    "aux_frost_sink"
+   ],
+   "remain": {
+    "aux_frost_sink": 1500
+   },
+   "dir": {
+    "aux_frost_sink": "right"
+   },
+   "receipt": null,
+   "dom": {
+    "btn": [
+     {
+      "id": "aux_frost_sink",
+      "slot": "7",
+      "drawer": null,
+      "reserve": null,
+      "visible": true,
+      "box": [
+       894.55,
+       633,
+       54,
+       54
+      ],
+      "name": "3 凝霜涡",
+      "rim": true,
+      "rimAnimation": "none",
+      "iconAnimation": "none",
+      "soft": true,
+      "border": "rgb(186, 155, 104)"
+     }
+    ],
+    "hull": []
+   },
+   "view": [
+    1280,
+    720,
+    1280
+   ],
+   "canvas": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "stage": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "touchHandle": null,
+   "allSkillBounds": [
+    [
+     "mage_free",
+     [
+      379.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "cinder_bolt",
+     [
+      447.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "rime_bolt",
+     [
+      515.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "spark_chain",
+     [
+      583.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "rime_step",
+     [
+      651.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "aux_dawn_well",
+     [
+      723.34,
+      630.5,
+      58,
+      58
+     ]
+    ],
+    [
+     "aux_brazier_fan",
+     [
+      798.34,
+      633,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "aux_frost_shell",
+     [
+      846.45,
+      633,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "aux_frost_sink",
+     [
+      894.55,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "mage_signature",
+     [
+      954.55,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ]
+   ],
+   "cluster": [],
+   "foot": {
+    "x": 212.94975195671526,
+    "y": 431.8940277059977
+   },
+   "enemies": 10
+  },
+  "receipt": {
+   "f": 42,
+   "t": 0.6666666666666671,
+   "p": {
+    "x": 178.80533333333332,
+    "y": 445,
+    "z": 0,
+    "dir": 1,
+    "act": {
+     "id": "aux_frost_sink",
+     "t": 0,
+     "phase": "startup"
+    },
+    "hp": 220,
+    "mp": 84,
+    "st": 110,
+    "cd": {
+     "focus-mage_spark": 0.13666666666666671,
+     "breath": 0.65,
+     "aux_frost_sink": 6.5
+    },
+    "pose": "cast"
+   },
+   "active": [],
+   "remain": null,
+   "dir": null,
+   "receipt": {
+    "id": 9,
+    "name": "移井",
+    "until": 1.8666666666666671
+   },
+   "dom": {
+    "btn": [],
+    "hull": [
+     {
+      "name": "◆ 连携 · 移井",
+      "id": "9",
+      "place": "combo-counter",
+      "visible": true,
+      "box": [
+       1143.2,
+       203,
+       96.8,
+       21.59
+      ],
+      "parent": [
+       1143.2,
+       198,
+       96.8,
+       26.59
+      ]
+     }
+    ]
+   },
+   "view": [
+    1280,
+    720,
+    1280
+   ],
+   "canvas": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "stage": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "touchHandle": null,
+   "allSkillBounds": [
+    [
+     "mage_free",
+     [
+      379.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "cinder_bolt",
+     [
+      447.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "rime_bolt",
+     [
+      515.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "spark_chain",
+     [
+      583.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "rime_step",
+     [
+      651.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "aux_dawn_well",
+     [
+      723.34,
+      630.5,
+      58,
+      58
+     ]
+    ],
+    [
+     "aux_brazier_fan",
+     [
+      798.34,
+      633,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "aux_frost_shell",
+     [
+      846.45,
+      633,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "aux_frost_sink",
+     [
+      894.55,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "mage_signature",
+     [
+      954.55,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ]
+   ],
+   "cluster": [],
+   "foot": null,
+   "enemies": 10
+  },
+  "first": {
+   "f": 42,
+   "t": 0.6666666666666671,
+   "p": {
+    "x": 178.80533333333332,
+    "y": 445,
+    "z": 0,
+    "dir": 1,
+    "act": {
+     "id": "aux_frost_sink",
+     "t": 0,
+     "phase": "startup"
+    },
+    "hp": 220,
+    "mp": 84,
+    "st": 110,
+    "cd": {
+     "focus-mage_spark": 0.13666666666666671,
+     "breath": 0.65,
+     "aux_frost_sink": 6.5
+    },
+    "pose": "cast"
+   },
+   "active": [],
+   "remain": null,
+   "dir": null,
+   "receipt": {
+    "id": 9,
+    "name": "移井",
+    "until": 1.8666666666666671
+   },
+   "dom": {
+    "btn": [],
+    "hull": [
+     {
+      "name": "◆ 连携 · 移井",
+      "id": "9",
+      "place": "combo-counter",
+      "visible": true,
+      "box": [
+       1143.2,
+       203,
+       96.8,
+       21.59
+      ],
+      "parent": [
+       1143.2,
+       198,
+       96.8,
+       26.59
+      ]
+     }
+    ]
+   },
+   "view": [
+    1280,
+    720,
+    1280
+   ],
+   "canvas": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "stage": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "touchHandle": null,
+   "allSkillBounds": [
+    [
+     "mage_free",
+     [
+      379.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "cinder_bolt",
+     [
+      447.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "rime_bolt",
+     [
+      515.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "spark_chain",
+     [
+      583.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "rime_step",
+     [
+      651.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "aux_dawn_well",
+     [
+      723.34,
+      630.5,
+      58,
+      58
+     ]
+    ],
+    [
+     "aux_brazier_fan",
+     [
+      798.34,
+      633,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "aux_frost_shell",
+     [
+      846.45,
+      633,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "aux_frost_sink",
+     [
+      894.55,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "mage_signature",
+     [
+      954.55,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ]
+   ],
+   "cluster": [],
+   "foot": null,
+   "enemies": 10
+  },
+  "expired": {
+   "f": 125,
+   "t": 1.9999999999999978,
+   "p": {
+    "x": 178.80533333333332,
+    "y": 445,
+    "z": 0,
+    "dir": 1,
+    "act": null,
+    "hp": 220,
+    "mp": 96.84166666666641,
+    "st": 110,
+    "cd": {
+     "focus-mage_spark": 0,
+     "breath": 0,
+     "aux_frost_sink": 5.112666666666677
+    },
+    "pose": "idle"
+   },
+   "active": [],
+   "remain": null,
+   "dir": null,
+   "receipt": null,
+   "dom": {
+    "btn": [],
+    "hull": []
+   },
+   "view": [
+    1280,
+    720,
+    1280
+   ],
+   "canvas": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "stage": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "touchHandle": null,
+   "allSkillBounds": [
+    [
+     "mage_free",
+     [
+      379.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "cinder_bolt",
+     [
+      447.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "rime_bolt",
+     [
+      515.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "spark_chain",
+     [
+      583.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "rime_step",
+     [
+      651.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "aux_dawn_well",
+     [
+      723.34,
+      630.5,
+      58,
+      58
+     ]
+    ],
+    [
+     "aux_brazier_fan",
+     [
+      798.34,
+      633,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "aux_frost_shell",
+     [
+      846.45,
+      633,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "aux_frost_sink",
+     [
+      894.55,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "mage_signature",
+     [
+      954.55,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ]
+   ],
+   "cluster": [],
+   "foot": null,
+   "enemies": 10
+  },
+  "payableFirst": {
+   "f": 32,
+   "t": 0.5333333333333333,
+   "remain": 1500,
+   "dir": "right"
+  },
+  "unexpectedFrameJumps": []
+ },
+ "workshop": {
+  "entry": {
+   "opened": true,
+   "role": "mage",
+   "panels": [
+    {
+     "id": 1,
+     "kind": "skills"
+    }
+   ],
+   "dimensions": [
+    1280,
+    720,
+    1280
+   ],
+   "bounds": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "documentHeight": 720,
+   "actorRole": "mage",
+   "headings": [
+    [
+     "技能传承",
+     [
+      40,
+      18.5,
+      172,
+      39
+     ]
+    ],
+    [
+     "星契法师",
+     [
+      25.59,
+      350.75,
+      409.61,
+      55.45
+     ]
+    ],
+    [
+     "灯芯火",
+     [
+      888.59,
+      241,
+      353.39,
+      37.75
+     ]
+    ]
+   ],
+   "controls": [
+    {
+     "t": "×",
+     "id": null,
+     "class": "icon-button",
+     "data": {},
+     "aria": "关闭面板",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1194,
+      15,
+      46,
+      46
+     ]
+    },
+    {
+     "t": "研习",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      486.39,
+      17,
+      36,
+      42
+     ]
+    },
+    {
+     "t": "连契与配装",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      548.39,
+      17.5,
+      90,
+      41
+     ]
+    },
+    {
+     "t": "U灯芯火",
+     "id": null,
+     "class": "",
+     "data": {
+      "primarySlot": "0"
+     },
+     "aria": "U 槽 · 灯芯火",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      25.59,
+      590,
+      78.72,
+      60
+     ]
+    },
+    {
+     "t": "I凝霜针",
+     "id": null,
+     "class": "",
+     "data": {
+      "primarySlot": "1"
+     },
+     "aria": "I 槽 · 凝霜针",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      108.31,
+      590,
+      78.72,
+      60
+     ]
+    },
+    {
+     "t": "O叩星电",
+     "id": null,
+     "class": "",
+     "data": {
+      "primarySlot": "2"
+     },
+     "aria": "O 槽 · 叩星电",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      191.03,
+      590,
+      78.72,
+      60
+     ]
+    },
+    {
+     "t": "P折镜步",
+     "id": null,
+     "class": "",
+     "data": {
+      "primarySlot": "3"
+     },
+     "aria": "P 槽 · 折镜步",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      273.75,
+      590,
+      78.72,
+      60
+     ]
+    },
+    {
+     "t": "G晨星涌泉",
+     "id": null,
+     "class": "",
+     "data": {
+      "awakeningSlot": "true"
+     },
+     "aria": "G 槽 · 晨星涌泉",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      356.47,
+      590,
+      78.73,
+      60
+     ]
+    },
+    {
+     "t": "1 烛火扇",
+     "id": null,
+     "class": "",
+     "data": {
+      "secondarySlot": "0"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      55.05,
+      660,
+      74.38,
+      32
+     ]
+    },
+    {
+     "t": "2 薄霜护幕",
+     "id": null,
+     "class": "",
+     "data": {
+      "secondarySlot": "1"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      133.42,
+      660,
+      86.38,
+      32
+     ]
+    },
+    {
+     "t": "流派",
+     "id": null,
+     "class": "selected",
+     "data": {
+      "curriculumTab": "流派"
+     },
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      476.8,
+      80,
+      28,
+      34
+     ]
+    },
+    {
+     "t": "本体进阶",
+     "id": null,
+     "class": "",
+     "data": {
+      "curriculumTab": "本体进阶"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      517.8,
+      80,
+      56,
+      34
+     ]
+    },
+    {
+     "t": "小招 15",
+     "id": null,
+     "class": "",
+     "data": {
+      "curriculumTab": "小招 15",
+      "lessons": "true"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      586.8,
+      80,
+      46,
+      34
+     ]
+    },
+    {
+     "t": "被动",
+     "id": null,
+     "class": "",
+     "data": {
+      "curriculumTab": "被动"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      645.8,
+      80,
+      28,
+      34
+     ]
+    },
+    {
+     "t": "觉醒",
+     "id": null,
+     "class": "",
+     "data": {
+      "curriculumTab": "觉醒",
+      "awakenings": "true"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      686.8,
+      80,
+      40.02,
+      34
+     ]
+    },
+    {
+     "t": "常驻",
+     "id": null,
+     "class": "",
+     "data": {
+      "curriculumTab": "常驻",
+      "quickPage": "true"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      739.81,
+      80,
+      28,
+      34
+     ]
+    },
+    {
+     "t": "点燃灯芯火第 1 阶U",
+     "id": null,
+     "class": "skill-card selected ",
+     "data": {
+      "skill": "cinder_bolt"
+     },
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      476.8,
+      227,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "近身扇面开炉扇誓阶 2",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "kiln_fan"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      292,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "慢弹爆裂走火珠誓阶 3",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "ember_orb"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      357,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "定点浮空引炉柱誓阶 5",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "hearth_pillar"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      422,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "持续封路燎原印誓阶 7",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "ash_carpet"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      487,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "近身焚烧赤莲开誓阶 9",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "furnace_bloom"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      552,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "长距灼射日隙誓阶 11",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "sun_needle"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      617,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "一觉焚星落誓阶 16",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "falling_sun"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      682,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "升至 2 阶 · 1 悟点",
+     "id": null,
+     "class": "primary learn-button",
+     "data": {
+      "learn": "cinder_bolt"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      888.59,
+      497.75,
+      353.39,
+      44
+     ]
+    },
+    {
+     "t": "一",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipPage": "0"
+     },
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      888.59,
+      553.75,
+      39,
+      34
+     ]
+    },
+    {
+     "t": "二",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipPage": "1"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      937.59,
+      553.75,
+      39,
+      34
+     ]
+    },
+    {
+     "t": "三",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipPage": "2"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      986.59,
+      553.75,
+      39,
+      34
+     ]
+    },
+    {
+     "t": "四",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipPage": "3"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      1035.59,
+      553.75,
+      39,
+      34
+     ]
+    },
+    {
+     "t": "U灯芯火",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipSkill": "cinder_bolt",
+      "slot": "0"
+     },
+     "aria": "U",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      888.59,
+      621.75,
+      56.39,
+      52.67
+     ]
+    },
+    {
+     "t": "I凝霜针",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipSkill": "cinder_bolt",
+      "slot": "1"
+     },
+     "aria": "I",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      947.98,
+      621.75,
+      56.41,
+      52.67
+     ]
+    },
+    {
+     "t": "O叩星电",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipSkill": "cinder_bolt",
+      "slot": "2"
+     },
+     "aria": "O",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1007.39,
+      621.75,
+      56.39,
+      52.67
+     ]
+    },
+    {
+     "t": "P折镜步",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipSkill": "cinder_bolt",
+      "slot": "3"
+     },
+     "aria": "P",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1066.78,
+      621.75,
+      56.41,
+      52.67
+     ]
+    },
+    {
+     "t": "G空槽",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipSkill": "cinder_bolt",
+      "slot": "4"
+     },
+     "aria": "G",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1126.19,
+      621.75,
+      56.39,
+      52.67
+     ]
+    },
+    {
+     "t": "↑ 回到研习",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1107.84,
+      746,
+      95.36,
+      42
+     ]
+    },
+    {
+     "t": "寒井脱手寒渊扩大井口并增强牵引。冷却 -7%、暴击 +4%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      76.8,
+      943.59,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "叩星电过载雷链可跨远敌跳七道。技战术伤害 +14%、暴伤 +12%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      460.92,
+      943.59,
+      358.14,
+      66.5
+     ]
+    },
+    {
+     "t": "星轨三重奏三色辉光三弹均可穿三敌。破势 +16%、移速 +5%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      845.06,
+      943.59,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "极星凝束炮凝核星炮蓄力可移步。暴伤 +24%、冷却 -5%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      76.8,
+      1014.09,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "重力星枷深井重力远距牵锁并扩大震波。破势 +22%、伤害 +10%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      460.92,
+      1014.09,
+      358.14,
+      66.5
+     ]
+    },
+    {
+     "t": "雷翼滑翔冲迅雷双翼可转向连冲三次。移速 +8%、冷却 -6%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      845.06,
+      1014.09,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "保存",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildSave": "0"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      131.17,
+      1123.59,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "套用",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildLoad": "0"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      183.17,
+      1123.59,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "保存",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildSave": "1"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      307.03,
+      1123.59,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "套用",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildLoad": "1"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      359.03,
+      1123.59,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "保存",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildSave": "2"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      482.88,
+      1123.59,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "套用",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildLoad": "2"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      534.88,
+      1123.59,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "重修传承",
+     "id": null,
+     "class": "",
+     "data": {
+      "bookReset": "review"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1135.2,
+      1255.59,
+      68,
+      31
+     ]
+    }
+   ],
+   "slots": [
+    "cinder_bolt",
+    "rime_bolt",
+    "spark_chain",
+    "rime_step",
+    null
+   ],
+   "workbench": 1,
+   "structure": {
+    "primary": [
+     [
+      "U 槽 · 灯芯火",
+      [
+       25.59,
+       590,
+       78.72,
+       60
+      ],
+      true
+     ],
+     [
+      "I 槽 · 凝霜针",
+      [
+       108.31,
+       590,
+       78.72,
+       60
+      ],
+      true
+     ],
+     [
+      "O 槽 · 叩星电",
+      [
+       191.03,
+       590,
+       78.72,
+       60
+      ],
+      true
+     ],
+     [
+      "P 槽 · 折镜步",
+      [
+       273.75,
+       590,
+       78.72,
+       60
+      ],
+      true
+     ]
+    ],
+    "secondary": [
+     [
+      "1 烛火扇",
+      [
+       55.05,
+       660,
+       74.38,
+       32
+      ],
+      true
+     ],
+     [
+      "2 薄霜护幕",
+      [
+       133.42,
+       660,
+       86.38,
+       32
+      ],
+      true
+     ]
+    ],
+    "awaken": [
+     [
+      "G 槽 · 晨星涌泉",
+      [
+       356.47,
+       590,
+       78.73,
+       60
+      ],
+      true
+     ]
+    ],
+    "trait": [
+     [
+      "职业特性星辉与控场落涡定线\nJ 法弹命中\nA / D 按住面向\n3 放冰涡\n\n法弹命中后，朝面向按住方向再放冰涡。冰涡落在命中点和旁边敌人之间，能同时卷入两路。",
+      [
+       25.59,
+       449,
+       409.61,
+       109
+      ]
+     ]
+    ],
+    "loop": [
+     "J 法弹命中",
+     "A / D 按住面向",
+     "3 放冰涡"
+    ],
+    "schools": [
+     [
+      "炎术 · 燃地爆发\n8 式\n用火封路，等敌人踏进爆点",
+      8,
+      true
+     ],
+     [
+      "霜术 · 定身控场\n8 式\n减速聚敌，留出施法距离",
+      8,
+      false
+     ],
+     [
+      "雷术 · 贯线传导\n8 式\n让雷穿过密集的敌阵",
+      8,
+      false
+     ]
+    ],
+    "tier": []
+   },
+   "rows": [
+    [
+     "<button data-primary-slot=\"0\" title=\"灯芯火\" aria-label=\"U 槽 · 灯芯火\"><kbd>U</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRkwFAABXRUJQVlA4IEAFAABwFgCdASpAAEAAPm0qkUWkIiGXDt1UQAbEtgBOnIAcgdepCbP9",
+     [
+      25.59,
+      590,
+      78.72,
+      60
+     ]
+    ],
+    [
+     "<button data-primary-slot=\"1\" title=\"凝霜针\" aria-label=\"I 槽 · 凝霜针\"><kbd>I</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRl4FAABXRUJQVlA4IFIFAADQFgCdASpAAEAAPm0oj0WkIqEY/VW0QAbEsQBYj3tDQkJ2drpB",
+     [
+      108.31,
+      590,
+      78.72,
+      60
+     ]
+    ],
+    [
+     "<button data-primary-slot=\"2\" title=\"叩星电\" aria-label=\"O 槽 · 叩星电\"><kbd>O</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRjAGAABXRUJQVlA4ICQGAACQGACdASpAAEAAPmUmjkWkIiEa/owAQAZEtgBOmUJDQkgWLqsR",
+     [
+      191.03,
+      590,
+      78.72,
+      60
+     ]
+    ],
+    [
+     "<button data-primary-slot=\"3\" title=\"折镜步\" aria-label=\"P 槽 · 折镜步\"><kbd>P</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRhIHAABXRUJQVlA4IAYHAADQHACdASpAAEAAPmEmjkWkIiEb/f0AQAYEtABOmUJEykJ1x/L7",
+     [
+      273.75,
+      590,
+      78.72,
+      60
+     ]
+    ],
+    [
+     "<button data-awakening-slot=\"true\" title=\"晨星涌泉\" aria-label=\"G 槽 · 晨星涌泉\"><kbd>G</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRvYGAABXRUJQVlA4IOoGAAAQHACdASpAAEAAPmEii0WkIiEb/q4AQAYEtgBOmVn9k",
+     [
+      356.47,
+      590,
+      78.73,
+      60
+     ]
+    ],
+    [
+     "<button type=\"button\" data-secondary-slot=\"0\"><kbd>1</kbd> 烛火扇</button>",
+     [
+      55.05,
+      660,
+      74.38,
+      32
+     ]
+    ],
+    [
+     "<button type=\"button\" data-secondary-slot=\"1\"><kbd>2</kbd> 薄霜护幕</button>",
+     [
+      133.42,
+      660,
+      86.38,
+      32
+     ]
+    ]
+   ],
+   "text": "技能传承\n×\n研习\n连契与配装\n悟点 2\n誓阶 1　 /　泠砂\n星契法师\n\n「师父教我算潮汐，没教我替人改星图。」\n\n职业特性星辉与控场落涡定线\nJ 法弹命中\nA / D 按住面向\n3 放冰涡\n\n法弹命中后，朝面向按住方向再放冰涡。冰涡落在命中点和旁边敌人之间，能同时卷入两路。\n\n主技能\n4 槽\n觉醒\nU\n灯芯火\nI\n凝霜针\nO\n叩星电\nP\n折镜步\nG\n晨星涌泉\n副槽\n1 烛火扇\n2 薄霜护幕\n流派\n本体进阶\n小招 15\n被动\n觉醒\n常驻\n招式筛选\n全部\n已习得\n可领悟\n炎术 · 燃地爆发\n8 式\n用火封路，等敌人踏进爆点\n点燃\n灯芯火\n第 1 阶\nU\n近身扇面\n开炉扇\n誓阶 2\n慢弹爆裂\n走火珠\n誓阶 3\n定点浮空\n引炉柱\n誓阶 5\n持续封路\n燎原印\n誓阶 7\n近身焚烧\n赤莲开\n誓阶 9\n长距灼射\n日隙\n誓阶 11\n一觉\n焚星落\n誓阶 16\n霜术 · 定身控场\n8 式\n减速聚敌，留出施法距离\n雷术 · 贯线传导\n8 式\n让雷穿过密集的敌阵\n炎术 · 点燃\n灯芯火\n1 / 3 阶 · U 槽\n\n火弹触敌炸开，波及身边敌人并点燃。直接施放会借近敌瞄准，也可对准合适纵深施放。\n\n手搓 ↑ ↑ 松开方向再按 J · 冷却 −20% · 消耗 −35% · 伤害 +8%\n基础星辉\n10\n当前冷却\n3.0 秒\n倍率 / 破势\n150% / 20\n解锁誓阶\n1\n升至 2 阶 · 1 悟点\n一\n二\n三\n四\nV 换页\nU 槽已装 · 有招则互换\nU\n灯芯火\nI\n凝霜针\nO\n叩星电\nP\n折镜步\nG\n空槽\n星契法师　 /　泠砂\n↑ 回到研习\n\n誓阶 1 · 到 3 级可为两招编排连契，不消耗悟点。\n\n炉心印记\n已装配 0 / 0 · 誓阶 12 / 20 / 30 解锁\n寒井\n脱手寒渊\n扩大井口并增强牵引。冷却 -7%、暴击 +4%。\n叩星电\n过载雷链\n可跨远敌跳七道。技战术伤害 +14%、暴伤 +12%。\n星轨三重奏\n三色辉光\n三弹均可穿三敌。破势 +16%、移速 +5%。\n极星凝束炮\n凝核星炮\n蓄力可移步。暴伤 +24%、冷却 -5%。\n重力星枷\n深井重力\n远距牵锁并扩大震波。破势 +22%、伤害 +10%。\n雷翼滑翔冲\n迅雷双翼\n可转向连冲三次。移速 +8%、冷却 -6%。\n配装 1\n保存\n套用\n配装 2\n保存\n套用\n配装 3\n保存\n套用\n霜雷连携：I凝霜针 → O叩星电。先用冰针命中，再趁霜标还在接雷，下一跳更远。\n被动传承常驻；四个普通槽和觉醒槽随时更换。已装备技能移入另一槽时会交换位置。\n重修传承"
+  }
+ }
+}

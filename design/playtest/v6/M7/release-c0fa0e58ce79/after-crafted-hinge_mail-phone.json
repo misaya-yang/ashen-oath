@@ -1,0 +1,832 @@
+{
+ "variant": "after",
+ "mode": "crafted",
+ "id": "hinge_mail",
+ "viewport": "phone",
+ "fixture": "independent/legacy/crafted-mail.json",
+ "focusId": "hinge_mail",
+ "focusName": "千户甲",
+ "slug": "after-crafted-hinge_mail-phone",
+ "raw": "2b4d20b6a2d11b7d9d5818c3883a83c4c61f6d692a268c5cd54faed230a0d622",
+ "origin": "http://127.0.0.1:8101",
+ "expected": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071",
+ "served": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071",
+ "checks": [],
+ "errors": [],
+ "external": [],
+ "net": [],
+ "images": [
+  {
+   "label": "inventory-entry",
+   "file": "after-crafted-hinge_mail-phone--inventory-entry.jpg",
+   "sha": "e5e1044927172cd2feafb532ddf75d28dc4355bd1aa1b6635e560dcf6a0f599b",
+   "frameOrElement": {
+    "view": [
+     390,
+     844
+    ],
+    "doc": [
+     390,
+     844
+    ],
+    "modal": [
+     0,
+     61,
+     390,
+     783
+    ],
+    "panel": [
+     0,
+     0,
+     390,
+     844
+    ],
+    "scroll": [
+     0,
+     2233,
+     390,
+     783
+    ]
+   }
+  },
+  {
+   "label": "signed-details",
+   "file": "after-crafted-hinge_mail-phone--signed-details.jpg",
+   "sha": "7eef51ea66df5b12dddad643883681b4dce5328e8bb20cc83d81c5f0b7605f87",
+   "frameOrElement": {
+    "id": "story:hinge_mail",
+    "h": "千户甲评分 165",
+    "legend": {
+     "id": "bell_verdict",
+     "name": "固定传奇 · 万户应钟",
+     "text": "固定传奇 · 万户应钟\n\n破招时，剩余冷却最长的非觉醒主动技缩短 1.8 秒。\n\n同类金效取最高值，不相加；洗练不改变署名与传奇。",
+     "color": "rgb(255, 224, 155)",
+     "rect": [
+      25,
+      268.23,
+      340,
+      99.98
+     ],
+     "centerReceives": true
+    },
+    "region": {
+     "rect": [
+      12,
+      66.84,
+      366,
+      1249.3
+     ],
+     "centerReceives": true
+    },
+    "actions": [
+     {
+      "text": "卸下",
+      "enabled": true,
+      "rect": [
+       25,
+       376.22,
+       56,
+       44
+      ],
+      "centerReceives": true
+     },
+     {
+      "text": "强化至 +1",
+      "enabled": false,
+      "rect": [
+       86,
+       376.22,
+       97.11,
+       44
+      ],
+      "centerReceives": true
+     },
+     {
+      "text": "洗练词条 (4 铭尘)",
+      "enabled": false,
+      "rect": [
+       188.11,
+       376.22,
+       154.25,
+       44
+      ],
+      "centerReceives": true
+     }
+    ]
+   }
+  }
+ ],
+ "entry": {
+  "f": null,
+  "sets": {
+   "vigil": 1
+  },
+  "settings": {
+   "reducedShake": false,
+   "reducedFlash": true,
+   "effects": true,
+   "muted": false
+  },
+  "stage": [
+   0,
+   211,
+   390,
+   405.11
+  ],
+  "canvas": [
+   -109.13,
+   211,
+   720.19,
+   405.11
+  ]
+ },
+ "renderer": {
+  "phaser": "4.2.1",
+  "type": 2,
+  "webgl": true,
+  "maxTextureSize": 8192,
+  "maxTextures": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "property": {
+  "pre": {
+   "items": [
+    {
+     "id": "story:camp_clasp",
+     "storyId": "camp_clasp",
+     "slot": "charm",
+     "rarity": "epic",
+     "setId": "hearth",
+     "uniqueEffectId": "ember_chain",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:ebb_mesh",
+     "storyId": "ebb_mesh",
+     "slot": "coat",
+     "rarity": "epic",
+     "setId": "astral",
+     "uniqueEffectId": "frost_echo",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:hinge_mail",
+     "storyId": "hinge_mail",
+     "slot": "coat",
+     "rarity": "epic",
+     "setId": "vigil",
+     "uniqueEffectId": "bell_verdict",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:lamp_wick",
+     "storyId": "lamp_wick",
+     "slot": "charm",
+     "rarity": "epic",
+     "setId": "hearth",
+     "uniqueEffectId": "ember_chain",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:salt_scarf",
+     "storyId": "salt_scarf",
+     "slot": "charm",
+     "rarity": "epic",
+     "setId": "astral",
+     "uniqueEffectId": "frost_echo",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:tongue_wrap",
+     "storyId": "tongue_wrap",
+     "slot": "charm",
+     "rarity": "epic",
+     "setId": "vigil",
+     "uniqueEffectId": "bell_verdict",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:witness_clasp",
+     "storyId": "witness_clasp",
+     "slot": "charm",
+     "rarity": "epic",
+     "setId": "reliquary",
+     "uniqueEffectId": "executioner_seal",
+     "roll": 0.5,
+     "level": 0
+    }
+   ],
+   "materials": {
+    "iron": 0,
+    "dust": 0,
+    "cores": 0
+   },
+   "slots": {
+    "coat": "story:hinge_mail"
+   },
+   "coins": 11741,
+   "inventory": {
+    "pilgrim_sword": 1,
+    "pilgrim_staff": 1,
+    "pilgrim_coat": 1,
+    "soot_token": 7,
+    "camp_clasp": 1,
+    "rootseal": 1,
+    "ember_vial": 3,
+    "lamp_wick": 1,
+    "forge_shard": 1,
+    "bell_chip": 6,
+    "tongue_wrap": 1,
+    "bellseal": 1,
+    "witness_clasp": 1,
+    "salt_bead": 7,
+    "ebb_mesh": 1,
+    "tideseal": 1,
+    "salt_scarf": 1,
+    "bone_pin": 6,
+    "hinge_mail": 1
+   },
+   "forge": {
+    "weapon": 3,
+    "armor": 2,
+    "flask": 0
+   }
+  },
+  "oldItemCount": 0,
+  "existingFieldsRetained": true,
+  "existingSlotsRetained": true
+ },
+ "opening": {
+  "panel": "inventory",
+  "unified": true,
+  "visible": true,
+  "layout": {
+   "view": [
+    390,
+    844
+   ],
+   "doc": [
+    390,
+    844
+   ],
+   "modal": [
+    0,
+    61,
+    390,
+    783
+   ],
+   "panel": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "scroll": [
+    0,
+    2233,
+    390,
+    783
+   ]
+  },
+  "slots": [
+   {
+    "id": "weapon",
+    "text": "武器\n基础 · 守火短杖\n0",
+    "aria": "武器 · 基础 · 守火短杖，0 件，只看武器",
+    "rect": [
+     12,
+     387.84,
+     69.19,
+     77
+    ],
+    "centerReceives": true
+   },
+   {
+    "id": "coat",
+    "text": "上衣\n千户甲\n2",
+    "aria": "上衣 · 千户甲，2 件，只看上衣",
+    "rect": [
+     86.19,
+     387.84,
+     69.2,
+     77
+    ],
+    "centerReceives": true
+   },
+   {
+    "id": "greaves",
+    "text": "护腿\n空位\n0",
+    "aria": "护腿 · 空位，0 件，只看护腿",
+    "rect": [
+     160.39,
+     387.84,
+     69.2,
+     77
+    ],
+    "centerReceives": true
+   },
+   {
+    "id": "boots",
+    "text": "战靴\n空位\n0",
+    "aria": "战靴 · 空位，0 件，只看战靴",
+    "rect": [
+     234.59,
+     387.84,
+     69.2,
+     77
+    ],
+    "centerReceives": true
+   },
+   {
+    "id": "charm",
+    "text": "护符\n空位\n5",
+    "aria": "护符 · 空位，5 件，只看护符",
+    "rect": [
+     308.8,
+     387.84,
+     69.19,
+     77
+    ],
+    "centerReceives": true
+   }
+  ],
+  "sources": [
+   [
+    "all",
+    "true",
+    {
+     "rect": [
+      25,
+      576.84,
+      110.66,
+      44
+     ],
+     "centerReceives": true
+    }
+   ],
+   [
+    "signed",
+    "false",
+    {
+     "rect": [
+      139.66,
+      576.84,
+      110.67,
+      44
+     ],
+     "centerReceives": true
+    }
+   ],
+   [
+    "loot",
+    "false",
+    {
+     "rect": [
+      254.33,
+      576.84,
+      110.67,
+      44
+     ],
+     "centerReceives": true
+    }
+   ]
+  ],
+  "rows": [
+   [
+    "story:camp_clasp",
+    "camp_clasp",
+    "署名守灯铜环"
+   ],
+   [
+    "story:lamp_wick",
+    "lamp_wick",
+    "署名七灯结"
+   ],
+   [
+    "story:tongue_wrap",
+    "tongue_wrap",
+    "署名铜舌护腕"
+   ],
+   [
+    "story:witness_clasp",
+    "witness_clasp",
+    "署名听证人扣"
+   ],
+   [
+    "story:ebb_mesh",
+    "ebb_mesh",
+    "署名退潮软甲"
+   ],
+   [
+    "story:salt_scarf",
+    "salt_scarf",
+    "署名渡水短巾"
+   ],
+   [
+    "story:hinge_mail",
+    "hinge_mail",
+    "署名千户甲\n已装备"
+   ]
+  ],
+  "details": {
+   "id": "story:camp_clasp",
+   "h": "守灯铜环评分 78",
+   "legend": {
+    "id": "ember_chain",
+    "name": "固定传奇 · 窗灯续烬",
+    "text": "固定传奇 · 窗灯续烬\n\n取消衔接使出新招时，该次伤害加成 +18%。\n\n同类金效取最高值，不相加；洗练不改变署名与传奇。",
+    "color": "rgb(255, 224, 155)",
+    "rect": [
+     25,
+     1140.91,
+     340,
+     79.69
+    ],
+    "centerReceives": false
+   },
+   "region": {
+    "rect": [
+     12,
+     939.52,
+     366,
+     1259.5
+    ],
+    "centerReceives": false
+   },
+   "compare": "生命上限 +15 · 气力上限 +4",
+   "actions": [
+    {
+     "text": "装备",
+     "enabled": true,
+     "rect": [
+      25,
+      1259.09,
+      54,
+      44
+     ],
+     "centerReceives": false
+    },
+    {
+     "text": "强化至 +1",
+     "enabled": false,
+     "rect": [
+      84,
+      1259.09,
+      97.11,
+      44
+     ],
+     "centerReceives": false
+    },
+    {
+     "text": "洗练词条 (4 铭尘)",
+     "enabled": false,
+     "rect": [
+      186.11,
+      1259.09,
+      154.25,
+      44
+     ],
+     "centerReceives": false
+    }
+   ]
+  },
+  "old": {
+   "storyEq": 0,
+   "relicLink": true,
+   "oldItemButtons": [],
+   "relicStrip": 5
+  },
+  "actor": {
+   "classId": "mage",
+   "role": "mage",
+   "hp": 626,
+   "forge": {
+    "weapon": 3,
+    "armor": 2,
+    "flask": 0
+   },
+   "rawCurrency": 11741
+  },
+  "inventory": {
+   "pilgrim_sword": 1,
+   "pilgrim_staff": 1,
+   "pilgrim_coat": 1,
+   "soot_token": 7,
+   "camp_clasp": 1,
+   "rootseal": 1,
+   "ember_vial": 3,
+   "lamp_wick": 1,
+   "forge_shard": 1,
+   "bell_chip": 6,
+   "tongue_wrap": 1,
+   "bellseal": 1,
+   "witness_clasp": 1,
+   "salt_bead": 7,
+   "ebb_mesh": 1,
+   "tideseal": 1,
+   "salt_scarf": 1,
+   "bone_pin": 6,
+   "hinge_mail": 1
+  },
+  "books": {
+   "swordsman": {
+    "points": 27,
+    "skills": {
+     "cinder_slash": 1,
+     "sky_break": 1,
+     "ashen_step": 1,
+     "reed_wave": 1
+    },
+    "equipped": [
+     "cinder_slash",
+     "sky_break",
+     "ashen_step",
+     "reed_wave",
+     null
+    ],
+    "weapon": "pilgrim_sword",
+    "builds": [
+     null,
+     null,
+     null
+    ]
+   },
+   "mage": {
+    "points": 25,
+    "skills": {
+     "cinder_bolt": 1,
+     "rime_bolt": 1,
+     "spark_chain": 1,
+     "rime_step": 1,
+     "kiln_fan": 1,
+     "storm_lance": 1
+    },
+    "equipped": [
+     "cinder_bolt",
+     "rime_bolt",
+     "spark_chain",
+     "rime_step",
+     null
+    ],
+    "weapon": "pilgrim_staff",
+    "builds": [
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "equipment": {
+   "armor": "hinge_mail",
+   "charm": null
+  },
+  "gear": {
+   "version": 1,
+   "materials": {
+    "iron": 0,
+    "dust": 0,
+    "cores": 0
+   },
+   "equipped": {
+    "coat": "story:hinge_mail"
+   },
+   "storyUnified": true,
+   "items": [
+    {
+     "id": "story:camp_clasp",
+     "storyId": "camp_clasp",
+     "slot": "charm",
+     "rarity": "epic",
+     "setId": "hearth",
+     "uniqueEffectId": "ember_chain",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:ebb_mesh",
+     "storyId": "ebb_mesh",
+     "slot": "coat",
+     "rarity": "epic",
+     "setId": "astral",
+     "uniqueEffectId": "frost_echo",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:hinge_mail",
+     "storyId": "hinge_mail",
+     "slot": "coat",
+     "rarity": "epic",
+     "setId": "vigil",
+     "uniqueEffectId": "bell_verdict",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:lamp_wick",
+     "storyId": "lamp_wick",
+     "slot": "charm",
+     "rarity": "epic",
+     "setId": "hearth",
+     "uniqueEffectId": "ember_chain",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:salt_scarf",
+     "storyId": "salt_scarf",
+     "slot": "charm",
+     "rarity": "epic",
+     "setId": "astral",
+     "uniqueEffectId": "frost_echo",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:tongue_wrap",
+     "storyId": "tongue_wrap",
+     "slot": "charm",
+     "rarity": "epic",
+     "setId": "vigil",
+     "uniqueEffectId": "bell_verdict",
+     "roll": 0.5,
+     "level": 0
+    },
+    {
+     "id": "story:witness_clasp",
+     "storyId": "witness_clasp",
+     "slot": "charm",
+     "rarity": "epic",
+     "setId": "reliquary",
+     "uniqueEffectId": "executioner_seal",
+     "roll": 0.5,
+     "level": 0
+    }
+   ]
+  },
+  "panelText": "行囊与锻造\n×\n五部位行囊\n\n7 件署名珍藏　·　掉落装备 0/80\n\n炉铁\n0\n铭尘\n0\n余烬核心\n0\n铭录残页\n0\n本城锻炉专精：武器强化与温锻 -15%，遗物继承 -30% 炉铁\n装备 7\n物资与角色\n套装与精炼 · 猎印 0\n图鉴定向合成（残页 0/12）\n武器\n基础 · 守火短杖\n0\n上衣\n千户甲\n2\n护腿\n空位\n0\n战靴\n空位\n0\n护符\n空位\n5\n守钟　1 件 · 距两件差 1\n装备目录\n7 / 7\n全部\n主线署名\n掉落与打造\n查找\n部位、品级与排序\n署名守灯铜环",
+  "nearby": []
+ },
+ "ordinary": [],
+ "examples": [
+  {
+   "id": "hinge_mail",
+   "expected": [
+    "万户应钟",
+    "1.8"
+   ],
+   "legend": {
+    "id": "bell_verdict",
+    "name": "固定传奇 · 万户应钟",
+    "text": "固定传奇 · 万户应钟\n\n破招时，剩余冷却最长的非觉醒主动技缩短 1.8 秒。\n\n同类金效取最高值，不相加；洗练不改变署名与传奇。",
+    "color": "rgb(255, 224, 155)",
+    "rect": [
+     25,
+     267.91,
+     340,
+     99.98
+    ],
+    "centerReceives": true
+   },
+   "slot": "coat",
+   "layout": {
+    "view": [
+     390,
+     844
+    ],
+    "doc": [
+     390,
+     844
+    ],
+    "modal": [
+     0,
+     61,
+     390,
+     783
+    ],
+    "panel": [
+     0,
+     0,
+     390,
+     844
+    ],
+    "scroll": [
+     873,
+     2223,
+     390,
+     783
+    ]
+   }
+  }
+ ],
+ "search": {
+  "key": "千户甲",
+  "rows": [
+   [
+    "story:hinge_mail",
+    "hinge_mail",
+    "署名千户甲\n已装备"
+   ]
+  ]
+ },
+ "signedBefore": {
+  "id": "story:hinge_mail",
+  "h": "千户甲评分 165",
+  "legend": {
+   "id": "bell_verdict",
+   "name": "固定传奇 · 万户应钟",
+   "text": "固定传奇 · 万户应钟\n\n破招时，剩余冷却最长的非觉醒主动技缩短 1.8 秒。\n\n同类金效取最高值，不相加；洗练不改变署名与传奇。",
+   "color": "rgb(255, 224, 155)",
+   "rect": [
+    25,
+    268.23,
+    340,
+    99.98
+   ],
+   "centerReceives": true
+  },
+  "region": {
+   "rect": [
+    12,
+    66.84,
+    366,
+    1249.3
+   ],
+   "centerReceives": true
+  },
+  "actions": [
+   {
+    "text": "卸下",
+    "enabled": true,
+    "rect": [
+     25,
+     376.22,
+     56,
+     44
+    ],
+    "centerReceives": true
+   },
+   {
+    "text": "强化至 +1",
+    "enabled": false,
+    "rect": [
+     86,
+     376.22,
+     97.11,
+     44
+    ],
+    "centerReceives": true
+   },
+   {
+    "text": "洗练词条 (4 铭尘)",
+    "enabled": false,
+    "rect": [
+     188.11,
+     376.22,
+     154.25,
+     44
+    ],
+    "centerReceives": true
+   }
+  ]
+ },
+ "nondestructive": {
+  "selected": {
+   "id": "story:hinge_mail",
+   "storyId": "hinge_mail",
+   "slot": "coat",
+   "rarity": "epic",
+   "setId": "vigil",
+   "uniqueEffectId": "bell_verdict",
+   "roll": 0.5,
+   "level": 0
+  },
+  "legend": {
+   "id": "bell_verdict",
+   "name": "固定传奇 · 万户应钟",
+   "text": "固定传奇 · 万户应钟\n\n破招时，剩余冷却最长的非觉醒主动技缩短 1.8 秒。\n\n同类金效取最高值，不相加；洗练不改变署名与传奇。",
+   "color": "rgb(255, 224, 155)",
+   "rect": [
+    25,
+    268.23,
+    340,
+    99.98
+   ],
+   "centerReceives": true
+  },
+  "materials": {
+   "iron": 0,
+   "dust": 0,
+   "cores": 0
+  },
+  "current": {
+   "coat": "story:hinge_mail"
+  }
+ }
+}

@@ -1,0 +1,80 @@
+.hud .control-hints.field-controls {gap:5px;max-width:265px}
+.field-controls .field-actions{display:flex;gap:8px;align-items:center}
+.field-actions span,.field-actions .evasion{display:inline-flex;align-items:center;gap:4px}
+.field-controls .field-actions kbd{height:21px;min-width:23px;line-height:1;color:#efdebe;border-color:#c2ad837c;background:#15171a}
+.field-controls .field-actions .evasion{color:#a8e4d0;font-weight:700}
+.field-controls .evasion kbd{color:#c7f9e8;border-color:#8fbfab}
+.field-controls .evasion[data-recovering]{color:#c5c4bb}
+.field-controls .evasion[data-recovering] kbd{color:#c5c4bb;border-style:dotted}
+.field-controls .field-links{display:flex;gap:10px;align-items:center}
+.hud .field-links button{width:auto;color:#d6c5a2;padding:4px 0;font-size:11px;text-decoration:underline;text-underline-offset:3px}
+.touch-controls .touch-actions .touch-evade{color:#d5f4df;border:2px solid #8cbfa9;background:#182a27d9;font-weight:700}
+.touch-controls .touch-actions .touch-evade[data-recovering]{border-style:dashed}
+.touch-controls .touch-hotbar .hot-slot{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:2px}
+.touch-controls .touch-hotbar .hot-slot :is(.skill-icon,.blood-moon-icon){width:27px;height:25px;object-fit:cover}
+.touch-controls .touch-hotbar .hot-slot .touch-art-label{display:block;position:absolute;bottom:1px;left:1px;right:1px;
+ font:600 10px/13px system-ui,sans-serif;color:#fff1d2;background:#101416;overflow:hidden;text-overflow:ellipsis;
+ white-space:nowrap;text-align:center;pointer-events:none}
+.touch-controls .touch-hotbar .hot-slot .slot-readout{top:2px;bottom:auto;left:50%;right:auto;transform:translateX(-50%)}
+.touch-controls .touch-hotbar .hot-slot.empty .empty-glyph{font-size:21px}
+.touch-controls .touch-hotbar kbd{display:none}
+.touch-controls .touch-hotbar .flask-slot::after{content:'喝药';position:absolute;bottom:1px;left:0;right:0;text-align:center;font:600 10px/12px system-ui,sans-serif;color:#fff1d2}
+.touch-controls .touch-hotbar .flask-slot img{height:23px;position:absolute;top:1px;left:4px}
+.touch-controls .touch-hotbar .flask-slot b{position:absolute;right:2px;top:2px;font-size:9px;background:#181510dc}
+/* Menus, unlike the combat canvas, must not shrink to a quarter of their
+   size on portrait phones. Keep one actual DOM tree with real focus targets. */
+.title-native{position:fixed;z-index:8;inset:0;overflow:auto;background:linear-gradient(100deg,#0b141def,#181919be 62%,#171821bd);--paper:#f1e5c9}
+.title-native .title-vignette{display:none}
+.title-native .title-copy{position:relative;inset:auto;margin:auto;max-width:400px;width:100%;padding:clamp(12px,5vh,44px) 15px;text-align:center}
+.title-native .title-copy h1{font-size:clamp(40px,11vmin,76px);margin:9px 0 12px}
+.title-native .title-copy h1 span{font-size:clamp(16px,4vmin,24px)}
+.title-native .title-copy .title-story{font-size:14px;line-height:1.45;margin:10px 0 15px}
+.title-native .title-copy .title-footer{margin:10px 0 0}
+.title-native .title-actions{max-width:100%;gap:7px}
+.title-native .title-actions button{height:44px;min-height:44px}
+/* The open square above Left belongs to the book; no new combat lane or tap
+   area overlaps the movement/skill buttons. The ordinary skills panel still
+   owns pause, skill binding, validation, saving and keyboard focus. */
+.touch-controls .touch-pad .touch-book{grid-column:1;grid-row:1;border-color:#ab9875;background:#171b21cd;color:#e8d3a2}
+.native-skillbook{position:fixed;inset:0;z-index:20;--paper:#f1e5c9}
+.native-skillbook .modal-scrim{position:absolute;inset:0}
+.native-skillbook .modal.wide{border:1px solid #9e865e;border-radius:0;width:100%;height:100%;max-width:100%;max-height:100%;background:linear-gradient(120deg,#151a20,#20211f)}
+.native-skillbook .modal-heading{padding:4px max(10px,env(safe-area-inset-right)) 4px max(10px,env(safe-area-inset-left));border-color:#88714b}
+.native-skillbook .modal-heading h2{font:600 20px/1.2 Ashen,serif}
+.native-skillbook .modal-heading .icon-button{width:44px;min-width:44px;min-height:44px}
+.native-skillbook .modal-body{padding:10px max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));overscroll-behavior:contain}
+.native-skillbook button,.native-skillbook select,.native-skillbook summary{min-height:44px}
+.native-skillbook .book-main,.native-skillbook .discipline-book{grid-template-columns:minmax(0,1fr);gap:12px}
+.native-skillbook .discipline-book aside{padding:9px;display:flow-root;text-align:left;background:#25282b}
+.native-skillbook .discipline-book aside img{width:54px;height:72px;float:left;margin:0 9px 6px 0;object-fit:cover;object-position:50% 20%}
+.native-skillbook .discipline-book aside h2{margin:0;font-size:19px}
+.native-skillbook .discipline-book aside h3{font-size:15px;margin:5px 0}
+.native-skillbook .discipline-book p,.native-skillbook .skill-detail p{font:14px/1.55 system-ui,sans-serif;color:#e1ddcf}
+.native-skillbook .discipline-book aside p{margin:2px 0}
+.native-skillbook .discipline-book aside small{font-size:12px}
+.native-skillbook .discipline-list{gap:5px}
+.native-skillbook .discipline-list button{min-width:0;padding:5px;gap:5px}
+.native-skillbook .discipline-list .skill-icon{width:27px;height:27px}
+.native-skillbook .discipline-list button b{font-size:13px}
+.native-skillbook .discipline-list small{font-size:10px;line-height:1.3;overflow-wrap:anywhere}
+.native-skillbook .discipline-list kbd{min-width:17px;padding:0 2px;font-size:10px}
+.native-skillbook .discipline-detail{margin:10px 0 0;padding:9px 0}
+.native-skillbook .discipline-slots,.native-skillbook .book-footer,.native-skillbook .book-top{flex-wrap:wrap;gap:7px}
+.native-skillbook .discipline-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.native-skillbook .discipline-slots>span{grid-column:1/-1}
+.native-skillbook .book-top>div:first-child{min-width:0}
+.native-skillbook .book-loadout{gap:6px;padding-top:4px}
+.native-skillbook .book-loadout button{width:45px;height:45px}
+.native-skillbook .filters{margin-bottom:8px}
+.native-skillbook .filters button{font-size:13px;padding:5px 9px}
+.native-skillbook .skill-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:270px;gap:5px}
+.native-skillbook .skill-card{min-width:0}
+.native-skillbook .skill-detail{border:0;border-top:1px solid var(--line);padding:10px 0 0}
+.native-skillbook .skill-detail .equip-keys>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+.native-skillbook .toast{position:fixed;top:auto;bottom:max(8px,env(safe-area-inset-bottom));width:max-content;max-width:90vw;padding:6px 10px;font-size:13px}
+.native-skillbook .book-footer small{font-size:12px}
+@media(min-width:740px) and (min-height:460px){
+ .native-skillbook .modal.wide{max-width:930px;max-height:90vh}
+ .native-skillbook .discipline-book{grid-template-columns:178px minmax(0,1fr)}
+ .native-skillbook .book-main{grid-template-columns:minmax(0,1fr) minmax(270px,.85fr)}
+}

@@ -1,0 +1,18 @@
+.district-letter{display:grid;grid-template-columns:minmax(140px,31%) 1fr;align-items:center;gap:6%;padding:3% 5%;background:radial-gradient(ellipse at 16% 54%,#edb06422,transparent 46%)}
+.district-letter aside{text-align:center;color:#e4bd84;letter-spacing:.1em}
+.district-letter aside img{display:block;margin:0 auto 15px;height:clamp(146px,34vh,266px);width:100%;object-fit:contain;filter:drop-shadow(0 12px 8px #060709bb)}
+.district-letter article{min-width:0}
+.district-letter h2{margin:.4em 0;font:32px/1.35 Ashen,serif;color:#ffe5ad;letter-spacing:.12em}
+.district-letter small,.dispatch-plan b{font:16px/1.5 Ashen,serif;color:#dab279}
+.district-letter article p{color:#f3e9d2;font:18px/1.86 Ashen,serif}
+.dispatch-plan{display:grid;gap:6px;border-block:1px solid #c4914b54;padding:14px 0;margin:15px 0;color:#ccc6b8;font:15px/1.55 system-ui}
+.dispatch-journal>div{display:flex;flex-wrap:wrap;align-items:center;gap:12px;border-top:1px solid #b88c5163;padding:8px}
+.dispatch-journal>div span{color:#d6bc97;flex:auto}
+@media(max-width:620px){
+ .district-letter{grid-template-columns:1fr;gap:6px;padding:6px 12px}
+ .district-letter aside{display:flex;align-items:center;gap:16px}
+ .district-letter aside img{width:54px;height:74px;margin:0}
+ .district-letter h2{font-size:24px}
+ .district-letter article p{font-size:16px;line-height:1.5}
+ .dispatch-plan{margin:10px 0;padding:9px 0}
+}

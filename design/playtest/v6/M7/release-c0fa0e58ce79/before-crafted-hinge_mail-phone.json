@@ -1,0 +1,452 @@
+{
+ "variant": "before",
+ "mode": "crafted",
+ "id": "hinge_mail",
+ "viewport": "phone",
+ "fixture": "independent/legacy/crafted-mail.json",
+ "focusId": "hinge_mail",
+ "focusName": "千户甲",
+ "slug": "before-crafted-hinge_mail-phone",
+ "raw": "2b4d20b6a2d11b7d9d5818c3883a83c4c61f6d692a268c5cd54faed230a0d622",
+ "origin": "http://127.0.0.1:8100",
+ "expected": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+ "served": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+ "checks": [],
+ "errors": [],
+ "external": [],
+ "net": [],
+ "images": [
+  {
+   "label": "inventory-entry",
+   "file": "before-crafted-hinge_mail-phone--inventory-entry.jpg",
+   "sha": "07768a51c225c25394979821fad936f05b7c7e63bbfc8d9208e5a15bc4510e06",
+   "frameOrElement": {
+    "view": [
+     390,
+     844
+    ],
+    "doc": [
+     390,
+     844
+    ],
+    "modal": [
+     0,
+     61,
+     390,
+     783
+    ],
+    "panel": [
+     0,
+     0,
+     390,
+     844
+    ],
+    "scroll": [
+     0,
+     3195,
+     390,
+     783
+    ]
+   }
+  },
+  {
+   "label": "separate-relic-workshop",
+   "file": "before-crafted-hinge_mail-phone--separate-relic-workshop.jpg",
+   "sha": "5db94dd1fae0ab4c1094428e0e87d1e80bbb47910f8d2b4816dd4008ed8cbc93",
+   "frameOrElement": {
+    "panel": "gear",
+    "old": {
+     "storyEq": 10,
+     "relicLink": false,
+     "oldItemButtons": [
+      [
+       "pilgrim_sword",
+       ""
+      ],
+      [
+       "pilgrim_staff",
+       ""
+      ],
+      [
+       "pilgrim_coat",
+       ""
+      ],
+      [
+       "camp_clasp",
+       ""
+      ],
+      [
+       "lamp_wick",
+       ""
+      ],
+      [
+       "tongue_wrap",
+       ""
+      ],
+      [
+       "witness_clasp",
+       ""
+      ],
+      [
+       "ebb_mesh",
+       ""
+      ],
+      [
+       "salt_scarf",
+       ""
+      ],
+      [
+       "hinge_mail",
+       ""
+      ]
+     ],
+     "relicStrip": 5
+    },
+    "layout": {
+     "view": [
+      390,
+      844
+     ],
+     "doc": [
+      390,
+      844
+     ],
+     "modal": [
+      0,
+      61,
+      390,
+      499.59
+     ],
+     "panel": [
+      0,
+      0,
+      390,
+      844
+     ],
+     "scroll": [
+      0,
+      500,
+      390,
+      500
+     ]
+    }
+   }
+  }
+ ],
+ "entry": {
+  "f": null,
+  "sets": {},
+  "settings": {
+   "reducedShake": false,
+   "reducedFlash": true,
+   "effects": true,
+   "muted": false
+  },
+  "stage": [
+   0,
+   211,
+   390,
+   405.11
+  ],
+  "canvas": [
+   -109.13,
+   211,
+   720.19,
+   405.11
+  ]
+ },
+ "renderer": {
+  "phaser": "4.2.1",
+  "type": 2,
+  "webgl": true,
+  "maxTextureSize": 8192,
+  "maxTextures": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "property": {
+  "pre": {
+   "items": [],
+   "coins": 11741,
+   "inventory": {
+    "pilgrim_sword": 1,
+    "pilgrim_staff": 1,
+    "pilgrim_coat": 1,
+    "soot_token": 7,
+    "camp_clasp": 1,
+    "rootseal": 1,
+    "ember_vial": 3,
+    "lamp_wick": 1,
+    "forge_shard": 1,
+    "bell_chip": 6,
+    "tongue_wrap": 1,
+    "bellseal": 1,
+    "witness_clasp": 1,
+    "salt_bead": 7,
+    "ebb_mesh": 1,
+    "tideseal": 1,
+    "salt_scarf": 1,
+    "bone_pin": 6,
+    "hinge_mail": 1
+   },
+   "forge": {
+    "weapon": 3,
+    "armor": 2,
+    "flask": 0
+   }
+  },
+  "oldItemCount": 0,
+  "existingFieldsRetained": true,
+  "existingSlotsRetained": true
+ },
+ "opening": {
+  "panel": "inventory",
+  "unified": false,
+  "visible": false,
+  "layout": {
+   "view": [
+    390,
+    844
+   ],
+   "doc": [
+    390,
+    844
+   ],
+   "modal": [
+    0,
+    61,
+    390,
+    783
+   ],
+   "panel": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "scroll": [
+    0,
+    3195,
+    390,
+    783
+   ]
+  },
+  "slots": [],
+  "sources": [],
+  "rows": [],
+  "details": null,
+  "old": {
+   "storyEq": 10,
+   "relicLink": true,
+   "oldItemButtons": [
+    [
+     "pilgrim_sword",
+     "另一职业"
+    ],
+    [
+     "pilgrim_staff",
+     "已装备"
+    ],
+    [
+     "pilgrim_coat",
+     "装备"
+    ],
+    [
+     "camp_clasp",
+     "装备"
+    ],
+    [
+     "lamp_wick",
+     "装备"
+    ],
+    [
+     "tongue_wrap",
+     "装备"
+    ],
+    [
+     "witness_clasp",
+     "装备"
+    ],
+    [
+     "ebb_mesh",
+     "装备"
+    ],
+    [
+     "salt_scarf",
+     "装备"
+    ],
+    [
+     "hinge_mail",
+     "已装备"
+    ]
+   ],
+   "relicStrip": 0
+  },
+  "actor": {
+   "classId": "mage",
+   "role": "mage",
+   "hp": 626,
+   "forge": {
+    "weapon": 3,
+    "armor": 2,
+    "flask": 0
+   },
+   "rawCurrency": 11741
+  },
+  "inventory": {
+   "pilgrim_sword": 1,
+   "pilgrim_staff": 1,
+   "pilgrim_coat": 1,
+   "soot_token": 7,
+   "camp_clasp": 1,
+   "rootseal": 1,
+   "ember_vial": 3,
+   "lamp_wick": 1,
+   "forge_shard": 1,
+   "bell_chip": 6,
+   "tongue_wrap": 1,
+   "bellseal": 1,
+   "witness_clasp": 1,
+   "salt_bead": 7,
+   "ebb_mesh": 1,
+   "tideseal": 1,
+   "salt_scarf": 1,
+   "bone_pin": 6,
+   "hinge_mail": 1
+  },
+  "books": {
+   "swordsman": {
+    "points": 27,
+    "skills": {
+     "cinder_slash": 1,
+     "sky_break": 1,
+     "ashen_step": 1,
+     "reed_wave": 1
+    },
+    "equipped": [
+     "cinder_slash",
+     "sky_break",
+     "ashen_step",
+     "reed_wave",
+     null
+    ],
+    "weapon": "pilgrim_sword",
+    "builds": [
+     null,
+     null,
+     null
+    ]
+   },
+   "mage": {
+    "points": 25,
+    "skills": {
+     "cinder_bolt": 1,
+     "rime_bolt": 1,
+     "spark_chain": 1,
+     "rime_step": 1,
+     "kiln_fan": 1,
+     "storm_lance": 1
+    },
+    "equipped": [
+     "cinder_bolt",
+     "rime_bolt",
+     "spark_chain",
+     "rime_step",
+     null
+    ],
+    "weapon": "pilgrim_staff",
+    "builds": [
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "equipment": {
+   "armor": "hinge_mail",
+   "charm": null
+  },
+  "gear": {
+   "items": []
+  },
+  "panelText": "行囊与装备\n×\n星契法师\n誓阶 14\n烬魂 11,741\n地窟遗物 · 0 件\n→\n一键卖杂物\n已装备\n武器\n守火短杖\n护甲\n千户甲\n护符\n未佩戴\n攻击\n86\n减伤\n14.0%\n生命上限\n626\n气力上限\n136\n星辉上限\n126\n\n武器分职业，护甲、护符和烬魂共用。换装不补生命、气力或星辉。\n\n成就称号（2/6）\n不佩戴称号\n灯火初燃\n七窗守望\n破环执剑（未解锁：击败全部 6 位执誓者）\n无尽行者（未解锁：无尽地窟抵达第 10 波）\n神话匠师（未解锁：拥有任意 +7 以上遗",
+  "nearby": []
+ },
+ "oldRelic": {
+  "panel": "gear",
+  "old": {
+   "storyEq": 10,
+   "relicLink": false,
+   "oldItemButtons": [
+    [
+     "pilgrim_sword",
+     ""
+    ],
+    [
+     "pilgrim_staff",
+     ""
+    ],
+    [
+     "pilgrim_coat",
+     ""
+    ],
+    [
+     "camp_clasp",
+     ""
+    ],
+    [
+     "lamp_wick",
+     ""
+    ],
+    [
+     "tongue_wrap",
+     ""
+    ],
+    [
+     "witness_clasp",
+     ""
+    ],
+    [
+     "ebb_mesh",
+     ""
+    ],
+    [
+     "salt_scarf",
+     ""
+    ],
+    [
+     "hinge_mail",
+     ""
+    ]
+   ],
+   "relicStrip": 5
+  },
+  "layout": {
+   "view": [
+    390,
+    844
+   ],
+   "doc": [
+    390,
+    844
+   ],
+   "modal": [
+    0,
+    61,
+    390,
+    499.59
+   ],
+   "panel": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "scroll": [
+    0,
+    500,
+    390,
+    500
+   ]
+  }
+ }
+}

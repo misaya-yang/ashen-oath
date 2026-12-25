@@ -1,0 +1,96 @@
+[
+  {
+    "hero": "swordsman",
+    "source": "0b2814e0d17a91984eff614cf8bd7bcff6446fbff7bd48088a8834f7afde8780",
+    "route": "belltower/market",
+    "newAbility": "ember_hook",
+    "destination": "P",
+    "discoveryAndSlotPreviewWrote": 0,
+    "confirmWrote": 1,
+    "coldEquip": [
+      "cinder_slash",
+      "sky_break",
+      null,
+      "ember_hook",
+      null
+    ],
+    "P": {
+      "starts": [
+        [
+          46,
+          "ember_hook"
+        ]
+      ],
+      "traits": [
+        [
+          53,
+          "ember_hook",
+          "mark",
+          null
+        ],
+        [
+          53,
+          "ember_hook",
+          "pulse",
+          null
+        ]
+      ],
+      "damage": []
+    },
+    "O": {
+      "starts": [],
+      "traits": [],
+      "damage": [
+        [
+          83,
+          "bellpilgrim-1",
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "hero": "mage",
+    "source": "c245c49237c547e669d79d8c6d6addffbc69ecb6cf8992606ff19fd5ad96061d",
+    "route": "belltower/market",
+    "newAbility": "ice_mirror",
+    "destination": "P",
+    "discoveryAndSlotPreviewWrote": 0,
+    "confirmWrote": 1,
+    "coldEquip": [
+      "cinder_bolt",
+      "rime_bolt",
+      null,
+      "ice_mirror",
+      null
+    ],
+    "P": {
+      "starts": [
+        [
+          105,
+          "ice_mirror"
+        ]
+      ],
+      "traits": [
+        [
+          112,
+          "ward",
+          "ward-absorb",
+          "market/mob0"
+        ]
+      ],
+      "damage": []
+    },
+    "O": {
+      "starts": [],
+      "traits": [],
+      "damage": [
+        [
+          112,
+          "bellpilgrim-1",
+          18
+        ]
+      ]
+    }
+  }
+]

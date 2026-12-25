@@ -1,0 +1,682 @@
+{
+  "method": "raw PCM decoded 48kHz; independent K-weighting (self-tested against EBU R128), 4\u00d7 intersample peak; equal-duration mono downmix power is diagnostic, not a loudspeaker test; separate nonlinear renders not summed or subtracted",
+  "bandBoundsHz": [
+    25,
+    90,
+    250,
+    1000,
+    4000,
+    10000,
+    22000
+  ],
+  "route": {
+    "ticks": 3600,
+    "sameGameplayFrameByFrame": true,
+    "samePhysicalKeyEdges": true,
+    "coldSaveSHA256": "72d9d2a38ec7ba9026c3cd3a532e6519981189a732fa6876a91d53f9bf6dd4ec",
+    "phaseAtFrame": 1117,
+    "oneShotAtFrame": 1138,
+    "peakCombo": 127,
+    "playerHits": 127,
+    "densestHalfSecond": {
+      "second": 34.5,
+      "hits": 3
+    },
+    "baselineReplaySHA": "972a27da7255ff6a9cb6b2f4f156dd59ba72f53ef7fb69d655fe750dd614a67f",
+    "candidateReplaySHA": "972a27da7255ff6a9cb6b2f4f156dd59ba72f53ef7fb69d655fe750dd614a67f"
+  },
+  "audio": {
+    "baseline": {
+      "file": "baseline-mix.wav",
+      "sha256": "29316c715abb37122c567b306fb419a5784a75f88ed2bd90c4c02fce15be6851",
+      "codec": "pcm_f32le",
+      "sourceRate": "48000",
+      "lrCorrelation": 0.971,
+      "stereoToMonoPowerDeltaDb": -0.065,
+      "100msRMSdbFSPercentiles05_50_95": [
+        -62.23,
+        -37.65,
+        -26.68
+      ],
+      "silent100msAtMinus70": 11,
+      "windows": {
+        "actualPlayAll": {
+          "fromToSec": [
+            0,
+            60
+          ],
+          "rmsDBFS": -32.521,
+          "shortIntegratedLUFS": -29.98,
+          "truePeak4xDBTP": -5.522,
+          "bandPowerPercent": [
+            16.1,
+            33.22,
+            26.11,
+            17.97,
+            2.18,
+            0.78
+          ]
+        },
+        "priorToPhaseEntry": {
+          "fromToSec": [
+            17.616667,
+            18.616667
+          ],
+          "rmsDBFS": -33.678,
+          "shortIntegratedLUFS": -30.361,
+          "truePeak4xDBTP": -16.35,
+          "bandPowerPercent": [
+            13.47,
+            21.55,
+            48.14,
+            13.33,
+            1.1,
+            0.2
+          ]
+        },
+        "aroundRoar": {
+          "fromToSec": [
+            18.866667,
+            19.466667
+          ],
+          "rmsDBFS": -32.872,
+          "shortIntegratedLUFS": -31.446,
+          "truePeak4xDBTP": -17.941,
+          "bandPowerPercent": [
+            29.57,
+            62.12,
+            7.33,
+            0.21,
+            0.04,
+            0.01
+          ]
+        },
+        "immediatelyAfterScoreReturn": {
+          "fromToSec": [
+            20.116667,
+            22.116667
+          ],
+          "rmsDBFS": -34.79,
+          "shortIntegratedLUFS": -32.149,
+          "truePeak4xDBTP": -16.822,
+          "bandPowerPercent": [
+            18.36,
+            22.49,
+            33.16,
+            20.36,
+            2.13,
+            0.79
+          ]
+        },
+        "densestHalfSecond": {
+          "fromToSec": [
+            34.5,
+            35.0
+          ],
+          "rmsDBFS": -36.668,
+          "shortIntegratedLUFS": -32.242,
+          "truePeak4xDBTP": -18.622,
+          "bandPowerPercent": [
+            4.29,
+            5.6,
+            18.6,
+            70.26,
+            0.14,
+            0.03
+          ]
+        },
+        "finalSecond": {
+          "fromToSec": [
+            59,
+            60
+          ],
+          "rmsDBFS": -26.732,
+          "shortIntegratedLUFS": -24.237,
+          "truePeak4xDBTP": -7.606,
+          "bandPowerPercent": [
+            1.5,
+            69.31,
+            6.37,
+            17.91,
+            3.54,
+            1.26
+          ]
+        }
+      },
+      "isolatedPlayerHitContrast": {
+        "criterion": "unique physical player hit separated from previous and next by 0.2 s, independent of amplitude",
+        "beforeMs": [
+          -100,
+          -10
+        ],
+        "afterMs": [
+          0,
+          80
+        ],
+        "measure": "maximum 10ms stereo RMS after minus 90ms pre-event RMS, in dB: includes music, enemy attacks & other co-occurring native sounds",
+        "events": 83,
+        "medianAndIqrDb": [
+          7.514,
+          13.649,
+          21.857
+        ],
+        "above3dB": 75,
+        "examplesFirstSix": [
+          [
+            41,
+            27.218
+          ],
+          [
+            65,
+            15.901
+          ],
+          [
+            97,
+            49.932
+          ],
+          [
+            156,
+            20.718
+          ],
+          [
+            199,
+            5.589
+          ],
+          [
+            227,
+            14.431
+          ]
+        ]
+      }
+    },
+    "mix": {
+      "file": "candidate-mix.wav",
+      "sha256": "292cfeffc2abe54afa749f11879ce28bf7abf863c5ca4534c6e26119608d8822",
+      "codec": "pcm_f32le",
+      "sourceRate": "48000",
+      "lrCorrelation": 0.792,
+      "stereoToMonoPowerDeltaDb": -0.482,
+      "100msRMSdbFSPercentiles05_50_95": [
+        -20.23,
+        -16.05,
+        -13.37
+      ],
+      "silent100msAtMinus70": 0,
+      "windows": {
+        "actualPlayAll": {
+          "fromToSec": [
+            0,
+            60
+          ],
+          "rmsDBFS": -15.884,
+          "shortIntegratedLUFS": -14.346,
+          "truePeak4xDBTP": -3.365,
+          "bandPowerPercent": [
+            36.12,
+            33.48,
+            22.99,
+            6.33,
+            0.24,
+            0.03
+          ]
+        },
+        "priorToPhaseEntry": {
+          "fromToSec": [
+            17.616667,
+            18.616667
+          ],
+          "rmsDBFS": -16.132,
+          "shortIntegratedLUFS": -14.355,
+          "truePeak4xDBTP": -5.404,
+          "bandPowerPercent": [
+            30.34,
+            40.03,
+            23.75,
+            5.5,
+            0.12,
+            0.0
+          ]
+        },
+        "aroundRoar": {
+          "fromToSec": [
+            18.866667,
+            19.466667
+          ],
+          "rmsDBFS": -18.584,
+          "shortIntegratedLUFS": -16.609,
+          "truePeak4xDBTP": -6.277,
+          "bandPowerPercent": [
+            21.94,
+            26.01,
+            42.58,
+            9.12,
+            0.02,
+            0.0
+          ]
+        },
+        "immediatelyAfterScoreReturn": {
+          "fromToSec": [
+            20.116667,
+            22.116667
+          ],
+          "rmsDBFS": -15.564,
+          "shortIntegratedLUFS": -14.35,
+          "truePeak4xDBTP": -4.054,
+          "bandPowerPercent": [
+            43.76,
+            31.16,
+            19.06,
+            5.05,
+            0.15,
+            0.01
+          ]
+        },
+        "densestHalfSecond": {
+          "fromToSec": [
+            34.5,
+            35.0
+          ],
+          "rmsDBFS": -14.23,
+          "shortIntegratedLUFS": -12.339,
+          "truePeak4xDBTP": -3.611,
+          "bandPowerPercent": [
+            35.25,
+            31.01,
+            26.41,
+            6.59,
+            0.18,
+            0.0
+          ]
+        },
+        "finalSecond": {
+          "fromToSec": [
+            59,
+            60
+          ],
+          "rmsDBFS": -17.473,
+          "shortIntegratedLUFS": -16.058,
+          "truePeak4xDBTP": -5.631,
+          "bandPowerPercent": [
+            36.89,
+            35.96,
+            15.38,
+            10.03,
+            0.62,
+            0.17
+          ]
+        }
+      },
+      "isolatedPlayerHitContrast": {
+        "criterion": "unique physical player hit separated from previous and next by 0.2 s, independent of amplitude",
+        "beforeMs": [
+          -100,
+          -10
+        ],
+        "afterMs": [
+          0,
+          80
+        ],
+        "measure": "maximum 10ms stereo RMS after minus 90ms pre-event RMS, in dB: includes music, enemy attacks & other co-occurring native sounds",
+        "events": 83,
+        "medianAndIqrDb": [
+          1.576,
+          2.638,
+          3.945
+        ],
+        "above3dB": 34,
+        "examplesFirstSix": [
+          [
+            41,
+            9.315
+          ],
+          [
+            65,
+            6.885
+          ],
+          [
+            97,
+            1.54
+          ],
+          [
+            156,
+            2.768
+          ],
+          [
+            199,
+            5.634
+          ],
+          [
+            227,
+            1.971
+          ]
+        ]
+      }
+    },
+    "music": {
+      "file": "candidate-music.wav",
+      "sha256": "200baaa169464baa0b88c755dfdf5cf3d4bfdcbcc5f140b042de81bd7af5f14a",
+      "codec": "pcm_f32le",
+      "sourceRate": "48000",
+      "lrCorrelation": 0.78,
+      "stereoToMonoPowerDeltaDb": -0.513,
+      "100msRMSdbFSPercentiles05_50_95": [
+        -20.04,
+        -15.9,
+        -13.21
+      ],
+      "silent100msAtMinus70": 0,
+      "windows": {
+        "actualPlayAll": {
+          "fromToSec": [
+            0,
+            60
+          ],
+          "rmsDBFS": -15.693,
+          "shortIntegratedLUFS": -14.293,
+          "truePeak4xDBTP": -3.329,
+          "bandPowerPercent": [
+            38.98,
+            32.13,
+            22.69,
+            5.41,
+            0.1,
+            0.0
+          ]
+        },
+        "priorToPhaseEntry": {
+          "fromToSec": [
+            17.616667,
+            18.616667
+          ],
+          "rmsDBFS": -15.944,
+          "shortIntegratedLUFS": -14.035,
+          "truePeak4xDBTP": -4.582,
+          "bandPowerPercent": [
+            32.89,
+            36.64,
+            25.05,
+            5.13,
+            0.04,
+            0.0
+          ]
+        },
+        "aroundRoar": {
+          "fromToSec": [
+            18.866667,
+            19.466667
+          ],
+          "rmsDBFS": -18.112,
+          "shortIntegratedLUFS": -15.946,
+          "truePeak4xDBTP": -6.456,
+          "bandPowerPercent": [
+            30.53,
+            11.94,
+            44.82,
+            12.37,
+            0.02,
+            0.0
+          ]
+        },
+        "immediatelyAfterScoreReturn": {
+          "fromToSec": [
+            20.116667,
+            22.116667
+          ],
+          "rmsDBFS": -15.55,
+          "shortIntegratedLUFS": -14.374,
+          "truePeak4xDBTP": -4.025,
+          "bandPowerPercent": [
+            46.31,
+            29.67,
+            18.24,
+            4.79,
+            0.11,
+            0.0
+          ]
+        },
+        "densestHalfSecond": {
+          "fromToSec": [
+            34.5,
+            35.0
+          ],
+          "rmsDBFS": -14.223,
+          "shortIntegratedLUFS": -12.362,
+          "truePeak4xDBTP": -3.647,
+          "bandPowerPercent": [
+            36.47,
+            31.0,
+            25.39,
+            6.4,
+            0.18,
+            0.0
+          ]
+        },
+        "finalSecond": {
+          "fromToSec": [
+            59,
+            60
+          ],
+          "rmsDBFS": -17.056,
+          "shortIntegratedLUFS": -16.038,
+          "truePeak4xDBTP": -5.219,
+          "bandPowerPercent": [
+            42.24,
+            40.67,
+            11.45,
+            4.56,
+            0.12,
+            0.01
+          ]
+        }
+      },
+      "isolatedPlayerHitContrast": {
+        "criterion": "unique physical player hit separated from previous and next by 0.2 s, independent of amplitude",
+        "beforeMs": [
+          -100,
+          -10
+        ],
+        "afterMs": [
+          0,
+          80
+        ],
+        "measure": "maximum 10ms stereo RMS after minus 90ms pre-event RMS, in dB: includes music, enemy attacks & other co-occurring native sounds",
+        "events": 83,
+        "medianAndIqrDb": [
+          0.649,
+          1.341,
+          3.112
+        ],
+        "above3dB": 21,
+        "examplesFirstSix": [
+          [
+            41,
+            4.527
+          ],
+          [
+            65,
+            3.612
+          ],
+          [
+            97,
+            1.6
+          ],
+          [
+            156,
+            0.682
+          ],
+          [
+            199,
+            5.436
+          ],
+          [
+            227,
+            1.737
+          ]
+        ]
+      }
+    },
+    "sfx": {
+      "file": "candidate-sfx.wav",
+      "sha256": "fcbdd8f81115c1cd0545b51763ba792ea6f0116db54075a5e328b6cba741eb09",
+      "codec": "pcm_f32le",
+      "sourceRate": "48000",
+      "lrCorrelation": 0.882,
+      "stereoToMonoPowerDeltaDb": -0.273,
+      "100msRMSdbFSPercentiles05_50_95": [
+        -96.31,
+        -30.66,
+        -19.35
+      ],
+      "silent100msAtMinus70": 47,
+      "windows": {
+        "actualPlayAll": {
+          "fromToSec": [
+            0,
+            60
+          ],
+          "rmsDBFS": -25.316,
+          "shortIntegratedLUFS": -22.604,
+          "truePeak4xDBTP": -5.4,
+          "bandPowerPercent": [
+            8.91,
+            49.13,
+            23.71,
+            14.19,
+            1.57,
+            0.27
+          ]
+        },
+        "priorToPhaseEntry": {
+          "fromToSec": [
+            17.616667,
+            18.616667
+          ],
+          "rmsDBFS": -24.039,
+          "shortIntegratedLUFS": -21.601,
+          "truePeak4xDBTP": -8.445,
+          "bandPowerPercent": [
+            8.79,
+            62.63,
+            21.56,
+            6.17,
+            0.66,
+            0.03
+          ]
+        },
+        "aroundRoar": {
+          "fromToSec": [
+            18.866667,
+            19.466667
+          ],
+          "rmsDBFS": -24.28,
+          "shortIntegratedLUFS": -21.57,
+          "truePeak4xDBTP": -10.409,
+          "bandPowerPercent": [
+            3.56,
+            71.8,
+            24.42,
+            0.06,
+            0.01,
+            0.0
+          ]
+        },
+        "immediatelyAfterScoreReturn": {
+          "fromToSec": [
+            20.116667,
+            22.116667
+          ],
+          "rmsDBFS": -25.613,
+          "shortIntegratedLUFS": -22.79,
+          "truePeak4xDBTP": -8.735,
+          "bandPowerPercent": [
+            15.77,
+            56.81,
+            20.4,
+            6.12,
+            0.53,
+            0.1
+          ]
+        },
+        "densestHalfSecond": {
+          "fromToSec": [
+            34.5,
+            35.0
+          ],
+          "rmsDBFS": -27.34,
+          "shortIntegratedLUFS": -24.414,
+          "truePeak4xDBTP": -8.601,
+          "bandPowerPercent": [
+            15.74,
+            42.25,
+            32.66,
+            9.01,
+            0.18,
+            0.0
+          ]
+        },
+        "finalSecond": {
+          "fromToSec": [
+            59,
+            60
+          ],
+          "rmsDBFS": -23.968,
+          "shortIntegratedLUFS": -21.23,
+          "truePeak4xDBTP": -7.673,
+          "bandPowerPercent": [
+            5.27,
+            46.06,
+            19.96,
+            25.25,
+            2.58,
+            0.81
+          ]
+        }
+      },
+      "isolatedPlayerHitContrast": {
+        "criterion": "unique physical player hit separated from previous and next by 0.2 s, independent of amplitude",
+        "beforeMs": [
+          -100,
+          -10
+        ],
+        "afterMs": [
+          0,
+          80
+        ],
+        "measure": "maximum 10ms stereo RMS after minus 90ms pre-event RMS, in dB: includes music, enemy attacks & other co-occurring native sounds",
+        "events": 83,
+        "medianAndIqrDb": [
+          16.517,
+          25.958,
+          34.089
+        ],
+        "above3dB": 80,
+        "examplesFirstSix": [
+          [
+            41,
+            33.126
+          ],
+          [
+            65,
+            16.977
+          ],
+          [
+            97,
+            30.264
+          ],
+          [
+            156,
+            20.565
+          ],
+          [
+            199,
+            17.658
+          ],
+          [
+            227,
+            48.066
+          ]
+        ]
+      }
+    }
+  }
+}

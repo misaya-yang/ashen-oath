@@ -1,0 +1,13 @@
+{
+ "rosterRooms": 602,
+ "version": "after",
+ "test": "Controlled production CombatSystem, 60 Hz; catalogue branches isolated from actual factory without changing attack clocks or damage. Inputs are reproducible. An isolated beat is not a natural graph branch or a browser image.",
+ "session": "full attack graph and per-sub-beat public actor/action/zone/projectile origins and hurt receipt",
+ "definitions": 227,
+ "beats": 1551,
+ "withReleaseAndRecovery": 1548,
+ "conditionalStart": 99,
+ "authoredSelfDetonations": 3,
+ "completed": 1551,
+ "exceptions": []
+}

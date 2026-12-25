@@ -1,0 +1,32 @@
+canonical script SHA256: a974517708509d56991c5cdf5a216b1c709a63b1bcdbd5f6ac930913f5e5401c
+mode: baseline
+Lv.25 | Rank 1 U/I/O/P + J | 20s wall clock | 4.5s opening | 无王者·埃瑟 Lv.16 HP 5650
+swordsman      690.9 DPS -8.1% | 3057 (54.1%)
+mage           828.8 DPS 10.2% | 2921 (51.7%)
+paladin        772.1 DPS 2.6% | 3010 (53.3%)
+assassin       746.8 DPS -0.7% | 3176 (56.2%)
+guardian       652.8 DPS -13.2% | 3031 (53.6%)
+priest         737.3 DPS -2.0% | 2618 (46.3%)
+elementalist   836.4 DPS 11.2% | 2969 (52.5%)
+Live campaign boss AI | standard HP 59924 | seed 19 | same rotation with lane tracking | 120s cap
+swordsman      80.28s | dealt 59924 | received 674 | 335 hits | win
+mage           79.28s | dealt 59924 | received 862 | 421 hits | win
+paladin        85.92s | dealt 59924 | received 1012 | 342 hits | win
+assassin       82.50s | dealt 59924 | received 926 | 340 hits | win
+guardian       73.07s | dealt 59924 | received 262 | 195 hits | win
+priest         71.62s | dealt 59924 | received 703 | 307 hits | win
+elementalist   80.78s | dealt 59924 | received 660 | 559 hits | win
+ORIGINAL-THRESHOLD DPS spread > 12% false
+ORIGINAL-THRESHOLD Opening damage > 55% false
+Equipped | +8 / +6 forge, five +4 epic Gale | 5 seeds | live HP 59924 | historic 4.5s burst HP 10023; median live time & damage taken (all attempts)
+swordsman     1197.8 DPS -5.6% | 5210 (52.0%) | 50.80s | received 420 | wins 5/5
+mage          1412.0 DPS 11.3% | 5036 (50.2%) | 48.65s | received 402 | wins 5/5
+paladin       1269.2 DPS 0.0% | 5434 (54.2%) | 49.50s | received 414 | wins 5/5
+assassin      1255.6 DPS -1.1% | 5322 (53.1%) | 48.73s | received 389 | wins 5/5
+guardian      1120.4 DPS -11.7% | 5251 (52.4%) | 46.23s | received 179 | wins 5/5
+priest        1212.8 DPS -4.4% | 4389 (43.8%) | 47.07s | received 323 | wins 5/5
+elementalist  1414.9 DPS 11.5% | 5175 (51.6%) | 47.05s | received 304 | wins 5/5
+ORIGINAL-THRESHOLD Equipped DPS spread > 12% true
+ORIGINAL-THRESHOLD Equipped opening damage > 55% true
+
+process exit: 0

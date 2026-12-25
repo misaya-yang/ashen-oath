@@ -1,0 +1,315 @@
+{
+  "before": "before-vault-crowd.png",
+  "after": "after-vault-crowd.png",
+  "range": "Yprime Rec.709 encoded RGB 0..255, not linear luminance",
+  "regions": {
+    "far-left": {
+      "box": [
+        147,
+        133,
+        302,
+        202
+      ],
+      "translation": [
+        0,
+        0
+      ],
+      "r": 0.9998,
+      "comparable": true,
+      "before": {
+        "p05": 36.104,
+        "p50": 58.921,
+        "p95": 102.445,
+        "p99": 116.652,
+        "p99.5": 121.215,
+        "max": 137.146,
+        "p95-p05": 66.341,
+        "mean_abs_highpass": 3.348,
+        "relative_highpass": 0.053
+      },
+      "after": {
+        "p05": 31.965,
+        "p50": 50.269,
+        "p95": 84.832,
+        "p99": 96.22,
+        "p99.5": 99.599,
+        "max": 112.077,
+        "p95-p05": 52.868,
+        "mean_abs_highpass": 2.657,
+        "relative_highpass": 0.05
+      },
+      "p99_drop_pct": 17.52,
+      "relative_hf_change_pct": -5.66,
+      "matched_highlight_px": {
+        "baseline_Yprime_min": 140,
+        "minimum_samples": 32,
+        "samples": 0,
+        "median_drop_pct": null
+      }
+    },
+    "far-center": {
+      "box": [
+        512,
+        90,
+        806,
+        172
+      ],
+      "translation": [
+        0,
+        0
+      ],
+      "r": 0.9997,
+      "comparable": true,
+      "before": {
+        "p05": 38.193,
+        "p50": 58.197,
+        "p95": 96.931,
+        "p99": 118.6,
+        "p99.5": 129.09,
+        "max": 145.66,
+        "p95-p05": 58.738,
+        "mean_abs_highpass": 2.848,
+        "relative_highpass": 0.047
+      },
+      "after": {
+        "p05": 34.114,
+        "p50": 49.848,
+        "p95": 80.648,
+        "p99": 97.93,
+        "p99.5": 106.361,
+        "max": 119.732,
+        "p95-p05": 46.534,
+        "mean_abs_highpass": 2.257,
+        "relative_highpass": 0.044
+      },
+      "p99_drop_pct": 17.43,
+      "relative_hf_change_pct": -6.38,
+      "matched_highlight_px": {
+        "baseline_Yprime_min": 140,
+        "minimum_samples": 32,
+        "samples": 23,
+        "median_drop_pct": null
+      }
+    },
+    "far-right": {
+      "box": [
+        940,
+        155,
+        1109,
+        220
+      ],
+      "translation": [
+        0,
+        0
+      ],
+      "r": 0.9985,
+      "comparable": true,
+      "before": {
+        "p05": 44.477,
+        "p50": 68.075,
+        "p95": 96.954,
+        "p99": 114.895,
+        "p99.5": 123.45,
+        "max": 140.903,
+        "p95-p05": 52.477,
+        "mean_abs_highpass": 2.428,
+        "relative_highpass": 0.035
+      },
+      "after": {
+        "p05": 38.761,
+        "p50": 57.777,
+        "p95": 80.86,
+        "p99": 95.302,
+        "p99.5": 102.197,
+        "max": 116.11,
+        "p95-p05": 42.099,
+        "mean_abs_highpass": 1.937,
+        "relative_highpass": 0.033
+      },
+      "p99_drop_pct": 17.05,
+      "relative_hf_change_pct": -5.71,
+      "matched_highlight_px": {
+        "baseline_Yprime_min": 140,
+        "minimum_samples": 32,
+        "samples": 3,
+        "median_drop_pct": null
+      }
+    },
+    "far-wide": {
+      "box": [
+        332,
+        77,
+        896,
+        233
+      ],
+      "translation": [
+        0,
+        0
+      ],
+      "r": 0.9998,
+      "comparable": true,
+      "before": {
+        "p05": 35.177,
+        "p50": 58.993,
+        "p95": 100.528,
+        "p99": 124.746,
+        "p99.5": 131.797,
+        "max": 145.66,
+        "p95-p05": 65.351,
+        "mean_abs_highpass": 3.247,
+        "relative_highpass": 0.052
+      },
+      "after": {
+        "p05": 31.463,
+        "p50": 50.517,
+        "p95": 83.719,
+        "p99": 103.071,
+        "p99.5": 108.622,
+        "max": 119.732,
+        "p95-p05": 52.256,
+        "mean_abs_highpass": 2.576,
+        "relative_highpass": 0.049
+      },
+      "p99_drop_pct": 17.38,
+      "relative_hf_change_pct": -5.77,
+      "matched_highlight_px": {
+        "baseline_Yprime_min": 140,
+        "minimum_samples": 32,
+        "samples": 96,
+        "median_drop_pct": 17.84
+      }
+    },
+    "floor-left": {
+      "box": [
+        70,
+        530,
+        189,
+        588
+      ],
+      "translation": [
+        0,
+        0
+      ],
+      "r": 0.9656,
+      "comparable": true,
+      "before": {
+        "p05": 30.651,
+        "p50": 36.651,
+        "p95": 48.791,
+        "p99": 53.366,
+        "p99.5": 54.651,
+        "max": 63.579,
+        "p95-p05": 18.14,
+        "mean_abs_highpass": 1.098,
+        "relative_highpass": 0.029
+      },
+      "after": {
+        "p05": 29.651,
+        "p50": 34.651,
+        "p95": 44.438,
+        "p99": 47.507,
+        "p99.5": 48.438,
+        "max": 53.579,
+        "p95-p05": 14.787,
+        "mean_abs_highpass": 0.577,
+        "relative_highpass": 0.016
+      },
+      "p99_drop_pct": 10.98,
+      "relative_hf_change_pct": -44.83,
+      "matched_highlight_px": {
+        "baseline_Yprime_min": 140,
+        "minimum_samples": 32,
+        "samples": 0,
+        "median_drop_pct": null
+      }
+    },
+    "floor-center": {
+      "box": [
+        563,
+        546,
+        723,
+        595
+      ],
+      "translation": [
+        0,
+        0
+      ],
+      "r": 0.9537,
+      "comparable": true,
+      "before": {
+        "p05": 31.579,
+        "p50": 40.298,
+        "p95": 51.226,
+        "p99": 55.298,
+        "p99.5": 57.226,
+        "max": 64.298,
+        "p95-p05": 19.647,
+        "mean_abs_highpass": 1.31,
+        "relative_highpass": 0.032
+      },
+      "after": {
+        "p05": 30.366,
+        "p50": 38.871,
+        "p95": 47.017,
+        "p99": 49.298,
+        "p99.5": 50.356,
+        "max": 54.298,
+        "p95-p05": 16.65,
+        "mean_abs_highpass": 0.542,
+        "relative_highpass": 0.014
+      },
+      "p99_drop_pct": 10.85,
+      "relative_hf_change_pct": -56.25,
+      "matched_highlight_px": {
+        "baseline_Yprime_min": 140,
+        "minimum_samples": 32,
+        "samples": 0,
+        "median_drop_pct": null
+      }
+    },
+    "floor-right": {
+      "box": [
+        972,
+        541,
+        1131,
+        588
+      ],
+      "translation": [
+        0,
+        0
+      ],
+      "r": 0.9726,
+      "comparable": true,
+      "before": {
+        "p05": 23.148,
+        "p50": 39.294,
+        "p95": 50.366,
+        "p99": 54.719,
+        "p99.5": 57.647,
+        "max": 84.971,
+        "p95-p05": 27.218,
+        "mean_abs_highpass": 1.413,
+        "relative_highpass": 0.036
+      },
+      "after": {
+        "p05": 21.936,
+        "p50": 37.081,
+        "p95": 45.606,
+        "p99": 49.791,
+        "p99.5": 51.579,
+        "max": 84.971,
+        "p95-p05": 23.67,
+        "mean_abs_highpass": 0.766,
+        "relative_highpass": 0.021
+      },
+      "p99_drop_pct": 9.01,
+      "relative_hf_change_pct": -41.67,
+      "matched_highlight_px": {
+        "baseline_Yprime_min": 140,
+        "minimum_samples": 32,
+        "samples": 0,
+        "median_drop_pct": null
+      }
+    }
+  }
+}

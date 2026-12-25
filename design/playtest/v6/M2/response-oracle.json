@@ -1,0 +1,692 @@
+{
+  "provenance": "Real Campaign.load + CombatSystem fixed 1/60 + physical InputController, feet and guard contacts. No pixels, audio, visual conclusions, or app save writes.",
+  "runs": [
+    {
+      "strategy": "hold",
+      "fixture": "marshal-save.json",
+      "fixtureSha256": "5da339b4ed7b878efb578264cd709c7d3665c54059f546c461e37f528d04009e",
+      "inputs": [],
+      "actions": [
+        [
+          46,
+          "chief/mob0",
+          "night-lead-0",
+          "strike"
+        ],
+        [
+          66,
+          "chief/chief",
+          "frontier_night07-edict",
+          "strike"
+        ]
+      ],
+      "contacts": [
+        {
+          "tick": 66,
+          "actor": "chief/chief",
+          "target": "player",
+          "move": "frontier_night07-edict",
+          "type": "hit",
+          "amount": 38
+        }
+      ],
+      "stages": [
+        {
+          "tick": 0,
+          "feet": [
+            176,
+            445
+          ],
+          "tells": []
+        },
+        {
+          "tick": 16,
+          "feet": [
+            176,
+            445
+          ],
+          "tells": [
+            {
+              "zone": 2,
+              "cue": "prepare",
+              "dueSeconds": 0.82,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "tick": 55,
+          "feet": [
+            176,
+            445
+          ],
+          "tells": [
+            {
+              "zone": 2,
+              "cue": "danger",
+              "dueSeconds": 0.17,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "tick": 66,
+          "feet": [
+            176,
+            445
+          ],
+          "tells": []
+        }
+      ],
+      "firstActivation": 66,
+      "guardSecondsImmediatelyBeforeImpact": 0
+    },
+    {
+      "strategy": "guard-in-place",
+      "fixture": "marshal-save.json",
+      "fixtureSha256": "5da339b4ed7b878efb578264cd709c7d3665c54059f546c461e37f528d04009e",
+      "inputs": [
+        [
+          62,
+          [
+            "KeyK"
+          ]
+        ],
+        [
+          63,
+          []
+        ]
+      ],
+      "actions": [
+        [
+          46,
+          "chief/mob0",
+          "night-lead-0",
+          "strike"
+        ],
+        [
+          62,
+          "player",
+          "mage_ward",
+          "start"
+        ],
+        [
+          64,
+          "player",
+          "mage_ward",
+          "strike"
+        ],
+        [
+          66,
+          "chief/chief",
+          "frontier_night07-edict",
+          "strike"
+        ]
+      ],
+      "contacts": [
+        {
+          "tick": 66,
+          "actor": "chief/chief",
+          "target": "player",
+          "move": "frontier_night07-edict",
+          "type": "hit",
+          "amount": 38
+        }
+      ],
+      "stages": [
+        {
+          "tick": 0,
+          "feet": [
+            176,
+            445
+          ],
+          "tells": []
+        },
+        {
+          "tick": 16,
+          "feet": [
+            176,
+            445
+          ],
+          "tells": [
+            {
+              "zone": 2,
+              "cue": "prepare",
+              "dueSeconds": 0.82,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "tick": 55,
+          "feet": [
+            176,
+            445
+          ],
+          "tells": [
+            {
+              "zone": 2,
+              "cue": "danger",
+              "dueSeconds": 0.17,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "tick": 66,
+          "feet": [
+            176,
+            445
+          ],
+          "tells": []
+        }
+      ],
+      "firstActivation": 66,
+      "guardSecondsImmediatelyBeforeImpact": 0.19
+    },
+    {
+      "strategy": "leave-up",
+      "fixture": "marshal-save.json",
+      "fixtureSha256": "5da339b4ed7b878efb578264cd709c7d3665c54059f546c461e37f528d04009e",
+      "inputs": [
+        [
+          20,
+          [
+            "KeyW"
+          ]
+        ],
+        [
+          62,
+          []
+        ]
+      ],
+      "actions": [
+        [
+          46,
+          "chief/mob0",
+          "night-lead-0",
+          "strike"
+        ],
+        [
+          66,
+          "chief/chief",
+          "frontier_night07-edict",
+          "strike"
+        ]
+      ],
+      "contacts": [],
+      "stages": [
+        {
+          "tick": 0,
+          "feet": [
+            176,
+            445
+          ],
+          "tells": []
+        },
+        {
+          "tick": 16,
+          "feet": [
+            176,
+            445
+          ],
+          "tells": [
+            {
+              "zone": 2,
+              "cue": "prepare",
+              "dueSeconds": 0.82,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "tick": 35,
+          "feet": [
+            176,
+            391.7
+          ],
+          "tells": [
+            {
+              "zone": 2,
+              "cue": "prepare",
+              "dueSeconds": 0.50333,
+              "inside": false
+            }
+          ]
+        },
+        {
+          "tick": 55,
+          "feet": [
+            176,
+            332
+          ],
+          "tells": [
+            {
+              "zone": 2,
+              "cue": "danger",
+              "dueSeconds": 0.17,
+              "inside": false
+            }
+          ]
+        },
+        {
+          "tick": 66,
+          "feet": [
+            176,
+            332
+          ],
+          "tells": []
+        }
+      ],
+      "firstActivation": 66,
+      "guardSecondsImmediatelyBeforeImpact": 0
+    },
+    {
+      "strategy": "leave-down",
+      "fixture": "marshal-save.json",
+      "fixtureSha256": "5da339b4ed7b878efb578264cd709c7d3665c54059f546c461e37f528d04009e",
+      "inputs": [
+        [
+          20,
+          [
+            "KeyS"
+          ]
+        ],
+        [
+          62,
+          []
+        ]
+      ],
+      "actions": [
+        [
+          46,
+          "chief/mob0",
+          "night-lead-0",
+          "strike"
+        ],
+        [
+          66,
+          "chief/chief",
+          "frontier_night07-edict",
+          "strike"
+        ]
+      ],
+      "contacts": [],
+      "stages": [
+        {
+          "tick": 0,
+          "feet": [
+            176,
+            445
+          ],
+          "tells": []
+        },
+        {
+          "tick": 16,
+          "feet": [
+            176,
+            445
+          ],
+          "tells": [
+            {
+              "zone": 2,
+              "cue": "prepare",
+              "dueSeconds": 0.82,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "tick": 35,
+          "feet": [
+            176,
+            498.3
+          ],
+          "tells": [
+            {
+              "zone": 2,
+              "cue": "prepare",
+              "dueSeconds": 0.50333,
+              "inside": false
+            }
+          ]
+        },
+        {
+          "tick": 55,
+          "feet": [
+            176,
+            564.93
+          ],
+          "tells": [
+            {
+              "zone": 2,
+              "cue": "danger",
+              "dueSeconds": 0.17,
+              "inside": false
+            }
+          ]
+        },
+        {
+          "tick": 66,
+          "feet": [
+            176,
+            566
+          ],
+          "tells": []
+        }
+      ],
+      "firstActivation": 66,
+      "guardSecondsImmediatelyBeforeImpact": 0
+    },
+    {
+      "strategy": "stand-at-first-cut",
+      "fixture": "../../../../tests/v2/fixtures/vestry-first-mage-double-cut.raw.json",
+      "fixtureSha256": "69860e114198663d80272bd33065ee17b2d23a2d29b12dc4e3eb67c0e96a84f7",
+      "inputs": [
+        [
+          0,
+          [
+            "KeyD"
+          ]
+        ],
+        [
+          41,
+          []
+        ]
+      ],
+      "actions": [
+        [
+          94,
+          "vestry/mob0",
+          "bellsentinel-1",
+          "strike"
+        ],
+        [
+          117,
+          "vestry/mob0",
+          "bellsentinel-1",
+          "strike"
+        ]
+      ],
+      "contacts": [
+        {
+          "tick": 94,
+          "actor": "vestry/mob0",
+          "target": "player",
+          "move": "bellsentinel-1",
+          "type": "hit",
+          "amount": 23
+        }
+      ],
+      "stages": [
+        {
+          "tick": 0,
+          "feet": [
+            180.38,
+            445
+          ],
+          "tells": []
+        },
+        {
+          "tick": 40,
+          "feet": [
+            355.72,
+            445
+          ],
+          "tells": [
+            {
+              "zone": 1,
+              "cue": "prepare",
+              "dueSeconds": 0.8964,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "tick": 80,
+          "feet": [
+            355.72,
+            445
+          ],
+          "tells": [
+            {
+              "zone": 1,
+              "cue": "parry",
+              "dueSeconds": 0.22973,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "tick": 94,
+          "feet": [
+            355.72,
+            445
+          ],
+          "tells": []
+        },
+        {
+          "tick": 108,
+          "feet": [
+            334.75,
+            445
+          ],
+          "tells": [
+            {
+              "zone": 2,
+              "cue": "prepare",
+              "dueSeconds": 0.1364,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "tick": 117,
+          "feet": [
+            328.44,
+            445
+          ],
+          "tells": []
+        }
+      ]
+    },
+    {
+      "strategy": "parry-second-cut",
+      "fixture": "../../../../tests/v2/fixtures/vestry-first-mage-double-cut.raw.json",
+      "fixtureSha256": "69860e114198663d80272bd33065ee17b2d23a2d29b12dc4e3eb67c0e96a84f7",
+      "inputs": [
+        [
+          0,
+          [
+            "KeyD"
+          ]
+        ],
+        [
+          41,
+          []
+        ],
+        [
+          52,
+          [
+            "KeyW"
+          ]
+        ],
+        [
+          63,
+          []
+        ],
+        [
+          104,
+          [
+            "KeyS"
+          ]
+        ],
+        [
+          108,
+          []
+        ],
+        [
+          109,
+          [
+            "KeyK"
+          ]
+        ],
+        [
+          110,
+          []
+        ],
+        [
+          116,
+          [
+            "KeyJ"
+          ]
+        ],
+        [
+          117,
+          []
+        ]
+      ],
+      "actions": [
+        [
+          94,
+          "vestry/mob0",
+          "bellsentinel-1",
+          "strike"
+        ],
+        [
+          109,
+          "player",
+          "mage_ward",
+          "start"
+        ],
+        [
+          111,
+          "player",
+          "mage_ward",
+          "strike"
+        ],
+        [
+          112,
+          "vestry/mob0",
+          "bellsentinel-1",
+          "strike"
+        ],
+        [
+          123,
+          "player",
+          "mage_riposte",
+          "start"
+        ],
+        [
+          136,
+          "player",
+          "mage_riposte",
+          "strike"
+        ]
+      ],
+      "contacts": [
+        {
+          "tick": 112,
+          "actor": "player",
+          "target": "vestry/mob0",
+          "move": "bellsentinel-1",
+          "type": "parry"
+        },
+        {
+          "tick": 136,
+          "actor": "player",
+          "target": "vestry/mob0",
+          "move": "mage_riposte",
+          "type": "hit",
+          "amount": 69
+        }
+      ],
+      "stages": [
+        {
+          "tick": 0,
+          "feet": [
+            180.38,
+            445
+          ],
+          "tells": []
+        },
+        {
+          "tick": 40,
+          "feet": [
+            355.72,
+            445
+          ],
+          "tells": [
+            {
+              "zone": 1,
+              "cue": "prepare",
+              "dueSeconds": 0.8964,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "tick": 61,
+          "feet": [
+            355.72,
+            411.69
+          ],
+          "tells": [
+            {
+              "zone": 1,
+              "cue": "prepare",
+              "dueSeconds": 0.5464,
+              "inside": false
+            }
+          ]
+        },
+        {
+          "tick": 94,
+          "feet": [
+            355.72,
+            408.36
+          ],
+          "tells": []
+        },
+        {
+          "tick": 103,
+          "feet": [
+            355.72,
+            408.36
+          ],
+          "tells": [
+            {
+              "zone": 2,
+              "cue": "prepare",
+              "dueSeconds": 0.1364,
+              "inside": false
+            }
+          ]
+        },
+        {
+          "tick": 105,
+          "feet": [
+            355.72,
+            415.02
+          ],
+          "tells": [
+            {
+              "zone": 2,
+              "cue": "parry",
+              "dueSeconds": 0.10307,
+              "inside": true
+            }
+          ]
+        },
+        {
+          "tick": 112,
+          "feet": [
+            355.72,
+            421.68
+          ],
+          "tells": []
+        }
+      ]
+    }
+  ]
+}

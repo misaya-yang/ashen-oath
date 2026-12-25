@@ -1,0 +1,5 @@
+
+> ashen-oath@3.0.0-rc.1 assets:check
+> node tools/check-assets.mjs
+
+已校验 682 个实际资源，222 张图集，1661 个载入帧。

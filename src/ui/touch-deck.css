@@ -1,0 +1,87 @@
+/* The deck is native-sized; moving a thumb never opens a second control.
+   Keep hover, cast timers, keyboard remaps and the seven kits on one skill shell. */
+.v6-turn-tip{display:none}
+@media(pointer:coarse){
+ .touch-controls.v6-touch{
+  --key:clamp(44px,10.4vw,50px);--gap:clamp(3px,1.1vw,6px);--foot:max(8px,env(safe-area-inset-bottom));
+  --side:max(12px,env(safe-area-inset-left),env(safe-area-inset-right));--deck-y:calc(var(--foot) + var(--key) + 13px);
+  --stick:clamp(88px,24vw,106px);
+ }
+ .v6-touch .v6-stick,.v6-touch .v6-actions button,.v6-touch .v6-drawer-toggle,.v6-touch .v6-interact button,.v6-touch .v6-turn-tip button{
+  touch-action:none;pointer-events:auto;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+ }
+ .v6-touch .v6-stick{
+  position:absolute;bottom:var(--deck-y);left:var(--side);width:var(--stick);height:var(--stick);
+  border-radius:50%;border:1px solid #b8af8c94;
+  background:repeating-conic-gradient(from 42deg,transparent 0deg 83deg,#c0b3925e 84deg 85deg,transparent 86deg 90deg),radial-gradient(closest-side,#1e2225aa 0% 44%,#85816d46 45% 47%,#172024af 48% 95%,#7c776458 96%);
+  box-shadow:0 2px 14px #0005,inset 0 0 12px #0206069c;display:grid;place-items:center;
+ }
+ .v6-stick>i{position:absolute;width:42%;height:42%;border-radius:50%;border:1px solid #b4ad8cc7;background:radial-gradient(circle at 35% 25%,#90866b,#4a4c45 60%,#292e2f);box-shadow:0 3px 8px #060b0c9c;transform:translate(var(--stick-x,0px),var(--stick-y,0px))}
+ .v6-stick[data-held]>i{border-color:#fff0b5}
+ .v6-stick>span{position:absolute;font:11px/1.1 system-ui;color:#f7ebcf;text-shadow:0 1px 2px #000;pointer-events:none;transform:translate(var(--stick-x,0px),var(--stick-y,0px))}
+ .v6-stick:focus-visible{outline:2px solid #ffe9ad;outline-offset:2px}
+ .v6-touch .v6-actions{position:absolute;right:var(--side);bottom:var(--deck-y);display:grid;grid-template:repeat(2,var(--key))/repeat(2,var(--key));gap:var(--gap)}
+ .v6-touch .v6-actions button,.v6-touch .v6-interact button,.v6-touch .v6-drawer-toggle,.v6-touch .v6-tool{
+  width:var(--key);height:var(--key);border:1px solid #b6a483a8;background:linear-gradient(155deg,#3c4447ed,#171c24eb);color:#f7e9cc;
+  font:600 13px/1.15 system-ui;text-shadow:0 1px 2px #151017;border-radius:14px
+ }
+ .v6-touch .v6-actions button.v6-attack{background:linear-gradient(145deg,#936b35,#442c20);border-color:#e9c17b;font-size:15px}
+ .v6-actions button[data-recovering]{opacity:.64;border-style:dashed}
+ .v6-touch .v6-drawer-toggle{position:absolute;bottom:calc(var(--deck-y) + 10px);left:50%;transform:translateX(-50%);width:72px;z-index:4;border-radius:24px}
+ .v6-touch .v6-drawer-toggle[aria-expanded=true]{border-color:#ffe0a0;background:#765b33}
+ .v6-touch .v6-interact{position:absolute;bottom:calc(var(--deck-y) + 60px);left:50%;transform:translateX(-50%)}
+ .v6-touch .v6-interact button{width:auto;min-width:60px;max-width:130px;padding:0 9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .touch-controls.v6-touch .hotbar.touch-hotbar{
+  display:block;position:absolute;bottom:var(--foot);left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:none;height:var(--key);
+  margin:0;padding:0;border:0;background:none;box-shadow:none;overflow:visible;pointer-events:none
+ }
+ .touch-controls.v6-touch .hotbar.touch-hotbar::before,.touch-controls.v6-touch .hotbar.touch-hotbar::after{display:none}
+ .v6-core-arts{display:flex;gap:var(--gap);align-items:end;justify-content:center}
+ .touch-controls.v6-touch .touch-hotbar :is(.v6-core-arts,.v6-arts-drawer) button{
+  position:relative;inset:auto;grid-area:auto;transform:none;translate:none;pointer-events:auto;flex:none;width:var(--key);min-width:44px;height:var(--key);min-height:44px;
+  border-radius:10px;justify-content:center;align-items:center;padding:2px;background-color:#171c20;
+ }
+ .touch-controls.v6-touch .touch-hotbar .v6-core-arts .hot-slot[data-combat-slot="4"]{outline:1px solid #dca764;outline-offset:-1px}
+ .touch-controls.v6-touch .touch-hotbar .hot-slot img,.touch-controls.v6-touch .touch-hotbar .hot-slot :is(.skill-icon,.blood-moon-icon){width:calc(var(--key) - 7px);height:calc(var(--key) - 7px);max-width:none;max-height:none;border-radius:8px}
+ .touch-controls.v6-touch .touch-hotbar .flask-slot img{top:2px;left:50%;transform:translateX(-50%);width:calc(var(--key) - 14px);height:calc(var(--key) - 14px)}
+ .touch-controls.v6-touch .touch-hotbar .flask-slot b{right:0;bottom:0;font-size:10px}
+ .v6-touch .v6-arts-drawer[hidden]{display:none}
+ .v6-touch .v6-arts-drawer:not([hidden]){display:flex;position:absolute;left:50%;bottom:calc(var(--key)*3 + var(--gap) + 23px);transform:translateX(-50%);z-index:5;gap:var(--gap);align-items:center;justify-content:center;flex-wrap:wrap;width:max-content;max-width:calc(100vw - 12px);padding:6px;
+   border:1px solid #a18a62;border-radius:12px;box-shadow:0 6px 20px #07080875;background:#14191ff5;pointer-events:auto}
+ .touch-controls.v6-touch .touch-hotbar .v6-arts-drawer :is(.auxiliary-hotbar,.signature-skill,.auxiliary-skills){display:contents}
+ .touch-controls.v6-touch .touch-hotbar .v6-arts-drawer .v6-tool,.touch-controls.v6-touch .touch-hotbar .v6-arts-drawer .turn-skill-page{width:auto;min-width:48px;padding-inline:7px}
+ .touch-controls.v6-touch .touch-hotbar .hotbar-lane-note,.touch-controls.v6-touch .touch-hotbar .art-window,.v6-touch .touch-forks{bottom:calc(var(--key)*3 + var(--gap) + 20px);max-width:calc(100vw - 12px)}
+ .v6-touch[data-drawer=open] .hotbar-lane-note,.v6-touch[data-drawer=open] .art-window{visibility:hidden}
+}
+@media(pointer:coarse) and (orientation:portrait){
+ #root #stage[data-touch-play]{position:absolute;left:0;top:25dvh;width:100%;height:48dvh;aspect-ratio:auto;overflow:hidden}
+ /* The full perspective stays undistorted: window a portion of the wider
+    frame and follow its hero/threat-weighted point. CSS and camera agree on
+    how many pixels of the full projection fit inside the actual viewport. */
+ #stage[data-touch-play] #phaser-game{--film-width:max(100vw,85.333334dvh);width:var(--film-width);height:100%;right:auto;
+   left:calc((100% - var(--film-width)) * var(--portrait-pan,.5));mask-image:none}
+ #stage[data-touch-play] .ui-root{width:1280px;left:0;top:0;height:calc(48dvh / var(--stage-scale))}
+ /* PortraitBattle owns top-of-stage vitals, objective and boss summary at
+    native mobile scale; suppress ant-sized desktop duplicates on the 48dvh canvas. */
+ #stage[data-touch-play] .hud[data-battle] :is(.location-hud:not(:has(.root-trial-exit,.prologue-skip-btn)),.dungeon-minimap,.encounter-hud,.boss-hud,.combo-counter,.target-ribbon){display:none}
+ .v6-touch .v6-turn-tip{position:fixed;left:max(8px,env(safe-area-inset-left));top:max(3px,env(safe-area-inset-top));display:flex;align-items:center;height:44px;gap:3px;background:#121922df;color:#dbcaa8;border-radius:9px;padding-left:8px;font:12px system-ui}
+ .v6-touch .v6-turn-tip button{height:44px;width:44px;color:#decba9;border:none;background:transparent;font-size:18px}
+ body:has(.v6-turn-tip) .portrait-battle{top:46px}
+ body:has(.v6-turn-tip) .touch-meter{top:47px}
+ body:has(.v6-turn-tip):has(.touch-meter) .portrait-battle{top:84px}
+ .portrait-notice .toast{bottom:calc(75dvh + 5px)}
+}
+@media(pointer:coarse) and (orientation:landscape){
+ .touch-controls.v6-touch{--key:clamp(44px,6.4vw,52px);--stick:clamp(76px,12vw,103px);--deck-y:var(--foot)}
+ .v6-touch .v6-drawer-toggle{bottom:calc(var(--key) + var(--foot) + 9px)}
+ .v6-touch .v6-interact{bottom:calc(var(--key) + var(--foot) + 9px);left:calc(50% - 80px)}
+ .v6-touch .v6-arts-drawer:not([hidden]){bottom:calc(var(--key)*2 + 15px)}
+ .touch-controls.v6-touch .touch-hotbar .hotbar-lane-note,.touch-controls.v6-touch .touch-hotbar .art-window,.v6-touch .touch-forks{bottom:calc(var(--key)*2 + 14px)}
+}
+@media(pointer:coarse) and (orientation:portrait){
+ /* The top ledger has its own real estate. Never let its banner eat into the
+    48dvh live stage, including the taller training meters and boss summary. */
+ body:has(#stage[data-touch-play]) .portrait-battle{bottom:75dvh;overflow:hidden}
+ body:has(#stage[data-touch-play]) .portrait-battle .portrait-foe{margin-top:4px;padding:3px 0}
+ body:has(#stage[data-touch-play]) .portrait-battle .portrait-pair{margin-top:3px}
+}

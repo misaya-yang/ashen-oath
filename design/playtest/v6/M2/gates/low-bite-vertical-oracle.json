@@ -1,0 +1,1442 @@
+{
+  "source": "tests/v2/fixtures/first-rootcourt-path-entry.raw.json",
+  "clock": "60 Hz, ordinary D ticks 0-79; Space/K at listed ticks; no edits to actors, geometry, saves, or timers. No picture.",
+  "arms": [
+    {
+      "jump": 0,
+      "k": 0,
+      "result": [
+        {
+          "tick": 284,
+          "type": "hit",
+          "amount": 14
+        }
+      ],
+      "marks": [
+        {
+          "tick": 270,
+          "foot": 0,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.232267
+        },
+        {
+          "tick": 271,
+          "foot": 0,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.2156
+        },
+        {
+          "tick": 272,
+          "foot": 0,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.198933
+        },
+        {
+          "tick": 273,
+          "foot": 0,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.182267
+        },
+        {
+          "tick": 274,
+          "foot": 0,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.1656
+        },
+        {
+          "tick": 275,
+          "foot": 0,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.148933
+        },
+        {
+          "tick": 276,
+          "foot": 0,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.132267
+        },
+        {
+          "tick": 277,
+          "foot": 0,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.1156
+        },
+        {
+          "tick": 278,
+          "foot": 0,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.098933
+        },
+        {
+          "tick": 279,
+          "foot": 0,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.082267
+        },
+        {
+          "tick": 280,
+          "foot": 0,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.0656
+        },
+        {
+          "tick": 281,
+          "foot": 0,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.048933
+        },
+        {
+          "tick": 282,
+          "foot": 0,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.032267
+        },
+        {
+          "tick": 283,
+          "foot": 0,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.0156
+        },
+        {
+          "tick": 284,
+          "foot": 0,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 285,
+          "foot": 0,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 286,
+          "foot": 0,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 287,
+          "foot": 0,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 288,
+          "foot": 0,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 289,
+          "foot": 0,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 290,
+          "foot": 0,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 291,
+          "foot": 0,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 292,
+          "foot": 0,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 293,
+          "foot": 0,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        }
+      ]
+    },
+    {
+      "jump": 258,
+      "k": 0,
+      "result": [],
+      "marks": [
+        {
+          "tick": 270,
+          "foot": 80.28333,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 271,
+          "foot": 84.59722,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 272,
+          "foot": 88.55833,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 273,
+          "foot": 92.16667,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 274,
+          "foot": 95.42222,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 275,
+          "foot": 98.325,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 276,
+          "foot": 100.875,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 277,
+          "foot": 103.07222,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 278,
+          "foot": 104.91667,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 279,
+          "foot": 106.40833,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 280,
+          "foot": 107.54722,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 281,
+          "foot": 108.33333,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 282,
+          "foot": 108.76667,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 283,
+          "foot": 108.84722,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 284,
+          "foot": 108.575,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 285,
+          "foot": 107.95,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 286,
+          "foot": 106.97222,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 287,
+          "foot": 105.64167,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 288,
+          "foot": 103.95833,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 289,
+          "foot": 101.92222,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 290,
+          "foot": 99.53333,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 291,
+          "foot": 96.79167,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 292,
+          "foot": 93.69722,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 293,
+          "foot": 90.25,
+          "phase": "gone",
+          "forecast": null,
+          "latestCastContactInSec": null
+        }
+      ]
+    },
+    {
+      "jump": 258,
+      "k": 280,
+      "result": [],
+      "marks": [
+        {
+          "tick": 270,
+          "foot": 80.28333,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 271,
+          "foot": 84.59722,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 272,
+          "foot": 88.55833,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 273,
+          "foot": 92.16667,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 274,
+          "foot": 95.42222,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 275,
+          "foot": 98.325,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 276,
+          "foot": 100.875,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 277,
+          "foot": 103.07222,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 278,
+          "foot": 104.91667,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 279,
+          "foot": 106.40833,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 280,
+          "foot": 107.54722,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 281,
+          "foot": 108.33333,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 282,
+          "foot": 108.76667,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 283,
+          "foot": 108.84722,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 284,
+          "foot": 108.575,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 285,
+          "foot": 107.95,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 286,
+          "foot": 106.97222,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 287,
+          "foot": 105.64167,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 288,
+          "foot": 103.95833,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 289,
+          "foot": 101.92222,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 290,
+          "foot": 99.53333,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 291,
+          "foot": 96.79167,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 292,
+          "foot": 93.69722,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 293,
+          "foot": 90.25,
+          "phase": "gone",
+          "forecast": null,
+          "latestCastContactInSec": null
+        }
+      ]
+    },
+    {
+      "jump": 253,
+      "k": 0,
+      "result": [
+        {
+          "tick": 292,
+          "type": "hit",
+          "amount": 14
+        }
+      ],
+      "marks": [
+        {
+          "tick": 270,
+          "foot": 98.325,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 271,
+          "foot": 100.875,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 272,
+          "foot": 103.07222,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 273,
+          "foot": 104.91667,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 274,
+          "foot": 106.40833,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 275,
+          "foot": 107.54722,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 276,
+          "foot": 108.33333,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 277,
+          "foot": 108.76667,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 278,
+          "foot": 108.84722,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.233333
+        },
+        {
+          "tick": 279,
+          "foot": 108.575,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.216667
+        },
+        {
+          "tick": 280,
+          "foot": 107.95,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.2
+        },
+        {
+          "tick": 281,
+          "foot": 106.97222,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.183333
+        },
+        {
+          "tick": 282,
+          "foot": 105.64167,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.166667
+        },
+        {
+          "tick": 283,
+          "foot": 103.95833,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.15
+        },
+        {
+          "tick": 284,
+          "foot": 101.92222,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.133333
+        },
+        {
+          "tick": 285,
+          "foot": 99.53333,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.116667
+        },
+        {
+          "tick": 286,
+          "foot": 96.79167,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.1
+        },
+        {
+          "tick": 287,
+          "foot": 93.69722,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.083333
+        },
+        {
+          "tick": 288,
+          "foot": 90.25,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.066667
+        },
+        {
+          "tick": 289,
+          "foot": 86.45,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.05
+        },
+        {
+          "tick": 290,
+          "foot": 82.29722,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.033333
+        },
+        {
+          "tick": 291,
+          "foot": 77.79167,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.016667
+        },
+        {
+          "tick": 292,
+          "foot": 72.93333,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 293,
+          "foot": 72.93333,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        }
+      ]
+    },
+    {
+      "jump": 253,
+      "k": 276,
+      "result": [
+        {
+          "tick": 292,
+          "type": "hit",
+          "amount": 14
+        }
+      ],
+      "marks": [
+        {
+          "tick": 270,
+          "foot": 98.325,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 271,
+          "foot": 100.875,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 272,
+          "foot": 103.07222,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 273,
+          "foot": 104.91667,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 274,
+          "foot": 106.40833,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 275,
+          "foot": 107.54722,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 276,
+          "foot": 108.33333,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 277,
+          "foot": 108.76667,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 278,
+          "foot": 108.84722,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 279,
+          "foot": 108.575,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 280,
+          "foot": 107.95,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 281,
+          "foot": 106.97222,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 282,
+          "foot": 105.64167,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 283,
+          "foot": 103.95833,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 284,
+          "foot": 101.92222,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 285,
+          "foot": 99.53333,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 286,
+          "foot": 96.79167,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 287,
+          "foot": 93.69722,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 288,
+          "foot": 90.25,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 289,
+          "foot": 86.45,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 290,
+          "foot": 82.29722,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 291,
+          "foot": 77.79167,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 292,
+          "foot": 72.93333,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 293,
+          "foot": 72.93333,
+          "phase": "active",
+          "forecast": null,
+          "latestCastContactInSec": null
+        }
+      ]
+    },
+    {
+      "jump": 253,
+      "k": 280,
+      "result": [
+        {
+          "tick": 292,
+          "type": "parry",
+          "amount": 0
+        }
+      ],
+      "marks": [
+        {
+          "tick": 270,
+          "foot": 98.325,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 271,
+          "foot": 100.875,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 272,
+          "foot": 103.07222,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 273,
+          "foot": 104.91667,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 274,
+          "foot": 106.40833,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 275,
+          "foot": 107.54722,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 276,
+          "foot": 108.33333,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 277,
+          "foot": 108.76667,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 278,
+          "foot": 108.84722,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.233333
+        },
+        {
+          "tick": 279,
+          "foot": 108.575,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.216667
+        },
+        {
+          "tick": 280,
+          "foot": 107.95,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.2
+        },
+        {
+          "tick": 281,
+          "foot": 106.97222,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.183333
+        },
+        {
+          "tick": 282,
+          "foot": 105.64167,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.166667
+        },
+        {
+          "tick": 283,
+          "foot": 103.95833,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.15
+        },
+        {
+          "tick": 284,
+          "foot": 101.92222,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.133333
+        },
+        {
+          "tick": 285,
+          "foot": 99.53333,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.116667
+        },
+        {
+          "tick": 286,
+          "foot": 96.79167,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.1
+        },
+        {
+          "tick": 287,
+          "foot": 93.69722,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.083333
+        },
+        {
+          "tick": 288,
+          "foot": 90.25,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.066667
+        },
+        {
+          "tick": 289,
+          "foot": 86.45,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.05
+        },
+        {
+          "tick": 290,
+          "foot": 82.29722,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.033333
+        },
+        {
+          "tick": 291,
+          "foot": 77.79167,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.016667
+        },
+        {
+          "tick": 292,
+          "foot": 72.93333,
+          "phase": "gone",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 293,
+          "foot": 72.93333,
+          "phase": "gone",
+          "forecast": null,
+          "latestCastContactInSec": null
+        }
+      ]
+    },
+    {
+      "jump": 253,
+      "k": 285,
+      "result": [
+        {
+          "tick": 292,
+          "type": "parry",
+          "amount": 0
+        }
+      ],
+      "marks": [
+        {
+          "tick": 270,
+          "foot": 98.325,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 271,
+          "foot": 100.875,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 272,
+          "foot": 103.07222,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 273,
+          "foot": 104.91667,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 274,
+          "foot": 106.40833,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 275,
+          "foot": 107.54722,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 276,
+          "foot": 108.33333,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 277,
+          "foot": 108.76667,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 278,
+          "foot": 108.84722,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.233333
+        },
+        {
+          "tick": 279,
+          "foot": 108.575,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.216667
+        },
+        {
+          "tick": 280,
+          "foot": 107.95,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.2
+        },
+        {
+          "tick": 281,
+          "foot": 106.97222,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.183333
+        },
+        {
+          "tick": 282,
+          "foot": 105.64167,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.166667
+        },
+        {
+          "tick": 283,
+          "foot": 103.95833,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.15
+        },
+        {
+          "tick": 284,
+          "foot": 101.92222,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.133333
+        },
+        {
+          "tick": 285,
+          "foot": 99.53333,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.116667
+        },
+        {
+          "tick": 286,
+          "foot": 96.79167,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.1
+        },
+        {
+          "tick": 287,
+          "foot": 93.69722,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.083333
+        },
+        {
+          "tick": 288,
+          "foot": 90.25,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.066667
+        },
+        {
+          "tick": 289,
+          "foot": 86.45,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.05
+        },
+        {
+          "tick": 290,
+          "foot": 82.29722,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.033333
+        },
+        {
+          "tick": 291,
+          "foot": 77.79167,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.016667
+        },
+        {
+          "tick": 292,
+          "foot": 72.93333,
+          "phase": "gone",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 293,
+          "foot": 72.93333,
+          "phase": "gone",
+          "forecast": null,
+          "latestCastContactInSec": null
+        }
+      ]
+    },
+    {
+      "jump": 253,
+      "k": 289,
+      "result": [
+        {
+          "tick": 292,
+          "type": "parry",
+          "amount": 0
+        }
+      ],
+      "marks": [
+        {
+          "tick": 270,
+          "foot": 98.325,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 271,
+          "foot": 100.875,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 272,
+          "foot": 103.07222,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 273,
+          "foot": 104.91667,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 274,
+          "foot": 106.40833,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 275,
+          "foot": 107.54722,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 276,
+          "foot": 108.33333,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 277,
+          "foot": 108.76667,
+          "phase": "startup",
+          "forecast": "prepare",
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 278,
+          "foot": 108.84722,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.233333
+        },
+        {
+          "tick": 279,
+          "foot": 108.575,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.216667
+        },
+        {
+          "tick": 280,
+          "foot": 107.95,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.2
+        },
+        {
+          "tick": 281,
+          "foot": 106.97222,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.183333
+        },
+        {
+          "tick": 282,
+          "foot": 105.64167,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.166667
+        },
+        {
+          "tick": 283,
+          "foot": 103.95833,
+          "phase": "startup",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.15
+        },
+        {
+          "tick": 284,
+          "foot": 101.92222,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.133333
+        },
+        {
+          "tick": 285,
+          "foot": 99.53333,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.116667
+        },
+        {
+          "tick": 286,
+          "foot": 96.79167,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.1
+        },
+        {
+          "tick": 287,
+          "foot": 93.69722,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.083333
+        },
+        {
+          "tick": 288,
+          "foot": 90.25,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.066667
+        },
+        {
+          "tick": 289,
+          "foot": 86.45,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.05
+        },
+        {
+          "tick": 290,
+          "foot": 82.29722,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.033333
+        },
+        {
+          "tick": 291,
+          "foot": 77.79167,
+          "phase": "active",
+          "forecast": "parry",
+          "latestCastContactInSec": 0.016667
+        },
+        {
+          "tick": 292,
+          "foot": 72.93333,
+          "phase": "gone",
+          "forecast": null,
+          "latestCastContactInSec": null
+        },
+        {
+          "tick": 293,
+          "foot": 72.93333,
+          "phase": "gone",
+          "forecast": null,
+          "latestCastContactInSec": null
+        }
+      ]
+    }
+  ]
+}

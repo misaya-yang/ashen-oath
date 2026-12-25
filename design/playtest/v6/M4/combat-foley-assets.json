@@ -1,0 +1,1254 @@
+{
+  "assets": 45,
+  "bytes": 259478,
+  "method": "Decoded with FFmpeg at 48 kHz mono, final encoded Ogg. 2 ms moving RMS relative to per-clip maximum for onset, 4x FIR oversampled dBTP estimate, whole-event crest/RMS, 1024-point Hann Welch power for centroid and bands. Not integrated mix LUFS and not a hardware listening claim.",
+  "bandsHz": [
+    [
+      35,
+      250
+    ],
+    [
+      250,
+      2000
+    ],
+    [
+      2000,
+      8500
+    ],
+    [
+      8500,
+      24000
+    ]
+  ],
+  "baseSources": {
+    "drawKnife1.ogg": "276403e72c3b71c47bc24db3083970c23f8e5551ffa78f436f83483c56f3f0bb",
+    "impactBell_heavy_000.ogg": "94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f",
+    "impactBell_heavy_001.ogg": "9df61e3ae9a83dc65e5a1fd3ed19d480876f3b22b963a1b9ef6fa293592dcec4",
+    "impactBell_heavy_002.ogg": "a4171ed1a4a17fb858a38de1c59b5b42e50d8f046c525706c0e3ac8671f189f5",
+    "impactMetal_medium_000.ogg": "a96f879fec0864a8938e0c745b6996a6c5679c16a234ce31a01cc995e8401003",
+    "impactMetal_medium_001.ogg": "e8a9eaba7c4d27422e4eeb3e6c7100d5d7dc0f83e005efc98c960adcc5265337",
+    "impactMetal_medium_002.ogg": "7e89ce2ca0dbda95ea2b78d4b50791cab35c10d20e9f5ccd45dd0b00e99ff548",
+    "impactPlate_light_000.ogg": "6e797cf8a5bfc52d7ed5eb47c227974c1cf2a674954fec5b539cea7d62c7282c",
+    "impactPlate_light_001.ogg": "947915c2eb6ac57ee08fd3a48b297fd108d69abc72076e79882c21cad0eef56e",
+    "impactPlate_light_002.ogg": "8ac5869ea434cf0d364872774efe70b2d666a4f02ba35ddfc1e051d336721be8",
+    "impactPunch_heavy_000.ogg": "b33a8f14068aec24ec69ba85e5e87fdc41228975f6a1a3e44a6e7d6fc3d9f8d8",
+    "impactPunch_heavy_001.ogg": "f92f5cb6ba4ff2766497292ffd90865654317eeca976f5652e0708dbdcdc0dd9",
+    "impactPunch_heavy_002.ogg": "7993dd4c156b9979ad69f17be5ebe31850b16039a3857f8477141be54dfee1b3",
+    "impactPunch_medium_000.ogg": "486988aa2d6440ffc4c62a0e8ccf3c23673ba84424bd4723378d451b7255eb5c",
+    "impactPunch_medium_001.ogg": "e71d23abcc3f10d9d6bc9615b2a431fff70b12333a5fcdd9964457564ace4349",
+    "impactPunch_medium_002.ogg": "6492f9ccbc8d24dcef607bb1b48790b7870961474561f7fe5601e1c73a3018ef",
+    "impactSoft_medium_000.ogg": "7d3ba0bb5e60a11b5d3e558c141303dcf494256675fbf753c0d252d2cf0481e3",
+    "impactSoft_medium_001.ogg": "7642a4fd43e547afe4f7adfadb3dabb681c0ff512f52c1674bae30a726841faf",
+    "impactSoft_medium_002.ogg": "5069e3571a77d7f7aae9ef71d0364aa245fb7d64a7c8cc9956f221d03088c089",
+    "impactWood_medium_000.ogg": "1723a9fd25103ed41af06054814e84e65f4a772bac86ab2dc927da93d9592ff5",
+    "impactWood_medium_001.ogg": "15271dbe8e2872dbb0ff1aeb7b12b2d2b92b7c1951c88532b9ab9158c36dfc73",
+    "impactWood_medium_002.ogg": "3f3f1917428b828f733a963167833c707bf88296ff158e1559c57c5cb813d799",
+    "knifeSlice.ogg": "4cd96dc630bed9840c15f1dd2306da2cc56a4da26a5d3f1a03c5a7265ac5e54f",
+    "knifeSlice2.ogg": "6c2064d0ef988d1ec3d56868e823ea8823a5cac00f2742560052633529407def"
+  },
+  "clips": [
+    {
+      "group": "blade-light",
+      "take": 1,
+      "file": "v6-blade-light-1.ogg",
+      "encodedBytes": 2664,
+      "sha256": "bf6414221afb2c58f6a804119bd03ffa7c41682e55fb7fc71880f1e95bf6d7a1",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "knifeSlice.ogg"
+      ],
+      "durationMS": 200.0,
+      "attack10pctMS": 0.0,
+      "transientCrestDB": 13.85,
+      "peak4xDBTP": -2.78,
+      "rmsDBFS": -16.73,
+      "centroidHz": 5095,
+      "bandEnergyPercent": [
+        0.1,
+        13.47,
+        75.1,
+        11.33
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "blade-light",
+      "take": 2,
+      "file": "v6-blade-light-2.ogg",
+      "encodedBytes": 3120,
+      "sha256": "59d3c9b55fd3636b820923684d66e3ff611c5aedf823489dbe76d16830fcb542",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "knifeSlice2.ogg"
+      ],
+      "durationMS": 240.0,
+      "attack10pctMS": 1.23,
+      "transientCrestDB": 18.31,
+      "peak4xDBTP": -2.63,
+      "rmsDBFS": -21.11,
+      "centroidHz": 3664,
+      "bandEnergyPercent": [
+        0.06,
+        27.15,
+        70.34,
+        2.44
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "blade-light",
+      "take": 3,
+      "file": "v6-blade-light-3.ogg",
+      "encodedBytes": 2698,
+      "sha256": "e256d995e12430e4e7f76c948f4d90a6bec60dc0152fed2c5666943a5d1c7901",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "drawKnife1.ogg"
+      ],
+      "durationMS": 180.0,
+      "attack10pctMS": 3.65,
+      "transientCrestDB": 13.8,
+      "peak4xDBTP": -3.32,
+      "rmsDBFS": -17.18,
+      "centroidHz": 5890,
+      "bandEnergyPercent": [
+        0.08,
+        10.62,
+        71.52,
+        17.77
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "blade-heavy",
+      "take": 1,
+      "file": "v6-blade-heavy-1.ogg",
+      "encodedBytes": 3998,
+      "sha256": "e930aa6623dae906fece6ee19a83452d0aa0b4a52aa4754ebab28612cba0be14",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "knifeSlice.ogg"
+      ],
+      "durationMS": 350.0,
+      "attack10pctMS": 0.62,
+      "transientCrestDB": 13.33,
+      "peak4xDBTP": -3.01,
+      "rmsDBFS": -16.38,
+      "centroidHz": 2593,
+      "bandEnergyPercent": [
+        4.29,
+        43.53,
+        51.16,
+        1.02
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "blade-heavy",
+      "take": 2,
+      "file": "v6-blade-heavy-2.ogg",
+      "encodedBytes": 4098,
+      "sha256": "4cb9d075cb94f4cdaab04d43180538f9369a5d161de7d37136d3e309d1620ad0",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "knifeSlice2.ogg"
+      ],
+      "durationMS": 400.0,
+      "attack10pctMS": 2.88,
+      "transientCrestDB": 16.98,
+      "peak4xDBTP": -2.83,
+      "rmsDBFS": -19.84,
+      "centroidHz": 2456,
+      "bandEnergyPercent": [
+        6.66,
+        49.43,
+        42.79,
+        1.1
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "blade-heavy",
+      "take": 3,
+      "file": "v6-blade-heavy-3.ogg",
+      "encodedBytes": 3684,
+      "sha256": "e4ab2044c6846046062113919e60ab32adaf1cbba567390660a64294884b8e21",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "drawKnife1.ogg"
+      ],
+      "durationMS": 320.0,
+      "attack10pctMS": 4.98,
+      "transientCrestDB": 14.64,
+      "peak4xDBTP": -3.02,
+      "rmsDBFS": -17.66,
+      "centroidHz": 3534,
+      "bandEnergyPercent": [
+        3.47,
+        30.66,
+        61.84,
+        4.0
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "blade-finish",
+      "take": 1,
+      "file": "v6-blade-finish-1.ogg",
+      "encodedBytes": 5410,
+      "sha256": "a0b24ca47af6c8808a8ab13fab11ea3f60ffd35ee4b2f955b0c44e514c921c0c",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "knifeSlice.ogg",
+        "knifeSlice2.ogg"
+      ],
+      "durationMS": 490.0,
+      "attack10pctMS": 0.6,
+      "transientCrestDB": 14.28,
+      "peak4xDBTP": -2.94,
+      "rmsDBFS": -17.22,
+      "centroidHz": 3003,
+      "bandEnergyPercent": [
+        4.68,
+        31.98,
+        62.03,
+        1.31
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "blade-finish",
+      "take": 2,
+      "file": "v6-blade-finish-2.ogg",
+      "encodedBytes": 4860,
+      "sha256": "2cc6a21e31e39d2f5ad8df9e82a14320025ebdbe10cd2191cb23256107fa4c10",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "drawKnife1.ogg",
+        "knifeSlice2.ogg"
+      ],
+      "durationMS": 440.0,
+      "attack10pctMS": 2.88,
+      "transientCrestDB": 15.6,
+      "peak4xDBTP": -2.55,
+      "rmsDBFS": -18.15,
+      "centroidHz": 2477,
+      "bandEnergyPercent": [
+        4.96,
+        49.52,
+        43.77,
+        1.74
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "blade-finish",
+      "take": 3,
+      "file": "v6-blade-finish-3.ogg",
+      "encodedBytes": 5085,
+      "sha256": "2bf332f71a4afce0910c81e1351d8bde863a0dc54db8d12d00d4553348f1c602",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "drawKnife1.ogg",
+        "knifeSlice.ogg"
+      ],
+      "durationMS": 530.0,
+      "attack10pctMS": 4.17,
+      "transientCrestDB": 14.81,
+      "peak4xDBTP": -2.1,
+      "rmsDBFS": -17.05,
+      "centroidHz": 3748,
+      "bandEnergyPercent": [
+        2.19,
+        27.66,
+        65.56,
+        4.57
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "flesh-tear",
+      "take": 1,
+      "file": "v6-flesh-tear-1.ogg",
+      "encodedBytes": 2330,
+      "sha256": "227ad7ed1359157fd5ece1f6e332f399f254051f1fde453e4aa2ad2295412883",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactPunch_medium_001.ogg",
+        "impactSoft_medium_000.ogg",
+        "impactSoft_medium_001.ogg",
+        "impactSoft_medium_002.ogg"
+      ],
+      "durationMS": 160.0,
+      "attack10pctMS": 0.1,
+      "transientCrestDB": 12.87,
+      "peak4xDBTP": -2.74,
+      "rmsDBFS": -15.61,
+      "centroidHz": 330,
+      "bandEnergyPercent": [
+        80.89,
+        13.39,
+        4.79,
+        0.01
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "flesh-tear",
+      "take": 2,
+      "file": "v6-flesh-tear-2.ogg",
+      "encodedBytes": 2649,
+      "sha256": "a9f98c6f6cebf5a072205aba52e0755ce1e49f18416cb772b959017e8b2ed227",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactPunch_medium_002.ogg",
+        "impactSoft_medium_000.ogg",
+        "impactSoft_medium_001.ogg",
+        "impactSoft_medium_002.ogg"
+      ],
+      "durationMS": 190.0,
+      "attack10pctMS": 0.1,
+      "transientCrestDB": 12.79,
+      "peak4xDBTP": -2.6,
+      "rmsDBFS": -15.39,
+      "centroidHz": 221,
+      "bandEnergyPercent": [
+        91.49,
+        5.38,
+        2.68,
+        0.01
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "flesh-tear",
+      "take": 3,
+      "file": "v6-flesh-tear-3.ogg",
+      "encodedBytes": 2302,
+      "sha256": "46bc00262ebd5b184ebb5eddbd5b4ae8e78dc0abe9f9f291ea431ed9538fc0cb",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactPunch_medium_000.ogg",
+        "impactSoft_medium_000.ogg",
+        "impactSoft_medium_001.ogg",
+        "impactSoft_medium_002.ogg"
+      ],
+      "durationMS": 150.0,
+      "attack10pctMS": 0.12,
+      "transientCrestDB": 11.38,
+      "peak4xDBTP": -2.87,
+      "rmsDBFS": -14.25,
+      "centroidHz": 232,
+      "bandEnergyPercent": [
+        87.87,
+        9.28,
+        2.37,
+        0.01
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "flesh-heavy",
+      "take": 1,
+      "file": "v6-flesh-heavy-1.ogg",
+      "encodedBytes": 3760,
+      "sha256": "8cb57750fa2f8ebdca0618207eed4e476434650ea7cd9722b8ba5b3b2f04783d",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactPunch_heavy_001.ogg",
+        "impactSoft_medium_000.ogg",
+        "impactSoft_medium_001.ogg",
+        "impactSoft_medium_002.ogg"
+      ],
+      "durationMS": 330.0,
+      "attack10pctMS": 0.35,
+      "transientCrestDB": 13.68,
+      "peak4xDBTP": -2.68,
+      "rmsDBFS": -16.35,
+      "centroidHz": 190,
+      "bandEnergyPercent": [
+        87.82,
+        6.7,
+        2.23,
+        0.01
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "flesh-heavy",
+      "take": 2,
+      "file": "v6-flesh-heavy-2.ogg",
+      "encodedBytes": 3959,
+      "sha256": "3d8835bc2bc8a29de29b762bed8fc9a93fcc6c227df4939c234479b06bb8731c",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactPunch_heavy_002.ogg",
+        "impactSoft_medium_000.ogg",
+        "impactSoft_medium_001.ogg",
+        "impactSoft_medium_002.ogg"
+      ],
+      "durationMS": 350.0,
+      "attack10pctMS": 0.38,
+      "transientCrestDB": 14.25,
+      "peak4xDBTP": -2.87,
+      "rmsDBFS": -17.14,
+      "centroidHz": 167,
+      "bandEnergyPercent": [
+        85.79,
+        3.97,
+        2.18,
+        0.0
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "flesh-heavy",
+      "take": 3,
+      "file": "v6-flesh-heavy-3.ogg",
+      "encodedBytes": 3775,
+      "sha256": "355203bf5b591855e997cda1c707ac5069d6c0f2714258561b7aea4d2d15a97c",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactPunch_heavy_000.ogg",
+        "impactSoft_medium_000.ogg",
+        "impactSoft_medium_001.ogg",
+        "impactSoft_medium_002.ogg"
+      ],
+      "durationMS": 300.0,
+      "attack10pctMS": 0.33,
+      "transientCrestDB": 12.99,
+      "peak4xDBTP": -2.87,
+      "rmsDBFS": -15.86,
+      "centroidHz": 175,
+      "bandEnergyPercent": [
+        85.93,
+        5.03,
+        1.86,
+        0.0
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "parry-ring",
+      "take": 1,
+      "file": "v6-parry-ring-1.ogg",
+      "encodedBytes": 11106,
+      "sha256": "cdac277892e72ac60cfbb2f73ae215980a1e0fbc6fdc470631112ee8eb15db12",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactBell_heavy_002.ogg",
+        "impactMetal_medium_000.ogg",
+        "impactPlate_light_001.ogg"
+      ],
+      "durationMS": 760.0,
+      "attack10pctMS": 0.0,
+      "transientCrestDB": 16.9,
+      "peak4xDBTP": -3.0,
+      "rmsDBFS": -19.9,
+      "centroidHz": 1355,
+      "bandEnergyPercent": [
+        0.03,
+        83.11,
+        16.76,
+        0.09
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "parry-ring",
+      "take": 2,
+      "file": "v6-parry-ring-2.ogg",
+      "encodedBytes": 12954,
+      "sha256": "3b4a08d77ad74d702dc6901cf3ad22e909a80d5b9387f5b91646bf578ab042bf",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactBell_heavy_000.ogg",
+        "impactMetal_medium_001.ogg",
+        "impactPlate_light_002.ogg"
+      ],
+      "durationMS": 910.0,
+      "attack10pctMS": 0.0,
+      "transientCrestDB": 18.31,
+      "peak4xDBTP": -3.14,
+      "rmsDBFS": -21.45,
+      "centroidHz": 1438,
+      "bandEnergyPercent": [
+        0.01,
+        85.04,
+        14.89,
+        0.06
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "parry-ring",
+      "take": 3,
+      "file": "v6-parry-ring-3.ogg",
+      "encodedBytes": 11143,
+      "sha256": "069e811dcc7009ce019f2acc9845703dfb5910fc79024d36861b05e3f1cbf730",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactBell_heavy_001.ogg",
+        "impactMetal_medium_002.ogg",
+        "impactPlate_light_000.ogg"
+      ],
+      "durationMS": 800.0,
+      "attack10pctMS": 0.0,
+      "transientCrestDB": 17.32,
+      "peak4xDBTP": -2.56,
+      "rmsDBFS": -19.9,
+      "centroidHz": 1312,
+      "bandEnergyPercent": [
+        0.02,
+        87.0,
+        12.86,
+        0.11
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "shield-bash",
+      "take": 1,
+      "file": "v6-shield-bash-1.ogg",
+      "encodedBytes": 4198,
+      "sha256": "00270ba7174ba76d7213fcdbca94bdc88a41e7c6f90448bc9977c6a59134e0f2",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactMetal_medium_001.ogg",
+        "impactPlate_light_000.ogg",
+        "impactPunch_heavy_000.ogg",
+        "impactWood_medium_001.ogg"
+      ],
+      "durationMS": 370.0,
+      "attack10pctMS": 2.0,
+      "transientCrestDB": 13.51,
+      "peak4xDBTP": -2.75,
+      "rmsDBFS": -16.27,
+      "centroidHz": 218,
+      "bandEnergyPercent": [
+        83.93,
+        12.32,
+        0.5,
+        0.01
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "shield-bash",
+      "take": 2,
+      "file": "v6-shield-bash-2.ogg",
+      "encodedBytes": 4665,
+      "sha256": "a1041efae2ffda53064d09a36ec89050b5d6bde263701fd27ecebaaf05c565ff",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactMetal_medium_002.ogg",
+        "impactPlate_light_001.ogg",
+        "impactPunch_heavy_001.ogg",
+        "impactWood_medium_002.ogg"
+      ],
+      "durationMS": 400.0,
+      "attack10pctMS": 3.17,
+      "transientCrestDB": 14.77,
+      "peak4xDBTP": -2.87,
+      "rmsDBFS": -17.64,
+      "centroidHz": 234,
+      "bandEnergyPercent": [
+        69.73,
+        27.5,
+        0.6,
+        0.01
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "shield-bash",
+      "take": 3,
+      "file": "v6-shield-bash-3.ogg",
+      "encodedBytes": 3991,
+      "sha256": "9b7145d79103c55929cfacd837ff01b4de12ca7236798d0aedc5dbccce97c92b",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactMetal_medium_000.ogg",
+        "impactPlate_light_002.ogg",
+        "impactPunch_heavy_002.ogg",
+        "impactWood_medium_000.ogg"
+      ],
+      "durationMS": 320.0,
+      "attack10pctMS": 1.96,
+      "transientCrestDB": 14.22,
+      "peak4xDBTP": -2.74,
+      "rmsDBFS": -16.96,
+      "centroidHz": 273,
+      "bandEnergyPercent": [
+        77.43,
+        19.55,
+        1.56,
+        0.01
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "fire-burst",
+      "take": 1,
+      "file": "v6-fire-burst-1.ogg",
+      "encodedBytes": 4874,
+      "sha256": "6584d5cdeb8e951f3aa92d417f7f4e4a35f174106615c4e6dec3390b3504acef",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactPunch_medium_000.ogg"
+      ],
+      "durationMS": 500.0,
+      "attack10pctMS": 0.54,
+      "transientCrestDB": 16.08,
+      "peak4xDBTP": -2.54,
+      "rmsDBFS": -18.82,
+      "centroidHz": 1752,
+      "bandEnergyPercent": [
+        44.42,
+        21.08,
+        31.94,
+        2.29
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "fire-burst",
+      "take": 2,
+      "file": "v6-fire-burst-2.ogg",
+      "encodedBytes": 5218,
+      "sha256": "0eecc89cc60c53e1899332657e4605dec019d071f89505976a759a4a60a5c465",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactPunch_medium_001.ogg"
+      ],
+      "durationMS": 540.0,
+      "attack10pctMS": 0.79,
+      "transientCrestDB": 16.99,
+      "peak4xDBTP": -2.97,
+      "rmsDBFS": -19.96,
+      "centroidHz": 1373,
+      "bandEnergyPercent": [
+        52.77,
+        22.0,
+        23.01,
+        1.95
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "fire-burst",
+      "take": 3,
+      "file": "v6-fire-burst-3.ogg",
+      "encodedBytes": 4537,
+      "sha256": "99cdb4ca107e59b8902eb4bd5d48ccdfcd49ae8597e979803f96e100da977f12",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactPunch_medium_002.ogg"
+      ],
+      "durationMS": 440.0,
+      "attack10pctMS": 0.69,
+      "transientCrestDB": 15.63,
+      "peak4xDBTP": -2.48,
+      "rmsDBFS": -18.18,
+      "centroidHz": 1594,
+      "bandEnergyPercent": [
+        45.75,
+        21.25,
+        31.13,
+        1.64
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "ice-shatter",
+      "take": 1,
+      "file": "v6-ice-shatter-1.ogg",
+      "encodedBytes": 6462,
+      "sha256": "eb3ef75f6ae4f005cb80c2df1947b4d30877878a62b42be66ba00e74729441f9",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactPlate_light_000.ogg",
+        "impactPlate_light_001.ogg"
+      ],
+      "durationMS": 450.0,
+      "attack10pctMS": 0.0,
+      "transientCrestDB": 15.92,
+      "peak4xDBTP": -2.82,
+      "rmsDBFS": -18.95,
+      "centroidHz": 2446,
+      "bandEnergyPercent": [
+        0.0,
+        28.87,
+        69.9,
+        1.23
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "ice-shatter",
+      "take": 2,
+      "file": "v6-ice-shatter-2.ogg",
+      "encodedBytes": 7231,
+      "sha256": "0ab826ddb5b529d14d84f4be26045d8821c516fbfca2908d851f7490b06d43dd",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactPlate_light_001.ogg",
+        "impactPlate_light_002.ogg"
+      ],
+      "durationMS": 520.0,
+      "attack10pctMS": 0.0,
+      "transientCrestDB": 16.54,
+      "peak4xDBTP": -2.38,
+      "rmsDBFS": -18.92,
+      "centroidHz": 2651,
+      "bandEnergyPercent": [
+        0.0,
+        36.02,
+        62.25,
+        1.72
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "ice-shatter",
+      "take": 3,
+      "file": "v6-ice-shatter-3.ogg",
+      "encodedBytes": 5908,
+      "sha256": "8bcb79bd5e7f2003f5cd41656961fd0b571be2b4a73d49bb29098d01690d1c47",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactPlate_light_000.ogg",
+        "impactPlate_light_002.ogg"
+      ],
+      "durationMS": 410.0,
+      "attack10pctMS": 0.0,
+      "transientCrestDB": 15.53,
+      "peak4xDBTP": -2.65,
+      "rmsDBFS": -18.18,
+      "centroidHz": 2871,
+      "bandEnergyPercent": [
+        0.0,
+        12.47,
+        86.25,
+        1.28
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "lightning-crack",
+      "take": 1,
+      "file": "v6-lightning-crack-1.ogg",
+      "encodedBytes": 3375,
+      "sha256": "bf7cb00ec31de9b968ef0c548ec8c93b6c5385db590ff9831397bc11b813a29e",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactMetal_medium_000.ogg"
+      ],
+      "durationMS": 290.0,
+      "attack10pctMS": 0.0,
+      "transientCrestDB": 17.99,
+      "peak4xDBTP": -1.57,
+      "rmsDBFS": -20.49,
+      "centroidHz": 3290,
+      "bandEnergyPercent": [
+        2.4,
+        63.66,
+        19.92,
+        14.02
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "lightning-crack",
+      "take": 2,
+      "file": "v6-lightning-crack-2.ogg",
+      "encodedBytes": 3714,
+      "sha256": "b1ba2f2bfe3c82111802b4fbb657b11333635d115501f6507651fcfc08a541be",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactMetal_medium_001.ogg"
+      ],
+      "durationMS": 330.0,
+      "attack10pctMS": 0.0,
+      "transientCrestDB": 20.12,
+      "peak4xDBTP": -2.55,
+      "rmsDBFS": -22.67,
+      "centroidHz": 3208,
+      "bandEnergyPercent": [
+        3.39,
+        56.64,
+        24.76,
+        15.19
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "lightning-crack",
+      "take": 3,
+      "file": "v6-lightning-crack-3.ogg",
+      "encodedBytes": 2978,
+      "sha256": "359f86fae9943ffd7ac557d41e893f19adc7784ec1010076f5b4407153b617fe",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactMetal_medium_002.ogg"
+      ],
+      "durationMS": 230.0,
+      "attack10pctMS": 0.0,
+      "transientCrestDB": 17.46,
+      "peak4xDBTP": -2.7,
+      "rmsDBFS": -20.17,
+      "centroidHz": 3150,
+      "bandEnergyPercent": [
+        2.29,
+        63.3,
+        20.19,
+        14.19
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "danger-chime",
+      "take": 1,
+      "file": "v6-danger-chime-1.ogg",
+      "encodedBytes": 8355,
+      "sha256": "2caabc76250e7205bc8f874281bf7ccd918ba96206709bcee7c87a6eaffc439c",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactPlate_light_000.ogg"
+      ],
+      "durationMS": 620.0,
+      "attack10pctMS": 0.0,
+      "transientCrestDB": 13.88,
+      "peak4xDBTP": -2.52,
+      "rmsDBFS": -16.41,
+      "centroidHz": 930,
+      "bandEnergyPercent": [
+        0.02,
+        97.48,
+        2.49,
+        0.0
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "danger-chime",
+      "take": 2,
+      "file": "v6-danger-chime-2.ogg",
+      "encodedBytes": 7827,
+      "sha256": "f7056d53c5d19075f49f4a83c3db76bef75e98ccfd013bfdc367c551d9d864b8",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactPlate_light_001.ogg"
+      ],
+      "durationMS": 580.0,
+      "attack10pctMS": 0.0,
+      "transientCrestDB": 13.07,
+      "peak4xDBTP": -2.87,
+      "rmsDBFS": -15.94,
+      "centroidHz": 943,
+      "bandEnergyPercent": [
+        0.01,
+        97.95,
+        2.04,
+        0.0
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "danger-chime",
+      "take": 3,
+      "file": "v6-danger-chime-3.ogg",
+      "encodedBytes": 9320,
+      "sha256": "a536a3e9a9025b05709f8de8c53bd0f515d31220e9b71a1a3d1cc6fa1606aac7",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactPlate_light_002.ogg"
+      ],
+      "durationMS": 680.0,
+      "attack10pctMS": 0.0,
+      "transientCrestDB": 13.89,
+      "peak4xDBTP": -2.47,
+      "rmsDBFS": -16.36,
+      "centroidHz": 978,
+      "bandEnergyPercent": [
+        0.01,
+        97.92,
+        2.05,
+        0.0
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "boss-roar",
+      "take": 1,
+      "file": "v6-boss-roar-1.ogg",
+      "encodedBytes": 9369,
+      "sha256": "c3e125cbaaece1988d90c00ce9c7eb1aed4d3f85f13faa041db899b1c492b5e3",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactPunch_heavy_002.ogg",
+        "impactWood_medium_000.ogg"
+      ],
+      "durationMS": 930.0,
+      "attack10pctMS": 5.58,
+      "transientCrestDB": 11.49,
+      "peak4xDBTP": -2.95,
+      "rmsDBFS": -14.44,
+      "centroidHz": 534,
+      "bandEnergyPercent": [
+        53.51,
+        37.86,
+        6.48,
+        0.01
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "boss-roar",
+      "take": 2,
+      "file": "v6-boss-roar-2.ogg",
+      "encodedBytes": 10454,
+      "sha256": "da4e9ae8878293e52e4aaec1196ab81aaed55f3db0efd97b568abffe5d418ad7",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactPunch_heavy_000.ogg",
+        "impactWood_medium_001.ogg"
+      ],
+      "durationMS": 1040.0,
+      "attack10pctMS": 5.25,
+      "transientCrestDB": 10.74,
+      "peak4xDBTP": -2.62,
+      "rmsDBFS": -13.36,
+      "centroidHz": 472,
+      "bandEnergyPercent": [
+        58.92,
+        33.91,
+        5.12,
+        0.01
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "boss-roar",
+      "take": 3,
+      "file": "v6-boss-roar-3.ogg",
+      "encodedBytes": 8560,
+      "sha256": "270d73fb13f6e0e6a40da4907212873b345ba7bd9ca578f9d80b7ccbc29daaa2",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactPunch_heavy_001.ogg",
+        "impactWood_medium_002.ogg"
+      ],
+      "durationMS": 860.0,
+      "attack10pctMS": 3.04,
+      "transientCrestDB": 11.72,
+      "peak4xDBTP": -2.22,
+      "rmsDBFS": -13.94,
+      "centroidHz": 539,
+      "bandEnergyPercent": [
+        53.07,
+        38.46,
+        6.48,
+        0.01
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "boss-bell",
+      "take": 1,
+      "file": "v6-boss-bell-1.ogg",
+      "encodedBytes": 11447,
+      "sha256": "c641910bb34a7343842119df7ffc2cf323fee6481e4ac64a28323c28631516b3",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactBell_heavy_000.ogg",
+        "impactPunch_heavy_001.ogg"
+      ],
+      "durationMS": 1100.0,
+      "attack10pctMS": 0.0,
+      "transientCrestDB": 14.36,
+      "peak4xDBTP": -2.81,
+      "rmsDBFS": -17.16,
+      "centroidHz": 236,
+      "bandEnergyPercent": [
+        63.74,
+        35.91,
+        0.0,
+        0.0
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "boss-bell",
+      "take": 2,
+      "file": "v6-boss-bell-2.ogg",
+      "encodedBytes": 13419,
+      "sha256": "043fededd4cb1f847b2ec62f1538c6550b973d39f73554d05a80aa480c189452",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactBell_heavy_001.ogg",
+        "impactPunch_heavy_002.ogg"
+      ],
+      "durationMS": 1160.0,
+      "attack10pctMS": 0.0,
+      "transientCrestDB": 15.23,
+      "peak4xDBTP": -2.66,
+      "rmsDBFS": -17.9,
+      "centroidHz": 259,
+      "bandEnergyPercent": [
+        56.39,
+        42.47,
+        0.0,
+        0.0
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "boss-bell",
+      "take": 3,
+      "file": "v6-boss-bell-3.ogg",
+      "encodedBytes": 11128,
+      "sha256": "b6ad14061263823a09dc9b78fe6e5a08c7230a0a90ad9ab89beff959e8becfd2",
+      "method": "CC0 takes + original sound design",
+      "sourceFiles": [
+        "impactBell_heavy_002.ogg",
+        "impactPunch_heavy_000.ogg"
+      ],
+      "durationMS": 1040.0,
+      "attack10pctMS": 0.0,
+      "transientCrestDB": 13.45,
+      "peak4xDBTP": -2.83,
+      "rmsDBFS": -16.28,
+      "centroidHz": 227,
+      "bandEnergyPercent": [
+        72.54,
+        27.13,
+        0.0,
+        0.0
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "hero-hurt",
+      "take": 1,
+      "file": "v6-hero-hurt-1.ogg",
+      "encodedBytes": 3323,
+      "sha256": "a9fc311282dc357828ac4f30dd455e36fd534c0032fc880a626fcb04959864ef",
+      "method": "original synthetic nonverbal",
+      "sourceFiles": [],
+      "durationMS": 280.0,
+      "attack10pctMS": 0.42,
+      "transientCrestDB": 10.93,
+      "peak4xDBTP": -2.65,
+      "rmsDBFS": -13.59,
+      "centroidHz": 282,
+      "bandEnergyPercent": [
+        75.93,
+        21.43,
+        1.9,
+        0.04
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "hero-hurt",
+      "take": 2,
+      "file": "v6-hero-hurt-2.ogg",
+      "encodedBytes": 3777,
+      "sha256": "4f1f448f5e53fe30bc88a0ddfa185b2902daabfccf78e9145d1d2d0ee28ee02d",
+      "method": "original synthetic nonverbal",
+      "sourceFiles": [],
+      "durationMS": 320.0,
+      "attack10pctMS": 0.29,
+      "transientCrestDB": 11.25,
+      "peak4xDBTP": -3.09,
+      "rmsDBFS": -14.34,
+      "centroidHz": 300,
+      "bandEnergyPercent": [
+        74.28,
+        22.86,
+        2.33,
+        0.03
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "hero-hurt",
+      "take": 3,
+      "file": "v6-hero-hurt-3.ogg",
+      "encodedBytes": 3135,
+      "sha256": "ebeca2a2761b9a05f98c58ab8c4f1374f9fa65df8e914b79d518bf74e93fa4a6",
+      "method": "original synthetic nonverbal",
+      "sourceFiles": [],
+      "durationMS": 260.0,
+      "attack10pctMS": 0.1,
+      "transientCrestDB": 9.65,
+      "peak4xDBTP": -3.03,
+      "rmsDBFS": -12.68,
+      "centroidHz": 312,
+      "bandEnergyPercent": [
+        75.74,
+        21.02,
+        2.66,
+        0.05
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "hero-effort",
+      "take": 1,
+      "file": "v6-hero-effort-1.ogg",
+      "encodedBytes": 4266,
+      "sha256": "1c4d1ce810a76e041f91e6402fe6123ea78a27701a965bac4ce2ccee0ab12f0c",
+      "method": "original synthetic nonverbal",
+      "sourceFiles": [],
+      "durationMS": 390.0,
+      "attack10pctMS": 2.12,
+      "transientCrestDB": 10.96,
+      "peak4xDBTP": -2.54,
+      "rmsDBFS": -13.5,
+      "centroidHz": 755,
+      "bandEnergyPercent": [
+        54.43,
+        32.63,
+        12.47,
+        0.09
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "hero-effort",
+      "take": 2,
+      "file": "v6-hero-effort-2.ogg",
+      "encodedBytes": 3790,
+      "sha256": "8c87e89a2acede88be5220c77b04cf388c94f6c9535ad2548aa7438342b846d7",
+      "method": "original synthetic nonverbal",
+      "sourceFiles": [],
+      "durationMS": 340.0,
+      "attack10pctMS": 1.9,
+      "transientCrestDB": 11.33,
+      "peak4xDBTP": -2.52,
+      "rmsDBFS": -13.85,
+      "centroidHz": 810,
+      "bandEnergyPercent": [
+        48.36,
+        37.7,
+        13.7,
+        0.11
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    },
+    {
+      "group": "hero-effort",
+      "take": 3,
+      "file": "v6-hero-effort-3.ogg",
+      "encodedBytes": 4562,
+      "sha256": "b3bf54878b71d1a662d18b58bb4db1cf75ac2f4380440deeef931bf2e8d33a0b",
+      "method": "original synthetic nonverbal",
+      "sourceFiles": [],
+      "durationMS": 420.0,
+      "attack10pctMS": 1.48,
+      "transientCrestDB": 11.31,
+      "peak4xDBTP": -2.41,
+      "rmsDBFS": -13.73,
+      "centroidHz": 797,
+      "bandEnergyPercent": [
+        50.44,
+        35.77,
+        13.46,
+        0.12
+      ],
+      "codec_name": "opus",
+      "sample_rate": "48000",
+      "channels": 1
+    }
+  ]
+}

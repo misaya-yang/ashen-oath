@@ -1,0 +1,1094 @@
+{
+  "type": "quote",
+  "name": "frostking",
+  "origin": "http://127.0.0.1:8093",
+  "fixture": "frostking-earned.json",
+  "sourceSHA": "8b8913fc6fb56ea4ae50f1822a74610ab47a3eec8ecee861dbefec16f1c51fef",
+  "release": "422b165d9e2d1023ffc4d56dbdc9ec5396b6df1de6ed7278e12f912ff1daddb5",
+  "served": "422b165d9e2d1023ffc4d56dbdc9ec5396b6df1de6ed7278e12f912ff1daddb5",
+  "errors": [],
+  "shader": [],
+  "http": [],
+  "external": [],
+  "image": [
+    {
+      "file": "quote-frostking-draw.png",
+      "sha256": "fd41e0826d9b717046243f96a0e07df6f3994409f6c44a9cf93e3386684659fb",
+      "meta": {
+        "targetElapsed": 0.15,
+        "actual": {
+          "ready": true,
+          "sim": 4.070833333333322,
+          "boss": "frostking",
+          "playerFoot": [
+            921.0011630855635,
+            445,
+            0
+          ],
+          "bossFoot": [
+            881.140647463462,
+            445.7269003466683,
+            0
+          ],
+          "phase": {
+            "actorId": "chief/chief",
+            "bossId": "frostking",
+            "elapsed": 0.15,
+            "stage": "draw",
+            "scale": 0.25,
+            "zoom": 1.0472303206997085,
+            "focus": 0.39358600583090386,
+            "remainingProtectedWorld": 0.7274999999999999
+          },
+          "camera": {
+            "left": 257.92749044515176,
+            "top": 82.136592203492,
+            "width": 1091.3140311804007,
+            "height": 613.8641425389754,
+            "zoom": 1.1728979591836737
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "left": 0,
+            "right": 1280,
+            "top": 0,
+            "bottom": 720,
+            "width": 1280,
+            "height": 720
+          },
+          "canvas": {
+            "x": 0,
+            "y": 0,
+            "left": 0,
+            "right": 1280,
+            "top": 0,
+            "bottom": 720,
+            "width": 1280,
+            "height": 720
+          },
+          "quote": [],
+          "obstacles": [
+            {
+              "node": "player-hud mage",
+              "rect": {
+                "x": 17,
+                "y": 12,
+                "left": 17,
+                "right": 354,
+                "top": 12,
+                "bottom": 109,
+                "width": 337,
+                "height": 97
+              }
+            },
+            {
+              "node": "location-hud",
+              "rect": {
+                "x": 884,
+                "y": 15,
+                "left": 884,
+                "right": 1180,
+                "top": 15,
+                "bottom": 85,
+                "width": 296,
+                "height": 70
+              }
+            },
+            {
+              "node": "dungeon-minimap",
+              "rect": {
+                "x": 1146,
+                "y": 104,
+                "left": 1146,
+                "right": 1266,
+                "top": 104,
+                "bottom": 177.390625,
+                "width": 120,
+                "height": 73.390625
+              }
+            },
+            {
+              "node": "boss-hud",
+              "rect": {
+                "x": 435,
+                "y": 13,
+                "left": 435,
+                "right": 845,
+                "top": 13,
+                "bottom": 116.359375,
+                "width": 410,
+                "height": 103.359375
+              }
+            },
+            {
+              "node": "boss-callout",
+              "rect": {
+                "x": 595.703125,
+                "y": 84,
+                "left": 595.703125,
+                "right": 684.28125,
+                "top": 84,
+                "bottom": 110.359375,
+                "width": 88.578125,
+                "height": 26.359375
+              }
+            },
+            {
+              "node": "control-hints field-controls",
+              "rect": {
+                "x": 18,
+                "y": 674,
+                "left": 18,
+                "right": 66.59375,
+                "top": 674,
+                "bottom": 696,
+                "width": 48.59375,
+                "height": 22
+              }
+            },
+            {
+              "node": "hotbar has-free-art has-auxiliary",
+              "rect": {
+                "x": 307.28125,
+                "y": 630,
+                "left": 307.28125,
+                "right": 1016.71875,
+                "top": 630,
+                "bottom": 708,
+                "width": 709.4375,
+                "height": 78
+              }
+            }
+          ]
+        },
+        "firstCandidate": "candidate-frames-frostking-push.png"
+      }
+    },
+    {
+      "file": "quote-frostking-break.png",
+      "sha256": "094668475c967d779cf15e372182daed415e99de487d625154ad11ee83db2783",
+      "meta": {
+        "targetElapsed": 0.45,
+        "actual": {
+          "ready": true,
+          "sim": 4.148611111111098,
+          "boss": "frostking",
+          "playerFoot": [
+            920.7334039364739,
+            445,
+            0
+          ],
+          "bossFoot": [
+            881.140647463462,
+            445.7269003466683,
+            0
+          ],
+          "phase": {
+            "actorId": "chief/chief",
+            "bossId": "frostking",
+            "elapsed": 0.44999999999999996,
+            "stage": "break",
+            "scale": 0.3277777777777777,
+            "zoom": 1.12,
+            "focus": 1,
+            "remainingProtectedWorld": 0.6497222222222221
+          },
+          "camera": {
+            "left": 283.78971423530174,
+            "top": 102.18466016483308,
+            "width": 1020.408163265306,
+            "height": 573.9795918367346,
+            "zoom": 1.2544000000000002
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "left": 0,
+            "right": 1280,
+            "top": 0,
+            "bottom": 720,
+            "width": 1280,
+            "height": 720
+          },
+          "canvas": {
+            "x": 0,
+            "y": 0,
+            "left": 0,
+            "right": 1280,
+            "top": 0,
+            "bottom": 720,
+            "width": 1280,
+            "height": 720
+          },
+          "quote": [
+            {
+              "text": "谁写的归令？",
+              "visible": true,
+              "alpha": 1,
+              "cssBounds": {
+                "left": 661.5090106414043,
+                "right": 837.1250106414043,
+                "top": 151.21563880862533,
+                "bottom": 191.25608690432847
+              }
+            }
+          ],
+          "obstacles": [
+            {
+              "node": "player-hud mage",
+              "rect": {
+                "x": 17,
+                "y": 12,
+                "left": 17,
+                "right": 354,
+                "top": 12,
+                "bottom": 109,
+                "width": 337,
+                "height": 97
+              }
+            },
+            {
+              "node": "location-hud",
+              "rect": {
+                "x": 884,
+                "y": 15,
+                "left": 884,
+                "right": 1180,
+                "top": 15,
+                "bottom": 85,
+                "width": 296,
+                "height": 70
+              }
+            },
+            {
+              "node": "dungeon-minimap",
+              "rect": {
+                "x": 1146,
+                "y": 104,
+                "left": 1146,
+                "right": 1266,
+                "top": 104,
+                "bottom": 177.390625,
+                "width": 120,
+                "height": 73.390625
+              }
+            },
+            {
+              "node": "boss-hud",
+              "rect": {
+                "x": 435,
+                "y": 13,
+                "left": 435,
+                "right": 845,
+                "top": 13,
+                "bottom": 116.359375,
+                "width": 410,
+                "height": 103.359375
+              }
+            },
+            {
+              "node": "boss-callout",
+              "rect": {
+                "x": 595.703125,
+                "y": 84,
+                "left": 595.703125,
+                "right": 684.28125,
+                "top": 84,
+                "bottom": 110.359375,
+                "width": 88.578125,
+                "height": 26.359375
+              }
+            },
+            {
+              "node": "control-hints field-controls",
+              "rect": {
+                "x": 18,
+                "y": 674,
+                "left": 18,
+                "right": 66.59375,
+                "top": 674,
+                "bottom": 696,
+                "width": 48.59375,
+                "height": 22
+              }
+            },
+            {
+              "node": "hotbar has-free-art has-auxiliary",
+              "rect": {
+                "x": 307.28125,
+                "y": 630,
+                "left": 307.28125,
+                "right": 1016.71875,
+                "top": 630,
+                "bottom": 708,
+                "width": 709.4375,
+                "height": 78
+              }
+            }
+          ]
+        },
+        "firstCandidate": "candidate-frames-frostking-shock.png"
+      }
+    },
+    {
+      "file": "quote-frostking-quote.png",
+      "sha256": "a4e8df114ce3794ad6fc142c363c2231adf1254f031ffb3fdfd972ebbf023e55",
+      "meta": {
+        "targetElapsed": 0.7833333,
+        "actual": {
+          "ready": true,
+          "sim": 4.314166666666651,
+          "boss": "frostking",
+          "playerFoot": [
+            920.7334039364739,
+            445,
+            0
+          ],
+          "bossFoot": [
+            881.140647463462,
+            445.7269003466683,
+            0
+          ],
+          "phase": {
+            "actorId": "chief/chief",
+            "bossId": "frostking",
+            "elapsed": 0.7833333333333341,
+            "stage": "break",
+            "scale": 0.55,
+            "zoom": 1.12,
+            "focus": 1,
+            "remainingProtectedWorld": 0.48416666666666613
+          },
+          "camera": {
+            "left": 283.6607903559818,
+            "top": 102.18466016483308,
+            "width": 1020.408163265306,
+            "height": 573.9795918367346,
+            "zoom": 1.2544000000000002
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "left": 0,
+            "right": 1280,
+            "top": 0,
+            "bottom": 720,
+            "width": 1280,
+            "height": 720
+          },
+          "canvas": {
+            "x": 0,
+            "y": 0,
+            "left": 0,
+            "right": 1280,
+            "top": 0,
+            "bottom": 720,
+            "width": 1280,
+            "height": 720
+          },
+          "quote": [
+            {
+              "text": "谁写的归令？",
+              "visible": true,
+              "alpha": 1,
+              "cssBounds": {
+                "left": 661.6707327556231,
+                "right": 837.2867327556232,
+                "top": 145.020006479773,
+                "bottom": 185.06045457547611
+              }
+            }
+          ],
+          "obstacles": [
+            {
+              "node": "player-hud mage",
+              "rect": {
+                "x": 17,
+                "y": 12,
+                "left": 17,
+                "right": 354,
+                "top": 12,
+                "bottom": 97,
+                "width": 337,
+                "height": 85
+              }
+            },
+            {
+              "node": "location-hud",
+              "rect": {
+                "x": 884,
+                "y": 15,
+                "left": 884,
+                "right": 1180,
+                "top": 15,
+                "bottom": 85,
+                "width": 296,
+                "height": 70
+              }
+            },
+            {
+              "node": "dungeon-minimap",
+              "rect": {
+                "x": 1146,
+                "y": 104,
+                "left": 1146,
+                "right": 1266,
+                "top": 104,
+                "bottom": 177.390625,
+                "width": 120,
+                "height": 73.390625
+              }
+            },
+            {
+              "node": "boss-hud",
+              "rect": {
+                "x": 435,
+                "y": 13,
+                "left": 435,
+                "right": 845,
+                "top": 13,
+                "bottom": 116.359375,
+                "width": 410,
+                "height": 103.359375
+              }
+            },
+            {
+              "node": "boss-callout",
+              "rect": {
+                "x": 595.703125,
+                "y": 84,
+                "left": 595.703125,
+                "right": 684.28125,
+                "top": 84,
+                "bottom": 110.359375,
+                "width": 88.578125,
+                "height": 26.359375
+              }
+            },
+            {
+              "node": "control-hints field-controls",
+              "rect": {
+                "x": 18,
+                "y": 674,
+                "left": 18,
+                "right": 66.59375,
+                "top": 674,
+                "bottom": 696,
+                "width": 48.59375,
+                "height": 22
+              }
+            },
+            {
+              "node": "hotbar has-free-art has-auxiliary",
+              "rect": {
+                "x": 307.28125,
+                "y": 630,
+                "left": 307.28125,
+                "right": 1016.71875,
+                "top": 630,
+                "bottom": 708,
+                "width": 709.4375,
+                "height": 78
+              }
+            }
+          ]
+        },
+        "firstCandidate": "candidate-frames-frostking-quote.png"
+      }
+    },
+    {
+      "file": "quote-frostking-return.png",
+      "sha256": "193ca7d8ccba0892c28e710ffb84e9633a58167d049f645f06251ca64d7140e6",
+      "meta": {
+        "targetElapsed": 1.18,
+        "actual": {
+          "ready": true,
+          "sim": 4.535624728732616,
+          "boss": "frostking",
+          "playerFoot": [
+            920.7334039364739,
+            445,
+            0
+          ],
+          "bossFoot": [
+            881.140647463462,
+            445.7269003466683,
+            0
+          ],
+          "phase": {
+            "actorId": "chief/chief",
+            "bossId": "frostking",
+            "elapsed": 1.183333333333334,
+            "stage": "return",
+            "scale": 0.6004557291666675,
+            "zoom": 1.1065451388888887,
+            "focus": 0.8878761574074059,
+            "remainingProtectedWorld": 0.262708604600694
+          },
+          "camera": {
+            "left": 278.78036859298186,
+            "top": 98.6754923140308,
+            "width": 1032.81565540536,
+            "height": 580.958806165515,
+            "zoom": 1.2393305555555554
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "left": 0,
+            "right": 1280,
+            "top": 0,
+            "bottom": 720,
+            "width": 1280,
+            "height": 720
+          },
+          "canvas": {
+            "x": 0,
+            "y": 0,
+            "left": 0,
+            "right": 1280,
+            "top": 0,
+            "bottom": 720,
+            "width": 1280,
+            "height": 720
+          },
+          "quote": [
+            {
+              "text": "谁写的归令？",
+              "visible": true,
+              "alpha": 1,
+              "cssBounds": {
+                "left": 659.7703601682625,
+                "right": 833.2766379460403,
+                "top": 150.6745140082218,
+                "bottom": 190.23394543610854
+              }
+            }
+          ],
+          "obstacles": [
+            {
+              "node": "player-hud mage",
+              "rect": {
+                "x": 17,
+                "y": 12,
+                "left": 17,
+                "right": 354,
+                "top": 12,
+                "bottom": 97,
+                "width": 337,
+                "height": 85
+              }
+            },
+            {
+              "node": "location-hud",
+              "rect": {
+                "x": 884,
+                "y": 15,
+                "left": 884,
+                "right": 1180,
+                "top": 15,
+                "bottom": 85,
+                "width": 296,
+                "height": 70
+              }
+            },
+            {
+              "node": "dungeon-minimap",
+              "rect": {
+                "x": 1146,
+                "y": 104,
+                "left": 1146,
+                "right": 1266,
+                "top": 104,
+                "bottom": 177.390625,
+                "width": 120,
+                "height": 73.390625
+              }
+            },
+            {
+              "node": "boss-hud",
+              "rect": {
+                "x": 435,
+                "y": 13,
+                "left": 435,
+                "right": 845,
+                "top": 13,
+                "bottom": 116.359375,
+                "width": 410,
+                "height": 103.359375
+              }
+            },
+            {
+              "node": "boss-callout",
+              "rect": {
+                "x": 595.703125,
+                "y": 84,
+                "left": 595.703125,
+                "right": 684.28125,
+                "top": 84,
+                "bottom": 110.359375,
+                "width": 88.578125,
+                "height": 26.359375
+              }
+            },
+            {
+              "node": "control-hints field-controls",
+              "rect": {
+                "x": 18,
+                "y": 674,
+                "left": 18,
+                "right": 66.59375,
+                "top": 674,
+                "bottom": 696,
+                "width": 48.59375,
+                "height": 22
+              }
+            },
+            {
+              "node": "hotbar has-free-art has-auxiliary",
+              "rect": {
+                "x": 307.28125,
+                "y": 630,
+                "left": 307.28125,
+                "right": 1016.71875,
+                "top": 630,
+                "bottom": 708,
+                "width": 709.4375,
+                "height": 78
+              }
+            }
+          ]
+        },
+        "firstCandidate": "candidate-frames-frostking-release.png"
+      }
+    },
+    {
+      "file": "quote-frostking-restored.png",
+      "sha256": "869cb1b8eb05413ca3baea598e307ab493cf6fc75f5da18d82ff0e73525b67ff",
+      "meta": {
+        "actual": {
+          "ready": true,
+          "sim": 4.798333333333309,
+          "boss": "frostking",
+          "playerFoot": [
+            920.7334039364739,
+            445,
+            0
+          ],
+          "bossFoot": [
+            881.140647463462,
+            445.7269003466683,
+            0
+          ],
+          "phase": null,
+          "camera": {
+            "left": 234.3049830646853,
+            "top": 67.57142857142861,
+            "width": 1142.8571428571427,
+            "height": 642.8571428571428,
+            "zoom": 1.12
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "left": 0,
+            "right": 1280,
+            "top": 0,
+            "bottom": 720,
+            "width": 1280,
+            "height": 720
+          },
+          "canvas": {
+            "x": 0,
+            "y": 0,
+            "left": 0,
+            "right": 1280,
+            "top": 0,
+            "bottom": 720,
+            "width": 1280,
+            "height": 720
+          },
+          "quote": [
+            {
+              "text": "谁写的归令？",
+              "visible": false,
+              "alpha": 0.014991978910776416,
+              "cssBounds": {
+                "left": 646.0559441266299,
+                "right": 802.8559441266299,
+                "top": 169.37117564397133,
+                "bottom": 205.12157572942053
+              }
+            }
+          ],
+          "obstacles": [
+            {
+              "node": "player-hud mage",
+              "rect": {
+                "x": 17,
+                "y": 12,
+                "left": 17,
+                "right": 354,
+                "top": 12,
+                "bottom": 97,
+                "width": 337,
+                "height": 85
+              }
+            },
+            {
+              "node": "location-hud",
+              "rect": {
+                "x": 884,
+                "y": 15,
+                "left": 884,
+                "right": 1180,
+                "top": 15,
+                "bottom": 85,
+                "width": 296,
+                "height": 70
+              }
+            },
+            {
+              "node": "dungeon-minimap",
+              "rect": {
+                "x": 1146,
+                "y": 104,
+                "left": 1146,
+                "right": 1266,
+                "top": 104,
+                "bottom": 177.390625,
+                "width": 120,
+                "height": 73.390625
+              }
+            },
+            {
+              "node": "boss-hud",
+              "rect": {
+                "x": 435,
+                "y": 13,
+                "left": 435,
+                "right": 845,
+                "top": 13,
+                "bottom": 90,
+                "width": 410,
+                "height": 77
+              }
+            },
+            {
+              "node": "control-hints field-controls",
+              "rect": {
+                "x": 18,
+                "y": 674,
+                "left": 18,
+                "right": 66.59375,
+                "top": 674,
+                "bottom": 696,
+                "width": 48.59375,
+                "height": 22
+              }
+            },
+            {
+              "node": "hotbar has-free-art has-auxiliary",
+              "rect": {
+                "x": 307.28125,
+                "y": 630,
+                "left": 307.28125,
+                "right": 1016.71875,
+                "top": 630,
+                "bottom": 708,
+                "width": 709.4375,
+                "height": 78
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "fail": [],
+  "renderer": {
+    "phaser": "4.2.1",
+    "type": 2,
+    "webgl": true,
+    "maxTextureSize": 8192,
+    "maxTextures": 4,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "keys": [
+    [
+      0,
+      0,
+      [
+        "KeyA"
+      ]
+    ],
+    [
+      1,
+      1,
+      [
+        "KeyJ"
+      ]
+    ],
+    [
+      5,
+      5,
+      []
+    ],
+    [
+      12,
+      12,
+      [
+        "KeyJ"
+      ]
+    ],
+    [
+      17,
+      17,
+      []
+    ],
+    [
+      24,
+      24,
+      [
+        "KeyJ"
+      ]
+    ],
+    [
+      29,
+      29,
+      []
+    ],
+    [
+      36,
+      36,
+      [
+        "KeyJ"
+      ]
+    ],
+    [
+      41,
+      41,
+      []
+    ],
+    [
+      48,
+      48,
+      [
+        "KeyJ"
+      ]
+    ],
+    [
+      53,
+      53,
+      []
+    ],
+    [
+      60,
+      60,
+      [
+        "KeyJ"
+      ]
+    ],
+    [
+      65,
+      65,
+      []
+    ],
+    [
+      67,
+      67,
+      [
+        "KeyU"
+      ]
+    ],
+    [
+      68,
+      68,
+      []
+    ],
+    [
+      72,
+      72,
+      [
+        "KeyJ"
+      ]
+    ],
+    [
+      77,
+      77,
+      []
+    ],
+    [
+      84,
+      84,
+      [
+        "KeyJ"
+      ]
+    ],
+    [
+      89,
+      89,
+      []
+    ],
+    [
+      96,
+      96,
+      [
+        "KeyJ"
+      ]
+    ],
+    [
+      101,
+      101,
+      []
+    ],
+    [
+      104,
+      104,
+      [
+        "KeyI"
+      ]
+    ],
+    [
+      105,
+      105,
+      []
+    ],
+    [
+      108,
+      108,
+      [
+        "KeyJ"
+      ]
+    ],
+    [
+      113,
+      113,
+      []
+    ],
+    [
+      120,
+      120,
+      [
+        "KeyJ",
+        "KeyO"
+      ]
+    ],
+    [
+      121,
+      121,
+      [
+        "KeyJ"
+      ]
+    ],
+    [
+      125,
+      125,
+      []
+    ],
+    [
+      132,
+      132,
+      [
+        "KeyJ"
+      ]
+    ],
+    [
+      136,
+      136,
+      [
+        "KeyJ",
+        "KeyO"
+      ]
+    ],
+    [
+      137,
+      137,
+      []
+    ],
+    [
+      144,
+      144,
+      [
+        "KeyJ"
+      ]
+    ],
+    [
+      149,
+      149,
+      []
+    ],
+    [
+      156,
+      156,
+      [
+        "KeyJ"
+      ]
+    ],
+    [
+      161,
+      161,
+      []
+    ],
+    [
+      168,
+      168,
+      [
+        "KeyJ"
+      ]
+    ]
+  ],
+  "voiceGeometry": {
+    "visible": true,
+    "text": "谁写的归令？",
+    "alpha": 1,
+    "box": {
+      "left": 661.6707327556231,
+      "right": 837.2867327556232,
+      "top": 145.020006479773,
+      "bottom": 185.06045457547611
+    },
+    "aperture": {
+      "left": 0,
+      "right": 1280,
+      "top": 0,
+      "bottom": 720
+    },
+    "minEdgeGap": 145.020006479773,
+    "minDOMGap": {
+      "node": "boss-hud",
+      "distance": 28.660631479773002
+    },
+    "distances": [
+      {
+        "node": "boss-hud",
+        "distance": 28.660631479773002
+      },
+      {
+        "node": "boss-callout",
+        "distance": 34.660631479773
+      },
+      {
+        "node": "location-hud",
+        "distance": 76.05610109962616
+      },
+      {
+        "node": "dungeon-minimap",
+        "distance": 308.71326724437677
+      },
+      {
+        "node": "player-hud mage",
+        "distance": 311.3955696805905
+      },
+      {
+        "node": "hotbar has-free-art has-auxiliary",
+        "distance": 444.9395454245239
+      },
+      {
+        "node": "control-hints field-controls",
+        "distance": 770.1808193440527
+      }
+    ]
+  }
+}

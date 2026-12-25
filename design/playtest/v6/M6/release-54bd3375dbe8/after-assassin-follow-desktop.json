@@ -1,0 +1,3927 @@
+{
+ "slug": "after-assassin-follow-desktop",
+ "variant": "after",
+ "role": "assassin",
+ "mode": "follow",
+ "viewport": "desktop",
+ "expected": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+ "origin": "http://127.0.0.1:8101",
+ "fixture": "from-town/assassin.json",
+ "fixtureSHA": "2c550c3180303f1808f262ba961dc96203c4ab5e7f32c36938aee6d0302604ab",
+ "initialSave": {
+  "level": 1,
+  "route": "dungeon",
+  "job": "assassin",
+  "rawSHA": "2c550c3180303f1808f262ba961dc96203c4ab5e7f32c36938aee6d0302604ab"
+ },
+ "scene": "Dungeon",
+ "images": [
+  {
+   "name": "opportunity",
+   "file": "after-assassin-follow-desktop--opportunity.png",
+   "sha256": "7d99a2b886d0654e3e33346afc5fc3262dc8b4924f14571a23131cad500c2f0e",
+   "sample": {
+    "f": 33,
+    "t": 0.5166666666666666,
+    "p": {
+     "x": 382.51204444444454,
+     "y": 448.03116432804336,
+     "z": 0,
+     "dir": 1,
+     "act": {
+      "id": "assassin_flurry",
+      "t": 0.09999999999999999,
+      "phase": "active"
+     },
+     "hp": 189,
+     "mp": 0,
+     "st": 99,
+     "cd": {
+      "assassin_flurry": 4.9
+     },
+     "pose": "attack"
+    },
+    "active": [
+     "assassin_fan"
+    ],
+    "remain": {
+     "assassin_fan": 1467
+    },
+    "dir": {
+     "assassin_fan": "neutral"
+    },
+    "receipt": null,
+    "dom": {
+     "btn": [
+      {
+       "id": "assassin_fan",
+       "slot": "6",
+       "drawer": null,
+       "reserve": null,
+       "visible": true,
+       "box": [
+        852.39,
+        633,
+        54,
+        54
+       ],
+       "name": "2 冷影飞锋",
+       "rim": true,
+       "rimAnimation": "none",
+       "iconAnimation": "none",
+       "soft": true,
+       "border": "rgb(186, 155, 104)"
+      }
+     ],
+     "hull": []
+    },
+    "view": [
+     1280,
+     720,
+     1280
+    ],
+    "canvas": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "touchHandle": null,
+    "allSkillBounds": [
+     [
+      "assassin_free",
+      [
+       373.39,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "assassin_rise",
+      [
+       441.39,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "assassin_backstab",
+      [
+       509.39,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "assassin_lotus",
+      [
+       577.39,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "assassin_decoy",
+      [
+       645.39,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "assassin_awakening",
+      [
+       717.39,
+       630.5,
+       58,
+       58
+      ]
+     ],
+     [
+      "assassin_flurry",
+      [
+       792.39,
+       633,
+       54,
+       54
+      ]
+     ],
+     [
+      "assassin_fan",
+      [
+       852.39,
+       633,
+       54,
+       54
+      ]
+     ],
+     [
+      "assassin_cross",
+      [
+       912.39,
+       633,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "assassin_signature",
+      [
+       960.5,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ]
+    ],
+    "cluster": [],
+    "foot": {
+     "x": 476.9573501498094,
+     "y": 434.1504398443399
+    },
+    "enemies": 10
+   }
+  },
+  {
+   "name": "after-follow",
+   "file": "after-assassin-follow-desktop--after-follow.png",
+   "sha256": "5615a2c3aaf6d247b1447f1af7f924f61459fe93feb62e43b7df9cf54ea1ad86",
+   "sample": {
+    "f": 92,
+    "t": 1.4666666666666663,
+    "p": {
+     "x": 503.03200000000004,
+     "y": 448.03116432804336,
+     "z": 0,
+     "dir": -1,
+     "act": {
+      "id": "assassin_fan",
+      "t": 0,
+      "phase": "startup"
+     },
+     "hp": 189,
+     "mp": 0,
+     "st": 99,
+     "cd": {
+      "assassin_flurry": 3.9500000000000037,
+      "assassin_fan": 5
+     },
+     "pose": "cast"
+    },
+    "active": [],
+    "remain": null,
+    "dir": null,
+    "receipt": {
+     "id": 23,
+     "name": "回身飞锋",
+     "until": 2.666666666666666
+    },
+    "dom": {
+     "btn": [],
+     "hull": [
+      {
+       "name": "◆ 连携 · 回身飞锋",
+       "id": "23",
+       "place": "",
+       "visible": true,
+       "box": [
+        1116.42,
+        270.7,
+        123.58,
+        21.59
+       ],
+       "parent": [
+        1116.42,
+        198.7,
+        123.58,
+        93.59
+       ]
+      }
+     ]
+    },
+    "view": [
+     1280,
+     720,
+     1280
+    ],
+    "canvas": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "touchHandle": null,
+    "allSkillBounds": [
+     [
+      "assassin_free",
+      [
+       373.39,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "assassin_rise",
+      [
+       441.39,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "assassin_backstab",
+      [
+       509.39,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "assassin_lotus",
+      [
+       577.39,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "assassin_decoy",
+      [
+       645.39,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "assassin_awakening",
+      [
+       717.39,
+       630.5,
+       58,
+       58
+      ]
+     ],
+     [
+      "assassin_flurry",
+      [
+       792.39,
+       633,
+       54,
+       54
+      ]
+     ],
+     [
+      "assassin_fan",
+      [
+       852.39,
+       633,
+       54,
+       54
+      ]
+     ],
+     [
+      "assassin_cross",
+      [
+       912.39,
+       633,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "assassin_signature",
+      [
+       960.5,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ]
+    ],
+    "cluster": [],
+    "foot": null,
+    "enemies": 10
+   }
+  },
+  {
+   "name": "skill-book",
+   "file": "after-assassin-follow-desktop--skill-book.png",
+   "sha256": "0ebfff2436e5be0ff861b142822f81571f00e588ba062b7a40ba077167f8f1fb",
+   "sample": {
+    "opened": true,
+    "role": "assassin",
+    "panels": [
+     {
+      "id": 1,
+      "kind": "skills"
+     }
+    ],
+    "dimensions": [
+     1280,
+     720,
+     1280
+    ],
+    "bounds": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "documentHeight": 720,
+    "actorRole": "assassin",
+    "headings": [
+     [
+      "职业招式",
+      [
+       40,
+       18.5,
+       172,
+       39
+      ]
+     ],
+     [
+      "幽影刺客",
+      [
+       25.59,
+       368.75,
+       409.61,
+       55.45
+      ]
+     ],
+     [
+      "影牙挑空",
+      [
+       888.59,
+       241,
+       353.39,
+       37.75
+      ]
+     ]
+    ],
+    "controls": [
+     {
+      "t": "×",
+      "id": null,
+      "class": "icon-button",
+      "data": {},
+      "aria": "关闭面板",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1194,
+       15,
+       46,
+       46
+      ]
+     },
+     {
+      "t": "研习",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       486.39,
+       17,
+       36,
+       42
+      ]
+     },
+     {
+      "t": "连契与配装",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       548.39,
+       17.5,
+       90,
+       41
+      ]
+     },
+     {
+      "t": "U影牙挑空",
+      "id": null,
+      "class": "",
+      "data": {
+       "primarySlot": "0"
+      },
+      "aria": "U 槽 · 影牙挑空",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       25.59,
+       590,
+       78.72,
+       60
+      ]
+     },
+     {
+      "t": "I无烛背袭",
+      "id": null,
+      "class": "",
+      "data": {
+       "primarySlot": "1"
+      },
+      "aria": "I 槽 · 无烛背袭",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       108.31,
+       590,
+       78.72,
+       60
+      ]
+     },
+     {
+      "t": "O暗刃重莲",
+      "id": null,
+      "class": "",
+      "data": {
+       "primarySlot": "2"
+      },
+      "aria": "O 槽 · 暗刃重莲",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       191.03,
+       590,
+       78.72,
+       60
+      ]
+     },
+     {
+      "t": "P遗影连斩",
+      "id": null,
+      "class": "",
+      "data": {
+       "primarySlot": "3"
+      },
+      "aria": "P 槽 · 遗影连斩",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       273.75,
+       590,
+       78.72,
+       60
+      ]
+     },
+     {
+      "t": "G幽影 · 无烛回廊",
+      "id": null,
+      "class": "",
+      "data": {
+       "awakeningSlot": "true"
+      },
+      "aria": "G 槽 · 幽影 · 无烛回廊",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       356.47,
+       590,
+       78.73,
+       60
+      ]
+     },
+     {
+      "t": "1 幻潮连步",
+      "id": null,
+      "class": "",
+      "data": {
+       "secondarySlot": "0"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       55.05,
+       660,
+       86.38,
+       32
+      ]
+     },
+     {
+      "t": "2 冷影飞锋",
+      "id": null,
+      "class": "",
+      "data": {
+       "secondarySlot": "1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       145.42,
+       660,
+       86.38,
+       32
+      ]
+     },
+     {
+      "t": "基础",
+      "id": null,
+      "class": "selected",
+      "data": {
+       "curriculumTab": "基础"
+      },
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       476.8,
+       80,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "本体进阶",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "本体进阶"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       517.8,
+       80,
+       56,
+       34
+      ]
+     },
+     {
+      "t": "小招 33",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "小招 33",
+       "lessons": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       586.8,
+       80,
+       47.19,
+       34
+      ]
+     },
+     {
+      "t": "被动",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "被动"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       646.98,
+       80,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "觉醒",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "觉醒",
+       "awakenings": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       687.98,
+       80,
+       40.02,
+       34
+      ]
+     },
+     {
+      "t": "常驻",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "常驻",
+       "quickPage": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       741,
+       80,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "幽影刺客影牙挑空第 1 阶U",
+      "id": null,
+      "class": "skill-card selected ",
+      "data": {
+       "skill": "assassin_rise",
+       "art": "assassin_rise"
+      },
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       476.8,
+       170,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "幽影刺客无烛背袭第 1 阶I",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "assassin_backstab",
+       "art": "assassin_backstab"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       235,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "幽影刺客暗刃重莲第 1 阶O",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "assassin_lotus",
+       "art": "assassin_lotus"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       300,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "幽影刺客遗影连斩第 1 阶P",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "assassin_decoy",
+       "art": "assassin_decoy"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       365,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "幽影刺客幻潮连步第 1 阶1",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "assassin_flurry",
+       "art": "assassin_flurry"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       430,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "幽影刺客冷影飞锋第 1 阶2",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "assassin_fan",
+       "art": "assassin_fan"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       495,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "幽影刺客绝影交裁第 1 阶3",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "assassin_cross",
+       "art": "assassin_cross"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       560,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "升至 2 阶 · 1 悟点",
+      "id": null,
+      "class": "primary learn-button",
+      "data": {
+       "learn": "assassin_rise",
+       "study": "assassin_rise"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       888.59,
+       497.75,
+       353.39,
+       44
+      ]
+     },
+     {
+      "t": "一",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "0"
+      },
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       888.59,
+       553.75,
+       39,
+       34
+      ]
+     },
+     {
+      "t": "二",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "1"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       937.59,
+       553.75,
+       39,
+       34
+      ]
+     },
+     {
+      "t": "三",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "2"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       986.59,
+       553.75,
+       39,
+       34
+      ]
+     },
+     {
+      "t": "四",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "3"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       1035.59,
+       553.75,
+       39,
+       34
+      ]
+     },
+     {
+      "t": "U影牙挑空",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipSkill": "assassin_rise",
+       "bindSlot": "0",
+       "slot": "0"
+      },
+      "aria": "U",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       888.59,
+       621.75,
+       56.39,
+       66.34
+      ]
+     },
+     {
+      "t": "I无烛背袭",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipSkill": "assassin_rise",
+       "bindSlot": "1",
+       "slot": "1"
+      },
+      "aria": "I",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       947.98,
+       621.75,
+       56.41,
+       66.34
+      ]
+     },
+     {
+      "t": "O暗刃重莲",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipSkill": "assassin_rise",
+       "bindSlot": "2",
+       "slot": "2"
+      },
+      "aria": "O",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1007.39,
+       621.75,
+       56.39,
+       66.34
+      ]
+     },
+     {
+      "t": "P遗影连斩",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipSkill": "assassin_rise",
+       "bindSlot": "3",
+       "slot": "3"
+      },
+      "aria": "P",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1066.78,
+       621.75,
+       56.41,
+       66.34
+      ]
+     },
+     {
+      "t": "G幽影 · 无烛回廊",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipSkill": "assassin_rise",
+       "bindSlot": "4",
+       "slot": "4"
+      },
+      "aria": "G",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1126.19,
+       621.75,
+       56.39,
+       66.34
+      ]
+     },
+     {
+      "t": "↑ 回到研习",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1107.84,
+       746,
+       95.36,
+       42
+      ]
+     },
+     {
+      "t": "无烛千影刃疾影千刃连刺吸拢轻敌。暴击 +7%、伤害 +10%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       76.8,
+       943.59,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "绝命背刺锁绝影割喉背刺命中刷新翻滚。暴伤 +28%、冷却 -5%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       460.92,
+       943.59,
+       358.14,
+       66.5
+      ]
+     },
+     {
+      "t": "影梭四连闪瞬身追击可转向穿梭五次。移速 +10%、冷却 -7%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       845.06,
+       943.59,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "凌空螺旋绞深渊钻绞扩大落地冲击。破势 +18%、伤害 +12%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       76.8,
+       1014.09,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "暗刃重莲重莲吸魂扩大莲阵并增强牵引。冷却 -8%、暴击 +5%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       460.92,
+       1014.09,
+       358.14,
+       66.5
+      ]
+     },
+     {
+      "t": "遗影连斩双影协同遗影加速并追斩六次。伤害 +14%、移速 +4%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       845.06,
+       1014.09,
+       358.13,
+       66.5
+      ]
+     }
+    ],
+    "slots": [
+     "cinder_slash",
+     "sky_break",
+     "ashen_step",
+     "reed_wave",
+     null
+    ],
+    "workbench": 1,
+    "structure": {
+     "primary": [
+      [
+       "U 槽 · 影牙挑空",
+       [
+        25.59,
+        590,
+        78.72,
+        60
+       ],
+       true
+      ],
+      [
+       "I 槽 · 无烛背袭",
+       [
+        108.31,
+        590,
+        78.72,
+        60
+       ],
+       true
+      ],
+      [
+       "O 槽 · 暗刃重莲",
+       [
+        191.03,
+        590,
+        78.72,
+        60
+       ],
+       true
+      ],
+      [
+       "P 槽 · 遗影连斩",
+       [
+        273.75,
+        590,
+        78.72,
+        60
+       ],
+       true
+      ]
+     ],
+     "secondary": [
+      [
+       "1 幻潮连步",
+       [
+        55.05,
+        660,
+        86.38,
+        32
+       ],
+       true
+      ],
+      [
+       "2 冷影飞锋",
+       [
+        145.42,
+        660,
+        86.38,
+        32
+       ],
+       true
+      ]
+     ],
+     "awaken": [
+      [
+       "G 槽 · 幽影 · 无烛回廊",
+       [
+        356.47,
+        590,
+        78.73,
+        60
+       ],
+       true
+      ]
+     ],
+     "trait": [
+      [
+       "职业特性穿背进退返影退步\nI 穿背\nShift 闪回\n\n真绕到敌人背后后，朝起手点方向闪避，沿原路退出。",
+       [
+        25.59,
+        467,
+        409.61,
+        91
+       ]
+      ]
+     ],
+     "loop": [
+      "I 穿背",
+      "Shift 闪回"
+     ],
+     "schools": [],
+     "tier": []
+    },
+    "rows": [
+     [
+      "<button data-primary-slot=\"0\" title=\"影牙挑空\" aria-label=\"U 槽 · 影牙挑空\"><kbd>U</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRmoDAABXRUJQVlA4IF4DAADwDgCdASpAAEAAPm0wk0ekIqGhJhqsSIANiWQArsfxAFmsWY",
+      [
+       25.59,
+       590,
+       78.72,
+       60
+      ]
+     ],
+     [
+      "<button data-primary-slot=\"1\" title=\"无烛背袭\" aria-label=\"I 槽 · 无烛背袭\"><kbd>I</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRgoEAABXRUJQVlA4IP4DAABwEgCdASpAAEAAPm0ylEekIqIhKBgKAIANiWUAszwD81WO39",
+      [
+       108.31,
+       590,
+       78.72,
+       60
+      ]
+     ],
+     [
+      "<button data-primary-slot=\"2\" title=\"暗刃重莲\" aria-label=\"O 槽 · 暗刃重莲\"><kbd>O</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRnQFAABXRUJQVlA4IGgFAAAwFQCdASpAAEAAPm0yk0ekIqGhKAlYgA2JQBhWd7ImQdvg6w",
+      [
+       191.03,
+       590,
+       78.72,
+       60
+      ]
+     ],
+     [
+      "<button data-primary-slot=\"3\" title=\"遗影连斩\" aria-label=\"P 槽 · 遗影连斩\"><kbd>P</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRvYEAABXRUJQVlA4IOoEAACwFQCdASpAAEAAPm0wk0ekIqGhKAlYgA2JZQC77zs8jzmHLd",
+      [
+       273.75,
+       590,
+       78.72,
+       60
+      ]
+     ],
+     [
+      "<button data-awakening-slot=\"true\" title=\"幽影 · 无烛回廊\" aria-label=\"G 槽 · 幽影 · 无烛回廊\"><kbd>G</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRtgDAABXRUJQVlA4IMwDAACQEQCdASpAAEAAPm00k0ekIyGhKBgKqIA",
+      [
+       356.47,
+       590,
+       78.73,
+       60
+      ]
+     ],
+     [
+      "<button type=\"button\" data-secondary-slot=\"0\"><kbd>1</kbd> 幻潮连步</button>",
+      [
+       55.05,
+       660,
+       86.38,
+       32
+      ]
+     ],
+     [
+      "<button type=\"button\" data-secondary-slot=\"1\"><kbd>2</kbd> 冷影飞锋</button>",
+      [
+       145.42,
+       660,
+       86.38,
+       32
+      ]
+     ]
+    ],
+    "text": "职业招式\n×\n研习\n连契与配装\n悟点 2\n誓阶 1　 /　墨灯\n幽影刺客\n\n「账上少一个名字，门外就得多点一盏灯。」\n\n职业特性穿背进退返影退步\nI 穿背\nShift 闪回\n\n真绕到敌人背后后，朝起手点方向闪避，沿原路退出。\n\n主技能\n4 槽\n觉醒\nU\n影牙挑空\nI\n无烛背袭\nO\n暗刃重莲\nP\n遗影连斩\nG\n幽影 · 无烛回廊\n副槽\n1 幻潮连步\n2 冷影飞锋\n基础\n本体进阶\n小招 33\n被动\n觉醒\n常驻\n招式筛选\n全部\n已习得\n可领悟\n幽影刺客\n影牙挑空\n第 1 阶\nU\n幽影刺客\n无烛背袭\n第 1 阶\nI\n幽影刺客\n暗刃重莲\n第 1 阶\nO\n幽影刺客\n遗影连斩\n第 1 阶\nP\n幽影刺客\n幻潮连步\n第 1 阶\n1\n幽影刺客\n冷影飞锋\n第 1 阶\n2\n幽影刺客\n绝影交裁\n第 1 阶\n3\n幽影刺客 · 主动招式\n影牙挑空\n1 / 5 阶 · U 槽\n\n近身挑空后在同一敌人身后结成影刺；首刀斩空则无追击。\n\n手搓 ↑ ↑ 松开方向再按 J · 冷却 −20% · 消耗 −35% · 伤害 +8%\n基础气力\n11\n当前冷却\n4.0 秒\n倍率 / 破势\n128% / 0\n解锁誓阶\n1\n升至 2 阶 · 1 悟点\n一\n二\n三\n四\nV 换页\nU 槽已装 · 有招则互换\nU\n影牙挑空\nI\n无烛背袭\nO\n暗刃重莲\nP\n遗影连斩\nG\n幽影 · 无烛回廊\n幽影刺客　 /　墨灯\n↑ 回到研习\n\n誓阶 1 · 到 3 级可为两招编排连契，不消耗悟点。\n\n炉心印记\n已装配 0 / 0 · 誓阶 12 / 20 / 30 解锁\n无烛千影刃\n疾影千刃\n连刺吸拢轻敌。暴击 +7%、伤害 +10%。\n绝命背刺锁\n绝影割喉\n背刺命中刷新翻滚。暴伤 +28%、冷却 -5%。\n影梭四连闪\n瞬身追击\n可转向穿梭五次。移速 +10%、冷却 -7%。\n凌空螺旋绞\n深渊钻绞\n扩大落地冲击。破势 +18%、伤害 +12%。\n暗刃重莲\n重莲吸魂\n扩大莲阵并增强牵引。冷却 -8%、暴击 +5%。\n遗影连斩\n双影协同\n遗影加速并追斩六次。伤害 +14%、移速 +4%。\n幽影刺客 · 普攻 5 段\n\n隐牙 → 贴刃 → 反刺 → 残月 → 影尾\n\n双刃回锋 · 普攻命中两次后接普通技能。技能追斩，背击追伤更高，回收闪避。"
+   }
+  }
+ ],
+ "checks": [],
+ "errors": [],
+ "net": [],
+ "external": [],
+ "served": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+ "originalSeconds": 0,
+ "initial": {
+  "f": 0,
+  "t": 0,
+  "p": {
+   "x": 176,
+   "y": 445,
+   "z": 0,
+   "dir": 1,
+   "act": null,
+   "hp": 189,
+   "mp": 0,
+   "st": 110,
+   "cd": {},
+   "pose": "idle"
+  },
+  "active": [],
+  "remain": null,
+  "dir": null,
+  "receipt": null,
+  "dom": {
+   "btn": [],
+   "hull": []
+  },
+  "view": [
+   1280,
+   720,
+   1280
+  ],
+  "canvas": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "stage": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "touchHandle": null,
+  "allSkillBounds": [
+   [
+    "assassin_free",
+    [
+     385.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "assassin_rise",
+    [
+     453.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "assassin_backstab",
+    [
+     521.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "assassin_lotus",
+    [
+     589.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "assassin_decoy",
+    [
+     657.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "assassin_awakening",
+    [
+     729.28,
+     630.5,
+     58,
+     58
+    ]
+   ],
+   [
+    "assassin_flurry",
+    [
+     804.28,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ],
+   [
+    "assassin_fan",
+    [
+     852.39,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ],
+   [
+    "assassin_cross",
+    [
+     900.5,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ],
+   [
+    "assassin_signature",
+    [
+     948.61,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ]
+  ],
+  "cluster": [],
+  "foot": null,
+  "enemies": 10
+ },
+ "renderer": {
+  "phaser": "4.2.1",
+  "type": 2,
+  "webgl": true,
+  "maxTextureSize": 8192,
+  "maxTextures": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "entrySettings": {
+  "reducedShake": false,
+  "reducedFlash": true,
+  "effects": true,
+  "muted": false
+ },
+ "plan": {
+  "file": "combat-tapes.json",
+  "offset": 0,
+  "readyAt": 82,
+  "fire": 91,
+  "predicted": [
+   91,
+   1.4666666666666663,
+   "turn-fan",
+   "assassin_fan",
+   "vault-1/mob0",
+   "回身飞锋"
+  ],
+  "physicalEdges": [
+   [
+    0,
+    [
+     "KeyD"
+    ]
+   ],
+   [
+    24,
+    [
+     "Digit1"
+    ]
+   ],
+   [
+    25,
+    []
+   ],
+   [
+    91,
+    [
+     "Digit2"
+    ]
+   ],
+   [
+    92,
+    []
+   ]
+  ]
+ },
+ "modeSettings": {
+  "reducedShake": false,
+  "reducedFlash": true,
+  "effects": true,
+  "muted": false
+ },
+ "cues": {
+  "native": [
+   {
+    "id": 3,
+    "t": 0.41666666666666663,
+    "type": "action",
+    "phase": "start",
+    "kind": "cast",
+    "skill": "assassin_flurry",
+    "name": "幻潮连步",
+    "detail": {
+     "startup": 0.052,
+     "active": 0.225,
+     "recovery": 0.12
+    },
+    "dir": 1
+   },
+   {
+    "id": 6,
+    "t": 0.4833333333333333,
+    "type": "hit",
+    "skill": "assassin_flurry",
+    "target": "vault-1/mob0",
+    "amount": 16,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "bone",
+     "counterHit": true,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 8,
+    "t": 0.5166666666666666,
+    "type": "action",
+    "phase": "class-link-ready",
+    "kind": "turn-fan",
+    "skill": "assassin_fan",
+    "name": "回身飞锋",
+    "dir": 1
+   },
+   {
+    "id": 10,
+    "t": 0.6000000000000002,
+    "type": "hit",
+    "skill": "assassin_flurry",
+    "target": "vault-1/mob1",
+    "amount": 2,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-sentinel",
+     "opening": false,
+     "blocked": true,
+     "impact": "guard",
+     "feel": "guard",
+     "material": "metal",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 13,
+    "t": 0.6666666666666671,
+    "type": "hit",
+    "skill": "assassin_flurry",
+    "target": "vault-1/mob1",
+    "amount": 3,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-sentinel",
+     "opening": false,
+     "blocked": false,
+     "impact": "heavy",
+     "feel": "heavy",
+     "material": "metal",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 22,
+    "t": 1.4666666666666663,
+    "type": "action",
+    "phase": "start",
+    "kind": "cast",
+    "skill": "assassin_fan",
+    "name": "冷影飞锋",
+    "detail": {
+     "startup": 0.093,
+     "active": 0.085,
+     "recovery": 0.14
+    },
+    "dir": 1
+   },
+   {
+    "id": 23,
+    "t": 1.4666666666666663,
+    "type": "action",
+    "phase": "class-link",
+    "kind": "turn-fan",
+    "skill": "assassin_fan",
+    "target": "vault-1/mob0",
+    "name": "回身飞锋",
+    "detail": {
+     "targetZ": 0
+    },
+    "dir": -1
+   },
+   {
+    "id": 33,
+    "t": 1.6166666666666658,
+    "type": "hit",
+    "skill": "assassin_fan",
+    "target": "vault-1/mob0",
+    "amount": 8,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": -1
+   },
+   {
+    "id": 36,
+    "t": 1.6166666666666658,
+    "type": "hit",
+    "skill": "assassin_fan",
+    "target": "vault-1/mob0",
+    "amount": 8,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": -1
+   },
+   {
+    "id": 38,
+    "t": 1.6166666666666658,
+    "type": "hit",
+    "skill": "assassin_fan",
+    "target": "vault-1/mob0",
+    "amount": 8,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": -1
+   },
+   {
+    "id": 40,
+    "t": 1.6166666666666658,
+    "type": "hit",
+    "skill": "assassin_fan",
+    "target": "vault-1/mob0",
+    "amount": 8,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": -1
+   },
+   {
+    "id": 42,
+    "t": 1.649999999999999,
+    "type": "hit",
+    "skill": "assassin_fan",
+    "target": "vault-1/mob0",
+    "amount": 8,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": -1
+   },
+   {
+    "id": 44,
+    "t": 1.6666666666666656,
+    "type": "hit",
+    "skill": "assassin_fan",
+    "target": "vault-1/reserve0-0",
+    "amount": 8,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": -1
+   },
+   {
+    "id": 48,
+    "t": 1.6999999999999988,
+    "type": "hit",
+    "skill": "assassin_fan",
+    "target": "vault-1/reserve0-0",
+    "amount": 8,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": -1
+   }
+  ],
+  "timeline": [
+   {
+    "f": 0,
+    "t": 0,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 5,
+    "t": 0.08333333333333333,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 10,
+    "t": 0.16666666666666666,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 15,
+    "t": 0.24999999999999997,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 20,
+    "t": 0.3333333333333333,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 25,
+    "t": 0.41666666666666663,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 30,
+    "t": 0.4833333333333333,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 35,
+    "t": 0.55,
+    "ids": [
+     "assassin_fan"
+    ],
+    "remain": 1434,
+    "dom": [
+     "assassin_fan"
+    ],
+    "line": []
+   },
+   {
+    "f": 40,
+    "t": 0.6166666666666669,
+    "ids": [
+     "assassin_fan"
+    ],
+    "remain": 1367,
+    "dom": [
+     "assassin_fan"
+    ],
+    "line": []
+   },
+   {
+    "f": 45,
+    "t": 0.6833333333333338,
+    "ids": [
+     "assassin_fan"
+    ],
+    "remain": 1300,
+    "dom": [
+     "assassin_fan"
+    ],
+    "line": []
+   },
+   {
+    "f": 50,
+    "t": 0.7666666666666674,
+    "ids": [
+     "assassin_fan"
+    ],
+    "remain": 1217,
+    "dom": [
+     "assassin_fan"
+    ],
+    "line": []
+   },
+   {
+    "f": 55,
+    "t": 0.850000000000001,
+    "ids": [
+     "assassin_fan"
+    ],
+    "remain": 1134,
+    "dom": [
+     "assassin_fan"
+    ],
+    "line": []
+   },
+   {
+    "f": 60,
+    "t": 0.9333333333333346,
+    "ids": [
+     "assassin_fan"
+    ],
+    "remain": 1050,
+    "dom": [
+     "assassin_fan"
+    ],
+    "line": []
+   },
+   {
+    "f": 65,
+    "t": 1.016666666666668,
+    "ids": [
+     "assassin_fan"
+    ],
+    "remain": 967,
+    "dom": [
+     "assassin_fan"
+    ],
+    "line": []
+   },
+   {
+    "f": 70,
+    "t": 1.100000000000001,
+    "ids": [
+     "assassin_fan"
+    ],
+    "remain": 884,
+    "dom": [
+     "assassin_fan"
+    ],
+    "line": []
+   },
+   {
+    "f": 75,
+    "t": 1.183333333333334,
+    "ids": [
+     "assassin_fan"
+    ],
+    "remain": 800,
+    "dom": [
+     "assassin_fan"
+    ],
+    "line": []
+   },
+   {
+    "f": 80,
+    "t": 1.266666666666667,
+    "ids": [
+     "assassin_fan"
+    ],
+    "remain": 717,
+    "dom": [
+     "assassin_fan"
+    ],
+    "line": []
+   },
+   {
+    "f": 81,
+    "t": 1.2833333333333337,
+    "ids": [
+     "assassin_fan"
+    ],
+    "remain": 700,
+    "dom": [
+     "assassin_fan"
+    ],
+    "line": []
+   },
+   {
+    "f": 82,
+    "t": 1.3000000000000003,
+    "ids": [
+     "assassin_fan"
+    ],
+    "remain": 684,
+    "dom": [
+     "assassin_fan"
+    ],
+    "line": []
+   },
+   {
+    "f": 83,
+    "t": 1.3166666666666669,
+    "ids": [
+     "assassin_fan"
+    ],
+    "remain": 667,
+    "dom": [
+     "assassin_fan"
+    ],
+    "line": []
+   },
+   {
+    "f": 84,
+    "t": 1.3333333333333335,
+    "ids": [
+     "assassin_fan"
+    ],
+    "remain": 650,
+    "dom": [
+     "assassin_fan"
+    ],
+    "line": []
+   },
+   {
+    "f": 85,
+    "t": 1.35,
+    "ids": [
+     "assassin_fan"
+    ],
+    "remain": 634,
+    "dom": [
+     "assassin_fan"
+    ],
+    "line": []
+   },
+   {
+    "f": 86,
+    "t": 1.3666666666666667,
+    "ids": [
+     "assassin_fan"
+    ],
+    "remain": 617,
+    "dom": [
+     "assassin_fan"
+    ],
+    "line": []
+   },
+   {
+    "f": 87,
+    "t": 1.3833333333333333,
+    "ids": [
+     "assassin_fan"
+    ],
+    "remain": 601,
+    "dom": [
+     "assassin_fan"
+    ],
+    "line": []
+   },
+   {
+    "f": 88,
+    "t": 1.4,
+    "ids": [
+     "assassin_fan"
+    ],
+    "remain": 584,
+    "dom": [
+     "assassin_fan"
+    ],
+    "line": []
+   },
+   {
+    "f": 89,
+    "t": 1.4166666666666665,
+    "ids": [
+     "assassin_fan"
+    ],
+    "remain": 567,
+    "dom": [
+     "assassin_fan"
+    ],
+    "line": []
+   },
+   {
+    "f": 90,
+    "t": 1.4333333333333331,
+    "ids": [
+     "assassin_fan"
+    ],
+    "remain": 551,
+    "dom": [
+     "assassin_fan"
+    ],
+    "line": []
+   },
+   {
+    "f": 91,
+    "t": 1.4499999999999997,
+    "ids": [
+     "assassin_fan"
+    ],
+    "remain": 534,
+    "dom": [
+     "assassin_fan"
+    ],
+    "line": []
+   },
+   {
+    "f": 92,
+    "t": 1.4666666666666663,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 93,
+    "t": 1.483333333333333,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 94,
+    "t": 1.4999999999999996,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 95,
+    "t": 1.5166666666666662,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 96,
+    "t": 1.5333333333333328,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 97,
+    "t": 1.5499999999999994,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 98,
+    "t": 1.566666666666666,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 99,
+    "t": 1.5833333333333326,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 100,
+    "t": 1.5999999999999992,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 101,
+    "t": 1.6166666666666658,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 102,
+    "t": 1.6166666666666658,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 103,
+    "t": 1.6166666666666658,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 105,
+    "t": 1.649999999999999,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 110,
+    "t": 1.6999999999999988,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 115,
+    "t": 1.7666666666666653,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 120,
+    "t": 1.8499999999999983,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 125,
+    "t": 1.8499999999999983,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 130,
+    "t": 1.9333333333333313,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 135,
+    "t": 2.0166666666666644,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 140,
+    "t": 2.0999999999999974,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 145,
+    "t": 2.1833333333333305,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 150,
+    "t": 2.2666666666666635,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 155,
+    "t": 2.3499999999999965,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 160,
+    "t": 2.4333333333333296,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 165,
+    "t": 2.5166666666666626,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 170,
+    "t": 2.5999999999999956,
+    "ids": [],
+    "receipt": "回身飞锋",
+    "dom": [],
+    "line": [
+     "◆ 连携 · 回身飞锋"
+    ]
+   },
+   {
+    "f": 175,
+    "t": 2.6833333333333287,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 180,
+    "t": 2.7666666666666617,
+    "ids": [],
+    "dom": [],
+    "line": []
+   }
+  ],
+  "ready": {
+   "f": 33,
+   "t": 0.5166666666666666,
+   "p": {
+    "x": 382.51204444444454,
+    "y": 448.03116432804336,
+    "z": 0,
+    "dir": 1,
+    "act": {
+     "id": "assassin_flurry",
+     "t": 0.09999999999999999,
+     "phase": "active"
+    },
+    "hp": 189,
+    "mp": 0,
+    "st": 99,
+    "cd": {
+     "assassin_flurry": 4.9
+    },
+    "pose": "attack"
+   },
+   "active": [
+    "assassin_fan"
+   ],
+   "remain": {
+    "assassin_fan": 1467
+   },
+   "dir": {
+    "assassin_fan": "neutral"
+   },
+   "receipt": null,
+   "dom": {
+    "btn": [
+     {
+      "id": "assassin_fan",
+      "slot": "6",
+      "drawer": null,
+      "reserve": null,
+      "visible": true,
+      "box": [
+       852.39,
+       633,
+       54,
+       54
+      ],
+      "name": "2 冷影飞锋",
+      "rim": true,
+      "rimAnimation": "none",
+      "iconAnimation": "none",
+      "soft": true,
+      "border": "rgb(186, 155, 104)"
+     }
+    ],
+    "hull": []
+   },
+   "view": [
+    1280,
+    720,
+    1280
+   ],
+   "canvas": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "stage": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "touchHandle": null,
+   "allSkillBounds": [
+    [
+     "assassin_free",
+     [
+      373.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "assassin_rise",
+     [
+      441.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "assassin_backstab",
+     [
+      509.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "assassin_lotus",
+     [
+      577.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "assassin_decoy",
+     [
+      645.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "assassin_awakening",
+     [
+      717.39,
+      630.5,
+      58,
+      58
+     ]
+    ],
+    [
+     "assassin_flurry",
+     [
+      792.39,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "assassin_fan",
+     [
+      852.39,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "assassin_cross",
+     [
+      912.39,
+      633,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "assassin_signature",
+     [
+      960.5,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ]
+   ],
+   "cluster": [],
+   "foot": {
+    "x": 476.9573501498094,
+    "y": 434.1504398443399
+   },
+   "enemies": 10
+  },
+  "receipt": {
+   "f": 92,
+   "t": 1.4666666666666663,
+   "p": {
+    "x": 503.03200000000004,
+    "y": 448.03116432804336,
+    "z": 0,
+    "dir": -1,
+    "act": {
+     "id": "assassin_fan",
+     "t": 0,
+     "phase": "startup"
+    },
+    "hp": 189,
+    "mp": 0,
+    "st": 99,
+    "cd": {
+     "assassin_flurry": 3.9500000000000037,
+     "assassin_fan": 5
+    },
+    "pose": "cast"
+   },
+   "active": [],
+   "remain": null,
+   "dir": null,
+   "receipt": {
+    "id": 23,
+    "name": "回身飞锋",
+    "until": 2.666666666666666
+   },
+   "dom": {
+    "btn": [],
+    "hull": [
+     {
+      "name": "◆ 连携 · 回身飞锋",
+      "id": "23",
+      "place": "",
+      "visible": true,
+      "box": [
+       1116.42,
+       270.7,
+       123.58,
+       21.59
+      ],
+      "parent": [
+       1116.42,
+       198.7,
+       123.58,
+       93.59
+      ]
+     }
+    ]
+   },
+   "view": [
+    1280,
+    720,
+    1280
+   ],
+   "canvas": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "stage": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "touchHandle": null,
+   "allSkillBounds": [
+    [
+     "assassin_free",
+     [
+      373.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "assassin_rise",
+     [
+      441.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "assassin_backstab",
+     [
+      509.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "assassin_lotus",
+     [
+      577.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "assassin_decoy",
+     [
+      645.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "assassin_awakening",
+     [
+      717.39,
+      630.5,
+      58,
+      58
+     ]
+    ],
+    [
+     "assassin_flurry",
+     [
+      792.39,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "assassin_fan",
+     [
+      852.39,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "assassin_cross",
+     [
+      912.39,
+      633,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "assassin_signature",
+     [
+      960.5,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ]
+   ],
+   "cluster": [],
+   "foot": null,
+   "enemies": 10
+  },
+  "first": {
+   "f": 92,
+   "t": 1.4666666666666663,
+   "p": {
+    "x": 503.03200000000004,
+    "y": 448.03116432804336,
+    "z": 0,
+    "dir": -1,
+    "act": {
+     "id": "assassin_fan",
+     "t": 0,
+     "phase": "startup"
+    },
+    "hp": 189,
+    "mp": 0,
+    "st": 99,
+    "cd": {
+     "assassin_flurry": 3.9500000000000037,
+     "assassin_fan": 5
+    },
+    "pose": "cast"
+   },
+   "active": [],
+   "remain": null,
+   "dir": null,
+   "receipt": {
+    "id": 23,
+    "name": "回身飞锋",
+    "until": 2.666666666666666
+   },
+   "dom": {
+    "btn": [],
+    "hull": [
+     {
+      "name": "◆ 连携 · 回身飞锋",
+      "id": "23",
+      "place": "",
+      "visible": true,
+      "box": [
+       1116.42,
+       270.7,
+       123.58,
+       21.59
+      ],
+      "parent": [
+       1116.42,
+       198.7,
+       123.58,
+       93.59
+      ]
+     }
+    ]
+   },
+   "view": [
+    1280,
+    720,
+    1280
+   ],
+   "canvas": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "stage": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "touchHandle": null,
+   "allSkillBounds": [
+    [
+     "assassin_free",
+     [
+      373.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "assassin_rise",
+     [
+      441.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "assassin_backstab",
+     [
+      509.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "assassin_lotus",
+     [
+      577.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "assassin_decoy",
+     [
+      645.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "assassin_awakening",
+     [
+      717.39,
+      630.5,
+      58,
+      58
+     ]
+    ],
+    [
+     "assassin_flurry",
+     [
+      792.39,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "assassin_fan",
+     [
+      852.39,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "assassin_cross",
+     [
+      912.39,
+      633,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "assassin_signature",
+     [
+      960.5,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ]
+   ],
+   "cluster": [],
+   "foot": null,
+   "enemies": 10
+  },
+  "expired": {
+   "f": 182,
+   "t": 2.799999999999995,
+   "p": {
+    "x": 533.0169864569971,
+    "y": 448.03116432804336,
+    "z": 0,
+    "dir": -1,
+    "act": null,
+    "hp": 169,
+    "mp": 0,
+    "st": 110,
+    "cd": {
+     "assassin_flurry": 2.616666666666675,
+     "assassin_fan": 3.6666666666666714
+    },
+    "pose": "hurt"
+   },
+   "active": [],
+   "remain": null,
+   "dir": null,
+   "receipt": null,
+   "dom": {
+    "btn": [],
+    "hull": []
+   },
+   "view": [
+    1280,
+    720,
+    1280
+   ],
+   "canvas": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "stage": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "touchHandle": null,
+   "allSkillBounds": [
+    [
+     "assassin_free",
+     [
+      373.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "assassin_rise",
+     [
+      441.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "assassin_backstab",
+     [
+      509.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "assassin_lotus",
+     [
+      577.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "assassin_decoy",
+     [
+      645.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "assassin_awakening",
+     [
+      717.39,
+      630.5,
+      58,
+      58
+     ]
+    ],
+    [
+     "assassin_flurry",
+     [
+      792.39,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "assassin_fan",
+     [
+      852.39,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "assassin_cross",
+     [
+      912.39,
+      633,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "assassin_signature",
+     [
+      960.5,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ]
+   ],
+   "cluster": [],
+   "foot": null,
+   "enemies": 10
+  },
+  "payableFirst": {
+   "f": 33,
+   "t": 0.5166666666666666,
+   "remain": 1467,
+   "dir": "neutral"
+  },
+  "unexpectedFrameJumps": []
+ },
+ "workshop": {
+  "entry": {
+   "opened": true,
+   "role": "assassin",
+   "panels": [
+    {
+     "id": 1,
+     "kind": "skills"
+    }
+   ],
+   "dimensions": [
+    1280,
+    720,
+    1280
+   ],
+   "bounds": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "documentHeight": 720,
+   "actorRole": "assassin",
+   "headings": [
+    [
+     "职业招式",
+     [
+      40,
+      18.5,
+      172,
+      39
+     ]
+    ],
+    [
+     "幽影刺客",
+     [
+      25.59,
+      368.75,
+      409.61,
+      55.45
+     ]
+    ],
+    [
+     "影牙挑空",
+     [
+      888.59,
+      241,
+      353.39,
+      37.75
+     ]
+    ]
+   ],
+   "controls": [
+    {
+     "t": "×",
+     "id": null,
+     "class": "icon-button",
+     "data": {},
+     "aria": "关闭面板",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1194,
+      15,
+      46,
+      46
+     ]
+    },
+    {
+     "t": "研习",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      486.39,
+      17,
+      36,
+      42
+     ]
+    },
+    {
+     "t": "连契与配装",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      548.39,
+      17.5,
+      90,
+      41
+     ]
+    },
+    {
+     "t": "U影牙挑空",
+     "id": null,
+     "class": "",
+     "data": {
+      "primarySlot": "0"
+     },
+     "aria": "U 槽 · 影牙挑空",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      25.59,
+      590,
+      78.72,
+      60
+     ]
+    },
+    {
+     "t": "I无烛背袭",
+     "id": null,
+     "class": "",
+     "data": {
+      "primarySlot": "1"
+     },
+     "aria": "I 槽 · 无烛背袭",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      108.31,
+      590,
+      78.72,
+      60
+     ]
+    },
+    {
+     "t": "O暗刃重莲",
+     "id": null,
+     "class": "",
+     "data": {
+      "primarySlot": "2"
+     },
+     "aria": "O 槽 · 暗刃重莲",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      191.03,
+      590,
+      78.72,
+      60
+     ]
+    },
+    {
+     "t": "P遗影连斩",
+     "id": null,
+     "class": "",
+     "data": {
+      "primarySlot": "3"
+     },
+     "aria": "P 槽 · 遗影连斩",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      273.75,
+      590,
+      78.72,
+      60
+     ]
+    },
+    {
+     "t": "G幽影 · 无烛回廊",
+     "id": null,
+     "class": "",
+     "data": {
+      "awakeningSlot": "true"
+     },
+     "aria": "G 槽 · 幽影 · 无烛回廊",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      356.47,
+      590,
+      78.73,
+      60
+     ]
+    },
+    {
+     "t": "1 幻潮连步",
+     "id": null,
+     "class": "",
+     "data": {
+      "secondarySlot": "0"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      55.05,
+      660,
+      86.38,
+      32
+     ]
+    },
+    {
+     "t": "2 冷影飞锋",
+     "id": null,
+     "class": "",
+     "data": {
+      "secondarySlot": "1"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      145.42,
+      660,
+      86.38,
+      32
+     ]
+    },
+    {
+     "t": "基础",
+     "id": null,
+     "class": "selected",
+     "data": {
+      "curriculumTab": "基础"
+     },
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      476.8,
+      80,
+      28,
+      34
+     ]
+    },
+    {
+     "t": "本体进阶",
+     "id": null,
+     "class": "",
+     "data": {
+      "curriculumTab": "本体进阶"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      517.8,
+      80,
+      56,
+      34
+     ]
+    },
+    {
+     "t": "小招 33",
+     "id": null,
+     "class": "",
+     "data": {
+      "curriculumTab": "小招 33",
+      "lessons": "true"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      586.8,
+      80,
+      47.19,
+      34
+     ]
+    },
+    {
+     "t": "被动",
+     "id": null,
+     "class": "",
+     "data": {
+      "curriculumTab": "被动"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      646.98,
+      80,
+      28,
+      34
+     ]
+    },
+    {
+     "t": "觉醒",
+     "id": null,
+     "class": "",
+     "data": {
+      "curriculumTab": "觉醒",
+      "awakenings": "true"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      687.98,
+      80,
+      40.02,
+      34
+     ]
+    },
+    {
+     "t": "常驻",
+     "id": null,
+     "class": "",
+     "data": {
+      "curriculumTab": "常驻",
+      "quickPage": "true"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      741,
+      80,
+      28,
+      34
+     ]
+    },
+    {
+     "t": "幽影刺客影牙挑空第 1 阶U",
+     "id": null,
+     "class": "skill-card selected ",
+     "data": {
+      "skill": "assassin_rise",
+      "art": "assassin_rise"
+     },
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      476.8,
+      170,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "幽影刺客无烛背袭第 1 阶I",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "assassin_backstab",
+      "art": "assassin_backstab"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      235,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "幽影刺客暗刃重莲第 1 阶O",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "assassin_lotus",
+      "art": "assassin_lotus"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      300,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "幽影刺客遗影连斩第 1 阶P",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "assassin_decoy",
+      "art": "assassin_decoy"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      365,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "幽影刺客幻潮连步第 1 阶1",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "assassin_flurry",
+      "art": "assassin_flurry"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      430,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "幽影刺客冷影飞锋第 1 阶2",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "assassin_fan",
+      "art": "assassin_fan"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      495,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "幽影刺客绝影交裁第 1 阶3",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "assassin_cross",
+      "art": "assassin_cross"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      560,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "升至 2 阶 · 1 悟点",
+     "id": null,
+     "class": "primary learn-button",
+     "data": {
+      "learn": "assassin_rise",
+      "study": "assassin_rise"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      888.59,
+      497.75,
+      353.39,
+      44
+     ]
+    },
+    {
+     "t": "一",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipPage": "0"
+     },
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      888.59,
+      553.75,
+      39,
+      34
+     ]
+    },
+    {
+     "t": "二",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipPage": "1"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      937.59,
+      553.75,
+      39,
+      34
+     ]
+    },
+    {
+     "t": "三",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipPage": "2"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      986.59,
+      553.75,
+      39,
+      34
+     ]
+    },
+    {
+     "t": "四",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipPage": "3"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      1035.59,
+      553.75,
+      39,
+      34
+     ]
+    },
+    {
+     "t": "U影牙挑空",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipSkill": "assassin_rise",
+      "bindSlot": "0",
+      "slot": "0"
+     },
+     "aria": "U",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      888.59,
+      621.75,
+      56.39,
+      66.34
+     ]
+    },
+    {
+     "t": "I无烛背袭",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipSkill": "assassin_rise",
+      "bindSlot": "1",
+      "slot": "1"
+     },
+     "aria": "I",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      947.98,
+      621.75,
+      56.41,
+      66.34
+     ]
+    },
+    {
+     "t": "O暗刃重莲",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipSkill": "assassin_rise",
+      "bindSlot": "2",
+      "slot": "2"
+     },
+     "aria": "O",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1007.39,
+      621.75,
+      56.39,
+      66.34
+     ]
+    },
+    {
+     "t": "P遗影连斩",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipSkill": "assassin_rise",
+      "bindSlot": "3",
+      "slot": "3"
+     },
+     "aria": "P",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1066.78,
+      621.75,
+      56.41,
+      66.34
+     ]
+    },
+    {
+     "t": "G幽影 · 无烛回廊",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipSkill": "assassin_rise",
+      "bindSlot": "4",
+      "slot": "4"
+     },
+     "aria": "G",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1126.19,
+      621.75,
+      56.39,
+      66.34
+     ]
+    },
+    {
+     "t": "↑ 回到研习",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1107.84,
+      746,
+      95.36,
+      42
+     ]
+    },
+    {
+     "t": "无烛千影刃疾影千刃连刺吸拢轻敌。暴击 +7%、伤害 +10%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      76.8,
+      943.59,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "绝命背刺锁绝影割喉背刺命中刷新翻滚。暴伤 +28%、冷却 -5%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      460.92,
+      943.59,
+      358.14,
+      66.5
+     ]
+    },
+    {
+     "t": "影梭四连闪瞬身追击可转向穿梭五次。移速 +10%、冷却 -7%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      845.06,
+      943.59,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "凌空螺旋绞深渊钻绞扩大落地冲击。破势 +18%、伤害 +12%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      76.8,
+      1014.09,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "暗刃重莲重莲吸魂扩大莲阵并增强牵引。冷却 -8%、暴击 +5%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      460.92,
+      1014.09,
+      358.14,
+      66.5
+     ]
+    },
+    {
+     "t": "遗影连斩双影协同遗影加速并追斩六次。伤害 +14%、移速 +4%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      845.06,
+      1014.09,
+      358.13,
+      66.5
+     ]
+    }
+   ],
+   "slots": [
+    "cinder_slash",
+    "sky_break",
+    "ashen_step",
+    "reed_wave",
+    null
+   ],
+   "workbench": 1,
+   "structure": {
+    "primary": [
+     [
+      "U 槽 · 影牙挑空",
+      [
+       25.59,
+       590,
+       78.72,
+       60
+      ],
+      true
+     ],
+     [
+      "I 槽 · 无烛背袭",
+      [
+       108.31,
+       590,
+       78.72,
+       60
+      ],
+      true
+     ],
+     [
+      "O 槽 · 暗刃重莲",
+      [
+       191.03,
+       590,
+       78.72,
+       60
+      ],
+      true
+     ],
+     [
+      "P 槽 · 遗影连斩",
+      [
+       273.75,
+       590,
+       78.72,
+       60
+      ],
+      true
+     ]
+    ],
+    "secondary": [
+     [
+      "1 幻潮连步",
+      [
+       55.05,
+       660,
+       86.38,
+       32
+      ],
+      true
+     ],
+     [
+      "2 冷影飞锋",
+      [
+       145.42,
+       660,
+       86.38,
+       32
+      ],
+      true
+     ]
+    ],
+    "awaken": [
+     [
+      "G 槽 · 幽影 · 无烛回廊",
+      [
+       356.47,
+       590,
+       78.73,
+       60
+      ],
+      true
+     ]
+    ],
+    "trait": [
+     [
+      "职业特性穿背进退返影退步\nI 穿背\nShift 闪回\n\n真绕到敌人背后后，朝起手点方向闪避，沿原路退出。",
+      [
+       25.59,
+       467,
+       409.61,
+       91
+      ]
+     ]
+    ],
+    "loop": [
+     "I 穿背",
+     "Shift 闪回"
+    ],
+    "schools": [],
+    "tier": []
+   },
+   "rows": [
+    [
+     "<button data-primary-slot=\"0\" title=\"影牙挑空\" aria-label=\"U 槽 · 影牙挑空\"><kbd>U</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRmoDAABXRUJQVlA4IF4DAADwDgCdASpAAEAAPm0wk0ekIqGhJhqsSIANiWQArsfxAFmsWY",
+     [
+      25.59,
+      590,
+      78.72,
+      60
+     ]
+    ],
+    [
+     "<button data-primary-slot=\"1\" title=\"无烛背袭\" aria-label=\"I 槽 · 无烛背袭\"><kbd>I</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRgoEAABXRUJQVlA4IP4DAABwEgCdASpAAEAAPm0ylEekIqIhKBgKAIANiWUAszwD81WO39",
+     [
+      108.31,
+      590,
+      78.72,
+      60
+     ]
+    ],
+    [
+     "<button data-primary-slot=\"2\" title=\"暗刃重莲\" aria-label=\"O 槽 · 暗刃重莲\"><kbd>O</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRnQFAABXRUJQVlA4IGgFAAAwFQCdASpAAEAAPm0yk0ekIqGhKAlYgA2JQBhWd7ImQdvg6w",
+     [
+      191.03,
+      590,
+      78.72,
+      60
+     ]
+    ],
+    [
+     "<button data-primary-slot=\"3\" title=\"遗影连斩\" aria-label=\"P 槽 · 遗影连斩\"><kbd>P</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRvYEAABXRUJQVlA4IOoEAACwFQCdASpAAEAAPm0wk0ekIqGhKAlYgA2JZQC77zs8jzmHLd",
+     [
+      273.75,
+      590,
+      78.72,
+      60
+     ]
+    ],
+    [
+     "<button data-awakening-slot=\"true\" title=\"幽影 · 无烛回廊\" aria-label=\"G 槽 · 幽影 · 无烛回廊\"><kbd>G</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRtgDAABXRUJQVlA4IMwDAACQEQCdASpAAEAAPm00k0ekIyGhKBgKqIA",
+     [
+      356.47,
+      590,
+      78.73,
+      60
+     ]
+    ],
+    [
+     "<button type=\"button\" data-secondary-slot=\"0\"><kbd>1</kbd> 幻潮连步</button>",
+     [
+      55.05,
+      660,
+      86.38,
+      32
+     ]
+    ],
+    [
+     "<button type=\"button\" data-secondary-slot=\"1\"><kbd>2</kbd> 冷影飞锋</button>",
+     [
+      145.42,
+      660,
+      86.38,
+      32
+     ]
+    ]
+   ],
+   "text": "职业招式\n×\n研习\n连契与配装\n悟点 2\n誓阶 1　 /　墨灯\n幽影刺客\n\n「账上少一个名字，门外就得多点一盏灯。」\n\n职业特性穿背进退返影退步\nI 穿背\nShift 闪回\n\n真绕到敌人背后后，朝起手点方向闪避，沿原路退出。\n\n主技能\n4 槽\n觉醒\nU\n影牙挑空\nI\n无烛背袭\nO\n暗刃重莲\nP\n遗影连斩\nG\n幽影 · 无烛回廊\n副槽\n1 幻潮连步\n2 冷影飞锋\n基础\n本体进阶\n小招 33\n被动\n觉醒\n常驻\n招式筛选\n全部\n已习得\n可领悟\n幽影刺客\n影牙挑空\n第 1 阶\nU\n幽影刺客\n无烛背袭\n第 1 阶\nI\n幽影刺客\n暗刃重莲\n第 1 阶\nO\n幽影刺客\n遗影连斩\n第 1 阶\nP\n幽影刺客\n幻潮连步\n第 1 阶\n1\n幽影刺客\n冷影飞锋\n第 1 阶\n2\n幽影刺客\n绝影交裁\n第 1 阶\n3\n幽影刺客 · 主动招式\n影牙挑空\n1 / 5 阶 · U 槽\n\n近身挑空后在同一敌人身后结成影刺；首刀斩空则无追击。\n\n手搓 ↑ ↑ 松开方向再按 J · 冷却 −20% · 消耗 −35% · 伤害 +8%\n基础气力\n11\n当前冷却\n4.0 秒\n倍率 / 破势\n128% / 0\n解锁誓阶\n1\n升至 2 阶 · 1 悟点\n一\n二\n三\n四\nV 换页\nU 槽已装 · 有招则互换\nU\n影牙挑空\nI\n无烛背袭\nO\n暗刃重莲\nP\n遗影连斩\nG\n幽影 · 无烛回廊\n幽影刺客　 /　墨灯\n↑ 回到研习\n\n誓阶 1 · 到 3 级可为两招编排连契，不消耗悟点。\n\n炉心印记\n已装配 0 / 0 · 誓阶 12 / 20 / 30 解锁\n无烛千影刃\n疾影千刃\n连刺吸拢轻敌。暴击 +7%、伤害 +10%。\n绝命背刺锁\n绝影割喉\n背刺命中刷新翻滚。暴伤 +28%、冷却 -5%。\n影梭四连闪\n瞬身追击\n可转向穿梭五次。移速 +10%、冷却 -7%。\n凌空螺旋绞\n深渊钻绞\n扩大落地冲击。破势 +18%、伤害 +12%。\n暗刃重莲\n重莲吸魂\n扩大莲阵并增强牵引。冷却 -8%、暴击 +5%。\n遗影连斩\n双影协同\n遗影加速并追斩六次。伤害 +14%、移速 +4%。\n幽影刺客 · 普攻 5 段\n\n隐牙 → 贴刃 → 反刺 → 残月 → 影尾\n\n双刃回锋 · 普攻命中两次后接普通技能。技能追斩，背击追伤更高，回收闪避。"
+  }
+ }
+}

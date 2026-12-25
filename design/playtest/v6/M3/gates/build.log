@@ -1,0 +1,128 @@
+$ npm run build
+
+> ashen-oath@3.0.0-rc.1 build
+> npm run typecheck && vite build
+
+
+> ashen-oath@3.0.0-rc.1 typecheck
+> tsc --noEmit
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 635 modules transformed.
+rendering chunks...
+computing gzip size...
+build/app/art-elementalist-4-BO62AFmc.webp           0.72 kB
+build/app/art-priest-4-C-GUEzH7.webp                 0.72 kB
+build/app/art-priest-6-Bztr2kX0.webp                 0.73 kB
+build/app/art-guardian-3-DOgqfkqj.webp               0.78 kB
+build/app/art-priest-5-Bh3ffrQr.webp                 0.79 kB
+build/app/art-guardian-1-Dz70gaBI.webp               0.79 kB
+build/app/art-guardian-4-f_LQnm0L.webp               0.79 kB
+build/app/art-priest-1-Bf8txgWb.webp                 0.81 kB
+build/app/art-elementalist-5-C4qlaZ9B.webp           0.81 kB
+build/app/art-guardian-8-CyCm2uih.webp               0.81 kB
+build/app/art-priest-2-C7EHIqf0.webp                 0.83 kB
+build/app/art-elementalist-6-_B2OFF_N.webp           0.84 kB
+build/app/art-guardian-5-BbFTe3nk.webp               0.87 kB
+build/app/art-assassin-1-DfRyTt96.webp               0.88 kB
+build/app/art-guardian-6-Nehdt_Do.webp               0.88 kB
+build/app/art-priest-7-CK6zjSVL.webp                 0.90 kB
+build/app/art-elementalist-7-D85zy7D9.webp           0.90 kB
+build/app/art-elementalist-1-DgGMbwOi.webp           0.91 kB
+build/app/art-priest-8-B3nSSHi7.webp                 0.91 kB
+build/app/art-assassin-8-DnLDjYWl.webp               0.99 kB
+build/app/art-guardian-7-CoXZted2.webp               1.02 kB
+build/app/art-assassin-5-ClvRjeG8.webp               1.02 kB
+build/app/art-assassin-2-BGgfYmiG.webp               1.04 kB
+build/app/art-guardian-2-4VbwlXqy.webp               1.07 kB
+build/app/art-elementalist-2-DMOvfZ7L.webp           1.07 kB
+build/app/art-assassin-6-ChzHLX6l.webp               1.10 kB
+build/app/art-priest-3-B-YqWjUk.webp                 1.13 kB
+build/app/art-paladin-2-D7rd_ro2.webp                1.16 kB
+build/app/art-elementalist-8-BHDur0k1.webp           1.17 kB
+build/app/art-paladin-1-DzunoUs6.webp                1.18 kB
+build/app/art-elementalist-3-DVq5HIdT.webp           1.19 kB
+build/app/art-paladin-8-ZPhpLNB4.webp                1.20 kB
+build/app/art-paladin-4-DfN5a4Zi.webp                1.25 kB
+build/app/art-paladin-7-C2ozEjIc.webp                1.26 kB
+build/app/art-assassin-4-DNImk3yk.webp               1.27 kB
+build/app/art-cinder_slash-DTA_h_8a.webp             1.28 kB
+build/app/art-ashen_step-CzakKH8r.webp               1.31 kB
+build/app/art-assassin-7-D6EcSeH6.webp               1.33 kB
+build/app/art-clear_edge-DK8gncJ_.webp               1.34 kB
+build/app/art-cinder_bolt-BstxT70z.webp              1.36 kB
+build/app/art-ember_hook-CIPYt0Gy.webp               1.38 kB
+build/app/art-rime_bolt-Bb8TqDva.webp                1.38 kB
+build/app/art-assassin-3-B5WJq3Gs.webp               1.40 kB
+build/app/art-paladin-6-BmqXHjWq.webp                1.41 kB
+build/app/art-paladin-5-21gSlq_u.webp                1.44 kB
+build/app/art-returning_wave-BsgwRxmy.webp           1.45 kB
+build/app/art-falling_sun-31_HxMvT.webp              1.49 kB
+build/app/art-swallow_blades-B6KvrxX2.webp           1.49 kB
+build/app/art-paladin-3-6gY4fZtj.webp                1.50 kB
+build/app/art-sun_needle-Bei5GZtr.webp               1.51 kB
+build/app/art-needle_rain-Cm5oKMMO.webp              1.55 kB
+build/app/art-ice_spire-B4_9Wv3x.webp                1.57 kB
+build/app/art-spark_chain-nAdN9zwL.webp              1.59 kB
+build/app/art-sword_altar-BgKvwyjc.webp              1.60 kB
+build/app/art-oath_wake-BzvlRiAc.webp                1.60 kB
+build/app/art-sky_break-DRf8cM6X.webp                1.60 kB
+build/app/art-winter_well-Dmx8_i-W.webp              1.61 kB
+build/app/art-silent_wheel-C_qqfAT3.webp             1.62 kB
+build/app/art-iron_vow-yIWKLx4K.webp                 1.64 kB
+build/app/art-storm_step-Bv0kE7om.webp               1.64 kB
+build/app/art-ice_mirror-Dpx1B7c6.webp               1.68 kB
+build/app/art-glass_orbit-D6omaVUA.webp              1.69 kB
+build/app/art-root_shatter-Ce6sHS8G.webp             1.73 kB
+build/app/art-arc_gate-C2aQBTKn.webp                 1.74 kB
+build/app/art-reed_wave-DRQJXWT2.webp                1.75 kB
+build/app/art-hearth_pillar-DXth3prz.webp            1.79 kB
+build/app/art-rime_step-DmC-Un_c.webp                1.81 kB
+build/app/art-ninefold_sky-DA-pgMg_.webp             1.85 kB
+build/app/art-kiln_fan-CNUM0we2.webp                 1.92 kB
+build/app/art-glacier_fan-CGkGpOj7.webp              1.93 kB
+build/app/art-furnace_bloom-DrShx6xc.webp            2.22 kB
+build/animation-preview.html                         2.23 kB │ gzip:   1.26 kB
+build/index.html                                     3.34 kB │ gzip:   1.65 kB
+build/app/charm-CRPgTIy2.webp                       13.68 kB
+build/app/doors-37ff9570048ed3b1.bin                99.10 kB
+build/app/town-691a17909b493410.bin                108.71 kB
+build/app/loot-669f10af72c66363.bin                237.23 kB
+build/app/title-hd-B2MkDIYL.webp                   332.78 kB
+build/app/charger-068e3649afe586bc.bin             341.62 kB
+build/app/eclipse-o79otbjL.webp                    342.48 kB
+build/app/contact-32ccdb2b28f87f60.bin             358.08 kB
+build/app/surface-e389a1e9433c8373.bin             365.98 kB
+build/app/toll_sawyer-6b14dfd3eed70505.bin         379.93 kB
+build/app/melee-cfefa28293d886ca.bin               387.60 kB
+build/app/ranged-3a1324c1980abd18.bin              426.15 kB
+build/app/job-paladin-76cd9ac1b7316ec9.bin         439.63 kB
+build/app/sanctuary-841fbb55e0abf9a0.bin           450.97 kB
+build/app/invocations-BzjtN30w.webp                483.61 kB
+build/app/job-elementalist-da16b840c182ae18.bin    490.67 kB
+build/app/job-assassin-374e43c2c2f5fbdd.bin        497.13 kB
+build/app/job-priest-04bfde3c176421d1.bin          551.44 kB
+build/app/omens-16a627ef10013df6.bin               596.45 kB
+build/app/shield-b36d28afb5e0ccf6.bin              686.49 kB
+build/app/magic-cc2675dd42ba573e.bin               732.78 kB
+build/app/job-guardian-ee91df99fa7e16db.bin        761.11 kB
+build/app/movement-8ef43c30a41b8d56.bin            762.57 kB
+build/app/ashen-serif-BdC3oVHE.woff                821.08 kB
+build/app/rootwarden-f5a5b8986d3f6e02.bin          851.02 kB
+build/app/crescendo-zhtft7JW.webp                  973.71 kB
+build/app/mage-73a38658b2badd7c.bin              1,121.08 kB
+build/app/v3_hero_sword-b0d4a8911f8b94b9.bin     1,811.62 kB
+build/app/game-B9DH-XdM.css                        312.69 kB │ gzip:  68.83 kB
+build/app/warm-BGPsGNgc.js                           0.08 kB │ gzip:   0.10 kB
+build/app/motion-rpNhBBeJ.js                         5.17 kB │ gzip:   2.99 kB
+build/app/sheetPacks-B0TGnPwy.js                    24.93 kB │ gzip:   9.32 kB
+build/app/barIcons-DZiX-Od2.js                     126.37 kB │ gzip:  90.99 kB
+build/app/silhouettes-BY7kRlY-.js                  229.68 kB │ gzip:  53.45 kB
+build/app/impactBank-B6TCZxBI.js                   304.63 kB │ gzip: 129.65 kB
+build/app/load-D5OuVsaC.js                       1,935.49 kB │ gzip: 537.62 kB
+build/app/game-DMON2zuq.js                       1,955.15 kB │ gzip: 761.33 kB
+
+✓ built in 353ms
+
+exit=0

@@ -1,0 +1,37 @@
+{
+  "offline": true,
+  "stream_serial_mode": "FFmpeg Ogg muxer +bitexact",
+  "rebuilds": "two entire offline renders including all room tails and libopus encoding, same device/software versions",
+  "files": {
+    "bgm-boss.ogg": {
+      "first_full_render_sha256": "73f3d092e8ea6cb47acc966fa29a58701d3f67896054f3ba56a2b1eafc8d68cc",
+      "independent_rebuild_sha256": "73f3d092e8ea6cb47acc966fa29a58701d3f67896054f3ba56a2b1eafc8d68cc",
+      "identical": true
+    },
+    "bgm-dungeon.ogg": {
+      "first_full_render_sha256": "9a550cc24a95ef5db6a3b4d2c40042571244b7720c8645ab0d561e42f66d2b30",
+      "independent_rebuild_sha256": "9a550cc24a95ef5db6a3b4d2c40042571244b7720c8645ab0d561e42f66d2b30",
+      "identical": true
+    },
+    "bgm-ending.ogg": {
+      "first_full_render_sha256": "74458c8c9402dcce446584949ae19c81c3e41e4185b9ad3a1096f178f032b4ac",
+      "independent_rebuild_sha256": "74458c8c9402dcce446584949ae19c81c3e41e4185b9ad3a1096f178f032b4ac",
+      "identical": true
+    },
+    "bgm-town.ogg": {
+      "first_full_render_sha256": "72d16d2d5f4621e1c2b0072192e13703b104f15ba485a8c0e378d9e91788d4bc",
+      "independent_rebuild_sha256": "72d16d2d5f4621e1c2b0072192e13703b104f15ba485a8c0e378d9e91788d4bc",
+      "identical": true
+    },
+    "bgm-vault.ogg": {
+      "first_full_render_sha256": "9eb45d976d68dcb096d54ce3ad83ce56bd3106e4bb10e639c483ae80667d2179",
+      "independent_rebuild_sha256": "9eb45d976d68dcb096d54ce3ad83ce56bd3106e4bb10e639c483ae80667d2179",
+      "identical": true
+    },
+    "boss-phase-drum.ogg": {
+      "first_full_render_sha256": "884df5fb64c7634aee826a0d87e0eb5362550a32e812148df0fdbe4775293a02",
+      "independent_rebuild_sha256": "884df5fb64c7634aee826a0d87e0eb5362550a32e812148df0fdbe4775293a02",
+      "identical": true
+    }
+  }
+}

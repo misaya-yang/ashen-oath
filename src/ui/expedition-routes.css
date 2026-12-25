@@ -1,0 +1,174 @@
+/* Departure, debrief and the loot that leads into another run. */
+.delve-modifiers{display:grid;gap:4px;margin-top:6px}
+.delve-modifiers label{display:flex;gap:7px;align-items:flex-start;font-size:12px;line-height:1.45;cursor:pointer;color:#cbd5e1}
+.delve-modifiers label[data-checked]{color:#fde68a}
+.delve-modifiers label span>b{display:inline}
+.delve-bests dl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:8px 0 0}
+.delve-bests dl>div{display:grid;gap:3px;padding:0 5px;min-width:0;border-bottom:0;border-left:1px solid #baa87948}
+.delve-bests dl dd{margin:0;color:#ffe7b1;font:600 16px/1.2 Ashen,serif;font-variant-numeric:tabular-nums}
+
+.native-expedition{position:fixed;inset:0;z-index:12;--paper:#f1e5c9}
+.native-expedition :is(.world-screen,.results-screen.full-panel){
+ position:absolute;inset:0;width:100%;height:100%;overflow:auto;overscroll-behavior:contain;
+ padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+}
+.native-expedition :is(button,select){min-height:44px;font-size:14px}
+.native-expedition :is(.page-header,.region-heading) h1,.native-expedition h2{color:var(--paper)}
+.native-expedition .page-header{display:grid;grid-template-columns:1fr auto;gap:6px 12px;height:auto;margin-bottom:12px}
+.native-expedition .page-header>div{min-width:0}
+.native-expedition .page-header h1{font-size:23px;margin:4px 0;letter-spacing:2px;line-height:1.15}
+.native-expedition .page-header .eyebrow{font-size:10px}
+.native-expedition .page-header p{display:none}
+.native-expedition .page-header .map-tabs{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+.native-expedition .map-tabs button{min-width:0;font-size:14px;padding:5px}
+.native-expedition #closeWorldMap{grid-row:1;grid-column:2;padding:5px 9px}
+.native-expedition .world-layout{min-height:0;height:auto;grid-template-columns:minmax(0,1fr) minmax(222px,34%);gap:12px}
+.native-expedition .world-route{overflow:auto;overscroll-behavior:contain;min-height:0}
+.native-expedition .town-tabs,.native-expedition .regions-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.native-expedition .town-tabs button{padding:5px 8px}
+.native-expedition .town-tabs b{font-size:14px}
+.native-expedition .region-card{min-height:118px;height:auto;padding:7px}
+.native-expedition .region-heading{flex-wrap:wrap;gap:4px}
+.native-expedition .region-heading>small{display:none}
+.native-expedition .region-heading h3{font-size:14px}
+.native-expedition .dungeon-node{gap:4px;padding:5px}
+.native-expedition .dungeon-node small,.native-expedition .dungeon-node em{font-size:10px}
+.native-expedition .delve-menu{display:flex;flex-direction:column;min-height:0;gap:8px;grid-template-rows:none}
+.native-expedition .delve-art{padding:10px 12px;min-height:74px}
+.native-expedition .delve-art .eyebrow{font-size:10px;letter-spacing:1px}
+.native-expedition .delve-art h2{font-size:19px;line-height:1.15;margin:5px 0 0;letter-spacing:0}
+.native-expedition .delve-art p{display:none}
+.native-expedition .world-screen .delve-menu nav{grid-template-columns:1fr 1fr;gap:5px}
+.native-expedition .delve-menu nav button{padding:5px 8px;justify-content:center;min-width:0}
+.native-expedition .delve-menu nav b{font-size:15px}
+.native-expedition .delve-menu nav p{display:none}
+.native-expedition .delve-menu nav small{font-size:10px;margin-top:2px}
+.native-expedition .dungeon-detail{padding:7px 9px;display:flex;flex-direction:column;overflow:hidden}
+.native-expedition .dungeon-scroll{display:block;overflow:auto;min-height:0;flex:auto;overscroll-behavior:contain}
+.native-expedition .dungeon-scroll>.eyebrow,.native-expedition .dungeon-scroll .region-art,.native-expedition .delve-spoils{display:none}
+.native-expedition .dungeon-scroll h2{font-size:18px;margin:6px 0}
+.native-expedition .dungeon-scroll :is(p,dt,dd){font-size:13px;line-height:1.45}
+.native-expedition .mission-note{margin-block:8px}
+.native-expedition .mission-note :is(small,b){font-size:12px}
+.native-expedition .mission-note p{font-size:13px}
+.native-expedition .delve-modifiers label{display:flex;align-items:center;min-height:44px;font-size:13px}
+.native-expedition .delve-modifiers input{width:18px;height:18px;flex:none}
+.native-expedition .dungeon-actions{display:grid;grid-template-columns:minmax(0,1fr);flex:none;gap:4px;padding-top:5px;border-top:1px solid var(--line)}
+.native-expedition .dungeon-actions .field-label{font-size:12px;margin:0;line-height:1.1}
+.native-expedition .dungeon-actions :is(select,button){min-width:0;width:100%;min-height:44px;padding:5px 7px;font-size:14px;white-space:normal}
+.native-expedition .results-screen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:start;gap:16px}
+.native-expedition .result-intro{min-width:0;line-height:1.4}
+.native-expedition .result-intro h1{font-size:25px;letter-spacing:1px;margin:8px 0}
+.results-screen .result-intro h1:focus{outline:none}
+/* The heading is a navigation announcement, not an interactive focus target. */
+.retry-difficulty{display:flex;align-items:center;gap:6px;margin-block:4px;color:var(--muted);font-size:11px}
+.retry-difficulty span{white-space:nowrap;flex:none}
+.retry-difficulty select{width:auto;flex:1 1 80px;padding:4px 7px;border:1px solid #a9916280;background:#1d2026;color:#f5e5c4}
+.native-expedition .retry-difficulty{font-size:12px}
+.native-expedition .retry-difficulty select{min-width:74px}
+.native-expedition .result-intro>p{font-size:14px;margin:5px 0}
+.native-expedition .result-intro .result-grade{font-size:59px;line-height:1;margin:6px 0}
+.native-expedition .result-intro .result-message{font-size:13px;line-height:1.45}
+.native-expedition .result-detail{padding:0;min-height:0;overflow:visible!important}
+.native-expedition .result-detail header{margin-bottom:7px}
+.native-expedition .result-detail header h2{font-size:17px;margin-bottom:6px}
+.native-expedition .reward-grid{gap:8px}
+.native-expedition .reward-grid strong{font-size:20px;margin:5px 0}
+.native-expedition .result-stats{margin:10px 0;padding:8px 0;gap:7px}
+.native-expedition .result-detail .result-route-button{min-height:44px;font-size:14px;line-height:1.2}
+.native-expedition .result-detail footer{position:sticky;bottom:0;z-index:1;background:#111821;padding:7px}
+.native-expedition .result-detail .result-body{overflow:visible!important;padding-inline-end:2px!important}
+.native-expedition .result-header-actions #retrySkills{min-height:44px}
+.native-expedition .result-detail footer .small{min-width:44px}
+.native-expedition .toast.toast-menu{
+ position:absolute;z-index:3;top:auto;bottom:max(65px,calc(env(safe-area-inset-bottom) + 60px));
+ left:50%;width:max-content;max-width:calc(100vw - 24px);font:13px/1.45 system-ui,sans-serif;
+}
+.native-expedition .vault-clear-sheet{margin:8px 0 0;padding:9px}
+.native-expedition .vault-clear-heading{margin-bottom:9px}
+.native-expedition .vault-clear-heading h2{font-size:18px}
+.native-expedition .vault-clear-metrics dd{font-size:18px}
+.native-result-panel{position:fixed;z-index:20;inset:0;--paper:#f1e5c9}
+.native-result-panel .modal{width:100%;max-height:100%}
+
+@media(orientation:landscape){
+ .native-expedition .world-screen{display:flex;flex-direction:column;overflow:hidden}
+ .native-expedition .world-layout{flex:1}
+ .native-expedition .delve-menu{overflow:auto}
+ .native-expedition .results-screen{padding-bottom:max(65px,calc(env(safe-area-inset-bottom) + 57px))}
+ .native-expedition .result-detail footer .small{min-height:44px}
+}
+@media(orientation:portrait){
+ .native-expedition :is(.world-layout,.results-screen.full-panel){grid-template-columns:minmax(0,1fr)}
+ .native-expedition .world-screen .dungeon-scroll{overflow:visible}
+ .native-expedition .delve-menu{display:grid;grid-template-rows:auto auto}
+ .native-expedition:has(.delve-map) .world-screen{display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+ .native-expedition .delve-map{grid-template-rows:auto minmax(0,1fr)}
+ .native-expedition .delve-map .dungeon-scroll{overflow:auto}
+ .native-expedition .world-route{display:grid;max-height:min(260px,40dvh);overflow:auto}
+ .native-expedition .result-intro h1{font-size:28px}
+
+}
+@media(pointer:coarse){
+ .hud:not([data-battle]) .location-hud nav button{min-height:calc(44px / var(--stage-scale,1));min-width:calc(44px / var(--stage-scale,1));font-size:calc(12px / var(--stage-scale,1));padding-block:4px}
+}
+
+/* Safe to collapse the offer and leave without choosing, just like desktop. */
+.touch-draft{
+ position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));
+ z-index:11;pointer-events:auto;max-width:calc(100vw - 16px)
+}
+.touch-draft[data-open]{
+ inset:max(7px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right)) auto max(7px,env(safe-area-inset-left));
+ max-width:860px;max-height:calc(100dvh - 16px);margin-inline:auto;
+ padding:8px;overflow:auto;overscroll-behavior:contain;
+ border:1px solid #c2a473;background:linear-gradient(115deg,#252120,#10161dfc);
+ box-shadow:0 5px 20px #070a12a0;
+}
+.touch-draft header{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:5px}
+.touch-draft header strong{font:600 19px/1.2 Ashen,serif;color:#ffe3aa}
+.touch-draft header p{margin:2px 0 0;color:#d3c3a4;font-size:12px}
+.touch-draft header button,.touch-draft-return{
+ min-height:44px;min-width:44px;padding:4px 10px;font-size:13px;
+ border-color:#a58e66;background:#1f2125;
+}
+.touch-draft .draft-choices{gap:6px}
+.touch-draft .draft-choices button{padding:6px;text-align:left;min-height:44px;gap:4px;flex-direction:column;justify-content:flex-start;align-items:stretch}
+.touch-draft .draft-choices button:is(:hover,:focus-visible){transform:none}
+.touch-draft .draft-choices button>i{display:none}
+.touch-draft .draft-choices .pair-recipe{padding:4px 0 0;margin-top:2px;gap:4px}
+.touch-draft .draft-choices .pair-recipe>i{width:23px;height:23px}
+.touch-draft .draft-choices b{font-size:16px;letter-spacing:1px}
+.touch-draft .draft-choices em{margin-left:6px}
+.touch-draft .draft-choices button small{font-size:13px;line-height:1.35;margin-top:3px}
+.touch-draft .draft-choices .pair-recipe strong{font-size:13px}
+.touch-draft .draft-choices .pair-recipe small{font-size:12px}
+@media(orientation:portrait){
+ .touch-draft[data-open]{inset:auto max(7px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left))}
+ .touch-draft .draft-choices{grid-template-columns:1fr}
+ .touch-draft-return{position:fixed;bottom:calc(35dvh - 20vw);left:50%;transform:translateX(-50%)}
+}
+@media(orientation:landscape){
+ .touch-draft:not([data-open]){bottom:calc(4px + env(safe-area-inset-bottom));right:max(8px,env(safe-area-inset-right))}
+}
+
+@media(orientation:landscape) and (max-height:400px){
+ .native-expedition .page-header{grid-template-columns:minmax(0,1fr)  minmax(228px,2fr) auto;align-items:center;gap:8px}
+ .native-expedition #closeWorldMap{grid-column:3}
+ .native-expedition .page-header .map-tabs{grid-row:1;grid-column:2}
+ .native-expedition .delve-art{min-height:67px}
+}
+
+/* A fixed fullscreen affordance shares this row on both route tabs. */
+body:has(.game-fullscreen-control) .native-expedition #closeWorldMap {margin-inline-end:78px}
+body:has(.game-fullscreen-control button[aria-pressed=true]) .native-expedition #closeWorldMap {margin-inline-end:108px}
+.results-screen .vault-clear-metrics>div[data-record-metric] {
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:start;
+ gap:3px;min-width:0;line-height:1.35
+}
+.results-screen .vault-clear-metrics>div[data-record-metric] dd{margin:0}
+.results-screen .vault-clear-metrics>div[data-record-metric] .vault-clear-change{font:12px/1.4 system-ui,sans-serif}
+@media(max-width:520px){
+ .native-expedition .vault-clear-metrics>div+div{padding-left:6px}
+ .native-expedition .vault-clear-metrics dd:not(.vault-clear-change){font-size:18px;white-space:nowrap}
+}

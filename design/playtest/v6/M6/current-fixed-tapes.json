@@ -1,0 +1,3111 @@
+{
+ "source": "M6 current source",
+ "frozenInputs": "a71c38fc21ad4fe6b9044210940448607d99f7675eb929604b17e0224f95c563",
+ "rows": [
+  {
+   "role": "swordsman",
+   "offset": 0,
+   "firstRealEligible": {
+    "f": 36,
+    "t": 0.5666666666666668,
+    "remaining": 1467,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 45,
+    "t": 0.7166666666666672,
+    "wasEligible": true,
+    "remaining": 1317,
+    "paidBefore": {
+     "st": 98.8,
+     "mp": 0
+    },
+    "keys": [
+     "KeyD",
+     "Digit2"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 45,
+    "world": 0.733333333333334,
+    "id": 12,
+    "name": "收索挑空",
+    "until": 1.933333333333334
+   },
+   "gone": {
+    "f": 129,
+    "t": 1.949999999999998
+   },
+   "elapsed": 1.2166666666666641,
+   "traces": [
+    {
+     "f": 35,
+     "world": 0.5666666666666668,
+     "keys": [],
+     "raised": [
+      {
+       "id": 9,
+       "phase": "class-link-ready",
+       "move": "aux_heel_quake",
+       "name": "收索挑空"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 98,
+      "mp": 0
+     }
+    },
+    {
+     "f": 45,
+     "world": 0.733333333333334,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit2"
+     ],
+     "raised": [
+      {
+       "id": 12,
+       "phase": "class-link",
+       "move": "aux_heel_quake",
+       "name": "收索挑空",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 12,
+      "name": "收索挑空",
+      "until": 1.933333333333334
+     },
+     "resource": {
+      "st": 70.6,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "swordsman",
+   "offset": 1,
+   "firstRealEligible": {
+    "f": 36,
+    "t": 0.5666666666666668,
+    "remaining": 1484,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 45,
+    "t": 0.7166666666666672,
+    "wasEligible": true,
+    "remaining": 1334,
+    "paidBefore": {
+     "st": 98,
+     "mp": 0
+    },
+    "keys": [
+     "KeyD",
+     "Digit2"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 45,
+    "world": 0.733333333333334,
+    "id": 12,
+    "name": "收索挑空",
+    "until": 1.933333333333334
+   },
+   "gone": {
+    "f": 129,
+    "t": 1.949999999999998
+   },
+   "elapsed": 1.2166666666666641,
+   "traces": [
+    {
+     "f": 35,
+     "world": 0.5666666666666668,
+     "keys": [],
+     "raised": [
+      {
+       "id": 9,
+       "phase": "class-link-ready",
+       "move": "aux_heel_quake",
+       "name": "收索挑空"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 98,
+      "mp": 0
+     }
+    },
+    {
+     "f": 45,
+     "world": 0.733333333333334,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit2"
+     ],
+     "raised": [
+      {
+       "id": 12,
+       "phase": "class-link",
+       "move": "aux_heel_quake",
+       "name": "收索挑空",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 12,
+      "name": "收索挑空",
+      "until": 1.933333333333334
+     },
+     "resource": {
+      "st": 69.8,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "swordsman",
+   "offset": 2,
+   "firstRealEligible": {
+    "f": 37,
+    "t": 0.5833333333333335,
+    "remaining": 1484,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 46,
+    "t": 0.733333333333334,
+    "wasEligible": true,
+    "remaining": 1334,
+    "paidBefore": {
+     "st": 98,
+     "mp": 0
+    },
+    "keys": [
+     "KeyD",
+     "Digit2"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 46,
+    "world": 0.7500000000000007,
+    "id": 12,
+    "name": "收索挑空",
+    "until": 1.9500000000000006
+   },
+   "gone": {
+    "f": 130,
+    "t": 1.9666666666666646
+   },
+   "elapsed": 1.216666666666664,
+   "traces": [
+    {
+     "f": 36,
+     "world": 0.5833333333333335,
+     "keys": [],
+     "raised": [
+      {
+       "id": 9,
+       "phase": "class-link-ready",
+       "move": "aux_heel_quake",
+       "name": "收索挑空"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 98,
+      "mp": 0
+     }
+    },
+    {
+     "f": 46,
+     "world": 0.7500000000000007,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit2"
+     ],
+     "raised": [
+      {
+       "id": 12,
+       "phase": "class-link",
+       "move": "aux_heel_quake",
+       "name": "收索挑空",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 12,
+      "name": "收索挑空",
+      "until": 1.9500000000000006
+     },
+     "resource": {
+      "st": 69.8,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "swordsman",
+   "offset": 3,
+   "firstRealEligible": {
+    "f": 35,
+    "t": 0.5833333333333335,
+    "remaining": 1500,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 44,
+    "t": 0.7000000000000005,
+    "wasEligible": true,
+    "remaining": 1384,
+    "paidBefore": {
+     "st": 98,
+     "mp": 0
+    },
+    "keys": [
+     "KeyD",
+     "Digit2"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 44,
+    "world": 0.7166666666666672,
+    "id": 12,
+    "name": "收索挑空",
+    "until": 1.9166666666666672
+   },
+   "gone": {
+    "f": 128,
+    "t": 1.9333333333333313
+   },
+   "elapsed": 1.2166666666666641,
+   "traces": [
+    {
+     "f": 34,
+     "world": 0.5833333333333335,
+     "keys": [],
+     "raised": [
+      {
+       "id": 9,
+       "phase": "class-link-ready",
+       "move": "aux_heel_quake",
+       "name": "收索挑空"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 98,
+      "mp": 0
+     }
+    },
+    {
+     "f": 44,
+     "world": 0.7166666666666672,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit2"
+     ],
+     "raised": [
+      {
+       "id": 12,
+       "phase": "class-link",
+       "move": "aux_heel_quake",
+       "name": "收索挑空",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 12,
+      "name": "收索挑空",
+      "until": 1.9166666666666672
+     },
+     "resource": {
+      "st": 80,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "swordsman",
+   "offset": 4,
+   "firstRealEligible": {
+    "f": 36,
+    "t": 0.6000000000000002,
+    "remaining": 1500,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 45,
+    "t": 0.7166666666666672,
+    "wasEligible": true,
+    "remaining": 1384,
+    "paidBefore": {
+     "st": 98,
+     "mp": 0
+    },
+    "keys": [
+     "KeyD",
+     "Digit2"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 45,
+    "world": 0.733333333333334,
+    "id": 14,
+    "name": "收索挑空",
+    "until": 1.933333333333334
+   },
+   "gone": {
+    "f": 129,
+    "t": 1.949999999999998
+   },
+   "elapsed": 1.2166666666666641,
+   "traces": [
+    {
+     "f": 35,
+     "world": 0.6000000000000002,
+     "keys": [],
+     "raised": [
+      {
+       "id": 11,
+       "phase": "class-link-ready",
+       "move": "aux_heel_quake",
+       "name": "收索挑空"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 98,
+      "mp": 0
+     }
+    },
+    {
+     "f": 45,
+     "world": 0.733333333333334,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit2"
+     ],
+     "raised": [
+      {
+       "id": 14,
+       "phase": "class-link",
+       "move": "aux_heel_quake",
+       "name": "收索挑空",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 14,
+      "name": "收索挑空",
+      "until": 1.933333333333334
+     },
+     "resource": {
+      "st": 80,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "mage",
+   "offset": 0,
+   "firstRealEligible": {
+    "f": 32,
+    "t": 0.5333333333333333,
+    "remaining": 1500,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 41,
+    "t": 0.6500000000000004,
+    "wasEligible": true,
+    "remaining": 1384,
+    "paidBefore": {
+     "st": 110,
+     "mp": 100
+    },
+    "keys": [
+     "KeyD",
+     "Digit3"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 41,
+    "world": 0.6666666666666671,
+    "id": 9,
+    "name": "移井",
+    "until": 1.8666666666666671
+   },
+   "gone": {
+    "f": 117,
+    "t": 1.8833333333333315
+   },
+   "elapsed": 1.2166666666666646,
+   "traces": [
+    {
+     "f": 31,
+     "world": 0.5333333333333333,
+     "keys": [],
+     "raised": [
+      {
+       "id": 6,
+       "phase": "class-link-ready",
+       "move": "aux_frost_sink",
+       "name": "移井"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 100
+     }
+    },
+    {
+     "f": 41,
+     "world": 0.6666666666666671,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit3"
+     ],
+     "raised": [
+      {
+       "id": 9,
+       "phase": "class-link",
+       "move": "aux_frost_sink",
+       "name": "移井",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 9,
+      "name": "移井",
+      "until": 1.8666666666666671
+     },
+     "resource": {
+      "st": 110,
+      "mp": 84
+     }
+    }
+   ]
+  },
+  {
+   "role": "mage",
+   "offset": 1,
+   "firstRealEligible": {
+    "f": 33,
+    "t": 0.55,
+    "remaining": 1500,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 42,
+    "t": 0.6666666666666671,
+    "wasEligible": true,
+    "remaining": 1384,
+    "paidBefore": {
+     "st": 110,
+     "mp": 100
+    },
+    "keys": [
+     "KeyD",
+     "Digit3"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 42,
+    "world": 0.6833333333333338,
+    "id": 9,
+    "name": "移井",
+    "until": 1.8833333333333337
+   },
+   "gone": {
+    "f": 118,
+    "t": 1.8999999999999981
+   },
+   "elapsed": 1.2166666666666643,
+   "traces": [
+    {
+     "f": 32,
+     "world": 0.55,
+     "keys": [],
+     "raised": [
+      {
+       "id": 6,
+       "phase": "class-link-ready",
+       "move": "aux_frost_sink",
+       "name": "移井"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 100
+     }
+    },
+    {
+     "f": 42,
+     "world": 0.6833333333333338,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit3"
+     ],
+     "raised": [
+      {
+       "id": 9,
+       "phase": "class-link",
+       "move": "aux_frost_sink",
+       "name": "移井",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 9,
+      "name": "移井",
+      "until": 1.8833333333333337
+     },
+     "resource": {
+      "st": 110,
+      "mp": 84
+     }
+    }
+   ]
+  },
+  {
+   "role": "mage",
+   "offset": 2,
+   "firstRealEligible": {
+    "f": 34,
+    "t": 0.5666666666666668,
+    "remaining": 1500,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 43,
+    "t": 0.6833333333333338,
+    "wasEligible": true,
+    "remaining": 1384,
+    "paidBefore": {
+     "st": 110,
+     "mp": 100
+    },
+    "keys": [
+     "KeyD",
+     "Digit3"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 43,
+    "world": 0.7000000000000005,
+    "id": 9,
+    "name": "移井",
+    "until": 1.9000000000000004
+   },
+   "gone": {
+    "f": 119,
+    "t": 1.9166666666666647
+   },
+   "elapsed": 1.2166666666666641,
+   "traces": [
+    {
+     "f": 33,
+     "world": 0.5666666666666668,
+     "keys": [],
+     "raised": [
+      {
+       "id": 6,
+       "phase": "class-link-ready",
+       "move": "aux_frost_sink",
+       "name": "移井"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 100
+     }
+    },
+    {
+     "f": 43,
+     "world": 0.7000000000000005,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit3"
+     ],
+     "raised": [
+      {
+       "id": 9,
+       "phase": "class-link",
+       "move": "aux_frost_sink",
+       "name": "移井",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 9,
+      "name": "移井",
+      "until": 1.9000000000000004
+     },
+     "resource": {
+      "st": 110,
+      "mp": 84
+     }
+    }
+   ]
+  },
+  {
+   "role": "mage",
+   "offset": 3,
+   "firstRealEligible": {
+    "f": 35,
+    "t": 0.5833333333333335,
+    "remaining": 1500,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 44,
+    "t": 0.7000000000000005,
+    "wasEligible": true,
+    "remaining": 1384,
+    "paidBefore": {
+     "st": 110,
+     "mp": 100
+    },
+    "keys": [
+     "KeyD",
+     "Digit3"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 44,
+    "world": 0.7166666666666672,
+    "id": 9,
+    "name": "移井",
+    "until": 1.9166666666666672
+   },
+   "gone": {
+    "f": 120,
+    "t": 1.9333333333333313
+   },
+   "elapsed": 1.2166666666666641,
+   "traces": [
+    {
+     "f": 34,
+     "world": 0.5833333333333335,
+     "keys": [],
+     "raised": [
+      {
+       "id": 6,
+       "phase": "class-link-ready",
+       "move": "aux_frost_sink",
+       "name": "移井"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 100
+     }
+    },
+    {
+     "f": 44,
+     "world": 0.7166666666666672,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit3"
+     ],
+     "raised": [
+      {
+       "id": 9,
+       "phase": "class-link",
+       "move": "aux_frost_sink",
+       "name": "移井",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 9,
+      "name": "移井",
+      "until": 1.9166666666666672
+     },
+     "resource": {
+      "st": 110,
+      "mp": 84
+     }
+    }
+   ]
+  },
+  {
+   "role": "mage",
+   "offset": 4,
+   "firstRealEligible": {
+    "f": 36,
+    "t": 0.6000000000000002,
+    "remaining": 1500,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 45,
+    "t": 0.7166666666666672,
+    "wasEligible": true,
+    "remaining": 1384,
+    "paidBefore": {
+     "st": 110,
+     "mp": 100
+    },
+    "keys": [
+     "KeyD",
+     "Digit3"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 45,
+    "world": 0.733333333333334,
+    "id": 11,
+    "name": "移井",
+    "until": 1.933333333333334
+   },
+   "gone": {
+    "f": 126,
+    "t": 1.949999999999998
+   },
+   "elapsed": 1.2166666666666641,
+   "traces": [
+    {
+     "f": 35,
+     "world": 0.6000000000000002,
+     "keys": [],
+     "raised": [
+      {
+       "id": 8,
+       "phase": "class-link-ready",
+       "move": "aux_frost_sink",
+       "name": "移井"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 100
+     }
+    },
+    {
+     "f": 45,
+     "world": 0.733333333333334,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit3"
+     ],
+     "raised": [
+      {
+       "id": 11,
+       "phase": "class-link",
+       "move": "aux_frost_sink",
+       "name": "移井",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 11,
+      "name": "移井",
+      "until": 1.933333333333334
+     },
+     "resource": {
+      "st": 110,
+      "mp": 84
+     }
+    }
+   ]
+  },
+  {
+   "role": "paladin",
+   "offset": 0,
+   "firstRealEligible": {
+    "f": 82,
+    "t": 1.2833333333333337,
+    "remaining": 67,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 91,
+    "t": 1.4,
+    "wasEligible": true,
+    "remaining": 684,
+    "paidBefore": {
+     "st": 110,
+     "mp": 0
+    },
+    "keys": [
+     "KeyD",
+     "Digit2"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 91,
+    "world": 1.4166666666666665,
+    "id": 41,
+    "name": "旗印裁线",
+    "until": 2.6166666666666663
+   },
+   "gone": {
+    "f": 167,
+    "t": 2.633333333333329
+   },
+   "elapsed": 1.2166666666666623,
+   "traces": [
+    {
+     "f": 81,
+     "world": 1.2833333333333337,
+     "keys": [],
+     "raised": [
+      {
+       "id": 37,
+       "phase": "class-link-ready",
+       "move": "paladin_cross",
+       "name": "旗印裁线"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 0
+     }
+    },
+    {
+     "f": 91,
+     "world": 1.4166666666666665,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit2"
+     ],
+     "raised": [
+      {
+       "id": 41,
+       "phase": "class-link",
+       "move": "paladin_cross",
+       "name": "旗印裁线",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 41,
+      "name": "旗印裁线",
+      "until": 2.6166666666666663
+     },
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "paladin",
+   "offset": 1,
+   "firstRealEligible": {
+    "f": 83,
+    "t": 1.3000000000000003,
+    "remaining": 67,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 92,
+    "t": 1.4166666666666665,
+    "wasEligible": true,
+    "remaining": 684,
+    "paidBefore": {
+     "st": 110,
+     "mp": 0
+    },
+    "keys": [
+     "KeyD",
+     "Digit2"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 92,
+    "world": 1.4333333333333331,
+    "id": 41,
+    "name": "旗印裁线",
+    "until": 2.633333333333333
+   },
+   "gone": {
+    "f": 168,
+    "t": 2.6499999999999955
+   },
+   "elapsed": 1.2166666666666623,
+   "traces": [
+    {
+     "f": 82,
+     "world": 1.3000000000000003,
+     "keys": [],
+     "raised": [
+      {
+       "id": 37,
+       "phase": "class-link-ready",
+       "move": "paladin_cross",
+       "name": "旗印裁线"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 0
+     }
+    },
+    {
+     "f": 92,
+     "world": 1.4333333333333331,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit2"
+     ],
+     "raised": [
+      {
+       "id": 41,
+       "phase": "class-link",
+       "move": "paladin_cross",
+       "name": "旗印裁线",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 41,
+      "name": "旗印裁线",
+      "until": 2.633333333333333
+     },
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "paladin",
+   "offset": 2,
+   "firstRealEligible": {
+    "f": 84,
+    "t": 1.3166666666666669,
+    "remaining": 67,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 93,
+    "t": 1.4333333333333331,
+    "wasEligible": true,
+    "remaining": 684,
+    "paidBefore": {
+     "st": 110,
+     "mp": 0
+    },
+    "keys": [
+     "KeyD",
+     "Digit2"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 93,
+    "world": 1.4499999999999997,
+    "id": 41,
+    "name": "旗印裁线",
+    "until": 2.6499999999999995
+   },
+   "gone": {
+    "f": 169,
+    "t": 2.666666666666662
+   },
+   "elapsed": 1.2166666666666623,
+   "traces": [
+    {
+     "f": 83,
+     "world": 1.3166666666666669,
+     "keys": [],
+     "raised": [
+      {
+       "id": 37,
+       "phase": "class-link-ready",
+       "move": "paladin_cross",
+       "name": "旗印裁线"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 0
+     }
+    },
+    {
+     "f": 93,
+     "world": 1.4499999999999997,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit2"
+     ],
+     "raised": [
+      {
+       "id": 41,
+       "phase": "class-link",
+       "move": "paladin_cross",
+       "name": "旗印裁线",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 41,
+      "name": "旗印裁线",
+      "until": 2.6499999999999995
+     },
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "paladin",
+   "offset": 3,
+   "firstRealEligible": {
+    "f": 85,
+    "t": 1.3333333333333335,
+    "remaining": 67,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 94,
+    "t": 1.4499999999999997,
+    "wasEligible": true,
+    "remaining": 684,
+    "paidBefore": {
+     "st": 110,
+     "mp": 0
+    },
+    "keys": [
+     "KeyD",
+     "Digit2"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 94,
+    "world": 1.4666666666666663,
+    "id": 41,
+    "name": "旗印裁线",
+    "until": 2.666666666666666
+   },
+   "gone": {
+    "f": 170,
+    "t": 2.6833333333333287
+   },
+   "elapsed": 1.2166666666666623,
+   "traces": [
+    {
+     "f": 84,
+     "world": 1.3333333333333335,
+     "keys": [],
+     "raised": [
+      {
+       "id": 37,
+       "phase": "class-link-ready",
+       "move": "paladin_cross",
+       "name": "旗印裁线"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 0
+     }
+    },
+    {
+     "f": 94,
+     "world": 1.4666666666666663,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit2"
+     ],
+     "raised": [
+      {
+       "id": 41,
+       "phase": "class-link",
+       "move": "paladin_cross",
+       "name": "旗印裁线",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 41,
+      "name": "旗印裁线",
+      "until": 2.666666666666666
+     },
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "paladin",
+   "offset": 4,
+   "firstRealEligible": {
+    "f": 99,
+    "t": 1.566666666666666,
+    "remaining": 584,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 108,
+    "t": 1.6833333333333322,
+    "wasEligible": true,
+    "remaining": 467,
+    "paidBefore": {
+     "st": 110,
+     "mp": 0
+    },
+    "keys": [
+     "KeyD",
+     "Digit2"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 108,
+    "world": 1.6999999999999988,
+    "id": 43,
+    "name": "旗印裁线",
+    "until": 2.8999999999999986
+   },
+   "gone": {
+    "f": 189,
+    "t": 2.916666666666661
+   },
+   "elapsed": 1.2166666666666623,
+   "traces": [
+    {
+     "f": 98,
+     "world": 1.566666666666666,
+     "keys": [],
+     "raised": [
+      {
+       "id": 38,
+       "phase": "class-link-ready",
+       "move": "paladin_cross",
+       "name": "旗印裁线"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 0
+     }
+    },
+    {
+     "f": 108,
+     "world": 1.6999999999999988,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit2"
+     ],
+     "raised": [
+      {
+       "id": 43,
+       "phase": "class-link",
+       "move": "paladin_cross",
+       "name": "旗印裁线",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 43,
+      "name": "旗印裁线",
+      "until": 2.8999999999999986
+     },
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "assassin",
+   "offset": 0,
+   "firstRealEligible": {
+    "f": 33,
+    "t": 0.5166666666666666,
+    "remaining": 1467,
+    "direction": "neutral"
+   },
+   "payableFrames": 59,
+   "jPressed": {
+    "f": 91,
+    "t": 1.4499999999999997,
+    "wasEligible": true,
+    "remaining": 534,
+    "paidBefore": {
+     "st": 110,
+     "mp": 0
+    },
+    "keys": [
+     "Digit2"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 91,
+    "world": 1.4666666666666663,
+    "id": 23,
+    "name": "回身飞锋",
+    "until": 2.666666666666666
+   },
+   "gone": {
+    "f": 174,
+    "t": 2.6833333333333287
+   },
+   "elapsed": 1.2166666666666623,
+   "traces": [
+    {
+     "f": 32,
+     "world": 0.5166666666666666,
+     "keys": [],
+     "raised": [
+      {
+       "id": 8,
+       "phase": "class-link-ready",
+       "move": "assassin_fan",
+       "name": "回身飞锋"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    },
+    {
+     "f": 91,
+     "world": 1.4666666666666663,
+     "eligible": true,
+     "keys": [
+      "Digit2"
+     ],
+     "raised": [
+      {
+       "id": 23,
+       "phase": "class-link",
+       "move": "assassin_fan",
+       "name": "回身飞锋",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 23,
+      "name": "回身飞锋",
+      "until": 2.666666666666666
+     },
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "assassin",
+   "offset": 1,
+   "firstRealEligible": {
+    "f": 34,
+    "t": 0.5333333333333333,
+    "remaining": 1467,
+    "direction": "neutral"
+   },
+   "payableFrames": 59,
+   "jPressed": {
+    "f": 92,
+    "t": 1.4666666666666663,
+    "wasEligible": true,
+    "remaining": 534,
+    "paidBefore": {
+     "st": 110,
+     "mp": 0
+    },
+    "keys": [
+     "Digit2"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 92,
+    "world": 1.483333333333333,
+    "id": 23,
+    "name": "回身飞锋",
+    "until": 2.6833333333333327
+   },
+   "gone": {
+    "f": 178,
+    "t": 2.6999999999999953
+   },
+   "elapsed": 1.2166666666666623,
+   "traces": [
+    {
+     "f": 33,
+     "world": 0.5333333333333333,
+     "keys": [],
+     "raised": [
+      {
+       "id": 8,
+       "phase": "class-link-ready",
+       "move": "assassin_fan",
+       "name": "回身飞锋"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    },
+    {
+     "f": 92,
+     "world": 1.483333333333333,
+     "eligible": true,
+     "keys": [
+      "Digit2"
+     ],
+     "raised": [
+      {
+       "id": 23,
+       "phase": "class-link",
+       "move": "assassin_fan",
+       "name": "回身飞锋",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 23,
+      "name": "回身飞锋",
+      "until": 2.6833333333333327
+     },
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "assassin",
+   "offset": 2,
+   "firstRealEligible": {
+    "f": 35,
+    "t": 0.55,
+    "remaining": 1467,
+    "direction": "neutral"
+   },
+   "payableFrames": 59,
+   "jPressed": {
+    "f": 93,
+    "t": 1.483333333333333,
+    "wasEligible": true,
+    "remaining": 534,
+    "paidBefore": {
+     "st": 110,
+     "mp": 0
+    },
+    "keys": [
+     "Digit2"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 93,
+    "world": 1.4999999999999996,
+    "id": 23,
+    "name": "回身飞锋",
+    "until": 2.6999999999999993
+   },
+   "gone": {
+    "f": 179,
+    "t": 2.716666666666662
+   },
+   "elapsed": 1.2166666666666623,
+   "traces": [
+    {
+     "f": 34,
+     "world": 0.55,
+     "keys": [],
+     "raised": [
+      {
+       "id": 8,
+       "phase": "class-link-ready",
+       "move": "assassin_fan",
+       "name": "回身飞锋"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    },
+    {
+     "f": 93,
+     "world": 1.4999999999999996,
+     "eligible": true,
+     "keys": [
+      "Digit2"
+     ],
+     "raised": [
+      {
+       "id": 23,
+       "phase": "class-link",
+       "move": "assassin_fan",
+       "name": "回身飞锋",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 23,
+      "name": "回身飞锋",
+      "until": 2.6999999999999993
+     },
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "assassin",
+   "offset": 3,
+   "firstRealEligible": {
+    "f": 36,
+    "t": 0.5666666666666668,
+    "remaining": 1467,
+    "direction": "neutral"
+   },
+   "payableFrames": 59,
+   "jPressed": {
+    "f": 94,
+    "t": 1.4999999999999996,
+    "wasEligible": true,
+    "remaining": 534,
+    "paidBefore": {
+     "st": 110,
+     "mp": 0
+    },
+    "keys": [
+     "Digit2"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 94,
+    "world": 1.5166666666666662,
+    "id": 23,
+    "name": "回身飞锋",
+    "until": 2.716666666666666
+   },
+   "gone": {
+    "f": 176,
+    "t": 2.7333333333333285
+   },
+   "elapsed": 1.2166666666666623,
+   "traces": [
+    {
+     "f": 35,
+     "world": 0.5666666666666668,
+     "keys": [],
+     "raised": [
+      {
+       "id": 8,
+       "phase": "class-link-ready",
+       "move": "assassin_fan",
+       "name": "回身飞锋"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    },
+    {
+     "f": 94,
+     "world": 1.5166666666666662,
+     "eligible": true,
+     "keys": [
+      "Digit2"
+     ],
+     "raised": [
+      {
+       "id": 23,
+       "phase": "class-link",
+       "move": "assassin_fan",
+       "name": "回身飞锋",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 23,
+      "name": "回身飞锋",
+      "until": 2.716666666666666
+     },
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "assassin",
+   "offset": 4,
+   "firstRealEligible": {
+    "f": 37,
+    "t": 0.5833333333333335,
+    "remaining": 1467,
+    "direction": "neutral"
+   },
+   "payableFrames": 59,
+   "jPressed": {
+    "f": 95,
+    "t": 1.5166666666666662,
+    "wasEligible": true,
+    "remaining": 534,
+    "paidBefore": {
+     "st": 110,
+     "mp": 0
+    },
+    "keys": [
+     "Digit2"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 95,
+    "world": 1.5333333333333328,
+    "id": 23,
+    "name": "回身飞锋",
+    "until": 2.7333333333333325
+   },
+   "gone": {
+    "f": 182,
+    "t": 2.749999999999995
+   },
+   "elapsed": 1.2166666666666623,
+   "traces": [
+    {
+     "f": 36,
+     "world": 0.5833333333333335,
+     "keys": [],
+     "raised": [
+      {
+       "id": 8,
+       "phase": "class-link-ready",
+       "move": "assassin_fan",
+       "name": "回身飞锋"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    },
+    {
+     "f": 95,
+     "world": 1.5333333333333328,
+     "eligible": true,
+     "keys": [
+      "Digit2"
+     ],
+     "raised": [
+      {
+       "id": 23,
+       "phase": "class-link",
+       "move": "assassin_fan",
+       "name": "回身飞锋",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 23,
+      "name": "回身飞锋",
+      "until": 2.7333333333333325
+     },
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "guardian",
+   "offset": 0,
+   "firstRealEligible": {
+    "f": 66,
+    "t": 1.100000000000001,
+    "remaining": 1200,
+    "direction": "right"
+   },
+   "payableFrames": 48,
+   "jPressed": {
+    "f": 113,
+    "t": 1.483333333333333,
+    "wasEligible": true,
+    "remaining": 817,
+    "paidBefore": {
+     "st": 110,
+     "mp": 0
+    },
+    "keys": [
+     "KeyD",
+     "Digit2"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 113,
+    "world": 1.4999999999999996,
+    "id": 16,
+    "name": "逆击追盾",
+    "until": 2.6999999999999993
+   },
+   "gone": {
+    "f": 201,
+    "t": 2.716666666666662
+   },
+   "elapsed": 1.2166666666666623,
+   "traces": [
+    {
+     "f": 65,
+     "world": 1.100000000000001,
+     "keys": [],
+     "raised": [
+      {
+       "id": 14,
+       "phase": "class-link-ready",
+       "move": "guardian_boomerang",
+       "name": "逆击追盾"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 0
+     }
+    },
+    {
+     "f": 113,
+     "world": 1.4999999999999996,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit2"
+     ],
+     "raised": [
+      {
+       "id": 16,
+       "phase": "class-link",
+       "move": "guardian_boomerang",
+       "name": "逆击追盾",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 16,
+      "name": "逆击追盾",
+      "until": 2.6999999999999993
+     },
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    },
+    {
+     "f": 153,
+     "world": 2.033333333333331,
+     "keys": [],
+     "raised": [
+      {
+       "id": 36,
+       "phase": "class-link-ready",
+       "move": "guardian_drop",
+       "name": "追盾落印"
+      }
+     ],
+     "receipt": {
+      "id": 16,
+      "name": "逆击追盾",
+      "until": 2.6999999999999993
+     },
+     "resource": {
+      "st": 110,
+      "mp": 0
+     }
+    },
+    {
+     "f": 218,
+     "world": 2.9999999999999942,
+     "keys": [],
+     "raised": [
+      {
+       "id": 56,
+       "phase": "class-link-ready",
+       "move": "guardian_drop",
+       "name": "追盾落印"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "guardian",
+   "offset": 1,
+   "firstRealEligible": {
+    "f": 66,
+    "t": 1.100000000000001,
+    "remaining": 1200,
+    "direction": "right"
+   },
+   "payableFrames": 48,
+   "jPressed": {
+    "f": 113,
+    "t": 1.483333333333333,
+    "wasEligible": true,
+    "remaining": 817,
+    "paidBefore": {
+     "st": 110,
+     "mp": 0
+    },
+    "keys": [
+     "KeyD",
+     "Digit2"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 113,
+    "world": 1.4999999999999996,
+    "id": 16,
+    "name": "逆击追盾",
+    "until": 2.6999999999999993
+   },
+   "gone": {
+    "f": 201,
+    "t": 2.716666666666662
+   },
+   "elapsed": 1.2166666666666623,
+   "traces": [
+    {
+     "f": 65,
+     "world": 1.100000000000001,
+     "keys": [],
+     "raised": [
+      {
+       "id": 14,
+       "phase": "class-link-ready",
+       "move": "guardian_boomerang",
+       "name": "逆击追盾"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 0
+     }
+    },
+    {
+     "f": 113,
+     "world": 1.4999999999999996,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit2"
+     ],
+     "raised": [
+      {
+       "id": 16,
+       "phase": "class-link",
+       "move": "guardian_boomerang",
+       "name": "逆击追盾",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 16,
+      "name": "逆击追盾",
+      "until": 2.6999999999999993
+     },
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    },
+    {
+     "f": 153,
+     "world": 2.033333333333331,
+     "keys": [],
+     "raised": [
+      {
+       "id": 36,
+       "phase": "class-link-ready",
+       "move": "guardian_drop",
+       "name": "追盾落印"
+      }
+     ],
+     "receipt": {
+      "id": 16,
+      "name": "逆击追盾",
+      "until": 2.6999999999999993
+     },
+     "resource": {
+      "st": 110,
+      "mp": 0
+     }
+    },
+    {
+     "f": 218,
+     "world": 2.9999999999999942,
+     "keys": [],
+     "raised": [
+      {
+       "id": 56,
+       "phase": "class-link-ready",
+       "move": "guardian_drop",
+       "name": "追盾落印"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "guardian",
+   "offset": 2,
+   "firstRealEligible": {
+    "f": 75,
+    "t": 1.2500000000000004,
+    "remaining": 1200,
+    "direction": "right"
+   },
+   "payableFrames": 46,
+   "jPressed": {
+    "f": 120,
+    "t": 1.5999999999999992,
+    "wasEligible": true,
+    "remaining": 851,
+    "paidBefore": {
+     "st": 110,
+     "mp": 0
+    },
+    "keys": [
+     "KeyD",
+     "Digit2"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 120,
+    "world": 1.6166666666666658,
+    "id": 16,
+    "name": "逆击追盾",
+    "until": 2.8166666666666655
+   },
+   "gone": {
+    "f": 202,
+    "t": 2.833333333333328
+   },
+   "elapsed": 1.2166666666666623,
+   "traces": [
+    {
+     "f": 74,
+     "world": 1.2500000000000004,
+     "keys": [],
+     "raised": [
+      {
+       "id": 14,
+       "phase": "class-link-ready",
+       "move": "guardian_boomerang",
+       "name": "逆击追盾"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 0
+     }
+    },
+    {
+     "f": 120,
+     "world": 1.6166666666666658,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit2"
+     ],
+     "raised": [
+      {
+       "id": 16,
+       "phase": "class-link",
+       "move": "guardian_boomerang",
+       "name": "逆击追盾",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 16,
+      "name": "逆击追盾",
+      "until": 2.8166666666666655
+     },
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    },
+    {
+     "f": 230,
+     "world": 3.21666666666666,
+     "keys": [],
+     "raised": [
+      {
+       "id": 49,
+       "phase": "class-link-ready",
+       "move": "guardian_drop",
+       "name": "追盾落印"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "guardian",
+   "offset": 3,
+   "firstRealEligible": {
+    "f": 74,
+    "t": 1.2333333333333338,
+    "remaining": 1200,
+    "direction": "right"
+   },
+   "payableFrames": 45,
+   "jPressed": {
+    "f": 118,
+    "t": 1.566666666666666,
+    "wasEligible": true,
+    "remaining": 867,
+    "paidBefore": {
+     "st": 110,
+     "mp": 0
+    },
+    "keys": [
+     "KeyD",
+     "Digit2"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 118,
+    "world": 1.5833333333333326,
+    "id": 16,
+    "name": "逆击追盾",
+    "until": 2.7833333333333323
+   },
+   "gone": {
+    "f": 199,
+    "t": 2.799999999999995
+   },
+   "elapsed": 1.2166666666666623,
+   "traces": [
+    {
+     "f": 73,
+     "world": 1.2333333333333338,
+     "keys": [],
+     "raised": [
+      {
+       "id": 14,
+       "phase": "class-link-ready",
+       "move": "guardian_boomerang",
+       "name": "逆击追盾"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 0
+     }
+    },
+    {
+     "f": 118,
+     "world": 1.5833333333333326,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit2"
+     ],
+     "raised": [
+      {
+       "id": 16,
+       "phase": "class-link",
+       "move": "guardian_boomerang",
+       "name": "逆击追盾",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 16,
+      "name": "逆击追盾",
+      "until": 2.7833333333333323
+     },
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    },
+    {
+     "f": 227,
+     "world": 3.183333333333327,
+     "keys": [],
+     "raised": [
+      {
+       "id": 52,
+       "phase": "class-link-ready",
+       "move": "guardian_drop",
+       "name": "追盾落印"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "guardian",
+   "offset": 4,
+   "firstRealEligible": {
+    "f": 74,
+    "t": 1.2333333333333338,
+    "remaining": 1200,
+    "direction": "right"
+   },
+   "payableFrames": 46,
+   "jPressed": {
+    "f": 119,
+    "t": 1.5833333333333326,
+    "wasEligible": true,
+    "remaining": 851,
+    "paidBefore": {
+     "st": 110,
+     "mp": 0
+    },
+    "keys": [
+     "KeyD",
+     "Digit2"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 119,
+    "world": 1.5999999999999992,
+    "id": 16,
+    "name": "逆击追盾",
+    "until": 2.799999999999999
+   },
+   "gone": {
+    "f": 201,
+    "t": 2.8166666666666615
+   },
+   "elapsed": 1.2166666666666623,
+   "traces": [
+    {
+     "f": 73,
+     "world": 1.2333333333333338,
+     "keys": [],
+     "raised": [
+      {
+       "id": 14,
+       "phase": "class-link-ready",
+       "move": "guardian_boomerang",
+       "name": "逆击追盾"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 0
+     }
+    },
+    {
+     "f": 119,
+     "world": 1.5999999999999992,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit2"
+     ],
+     "raised": [
+      {
+       "id": 16,
+       "phase": "class-link",
+       "move": "guardian_boomerang",
+       "name": "逆击追盾",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 16,
+      "name": "逆击追盾",
+      "until": 2.799999999999999
+     },
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    },
+    {
+     "f": 229,
+     "world": 3.1999999999999935,
+     "keys": [],
+     "raised": [
+      {
+       "id": 49,
+       "phase": "class-link-ready",
+       "move": "guardian_drop",
+       "name": "追盾落印"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "priest",
+   "offset": 0,
+   "firstRealEligible": {
+    "f": 35,
+    "t": 0.5833333333333335,
+    "remaining": 1500,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 44,
+    "t": 0.7000000000000005,
+    "wasEligible": true,
+    "remaining": 1384,
+    "paidBefore": {
+     "st": 99,
+     "mp": 0
+    },
+    "keys": [
+     "KeyD",
+     "KeyU"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 44,
+    "world": 0.7166666666666672,
+    "id": 12,
+    "name": "落链钉砧",
+    "until": 1.9166666666666672
+   },
+   "gone": {
+    "f": 131,
+    "t": 1.9333333333333313
+   },
+   "elapsed": 1.2166666666666641,
+   "traces": [
+    {
+     "f": 34,
+     "world": 0.5833333333333335,
+     "keys": [],
+     "raised": [
+      {
+       "id": 9,
+       "phase": "class-link-ready",
+       "move": "priest_quake",
+       "name": "落链钉砧"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    },
+    {
+     "f": 44,
+     "world": 0.7166666666666672,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "KeyU"
+     ],
+     "raised": [
+      {
+       "id": 12,
+       "phase": "class-link",
+       "move": "priest_quake",
+       "name": "落链钉砧",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 12,
+      "name": "落链钉砧",
+      "until": 1.9166666666666672
+     },
+     "resource": {
+      "st": 88.8,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "priest",
+   "offset": 1,
+   "firstRealEligible": {
+    "f": 36,
+    "t": 0.6000000000000002,
+    "remaining": 1500,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 45,
+    "t": 0.7166666666666672,
+    "wasEligible": true,
+    "remaining": 1384,
+    "paidBefore": {
+     "st": 99,
+     "mp": 0
+    },
+    "keys": [
+     "KeyD",
+     "KeyU"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 45,
+    "world": 0.733333333333334,
+    "id": 14,
+    "name": "落链钉砧",
+    "until": 1.933333333333334
+   },
+   "gone": {
+    "f": 132,
+    "t": 1.949999999999998
+   },
+   "elapsed": 1.2166666666666641,
+   "traces": [
+    {
+     "f": 35,
+     "world": 0.6000000000000002,
+     "keys": [],
+     "raised": [
+      {
+       "id": 11,
+       "phase": "class-link-ready",
+       "move": "priest_quake",
+       "name": "落链钉砧"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    },
+    {
+     "f": 45,
+     "world": 0.733333333333334,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "KeyU"
+     ],
+     "raised": [
+      {
+       "id": 14,
+       "phase": "class-link",
+       "move": "priest_quake",
+       "name": "落链钉砧",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 14,
+      "name": "落链钉砧",
+      "until": 1.933333333333334
+     },
+     "resource": {
+      "st": 88.8,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "priest",
+   "offset": 2,
+   "firstRealEligible": {
+    "f": 37,
+    "t": 0.6166666666666669,
+    "remaining": 1501,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 46,
+    "t": 0.733333333333334,
+    "wasEligible": true,
+    "remaining": 1384,
+    "paidBefore": {
+     "st": 99,
+     "mp": 0
+    },
+    "keys": [
+     "KeyD",
+     "KeyU"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 46,
+    "world": 0.7500000000000007,
+    "id": 14,
+    "name": "落链钉砧",
+    "until": 1.9500000000000006
+   },
+   "gone": {
+    "f": 133,
+    "t": 1.9666666666666646
+   },
+   "elapsed": 1.216666666666664,
+   "traces": [
+    {
+     "f": 36,
+     "world": 0.6166666666666669,
+     "keys": [],
+     "raised": [
+      {
+       "id": 11,
+       "phase": "class-link-ready",
+       "move": "priest_quake",
+       "name": "落链钉砧"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    },
+    {
+     "f": 46,
+     "world": 0.7500000000000007,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "KeyU"
+     ],
+     "raised": [
+      {
+       "id": 14,
+       "phase": "class-link",
+       "move": "priest_quake",
+       "name": "落链钉砧",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 14,
+      "name": "落链钉砧",
+      "until": 1.9500000000000006
+     },
+     "resource": {
+      "st": 88.8,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "priest",
+   "offset": 3,
+   "firstRealEligible": {
+    "f": 38,
+    "t": 0.6333333333333336,
+    "remaining": 1500,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 47,
+    "t": 0.7500000000000007,
+    "wasEligible": true,
+    "remaining": 1384,
+    "paidBefore": {
+     "st": 99,
+     "mp": 0
+    },
+    "keys": [
+     "KeyD",
+     "KeyU"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 47,
+    "world": 0.7666666666666674,
+    "id": 14,
+    "name": "落链钉砧",
+    "until": 1.9666666666666672
+   },
+   "gone": {
+    "f": 134,
+    "t": 1.9833333333333312
+   },
+   "elapsed": 1.2166666666666637,
+   "traces": [
+    {
+     "f": 37,
+     "world": 0.6333333333333336,
+     "keys": [],
+     "raised": [
+      {
+       "id": 11,
+       "phase": "class-link-ready",
+       "move": "priest_quake",
+       "name": "落链钉砧"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    },
+    {
+     "f": 47,
+     "world": 0.7666666666666674,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "KeyU"
+     ],
+     "raised": [
+      {
+       "id": 14,
+       "phase": "class-link",
+       "move": "priest_quake",
+       "name": "落链钉砧",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 14,
+      "name": "落链钉砧",
+      "until": 1.9666666666666672
+     },
+     "resource": {
+      "st": 88.8,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "priest",
+   "offset": 4,
+   "firstRealEligible": {
+    "f": 39,
+    "t": 0.6500000000000004,
+    "remaining": 1500,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 48,
+    "t": 0.7666666666666674,
+    "wasEligible": true,
+    "remaining": 1384,
+    "paidBefore": {
+     "st": 99,
+     "mp": 0
+    },
+    "keys": [
+     "KeyD",
+     "KeyU"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 48,
+    "world": 0.7833333333333341,
+    "id": 14,
+    "name": "落链钉砧",
+    "until": 1.983333333333334
+   },
+   "gone": {
+    "f": 135,
+    "t": 1.9999999999999978
+   },
+   "elapsed": 1.2166666666666637,
+   "traces": [
+    {
+     "f": 38,
+     "world": 0.6500000000000004,
+     "keys": [],
+     "raised": [
+      {
+       "id": 11,
+       "phase": "class-link-ready",
+       "move": "priest_quake",
+       "name": "落链钉砧"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 99,
+      "mp": 0
+     }
+    },
+    {
+     "f": 48,
+     "world": 0.7833333333333341,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "KeyU"
+     ],
+     "raised": [
+      {
+       "id": 14,
+       "phase": "class-link",
+       "move": "priest_quake",
+       "name": "落链钉砧",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 14,
+      "name": "落链钉砧",
+      "until": 1.983333333333334
+     },
+     "resource": {
+      "st": 88.8,
+      "mp": 0
+     }
+    }
+   ]
+  },
+  {
+   "role": "elementalist",
+   "offset": 0,
+   "firstRealEligible": {
+    "f": 36,
+    "t": 0.6000000000000002,
+    "remaining": 1500,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 45,
+    "t": 0.7166666666666672,
+    "wasEligible": true,
+    "remaining": 1384,
+    "paidBefore": {
+     "st": 110,
+     "mp": 90.95833333333331
+    },
+    "keys": [
+     "KeyD",
+     "Digit3"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 45,
+    "world": 0.733333333333334,
+    "id": 12,
+    "name": "沿霜迁步",
+    "until": 1.933333333333334
+   },
+   "gone": {
+    "f": 126,
+    "t": 1.949999999999998
+   },
+   "elapsed": 1.2166666666666641,
+   "traces": [
+    {
+     "f": 35,
+     "world": 0.6000000000000002,
+     "keys": [],
+     "raised": [
+      {
+       "id": 9,
+       "phase": "class-link-ready",
+       "move": "elementalist_blink",
+       "name": "沿霜迁步"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 90
+     }
+    },
+    {
+     "f": 45,
+     "world": 0.733333333333334,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit3"
+     ],
+     "raised": [
+      {
+       "id": 12,
+       "phase": "class-link",
+       "move": "elementalist_blink",
+       "name": "沿霜迁步",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 12,
+      "name": "沿霜迁步",
+      "until": 1.933333333333334
+     },
+     "resource": {
+      "st": 110,
+      "mp": 81.14999999999998
+     }
+    }
+   ]
+  },
+  {
+   "role": "elementalist",
+   "offset": 1,
+   "firstRealEligible": {
+    "f": 37,
+    "t": 0.6166666666666669,
+    "remaining": 1501,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 46,
+    "t": 0.733333333333334,
+    "wasEligible": true,
+    "remaining": 1384,
+    "paidBefore": {
+     "st": 110,
+     "mp": 90.95833333333331
+    },
+    "keys": [
+     "KeyD",
+     "Digit3"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 46,
+    "world": 0.7500000000000007,
+    "id": 12,
+    "name": "沿霜迁步",
+    "until": 1.9500000000000006
+   },
+   "gone": {
+    "f": 127,
+    "t": 1.9666666666666646
+   },
+   "elapsed": 1.216666666666664,
+   "traces": [
+    {
+     "f": 36,
+     "world": 0.6166666666666669,
+     "keys": [],
+     "raised": [
+      {
+       "id": 9,
+       "phase": "class-link-ready",
+       "move": "elementalist_blink",
+       "name": "沿霜迁步"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 90
+     }
+    },
+    {
+     "f": 46,
+     "world": 0.7500000000000007,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit3"
+     ],
+     "raised": [
+      {
+       "id": 12,
+       "phase": "class-link",
+       "move": "elementalist_blink",
+       "name": "沿霜迁步",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 12,
+      "name": "沿霜迁步",
+      "until": 1.9500000000000006
+     },
+     "resource": {
+      "st": 110,
+      "mp": 81.14999999999998
+     }
+    }
+   ]
+  },
+  {
+   "role": "elementalist",
+   "offset": 2,
+   "firstRealEligible": {
+    "f": 38,
+    "t": 0.6333333333333336,
+    "remaining": 1500,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 47,
+    "t": 0.7500000000000007,
+    "wasEligible": true,
+    "remaining": 1384,
+    "paidBefore": {
+     "st": 110,
+     "mp": 90.95833333333331
+    },
+    "keys": [
+     "KeyD",
+     "Digit3"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 47,
+    "world": 0.7666666666666674,
+    "id": 12,
+    "name": "沿霜迁步",
+    "until": 1.9666666666666672
+   },
+   "gone": {
+    "f": 128,
+    "t": 1.9833333333333312
+   },
+   "elapsed": 1.2166666666666637,
+   "traces": [
+    {
+     "f": 37,
+     "world": 0.6333333333333336,
+     "keys": [],
+     "raised": [
+      {
+       "id": 9,
+       "phase": "class-link-ready",
+       "move": "elementalist_blink",
+       "name": "沿霜迁步"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 90
+     }
+    },
+    {
+     "f": 47,
+     "world": 0.7666666666666674,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit3"
+     ],
+     "raised": [
+      {
+       "id": 12,
+       "phase": "class-link",
+       "move": "elementalist_blink",
+       "name": "沿霜迁步",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 12,
+      "name": "沿霜迁步",
+      "until": 1.9666666666666672
+     },
+     "resource": {
+      "st": 110,
+      "mp": 81.14999999999998
+     }
+    }
+   ]
+  },
+  {
+   "role": "elementalist",
+   "offset": 3,
+   "firstRealEligible": {
+    "f": 39,
+    "t": 0.6500000000000004,
+    "remaining": 1500,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 48,
+    "t": 0.7666666666666674,
+    "wasEligible": true,
+    "remaining": 1384,
+    "paidBefore": {
+     "st": 110,
+     "mp": 90.95833333333331
+    },
+    "keys": [
+     "KeyD",
+     "Digit3"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 48,
+    "world": 0.7833333333333341,
+    "id": 12,
+    "name": "沿霜迁步",
+    "until": 1.983333333333334
+   },
+   "gone": {
+    "f": 129,
+    "t": 1.9999999999999978
+   },
+   "elapsed": 1.2166666666666637,
+   "traces": [
+    {
+     "f": 38,
+     "world": 0.6500000000000004,
+     "keys": [],
+     "raised": [
+      {
+       "id": 9,
+       "phase": "class-link-ready",
+       "move": "elementalist_blink",
+       "name": "沿霜迁步"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 90
+     }
+    },
+    {
+     "f": 48,
+     "world": 0.7833333333333341,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit3"
+     ],
+     "raised": [
+      {
+       "id": 12,
+       "phase": "class-link",
+       "move": "elementalist_blink",
+       "name": "沿霜迁步",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 12,
+      "name": "沿霜迁步",
+      "until": 1.983333333333334
+     },
+     "resource": {
+      "st": 110,
+      "mp": 81.14999999999998
+     }
+    }
+   ]
+  },
+  {
+   "role": "elementalist",
+   "offset": 4,
+   "firstRealEligible": {
+    "f": 40,
+    "t": 0.6666666666666671,
+    "remaining": 1500,
+    "direction": "right"
+   },
+   "payableFrames": 10,
+   "jPressed": {
+    "f": 49,
+    "t": 0.7833333333333341,
+    "wasEligible": true,
+    "remaining": 1384,
+    "paidBefore": {
+     "st": 110,
+     "mp": 90.95833333333331
+    },
+    "keys": [
+     "KeyD",
+     "Digit3"
+    ]
+   },
+   "didLink": true,
+   "receipt": {
+    "f": 49,
+    "world": 0.8000000000000008,
+    "id": 12,
+    "name": "沿霜迁步",
+    "until": 2.000000000000001
+   },
+   "gone": {
+    "f": 125,
+    "t": 2.0166666666666644
+   },
+   "elapsed": 1.2166666666666637,
+   "traces": [
+    {
+     "f": 39,
+     "world": 0.6666666666666671,
+     "keys": [],
+     "raised": [
+      {
+       "id": 9,
+       "phase": "class-link-ready",
+       "move": "elementalist_blink",
+       "name": "沿霜迁步"
+      }
+     ],
+     "receipt": null,
+     "resource": {
+      "st": 110,
+      "mp": 90
+     }
+    },
+    {
+     "f": 49,
+     "world": 0.8000000000000008,
+     "eligible": true,
+     "keys": [
+      "KeyD",
+      "Digit3"
+     ],
+     "raised": [
+      {
+       "id": 12,
+       "phase": "class-link",
+       "move": "elementalist_blink",
+       "name": "沿霜迁步",
+       "target": "vault-1/mob0"
+      }
+     ],
+     "receipt": {
+      "id": 12,
+      "name": "沿霜迁步",
+      "until": 2.000000000000001
+     },
+     "resource": {
+      "st": 110,
+      "mp": 81.14999999999998
+     }
+    }
+   ]
+  }
+ ],
+ "share": {
+  "tapes": 35,
+  "actualPaid": 35,
+  "eligibleAtPress": 35,
+  "confirmed": 35
+ }
+}

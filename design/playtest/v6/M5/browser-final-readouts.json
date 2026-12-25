@@ -1,0 +1,726 @@
+{
+  "source": "Unedited local Chromium screenshots and native gameplay readouts. Actual production response SHA and 24 original PNG sizes and SHA verified after run.",
+  "candidateJs": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+  "previousJs": "783fea577081b9e6c65f47b3c73adcca73190ced37efe73d01f83d84f9e9a5bd",
+  "renderer": {
+    "phaser": "4.2.1",
+    "type": 2,
+    "webgl": true,
+    "maxTextureSize": 8192,
+    "maxTextures": 4,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "browserFinal": {
+    "pngs": 24,
+    "sizePixels": [
+      1280,
+      720
+    ],
+    "scriptedCases": 4,
+    "failedCases": 0,
+    "pageJsErrors": 0,
+    "failedHttp": 0,
+    "externalOrigins": 0,
+    "raw": [
+      {
+        "path": "release-c66bb898df94/boss-candidate-entry.png",
+        "sha256": "f20cec9f899eca5d3f05d7b93d16351ce73aa49c150b39e3a3046903bb36a6c7",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "boss",
+        "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+        "world": 0
+      },
+      {
+        "path": "release-c66bb898df94/boss-candidate-first-combo.png",
+        "sha256": "049dd54727e996d65c8aabe2c6e372463a20c72fb49416a75f075e3191599596",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "boss",
+        "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+        "world": 2.6499999999999955
+      },
+      {
+        "path": "release-c66bb898df94/boss-candidate-phase.png",
+        "sha256": "b6f8cb00147a8ffc4967a04c85321d87bac90258aea47d3aa341293b36bc872a",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "boss",
+        "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+        "world": 22.198348336762713
+      },
+      {
+        "path": "release-c66bb898df94/boss-candidate-final-fifth.png",
+        "sha256": "53688e82033b5619ec9e4fb3bd820ca5d9a8e9a445c08323174aef872a2559f1",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "boss",
+        "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+        "world": 45.69833333333208
+      },
+      {
+        "path": "release-c66bb898df94/boss-candidate-terminal.png",
+        "sha256": "8f9b34eeba78bb1dea717dd1812f12e0ec5ec6db010ddb078dcba1502b1effd1",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "boss",
+        "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+        "world": 52.46499999999836
+      },
+      {
+        "path": "release-c66bb898df94/rout-baseline-intact.png",
+        "sha256": "e9706d2c729a7d3808c9b27a0a783746f9693b571e6bc94e483f0aca56e0979b",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "rout",
+        "served": "783fea577081b9e6c65f47b3c73adcca73190ced37efe73d01f83d84f9e9a5bd",
+        "world": 0.733333333333334
+      },
+      {
+        "path": "release-c66bb898df94/rout-baseline-live-intact.png",
+        "sha256": "9324e535efd17433f2326d9562c86c19c8f4b3c72a0cfbcc28b2648541882e26",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "rout",
+        "served": "783fea577081b9e6c65f47b3c73adcca73190ced37efe73d01f83d84f9e9a5bd",
+        "world": 0.9833333333333347
+      },
+      {
+        "path": "release-c66bb898df94/rout-baseline-leader-down.png",
+        "sha256": "1d961f596260926256325f9e3ce9b487d1afc4f125d03f5ccd98f7842a1d4f5d",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "rout",
+        "served": "783fea577081b9e6c65f47b3c73adcca73190ced37efe73d01f83d84f9e9a5bd",
+        "world": 1.35
+      },
+      {
+        "path": "release-c66bb898df94/rout-baseline-cold-resume.png",
+        "sha256": "cc739c7f97198ef9cd1c0773ad1d5c95907aa956fa8e4931a691f2d3c47ac343",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "rout",
+        "served": "783fea577081b9e6c65f47b3c73adcca73190ced37efe73d01f83d84f9e9a5bd",
+        "world": 2.6833333333333287
+      },
+      {
+        "path": "release-c66bb898df94/rout-baseline-room-end.png",
+        "sha256": "46d290e4d5b941f749ed12e82fb01412c33d3ef3f2dd1e7befb352b350b5d108",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "rout",
+        "served": "783fea577081b9e6c65f47b3c73adcca73190ced37efe73d01f83d84f9e9a5bd",
+        "world": 9.096666666666698
+      },
+      {
+        "path": "release-c66bb898df94/rout-baseline-next-room-actually-entered.png",
+        "sha256": "0837910322c35024f82f2857a39c88579f1f6c587284f847dcd938b8509e3375",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "rout",
+        "served": "783fea577081b9e6c65f47b3c73adcca73190ced37efe73d01f83d84f9e9a5bd",
+        "world": null
+      },
+      {
+        "path": "release-c66bb898df94/rout-candidate-intact.png",
+        "sha256": "34c0b3bcf09f538d1f8acb1588f94439b5ad5dd5c3ccd20df4ce9ed84f6ac6b8",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "rout",
+        "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+        "world": 0.733333333333334
+      },
+      {
+        "path": "release-c66bb898df94/rout-candidate-live-intact.png",
+        "sha256": "df804b1e67e5c2a2ee3cbce28ce32a9b13f9274bf77e6fa74ccfa944628f8388",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "rout",
+        "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+        "world": 0.9833333333333347
+      },
+      {
+        "path": "release-c66bb898df94/rout-candidate-broken.png",
+        "sha256": "86a9044d29e8fedaf8b40746ab25cf24a4a46a435e4f34001a7c67e53c37df02",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "rout",
+        "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+        "world": 1.35
+      },
+      {
+        "path": "release-c66bb898df94/rout-candidate-cold-resume.png",
+        "sha256": "206a5401c0158105a7ed3775087d055924bd5e973c0f45bd4ca414e1ddf674d6",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "rout",
+        "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+        "world": 2.6833333333333287
+      },
+      {
+        "path": "release-c66bb898df94/rout-candidate-paid-enemy-still-in-room.png",
+        "sha256": "28ec304e5bbd79a82c7c0667eccdc2214b44aa8818ae0770178f014284030842",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "rout",
+        "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+        "world": 3.6666666666666585
+      },
+      {
+        "path": "release-c66bb898df94/rout-candidate-rout-expired-or-cleared.png",
+        "sha256": "479a09a2bcb5de3eeeca28ea98da41a843da441cc3dbfb6edff549460f6d5a4a",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "rout",
+        "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+        "world": 4.599999999999989
+      },
+      {
+        "path": "release-c66bb898df94/rout-candidate-room-end.png",
+        "sha256": "957a1701a72f3c3ea8c5480dce8f9df36f1a499d67f30c7c0912945d55e6330c",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "rout",
+        "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+        "world": 12.096666666666845
+      },
+      {
+        "path": "release-c66bb898df94/rout-candidate-next-room-actually-entered.png",
+        "sha256": "945a0d3e80263139010f0b3df5de7f455e349be46e703c18076094558ee396df",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "rout",
+        "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+        "world": null
+      },
+      {
+        "path": "release-c66bb898df94/shield-candidate-ready.png",
+        "sha256": "fb80cc85ddc5ca16640bab01bf0bba42fa057bec3861f78c92469c4ed852511a",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "shield",
+        "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+        "world": 0
+      },
+      {
+        "path": "release-c66bb898df94/shield-candidate-live-shell.png",
+        "sha256": "d74ab4b2506ee6361e47fcae6ee323816f0527ea84bed124607c101fd999aace",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "shield",
+        "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+        "world": 2.083333333333331
+      },
+      {
+        "path": "release-c66bb898df94/shield-candidate-real-heavy-strain.png",
+        "sha256": "98802ce8687b7ca5d979a8cf762b05a74b68978fd1e9ff04ba1275de366ce5e6",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "shield",
+        "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+        "world": 2.2166666666666637
+      },
+      {
+        "path": "release-c66bb898df94/shield-candidate-stamina-empty.png",
+        "sha256": "69c000d2fdbf5cdafe3b4cd2463aa8d3fbe82ae70cf6b2cbfb63d38f8db863b2",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "shield",
+        "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+        "world": 5.2999999999999865
+      },
+      {
+        "path": "release-c66bb898df94/shield-candidate-recovery.png",
+        "sha256": "a3c3d1f2b7c150871ccbcbc8e4545dc094a92d0756a80436b7769e4ce14b5852",
+        "pixels": [
+          1280,
+          720
+        ],
+        "case": "shield",
+        "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+        "world": 5.899999999999984
+      }
+    ]
+  },
+  "frostking": {
+    "M4": {
+      "victory": true,
+      "defeat": false,
+      "terminalCreditedTo": "observed boss death / actual payout",
+      "entryHealth": 5168,
+      "firstOutgoingAtMs": 2448,
+      "endOrCutoffAtMs": 11808,
+      "terminalObserved": true,
+      "finalPlayerHP": 531,
+      "finalBossHP": 0,
+      "gameResult": {
+        "xp": 2060,
+        "runes": 5261,
+        "sp": 4,
+        "drops": {
+          "bone_pin": 4,
+          "southbound_ribbon": 1,
+          "boneseal": 1
+        },
+        "runId": "run-8",
+        "dungeon": "bonepass",
+        "town": "frostwatch",
+        "reason": "victory",
+        "grade": "SSS",
+        "peakStyle": 1000,
+        "first": true,
+        "bonusXP": 540,
+        "bonusRunes": 351,
+        "entryLevel": 13,
+        "level": 15,
+        "visited": 4,
+        "totalRooms": 7,
+        "maxCombo": 159,
+        "damageTaken": 41,
+        "seconds": 11.716666666666828,
+        "mission": "q4"
+      },
+      "phaseSeen": true,
+      "bracketedCinematicInputMs": {
+        "lastBefore": 5616,
+        "first": 5760,
+        "last": 7056,
+        "firstAfter": 7200
+      },
+      "firstToTerminalMs": 9360,
+      "firstHitToBossKillMs": 9360,
+      "processElapsedSeconds": 18.9654,
+      "limitation": "Input response every 144ms virtual; load network pre-roll excluded, comparison with in-process 60Hz controller not promised to be frame-identical. Terminal known from actor/game record, not inferred from a missing picture."
+    },
+    "M5": {
+      "victory": true,
+      "defeat": false,
+      "terminalCreditedTo": "observed boss death / actual payout",
+      "entryHealth": 36356,
+      "firstOutgoingAtMs": 2448,
+      "endOrCutoffAtMs": 61488,
+      "terminalObserved": true,
+      "finalPlayerHP": 572,
+      "finalBossHP": 0,
+      "gameResult": {
+        "xp": 2060,
+        "runes": 5261,
+        "sp": 4,
+        "drops": {
+          "bone_pin": 4,
+          "southbound_ribbon": 1,
+          "boneseal": 1
+        },
+        "runId": "run-8",
+        "dungeon": "bonepass",
+        "town": "frostwatch",
+        "reason": "victory",
+        "grade": "SSS",
+        "peakStyle": 1000,
+        "first": true,
+        "bonusXP": 540,
+        "bonusRunes": 351,
+        "entryLevel": 13,
+        "level": 15,
+        "visited": 4,
+        "totalRooms": 7,
+        "maxCombo": 480,
+        "damageTaken": 79,
+        "seconds": 61.44999999999779,
+        "mission": "q4"
+      },
+      "phaseSeen": true,
+      "bracketedCinematicInputMs": {
+        "lastBefore": 25344,
+        "first": 25488,
+        "last": 26784,
+        "firstAfter": 26928
+      },
+      "firstToTerminalMs": 59040,
+      "firstHitToBossKillMs": 59040,
+      "processElapsedSeconds": 68.7514,
+      "limitation": "Input response every 144ms virtual; load network pre-roll excluded, comparison with in-process 60Hz controller not promised to be frame-identical. Terminal known from actor/game record, not inferred from a missing picture."
+    },
+    "caveat": "Input batch 144ms; simulated world slows on hitstop, separate from 60Hz replay clock; process elapsed is not rendering FPS."
+  },
+  "rout": {
+    "atCoreDeath": {
+      "leadAt": 42,
+      "actors": [
+        [
+          "post0/mob0",
+          "core",
+          false,
+          0
+        ],
+        [
+          "post0/mob1",
+          null,
+          true,
+          0
+        ],
+        [
+          "post0/reserve0-100",
+          "reserve",
+          false,
+          6
+        ],
+        [
+          "post0/reserve0-101",
+          "reserve",
+          false,
+          6
+        ],
+        [
+          "post0/reserve0-102",
+          "reserve",
+          true,
+          6
+        ],
+        [
+          "post0/reserve0-103",
+          "reserve",
+          true,
+          6
+        ]
+      ],
+      "counts": {
+        "site": "frontier_night00",
+        "room": "post0",
+        "slain": [
+          "post0/mob0",
+          "post0/reserve0-100",
+          "post0/reserve0-101"
+        ],
+        "earned": {
+          "xp": 13,
+          "runes": 9,
+          "sp": 0,
+          "drops": {}
+        },
+        "kills": 1,
+        "difficulty": "standard",
+        "seconds": 0.7166666666666672,
+        "flags": {
+          "musterBalanceV6": true,
+          "musteredCompanies": true,
+          "districtRosterI": true,
+          "prop:post0:0": true
+        },
+        "progress": null
+      },
+      "events": [
+        [
+          1.35,
+          "action",
+          "formation-rout",
+          "break",
+          "player",
+          "post0/mob0",
+          null,
+          null
+        ],
+        [
+          1.35,
+          "message",
+          "formation-rout",
+          null,
+          "post0/mob0",
+          null,
+          null,
+          null
+        ],
+        [
+          1.35,
+          "action",
+          "formation-rout",
+          "flee",
+          "player",
+          "post0/reserve0-100",
+          null,
+          null
+        ],
+        [
+          1.35,
+          "action",
+          "formation-rout",
+          "flee",
+          "player",
+          "post0/reserve0-101",
+          null,
+          null
+        ]
+      ]
+    },
+    "savedRemaining": 4.666666666666671,
+    "liveAfterPhysicalReload": {
+      "t": 2.6833333333333287,
+      "h": 220,
+      "s": 0,
+      "phase": 0,
+      "role": [
+        [
+          "post0/reserve0-102",
+          "reserve",
+          4.666666666666671
+        ],
+        [
+          "post0/reserve0-103",
+          "reserve",
+          4.666666666666671
+        ]
+      ],
+      "camera": [
+        58.30349846852641,
+        101,
+        1.25
+      ]
+    },
+    "newRoutTriggers": [],
+    "restoredAudioEngine": {
+      "state": "running",
+      "sampleRate": 48000,
+      "currentTime": 0.688
+    },
+    "cameraDeltaX": 2.1198333229222044e-05,
+    "trueKills": [
+      13,
+      10
+    ],
+    "M4DoorAndReceipt": {
+      "requiredSlots": 13,
+      "worldSlain": 13,
+      "paidReceipt": {
+        "xp": 51,
+        "runes": 37,
+        "sp": 0,
+        "drops": {}
+      },
+      "post1": true,
+      "open": {
+        "id": "post1",
+        "at": 10.926666666666797
+      },
+      "next": "post1"
+    },
+    "M5DoorAndReceipt": {
+      "requiredSlots": 13,
+      "worldSlain": 13,
+      "paidReceipt": {
+        "xp": 51,
+        "runes": 37,
+        "sp": 0,
+        "drops": {}
+      },
+      "post1": true,
+      "open": {
+        "id": "post1",
+        "at": 14.42666666666697
+      },
+      "next": "post1"
+    }
+  },
+  "shield": {
+    "nativeFrameStartsFromZero": true,
+    "observedHits": [
+      {
+        "f": 146,
+        "seenAfterPhysicsTick": 147,
+        "world": 2.2166666666666637,
+        "hp": 279,
+        "max": 279,
+        "ward": 69.3112,
+        "ratio": 0.24842724014336917,
+        "wardTime": 3.866666666666667,
+        "stamina": 82,
+        "guard": 0,
+        "chain": 1,
+        "pose": "guard",
+        "action": "guardian_wall",
+        "events": [
+          [
+            2.2166666666666637,
+            "action",
+            "shield-fatigue",
+            "strain",
+            "player",
+            "vault-1/reserve0-2",
+            17,
+            "vault-acolyte-strike"
+          ]
+        ]
+      },
+      {
+        "f": 181,
+        "seenAfterPhysicsTick": 182,
+        "world": 2.799999999999995,
+        "hp": 279,
+        "max": 279,
+        "ward": 60.5024,
+        "ratio": 0.21685448028673834,
+        "wardTime": 3.283333333333336,
+        "stamina": 25.59999999999998,
+        "guard": 0,
+        "chain": 2,
+        "pose": "charge",
+        "action": "guardian_adv_1",
+        "events": [
+          [
+            2.2166666666666637,
+            "action",
+            "shield-fatigue",
+            "strain",
+            "player",
+            "vault-1/reserve0-2",
+            17,
+            "vault-acolyte-strike"
+          ],
+          [
+            2.799999999999995,
+            "action",
+            "shield-fatigue",
+            "strain",
+            "player",
+            "vault-1/reserve0-5",
+            28,
+            "cold-censer"
+          ]
+        ]
+      },
+      {
+        "f": 355,
+        "seenAfterPhysicsTick": 356,
+        "world": 5.2999999999999865,
+        "hp": 279,
+        "max": 279,
+        "ward": 0,
+        "ratio": 0,
+        "wardTime": 0,
+        "stamina": 0,
+        "guard": 0.6,
+        "chain": 1,
+        "pose": "hurt",
+        "action": null,
+        "events": [
+          [
+            5.2999999999999865,
+            "action",
+            "shield-fatigue",
+            "break",
+            "player",
+            "vault-1/reserve0-2",
+            16.799999999999997,
+            "vault-acolyte-strike"
+          ],
+          [
+            5.2999999999999865,
+            "message",
+            "guard-break",
+            null,
+            "player",
+            null,
+            null,
+            null
+          ]
+        ]
+      }
+    ],
+    "final": {
+      "maxShellFraction": 0.28,
+      "minimumStamina": 0,
+      "firstNearCapFrame": null,
+      "firstStrain": {
+        "f": 146,
+        "seenAfterPhysicsTick": 147,
+        "world": 2.2166666666666637,
+        "hp": 279,
+        "max": 279,
+        "ward": 69.3112,
+        "ratio": 0.24842724014336917,
+        "wardTime": 3.866666666666667,
+        "stamina": 82,
+        "guard": 0,
+        "chain": 1,
+        "pose": "guard",
+        "action": "guardian_wall",
+        "events": [
+          [
+            2.2166666666666637,
+            "action",
+            "shield-fatigue",
+            "strain",
+            "player",
+            "vault-1/reserve0-2",
+            17,
+            "vault-acolyte-strike"
+          ]
+        ]
+      },
+      "startBroken": 356,
+      "endBroken": 392,
+      "renderedTerminal": {
+        "world": 6.199999999999983,
+        "health": 279,
+        "pose": "idle",
+        "guard": 0
+      },
+      "worldElapsed": 0.5999999999999979,
+      "firstActionAfter": null,
+      "wallFrames": 36,
+      "caveat": "Fraction measured, lower-grade shells need not reach 35%. Display tick/event counters differ during real hit-stop."
+    }
+  },
+  "limits": [
+    "Air software rasterization; not native FPS, speedrun or human testing.",
+    "The observed shell reached 28%; the 35% absolute cap is covered separately by behavior tests.",
+    "No successful new skill after guard recovered observed with this tape.",
+    "Next room proved from live Campaign, not a fully painted corridor screenshot.",
+    "Early alternate entry/load-only pictures remain raw and unsuitable as art proof."
+  ]
+}

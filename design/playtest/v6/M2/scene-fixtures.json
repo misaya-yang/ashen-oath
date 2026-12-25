@@ -1,0 +1,107 @@
+{
+  "vault": {
+    "name": "ten-mob-vault-save.json",
+    "samePublicFactory": "Campaign.newVaultGame/guardian/standard",
+    "opening": 10,
+    "sha256": "0011ee86c4ee81056f4b55f27d5601bfaa279bc29b3fdd0bf0b308f5c26eb71d"
+  },
+  "source": "tests/v2/fixtures/cxrp-mage-native-ending.raw.json",
+  "sourceSha256": "dc3abeafa1df6342fbab294748c3e3ecf9c35b7a73af8b50906030510ac19037",
+  "method": "Checked-in earned v2 progression, Campaign.load + travelTown + enterDungeon + recordKill + enterRoom + returnTown; six prior seats and current room setup done off-browser via normal ledger. Not evidence of playing through those rooms. No combat state or assets injected into the running page.",
+  "unlockedViaRealLedger": [
+    "frontier_night00",
+    "frontier_night01",
+    "frontier_night02",
+    "frontier_night03",
+    "frontier_night04",
+    "frontier_night05"
+  ],
+  "boss": {
+    "name": "marshal-save.json",
+    "sha256": "5da339b4ed7b878efb578264cd709c7d3665c54059f546c461e37f528d04009e",
+    "site": "frontier_night07",
+    "room": "chief",
+    "roster": 3
+  },
+  "crowd": {
+    "name": "crowd-save.json",
+    "sha256": "6850c722113d3102ffd7cea446674b55f3ae8a71b5b39f3d839dae0657954f09",
+    "site": "frontier_night07",
+    "room": "post4",
+    "count": 18,
+    "opening": 7,
+    "groups": [
+      0,
+      1,
+      2
+    ]
+  },
+  "crowdRooms": [
+    {
+      "room": "post0",
+      "count": 18,
+      "opening": 6,
+      "groups": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "room": "post1",
+      "count": 12,
+      "opening": 7,
+      "groups": [
+        0,
+        1
+      ]
+    },
+    {
+      "room": "post2",
+      "count": 18,
+      "opening": 5,
+      "groups": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "room": "post3",
+      "count": 13,
+      "opening": 6,
+      "groups": [
+        0,
+        1
+      ]
+    },
+    {
+      "room": "post4",
+      "count": 18,
+      "opening": 7,
+      "groups": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "room": "post5",
+      "count": 18,
+      "opening": 5,
+      "groups": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "room": "chief",
+      "count": 3,
+      "opening": 3,
+      "groups": [
+        0
+      ]
+    }
+  ]
+}

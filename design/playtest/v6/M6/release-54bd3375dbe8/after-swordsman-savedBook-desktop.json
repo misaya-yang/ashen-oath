@@ -1,0 +1,5453 @@
+{
+ "slug": "after-swordsman-savedBook-desktop",
+ "variant": "after",
+ "role": "swordsman",
+ "mode": "savedBook",
+ "viewport": "desktop",
+ "expected": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+ "origin": "http://127.0.0.1:8101",
+ "fixture": "independent/bd32e1d-slots/swordsman.json",
+ "fixtureSHA": "4333965cbf31e5c14d0fd7af209f74295ae6b377d3cd9a2ac5bc8ee96e119db8",
+ "initialSave": {
+  "level": 17,
+  "route": "town",
+  "job": "swordsman",
+  "rawSHA": "4333965cbf31e5c14d0fd7af209f74295ae6b377d3cd9a2ac5bc8ee96e119db8"
+ },
+ "scene": "Town",
+ "images": [
+  {
+   "name": "workbench-entry",
+   "file": "after-swordsman-savedBook-desktop--workbench-entry.png",
+   "sha256": "1846cc3fe0d10b2cfd58941a5d618a817e156d0352c897ae39121a53422b96fb",
+   "sample": {
+    "opened": true,
+    "role": "swordsman",
+    "panels": [
+     {
+      "id": 1,
+      "kind": "skills"
+     }
+    ],
+    "dimensions": [
+     1280,
+     720,
+     1280
+    ],
+    "bounds": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "documentHeight": 720,
+    "actorRole": "swordsman",
+    "headings": [
+     [
+      "技能传承",
+      [
+       40,
+       18.5,
+       172,
+       39
+      ]
+     ],
+     [
+      "巡烬剑士",
+      [
+       25.59,
+       368.75,
+       409.61,
+       55.45
+      ]
+     ],
+     [
+      "落碑式",
+      [
+       888.59,
+       264,
+       353.39,
+       37.75
+      ]
+     ]
+    ],
+    "controls": [
+     {
+      "t": "×",
+      "id": null,
+      "class": "icon-button",
+      "data": {},
+      "aria": "关闭面板",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1194,
+       15,
+       46,
+       46
+      ]
+     },
+     {
+      "t": "研习",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       486.39,
+       17,
+       36,
+       42
+      ]
+     },
+     {
+      "t": "连契与配装",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       548.39,
+       17.5,
+       90,
+       41
+      ]
+     },
+     {
+      "t": "U余烬斩",
+      "id": null,
+      "class": "",
+      "data": {
+       "primarySlot": "0"
+      },
+      "aria": "U 槽 · 余烬斩",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       25.59,
+       590,
+       78.72,
+       60
+      ]
+     },
+     {
+      "t": "I折渡",
+      "id": null,
+      "class": "",
+      "data": {
+       "primarySlot": "1"
+      },
+      "aria": "I 槽 · 折渡",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       108.31,
+       590,
+       78.72,
+       60
+      ]
+     },
+     {
+      "t": "O掠火步",
+      "id": null,
+      "class": "",
+      "data": {
+       "primarySlot": "2"
+      },
+      "aria": "O 槽 · 掠火步",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       191.03,
+       590,
+       78.72,
+       60
+      ]
+     },
+     {
+      "t": "P一线潮",
+      "id": null,
+      "class": "",
+      "data": {
+       "primarySlot": "3"
+      },
+      "aria": "P 槽 · 一线潮",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       273.75,
+       590,
+       78.72,
+       60
+      ]
+     },
+     {
+      "t": "G踏炭断流",
+      "id": null,
+      "class": "",
+      "data": {
+       "awakeningSlot": "true"
+      },
+      "aria": "G 槽 · 踏炭断流",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       356.47,
+       590,
+       78.73,
+       60
+      ]
+     },
+     {
+      "t": "1 挑月式",
+      "id": null,
+      "class": "",
+      "data": {
+       "secondarySlot": "0"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       55.05,
+       660,
+       74.38,
+       32
+      ]
+     },
+     {
+      "t": "2 送客过桥",
+      "id": null,
+      "class": "",
+      "data": {
+       "secondarySlot": "1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       133.42,
+       660,
+       86.38,
+       32
+      ]
+     },
+     {
+      "t": "流派",
+      "id": null,
+      "class": "selected",
+      "data": {
+       "curriculumTab": "流派"
+      },
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       476.8,
+       80,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "本体进阶",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "本体进阶"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       517.8,
+       80,
+       56,
+       34
+      ]
+     },
+     {
+      "t": "小招 15",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "小招 15",
+       "lessons": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       586.8,
+       80,
+       46,
+       34
+      ]
+     },
+     {
+      "t": "被动",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "被动"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       645.8,
+       80,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "觉醒",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "觉醒",
+       "awakenings": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       686.8,
+       80,
+       40.02,
+       34
+      ]
+     },
+     {
+      "t": "常驻",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "常驻",
+       "quickPage": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       739.81,
+       80,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "浮空起手挑月式第 1 阶1",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "sky_break"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       285,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "拉近牵烬索第 1 阶二·I",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "ember_hook"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       350,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "空中收招落碑式可领悟",
+      "id": null,
+      "class": "skill-card selected ",
+      "data": {
+       "skill": "grave_dive"
+      },
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       476.8,
+       415,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "飞剑追敌燕归匣第 1 阶二·U",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "swallow_blades"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       480,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "密集追剑听雨十三楼可领悟",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "needle_rain"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       545,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "牵回追斩牵星回鞘可领悟",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "sword_recall"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       610,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "坠剑破势照夜坠星可领悟",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "sword_comet"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       675,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "一觉觉醒·五誓俱明可领悟",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "oath_wake"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       740,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "领悟（暂不装槽） · 1 悟点",
+      "id": null,
+      "class": "primary learn-button",
+      "data": {
+       "learn": "grave_dive"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       888.59,
+       515.25,
+       353.39,
+       44
+      ]
+     },
+     {
+      "t": "↑ 回到研习",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1107.84,
+       746,
+       95.36,
+       42
+      ]
+     },
+     {
+      "t": "一线潮双潮折返剑波折返再击。冷却 -6%、破势 +10%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       76.8,
+       945.25,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "掠火步影步残锋突进更远。伤害 +12%、移速 +6%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       460.92,
+       945.25,
+       358.14,
+       66.5
+      ]
+     },
+     {
+      "t": "挑月式霸体升龙起手霸体。破势 +18%、暴击率 +5%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       845.06,
+       945.25,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "焚影拔刀斩流影居合蓄力可移步。暴伤 +20%、移速 +4%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       76.8,
+       1015.75,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "烬风七连舞疾风九连七连变九连。技战术伤害 +15%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       460.92,
+       1015.75,
+       358.14,
+       66.5
+      ]
+     },
+     {
+      "t": "断腕折锋折锋回气砸中刷新翻滚。冷却 -8%、破势 +14%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       845.06,
+       1015.75,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "保存",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildSave": "0"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       131.17,
+       1125.25,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "套用",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildLoad": "0"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       183.17,
+       1125.25,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "保存",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildSave": "1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       307.03,
+       1125.25,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "套用",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildLoad": "1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       359.03,
+       1125.25,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "保存",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildSave": "2"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       482.88,
+       1125.25,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "套用",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildLoad": "2"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       534.88,
+       1125.25,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "重修传承",
+      "id": null,
+      "class": "",
+      "data": {
+       "bookReset": "review"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1135.2,
+       1197.25,
+       68,
+       31
+      ]
+     }
+    ],
+    "slots": [
+     "cinder_slash",
+     "swordsman_lesson_2",
+     "ashen_step",
+     "reed_wave",
+     null
+    ],
+    "pin": {
+     "swordsman": [
+      null,
+      "swordsman_lesson_4",
+      null,
+      "swordsman_lesson_6"
+     ]
+    },
+    "pages": {
+     "slots": [
+      "swallow_blades",
+      "ember_hook",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "swordsman_lesson_3",
+      null,
+      null,
+      null
+     ],
+     "builds": [
+      [
+       "swallow_blades",
+       "ember_hook",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      null,
+      [
+       "swallow_blades",
+       "ember_hook",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "swordsman_lesson_3",
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    "workbench": 1,
+    "structure": {
+     "primary": [
+      [
+       "U 槽 · 余烬斩",
+       [
+        25.59,
+        590,
+        78.72,
+        60
+       ],
+       true
+      ],
+      [
+       "I 槽 · 折渡",
+       [
+        108.31,
+        590,
+        78.72,
+        60
+       ],
+       true
+      ],
+      [
+       "O 槽 · 掠火步",
+       [
+        191.03,
+        590,
+        78.72,
+        60
+       ],
+       true
+      ],
+      [
+       "P 槽 · 一线潮",
+       [
+        273.75,
+        590,
+        78.72,
+        60
+       ],
+       true
+      ]
+     ],
+     "secondary": [
+      [
+       "1 挑月式",
+       [
+        55.05,
+        660,
+        74.38,
+        32
+       ],
+       true
+      ],
+      [
+       "2 送客过桥",
+       [
+        133.42,
+        660,
+        86.38,
+        32
+       ],
+       true
+      ]
+     ],
+     "awaken": [
+      [
+       "G 槽 · 踏炭断流",
+       [
+        356.47,
+        590,
+        78.73,
+        60
+       ],
+       true
+      ]
+     ],
+     "trait": [
+      [
+       "职业特性贴身剑势普攻接斩\nJ 普攻命中\nU 近身接斩\n\n让普攻先命中，再用余烬斩追上同一目标。",
+       [
+        25.59,
+        467,
+        409.61,
+        91
+       ]
+      ]
+     ],
+     "loop": [
+      "J 普攻命中",
+      "U 近身接斩"
+     ],
+     "schools": [
+      [
+       "连斩游击\n8 式\n切进、出剑，留一步抽身",
+       8,
+       false
+      ],
+      [
+       "浮空御剑\n8 式\n挑起目标，让下一剑追上去",
+       8,
+       true
+      ],
+      [
+       "破势镇阵\n8 式\n稳住脚下，重击破开架势",
+       8,
+       false
+      ]
+     ],
+     "tier": []
+    },
+    "rows": [
+     [
+      "<button data-primary-slot=\"0\" title=\"余烬斩\" aria-label=\"U 槽 · 余烬斩\"><kbd>U</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRvoEAABXRUJQVlA4IO4EAAAQFQCdASpAAEAAPmUsj0WkIqEY/HbYQAZEtgBhXKCqnxI/OeaV",
+      [
+       25.59,
+       590,
+       78.72,
+       60
+      ]
+     ],
+     [
+      "<button data-primary-slot=\"1\" title=\"折渡\" aria-label=\"I 槽 · 折渡\"><kbd>I</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%",
+      [
+       108.31,
+       590,
+       78.72,
+       60
+      ]
+     ],
+     [
+      "<button data-primary-slot=\"2\" title=\"掠火步\" aria-label=\"O 槽 · 掠火步\"><kbd>O</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRhoFAABXRUJQVlA4IA4FAACwFgCdASpAAEAAPm0sk0YkIqGhLhbbiIANiWwAp0dQyLSNrg2d",
+      [
+       191.03,
+       590,
+       78.72,
+       60
+      ]
+     ],
+     [
+      "<button data-primary-slot=\"3\" title=\"一线潮\" aria-label=\"P 槽 · 一线潮\"><kbd>P</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRtQGAABXRUJQVlA4IMgGAABQHACdASpAAEAAPmEkjUWkIiEa/0WYQAYEswBYj5omGki2vscx",
+      [
+       273.75,
+       590,
+       78.72,
+       60
+      ]
+     ],
+     [
+      "<button data-awakening-slot=\"true\" title=\"踏炭断流\" aria-label=\"G 槽 · 踏炭断流\"><kbd>G</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"assets/skills/grave_dive.webp\"><span class=\"workbench-move\" aria-hidden=\"true\">踏炭断流</span></",
+      [
+       356.47,
+       590,
+       78.73,
+       60
+      ]
+     ],
+     [
+      "<button type=\"button\" data-secondary-slot=\"0\"><kbd>1</kbd> 挑月式</button>",
+      [
+       55.05,
+       660,
+       74.38,
+       32
+      ]
+     ],
+     [
+      "<button type=\"button\" data-secondary-slot=\"1\"><kbd>2</kbd> 送客过桥</button>",
+      [
+       133.42,
+       660,
+       86.38,
+       32
+      ]
+     ]
+    ],
+    "text": "技能传承\n×\n研习\n连契与配装\n悟点 26\n誓阶 17　 /　燕迟\n巡烬剑士\n\n「断刃的另一半，还在西桥那头。」\n\n职业特性贴身剑势普攻接斩\nJ 普攻命中\nU 近身接斩\n\n让普攻先命中，再用余烬斩追上同一目标。\n\n主技能\n4 槽\n觉醒\nU\n余烬斩\nI\n折渡\nO\n掠火步\nP\n一线潮\nG\n踏炭断流\n副槽\n1 挑月式\n2 送客过桥\n流派\n本体进阶\n小招 15\n被动\n觉醒\n常驻\n招式筛选\n全部\n已习得\n可领悟\n连斩游击\n8 式\n切进、出剑，留一步抽身\n浮空御剑\n8 式\n挑起目标，让下一剑追上去\n浮空起手\n挑月式\n第 1 阶\n1\n拉近\n牵烬索\n第 1 阶\n二·I\n空中收招\n落碑式\n可领悟\n飞剑追敌\n燕归匣\n第 1 阶\n二·U\n密集追剑\n听雨十三楼\n可领悟\n牵回追斩\n牵星回鞘\n可领悟\n坠剑破势\n照夜坠星\n可领悟\n一觉\n觉醒·五誓俱明\n可领悟\n破势镇阵\n8 式\n稳住脚下，重击破开架势\n剑气 · 空中收招\n落碑式\n0 / 3 阶\n\n从脚下砸出震波，中心更重。空中下坠范围更宽、冲击伤害提高 40%；高空仅按左或右出招会向该侧扑落，落地前不能改横向。\n\n基础气力\n19\n初阶冷却\n5.5 秒\n倍率 / 破势\n205% / 55\n解锁誓阶\n3\n领悟（暂不装槽） · 1 悟点\n巡烬剑士　 /　燕迟\n↑ 回到研习\n誓阶连契尚未编排 · 选两招接成一路\n炉心印记\n已装配 0 / 1 · 誓阶 12 / 20 / 30 解锁\n一线潮\n双潮折返\n剑波折返再击。冷却 -6%、破势 +10%。\n掠火步\n影步残锋\n突进更远。伤害 +12%、移速 +6%。\n挑月式\n霸体升龙\n起手霸体。破势 +18%、暴击率 +5%。\n焚影拔刀斩\n流影居合\n蓄力可移步。暴伤 +20%、移速 +4%。\n烬风七连舞\n疾风九连\n七连变九连。技战术伤害 +15%。\n断腕折锋\n折锋回气\n砸中刷新翻滚。冷却 -8%、破势 +14%。\n配装 1\n保存\n套用\n配装 2\n保存\n套用\n配装 3\n保存\n套用\n被动传承常驻；四个普通槽和觉醒槽随时更换。已装备技能移入另一槽时会交换位置。\n重修传承"
+   }
+  },
+  {
+   "name": "school-two",
+   "file": "after-swordsman-savedBook-desktop--school-two.png",
+   "sha256": "90777eac616607c857b61ed9bde3befca8c33796d9f21eb698a7e9839d281a9c",
+   "sample": {
+    "opened": true,
+    "role": "swordsman",
+    "panels": [
+     {
+      "id": 1,
+      "kind": "skills"
+     }
+    ],
+    "dimensions": [
+     1280,
+     720,
+     1280
+    ],
+    "bounds": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "documentHeight": 720,
+    "actorRole": "swordsman",
+    "headings": [
+     [
+      "技能传承",
+      [
+       40,
+       18.5,
+       172,
+       39
+      ]
+     ],
+     [
+      "巡烬剑士",
+      [
+       25.59,
+       368.75,
+       409.61,
+       55.45
+      ]
+     ],
+     [
+      "落碑式",
+      [
+       888.59,
+       264,
+       353.39,
+       37.75
+      ]
+     ]
+    ],
+    "controls": [
+     {
+      "t": "×",
+      "id": null,
+      "class": "icon-button",
+      "data": {},
+      "aria": "关闭面板",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1194,
+       15,
+       46,
+       46
+      ]
+     },
+     {
+      "t": "研习",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       486.39,
+       17,
+       36,
+       42
+      ]
+     },
+     {
+      "t": "连契与配装",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       548.39,
+       17.5,
+       90,
+       41
+      ]
+     },
+     {
+      "t": "U余烬斩",
+      "id": null,
+      "class": "",
+      "data": {
+       "primarySlot": "0"
+      },
+      "aria": "U 槽 · 余烬斩",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       25.59,
+       590,
+       78.72,
+       60
+      ]
+     },
+     {
+      "t": "I折渡",
+      "id": null,
+      "class": "",
+      "data": {
+       "primarySlot": "1"
+      },
+      "aria": "I 槽 · 折渡",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       108.31,
+       590,
+       78.72,
+       60
+      ]
+     },
+     {
+      "t": "O掠火步",
+      "id": null,
+      "class": "",
+      "data": {
+       "primarySlot": "2"
+      },
+      "aria": "O 槽 · 掠火步",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       191.03,
+       590,
+       78.72,
+       60
+      ]
+     },
+     {
+      "t": "P一线潮",
+      "id": null,
+      "class": "",
+      "data": {
+       "primarySlot": "3"
+      },
+      "aria": "P 槽 · 一线潮",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       273.75,
+       590,
+       78.72,
+       60
+      ]
+     },
+     {
+      "t": "G踏炭断流",
+      "id": null,
+      "class": "",
+      "data": {
+       "awakeningSlot": "true"
+      },
+      "aria": "G 槽 · 踏炭断流",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       356.47,
+       590,
+       78.73,
+       60
+      ]
+     },
+     {
+      "t": "1 挑月式",
+      "id": null,
+      "class": "",
+      "data": {
+       "secondarySlot": "0"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       55.05,
+       660,
+       74.38,
+       32
+      ]
+     },
+     {
+      "t": "2 送客过桥",
+      "id": null,
+      "class": "",
+      "data": {
+       "secondarySlot": "1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       133.42,
+       660,
+       86.38,
+       32
+      ]
+     },
+     {
+      "t": "流派",
+      "id": null,
+      "class": "selected",
+      "data": {
+       "curriculumTab": "流派"
+      },
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       476.8,
+       80,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "本体进阶",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "本体进阶"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       517.8,
+       80,
+       56,
+       34
+      ]
+     },
+     {
+      "t": "小招 15",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "小招 15",
+       "lessons": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       586.8,
+       80,
+       46,
+       34
+      ]
+     },
+     {
+      "t": "被动",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "被动"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       645.8,
+       80,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "觉醒",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "觉醒",
+       "awakenings": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       686.8,
+       80,
+       40.02,
+       34
+      ]
+     },
+     {
+      "t": "常驻",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "常驻",
+       "quickPage": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       739.81,
+       80,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "领悟（暂不装槽） · 1 悟点",
+      "id": null,
+      "class": "primary learn-button",
+      "data": {
+       "learn": "grave_dive"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       888.59,
+       515.25,
+       353.39,
+       44
+      ]
+     },
+     {
+      "t": "↑ 回到研习",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1107.84,
+       746,
+       95.36,
+       42
+      ]
+     },
+     {
+      "t": "一线潮双潮折返剑波折返再击。冷却 -6%、破势 +10%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       76.8,
+       945.25,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "掠火步影步残锋突进更远。伤害 +12%、移速 +6%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       460.92,
+       945.25,
+       358.14,
+       66.5
+      ]
+     },
+     {
+      "t": "挑月式霸体升龙起手霸体。破势 +18%、暴击率 +5%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       845.06,
+       945.25,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "焚影拔刀斩流影居合蓄力可移步。暴伤 +20%、移速 +4%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       76.8,
+       1015.75,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "烬风七连舞疾风九连七连变九连。技战术伤害 +15%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       460.92,
+       1015.75,
+       358.14,
+       66.5
+      ]
+     },
+     {
+      "t": "断腕折锋折锋回气砸中刷新翻滚。冷却 -8%、破势 +14%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       845.06,
+       1015.75,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "保存",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildSave": "0"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       131.17,
+       1125.25,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "套用",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildLoad": "0"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       183.17,
+       1125.25,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "保存",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildSave": "1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       307.03,
+       1125.25,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "套用",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildLoad": "1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       359.03,
+       1125.25,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "保存",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildSave": "2"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       482.88,
+       1125.25,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "套用",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildLoad": "2"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       534.88,
+       1125.25,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "重修传承",
+      "id": null,
+      "class": "",
+      "data": {
+       "bookReset": "review"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1135.2,
+       1197.25,
+       68,
+       31
+      ]
+     }
+    ],
+    "slots": [
+     "cinder_slash",
+     "swordsman_lesson_2",
+     "ashen_step",
+     "reed_wave",
+     null
+    ],
+    "pin": {
+     "swordsman": [
+      null,
+      "swordsman_lesson_4",
+      null,
+      "swordsman_lesson_6"
+     ]
+    },
+    "pages": {
+     "slots": [
+      "swallow_blades",
+      "ember_hook",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "swordsman_lesson_3",
+      null,
+      null,
+      null
+     ],
+     "builds": [
+      [
+       "swallow_blades",
+       "ember_hook",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      null,
+      [
+       "swallow_blades",
+       "ember_hook",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "swordsman_lesson_3",
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    "workbench": 1,
+    "structure": {
+     "primary": [
+      [
+       "U 槽 · 余烬斩",
+       [
+        25.59,
+        590,
+        78.72,
+        60
+       ],
+       true
+      ],
+      [
+       "I 槽 · 折渡",
+       [
+        108.31,
+        590,
+        78.72,
+        60
+       ],
+       true
+      ],
+      [
+       "O 槽 · 掠火步",
+       [
+        191.03,
+        590,
+        78.72,
+        60
+       ],
+       true
+      ],
+      [
+       "P 槽 · 一线潮",
+       [
+        273.75,
+        590,
+        78.72,
+        60
+       ],
+       true
+      ]
+     ],
+     "secondary": [
+      [
+       "1 挑月式",
+       [
+        55.05,
+        660,
+        74.38,
+        32
+       ],
+       true
+      ],
+      [
+       "2 送客过桥",
+       [
+        133.42,
+        660,
+        86.38,
+        32
+       ],
+       true
+      ]
+     ],
+     "awaken": [
+      [
+       "G 槽 · 踏炭断流",
+       [
+        356.47,
+        590,
+        78.73,
+        60
+       ],
+       true
+      ]
+     ],
+     "trait": [
+      [
+       "职业特性贴身剑势普攻接斩\nJ 普攻命中\nU 近身接斩\n\n让普攻先命中，再用余烬斩追上同一目标。",
+       [
+        25.59,
+        467,
+        409.61,
+        91
+       ]
+      ]
+     ],
+     "loop": [
+      "J 普攻命中",
+      "U 近身接斩"
+     ],
+     "schools": [
+      [
+       "连斩游击\n8 式\n切进、出剑，留一步抽身",
+       8,
+       false
+      ],
+      [
+       "浮空御剑\n8 式\n挑起目标，让下一剑追上去",
+       8,
+       false
+      ],
+      [
+       "破势镇阵\n8 式\n稳住脚下，重击破开架势",
+       8,
+       false
+      ]
+     ],
+     "tier": []
+    },
+    "rows": [
+     [
+      "<button data-primary-slot=\"0\" title=\"余烬斩\" aria-label=\"U 槽 · 余烬斩\"><kbd>U</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRvoEAABXRUJQVlA4IO4EAAAQFQCdASpAAEAAPmUsj0WkIqEY/HbYQAZEtgBhXKCqnxI/OeaV",
+      [
+       25.59,
+       590,
+       78.72,
+       60
+      ]
+     ],
+     [
+      "<button data-primary-slot=\"1\" title=\"折渡\" aria-label=\"I 槽 · 折渡\"><kbd>I</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%",
+      [
+       108.31,
+       590,
+       78.72,
+       60
+      ]
+     ],
+     [
+      "<button data-primary-slot=\"2\" title=\"掠火步\" aria-label=\"O 槽 · 掠火步\"><kbd>O</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRhoFAABXRUJQVlA4IA4FAACwFgCdASpAAEAAPm0sk0YkIqGhLhbbiIANiWwAp0dQyLSNrg2d",
+      [
+       191.03,
+       590,
+       78.72,
+       60
+      ]
+     ],
+     [
+      "<button data-primary-slot=\"3\" title=\"一线潮\" aria-label=\"P 槽 · 一线潮\"><kbd>P</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRtQGAABXRUJQVlA4IMgGAABQHACdASpAAEAAPmEkjUWkIiEa/0WYQAYEswBYj5omGki2vscx",
+      [
+       273.75,
+       590,
+       78.72,
+       60
+      ]
+     ],
+     [
+      "<button data-awakening-slot=\"true\" title=\"踏炭断流\" aria-label=\"G 槽 · 踏炭断流\"><kbd>G</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"assets/skills/grave_dive.webp\"><span class=\"workbench-move\" aria-hidden=\"true\">踏炭断流</span></",
+      [
+       356.47,
+       590,
+       78.73,
+       60
+      ]
+     ],
+     [
+      "<button type=\"button\" data-secondary-slot=\"0\"><kbd>1</kbd> 挑月式</button>",
+      [
+       55.05,
+       660,
+       74.38,
+       32
+      ]
+     ],
+     [
+      "<button type=\"button\" data-secondary-slot=\"1\"><kbd>2</kbd> 送客过桥</button>",
+      [
+       133.42,
+       660,
+       86.38,
+       32
+      ]
+     ]
+    ],
+    "text": "技能传承\n×\n研习\n连契与配装\n悟点 26\n誓阶 17　 /　燕迟\n巡烬剑士\n\n「断刃的另一半，还在西桥那头。」\n\n职业特性贴身剑势普攻接斩\nJ 普攻命中\nU 近身接斩\n\n让普攻先命中，再用余烬斩追上同一目标。\n\n主技能\n4 槽\n觉醒\nU\n余烬斩\nI\n折渡\nO\n掠火步\nP\n一线潮\nG\n踏炭断流\n副槽\n1 挑月式\n2 送客过桥\n流派\n本体进阶\n小招 15\n被动\n觉醒\n常驻\n招式筛选\n全部\n已习得\n可领悟\n连斩游击\n8 式\n切进、出剑，留一步抽身\n浮空御剑\n8 式\n挑起目标，让下一剑追上去\n破势镇阵\n8 式\n稳住脚下，重击破开架势\n剑气 · 空中收招\n落碑式\n0 / 3 阶\n\n从脚下砸出震波，中心更重。空中下坠范围更宽、冲击伤害提高 40%；高空仅按左或右出招会向该侧扑落，落地前不能改横向。\n\n基础气力\n19\n初阶冷却\n5.5 秒\n倍率 / 破势\n205% / 55\n解锁誓阶\n3\n领悟（暂不装槽） · 1 悟点\n巡烬剑士　 /　燕迟\n↑ 回到研习\n誓阶连契尚未编排 · 选两招接成一路\n炉心印记\n已装配 0 / 1 · 誓阶 12 / 20 / 30 解锁\n一线潮\n双潮折返\n剑波折返再击。冷却 -6%、破势 +10%。\n掠火步\n影步残锋\n突进更远。伤害 +12%、移速 +6%。\n挑月式\n霸体升龙\n起手霸体。破势 +18%、暴击率 +5%。\n焚影拔刀斩\n流影居合\n蓄力可移步。暴伤 +20%、移速 +4%。\n烬风七连舞\n疾风九连\n七连变九连。技战术伤害 +15%。\n断腕折锋\n折锋回气\n砸中刷新翻滚。冷却 -8%、破势 +14%。\n配装 1\n保存\n套用\n配装 2\n保存\n套用\n配装 3\n保存\n套用\n被动传承常驻；四个普通槽和觉醒槽随时更换。已装备技能移入另一槽时会交换位置。\n重修传承"
+   }
+  },
+  {
+   "name": "both-awakenings",
+   "file": "after-swordsman-savedBook-desktop--both-awakenings.png",
+   "sha256": "1bd1f404a3497a7d5b652060a4d63ae8a87b0b16b7ca960423150ec8d1669f6c",
+   "sample": {
+    "opened": true,
+    "role": "swordsman",
+    "panels": [
+     {
+      "id": 1,
+      "kind": "skills"
+     }
+    ],
+    "dimensions": [
+     1280,
+     720,
+     1280
+    ],
+    "bounds": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "documentHeight": 720,
+    "actorRole": "swordsman",
+    "headings": [
+     [
+      "技能传承",
+      [
+       40,
+       18.5,
+       172,
+       39
+      ]
+     ],
+     [
+      "巡烬剑士",
+      [
+       25.59,
+       368.75,
+       409.61,
+       55.45
+      ]
+     ],
+     [
+      "觉醒·五誓俱明",
+      [
+       888.59,
+       264,
+       353.39,
+       37.75
+      ]
+     ]
+    ],
+    "controls": [
+     {
+      "t": "×",
+      "id": null,
+      "class": "icon-button",
+      "data": {},
+      "aria": "关闭面板",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1194,
+       15,
+       46,
+       46
+      ]
+     },
+     {
+      "t": "研习",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       486.39,
+       17,
+       36,
+       42
+      ]
+     },
+     {
+      "t": "连契与配装",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       548.39,
+       17.5,
+       90,
+       41
+      ]
+     },
+     {
+      "t": "U余烬斩",
+      "id": null,
+      "class": "",
+      "data": {
+       "primarySlot": "0"
+      },
+      "aria": "U 槽 · 余烬斩",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       25.59,
+       590,
+       78.72,
+       60
+      ]
+     },
+     {
+      "t": "I折渡",
+      "id": null,
+      "class": "",
+      "data": {
+       "primarySlot": "1"
+      },
+      "aria": "I 槽 · 折渡",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       108.31,
+       590,
+       78.72,
+       60
+      ]
+     },
+     {
+      "t": "O掠火步",
+      "id": null,
+      "class": "",
+      "data": {
+       "primarySlot": "2"
+      },
+      "aria": "O 槽 · 掠火步",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       191.03,
+       590,
+       78.72,
+       60
+      ]
+     },
+     {
+      "t": "P一线潮",
+      "id": null,
+      "class": "",
+      "data": {
+       "primarySlot": "3"
+      },
+      "aria": "P 槽 · 一线潮",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       273.75,
+       590,
+       78.72,
+       60
+      ]
+     },
+     {
+      "t": "G踏炭断流",
+      "id": null,
+      "class": "",
+      "data": {
+       "awakeningSlot": "true"
+      },
+      "aria": "G 槽 · 踏炭断流",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       356.47,
+       590,
+       78.73,
+       60
+      ]
+     },
+     {
+      "t": "1 挑月式",
+      "id": null,
+      "class": "",
+      "data": {
+       "secondarySlot": "0"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       55.05,
+       660,
+       74.38,
+       32
+      ]
+     },
+     {
+      "t": "2 送客过桥",
+      "id": null,
+      "class": "",
+      "data": {
+       "secondarySlot": "1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       133.42,
+       660,
+       86.38,
+       32
+      ]
+     },
+     {
+      "t": "流派",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "流派"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       80,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "本体进阶",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "本体进阶"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       517.8,
+       80,
+       56,
+       34
+      ]
+     },
+     {
+      "t": "小招 15",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "小招 15",
+       "lessons": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       586.8,
+       80,
+       46,
+       34
+      ]
+     },
+     {
+      "t": "被动",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "被动"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       645.8,
+       80,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "觉醒",
+      "id": null,
+      "class": "selected",
+      "data": {
+       "curriculumTab": "觉醒",
+       "awakenings": "true"
+      },
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       686.8,
+       80,
+       40.02,
+       34
+      ]
+     },
+     {
+      "t": "常驻",
+      "id": null,
+      "class": "",
+      "data": {
+       "curriculumTab": "常驻",
+       "quickPage": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       739.81,
+       80,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "一觉 · 誓阶 14 · 1 悟点觉醒·五誓俱明踏步挑敌，腾身连斩，再落剑震地。按上下换线，每刀的剑气都会穿透同排后卫。",
+      "id": null,
+      "class": "",
+      "data": {
+       "skill": "oath_wake",
+       "tier": "1"
+      },
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       476.8,
+       176.59,
+       362.8,
+       178.78
+      ]
+     },
+     {
+      "t": "二觉 · 誓阶 20 · 3 悟点无烬·刹那万斩三折穿阵，收刀时沿来路斩回起点后方。上下错开折线，让后排也吃到回斩。",
+      "id": null,
+      "class": "",
+      "data": {
+       "skill": "swordsman_ult2",
+       "tier": "2"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       355.38,
+       362.8,
+       178.78
+      ]
+     },
+     {
+      "t": "领悟并装入 G · 1 悟点",
+      "id": null,
+      "class": "primary learn-button",
+      "data": {
+       "learn": "oath_wake"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       888.59,
+       489.75,
+       353.39,
+       44
+      ]
+     },
+     {
+      "t": "↑ 回到研习",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1107.84,
+       746,
+       95.36,
+       42
+      ]
+     },
+     {
+      "t": "一线潮双潮折返剑波折返再击。冷却 -6%、破势 +10%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       76.8,
+       945.25,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "掠火步影步残锋突进更远。伤害 +12%、移速 +6%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       460.92,
+       945.25,
+       358.14,
+       66.5
+      ]
+     },
+     {
+      "t": "挑月式霸体升龙起手霸体。破势 +18%、暴击率 +5%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       845.06,
+       945.25,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "焚影拔刀斩流影居合蓄力可移步。暴伤 +20%、移速 +4%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       76.8,
+       1015.75,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "烬风七连舞疾风九连七连变九连。技战术伤害 +15%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       460.92,
+       1015.75,
+       358.14,
+       66.5
+      ]
+     },
+     {
+      "t": "断腕折锋折锋回气砸中刷新翻滚。冷却 -8%、破势 +14%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       845.06,
+       1015.75,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "保存",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildSave": "0"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       131.17,
+       1125.25,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "套用",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildLoad": "0"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       183.17,
+       1125.25,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "保存",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildSave": "1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       307.03,
+       1125.25,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "套用",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildLoad": "1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       359.03,
+       1125.25,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "保存",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildSave": "2"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       482.88,
+       1125.25,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "套用",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildLoad": "2"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       534.88,
+       1125.25,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "重修传承",
+      "id": null,
+      "class": "",
+      "data": {
+       "bookReset": "review"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1135.2,
+       1197.25,
+       68,
+       31
+      ]
+     }
+    ],
+    "slots": [
+     "cinder_slash",
+     "swordsman_lesson_2",
+     "ashen_step",
+     "reed_wave",
+     null
+    ],
+    "pin": {
+     "swordsman": [
+      null,
+      "swordsman_lesson_4",
+      null,
+      "swordsman_lesson_6"
+     ]
+    },
+    "pages": {
+     "slots": [
+      "swallow_blades",
+      "ember_hook",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "swordsman_lesson_3",
+      null,
+      null,
+      null
+     ],
+     "builds": [
+      [
+       "swallow_blades",
+       "ember_hook",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      null,
+      [
+       "swallow_blades",
+       "ember_hook",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "swordsman_lesson_3",
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    "workbench": 1,
+    "structure": {
+     "primary": [
+      [
+       "U 槽 · 余烬斩",
+       [
+        25.59,
+        590,
+        78.72,
+        60
+       ],
+       true
+      ],
+      [
+       "I 槽 · 折渡",
+       [
+        108.31,
+        590,
+        78.72,
+        60
+       ],
+       true
+      ],
+      [
+       "O 槽 · 掠火步",
+       [
+        191.03,
+        590,
+        78.72,
+        60
+       ],
+       true
+      ],
+      [
+       "P 槽 · 一线潮",
+       [
+        273.75,
+        590,
+        78.72,
+        60
+       ],
+       true
+      ]
+     ],
+     "secondary": [
+      [
+       "1 挑月式",
+       [
+        55.05,
+        660,
+        74.38,
+        32
+       ],
+       true
+      ],
+      [
+       "2 送客过桥",
+       [
+        133.42,
+        660,
+        86.38,
+        32
+       ],
+       true
+      ]
+     ],
+     "awaken": [
+      [
+       "G 槽 · 踏炭断流",
+       [
+        356.47,
+        590,
+        78.73,
+        60
+       ],
+       true
+      ]
+     ],
+     "trait": [
+      [
+       "职业特性贴身剑势普攻接斩\nJ 普攻命中\nU 近身接斩\n\n让普攻先命中，再用余烬斩追上同一目标。",
+       [
+        25.59,
+        467,
+        409.61,
+        91
+       ]
+      ]
+     ],
+     "loop": [
+      "J 普攻命中",
+      "U 近身接斩"
+     ],
+     "schools": [],
+     "tier": [
+      [
+       "1",
+       "一觉　·　誓阶 14 · 1 悟点\n觉醒·五誓俱明\n踏步挑敌，腾身连斩，再落剑震地。按上下换线，每刀的剑气都会穿透同排后卫。"
+      ],
+      [
+       "2",
+       "二觉　·　誓阶 20 · 3 悟点\n无烬·刹那万斩\n三折穿阵，收刀时沿来路斩回起点后方。上下错开折线，让后排也吃到回斩。"
+      ]
+     ]
+    },
+    "rows": [
+     [
+      "<button data-primary-slot=\"0\" title=\"余烬斩\" aria-label=\"U 槽 · 余烬斩\"><kbd>U</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRvoEAABXRUJQVlA4IO4EAAAQFQCdASpAAEAAPmUsj0WkIqEY/HbYQAZEtgBhXKCqnxI/OeaV",
+      [
+       25.59,
+       590,
+       78.72,
+       60
+      ]
+     ],
+     [
+      "<button data-primary-slot=\"1\" title=\"折渡\" aria-label=\"I 槽 · 折渡\"><kbd>I</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%",
+      [
+       108.31,
+       590,
+       78.72,
+       60
+      ]
+     ],
+     [
+      "<button data-primary-slot=\"2\" title=\"掠火步\" aria-label=\"O 槽 · 掠火步\"><kbd>O</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRhoFAABXRUJQVlA4IA4FAACwFgCdASpAAEAAPm0sk0YkIqGhLhbbiIANiWwAp0dQyLSNrg2d",
+      [
+       191.03,
+       590,
+       78.72,
+       60
+      ]
+     ],
+     [
+      "<button data-primary-slot=\"3\" title=\"一线潮\" aria-label=\"P 槽 · 一线潮\"><kbd>P</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRtQGAABXRUJQVlA4IMgGAABQHACdASpAAEAAPmEkjUWkIiEa/0WYQAYEswBYj5omGki2vscx",
+      [
+       273.75,
+       590,
+       78.72,
+       60
+      ]
+     ],
+     [
+      "<button data-awakening-slot=\"true\" title=\"踏炭断流\" aria-label=\"G 槽 · 踏炭断流\"><kbd>G</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"assets/skills/grave_dive.webp\"><span class=\"workbench-move\" aria-hidden=\"true\">踏炭断流</span></",
+      [
+       356.47,
+       590,
+       78.73,
+       60
+      ]
+     ],
+     [
+      "<button type=\"button\" data-secondary-slot=\"0\"><kbd>1</kbd> 挑月式</button>",
+      [
+       55.05,
+       660,
+       74.38,
+       32
+      ]
+     ],
+     [
+      "<button type=\"button\" data-secondary-slot=\"1\"><kbd>2</kbd> 送客过桥</button>",
+      [
+       133.42,
+       660,
+       86.38,
+       32
+      ]
+     ]
+    ],
+    "text": "技能传承\n×\n研习\n连契与配装\n悟点 26\n誓阶 17　 /　燕迟\n巡烬剑士\n\n「断刃的另一半，还在西桥那头。」\n\n职业特性贴身剑势普攻接斩\nJ 普攻命中\nU 近身接斩\n\n让普攻先命中，再用余烬斩追上同一目标。\n\n主技能\n4 槽\n觉醒\nU\n余烬斩\nI\n折渡\nO\n掠火步\nP\n一线潮\nG\n踏炭断流\n副槽\n1 挑月式\n2 送客过桥\n流派\n本体进阶\n小招 15\n被动\n觉醒\n常驻\nG\n觉醒槽\n初誓 · 踏炭断流\n一觉　·　誓阶 14 · 1 悟点\n觉醒·五誓俱明\n踏步挑敌，腾身连斩，再落剑震地。按上下换线，每刀的剑气都会穿透同排后卫。\n二觉　·　誓阶 20 · 3 悟点\n无烬·刹那万斩\n三折穿阵，收刀时沿来路斩回起点后方。上下错开折线，让后排也吃到回斩。\n\n初誓暂用，装备觉醒后替换。一觉与二觉共用 G 槽，切换保留已学阶数。\n\n一觉 · 觉醒终结\n觉醒·五誓俱明\n0 / 3 阶\n\n踏步挑敌，腾身连斩，再落剑震地。按上下换线，每刀的剑气都会穿透同排后卫。\n\n基础气力\n55\n初阶冷却\n30.0 秒\n倍率 / 破势\n850% / 0\n打击节拍\n5\n领悟并装入 G · 1 悟点\n巡烬剑士　 /　燕迟\n↑ 回到研习\n誓阶连契尚未编排 · 选两招接成一路\n炉心印记\n已装配 0 / 1 · 誓阶 12 / 20 / 30 解锁\n一线潮\n双潮折返\n剑波折返再击。冷却 -6%、破势 +10%。\n掠火步\n影步残锋\n突进更远。伤害 +12%、移速 +6%。\n挑月式\n霸体升龙\n起手霸体。破势 +18%、暴击率 +5%。\n焚影拔刀斩\n流影居合\n蓄力可移步。暴伤 +20%、移速 +4%。\n烬风七连舞\n疾风九连\n七连变九连。技战术伤害 +15%。\n断腕折锋\n折锋回气\n砸中刷新翻滚。冷却 -8%、破势 +14%。\n配装 1\n保存\n套用\n配装 2\n保存\n套用\n配装 3\n保存\n套用\n被动传承常驻；四个普通槽和觉醒槽随时更换。已装备技能移入另一槽时会交换位置。\n重修传承"
+   }
+  }
+ ],
+ "checks": [],
+ "errors": [],
+ "net": [],
+ "external": [],
+ "served": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+ "originalSeconds": null,
+ "initial": {
+  "f": null,
+  "t": 0,
+  "p": {
+   "x": 296,
+   "y": 438,
+   "z": 0,
+   "dir": 1,
+   "act": null,
+   "hp": 604,
+   "mp": 0,
+   "st": 142,
+   "cd": {},
+   "pose": "idle"
+  },
+  "active": [],
+  "remain": null,
+  "dir": null,
+  "receipt": null,
+  "dom": {
+   "btn": [],
+   "hull": []
+  },
+  "view": [
+   1280,
+   720,
+   1280
+  ],
+  "canvas": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "stage": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "touchHandle": null,
+  "allSkillBounds": [
+   [
+    "swordsman_lesson_6",
+    [
+     344,
+     608,
+     60,
+     60
+    ]
+   ],
+   [
+    "cinder_slash",
+    [
+     414,
+     608,
+     60,
+     60
+    ]
+   ],
+   [
+    "swordsman_lesson_2",
+    [
+     484,
+     608,
+     60,
+     60
+    ]
+   ],
+   [
+    "ashen_step",
+    [
+     554,
+     608,
+     60,
+     60
+    ]
+   ],
+   [
+    "reed_wave",
+    [
+     624,
+     608,
+     60,
+     60
+    ]
+   ],
+   [
+    "aux_ash_fall",
+    [
+     697,
+     597,
+     76,
+     76
+    ]
+   ],
+   [
+    "sky_break",
+    [
+     796,
+     611,
+     54,
+     54
+    ]
+   ],
+   [
+    "swordsman_lesson_4",
+    [
+     860,
+     611,
+     54,
+     54
+    ]
+   ],
+   [
+    "swordsman_lesson_1",
+    [
+     924,
+     611,
+     54,
+     54
+    ]
+   ],
+   [
+    "swordsman_signature",
+    [
+     988,
+     611,
+     54,
+     54
+    ]
+   ]
+  ],
+  "cluster": [],
+  "foot": null,
+  "enemies": 0
+ },
+ "renderer": {
+  "phaser": "4.2.1",
+  "type": 2,
+  "webgl": true,
+  "maxTextureSize": 8192,
+  "maxTextures": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "entrySettings": {
+  "reducedShake": false,
+  "reducedFlash": true,
+  "effects": true,
+  "muted": false
+ },
+ "workshop": {
+  "entry": {
+   "opened": true,
+   "role": "swordsman",
+   "panels": [
+    {
+     "id": 1,
+     "kind": "skills"
+    }
+   ],
+   "dimensions": [
+    1280,
+    720,
+    1280
+   ],
+   "bounds": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "documentHeight": 720,
+   "actorRole": "swordsman",
+   "headings": [
+    [
+     "技能传承",
+     [
+      40,
+      18.5,
+      172,
+      39
+     ]
+    ],
+    [
+     "巡烬剑士",
+     [
+      25.59,
+      368.75,
+      409.61,
+      55.45
+     ]
+    ],
+    [
+     "落碑式",
+     [
+      888.59,
+      264,
+      353.39,
+      37.75
+     ]
+    ]
+   ],
+   "controls": [
+    {
+     "t": "×",
+     "id": null,
+     "class": "icon-button",
+     "data": {},
+     "aria": "关闭面板",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1194,
+      15,
+      46,
+      46
+     ]
+    },
+    {
+     "t": "研习",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      486.39,
+      17,
+      36,
+      42
+     ]
+    },
+    {
+     "t": "连契与配装",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      548.39,
+      17.5,
+      90,
+      41
+     ]
+    },
+    {
+     "t": "U余烬斩",
+     "id": null,
+     "class": "",
+     "data": {
+      "primarySlot": "0"
+     },
+     "aria": "U 槽 · 余烬斩",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      25.59,
+      590,
+      78.72,
+      60
+     ]
+    },
+    {
+     "t": "I折渡",
+     "id": null,
+     "class": "",
+     "data": {
+      "primarySlot": "1"
+     },
+     "aria": "I 槽 · 折渡",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      108.31,
+      590,
+      78.72,
+      60
+     ]
+    },
+    {
+     "t": "O掠火步",
+     "id": null,
+     "class": "",
+     "data": {
+      "primarySlot": "2"
+     },
+     "aria": "O 槽 · 掠火步",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      191.03,
+      590,
+      78.72,
+      60
+     ]
+    },
+    {
+     "t": "P一线潮",
+     "id": null,
+     "class": "",
+     "data": {
+      "primarySlot": "3"
+     },
+     "aria": "P 槽 · 一线潮",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      273.75,
+      590,
+      78.72,
+      60
+     ]
+    },
+    {
+     "t": "G踏炭断流",
+     "id": null,
+     "class": "",
+     "data": {
+      "awakeningSlot": "true"
+     },
+     "aria": "G 槽 · 踏炭断流",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      356.47,
+      590,
+      78.73,
+      60
+     ]
+    },
+    {
+     "t": "1 挑月式",
+     "id": null,
+     "class": "",
+     "data": {
+      "secondarySlot": "0"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      55.05,
+      660,
+      74.38,
+      32
+     ]
+    },
+    {
+     "t": "2 送客过桥",
+     "id": null,
+     "class": "",
+     "data": {
+      "secondarySlot": "1"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      133.42,
+      660,
+      86.38,
+      32
+     ]
+    },
+    {
+     "t": "流派",
+     "id": null,
+     "class": "selected",
+     "data": {
+      "curriculumTab": "流派"
+     },
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      476.8,
+      80,
+      28,
+      34
+     ]
+    },
+    {
+     "t": "本体进阶",
+     "id": null,
+     "class": "",
+     "data": {
+      "curriculumTab": "本体进阶"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      517.8,
+      80,
+      56,
+      34
+     ]
+    },
+    {
+     "t": "小招 15",
+     "id": null,
+     "class": "",
+     "data": {
+      "curriculumTab": "小招 15",
+      "lessons": "true"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      586.8,
+      80,
+      46,
+      34
+     ]
+    },
+    {
+     "t": "被动",
+     "id": null,
+     "class": "",
+     "data": {
+      "curriculumTab": "被动"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      645.8,
+      80,
+      28,
+      34
+     ]
+    },
+    {
+     "t": "觉醒",
+     "id": null,
+     "class": "",
+     "data": {
+      "curriculumTab": "觉醒",
+      "awakenings": "true"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      686.8,
+      80,
+      40.02,
+      34
+     ]
+    },
+    {
+     "t": "常驻",
+     "id": null,
+     "class": "",
+     "data": {
+      "curriculumTab": "常驻",
+      "quickPage": "true"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      739.81,
+      80,
+      28,
+      34
+     ]
+    },
+    {
+     "t": "浮空起手挑月式第 1 阶1",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "sky_break"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      285,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "拉近牵烬索第 1 阶二·I",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "ember_hook"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      350,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "空中收招落碑式可领悟",
+     "id": null,
+     "class": "skill-card selected ",
+     "data": {
+      "skill": "grave_dive"
+     },
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      476.8,
+      415,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "飞剑追敌燕归匣第 1 阶二·U",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "swallow_blades"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      480,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "密集追剑听雨十三楼可领悟",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "needle_rain"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      545,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "牵回追斩牵星回鞘可领悟",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "sword_recall"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      610,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "坠剑破势照夜坠星可领悟",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "sword_comet"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      675,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "一觉觉醒·五誓俱明可领悟",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "oath_wake"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      740,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "领悟（暂不装槽） · 1 悟点",
+     "id": null,
+     "class": "primary learn-button",
+     "data": {
+      "learn": "grave_dive"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      888.59,
+      515.25,
+      353.39,
+      44
+     ]
+    },
+    {
+     "t": "↑ 回到研习",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1107.84,
+      746,
+      95.36,
+      42
+     ]
+    },
+    {
+     "t": "一线潮双潮折返剑波折返再击。冷却 -6%、破势 +10%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      76.8,
+      945.25,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "掠火步影步残锋突进更远。伤害 +12%、移速 +6%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      460.92,
+      945.25,
+      358.14,
+      66.5
+     ]
+    },
+    {
+     "t": "挑月式霸体升龙起手霸体。破势 +18%、暴击率 +5%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      845.06,
+      945.25,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "焚影拔刀斩流影居合蓄力可移步。暴伤 +20%、移速 +4%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      76.8,
+      1015.75,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "烬风七连舞疾风九连七连变九连。技战术伤害 +15%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      460.92,
+      1015.75,
+      358.14,
+      66.5
+     ]
+    },
+    {
+     "t": "断腕折锋折锋回气砸中刷新翻滚。冷却 -8%、破势 +14%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      845.06,
+      1015.75,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "保存",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildSave": "0"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      131.17,
+      1125.25,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "套用",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildLoad": "0"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      183.17,
+      1125.25,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "保存",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildSave": "1"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      307.03,
+      1125.25,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "套用",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildLoad": "1"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      359.03,
+      1125.25,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "保存",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildSave": "2"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      482.88,
+      1125.25,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "套用",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildLoad": "2"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      534.88,
+      1125.25,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "重修传承",
+     "id": null,
+     "class": "",
+     "data": {
+      "bookReset": "review"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1135.2,
+      1197.25,
+      68,
+      31
+     ]
+    }
+   ],
+   "slots": [
+    "cinder_slash",
+    "swordsman_lesson_2",
+    "ashen_step",
+    "reed_wave",
+    null
+   ],
+   "pin": {
+    "swordsman": [
+     null,
+     "swordsman_lesson_4",
+     null,
+     "swordsman_lesson_6"
+    ]
+   },
+   "pages": {
+    "slots": [
+     "swallow_blades",
+     "ember_hook",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "swordsman_lesson_3",
+     null,
+     null,
+     null
+    ],
+    "builds": [
+     [
+      "swallow_blades",
+      "ember_hook",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     null,
+     [
+      "swallow_blades",
+      "ember_hook",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "swordsman_lesson_3",
+      null,
+      null,
+      null
+     ]
+    ]
+   },
+   "workbench": 1,
+   "structure": {
+    "primary": [
+     [
+      "U 槽 · 余烬斩",
+      [
+       25.59,
+       590,
+       78.72,
+       60
+      ],
+      true
+     ],
+     [
+      "I 槽 · 折渡",
+      [
+       108.31,
+       590,
+       78.72,
+       60
+      ],
+      true
+     ],
+     [
+      "O 槽 · 掠火步",
+      [
+       191.03,
+       590,
+       78.72,
+       60
+      ],
+      true
+     ],
+     [
+      "P 槽 · 一线潮",
+      [
+       273.75,
+       590,
+       78.72,
+       60
+      ],
+      true
+     ]
+    ],
+    "secondary": [
+     [
+      "1 挑月式",
+      [
+       55.05,
+       660,
+       74.38,
+       32
+      ],
+      true
+     ],
+     [
+      "2 送客过桥",
+      [
+       133.42,
+       660,
+       86.38,
+       32
+      ],
+      true
+     ]
+    ],
+    "awaken": [
+     [
+      "G 槽 · 踏炭断流",
+      [
+       356.47,
+       590,
+       78.73,
+       60
+      ],
+      true
+     ]
+    ],
+    "trait": [
+     [
+      "职业特性贴身剑势普攻接斩\nJ 普攻命中\nU 近身接斩\n\n让普攻先命中，再用余烬斩追上同一目标。",
+      [
+       25.59,
+       467,
+       409.61,
+       91
+      ]
+     ]
+    ],
+    "loop": [
+     "J 普攻命中",
+     "U 近身接斩"
+    ],
+    "schools": [
+     [
+      "连斩游击\n8 式\n切进、出剑，留一步抽身",
+      8,
+      false
+     ],
+     [
+      "浮空御剑\n8 式\n挑起目标，让下一剑追上去",
+      8,
+      true
+     ],
+     [
+      "破势镇阵\n8 式\n稳住脚下，重击破开架势",
+      8,
+      false
+     ]
+    ],
+    "tier": []
+   },
+   "rows": [
+    [
+     "<button data-primary-slot=\"0\" title=\"余烬斩\" aria-label=\"U 槽 · 余烬斩\"><kbd>U</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRvoEAABXRUJQVlA4IO4EAAAQFQCdASpAAEAAPmUsj0WkIqEY/HbYQAZEtgBhXKCqnxI/OeaV",
+     [
+      25.59,
+      590,
+      78.72,
+      60
+     ]
+    ],
+    [
+     "<button data-primary-slot=\"1\" title=\"折渡\" aria-label=\"I 槽 · 折渡\"><kbd>I</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%",
+     [
+      108.31,
+      590,
+      78.72,
+      60
+     ]
+    ],
+    [
+     "<button data-primary-slot=\"2\" title=\"掠火步\" aria-label=\"O 槽 · 掠火步\"><kbd>O</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRhoFAABXRUJQVlA4IA4FAACwFgCdASpAAEAAPm0sk0YkIqGhLhbbiIANiWwAp0dQyLSNrg2d",
+     [
+      191.03,
+      590,
+      78.72,
+      60
+     ]
+    ],
+    [
+     "<button data-primary-slot=\"3\" title=\"一线潮\" aria-label=\"P 槽 · 一线潮\"><kbd>P</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"data:image/webp;base64,UklGRtQGAABXRUJQVlA4IMgGAABQHACdASpAAEAAPmEkjUWkIiEa/0WYQAYEswBYj5omGki2vscx",
+     [
+      273.75,
+      590,
+      78.72,
+      60
+     ]
+    ],
+    [
+     "<button data-awakening-slot=\"true\" title=\"踏炭断流\" aria-label=\"G 槽 · 踏炭断流\"><kbd>G</kbd><img class=\"skill-icon\" alt=\"\" draggable=\"false\" src=\"assets/skills/grave_dive.webp\"><span class=\"workbench-move\" aria-hidden=\"true\">踏炭断流</span></",
+     [
+      356.47,
+      590,
+      78.73,
+      60
+     ]
+    ],
+    [
+     "<button type=\"button\" data-secondary-slot=\"0\"><kbd>1</kbd> 挑月式</button>",
+     [
+      55.05,
+      660,
+      74.38,
+      32
+     ]
+    ],
+    [
+     "<button type=\"button\" data-secondary-slot=\"1\"><kbd>2</kbd> 送客过桥</button>",
+     [
+      133.42,
+      660,
+      86.38,
+      32
+     ]
+    ]
+   ],
+   "text": "技能传承\n×\n研习\n连契与配装\n悟点 26\n誓阶 17　 /　燕迟\n巡烬剑士\n\n「断刃的另一半，还在西桥那头。」\n\n职业特性贴身剑势普攻接斩\nJ 普攻命中\nU 近身接斩\n\n让普攻先命中，再用余烬斩追上同一目标。\n\n主技能\n4 槽\n觉醒\nU\n余烬斩\nI\n折渡\nO\n掠火步\nP\n一线潮\nG\n踏炭断流\n副槽\n1 挑月式\n2 送客过桥\n流派\n本体进阶\n小招 15\n被动\n觉醒\n常驻\n招式筛选\n全部\n已习得\n可领悟\n连斩游击\n8 式\n切进、出剑，留一步抽身\n浮空御剑\n8 式\n挑起目标，让下一剑追上去\n浮空起手\n挑月式\n第 1 阶\n1\n拉近\n牵烬索\n第 1 阶\n二·I\n空中收招\n落碑式\n可领悟\n飞剑追敌\n燕归匣\n第 1 阶\n二·U\n密集追剑\n听雨十三楼\n可领悟\n牵回追斩\n牵星回鞘\n可领悟\n坠剑破势\n照夜坠星\n可领悟\n一觉\n觉醒·五誓俱明\n可领悟\n破势镇阵\n8 式\n稳住脚下，重击破开架势\n剑气 · 空中收招\n落碑式\n0 / 3 阶\n\n从脚下砸出震波，中心更重。空中下坠范围更宽、冲击伤害提高 40%；高空仅按左或右出招会向该侧扑落，落地前不能改横向。\n\n基础气力\n19\n初阶冷却\n5.5 秒\n倍率 / 破势\n205% / 55\n解锁誓阶\n3\n领悟（暂不装槽） · 1 悟点\n巡烬剑士　 /　燕迟\n↑ 回到研习\n誓阶连契尚未编排 · 选两招接成一路\n炉心印记\n已装配 0 / 1 · 誓阶 12 / 20 / 30 解锁\n一线潮\n双潮折返\n剑波折返再击。冷却 -6%、破势 +10%。\n掠火步\n影步残锋\n突进更远。伤害 +12%、移速 +6%。\n挑月式\n霸体升龙\n起手霸体。破势 +18%、暴击率 +5%。\n焚影拔刀斩\n流影居合\n蓄力可移步。暴伤 +20%、移速 +4%。\n烬风七连舞\n疾风九连\n七连变九连。技战术伤害 +15%。\n断腕折锋\n折锋回气\n砸中刷新翻滚。冷却 -8%、破势 +14%。\n配装 1\n保存\n套用\n配装 2\n保存\n套用\n配装 3\n保存\n套用\n被动传承常驻；四个普通槽和觉醒槽随时更换。已装备技能移入另一槽时会交换位置。\n重修传承"
+  },
+  "actions": {
+   "actions": [
+    {
+     "step": "school-two",
+     "before": "浮空御剑\n8 式\n挑起目标，让下一剑追上去",
+     "headings": [
+      [
+       "技能传承",
+       [
+        40,
+        18.5,
+        172,
+        39
+       ]
+      ],
+      [
+       "巡烬剑士",
+       [
+        25.59,
+        368.75,
+        409.61,
+        55.45
+       ]
+      ],
+      [
+       "落碑式",
+       [
+        888.59,
+        264,
+        353.39,
+        37.75
+       ]
+      ]
+     ],
+     "page": [
+      1280,
+      720,
+      1280
+     ],
+     "structure": {
+      "primary": [
+       [
+        "U 槽 · 余烬斩",
+        [
+         25.59,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "I 槽 · 折渡",
+        [
+         108.31,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "O 槽 · 掠火步",
+        [
+         191.03,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "P 槽 · 一线潮",
+        [
+         273.75,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ]
+      ],
+      "secondary": [
+       [
+        "1 挑月式",
+        [
+         55.05,
+         660,
+         74.38,
+         32
+        ],
+        true
+       ],
+       [
+        "2 送客过桥",
+        [
+         133.42,
+         660,
+         86.38,
+         32
+        ],
+        true
+       ]
+      ],
+      "awaken": [
+       [
+        "G 槽 · 踏炭断流",
+        [
+         356.47,
+         590,
+         78.73,
+         60
+        ],
+        true
+       ]
+      ],
+      "trait": [
+       [
+        "职业特性贴身剑势普攻接斩\nJ 普攻命中\nU 近身接斩\n\n让普攻先命中，再用余烬斩追上同一目标。",
+        [
+         25.59,
+         467,
+         409.61,
+         91
+        ]
+       ]
+      ],
+      "loop": [
+       "J 普攻命中",
+       "U 近身接斩"
+      ],
+      "schools": [
+       [
+        "连斩游击\n8 式\n切进、出剑，留一步抽身",
+        8,
+        false
+       ],
+       [
+        "浮空御剑\n8 式\n挑起目标，让下一剑追上去",
+        8,
+        false
+       ],
+       [
+        "破势镇阵\n8 式\n稳住脚下，重击破开架势",
+        8,
+        false
+       ]
+      ],
+      "tier": []
+     },
+     "controls": [
+      {
+       "t": "研习",
+       "id": null,
+       "class": "",
+       "data": {},
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        486.39,
+        17,
+        36,
+        42
+       ]
+      },
+      {
+       "t": "流派",
+       "id": null,
+       "class": "selected",
+       "data": {
+        "curriculumTab": "流派"
+       },
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        476.8,
+        80,
+        28,
+        34
+       ]
+      }
+     ]
+    },
+    {
+     "step": "school-three",
+     "before": "破势镇阵\n8 式\n稳住脚下，重击破开架势",
+     "headings": [
+      [
+       "技能传承",
+       [
+        40,
+        18.5,
+        172,
+        39
+       ]
+      ],
+      [
+       "巡烬剑士",
+       [
+        25.59,
+        368.75,
+        409.61,
+        55.45
+       ]
+      ],
+      [
+       "断根震",
+       [
+        888.59,
+        264,
+        353.39,
+        37.75
+       ]
+      ]
+     ],
+     "page": [
+      1280,
+      720,
+      1280
+     ],
+     "structure": {
+      "primary": [
+       [
+        "U 槽 · 余烬斩",
+        [
+         25.59,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "I 槽 · 折渡",
+        [
+         108.31,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "O 槽 · 掠火步",
+        [
+         191.03,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "P 槽 · 一线潮",
+        [
+         273.75,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ]
+      ],
+      "secondary": [
+       [
+        "1 挑月式",
+        [
+         55.05,
+         660,
+         74.38,
+         32
+        ],
+        true
+       ],
+       [
+        "2 送客过桥",
+        [
+         133.42,
+         660,
+         86.38,
+         32
+        ],
+        true
+       ]
+      ],
+      "awaken": [
+       [
+        "G 槽 · 踏炭断流",
+        [
+         356.47,
+         590,
+         78.73,
+         60
+        ],
+        true
+       ]
+      ],
+      "trait": [
+       [
+        "职业特性贴身剑势普攻接斩\nJ 普攻命中\nU 近身接斩\n\n让普攻先命中，再用余烬斩追上同一目标。",
+        [
+         25.59,
+         467,
+         409.61,
+         91
+        ]
+       ]
+      ],
+      "loop": [
+       "J 普攻命中",
+       "U 近身接斩"
+      ],
+      "schools": [
+       [
+        "连斩游击\n8 式\n切进、出剑，留一步抽身",
+        8,
+        false
+       ],
+       [
+        "浮空御剑\n8 式\n挑起目标，让下一剑追上去",
+        8,
+        false
+       ],
+       [
+        "破势镇阵\n8 式\n稳住脚下，重击破开架势",
+        8,
+        true
+       ]
+      ],
+      "tier": []
+     },
+     "controls": [
+      {
+       "t": "研习",
+       "id": null,
+       "class": "",
+       "data": {},
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        486.39,
+        17,
+        36,
+        42
+       ]
+      },
+      {
+       "t": "流派",
+       "id": null,
+       "class": "selected",
+       "data": {
+        "curriculumTab": "流派"
+       },
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        476.8,
+        80,
+        28,
+        34
+       ]
+      },
+      {
+       "t": "解围破盾断根震可领悟",
+       "id": null,
+       "class": "skill-card selected ",
+       "data": {
+        "skill": "root_shatter"
+       },
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        476.8,
+        343,
+        354.8,
+        65
+       ]
+      }
+     ]
+    },
+    {
+     "step": "quick-second",
+     "before": "2 送客过桥",
+     "headings": [
+      [
+       "技能传承",
+       [
+        40,
+        18.5,
+        172,
+        39
+       ]
+      ],
+      [
+       "巡烬剑士",
+       [
+        25.59,
+        368.75,
+        409.61,
+        55.45
+       ]
+      ],
+      [
+       "送客过桥",
+       [
+        888.59,
+        111.69,
+        353.39,
+        40.59
+       ]
+      ]
+     ],
+     "page": [
+      1280,
+      720,
+      1280
+     ],
+     "structure": {
+      "primary": [
+       [
+        "U 槽 · 余烬斩",
+        [
+         25.59,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "I 槽 · 折渡",
+        [
+         108.31,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "O 槽 · 掠火步",
+        [
+         191.03,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "P 槽 · 一线潮",
+        [
+         273.75,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ]
+      ],
+      "secondary": [
+       [
+        "1 挑月式",
+        [
+         55.05,
+         660,
+         74.38,
+         32
+        ],
+        true
+       ],
+       [
+        "2 送客过桥",
+        [
+         133.42,
+         660,
+         86.38,
+         32
+        ],
+        true
+       ]
+      ],
+      "awaken": [
+       [
+        "G 槽 · 踏炭断流",
+        [
+         356.47,
+         590,
+         78.73,
+         60
+        ],
+        true
+       ]
+      ],
+      "trait": [
+       [
+        "职业特性贴身剑势普攻接斩\nJ 普攻命中\nU 近身接斩\n\n让普攻先命中，再用余烬斩追上同一目标。",
+        [
+         25.59,
+         467,
+         409.61,
+         91
+        ]
+       ]
+      ],
+      "loop": [
+       "J 普攻命中",
+       "U 近身接斩"
+      ],
+      "schools": [],
+      "tier": []
+     },
+     "controls": [
+      {
+       "t": "研习",
+       "id": null,
+       "class": "",
+       "data": {},
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        486.39,
+        17,
+        36,
+        42
+       ]
+      },
+      {
+       "t": "常驻",
+       "id": null,
+       "class": "selected",
+       "data": {
+        "curriculumTab": "常驻",
+        "quickPage": "true"
+       },
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        739.81,
+        80,
+        28,
+        34
+       ]
+      },
+      {
+       "t": "2已固定送客过桥",
+       "id": null,
+       "class": "",
+       "data": {
+        "quickIndex": "1"
+       },
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        476.8,
+        197,
+        362.8,
+        68
+       ]
+      }
+     ]
+    },
+    {
+     "step": "genuine-restore-auto",
+     "before": "恢复自动",
+     "headings": [
+      [
+       "技能传承",
+       [
+        40,
+        18.5,
+        172,
+        39
+       ]
+      ],
+      [
+       "巡烬剑士",
+       [
+        25.59,
+        368.75,
+        409.61,
+        55.45
+       ]
+      ],
+      [
+       "试桥钉",
+       [
+        888.59,
+        111.69,
+        353.39,
+        40.59
+       ]
+      ]
+     ],
+     "page": [
+      1280,
+      720,
+      1280
+     ],
+     "structure": {
+      "primary": [
+       [
+        "U 槽 · 余烬斩",
+        [
+         25.59,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "I 槽 · 折渡",
+        [
+         108.31,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "O 槽 · 掠火步",
+        [
+         191.03,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "P 槽 · 一线潮",
+        [
+         273.75,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ]
+      ],
+      "secondary": [
+       [
+        "1 挑月式",
+        [
+         55.05,
+         660,
+         74.38,
+         32
+        ],
+        true
+       ],
+       [
+        "2 试桥钉",
+        [
+         133.42,
+         660,
+         74.38,
+         32
+        ],
+        true
+       ]
+      ],
+      "awaken": [
+       [
+        "G 槽 · 踏炭断流",
+        [
+         356.47,
+         590,
+         78.73,
+         60
+        ],
+        true
+       ]
+      ],
+      "trait": [
+       [
+        "职业特性贴身剑势普攻接斩\nJ 普攻命中\nU 近身接斩\n\n让普攻先命中，再用余烬斩追上同一目标。",
+        [
+         25.59,
+         467,
+         409.61,
+         91
+        ]
+       ]
+      ],
+      "loop": [
+       "J 普攻命中",
+       "U 近身接斩"
+      ],
+      "schools": [],
+      "tier": []
+     },
+     "controls": [
+      {
+       "t": "研习",
+       "id": null,
+       "class": "",
+       "data": {},
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        486.39,
+        17,
+        36,
+        42
+       ]
+      },
+      {
+       "t": "常驻",
+       "id": null,
+       "class": "selected",
+       "data": {
+        "curriculumTab": "常驻",
+        "quickPage": "true"
+       },
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        739.81,
+        80,
+        28,
+        34
+       ]
+      },
+      {
+       "t": "2自动装配试桥钉",
+       "id": null,
+       "class": "",
+       "data": {
+        "quickIndex": "1"
+       },
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        476.8,
+        197,
+        362.8,
+        68
+       ]
+      }
+     ]
+    },
+    {
+     "step": "return-to-original-physical-key",
+     "before": "送客过桥",
+     "headings": [
+      [
+       "技能传承",
+       [
+        40,
+        18.5,
+        172,
+        39
+       ]
+      ],
+      [
+       "巡烬剑士",
+       [
+        25.59,
+        368.75,
+        409.61,
+        55.45
+       ]
+      ],
+      [
+       "送客过桥",
+       [
+        888.59,
+        111.69,
+        353.39,
+        40.59
+       ]
+      ]
+     ],
+     "page": [
+      1280,
+      720,
+      1280
+     ],
+     "structure": {
+      "primary": [
+       [
+        "U 槽 · 余烬斩",
+        [
+         25.59,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "I 槽 · 折渡",
+        [
+         108.31,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "O 槽 · 掠火步",
+        [
+         191.03,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "P 槽 · 一线潮",
+        [
+         273.75,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ]
+      ],
+      "secondary": [
+       [
+        "1 挑月式",
+        [
+         55.05,
+         660,
+         74.38,
+         32
+        ],
+        true
+       ],
+       [
+        "2 送客过桥",
+        [
+         133.42,
+         660,
+         86.38,
+         32
+        ],
+        true
+       ]
+      ],
+      "awaken": [
+       [
+        "G 槽 · 踏炭断流",
+        [
+         356.47,
+         590,
+         78.73,
+         60
+        ],
+        true
+       ]
+      ],
+      "trait": [
+       [
+        "职业特性贴身剑势普攻接斩\nJ 普攻命中\nU 近身接斩\n\n让普攻先命中，再用余烬斩追上同一目标。",
+        [
+         25.59,
+         467,
+         409.61,
+         91
+        ]
+       ]
+      ],
+      "loop": [
+       "J 普攻命中",
+       "U 近身接斩"
+      ],
+      "schools": [],
+      "tier": []
+     },
+     "controls": [
+      {
+       "t": "研习",
+       "id": null,
+       "class": "",
+       "data": {},
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        486.39,
+        17,
+        36,
+        42
+       ]
+      },
+      {
+       "t": "常驻",
+       "id": null,
+       "class": "selected",
+       "data": {
+        "curriculumTab": "常驻",
+        "quickPage": "true"
+       },
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        739.81,
+        80,
+        28,
+        34
+       ]
+      },
+      {
+       "t": "2已固定送客过桥",
+       "id": null,
+       "class": "",
+       "data": {
+        "quickIndex": "1"
+       },
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        476.8,
+        197,
+        362.8,
+        68
+       ]
+      }
+     ]
+    },
+    {
+     "step": "reveal-legacy-quick-archive",
+     "before": "更多常驻招式 第三副槽 · 自由槽 · 职业专属",
+     "headings": [
+      [
+       "技能传承",
+       [
+        40,
+        18.5,
+        172,
+        39
+       ]
+      ],
+      [
+       "巡烬剑士",
+       [
+        25.59,
+        368.75,
+        409.61,
+        55.45
+       ]
+      ],
+      [
+       "送客过桥",
+       [
+        888.59,
+        111.69,
+        353.39,
+        40.59
+       ]
+      ]
+     ],
+     "page": [
+      1280,
+      720,
+      1280
+     ],
+     "structure": {
+      "primary": [
+       [
+        "U 槽 · 余烬斩",
+        [
+         25.59,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "I 槽 · 折渡",
+        [
+         108.31,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "O 槽 · 掠火步",
+        [
+         191.03,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "P 槽 · 一线潮",
+        [
+         273.75,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ]
+      ],
+      "secondary": [
+       [
+        "1 挑月式",
+        [
+         55.05,
+         660,
+         74.38,
+         32
+        ],
+        true
+       ],
+       [
+        "2 送客过桥",
+        [
+         133.42,
+         660,
+         86.38,
+         32
+        ],
+        true
+       ]
+      ],
+      "awaken": [
+       [
+        "G 槽 · 踏炭断流",
+        [
+         356.47,
+         590,
+         78.73,
+         60
+        ],
+        true
+       ]
+      ],
+      "trait": [
+       [
+        "职业特性贴身剑势普攻接斩\nJ 普攻命中\nU 近身接斩\n\n让普攻先命中，再用余烬斩追上同一目标。",
+        [
+         25.59,
+         467,
+         409.61,
+         91
+        ]
+       ]
+      ],
+      "loop": [
+       "J 普攻命中",
+       "U 近身接斩"
+      ],
+      "schools": [],
+      "tier": []
+     },
+     "controls": [
+      {
+       "t": "研习",
+       "id": null,
+       "class": "",
+       "data": {},
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        486.39,
+        17,
+        36,
+        42
+       ]
+      },
+      {
+       "t": "常驻",
+       "id": null,
+       "class": "selected",
+       "data": {
+        "curriculumTab": "常驻",
+        "quickPage": "true"
+       },
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        739.81,
+        80,
+        28,
+        34
+       ]
+      },
+      {
+       "t": "2已固定送客过桥",
+       "id": null,
+       "class": "",
+       "data": {
+        "quickIndex": "1"
+       },
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        476.8,
+        197,
+        362.8,
+        68
+       ]
+      }
+     ]
+    },
+    {
+     "step": "old-third-quick",
+     "before": "3\n自动装配\n试桥钉",
+     "headings": [
+      [
+       "技能传承",
+       [
+        40,
+        18.5,
+        172,
+        39
+       ]
+      ],
+      [
+       "巡烬剑士",
+       [
+        25.59,
+        368.75,
+        409.61,
+        55.45
+       ]
+      ],
+      [
+       "试桥钉",
+       [
+        888.59,
+        111.69,
+        353.39,
+        40.59
+       ]
+      ]
+     ],
+     "page": [
+      1280,
+      720,
+      1280
+     ],
+     "structure": {
+      "primary": [
+       [
+        "U 槽 · 余烬斩",
+        [
+         25.59,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "I 槽 · 折渡",
+        [
+         108.31,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "O 槽 · 掠火步",
+        [
+         191.03,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "P 槽 · 一线潮",
+        [
+         273.75,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ]
+      ],
+      "secondary": [
+       [
+        "1 挑月式",
+        [
+         55.05,
+         660,
+         74.38,
+         32
+        ],
+        true
+       ],
+       [
+        "2 送客过桥",
+        [
+         133.42,
+         660,
+         86.38,
+         32
+        ],
+        true
+       ]
+      ],
+      "awaken": [
+       [
+        "G 槽 · 踏炭断流",
+        [
+         356.47,
+         590,
+         78.73,
+         60
+        ],
+        true
+       ]
+      ],
+      "trait": [
+       [
+        "职业特性贴身剑势普攻接斩\nJ 普攻命中\nU 近身接斩\n\n让普攻先命中，再用余烬斩追上同一目标。",
+        [
+         25.59,
+         467,
+         409.61,
+         91
+        ]
+       ]
+      ],
+      "loop": [
+       "J 普攻命中",
+       "U 近身接斩"
+      ],
+      "schools": [],
+      "tier": []
+     },
+     "controls": [
+      {
+       "t": "研习",
+       "id": null,
+       "class": "",
+       "data": {},
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        486.39,
+        17,
+        36,
+        42
+       ]
+      },
+      {
+       "t": "常驻",
+       "id": null,
+       "class": "selected",
+       "data": {
+        "curriculumTab": "常驻",
+        "quickPage": "true"
+       },
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        739.81,
+        80,
+        28,
+        34
+       ]
+      },
+      {
+       "t": "3自动装配试桥钉",
+       "id": null,
+       "class": "",
+       "data": {
+        "quickIndex": "2"
+       },
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        476.8,
+        310.3,
+        362.8,
+        68
+       ]
+      }
+     ]
+    },
+    {
+     "step": "both-awakenings",
+     "before": "觉醒",
+     "headings": [
+      [
+       "技能传承",
+       [
+        40,
+        18.5,
+        172,
+        39
+       ]
+      ],
+      [
+       "巡烬剑士",
+       [
+        25.59,
+        368.75,
+        409.61,
+        55.45
+       ]
+      ],
+      [
+       "觉醒·五誓俱明",
+       [
+        888.59,
+        264,
+        353.39,
+        37.75
+       ]
+      ]
+     ],
+     "page": [
+      1280,
+      720,
+      1280
+     ],
+     "structure": {
+      "primary": [
+       [
+        "U 槽 · 余烬斩",
+        [
+         25.59,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "I 槽 · 折渡",
+        [
+         108.31,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "O 槽 · 掠火步",
+        [
+         191.03,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "P 槽 · 一线潮",
+        [
+         273.75,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ]
+      ],
+      "secondary": [
+       [
+        "1 挑月式",
+        [
+         55.05,
+         660,
+         74.38,
+         32
+        ],
+        true
+       ],
+       [
+        "2 送客过桥",
+        [
+         133.42,
+         660,
+         86.38,
+         32
+        ],
+        true
+       ]
+      ],
+      "awaken": [
+       [
+        "G 槽 · 踏炭断流",
+        [
+         356.47,
+         590,
+         78.73,
+         60
+        ],
+        true
+       ]
+      ],
+      "trait": [
+       [
+        "职业特性贴身剑势普攻接斩\nJ 普攻命中\nU 近身接斩\n\n让普攻先命中，再用余烬斩追上同一目标。",
+        [
+         25.59,
+         467,
+         409.61,
+         91
+        ]
+       ]
+      ],
+      "loop": [
+       "J 普攻命中",
+       "U 近身接斩"
+      ],
+      "schools": [],
+      "tier": [
+       [
+        "1",
+        "一觉　·　誓阶 14 · 1 悟点\n觉醒·五誓俱明\n踏步挑敌，腾身连斩，再落剑震地。按上下换线，每刀的剑气都会穿透同排后卫。"
+       ],
+       [
+        "2",
+        "二觉　·　誓阶 20 · 3 悟点\n无烬·刹那万斩\n三折穿阵，收刀时沿来路斩回起点后方。上下错开折线，让后排也吃到回斩。"
+       ]
+      ]
+     },
+     "controls": [
+      {
+       "t": "研习",
+       "id": null,
+       "class": "",
+       "data": {},
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        486.39,
+        17,
+        36,
+        42
+       ]
+      },
+      {
+       "t": "觉醒",
+       "id": null,
+       "class": "selected",
+       "data": {
+        "curriculumTab": "觉醒",
+        "awakenings": "true"
+       },
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        686.8,
+        80,
+        40.02,
+        34
+       ]
+      },
+      {
+       "t": "一觉 · 誓阶 14 · 1 悟点觉醒·五誓俱明踏步挑敌，腾身连斩，再落剑震地。按上下换线，每刀的剑气都会穿透同排后卫。",
+       "id": null,
+       "class": "",
+       "data": {
+        "skill": "oath_wake",
+        "tier": "1"
+       },
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        476.8,
+        176.59,
+        362.8,
+        178.78
+       ]
+      }
+     ]
+    },
+    {
+     "step": "additional-techniques",
+     "before": "小招 15",
+     "headings": [
+      [
+       "技能传承",
+       [
+        40,
+        18.5,
+        172,
+        39
+       ]
+      ],
+      [
+       "巡烬剑士",
+       [
+        25.59,
+        368.75,
+        409.61,
+        55.45
+       ]
+      ],
+      [
+       "试桥钉",
+       [
+        888.59,
+        241,
+        353.39,
+        37.75
+       ]
+      ]
+     ],
+     "page": [
+      1280,
+      720,
+      1280
+     ],
+     "structure": {
+      "primary": [
+       [
+        "U 槽 · 余烬斩",
+        [
+         25.59,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "I 槽 · 折渡",
+        [
+         108.31,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "O 槽 · 掠火步",
+        [
+         191.03,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ],
+       [
+        "P 槽 · 一线潮",
+        [
+         273.75,
+         590,
+         78.72,
+         60
+        ],
+        true
+       ]
+      ],
+      "secondary": [
+       [
+        "1 挑月式",
+        [
+         55.05,
+         660,
+         74.38,
+         32
+        ],
+        true
+       ],
+       [
+        "2 送客过桥",
+        [
+         133.42,
+         660,
+         86.38,
+         32
+        ],
+        true
+       ]
+      ],
+      "awaken": [
+       [
+        "G 槽 · 踏炭断流",
+        [
+         356.47,
+         590,
+         78.73,
+         60
+        ],
+        true
+       ]
+      ],
+      "trait": [
+       [
+        "职业特性贴身剑势普攻接斩\nJ 普攻命中\nU 近身接斩\n\n让普攻先命中，再用余烬斩追上同一目标。",
+        [
+         25.59,
+         467,
+         409.61,
+         91
+        ]
+       ]
+      ],
+      "loop": [
+       "J 普攻命中",
+       "U 近身接斩"
+      ],
+      "schools": [],
+      "tier": []
+     },
+     "controls": [
+      {
+       "t": "研习",
+       "id": null,
+       "class": "",
+       "data": {},
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        486.39,
+        17,
+        36,
+        42
+       ]
+      },
+      {
+       "t": "小招 15",
+       "id": null,
+       "class": "selected",
+       "data": {
+        "curriculumTab": "小招 15",
+        "lessons": "true"
+       },
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        586.8,
+        80,
+        46,
+        34
+       ]
+      },
+      {
+       "t": "西桥断流",
+       "id": null,
+       "class": "",
+       "data": {
+        "school": "西桥断流"
+       },
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        476.8,
+        129,
+        116.92,
+        34
+       ]
+      },
+      {
+       "t": "突刺试桥钉第 1 阶3",
+       "id": null,
+       "class": "skill-card selected ",
+       "data": {
+        "skill": "swordsman_lesson_1"
+       },
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        476.8,
+        212,
+        354.8,
+        65
+       ]
+      },
+      {
+       "t": "一",
+       "id": null,
+       "class": "",
+       "data": {
+        "equipPage": "0"
+       },
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        888.59,
+        522.75,
+        39,
+        34
+       ]
+      }
+     ]
+    }
+   ],
+   "firstViewport": [
+    1280,
+    720,
+    1280
+   ],
+   "originalSecondaryPin": "swordsman_lesson_4",
+   "realPinEdit": {
+    "before": "swordsman_lesson_4",
+    "auto": null,
+    "restored": "swordsman_lesson_4"
+   }
+  }
+ },
+ "uneditedBuildUnchanged": true,
+ "loadoutSHA": {
+  "source": "275b849c68b77086ba54f0dc0d055593c9f84419d6605c7097d127598c76dff4",
+  "after": "275b849c68b77086ba54f0dc0d055593c9f84419d6605c7097d127598c76dff4"
+ }
+}

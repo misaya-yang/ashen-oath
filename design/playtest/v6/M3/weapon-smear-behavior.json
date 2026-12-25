@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "capturedUtc": "2026-12-22T14:23:43.767129+00:00",
+  "basis": "dc3b4f65a6da9ece4a3ef65d3d5b26f71686447f",
+  "method": "固定输入 → 正式 CombatSystem → ActorView 图集插槽 → CombatEffects 的绘制提交。使用记录画笔，不是 Chromium/WebGL 像素，不衡量字体锯齿或屏幕对比度。",
+  "input": "J 键每 23 个 1/60 秒 tick 按下弹起，共 6 次；重击从按下 MouseHeavy 到下一 tick 弹起。接触评估使用有高生命、固定站位且不攻击的训练靶，实算命中、伤害数值与动作冻结。",
+  "checks": {
+    "typecheck": "passed",
+    "regression": {
+      "tests": 41,
+      "failed": 0,
+      "files": {
+        "tests/v6/m2-actor-rim.test.ts": 4,
+        "tests/v6/m2-damage-feedback.test.ts": 8,
+        "tests/v6/m2-ground-forecast.test.ts": 14,
+        "tests/v6/m2-presentation-replay.test.ts": 4,
+        "tests/v6/m2-stage-separation.test.ts": 5,
+        "tests/v6/m3-weapon-smear.test.ts": 6
+      }
+    }
+  },
+  "captureCommand": "ASHEN_REPORT_SMEAR=1 node_modules/.bin/vitest run tests/v6/m3-weapon-smear.test.ts --reporter=verbose",
+  "activeNoContact": [
+    {
+      "move": "ground_4",
+      "activePaintedFrames": 6,
+      "firstSimTime": 1.2833333333333337,
+      "lastSimTime": 1.3666666666666667,
+      "exactTipFrames": 4,
+      "maxEdgeSubmissions": 3,
+      "inks": [
+        4680037,
+        9165766
+      ]
+    },
+    {
+      "move": "ground_6",
+      "activePaintedFrames": 7,
+      "firstSimTime": 2.0999999999999974,
+      "lastSimTime": 2.199999999999997,
+      "exactTipFrames": 6,
+      "maxEdgeSubmissions": 11,
+      "inks": [
+        9521216,
+        16756340
+      ]
+    }
+  ],
+  "realContact": [
+    {
+      "input": {
+        "job": "guardian",
+        "target": 559
+      },
+      "playerHits": 7,
+      "activeSmearPlusNumberFrames": 28,
+      "fullPrintedSegmentRectangleChecks": 195,
+      "fullColorFaceRectangleChecks": 780,
+      "numberTexts": [
+        "32",
+        "28",
+        "47"
+      ],
+      "moves": [
+        "guardian_normal_3",
+        "guardian_normal_4"
+      ]
+    },
+    {
+      "input": {
+        "target": 565
+      },
+      "playerHits": 5,
+      "activeSmearPlusNumberFrames": 27,
+      "fullPrintedSegmentRectangleChecks": 226,
+      "fullColorFaceRectangleChecks": 904,
+      "numberTexts": [
+        "30",
+        "33",
+        "44"
+      ],
+      "moves": [
+        "ground_4",
+        "ground_6"
+      ]
+    },
+    {
+      "input": {
+        "heavy": true,
+        "target": 572
+      },
+      "playerHits": 1,
+      "activeSmearPlusNumberFrames": 12,
+      "fullPrintedSegmentRectangleChecks": 102,
+      "fullColorFaceRectangleChecks": 408,
+      "numberTexts": [
+        "47"
+      ],
+      "moves": [
+        "sword_heavy"
+      ]
+    }
+  ],
+  "summary": {
+    "smearAndTextFrameCount": 67,
+    "exactStrokeRectangleComparisons": 523,
+    "overlaps": 0,
+    "playerHitEvents": 13,
+    "exactColorTriangleRectangleComparisons": 2092
+  },
+  "reading": "独立几何：对引擎绘制的全部亮边作分离轴检查，每个内层/外金属层三角形按 4 个标签平面独立裁切算重叠面积。使用生产字号/缩放/位置及记录笔近似字体度量，不代替浏览器的字形光栅验收。另用90°、80px 的武器尖路径单独回归完全落在色面内的文字盒（面积>215/216px²），不会拦截扇心或仅外接盒空白区。exactTipFrames 少于活动帧是静止时的历史色条仍未褪尽。",
+  "sourceSha256": {
+    "src/game/vfx/weaponSmear.ts": "b3dcd3fc76842e0f29cc358ecae306a335b411e3207705fc685e07ebd1914a12",
+    "src/game/vfx/weaponReadoutClearance.ts": "76a218e6c4584bad712b87bc4aae00a43242fd64c385e0cae9e1158e4dba2a37",
+    "tests/v6/m3-weapon-smear.test.ts": "d4a015f528bb58860f1c3df6e7b090835e33b3f49b194a9cc786c10ffe6904c0"
+  }
+}

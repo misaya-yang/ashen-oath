@@ -1,0 +1,196 @@
+{
+  "algorithm": "action phase=resonance, matching four-piece move id, rather than sum of linked hits and secondary payments; natural room and controlled input lane kept separate.",
+  "baseline": "04aff415159f268f750bf1aa7319176dcaf9958f",
+  "frozenProduction": "4ae01d7624d4b6d7bf0ff98c6c59f0c27f7da8c53d570642a41b24d6a5147412",
+  "inputs": {
+    "final-all.json": "fce5ccb2bd63e763d3d39b85c81717f795549e67bf3d0b1d0022254134d035a6",
+    "final-cold.json": "8bc288fddbdfbd7795f14958cfa7bfecb802ae15a7050092bee2d8da0467f99f",
+    "final-migration.json": "dac0a5c3a4953ee4c5041a6472f23f105b129fc423f28db1202a0c84d02b6887",
+    "final-pages.json": "d7e783069c9920bbe32be363f59872f128d1420a78afd760fbcca69f72d5749b",
+    "baseline-all.json": "edc5670811afbd325bd68be7d75b3b3e67a75536823e22b85f4933177f770394"
+  },
+  "legacy": {
+    "profiles": 9,
+    "failures": [],
+    "outfits": 21,
+    "outfitFailures": []
+  },
+  "savedEffects": {
+    "checks": 67,
+    "failures": [],
+    "doors": [
+      {
+        "mode": "bossrush",
+        "visibleComboAtClear": 42,
+        "visibleComboNext": 42,
+        "expected": 4,
+        "clear": 4,
+        "next": 4,
+        "frozen": 4,
+        "nextPending": 0
+      },
+      {
+        "mode": "dungeon",
+        "visibleComboAtClear": 34,
+        "visibleComboNext": 34,
+        "expected": 11,
+        "clear": 11,
+        "next": 11,
+        "frozen": 11,
+        "nextPending": 0
+      },
+      {
+        "mode": "endless",
+        "visibleComboAtClear": 21,
+        "visibleComboNext": 21,
+        "expected": 3,
+        "clear": 3,
+        "next": 3,
+        "frozen": 3,
+        "nextPending": 0
+      }
+    ]
+  },
+  "sets": {
+    "hearth": {
+      "fourPieceClassActives": {
+        "swordsman": 1,
+        "mage": 15,
+        "paladin": 9,
+        "assassin": 11,
+        "guardian": 11,
+        "priest": 8,
+        "elementalist": 13
+      },
+      "firedInClasses": 7,
+      "fourPieceLabActives": 68,
+      "fourPieceNativeFirstRoom": {
+        "swordsman": 3,
+        "paladin": 2
+      }
+    },
+    "vigil": {
+      "fourPieceClassActives": {
+        "swordsman": 3,
+        "mage": 3,
+        "paladin": 3,
+        "assassin": 3,
+        "guardian": 3,
+        "priest": 3,
+        "elementalist": 3
+      },
+      "firedInClasses": 7,
+      "fourPieceLabActives": 21,
+      "fourPieceNativeFirstRoom": {
+        "guardian": 4,
+        "assassin": 4
+      }
+    },
+    "gale": {
+      "fourPieceClassActives": {
+        "swordsman": 5,
+        "mage": 0,
+        "paladin": 5,
+        "assassin": 5,
+        "guardian": 5,
+        "priest": 5,
+        "elementalist": 0
+      },
+      "firedInClasses": 5,
+      "fourPieceLabActives": 25,
+      "fourPieceNativeFirstRoom": {
+        "assassin": 9,
+        "guardian": 9
+      }
+    },
+    "reliquary": {
+      "fourPieceClassActives": {
+        "swordsman": 9,
+        "mage": 8,
+        "paladin": 7,
+        "assassin": 7,
+        "guardian": 7,
+        "priest": 11,
+        "elementalist": 8
+      },
+      "firedInClasses": 7,
+      "fourPieceLabActives": 57,
+      "fourPieceNativeFirstRoom": {
+        "priest": 2
+      },
+      "fivePieceLaboratoryDeltas": {
+        "swordsman": 0,
+        "mage": 0,
+        "paladin": 0,
+        "assassin": 0,
+        "guardian": 0,
+        "priest": 0,
+        "elementalist": 0
+      }
+    },
+    "astral": {
+      "fourPieceClassActives": {
+        "swordsman": 0,
+        "mage": 180,
+        "paladin": 34,
+        "assassin": 0,
+        "guardian": 0,
+        "priest": 11,
+        "elementalist": 181
+      },
+      "firedInClasses": 4,
+      "fourPieceLabActives": 406,
+      "fourPieceNativeFirstRoom": {
+        "mage": 1,
+        "elementalist": 1
+      },
+      "fivePieceLaboratoryDeltas": {
+        "swordsman": 0,
+        "mage": 0,
+        "paladin": 0,
+        "assassin": 0,
+        "guardian": 0,
+        "priest": 0,
+        "elementalist": 0
+      }
+    },
+    "breaker": {
+      "fourPieceClassActives": {
+        "swordsman": 17,
+        "mage": 65,
+        "paladin": 43,
+        "assassin": 57,
+        "guardian": 36,
+        "priest": 39,
+        "elementalist": 65
+      },
+      "firedInClasses": 7,
+      "fourPieceLabActives": 322,
+      "fourPieceNativeFirstRoom": {
+        "paladin": 0,
+        "swordsman": 0
+      }
+    }
+  },
+  "control": {
+    "m6Actives": {
+      "matrix": 0,
+      "neg": 0,
+      "native": 0
+    },
+    "shortSets": {
+      "matrix": {
+        "n": 84,
+        "actives": 0
+      },
+      "native": {
+        "n": 11,
+        "actives": 0
+      }
+    },
+    "fourPieceWrongOrAbsentOpportunity": {
+      "n": 9,
+      "actives": 0
+    }
+  }
+}

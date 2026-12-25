@@ -1,0 +1,2149 @@
+{
+ "variant": "before",
+ "titleSHA": "a5f2b8c370526a4f06fe5653e3fb2ec399a0d282df68dba78a97b3d37cbd133b",
+ "rows": [
+  {
+   "id": "company-cover",
+   "source": "tests/v2/fixtures/tidalwell-steps-first-earned-harpoon.raw.json",
+   "sourceSHA": "81c3139b52e421df6726a357403e4e788aa3e0b3bfeb3a4e57e2c5feb04d3769",
+   "errors": [],
+   "images": {
+    "before": {
+     "file": "company-cover-before.jpg",
+     "sha": "de2412de54952518ae91a10688786237d5498ebae16205e58f1b784208b52328",
+     "screen": "play",
+     "scene": "Dungeon",
+     "ready": true,
+     "room": "steps",
+     "frame": 286,
+     "time": 4.766666666666655,
+     "hero": [
+      364,
+      688.8499999999991,
+      445
+     ],
+     "foes": [
+      [
+       "steps/mob0",
+       "harpooner",
+       "撤步",
+       "run",
+       827,
+       403,
+       null
+      ],
+      [
+       "steps/mob1",
+       "drownedglider",
+       "windup",
+       "windup",
+       552,
+       457,
+       null
+      ],
+      [
+       "steps/mob2",
+       "brineknight",
+       "撤步",
+       "run",
+       772,
+       486,
+       null
+      ]
+     ],
+     "events": [],
+     "display": [],
+     "view": [
+      {
+       "scene": "Dungeon",
+       "zoom": 1.25,
+       "left": 255.99999999999955,
+       "top": 101,
+       "width": 1024,
+       "height": 576,
+       "planes": [
+        {
+         "name": "stage:far-paint",
+         "frame": "__BASE",
+         "x": -72.07804878048765,
+         "y": -231.05,
+         "width": 1482,
+         "height": 768,
+         "screenX": -250.09756097560955,
+         "screenY": -378.8125,
+         "travel": 0
+        },
+        {
+         "name": "stage:receiving-light",
+         "frame": "__BASE",
+         "x": 0,
+         "y": 348,
+         "width": 1280,
+         "height": 343,
+         "screenX": -319.99999999999943,
+         "screenY": 308.75,
+         "travel": 1
+        },
+        {
+         "name": "stage:near-waterside",
+         "frame": "__BASE",
+         "x": -26,
+         "y": 681,
+         "width": 278,
+         "height": 219.0970297029703,
+         "screenX": -366.8999999999994,
+         "screenY": 725,
+         "travel": 1.09
+        },
+        {
+         "name": "stage:near-waterside",
+         "frame": "__BASE",
+         "x": 1224.8,
+         "y": 730,
+         "width": 248,
+         "height": 195.45346534653464,
+         "screenX": 1191.8000000000006,
+         "screenY": 786.25,
+         "travel": 1.12
+        }
+       ]
+      }
+     ]
+    },
+    "active": {
+     "file": "company-cover-active.jpg",
+     "sha": "ce0c55b0adc70dda9cb9e0c6d40675b4e01664dd36abfc796c2fdb26b873e97f",
+     "screen": "play",
+     "scene": "Dungeon",
+     "ready": true,
+     "room": "steps",
+     "frame": 292,
+     "time": 4.866666666666655,
+     "hero": [
+      364,
+      808.6149596811662,
+      522.3097757243042
+     ],
+     "foes": [
+      [
+       "steps/mob0",
+       "harpooner",
+       "windup",
+       "windup",
+       827,
+       403,
+       null
+      ],
+      [
+       "steps/mob1",
+       "drownedglider",
+       "attack",
+       "attack",
+       559,
+       456,
+       null
+      ],
+      [
+       "steps/mob2",
+       "brineknight",
+       "挡在叉手前",
+       "idle",
+       773,
+       485,
+       null
+      ]
+     ],
+     "events": [],
+     "display": [],
+     "view": [
+      {
+       "scene": "Dungeon",
+       "zoom": 1.25,
+       "left": 255.9999999999999,
+       "top": 101,
+       "width": 1024,
+       "height": 576,
+       "planes": [
+        {
+         "name": "stage:far-paint",
+         "frame": "__BASE",
+         "x": -72.07804878048776,
+         "y": -231.05,
+         "width": 1482,
+         "height": 768,
+         "screenX": -250.09756097560967,
+         "screenY": -378.8125,
+         "travel": 0
+        },
+        {
+         "name": "stage:receiving-light",
+         "frame": "__BASE",
+         "x": 0,
+         "y": 348,
+         "width": 1280,
+         "height": 343,
+         "screenX": -319.9999999999999,
+         "screenY": 308.75,
+         "travel": 1
+        },
+        {
+         "name": "stage:near-waterside",
+         "frame": "__BASE",
+         "x": -26,
+         "y": 681,
+         "width": 278,
+         "height": 219.0970297029703,
+         "screenX": -366.89999999999986,
+         "screenY": 725,
+         "travel": 1.09
+        },
+        {
+         "name": "stage:near-waterside",
+         "frame": "__BASE",
+         "x": 1224.8,
+         "y": 730,
+         "width": 248,
+         "height": 195.45346534653464,
+         "screenX": 1191.8000000000002,
+         "screenY": 786.25,
+         "travel": 1.12
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "requests": [
+    "sheetPacks-B0TGnPwy.js",
+    "warm-BGPsGNgc.js",
+    "silhouettes-BY7kRlY-.js",
+    "load-B_taZ_aC.js",
+    "game-CjYM1z6G.js",
+    "barIcons-DZiX-Od2.js",
+    "impactBank-zI5_Ixlu.js"
+   ],
+   "evidence": [
+    {
+     "i": 322,
+     "screen": "play",
+     "scene": "Dungeon",
+     "ready": true,
+     "room": "steps",
+     "frame": 323,
+     "time": 5.366666666666653,
+     "hero": [
+      364,
+      827.9892930145004,
+      522.3097757243042
+     ],
+     "foes": [
+      [
+       "steps/mob0",
+       "harpooner",
+       "windup",
+       "windup",
+       827,
+       403,
+       null
+      ],
+      [
+       "steps/mob1",
+       "drownedglider",
+       "recover",
+       "recover",
+       728,
+       442,
+       null
+      ],
+      [
+       "steps/mob2",
+       "brineknight",
+       "挡在叉手前",
+       "idle",
+       773,
+       485,
+       null
+      ]
+     ],
+     "events": [],
+     "display": [],
+     "view": [
+      {
+       "scene": "Dungeon",
+       "zoom": 1.25,
+       "left": 251.27450040134534,
+       "top": 102.12018625110613,
+       "width": 1024,
+       "height": 576,
+       "planes": [
+        {
+         "name": "stage:far-paint",
+         "frame": "__BASE",
+         "x": -69.95157396109322,
+         "y": -231.55408381299776,
+         "width": 1482,
+         "height": 768,
+         "screenX": -247.43946745136657,
+         "screenY": -379.4426047662472,
+         "travel": 0
+        },
+        {
+         "name": "stage:receiving-light",
+         "frame": "__BASE",
+         "x": 0,
+         "y": 348,
+         "width": 1280,
+         "height": 343,
+         "screenX": -314.0931255016817,
+         "screenY": 307.34976718611733,
+         "travel": 1
+        },
+        {
+         "name": "stage:near-waterside",
+         "frame": "__BASE",
+         "x": -26,
+         "y": 681,
+         "width": 278,
+         "height": 219.0970297029703,
+         "screenX": -360.4615067968331,
+         "screenY": 723.5997671861173,
+         "travel": 1.09
+        },
+        {
+         "name": "stage:near-waterside",
+         "frame": "__BASE",
+         "x": 1224.8,
+         "y": 730,
+         "width": 248,
+         "height": 195.45346534653464,
+         "screenX": 1198.4156994381165,
+         "screenY": 784.8497671861173,
+         "travel": 1.12
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "start": {
+    "screen": "play",
+    "scene": "Dungeon",
+    "ready": true,
+    "room": "steps",
+    "frame": 0,
+    "time": 0,
+    "hero": [
+     364,
+     176,
+     445
+    ],
+    "foes": [
+     [
+      "steps/mob0",
+      "harpooner",
+      null,
+      "idle",
+      800,
+      383,
+      null
+     ],
+     [
+      "steps/mob1",
+      "drownedglider",
+      null,
+      "idle",
+      546,
+      490,
+      null
+     ],
+     [
+      "steps/mob2",
+      "brineknight",
+      null,
+      "idle",
+      934,
+      451,
+      null
+     ]
+    ],
+    "events": [],
+    "display": [],
+    "view": [
+     {
+      "scene": "Dungeon",
+      "zoom": 1.25,
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720,
+      "planes": [
+       {
+        "name": "stage:far-paint",
+        "frame": "__BASE",
+        "x": 0,
+        "y": -231.05,
+        "width": 1482,
+        "height": 768,
+        "screenX": -160,
+        "screenY": -378.8125,
+        "travel": 0
+       },
+       {
+        "name": "stage:receiving-light",
+        "frame": "__BASE",
+        "x": 0,
+        "y": 348,
+        "width": 1280,
+        "height": 343,
+        "screenX": 0,
+        "screenY": 308.75,
+        "travel": 1
+       },
+       {
+        "name": "stage:near-waterside",
+        "frame": "__BASE",
+        "x": -26,
+        "y": 681,
+        "width": 278,
+        "height": 219.0970297029703,
+        "screenX": -18.100000000000023,
+        "screenY": 725,
+        "travel": 1.09
+       },
+       {
+        "name": "stage:near-waterside",
+        "frame": "__BASE",
+        "x": 1224.8,
+        "y": 730,
+        "width": 248,
+        "height": 195.45346534653464,
+        "screenX": 1550.1999999999998,
+        "screenY": 786.25,
+        "travel": 1.12
+       }
+      ]
+     }
+    ]
+   },
+   "seen": false
+  },
+  {
+   "id": "company-yield",
+   "source": "design/playtest/v6/M2/ten-mob-vault-save.json",
+   "sourceSHA": "0011ee86c4ee81056f4b55f27d5601bfaa279bc29b3fdd0bf0b308f5c26eb71d",
+   "errors": [],
+   "images": {
+    "before": {
+     "file": "company-yield-before.jpg",
+     "sha": "716c45308fba987362f49d647ded229032bd21c706c5c3de3d996b1e8bf5e3d0",
+     "screen": "play",
+     "scene": "Dungeon",
+     "ready": true,
+     "room": "vault-1",
+     "frame": 39,
+     "time": 0.6500000000000004,
+     "hero": [
+      279,
+      324.72649999999965,
+      445
+     ],
+     "foes": [
+      [
+       "vault-1/mob0",
+       "vault-marauder",
+       "windup",
+       "windup",
+       348,
+       448,
+       null
+      ],
+      [
+       "vault-1/reserve0-0",
+       "vault-marauder",
+       "绕向侧翼",
+       "run",
+       315,
+       512,
+       null
+      ],
+      [
+       "vault-1/reserve0-3",
+       "vault-marauder",
+       "错步接应",
+       "run",
+       392,
+       398,
+       null
+      ],
+      [
+       "vault-1/reserve0-1",
+       "vault-hound",
+       "绕向侧翼",
+       "run",
+       440,
+       394,
+       null
+      ],
+      [
+       "vault-1/reserve0-4",
+       "vault-hound",
+       "绕向侧翼",
+       "run",
+       441,
+       513,
+       null
+      ],
+      [
+       "vault-1/reserve0-6",
+       "vault-hound",
+       "绕向侧翼",
+       "run",
+       475,
+       368,
+       null
+      ],
+      [
+       "vault-1/mob1",
+       "vault-sentinel",
+       "侧翼换位",
+       "run",
+       570,
+       470,
+       null
+      ],
+      [
+       "vault-1/mob2",
+       "vault-marksman",
+       "错肩换线",
+       "run",
+       649,
+       505,
+       null
+      ],
+      [
+       "vault-1/reserve0-2",
+       "vault-acolyte",
+       "换射位",
+       "run",
+       674,
+       401,
+       null
+      ],
+      [
+       "vault-1/reserve0-5",
+       "vault-dirge",
+       "换射位",
+       "run",
+       739,
+       479,
+       null
+      ]
+     ],
+     "events": [],
+     "display": [],
+     "view": [
+      {
+       "scene": "Dungeon",
+       "zoom": 1.25,
+       "left": 0,
+       "top": 101,
+       "width": 1024,
+       "height": 576,
+       "planes": []
+      }
+     ]
+    },
+    "active": {
+     "file": "company-yield-active.jpg",
+     "sha": "5d8a1ae57fbb0b12b719ed53648b81bb7399d8f8ae4c11762835e2d85e99d8f6",
+     "screen": "play",
+     "scene": "Dungeon",
+     "ready": true,
+     "room": "vault-1",
+     "frame": 45,
+     "time": 0.7166666666666672,
+     "hero": [
+      271,
+      339.98049999999955,
+      445
+     ],
+     "foes": [
+      [
+       "vault-1/mob0",
+       "vault-marauder",
+       "attack",
+       "attack",
+       348,
+       448,
+       null
+      ],
+      [
+       "vault-1/reserve0-0",
+       "vault-marauder",
+       "侧翼换位",
+       "run",
+       308,
+       510,
+       null
+      ],
+      [
+       "vault-1/reserve0-3",
+       "vault-marauder",
+       "让出冲锋线",
+       "run",
+       385,
+       395,
+       null
+      ],
+      [
+       "vault-1/reserve0-1",
+       "vault-hound",
+       "windup",
+       "windup",
+       440,
+       394,
+       null
+      ],
+      [
+       "vault-1/reserve0-4",
+       "vault-hound",
+       "绕向侧翼",
+       "run",
+       430,
+       513,
+       null
+      ],
+      [
+       "vault-1/reserve0-6",
+       "vault-hound",
+       "绕向侧翼",
+       "run",
+       470,
+       366,
+       null
+      ],
+      [
+       "vault-1/mob1",
+       "vault-sentinel",
+       "侧翼换位",
+       "run",
+       565,
+       473,
+       null
+      ],
+      [
+       "vault-1/mob2",
+       "vault-marksman",
+       "错肩换线",
+       "run",
+       649,
+       507,
+       null
+      ],
+      [
+       "vault-1/reserve0-2",
+       "vault-acolyte",
+       "换射位",
+       "run",
+       667,
+       401,
+       null
+      ],
+      [
+       "vault-1/reserve0-5",
+       "vault-dirge",
+       "换射位",
+       "run",
+       732,
+       481,
+       null
+      ]
+     ],
+     "events": [],
+     "display": [],
+     "view": [
+      {
+       "scene": "Dungeon",
+       "zoom": 1.25,
+       "left": 4.734871236959634,
+       "top": 99.70395700303476,
+       "width": 1024,
+       "height": 576,
+       "planes": []
+      }
+     ]
+    }
+   },
+   "requests": [
+    "sheetPacks-B0TGnPwy.js",
+    "warm-BGPsGNgc.js",
+    "silhouettes-BY7kRlY-.js",
+    "load-B_taZ_aC.js",
+    "game-CjYM1z6G.js",
+    "barIcons-DZiX-Od2.js",
+    "impactBank-zI5_Ixlu.js"
+   ],
+   "evidence": [
+    {
+     "i": 75,
+     "screen": "play",
+     "scene": "Dungeon",
+     "ready": true,
+     "room": "vault-1",
+     "frame": 76,
+     "time": 1.183333333333334,
+     "hero": [
+      271,
+      379.34088978588335,
+      445
+     ],
+     "foes": [
+      [
+       "vault-1/mob0",
+       "vault-marauder",
+       "recover",
+       "recover",
+       348,
+       448,
+       null
+      ],
+      [
+       "vault-1/reserve0-0",
+       "vault-marauder",
+       "错步接应",
+       "run",
+       293,
+       509,
+       null
+      ],
+      [
+       "vault-1/reserve0-3",
+       "vault-marauder",
+       "让出冲锋线",
+       "run",
+       362,
+       378,
+       null
+      ],
+      [
+       "vault-1/reserve0-1",
+       "vault-hound",
+       "windup",
+       "windup",
+       440,
+       394,
+       null
+      ],
+      [
+       "vault-1/reserve0-4",
+       "vault-hound",
+       "windup",
+       "windup",
+       364,
+       513,
+       null
+      ],
+      [
+       "vault-1/reserve0-6",
+       "vault-hound",
+       "绕向侧翼",
+       "run",
+       410,
+       363,
+       null
+      ],
+      [
+       "vault-1/mob1",
+       "vault-sentinel",
+       "侧翼换位",
+       "run",
+       520,
+       485,
+       null
+      ],
+      [
+       "vault-1/mob2",
+       "vault-marksman",
+       "错肩换线",
+       "run",
+       647,
+       514,
+       null
+      ],
+      [
+       "vault-1/reserve0-2",
+       "vault-acolyte",
+       "观察",
+       "run",
+       621,
+       402,
+       null
+      ],
+      [
+       "vault-1/reserve0-5",
+       "vault-dirge",
+       "换射位",
+       "run",
+       686,
+       485,
+       null
+      ]
+     ],
+     "events": [],
+     "display": [],
+     "view": [
+      {
+       "scene": "Dungeon",
+       "zoom": 1.25,
+       "left": 0.24722573603366982,
+       "top": 101,
+       "width": 1024,
+       "height": 576,
+       "planes": []
+      }
+     ]
+    }
+   ],
+   "start": {
+    "screen": "play",
+    "scene": "Dungeon",
+    "ready": true,
+    "room": "vault-1",
+    "frame": 0,
+    "time": 0,
+    "hero": [
+     279,
+     176,
+     445
+    ],
+    "foes": [
+     [
+      "vault-1/mob0",
+      "vault-marauder",
+      null,
+      "idle",
+      373,
+      452,
+      null
+     ],
+     [
+      "vault-1/reserve0-0",
+      "vault-marauder",
+      null,
+      "idle",
+      399,
+      505,
+      null
+     ],
+     [
+      "vault-1/reserve0-3",
+      "vault-marauder",
+      null,
+      "idle",
+      456,
+      381,
+      null
+     ],
+     [
+      "vault-1/reserve0-1",
+      "vault-hound",
+      null,
+      "idle",
+      507,
+      444,
+      null
+     ],
+     [
+      "vault-1/reserve0-4",
+      "vault-hound",
+      null,
+      "idle",
+      551,
+      498,
+      null
+     ],
+     [
+      "vault-1/reserve0-6",
+      "vault-hound",
+      null,
+      "idle",
+      564,
+      397,
+      null
+     ],
+     [
+      "vault-1/mob1",
+      "vault-sentinel",
+      null,
+      "idle",
+      623,
+      449,
+      null
+     ],
+     [
+      "vault-1/mob2",
+      "vault-marksman",
+      null,
+      "idle",
+      685,
+      515,
+      null
+     ],
+     [
+      "vault-1/reserve0-2",
+      "vault-acolyte",
+      null,
+      "idle",
+      736,
+      388,
+      null
+     ],
+     [
+      "vault-1/reserve0-5",
+      "vault-dirge",
+      null,
+      "idle",
+      796,
+      453,
+      null
+     ]
+    ],
+    "events": [],
+    "display": [],
+    "view": [
+     {
+      "scene": "Dungeon",
+      "zoom": 1.25,
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720,
+      "planes": []
+     }
+    ]
+   },
+   "seen": false
+  },
+  {
+   "id": "company-bow-loose",
+   "source": "tests/v2/fixtures/first-mage-kiln-earned-low-mana.raw.json",
+   "sourceSHA": "83a7b7e4ef34f30482c85cf9caf0042bf50e2f59ae06edf64f81435b4abbd8f1",
+   "errors": [],
+   "images": {
+    "before": {
+     "file": "company-bow-loose-before.jpg",
+     "sha": "7a295e935fcebff9a2164ee8b3260a94d8a2428c267f5e696dcc8af5242aaae2",
+     "screen": "play",
+     "scene": "Dungeon",
+     "ready": true,
+     "room": "kiln",
+     "frame": 1066,
+     "time": 11.133333333333466,
+     "hero": [
+      191,
+      550.8499999999992,
+      445
+     ],
+     "foes": [
+      [
+       "kiln/mob0",
+       "ashbone",
+       "接近",
+       "run",
+       149,
+       452,
+       null
+      ],
+      [
+       "kiln/mob1",
+       "cinderbow",
+       "recover",
+       "recover",
+       478,
+       408,
+       null
+      ],
+      [
+       "kiln/mob2",
+       "ashbone",
+       "接近",
+       "run",
+       407,
+       448,
+       null
+      ]
+     ],
+     "events": [],
+     "display": [],
+     "view": [
+      {
+       "scene": "Dungeon",
+       "zoom": 1.25,
+       "left": 53.06678795642301,
+       "top": 101,
+       "width": 1024,
+       "height": 576,
+       "planes": [
+        {
+         "name": "stage:far-paint",
+         "frame": "__BASE",
+         "x": -102.30310836392945,
+         "y": -295.05,
+         "width": 1482,
+         "height": 768,
+         "screenX": -287.8788854549118,
+         "screenY": -458.8125,
+         "travel": 0
+        },
+        {
+         "name": "stage:living-cloth",
+         "frame": "phase1",
+         "x": 279.7750166360705,
+         "y": -167.55,
+         "width": 235.421875,
+         "height": 282,
+         "screenX": 189.71877079508818,
+         "screenY": -299.4375,
+         "travel": 0
+        },
+        {
+         "name": "stage:receiving-light",
+         "frame": "__BASE",
+         "x": 0,
+         "y": 348,
+         "width": 1280,
+         "height": 343,
+         "screenX": -66.33348494552877,
+         "screenY": 308.75,
+         "travel": 1
+        },
+        {
+         "name": "stage:near-root",
+         "frame": "__BASE",
+         "x": -26,
+         "y": 681,
+         "width": 298,
+         "height": 252.24409448818895,
+         "screenX": -90.40349859062644,
+         "screenY": 725,
+         "travel": 1.09
+        },
+        {
+         "name": "stage:near-root",
+         "frame": "__BASE",
+         "x": 1224.8,
+         "y": 730,
+         "width": 332,
+         "height": 281.0236220472441,
+         "screenX": 1475.9064968610076,
+         "screenY": 786.25,
+         "travel": 1.12
+        }
+       ]
+      }
+     ]
+    },
+    "active": {
+     "file": "company-bow-loose-active.jpg",
+     "sha": "7abbcc5697064ea63a0e562647e2c82e48fae9c4da5f950c2979479ddd2607d2",
+     "screen": "play",
+     "scene": "Dungeon",
+     "ready": true,
+     "room": "kiln",
+     "frame": 1072,
+     "time": 11.233333333333471,
+     "hero": [
+      191,
+      550.8499999999992,
+      445
+     ],
+     "foes": [
+      [
+       "kiln/mob0",
+       "ashbone",
+       "接近",
+       "run",
+       157,
+       450,
+       null
+      ],
+      [
+       "kiln/mob1",
+       "cinderbow",
+       "松弦侧步",
+       "run",
+       478,
+       404,
+       null
+      ],
+      [
+       "kiln/mob2",
+       "ashbone",
+       "接近",
+       "run",
+       415,
+       447,
+       null
+      ]
+     ],
+     "events": [],
+     "display": [],
+     "view": [
+      {
+       "scene": "Dungeon",
+       "zoom": 1.25,
+       "left": 60.3546243534139,
+       "top": 101,
+       "width": 1024,
+       "height": 576,
+       "planes": [
+        {
+         "name": "stage:far-paint",
+         "frame": "__BASE",
+         "x": -103.44072185028901,
+         "y": -295.05,
+         "width": 1482,
+         "height": 768,
+         "screenX": -289.30090231286135,
+         "screenY": -458.8125,
+         "travel": 0
+        },
+        {
+         "name": "stage:living-cloth",
+         "frame": "phase1",
+         "x": 278.63740314971096,
+         "y": -167.55,
+         "width": 235.421875,
+         "height": 282,
+         "screenX": 188.2967539371387,
+         "screenY": -299.4375,
+         "travel": 0
+        },
+        {
+         "name": "stage:receiving-light",
+         "frame": "__BASE",
+         "x": 0,
+         "y": 348,
+         "width": 1280,
+         "height": 343,
+         "screenX": -75.44328044176734,
+         "screenY": 308.75,
+         "travel": 1
+        },
+        {
+         "name": "stage:near-root",
+         "frame": "__BASE",
+         "x": -26,
+         "y": 681,
+         "width": 298,
+         "height": 252.24409448818895,
+         "screenX": -100.33317568152654,
+         "screenY": 725,
+         "travel": 1.09
+        },
+        {
+         "name": "stage:near-root",
+         "frame": "__BASE",
+         "x": 1224.8,
+         "y": 730,
+         "width": 332,
+         "height": 281.0236220472441,
+         "screenX": 1465.7035259052204,
+         "screenY": 786.25,
+         "travel": 1.12
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "requests": [
+    "sheetPacks-B0TGnPwy.js",
+    "warm-BGPsGNgc.js",
+    "silhouettes-BY7kRlY-.js",
+    "load-B_taZ_aC.js",
+    "game-CjYM1z6G.js",
+    "barIcons-DZiX-Od2.js",
+    "impactBank-zI5_Ixlu.js"
+   ],
+   "evidence": [
+    {
+     "i": 205,
+     "screen": "play",
+     "scene": "Dungeon",
+     "ready": true,
+     "room": "kiln",
+     "frame": 1103,
+     "time": 11.750000000000163,
+     "hero": [
+      191,
+      550.8499999999992,
+      445
+     ],
+     "foes": [
+      [
+       "kiln/mob0",
+       "ashbone",
+       "绕向侧翼",
+       "run",
+       189,
+       470,
+       null
+      ],
+      [
+       "kiln/mob1",
+       "cinderbow",
+       "松弦侧步",
+       "run",
+       478,
+       381,
+       null
+      ],
+      [
+       "kiln/mob2",
+       "ashbone",
+       "接近",
+       "run",
+       458,
+       446,
+       null
+      ]
+     ],
+     "events": [],
+     "display": [],
+     "view": [
+      {
+       "scene": "Dungeon",
+       "zoom": 1.25,
+       "left": 93.77501988182826,
+       "top": 101,
+       "width": 1024,
+       "height": 576,
+       "planes": [
+        {
+         "name": "stage:far-paint",
+         "frame": "__BASE",
+         "x": -108.65756407911466,
+         "y": -295.05,
+         "width": 1482,
+         "height": 768,
+         "screenX": -295.82195509889334,
+         "screenY": -458.8125,
+         "travel": 0
+        },
+        {
+         "name": "stage:living-cloth",
+         "frame": "phase5",
+         "x": 273.42056092088535,
+         "y": -167.55,
+         "width": 235.421875,
+         "height": 282,
+         "screenX": 181.77570115110666,
+         "screenY": -299.4375,
+         "travel": 0
+        },
+        {
+         "name": "stage:receiving-light",
+         "frame": "__BASE",
+         "x": 0,
+         "y": 348,
+         "width": 1280,
+         "height": 343,
+         "screenX": -117.21877485228538,
+         "screenY": 308.75,
+         "travel": 1
+        },
+        {
+         "name": "stage:near-root",
+         "frame": "__BASE",
+         "x": -26,
+         "y": 681,
+         "width": 298,
+         "height": 252.24409448818895,
+         "screenX": -145.86846458899106,
+         "screenY": 725,
+         "travel": 1.09
+        },
+        {
+         "name": "stage:near-root",
+         "frame": "__BASE",
+         "x": 1224.8,
+         "y": 730,
+         "width": 332,
+         "height": 281.0236220472441,
+         "screenX": 1418.9149721654403,
+         "screenY": 786.25,
+         "travel": 1.12
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "start": {
+    "screen": "play",
+    "scene": "Dungeon",
+    "ready": true,
+    "room": "kiln",
+    "frame": 897,
+    "time": 8.31666666666666,
+    "hero": [
+     191,
+     38,
+     445
+    ],
+    "foes": [
+     [
+      "kiln/mob0",
+      "ashbone",
+      null,
+      "idle",
+      125,
+      469,
+      null
+     ],
+     [
+      "kiln/mob1",
+      "cinderbow",
+      null,
+      "idle",
+      486,
+      420,
+      null
+     ],
+     [
+      "kiln/mob2",
+      "ashbone",
+      null,
+      "idle",
+      349,
+      487,
+      null
+     ]
+    ],
+    "events": [],
+    "display": [],
+    "view": [
+     {
+      "scene": "Dungeon",
+      "zoom": 1.25,
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720,
+      "planes": [
+       {
+        "name": "stage:far-paint",
+        "frame": "__BASE",
+        "x": -94.01951219512195,
+        "y": -295.05,
+        "width": 1482,
+        "height": 768,
+        "screenX": -277.5243902439024,
+        "screenY": -458.8125,
+        "travel": 0
+       },
+       {
+        "name": "stage:living-cloth",
+        "frame": "phase3",
+        "x": 288.05861280487807,
+        "y": -167.55,
+        "width": 235.421875,
+        "height": 282,
+        "screenX": 200.07326600609758,
+        "screenY": -299.4375,
+        "travel": 0
+       },
+       {
+        "name": "stage:receiving-light",
+        "frame": "__BASE",
+        "x": 0,
+        "y": 348,
+        "width": 1280,
+        "height": 343,
+        "screenX": 0,
+        "screenY": 308.75,
+        "travel": 1
+       },
+       {
+        "name": "stage:near-root",
+        "frame": "__BASE",
+        "x": -26,
+        "y": 681,
+        "width": 298,
+        "height": 252.24409448818895,
+        "screenX": -18.100000000000023,
+        "screenY": 725,
+        "travel": 1.09
+       },
+       {
+        "name": "stage:near-root",
+        "frame": "__BASE",
+        "x": 1224.8,
+        "y": 730,
+        "width": 332,
+        "height": 281.0236220472441,
+        "screenX": 1550.1999999999998,
+        "screenY": 786.25,
+        "travel": 1.12
+       }
+      ]
+     }
+    ]
+   },
+   "seen": false
+  },
+  {
+   "id": "aid",
+   "source": "design/playtest/v6/M8/narrative/guardian-company-start.json",
+   "sourceSHA": "3a396d00608c4c919a7f42e8dbb9fc7c904465d3e76c2375b5bbe3a76c21e690",
+   "errors": [],
+   "images": {
+    "before": {
+     "file": "aid-before.jpg",
+     "sha": "02db43dffc36d006ee03b34d30cae3e024bd75c729a84666dbdd2ae875133083",
+     "screen": "play",
+     "scene": "Dungeon",
+     "ready": true,
+     "room": "path",
+     "frame": 14,
+     "time": 0.2333333333333333,
+     "hero": [
+      220,
+      176,
+      445
+     ],
+     "foes": [
+      [
+       "path/mob0",
+       "ashbone",
+       "接近",
+       "hurt",
+       346,
+       440,
+       null
+      ],
+      [
+       "path/mob1",
+       "ashbone",
+       "绕向侧翼",
+       "hurt",
+       426,
+       390,
+       null
+      ],
+      [
+       "path/mob2",
+       "thornhound",
+       "绕向侧翼",
+       "hurt",
+       447,
+       492,
+       null
+      ]
+     ],
+     "events": [
+      [
+       1,
+       "zone",
+       "burst",
+       "assist-guardian",
+       "player",
+       null
+      ],
+      [
+       3,
+       "hit",
+       null,
+       "assist-guardian",
+       "player",
+       "path/mob0"
+      ],
+      [
+       5,
+       "hit",
+       null,
+       "assist-guardian",
+       "player",
+       "path/mob1"
+      ],
+      [
+       7,
+       "hit",
+       null,
+       "assist-guardian",
+       "player",
+       "path/mob2"
+      ]
+     ],
+     "display": [],
+     "view": [
+      {
+       "scene": "Dungeon",
+       "zoom": 1.25,
+       "left": 0.21569849651189088,
+       "top": 101.2126855848062,
+       "width": 1024,
+       "height": 576,
+       "planes": [
+        {
+         "name": "stage:far-paint",
+         "frame": "__BASE",
+         "x": -0.09706432343035719,
+         "y": -231.1457085131628,
+         "width": 1482,
+         "height": 768,
+         "screenX": -160.12133040428796,
+         "screenY": -378.93213564145356,
+         "travel": 0
+        },
+        {
+         "name": "stage:living-cloth",
+         "frame": "phase4",
+         "x": 381.98106067656965,
+         "y": -103.64570851316279,
+         "width": 235.421875,
+         "height": 282,
+         "screenX": 317.47632584571204,
+         "screenY": -219.55713564145344,
+         "travel": 0
+        },
+        {
+         "name": "stage:receiving-light",
+         "frame": "__BASE",
+         "x": 0,
+         "y": 348,
+         "width": 1280,
+         "height": 343,
+         "screenX": -0.2696231206398352,
+         "screenY": 308.48414301899226,
+         "travel": 1
+        },
+        {
+         "name": "stage:near-root",
+         "frame": "__BASE",
+         "x": -26,
+         "y": 681,
+         "width": 298,
+         "height": 252.24409448818895,
+         "screenX": -18.393889201497473,
+         "screenY": 724.7341430189922,
+         "travel": 1.09
+        },
+        {
+         "name": "stage:near-root",
+         "frame": "__BASE",
+         "x": 1224.8,
+         "y": 730,
+         "width": 332,
+         "height": 281.0236220472441,
+         "screenX": 1549.8980221048832,
+         "screenY": 785.9841430189922,
+         "travel": 1.12
+        }
+       ]
+      }
+     ]
+    },
+    "active": {
+     "file": "aid-active.jpg",
+     "sha": "5dd951f6ff913827c3b22fa4a7cc2cb5f32856d7c88493591ca053618da5a478",
+     "screen": "play",
+     "scene": "Dungeon",
+     "ready": true,
+     "room": "path",
+     "frame": 20,
+     "time": 0.3333333333333333,
+     "hero": [
+      220,
+      176,
+      445
+     ],
+     "foes": [
+      [
+       "path/mob0",
+       "ashbone",
+       "接近",
+       "hurt",
+       346,
+       440,
+       null
+      ],
+      [
+       "path/mob1",
+       "ashbone",
+       "绕向侧翼",
+       "hurt",
+       426,
+       390,
+       null
+      ],
+      [
+       "path/mob2",
+       "thornhound",
+       "绕向侧翼",
+       "hurt",
+       447,
+       492,
+       null
+      ]
+     ],
+     "events": [
+      [
+       1,
+       "zone",
+       "burst",
+       "assist-guardian",
+       "player",
+       null
+      ],
+      [
+       3,
+       "hit",
+       null,
+       "assist-guardian",
+       "player",
+       "path/mob0"
+      ],
+      [
+       5,
+       "hit",
+       null,
+       "assist-guardian",
+       "player",
+       "path/mob1"
+      ],
+      [
+       7,
+       "hit",
+       null,
+       "assist-guardian",
+       "player",
+       "path/mob2"
+      ]
+     ],
+     "display": [],
+     "view": [
+      {
+       "scene": "Dungeon",
+       "zoom": 1.25,
+       "left": 0.1521671908743656,
+       "top": 101,
+       "width": 1024,
+       "height": 576,
+       "planes": [
+        {
+         "name": "stage:far-paint",
+         "frame": "__BASE",
+         "x": -0.06847523589345642,
+         "y": -231.05,
+         "width": 1482,
+         "height": 768,
+         "screenX": -160.08559404486675,
+         "screenY": -378.8125,
+         "travel": 0
+        },
+        {
+         "name": "stage:living-cloth",
+         "frame": "phase4",
+         "x": 382.00964976410654,
+         "y": -103.55000000000001,
+         "width": 235.421875,
+         "height": 282,
+         "screenX": 317.5120622051332,
+         "screenY": -219.4375,
+         "travel": 0
+        },
+        {
+         "name": "stage:receiving-light",
+         "frame": "__BASE",
+         "x": 0,
+         "y": 348,
+         "width": 1280,
+         "height": 343,
+         "screenX": -0.1902089885929854,
+         "screenY": 308.75,
+         "travel": 1
+        },
+        {
+         "name": "stage:near-root",
+         "frame": "__BASE",
+         "x": -26,
+         "y": 681,
+         "width": 298,
+         "height": 252.24409448818895,
+         "screenX": -18.30732779756636,
+         "screenY": 725,
+         "travel": 1.09
+        },
+        {
+         "name": "stage:near-root",
+         "frame": "__BASE",
+         "x": 1224.8,
+         "y": 730,
+         "width": 332,
+         "height": 281.0236220472441,
+         "screenX": 1549.986965932776,
+         "screenY": 786.25,
+         "travel": 1.12
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "requests": [
+    "sheetPacks-B0TGnPwy.js",
+    "warm-BGPsGNgc.js",
+    "silhouettes-BY7kRlY-.js",
+    "load-B_taZ_aC.js",
+    "game-CjYM1z6G.js",
+    "barIcons-DZiX-Od2.js",
+    "impactBank-zI5_Ixlu.js"
+   ],
+   "evidence": [
+    {
+     "i": 50,
+     "screen": "play",
+     "scene": "Dungeon",
+     "ready": true,
+     "room": "path",
+     "frame": 51,
+     "time": 0.850000000000001,
+     "hero": [
+      220,
+      176,
+      445
+     ],
+     "foes": [
+      [
+       "path/mob0",
+       "ashbone",
+       "接近",
+       "hurt",
+       346,
+       440,
+       null
+      ],
+      [
+       "path/mob1",
+       "ashbone",
+       "绕向侧翼",
+       "hurt",
+       426,
+       390,
+       null
+      ],
+      [
+       "path/mob2",
+       "thornhound",
+       "绕向侧翼",
+       "hurt",
+       447,
+       492,
+       null
+      ]
+     ],
+     "events": [
+      [
+       1,
+       "zone",
+       "burst",
+       "assist-guardian",
+       "player",
+       null
+      ],
+      [
+       3,
+       "hit",
+       null,
+       "assist-guardian",
+       "player",
+       "path/mob0"
+      ],
+      [
+       5,
+       "hit",
+       null,
+       "assist-guardian",
+       "player",
+       "path/mob1"
+      ],
+      [
+       7,
+       "hit",
+       null,
+       "assist-guardian",
+       "player",
+       "path/mob2"
+      ]
+     ],
+     "display": [],
+     "view": [
+      {
+       "scene": "Dungeon",
+       "zoom": 1.25,
+       "left": 0,
+       "top": 101,
+       "width": 1024,
+       "height": 576,
+       "planes": [
+        {
+         "name": "stage:far-paint",
+         "frame": "__BASE",
+         "x": 0,
+         "y": -231.05,
+         "width": 1482,
+         "height": 768,
+         "screenX": -160,
+         "screenY": -378.8125,
+         "travel": 0
+        },
+        {
+         "name": "stage:living-cloth",
+         "frame": "phase8",
+         "x": 382.078125,
+         "y": -103.55000000000001,
+         "width": 235.421875,
+         "height": 282,
+         "screenX": 317.59765625,
+         "screenY": -219.4375,
+         "travel": 0
+        },
+        {
+         "name": "stage:receiving-light",
+         "frame": "__BASE",
+         "x": 0,
+         "y": 348,
+         "width": 1280,
+         "height": 343,
+         "screenX": 0,
+         "screenY": 308.75,
+         "travel": 1
+        },
+        {
+         "name": "stage:near-root",
+         "frame": "__BASE",
+         "x": -26,
+         "y": 681,
+         "width": 298,
+         "height": 252.24409448818895,
+         "screenX": -18.100000000000023,
+         "screenY": 725,
+         "travel": 1.09
+        },
+        {
+         "name": "stage:near-root",
+         "frame": "__BASE",
+         "x": 1224.8,
+         "y": 730,
+         "width": 332,
+         "height": 281.0236220472441,
+         "screenX": 1550.1999999999998,
+         "screenY": 786.25,
+         "travel": 1.12
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "start": {
+    "screen": "play",
+    "scene": "Dungeon",
+    "ready": true,
+    "room": "path",
+    "frame": 0,
+    "time": 0,
+    "hero": [
+     220,
+     176,
+     445
+    ],
+    "foes": [
+     [
+      "path/mob0",
+      "ashbone",
+      null,
+      "idle",
+      351,
+      439,
+      null
+     ],
+     [
+      "path/mob1",
+      "ashbone",
+      null,
+      "idle",
+      431,
+      392,
+      null
+     ],
+     [
+      "path/mob2",
+      "thornhound",
+      null,
+      "idle",
+      453,
+      488,
+      null
+     ]
+    ],
+    "events": [],
+    "display": [],
+    "view": [
+     {
+      "scene": "Dungeon",
+      "zoom": 1.25,
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720,
+      "planes": [
+       {
+        "name": "stage:far-paint",
+        "frame": "__BASE",
+        "x": 0,
+        "y": -231.05,
+        "width": 1482,
+        "height": 768,
+        "screenX": -160,
+        "screenY": -378.8125,
+        "travel": 0
+       },
+       {
+        "name": "stage:living-cloth",
+        "frame": "phase2",
+        "x": 382.078125,
+        "y": -103.55000000000001,
+        "width": 235.421875,
+        "height": 282,
+        "screenX": 317.59765625,
+        "screenY": -219.4375,
+        "travel": 0
+       },
+       {
+        "name": "stage:receiving-light",
+        "frame": "__BASE",
+        "x": 0,
+        "y": 348,
+        "width": 1280,
+        "height": 343,
+        "screenX": 0,
+        "screenY": 308.75,
+        "travel": 1
+       },
+       {
+        "name": "stage:near-root",
+        "frame": "__BASE",
+        "x": -26,
+        "y": 681,
+        "width": 298,
+        "height": 252.24409448818895,
+        "screenX": -18.100000000000023,
+        "screenY": 725,
+        "travel": 1.09
+       },
+       {
+        "name": "stage:near-root",
+        "frame": "__BASE",
+        "x": 1224.8,
+        "y": 730,
+        "width": 332,
+        "height": 281.0236220472441,
+        "screenX": 1550.1999999999998,
+        "screenY": 786.25,
+        "travel": 1.12
+       }
+      ]
+     }
+    ]
+   },
+   "seen": false
+  },
+  {
+   "id": "town",
+   "source": "design/playtest/v6/M7/earned/last-signer-town.json",
+   "sourceSHA": "11deb5399fd5d92da565d822977c466265c833884453243b77eed57af27a4fda",
+   "errors": [],
+   "images": {
+    "sanctuary": {
+     "file": "town-sanctuary.jpg",
+     "sha": "15d7b80645e68d2b61aca6e0e1d8195d012c2b4034b7684992ffd187f6f4a11c",
+     "screen": "play",
+     "scene": "Town",
+     "ready": true,
+     "frame": 0,
+     "time": 0.24999999999999997,
+     "hero": [
+      1192,
+      696.8000000000004,
+      457
+     ],
+     "foes": [],
+     "events": [],
+     "display": [],
+     "view": [
+      {
+       "scene": "Town",
+       "zoom": 1.25,
+       "left": 319.8000000000004,
+       "top": 101,
+       "width": 1024,
+       "height": 576,
+       "planes": [
+        {
+         "name": "stage:far-paint",
+         "frame": "__BASE",
+         "x": -73.22866666666677,
+         "y": -231.05,
+         "width": 1482,
+         "height": 768,
+         "screenX": -251.53583333333347,
+         "screenY": -378.8125,
+         "travel": 0
+        },
+        {
+         "name": "stage:living-fire",
+         "frame": "phase9",
+         "x": 768.1150833333332,
+         "y": 146.95,
+         "width": 160.1640625,
+         "height": 117,
+         "screenX": 800.1438541666665,
+         "screenY": 93.6875,
+         "travel": 0
+        },
+        {
+         "name": "stage:receiving-light",
+         "frame": "__BASE",
+         "x": 0,
+         "y": 348,
+         "width": 1880,
+         "height": 343,
+         "screenX": -399.75000000000045,
+         "screenY": 308.75,
+         "travel": 1
+        },
+        {
+         "name": "stage:near-column",
+         "frame": "__BASE",
+         "x": -26,
+         "y": 681,
+         "width": 244,
+         "height": 241.54527162977868,
+         "screenX": -453.82750000000055,
+         "screenY": 725,
+         "travel": 1.09
+        },
+        {
+         "name": "stage:near-column",
+         "frame": "__BASE",
+         "x": 1421.1999999999998,
+         "y": 730,
+         "width": 213,
+         "height": 210.85714285714283,
+         "screenX": 1347.979999999999,
+         "screenY": 786.25,
+         "travel": 1.12
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "requests": [
+    "sheetPacks-B0TGnPwy.js",
+    "warm-BGPsGNgc.js",
+    "silhouettes-BY7kRlY-.js",
+    "load-B_taZ_aC.js",
+    "game-CjYM1z6G.js",
+    "barIcons-DZiX-Od2.js",
+    "impactBank-zI5_Ixlu.js"
+   ],
+   "evidence": [],
+   "start": {
+    "screen": "play",
+    "scene": "Town",
+    "ready": true,
+    "frame": 0,
+    "time": 0,
+    "hero": [
+     1192,
+     696.8000000000004,
+     457
+    ],
+    "foes": [],
+    "events": [],
+    "display": [],
+    "view": [
+     {
+      "scene": "Town",
+      "zoom": 1.25,
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720,
+      "planes": [
+       {
+        "name": "stage:far-paint",
+        "frame": "__BASE",
+        "x": -73.22866666666677,
+        "y": -231.05,
+        "width": 1482,
+        "height": 768,
+        "screenX": -251.53583333333347,
+        "screenY": -378.8125,
+        "travel": 0
+       },
+       {
+        "name": "stage:living-fire",
+        "frame": "phase6",
+        "x": 768.1150833333332,
+        "y": 146.95,
+        "width": 160.1640625,
+        "height": 117,
+        "screenX": 800.1438541666665,
+        "screenY": 93.6875,
+        "travel": 0
+       },
+       {
+        "name": "stage:receiving-light",
+        "frame": "__BASE",
+        "x": 0,
+        "y": 348,
+        "width": 1880,
+        "height": 343,
+        "screenX": -399.75000000000045,
+        "screenY": 308.75,
+        "travel": 1
+       },
+       {
+        "name": "stage:near-column",
+        "frame": "__BASE",
+        "x": -26,
+        "y": 681,
+        "width": 244,
+        "height": 241.54527162977868,
+        "screenX": -453.82750000000055,
+        "screenY": 725,
+        "travel": 1.09
+       },
+       {
+        "name": "stage:near-column",
+        "frame": "__BASE",
+        "x": 1421.1999999999998,
+        "y": 730,
+        "width": 213,
+        "height": 210.85714285714283,
+        "screenX": 1347.979999999999,
+        "screenY": 786.25,
+        "travel": 1.12
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

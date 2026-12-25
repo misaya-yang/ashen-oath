@@ -1,0 +1,32 @@
+{
+  "test": "synthetic calibration, NOT gameplay and NOT human listening",
+  "records": [
+    {
+      "fixture": "1k_identical_stereo_minus20_sample",
+      "seconds": 12.0,
+      "sourceSampleDbFS": -20.0,
+      "independentIntegratedLUFS": -19.993,
+      "referenceEbuLUFS": -20.0,
+      "independentTruePeakDBTP": -20.0,
+      "referenceEbuTruePeak": -20.0
+    },
+    {
+      "fixture": "gated_stereo_unequal_spectrum",
+      "seconds": 12.0,
+      "sourceSampleDbFS": -22.499,
+      "independentIntegratedLUFS": -26.661,
+      "referenceEbuLUFS": -26.7,
+      "independentTruePeakDBTP": -22.499,
+      "referenceEbuTruePeak": -22.5
+    },
+    {
+      "fixture": "intersample_Fs_over_4",
+      "seconds": 12.0,
+      "sourceSampleDbFS": -4.422,
+      "independentIntegratedLUFS": 1.928,
+      "referenceEbuLUFS": 1.9,
+      "independentTruePeakDBTP": -1.412,
+      "referenceEbuTruePeak": -1.4
+    }
+  ]
+}

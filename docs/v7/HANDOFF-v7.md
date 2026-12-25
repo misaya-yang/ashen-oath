@@ -1,0 +1,90 @@
+# Ashen Oath V7 交付交接与下一阶段开发基线（HANDOFF-v7）
+
+> **当前基线**：完整 V7-M1 ~ V7-M5 发布快照。开发阶段 V6 基线为 `eb7d6af`；仓库历史已重新初始化，不再保留旧提交引用。
+> **设计依据**：[docs/v7/PRD-v7-master.md](PRD-v7-master.md) · [01 叙事与活态 NPC](01-narrative-and-living-npcs.md) · [02 玩法与构筑多样性](02-gameplay-and-diversity.md) · [03 UI/美术与表现](03-ui-art-and-presentation.md) · [04 路线图与验收门禁](04-roadmap-and-acceptance.md)
+
+---
+
+## 1. 已完成里程碑与验收报告索引
+
+| 里程碑 | 核心落地内容 | 验收报告与实机截图 |
+| :--- | :--- | :--- |
+| **V7-M1** | 剧场/工坊双形态、6 核心 NPC 4 表情半身图集、6 幕进行时主线 + 5 现场誓约抉择（清理 8 死分支）、6 章节标题卡、6 主线 Boss 立绘/冷开场/临终一刻、三合一日志、三态全屏插画终局（`rekindle`/`break`/`shared_dawn`） | `design/playtest/v7/M1/REPORT.md` |
+| **V7-M2** | Hades 式战局遥测反应池、四城 `TownMemory` + 双人隔空闲聊、5 核心 NPC 4 阶实操心结 + 弥娅/索拉 Boss 剧情破局 + 五选一单槽叮嘱、7 誓团同伴营火/1 步试炼/2 阶被动同契/3 阶非阻塞合誓终结技 | `design/playtest/v7/M2/REPORT.md` |
+| **V7-M3** | 11 区对象池气候层、后 4 章高清决战场 + 10 实体机关/可破坏物图集、6 大区敌我共用场地机关 + 4 战术可破坏物 + 通用 `wall_slam`、实时战斗微事件与残响实体化、6 枚举双门分岔小地图 + 红金 3 选 1 血誓祭坛（`v7Arena` 隔离旧远征） | `design/playtest/v7/M3/REPORT.md` |
+| **V7-M4** | 7 职 × 2 功率中性基石符文（14 枚）、4 武器形态功能重构、补齐剑士/圣骑 `ContactLinks`、全职 4 元素反应（爆汽/超导/过载/誓散）、18 赐福三分型重做 + 无尽每 5 波升华台、HUD `<=4` 微徽章行、工坊构筑摘要带、激活 6 张盘存 `gear-*.webp` 与古金暗曜石 Token 收口 | `design/playtest/v7/M4/REPORT.md` |
+| **V7-M5** | 10 项模块化「余烬誓约（0–20 烬度）」独立 lazy 面板（无损迁移旧 `delveModifiers`）、4/8/12/16 烬度回报（含 12 烬他线抉择全补全与 16 烬荣誉称号）、15 席复调首领（6 主线 + 3 地窟 + 6 军主）与终极形态「未冠真形·埃瑟（双誓回响）」 | `design/playtest/v7/M5/REPORT.md` |
+
+---
+
+## 2. 关键新增文件地图（方便下次快速定位）
+
+- **数据层**：`src/data/v7NarrativeCore.ts`（轻核心，供 `Campaign`/`migrate`/`HUD` 零首屏膨胀引用）、`src/data/v7Narrative.ts`（lazy 剧本文本）、`src/data/v7LivingWorld.ts`、`src/data/v7Companions.ts`、`src/data/v7ArenaMechanics.ts`、`src/data/v7BuildSystem.ts`、`src/data/v7Endgame.ts`
+- **战斗与场景层**：`src/game/vfx/BiomeAtmosphere.ts`、`src/game/combat/CombatSystem.ts`、`src/game/combat/VaultBoons.ts`、`src/game/combat/PartnerTactics.ts`、`src/game/scenes/Scenes.ts`、`src/game/scenes/sanctuaryMemory.ts`、`src/game/scenes/townSpeech.ts`
+- **独立 Lazy UI 分包**（命名配置于 `vite.config.ts`）：
+  - `src/ui/StoryStage.tsx` (`story-stage`, 7.41 KB)
+  - `src/ui/ChapterTitleCard.tsx` (`chapter-card`, 2.34 KB)
+  - `src/ui/ChronicleJournal.tsx` (`chronicle-journal`, 15.71 KB)
+  - `src/ui/EndingStage.tsx` (`ending-stage`, 7.14 KB)
+  - `src/ui/AshenVowsPanel.tsx` (`v7-vows`, 2.87 KB)
+  - `src/data/v7Narrative.ts` (`v7-narrative`, 39.92 KB)
+- **原创资源与许可**：`assets/v7/*.webp`（20 文件，**1.84 MB** `<= 4.0 MB`），已全量登记至 `assets/manifest-v2.json`、`tools/check-assets.mjs`、`design/ART_AND_AUDIO.md`、`LICENSES/ashen-v7-{m1,m3,m4}-art.md`。
+- **自动化测试套件**：`tests/v7/` 下 9 个文件共 60 用例（已纳入 `vitest.config.ts`）。
+
+---
+
+## 3. 终检指标与受保护测试变更登记
+
+- **四大工程门禁全绿**：
+  - `npm run typecheck`: 0 errors
+  - `npm run assets:check`: 759 实际资源 · 223 图集 · 1,671 载入帧
+  - `npm run build`: 651 modules，0 warnings/errors
+  - `npm test`: **422/422 文件全绿（2,659 passed, 3 skipped, 0 failed）**
+- **四大平衡仿真全绿**：
+  - `node tools/sim-balance.mjs`: 裸装 `-10.5%..+11.4%`（4.5s `<=54.7%`）；成型装 `-8.9%..+11.2%`（4.5s `<=54.2%`，7 职 5/5 全胜）；14 套基石全遍历通过功率中性防火墙。
+  - `node tools/sim-story-bosses.mjs`: 6×7 标准/挑战全通（39.96s–54.81s）。
+  - `node tools/sim-marshals.mjs --seed 7 --decision-ms 144`: 标准攻防 `38/42`（损血 `42.3%`），挑战攻防 `39/42`（损血 `44.0%`）。
+  - `node tools/run-watches.mjs`: 全绿（同步补齐与 `Runtime.ts:642` 一致的 `formation-rout` 溃逃结算）。
+- **性能与视口实测**：Headless Chrome `1280×720` 14 烬度十怪+焦土机关+气候实测 **P50 = 16.70ms / P95 = 16.70ms**（`<= 18.2ms`），桌面战斗可视区 `93%`，`390×844` 竖屏零横向溢出。
+- **唯一受保护旧测试调整登记**（遵循 `AGENTS.md` 第 5 条）：
+  - `tests/v2/ashen-q3-lastferry-receipt.test.ts:88-89`：因 V7-M4 全职 `过载` 反应真实生效，固定脚本基础法师第一房 `pier` 的击杀/溃逃分布由 V6-M5 的 `[15, 3]` 调整为 `[16, 2]`（总结算仍为 18、`originalKills=2`，所有任务/奖励/护符/九折经济/冷重载断言 100% 原样保留）。
+
+---
+
+## 4. 发布收尾复核（2026-12-25）
+
+- 独立复跑：422 文件，2,659 passed / 3 skipped / 0 failed；typecheck、assets:check 通过，重新构建正式入口。
+- 同一旧存档及相同脚本输入的 A/B 复核：启用真实过载反应为 16 杀 2 逃，隔离关闭过载时恢复 15 杀 3 逃；总计 18 与原任务、奖励、重载等断言一致。
+- 重建包独立 Chromium 实点验证（1280×720 桌面、390×844 模拟触屏）：新旅程、四敌序章、委托手记、三标签及延迟加载正常；冻档导入后刷新仍保留 7 件遗物，演武未修改存档；双指操作及松手中立通过。0 console/page/HTTP errors。未测实体 iOS。
+- 补纳六枚此前仅存本地但已被 manifest 引用的 gear 图标，完整源码可从 Git 获取。
+- V6 非必要原始验收媒体已移除，保留报告、链接证据、回归输入和脚本；参见 [V6 历史归档](../../design/playtest/v6/ARCHIVE.md)。V7 现场证据全部保留。
+
+## 5. 下次开发 / 提交前必读提示
+
+1. **提交前注意排除项**：工作区中除 V7 文件外，存在项目早先遗留的未跟踪目录/文件（如 `docs/v5/`、`pelican-*.html`），`git add` 时请按模块显式暂存 V7 相关路径，勿误提交 `build/` 或无关草稿；同时保留 `http://localhost:8080/` 端口与 `ashen_oath_v2` 存档键不变。
+2. **建议优先人工实玩验证的 4 个点**：
+   - 真机 MacBook + iOS 竖屏走通一遍「新开档第 1 幕剧场 → 挑抉择 → 进灰林撞墙/爆炭桶 → 战败回城听遥测反应」。
+   - 用老存档体验「地窟双门分岔 → 血誓祭坛 3 选 1 → 无尽第 10 波无尽升华台」。
+   - 切「余烬誓约」到 12+ 烬度，进无王之座亲手打一局「未冠真形·埃瑟（双誓回响）」并感受二阶段 5 誓残响轮转。
+   - 检查主观音量混音与不同职业 14 套基石符文的手感微调需求。
+3. **V8 候选演进方向（P2 预留池，当前版本未纳入）**：
+   - 每职业第 3 条互斥基石符文（扩展为 7 职 × 3 流派 = 21 基石）。
+   - 为 `keeper`/`mentor` 补绘独立 AI 4 表情原画、为 `hollowthrone` 补绘全新独立手绘底图（当前用既有原画高精合成，V7 新增媒体余量还有 **2.16 MB**）。
+   - 真·埃瑟专属二阶段独立 BGM 变奏与更多同伴双人城镇事件。
+4. **一键本地复跑命令**：
+   ```bash
+   npm run typecheck && npm run assets:check && npm run build && npm test
+   node tools/sim-balance.mjs && node tools/sim-story-bosses.mjs && node tools/sim-marshals.mjs --seed 7 --decision-ms 144 && node tools/run-watches.mjs
+   ```
+
+## 6. Cloudflare Pages 静态发布
+
+使用现有 `ashen-oath` Pages 项目（生产分支 `main`，网址 https://ashen-oath-ae3.pages.dev/）。在仓库外的新目录中生成完整静态发布树；不可直接上传只包含 Vite 产物的 `build/`。
+
+```sh
+npm run build
+release_parent=$(mktemp -d)
+node tools/stage-pages.mjs "$release_parent/site"
+```
+
+该工具校验 manifest 中资源的 SHA-256、收集入口依赖、场景素材与再分发许可，不依赖额外 npm 包。上传 `site/` 内容，随后验证生产主入口、资源加载和实际进入序章。完成后可删除生成的临时发布树。

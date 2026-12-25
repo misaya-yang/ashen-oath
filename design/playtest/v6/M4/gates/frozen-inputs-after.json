@@ -1,0 +1,25 @@
+{
+  "baseCommit": "d0520e75a5b2788ebe6ef6261002d06cfcf1097b",
+  "inputs": [
+    "src",
+    "tests",
+    "assets",
+    "tools",
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "index.html",
+    "animation-preview.html",
+    "start.py",
+    "design/playtest/v6/M2/ten-mob-vault-save.json",
+    "design/playtest/v6/M3/*-earned.json",
+    "design/playtest/v6/M3/baseline-prep.json",
+    "design/playtest/v6/M3/candidate-frames-frostking.json",
+    "design/playtest/v6/M3/candidate-frames-marshal4.json"
+  ],
+  "sourceAndTestFileCount": 1879,
+  "frozenSourceAndTestSHA256": "6d1009d2734407c44bc054947552a238269de5624bb614ba678cfe4b8f882fa9",
+  "algorithm": "Sorted git ls-files -co --exclude-standard over inputs; SHA-256 of concatenated UTF-8 path, NUL, and raw 32-byte SHA-256 of each file."
+}

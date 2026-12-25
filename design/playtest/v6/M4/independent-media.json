@@ -1,0 +1,2377 @@
+{
+  "method": {
+    "frequency": "48 kHz/decoded pcm F32",
+    "loudness": "channel-energy-summed BS.1770 K weighting, 400 ms blocks/100 ms hop and absolute+relative gate (mono/stereo only)",
+    "truePeak": "4x polyphase Kaiser beta 8, finite FIR with 64-frame overlap; compare independent FFmpeg EBU meter for release sign-off",
+    "bands": "sum L/R power, log bands; timbre is not proven by statistics",
+    "loop": "per-channel end sample jump vs file-wide p99.5; 20 ms edge silence; a zero jump alone is not a seamless musical cadence"
+  },
+  "bgm": [
+    {
+      "file": "bgm-boss.ogg",
+      "sha256": "73f3d092e8ea6cb47acc966fa29a58701d3f67896054f3ba56a2b1eafc8d68cc",
+      "bytes": 377108,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 2,
+      "decodedFrames": 1280000,
+      "seconds": 26.666667,
+      "effectiveKbps": 113.13,
+      "integratedLUFS": -15.416,
+      "samplePeak": -2.841,
+      "truePeak4xdBTP": -2.841,
+      "rmsDb": -17.042,
+      "crestDb": 14.201,
+      "lrCorrelation": 0.747,
+      "monoPowerDeltaDb": -0.591,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        31.17,
+        35.14,
+        14.62,
+        16.64,
+        2.34,
+        0.03,
+        0.0
+      ],
+      "energyCentroidHz": 318.3,
+      "fiveWelchPeaksHz": [
+        70,
+        445,
+        586,
+        516,
+        281
+      ],
+      "loopEndJumpAbs": [
+        0.008047,
+        0.005384
+      ],
+      "normalSampleStepP995": [
+        0.038014,
+        0.044161
+      ],
+      "wrapQuietMs20msResolution": [
+        0,
+        0
+      ],
+      "boundaryStepVsP995": [
+        0.212,
+        0.122
+      ],
+      "rms10to90Db": 7.031,
+      "rmsFirstLast100ms": [
+        -15.327,
+        -19.902
+      ],
+      "dominantPulseBpmHeuristic": 140.6
+    },
+    {
+      "file": "bgm-dungeon.ogg",
+      "sha256": "9a550cc24a95ef5db6a3b4d2c40042571244b7720c8645ab0d561e42f66d2b30",
+      "bytes": 542972,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 2,
+      "decodedFrames": 1843200,
+      "seconds": 38.4,
+      "effectiveKbps": 113.12,
+      "integratedLUFS": -17.571,
+      "samplePeak": -3.188,
+      "truePeak4xdBTP": -3.186,
+      "rmsDb": -19.346,
+      "crestDb": 16.158,
+      "lrCorrelation": 0.707,
+      "monoPowerDeltaDb": -0.681,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        18.68,
+        36.71,
+        31.84,
+        12.12,
+        0.54,
+        0.09,
+        0.0
+      ],
+      "energyCentroidHz": 294.5,
+      "fiveWelchPeaksHz": [
+        70,
+        258,
+        305,
+        188,
+        398
+      ],
+      "loopEndJumpAbs": [
+        0.003825,
+        0.001294
+      ],
+      "normalSampleStepP995": [
+        0.025037,
+        0.03295
+      ],
+      "wrapQuietMs20msResolution": [
+        0,
+        0
+      ],
+      "boundaryStepVsP995": [
+        0.153,
+        0.039
+      ],
+      "rms10to90Db": 7.153,
+      "rmsFirstLast100ms": [
+        -14.316,
+        -29.433
+      ],
+      "dominantPulseBpmHeuristic": 200.9
+    },
+    {
+      "file": "bgm-ending.ogg",
+      "sha256": "74458c8c9402dcce446584949ae19c81c3e41e4185b9ad3a1096f178f032b4ac",
+      "bytes": 565580,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 2,
+      "decodedFrames": 1920000,
+      "seconds": 40.0,
+      "effectiveKbps": 113.12,
+      "integratedLUFS": -16.802,
+      "samplePeak": -5.852,
+      "truePeak4xdBTP": -5.852,
+      "rmsDb": -19.45,
+      "crestDb": 13.598,
+      "lrCorrelation": 0.692,
+      "monoPowerDeltaDb": -0.741,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        1.28,
+        21.49,
+        48.55,
+        24.66,
+        3.99,
+        0.01,
+        0.0
+      ],
+      "energyCentroidHz": 546.9,
+      "fiveWelchPeaksHz": [
+        398,
+        445,
+        516,
+        211,
+        94
+      ],
+      "loopEndJumpAbs": [
+        0.001347,
+        0.001456
+      ],
+      "normalSampleStepP995": [
+        0.053057,
+        0.050309
+      ],
+      "wrapQuietMs20msResolution": [
+        0,
+        0
+      ],
+      "boundaryStepVsP995": [
+        0.025,
+        0.029
+      ],
+      "rms10to90Db": 8.726,
+      "rmsFirstLast100ms": [
+        -30.016,
+        -32.015
+      ],
+      "dominantPulseBpmHeuristic": 58.6
+    },
+    {
+      "file": "bgm-town.ogg",
+      "sha256": "72d16d2d5f4621e1c2b0072192e13703b104f15ba485a8c0e378d9e91788d4bc",
+      "bytes": 462722,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 2,
+      "decodedFrames": 1570909,
+      "seconds": 32.727271,
+      "effectiveKbps": 113.11,
+      "integratedLUFS": -17.026,
+      "samplePeak": -5.115,
+      "truePeak4xdBTP": -5.109,
+      "rmsDb": -19.361,
+      "crestDb": 14.246,
+      "lrCorrelation": 0.612,
+      "monoPowerDeltaDb": -0.938,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        2.61,
+        50.65,
+        32.29,
+        13.99,
+        0.45,
+        0.0,
+        0.0
+      ],
+      "energyCentroidHz": 350.5,
+      "fiveWelchPeaksHz": [
+        234,
+        164,
+        281,
+        352,
+        445
+      ],
+      "loopEndJumpAbs": [
+        0.000163,
+        0.001098
+      ],
+      "normalSampleStepP995": [
+        0.035441,
+        0.028077
+      ],
+      "wrapQuietMs20msResolution": [
+        0,
+        0
+      ],
+      "boundaryStepVsP995": [
+        0.005,
+        0.039
+      ],
+      "rms10to90Db": 9.815,
+      "rmsFirstLast100ms": [
+        -23.007,
+        -34.941
+      ],
+      "dominantPulseBpmHeuristic": 63.9
+    },
+    {
+      "file": "bgm-vault.ogg",
+      "sha256": "9eb45d976d68dcb096d54ce3ad83ce56bd3106e4bb10e639c483ae80667d2179",
+      "bytes": 636215,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 2,
+      "decodedFrames": 2160000,
+      "seconds": 45.0,
+      "effectiveKbps": 113.1,
+      "integratedLUFS": -18.026,
+      "samplePeak": -5.046,
+      "truePeak4xdBTP": -5.045,
+      "rmsDb": -18.896,
+      "crestDb": 13.85,
+      "lrCorrelation": 0.641,
+      "monoPowerDeltaDb": -0.854,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        44.73,
+        39.05,
+        13.69,
+        2.41,
+        0.05,
+        0.01,
+        0.0
+      ],
+      "energyCentroidHz": 158.2,
+      "fiveWelchPeaksHz": [
+        47,
+        234,
+        352,
+        516,
+        469
+      ],
+      "loopEndJumpAbs": [
+        0.006418,
+        0.008219
+      ],
+      "normalSampleStepP995": [
+        0.013465,
+        0.010988
+      ],
+      "wrapQuietMs20msResolution": [
+        0,
+        0
+      ],
+      "boundaryStepVsP995": [
+        0.477,
+        0.748
+      ],
+      "rms10to90Db": 7.703,
+      "rmsFirstLast100ms": [
+        -15.698,
+        -22.878
+      ],
+      "dominantPulseBpmHeuristic": 100.4
+    }
+  ],
+  "bgmPairDistances": [
+    {
+      "pair": [
+        "bgm-boss.ogg",
+        "bgm-dungeon.ogg"
+      ],
+      "bandHellinger": 0.2475
+    },
+    {
+      "pair": [
+        "bgm-dungeon.ogg",
+        "bgm-vault.ogg"
+      ],
+      "bandHellinger": 0.3277
+    },
+    {
+      "pair": [
+        "bgm-dungeon.ogg",
+        "bgm-ending.ogg"
+      ],
+      "bandHellinger": 0.3739
+    },
+    {
+      "pair": [
+        "bgm-dungeon.ogg",
+        "bgm-town.ogg"
+      ],
+      "bandHellinger": 0.3818
+    },
+    {
+      "pair": [
+        "bgm-ending.ogg",
+        "bgm-town.ogg"
+      ],
+      "bandHellinger": 0.3892
+    },
+    {
+      "pair": [
+        "bgm-boss.ogg",
+        "bgm-vault.ogg"
+      ],
+      "bandHellinger": 0.3944
+    },
+    {
+      "pair": [
+        "bgm-boss.ogg",
+        "bgm-ending.ogg"
+      ],
+      "bandHellinger": 0.454
+    },
+    {
+      "pair": [
+        "bgm-town.ogg",
+        "bgm-vault.ogg"
+      ],
+      "bandHellinger": 0.4584
+    },
+    {
+      "pair": [
+        "bgm-boss.ogg",
+        "bgm-town.ogg"
+      ],
+      "bandHellinger": 0.5464
+    },
+    {
+      "pair": [
+        "bgm-ending.ogg",
+        "bgm-vault.ogg"
+      ],
+      "bandHellinger": 0.6061
+    }
+  ],
+  "bgmTotalBytes": 2584597,
+  "foley": [
+    {
+      "file": "v6-blade-finish-1.ogg",
+      "sha256": "a0b24ca47af6c8808a8ab13fab11ea3f60ffd35ee4b2f955b0c44e514c921c0c",
+      "bytes": 5410,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 23520,
+      "seconds": 0.49,
+      "effectiveKbps": 88.33,
+      "integratedLUFS": -14.015,
+      "samplePeak": -2.943,
+      "truePeak4xdBTP": -2.943,
+      "rmsDb": -17.219,
+      "crestDb": 14.276,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.03,
+        4.23,
+        7.56,
+        24.56,
+        55.08,
+        8.45,
+        0.09
+      ],
+      "energyCentroidHz": 3024.7,
+      "fiveWelchPeaksHz": [
+        2016,
+        1945,
+        328,
+        188,
+        2203
+      ],
+      "onsetAndPeakMs": [
+        1,
+        20
+      ],
+      "energy10to90Ms": [
+        20,
+        252
+      ],
+      "tailRmsRelativeDbLast20ms": -105.123
+    },
+    {
+      "file": "v6-blade-finish-2.ogg",
+      "sha256": "2cc6a21e31e39d2f5ad8df9e82a14320025ebdbe10cd2191cb23256107fa4c10",
+      "bytes": 4860,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 21120,
+      "seconds": 0.44,
+      "effectiveKbps": 88.36,
+      "integratedLUFS": -15.895,
+      "samplePeak": -2.553,
+      "truePeak4xdBTP": -2.553,
+      "rmsDb": -18.154,
+      "crestDb": 15.601,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.06,
+        5.13,
+        13.6,
+        36.32,
+        36.97,
+        7.79,
+        0.13
+      ],
+      "energyCentroidHz": 2473.3,
+      "fiveWelchPeaksHz": [
+        352,
+        211,
+        1406,
+        516,
+        3211
+      ],
+      "onsetAndPeakMs": [
+        3,
+        4
+      ],
+      "energy10to90Ms": [
+        14,
+        240
+      ],
+      "tailRmsRelativeDbLast20ms": -99.339
+    },
+    {
+      "file": "v6-blade-finish-3.ogg",
+      "sha256": "2bf332f71a4afce0910c81e1351d8bde863a0dc54db8d12d00d4553348f1c602",
+      "bytes": 5085,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 25440,
+      "seconds": 0.53,
+      "effectiveKbps": 76.75,
+      "integratedLUFS": -14.338,
+      "samplePeak": -2.242,
+      "truePeak4xdBTP": -2.099,
+      "rmsDb": -17.051,
+      "crestDb": 14.809,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.02,
+        1.96,
+        5.93,
+        22.01,
+        50.46,
+        19.21,
+        0.41
+      ],
+      "energyCentroidHz": 3763.6,
+      "fiveWelchPeaksHz": [
+        3586,
+        328,
+        3656,
+        516,
+        656
+      ],
+      "onsetAndPeakMs": [
+        4,
+        108
+      ],
+      "energy10to90Ms": [
+        40,
+        299
+      ],
+      "tailRmsRelativeDbLast20ms": -240.0
+    },
+    {
+      "file": "v6-blade-heavy-1.ogg",
+      "sha256": "e930aa6623dae906fece6ee19a83452d0aa0b4a52aa4754ebab28612cba0be14",
+      "bytes": 3998,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 16800,
+      "seconds": 0.35,
+      "effectiveKbps": 91.38,
+      "integratedLUFS": null,
+      "samplePeak": -3.049,
+      "truePeak4xdBTP": -3.009,
+      "rmsDb": -16.379,
+      "crestDb": 13.33,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.07,
+        4.49,
+        6.29,
+        36.44,
+        46.6,
+        6.05,
+        0.06
+      ],
+      "energyCentroidHz": 2601.9,
+      "fiveWelchPeaksHz": [
+        1945,
+        445,
+        891,
+        2203,
+        188
+      ],
+      "onsetAndPeakMs": [
+        1,
+        51
+      ],
+      "energy10to90Ms": [
+        16,
+        230
+      ],
+      "tailRmsRelativeDbLast20ms": -95.424
+    },
+    {
+      "file": "v6-blade-heavy-2.ogg",
+      "sha256": "4cb9d075cb94f4cdaab04d43180538f9369a5d161de7d37136d3e309d1620ad0",
+      "bytes": 4098,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 19200,
+      "seconds": 0.4,
+      "effectiveKbps": 81.96,
+      "integratedLUFS": -17.985,
+      "samplePeak": -2.852,
+      "truePeak4xdBTP": -2.83,
+      "rmsDb": -19.835,
+      "crestDb": 16.983,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.03,
+        6.4,
+        9.38,
+        42.58,
+        33.83,
+        7.7,
+        0.08
+      ],
+      "energyCentroidHz": 2407.2,
+      "fiveWelchPeaksHz": [
+        1406,
+        211,
+        305,
+        609,
+        539
+      ],
+      "onsetAndPeakMs": [
+        3,
+        4
+      ],
+      "energy10to90Ms": [
+        7,
+        113
+      ],
+      "tailRmsRelativeDbLast20ms": -112.17
+    },
+    {
+      "file": "v6-blade-heavy-3.ogg",
+      "sha256": "e4ab2044c6846046062113919e60ab32adaf1cbba567390660a64294884b8e21",
+      "bytes": 3684,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 15360,
+      "seconds": 0.32,
+      "effectiveKbps": 92.1,
+      "integratedLUFS": null,
+      "samplePeak": -3.017,
+      "truePeak4xdBTP": -3.016,
+      "rmsDb": -17.658,
+      "crestDb": 14.641,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.03,
+        3.22,
+        5.14,
+        26.32,
+        49.06,
+        15.87,
+        0.37
+      ],
+      "energyCentroidHz": 3525.5,
+      "fiveWelchPeaksHz": [
+        3586,
+        188,
+        375,
+        914,
+        867
+      ],
+      "onsetAndPeakMs": [
+        4,
+        49
+      ],
+      "energy10to90Ms": [
+        36,
+        143
+      ],
+      "tailRmsRelativeDbLast20ms": -82.07
+    },
+    {
+      "file": "v6-blade-light-1.ogg",
+      "sha256": "bf6414221afb2c58f6a804119bd03ffa7c41682e55fb7fc71880f1e95bf6d7a1",
+      "bytes": 2664,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 9600,
+      "seconds": 0.2,
+      "effectiveKbps": 106.56,
+      "integratedLUFS": null,
+      "samplePeak": -2.877,
+      "truePeak4xdBTP": -2.776,
+      "rmsDb": -16.731,
+      "crestDb": 13.854,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.0,
+        0.05,
+        3.91,
+        7.9,
+        48.86,
+        38.62,
+        0.66
+      ],
+      "energyCentroidHz": 5268.6,
+      "fiveWelchPeaksHz": [
+        3562,
+        3398,
+        352,
+        3867,
+        3750
+      ],
+      "onsetAndPeakMs": [
+        0,
+        1
+      ],
+      "energy10to90Ms": [
+        6,
+        133
+      ],
+      "tailRmsRelativeDbLast20ms": -87.399
+    },
+    {
+      "file": "v6-blade-light-2.ogg",
+      "sha256": "59d3c9b55fd3636b820923684d66e3ff611c5aedf823489dbe76d16830fcb542",
+      "bytes": 3120,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 11520,
+      "seconds": 0.24,
+      "effectiveKbps": 104.0,
+      "integratedLUFS": null,
+      "samplePeak": -2.799,
+      "truePeak4xdBTP": -2.632,
+      "rmsDb": -21.107,
+      "crestDb": 18.308,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.0,
+        0.05,
+        10.51,
+        19.21,
+        55.55,
+        14.51,
+        0.16
+      ],
+      "energyCentroidHz": 3477.4,
+      "fiveWelchPeaksHz": [
+        375,
+        2461,
+        3750,
+        1547,
+        2906
+      ],
+      "onsetAndPeakMs": [
+        2,
+        2
+      ],
+      "energy10to90Ms": [
+        3,
+        62
+      ],
+      "tailRmsRelativeDbLast20ms": -90.678
+    },
+    {
+      "file": "v6-blade-light-3.ogg",
+      "sha256": "e256d995e12430e4e7f76c948f4d90a6bec60dc0152fed2c5666943a5d1c7901",
+      "bytes": 2698,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 8640,
+      "seconds": 0.18,
+      "effectiveKbps": 119.91,
+      "integratedLUFS": null,
+      "samplePeak": -3.385,
+      "truePeak4xdBTP": -3.322,
+      "rmsDb": -17.182,
+      "crestDb": 13.797,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.0,
+        0.04,
+        4.49,
+        6.43,
+        35.75,
+        50.83,
+        2.46
+      ],
+      "energyCentroidHz": 5932.3,
+      "fiveWelchPeaksHz": [
+        6328,
+        352,
+        6422,
+        7031,
+        3164
+      ],
+      "onsetAndPeakMs": [
+        3,
+        67
+      ],
+      "energy10to90Ms": [
+        20,
+        78
+      ],
+      "tailRmsRelativeDbLast20ms": -78.484
+    },
+    {
+      "file": "v6-boss-bell-1.ogg",
+      "sha256": "c641910bb34a7343842119df7ffc2cf323fee6481e4ac64a28323c28631516b3",
+      "bytes": 11447,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 52800,
+      "seconds": 1.1,
+      "effectiveKbps": 83.25,
+      "integratedLUFS": -19.163,
+      "samplePeak": -2.807,
+      "truePeak4xdBTP": -2.806,
+      "rmsDb": -17.164,
+      "crestDb": 14.357,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        1.43,
+        62.3,
+        34.4,
+        1.85,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "energyCentroidHz": 237.1,
+      "fiveWelchPeaksHz": [
+        141,
+        352,
+        234,
+        445,
+        47
+      ],
+      "onsetAndPeakMs": [
+        0,
+        50
+      ],
+      "energy10to90Ms": [
+        22,
+        386
+      ],
+      "tailRmsRelativeDbLast20ms": -24.203
+    },
+    {
+      "file": "v6-boss-bell-2.ogg",
+      "sha256": "043fededd4cb1f847b2ec62f1538c6550b973d39f73554d05a80aa480c189452",
+      "bytes": 13419,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 55680,
+      "seconds": 1.16,
+      "effectiveKbps": 92.54,
+      "integratedLUFS": -19.794,
+      "samplePeak": -2.663,
+      "truePeak4xdBTP": -2.663,
+      "rmsDb": -17.897,
+      "crestDb": 15.234,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        4.58,
+        48.62,
+        42.81,
+        3.96,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "energyCentroidHz": 261.4,
+      "fiveWelchPeaksHz": [
+        164,
+        398,
+        258,
+        492,
+        70
+      ],
+      "onsetAndPeakMs": [
+        0,
+        84
+      ],
+      "energy10to90Ms": [
+        17,
+        368
+      ],
+      "tailRmsRelativeDbLast20ms": -26.028
+    },
+    {
+      "file": "v6-boss-bell-3.ogg",
+      "sha256": "b6ad14061263823a09dc9b78fe6e5a08c7230a0a90ad9ab89beff959e8becfd2",
+      "bytes": 11128,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 49920,
+      "seconds": 1.04,
+      "effectiveKbps": 85.6,
+      "integratedLUFS": -17.912,
+      "samplePeak": -2.829,
+      "truePeak4xdBTP": -2.829,
+      "rmsDb": -16.277,
+      "crestDb": 13.448,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.56,
+        73.91,
+        23.43,
+        2.09,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "energyCentroidHz": 225.0,
+      "fiveWelchPeaksHz": [
+        164,
+        234,
+        375,
+        469,
+        633
+      ],
+      "onsetAndPeakMs": [
+        0,
+        103
+      ],
+      "energy10to90Ms": [
+        25,
+        380
+      ],
+      "tailRmsRelativeDbLast20ms": -26.216
+    },
+    {
+      "file": "v6-boss-roar-1.ogg",
+      "sha256": "c3e125cbaaece1988d90c00ce9c7eb1aed4d3f85f13faa041db899b1c492b5e3",
+      "bytes": 9369,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 44640,
+      "seconds": 0.93,
+      "effectiveKbps": 80.59,
+      "integratedLUFS": -14.211,
+      "samplePeak": -2.95,
+      "truePeak4xdBTP": -2.948,
+      "rmsDb": -14.436,
+      "crestDb": 11.486,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        19.77,
+        32.59,
+        19.71,
+        21.34,
+        6.45,
+        0.13,
+        0.0
+      ],
+      "energyCentroidHz": 556.6,
+      "fiveWelchPeaksHz": [
+        70,
+        141,
+        305,
+        211,
+        727
+      ],
+      "onsetAndPeakMs": [
+        4,
+        246
+      ],
+      "energy10to90Ms": [
+        116,
+        607
+      ],
+      "tailRmsRelativeDbLast20ms": -79.428
+    },
+    {
+      "file": "v6-boss-roar-2.ogg",
+      "sha256": "da4e9ae8878293e52e4aaec1196ab81aaed55f3db0efd97b568abffe5d418ad7",
+      "bytes": 10454,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 49920,
+      "seconds": 1.04,
+      "effectiveKbps": 80.42,
+      "integratedLUFS": -13.237,
+      "samplePeak": -2.624,
+      "truePeak4xdBTP": -2.621,
+      "rmsDb": -13.363,
+      "crestDb": 10.739,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        19.46,
+        38.57,
+        17.34,
+        19.28,
+        5.24,
+        0.1,
+        0.0
+      ],
+      "energyCentroidHz": 494.5,
+      "fiveWelchPeaksHz": [
+        70,
+        141,
+        305,
+        422,
+        492
+      ],
+      "onsetAndPeakMs": [
+        4,
+        527
+      ],
+      "energy10to90Ms": [
+        125,
+        678
+      ],
+      "tailRmsRelativeDbLast20ms": -89.444
+    },
+    {
+      "file": "v6-boss-roar-3.ogg",
+      "sha256": "270d73fb13f6e0e6a40da4907212873b345ba7bd9ca578f9d80b7ccbc29daaa2",
+      "bytes": 8560,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 41280,
+      "seconds": 0.86,
+      "effectiveKbps": 79.63,
+      "integratedLUFS": -13.469,
+      "samplePeak": -2.219,
+      "truePeak4xdBTP": -2.216,
+      "rmsDb": -13.943,
+      "crestDb": 11.724,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        18.32,
+        33.58,
+        19.09,
+        22.31,
+        6.56,
+        0.12,
+        0.0
+      ],
+      "energyCentroidHz": 564.4,
+      "fiveWelchPeaksHz": [
+        70,
+        141,
+        305,
+        422,
+        492
+      ],
+      "onsetAndPeakMs": [
+        3,
+        266
+      ],
+      "energy10to90Ms": [
+        113,
+        567
+      ],
+      "tailRmsRelativeDbLast20ms": -70.634
+    },
+    {
+      "file": "v6-danger-chime-1.ogg",
+      "sha256": "2caabc76250e7205bc8f874281bf7ccd918ba96206709bcee7c87a6eaffc439c",
+      "bytes": 8355,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 29760,
+      "seconds": 0.62,
+      "effectiveKbps": 107.81,
+      "integratedLUFS": -16.942,
+      "samplePeak": -2.522,
+      "truePeak4xdBTP": -2.522,
+      "rmsDb": -16.406,
+      "crestDb": 13.884,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.0,
+        0.01,
+        0.09,
+        97.94,
+        1.96,
+        0.0,
+        0.0
+      ],
+      "energyCentroidHz": 918.7,
+      "fiveWelchPeaksHz": [
+        727,
+        961,
+        1078,
+        1453,
+        1992
+      ],
+      "onsetAndPeakMs": [
+        0,
+        113
+      ],
+      "energy10to90Ms": [
+        11,
+        226
+      ],
+      "tailRmsRelativeDbLast20ms": -31.172
+    },
+    {
+      "file": "v6-danger-chime-2.ogg",
+      "sha256": "f7056d53c5d19075f49f4a83c3db76bef75e98ccfd013bfdc367c551d9d864b8",
+      "bytes": 7827,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 27840,
+      "seconds": 0.58,
+      "effectiveKbps": 107.96,
+      "integratedLUFS": -15.499,
+      "samplePeak": -2.868,
+      "truePeak4xdBTP": -2.868,
+      "rmsDb": -15.935,
+      "crestDb": 13.067,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.0,
+        0.0,
+        0.08,
+        97.97,
+        1.94,
+        0.0,
+        0.0
+      ],
+      "energyCentroidHz": 932.1,
+      "fiveWelchPeaksHz": [
+        750,
+        984,
+        1125,
+        1477,
+        2039
+      ],
+      "onsetAndPeakMs": [
+        0,
+        12
+      ],
+      "energy10to90Ms": [
+        13,
+        235
+      ],
+      "tailRmsRelativeDbLast20ms": -28.35
+    },
+    {
+      "file": "v6-danger-chime-3.ogg",
+      "sha256": "a536a3e9a9025b05709f8de8c53bd0f515d31220e9b71a1a3d1cc6fa1606aac7",
+      "bytes": 9320,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 32640,
+      "seconds": 0.68,
+      "effectiveKbps": 109.65,
+      "integratedLUFS": -16.445,
+      "samplePeak": -2.468,
+      "truePeak4xdBTP": -2.468,
+      "rmsDb": -16.363,
+      "crestDb": 13.895,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.0,
+        0.0,
+        0.11,
+        97.94,
+        1.94,
+        0.0,
+        0.0
+      ],
+      "energyCentroidHz": 968.9,
+      "fiveWelchPeaksHz": [
+        750,
+        1008,
+        1148,
+        1523,
+        2086
+      ],
+      "onsetAndPeakMs": [
+        0,
+        4
+      ],
+      "energy10to90Ms": [
+        11,
+        239
+      ],
+      "tailRmsRelativeDbLast20ms": -34.471
+    },
+    {
+      "file": "v6-fire-burst-1.ogg",
+      "sha256": "6584d5cdeb8e951f3aa92d417f7f4e4a35f174106615c4e6dec3390b3504acef",
+      "bytes": 4874,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 24000,
+      "seconds": 0.5,
+      "effectiveKbps": 77.98,
+      "integratedLUFS": -19.3,
+      "samplePeak": -2.74,
+      "truePeak4xdBTP": -2.535,
+      "rmsDb": -18.819,
+      "crestDb": 16.079,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        2.74,
+        44.57,
+        3.2,
+        17.39,
+        26.63,
+        5.15,
+        0.3
+      ],
+      "energyCentroidHz": 1673.8,
+      "fiveWelchPeaksHz": [
+        117,
+        2156,
+        305,
+        2438,
+        1898
+      ],
+      "onsetAndPeakMs": [
+        1,
+        39
+      ],
+      "energy10to90Ms": [
+        11,
+        109
+      ],
+      "tailRmsRelativeDbLast20ms": -91.476
+    },
+    {
+      "file": "v6-fire-burst-2.ogg",
+      "sha256": "0eecc89cc60c53e1899332657e4605dec019d071f89505976a759a4a60a5c465",
+      "bytes": 5218,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 25920,
+      "seconds": 0.54,
+      "effectiveKbps": 77.3,
+      "integratedLUFS": -20.554,
+      "samplePeak": -2.968,
+      "truePeak4xdBTP": -2.967,
+      "rmsDb": -19.955,
+      "crestDb": 16.987,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        1.92,
+        47.56,
+        6.65,
+        17.37,
+        22.09,
+        4.21,
+        0.19
+      ],
+      "energyCentroidHz": 1432.9,
+      "fiveWelchPeaksHz": [
+        117,
+        211,
+        1031,
+        1828,
+        797
+      ],
+      "onsetAndPeakMs": [
+        1,
+        31
+      ],
+      "energy10to90Ms": [
+        10,
+        94
+      ],
+      "tailRmsRelativeDbLast20ms": -97.397
+    },
+    {
+      "file": "v6-fire-burst-3.ogg",
+      "sha256": "99cdb4ca107e59b8902eb4bd5d48ccdfcd49ae8597e979803f96e100da977f12",
+      "bytes": 4537,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 21120,
+      "seconds": 0.44,
+      "effectiveKbps": 82.49,
+      "integratedLUFS": -16.863,
+      "samplePeak": -2.551,
+      "truePeak4xdBTP": -2.478,
+      "rmsDb": -18.177,
+      "crestDb": 15.626,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        2.57,
+        46.31,
+        3.64,
+        16.89,
+        26.52,
+        3.85,
+        0.21
+      ],
+      "energyCentroidHz": 1503.4,
+      "fiveWelchPeaksHz": [
+        141,
+        258,
+        3141,
+        961,
+        1383
+      ],
+      "onsetAndPeakMs": [
+        1,
+        42
+      ],
+      "energy10to90Ms": [
+        12,
+        111
+      ],
+      "tailRmsRelativeDbLast20ms": -86.156
+    },
+    {
+      "file": "v6-flesh-heavy-1.ogg",
+      "sha256": "8cb57750fa2f8ebdca0618207eed4e476434650ea7cd9722b8ba5b3b2f04783d",
+      "bytes": 3760,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 15840,
+      "seconds": 0.33,
+      "effectiveKbps": 91.15,
+      "integratedLUFS": null,
+      "samplePeak": -2.676,
+      "truePeak4xdBTP": -2.676,
+      "rmsDb": -16.352,
+      "crestDb": 13.676,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        52.71,
+        34.85,
+        7.17,
+        2.51,
+        2.68,
+        0.07,
+        0.0
+      ],
+      "energyCentroidHz": 220.0,
+      "fiveWelchPeaksHz": [
+        70,
+        234,
+        398,
+        1781,
+        797
+      ],
+      "onsetAndPeakMs": [
+        1,
+        16
+      ],
+      "energy10to90Ms": [
+        10,
+        73
+      ],
+      "tailRmsRelativeDbLast20ms": -75.862
+    },
+    {
+      "file": "v6-flesh-heavy-2.ogg",
+      "sha256": "3d8835bc2bc8a29de29b762bed8fc9a93fcc6c227df4939c234479b06bb8731c",
+      "bytes": 3959,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 16800,
+      "seconds": 0.35,
+      "effectiveKbps": 90.49,
+      "integratedLUFS": null,
+      "samplePeak": -2.888,
+      "truePeak4xdBTP": -2.873,
+      "rmsDb": -17.142,
+      "crestDb": 14.254,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        69.61,
+        21.94,
+        2.51,
+        2.8,
+        3.02,
+        0.07,
+        0.0
+      ],
+      "energyCentroidHz": 208.7,
+      "fiveWelchPeaksHz": [
+        70,
+        164,
+        305,
+        234,
+        469
+      ],
+      "onsetAndPeakMs": [
+        1,
+        35
+      ],
+      "energy10to90Ms": [
+        11,
+        48
+      ],
+      "tailRmsRelativeDbLast20ms": -82.172
+    },
+    {
+      "file": "v6-flesh-heavy-3.ogg",
+      "sha256": "355203bf5b591855e997cda1c707ac5069d6c0f2714258561b7aea4d2d15a97c",
+      "bytes": 3775,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 14400,
+      "seconds": 0.3,
+      "effectiveKbps": 100.67,
+      "integratedLUFS": null,
+      "samplePeak": -2.874,
+      "truePeak4xdBTP": -2.867,
+      "rmsDb": -15.862,
+      "crestDb": 12.988,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        46.57,
+        44.73,
+        4.12,
+        2.27,
+        2.23,
+        0.06,
+        0.0
+      ],
+      "energyCentroidHz": 202.8,
+      "fiveWelchPeaksHz": [
+        70,
+        188,
+        234,
+        352,
+        469
+      ],
+      "onsetAndPeakMs": [
+        1,
+        12
+      ],
+      "energy10to90Ms": [
+        11,
+        80
+      ],
+      "tailRmsRelativeDbLast20ms": -63.226
+    },
+    {
+      "file": "v6-flesh-tear-1.ogg",
+      "sha256": "227ad7ed1359157fd5ece1f6e332f399f254051f1fde453e4aa2ad2295412883",
+      "bytes": 2330,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 7680,
+      "seconds": 0.16,
+      "effectiveKbps": 116.5,
+      "integratedLUFS": null,
+      "samplePeak": -2.742,
+      "truePeak4xdBTP": -2.742,
+      "rmsDb": -15.61,
+      "crestDb": 12.868,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        5.19,
+        60.24,
+        20.7,
+        5.9,
+        7.81,
+        0.15,
+        0.0
+      ],
+      "energyCentroidHz": 466.9,
+      "fiveWelchPeaksHz": [
+        117,
+        258,
+        445,
+        562,
+        2953
+      ],
+      "onsetAndPeakMs": [
+        0,
+        8
+      ],
+      "energy10to90Ms": [
+        5,
+        44
+      ],
+      "tailRmsRelativeDbLast20ms": -55.064
+    },
+    {
+      "file": "v6-flesh-tear-2.ogg",
+      "sha256": "a9f98c6f6cebf5a072205aba52e0755ce1e49f18416cb772b959017e8b2ed227",
+      "bytes": 2649,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 9120,
+      "seconds": 0.19,
+      "effectiveKbps": 111.54,
+      "integratedLUFS": null,
+      "samplePeak": -2.602,
+      "truePeak4xdBTP": -2.602,
+      "rmsDb": -15.392,
+      "crestDb": 12.79,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        20.06,
+        68.43,
+        5.69,
+        2.47,
+        3.26,
+        0.09,
+        0.0
+      ],
+      "energyCentroidHz": 251.7,
+      "fiveWelchPeaksHz": [
+        94,
+        211,
+        258,
+        375,
+        516
+      ],
+      "onsetAndPeakMs": [
+        0,
+        9
+      ],
+      "energy10to90Ms": [
+        7,
+        45
+      ],
+      "tailRmsRelativeDbLast20ms": -63.155
+    },
+    {
+      "file": "v6-flesh-tear-3.ogg",
+      "sha256": "46bc00262ebd5b184ebb5eddbd5b4ae8e78dc0abe9f9f291ea431ed9538fc0cb",
+      "bytes": 2302,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 7200,
+      "seconds": 0.15,
+      "effectiveKbps": 122.77,
+      "integratedLUFS": null,
+      "samplePeak": -2.878,
+      "truePeak4xdBTP": -2.871,
+      "rmsDb": -14.255,
+      "crestDb": 11.377,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        15.86,
+        66.15,
+        10.56,
+        4.26,
+        3.07,
+        0.08,
+        0.0
+      ],
+      "energyCentroidHz": 279.3,
+      "fiveWelchPeaksHz": [
+        94,
+        234,
+        164,
+        469,
+        539
+      ],
+      "onsetAndPeakMs": [
+        0,
+        9
+      ],
+      "energy10to90Ms": [
+        6,
+        39
+      ],
+      "tailRmsRelativeDbLast20ms": -55.773
+    },
+    {
+      "file": "v6-hero-effort-1.ogg",
+      "sha256": "1c4d1ce810a76e041f91e6402fe6123ea78a27701a965bac4ce2ccee0ab12f0c",
+      "bytes": 4266,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 18720,
+      "seconds": 0.39,
+      "effectiveKbps": 87.51,
+      "integratedLUFS": null,
+      "samplePeak": -2.546,
+      "truePeak4xdBTP": -2.544,
+      "rmsDb": -13.501,
+      "crestDb": 10.955,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.09,
+        51.41,
+        15.26,
+        20.72,
+        11.86,
+        0.65,
+        0.0
+      ],
+      "energyCentroidHz": 750.6,
+      "fiveWelchPeaksHz": [
+        141,
+        258,
+        539,
+        609,
+        398
+      ],
+      "onsetAndPeakMs": [
+        2,
+        128
+      ],
+      "energy10to90Ms": [
+        86,
+        264
+      ],
+      "tailRmsRelativeDbLast20ms": -39.213
+    },
+    {
+      "file": "v6-hero-effort-2.ogg",
+      "sha256": "8c87e89a2acede88be5220c77b04cf388c94f6c9535ad2548aa7438342b846d7",
+      "bytes": 3790,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 16320,
+      "seconds": 0.34,
+      "effectiveKbps": 89.18,
+      "integratedLUFS": null,
+      "samplePeak": -2.517,
+      "truePeak4xdBTP": -2.517,
+      "rmsDb": -13.847,
+      "crestDb": 11.33,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.04,
+        46.89,
+        21.76,
+        18.09,
+        12.43,
+        0.79,
+        0.01
+      ],
+      "energyCentroidHz": 793.0,
+      "fiveWelchPeaksHz": [
+        141,
+        305,
+        539,
+        469,
+        586
+      ],
+      "onsetAndPeakMs": [
+        1,
+        198
+      ],
+      "energy10to90Ms": [
+        75,
+        237
+      ],
+      "tailRmsRelativeDbLast20ms": -32.312
+    },
+    {
+      "file": "v6-hero-effort-3.ogg",
+      "sha256": "b3bf54878b71d1a662d18b58bb4db1cf75ac2f4380440deeef931bf2e8d33a0b",
+      "bytes": 4562,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 20160,
+      "seconds": 0.42,
+      "effectiveKbps": 86.9,
+      "integratedLUFS": -13.524,
+      "samplePeak": -2.422,
+      "truePeak4xdBTP": -2.413,
+      "rmsDb": -13.734,
+      "crestDb": 11.312,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.05,
+        48.14,
+        20.16,
+        18.69,
+        12.11,
+        0.83,
+        0.01
+      ],
+      "energyCentroidHz": 772.2,
+      "fiveWelchPeaksHz": [
+        141,
+        281,
+        539,
+        586,
+        445
+      ],
+      "onsetAndPeakMs": [
+        1,
+        210
+      ],
+      "energy10to90Ms": [
+        75,
+        280
+      ],
+      "tailRmsRelativeDbLast20ms": -44.753
+    },
+    {
+      "file": "v6-hero-hurt-1.ogg",
+      "sha256": "a9fc311282dc357828ac4f30dd455e36fd534c0032fc880a626fcb04959864ef",
+      "bytes": 3323,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 13440,
+      "seconds": 0.28,
+      "effectiveKbps": 94.94,
+      "integratedLUFS": null,
+      "samplePeak": -2.652,
+      "truePeak4xdBTP": -2.652,
+      "rmsDb": -13.585,
+      "crestDb": 10.933,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        7.85,
+        67.81,
+        17.17,
+        5.35,
+        1.69,
+        0.1,
+        0.0
+      ],
+      "energyCentroidHz": 274.2,
+      "fiveWelchPeaksHz": [
+        94,
+        211,
+        422,
+        516,
+        1031
+      ],
+      "onsetAndPeakMs": [
+        0,
+        74
+      ],
+      "energy10to90Ms": [
+        39,
+        171
+      ],
+      "tailRmsRelativeDbLast20ms": -55.731
+    },
+    {
+      "file": "v6-hero-hurt-2.ogg",
+      "sha256": "4f1f448f5e53fe30bc88a0ddfa185b2902daabfccf78e9145d1d2d0ee28ee02d",
+      "bytes": 3777,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 15360,
+      "seconds": 0.32,
+      "effectiveKbps": 94.42,
+      "integratedLUFS": null,
+      "samplePeak": -3.09,
+      "truePeak4xdBTP": -3.09,
+      "rmsDb": -14.343,
+      "crestDb": 11.253,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        2.85,
+        69.88,
+        19.79,
+        5.32,
+        2.07,
+        0.07,
+        0.0
+      ],
+      "energyCentroidHz": 289.5,
+      "fiveWelchPeaksHz": [
+        117,
+        211,
+        398,
+        516,
+        1055
+      ],
+      "onsetAndPeakMs": [
+        1,
+        66
+      ],
+      "energy10to90Ms": [
+        43,
+        197
+      ],
+      "tailRmsRelativeDbLast20ms": -55.612
+    },
+    {
+      "file": "v6-hero-hurt-3.ogg",
+      "sha256": "ebeca2a2761b9a05f98c58ab8c4f1374f9fa65df8e914b79d518bf74e93fa4a6",
+      "bytes": 3135,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 12480,
+      "seconds": 0.26,
+      "effectiveKbps": 96.46,
+      "integratedLUFS": null,
+      "samplePeak": -3.033,
+      "truePeak4xdBTP": -3.032,
+      "rmsDb": -12.685,
+      "crestDb": 9.652,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        5.72,
+        70.59,
+        16.03,
+        5.41,
+        2.11,
+        0.11,
+        0.0
+      ],
+      "energyCentroidHz": 288.5,
+      "fiveWelchPeaksHz": [
+        94,
+        211,
+        422,
+        352,
+        1102
+      ],
+      "onsetAndPeakMs": [
+        0,
+        72
+      ],
+      "energy10to90Ms": [
+        37,
+        157
+      ],
+      "tailRmsRelativeDbLast20ms": -50.352
+    },
+    {
+      "file": "v6-ice-shatter-1.ogg",
+      "sha256": "eb3ef75f6ae4f005cb80c2df1947b4d30877878a62b42be66ba00e74729441f9",
+      "bytes": 6462,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 21600,
+      "seconds": 0.45,
+      "effectiveKbps": 114.88,
+      "integratedLUFS": -15.928,
+      "samplePeak": -3.037,
+      "truePeak4xdBTP": -2.82,
+      "rmsDb": -18.955,
+      "crestDb": 15.918,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.0,
+        0.0,
+        0.0,
+        30.34,
+        68.41,
+        1.0,
+        0.25
+      ],
+      "energyCentroidHz": 2347.2,
+      "fiveWelchPeaksHz": [
+        2156,
+        1641,
+        2391,
+        2250,
+        2086
+      ],
+      "onsetAndPeakMs": [
+        0,
+        4
+      ],
+      "energy10to90Ms": [
+        6,
+        243
+      ],
+      "tailRmsRelativeDbLast20ms": -106.991
+    },
+    {
+      "file": "v6-ice-shatter-2.ogg",
+      "sha256": "0ab826ddb5b529d14d84f4be26045d8821c516fbfca2908d851f7490b06d43dd",
+      "bytes": 7231,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 24960,
+      "seconds": 0.52,
+      "effectiveKbps": 111.25,
+      "integratedLUFS": -16.765,
+      "samplePeak": -2.38,
+      "truePeak4xdBTP": -2.379,
+      "rmsDb": -18.923,
+      "crestDb": 16.543,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.0,
+        0.0,
+        0.0,
+        41.46,
+        56.52,
+        1.58,
+        0.44
+      ],
+      "energyCentroidHz": 2500.7,
+      "fiveWelchPeaksHz": [
+        2930,
+        1641,
+        2227,
+        1805,
+        2344
+      ],
+      "onsetAndPeakMs": [
+        0,
+        3
+      ],
+      "energy10to90Ms": [
+        7,
+        250
+      ],
+      "tailRmsRelativeDbLast20ms": -116.742
+    },
+    {
+      "file": "v6-ice-shatter-3.ogg",
+      "sha256": "8bcb79bd5e7f2003f5cd41656961fd0b571be2b4a73d49bb29098d01690d1c47",
+      "bytes": 5908,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 19680,
+      "seconds": 0.41,
+      "effectiveKbps": 115.28,
+      "integratedLUFS": -15.217,
+      "samplePeak": -2.652,
+      "truePeak4xdBTP": -2.651,
+      "rmsDb": -18.177,
+      "crestDb": 15.525,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.0,
+        0.0,
+        0.0,
+        12.6,
+        85.66,
+        1.43,
+        0.3
+      ],
+      "energyCentroidHz": 2768.1,
+      "fiveWelchPeaksHz": [
+        2156,
+        3000,
+        2461,
+        1852,
+        2227
+      ],
+      "onsetAndPeakMs": [
+        0,
+        6
+      ],
+      "energy10to90Ms": [
+        9,
+        240
+      ],
+      "tailRmsRelativeDbLast20ms": -25.696
+    },
+    {
+      "file": "v6-lightning-crack-1.ogg",
+      "sha256": "bf7cb00ec31de9b968ef0c548ec8c93b6c5385db590ff9831397bc11b813a29e",
+      "bytes": 3375,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 13920,
+      "seconds": 0.29,
+      "effectiveKbps": 93.1,
+      "integratedLUFS": null,
+      "samplePeak": -2.504,
+      "truePeak4xdBTP": -1.568,
+      "rmsDb": -20.493,
+      "crestDb": 17.989,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.03,
+        2.42,
+        26.36,
+        39.25,
+        11.84,
+        14.11,
+        5.98
+      ],
+      "energyCentroidHz": 3192.9,
+      "fiveWelchPeaksHz": [
+        1758,
+        375,
+        305,
+        1477,
+        938
+      ],
+      "onsetAndPeakMs": [
+        0,
+        7
+      ],
+      "energy10to90Ms": [
+        2,
+        66
+      ],
+      "tailRmsRelativeDbLast20ms": -93.801
+    },
+    {
+      "file": "v6-lightning-crack-2.ogg",
+      "sha256": "b1ba2f2bfe3c82111802b4fbb657b11333635d115501f6507651fcfc08a541be",
+      "bytes": 3714,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 15840,
+      "seconds": 0.33,
+      "effectiveKbps": 90.04,
+      "integratedLUFS": null,
+      "samplePeak": -2.549,
+      "truePeak4xdBTP": -2.549,
+      "rmsDb": -22.673,
+      "crestDb": 20.124,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.05,
+        3.48,
+        28.95,
+        31.18,
+        14.34,
+        15.16,
+        6.83
+      ],
+      "energyCentroidHz": 3272.5,
+      "fiveWelchPeaksHz": [
+        422,
+        352,
+        2062,
+        281,
+        188
+      ],
+      "onsetAndPeakMs": [
+        0,
+        2
+      ],
+      "energy10to90Ms": [
+        2,
+        79
+      ],
+      "tailRmsRelativeDbLast20ms": -101.696
+    },
+    {
+      "file": "v6-lightning-crack-3.ogg",
+      "sha256": "359f86fae9943ffd7ac557d41e893f19adc7784ec1010076f5b4407153b617fe",
+      "bytes": 2978,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 11040,
+      "seconds": 0.23,
+      "effectiveKbps": 103.58,
+      "integratedLUFS": null,
+      "samplePeak": -2.705,
+      "truePeak4xdBTP": -2.702,
+      "rmsDb": -20.168,
+      "crestDb": 17.463,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.02,
+        1.79,
+        27.17,
+        34.66,
+        14.52,
+        14.81,
+        7.04
+      ],
+      "energyCentroidHz": 3312.6,
+      "fiveWelchPeaksHz": [
+        398,
+        258,
+        539,
+        1266,
+        914
+      ],
+      "onsetAndPeakMs": [
+        0,
+        2
+      ],
+      "energy10to90Ms": [
+        2,
+        91
+      ],
+      "tailRmsRelativeDbLast20ms": -35.223
+    },
+    {
+      "file": "v6-parry-ring-1.ogg",
+      "sha256": "cdac277892e72ac60cfbb2f73ae215980a1e0fbc6fdc470631112ee8eb15db12",
+      "bytes": 11106,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 36480,
+      "seconds": 0.76,
+      "effectiveKbps": 116.91,
+      "integratedLUFS": -20.897,
+      "samplePeak": -3.0,
+      "truePeak4xdBTP": -2.999,
+      "rmsDb": -19.898,
+      "crestDb": 16.898,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.0,
+        0.02,
+        0.54,
+        83.53,
+        15.81,
+        0.11,
+        0.0
+      ],
+      "energyCentroidHz": 1325.2,
+      "fiveWelchPeaksHz": [
+        891,
+        1289,
+        1078,
+        2297,
+        3000
+      ],
+      "onsetAndPeakMs": [
+        0,
+        13
+      ],
+      "energy10to90Ms": [
+        8,
+        202
+      ],
+      "tailRmsRelativeDbLast20ms": -50.264
+    },
+    {
+      "file": "v6-parry-ring-2.ogg",
+      "sha256": "3b4a08d77ad74d702dc6901cf3ad22e909a80d5b9387f5b91646bf578ab042bf",
+      "bytes": 12954,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 43680,
+      "seconds": 0.91,
+      "effectiveKbps": 113.88,
+      "integratedLUFS": -21.949,
+      "samplePeak": -3.142,
+      "truePeak4xdBTP": -3.137,
+      "rmsDb": -21.452,
+      "crestDb": 18.31,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.0,
+        0.0,
+        0.87,
+        83.11,
+        15.92,
+        0.09,
+        0.0
+      ],
+      "energyCentroidHz": 1447.9,
+      "fiveWelchPeaksHz": [
+        984,
+        1453,
+        2555,
+        3352,
+        1266
+      ],
+      "onsetAndPeakMs": [
+        0,
+        8
+      ],
+      "energy10to90Ms": [
+        6,
+        259
+      ],
+      "tailRmsRelativeDbLast20ms": -50.046
+    },
+    {
+      "file": "v6-parry-ring-3.ogg",
+      "sha256": "069e811dcc7009ce019f2acc9845703dfb5910fc79024d36861b05e3f1cbf730",
+      "bytes": 11143,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 38400,
+      "seconds": 0.8,
+      "effectiveKbps": 111.43,
+      "integratedLUFS": -20.371,
+      "samplePeak": -2.579,
+      "truePeak4xdBTP": -2.563,
+      "rmsDb": -19.902,
+      "crestDb": 17.323,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        0.0,
+        0.0,
+        0.94,
+        86.6,
+        12.34,
+        0.12,
+        0.01
+      ],
+      "energyCentroidHz": 1291.0,
+      "fiveWelchPeaksHz": [
+        914,
+        1359,
+        3141,
+        2391,
+        1148
+      ],
+      "onsetAndPeakMs": [
+        0,
+        20
+      ],
+      "energy10to90Ms": [
+        9,
+        244
+      ],
+      "tailRmsRelativeDbLast20ms": -46.733
+    },
+    {
+      "file": "v6-shield-bash-1.ogg",
+      "sha256": "00270ba7174ba76d7213fcdbca94bdc88a41e7c6f90448bc9977c6a59134e0f2",
+      "bytes": 4198,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 17760,
+      "seconds": 0.37,
+      "effectiveKbps": 90.77,
+      "integratedLUFS": null,
+      "samplePeak": -2.758,
+      "truePeak4xdBTP": -2.752,
+      "rmsDb": -16.272,
+      "crestDb": 13.514,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        24.73,
+        64.98,
+        5.56,
+        4.16,
+        0.46,
+        0.03,
+        0.0
+      ],
+      "energyCentroidHz": 201.6,
+      "fiveWelchPeaksHz": [
+        188,
+        47,
+        328,
+        1102,
+        680
+      ],
+      "onsetAndPeakMs": [
+        2,
+        47
+      ],
+      "energy10to90Ms": [
+        10,
+        101
+      ],
+      "tailRmsRelativeDbLast20ms": -76.823
+    },
+    {
+      "file": "v6-shield-bash-2.ogg",
+      "sha256": "a1041efae2ffda53064d09a36ec89050b5d6bde263701fd27ecebaaf05c565ff",
+      "bytes": 4665,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 19200,
+      "seconds": 0.4,
+      "effectiveKbps": 93.3,
+      "integratedLUFS": -18.972,
+      "samplePeak": -2.872,
+      "truePeak4xdBTP": -2.872,
+      "rmsDb": -17.645,
+      "crestDb": 14.773,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        26.56,
+        46.53,
+        23.19,
+        2.99,
+        0.59,
+        0.05,
+        0.0
+      ],
+      "energyCentroidHz": 212.3,
+      "fiveWelchPeaksHz": [
+        70,
+        164,
+        258,
+        375,
+        1195
+      ],
+      "onsetAndPeakMs": [
+        2,
+        47
+      ],
+      "energy10to90Ms": [
+        9,
+        81
+      ],
+      "tailRmsRelativeDbLast20ms": -90.616
+    },
+    {
+      "file": "v6-shield-bash-3.ogg",
+      "sha256": "9b7145d79103c55929cfacd837ff01b4de12ca7236798d0aedc5dbccce97c92b",
+      "bytes": 3991,
+      "codec": "opus",
+      "nativeRate": 48000,
+      "channels": 1,
+      "decodedFrames": 15360,
+      "seconds": 0.32,
+      "effectiveKbps": 99.78,
+      "integratedLUFS": null,
+      "samplePeak": -2.745,
+      "truePeak4xdBTP": -2.743,
+      "rmsDb": -16.96,
+      "crestDb": 14.215,
+      "bandPercent20to80_80to250_250to500_500to2k_2kto6k_6kto12k_12kto24k": [
+        22.2,
+        55.9,
+        12.14,
+        8.26,
+        1.41,
+        0.05,
+        0.0
+      ],
+      "energyCentroidHz": 261.8,
+      "fiveWelchPeaksHz": [
+        70,
+        141,
+        258,
+        1078,
+        352
+      ],
+      "onsetAndPeakMs": [
+        2,
+        29
+      ],
+      "energy10to90Ms": [
+        9,
+        74
+      ],
+      "tailRmsRelativeDbLast20ms": -70.862
+    }
+  ],
+  "foleyPairDistances": [
+    {
+      "pair": [
+        "v6-boss-roar-1.ogg",
+        "v6-boss-roar-3.ogg"
+      ],
+      "bandHellinger": 0.0529
+    },
+    {
+      "pair": [
+        "v6-danger-chime-2.ogg",
+        "v6-danger-chime-3.ogg"
+      ],
+      "bandHellinger": 0.0557
+    },
+    {
+      "pair": [
+        "v6-danger-chime-1.ogg",
+        "v6-danger-chime-2.ogg"
+      ],
+      "bandHellinger": 0.0608
+    },
+    {
+      "pair": [
+        "v6-boss-roar-2.ogg",
+        "v6-boss-roar-3.ogg"
+      ],
+      "bandHellinger": 0.0653
+    },
+    {
+      "pair": [
+        "v6-blade-finish-3.ogg",
+        "v6-blade-heavy-3.ogg"
+      ],
+      "bandHellinger": 0.07
+    },
+    {
+      "pair": [
+        "v6-boss-roar-1.ogg",
+        "v6-boss-roar-2.ogg"
+      ],
+      "bandHellinger": 0.0727
+    },
+    {
+      "pair": [
+        "v6-hero-hurt-1.ogg",
+        "v6-hero-hurt-3.ogg"
+      ],
+      "bandHellinger": 0.0738
+    },
+    {
+      "pair": [
+        "v6-parry-ring-1.ogg",
+        "v6-parry-ring-3.ogg"
+      ],
+      "bandHellinger": 0.0955
+    },
+    {
+      "pair": [
+        "v6-blade-finish-2.ogg",
+        "v6-blade-heavy-2.ogg"
+      ],
+      "bandHellinger": 0.0965
+    },
+    {
+      "pair": [
+        "v6-fire-burst-1.ogg",
+        "v6-fire-burst-3.ogg"
+      ],
+      "bandHellinger": 0.1007
+    },
+    {
+      "pair": [
+        "v6-danger-chime-1.ogg",
+        "v6-danger-chime-3.ogg"
+      ],
+      "bandHellinger": 0.1032
+    },
+    {
+      "pair": [
+        "v6-hero-effort-1.ogg",
+        "v6-hero-effort-3.ogg"
+      ],
+      "bandHellinger": 0.1058
+    },
+    {
+      "pair": [
+        "v6-hero-hurt-2.ogg",
+        "v6-hero-hurt-3.ogg"
+      ],
+      "bandHellinger": 0.1132
+    },
+    {
+      "pair": [
+        "v6-flesh-tear-2.ogg",
+        "v6-flesh-tear-3.ogg"
+      ],
+      "bandHellinger": 0.1161
+    },
+    {
+      "pair": [
+        "v6-lightning-crack-2.ogg",
+        "v6-lightning-crack-3.ogg"
+      ],
+      "bandHellinger": 0.1235
+    },
+    {
+      "pair": [
+        "v6-blade-finish-1.ogg",
+        "v6-blade-heavy-1.ogg"
+      ],
+      "bandHellinger": 0.1376
+    }
+  ],
+  "foleyTotalBytes": 259478,
+  "mix": []
+}

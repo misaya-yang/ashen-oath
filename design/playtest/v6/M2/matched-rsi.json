@@ -1,0 +1,453 @@
+{
+  "notes": "Matched genuine keyboard input. Rows are registered to player/victim world poses, not the digits. If a camera or pose is not identical the exact offsets are reported rather than declaring pixel equivalence.",
+  "scenes": [
+    {
+      "when": "previous",
+      "sources": [
+        {
+          "source": "rsi-before-vault-previous.png",
+          "t": 1.7999999999999985,
+          "sha256": "1577721f4ba6613c0b340f00778570a44dc8711cb5df31d3932b3886ffbb0dad",
+          "gameSha256": "f4b4d450b3869b8ab1e7a5825782bc372b372e4bf416f3b3cd54ae8cfe298ea0",
+          "viewport": [
+            1280,
+            720
+          ],
+          "cam": {
+            "left": 2.8960845755181595,
+            "top": 96.38945820159495,
+            "width": 1018.9726031013962,
+            "height": 573.1720892445354,
+            "zoom": 1.2561672375725585
+          },
+          "playerFootWorld": [
+            308.6312400093674,
+            451.7119772200308,
+            1
+          ],
+          "playerAction": {
+            "id": "guardian_crush",
+            "phase": "active",
+            "elapsed": 0.13333333333333333,
+            "startup": 0.127,
+            "progress": 0.315955766192733
+          },
+          "enemyHits": {
+            "vault-1/mob0": [
+              {
+                "move": "guardian_crush",
+                "amount": 37,
+                "t": 1.7999999999999985,
+                "headWorld": {
+                  "x": 426.013808749537,
+                  "y": 375.51810178083167
+                },
+                "headPixel": [
+                  531.506622743665,
+                  350.6322571323051
+                ]
+              }
+            ]
+          },
+          "cropBox": [
+            308,
+            189,
+            738,
+            449
+          ]
+        },
+        {
+          "source": "rsi-after-vault-previous.png",
+          "t": 1.7999999999999985,
+          "sha256": "cac973de555e27b8c44f6673ed968208766ca3d03a1cf1db3f718c360848f43c",
+          "gameSha256": "5bf4933e287c9664d4836dac694c2c4cb81bda46c008925171e6e5cf308ef09f",
+          "viewport": [
+            1280,
+            720
+          ],
+          "cam": {
+            "left": 2.8960845755181595,
+            "top": 96.38945820159495,
+            "width": 1018.9726031013962,
+            "height": 573.1720892445354,
+            "zoom": 1.2561672375725585
+          },
+          "playerFootWorld": [
+            308.6312400093674,
+            451.7119772200308,
+            1
+          ],
+          "playerAction": {
+            "id": "guardian_crush",
+            "phase": "active",
+            "elapsed": 0.13333333333333333,
+            "startup": 0.127,
+            "progress": 0.315955766192733
+          },
+          "enemyHits": {
+            "vault-1/mob0": [
+              {
+                "move": "guardian_crush",
+                "amount": 37,
+                "t": 1.7999999999999985,
+                "headWorld": {
+                  "x": 426.013808749537,
+                  "y": 375.51810178083167
+                },
+                "headPixel": [
+                  531.506622743665,
+                  350.6322571323051
+                ]
+              }
+            ]
+          },
+          "cropBox": [
+            308,
+            189,
+            738,
+            449
+          ]
+        }
+      ],
+      "deltaT": 0.0,
+      "maxCameraAbsDelta": 0.0,
+      "maxPlayerFootDelta": 0.0
+    },
+    {
+      "when": "multiple",
+      "sources": [
+        {
+          "source": "rsi-before-vault-multiple.png",
+          "t": 1.866666666666665,
+          "sha256": "38be05b2858836de04f8786379c446f0b5a7a51d15e8dd3e12cfdb604bf289c1",
+          "gameSha256": "f4b4d450b3869b8ab1e7a5825782bc372b372e4bf416f3b3cd54ae8cfe298ea0",
+          "viewport": [
+            1280,
+            720
+          ],
+          "cam": {
+            "left": 14.458132929775218,
+            "top": 108.00769977299859,
+            "width": 999.0837341404496,
+            "height": 561.9846004540028,
+            "zoom": 1.2811738959009613
+          },
+          "playerFootWorld": [
+            329.9265460504867,
+            458.7119772200308,
+            27.33888888888888
+          ],
+          "playerAction": {
+            "id": "guardian_crush",
+            "phase": "active",
+            "elapsed": 0.19999999999999998,
+            "startup": 0.127,
+            "progress": 0.4739336492890995
+          },
+          "enemyHits": {
+            "vault-1/mob0": [
+              {
+                "move": "guardian_crush",
+                "amount": 37,
+                "t": 1.7999999999999985,
+                "headWorld": {
+                  "x": 387.2583374337067,
+                  "y": 359.0920327331168
+                },
+                "headPixel": [
+                  477.621890396977,
+                  321.6826930582088
+                ]
+              },
+              {
+                "move": "guardian_crush",
+                "amount": 6,
+                "t": 1.866666666666665,
+                "headWorld": {
+                  "x": 387.2583374337067,
+                  "y": 359.0920327331168
+                },
+                "headPixel": [
+                  477.621890396977,
+                  321.6826930582088
+                ]
+              }
+            ],
+            "vault-1/mob1": [
+              {
+                "move": "guardian_crush",
+                "amount": 6,
+                "t": 1.866666666666665,
+                "headWorld": {
+                  "x": 451.0663885105927,
+                  "y": 377.2622399981289
+                },
+                "headPixel": [
+                  559.3710997849985,
+                  344.96188828925233
+                ]
+              }
+            ]
+          },
+          "cropBox": [
+            254,
+            160,
+            684,
+            420
+          ]
+        },
+        {
+          "source": "rsi-after-vault-multiple.png",
+          "t": 1.866666666666665,
+          "sha256": "957ad70bf6612738f345ddd29bc5690dde9c48d79a8d250976f9baf8acb4dcbd",
+          "gameSha256": "5bf4933e287c9664d4836dac694c2c4cb81bda46c008925171e6e5cf308ef09f",
+          "viewport": [
+            1280,
+            720
+          ],
+          "cam": {
+            "left": 14.458132929775218,
+            "top": 108.00769977299859,
+            "width": 999.0837341404496,
+            "height": 561.9846004540028,
+            "zoom": 1.2811738959009613
+          },
+          "playerFootWorld": [
+            329.9265460504867,
+            458.7119772200308,
+            27.33888888888888
+          ],
+          "playerAction": {
+            "id": "guardian_crush",
+            "phase": "active",
+            "elapsed": 0.19999999999999998,
+            "startup": 0.127,
+            "progress": 0.4739336492890995
+          },
+          "enemyHits": {
+            "vault-1/mob0": [
+              {
+                "move": "guardian_crush",
+                "amount": 37,
+                "t": 1.7999999999999985,
+                "headWorld": {
+                  "x": 387.2583374337067,
+                  "y": 359.0920327331168
+                },
+                "headPixel": [
+                  477.621890396977,
+                  321.6826930582088
+                ]
+              },
+              {
+                "move": "guardian_crush",
+                "amount": 6,
+                "t": 1.866666666666665,
+                "headWorld": {
+                  "x": 387.2583374337067,
+                  "y": 359.0920327331168
+                },
+                "headPixel": [
+                  477.621890396977,
+                  321.6826930582088
+                ]
+              }
+            ],
+            "vault-1/mob1": [
+              {
+                "move": "guardian_crush",
+                "amount": 6,
+                "t": 1.866666666666665,
+                "headWorld": {
+                  "x": 451.0663885105927,
+                  "y": 377.2622399981289
+                },
+                "headPixel": [
+                  559.3710997849985,
+                  344.96188828925233
+                ]
+              }
+            ]
+          },
+          "cropBox": [
+            254,
+            160,
+            684,
+            420
+          ]
+        }
+      ],
+      "deltaT": 0.0,
+      "maxCameraAbsDelta": 0.0,
+      "maxPlayerFootDelta": 0.0
+    },
+    {
+      "when": "following",
+      "sources": [
+        {
+          "source": "rsi-before-vault-following.png",
+          "t": 1.9333333333333313,
+          "sha256": "fc4cff116df333fc9dfdaad91a30e4a1b939e062044b7c07558a3564bb09e18d",
+          "gameSha256": "f4b4d450b3869b8ab1e7a5825782bc372b372e4bf416f3b3cd54ae8cfe298ea0",
+          "viewport": [
+            1280,
+            720
+          ],
+          "cam": {
+            "left": 7.292313581824999,
+            "top": 104.81318301570383,
+            "width": 1010.4420159441642,
+            "height": 568.3736339685923,
+            "zoom": 1.2667723429968012
+          },
+          "playerFootWorld": [
+            330.6195691356013,
+            458.7119772200308,
+            48.03333333333332
+          ],
+          "playerAction": {
+            "id": "guardian_crush",
+            "phase": "recovery",
+            "elapsed": 0.26666666666666666,
+            "startup": 0.127,
+            "progress": 0.631911532385466
+          },
+          "enemyHits": {
+            "vault-1/mob0": [
+              {
+                "move": "guardian_crush",
+                "amount": 37,
+                "t": 1.7999999999999985,
+                "headWorld": {
+                  "x": 374.2398696202485,
+                  "y": 351.63386005817915
+                },
+                "headPixel": [
+                  464.83901531974374,
+                  312.66560735715325
+                ]
+              },
+              {
+                "move": "guardian_crush",
+                "amount": 6,
+                "t": 1.866666666666665,
+                "headWorld": {
+                  "x": 374.2398696202485,
+                  "y": 351.63386005817915
+                },
+                "headPixel": [
+                  464.83901531974374,
+                  312.66560735715325
+                ]
+              }
+            ],
+            "vault-1/mob1": [
+              {
+                "move": "guardian_crush",
+                "amount": 6,
+                "t": 1.866666666666665,
+                "headWorld": {
+                  "x": 443.27080008386156,
+                  "y": 374.89452611839533
+                },
+                "headPixel": [
+                  552.2854888423842,
+                  342.13157580191944
+                ]
+              }
+            ]
+          },
+          "cropBox": [
+            241,
+            151,
+            671,
+            411
+          ]
+        },
+        {
+          "source": "rsi-after-vault-following.png",
+          "t": 1.9333333333333313,
+          "sha256": "1119ddf467ec7ea1a32f331e42576bbfb7409ed271480ed1fbe068bfe8b16f80",
+          "gameSha256": "5bf4933e287c9664d4836dac694c2c4cb81bda46c008925171e6e5cf308ef09f",
+          "viewport": [
+            1280,
+            720
+          ],
+          "cam": {
+            "left": 7.292313581824999,
+            "top": 104.81318301570383,
+            "width": 1010.4420159441642,
+            "height": 568.3736339685923,
+            "zoom": 1.2667723429968012
+          },
+          "playerFootWorld": [
+            330.6195691356013,
+            458.7119772200308,
+            48.03333333333332
+          ],
+          "playerAction": {
+            "id": "guardian_crush",
+            "phase": "recovery",
+            "elapsed": 0.26666666666666666,
+            "startup": 0.127,
+            "progress": 0.631911532385466
+          },
+          "enemyHits": {
+            "vault-1/mob0": [
+              {
+                "move": "guardian_crush",
+                "amount": 37,
+                "t": 1.7999999999999985,
+                "headWorld": {
+                  "x": 374.2398696202485,
+                  "y": 351.63386005817915
+                },
+                "headPixel": [
+                  464.83901531974374,
+                  312.66560735715325
+                ]
+              },
+              {
+                "move": "guardian_crush",
+                "amount": 6,
+                "t": 1.866666666666665,
+                "headWorld": {
+                  "x": 374.2398696202485,
+                  "y": 351.63386005817915
+                },
+                "headPixel": [
+                  464.83901531974374,
+                  312.66560735715325
+                ]
+              }
+            ],
+            "vault-1/mob1": [
+              {
+                "move": "guardian_crush",
+                "amount": 6,
+                "t": 1.866666666666665,
+                "headWorld": {
+                  "x": 443.27080008386156,
+                  "y": 374.89452611839533
+                },
+                "headPixel": [
+                  552.2854888423842,
+                  342.13157580191944
+                ]
+              }
+            ]
+          },
+          "cropBox": [
+            241,
+            151,
+            671,
+            411
+          ]
+        }
+      ],
+      "deltaT": 0.0,
+      "maxCameraAbsDelta": 0.0,
+      "maxPlayerFootDelta": 0.0
+    }
+  ]
+}

@@ -1,0 +1,2475 @@
+{
+ "slug": "before-priest-follow-desktop",
+ "variant": "before",
+ "role": "priest",
+ "mode": "follow",
+ "viewport": "desktop",
+ "expected": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+ "origin": "http://127.0.0.1:8100",
+ "fixture": "from-town/priest.json",
+ "fixtureSHA": "42273fe77d61346d8405ed8cca83280a45804c10a59268c9491099b88ac2c55a",
+ "initialSave": {
+  "level": 1,
+  "route": "dungeon",
+  "job": "priest",
+  "rawSHA": "42273fe77d61346d8405ed8cca83280a45804c10a59268c9491099b88ac2c55a"
+ },
+ "scene": "Dungeon",
+ "images": [
+  {
+   "name": "opportunity",
+   "file": "before-priest-follow-desktop--opportunity.png",
+   "sha256": "91b490e9f25b9f910a8413688365616d199857f671e86a9fadb0e6de38117730",
+   "sample": {
+    "f": 41,
+    "t": 0.6500000000000004,
+    "p": {
+     "x": 176,
+     "y": 445,
+     "z": 0,
+     "dir": 1,
+     "act": {
+      "id": "priest_hook",
+      "t": 0.2333333333333333,
+      "phase": "recovery"
+     },
+     "hp": 262,
+     "mp": 0,
+     "st": 99,
+     "cd": {
+      "priest_hook": 4.7666666666666675
+     },
+     "pose": "cast"
+    },
+    "active": [],
+    "remain": null,
+    "dir": null,
+    "receipt": null,
+    "dom": {
+     "btn": [],
+     "hull": []
+    },
+    "view": [
+     1280,
+     720,
+     1280
+    ],
+    "canvas": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "touchHandle": null,
+    "allSkillBounds": [
+     [
+      "priest_free",
+      [
+       385.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "priest_quake",
+      [
+       453.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "priest_hook",
+      [
+       521.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "priest_shoulder",
+      [
+       589.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "priest_banner",
+      [
+       657.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "priest_awakening",
+      [
+       729.28,
+       630.5,
+       58,
+       58
+      ]
+     ],
+     [
+      "priest_meteor",
+      [
+       804.28,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "priest_rage",
+      [
+       852.39,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "priest_spin",
+      [
+       900.5,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "priest_signature",
+      [
+       948.61,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ]
+    ],
+    "cluster": [],
+    "foot": null,
+    "enemies": 10
+   }
+  },
+  {
+   "name": "matched-pre-input",
+   "file": "before-priest-follow-desktop--matched-pre-input.png",
+   "sha256": "91b490e9f25b9f910a8413688365616d199857f671e86a9fadb0e6de38117730",
+   "sample": {
+    "f": 41,
+    "t": 0.6500000000000004,
+    "p": {
+     "x": 176,
+     "y": 445,
+     "z": 0,
+     "dir": 1,
+     "act": {
+      "id": "priest_hook",
+      "t": 0.2333333333333333,
+      "phase": "recovery"
+     },
+     "hp": 262,
+     "mp": 0,
+     "st": 99,
+     "cd": {
+      "priest_hook": 4.7666666666666675
+     },
+     "pose": "cast"
+    },
+    "active": [],
+    "remain": null,
+    "dir": null,
+    "receipt": null,
+    "dom": {
+     "btn": [],
+     "hull": []
+    },
+    "view": [
+     1280,
+     720,
+     1280
+    ],
+    "canvas": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "touchHandle": null,
+    "allSkillBounds": [
+     [
+      "priest_free",
+      [
+       385.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "priest_quake",
+      [
+       453.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "priest_hook",
+      [
+       521.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "priest_shoulder",
+      [
+       589.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "priest_banner",
+      [
+       657.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "priest_awakening",
+      [
+       729.28,
+       630.5,
+       58,
+       58
+      ]
+     ],
+     [
+      "priest_meteor",
+      [
+       804.28,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "priest_rage",
+      [
+       852.39,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "priest_spin",
+      [
+       900.5,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "priest_signature",
+      [
+       948.61,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ]
+    ],
+    "cluster": [],
+    "foot": null,
+    "enemies": 10
+   }
+  },
+  {
+   "name": "after-follow",
+   "file": "before-priest-follow-desktop--after-follow.png",
+   "sha256": "4709f8638b951947f5aaf2f4a0a8787596ef73a5721ad7cda3f9d716245e9fca",
+   "sample": {
+    "f": 49,
+    "t": 0.7833333333333341,
+    "p": {
+     "x": 179.91368948320414,
+     "y": 445,
+     "z": 0,
+     "dir": 1,
+     "act": {
+      "id": "priest_quake",
+      "t": 0.06666666666666667,
+      "phase": "startup"
+     },
+     "hp": 262,
+     "mp": 0,
+     "st": 88.8,
+     "cd": {
+      "priest_hook": 4.633333333333335,
+      "breath": 0.5833333333333331,
+      "priest_quake": 4.933333333333334
+     },
+     "pose": "cast"
+    },
+    "active": [],
+    "remain": null,
+    "dir": null,
+    "receipt": null,
+    "dom": {
+     "btn": [],
+     "hull": []
+    },
+    "view": [
+     1280,
+     720,
+     1280
+    ],
+    "canvas": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "touchHandle": null,
+    "allSkillBounds": [
+     [
+      "priest_free",
+      [
+       385.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "priest_quake",
+      [
+       453.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "priest_hook",
+      [
+       521.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "priest_shoulder",
+      [
+       589.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "priest_banner",
+      [
+       657.28,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "priest_awakening",
+      [
+       729.28,
+       630.5,
+       58,
+       58
+      ]
+     ],
+     [
+      "priest_meteor",
+      [
+       804.28,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "priest_rage",
+      [
+       852.39,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "priest_spin",
+      [
+       900.5,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "priest_signature",
+      [
+       948.61,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ]
+    ],
+    "cluster": [],
+    "foot": null,
+    "enemies": 10
+   }
+  },
+  {
+   "name": "skill-book",
+   "file": "before-priest-follow-desktop--skill-book.png",
+   "sha256": "da57f334f6fd035756bd15c7a85ade11b577ed82554b0097659897179a369b10",
+   "sample": {
+    "opened": true,
+    "role": "priest",
+    "panels": [
+     {
+      "id": 1,
+      "kind": "skills"
+     }
+    ],
+    "dimensions": [
+     1280,
+     720,
+     1280
+    ],
+    "bounds": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "documentHeight": 720,
+    "actorRole": "priest",
+    "headings": [
+     [
+      "职业招式",
+      [
+       40,
+       18.5,
+       172,
+       39
+      ]
+     ],
+     [
+      "狂怒祭司",
+      [
+       42,
+       440.36,
+       398.8,
+       55.45
+      ]
+     ],
+     [
+      "普攻 · 4 段　/　传承 50 式",
+      [
+       42,
+       552.61,
+       398.8,
+       23
+      ]
+     ],
+     [
+      "裂殿之锤",
+      [
+       888.59,
+       241,
+       353.39,
+       37.75
+      ]
+     ]
+    ],
+    "controls": [
+     {
+      "t": "×",
+      "id": null,
+      "class": "icon-button",
+      "data": {},
+      "aria": "关闭面板",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1194,
+       15,
+       46,
+       46
+      ]
+     },
+     {
+      "t": "研习",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       486.39,
+       17,
+       36,
+       42
+      ]
+     },
+     {
+      "t": "连契与配装",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       548.39,
+       17.5,
+       90,
+       41
+      ]
+     },
+     {
+      "t": "基础",
+      "id": null,
+      "class": "selected",
+      "data": {},
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       80,
+       30,
+       41
+      ]
+     },
+     {
+      "t": "常驻",
+      "id": null,
+      "class": "",
+      "data": {
+       "quickPage": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       530.67,
+       80,
+       30,
+       41
+      ]
+     },
+     {
+      "t": "小招 33",
+      "id": null,
+      "class": "",
+      "data": {
+       "lessons": "true"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       584.55,
+       80,
+       50.56,
+       41
+      ]
+     },
+     {
+      "t": "本体进阶",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       658.97,
+       80,
+       60,
+       41
+      ]
+     },
+     {
+      "t": "觉醒",
+      "id": null,
+      "class": "",
+      "data": {
+       "awakenings": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       742.84,
+       80,
+       42.88,
+       41
+      ]
+     },
+     {
+      "t": "被动",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       809.59,
+       80,
+       30,
+       41
+      ]
+     },
+     {
+      "t": "裂殿之锤第 1 阶 ↑ ↑U",
+      "id": null,
+      "class": "selected",
+      "data": {
+       "art": "priest_quake"
+      },
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       476.8,
+       136,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "狱链回拽第 1 阶 → →I",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "priest_hook"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       201,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "狂怒肩撞第 1 阶 ↓ →O",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "priest_shoulder"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       266,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "焚铭战旗第 1 阶 ↓ ↓P",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "priest_banner"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       331,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "陨锤跳劈第 1 阶 ← ←1",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "priest_meteor"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       396,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "血誓狂化第 1 阶 → ↓2",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "priest_rage"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       461,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "血辙连环第 1 阶 ← ↑3",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "priest_spin"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       526,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "升至第 2 阶 · 1 悟点",
+      "id": null,
+      "class": "primary small",
+      "data": {
+       "study": "priest_quake"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       888.59,
+       441.25,
+       353.39,
+       44
+      ]
+     },
+     {
+      "t": "一",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "0"
+      },
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       888.59,
+       497.25,
+       39,
+       34
+      ]
+     },
+     {
+      "t": "二",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "1"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       937.59,
+       497.25,
+       39,
+       34
+      ]
+     },
+     {
+      "t": "三",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "2"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       986.59,
+       497.25,
+       39,
+       34
+      ]
+     },
+     {
+      "t": "四",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "3"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       1035.59,
+       497.25,
+       39,
+       34
+      ]
+     },
+     {
+      "t": "U 裂殿之锤",
+      "id": null,
+      "class": "",
+      "data": {
+       "bindSlot": "0"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       888.59,
+       563.25,
+       83.84,
+       52
+      ]
+     },
+     {
+      "t": "I 狱链回拽",
+      "id": null,
+      "class": "",
+      "data": {
+       "bindSlot": "1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       978.44,
+       563.25,
+       83.86,
+       52
+      ]
+     },
+     {
+      "t": "O 狂怒肩撞",
+      "id": null,
+      "class": "",
+      "data": {
+       "bindSlot": "2"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1068.3,
+       563.25,
+       83.84,
+       52
+      ]
+     },
+     {
+      "t": "P 焚铭战旗",
+      "id": null,
+      "class": "",
+      "data": {
+       "bindSlot": "3"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1158.14,
+       563.25,
+       83.84,
+       52
+      ]
+     },
+     {
+      "t": "↑ 回到研习",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1107.84,
+       746,
+       95.36,
+       42
+      ]
+     },
+     {
+      "t": "狱锤大风车狂澜风车扩大旋锤半径。移速 +9%、伤害 +14%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       76.8,
+       943.59,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "铁链锁头砸陨链背摔扩大震波范围。破势 +24%、暴伤 +18%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       460.92,
+       943.59,
+       358.14,
+       66.5
+      ]
+     },
+     {
+      "t": "血怒狂砸四连疯魔乱锤连砸六锤。伤害 +18%、暴击 +5%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       845.06,
+       943.59,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "焚身跳砸压顶焚天跳砸跃得更远并扩大落点。冷却 -7%、破势 +18%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       76.8,
+       1014.09,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "狱链回拽炽链回曳远距回拉至多六敌。冷却 -8%、移速 +5%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       460.92,
+       1014.09,
+       358.14,
+       66.5
+      ]
+     },
+     {
+      "t": "血誓狂化嗜血狂誓狂化持续七秒。暴伤 +22%、暴击 +5%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       845.06,
+       1014.09,
+       358.13,
+       66.5
+      ]
+     }
+    ],
+    "slots": [
+     "cinder_slash",
+     "sky_break",
+     "ashen_step",
+     "reed_wave",
+     null
+    ],
+    "workbench": 0,
+    "structure": {
+     "primary": [],
+     "secondary": [],
+     "awaken": [],
+     "trait": [],
+     "loop": [],
+     "schools": [],
+     "tier": []
+    },
+    "rows": [],
+    "text": "职业招式\n×\n研习\n连契与配装\n悟点 2\n誓阶 1　 /　乌铎\n狂怒祭司\n\n「熔了矿井的丧钟，正好铸一柄锤。」\n\n普攻 · 4 段　/　传承 50 式\n\n甩环 → 倒链 → 锤上 → 落砧\n\n坠钟　普攻命中两次，2.6 秒内接普通技能。技能命中震破架势，将周围杂兵扯到锤下。\n\n基础\n常驻\n小招 33\n本体进阶\n觉醒\n被动\n裂殿之锤\n第 1 阶　↑ ↑\nU\n狱链回拽\n第 1 阶　→ →\nI\n狂怒肩撞\n第 1 阶　↓ →\nO\n焚铭战旗\n第 1 阶　↓ ↓\nP\n陨锤跳劈\n第 1 阶　← ←\n1\n血誓狂化\n第 1 阶　→ ↓\n2\n血辙连环\n第 1 阶　← ↑\n3\n主动招式　/　第 1 阶\n裂殿之锤\n↑ ↑ + J　·　气力 11\n\n重锤击倒近敌，地裂继续向前分两段推进。\n\n倍率\n185%\n破势\n48\n段数\n1\n冷却\n5.0 秒\n升至第 2 阶　·　1 悟点\n一\n二\n三\n四\nV 换页\n装配至\nU\n裂殿之锤\nI\n狱链回拽\nO\n狂怒肩撞\nP\n焚铭战旗\n狂怒祭司　 /　乌铎\n↑ 回到研习\n\n誓阶 1 · 到 3 级可为两招编排连契，不消耗悟点。\n\n炉心印记\n已装配 0 / 0 · 誓阶 12 / 20 / 30 解锁\n狱锤大风车\n狂澜风车\n扩大旋锤半径。移速 +9%、伤害 +14%。\n铁链锁头砸\n陨链背摔\n扩大震波范围。破势 +24%、暴伤 +18%。\n血怒狂砸四连\n疯魔乱锤\n连砸六锤。伤害 +18%、暴击 +5%。\n焚身跳砸压顶\n焚天跳砸\n跃得更远并扩大落点。冷却 -7%、破势 +18%。\n狱链回拽\n炽链回曳\n远距回拉至多六敌。冷却 -8%、移速 +5%。\n血誓狂化\n嗜血狂誓\n狂化持续七秒。暴伤 +22%、暴击 +5%。\n四段链锤，大范围拉拽，低血量提高爆发。\n\n普攻 4 段　甩环 → 倒链 → 锤上 → 落砧\n\n坠钟 · 普攻命中两次，2.6 秒内接普通技能。技能命中震破架势，将周围杂兵扯到锤下。\n\n生命 ×1.19 · 攻击 ×0.94 · 移速 ×0.91 · 减伤 +8%\n\n轻点两次方向再按 J 手搓释放，伤害 +10%、消耗 -10%。"
+   }
+  }
+ ],
+ "checks": [],
+ "errors": [],
+ "net": [],
+ "external": [],
+ "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+ "originalSeconds": 0,
+ "initial": {
+  "f": 0,
+  "t": 0,
+  "p": {
+   "x": 176,
+   "y": 445,
+   "z": 0,
+   "dir": 1,
+   "act": null,
+   "hp": 262,
+   "mp": 0,
+   "st": 110,
+   "cd": {},
+   "pose": "idle"
+  },
+  "active": [],
+  "remain": null,
+  "dir": null,
+  "receipt": null,
+  "dom": {
+   "btn": [],
+   "hull": []
+  },
+  "view": [
+   1280,
+   720,
+   1280
+  ],
+  "canvas": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "stage": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "touchHandle": null,
+  "allSkillBounds": [
+   [
+    "priest_free",
+    [
+     385.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "priest_quake",
+    [
+     453.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "priest_hook",
+    [
+     521.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "priest_shoulder",
+    [
+     589.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "priest_banner",
+    [
+     657.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "priest_awakening",
+    [
+     729.28,
+     630.5,
+     58,
+     58
+    ]
+   ],
+   [
+    "priest_meteor",
+    [
+     804.28,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ],
+   [
+    "priest_rage",
+    [
+     852.39,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ],
+   [
+    "priest_spin",
+    [
+     900.5,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ],
+   [
+    "priest_signature",
+    [
+     948.61,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ]
+  ],
+  "cluster": [],
+  "foot": null,
+  "enemies": 10
+ },
+ "renderer": {
+  "phaser": "4.2.1",
+  "type": 2,
+  "webgl": true,
+  "maxTextureSize": 8192,
+  "maxTextures": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "entrySettings": {
+  "reducedShake": false,
+  "reducedFlash": true,
+  "effects": true,
+  "muted": false
+ },
+ "plan": {
+  "file": "combat-tapes.json",
+  "offset": 0,
+  "readyAt": 35,
+  "fire": 44,
+  "predicted": [
+   44,
+   0.7166666666666672,
+   "chain-anvil",
+   "priest_quake",
+   "vault-1/mob0",
+   "落链钉砧"
+  ],
+  "physicalEdges": [
+   [
+    24,
+    [
+     "KeyI"
+    ]
+   ],
+   [
+    25,
+    []
+   ],
+   [
+    44,
+    [
+     "KeyD",
+     "KeyU"
+    ]
+   ],
+   [
+    45,
+    []
+   ]
+  ]
+ },
+ "modeSettings": {
+  "reducedShake": false,
+  "reducedFlash": true,
+  "effects": true,
+  "muted": false
+ },
+ "cues": {
+  "native": [
+   {
+    "id": 1,
+    "t": 0.41666666666666663,
+    "type": "action",
+    "phase": "start",
+    "kind": "cast",
+    "skill": "priest_hook",
+    "name": "狱链回拽",
+    "detail": {
+     "startup": 0.117,
+     "active": 0.105,
+     "recovery": 0.18
+    },
+    "dir": 1
+   },
+   {
+    "id": 4,
+    "t": 0.5833333333333335,
+    "type": "hit",
+    "skill": "priest_hook",
+    "target": "vault-1/mob0",
+    "amount": 34,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 10,
+    "t": 0.7166666666666672,
+    "type": "action",
+    "phase": "start",
+    "kind": "cast",
+    "skill": "priest_quake",
+    "name": "裂殿之锤",
+    "detail": {
+     "startup": 0.215,
+     "active": 0.105,
+     "recovery": 0.24
+    },
+    "dir": 1
+   },
+   {
+    "id": 11,
+    "t": 0.7166666666666672,
+    "type": "action",
+    "phase": "class-link",
+    "kind": "chain-anvil",
+    "skill": "priest_quake",
+    "target": "vault-1/mob0",
+    "name": "落链钉砧",
+    "detail": {
+     "targetZ": 0
+    },
+    "dir": 1
+   },
+   {
+    "id": 14,
+    "t": 0.850000000000001,
+    "type": "hit",
+    "skill": "priest_hook",
+    "target": "vault-1/mob1",
+    "amount": 5,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-sentinel",
+     "opening": false,
+     "blocked": true,
+     "impact": "guard",
+     "feel": "guard",
+     "material": "metal",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   }
+  ],
+  "timeline": [
+   {
+    "f": 0,
+    "t": 0,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 5,
+    "t": 0.08333333333333333,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 10,
+    "t": 0.16666666666666666,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 15,
+    "t": 0.24999999999999997,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 20,
+    "t": 0.3333333333333333,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 25,
+    "t": 0.41666666666666663,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 30,
+    "t": 0.49999999999999994,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 34,
+    "t": 0.5666666666666668,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 35,
+    "t": 0.5833333333333335,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 36,
+    "t": 0.5833333333333335,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 37,
+    "t": 0.5833333333333335,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 38,
+    "t": 0.6000000000000002,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 39,
+    "t": 0.6166666666666669,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 40,
+    "t": 0.6333333333333336,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 41,
+    "t": 0.6500000000000004,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 42,
+    "t": 0.6666666666666671,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 43,
+    "t": 0.6833333333333338,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 44,
+    "t": 0.7000000000000005,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 45,
+    "t": 0.7166666666666672,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 46,
+    "t": 0.733333333333334,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 47,
+    "t": 0.7500000000000007,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 48,
+    "t": 0.7666666666666674,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 49,
+    "t": 0.7833333333333341,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 50,
+    "t": 0.8000000000000008,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 51,
+    "t": 0.8166666666666675,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 52,
+    "t": 0.8333333333333343,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 53,
+    "t": 0.850000000000001,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 54,
+    "t": 0.850000000000001,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 55,
+    "t": 0.8666666666666677,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 56,
+    "t": 0.8833333333333344,
+    "ids": [],
+    "dom": [],
+    "line": []
+   }
+  ],
+  "ready": {
+   "f": 41,
+   "t": 0.6500000000000004,
+   "p": {
+    "x": 176,
+    "y": 445,
+    "z": 0,
+    "dir": 1,
+    "act": {
+     "id": "priest_hook",
+     "t": 0.2333333333333333,
+     "phase": "recovery"
+    },
+    "hp": 262,
+    "mp": 0,
+    "st": 99,
+    "cd": {
+     "priest_hook": 4.7666666666666675
+    },
+    "pose": "cast"
+   },
+   "active": [],
+   "remain": null,
+   "dir": null,
+   "receipt": null,
+   "dom": {
+    "btn": [],
+    "hull": []
+   },
+   "view": [
+    1280,
+    720,
+    1280
+   ],
+   "canvas": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "stage": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "touchHandle": null,
+   "allSkillBounds": [
+    [
+     "priest_free",
+     [
+      385.28,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "priest_quake",
+     [
+      453.28,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "priest_hook",
+     [
+      521.28,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "priest_shoulder",
+     [
+      589.28,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "priest_banner",
+     [
+      657.28,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "priest_awakening",
+     [
+      729.28,
+      630.5,
+      58,
+      58
+     ]
+    ],
+    [
+     "priest_meteor",
+     [
+      804.28,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "priest_rage",
+     [
+      852.39,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "priest_spin",
+     [
+      900.5,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "priest_signature",
+     [
+      948.61,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ]
+   ],
+   "cluster": [],
+   "foot": null,
+   "enemies": 10
+  },
+  "receipt": {
+   "f": 49,
+   "t": 0.7833333333333341,
+   "p": {
+    "x": 179.91368948320414,
+    "y": 445,
+    "z": 0,
+    "dir": 1,
+    "act": {
+     "id": "priest_quake",
+     "t": 0.06666666666666667,
+     "phase": "startup"
+    },
+    "hp": 262,
+    "mp": 0,
+    "st": 88.8,
+    "cd": {
+     "priest_hook": 4.633333333333335,
+     "breath": 0.5833333333333331,
+     "priest_quake": 4.933333333333334
+    },
+    "pose": "cast"
+   },
+   "active": [],
+   "remain": null,
+   "dir": null,
+   "receipt": null,
+   "dom": {
+    "btn": [],
+    "hull": []
+   },
+   "view": [
+    1280,
+    720,
+    1280
+   ],
+   "canvas": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "stage": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "touchHandle": null,
+   "allSkillBounds": [
+    [
+     "priest_free",
+     [
+      385.28,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "priest_quake",
+     [
+      453.28,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "priest_hook",
+     [
+      521.28,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "priest_shoulder",
+     [
+      589.28,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "priest_banner",
+     [
+      657.28,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "priest_awakening",
+     [
+      729.28,
+      630.5,
+      58,
+      58
+     ]
+    ],
+    [
+     "priest_meteor",
+     [
+      804.28,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "priest_rage",
+     [
+      852.39,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "priest_spin",
+     [
+      900.5,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "priest_signature",
+     [
+      948.61,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ]
+   ],
+   "cluster": [],
+   "foot": null,
+   "enemies": 10
+  },
+  "first": null,
+  "expired": null,
+  "payableFirst": null,
+  "unexpectedFrameJumps": []
+ },
+ "workshop": {
+  "entry": {
+   "opened": true,
+   "role": "priest",
+   "panels": [
+    {
+     "id": 1,
+     "kind": "skills"
+    }
+   ],
+   "dimensions": [
+    1280,
+    720,
+    1280
+   ],
+   "bounds": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "documentHeight": 720,
+   "actorRole": "priest",
+   "headings": [
+    [
+     "职业招式",
+     [
+      40,
+      18.5,
+      172,
+      39
+     ]
+    ],
+    [
+     "狂怒祭司",
+     [
+      42,
+      440.36,
+      398.8,
+      55.45
+     ]
+    ],
+    [
+     "普攻 · 4 段　/　传承 50 式",
+     [
+      42,
+      552.61,
+      398.8,
+      23
+     ]
+    ],
+    [
+     "裂殿之锤",
+     [
+      888.59,
+      241,
+      353.39,
+      37.75
+     ]
+    ]
+   ],
+   "controls": [
+    {
+     "t": "×",
+     "id": null,
+     "class": "icon-button",
+     "data": {},
+     "aria": "关闭面板",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1194,
+      15,
+      46,
+      46
+     ]
+    },
+    {
+     "t": "研习",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      486.39,
+      17,
+      36,
+      42
+     ]
+    },
+    {
+     "t": "连契与配装",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      548.39,
+      17.5,
+      90,
+      41
+     ]
+    },
+    {
+     "t": "基础",
+     "id": null,
+     "class": "selected",
+     "data": {},
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      80,
+      30,
+      41
+     ]
+    },
+    {
+     "t": "常驻",
+     "id": null,
+     "class": "",
+     "data": {
+      "quickPage": "true"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      530.67,
+      80,
+      30,
+      41
+     ]
+    },
+    {
+     "t": "小招 33",
+     "id": null,
+     "class": "",
+     "data": {
+      "lessons": "true"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      584.55,
+      80,
+      50.56,
+      41
+     ]
+    },
+    {
+     "t": "本体进阶",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      658.97,
+      80,
+      60,
+      41
+     ]
+    },
+    {
+     "t": "觉醒",
+     "id": null,
+     "class": "",
+     "data": {
+      "awakenings": "true"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      742.84,
+      80,
+      42.88,
+      41
+     ]
+    },
+    {
+     "t": "被动",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      809.59,
+      80,
+      30,
+      41
+     ]
+    },
+    {
+     "t": "裂殿之锤第 1 阶 ↑ ↑U",
+     "id": null,
+     "class": "selected",
+     "data": {
+      "art": "priest_quake"
+     },
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      476.8,
+      136,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "狱链回拽第 1 阶 → →I",
+     "id": null,
+     "class": "",
+     "data": {
+      "art": "priest_hook"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      201,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "狂怒肩撞第 1 阶 ↓ →O",
+     "id": null,
+     "class": "",
+     "data": {
+      "art": "priest_shoulder"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      266,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "焚铭战旗第 1 阶 ↓ ↓P",
+     "id": null,
+     "class": "",
+     "data": {
+      "art": "priest_banner"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      331,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "陨锤跳劈第 1 阶 ← ←1",
+     "id": null,
+     "class": "",
+     "data": {
+      "art": "priest_meteor"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      396,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "血誓狂化第 1 阶 → ↓2",
+     "id": null,
+     "class": "",
+     "data": {
+      "art": "priest_rage"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      461,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "血辙连环第 1 阶 ← ↑3",
+     "id": null,
+     "class": "",
+     "data": {
+      "art": "priest_spin"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      526,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "升至第 2 阶 · 1 悟点",
+     "id": null,
+     "class": "primary small",
+     "data": {
+      "study": "priest_quake"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      888.59,
+      441.25,
+      353.39,
+      44
+     ]
+    },
+    {
+     "t": "一",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipPage": "0"
+     },
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      888.59,
+      497.25,
+      39,
+      34
+     ]
+    },
+    {
+     "t": "二",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipPage": "1"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      937.59,
+      497.25,
+      39,
+      34
+     ]
+    },
+    {
+     "t": "三",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipPage": "2"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      986.59,
+      497.25,
+      39,
+      34
+     ]
+    },
+    {
+     "t": "四",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipPage": "3"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      1035.59,
+      497.25,
+      39,
+      34
+     ]
+    },
+    {
+     "t": "U 裂殿之锤",
+     "id": null,
+     "class": "",
+     "data": {
+      "bindSlot": "0"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      888.59,
+      563.25,
+      83.84,
+      52
+     ]
+    },
+    {
+     "t": "I 狱链回拽",
+     "id": null,
+     "class": "",
+     "data": {
+      "bindSlot": "1"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      978.44,
+      563.25,
+      83.86,
+      52
+     ]
+    },
+    {
+     "t": "O 狂怒肩撞",
+     "id": null,
+     "class": "",
+     "data": {
+      "bindSlot": "2"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1068.3,
+      563.25,
+      83.84,
+      52
+     ]
+    },
+    {
+     "t": "P 焚铭战旗",
+     "id": null,
+     "class": "",
+     "data": {
+      "bindSlot": "3"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1158.14,
+      563.25,
+      83.84,
+      52
+     ]
+    },
+    {
+     "t": "↑ 回到研习",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1107.84,
+      746,
+      95.36,
+      42
+     ]
+    },
+    {
+     "t": "狱锤大风车狂澜风车扩大旋锤半径。移速 +9%、伤害 +14%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      76.8,
+      943.59,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "铁链锁头砸陨链背摔扩大震波范围。破势 +24%、暴伤 +18%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      460.92,
+      943.59,
+      358.14,
+      66.5
+     ]
+    },
+    {
+     "t": "血怒狂砸四连疯魔乱锤连砸六锤。伤害 +18%、暴击 +5%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      845.06,
+      943.59,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "焚身跳砸压顶焚天跳砸跃得更远并扩大落点。冷却 -7%、破势 +18%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      76.8,
+      1014.09,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "狱链回拽炽链回曳远距回拉至多六敌。冷却 -8%、移速 +5%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      460.92,
+      1014.09,
+      358.14,
+      66.5
+     ]
+    },
+    {
+     "t": "血誓狂化嗜血狂誓狂化持续七秒。暴伤 +22%、暴击 +5%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      845.06,
+      1014.09,
+      358.13,
+      66.5
+     ]
+    }
+   ],
+   "slots": [
+    "cinder_slash",
+    "sky_break",
+    "ashen_step",
+    "reed_wave",
+    null
+   ],
+   "workbench": 0,
+   "structure": {
+    "primary": [],
+    "secondary": [],
+    "awaken": [],
+    "trait": [],
+    "loop": [],
+    "schools": [],
+    "tier": []
+   },
+   "rows": [],
+   "text": "职业招式\n×\n研习\n连契与配装\n悟点 2\n誓阶 1　 /　乌铎\n狂怒祭司\n\n「熔了矿井的丧钟，正好铸一柄锤。」\n\n普攻 · 4 段　/　传承 50 式\n\n甩环 → 倒链 → 锤上 → 落砧\n\n坠钟　普攻命中两次，2.6 秒内接普通技能。技能命中震破架势，将周围杂兵扯到锤下。\n\n基础\n常驻\n小招 33\n本体进阶\n觉醒\n被动\n裂殿之锤\n第 1 阶　↑ ↑\nU\n狱链回拽\n第 1 阶　→ →\nI\n狂怒肩撞\n第 1 阶　↓ →\nO\n焚铭战旗\n第 1 阶　↓ ↓\nP\n陨锤跳劈\n第 1 阶　← ←\n1\n血誓狂化\n第 1 阶　→ ↓\n2\n血辙连环\n第 1 阶　← ↑\n3\n主动招式　/　第 1 阶\n裂殿之锤\n↑ ↑ + J　·　气力 11\n\n重锤击倒近敌，地裂继续向前分两段推进。\n\n倍率\n185%\n破势\n48\n段数\n1\n冷却\n5.0 秒\n升至第 2 阶　·　1 悟点\n一\n二\n三\n四\nV 换页\n装配至\nU\n裂殿之锤\nI\n狱链回拽\nO\n狂怒肩撞\nP\n焚铭战旗\n狂怒祭司　 /　乌铎\n↑ 回到研习\n\n誓阶 1 · 到 3 级可为两招编排连契，不消耗悟点。\n\n炉心印记\n已装配 0 / 0 · 誓阶 12 / 20 / 30 解锁\n狱锤大风车\n狂澜风车\n扩大旋锤半径。移速 +9%、伤害 +14%。\n铁链锁头砸\n陨链背摔\n扩大震波范围。破势 +24%、暴伤 +18%。\n血怒狂砸四连\n疯魔乱锤\n连砸六锤。伤害 +18%、暴击 +5%。\n焚身跳砸压顶\n焚天跳砸\n跃得更远并扩大落点。冷却 -7%、破势 +18%。\n狱链回拽\n炽链回曳\n远距回拉至多六敌。冷却 -8%、移速 +5%。\n血誓狂化\n嗜血狂誓\n狂化持续七秒。暴伤 +22%、暴击 +5%。\n四段链锤，大范围拉拽，低血量提高爆发。\n\n普攻 4 段　甩环 → 倒链 → 锤上 → 落砧\n\n坠钟 · 普攻命中两次，2.6 秒内接普通技能。技能命中震破架势，将周围杂兵扯到锤下。\n\n生命 ×1.19 · 攻击 ×0.94 · 移速 ×0.91 · 减伤 +8%\n\n轻点两次方向再按 J 手搓释放，伤害 +10%、消耗 -10%。"
+  }
+ }
+}

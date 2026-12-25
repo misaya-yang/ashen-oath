@@ -1,0 +1,703 @@
+{
+ "variant": "after",
+ "mode": "combat",
+ "id": "gale-three",
+ "set": "gale",
+ "viewport": "desktop",
+ "count": 3,
+ "fixture": "earned/gale-three.json",
+ "slug": "after-combat-gale-three-desktop",
+ "raw": "f71b46183893182c781146c54719d482b4902404cada17cfe6e337e1c030407d",
+ "origin": "http://127.0.0.1:8101",
+ "expected": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071",
+ "served": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071",
+ "checks": [],
+ "errors": [],
+ "external": [],
+ "net": [],
+ "images": [
+  {
+   "label": "identical-input-negative",
+   "file": "after-combat-gale-three-desktop--identical-input-negative.jpg",
+   "sha": "b532f0c627ecdb9db857de4a062fdee7ceef681fc9b1029a268312ba00f9efc3",
+   "frameOrElement": {
+    "f": 140,
+    "t": 2.249999999999997,
+    "p": {
+     "x": 311.75203186209467,
+     "y": 445,
+     "z": 0,
+     "hp": 812,
+     "maxHp": 831,
+     "st": 167,
+     "maxSt": 167,
+     "mp": 0,
+     "cd": {
+      "dodge": 0
+     },
+     "pose": "idle"
+    },
+    "fields": [],
+    "shots": [],
+    "combo": 0,
+    "sets": {
+     "gale": 3,
+     "hearth": 1
+    },
+    "settings": {
+     "effects": true,
+     "reducedFlash": true
+    },
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "canvas": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "alive": [
+     [
+      "vault-1/mob0",
+      237,
+      268.59699827757373,
+      461.2778333271881
+     ],
+     [
+      "vault-1/reserve0-0",
+      161,
+      168.42253429939325,
+      381.658858072812
+     ],
+     [
+      "vault-1/reserve0-3",
+      161,
+      368.53011231027705,
+      479.0647730860273
+     ],
+     [
+      "vault-1/reserve0-1",
+      185,
+      118.46707705589205,
+      424.1390678279821
+     ],
+     [
+      "vault-1/reserve0-4",
+      185,
+      189.5710113505588,
+      423.542978032778
+     ],
+     [
+      "vault-1/reserve0-6",
+      185,
+      299.1815028551163,
+      508.8794267066547
+     ],
+     [
+      "vault-1/mob1",
+      301,
+      426.7711057626977,
+      487.7366749206188
+     ],
+     [
+      "vault-1/mob2",
+      216,
+      502.94249622884314,
+      401.9471276326931
+     ],
+     [
+      "vault-1/reserve0-5",
+      147,
+      610.483320743699,
+      486.4817115717355
+     ],
+     [
+      "vault-1/reserve0-2",
+      152,
+      575.5518751788194,
+      402.11500206903503
+     ]
+    ],
+    "hud": []
+   },
+   "projection": null
+  }
+ ],
+ "entry": {
+  "f": 0,
+  "t": 0,
+  "p": {
+   "x": 176,
+   "y": 445,
+   "z": 0,
+   "hp": 831,
+   "maxHp": 831,
+   "st": 167,
+   "maxSt": 167,
+   "mp": 0,
+   "cd": {},
+   "pose": "idle"
+  },
+  "fields": [],
+  "shots": [],
+  "combo": 0,
+  "sets": {
+   "gale": 3,
+   "hearth": 1
+  },
+  "settings": {
+   "effects": true,
+   "reducedFlash": true
+  },
+  "stage": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "canvas": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "alive": [
+   [
+    "vault-1/mob0",
+    237,
+    373,
+    450
+   ],
+   [
+    "vault-1/reserve0-0",
+    161,
+    404,
+    393
+   ],
+   [
+    "vault-1/reserve0-3",
+    161,
+    467,
+    509
+   ],
+   [
+    "vault-1/reserve0-1",
+    185,
+    495,
+    456
+   ],
+   [
+    "vault-1/reserve0-4",
+    185,
+    531,
+    400
+   ],
+   [
+    "vault-1/reserve0-6",
+    185,
+    562,
+    500
+   ],
+   [
+    "vault-1/mob1",
+    301,
+    635,
+    456
+   ],
+   [
+    "vault-1/mob2",
+    216,
+    673,
+    381
+   ],
+   [
+    "vault-1/reserve0-5",
+    147,
+    734,
+    511
+   ],
+   [
+    "vault-1/reserve0-2",
+    152,
+    796,
+    444
+   ]
+  ],
+  "hud": []
+ },
+ "renderer": {
+  "phaser": "4.2.1",
+  "type": 2,
+  "webgl": true,
+  "maxTextureSize": 8192,
+  "maxTextures": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "plan": {
+  "off": 0,
+  "expectedReceipt": 112,
+  "frames": 238,
+  "set": "gale",
+  "cardinality": 3,
+  "keysSHA": "5bb42ec63f103fb643da8b52d1649bbd927cf9e1bc92a43ab469b5c7558c831d"
+ },
+ "battle": {
+  "receipt": null,
+  "fieldFirst": null,
+  "paid": null,
+  "paymentCount": 0,
+  "result": null,
+  "trace": [
+   {
+    "f": 0,
+    "t": 0,
+    "hp": 831,
+    "st": 167,
+    "mp": 0,
+    "xy": [
+     176,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 12,
+    "t": 0.19999999999999998,
+    "hp": 831,
+    "st": 167,
+    "mp": 0,
+    "xy": [
+     176,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 24,
+    "t": 0.39999999999999997,
+    "hp": 831,
+    "st": 167,
+    "mp": 0,
+    "xy": [
+     176,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 36,
+    "t": 0.6000000000000002,
+    "hp": 831,
+    "st": 167,
+    "mp": 0,
+    "xy": [
+     176,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 48,
+    "t": 0.8000000000000008,
+    "hp": 831,
+    "st": 167,
+    "mp": 0,
+    "xy": [
+     176,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 60,
+    "t": 1.0000000000000013,
+    "hp": 831,
+    "st": 167,
+    "mp": 0,
+    "xy": [
+     176,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 72,
+    "t": 1.1166666666666676,
+    "hp": 812,
+    "st": 167,
+    "mp": 0,
+    "xy": [
+     163.59938658530092,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 84,
+    "t": 1.3166666666666669,
+    "hp": 812,
+    "st": 167,
+    "mp": 0,
+    "xy": [
+     149.55325487041407,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 96,
+    "t": 1.5166666666666662,
+    "hp": 812,
+    "st": 167,
+    "mp": 0,
+    "xy": [
+     146.7173897858841,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 108,
+    "t": 1.7166666666666655,
+    "hp": 812,
+    "st": 156,
+    "mp": 0,
+    "xy": [
+     156.97817183314822,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 120,
+    "t": 1.9166666666666647,
+    "hp": 812,
+    "st": 162,
+    "mp": 0,
+    "xy": [
+     286.8625757221176,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 132,
+    "t": 2.116666666666664,
+    "hp": 812,
+    "st": 167,
+    "mp": 0,
+    "xy": [
+     311.7559039364733,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 144,
+    "t": 2.3166666666666633,
+    "hp": 812,
+    "st": 167,
+    "mp": 0,
+    "xy": [
+     311.7511919842164,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 156,
+    "t": 2.5166666666666626,
+    "hp": 812,
+    "st": 167,
+    "mp": 0,
+    "xy": [
+     311.7502406574628,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 168,
+    "t": 2.716666666666662,
+    "hp": 812,
+    "st": 142,
+    "mp": 0,
+    "xy": [
+     344.1458769215762,
+     465,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 180,
+    "t": 2.883333333333328,
+    "hp": 812,
+    "st": 142,
+    "mp": 0,
+    "xy": [
+     452.4791744746379,
+     465,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 192,
+    "t": 3.0833333333333273,
+    "hp": 812,
+    "st": 147.01119999999992,
+    "mp": 0,
+    "xy": [
+     499.0624975861551,
+     465,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 204,
+    "t": 3.2833333333333266,
+    "hp": 812,
+    "st": 157.03359999999975,
+    "mp": 0,
+    "xy": [
+     499.062495522406,
+     465,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 216,
+    "t": 3.483333333333326,
+    "hp": 812,
+    "st": 167,
+    "mp": 0,
+    "xy": [
+     499.0624951057423,
+     465,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   }
+  ],
+  "rawEvents": [
+   {
+    "id": 15,
+    "type": "action",
+    "t": 1.7999999999999985,
+    "to": "vault-1/reserve0-1",
+    "from": "player",
+    "move": "dodge",
+    "phase": "evade",
+    "x": 211.0743625653,
+    "y": 445,
+    "z": 0
+   },
+   {
+    "id": 38,
+    "type": "hit",
+    "t": 2.7833333333333283,
+    "to": "vault-1/mob1",
+    "from": "player",
+    "move": "cinder_slash",
+    "element": "sword",
+    "amount": 185,
+    "data": {
+     "secondary": false,
+     "targetVisual": "vault-sentinel",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "metal",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 419.4999018375519,
+    "y": 493.8079806727035,
+    "z": 42
+   },
+   {
+    "id": 41,
+    "type": "hit",
+    "t": 2.7833333333333283,
+    "to": "vault-1/mob2",
+    "from": "player",
+    "move": "cinder_slash",
+    "element": "sword",
+    "amount": 211,
+    "data": {
+     "secondary": false,
+     "targetVisual": "vault-marksman",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 502.94249622884314,
+    "y": 401.9471276326931,
+    "z": 42
+   }
+  ],
+  "unexpectedFrameAdvances": [],
+  "final": {
+   "f": 218,
+   "t": 3.516666666666659,
+   "p": {
+    "x": 499.06249508107027,
+    "y": 465,
+    "z": 0,
+    "hp": 798,
+    "maxHp": 831,
+    "st": 167,
+    "maxSt": 167,
+    "mp": 0,
+    "cd": {
+     "dodge": 0,
+     "cinder_slash": 2.6562000000000032
+    },
+    "pose": "hurt"
+   },
+   "fields": [],
+   "shots": [],
+   "combo": 2,
+   "sets": {
+    "gale": 3,
+    "hearth": 1
+   },
+   "settings": {
+    "effects": true,
+    "reducedFlash": true
+   },
+   "stage": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "canvas": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "alive": [
+    [
+     "vault-1/mob0",
+     237,
+     261.5548607433133,
+     456.8708253922937
+    ],
+    [
+     "vault-1/reserve0-0",
+     161,
+     270.76889011388397,
+     418.53982331824545
+    ],
+    [
+     "vault-1/reserve0-3",
+     161,
+     439.1284670489832,
+     531.4911455717896
+    ],
+    [
+     "vault-1/reserve0-1",
+     185,
+     165.91394381170275,
+     454.9318763519006
+    ],
+    [
+     "vault-1/reserve0-4",
+     185,
+     95.37756999307871,
+     471.6939759437164
+    ],
+    [
+     "vault-1/reserve0-6",
+     185,
+     257.4771470726706,
+     502.3920828571541
+    ],
+    [
+     "vault-1/mob1",
+     116,
+     459.3866098930773,
+     493.8079806727035
+    ],
+    [
+     "vault-1/mob2",
+     5,
+     537.8044463264367,
+     401.8730052169001
+    ],
+    [
+     "vault-1/reserve0-5",
+     147,
+     612.4497239901137,
+     487.32745466502405
+    ],
+    [
+     "vault-1/reserve0-2",
+     152,
+     637.3562413318333,
+     419.44576284762184
+    ]
+   ],
+   "hud": [
+    "B\n2 连击\n总伤 396"
+   ]
+  }
+ }
+}

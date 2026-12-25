@@ -1,0 +1,36 @@
+[
+ {
+  "case": "boss",
+  "variant": "baseline",
+  "target": "frostking",
+  "departure": "fresh-standard",
+  "file": "design/playtest/v6/M5/origins/baseline/frostking-standard.json"
+ },
+ {
+  "case": "boss",
+  "variant": "candidate",
+  "target": "frostking",
+  "departure": "fresh-standard",
+  "file": "design/playtest/v6/M5/origins/candidate/frostking-standard.json"
+ },
+ {
+  "case": "rout",
+  "variant": "baseline",
+  "file": "design/playtest/v6/M5/probe/rout-baseline-near.json"
+ },
+ {
+  "case": "rout",
+  "variant": "candidate",
+  "file": "design/playtest/v6/M5/probe/rout-candidate-near.json"
+ },
+ {
+  "case": "shield",
+  "variant": "baseline",
+  "file": "design/playtest/v6/M2/ten-mob-vault-save.json"
+ },
+ {
+  "case": "shield",
+  "variant": "candidate",
+  "file": "design/playtest/v6/M2/ten-mob-vault-save.json"
+ }
+]

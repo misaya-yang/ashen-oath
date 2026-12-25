@@ -1,0 +1,144 @@
+{
+ "frozen": "783fea577081b9e6c65f47b3c73adcca73190ced37efe73d01f83d84f9e9a5bd",
+ "candidate": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+ "notes": [
+  "One muted Chromium, contexts isolated. Two individually pinned unmodified production bundles.",
+  "Timing below is scheduler wall time at 60Hz / paced Playwright, not physical device frame rate or human reaction. Real process stopwatch logged separately."
+ ],
+ "runs": [
+  {
+   "file": "boss-candidate.json",
+   "variant": "candidate",
+   "case": "boss",
+   "screens": 5,
+   "errors": [],
+   "http": [],
+   "external": [],
+   "fall": [],
+   "outcome": {
+    "victory": true,
+    "defeat": false,
+    "terminalCreditedTo": "observed boss death / actual payout",
+    "entryHealth": 36356,
+    "firstOutgoingAtMs": 2448,
+    "endOrCutoffAtMs": 61488,
+    "terminalObserved": true,
+    "finalPlayerHP": 572,
+    "finalBossHP": 0,
+    "gameResult": {
+     "xp": 2060,
+     "runes": 5261,
+     "sp": 4,
+     "drops": {
+      "bone_pin": 4,
+      "southbound_ribbon": 1,
+      "boneseal": 1
+     },
+     "runId": "run-8",
+     "dungeon": "bonepass",
+     "town": "frostwatch",
+     "reason": "victory",
+     "grade": "SSS",
+     "peakStyle": 1000,
+     "first": true,
+     "bonusXP": 540,
+     "bonusRunes": 351,
+     "entryLevel": 13,
+     "level": 15,
+     "visited": 4,
+     "totalRooms": 7,
+     "maxCombo": 480,
+     "damageTaken": 79,
+     "seconds": 61.44999999999779,
+     "mission": "q4"
+    },
+    "phaseSeen": true,
+    "bracketedCinematicInputMs": {
+     "lastBefore": 25344,
+     "first": 25488,
+     "last": 26784,
+     "firstAfter": 26928
+    },
+    "firstToTerminalMs": 59040,
+    "firstHitToBossKillMs": 59040,
+    "processElapsedSeconds": 68.7514,
+    "limitation": "Input response every 144ms virtual; load network pre-roll excluded, comparison with in-process 60Hz controller not promised to be frame-identical. Terminal known from actor/game record, not inferred from a missing picture."
+   }
+  },
+  {
+   "file": "rout-baseline.json",
+   "variant": "baseline",
+   "case": "rout",
+   "screens": 6,
+   "errors": [],
+   "http": [],
+   "external": [],
+   "fall": []
+  },
+  {
+   "file": "rout-candidate.json",
+   "variant": "candidate",
+   "case": "rout",
+   "screens": 8,
+   "errors": [],
+   "http": [],
+   "external": [],
+   "fall": []
+  },
+  {
+   "file": "shield-candidate.json",
+   "variant": "candidate",
+   "case": "shield",
+   "screens": 5,
+   "errors": [],
+   "http": [],
+   "external": [],
+   "fall": [],
+   "score": {
+    "maxShellFraction": 0.28,
+    "minimumStamina": 0,
+    "firstNearCapFrame": null,
+    "firstStrain": {
+     "f": 146,
+     "seenAfterPhysicsTick": 147,
+     "world": 2.2166666666666637,
+     "hp": 279,
+     "max": 279,
+     "ward": 69.3112,
+     "ratio": 0.24842724014336917,
+     "wardTime": 3.866666666666667,
+     "stamina": 82,
+     "guard": 0,
+     "chain": 1,
+     "pose": "guard",
+     "action": "guardian_wall",
+     "events": [
+      [
+       2.2166666666666637,
+       "action",
+       "shield-fatigue",
+       "strain",
+       "player",
+       "vault-1/reserve0-2",
+       17,
+       "vault-acolyte-strike"
+      ]
+     ]
+    },
+    "startBroken": 356,
+    "endBroken": 392,
+    "renderedTerminal": {
+     "world": 6.199999999999983,
+     "health": 279,
+     "pose": "idle",
+     "guard": 0
+    },
+    "worldElapsed": 0.5999999999999979,
+    "firstActionAfter": null,
+    "wallFrames": 36,
+    "caveat": "Fraction measured, lower-grade shells need not reach 35%. Display tick/event counters differ during real hit-stop."
+   }
+  }
+ ],
+ "focus": "After Scene dependency repair: rerun candidate boss, both cold routs, candidate ward. Earlier M4 boss + ward retained in release-dce731a3fb18, not a new screenshot."
+}

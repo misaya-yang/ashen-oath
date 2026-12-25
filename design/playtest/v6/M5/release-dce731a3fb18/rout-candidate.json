@@ -1,0 +1,1736 @@
+{
+ "case": "rout",
+ "variant": "candidate",
+ "file": "design/playtest/v6/M5/probe/rout-candidate-near.json",
+ "origin": "http://127.0.0.1:8097",
+ "expected": "dce731a3fb180f040b3397129f08d3521856e2248a8c6864096c8dbef47654e4",
+ "fixture": "design/playtest/v6/M5/probe/rout-candidate-near.json",
+ "fixtureSHA": "b012ddc2960932ce578c1c674bccdbbd77ccd30626b894daa0fbd3ab6b2d2dbc",
+ "fixtureProgress": {
+  "lv": 1,
+  "job": "swordsman",
+  "site": "frontier_night00",
+  "room": "post0",
+  "checkpointTime": 0.733333333333334
+ },
+ "errors": [
+  "TimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#continueGame') to be visible\u001b[22m\n"
+ ],
+ "fail": [],
+ "http": [],
+ "external": [],
+ "images": [
+  {
+   "file": "rout-candidate-intact.png",
+   "sha256": "e9706d2c729a7d3808c9b27a0a783746f9693b571e6bc94e483f0aca56e0979b",
+   "meta": {
+    "milestones": [],
+    "ready": true,
+    "scene": "Dungeon",
+    "screen": "play",
+    "pause": [],
+    "world": 0.733333333333334,
+    "combo": 0,
+    "phase": null,
+    "p": {
+     "id": "player",
+     "def": "swordsman",
+     "boss": false,
+     "lead": null,
+     "alive": true,
+     "hp": 220,
+     "max": 220,
+     "x": 331.27765637927433,
+     "y": 411.2024386270966,
+     "z": 0,
+     "dir": 1,
+     "stamina": 110,
+     "maxStamina": 110,
+     "phase": 1,
+     "st": {},
+     "pose": "idle",
+     "act": null,
+     "cd": {}
+    },
+    "a": [
+     {
+      "id": "post0/mob0",
+      "def": "thornhound",
+      "boss": false,
+      "lead": "core",
+      "alive": true,
+      "hp": 78,
+      "max": 78,
+      "x": 418.21141776686255,
+      "y": 393.0656650301906,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0
+      },
+      "pose": "idle",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "post0/mob1",
+      "def": "ashbone",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 100,
+      "max": 100,
+      "x": 567.3305522337818,
+      "y": 443.7038591674546,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0
+      },
+      "pose": "idle",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "post0/reserve0-100",
+      "def": "ashbone",
+      "boss": false,
+      "lead": "reserve",
+      "alive": true,
+      "hp": 51,
+      "max": 51,
+      "x": 386.74409775056534,
+      "y": 456.6894273752943,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0
+      },
+      "pose": "idle",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "post0/reserve0-101",
+      "def": "ashbone",
+      "boss": false,
+      "lead": "reserve",
+      "alive": true,
+      "hp": 51,
+      "max": 51,
+      "x": 470.2211925470069,
+      "y": 399.64302234996205,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0
+      },
+      "pose": "idle",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "post0/reserve0-102",
+      "def": "cinderbow",
+      "boss": false,
+      "lead": "reserve",
+      "alive": true,
+      "hp": 51,
+      "max": 51,
+      "x": 591.8882641025724,
+      "y": 481.1439766231747,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0
+      },
+      "pose": "idle",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "post0/reserve0-103",
+      "def": "ashbone",
+      "boss": false,
+      "lead": "reserve",
+      "alive": true,
+      "hp": 51,
+      "max": 51,
+      "x": 551.0201544256016,
+      "y": 368.16414070836913,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0
+      },
+      "pose": "idle",
+      "act": null,
+      "cd": {}
+     }
+    ],
+    "zones": [],
+    "contains": {
+     "site": "frontier_night00",
+     "room": "post0",
+     "slain": [],
+     "earned": {
+      "xp": 0,
+      "runes": 0,
+      "sp": 0,
+      "drops": {}
+     },
+     "kills": 0,
+     "difficulty": "standard",
+     "seconds": 0,
+     "flags": {
+      "musterBalanceV6": true,
+      "musteredCompanies": true,
+      "districtRosterI": true
+     },
+     "progress": null
+    },
+    "result": null,
+    "text": [],
+    "rect": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "camera": [
+     0,
+     0,
+     1.25
+    ],
+    "audio": {
+     "state": "running",
+     "sampleRate": 48000,
+     "currentTime": 0.6986666666666667
+    },
+    "voice": null,
+    "log": []
+   }
+  },
+  {
+   "file": "rout-candidate-live-intact.png",
+   "sha256": "ffa717fc217babb4f671517515477352b13280e58e8593d06ebd38eaab68924d",
+   "meta": {
+    "milestones": [],
+    "ready": true,
+    "scene": "Dungeon",
+    "screen": "play",
+    "pause": [],
+    "world": 0.9833333333333347,
+    "combo": 3,
+    "phase": null,
+    "p": {
+     "id": "player",
+     "def": "swordsman",
+     "boss": false,
+     "lead": null,
+     "alive": true,
+     "hp": 220,
+     "max": 220,
+     "x": 361.31832217990495,
+     "y": 416.53153261861723,
+     "z": 0,
+     "dir": 1,
+     "stamina": 110,
+     "maxStamina": 110,
+     "phase": 1,
+     "st": {
+      "ward": 0,
+      "counter": 0,
+      "weaponGlow": 0,
+      "swordQi": 1
+     },
+     "pose": "attack",
+     "act": {
+      "id": "ground_1",
+      "t": 0.2333333333333333,
+      "startup": 0.06,
+      "phase": "recovery"
+     },
+     "cd": {}
+    },
+    "a": [
+     {
+      "id": "post0/mob0",
+      "def": "thornhound",
+      "boss": false,
+      "lead": "core",
+      "alive": true,
+      "hp": 55,
+      "max": 78,
+      "x": 428.1138267704518,
+      "y": 401.6973156401441,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "foregroundRead": 0.30000000000000004,
+       "rootBound": 0
+      },
+      "pose": "hurt",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "post0/mob1",
+      "def": "ashbone",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 100,
+      "max": 100,
+      "x": 551.0124588426665,
+      "y": 453.3506495884169,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0
+      },
+      "pose": "run",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "post0/reserve0-100",
+      "def": "ashbone",
+      "boss": false,
+      "lead": "reserve",
+      "alive": true,
+      "hp": 28,
+      "max": 51,
+      "x": 400.5517952713807,
+      "y": 445.71371219247004,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "foregroundRead": 0.2333333333333334,
+       "rootBound": 0
+      },
+      "pose": "run",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "post0/reserve0-101",
+      "def": "ashbone",
+      "boss": false,
+      "lead": "reserve",
+      "alive": true,
+      "hp": 28,
+      "max": 51,
+      "x": 482.0712602311783,
+      "y": 403.03711715460605,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "foregroundRead": 0.2333333333333334,
+       "rootBound": 0
+      },
+      "pose": "run",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "post0/reserve0-102",
+      "def": "cinderbow",
+      "boss": false,
+      "lead": "reserve",
+      "alive": true,
+      "hp": 51,
+      "max": 51,
+      "x": 600.5377424619155,
+      "y": 480.19196873362847,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0
+      },
+      "pose": "run",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "post0/reserve0-103",
+      "def": "ashbone",
+      "boss": false,
+      "lead": "reserve",
+      "alive": true,
+      "hp": 51,
+      "max": 51,
+      "x": 524.4373112838268,
+      "y": 379.31487193595206,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0
+      },
+      "pose": "run",
+      "act": null,
+      "cd": {}
+     }
+    ],
+    "zones": [],
+    "contains": {
+     "site": "frontier_night00",
+     "room": "post0",
+     "slain": [],
+     "earned": {
+      "xp": 0,
+      "runes": 0,
+      "sp": 0,
+      "drops": {}
+     },
+     "kills": 0,
+     "difficulty": "standard",
+     "seconds": 0.3,
+     "flags": {
+      "musterBalanceV6": true,
+      "musteredCompanies": true,
+      "districtRosterI": true
+     },
+     "progress": null
+    },
+    "result": null,
+    "text": [],
+    "rect": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "camera": [
+     0.6045906956857152,
+     101.00092656736894,
+     1.25
+    ],
+    "audio": {
+     "state": "running",
+     "sampleRate": 48000,
+     "currentTime": 0.8693333333333333
+    },
+    "voice": null,
+    "log": [
+     [
+      0.7500000000000007,
+      "action",
+      "light",
+      "start",
+      "player",
+      null,
+      null,
+      "ground_1"
+     ],
+     [
+      0.8166666666666675,
+      "action",
+      "cut",
+      "strike",
+      "player",
+      null,
+      null,
+      "ground_1"
+     ],
+     [
+      0.8166666666666675,
+      "hit",
+      null,
+      null,
+      "player",
+      "post0/reserve0-100",
+      23,
+      "ground_1"
+     ],
+     [
+      0.8166666666666675,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      4,
+      null
+     ],
+     [
+      0.8166666666666675,
+      "hit",
+      null,
+      null,
+      "player",
+      "post0/reserve0-101",
+      23,
+      "ground_1"
+     ],
+     [
+      0.8166666666666675,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      4,
+      null
+     ],
+     [
+      0.8833333333333344,
+      "hit",
+      null,
+      null,
+      "player",
+      "post0/mob0",
+      23,
+      "ground_1"
+     ],
+     [
+      0.8833333333333344,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      4,
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "file": "rout-candidate-broken.png",
+   "sha256": "c3e89df616f49e2f44ff90f5dfd9a7e4d4b6fa25a99373bb97551974868c4f37",
+   "meta": {
+    "milestones": [
+     [
+      27,
+      1.3333333333333335,
+      "kill",
+      "grunt",
+      null,
+      "post0/mob0"
+     ],
+     [
+      28,
+      1.3333333333333335,
+      "action",
+      "formation-rout",
+      "break",
+      "post0/mob0"
+     ],
+     [
+      29,
+      1.3333333333333335,
+      "message",
+      "formation-rout",
+      null,
+      null
+     ],
+     [
+      30,
+      1.3333333333333335,
+      "action",
+      "formation-rout",
+      "flee",
+      "post0/reserve0-100"
+     ],
+     [
+      31,
+      1.3333333333333335,
+      "action",
+      "formation-rout",
+      "flee",
+      "post0/reserve0-101"
+     ]
+    ],
+    "ready": true,
+    "scene": "Dungeon",
+    "screen": "play",
+    "pause": [],
+    "world": 1.3333333333333335,
+    "combo": 8,
+    "phase": null,
+    "p": {
+     "id": "player",
+     "def": "swordsman",
+     "boss": false,
+     "lead": null,
+     "alive": true,
+     "hp": 220,
+     "max": 220,
+     "x": 427.9292528560237,
+     "y": 435.8348033943999,
+     "z": 0,
+     "dir": 1,
+     "stamina": 110,
+     "maxStamina": 110,
+     "phase": 1,
+     "st": {
+      "ward": 0,
+      "counter": 0,
+      "weaponGlow": 0,
+      "swordQi": 3
+     },
+     "pose": "attack",
+     "act": {
+      "id": "ground_3",
+      "t": 0.09999999999999999,
+      "startup": 0.096,
+      "phase": "active"
+     },
+     "cd": {}
+    },
+    "a": [
+     {
+      "id": "post0/mob0",
+      "def": "thornhound",
+      "boss": false,
+      "lead": "core",
+      "alive": false,
+      "hp": 0,
+      "max": 78,
+      "x": 460.41171377993254,
+      "y": 401.8933706985873,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "foregroundRead": 0.4,
+       "rootBound": 0,
+       "armorShown": 0,
+       "opening": 0,
+       "heavyRecoil": 0,
+       "breakGuard": 1.0233333333333343,
+       "deathDrift": 0.36,
+       "standardLowered": 1
+      },
+      "pose": "dead",
+      "act": null,
+      "cd": {
+       "night-lead-0": 3.4833333333333343
+      }
+     },
+     {
+      "id": "post0/mob1",
+      "def": "ashbone",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 70,
+      "max": 100,
+      "x": 531.731919512315,
+      "y": 467.6016798628645,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "foregroundRead": 0.4,
+       "rootBound": 0
+      },
+      "pose": "hurt",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "post0/reserve0-100",
+      "def": "ashbone",
+      "boss": false,
+      "lead": "reserve",
+      "alive": false,
+      "hp": 0,
+      "max": 51,
+      "x": 442.8758626001037,
+      "y": 449.1962552996766,
+      "z": 0,
+      "dir": 1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "foregroundRead": 0.13333333333333341,
+       "rootBound": 0,
+       "heavyRecoil": 0,
+       "breakGuard": 1.0233333333333343,
+       "aegis": 0,
+       "tethered": 0,
+       "routed": 6,
+       "fled": 1
+      },
+      "pose": "dead",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "post0/reserve0-101",
+      "def": "ashbone",
+      "boss": false,
+      "lead": "reserve",
+      "alive": false,
+      "hp": 0,
+      "max": 51,
+      "x": 515.8597110075283,
+      "y": 405.91444842053585,
+      "z": 0,
+      "dir": 1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "foregroundRead": 0.15000000000000008,
+       "rootBound": 0,
+       "heavyRecoil": 0,
+       "breakGuard": 1.040000000000001,
+       "aegis": 0,
+       "tethered": 0,
+       "routed": 6,
+       "fled": 1
+      },
+      "pose": "dead",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "post0/reserve0-102",
+      "def": "cinderbow",
+      "boss": false,
+      "lead": "reserve",
+      "alive": true,
+      "hp": 51,
+      "max": 51,
+      "x": 602.2951024366746,
+      "y": 483.82591944,
+      "z": 0,
+      "dir": 1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "rootBound": 0,
+       "aegis": 0,
+       "tethered": 0,
+       "routed": 6
+      },
+      "pose": "walk",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "post0/reserve0-103",
+      "def": "ashbone",
+      "boss": false,
+      "lead": "reserve",
+      "alive": true,
+      "hp": 51,
+      "max": 51,
+      "x": 493.2502876255091,
+      "y": 373.8186718957877,
+      "z": 0,
+      "dir": 1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "rootBound": 0,
+       "aegis": 0,
+       "tethered": 0,
+       "routed": 6
+      },
+      "pose": "walk",
+      "act": null,
+      "cd": {}
+     }
+    ],
+    "zones": [],
+    "contains": {
+     "site": "frontier_night00",
+     "room": "post0",
+     "slain": [
+      "post0/mob0",
+      "post0/reserve0-100",
+      "post0/reserve0-101"
+     ],
+     "earned": {
+      "xp": 13,
+      "runes": 9,
+      "sp": 0,
+      "drops": {}
+     },
+     "kills": 1,
+     "difficulty": "standard",
+     "seconds": 0.7000000000000005,
+     "flags": {
+      "musterBalanceV6": true,
+      "musteredCompanies": true,
+      "districtRosterI": true,
+      "prop:post0:0": true
+     },
+     "progress": null
+    },
+    "result": null,
+    "text": [],
+    "rect": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "camera": [
+     33.441240867008105,
+     102.03039839668617,
+     1.2625512653754125
+    ],
+    "audio": {
+     "state": "running",
+     "sampleRate": 48000,
+     "currentTime": 1.7386666666666666
+    },
+    "voice": null,
+    "log": [
+     [
+      0.8166666666666675,
+      "hit",
+      null,
+      null,
+      "player",
+      "post0/reserve0-100",
+      23,
+      "ground_1"
+     ],
+     [
+      0.8166666666666675,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      4,
+      null
+     ],
+     [
+      0.8166666666666675,
+      "hit",
+      null,
+      null,
+      "player",
+      "post0/reserve0-101",
+      23,
+      "ground_1"
+     ],
+     [
+      0.8166666666666675,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      4,
+      null
+     ],
+     [
+      0.8833333333333344,
+      "hit",
+      null,
+      null,
+      "player",
+      "post0/mob0",
+      23,
+      "ground_1"
+     ],
+     [
+      0.8833333333333344,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      4,
+      null
+     ],
+     [
+      1.0000000000000013,
+      "action",
+      "ground_2",
+      "cancel",
+      "player",
+      null,
+      null,
+      "ground_1"
+     ],
+     [
+      1.0000000000000013,
+      "action",
+      "light",
+      "start",
+      "player",
+      null,
+      null,
+      "ground_2"
+     ],
+     [
+      1.016666666666668,
+      "action",
+      "charge",
+      "windup",
+      "post0/mob0",
+      null,
+      null,
+      "night-lead-0"
+     ],
+     [
+      1.016666666666668,
+      "zone",
+      "tell-charge",
+      "mark",
+      "post0/mob0",
+      null,
+      null,
+      "night-lead-0"
+     ],
+     [
+      1.0666666666666678,
+      "action",
+      "back",
+      "strike",
+      "player",
+      null,
+      null,
+      "ground_2"
+     ],
+     [
+      1.0666666666666678,
+      "hit",
+      null,
+      null,
+      "player",
+      "post0/mob0",
+      33,
+      "ground_2"
+     ],
+     [
+      1.0666666666666678,
+      "message",
+      "stagger",
+      null,
+      null,
+      "post0/mob0",
+      null,
+      null
+     ],
+     [
+      1.0666666666666678,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      13,
+      null
+     ],
+     [
+      1.0666666666666678,
+      "hit",
+      null,
+      null,
+      "player",
+      "post0/reserve0-100",
+      26,
+      "ground_2"
+     ],
+     [
+      1.0666666666666678,
+      "message",
+      "stagger",
+      null,
+      null,
+      "post0/reserve0-100",
+      null,
+      null
+     ],
+     [
+      1.0666666666666678,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      13,
+      null
+     ],
+     [
+      1.0833333333333344,
+      "hit",
+      null,
+      null,
+      "player",
+      "post0/reserve0-101",
+      26,
+      "ground_2"
+     ],
+     [
+      1.0833333333333344,
+      "message",
+      "stagger",
+      null,
+      null,
+      "post0/reserve0-101",
+      null,
+      null
+     ],
+     [
+      1.0833333333333344,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      13,
+      null
+     ],
+     [
+      1.2333333333333338,
+      "action",
+      "ground_3",
+      "cancel",
+      "player",
+      null,
+      null,
+      "ground_2"
+     ],
+     [
+      1.2333333333333338,
+      "action",
+      "light",
+      "start",
+      "player",
+      null,
+      null,
+      "ground_3"
+     ],
+     [
+      1.3333333333333335,
+      "action",
+      "thrust",
+      "strike",
+      "player",
+      null,
+      null,
+      "ground_3"
+     ],
+     [
+      1.3333333333333335,
+      "hit",
+      null,
+      null,
+      "player",
+      "post0/mob0",
+      22,
+      "ground_3"
+     ],
+     [
+      1.3333333333333335,
+      "kill",
+      "grunt",
+      null,
+      "player",
+      "post0/mob0",
+      null,
+      "ground_3"
+     ],
+     [
+      1.3333333333333335,
+      "action",
+      "formation-rout",
+      "break",
+      "player",
+      "post0/mob0",
+      null,
+      null
+     ],
+     [
+      1.3333333333333335,
+      "message",
+      "formation-rout",
+      null,
+      "post0/mob0",
+      null,
+      null,
+      null
+     ],
+     [
+      1.3333333333333335,
+      "action",
+      "formation-rout",
+      "flee",
+      "player",
+      "post0/reserve0-100",
+      null,
+      null
+     ],
+     [
+      1.3333333333333335,
+      "action",
+      "formation-rout",
+      "flee",
+      "player",
+      "post0/reserve0-101",
+      null,
+      null
+     ],
+     [
+      1.3333333333333335,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      5,
+      null
+     ],
+     [
+      1.3333333333333335,
+      "hit",
+      null,
+      null,
+      "player",
+      "post0/mob1",
+      30,
+      "ground_3"
+     ],
+     [
+      1.3333333333333335,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      5,
+      null
+     ]
+    ]
+   }
+  }
+ ],
+ "served": "dce731a3fb180f040b3397129f08d3521856e2248a8c6864096c8dbef47654e4",
+ "renderer": {
+  "phaser": "4.2.1",
+  "type": 2,
+  "webgl": true,
+  "maxTextureSize": 8192,
+  "maxTextures": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "entry": {
+  "t": 0.733333333333334,
+  "h": 220,
+  "s": 0,
+  "phase": 0,
+  "role": [
+   [
+    "post0/mob0",
+    "core",
+    0
+   ],
+   [
+    "post0/reserve0-100",
+    "reserve",
+    0
+   ],
+   [
+    "post0/reserve0-101",
+    "reserve",
+    0
+   ],
+   [
+    "post0/reserve0-102",
+    "reserve",
+    0
+   ],
+   [
+    "post0/reserve0-103",
+    "reserve",
+    0
+   ]
+  ],
+  "camera": [
+   0,
+   0,
+   1.25
+  ]
+ },
+ "fixtureMatchesScope": true,
+ "timeline": [
+  [
+   "approach",
+   0,
+   {
+    "t": 0.733333333333334,
+    "h": 220,
+    "s": 0,
+    "phase": 0,
+    "role": [
+     [
+      "post0/mob0",
+      "core",
+      0
+     ],
+     [
+      "post0/reserve0-100",
+      "reserve",
+      0
+     ],
+     [
+      "post0/reserve0-101",
+      "reserve",
+      0
+     ],
+     [
+      "post0/reserve0-102",
+      "reserve",
+      0
+     ],
+     [
+      "post0/reserve0-103",
+      "reserve",
+      0
+     ]
+    ],
+    "camera": [
+     0,
+     101,
+     1.25
+    ]
+   }
+  ],
+  [
+   "approach",
+   10,
+   {
+    "t": 0.8666666666666677,
+    "h": 220,
+    "s": 0,
+    "phase": 0,
+    "role": [
+     [
+      "post0/mob0",
+      "core",
+      0
+     ],
+     [
+      "post0/reserve0-100",
+      "reserve",
+      0
+     ],
+     [
+      "post0/reserve0-101",
+      "reserve",
+      0
+     ],
+     [
+      "post0/reserve0-102",
+      "reserve",
+      0
+     ],
+     [
+      "post0/reserve0-103",
+      "reserve",
+      0
+     ]
+    ],
+    "camera": [
+     1.269686042086164,
+     101.13829723192634,
+     1.25
+    ]
+   }
+  ],
+  [
+   "approach",
+   20,
+   {
+    "t": 1.0333333333333345,
+    "h": 220,
+    "s": 0,
+    "phase": 0,
+    "role": [
+     [
+      "post0/mob0",
+      "core",
+      0
+     ],
+     [
+      "post0/reserve0-100",
+      "reserve",
+      0
+     ],
+     [
+      "post0/reserve0-101",
+      "reserve",
+      0
+     ],
+     [
+      "post0/reserve0-102",
+      "reserve",
+      0
+     ],
+     [
+      "post0/reserve0-103",
+      "reserve",
+      0
+     ]
+    ],
+    "camera": [
+     0.26349901770561246,
+     101,
+     1.25
+    ]
+   }
+  ],
+  [
+   "approach",
+   30,
+   {
+    "t": 1.1333333333333342,
+    "h": 220,
+    "s": 0,
+    "phase": 0,
+    "role": [
+     [
+      "post0/mob0",
+      "core",
+      0
+     ],
+     [
+      "post0/reserve0-100",
+      "reserve",
+      0
+     ],
+     [
+      "post0/reserve0-101",
+      "reserve",
+      0
+     ],
+     [
+      "post0/reserve0-102",
+      "reserve",
+      0
+     ],
+     [
+      "post0/reserve0-103",
+      "reserve",
+      0
+     ]
+    ],
+    "camera": [
+     32.252763356979415,
+     117.1249958411239,
+     1.3191385822443973
+    ]
+   }
+  ],
+  [
+   "approach",
+   40,
+   {
+    "t": 1.3000000000000003,
+    "h": 220,
+    "s": 0,
+    "phase": 0,
+    "role": [
+     [
+      "post0/mob0",
+      "core",
+      0
+     ],
+     [
+      "post0/reserve0-100",
+      "reserve",
+      0
+     ],
+     [
+      "post0/reserve0-101",
+      "reserve",
+      0
+     ],
+     [
+      "post0/reserve0-102",
+      "reserve",
+      0
+     ],
+     [
+      "post0/reserve0-103",
+      "reserve",
+      0
+     ]
+    ],
+    "camera": [
+     21.39333385807697,
+     106.02798367298874,
+     1.2722106046838666
+    ]
+   }
+  ],
+  [
+   "after-break",
+   0,
+   {
+    "t": 1.3333333333333335,
+    "h": 220,
+    "s": 0,
+    "phase": 0,
+    "role": [
+     [
+      "post0/reserve0-102",
+      "reserve",
+      6
+     ],
+     [
+      "post0/reserve0-103",
+      "reserve",
+      6
+     ]
+    ],
+    "camera": [
+     31.122060924062907,
+     104.62354444676112,
+     1.2594104567124842
+    ]
+   }
+  ],
+  [
+   "after-break",
+   20,
+   {
+    "t": 1.6166666666666658,
+    "h": 220,
+    "s": 0,
+    "phase": 0,
+    "role": [
+     [
+      "post0/reserve0-102",
+      "reserve",
+      5.716666666666669
+     ],
+     [
+      "post0/reserve0-103",
+      "reserve",
+      5.716666666666669
+     ]
+    ],
+    "camera": [
+     56.62187399128038,
+     101,
+     1.25
+    ]
+   }
+  ],
+  [
+   "after-break",
+   40,
+   {
+    "t": 1.949999999999998,
+    "h": 220,
+    "s": 0,
+    "phase": 0,
+    "role": [
+     [
+      "post0/reserve0-102",
+      "reserve",
+      5.383333333333336
+     ],
+     [
+      "post0/reserve0-103",
+      "reserve",
+      5.383333333333336
+     ]
+    ],
+    "camera": [
+     57.983357399471515,
+     101,
+     1.25
+    ]
+   }
+  ],
+  [
+   "after-break",
+   60,
+   {
+    "t": 2.28333333333333,
+    "h": 220,
+    "s": 0,
+    "phase": 0,
+    "role": [
+     [
+      "post0/reserve0-102",
+      "reserve",
+      5.050000000000004
+     ],
+     [
+      "post0/reserve0-103",
+      "reserve",
+      5.050000000000004
+     ]
+    ],
+    "camera": [
+     58.02333543236591,
+     101,
+     1.25
+    ]
+   }
+  ],
+  [
+   "after-break",
+   80,
+   {
+    "t": 2.6166666666666623,
+    "h": 220,
+    "s": 0,
+    "phase": 0,
+    "role": [
+     [
+      "post0/reserve0-102",
+      "reserve",
+      4.716666666666672
+     ],
+     [
+      "post0/reserve0-103",
+      "reserve",
+      4.716666666666672
+     ]
+    ],
+    "camera": [
+     58.024509330706906,
+     101,
+     1.25
+    ]
+   }
+  ]
+ ],
+ "credits": [],
+ "reference": {
+  "cohort": "candidate",
+  "source": "b012ddc2960932ce578c1c674bccdbbd77ccd30626b894daa0fbd3ab6b2d2dbc",
+  "initialLeaderHP": 78
+ },
+ "observedBreak": {
+  "leadAt": 41,
+  "actors": [
+   [
+    "post0/mob0",
+    "core",
+    false,
+    0
+   ],
+   [
+    "post0/mob1",
+    null,
+    true,
+    0
+   ],
+   [
+    "post0/reserve0-100",
+    "reserve",
+    false,
+    6
+   ],
+   [
+    "post0/reserve0-101",
+    "reserve",
+    false,
+    6
+   ],
+   [
+    "post0/reserve0-102",
+    "reserve",
+    true,
+    6
+   ],
+   [
+    "post0/reserve0-103",
+    "reserve",
+    true,
+    6
+   ]
+  ],
+  "counts": {
+   "site": "frontier_night00",
+   "room": "post0",
+   "slain": [
+    "post0/mob0",
+    "post0/reserve0-100",
+    "post0/reserve0-101"
+   ],
+   "earned": {
+    "xp": 13,
+    "runes": 9,
+    "sp": 0,
+    "drops": {}
+   },
+   "kills": 1,
+   "difficulty": "standard",
+   "seconds": 0.7000000000000005,
+   "flags": {
+    "musterBalanceV6": true,
+    "musteredCompanies": true,
+    "districtRosterI": true,
+    "prop:post0:0": true
+   },
+   "progress": null
+  },
+  "events": [
+   [
+    1.3333333333333335,
+    "action",
+    "formation-rout",
+    "break",
+    "player",
+    "post0/mob0",
+    null,
+    null
+   ],
+   [
+    1.3333333333333335,
+    "message",
+    "formation-rout",
+    null,
+    "post0/mob0",
+    null,
+    null,
+    null
+   ],
+   [
+    1.3333333333333335,
+    "action",
+    "formation-rout",
+    "flee",
+    "player",
+    "post0/reserve0-100",
+    null,
+    null
+   ],
+   [
+    1.3333333333333335,
+    "action",
+    "formation-rout",
+    "flee",
+    "player",
+    "post0/reserve0-101",
+    null,
+    null
+   ]
+  ]
+ },
+ "actualPauseSave": {
+  "source": "Game inventory/pause checkpoint via Escape; same-browser reload; no test save mutation",
+  "hash": "d71296984f364cc5bf7860f954cc074437490af713fb8bab1c6708d89f79f8cc",
+  "paused": [
+   "panel:1"
+  ],
+  "run": "run-1",
+  "room": "post0",
+  "slain": [
+   "post0/mob0",
+   "post0/reserve0-100",
+   "post0/reserve0-101"
+  ],
+  "rout": {
+   "source": "post0/mob0",
+   "remaining": 4.683333333333339
+  },
+  "world": 2.6499999999999955,
+  "prior": {
+   "t": 2.6499999999999955,
+   "h": 220,
+   "s": 0,
+   "phase": 0,
+   "role": [
+    [
+     "post0/reserve0-102",
+     "reserve",
+     4.683333333333339
+    ],
+    [
+     "post0/reserve0-103",
+     "reserve",
+     4.683333333333339
+    ]
+   ],
+   "camera": [
+    58.0245194651942,
+    101,
+    1.25
+   ]
+  }
+ }
+}

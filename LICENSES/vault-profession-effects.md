@@ -1,0 +1,9 @@
+# 职业持续技能素材
+
+2026-12-10 使用 OpenAI 内置 Image Gen 为《烬誓》生成。项目按 OpenAI 服务条款使用生成输出。四个造型均为项目原创，未使用附录或第三方游戏贴图。
+
+源图 `exec-f67b7524-9ad2-49a2-9327-f095417a62db.png` 为 1254 × 1254 RGBA PNG。按内容边界裁切，分别缩至最大边 256 px，同时保留真实透明通道。四份 WebP 位于 `assets/vault/skills/`，对应圣骑誓旗、祭司战旗、刺客留影与守卫护壁。
+
+## 生成提示词
+
+Use case stylized-concept. Square transparent-alpha effects sprite sheet for original Ashen Oath 2.5D dark fantasy RPG, individually art-directed ORIGINAL hand-illustrated painted cutouts, perfectly regular 2 columns by 2 rows with four assets. Each fully contained in its 512-square grid cell, exactly centered with plenty of safe transparent gutters at all edges. Top left: tiny planted gilded reliquary banner with a tassel and weathered warm ivory silk, sun-inspired abstract emblem, aged bronze staff, small ember brushstroke at the bottom, sacred paladin light. Top right: planted bloodred combat standard on a tall black metal staff carrying rusty vermilion frayed pennant, fretwork with cracked ring symbol, a few glowing embers next to the cloth, no surface behind it. Bottom left: a translucent lean adult feminine assassin-shaped shadow echo with a charcoal hood, short tattered crimson scarf, hunched dynamic silhouette from about knee up, dark midnight purple with a violet rim, twin spectral hand edges secondary to the silhouette. Bottom right: isolated broad luminous hand-brushed amber curved magical shield dome, seen low from the front, faint translucent interior with broad empty space and thin crescents of warm paint along its protecting arc, no hard linework or opaque center. Cohesive cinematic detailed brush-painted, clear condensed silhouettes readable at 100 game pixels. Real alpha outside every asset. No backdrop, no cast shadows, no opaque square cells, no letters, no grid lines, no fragments crossing margins, no existing media references, no real logos. Original game sprites.

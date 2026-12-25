@@ -1,0 +1,188 @@
+{
+ "before": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+ "after": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071",
+ "keybookSHA": "396f08a7498ec39a04c4299905f8c79f54434dc7ba022719138d0f9e39b19518",
+ "cases": [
+  {
+   "slug": "before-combat-hearth-desktop",
+   "served": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+   "images": 1,
+   "checks": [],
+   "errors": [],
+   "external": [],
+   "networkErrors": []
+  },
+  {
+   "slug": "before-combat-vigil-desktop",
+   "served": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+   "images": 1,
+   "checks": [],
+   "errors": [],
+   "external": [],
+   "networkErrors": []
+  },
+  {
+   "slug": "before-combat-gale-desktop",
+   "served": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+   "images": 1,
+   "checks": [],
+   "errors": [],
+   "external": [],
+   "networkErrors": []
+  },
+  {
+   "slug": "before-combat-reliquary-desktop",
+   "served": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+   "images": 1,
+   "checks": [],
+   "errors": [],
+   "external": [],
+   "networkErrors": []
+  },
+  {
+   "slug": "before-combat-astral-desktop",
+   "served": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+   "images": 1,
+   "checks": [],
+   "errors": [],
+   "external": [],
+   "networkErrors": []
+  },
+  {
+   "slug": "before-combat-breaker-desktop",
+   "served": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+   "images": 1,
+   "checks": [],
+   "errors": [],
+   "external": [],
+   "networkErrors": []
+  },
+  {
+   "slug": "before-paid-bell_blade-desktop",
+   "served": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+   "images": 2,
+   "checks": [],
+   "errors": [],
+   "external": [],
+   "networkErrors": []
+  },
+  {
+   "slug": "before-crafted-hinge_mail-phone",
+   "served": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+   "images": 2,
+   "checks": [],
+   "errors": [],
+   "external": [],
+   "networkErrors": []
+  },
+  {
+   "slug": "after-combat-hearth-desktop",
+   "served": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071",
+   "images": 2,
+   "checks": [],
+   "errors": [],
+   "external": [],
+   "networkErrors": []
+  },
+  {
+   "slug": "after-combat-vigil-desktop",
+   "served": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071",
+   "images": 2,
+   "checks": [],
+   "errors": [],
+   "external": [],
+   "networkErrors": []
+  },
+  {
+   "slug": "after-combat-gale-desktop",
+   "served": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071",
+   "images": 2,
+   "checks": [],
+   "errors": [],
+   "external": [],
+   "networkErrors": []
+  },
+  {
+   "slug": "after-combat-reliquary-desktop",
+   "served": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071",
+   "images": 2,
+   "checks": [],
+   "errors": [],
+   "external": [],
+   "networkErrors": []
+  },
+  {
+   "slug": "after-combat-astral-desktop",
+   "served": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071",
+   "images": 2,
+   "checks": [],
+   "errors": [],
+   "external": [],
+   "networkErrors": []
+  },
+  {
+   "slug": "after-combat-breaker-desktop",
+   "served": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071",
+   "images": 2,
+   "checks": [],
+   "errors": [],
+   "external": [],
+   "networkErrors": []
+  },
+  {
+   "slug": "after-paid-bell_blade-desktop",
+   "served": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071",
+   "images": 3,
+   "checks": [],
+   "errors": [],
+   "external": [],
+   "networkErrors": []
+  },
+  {
+   "slug": "after-crafted-hinge_mail-phone",
+   "served": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071",
+   "images": 2,
+   "checks": [],
+   "errors": [],
+   "external": [],
+   "networkErrors": []
+  },
+  {
+   "slug": "after-signet-blank_signet-desktop",
+   "served": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071",
+   "images": 2,
+   "checks": [],
+   "errors": [],
+   "external": [],
+   "networkErrors": []
+  },
+  {
+   "slug": "after-combat-gale-phone",
+   "served": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071",
+   "images": 2,
+   "checks": [],
+   "errors": [],
+   "external": [],
+   "networkErrors": []
+  },
+  {
+   "slug": "after-combat-gale-three-desktop",
+   "served": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071",
+   "images": 1,
+   "checks": [],
+   "errors": [],
+   "external": [],
+   "networkErrors": []
+  },
+  {
+   "slug": "after-combat-vigil-signed-desktop",
+   "served": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071",
+   "images": 2,
+   "checks": [],
+   "errors": [],
+   "external": [],
+   "networkErrors": []
+  }
+ ],
+ "notes": "Air, local one muted temporary Chromium; fresh per-case localStorage ashen_oath_v2 with real M6 bytes. No fake effects/stat edits/forces/allocation to user, no external network. rAF is stepped while production code, rendering and controls stay genuine; never an FPS benchmark."
+}

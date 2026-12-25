@@ -1,0 +1,49 @@
+import type {School} from './types';
+
+export const mage:School[]=[
+  {
+    name:'镜渡',
+    moves:[
+      ['潮痕',1,'rime_step','短跃后留一根霜弦，稍后从落脚处向原位收紧。切中的杂兵会被拽向起点，保留星印。',
+        {icon:'rime_step',effect:'blink',style:'mirror-thread',power:.78,cooldown:3.8,mana:6,poiseDamage:15,range:126,distance:126,radius:89,slow:.55,invulnerable:.12}],
+      ['翻浪',3,'thunder_ring','贴身撑开窄雷环，挑起包围你的轻敌，接星弹追空。',
+        {icon:'thunder_ring',effect:'nova',power:1.12,cooldown:4.5,mana:8,poiseDamage:34,range:123,radius:123,launch:318}],
+      ['月沟',7,'glacier_fan','两束薄霜向左右分道穿行，贴近施法让两翼一同擦过目标。',
+        {icon:'glacier_fan',effect:'fan',power:1.64,cooldown:4.1,mana:8,poiseDamage:30,range:398,hits:2,speed:680,spread:.34,pierce:3,width:16,slow:.8}],
+      ['渡星回廊',14,'mage_adv_2','三折短滑，每一步都能转弯。第三步落脚便朝第一步的起点回放星雷，沿线点爆敌人。',
+        {icon:'storm_step',effect:'steerable-chain',style:'close-orbit',power:1.94,cooldown:8.4,mana:14,poiseDamage:45,hits:3,distance:124,range:147,pull:0}],
+      ['照夜',25,'mage_adv_3','短蓄后射出星束，借强后坐退离近身；蓄满可穿守势。',
+        {icon:'deep_well',effect:'hold-release',style:'recoil',power:2.18,cooldown:8,mana:15,poiseDamage:65,distance:142,duration:.42,range:462}],
+    ],
+  },
+  {
+    name:'牵辰',
+    moves:[
+      ['引星丝',1,'winter_well','放下一口短命的霜井，迅速聚起杂兵，趁他们挤在一起接范围技。',
+        {icon:'spark_chain',effect:'vortex',power:.91,cooldown:4.2,mana:7,poiseDamage:16,radius:148,range:335,pull:285,hits:2,interval:.36,duration:.56,slow:.44}],
+      ['落子',4,'sky_pin','提前在前方点下雷桩，延迟挑空，能追上刚被牵到一起的敌人。',
+        {icon:'star_cage',effect:'pillar',power:1.54,cooldown:4.8,mana:8,poiseDamage:41,radius:102,range:333,launch:268,delay:.31}],
+      ['回弦星',8,'storm_lance','穿过前排后电梭追身折返，横移换线能让回程再穿一排。',
+        {icon:'glass_orbit',effect:'bolt',power:1.09,cooldown:5.4,mana:9,poiseDamage:22,speed:688,range:433,width:13,pierce:5,returning:true}],
+      ['失轨',16,'mage_adv_4','从中距离提起孤敌，悬起时牵近旁边的杂兵；抓首领直接削架势。',
+        {icon:'winter_well',effect:'body-grab',style:'gravity-sling',power:1.71,cooldown:7.8,mana:13,poiseDamage:68,range:342,radius:119,pull:172,slow:.95}],
+      ['双曜巡游',25,'arc_gate','一对慢雷珠分路飞出，撞敌溅射，趁雷珠尚在途中先行布井。',
+        {icon:'arc_gate',effect:'orb',power:2.38,cooldown:8.8,mana:15,poiseDamage:45,range:528,speed:262,width:20,spread:.22,hits:2,splash:132,pierce:1}],
+    ],
+  },
+  {
+    name:'测夜',
+    moves:[
+      ['落针',1,'rime_bolt','快霜针只钉第一个目标，短暂拖慢脚步，留给下一招瞄准。',
+        {icon:'needle_rain',effect:'bolt',power:.96,cooldown:2.5,mana:5,poiseDamage:21,range:497,speed:975,width:12,pierce:1,slow:.87}],
+      ['截星带',4,'meridian','横摆法杖打出一道宽雷束，封住身前两侧的绕行路线。',
+        {icon:'storm_lance',effect:'beam',power:1.38,cooldown:4.2,mana:8,poiseDamage:29,range:349,width:104,hits:1}],
+      ['悬日',9,'ember_orb','缓慢的火珠掠过前排，沿途两次溅火，适合隔着前卫烧到后排。',
+        {icon:'ember_orb',effect:'orb',power:1.24,cooldown:5.7,mana:10,poiseDamage:25,range:586,speed:337,width:18,pierce:2,burn:1.55,splash:107}],
+      ['封航',17,'stillwinter','在远端压下一条窄霜带，四次冻击阻住赶来的援兵，转身也能留住阵地。',
+        {icon:'orbit_ward',effect:'field',power:2.28,cooldown:7.1,mana:13,poiseDamage:49,range:536,radius:118,delay:.14,hits:4,duration:2,interval:.54,slow:.76}],
+      ['昼线三刻',25,'sun_needle','沿狭长直线连打三道火光，先减速或聚敌，让后两道也命中。',
+        {icon:'meridian',effect:'beam',power:2.92,cooldown:9.4,mana:19,poiseDamage:56,range:760,width:33,hits:3,burn:1.45}],
+    ],
+  },
+];

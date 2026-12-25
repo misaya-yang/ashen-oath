@@ -1,0 +1,688 @@
+{
+  "variant": "candidate",
+  "mode": "score-demo",
+  "sampleRate": 48000,
+  "samplesPerChannel": 480000,
+  "channels": 2,
+  "seconds": 10,
+  "samplePeak": 0.5773603320121765,
+  "peakNativeTimeErrorMs": 2,
+  "firstState": {
+    "native": "suspended",
+    "virtual": "running",
+    "assetCount": 70,
+    "expectedSfx": 69,
+    "loadedSfx": 69,
+    "score": "playing"
+  },
+  "fullMusicScore": true,
+  "recording": "Native OfflineAudioContext stereo Float32, pristine unity capture output; no system audio context, no post normalization.",
+  "rngSeed": "0xabb167 for sample variation only, combat already captured",
+  "fetched": {},
+  "unrecognizedAudio": [],
+  "decoded": {
+    "assets/audio/sfx/drawKnife1.ogg": {
+      "bytesHash": "276403e72c3b71c47bc24db3083970c23f8e5551ffa78f436f83483c56f3f0bb",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 20160
+    },
+    "assets/audio/sfx/knifeSlice2.ogg": {
+      "bytesHash": "6c2064d0ef988d1ec3d56868e823ea8823a5cac00f2742560052633529407def",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 27968
+    },
+    "assets/audio/sfx/knifeSlice.ogg": {
+      "bytesHash": "4cd96dc630bed9840c15f1dd2306da2cc56a4da26a5d3f1a03c5a7265ac5e54f",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 29248
+    },
+    "assets/audio/sfx/impactPunch_medium_001.ogg": {
+      "bytesHash": "e71d23abcc3f10d9d6bc9615b2a431fff70b12333a5fcdd9964457564ace4349",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 19435
+    },
+    "assets/audio/sfx/impactPunch_medium_002.ogg": {
+      "bytesHash": "6492f9ccbc8d24dcef607bb1b48790b7870961474561f7fe5601e1c73a3018ef",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 26540
+    },
+    "assets/audio/sfx/impactSoft_medium_002.ogg": {
+      "bytesHash": "5069e3571a77d7f7aae9ef71d0364aa245fb7d64a7c8cc9956f221d03088c089",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 7453
+    },
+    "assets/audio/sfx/impactSoft_medium_000.ogg": {
+      "bytesHash": "7d3ba0bb5e60a11b5d3e558c141303dcf494256675fbf753c0d252d2cf0481e3",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 6339
+    },
+    "assets/audio/sfx/impactPunch_medium_000.ogg": {
+      "bytesHash": "486988aa2d6440ffc4c62a0e8ccf3c23673ba84424bd4723378d451b7255eb5c",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 21664
+    },
+    "assets/audio/sfx/impactSoft_medium_001.ogg": {
+      "bytesHash": "7642a4fd43e547afe4f7adfadb3dabb681c0ff512f52c1674bae30a726841faf",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 9682
+    },
+    "assets/audio/sfx/impactPlate_light_000.ogg": {
+      "bytesHash": "6e797cf8a5bfc52d7ed5eb47c227974c1cf2a674954fec5b539cea7d62c7282c",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 26401
+    },
+    "assets/audio/sfx/impactWood_medium_001.ogg": {
+      "bytesHash": "15271dbe8e2872dbb0ff1aeb7b12b2d2b92b7c1951c88532b9ab9158c36dfc73",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 16370
+    },
+    "assets/audio/sfx/impactWood_medium_000.ogg": {
+      "bytesHash": "1723a9fd25103ed41af06054814e84e65f4a772bac86ab2dc927da93d9592ff5",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 16370
+    },
+    "assets/audio/sfx/impactPlate_light_001.ogg": {
+      "bytesHash": "947915c2eb6ac57ee08fd3a48b297fd108d69abc72076e79882c21cad0eef56e",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 31973
+    },
+    "assets/audio/sfx/impactMetal_medium_000.ogg": {
+      "bytesHash": "a96f879fec0864a8938e0c745b6996a6c5679c16a234ce31a01cc995e8401003",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 13444
+    },
+    "assets/audio/sfx/impactPlate_light_002.ogg": {
+      "bytesHash": "8ac5869ea434cf0d364872774efe70b2d666a4f02ba35ddfc1e051d336721be8",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 24171
+    },
+    "assets/audio/sfx/impactWood_medium_002.ogg": {
+      "bytesHash": "3f3f1917428b828f733a963167833c707bf88296ff158e1559c57c5cb813d799",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 16370
+    },
+    "assets/audio/sfx/impactMetal_medium_002.ogg": {
+      "bytesHash": "7e89ce2ca0dbda95ea2b78d4b50791cab35c10d20e9f5ccd45dd0b00e99ff548",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 6339
+    },
+    "assets/audio/sfx/impactMetal_medium_001.ogg": {
+      "bytesHash": "e8a9eaba7c4d27422e4eeb3e6c7100d5d7dc0f83e005efc98c960adcc5265337",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 7732
+    },
+    "assets/audio/sfx/impactPunch_heavy_002.ogg": {
+      "bytesHash": "7993dd4c156b9979ad69f17be5ebe31850b16039a3857f8477141be54dfee1b3",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 22639
+    },
+    "assets/audio/sfx/v6-blade-light-1.ogg": {
+      "bytesHash": "bf6414221afb2c58f6a804119bd03ffa7c41682e55fb7fc71880f1e95bf6d7a1",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 9600
+    },
+    "assets/audio/sfx/v6-blade-light-2.ogg": {
+      "bytesHash": "59d3c9b55fd3636b820923684d66e3ff611c5aedf823489dbe76d16830fcb542",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 11520
+    },
+    "assets/audio/sfx/impactPunch_heavy_000.ogg": {
+      "bytesHash": "b33a8f14068aec24ec69ba85e5e87fdc41228975f6a1a3e44a6e7d6fc3d9f8d8",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 31973
+    },
+    "assets/audio/sfx/impactPunch_heavy_001.ogg": {
+      "bytesHash": "f92f5cb6ba4ff2766497292ffd90865654317eeca976f5652e0708dbdcdc0dd9",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 25983
+    },
+    "assets/audio/sfx/v6-blade-light-3.ogg": {
+      "bytesHash": "e256d995e12430e4e7f76c948f4d90a6bec60dc0152fed2c5666943a5d1c7901",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 8640
+    },
+    "assets/audio/sfx/v6-blade-heavy-1.ogg": {
+      "bytesHash": "e930aa6623dae906fece6ee19a83452d0aa0b4a52aa4754ebab28612cba0be14",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 16800
+    },
+    "assets/audio/sfx/v6-blade-heavy-2.ogg": {
+      "bytesHash": "4cb9d075cb94f4cdaab04d43180538f9369a5d161de7d37136d3e309d1620ad0",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 19200
+    },
+    "assets/audio/sfx/impactBell_heavy_002.ogg": {
+      "bytesHash": "a4171ed1a4a17fb858a38de1c59b5b42e50d8f046c525706c0e3ac8671f189f5",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 33506
+    },
+    "assets/audio/sfx/v6-blade-heavy-3.ogg": {
+      "bytesHash": "e4ab2044c6846046062113919e60ab32adaf1cbba567390660a64294884b8e21",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 15360
+    },
+    "assets/audio/sfx/v6-blade-finish-2.ogg": {
+      "bytesHash": "2cc6a21e31e39d2f5ad8df9e82a14320025ebdbe10cd2191cb23256107fa4c10",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 21120
+    },
+    "assets/audio/sfx/impactBell_heavy_000.ogg": {
+      "bytesHash": "94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 71401
+    },
+    "assets/audio/sfx/v6-blade-finish-1.ogg": {
+      "bytesHash": "a0b24ca47af6c8808a8ab13fab11ea3f60ffd35ee4b2f955b0c44e514c921c0c",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 23520
+    },
+    "assets/audio/sfx/v6-flesh-tear-1.ogg": {
+      "bytesHash": "227ad7ed1359157fd5ece1f6e332f399f254051f1fde453e4aa2ad2295412883",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 7680
+    },
+    "assets/audio/sfx/v6-blade-finish-3.ogg": {
+      "bytesHash": "2bf332f71a4afce0910c81e1351d8bde863a0dc54db8d12d00d4553348f1c602",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 25440
+    },
+    "assets/audio/sfx/impactBell_heavy_001.ogg": {
+      "bytesHash": "9df61e3ae9a83dc65e5a1fd3ed19d480876f3b22b963a1b9ef6fa293592dcec4",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 84636
+    },
+    "assets/audio/sfx/v6-flesh-tear-3.ogg": {
+      "bytesHash": "46bc00262ebd5b184ebb5eddbd5b4ae8e78dc0abe9f9f291ea431ed9538fc0cb",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 7200
+    },
+    "assets/audio/sfx/v6-flesh-tear-2.ogg": {
+      "bytesHash": "a9f98c6f6cebf5a072205aba52e0755ce1e49f18416cb772b959017e8b2ed227",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 9120
+    },
+    "assets/audio/sfx/v6-flesh-heavy-1.ogg": {
+      "bytesHash": "8cb57750fa2f8ebdca0618207eed4e476434650ea7cd9722b8ba5b3b2f04783d",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 15840
+    },
+    "assets/audio/sfx/v6-flesh-heavy-2.ogg": {
+      "bytesHash": "3d8835bc2bc8a29de29b762bed8fc9a93fcc6c227df4939c234479b06bb8731c",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 16800
+    },
+    "assets/audio/sfx/v6-flesh-heavy-3.ogg": {
+      "bytesHash": "355203bf5b591855e997cda1c707ac5069d6c0f2714258561b7aea4d2d15a97c",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 14400
+    },
+    "assets/audio/sfx/v6-shield-bash-3.ogg": {
+      "bytesHash": "9b7145d79103c55929cfacd837ff01b4de12ca7236798d0aedc5dbccce97c92b",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 15360
+    },
+    "assets/audio/sfx/v6-parry-ring-1.ogg": {
+      "bytesHash": "cdac277892e72ac60cfbb2f73ae215980a1e0fbc6fdc470631112ee8eb15db12",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 36480
+    },
+    "assets/audio/sfx/v6-shield-bash-1.ogg": {
+      "bytesHash": "00270ba7174ba76d7213fcdbca94bdc88a41e7c6f90448bc9977c6a59134e0f2",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 17760
+    },
+    "assets/audio/sfx/v6-shield-bash-2.ogg": {
+      "bytesHash": "a1041efae2ffda53064d09a36ec89050b5d6bde263701fd27ecebaaf05c565ff",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 19200
+    },
+    "assets/audio/sfx/v6-fire-burst-2.ogg": {
+      "bytesHash": "0eecc89cc60c53e1899332657e4605dec019d071f89505976a759a4a60a5c465",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 25920
+    },
+    "assets/audio/sfx/v6-parry-ring-2.ogg": {
+      "bytesHash": "3b4a08d77ad74d702dc6901cf3ad22e909a80d5b9387f5b91646bf578ab042bf",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 43680
+    },
+    "assets/audio/sfx/v6-fire-burst-3.ogg": {
+      "bytesHash": "99cdb4ca107e59b8902eb4bd5d48ccdfcd49ae8597e979803f96e100da977f12",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 21120
+    },
+    "assets/audio/sfx/v6-fire-burst-1.ogg": {
+      "bytesHash": "6584d5cdeb8e951f3aa92d417f7f4e4a35f174106615c4e6dec3390b3504acef",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 24000
+    },
+    "assets/audio/sfx/v6-parry-ring-3.ogg": {
+      "bytesHash": "069e811dcc7009ce019f2acc9845703dfb5910fc79024d36861b05e3f1cbf730",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 38400
+    },
+    "assets/audio/sfx/v6-ice-shatter-1.ogg": {
+      "bytesHash": "eb3ef75f6ae4f005cb80c2df1947b4d30877878a62b42be66ba00e74729441f9",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 21600
+    },
+    "assets/audio/sfx/v6-lightning-crack-3.ogg": {
+      "bytesHash": "359f86fae9943ffd7ac557d41e893f19adc7784ec1010076f5b4407153b617fe",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 11040
+    },
+    "assets/audio/sfx/v6-lightning-crack-1.ogg": {
+      "bytesHash": "bf7cb00ec31de9b968ef0c548ec8c93b6c5385db590ff9831397bc11b813a29e",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 13920
+    },
+    "assets/audio/sfx/v6-lightning-crack-2.ogg": {
+      "bytesHash": "b1ba2f2bfe3c82111802b4fbb657b11333635d115501f6507651fcfc08a541be",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 15840
+    },
+    "assets/audio/sfx/v6-ice-shatter-3.ogg": {
+      "bytesHash": "8bcb79bd5e7f2003f5cd41656961fd0b571be2b4a73d49bb29098d01690d1c47",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 19680
+    },
+    "assets/audio/sfx/v6-ice-shatter-2.ogg": {
+      "bytesHash": "0ab826ddb5b529d14d84f4be26045d8821c516fbfca2908d851f7490b06d43dd",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 24960
+    },
+    "assets/audio/sfx/v6-danger-chime-1.ogg": {
+      "bytesHash": "2caabc76250e7205bc8f874281bf7ccd918ba96206709bcee7c87a6eaffc439c",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 29760
+    },
+    "assets/audio/sfx/v6-danger-chime-2.ogg": {
+      "bytesHash": "f7056d53c5d19075f49f4a83c3db76bef75e98ccfd013bfdc367c551d9d864b8",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 27840
+    },
+    "assets/audio/sfx/v6-danger-chime-3.ogg": {
+      "bytesHash": "a536a3e9a9025b05709f8de8c53bd0f515d31220e9b71a1a3d1cc6fa1606aac7",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 32640
+    },
+    "assets/audio/sfx/v6-boss-roar-2.ogg": {
+      "bytesHash": "da4e9ae8878293e52e4aaec1196ab81aaed55f3db0efd97b568abffe5d418ad7",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 49920
+    },
+    "assets/audio/sfx/v6-boss-roar-3.ogg": {
+      "bytesHash": "270d73fb13f6e0e6a40da4907212873b345ba7bd9ca578f9d80b7ccbc29daaa2",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 41280
+    },
+    "assets/audio/sfx/v6-boss-roar-1.ogg": {
+      "bytesHash": "c3e125cbaaece1988d90c00ce9c7eb1aed4d3f85f13faa041db899b1c492b5e3",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 44640
+    },
+    "assets/audio/sfx/v6-hero-hurt-1.ogg": {
+      "bytesHash": "a9fc311282dc357828ac4f30dd455e36fd534c0032fc880a626fcb04959864ef",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 13440
+    },
+    "assets/audio/sfx/v6-hero-hurt-2.ogg": {
+      "bytesHash": "4f1f448f5e53fe30bc88a0ddfa185b2902daabfccf78e9145d1d2d0ee28ee02d",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 15360
+    },
+    "assets/audio/sfx/v6-boss-bell-1.ogg": {
+      "bytesHash": "c641910bb34a7343842119df7ffc2cf323fee6481e4ac64a28323c28631516b3",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 52800
+    },
+    "assets/audio/sfx/v6-hero-hurt-3.ogg": {
+      "bytesHash": "ebeca2a2761b9a05f98c58ab8c4f1374f9fa65df8e914b79d518bf74e93fa4a6",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 12480
+    },
+    "assets/audio/sfx/v6-boss-bell-2.ogg": {
+      "bytesHash": "043fededd4cb1f847b2ec62f1538c6550b973d39f73554d05a80aa480c189452",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 55680
+    },
+    "assets/audio/sfx/v6-hero-effort-1.ogg": {
+      "bytesHash": "1c4d1ce810a76e041f91e6402fe6123ea78a27701a965bac4ce2ccee0ab12f0c",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 18720
+    },
+    "assets/audio/sfx/v6-boss-bell-3.ogg": {
+      "bytesHash": "b6ad14061263823a09dc9b78fe6e5a08c7230a0a90ad9ab89beff959e8becfd2",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 49920
+    },
+    "assets/audio/sfx/v6-hero-effort-3.ogg": {
+      "bytesHash": "b3bf54878b71d1a662d18b58bb4db1cf75ac2f4380440deeef931bf2e8d33a0b",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 20160
+    },
+    "assets/audio/sfx/v6-hero-effort-2.ogg": {
+      "bytesHash": "8c87e89a2acede88be5220c77b04cf388c94f6c9535ad2548aa7438342b846d7",
+      "channels": 1,
+      "sampleRate": 48000,
+      "samples": 16320
+    },
+    "assets/audio/bgm/bgm-town.ogg": {
+      "bytesHash": "72d16d2d5f4621e1c2b0072192e13703b104f15ba485a8c0e378d9e91788d4bc",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 1570909
+    },
+    "assets/audio/bgm/bgm-dungeon.ogg": {
+      "bytesHash": "9a550cc24a95ef5db6a3b4d2c40042571244b7720c8645ab0d561e42f66d2b30",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 1843200
+    },
+    "assets/audio/bgm/bgm-vault.ogg": {
+      "bytesHash": "9eb45d976d68dcb096d54ce3ad83ce56bd3106e4bb10e639c483ae80667d2179",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 2160000
+    },
+    "assets/audio/bgm/boss-phase-drum.ogg": {
+      "bytesHash": "884df5fb64c7634aee826a0d87e0eb5362550a32e812148df0fdbe4775293a02",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 31968
+    },
+    "assets/audio/bgm/bgm-boss.ogg": {
+      "bytesHash": "73f3d092e8ea6cb47acc966fa29a58701d3f67896054f3ba56a2b1eafc8d68cc",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 1280000
+    },
+    "assets/audio/bgm/bgm-ending.ogg": {
+      "bytesHash": "74458c8c9402dcce446584949ae19c81c3e41e4185b9ad3a1096f178f032b4ac",
+      "channels": 2,
+      "sampleRate": 48000,
+      "samples": 1920000
+    }
+  },
+  "started": {
+    "assets/audio/bgm/bgm-town.ogg": 1,
+    "assets/audio/bgm/bgm-dungeon.ogg": 1,
+    "assets/audio/bgm/bgm-vault.ogg": 1,
+    "assets/audio/bgm/bgm-boss.ogg": 1,
+    "assets/audio/bgm/bgm-ending.ogg": 1
+  },
+  "starts": [
+    [
+      -1,
+      0,
+      "assets/audio/bgm/bgm-town.ogg",
+      1,
+      0,
+      32.727271,
+      true
+    ],
+    [
+      120,
+      2,
+      "assets/audio/bgm/bgm-dungeon.ogg",
+      1,
+      0,
+      38.4,
+      true
+    ],
+    [
+      240,
+      4,
+      "assets/audio/bgm/bgm-vault.ogg",
+      1,
+      0,
+      45,
+      true
+    ],
+    [
+      360,
+      6,
+      "assets/audio/bgm/bgm-boss.ogg",
+      1,
+      0,
+      26.666667,
+      true
+    ],
+    [
+      480,
+      8,
+      "assets/audio/bgm/bgm-ending.ogg",
+      1,
+      0,
+      40,
+      true
+    ]
+  ],
+  "oscillators": 0,
+  "noise": 0,
+  "queue": [],
+  "phase": [],
+  "gains": [],
+  "bgm": [
+    [
+      -1,
+      0,
+      "town",
+      "playing",
+      0,
+      1.82,
+      0.6,
+      "assets/audio/bgm/bgm-town.ogg"
+    ],
+    [
+      "crossfade",
+      0,
+      0,
+      "town",
+      0.6,
+      []
+    ],
+    [
+      120,
+      2,
+      "dungeon",
+      "playing",
+      0,
+      1.82,
+      0.6,
+      "assets/audio/bgm/bgm-dungeon.ogg"
+    ],
+    [
+      "crossfade",
+      120,
+      2,
+      "dungeon",
+      0.6,
+      [
+        [
+          "town",
+          0,
+          0.6
+        ]
+      ]
+    ],
+    [
+      240,
+      4,
+      "vault",
+      "playing",
+      0,
+      1.82,
+      0.6,
+      "assets/audio/bgm/bgm-vault.ogg"
+    ],
+    [
+      "crossfade",
+      240,
+      4,
+      "vault",
+      0.6,
+      [
+        [
+          "dungeon",
+          0,
+          0.6
+        ]
+      ]
+    ],
+    [
+      360,
+      6,
+      "boss",
+      "playing",
+      0,
+      1.82,
+      0.6,
+      "assets/audio/bgm/bgm-boss.ogg"
+    ],
+    [
+      "crossfade",
+      360,
+      6,
+      "boss",
+      0.6,
+      [
+        [
+          "vault",
+          0,
+          0.6
+        ]
+      ]
+    ],
+    [
+      480,
+      8,
+      "ending",
+      "playing",
+      0,
+      1.82,
+      0.6,
+      "assets/audio/bgm/bgm-ending.ogg"
+    ],
+    [
+      "crossfade",
+      480,
+      8,
+      "ending",
+      0.6,
+      [
+        [
+          "boss",
+          0,
+          0.6
+        ]
+      ]
+    ]
+  ],
+  "gate": [
+    [
+      120,
+      2,
+      "deck-town",
+      0,
+      2.6
+    ],
+    [
+      240,
+      4,
+      "deck-dungeon",
+      0,
+      4.6
+    ],
+    [
+      360,
+      6,
+      "deck-vault",
+      0,
+      6.6
+    ],
+    [
+      480,
+      8,
+      "deck-boss",
+      0,
+      8.6
+    ]
+  ],
+  "sourceFallbacks": 0,
+  "waveSHA256": "16829d66574fbb6c13a87c968125b6591591f046048979963e8f2709516cc433",
+  "file": "candidate-score-demo.wav",
+  "bytes": 3840044,
+  "consoleErrors": [],
+  "httpErrors": [],
+  "entrySHA": "783fea577081b9e6c65f47b3c73adcca73190ced37efe73d01f83d84f9e9a5bd",
+  "probeSHA": "95b71ec58025546547c97a3ecf16e6b5442f50e1525b767d7bd96475cb2bf51b"
+}

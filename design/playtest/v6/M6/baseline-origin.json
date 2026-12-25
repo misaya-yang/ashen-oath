@@ -1,0 +1,14 @@
+{
+  "commit": "bd32e1dffc34bafc4b4df3f1fe94d5711cc908f5",
+  "entry": "build/app/game-yNtsm49U.js",
+  "sha256": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+  "sourceAndAssets": "git archive <commit> src assets tools and build inputs, not the live mutable worktree",
+  "tree": {
+    "src": "c2f90ad37f0094e95d22e518f56c10f2e8b8a31e",
+    "assets": "7b1b4a0a8e6281fa76afb2ddb7601e80a3e3ff69",
+    "tools": "68842f608cebf84da38285af81989ab169066d97"
+  },
+  "productionInputSha256": "2fcee0b34019b59d2d2c55c23eefc229fe4bedbb1f6ab43c515f80179c5b1946",
+  "provenance": "../M5/gates/frozen-production.json",
+  "baselineRetained": "Frozen gameplay/UI source, assets, and byte-identical archived release; no player profile used. No browser was started at capture-plan registration."
+}

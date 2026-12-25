@@ -1,0 +1,464 @@
+{
+ "company": {
+  "before": {
+   "frames": 315,
+   "seconds": 45.36,
+   "doors": [
+    {
+     "wave": 1,
+     "maxEnemies": 10,
+     "minHP": 721,
+     "gateHP": 721,
+     "nextHP": 745,
+     "heals": []
+    },
+    {
+     "wave": 2,
+     "maxEnemies": 12,
+     "minHP": 636,
+     "gateHP": 732,
+     "nextHP": 756,
+     "heals": [
+      {
+       "at": 10.947,
+       "kind": "elite-dew",
+       "amount": 96
+      }
+     ]
+    },
+    {
+     "wave": 3,
+     "maxEnemies": 14,
+     "minHP": 648,
+     "gateHP": 648,
+     "nextHP": 672,
+     "heals": []
+    }
+   ]
+  },
+  "after": {
+   "frames": 327,
+   "seconds": 47.088,
+   "doors": [
+    {
+     "wave": 1,
+     "maxEnemies": 10,
+     "minHP": 732,
+     "gateHP": 732,
+     "nextHP": 732,
+     "heals": []
+    },
+    {
+     "wave": 2,
+     "maxEnemies": 12,
+     "minHP": 580,
+     "gateHP": 580,
+     "nextHP": 580,
+     "heals": []
+    },
+    {
+     "wave": 3,
+     "maxEnemies": 14,
+     "minHP": 494,
+     "gateHP": 590,
+     "nextHP": 590,
+     "heals": [
+      {
+       "at": 9.417,
+       "kind": "elite-dew",
+       "amount": 96
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "hp": {
+  "before": {
+   "old": 757,
+   "after": 781,
+   "delta": 24,
+   "cap": 793,
+   "afterReload": 781,
+   "deadBeforeExit": false,
+   "externals": 0
+  },
+  "after": {
+   "old": 747,
+   "after": 747,
+   "delta": 0,
+   "cap": 793,
+   "afterReload": 747,
+   "deadBeforeExit": false,
+   "externals": 0
+  }
+ },
+ "sim": {
+  "before": {
+   "overall": {
+    "trials": 252,
+    "completed": 252,
+    "medianSeconds": 4.725,
+    "oneHitPct": 25.53,
+    "killed": 3192,
+    "medianHpLoss": 0.0
+   },
+   "groups": {
+    "job": [
+     {
+      "which": "assassin",
+      "trials": 36,
+      "completed": 36,
+      "medianSeconds": 4.9167,
+      "oneHitPct": 15.79,
+      "killed": 456,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": "elementalist",
+      "trials": 36,
+      "completed": 36,
+      "medianSeconds": 3.0084,
+      "oneHitPct": 21.93,
+      "killed": 456,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": "guardian",
+      "trials": 36,
+      "completed": 36,
+      "medianSeconds": 6.325,
+      "oneHitPct": 20.83,
+      "killed": 456,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": "mage",
+      "trials": 36,
+      "completed": 36,
+      "medianSeconds": 4.8167,
+      "oneHitPct": 32.89,
+      "killed": 456,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": "paladin",
+      "trials": 36,
+      "completed": 36,
+      "medianSeconds": 3.9583,
+      "oneHitPct": 8.33,
+      "killed": 456,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": "priest",
+      "trials": 36,
+      "completed": 36,
+      "medianSeconds": 5.7833,
+      "oneHitPct": 34.65,
+      "killed": 456,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": "swordsman",
+      "trials": 36,
+      "completed": 36,
+      "medianSeconds": 4.2166,
+      "oneHitPct": 44.3,
+      "killed": 456,
+      "medianHpLoss": 0.0
+     }
+    ],
+    "difficulty": [
+     {
+      "which": "challenge",
+      "trials": 84,
+      "completed": 84,
+      "medianSeconds": 5.0084,
+      "oneHitPct": 15.23,
+      "killed": 1064,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": "explore",
+      "trials": 84,
+      "completed": 84,
+      "medianSeconds": 3.9667,
+      "oneHitPct": 44.36,
+      "killed": 1064,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": "standard",
+      "trials": 84,
+      "completed": 84,
+      "medianSeconds": 4.925,
+      "oneHitPct": 17.01,
+      "killed": 1064,
+      "medianHpLoss": 0.0
+     }
+    ],
+    "wave": [
+     {
+      "which": 1,
+      "trials": 84,
+      "completed": 84,
+      "medianSeconds": 2.9333,
+      "oneHitPct": 51.07,
+      "killed": 840,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": 6,
+      "trials": 84,
+      "completed": 84,
+      "medianSeconds": 4.8666,
+      "oneHitPct": 18.71,
+      "killed": 1176,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": 12,
+      "trials": 84,
+      "completed": 84,
+      "medianSeconds": 6.0833,
+      "oneHitPct": 14.12,
+      "killed": 1176,
+      "medianHpLoss": 0.0
+     }
+    ],
+    "gear": [
+     {
+      "which": "burst",
+      "trials": 126,
+      "completed": 126,
+      "medianSeconds": 4.05,
+      "oneHitPct": 37.47,
+      "killed": 1596,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": "normal",
+      "trials": 126,
+      "completed": 126,
+      "medianSeconds": 5.1833,
+      "oneHitPct": 13.6,
+      "killed": 1596,
+      "medianHpLoss": 0.0
+     }
+    ],
+    "policy": [
+     {
+      "which": "defend",
+      "trials": 126,
+      "completed": 126,
+      "medianSeconds": 4.725,
+      "oneHitPct": 25.56,
+      "killed": 1596,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": "offense",
+      "trials": 126,
+      "completed": 126,
+      "medianSeconds": 4.725,
+      "oneHitPct": 25.5,
+      "killed": 1596,
+      "medianHpLoss": 0.0
+     }
+    ]
+   }
+  },
+  "after": {
+   "overall": {
+    "trials": 252,
+    "completed": 252,
+    "medianSeconds": 5.25,
+    "oneHitPct": 21.71,
+    "killed": 3192,
+    "medianHpLoss": 0.0
+   },
+   "groups": {
+    "job": [
+     {
+      "which": "assassin",
+      "trials": 36,
+      "completed": 36,
+      "medianSeconds": 4.7834,
+      "oneHitPct": 10.96,
+      "killed": 456,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": "elementalist",
+      "trials": 36,
+      "completed": 36,
+      "medianSeconds": 3.0083,
+      "oneHitPct": 19.3,
+      "killed": 456,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": "guardian",
+      "trials": 36,
+      "completed": 36,
+      "medianSeconds": 7.7333,
+      "oneHitPct": 16.67,
+      "killed": 456,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": "mage",
+      "trials": 36,
+      "completed": 36,
+      "medianSeconds": 6.025,
+      "oneHitPct": 29.61,
+      "killed": 456,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": "paladin",
+      "trials": 36,
+      "completed": 36,
+      "medianSeconds": 4.7333,
+      "oneHitPct": 12.72,
+      "killed": 456,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": "priest",
+      "trials": 36,
+      "completed": 36,
+      "medianSeconds": 8.4916,
+      "oneHitPct": 27.63,
+      "killed": 456,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": "swordsman",
+      "trials": 36,
+      "completed": 36,
+      "medianSeconds": 4.8333,
+      "oneHitPct": 35.09,
+      "killed": 456,
+      "medianHpLoss": 0.0
+     }
+    ],
+    "difficulty": [
+     {
+      "which": "challenge",
+      "trials": 84,
+      "completed": 84,
+      "medianSeconds": 5.9916,
+      "oneHitPct": 13.16,
+      "killed": 1064,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": "explore",
+      "trials": 84,
+      "completed": 84,
+      "medianSeconds": 3.825,
+      "oneHitPct": 38.16,
+      "killed": 1064,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": "standard",
+      "trials": 84,
+      "completed": 84,
+      "medianSeconds": 5.6834,
+      "oneHitPct": 13.82,
+      "killed": 1064,
+      "medianHpLoss": 0.0
+     }
+    ],
+    "wave": [
+     {
+      "which": 1,
+      "trials": 84,
+      "completed": 84,
+      "medianSeconds": 2.8583,
+      "oneHitPct": 44.05,
+      "killed": 840,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": 6,
+      "trials": 84,
+      "completed": 84,
+      "medianSeconds": 5.6834,
+      "oneHitPct": 20.41,
+      "killed": 1176,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": 12,
+      "trials": 84,
+      "completed": 84,
+      "medianSeconds": 7.6667,
+      "oneHitPct": 7.06,
+      "killed": 1176,
+      "medianHpLoss": 0.0
+     }
+    ],
+    "gear": [
+     {
+      "which": "burst",
+      "trials": 126,
+      "completed": 126,
+      "medianSeconds": 4.1,
+      "oneHitPct": 32.64,
+      "killed": 1596,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": "normal",
+      "trials": 126,
+      "completed": 126,
+      "medianSeconds": 5.7167,
+      "oneHitPct": 10.78,
+      "killed": 1596,
+      "medianHpLoss": 0.0
+     }
+    ],
+    "policy": [
+     {
+      "which": "defend",
+      "trials": 126,
+      "completed": 126,
+      "medianSeconds": 5.2083,
+      "oneHitPct": 21.74,
+      "killed": 1596,
+      "medianHpLoss": 0.0
+     },
+     {
+      "which": "offense",
+      "trials": 126,
+      "completed": 126,
+      "medianSeconds": 5.25,
+      "oneHitPct": 21.68,
+      "killed": 1596,
+      "medianHpLoss": 0.0
+     }
+    ]
+   }
+  }
+ },
+ "attack": {
+  "roster": {
+   "rosterRooms": 602,
+   "version": "after",
+   "test": "Controlled production CombatSystem, 60 Hz; catalogue branches isolated from actual factory without changing attack clocks or damage. Inputs are reproducible. An isolated beat is not a natural graph branch or a browser image.",
+   "session": "full attack graph and per-sub-beat public actor/action/zone/projectile origins and hurt receipt",
+   "definitions": 227,
+   "beats": 1551,
+   "withReleaseAndRecovery": 1548,
+   "conditionalStart": 99,
+   "authoredSelfDetonations": 3,
+   "completed": 1551
+  },
+  "measuredHit": 1472,
+  "withoutPlayerDamage": 79
+ }
+}

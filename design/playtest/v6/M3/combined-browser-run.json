@@ -1,0 +1,131 @@
+{
+  "captured": "2026-12-22T14:28:05.522Z",
+  "records": [
+    {
+      "case": 0,
+      "entry": "capture.cjs",
+      "args": [
+        "after",
+        "vault"
+      ],
+      "origin": "localhost:8090",
+      "code": 0,
+      "signal": null,
+      "expired": false
+    },
+    {
+      "case": 1,
+      "entry": "capture.cjs",
+      "args": [
+        "after",
+        "portrait",
+        "guard-portrait"
+      ],
+      "origin": "localhost:8090",
+      "code": 0,
+      "signal": null,
+      "expired": false
+    },
+    {
+      "case": 2,
+      "entry": "capture.cjs",
+      "args": [
+        "after",
+        "vault"
+      ],
+      "origin": "localhost:8091",
+      "code": 0,
+      "signal": null,
+      "expired": false
+    },
+    {
+      "case": 3,
+      "entry": "capture.cjs",
+      "args": [
+        "after",
+        "portrait",
+        "guard-portrait"
+      ],
+      "origin": "localhost:8091",
+      "code": 0,
+      "signal": null,
+      "expired": false
+    },
+    {
+      "case": 4,
+      "entry": "capture.cjs",
+      "args": [
+        "after",
+        "portrait",
+        "guard-portrait"
+      ],
+      "origin": "localhost:8091",
+      "code": 0,
+      "signal": null,
+      "expired": false
+    },
+    {
+      "case": 5,
+      "entry": "capture-evolution.cjs",
+      "args": [
+        "baseline",
+        "frames",
+        "motion",
+        "blade",
+        "dive",
+        "frostking",
+        "marshal4"
+      ],
+      "origin": "localhost:8091",
+      "code": 0,
+      "signal": null,
+      "expired": false
+    },
+    {
+      "case": 6,
+      "entry": "capture-evolution.cjs",
+      "args": [
+        "baseline",
+        "wall",
+        "frostking",
+        "marshal4"
+      ],
+      "origin": "localhost:8091",
+      "code": 1,
+      "signal": null,
+      "expired": false
+    },
+    {
+      "case": 7,
+      "entry": "capture-evolution.cjs",
+      "args": [
+        "candidate",
+        "frames",
+        "motion",
+        "blade",
+        "dive",
+        "frostking",
+        "marshal4"
+      ],
+      "origin": "localhost:8092",
+      "code": 0,
+      "signal": null,
+      "expired": false
+    },
+    {
+      "case": 8,
+      "entry": "capture-evolution.cjs",
+      "args": [
+        "candidate",
+        "wall",
+        "frostking",
+        "marshal4"
+      ],
+      "origin": "localhost:8092",
+      "code": 1,
+      "signal": null,
+      "expired": false
+    }
+  ],
+  "interrupted": false
+}

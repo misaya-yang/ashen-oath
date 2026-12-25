@@ -1,0 +1,3714 @@
+{
+  "phase": "before",
+  "disclaimer": "Offline input/impact timeline only; not proof of perceived visuals or GPU rate.",
+  "runs": [
+    {
+      "scene": "vault",
+      "room": "vault-1",
+      "site": "gloam-vault",
+      "seed": 3111278296,
+      "opening": 10,
+      "actions": [
+        [
+          31,
+          0.533,
+          "player",
+          "guardian_normal_1",
+          "light",
+          "start"
+        ],
+        [
+          36,
+          0.617,
+          "player",
+          "guardian_normal_1",
+          "shield-drive",
+          "strike"
+        ],
+        [
+          52,
+          0.85,
+          "player",
+          "jump",
+          null,
+          "start"
+        ],
+        [
+          75,
+          1.233,
+          "vault-1/reserve0-1",
+          "vault-hound-strike",
+          "charge",
+          "strike"
+        ],
+        [
+          98,
+          1.617,
+          "player",
+          "guardian_crush",
+          "cast",
+          "start"
+        ],
+        [
+          102,
+          1.683,
+          "vault-1/reserve0-4",
+          "vault-hound-strike",
+          "charge",
+          "strike"
+        ],
+        [
+          106,
+          1.75,
+          "player",
+          "guardian_crush",
+          "launch",
+          "strike"
+        ],
+        [
+          116,
+          1.817,
+          "player",
+          "guardian_wall",
+          "cast",
+          "start"
+        ],
+        [
+          122,
+          1.917,
+          "player",
+          "guardian_wall",
+          "ward",
+          "strike"
+        ],
+        [
+          135,
+          2.133,
+          "player",
+          "guardian_normal_1",
+          "light",
+          "start"
+        ],
+        [
+          140,
+          2.217,
+          "player",
+          "guardian_normal_1",
+          "shield-drive",
+          "strike"
+        ],
+        [
+          143,
+          2.233,
+          "player",
+          "guardian_crush_recast",
+          "heavy",
+          "start"
+        ],
+        [
+          143,
+          2.233,
+          "vault-1/mob2",
+          "vault-marksman-strike",
+          "bolt",
+          "strike"
+        ],
+        [
+          152,
+          2.383,
+          "player",
+          "guardian_crush_recast",
+          "air-plunge-combo",
+          "strike"
+        ],
+        [
+          170,
+          2.55,
+          "player",
+          "guardian_normal_1",
+          "light",
+          "start"
+        ],
+        [
+          175,
+          2.633,
+          "player",
+          "guardian_normal_1",
+          "shield-drive",
+          "strike"
+        ],
+        [
+          189,
+          2.867,
+          "player",
+          "guardian_normal_2",
+          "light",
+          "start"
+        ],
+        [
+          195,
+          2.967,
+          "player",
+          "guardian_normal_2",
+          "shield-brace",
+          "strike"
+        ],
+        [
+          205,
+          3.133,
+          "vault-1/reserve0-3",
+          "vault-marauder-strike",
+          "melee",
+          "strike"
+        ],
+        [
+          216,
+          3.317,
+          "player",
+          "guardian_normal_3",
+          "light",
+          "start"
+        ],
+        [
+          223,
+          3.433,
+          "player",
+          "guardian_normal_3",
+          "shield-lift",
+          "strike"
+        ],
+        [
+          236,
+          3.65,
+          "vault-1/reserve0-1",
+          "vault-hound-strike",
+          "charge",
+          "strike"
+        ],
+        [
+          242,
+          3.75,
+          "player",
+          "guardian_normal_4",
+          "light",
+          "start"
+        ],
+        [
+          252,
+          3.917,
+          "player",
+          "guardian_normal_4",
+          "shield-drop",
+          "strike"
+        ],
+        [
+          263,
+          4.1,
+          "vault-1/reserve0-6",
+          "vault-hound-strike",
+          "charge",
+          "strike"
+        ],
+        [
+          296,
+          4.65,
+          "player",
+          "guardian_normal_1",
+          "light",
+          "start"
+        ],
+        [
+          296,
+          4.65,
+          "vault-1/reserve0-4",
+          "vault-hound-strike",
+          "charge",
+          "strike"
+        ],
+        [
+          301,
+          4.733,
+          "player",
+          "guardian_normal_1",
+          "shield-drive",
+          "strike"
+        ],
+        [
+          323,
+          5.067,
+          "player",
+          "guardian_normal_2",
+          "light",
+          "start"
+        ],
+        [
+          328,
+          5.15,
+          "vault-1/mob2",
+          "vault-marksman-strike",
+          "bolt",
+          "strike"
+        ],
+        [
+          329,
+          5.167,
+          "player",
+          "guardian_normal_2",
+          "shield-brace",
+          "strike"
+        ],
+        [
+          350,
+          5.483,
+          "player",
+          "guardian_normal_3",
+          "light",
+          "start"
+        ],
+        [
+          357,
+          5.6,
+          "player",
+          "guardian_normal_3",
+          "shield-lift",
+          "strike"
+        ]
+      ],
+      "samples": [
+        {
+          "t": 0,
+          "time": 0.017,
+          "alive": 10,
+          "hp": 279,
+          "p": [
+            180,
+            445,
+            0,
+            1
+          ],
+          "z": []
+        },
+        {
+          "t": 15,
+          "time": 0.267,
+          "alive": 10,
+          "hp": 279,
+          "p": [
+            237,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              1,
+              "tell-melee",
+              0.447
+            ]
+          ]
+        },
+        {
+          "t": 30,
+          "time": 0.517,
+          "alive": 10,
+          "hp": 279,
+          "p": [
+            294,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              1,
+              "tell-melee",
+              0.197
+            ]
+          ]
+        },
+        {
+          "t": 45,
+          "time": 0.733,
+          "alive": 10,
+          "hp": 279,
+          "p": [
+            294,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              2,
+              "tell-charge",
+              0.495
+            ]
+          ]
+        },
+        {
+          "t": 60,
+          "time": 0.983,
+          "alive": 10,
+          "hp": 279,
+          "p": [
+            251,
+            445,
+            60,
+            -1
+          ],
+          "z": [
+            [
+              2,
+              "tell-charge",
+              0.245
+            ]
+          ]
+        },
+        {
+          "t": 75,
+          "time": 1.233,
+          "alive": 10,
+          "hp": 279,
+          "p": [
+            270,
+            445,
+            108,
+            1
+          ],
+          "z": [
+            [
+              3,
+              "tell-charge",
+              0.445
+            ]
+          ]
+        },
+        {
+          "t": 90,
+          "time": 1.483,
+          "alive": 10,
+          "hp": 279,
+          "p": [
+            327,
+            445,
+            78,
+            1
+          ],
+          "z": [
+            [
+              3,
+              "tell-charge",
+              0.195
+            ]
+          ]
+        },
+        {
+          "t": 105,
+          "time": 1.733,
+          "alive": 10,
+          "hp": 279,
+          "p": [
+            338,
+            450,
+            0,
+            1
+          ],
+          "z": [
+            [
+              4,
+              "tell-bolt",
+              0.471
+            ]
+          ]
+        },
+        {
+          "t": 120,
+          "time": 1.883,
+          "alive": 9,
+          "hp": 279,
+          "p": [
+            346,
+            452,
+            0,
+            1
+          ],
+          "z": [
+            [
+              4,
+              "tell-bolt",
+              0.321
+            ]
+          ]
+        },
+        {
+          "t": 135,
+          "time": 2.133,
+          "alive": 9,
+          "hp": 279,
+          "p": [
+            346,
+            452,
+            0,
+            1
+          ],
+          "z": [
+            [
+              4,
+              "tell-bolt",
+              0.071
+            ]
+          ]
+        },
+        {
+          "t": 150,
+          "time": 2.35,
+          "alive": 9,
+          "hp": 279,
+          "p": [
+            411,
+            470,
+            47,
+            1
+          ],
+          "z": [
+            [
+              8,
+              "tell-slam",
+              0.761
+            ]
+          ]
+        },
+        {
+          "t": 165,
+          "time": 2.467,
+          "alive": 9,
+          "hp": 279,
+          "p": [
+            418,
+            470,
+            0,
+            1
+          ],
+          "z": []
+        },
+        {
+          "t": 180,
+          "time": 2.717,
+          "alive": 9,
+          "hp": 279,
+          "p": [
+            438,
+            470,
+            0,
+            1
+          ],
+          "z": [
+            [
+              10,
+              "tell-melee",
+              0.413
+            ]
+          ]
+        },
+        {
+          "t": 195,
+          "time": 2.967,
+          "alive": 9,
+          "hp": 279,
+          "p": [
+            442,
+            470,
+            0,
+            1
+          ],
+          "z": [
+            [
+              10,
+              "tell-melee",
+              0.163
+            ]
+          ]
+        },
+        {
+          "t": 210,
+          "time": 3.217,
+          "alive": 9,
+          "hp": 279,
+          "p": [
+            448,
+            470,
+            0,
+            1
+          ],
+          "z": [
+            [
+              11,
+              "tell-charge",
+              0.428
+            ]
+          ]
+        },
+        {
+          "t": 225,
+          "time": 3.467,
+          "alive": 9,
+          "hp": 279,
+          "p": [
+            472,
+            470,
+            0,
+            1
+          ],
+          "z": [
+            [
+              11,
+              "tell-charge",
+              0.178
+            ]
+          ]
+        },
+        {
+          "t": 240,
+          "time": 3.717,
+          "alive": 9,
+          "hp": 279,
+          "p": [
+            475,
+            470,
+            0,
+            1
+          ],
+          "z": [
+            [
+              12,
+              "tell-charge",
+              0.378
+            ]
+          ]
+        },
+        {
+          "t": 255,
+          "time": 3.967,
+          "alive": 9,
+          "hp": 279,
+          "p": [
+            497,
+            470,
+            0,
+            1
+          ],
+          "z": [
+            [
+              12,
+              "tell-charge",
+              0.128
+            ]
+          ]
+        },
+        {
+          "t": 270,
+          "time": 4.217,
+          "alive": 9,
+          "hp": 279,
+          "p": [
+            498,
+            470,
+            0,
+            1
+          ],
+          "z": [
+            [
+              13,
+              "tell-charge",
+              0.428
+            ]
+          ]
+        },
+        {
+          "t": 285,
+          "time": 4.467,
+          "alive": 9,
+          "hp": 279,
+          "p": [
+            498,
+            470,
+            0,
+            1
+          ],
+          "z": [
+            [
+              13,
+              "tell-charge",
+              0.178
+            ]
+          ]
+        },
+        {
+          "t": 300,
+          "time": 4.717,
+          "alive": 9,
+          "hp": 279,
+          "p": [
+            498,
+            470,
+            0,
+            1
+          ],
+          "z": [
+            [
+              14,
+              "tell-bolt",
+              0.405
+            ]
+          ]
+        },
+        {
+          "t": 315,
+          "time": 4.933,
+          "alive": 8,
+          "hp": 279,
+          "p": [
+            498,
+            470,
+            0,
+            1
+          ],
+          "z": [
+            [
+              14,
+              "tell-bolt",
+              0.188
+            ]
+          ]
+        },
+        {
+          "t": 330,
+          "time": 5.167,
+          "alive": 8,
+          "hp": 279,
+          "p": [
+            498,
+            470,
+            0,
+            1
+          ],
+          "z": []
+        },
+        {
+          "t": 345,
+          "time": 5.4,
+          "alive": 8,
+          "hp": 279,
+          "p": [
+            498,
+            470,
+            0,
+            1
+          ],
+          "z": [
+            [
+              16,
+              "tell-slam",
+              0.567
+            ]
+          ]
+        },
+        {
+          "t": 360,
+          "time": 5.6,
+          "alive": 7,
+          "hp": 279,
+          "p": [
+            517,
+            470,
+            0,
+            1
+          ],
+          "z": [
+            [
+              16,
+              "tell-slam",
+              0.367
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        [
+          12,
+          0.217,
+          1,
+          "tell-melee",
+          "vault-marauder-strike",
+          null,
+          347.5286318483116,
+          448.03116432804336,
+          111,
+          34,
+          225.57550000000006,
+          445,
+          0.4968000000000001
+        ],
+        [
+          41,
+          0.667,
+          2,
+          "tell-charge",
+          "vault-hound-strike",
+          null,
+          440.4953384674298,
+          394.0761082954506,
+          150,
+          40.6,
+          236.19242492896578,
+          465.2008301103345,
+          0.5616000000000001
+        ],
+        [
+          68,
+          1.117,
+          3,
+          "tell-charge",
+          "vault-hound-strike",
+          null,
+          364.7954698218931,
+          514.031366764061,
+          150,
+          40.6,
+          202.11732211322345,
+          415.40256240849385,
+          0.5616000000000001
+        ],
+        [
+          98,
+          1.617,
+          4,
+          "tell-bolt",
+          "vault-marksman-strike",
+          null,
+          583.8637624351991,
+          533.249042171063,
+          12,
+          12,
+          18,
+          344.298314990236,
+          0.5881333333333334
+        ],
+        [
+          137,
+          2.167,
+          8,
+          "tell-slam",
+          "cold-censer",
+          null,
+          347.06939639077797,
+          456.08326234643397,
+          100,
+          60.60606060606061,
+          347.06939639077797,
+          456.08326234643397,
+          0.9445333333333333
+        ],
+        [
+          175,
+          2.633,
+          10,
+          "tell-melee",
+          "vault-marauder-strike",
+          null,
+          295.30613115507003,
+          434.76925743475476,
+          111,
+          34,
+          418.0314912981854,
+          470.046265861567,
+          0.4968000000000001
+        ],
+        [
+          202,
+          3.083,
+          11,
+          "tell-charge",
+          "vault-hound-strike",
+          null,
+          253.62670562432768,
+          441.17012480397455,
+          150,
+          40.6,
+          505.6771016353057,
+          479.76195884081375,
+          0.5616000000000001
+        ],
+        [
+          229,
+          3.533,
+          12,
+          "tell-charge",
+          "vault-hound-strike",
+          null,
+          289.19146895939815,
+          402.75929639726326,
+          150,
+          40.6,
+          503.4175268810345,
+          493.50860507644876,
+          0.5616000000000001
+        ],
+        [
+          262,
+          4.083,
+          13,
+          "tell-charge",
+          "vault-hound-strike",
+          null,
+          263.15631085689404,
+          498.8623806406045,
+          150,
+          40.6,
+          557.3783461567564,
+          462.1458106319329,
+          0.5616000000000001
+        ],
+        [
+          289,
+          4.533,
+          14,
+          "tell-bolt",
+          "vault-marksman-strike",
+          null,
+          723.8513618329139,
+          528.8905414578227,
+          12,
+          12,
+          145.85136183291388,
+          378.2749591616441,
+          0.5881333333333334
+        ],
+        [
+          338,
+          5.283,
+          16,
+          "tell-slam",
+          "vault-acolyte-strike",
+          null,
+          498.0314912981855,
+          470.046265861567,
+          91,
+          55.151515151515156,
+          498.0314912981855,
+          470.046265861567,
+          0.6831733333333334
+        ]
+      ],
+      "contacts": [
+        [
+          36,
+          0.617,
+          "hit",
+          "player",
+          "vault-1/mob0",
+          "guardian_normal_1",
+          30
+        ],
+        [
+          106,
+          1.75,
+          "hit",
+          "player",
+          "vault-1/mob0",
+          "guardian_crush",
+          37
+        ],
+        [
+          116,
+          1.817,
+          "hit",
+          "player",
+          "vault-1/mob0",
+          "guardian_crush",
+          6
+        ],
+        [
+          118,
+          1.85,
+          "hit",
+          "player",
+          "vault-1/mob1",
+          "guardian_crush",
+          1
+        ],
+        [
+          133,
+          2.1,
+          "hit",
+          "player",
+          "vault-1/reserve0-2",
+          "guardian_crush",
+          9
+        ],
+        [
+          140,
+          2.217,
+          "hit",
+          "player",
+          "vault-1/mob1",
+          "guardian_normal_1",
+          4
+        ],
+        [
+          152,
+          2.383,
+          "hit",
+          "player",
+          "vault-1/reserve0-6",
+          "guardian_crush_recast",
+          36
+        ],
+        [
+          152,
+          2.383,
+          "hit",
+          "player",
+          "vault-1/mob1",
+          "guardian_crush_recast",
+          37
+        ],
+        [
+          152,
+          2.383,
+          "hit",
+          "player",
+          "vault-1/reserve0-2",
+          "guardian_crush_recast",
+          37
+        ],
+        [
+          152,
+          2.383,
+          "hit",
+          "player",
+          "vault-1/reserve0-5",
+          "guardian_crush_recast",
+          46
+        ],
+        [
+          301,
+          4.733,
+          "hit",
+          "player",
+          "vault-1/reserve0-6",
+          "guardian_normal_1",
+          21
+        ],
+        [
+          329,
+          5.167,
+          "hit",
+          "player",
+          "vault-1/reserve0-1",
+          "guardian_normal_2",
+          29
+        ],
+        [
+          329,
+          5.167,
+          "hit",
+          "player",
+          "vault-1/reserve0-4",
+          "guardian_normal_2",
+          39
+        ],
+        [
+          357,
+          5.6,
+          "hit",
+          "player",
+          "vault-1/reserve0-4",
+          "guardian_normal_3",
+          18
+        ]
+      ],
+      "shots": [
+        [
+          143,
+          "vault-1/mob2",
+          "vault-marksman-strike",
+          "enemy-bolt"
+        ],
+        [
+          328,
+          "vault-1/mob2",
+          "vault-marksman-strike",
+          "enemy-bolt"
+        ]
+      ],
+      "maxAlive": 10,
+      "notes": "Elapsed integration time (seconds); mocked Phaser clock not involved; no WebGL samples here."
+    },
+    {
+      "scene": "marshal",
+      "room": "chief",
+      "site": "frontier_night07",
+      "seed": 30,
+      "opening": 3,
+      "actions": [
+        [
+          46,
+          0.783,
+          "chief/mob0",
+          "night-lead-0",
+          "charge",
+          "strike"
+        ],
+        [
+          71,
+          1.117,
+          "chief/chief",
+          "frontier_night07-edict",
+          "ritual",
+          "strike"
+        ],
+        [
+          77,
+          1.217,
+          "player",
+          "cinder_bolt",
+          "cast",
+          "start"
+        ],
+        [
+          84,
+          1.333,
+          "player",
+          "cinder_bolt",
+          "bolt",
+          "strike"
+        ],
+        [
+          94,
+          1.5,
+          "player",
+          "mage_spark",
+          "light",
+          "start"
+        ],
+        [
+          99,
+          1.583,
+          "player",
+          "mage_spark",
+          "bolt",
+          "strike"
+        ],
+        [
+          196,
+          2.967,
+          "player",
+          "mage_spark",
+          "light",
+          "start"
+        ],
+        [
+          201,
+          3.05,
+          "player",
+          "mage_spark",
+          "bolt",
+          "strike"
+        ],
+        [
+          204,
+          3.067,
+          "player",
+          "rime_bolt",
+          "cast",
+          "start"
+        ],
+        [
+          209,
+          3.15,
+          "player",
+          "rime_bolt",
+          "bolt",
+          "strike"
+        ],
+        [
+          218,
+          3.267,
+          "player",
+          "mage_spark",
+          "light",
+          "start"
+        ],
+        [
+          223,
+          3.35,
+          "player",
+          "mage_spark",
+          "bolt",
+          "strike"
+        ],
+        [
+          229,
+          3.417,
+          "chief/mob0",
+          "night-check-0",
+          "melee",
+          "strike"
+        ],
+        [
+          246,
+          3.7,
+          "player",
+          "mage_twin",
+          "light",
+          "start"
+        ],
+        [
+          252,
+          3.8,
+          "player",
+          "mage_twin",
+          "fan",
+          "strike"
+        ],
+        [
+          272,
+          4.1,
+          "chief/chief",
+          "frontier_night07-range",
+          "charge",
+          "strike"
+        ],
+        [
+          322,
+          4.767,
+          "player",
+          "cinder_bolt",
+          "cast",
+          "start"
+        ],
+        [
+          329,
+          4.883,
+          "player",
+          "cinder_bolt",
+          "bolt",
+          "strike"
+        ],
+        [
+          335,
+          4.983,
+          "chief/mob0",
+          "night-lead-0",
+          "charge",
+          "strike"
+        ],
+        [
+          339,
+          5.05,
+          "player",
+          "mage_spark",
+          "light",
+          "start"
+        ],
+        [
+          357,
+          5.267,
+          "chief/chief",
+          "frontier_night07-range:beat1",
+          "slam",
+          "strike"
+        ],
+        [
+          369,
+          5.467,
+          "player",
+          "mage_spark",
+          "light",
+          "start"
+        ],
+        [
+          379,
+          5.55,
+          "player",
+          "mage_spark",
+          "bolt",
+          "strike"
+        ],
+        [
+          400,
+          5.867,
+          "player",
+          "mage_twin",
+          "light",
+          "start"
+        ],
+        [
+          406,
+          5.967,
+          "player",
+          "mage_twin",
+          "fan",
+          "strike"
+        ],
+        [
+          419,
+          6.15,
+          "chief/mob1",
+          "night-wing-0",
+          "bolt",
+          "strike"
+        ],
+        [
+          431,
+          6.35,
+          "player",
+          "mage_orb",
+          "light",
+          "start"
+        ],
+        [
+          437,
+          6.45,
+          "player",
+          "mage_orb",
+          "orb",
+          "strike"
+        ],
+        [
+          457,
+          6.75,
+          "player",
+          "rime_bolt",
+          "cast",
+          "start"
+        ],
+        [
+          462,
+          6.833,
+          "player",
+          "rime_bolt",
+          "bolt",
+          "strike"
+        ],
+        [
+          464,
+          6.867,
+          "player",
+          "cinder_bolt",
+          "cast",
+          "start"
+        ],
+        [
+          471,
+          6.983,
+          "player",
+          "cinder_bolt",
+          "bolt",
+          "strike"
+        ],
+        [
+          472,
+          7,
+          "chief/chief",
+          "frontier_night07-close",
+          "melee",
+          "strike"
+        ],
+        [
+          498,
+          7.35,
+          "player",
+          "mage_spark",
+          "light",
+          "start"
+        ],
+        [
+          503,
+          7.433,
+          "player",
+          "mage_spark",
+          "bolt",
+          "strike"
+        ],
+        [
+          542,
+          8.083,
+          "chief/chief",
+          "frontier_night07-hunt",
+          "charge",
+          "strike"
+        ],
+        [
+          553,
+          8.267,
+          "player",
+          "mage_spark",
+          "light",
+          "start"
+        ],
+        [
+          580,
+          8.633,
+          "player",
+          "cinder_bolt",
+          "cast",
+          "start"
+        ],
+        [
+          587,
+          8.75,
+          "player",
+          "cinder_bolt",
+          "bolt",
+          "strike"
+        ],
+        [
+          595,
+          8.85,
+          "player",
+          "mage_spark",
+          "light",
+          "start"
+        ],
+        [
+          600,
+          8.933,
+          "player",
+          "mage_spark",
+          "bolt",
+          "strike"
+        ],
+        [
+          603,
+          8.95,
+          "player",
+          "rime_bolt",
+          "cast",
+          "start"
+        ],
+        [
+          608,
+          9.033,
+          "player",
+          "rime_bolt",
+          "bolt",
+          "strike"
+        ],
+        [
+          634,
+          9.433,
+          "chief/chief",
+          "frontier_night07-hunt:reply",
+          "slam",
+          "strike"
+        ],
+        [
+          676,
+          10.05,
+          "player",
+          "mage_spark",
+          "light",
+          "start"
+        ],
+        [
+          681,
+          10.133,
+          "player",
+          "mage_spark",
+          "bolt",
+          "strike"
+        ],
+        [
+          707,
+          10.533,
+          "player",
+          "mage_twin",
+          "light",
+          "start"
+        ],
+        [
+          713,
+          10.633,
+          "player",
+          "mage_twin",
+          "fan",
+          "strike"
+        ],
+        [
+          738,
+          11.017,
+          "player",
+          "mage_orb",
+          "light",
+          "start"
+        ],
+        [
+          744,
+          11.117,
+          "player",
+          "mage_orb",
+          "orb",
+          "strike"
+        ],
+        [
+          768,
+          11.483,
+          "player",
+          "cinder_bolt",
+          "cast",
+          "start"
+        ],
+        [
+          775,
+          11.6,
+          "player",
+          "cinder_bolt",
+          "bolt",
+          "strike"
+        ],
+        [
+          775,
+          11.6,
+          "chief/chief",
+          "frontier_night07-edict",
+          "ritual",
+          "strike"
+        ],
+        [
+          801,
+          11.95,
+          "player",
+          "mage_spark",
+          "light",
+          "start"
+        ],
+        [
+          806,
+          12.033,
+          "player",
+          "mage_spark",
+          "bolt",
+          "strike"
+        ]
+      ],
+      "samples": [
+        {
+          "t": 0,
+          "time": 0.017,
+          "alive": 3,
+          "hp": 700,
+          "p": [
+            180,
+            445,
+            0,
+            1
+          ],
+          "z": []
+        },
+        {
+          "t": 15,
+          "time": 0.267,
+          "alive": 3,
+          "hp": 700,
+          "p": [
+            246,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              1,
+              "tell-charge",
+              0.488
+            ]
+          ]
+        },
+        {
+          "t": 30,
+          "time": 0.517,
+          "alive": 3,
+          "hp": 700,
+          "p": [
+            312,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              1,
+              "tell-charge",
+              0.238
+            ],
+            [
+              2,
+              "ritual-circle",
+              0.587
+            ]
+          ]
+        },
+        {
+          "t": 45,
+          "time": 0.767,
+          "alive": 3,
+          "hp": 700,
+          "p": [
+            364,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              2,
+              "ritual-circle",
+              0.337
+            ]
+          ]
+        },
+        {
+          "t": 60,
+          "time": 0.95,
+          "alive": 3,
+          "hp": 685,
+          "p": [
+            364,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              2,
+              "ritual-circle",
+              0.153
+            ]
+          ]
+        },
+        {
+          "t": 75,
+          "time": 1.183,
+          "alive": 3,
+          "hp": 685,
+          "p": [
+            339,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              3,
+              "ritual-safe",
+              0.673
+            ],
+            [
+              4,
+              "ritual-circle",
+              0.673
+            ]
+          ]
+        },
+        {
+          "t": 90,
+          "time": 1.433,
+          "alive": 3,
+          "hp": 685,
+          "p": [
+            351,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              3,
+              "ritual-safe",
+              0.423
+            ],
+            [
+              4,
+              "ritual-circle",
+              0.423
+            ]
+          ]
+        },
+        {
+          "t": 105,
+          "time": 1.667,
+          "alive": 3,
+          "hp": 685,
+          "p": [
+            351,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              3,
+              "ritual-safe",
+              0.19
+            ],
+            [
+              4,
+              "ritual-circle",
+              0.19
+            ]
+          ]
+        },
+        {
+          "t": 120,
+          "time": 1.867,
+          "alive": 3,
+          "hp": 647,
+          "p": [
+            351,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              7,
+              "ritual-circle",
+              0.74
+            ]
+          ]
+        },
+        {
+          "t": 135,
+          "time": 2.033,
+          "alive": 3,
+          "hp": 647,
+          "p": [
+            328,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              7,
+              "ritual-circle",
+              0.573
+            ]
+          ]
+        },
+        {
+          "t": 150,
+          "time": 2.283,
+          "alive": 3,
+          "hp": 647,
+          "p": [
+            322,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              7,
+              "ritual-circle",
+              0.323
+            ]
+          ]
+        },
+        {
+          "t": 165,
+          "time": 2.533,
+          "alive": 3,
+          "hp": 647,
+          "p": [
+            321,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              7,
+              "ritual-circle",
+              0.073
+            ]
+          ]
+        },
+        {
+          "t": 180,
+          "time": 2.7,
+          "alive": 3,
+          "hp": 586,
+          "p": [
+            306,
+            445,
+            0,
+            1
+          ],
+          "z": []
+        },
+        {
+          "t": 195,
+          "time": 2.95,
+          "alive": 3,
+          "hp": 586,
+          "p": [
+            293,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              8,
+              "tell-melee",
+              0.463
+            ]
+          ]
+        },
+        {
+          "t": 210,
+          "time": 3.15,
+          "alive": 3,
+          "hp": 586,
+          "p": [
+            302,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              8,
+              "tell-melee",
+              0.263
+            ]
+          ]
+        },
+        {
+          "t": 225,
+          "time": 3.35,
+          "alive": 3,
+          "hp": 586,
+          "p": [
+            307,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              8,
+              "tell-melee",
+              0.063
+            ]
+          ]
+        },
+        {
+          "t": 240,
+          "time": 3.6,
+          "alive": 3,
+          "hp": 586,
+          "p": [
+            307,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              12,
+              "file-0",
+              0.98
+            ]
+          ]
+        },
+        {
+          "t": 255,
+          "time": 3.817,
+          "alive": 3,
+          "hp": 586,
+          "p": [
+            307,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              12,
+              "file-0",
+              0.763
+            ],
+            [
+              13,
+              "tell-charge",
+              0.253
+            ]
+          ]
+        },
+        {
+          "t": 270,
+          "time": 4.067,
+          "alive": 3,
+          "hp": 586,
+          "p": [
+            307,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              12,
+              "file-0",
+              0.513
+            ],
+            [
+              13,
+              "tell-charge",
+              0.003
+            ]
+          ]
+        },
+        {
+          "t": 285,
+          "time": 4.233,
+          "alive": 3,
+          "hp": 550,
+          "p": [
+            288,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              12,
+              "file-0",
+              0.347
+            ]
+          ]
+        },
+        {
+          "t": 300,
+          "time": 4.483,
+          "alive": 3,
+          "hp": 550,
+          "p": [
+            278,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              12,
+              "file-0",
+              0.097
+            ],
+            [
+              16,
+              "tell-charge",
+              0.471
+            ]
+          ]
+        },
+        {
+          "t": 315,
+          "time": 4.65,
+          "alive": 3,
+          "hp": 533,
+          "p": [
+            265,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              16,
+              "tell-charge",
+              0.305
+            ],
+            [
+              17,
+              "tell-slam",
+              0.59
+            ]
+          ]
+        },
+        {
+          "t": 330,
+          "time": 4.9,
+          "alive": 3,
+          "hp": 533,
+          "p": [
+            263,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              16,
+              "tell-charge",
+              0.055
+            ],
+            [
+              17,
+              "tell-slam",
+              0.34
+            ]
+          ]
+        },
+        {
+          "t": 345,
+          "time": 5.067,
+          "alive": 3,
+          "hp": 518,
+          "p": [
+            268,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              17,
+              "tell-slam",
+              0.173
+            ]
+          ]
+        },
+        {
+          "t": 360,
+          "time": 5.317,
+          "alive": 3,
+          "hp": 518,
+          "p": [
+            290,
+            445,
+            0,
+            1
+          ],
+          "z": []
+        },
+        {
+          "t": 375,
+          "time": 5.533,
+          "alive": 3,
+          "hp": 518,
+          "p": [
+            293,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              19,
+              "tell-bolt",
+              0.585
+            ],
+            [
+              20,
+              "tell-bolt",
+              0.585
+            ]
+          ]
+        },
+        {
+          "t": 390,
+          "time": 5.7,
+          "alive": 3,
+          "hp": 518,
+          "p": [
+            294,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              19,
+              "tell-bolt",
+              0.419
+            ],
+            [
+              20,
+              "tell-bolt",
+              0.419
+            ]
+          ]
+        },
+        {
+          "t": 405,
+          "time": 5.95,
+          "alive": 3,
+          "hp": 518,
+          "p": [
+            294,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              19,
+              "tell-bolt",
+              0.169
+            ],
+            [
+              20,
+              "tell-bolt",
+              0.169
+            ]
+          ]
+        },
+        {
+          "t": 420,
+          "time": 6.167,
+          "alive": 3,
+          "hp": 518,
+          "p": [
+            294,
+            445,
+            0,
+            1
+          ],
+          "z": []
+        },
+        {
+          "t": 435,
+          "time": 6.417,
+          "alive": 3,
+          "hp": 518,
+          "p": [
+            294,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              26,
+              "tell-melee",
+              0.347
+            ]
+          ]
+        },
+        {
+          "t": 450,
+          "time": 6.633,
+          "alive": 2,
+          "hp": 518,
+          "p": [
+            294,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              28,
+              "tell-melee",
+              0.353
+            ]
+          ]
+        },
+        {
+          "t": 465,
+          "time": 6.883,
+          "alive": 2,
+          "hp": 518,
+          "p": [
+            307,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              28,
+              "tell-melee",
+              0.103
+            ]
+          ]
+        },
+        {
+          "t": 480,
+          "time": 7.05,
+          "alive": 2,
+          "hp": 556,
+          "p": [
+            350,
+            445,
+            9,
+            1
+          ],
+          "z": []
+        },
+        {
+          "t": 495,
+          "time": 7.3,
+          "alive": 1,
+          "hp": 556,
+          "p": [
+            403,
+            445,
+            9,
+            1
+          ],
+          "z": []
+        },
+        {
+          "t": 510,
+          "time": 7.55,
+          "alive": 1,
+          "hp": 556,
+          "p": [
+            410,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              32,
+              "tell-charge",
+              0.533
+            ]
+          ]
+        },
+        {
+          "t": 525,
+          "time": 7.8,
+          "alive": 1,
+          "hp": 556,
+          "p": [
+            411,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              32,
+              "tell-charge",
+              0.283
+            ]
+          ]
+        },
+        {
+          "t": 540,
+          "time": 8.05,
+          "alive": 1,
+          "hp": 556,
+          "p": [
+            411,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              32,
+              "tell-charge",
+              0.033
+            ]
+          ]
+        },
+        {
+          "t": 555,
+          "time": 8.283,
+          "alive": 1,
+          "hp": 510,
+          "p": [
+            411,
+            445,
+            0,
+            1
+          ],
+          "z": []
+        },
+        {
+          "t": 570,
+          "time": 8.467,
+          "alive": 1,
+          "hp": 510,
+          "p": [
+            434,
+            445,
+            0,
+            1
+          ],
+          "z": []
+        },
+        {
+          "t": 585,
+          "time": 8.717,
+          "alive": 1,
+          "hp": 510,
+          "p": [
+            446,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              33,
+              "tell-slam",
+              0.69
+            ]
+          ]
+        },
+        {
+          "t": 600,
+          "time": 8.933,
+          "alive": 1,
+          "hp": 510,
+          "p": [
+            457,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              33,
+              "tell-slam",
+              0.473
+            ]
+          ]
+        },
+        {
+          "t": 615,
+          "time": 9.117,
+          "alive": 1,
+          "hp": 510,
+          "p": [
+            473,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              33,
+              "tell-slam",
+              0.29
+            ]
+          ]
+        },
+        {
+          "t": 630,
+          "time": 9.367,
+          "alive": 1,
+          "hp": 510,
+          "p": [
+            473,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              33,
+              "tell-slam",
+              0.04
+            ]
+          ]
+        },
+        {
+          "t": 645,
+          "time": 9.533,
+          "alive": 1,
+          "hp": 455,
+          "p": [
+            490,
+            445,
+            0,
+            1
+          ],
+          "z": []
+        },
+        {
+          "t": 660,
+          "time": 9.783,
+          "alive": 1,
+          "hp": 455,
+          "p": [
+            501,
+            445,
+            0,
+            1
+          ],
+          "z": []
+        },
+        {
+          "t": 675,
+          "time": 10.033,
+          "alive": 1,
+          "hp": 455,
+          "p": [
+            503,
+            445,
+            0,
+            1
+          ],
+          "z": []
+        },
+        {
+          "t": 690,
+          "time": 10.25,
+          "alive": 1,
+          "hp": 455,
+          "p": [
+            503,
+            445,
+            0,
+            1
+          ],
+          "z": []
+        },
+        {
+          "t": 705,
+          "time": 10.5,
+          "alive": 1,
+          "hp": 455,
+          "p": [
+            503,
+            445,
+            0,
+            1
+          ],
+          "z": []
+        },
+        {
+          "t": 720,
+          "time": 10.717,
+          "alive": 1,
+          "hp": 455,
+          "p": [
+            503,
+            445,
+            0,
+            1
+          ],
+          "z": []
+        },
+        {
+          "t": 735,
+          "time": 10.967,
+          "alive": 1,
+          "hp": 455,
+          "p": [
+            503,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              40,
+              "ritual-circle",
+              0.62
+            ]
+          ]
+        },
+        {
+          "t": 750,
+          "time": 11.183,
+          "alive": 1,
+          "hp": 455,
+          "p": [
+            503,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              40,
+              "ritual-circle",
+              0.403
+            ]
+          ]
+        },
+        {
+          "t": 765,
+          "time": 11.433,
+          "alive": 1,
+          "hp": 455,
+          "p": [
+            503,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              40,
+              "ritual-circle",
+              0.153
+            ]
+          ]
+        },
+        {
+          "t": 780,
+          "time": 11.6,
+          "alive": 1,
+          "hp": 417,
+          "p": [
+            514,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              43,
+              "ritual-safe",
+              0.74
+            ],
+            [
+              44,
+              "ritual-circle",
+              0.74
+            ]
+          ]
+        },
+        {
+          "t": 795,
+          "time": 11.85,
+          "alive": 1,
+          "hp": 417,
+          "p": [
+            489,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              43,
+              "ritual-safe",
+              0.49
+            ],
+            [
+              44,
+              "ritual-circle",
+              0.49
+            ]
+          ]
+        },
+        {
+          "t": 810,
+          "time": 12.067,
+          "alive": 1,
+          "hp": 417,
+          "p": [
+            485,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              43,
+              "ritual-safe",
+              0.273
+            ],
+            [
+              44,
+              "ritual-circle",
+              0.273
+            ]
+          ]
+        },
+        {
+          "t": 825,
+          "time": 12.317,
+          "alive": 1,
+          "hp": 417,
+          "p": [
+            485,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              43,
+              "ritual-safe",
+              0.023
+            ],
+            [
+              44,
+              "ritual-circle",
+              0.023
+            ]
+          ]
+        }
+      ],
+      "marks": [
+        [
+          9,
+          0.167,
+          1,
+          "tell-charge",
+          "night-lead-0",
+          null,
+          522.4994642993798,
+          499.33460893854715,
+          150,
+          52.199999999999996,
+          130.95424454556434,
+          437.14971184817153,
+          0.5881333333333334
+        ],
+        [
+          16,
+          0.283,
+          2,
+          "ritual-circle",
+          "frontier_night07-edict",
+          null,
+          250.51666666666654,
+          445,
+          87,
+          52.72727272727273,
+          null,
+          null,
+          0.82
+        ],
+        [
+          71,
+          1.117,
+          3,
+          "ritual-safe",
+          "frontier_night07-edict",
+          null,
+          925,
+          448,
+          58,
+          35.151515151515156,
+          null,
+          null,
+          0.74
+        ],
+        [
+          71,
+          1.117,
+          4,
+          "ritual-circle",
+          "frontier_night07-edict",
+          null,
+          342.39124747680484,
+          445,
+          87,
+          52.72727272727273,
+          null,
+          null,
+          0.74
+        ],
+        [
+          120,
+          1.867,
+          7,
+          "ritual-circle",
+          "frontier_night07-edict",
+          null,
+          350.50293509272916,
+          445,
+          113,
+          68.48484848484848,
+          null,
+          null,
+          0.74
+        ],
+        [
+          193,
+          2.917,
+          8,
+          "tell-melee",
+          "night-check-0",
+          null,
+          163.54762744838067,
+          481.6239179424041,
+          124,
+          37,
+          294.13055252844345,
+          445,
+          0.4968000000000001
+        ],
+        [
+          232,
+          3.467,
+          12,
+          "file-0",
+          "file-0",
+          null,
+          171.6107109124647,
+          445,
+          66,
+          40,
+          397.6107109124647,
+          445,
+          1.1133333333333333
+        ],
+        [
+          241,
+          3.617,
+          13,
+          "tell-charge",
+          "frontier_night07-range",
+          null,
+          412.5001954937643,
+          445.35323651994617,
+          150,
+          46.4,
+          146.50398267726592,
+          444.46609590606744,
+          0.4533333333333333
+        ],
+        [
+          293,
+          4.367,
+          16,
+          "tell-charge",
+          "night-lead-0",
+          null,
+          157.34008228880015,
+          496.4677944726324,
+          150,
+          52.199999999999996,
+          323.6884861713446,
+          427.3539418061391,
+          0.5881333333333334
+        ],
+        [
+          302,
+          4.517,
+          17,
+          "tell-slam",
+          "frontier_night07-range:beat1",
+          null,
+          277.80034810375105,
+          445,
+          106,
+          64.24242424242425,
+          277.80034810375105,
+          445,
+          0.7233333333333333
+        ],
+        [
+          367,
+          5.433,
+          19,
+          "tell-bolt",
+          "night-wing-0",
+          null,
+          728.5726679956591,
+          401.9999794937003,
+          12,
+          12,
+          18,
+          405.2009721890927,
+          0.6853333333333333
+        ],
+        [
+          367,
+          5.433,
+          20,
+          "tell-bolt",
+          "night-wing-0",
+          null,
+          728.5726679956591,
+          401.9999794937003,
+          12,
+          12,
+          18,
+          547.3155057882245,
+          0.6853333333333333
+        ],
+        [
+          429,
+          6.317,
+          26,
+          "tell-melee",
+          "night-check-0",
+          null,
+          373.1163926767064,
+          451.7639537862765,
+          124,
+          37,
+          294.0107052954102,
+          445,
+          0.4471200000000001
+        ],
+        [
+          443,
+          6.517,
+          28,
+          "tell-melee",
+          "frontier_night07-close",
+          null,
+          146.50398267726592,
+          444.46609590606744,
+          150,
+          41,
+          294.0120208987054,
+          445,
+          0.47
+        ],
+        [
+          506,
+          7.483,
+          32,
+          "tell-charge",
+          "frontier_night07-hunt",
+          null,
+          146.50398267726592,
+          444.46609590606744,
+          150,
+          55.1,
+          539.5019048495051,
+          445.26481761493875,
+          0.6
+        ],
+        [
+          583,
+          8.683,
+          33,
+          "tell-slam",
+          "frontier_night07-hunt:reply",
+          null,
+          442.106735105712,
+          445,
+          106,
+          64.24242424242425,
+          442.106735105712,
+          445,
+          0.7233333333333333
+        ],
+        [
+          723,
+          10.767,
+          40,
+          "ritual-circle",
+          "frontier_night07-edict",
+          null,
+          503.09595919750143,
+          445,
+          87,
+          52.72727272727273,
+          null,
+          null,
+          0.82
+        ],
+        [
+          775,
+          11.6,
+          43,
+          "ritual-safe",
+          "frontier_night07-edict",
+          null,
+          626.9723672459519,
+          446.1903074742197,
+          23.5162089367321,
+          14.252247840443697,
+          null,
+          null,
+          0.74
+        ],
+        [
+          775,
+          11.6,
+          44,
+          "ritual-circle",
+          "frontier_night07-edict",
+          null,
+          514.4733008111925,
+          445,
+          87,
+          52.72727272727273,
+          null,
+          null,
+          0.74
+        ],
+        [
+          827,
+          12.35,
+          46,
+          "ritual-circle",
+          "frontier_night07-edict",
+          null,
+          484.5476633764926,
+          445,
+          113,
+          68.48484848484848,
+          null,
+          null,
+          0.74
+        ]
+      ],
+      "contacts": [
+        [
+          56,
+          0.95,
+          "hit",
+          "chief/mob0",
+          "player",
+          "night-lead-0",
+          15
+        ],
+        [
+          104,
+          1.667,
+          "hit",
+          "player",
+          "chief/chief",
+          "cinder_bolt",
+          50
+        ],
+        [
+          111,
+          1.75,
+          "hit",
+          "player",
+          "chief/chief",
+          "mage_spark",
+          25
+        ],
+        [
+          120,
+          1.867,
+          "hit",
+          "chief/chief",
+          "player",
+          "frontier_night07-edict",
+          38
+        ],
+        [
+          145,
+          2.2,
+          "hit",
+          "player",
+          "chief/chief",
+          "cinder_bolt",
+          4
+        ],
+        [
+          170,
+          2.617,
+          "hit",
+          "chief/chief",
+          "player",
+          "frontier_night07-edict",
+          61
+        ],
+        [
+          181,
+          2.717,
+          "hit",
+          "player",
+          "chief/chief",
+          "cinder_bolt",
+          4
+        ],
+        [
+          201,
+          3.05,
+          "hit",
+          "player",
+          "chief/chief",
+          "mage_spark",
+          82
+        ],
+        [
+          209,
+          3.15,
+          "hit",
+          "player",
+          "chief/chief",
+          "rime_bolt",
+          154
+        ],
+        [
+          216,
+          3.233,
+          "hit",
+          "player",
+          "chief/chief",
+          "cinder_bolt",
+          13
+        ],
+        [
+          223,
+          3.35,
+          "hit",
+          "player",
+          "chief/chief",
+          "mage_spark",
+          82
+        ],
+        [
+          249,
+          3.75,
+          "hit",
+          "player",
+          "chief/chief",
+          "cinder_bolt",
+          4
+        ],
+        [
+          252,
+          3.8,
+          "hit",
+          "player",
+          "chief/chief",
+          "mage_twin",
+          14
+        ],
+        [
+          252,
+          3.8,
+          "hit",
+          "player",
+          "chief/chief",
+          "mage_twin",
+          14
+        ],
+        [
+          273,
+          4.117,
+          "hit",
+          "chief/chief",
+          "player",
+          "frontier_night07-range",
+          36
+        ],
+        [
+          306,
+          4.583,
+          "hit",
+          "chief/mob1",
+          "player",
+          "file-0",
+          17
+        ],
+        [
+          339,
+          5.05,
+          "hit",
+          "chief/mob0",
+          "player",
+          "night-lead-0",
+          15
+        ],
+        [
+          373,
+          5.533,
+          "hit",
+          "player",
+          "chief/mob1",
+          "cinder_bolt",
+          178
+        ],
+        [
+          379,
+          5.55,
+          "hit",
+          "player",
+          "chief/mob0",
+          "mage_spark",
+          146
+        ],
+        [
+          406,
+          5.967,
+          "hit",
+          "player",
+          "chief/mob0",
+          "mage_twin",
+          41
+        ],
+        [
+          406,
+          5.967,
+          "hit",
+          "player",
+          "chief/mob0",
+          "mage_twin",
+          41
+        ],
+        [
+          414,
+          6.067,
+          "hit",
+          "player",
+          "chief/mob1",
+          "cinder_bolt",
+          11
+        ],
+        [
+          439,
+          6.483,
+          "hit",
+          "player",
+          "chief/mob0",
+          "mage_orb",
+          74
+        ],
+        [
+          447,
+          6.583,
+          "hit",
+          "player",
+          "chief/mob1",
+          "cinder_bolt",
+          16
+        ],
+        [
+          472,
+          7,
+          "hit",
+          "chief/chief",
+          "player",
+          "frontier_night07-close",
+          46
+        ],
+        [
+          483,
+          7.1,
+          "hit",
+          "player",
+          "chief/mob1",
+          "cinder_bolt",
+          5
+        ],
+        [
+          554,
+          8.283,
+          "hit",
+          "chief/chief",
+          "player",
+          "frontier_night07-hunt",
+          46
+        ],
+        [
+          587,
+          8.75,
+          "hit",
+          "player",
+          "chief/chief",
+          "cinder_bolt",
+          51
+        ],
+        [
+          600,
+          8.933,
+          "hit",
+          "player",
+          "chief/chief",
+          "mage_spark",
+          26
+        ],
+        [
+          608,
+          9.033,
+          "hit",
+          "player",
+          "chief/chief",
+          "rime_bolt",
+          48
+        ],
+        [
+          625,
+          9.283,
+          "hit",
+          "player",
+          "chief/chief",
+          "cinder_bolt",
+          4
+        ],
+        [
+          634,
+          9.433,
+          "hit",
+          "chief/chief",
+          "player",
+          "frontier_night07-hunt:reply",
+          55
+        ],
+        [
+          661,
+          9.8,
+          "hit",
+          "player",
+          "chief/chief",
+          "cinder_bolt",
+          16
+        ],
+        [
+          681,
+          10.133,
+          "hit",
+          "player",
+          "chief/chief",
+          "mage_spark",
+          99
+        ],
+        [
+          694,
+          10.317,
+          "hit",
+          "player",
+          "chief/chief",
+          "cinder_bolt",
+          16
+        ],
+        [
+          713,
+          10.633,
+          "hit",
+          "player",
+          "chief/chief",
+          "mage_twin",
+          15
+        ],
+        [
+          713,
+          10.633,
+          "hit",
+          "player",
+          "chief/chief",
+          "mage_twin",
+          15
+        ],
+        [
+          727,
+          10.833,
+          "hit",
+          "player",
+          "chief/chief",
+          "cinder_bolt",
+          4
+        ],
+        [
+          744,
+          11.117,
+          "hit",
+          "player",
+          "chief/chief",
+          "mage_orb",
+          39
+        ],
+        [
+          775,
+          11.6,
+          "hit",
+          "player",
+          "chief/chief",
+          "cinder_bolt",
+          70
+        ],
+        [
+          775,
+          11.6,
+          "hit",
+          "chief/chief",
+          "player",
+          "frontier_night07-edict",
+          38
+        ],
+        [
+          806,
+          12.033,
+          "hit",
+          "player",
+          "chief/chief",
+          "mage_spark",
+          26
+        ],
+        [
+          814,
+          12.133,
+          "hit",
+          "player",
+          "chief/chief",
+          "cinder_bolt",
+          4
+        ],
+        [
+          827,
+          12.35,
+          "hit",
+          "chief/chief",
+          "player",
+          "frontier_night07-edict",
+          38
+        ]
+      ],
+      "shots": [
+        [
+          84,
+          "player",
+          "cinder_bolt",
+          "bolt"
+        ],
+        [
+          99,
+          "player",
+          "mage_spark",
+          "bolt"
+        ],
+        [
+          201,
+          "player",
+          "mage_spark",
+          "bolt"
+        ],
+        [
+          209,
+          "player",
+          "rime_bolt",
+          "bolt"
+        ],
+        [
+          223,
+          "player",
+          "mage_spark",
+          "bolt"
+        ],
+        [
+          252,
+          "player",
+          "mage_twin",
+          "fan"
+        ],
+        [
+          252,
+          "player",
+          "mage_twin",
+          "fan"
+        ],
+        [
+          329,
+          "player",
+          "cinder_bolt",
+          "bolt"
+        ],
+        [
+          379,
+          "player",
+          "mage_spark",
+          "bolt"
+        ],
+        [
+          406,
+          "player",
+          "mage_twin",
+          "fan"
+        ],
+        [
+          406,
+          "player",
+          "mage_twin",
+          "fan"
+        ],
+        [
+          419,
+          "chief/mob1",
+          "night-wing-0",
+          "enemy-bolt"
+        ],
+        [
+          419,
+          "chief/mob1",
+          "night-wing-0",
+          "enemy-bolt"
+        ],
+        [
+          437,
+          "player",
+          "mage_orb",
+          "orb"
+        ],
+        [
+          462,
+          "player",
+          "rime_bolt",
+          "bolt"
+        ],
+        [
+          471,
+          "player",
+          "cinder_bolt",
+          "bolt"
+        ],
+        [
+          503,
+          "player",
+          "mage_spark",
+          "bolt"
+        ],
+        [
+          587,
+          "player",
+          "cinder_bolt",
+          "bolt"
+        ],
+        [
+          600,
+          "player",
+          "mage_spark",
+          "bolt"
+        ],
+        [
+          608,
+          "player",
+          "rime_bolt",
+          "bolt"
+        ],
+        [
+          681,
+          "player",
+          "mage_spark",
+          "bolt"
+        ],
+        [
+          713,
+          "player",
+          "mage_twin",
+          "fan"
+        ],
+        [
+          713,
+          "player",
+          "mage_twin",
+          "fan"
+        ],
+        [
+          744,
+          "player",
+          "mage_orb",
+          "orb"
+        ],
+        [
+          775,
+          "player",
+          "cinder_bolt",
+          "bolt"
+        ],
+        [
+          806,
+          "player",
+          "mage_spark",
+          "bolt"
+        ]
+      ],
+      "maxAlive": 3,
+      "notes": "Elapsed integration time (seconds); mocked Phaser clock not involved; no WebGL samples here."
+    },
+    {
+      "scene": "guard",
+      "room": "vestry",
+      "site": "belltower",
+      "seed": 19,
+      "opening": 2,
+      "actions": [
+        [
+          94,
+          2.75,
+          "vestry/mob0",
+          "bellsentinel-1",
+          "combo",
+          "strike"
+        ],
+        [
+          109,
+          3,
+          "player",
+          "mage_ward",
+          "defense",
+          "start"
+        ],
+        [
+          111,
+          3.033,
+          "player",
+          "mage_ward",
+          "defense",
+          "strike"
+        ],
+        [
+          112,
+          3.05,
+          "vestry/mob0",
+          "bellsentinel-1",
+          "combo",
+          "strike"
+        ],
+        [
+          123,
+          3.055,
+          "player",
+          "mage_riposte",
+          "light",
+          "start"
+        ],
+        [
+          136,
+          3.132,
+          "player",
+          "mage_riposte",
+          "beam",
+          "strike"
+        ]
+      ],
+      "samples": [
+        {
+          "t": 0,
+          "time": 1.183,
+          "alive": 2,
+          "hp": 187,
+          "p": [
+            180,
+            445,
+            0,
+            1
+          ],
+          "z": []
+        },
+        {
+          "t": 15,
+          "time": 1.433,
+          "alive": 2,
+          "hp": 187,
+          "p": [
+            246,
+            445,
+            0,
+            1
+          ],
+          "z": []
+        },
+        {
+          "t": 30,
+          "time": 1.683,
+          "alive": 2,
+          "hp": 187,
+          "p": [
+            312,
+            445,
+            0,
+            1
+          ],
+          "z": []
+        },
+        {
+          "t": 45,
+          "time": 1.933,
+          "alive": 2,
+          "hp": 187,
+          "p": [
+            356,
+            445,
+            0,
+            1
+          ],
+          "z": [
+            [
+              1,
+              "tell-combo",
+              0.813
+            ]
+          ]
+        },
+        {
+          "t": 60,
+          "time": 2.183,
+          "alive": 2,
+          "hp": 187,
+          "p": [
+            356,
+            415,
+            0,
+            1
+          ],
+          "z": [
+            [
+              1,
+              "tell-combo",
+              0.563
+            ]
+          ]
+        },
+        {
+          "t": 75,
+          "time": 2.433,
+          "alive": 2,
+          "hp": 187,
+          "p": [
+            356,
+            408,
+            0,
+            1
+          ],
+          "z": [
+            [
+              1,
+              "tell-combo",
+              0.313
+            ]
+          ]
+        },
+        {
+          "t": 90,
+          "time": 2.683,
+          "alive": 2,
+          "hp": 187,
+          "p": [
+            356,
+            408,
+            0,
+            1
+          ],
+          "z": [
+            [
+              1,
+              "tell-combo",
+              0.063
+            ]
+          ]
+        },
+        {
+          "t": 105,
+          "time": 2.933,
+          "alive": 2,
+          "hp": 187,
+          "p": [
+            356,
+            415,
+            0,
+            1
+          ],
+          "z": [
+            [
+              2,
+              "tell-combo",
+              0.103
+            ]
+          ]
+        },
+        {
+          "t": 120,
+          "time": 3.05,
+          "alive": 2,
+          "hp": 187,
+          "p": [
+            356,
+            422,
+            0,
+            1
+          ],
+          "z": []
+        },
+        {
+          "t": 135,
+          "time": 3.115,
+          "alive": 2,
+          "hp": 187,
+          "p": [
+            356,
+            422,
+            0,
+            1
+          ],
+          "z": []
+        },
+        {
+          "t": 150,
+          "time": 3.332,
+          "alive": 2,
+          "hp": 187,
+          "p": [
+            356,
+            422,
+            0,
+            1
+          ],
+          "z": []
+        }
+      ],
+      "marks": [
+        [
+          40,
+          1.85,
+          1,
+          "tell-combo",
+          "bellsentinel-1",
+          null,
+          477.0434660855979,
+          444.9202343351706,
+          150,
+          33,
+          355.71666666666636,
+          445,
+          0.8964
+        ],
+        [
+          103,
+          2.9,
+          2,
+          "tell-combo",
+          "bellsentinel-1",
+          null,
+          477.0434660855979,
+          444.9202343351706,
+          150,
+          33,
+          355.71666666666636,
+          445,
+          0.13639999999999874
+        ]
+      ],
+      "contacts": [
+        [
+          112,
+          3.05,
+          "parry",
+          "player",
+          "vestry/mob0",
+          "bellsentinel-1",
+          null
+        ],
+        [
+          136,
+          3.132,
+          "hit",
+          "player",
+          "vestry/mob0",
+          "mage_riposte",
+          69
+        ]
+      ],
+      "shots": [
+        [
+          136,
+          "player",
+          "mage_riposte",
+          "riposte"
+        ]
+      ],
+      "maxAlive": 2,
+      "notes": "Elapsed integration time (seconds); mocked Phaser clock not involved; no WebGL samples here."
+    }
+  ]
+}

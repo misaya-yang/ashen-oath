@@ -1,0 +1,28 @@
+{
+  "source": "bd32e1d official Campaign.load → setSettings({reducedFlash:false}) → save. Separate natural accessibility comparison, identical room/kit/seed.",
+  "baseSHA": "42273fe77d61346d8405ed8cca83280a45804c10a59268c9491099b88ac2c55a",
+  "reencondedColdSHA": "6d86697ad2305c7f20cca76e34800a8680dcfcdf0239268a8169ba8fc27c8f01",
+  "rawChangedRootKeys": [
+    "revision",
+    "run",
+    "settings"
+  ],
+  "sha": "1bcc4ab4361b5c9f3c0adfae1443bb0db7d0f757f3365535d22788e739482418",
+  "differentRootKeys": [
+    "revision",
+    "settings"
+  ],
+  "invariantKeys": [
+    "books",
+    "seed",
+    "run",
+    "town",
+    "level",
+    "profession",
+    "skillPages",
+    "professionBars",
+    "claims",
+    "inventory",
+    "equipment"
+  ]
+}

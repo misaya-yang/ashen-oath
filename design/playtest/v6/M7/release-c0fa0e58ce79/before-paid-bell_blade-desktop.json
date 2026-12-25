@@ -1,0 +1,783 @@
+{
+ "variant": "before",
+ "mode": "paid",
+ "id": "bell_blade",
+ "viewport": "desktop",
+ "fixture": "independent/legacy/paid-guardian.json",
+ "focusId": "bell_blade",
+ "focusName": "告解银刃",
+ "slug": "before-paid-bell_blade-desktop",
+ "raw": "3803ea338494d3a8899d1e45b501310db4697b2419891724d74583b7ef55596f",
+ "origin": "http://127.0.0.1:8100",
+ "expected": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+ "served": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+ "checks": [],
+ "errors": [],
+ "external": [],
+ "net": [],
+ "images": [
+  {
+   "label": "inventory-entry",
+   "file": "before-paid-bell_blade-desktop--inventory-entry.jpg",
+   "sha": "7703415925d496e977fa164b3514f584ee0fce2426cb987c1b754e23df6d8b7a",
+   "frameOrElement": {
+    "view": [
+     1280,
+     720
+    ],
+    "doc": [
+     1280,
+     720
+    ],
+    "modal": [
+     1,
+     61,
+     1278,
+     658
+    ],
+    "panel": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "scroll": [
+     0,
+     676,
+     1278,
+     658
+    ]
+   }
+  },
+  {
+   "label": "separate-relic-workshop",
+   "file": "before-paid-bell_blade-desktop--separate-relic-workshop.jpg",
+   "sha": "ac9c495e0c88c8c7825cb384cd5b2c1190cebe2b4dd1c8fab94781a9e884d8ba",
+   "frameOrElement": {
+    "panel": "gear",
+    "old": {
+     "storyEq": 15,
+     "relicLink": false,
+     "oldItemButtons": [
+      [
+       "pilgrim_sword",
+       ""
+      ],
+      [
+       "pilgrim_staff",
+       ""
+      ],
+      [
+       "pilgrim_coat",
+       ""
+      ],
+      [
+       "camp_clasp",
+       ""
+      ],
+      [
+       "tongue_wrap",
+       ""
+      ],
+      [
+       "ebb_mesh",
+       ""
+      ],
+      [
+       "southbound_ribbon",
+       ""
+      ],
+      [
+       "foundry_coat",
+       ""
+      ],
+      [
+       "empty_crown",
+       ""
+      ],
+      [
+       "bell_blade",
+       ""
+      ],
+      [
+       "dawn_greatsword",
+       ""
+      ],
+      [
+       "bell_rod",
+       ""
+      ],
+      [
+       "tide_astrolabe",
+       ""
+      ],
+      [
+       "sunlight_coat",
+       ""
+      ],
+      [
+       "moon_pendant",
+       ""
+      ]
+     ],
+     "relicStrip": 5
+    },
+    "layout": {
+     "view": [
+      1280,
+      720
+     ],
+     "doc": [
+      1280,
+      720
+     ],
+     "modal": [
+      1,
+      62,
+      1278,
+      657
+     ],
+     "panel": [
+      0,
+      0,
+      1280,
+      720
+     ],
+     "scroll": [
+      0,
+      1166,
+      1278,
+      657
+     ]
+    }
+   }
+  }
+ ],
+ "entry": {
+  "f": null,
+  "sets": {
+   "astral": 5
+  },
+  "settings": {
+   "reducedShake": false,
+   "reducedFlash": true,
+   "effects": true,
+   "muted": false
+  },
+  "stage": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "canvas": [
+   0,
+   0,
+   1280,
+   720
+  ]
+ },
+ "renderer": {
+  "phaser": "4.2.1",
+  "type": 2,
+  "webgl": true,
+  "maxTextureSize": 8192,
+  "maxTextures": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "property": {
+  "pre": {
+   "items": [
+    {
+     "id": "[\"run-10\",\"chief/chief\"]",
+     "slot": "coat",
+     "rarity": "epic",
+     "roll": 0.9441790322307497,
+     "level": 0,
+     "setId": "astral",
+     "locked": true,
+     "affixes": {
+      "maxHp": 21.6,
+      "defensePct": 3.2,
+      "manaRegenPct": 15.5
+     }
+    },
+    {
+     "id": "[\"run-11\",\"chief/chief\"]",
+     "slot": "boots",
+     "rarity": "rare",
+     "roll": 0.006553407991304994,
+     "level": 0,
+     "setId": "astral",
+     "affixes": {
+      "defensePct": 2.5,
+      "poisePct": 7.7
+     }
+    },
+    {
+     "id": "[\"run-12\",\"chief/chief\"]",
+     "slot": "greaves",
+     "rarity": "epic",
+     "roll": 0.3239037517923862,
+     "level": 0,
+     "setId": "astral",
+     "affixes": {
+      "critDmgPct": 7.3,
+      "cdrPct": 3.2,
+      "manaRegenPct": 12.9
+     }
+    },
+    {
+     "id": "[\"run-7\",\"chief/chief\"]",
+     "slot": "weapon",
+     "rarity": "epic",
+     "roll": 0.7375182474497706,
+     "level": 1,
+     "setId": "astral",
+     "form": "storm",
+     "affixes": {
+      "maxHp": 20.6,
+      "poisePct": 7,
+      "maxMana": 14.6
+     }
+    },
+    {
+     "id": "[\"run-8\",\"chief/chief\"]",
+     "slot": "coat",
+     "rarity": "rare",
+     "roll": 0.26451850635930896,
+     "level": 0,
+     "setId": "astral",
+     "affixes": {
+      "critPct": 2.9,
+      "maxMana": 19.8
+     }
+    },
+    {
+     "id": "[\"run-9\",\"chief/chief\"]",
+     "slot": "charm",
+     "rarity": "epic",
+     "roll": 0.5971781320404261,
+     "level": 1,
+     "setId": "astral",
+     "uniqueEffectId": "oath_eternal",
+     "affixes": {
+      "attackPct": 3.4,
+      "speedPct": 5.8,
+      "poisePct": 10.3
+     }
+    }
+   ],
+   "materials": {
+    "iron": 32,
+    "dust": 14,
+    "cores": 6
+   },
+   "slots": {
+    "weapon": "[\"run-7\",\"chief/chief\"]",
+    "charm": "[\"run-9\",\"chief/chief\"]",
+    "coat": "[\"run-10\",\"chief/chief\"]",
+    "boots": "[\"run-11\",\"chief/chief\"]",
+    "greaves": "[\"run-12\",\"chief/chief\"]"
+   },
+   "oath": {
+    "id": "[\"run-9\",\"chief/chief\"]",
+    "kind": "siphon"
+   },
+   "pages": {
+    "I": {
+     "equipped": {
+      "weapon": "[\"run-7\",\"chief/chief\"]",
+      "coat": "[\"run-10\",\"chief/chief\"]",
+      "greaves": "[\"run-12\",\"chief/chief\"]",
+      "boots": "[\"run-11\",\"chief/chief\"]",
+      "charm": "[\"run-9\",\"chief/chief\"]"
+     },
+     "oath": {
+      "id": "[\"run-9\",\"chief/chief\"]",
+      "kind": "siphon"
+     }
+    },
+    "II": {
+     "equipped": {
+      "weapon": "[\"run-7\",\"chief/chief\"]",
+      "coat": "[\"run-10\",\"chief/chief\"]",
+      "boots": "[\"run-11\",\"chief/chief\"]",
+      "charm": "[\"run-9\",\"chief/chief\"]"
+     },
+     "oath": {
+      "id": "[\"run-9\",\"chief/chief\"]",
+      "kind": "siphon"
+     }
+    }
+   },
+   "coins": 26812,
+   "inventory": {
+    "pilgrim_sword": 1,
+    "pilgrim_staff": 1,
+    "pilgrim_coat": 1,
+    "soot_token": 3,
+    "camp_clasp": 1,
+    "rootseal": 1,
+    "bell_chip": 4,
+    "tongue_wrap": 1,
+    "bellseal": 1,
+    "salt_bead": 4,
+    "ebb_mesh": 1,
+    "tideseal": 1,
+    "bone_pin": 4,
+    "southbound_ribbon": 1,
+    "boneseal": 1,
+    "sun_rivet": 4,
+    "foundry_coat": 1,
+    "sunseal": 1,
+    "black_foil": 10,
+    "empty_crown": 1,
+    "brokenring": 1,
+    "bell_blade": 1,
+    "dawn_greatsword": 1,
+    "bell_rod": 1,
+    "tide_astrolabe": 1,
+    "sunlight_coat": 1,
+    "moon_pendant": 1
+   },
+   "forge": {
+    "weapon": 5,
+    "armor": 5,
+    "flask": 0
+   }
+  },
+  "oldItemCount": 6,
+  "existingFieldsRetained": true,
+  "existingSlotsRetained": true
+ },
+ "opening": {
+  "panel": "inventory",
+  "unified": false,
+  "visible": false,
+  "layout": {
+   "view": [
+    1280,
+    720
+   ],
+   "doc": [
+    1280,
+    720
+   ],
+   "modal": [
+    1,
+    61,
+    1278,
+    658
+   ],
+   "panel": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "scroll": [
+    0,
+    676,
+    1278,
+    658
+   ]
+  },
+  "slots": [],
+  "sources": [],
+  "rows": [],
+  "details": null,
+  "old": {
+   "storyEq": 15,
+   "relicLink": true,
+   "oldItemButtons": [
+    [
+     "pilgrim_sword",
+     "装备"
+    ],
+    [
+     "pilgrim_staff",
+     "另一职业"
+    ],
+    [
+     "pilgrim_coat",
+     "装备"
+    ],
+    [
+     "camp_clasp",
+     "装备"
+    ],
+    [
+     "tongue_wrap",
+     "装备"
+    ],
+    [
+     "ebb_mesh",
+     "装备"
+    ],
+    [
+     "southbound_ribbon",
+     "装备"
+    ],
+    [
+     "foundry_coat",
+     "装备"
+    ],
+    [
+     "empty_crown",
+     "装备"
+    ],
+    [
+     "bell_blade",
+     "装备"
+    ],
+    [
+     "dawn_greatsword",
+     "已装备"
+    ],
+    [
+     "bell_rod",
+     "另一职业"
+    ],
+    [
+     "tide_astrolabe",
+     "另一职业"
+    ],
+    [
+     "sunlight_coat",
+     "已装备"
+    ],
+    [
+     "moon_pendant",
+     "已装备"
+    ]
+   ],
+   "relicStrip": 0
+  },
+  "actor": {
+   "classId": "swordsman",
+   "role": "guardian",
+   "hp": 1192,
+   "forge": {
+    "weapon": 5,
+    "armor": 5,
+    "flask": 0
+   },
+   "rawCurrency": 26812
+  },
+  "inventory": {
+   "pilgrim_sword": 1,
+   "pilgrim_staff": 1,
+   "pilgrim_coat": 1,
+   "soot_token": 3,
+   "camp_clasp": 1,
+   "rootseal": 1,
+   "bell_chip": 4,
+   "tongue_wrap": 1,
+   "bellseal": 1,
+   "salt_bead": 4,
+   "ebb_mesh": 1,
+   "tideseal": 1,
+   "bone_pin": 4,
+   "southbound_ribbon": 1,
+   "boneseal": 1,
+   "sun_rivet": 4,
+   "foundry_coat": 1,
+   "sunseal": 1,
+   "black_foil": 10,
+   "empty_crown": 1,
+   "brokenring": 1,
+   "bell_blade": 1,
+   "dawn_greatsword": 1,
+   "bell_rod": 1,
+   "tide_astrolabe": 1,
+   "sunlight_coat": 1,
+   "moon_pendant": 1
+  },
+  "books": {
+   "swordsman": {
+    "points": 47,
+    "skills": {
+     "cinder_slash": 1,
+     "sky_break": 1,
+     "ashen_step": 1,
+     "reed_wave": 1
+    },
+    "equipped": [
+     "cinder_slash",
+     "sky_break",
+     "ashen_step",
+     "reed_wave",
+     null
+    ],
+    "weapon": "dawn_greatsword",
+    "builds": [
+     null,
+     null,
+     null
+    ]
+   },
+   "mage": {
+    "points": 45,
+    "skills": {
+     "cinder_bolt": 1,
+     "rime_bolt": 1,
+     "spark_chain": 1,
+     "rime_step": 1,
+     "ice_mirror": 1,
+     "storm_lance": 1
+    },
+    "equipped": [
+     "cinder_bolt",
+     "rime_bolt",
+     "spark_chain",
+     "rime_step",
+     null
+    ],
+    "weapon": "tide_astrolabe",
+    "builds": [
+     [
+      "cinder_bolt",
+      "rime_bolt",
+      "spark_chain",
+      "rime_step",
+      null
+     ],
+     null,
+     null
+    ]
+   }
+  },
+  "equipment": {
+   "armor": "sunlight_coat",
+   "charm": "moon_pendant"
+  },
+  "gear": {
+   "version": 1,
+   "materials": {
+    "iron": 32,
+    "dust": 14,
+    "cores": 6
+   },
+   "equipped": {
+    "weapon": "[\"run-7\",\"chief/chief\"]",
+    "charm": "[\"run-9\",\"chief/chief\"]",
+    "coat": "[\"run-10\",\"chief/chief\"]",
+    "boots": "[\"run-11\",\"chief/chief\"]",
+    "greaves": "[\"run-12\",\"chief/chief\"]"
+   },
+   "pages": {
+    "I": {
+     "equipped": {
+      "weapon": "[\"run-7\",\"chief/chief\"]",
+      "coat": "[\"run-10\",\"chief/chief\"]",
+      "greaves": "[\"run-12\",\"chief/chief\"]",
+      "boots": "[\"run-11\",\"chief/chief\"]",
+      "charm": "[\"run-9\",\"chief/chief\"]"
+     },
+     "oath": {
+      "id": "[\"run-9\",\"chief/chief\"]",
+      "kind": "siphon"
+     }
+    },
+    "II": {
+     "equipped": {
+      "weapon": "[\"run-7\",\"chief/chief\"]",
+      "coat": "[\"run-10\",\"chief/chief\"]",
+      "boots": "[\"run-11\",\"chief/chief\"]",
+      "charm": "[\"run-9\",\"chief/chief\"]"
+     },
+     "oath": {
+      "id": "[\"run-9\",\"chief/chief\"]",
+      "kind": "siphon"
+     }
+    }
+   },
+   "oath": {
+    "id": "[\"run-9\",\"chief/chief\"]",
+    "kind": "siphon"
+   },
+   "items": [
+    {
+     "id": "[\"run-10\",\"chief/chief\"]",
+     "slot": "coat",
+     "rarity": "epic",
+     "roll": 0.9441790322307497,
+     "level": 0,
+     "setId": "astral",
+     "locked": true,
+     "affixes": {
+      "maxHp": 21.6,
+      "defensePct": 3.2,
+      "manaRegenPct": 15.5
+     }
+    },
+    {
+     "id": "[\"run-11\",\"chief/chief\"]",
+     "slot": "boots",
+     "rarity": "rare",
+     "roll": 0.006553407991304994,
+     "level": 0,
+     "setId": "astral",
+     "affixes": {
+      "defensePct": 2.5,
+      "poisePct": 7.7
+     }
+    },
+    {
+     "id": "[\"run-12\",\"chief/chief\"]",
+     "slot": "greaves",
+     "rarity": "epic",
+     "roll": 0.3239037517923862,
+     "level": 0,
+     "setId": "astral",
+     "affixes": {
+      "critDmgPct": 7.3,
+      "cdrPct": 3.2,
+      "manaRegenPct": 12.9
+     }
+    },
+    {
+     "id": "[\"run-7\",\"chief/chief\"]",
+     "slot": "weapon",
+     "rarity": "epic",
+     "roll": 0.7375182474497706,
+     "level": 1,
+     "setId": "astral",
+     "form": "storm",
+     "affixes": {
+      "maxHp": 20.6,
+      "poisePct": 7,
+      "maxMana": 14.6
+     }
+    },
+    {
+     "id": "[\"run-8\",\"chief/chief\"]",
+     "slot": "coat",
+     "rarity": "rare",
+     "roll": 0.26451850635930896,
+     "level": 0,
+     "setId": "astral",
+     "affixes": {
+      "critPct": 2.9,
+      "maxMana": 19.8
+     }
+    },
+    {
+     "id": "[\"run-9\",\"chief/chief\"]",
+     "slot": "charm",
+     "rarity": "epic",
+     "roll": 0.5971781320404261,
+     "level": 1,
+     "setId": "astral",
+     "uniqueEffectId": "oath_eternal",
+     "affixes": {
+      "attackPct": 3.4,
+      "speedPct": 5.8,
+      "poisePct": 10.3
+     }
+    }
+   ]
+  },
+  "panelText": "行囊与装备\n×\n铁壁守卫\n誓阶 26\n烬魂 26,812\n地窟遗物 · 6 件\n→\n一键卖杂物\n已装备\n武器\n拂晓\n护甲\n余日披风\n护符\n记名月坠\n攻击\n192\n减伤\n51.0%\n生命上限\n1,192\n气力上限\n166\n\n武器分职业，护甲、护符和烬魂共用。换装不补生命、气力或星辉。\n\n成就称号（3/6）\n不佩戴称号\n灯火初燃\n七窗守望（未解锁：救回小禾点亮第七窗灯）\n破环执剑\n无尽行者（未解锁：无尽地窟抵达第 10 波）\n神话匠师（未解锁：拥有任意 +7 以上遗物）\n百战余烬",
+  "nearby": []
+ },
+ "oldRelic": {
+  "panel": "gear",
+  "old": {
+   "storyEq": 15,
+   "relicLink": false,
+   "oldItemButtons": [
+    [
+     "pilgrim_sword",
+     ""
+    ],
+    [
+     "pilgrim_staff",
+     ""
+    ],
+    [
+     "pilgrim_coat",
+     ""
+    ],
+    [
+     "camp_clasp",
+     ""
+    ],
+    [
+     "tongue_wrap",
+     ""
+    ],
+    [
+     "ebb_mesh",
+     ""
+    ],
+    [
+     "southbound_ribbon",
+     ""
+    ],
+    [
+     "foundry_coat",
+     ""
+    ],
+    [
+     "empty_crown",
+     ""
+    ],
+    [
+     "bell_blade",
+     ""
+    ],
+    [
+     "dawn_greatsword",
+     ""
+    ],
+    [
+     "bell_rod",
+     ""
+    ],
+    [
+     "tide_astrolabe",
+     ""
+    ],
+    [
+     "sunlight_coat",
+     ""
+    ],
+    [
+     "moon_pendant",
+     ""
+    ]
+   ],
+   "relicStrip": 5
+  },
+  "layout": {
+   "view": [
+    1280,
+    720
+   ],
+   "doc": [
+    1280,
+    720
+   ],
+   "modal": [
+    1,
+    62,
+    1278,
+    657
+   ],
+   "panel": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "scroll": [
+    0,
+    1166,
+    1278,
+    657
+   ]
+  }
+ }
+}

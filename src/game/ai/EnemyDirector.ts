@@ -1,0 +1,428 @@
+import {companyDestination,individualFootwork,type Footwork} from './individualFootwork';
+import {screenedLine,seekGap} from './shootingLane';
+import {tactics} from '../../data/regionalEncounters';
+import {content} from '../../data/content';
+import {isLaneRush,laneRushETA,planLaneRush} from './charges';
+import {isReapingDouble,REAP_SWEEP} from './reapingBeat';
+import type {AIIntent,AIObservation,Direction,EnemyAttackSpec,EnemyDefinition} from '../../shared/types';
+
+type Point={x:number;y:number};
+interface Tactics {
+  feet?:Footwork;
+  seed:number; watched:Point; posture:'free'|'casting'|'guarding'|'air'; lookedAt:number; nextLook:number; stillTime:number; decideAt:number;
+  ready:Record<string,number>; recent:string[]; side:Direction; lane:Direction; flank:boolean;
+  phase:number; rushShownThisPhase:boolean; nextRite:number; attacks:number; retreatUntil:number; direction:Direction; turnAt:number; turning?:Direction; vestryDiveShown?:true; saltScreen?:number;
+  gap?:{until:number;y:number|null};
+  // One attempt to cross the lane after an actual bow shot. Never track the
+  // player's new y mid-step or keep stepping just because they stand close.
+  crossTo?:{until:number;y:number};lead?:Point;
+  bowLoose?:{until:number;face:Direction};bowCross?:{until:number;y:number;face:Direction};
+}
+interface Commitment {impact:number;until:number;tail?:number;repeatAt?:number}
+const bound=(v:number,a:number,b:number)=>Math.max(a,Math.min(b,v));
+const sign=(v:number):Direction=>v>=0?1:-1;
+const hash=(s:string)=>{let n=2166136261;for(const c of s)n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0;};
+function random(t:Tactics){let n=t.seed+=0x6d2b79f5;n=Math.imul(n^(n>>>15),n|1);n^=n+Math.imul(n^(n>>>7),n|61);return ((n^(n>>>14))>>>0)/4294967296;}
+const stop=(state:string):AIIntent=>({x:0,y:0,state});
+const lessons=new Set(['ashbone','thornhound','cinderbow','rootguard']);
+const contractElites=new Set(['toll_sawyer','mute_bailiff','salt_lamplighter','white_flag','chain_custodian','unwritten_shadow']);
+const livePose=new Set(['idle','run','turn','land','air']);
+const backline=(d:EnemyDefinition)=>d.kind==='ranged'||d.kind==='caster';
+const distance=(a:Point,b:Point)=>Math.hypot(a.x-b.x,(a.y-b.y)*1.6);
+
+export class EnemyDirector {
+  private memory=new Map<string,Tactics>();
+  private committed=new Map<string,Commitment>();
+  private lastAttack=-5;
+  constructor(private readonly seed=1){}
+  reset(){this.memory.clear();this.committed.clear();this.lastAttack=-5;}
+  forget(uid:string){this.memory.delete(uid);this.committed.delete(uid);}
+  interrupt(uid:string){
+    this.committed.delete(uid);
+    const t=this.memory.get(uid);
+    if(t){t.decideAt=0;t.retreatUntil=0;t.gap=undefined;t.crossTo=undefined;t.bowLoose=undefined;t.bowCross=undefined;}
+  }
+  /** Perception advances during a commitment, but cannot retarget an announced move. */
+  observe(o:AIObservation):Tactics{
+    const {self,player,time}=o;
+    let t=this.memory.get(self.uid);
+    if(!t){
+      const index=this.memory.size;
+      t={seed:this.seed^hash(self.uid+':'+self.definitionId),watched:{x:player.x,y:player.y},posture:'free',lookedAt:time,nextLook:time,stillTime:0,
+        decideAt:time+.28+(index%3)*.12,ready:{},recent:[],side:sign(self.x-player.x),lane:self.y===player.y?(index%2?1:-1):sign(self.y-player.y),
+        flank:false,phase:self.phase,rushShownThisPhase:false,nextRite:time+4,attacks:0,retreatUntil:0,direction:self.dir,turnAt:0};
+      this.memory.set(self.uid,t);
+    }
+    if(self.phase!==t.phase){
+      t.phase=self.phase;t.rushShownThisPhase=false;t.nextRite=time+.18;t.decideAt=time+.18;t.attacks=2;t.recent=[];t.retreatUntil=0;
+    }
+    if(time>=t.nextLook){
+      t.stillTime=distance(player,t.watched)<8?t.stillTime+time-t.lookedAt:0;
+      t.posture=player.z>43?'air':player.pose==='guard'?'guarding':
+        player.pose==='charge'||player.pose==='cast'?'casting':'free';
+      const interval=time-t.lookedAt;
+      if(interval>0){
+        const k=tactics.leadSeconds/interval;
+        t.lead={x:bound((player.x-t.watched.x)*k,-tactics.maxLead,tactics.maxLead),
+          y:bound((player.y-t.watched.y)*k,-tactics.maxLead,tactics.maxLead)};
+      }
+      t.watched={x:player.x,y:player.y};t.lookedAt=time;t.nextLook=time+.15+random(t)*.11;
+    }
+    return t;
+  }
+  private flankSlot(o:AIObservation,d:EnemyDefinition,t:Tactics){
+    const {self,allies,width}=o,p=t.watched;
+    if(d.boss||d.kind==='shield'||backline(d)){t.side=sign(self.x-p.x);return false;}
+    const side=sign(self.x-p.x);
+    // Walking fighters need a single rear slot. Diving / charging fighters
+    // use their own committed routes; count them once they actually land.
+    const foot=d.kind==='melee',gap=distance(self,p),space=side>0?p.x-40:width-40-p.x;
+    let front=false,reserved=false,alone=true,yieldToAlly=false;
+    for(const e of allies){
+      if(e===self||e.dead||e.statuses?.anchor)continue;
+      alone=false;
+      const role=e.enemyRole??e.visualId;
+      if(role==='ranged'||role==='caster')continue;
+      const sameSide=sign(e.x-p.x)===side,range=Math.abs(e.x-p.x);
+      if(sameSide&&range<232&&distance(e,p)+36<gap)front=true;
+      if(!foot)continue;
+      // The back row stands a half step deeper while a closer fighter
+      // commits. Keep the silhouette clear; don't block a ready attack.
+      if(sameSide&&role==='melee'&&range<195&&Math.abs(self.x-e.x)<82&&
+        (range+3<Math.abs(self.x-p.x)||Math.abs(self.x-e.x)<=3&&self.uid>e.uid)&&
+        e.stagger<=0&&(!e.action||e.action.phase==='startup'))yieldToAlly=true;
+      const plan=this.memory.get(e.uid);
+      if((!sameSide&&range<228)||
+        (role==='melee'&&plan?.flank&&plan.side!==side&&!e.action&&e.stagger<=0)){
+        reserved=true;
+      }
+    }
+    if(t.flank&&(alone||space<85&&side!==t.side||foot&&(side===t.side||reserved||!front&&gap>224)))t.flank=false;
+    if(!t.flank&&!reserved&&front&&space>132&&Math.abs(self.x-p.x)<390){
+      t.flank=true;t.side=sign(-side);
+      t.lane=p.y<390?1:p.y>509?-1:t.lane;
+    }
+    if(!t.flank)t.side=side;
+    return reserved&&yieldToAlly;
+  }
+  decide(o:AIObservation,d:EnemyDefinition):AIIntent{
+    const {self,player,allies,time}=o,t=this.observe(o);
+    if(self.dead||player.dead||self.stagger>0){this.committed.delete(self.uid);return stop(self.dead?'倒下':'受击');}
+    if(!livePose.has(self.pose)||self.action)return stop('收势');
+    for(const [uid,c] of this.committed)if(c.until<=time||!allies.some(a=>a.uid===uid&&!a.dead))this.committed.delete(uid);
+    // The Steps salt guard covers a nearby rear thrower when one
+    // actually commits to the same front. It plants the *present* shield side
+    // through that toss; it never interrupts an attack now in flight.
+    if(d.id==='brineknight'&&self.uid.startsWith('steps/')){
+      const spear=o.threats.find(z=>z.kind==='tell-bolt'&&z.delay>0&&!z.active&&allies.some(a=>
+        a.uid===z.owner&&!a.dead&&a.definitionId==='harpooner'&&a.action?.id==='harpooner-0'&&a.action.phase==='startup'));
+      if(spear){
+        const advance=(self.x-spear.x)*spear.dir;
+        const onFront=t.direction===spear.dir&&self.dir===spear.dir&&advance>=44&&advance<=172&&Math.abs(self.y-spear.y)<=91;
+        if(t.saltScreen===spear.id||(spear.delay>=.36&&onFront)){
+          t.saltScreen=spear.id;t.turning=undefined;
+          return {x:0,y:0,face:spear.dir,state:'挡在叉手前',company:{beat:'cover',owner:spear.owner,key:spear.id}};
+        }
+      }
+      t.saltScreen=undefined;
+    }
+    const dx=t.watched.x-self.x,dy=t.watched.y-self.y,ax=Math.abs(dx),ay=Math.abs(dy),dist=distance(self,t.watched),face=sign(dx);
+    if(ax>15&&face!==t.direction){
+      if(t.turning!==face){
+        // A shield has to move its weight before following an enemy to its back.
+        // The old facing is authoritative during this visible planted beat.
+        t.turning=face;t.turnAt=time+(d.turnDelay??(d.id==='rootguard'?.34:.13));
+      }
+      if(time>=t.turnAt){t.direction=face;t.turning=undefined;}
+    }else t.turning=undefined;
+    if(d.id==='cinderbow'){
+      // A rush through the old shooting line and past the bow hand is
+      // different from walking into the front of a bow. In front, the
+      // hunter keeps its telegraphed wood sweep; behind, it cannot turn
+      // its spent draw into an immediate attack. Read and cut off the foot.
+      if(!t.bowCross&&t.bowLoose&&time<t.bowLoose.until&&dx*t.bowLoose.face < -9&&ax<=102&&ay<=40){
+        let side=ay>=7?sign(-dy):t.lane;
+        if(self.y+side*47<335||self.y+side*47>563)side=sign(-side);
+        t.bowCross={until:time+.72,y:bound(self.y+side*46,335,563),face:t.bowLoose.face};
+        t.bowLoose=undefined;
+      }
+      if(t.bowCross){
+        const step=t.bowCross;
+        if(time<step.until&&Math.abs(step.y-self.y)>3){
+          return {x:0,y:sign(step.y-self.y),face:step.face,state:'松弦侧步',company:{beat:'bow-loose',key:step.until}};
+        }
+        t.bowCross=undefined;
+      }
+    }
+    const tempo=content.difficulties[o.difficulty];
+    const active=[...this.committed.values()];
+    // In the opening pair, a rear bite shouldn't make its first visible cue
+    // on top of the front cleaver's contact. The hound keeps circling a real
+    // threatened foot lane until the blade clears, then makes its own attack.
+    const behindCleaver=o.difficulty==='standard'&&self.uid==='path/mob1'&&d.id==='thornhound'&&
+      o.threats.some(z=>{
+        if(z.owner!=='path/mob0'||z.kind!=='tell-melee')return false;
+        const bone=allies.find(a=>a.uid===z.owner&&!a.dead),a=bone?.action;
+        if(!a||a.id!=='ashbone-0'||a.phase==='recovery')return false;
+        const reach=(t.watched.x-z.x)*z.dir,rear=(self.x-t.watched.x)*z.dir;
+        return reach>=-12&&reach<=z.width&&rear>=8&&rear<=96&&
+          Math.abs(t.watched.y-z.y)<=z.depth&&ay<=34;
+      });
+    const tier=d.tier;
+    const sameTier=(tier==='grunt'||tier==='elite')?allies.filter(e=>e!==self&&!e.dead&&e.tier===tier&&
+      (e.action?.phase==='startup'||e.action?.phase==='active')).length:0;
+    const atTierCap=tier==='grunt'?sameTier>=2:tier==='elite'?sameTier>=1:false;
+    // A fresh company can cover a swing with a delayed ranged attack.
+    // Keep the impact separation test below and never shorten an active tell.
+    const pressure=d.drilled&&t.stillTime>.48;
+    const waiting=behindCleaver||atTierCap||active.length>=tempo.attackLimit+(pressure?1:0)||
+      time-this.lastAttack<tempo.spacing*(d.drilled?.71:1);
+    // A summon prepares a new body and never deals immediate damage. In a
+    // dense room the front line can otherwise fill every attack slot before
+    // the summoner acts. Allow one visible ritual, with the field cap still
+    // owned by the encounter and shared by all summoners.
+    const supportCaster=d.kind==='caster'&&!!d.reinforcement;
+    const otherRitual=supportCaster&&allies.some(a=>a!==self&&!a.dead&&a.action?.kind==='summon'&&
+      (a.action.phase==='startup'||a.action.phase==='active'));
+    const follow=d.moves[1]?.id,contract=contractElites.has(d.id),ranged=backline(d);
+    const veteran=d.elite&&d.drilled&&!!d.formationRole;
+    const archer=ranged&&d.moves.some(m=>m.kind==='bolt');
+    const level=ranged&&!archer&&d.moves.some(m=>m.kind==='beam');
+    const screened=ranged&&screenedLine(o,t.watched,level);
+    if(!screened)t.gap=undefined;
+    // A companion about to cross an announced rush yields along its normal,
+    // before the two silhouettes meet. The attacker keeps its marked route.
+    if(!self.boss){
+      for(const z of o.threats){
+        if(z.owner===self.uid||z.kind!=='tell-charge'||z.targetX===undefined||z.targetY===undefined)continue;
+        const ex=z.targetX-z.x,ey=(z.targetY-z.y)*1.6,span=Math.hypot(ex,ey);
+        if(span<12)continue;
+        const ux=ex/span,uy=ey/span,px=self.x-z.x,py=(self.y-z.y)*1.6;
+        const along=px*ux+py*uy,across=-px*uy+py*ux;
+        if(along<12||along>span+18||Math.abs(across)>65)continue;
+        let side=Math.abs(across)>4?sign(across):t.lane;
+        if(self.y+side*ux*37<335||self.y+side*ux*37>563)side=sign(-side);
+        return {x:-uy*side,y:ux*side,face:t.direction,state:'让出冲锋线',company:{beat:'yield',owner:z.owner,key:z.id}};
+      }
+    }
+    // First mixed pack: the bone soldier does not add a fresh swing behind
+    // a nearby hound's already committed line. Keep prior commitments intact.
+    // The player can interrupt the bone first, or step off the rush and chase.
+    const houndHasBeat=d.id==='ashbone'&&o.threats.some(z=>z.kind==='tell-charge'&&Math.abs(z.x-self.x)<360&&
+      allies.some(a=>a.uid===z.owner&&!a.dead&&a.definitionId==='thornhound'));
+    // A board-bearer will brace rather than add another tell during the last
+    // beat of a nearby censer's mark. They only plant if already on the mark;
+    // a player who misplaces it gets no free guard break.
+    const brace=d.id==='bellpilgrim'&&o.threats.some(z=>z.kind==='tell-slam'&&z.delay>0&&z.delay<=.62&&
+      Math.hypot(self.x-z.x,(self.y-z.y)*1.65)<=z.radius&&
+      allies.some(a=>a.uid===z.owner&&!a.dead&&a.definitionId==='censer'));
+    if(brace)return {x:0,y:0,face:t.direction,state:'告解板稳势'};
+    // The next flank is picked when the cast commits. Chase the shooter to
+    // push it out of this retreat, or cut across its announced escape lane.
+    if(t.crossTo){
+      const gap=t.crossTo.y-self.y;
+      if(time<t.crossTo.until&&Math.abs(gap)>5&&ax>tactics.sentryGap)
+        return {x:ax<tactics.interceptDistance?-face*.4:0,y:sign(gap),face:t.direction,state:'换翼再射',...(archer?{company:{beat:'bow-wing' as const,key:t.crossTo.until}}:{})};
+      t.crossTo=undefined;
+    }
+    const choices=waiting&&!supportCaster?[]:d.moves.filter(m=>{
+      if(supportCaster&&m.kind==='summon'?otherRitual:waiting)return false;
+      // A real two-pellet wing hold blocks a new dive, not its ground claw.
+      // Already committed actions are stepped before this decision point.
+      if(m.id==='moth-0'&&self.statuses.fanWingFrost>0)return false;
+      if(houndHasBeat)return false;
+      if((m.minPhase||1)>self.phase||(t.ready[m.id]||0)>time)return false;
+      if(m.id===follow&&(contract&&t.attacks<2||lessons.has(d.id)&&!t.attacks))return false;
+      if(m.kind==='charge'&&!self.boss&&['melee','shield'].includes(d.kind)&&ax<118)return false;
+      if((m.kind==='beam'||m.kind==='bolt')&&screened)return false;
+      if(m.kind==='beam'&&ay>(veteran||self.boss?m.depth*.52:m.depth+14))return false;
+      if(veteran){
+        // A hound at biting distance plants its paws. A cornered archer
+        // uses a shockwave, then crosses the lane before drawing again.
+        if(m.kind==='charge'&&ax<94&&ay<36)return false;
+        if(m.kind==='bolt'&&dist<132)return false;
+        if(m.kind==='ring')return dist<(m.radius??m.range)+16;
+        if(m.kind==='melee'||m.kind==='combo')return ax<m.range+12&&ay<=m.depth;
+      }
+      // Once both opening attacks are delayed by lane or range, a player
+      // camping off-axis must still face the boss's area mechanic.
+      if(m.kind==='ritual')return self.boss&&time>=t.nextRite&&(t.attacks>=2||time>=t.nextRite+2.5);
+      if(m.kind==='summon')return d.reinforcement
+        ?o.canSummon===true&&dist<m.range
+        :allies.filter(a=>a!==self&&!a.dead&&!a.statuses?.anchor).length<2;
+      if(m.detonation)return dist<m.range;
+      if(m.kind==='melee'||m.kind==='combo')return ax<m.range+12&&ay<m.depth+9;
+      if(m.kind==='ring')return dist<(m.radius||m.range)+48;
+      return dist<m.range+(m.kind==='slam'?32:10);
+    });
+    // Keep a gap between actual arrivals. A bow released far away may land on
+    // the same beat as a much later sword tell.
+    if(choices.length&&!t.turning&&time>=t.decideAt-(d.drilled&&!t.attacks?.14:0)&&(!self.boss||!active.length)){
+      const gap=o.difficulty==='challenge'?.22:d.drilled?.29:.37;
+      const vestry=self.uid.startsWith('vestry/')&&(d.id==='moth'||d.id==='bellsentinel');
+      const weighted=choices.map(raw=>{
+        const baseWindup=raw.windup*tempo.windup*(pressure?.9:1)*(self.phase===2?.94:1),bounds=raw.windupBounds;
+        const m={...raw,windup:bounds?bound(baseWindup,bounds[0],bounds[1]):Math.max(.43,baseWindup),recovery:raw.recovery*tempo.recovery*(d.drilled?.85:1)};
+        if(m.kind==='ritual'&&m.mechanic==='root'){m.active=3.56;m.recovery=.94*tempo.recovery;}
+        const speed=m.speed??520;
+        const rush=m.kind==='charge'&&(m.laneRush||isLaneRush(m.id))?planLaneRush(self,t.watched,o.width,face,m):undefined;
+        if(m.kind==='charge')m.active=rush?.duration??bound((Math.min(dist+51,m.range+48))/speed,.22,1.12);
+        const impact=time+m.windup+(m.kind==='bolt'?ax/(m.speed??410):rush?laneRushETA(rush,t.watched):
+          m.kind==='charge'?Math.min(m.active,Math.max(0,dist-55)/speed):0);
+        let w=1;
+        if(m.kind==='charge')w=ax>155?3.3:.68;
+        if(m.kind==='bolt'||m.kind==='beam')w=ax>205?3.1:.9;
+        if(m.kind==='slam')w=t.stillTime>.85?4:ay>30?2.5:1.3;
+        if(m.kind==='melee'||m.kind==='combo')w=ax<145?3.8:.8;
+        if(m.kind==='ring')w=ax<215?2.8:.7;
+        if(m.kind==='summon')w=d.tactics?.summonPriority??(self.phase===2?1.55:.6);
+        if(t.posture==='casting'&&(m.kind==='charge'||m.kind==='bolt'))w*=1.32;
+        if(t.posture==='guarding'&&m.kind==='slam')w*=1.35;
+        if(t.posture==='air'&&(m.kind==='ring'||m.kind==='slam'))w*=.66;
+        if(m.minPhase===2&&self.phase===2)w*=1.5;
+        if(t.recent.includes(m.id))w*=t.recent.at(-1)===m.id?.10:.54;
+        const repeatAt=veteran&&m.kind==='combo'&&m.interval?impact+m.interval:undefined;
+        return {m,w,impact,rush,repeatAt};
+      }).filter(v=>(!v.rush||v.rush.span>=36)&&(supportCaster&&v.m.kind==='summon'||active.every(c=>Math.abs(c.impact-v.impact)>gap&&
+        // A delayed second blade needs the same response window as its lead.
+        (c.repeatAt===undefined||Math.abs(c.repeatAt-v.impact)>gap)&&
+        (v.repeatAt===undefined||Math.abs(c.impact-v.repeatAt)>gap)&&
+        // Keep the first, teachable moth dive intact. Only repeat support
+        // dives wait for the full live tail of an already committed cleaver.
+        (!vestry||!t.vestryDiveShown||v.m.id!=='moth-0'||c.tail===undefined||
+          v.impact<c.tail-gap||v.impact>c.tail+REAP_SWEEP+gap))));
+      if(weighted.length){
+        let pick=random(t)*weighted.reduce((n,v)=>n+v.w,0);
+        const pressure=self.definitionId==='rootwarden'&&t.stillTime>1.05&&ax>204
+          ?weighted.find(v=>v.m.kind==='charge'&&!t.recent.includes(v.m.id))||
+           weighted.find(v=>v.m.id==='rootwarden-thorn'&&t.recent.at(-1)!==v.m.id):undefined;
+        // Give the opening room a visible, reliable rush. In the chief room,
+        // cover close stationary attacks at intervals, not every decision.
+        // Both require an available move, readable space and an attack token.
+        const lessonRush=d.id==='thornhound'&&!t.attacks?weighted.find(v=>v.m.id==='thornhound-0'):
+          d.id==='rootwarden'&&ax>=58&&ay<44&&(!t.attacks||(!t.recent.includes('rootwarden-2')&&t.stillTime>.55))
+            ?weighted.find(v=>v.m.id==='rootwarden-2'&&v.rush&&v.rush.span>=ax+24):undefined;
+        // Once per phase, expose the timing of Herl's rush at the first genuinely
+        // viable lane. This is a committed teaching beat, not a player input
+        // read: it keeps the same tell, impact budget, and cooldown as a normal rush.
+        const firstHerlRush=d.id==='rootwarden'&&!t.rushShownThisPhase&&ax>=12&&ay<80
+          ?weighted.find(v=>v.m.id==='rootwarden-2'&&v.rush&&v.rush.span>=Math.hypot(ax,1.45*ay)-.01):undefined;
+        const firstSummon=d.reinforcement&&!t.attacks?weighted.find(v=>v.m.kind==='summon'):undefined;
+        const chosen=firstHerlRush||firstSummon||weighted.find(v=>v.m.kind==='ritual')||(contract&&t.attacks>=2?weighted.find(v=>v.m.id===follow):undefined)
+          ||lessonRush||pressure||weighted.find(v=>(pick-=v.w)<=0)||weighted[0];
+        const m=chosen.m,end=time+m.windup+m.active;
+        const tail=vestry&&isReapingDouble(m.id)?chosen.impact+(m.interval??.29):undefined;
+        if(!(supportCaster&&m.kind==='summon')){
+          this.committed.set(self.uid,{impact:chosen.impact,until:Math.max(end,chosen.impact+.13),tail,repeatAt:chosen.repeatAt});
+          this.lastAttack=time;
+        }
+        if(d.formationRole==='skirmisher'&&(['bolt','slam','beam'].includes(m.kind)||veteran&&m.kind==='ring')){
+          const side=self.y>448?-1:1;
+          t.crossTo={until:end+m.recovery+tactics.skirmishTime,y:bound(self.y+side*tactics.sideStep,340,558)};
+        }
+        if(m.id==='cinderbow-0')t.bowLoose={until:end+m.recovery+2.0,face};
+        if(vestry&&m.id==='moth-0')t.vestryDiveShown=true;
+        if(d.kind==='melee')t.flank=false;
+        t.gap=undefined;
+        t.direction=face;t.ready[m.id]=time+m.cooldown;
+        t.decideAt=end+m.recovery+.11+random(t)*.20;t.retreatUntil=end+m.recovery+(ranged?.46:.18);
+        if(m.id==='rootwarden-2')t.rushShownThisPhase=true;
+        t.recent=[...t.recent.slice(-2),m.id];
+        if(m.kind==='ritual'){t.nextRite=time+(self.phase===2?9:11);t.attacks=0;}
+        else if(contract&&m.id===follow)t.attacks=0;else t.attacks++;
+        const target=m.kind==='slam'&&m.targeted===false?{x:self.x+face*m.range*.66,y:self.y}:{...t.watched};
+        if(d.formationRole==='skirmisher'&&t.lead&&(m.kind==='slam'&&m.targeted||veteran&&m.kind==='bolt')){
+          target.x=bound(target.x+t.lead.x,38,o.width-38);
+          target.y=bound(target.y+t.lead.y,332,566);
+        }
+        return {x:0,y:0,face,state:'攻击承诺',attack:m,target};
+      }
+    }
+
+    if((d.id==='rootguard'||d.turnDelay!==undefined)&&t.turning)return {x:0,y:0,face:t.direction,state:'转盾'};
+    // After passing a close target on the opening path, plant the paws
+    // before turning to bite instead of drifting out of the lane. Only the
+    // existing turn lock holds the stance; it adds no new attack timer.
+    if(self.uid==='path/mob1'&&d.id==='thornhound'&&t.turning&&t.recent.at(-1)==='thornhound-0'&&ax<108&&ay<40)
+      return {x:0,y:0,face:t.direction,state:'观察'};
+    const reserve=this.flankSlot(o,d,t);
+    const crossing=t.flank&&sign(self.x-t.watched.x)!==t.side;
+    const retreat=time<t.retreatUntil&&!self.boss;
+    let state=ranged?'换射位':waiting?'侧翼换位':'接近';
+    const preferred=d.tactics?.standOff??(ranged?Math.min(306,d.range*.69):d.kind==='charger'?137:self.boss?107:d.kind==='shield'?73:68);
+    let aimX=bound(t.watched.x+t.side*preferred,51,o.width-51);
+    const hound=d.id==='thornhound';
+    let offset=crossing?68:waiting&&!self.boss?(hound?56:43):screened?54:ranged?(d.tactics?.laneOffset??20):0;
+    if(crossing){state='绕向侧翼';if(ay<39&&ax<159)aimX=bound(t.watched.x+sign(self.x-t.watched.x)*117,51,o.width-51);}
+    if((ranged&&ax<(d.tactics?.withdrawInside??138))||retreat){
+      state=hound?'回侧道':'撤步';aimX=bound(self.x-face*(ranged?84:hound?50:28),51,o.width-51);
+      offset=ranged?43:hound?48:24;
+    }
+    const lane=t.watched.y<385?1:t.watched.y>513?-1:t.lane;
+    let aimY=bound(t.watched.y+lane*offset,338,560);
+    // Use observations sampled by the director. Nobody turns an attack once
+    // its wind-up starts, and a retreat or a paid opening always wins.
+    if(!retreat&&d.formationRole){
+      const role=d.formationRole;
+      if(role==='vanguard'){
+        const rear=allies.find(a=>a!==self&&!a.dead&&
+          (a.enemyRole==='caster'||a.enemyRole==='ranged')&&(self.x-a.x)*face>0&&Math.abs(a.y-self.y)<tactics.coverDepth);
+        if(rear){
+          state='截住前路';aimX=bound(t.watched.x-face*tactics.sentryGap,51,o.width-51);
+          aimY=bound(t.watched.y+(rear.y-t.watched.y)*.35,338,560);
+        }
+      }else if(role==='outrider'&&ax<tactics.flankRange&&(waiting||ax>d.range)){
+        state='斜切蓄势';aimY=bound(t.watched.y+lane*tactics.chargeLine,338,560);
+        aimX=bound(t.watched.x-face*Math.min(d.range*.72,tactics.interceptDistance),51,o.width-51);
+      }else if(role==='hunter'||role==='interceptor'){
+        const side=role==='hunter'?t.side:-face;
+        const shift=t.lead??{x:0,y:0};
+        aimX=bound(t.watched.x+side*preferred+shift.x,51,o.width-51);
+        aimY=bound(t.watched.y+shift.y+(waiting?lane*tactics.interceptDepth:0),338,560);
+        state=role==='hunter'?'抢背追击':'封住去路';
+      }
+    }
+    if(reserve&&!retreat){
+      aimX=bound(t.watched.x+t.side*(preferred+65),51,o.width-51);
+      aimY=bound(t.watched.y+lane*42,338,560);state='错步接应';
+    }
+    if(screened&&!retreat&&(level||archer)&&ax>=(d.tactics?.withdrawInside??138)){
+      if(!t.gap||t.gap.until<=time)t.gap={until:time+.68,y:seekGap(o,t.watched,lane,level)};
+      if(t.gap.y!==null){
+        aimY=t.gap.y;aimX=self.x;state='错肩换线';
+      }else{
+        aimX=bound(self.x+face*68,51,o.width-51);state='跟进找空隙';
+      }
+    }
+    // Small authored lessons and boss arenas keep their choreographed entries. In
+    // real crowd waves break up free approach only, after actual attack/cover/yield.
+    const crowded=d.individualFootwork===true&&!self.boss&&!self.statuses?.temporary&&allies.length>=5&&
+      !allies.some(e=>e.boss)&&allies.some(e=>!e.dead&&e!==self&&!(e.statuses?.anchor));
+    let stride=1,planted=false;
+    if(crowded){
+      t.feet??=individualFootwork(this.seed,self.uid+':'+d.id);
+      const slot=companyDestination(o,d,t.feet,aimX,aimY,state,waiting);
+      aimX=slot.x;aimY=slot.y;stride=slot.speed;planted=slot.planted;
+    }
+    // Ease into a formation slot and walk tangentially around a committed ally.
+    let vx=bound((aimX-self.x)/28,-1,1),vy=bound((aimY-self.y)/23,-1,1);
+    for(const a of allies){
+      if(a===self||a.dead||a.statuses?.anchor||Math.abs(a.z-self.z)>72)continue;
+      const rx=self.x-a.x,ry=(self.y-a.y)*1.6,n=Math.hypot(rx,ry),radius=a.boss||self.boss?93:74;
+      if(n>=radius)continue;
+      const weight=1-n/radius;
+      vx+=(n?rx/n:0)*weight*.92;vy+=(n?ry/n:t.lane)*weight;
+      if((aimX-self.x)*rx<0&&Math.abs(ry)<25)vy+=lane*weight*.63;
+    }
+    const length=Math.max(1,Math.hypot(vx,vy));vx/=length;vy/=length;
+    if(crowded){
+      // A planted pawn still yields when its neighbour overlaps. A tiny unopposed
+      // correction otherwise reads as a skating idle instead of an actual step.
+      const correction=Math.hypot(vx,vy);
+      if(planted&&correction>.24)stride=.64;
+      if((planted&&correction<=.24)||correction<.14){vx=0;vy=0;}
+      else {vx*=stride;vy*=stride;}
+    }
+    return {x:vx,y:vy,face:t.direction,state:Math.hypot(vx,vy)<.12?'观察':state};
+  }
+}

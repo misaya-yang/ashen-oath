@@ -1,0 +1,1615 @@
+{
+ "script": "81b6ad428d2f20ead9a4b34d965046457168322b464c0e322d72947de9bc908a",
+ "frozenM5TapesSHA": "a71c38fc21ad4fe6b9044210940448607d99f7675eb929604b17e0224f95c563",
+ "sources": {
+  "CombatSystem": "44504f527611294cceeede784df2720fea01a613cf728bf755a6c599793f7d67",
+  "ClassFollows": "4f8e89fd31411cc596c3e6df75728ac07dfed3a0981b3357f27bc664ee6f750b",
+  "bindings": "82669a6b3f655970eb069507c8e2837eb3b144ce0d97473ab3e851e48d7f51cc"
+ },
+ "protocol": "Native cold M5 from-town saves; live vault AI including interrupts; 145 alternative input ticks j=1..145; choose current displayed direction when present, otherwise frozen M5 tape direction; inspect subsequent actual link. A previously bright opportunity can be interrupted by subsequent damage; preserve raw counterexample.",
+ "rows": [
+  {
+   "role": "swordsman",
+   "kind": "hook-lift",
+   "target": "aux_heel_quake",
+   "origin": "160a1364288f5b1be64dda41d4d396061518a57704c41d7de92ad550fdb621a8",
+   "firstRoomEnemies": 10,
+   "displayed": [
+    [
+     36,
+     102
+    ]
+   ],
+   "bought": [
+    [
+     36,
+     102
+    ]
+   ],
+   "wrongHints": [],
+   "missed": [],
+   "examples": [],
+   "atFrozenKey": [
+    [
+     45,
+     0.7333333,
+     12,
+     "收索挑空",
+     "vault-1/mob0"
+    ]
+   ],
+   "wrongDirection": [],
+   "wrongConfirm": false,
+   "conf": [
+    {
+     "first": {
+      "f": 45,
+      "t": 0.7333333,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": {
+       "id": 12,
+       "name": "收索挑空",
+       "until": 1.9333333
+      },
+      "freeze": 0,
+      "p": {
+       "x": 177.6656667,
+       "y": 445,
+       "hp": 220,
+       "action": "aux_heel_quake",
+       "stagger": 0
+      },
+      "n": 10
+     },
+     "last": {
+      "f": 128,
+      "t": 1.9333333,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": {
+       "id": 12,
+       "name": "收索挑空",
+       "until": 1.9333333
+      },
+      "freeze": 0,
+      "p": {
+       "x": 151.7257252,
+       "y": 445,
+       "hp": 210,
+       "action": null,
+       "stagger": 0
+      },
+      "n": 10
+     },
+     "next": {
+      "f": 129,
+      "t": 1.95,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0,
+      "p": {
+       "x": 151.2189215,
+       "y": 445,
+       "hp": 210,
+       "action": null,
+       "stagger": 0
+      },
+      "n": 10
+     },
+     "untilDelta": 1.2,
+     "actualNameMatches": true,
+     "noMismatch": true
+    }
+   ]
+  },
+  {
+   "role": "mage",
+   "kind": "well-lead",
+   "target": "aux_frost_sink",
+   "origin": "5b90e776ffd870ca21dd3fdeca0873b63f86f6a199d074552d3b15578aa7e844",
+   "firstRoomEnemies": 10,
+   "displayed": [
+    [
+     32,
+     77
+    ],
+    [
+     94,
+     128
+    ]
+   ],
+   "bought": [
+    [
+     32,
+     128
+    ]
+   ],
+   "wrongHints": [],
+   "missed": [
+    [
+     78,
+     93
+    ]
+   ],
+   "examples": [
+    {
+     "f": 78,
+     "b": {
+      "f": 77,
+      "t": 1.2666667,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0.0833333,
+      "p": {
+       "x": 176,
+       "y": 445,
+       "hp": 209,
+       "action": null,
+       "stagger": 0.18
+      },
+      "n": 10
+     },
+     "near": [
+      [
+       77,
+       "hit",
+       null,
+       "vault-marauder-strike",
+       "vault-1/mob0",
+       "player",
+       11
+      ],
+      [
+       93,
+       "action",
+       "start",
+       "aux_frost_sink",
+       "player",
+       null,
+       null
+      ]
+     ],
+     "h": [
+      93,
+      1.45,
+      17,
+      "移井",
+      "vault-1/mob0"
+     ]
+    },
+    {
+     "f": 79,
+     "b": {
+      "f": 78,
+      "t": 1.2666667,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0.0666667,
+      "p": {
+       "x": 176,
+       "y": 445,
+       "hp": 209,
+       "action": null,
+       "stagger": 0.18
+      },
+      "n": 10
+     },
+     "near": [
+      [
+       77,
+       "hit",
+       null,
+       "vault-marauder-strike",
+       "vault-1/mob0",
+       "player",
+       11
+      ],
+      [
+       93,
+       "action",
+       "start",
+       "aux_frost_sink",
+       "player",
+       null,
+       null
+      ]
+     ],
+     "h": [
+      93,
+      1.45,
+      17,
+      "移井",
+      "vault-1/mob0"
+     ]
+    },
+    {
+     "f": 80,
+     "b": {
+      "f": 79,
+      "t": 1.2666667,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0.05,
+      "p": {
+       "x": 176,
+       "y": 445,
+       "hp": 209,
+       "action": null,
+       "stagger": 0.18
+      },
+      "n": 10
+     },
+     "near": [
+      [
+       93,
+       "action",
+       "start",
+       "aux_frost_sink",
+       "player",
+       null,
+       null
+      ]
+     ],
+     "h": [
+      93,
+      1.45,
+      17,
+      "移井",
+      "vault-1/mob0"
+     ]
+    },
+    {
+     "f": 81,
+     "b": {
+      "f": 80,
+      "t": 1.2666667,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0.0333333,
+      "p": {
+       "x": 176,
+       "y": 445,
+       "hp": 209,
+       "action": null,
+       "stagger": 0.18
+      },
+      "n": 10
+     },
+     "near": [
+      [
+       93,
+       "action",
+       "start",
+       "aux_frost_sink",
+       "player",
+       null,
+       null
+      ]
+     ],
+     "h": [
+      93,
+      1.45,
+      17,
+      "移井",
+      "vault-1/mob0"
+     ]
+    },
+    {
+     "f": 82,
+     "b": {
+      "f": 81,
+      "t": 1.2666667,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0.0166667,
+      "p": {
+       "x": 176,
+       "y": 445,
+       "hp": 209,
+       "action": null,
+       "stagger": 0.18
+      },
+      "n": 10
+     },
+     "near": [
+      [
+       93,
+       "action",
+       "start",
+       "aux_frost_sink",
+       "player",
+       null,
+       null
+      ]
+     ],
+     "h": [
+      93,
+      1.45,
+      17,
+      "移井",
+      "vault-1/mob0"
+     ]
+    },
+    {
+     "f": 83,
+     "b": {
+      "f": 82,
+      "t": 1.2666667,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0,
+      "p": {
+       "x": 176,
+       "y": 445,
+       "hp": 209,
+       "action": null,
+       "stagger": 0.18
+      },
+      "n": 10
+     },
+     "near": [
+      [
+       93,
+       "action",
+       "start",
+       "aux_frost_sink",
+       "player",
+       null,
+       null
+      ]
+     ],
+     "h": [
+      93,
+      1.45,
+      17,
+      "移井",
+      "vault-1/mob0"
+     ]
+    }
+   ],
+   "atFrozenKey": [
+    [
+     41,
+     0.6666667,
+     9,
+     "移井",
+     "vault-1/mob0"
+    ]
+   ],
+   "wrongDirection": [],
+   "wrongConfirm": false,
+   "conf": [
+    {
+     "first": {
+      "f": 41,
+      "t": 0.6666667,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": {
+       "id": 9,
+       "name": "移井",
+       "until": 1.8666667
+      },
+      "freeze": 0,
+      "p": {
+       "x": 178.8053333,
+       "y": 445,
+       "hp": 220,
+       "action": "aux_frost_sink",
+       "stagger": 0
+      },
+      "n": 10
+     },
+     "last": {
+      "f": 116,
+      "t": 1.8666667,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": {
+       "id": 9,
+       "name": "移井",
+       "until": 1.8666667
+      },
+      "freeze": 0,
+      "p": {
+       "x": 178.8053333,
+       "y": 445,
+       "hp": 220,
+       "action": null,
+       "stagger": 0
+      },
+      "n": 10
+     },
+     "next": {
+      "f": 117,
+      "t": 1.8833333,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0,
+      "p": {
+       "x": 178.8053333,
+       "y": 445,
+       "hp": 220,
+       "action": null,
+       "stagger": 0
+      },
+      "n": 10
+     },
+     "untilDelta": 1.2,
+     "actualNameMatches": true,
+     "noMismatch": true
+    }
+   ]
+  },
+  {
+   "role": "paladin",
+   "kind": "cross-brand",
+   "target": "paladin_cross",
+   "origin": "3a8b7f3e0c3d749d360c55c0dbea555868076eb052c0173923812b634eba9392",
+   "firstRoomEnemies": 10,
+   "displayed": [
+    [
+     82,
+     130
+    ],
+    [
+     132,
+     142
+    ]
+   ],
+   "bought": [
+    [
+     82,
+     130
+    ],
+    [
+     132,
+     145
+    ]
+   ],
+   "wrongHints": [],
+   "missed": [
+    [
+     143,
+     145
+    ]
+   ],
+   "examples": [
+    {
+     "f": 143,
+     "b": {
+      "f": 142,
+      "t": 2.2666667,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0.0833333,
+      "p": {
+       "x": 251.2001236,
+       "y": 445,
+       "hp": 233,
+       "action": null,
+       "stagger": 0.18
+      },
+      "n": 6
+     },
+     "near": [
+      [
+       142,
+       "hit",
+       null,
+       "vault-hound-strike",
+       "vault-1/reserve0-6",
+       "player",
+       2
+      ],
+      [
+       158,
+       "action",
+       "start",
+       "paladin_cross",
+       "player",
+       null,
+       null
+      ]
+     ],
+     "h": [
+      158,
+      2.45,
+      51,
+      "旗印裁线",
+      "vault-1/mob0"
+     ]
+    },
+    {
+     "f": 144,
+     "b": {
+      "f": 143,
+      "t": 2.2666667,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0.0666667,
+      "p": {
+       "x": 251.2001236,
+       "y": 445,
+       "hp": 233,
+       "action": null,
+       "stagger": 0.18
+      },
+      "n": 6
+     },
+     "near": [
+      [
+       142,
+       "hit",
+       null,
+       "vault-hound-strike",
+       "vault-1/reserve0-6",
+       "player",
+       2
+      ],
+      [
+       158,
+       "action",
+       "start",
+       "paladin_cross",
+       "player",
+       null,
+       null
+      ]
+     ],
+     "h": [
+      158,
+      2.45,
+      51,
+      "旗印裁线",
+      "vault-1/mob0"
+     ]
+    },
+    {
+     "f": 145,
+     "b": {
+      "f": 144,
+      "t": 2.2666667,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0.05,
+      "p": {
+       "x": 251.2001236,
+       "y": 445,
+       "hp": 233,
+       "action": null,
+       "stagger": 0.18
+      },
+      "n": 6
+     },
+     "near": [
+      [
+       158,
+       "action",
+       "start",
+       "paladin_cross",
+       "player",
+       null,
+       null
+      ]
+     ],
+     "h": [
+      158,
+      2.45,
+      51,
+      "旗印裁线",
+      "vault-1/mob0"
+     ]
+    }
+   ],
+   "atFrozenKey": [
+    [
+     91,
+     1.4166667,
+     41,
+     "旗印裁线",
+     "vault-1/mob0"
+    ]
+   ],
+   "wrongDirection": [],
+   "wrongConfirm": false,
+   "conf": [
+    {
+     "first": {
+      "f": 91,
+      "t": 1.4166667,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": {
+       "id": 41,
+       "name": "旗印裁线",
+       "until": 2.6166667
+      },
+      "freeze": 0,
+      "p": {
+       "x": 252.9766026,
+       "y": 445,
+       "hp": 235,
+       "action": "paladin_cross",
+       "stagger": 0
+      },
+      "n": 6
+     },
+     "last": {
+      "f": 166,
+      "t": 2.6166667,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": {
+       "id": 41,
+       "name": "旗印裁线",
+       "until": 2.6166667
+      },
+      "freeze": 0,
+      "p": {
+       "x": 252.8656742,
+       "y": 445,
+       "hp": 235,
+       "action": null,
+       "stagger": 0
+      },
+      "n": 4
+     },
+     "next": {
+      "f": 167,
+      "t": 2.6333333,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0,
+      "p": {
+       "x": 252.8656732,
+       "y": 445,
+       "hp": 235,
+       "action": null,
+       "stagger": 0
+      },
+      "n": 4
+     },
+     "untilDelta": 1.2,
+     "actualNameMatches": true,
+     "noMismatch": true
+    }
+   ]
+  },
+  {
+   "role": "assassin",
+   "kind": "turn-fan",
+   "target": "assassin_fan",
+   "origin": "2c550c3180303f1808f262ba961dc96203c4ab5e7f32c36938aee6d0302604ab",
+   "firstRoomEnemies": 10,
+   "displayed": [
+    [
+     33,
+     114
+    ]
+   ],
+   "bought": [
+    [
+     33,
+     114
+    ]
+   ],
+   "wrongHints": [],
+   "missed": [],
+   "examples": [],
+   "atFrozenKey": [
+    [
+     91,
+     1.4666667,
+     23,
+     "回身飞锋",
+     "vault-1/mob0"
+    ]
+   ],
+   "wrongDirection": [],
+   "wrongConfirm": false,
+   "conf": [
+    {
+     "first": {
+      "f": 91,
+      "t": 1.4666667,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": {
+       "id": 23,
+       "name": "回身飞锋",
+       "until": 2.6666667
+      },
+      "freeze": 0,
+      "p": {
+       "x": 503.032,
+       "y": 448.0311643,
+       "hp": 189,
+       "action": "assassin_fan",
+       "stagger": 0
+      },
+      "n": 10
+     },
+     "last": {
+      "f": 173,
+      "t": 2.6666667,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": {
+       "id": 23,
+       "name": "回身飞锋",
+       "until": 2.6666667
+      },
+      "freeze": 0,
+      "p": {
+       "x": 532.9883755,
+       "y": 448.0311643,
+       "hp": 179,
+       "action": null,
+       "stagger": 0
+      },
+      "n": 10
+     },
+     "next": {
+      "f": 174,
+      "t": 2.6833333,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0,
+      "p": {
+       "x": 532.993821,
+       "y": 448.0311643,
+       "hp": 179,
+       "action": null,
+       "stagger": 0
+      },
+      "n": 10
+     },
+     "untilDelta": 1.2,
+     "actualNameMatches": true,
+     "noMismatch": true
+    }
+   ]
+  },
+  {
+   "role": "guardian",
+   "kind": "counter-disc",
+   "target": "guardian_boomerang",
+   "origin": "5a3416338f038e53ce1ae8e8127c80a7531110775395f3d354d075ee56484967",
+   "firstRoomEnemies": 10,
+   "displayed": [
+    [
+     66,
+     134
+    ]
+   ],
+   "bought": [
+    [
+     66,
+     145
+    ]
+   ],
+   "wrongHints": [],
+   "missed": [
+    [
+     135,
+     145
+    ]
+   ],
+   "examples": [
+    {
+     "f": 135,
+     "b": {
+      "f": 134,
+      "t": 1.85,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0.0833333,
+      "p": {
+       "x": 176,
+       "y": 445,
+       "hp": 272,
+       "action": null,
+       "stagger": 0.18
+      },
+      "n": 10
+     },
+     "near": [
+      [
+       134,
+       "hit",
+       null,
+       "vault-hound-strike",
+       "vault-1/reserve0-1",
+       "player",
+       7
+      ],
+      [
+       150,
+       "action",
+       "start",
+       "guardian_boomerang",
+       "player",
+       null,
+       null
+      ]
+     ],
+     "h": [
+      150,
+      2.0333333,
+      26,
+      "逆击追盾",
+      "vault-1/mob0"
+     ]
+    },
+    {
+     "f": 136,
+     "b": {
+      "f": 135,
+      "t": 1.85,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0.0666667,
+      "p": {
+       "x": 176,
+       "y": 445,
+       "hp": 272,
+       "action": null,
+       "stagger": 0.18
+      },
+      "n": 10
+     },
+     "near": [
+      [
+       134,
+       "hit",
+       null,
+       "vault-hound-strike",
+       "vault-1/reserve0-1",
+       "player",
+       7
+      ],
+      [
+       150,
+       "action",
+       "start",
+       "guardian_boomerang",
+       "player",
+       null,
+       null
+      ]
+     ],
+     "h": [
+      150,
+      2.0333333,
+      26,
+      "逆击追盾",
+      "vault-1/mob0"
+     ]
+    },
+    {
+     "f": 137,
+     "b": {
+      "f": 136,
+      "t": 1.85,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0.05,
+      "p": {
+       "x": 176,
+       "y": 445,
+       "hp": 272,
+       "action": null,
+       "stagger": 0.18
+      },
+      "n": 10
+     },
+     "near": [
+      [
+       150,
+       "action",
+       "start",
+       "guardian_boomerang",
+       "player",
+       null,
+       null
+      ]
+     ],
+     "h": [
+      150,
+      2.0333333,
+      26,
+      "逆击追盾",
+      "vault-1/mob0"
+     ]
+    },
+    {
+     "f": 138,
+     "b": {
+      "f": 137,
+      "t": 1.85,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0.0333333,
+      "p": {
+       "x": 176,
+       "y": 445,
+       "hp": 272,
+       "action": null,
+       "stagger": 0.18
+      },
+      "n": 10
+     },
+     "near": [
+      [
+       150,
+       "action",
+       "start",
+       "guardian_boomerang",
+       "player",
+       null,
+       null
+      ]
+     ],
+     "h": [
+      150,
+      2.0333333,
+      26,
+      "逆击追盾",
+      "vault-1/mob0"
+     ]
+    },
+    {
+     "f": 139,
+     "b": {
+      "f": 138,
+      "t": 1.85,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0.0166667,
+      "p": {
+       "x": 176,
+       "y": 445,
+       "hp": 272,
+       "action": null,
+       "stagger": 0.18
+      },
+      "n": 10
+     },
+     "near": [
+      [
+       150,
+       "action",
+       "start",
+       "guardian_boomerang",
+       "player",
+       null,
+       null
+      ]
+     ],
+     "h": [
+      150,
+      2.0333333,
+      26,
+      "逆击追盾",
+      "vault-1/mob0"
+     ]
+    },
+    {
+     "f": 140,
+     "b": {
+      "f": 139,
+      "t": 1.85,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0,
+      "p": {
+       "x": 176,
+       "y": 445,
+       "hp": 272,
+       "action": null,
+       "stagger": 0.18
+      },
+      "n": 10
+     },
+     "near": [
+      [
+       150,
+       "action",
+       "start",
+       "guardian_boomerang",
+       "player",
+       null,
+       null
+      ]
+     ],
+     "h": [
+      150,
+      2.0333333,
+      26,
+      "逆击追盾",
+      "vault-1/mob0"
+     ]
+    }
+   ],
+   "atFrozenKey": [
+    [
+     113,
+     1.5,
+     16,
+     "逆击追盾",
+     "vault-1/mob0"
+    ]
+   ],
+   "wrongDirection": [],
+   "wrongConfirm": false,
+   "conf": [
+    {
+     "first": {
+      "f": 113,
+      "t": 1.5,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": {
+       "id": 16,
+       "name": "逆击追盾",
+       "until": 2.7
+      },
+      "freeze": 0,
+      "p": {
+       "x": 177.44913,
+       "y": 445,
+       "hp": 279,
+       "action": "guardian_boomerang",
+       "stagger": 0
+      },
+      "n": 10
+     },
+     "last": {
+      "f": 200,
+      "t": 2.7,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": {
+       "id": 16,
+       "name": "逆击追盾",
+       "until": 2.7
+      },
+      "freeze": 0,
+      "p": {
+       "x": 137.6085781,
+       "y": 445,
+       "hp": 263,
+       "action": null,
+       "stagger": 0.2
+      },
+      "n": 7
+     },
+     "next": {
+      "f": 201,
+      "t": 2.7166667,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0,
+      "p": {
+       "x": 135.0983633,
+       "y": 445,
+       "hp": 263,
+       "action": null,
+       "stagger": 0.1833333
+      },
+      "n": 7
+     },
+     "untilDelta": 1.2,
+     "actualNameMatches": true,
+     "noMismatch": true
+    }
+   ]
+  },
+  {
+   "role": "priest",
+   "kind": "chain-anvil",
+   "target": "priest_quake",
+   "origin": "42273fe77d61346d8405ed8cca83280a45804c10a59268c9491099b88ac2c55a",
+   "firstRoomEnemies": 10,
+   "displayed": [
+    [
+     35,
+     103
+    ]
+   ],
+   "bought": [
+    [
+     35,
+     103
+    ]
+   ],
+   "wrongHints": [],
+   "missed": [],
+   "examples": [],
+   "atFrozenKey": [
+    [
+     44,
+     0.7166667,
+     12,
+     "落链钉砧",
+     "vault-1/mob0"
+    ]
+   ],
+   "wrongDirection": [],
+   "wrongConfirm": false,
+   "conf": [
+    {
+     "first": {
+      "f": 44,
+      "t": 0.7166667,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": {
+       "id": 12,
+       "name": "落链钉砧",
+       "until": 1.9166667
+      },
+      "freeze": 0,
+      "p": {
+       "x": 177.5157567,
+       "y": 445,
+       "hp": 262,
+       "action": "priest_quake",
+       "stagger": 0
+      },
+      "n": 10
+     },
+     "last": {
+      "f": 130,
+      "t": 1.9166667,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": {
+       "id": 12,
+       "name": "落链钉砧",
+       "until": 1.9166667
+      },
+      "freeze": 0,
+      "p": {
+       "x": 180.7479454,
+       "y": 445,
+       "hp": 253,
+       "action": null,
+       "stagger": 0
+      },
+      "n": 9
+     },
+     "next": {
+      "f": 131,
+      "t": 1.9333333,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0,
+      "p": {
+       "x": 180.0862599,
+       "y": 445,
+       "hp": 253,
+       "action": null,
+       "stagger": 0
+      },
+      "n": 9
+     },
+     "untilDelta": 1.2,
+     "actualNameMatches": true,
+     "noMismatch": true
+    }
+   ]
+  },
+  {
+   "role": "elementalist",
+   "kind": "frost-arc",
+   "target": "elementalist_blink",
+   "origin": "0a6a4e5e8bd6d6f57d75c9c1092ad45bac36700622837597160920aacf560a81",
+   "firstRoomEnemies": 10,
+   "displayed": [
+    [
+     36,
+     113
+    ],
+    [
+     130,
+     133
+    ]
+   ],
+   "bought": [
+    [
+     36,
+     133
+    ]
+   ],
+   "wrongHints": [],
+   "missed": [
+    [
+     114,
+     129
+    ]
+   ],
+   "examples": [
+    {
+     "f": 114,
+     "b": {
+      "f": 113,
+      "t": 1.85,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0.0833333,
+      "p": {
+       "x": 176,
+       "y": 445,
+       "hp": 193,
+       "action": null,
+       "stagger": 0.18
+      },
+      "n": 10
+     },
+     "near": [
+      [
+       113,
+       "hit",
+       null,
+       "vault-hound-strike",
+       "vault-1/reserve0-1",
+       "player",
+       9
+      ],
+      [
+       129,
+       "action",
+       "start",
+       "elementalist_blink",
+       "player",
+       null,
+       null
+      ]
+     ],
+     "h": [
+      129,
+      2.0333333,
+      26,
+      "沿霜迁步",
+      "vault-1/mob0"
+     ]
+    },
+    {
+     "f": 115,
+     "b": {
+      "f": 114,
+      "t": 1.85,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0.0666667,
+      "p": {
+       "x": 176,
+       "y": 445,
+       "hp": 193,
+       "action": null,
+       "stagger": 0.18
+      },
+      "n": 10
+     },
+     "near": [
+      [
+       113,
+       "hit",
+       null,
+       "vault-hound-strike",
+       "vault-1/reserve0-1",
+       "player",
+       9
+      ],
+      [
+       129,
+       "action",
+       "start",
+       "elementalist_blink",
+       "player",
+       null,
+       null
+      ]
+     ],
+     "h": [
+      129,
+      2.0333333,
+      26,
+      "沿霜迁步",
+      "vault-1/mob0"
+     ]
+    },
+    {
+     "f": 116,
+     "b": {
+      "f": 115,
+      "t": 1.85,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0.05,
+      "p": {
+       "x": 176,
+       "y": 445,
+       "hp": 193,
+       "action": null,
+       "stagger": 0.18
+      },
+      "n": 10
+     },
+     "near": [
+      [
+       129,
+       "action",
+       "start",
+       "elementalist_blink",
+       "player",
+       null,
+       null
+      ]
+     ],
+     "h": [
+      129,
+      2.0333333,
+      26,
+      "沿霜迁步",
+      "vault-1/mob0"
+     ]
+    },
+    {
+     "f": 117,
+     "b": {
+      "f": 116,
+      "t": 1.85,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0.0333333,
+      "p": {
+       "x": 176,
+       "y": 445,
+       "hp": 193,
+       "action": null,
+       "stagger": 0.18
+      },
+      "n": 10
+     },
+     "near": [
+      [
+       129,
+       "action",
+       "start",
+       "elementalist_blink",
+       "player",
+       null,
+       null
+      ]
+     ],
+     "h": [
+      129,
+      2.0333333,
+      26,
+      "沿霜迁步",
+      "vault-1/mob0"
+     ]
+    },
+    {
+     "f": 118,
+     "b": {
+      "f": 117,
+      "t": 1.85,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0.0166667,
+      "p": {
+       "x": 176,
+       "y": 445,
+       "hp": 193,
+       "action": null,
+       "stagger": 0.18
+      },
+      "n": 10
+     },
+     "near": [
+      [
+       129,
+       "action",
+       "start",
+       "elementalist_blink",
+       "player",
+       null,
+       null
+      ]
+     ],
+     "h": [
+      129,
+      2.0333333,
+      26,
+      "沿霜迁步",
+      "vault-1/mob0"
+     ]
+    },
+    {
+     "f": 119,
+     "b": {
+      "f": 118,
+      "t": 1.85,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0,
+      "p": {
+       "x": 176,
+       "y": 445,
+       "hp": 193,
+       "action": null,
+       "stagger": 0.18
+      },
+      "n": 10
+     },
+     "near": [
+      [
+       129,
+       "action",
+       "start",
+       "elementalist_blink",
+       "player",
+       null,
+       null
+      ]
+     ],
+     "h": [
+      129,
+      2.0333333,
+      26,
+      "沿霜迁步",
+      "vault-1/mob0"
+     ]
+    }
+   ],
+   "atFrozenKey": [
+    [
+     45,
+     0.7333333,
+     12,
+     "沿霜迁步",
+     "vault-1/mob0"
+    ]
+   ],
+   "wrongDirection": [],
+   "wrongConfirm": false,
+   "conf": [
+    {
+     "first": {
+      "f": 45,
+      "t": 0.7333333,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": {
+       "id": 12,
+       "name": "沿霜迁步",
+       "until": 1.9333333
+      },
+      "freeze": 0,
+      "p": {
+       "x": 178.8894933,
+       "y": 445,
+       "hp": 202,
+       "action": "elementalist_blink",
+       "stagger": 0
+      },
+      "n": 10
+     },
+     "last": {
+      "f": 125,
+      "t": 1.9333333,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": {
+       "id": 12,
+       "name": "沿霜迁步",
+       "until": 1.9333333
+      },
+      "freeze": 0,
+      "p": {
+       "x": 246.2453448,
+       "y": 445.3577923,
+       "hp": 193,
+       "action": null,
+       "stagger": 0.0466667
+      },
+      "n": 9
+     },
+     "next": {
+      "f": 126,
+      "t": 1.95,
+      "id": false,
+      "ms": null,
+      "dir": null,
+      "confirm": null,
+      "freeze": 0,
+      "p": {
+       "x": 244.9565575,
+       "y": 445.3577923,
+       "hp": 193,
+       "action": null,
+       "stagger": 0.03
+      },
+      "n": 9
+     },
+     "untilDelta": 1.2,
+     "actualNameMatches": true,
+     "noMismatch": true
+    }
+   ]
+  }
+ ]
+}

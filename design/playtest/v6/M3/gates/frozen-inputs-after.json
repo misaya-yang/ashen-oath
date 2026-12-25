@@ -1,0 +1,23 @@
+{
+  "baseCommit": "dc3b4f65a6da9ece4a3ef65d3d5b26f71686447f",
+  "inputs": [
+    "src",
+    "tests",
+    "assets",
+    "tools",
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "index.html",
+    "animation-preview.html",
+    "design/playtest/v6/M3/*-earned.json",
+    "design/playtest/v6/M3/baseline-prep.json",
+    "design/playtest/v6/M3/candidate-frames-frostking.json",
+    "design/playtest/v6/M3/candidate-frames-marshal4.json"
+  ],
+  "sourceAndTestFileCount": 1812,
+  "frozenSourceAndTestSHA256": "da3848c0b8ee46e712872c64152f108f228f30f3f6e320152a3e0c068526fc5b",
+  "algorithm": "Sorted git ls-files -co --exclude-standard over inputs; SHA-256 of concatenated UTF-8 path, NUL, and raw 32-byte SHA-256 of each file."
+}

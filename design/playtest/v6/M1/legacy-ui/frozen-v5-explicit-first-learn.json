@@ -1,0 +1,324 @@
+[
+  {
+    "source": "b117679cfc921a95d14c76b5f59e26e5dddede283111b47bbc52cc45dbc53f95",
+    "hero": "swordsman",
+    "late": [
+      {
+        "skill": "ember_hook",
+        "r": {
+          "entry": [
+            412.6999999999996,
+            445,
+            292,
+            [
+              [
+                "path/mob0",
+                565.0600532689695,
+                443.3932433197497,
+                100
+              ],
+              [
+                "path/mob1",
+                615.6646894513544,
+                497.58262521897854,
+                78
+              ]
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              "KeyD",
+              true
+            ],
+            [
+              54,
+              "KeyD",
+              false
+            ],
+            [
+              100,
+              "KeyP",
+              true
+            ],
+            [
+              100,
+              "KeyP",
+              false
+            ],
+            [
+              116,
+              "KeyI",
+              true
+            ],
+            [
+              116,
+              "KeyI",
+              false
+            ]
+          ],
+          "cost": 15,
+          "paid": [
+            [
+              100,
+              "ember_hook"
+            ],
+            [
+              116,
+              "sky_break"
+            ]
+          ],
+          "hits": [
+            [
+              "ember_hook",
+              "path/mob0",
+              46
+            ],
+            [
+              "sky_break",
+              "path/mob0",
+              54
+            ],
+            [
+              "sky_break",
+              "path/mob1",
+              71
+            ]
+          ],
+          "hurts": [],
+          "ward": [],
+          "links": [
+            [
+              "ember_hook",
+              null,
+              "mark"
+            ],
+            [
+              "ember_hook",
+              null,
+              "pulse"
+            ]
+          ]
+        }
+      },
+      {
+        "skill": "ember_lance",
+        "r": {
+          "entry": [
+            412.6999999999996,
+            445,
+            292,
+            [
+              [
+                "path/mob0",
+                565.0600532689695,
+                443.3932433197497,
+                100
+              ],
+              [
+                "path/mob1",
+                615.6646894513544,
+                497.58262521897854,
+                78
+              ]
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              "KeyD",
+              true
+            ],
+            [
+              54,
+              "KeyD",
+              false
+            ],
+            [
+              100,
+              "KeyP",
+              true
+            ],
+            [
+              100,
+              "KeyP",
+              false
+            ],
+            [
+              116,
+              "KeyI",
+              true
+            ],
+            [
+              116,
+              "KeyI",
+              false
+            ]
+          ],
+          "cost": 18,
+          "paid": [
+            [
+              100,
+              "ember_lance"
+            ],
+            [
+              116,
+              "sky_break"
+            ]
+          ],
+          "hits": [
+            [
+              "ember_lance",
+              "path/mob0",
+              85
+            ],
+            [
+              "sky_break",
+              "path/mob0",
+              15
+            ]
+          ],
+          "hurts": [
+            [
+              "thornhound-0",
+              18
+            ]
+          ],
+          "ward": [],
+          "links": []
+        }
+      }
+    ]
+  },
+  {
+    "source": "d5473ace330851ae019f614c38e395e8a6c536cffd914a27d3d31785493919c2",
+    "hero": "mage",
+    "late": [
+      {
+        "skill": "ice_mirror",
+        "r": {
+          "entry": [
+            438.99999999999955,
+            445,
+            292,
+            [
+              [
+                "path/mob0",
+                603.6007234722118,
+                426.9504921705409,
+                100
+              ],
+              [
+                "path/mob1",
+                654.7394160057115,
+                470.2714663279488,
+                78
+              ]
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              "KeyD",
+              true
+            ],
+            [
+              60,
+              "KeyD",
+              false
+            ],
+            [
+              90,
+              "KeyP",
+              true
+            ],
+            [
+              90,
+              "KeyP",
+              false
+            ]
+          ],
+          "cost": 16,
+          "paid": [
+            [
+              90,
+              "ice_mirror"
+            ]
+          ],
+          "hits": [],
+          "hurts": [],
+          "ward": [
+            [
+              "ward",
+              "path/mob1",
+              18.48
+            ]
+          ],
+          "links": []
+        }
+      },
+      {
+        "skill": "storm_lance",
+        "r": {
+          "entry": [
+            438.99999999999955,
+            445,
+            292,
+            [
+              [
+                "path/mob0",
+                603.6007234722118,
+                426.9504921705409,
+                100
+              ],
+              [
+                "path/mob1",
+                654.7394160057115,
+                470.2714663279488,
+                78
+              ]
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              "KeyD",
+              true
+            ],
+            [
+              60,
+              "KeyD",
+              false
+            ],
+            [
+              90,
+              "KeyP",
+              true
+            ],
+            [
+              90,
+              "KeyP",
+              false
+            ]
+          ],
+          "cost": 15,
+          "paid": [
+            [
+              90,
+              "storm_lance"
+            ]
+          ],
+          "hits": [],
+          "hurts": [
+            [
+              "thornhound-0",
+              18
+            ]
+          ],
+          "ward": [],
+          "links": []
+        }
+      }
+    ]
+  }
+]

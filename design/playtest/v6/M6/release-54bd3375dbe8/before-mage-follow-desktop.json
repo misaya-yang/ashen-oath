@@ -1,0 +1,4181 @@
+{
+ "slug": "before-mage-follow-desktop",
+ "variant": "before",
+ "role": "mage",
+ "mode": "follow",
+ "viewport": "desktop",
+ "expected": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+ "origin": "http://127.0.0.1:8100",
+ "fixture": "from-town/mage.json",
+ "fixtureSHA": "5b90e776ffd870ca21dd3fdeca0873b63f86f6a199d074552d3b15578aa7e844",
+ "initialSave": {
+  "level": 1,
+  "route": "dungeon",
+  "job": "mage",
+  "rawSHA": "5b90e776ffd870ca21dd3fdeca0873b63f86f6a199d074552d3b15578aa7e844"
+ },
+ "scene": "Dungeon",
+ "images": [
+  {
+   "name": "opportunity",
+   "file": "before-mage-follow-desktop--opportunity.png",
+   "sha256": "129ff9a397099caa8690304758ecae5c372ee4c99741f2889b538d75c47d0a86",
+   "sample": {
+    "f": 38,
+    "t": 0.6000000000000002,
+    "p": {
+     "x": 176,
+     "y": 445,
+     "z": 0,
+     "dir": 1,
+     "act": {
+      "id": "mage_spark",
+      "t": 0.18333333333333332,
+      "phase": "recovery"
+     },
+     "hp": 220,
+     "mp": 100,
+     "st": 110,
+     "cd": {
+      "focus-mage_spark": 0.20333333333333337
+     },
+     "pose": "cast"
+    },
+    "active": [],
+    "remain": null,
+    "dir": null,
+    "receipt": null,
+    "dom": {
+     "btn": [],
+     "hull": []
+    },
+    "view": [
+     1280,
+     720,
+     1280
+    ],
+    "canvas": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "touchHandle": null,
+    "allSkillBounds": [
+     [
+      "mage_free",
+      [
+       379.34,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "cinder_bolt",
+      [
+       447.34,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "rime_bolt",
+      [
+       515.34,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "spark_chain",
+      [
+       583.34,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "rime_step",
+      [
+       651.34,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "aux_dawn_well",
+      [
+       723.34,
+       630.5,
+       58,
+       58
+      ]
+     ],
+     [
+      "aux_brazier_fan",
+      [
+       798.34,
+       633,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "aux_frost_shell",
+      [
+       846.45,
+       633,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "aux_frost_sink",
+      [
+       894.55,
+       633,
+       54,
+       54
+      ]
+     ],
+     [
+      "mage_signature",
+      [
+       954.55,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ]
+    ],
+    "cluster": [],
+    "foot": null,
+    "enemies": 10
+   }
+  },
+  {
+   "name": "after-follow",
+   "file": "before-mage-follow-desktop--after-follow.png",
+   "sha256": "e8f07d967d7bb0ca9fa904c6ff0fbba33e5c4e690a9f216ad9a27a3e969246b3",
+   "sample": {
+    "f": 46,
+    "t": 0.733333333333334,
+    "p": {
+     "x": 178.80533333333332,
+     "y": 445,
+     "z": 0,
+     "dir": 1,
+     "act": {
+      "id": "aux_frost_sink",
+      "t": 0.06666666666666667,
+      "phase": "startup"
+     },
+     "hp": 220,
+     "mp": 84,
+     "st": 110,
+     "cd": {
+      "focus-mage_spark": 0.07000000000000006,
+      "breath": 0.5833333333333331,
+      "aux_frost_sink": 6.433333333333334
+     },
+     "pose": "cast"
+    },
+    "active": [],
+    "remain": null,
+    "dir": null,
+    "receipt": null,
+    "dom": {
+     "btn": [],
+     "hull": []
+    },
+    "view": [
+     1280,
+     720,
+     1280
+    ],
+    "canvas": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "touchHandle": null,
+    "allSkillBounds": [
+     [
+      "mage_free",
+      [
+       379.34,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "cinder_bolt",
+      [
+       447.34,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "rime_bolt",
+      [
+       515.34,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "spark_chain",
+      [
+       583.34,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "rime_step",
+      [
+       651.34,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "aux_dawn_well",
+      [
+       723.34,
+       630.5,
+       58,
+       58
+      ]
+     ],
+     [
+      "aux_brazier_fan",
+      [
+       798.34,
+       633,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "aux_frost_shell",
+      [
+       846.45,
+       633,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "aux_frost_sink",
+      [
+       894.55,
+       633,
+       54,
+       54
+      ]
+     ],
+     [
+      "mage_signature",
+      [
+       954.55,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ]
+    ],
+    "cluster": [],
+    "foot": null,
+    "enemies": 10
+   }
+  },
+  {
+   "name": "skill-book",
+   "file": "before-mage-follow-desktop--skill-book.png",
+   "sha256": "a79f95b2adbad5d726fd61f83539c982dbe5f51e7a4dc6b4b3aed41987502ee2",
+   "sample": {
+    "opened": true,
+    "role": "mage",
+    "panels": [
+     {
+      "id": 1,
+      "kind": "skills"
+     }
+    ],
+    "dimensions": [
+     1280,
+     720,
+     1280
+    ],
+    "bounds": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "documentHeight": 720,
+    "actorRole": "mage",
+    "headings": [
+     [
+      "技能传承",
+      [
+       40,
+       18.5,
+       172,
+       39
+      ]
+     ],
+     [
+      "星契法师",
+      [
+       42,
+       431.75,
+       398.8,
+       55.45
+      ]
+     ],
+     [
+      "快捷招式　·　习得 4 / 50",
+      [
+       42,
+       544,
+       398.8,
+       23
+      ]
+     ],
+     [
+      "星轨三重奏",
+      [
+       888.59,
+       264,
+       353.39,
+       37.75
+      ]
+     ]
+    ],
+    "controls": [
+     {
+      "t": "×",
+      "id": null,
+      "class": "icon-button",
+      "data": {},
+      "aria": "关闭面板",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1194,
+       15,
+       46,
+       46
+      ]
+     },
+     {
+      "t": "研习",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       486.39,
+       17,
+       36,
+       42
+      ]
+     },
+     {
+      "t": "连契与配装",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       548.39,
+       17.5,
+       90,
+       41
+      ]
+     },
+     {
+      "t": "U",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": "U 槽 · 灯芯火",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       42,
+       581,
+       48,
+       48
+      ]
+     },
+     {
+      "t": "I",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": "I 槽 · 凝霜针",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       106,
+       581,
+       48,
+       48
+      ]
+     },
+     {
+      "t": "O",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": "O 槽 · 叩星电",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       170,
+       581,
+       48,
+       48
+      ]
+     },
+     {
+      "t": "P",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": "P 槽 · 折镜步",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       234,
+       581,
+       48,
+       48
+      ]
+     },
+     {
+      "t": "G",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": "G 槽 · 晨星涌泉",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       298,
+       581,
+       48,
+       48
+      ]
+     },
+     {
+      "t": "全部",
+      "id": null,
+      "class": "selected",
+      "data": {},
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       476.8,
+       80,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "常驻",
+      "id": null,
+      "class": "",
+      "data": {
+       "quickPage": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       517.8,
+       80,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "小招 15",
+      "id": null,
+      "class": "",
+      "data": {
+       "lessons": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       558.8,
+       80,
+       46,
+       34
+      ]
+     },
+     {
+      "t": "本体进阶",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       617.8,
+       80,
+       56,
+       34
+      ]
+     },
+     {
+      "t": "觉醒",
+      "id": null,
+      "class": "",
+      "data": {
+       "awakenings": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       686.8,
+       80,
+       40.02,
+       34
+      ]
+     },
+     {
+      "t": "炎术",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       739.81,
+       80,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "霜术",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       780.81,
+       80,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "雷术",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       114,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "被动",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       517.8,
+       114,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "已习得",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       558.8,
+       114,
+       42,
+       34
+      ]
+     },
+     {
+      "t": "可领悟",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       613.8,
+       114,
+       42,
+       34
+      ]
+     },
+     {
+      "t": "炎术 · 点燃灯芯火◆",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "cinder_bolt"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       163,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "霜术 · 减速贯穿凝霜针◆",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "rime_bolt"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       228,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "雷术 · 邻敌传导叩星电◆",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "spark_chain"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       293,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "霜术 · 脱身换位折镜步◆",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "rime_step"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       358,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "炎术 · 近身扇面开炉扇Lv.2",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "kiln_fan"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       423,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "霜术 · 护盾霜镜衣Lv.2",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "ice_mirror"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       488,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "雷术 · 高速破线鸣雷梭Lv.3",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "storm_lance"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       553,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "炎术 · 慢弹爆裂走火珠Lv.3",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "ember_orb"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       618,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "霜术 · 扇面迟滞碎镜扇Lv.4",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "glacier_fan"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       683,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "雷术 · 电球溅射双极星Lv.4",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "arc_gate"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       748,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "炎术 · 定点浮空引炉柱Lv.5",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "hearth_pillar"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       813,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "雷术 · 近身解围惊雷环Lv.5",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "thunder_ring"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       878,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "霜术 · 聚敌控场寒井Lv.6",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "winter_well"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       943,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "炎术 · 持续封路燎原印Lv.7",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "ash_carpet"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1008,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "雷术 · 长距换位追电步Lv.7",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "storm_step"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1073,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "霜术 · 迟发冰棱冻潮棱Lv.8",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "ice_spire"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1138,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "炎术 · 近身焚烧赤莲开Lv.9",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "furnace_bloom"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1203,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "雷术 · 落雷破势引霆桩Lv.9",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "sky_pin"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1268,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "霜术 · 冰爆减速浮冰灯Lv.10",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "glass_orbit"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1333,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "炎术 · 长距灼射日隙Lv.11",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "sun_needle"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1398,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "雷术 · 雷束贯列星轨贯Lv.12",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "meridian"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1463,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "霜术 · 大范围留场长夜雪庭Lv.13",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "stillwinter"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1528,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "雷术 · 群体连锁九霄惊蛰Lv.15",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "ninefold_sky"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1593,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "炎术 · 迟发爆破焚星落Lv.16",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "falling_sun"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1658,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "霜术 · 被动藏泉Lv.2",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "deep_well"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1723,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "雷术 · 被动叩脉Lv.3",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "lucid_rune"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1788,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "炎术 · 被动余烬心法Lv.5",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "ember_memory"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1853,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "霜术 · 被动镜胎Lv.7",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "hoarfrost_ward"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1918,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "雷术 · 被动隙行Lv.10",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "slipstream"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1983,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "炎术 · 被动急咏Lv.12",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "storm_cadence"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2048,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "本体进阶 · 本体星轨三重奏可领悟",
+      "id": null,
+      "class": "skill-card selected ",
+      "data": {
+       "skill": "mage_adv_1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2113,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "本体进阶 · 本体雷翼滑翔冲Lv.4",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "mage_adv_2"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2178,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "本体进阶 · 本体极星凝束炮Lv.8",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "mage_adv_3"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2243,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "本体进阶 · 本体重力星枷Lv.14",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "mage_adv_4"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2308,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "真誓二觉 · 本体坍缩·星轨终演Lv.20",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "mage_ult2"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2373,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "镜渡 · 位移潮痕可领悟",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "mage_lesson_1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2438,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "镜渡 · 范围翻浪Lv.3",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "mage_lesson_2"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2503,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "镜渡 · 散射月沟Lv.7",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "mage_lesson_3"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2568,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "镜渡 · 连突渡星回廊Lv.14",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "mage_lesson_4"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2633,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "镜渡 · 蓄力照夜Lv.25",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "mage_lesson_5"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2698,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "牵辰 · 聚怪引星丝可领悟",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "mage_lesson_6"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2763,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "牵辰 · 落击落子Lv.4",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "mage_lesson_7"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2828,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "牵辰 · 远袭回弦星Lv.8",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "mage_lesson_8"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2893,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "牵辰 · 擒拿失轨Lv.16",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "mage_lesson_9"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2958,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "牵辰 · 远袭双曜巡游Lv.25",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "mage_lesson_10"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       3023,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "测夜 · 远袭落针可领悟",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "mage_lesson_11"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       3088,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "测夜 · 贯穿截星带Lv.4",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "mage_lesson_12"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       3153,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "测夜 · 远袭悬日Lv.9",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "mage_lesson_13"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       3218,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "测夜 · 范围封航Lv.17",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "mage_lesson_14"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       3283,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "测夜 · 贯穿昼线三刻Lv.25",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "mage_lesson_15"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       3348,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "领悟（暂不装槽） · 1 悟点",
+      "id": null,
+      "class": "primary learn-button",
+      "data": {
+       "learn": "mage_adv_1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       888.59,
+       489.75,
+       353.39,
+       44
+      ]
+     },
+     {
+      "t": "↑ 回到研习",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1107.84,
+       746,
+       95.36,
+       42
+      ]
+     },
+     {
+      "t": "寒井脱手寒渊扩大井口并增强牵引。冷却 -7%、暴击 +4%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       76.8,
+       943.59,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "叩星电过载雷链可跨远敌跳七道。技战术伤害 +14%、暴伤 +12%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       460.92,
+       943.59,
+       358.14,
+       66.5
+      ]
+     },
+     {
+      "t": "星轨三重奏三色辉光三弹均可穿三敌。破势 +16%、移速 +5%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       845.06,
+       943.59,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "极星凝束炮凝核星炮蓄力可移步。暴伤 +24%、冷却 -5%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       76.8,
+       1014.09,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "重力星枷深井重力远距牵锁并扩大震波。破势 +22%、伤害 +10%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       460.92,
+       1014.09,
+       358.14,
+       66.5
+      ]
+     },
+     {
+      "t": "雷翼滑翔冲迅雷双翼可转向连冲三次。移速 +8%、冷却 -6%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       845.06,
+       1014.09,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "保存",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildSave": "0"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       131.17,
+       1123.59,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "套用",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildLoad": "0"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       183.17,
+       1123.59,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "保存",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildSave": "1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       307.03,
+       1123.59,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "套用",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildLoad": "1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       359.03,
+       1123.59,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "保存",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildSave": "2"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       482.88,
+       1123.59,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "套用",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildLoad": "2"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       534.88,
+       1123.59,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "重修传承",
+      "id": null,
+      "class": "",
+      "data": {
+       "bookReset": "review"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1135.2,
+       1255.59,
+       68,
+       31
+      ]
+     }
+    ],
+    "slots": [
+     "cinder_bolt",
+     "rime_bolt",
+     "spark_chain",
+     "rime_step",
+     null
+    ],
+    "workbench": 0,
+    "structure": {
+     "primary": [],
+     "secondary": [],
+     "awaken": [],
+     "trait": [],
+     "loop": [],
+     "schools": [],
+     "tier": []
+    },
+    "rows": [],
+    "text": "技能传承\n×\n研习\n连契与配装\n悟点 2\n誓阶 1　 /　泠砂\n星契法师\n\n「师父教我算潮汐，没教我替人改星图。」\n\n快捷招式　·　习得 4 / 50\nU\nI\nO\nP\nG\n副栏\n1\n烛火扇\n2\n薄霜护幕\n3\n凝霜涡\n全部\n常驻\n小招 15\n本体进阶\n觉醒\n炎术\n霜术\n雷术\n被动\n已习得\n可领悟\n炎术 · 点燃\n灯芯火\n◆\n霜术 · 减速贯穿\n凝霜针\n◆\n雷术 · 邻敌传导\n叩星电\n◆\n霜术 · 脱身换位\n折镜步\n◆\n炎术 · 近身扇面\n开炉扇\nLv.2\n霜术 · 护盾\n霜镜衣\nLv.2\n雷术 · 高速破线\n鸣雷梭\nLv.3\n炎术 · 慢弹爆裂\n走火珠\nLv.3\n霜术 · 扇面迟滞\n碎镜扇\nLv.4\n雷术 · 电球溅射\n双极星\nLv.4\n炎术 · 定点浮空\n引炉柱\nLv.5\n雷术 · 近身解围\n惊雷环\nLv.5\n霜术 · 聚敌控场\n寒井\nLv.6\n炎术 · 持续封路\n燎原印\nLv.7\n雷术 · 长距换位\n追电步\nLv.7\n霜术 · 迟发冰棱\n冻潮棱\nLv.8\n炎术 · 近身焚烧\n赤莲开\nLv.9\n雷术 · 落雷破势\n引霆桩\nLv.9\n霜术 · 冰爆减速\n浮冰灯\nLv.10\n炎术 · 长距灼射\n日隙\nLv.11\n雷术 · 雷束贯列\n星轨贯\nLv.12\n霜术 · 大范围留场\n长夜雪庭\nLv.13\n雷术 · 群体连锁\n九霄惊蛰\nLv.15\n炎术 · 迟发爆破\n焚星落\nLv.16\n霜术 · 被动\n藏泉\nLv.2\n雷术 · 被动\n叩脉\nLv.3\n炎术 · 被动\n余烬心法\nLv.5\n霜术 · 被动\n镜胎\nLv.7\n雷术 · 被动\n隙行\nLv.10\n炎术 · 被动\n急咏\nLv.12\n本体进阶 · 本体\n星轨三重奏\n可领悟\n本体进阶 · 本体\n雷翼滑翔冲\nLv.4\n本体进阶 · 本体\n极星凝束炮\nLv.8\n本体进阶 · 本体\n重力星枷\nLv.14\n真誓二觉 · 本体\n坍缩·星轨终演\nLv.20\n镜渡 · 位移\n潮痕\n可领悟\n镜渡 · 范围\n翻浪\nLv.3\n镜渡 · 散射\n月沟\nLv.7\n镜渡 · 连突\n渡星回廊\nLv.14\n镜渡 · 蓄力\n照夜\nLv.25\n牵辰 · 聚怪\n引星丝\n可领悟\n牵辰 · 落击\n落子\nLv.4\n牵辰 · 远袭\n回弦星\nLv.8\n牵辰 · 擒拿\n失轨\nLv.16\n牵辰 · 远袭\n双曜巡游\nLv.25\n测夜 · 远袭\n落针\n可领悟\n测夜 · 贯穿\n截星带\nLv.4\n测夜 · 远袭\n悬日\nLv.9\n测夜 · 范围\n封航\nLv.17\n测夜 · 贯穿\n昼线三刻\nLv.25\n本体进阶 · 主动招式\n星轨三重奏\n0 / 5 阶\n\n火星锁敌，霜星织环，雷星贯穿前排。三枚追星命中同一目标时，星环坍缩，将周围杂兵拢到他身边。\n\n基础星辉\n14\n初阶冷却\n6.0 秒\n倍率 / 破势\n205% / 54\n解锁誓阶\n1\n领悟（暂不装槽） · 1 悟点\n星契法师　 /　泠砂\n↑ 回到研习\n\n誓阶 1 · 到 3 级可为两招编排连契，不消耗悟点。\n\n炉心印记\n已装配 0 / 0 · 誓阶 12 / 20 / 30 解锁\n寒井\n脱手寒渊\n扩大井口并增强牵引。冷却 -7%、暴击 +4%。\n叩星电\n过载雷链\n可跨远敌跳七道。技战术伤害 +14%、暴伤 +12%。\n星轨三重奏\n三色辉光\n三弹均可穿三敌。破势 +16%、移速 +5%。\n极星凝束炮\n凝核星炮\n蓄力可移步。暴伤 +24%、冷却 -5%。\n重力星枷\n深井重力\n远距牵锁并扩大震波。破势 +22%、伤害 +10%。\n雷翼滑翔冲\n迅雷双翼\n可转向连冲三次。移速 +8%、冷却 -6%。\n配装 1\n保存\n套用\n配装 2\n保存\n套用\n配装 3\n保存\n套用\n霜雷连携：I凝霜针 → O叩星电。先用冰针命中，再趁霜标还在接雷，下一跳更远。\n被动传承常驻；四个普通槽和觉醒槽随时更换。已装备技能移入另一槽时会交换位置。\n重修传承"
+   }
+  }
+ ],
+ "checks": [],
+ "errors": [],
+ "net": [],
+ "external": [],
+ "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+ "originalSeconds": 0,
+ "initial": {
+  "f": 0,
+  "t": 0,
+  "p": {
+   "x": 176,
+   "y": 445,
+   "z": 0,
+   "dir": 1,
+   "act": null,
+   "hp": 220,
+   "mp": 100,
+   "st": 110,
+   "cd": {},
+   "pose": "idle"
+  },
+  "active": [],
+  "remain": null,
+  "dir": null,
+  "receipt": null,
+  "dom": {
+   "btn": [],
+   "hull": []
+  },
+  "view": [
+   1280,
+   720,
+   1280
+  ],
+  "canvas": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "stage": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "touchHandle": null,
+  "allSkillBounds": [
+   [
+    "mage_free",
+    [
+     385.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "cinder_bolt",
+    [
+     453.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "rime_bolt",
+    [
+     521.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "spark_chain",
+    [
+     589.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "rime_step",
+    [
+     657.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "aux_dawn_well",
+    [
+     729.28,
+     630.5,
+     58,
+     58
+    ]
+   ],
+   [
+    "aux_brazier_fan",
+    [
+     804.28,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ],
+   [
+    "aux_frost_shell",
+    [
+     852.39,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ],
+   [
+    "aux_frost_sink",
+    [
+     900.5,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ],
+   [
+    "mage_signature",
+    [
+     948.61,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ]
+  ],
+  "cluster": [],
+  "foot": null,
+  "enemies": 10
+ },
+ "renderer": {
+  "phaser": "4.2.1",
+  "type": 2,
+  "webgl": true,
+  "maxTextureSize": 8192,
+  "maxTextures": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "entrySettings": {
+  "reducedShake": false,
+  "reducedFlash": true,
+  "effects": true,
+  "muted": false
+ },
+ "plan": {
+  "file": "combat-tapes.json",
+  "offset": 0,
+  "readyAt": 32,
+  "fire": 41,
+  "predicted": [
+   41,
+   0.6666666666666671,
+   "well-lead",
+   "aux_frost_sink",
+   "vault-1/mob0",
+   "移井"
+  ],
+  "physicalEdges": [
+   [
+    24,
+    [
+     "KeyJ"
+    ]
+   ],
+   [
+    25,
+    []
+   ],
+   [
+    41,
+    [
+     "KeyD",
+     "Digit3"
+    ]
+   ],
+   [
+    42,
+    []
+   ]
+  ]
+ },
+ "modeSettings": {
+  "reducedShake": false,
+  "reducedFlash": true,
+  "effects": true,
+  "muted": false
+ },
+ "cues": {
+  "native": [
+   {
+    "id": 1,
+    "t": 0.41666666666666663,
+    "type": "action",
+    "phase": "start",
+    "kind": "light",
+    "skill": "mage_spark",
+    "name": "点星",
+    "detail": {
+     "startup": 0.067,
+     "active": 0.076,
+     "recovery": 0.135
+    },
+    "dir": 1
+   },
+   {
+    "id": 4,
+    "t": 0.5333333333333333,
+    "type": "hit",
+    "skill": "mage_spark",
+    "target": "vault-1/mob0",
+    "amount": 19,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "normalStage": 1
+    },
+    "dir": 1
+   },
+   {
+    "id": 7,
+    "t": 0.6666666666666671,
+    "type": "action",
+    "phase": "start",
+    "kind": "cast",
+    "skill": "aux_frost_sink",
+    "name": "凝霜涡",
+    "detail": {
+     "startup": 0.102,
+     "active": 0.086,
+     "recovery": 0.17
+    },
+    "dir": 1
+   },
+   {
+    "id": 8,
+    "t": 0.6666666666666671,
+    "type": "action",
+    "phase": "class-link",
+    "kind": "well-lead",
+    "skill": "aux_frost_sink",
+    "target": "vault-1/mob0",
+    "name": "移井",
+    "detail": {
+     "targetZ": 0
+    },
+    "dir": 1
+   },
+   {
+    "id": 14,
+    "t": 0.8000000000000008,
+    "type": "hit",
+    "skill": "aux_frost_sink",
+    "target": "vault-1/mob0",
+    "amount": 14,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "bone",
+     "counterHit": true,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": -1
+   },
+   {
+    "id": 17,
+    "t": 0.8000000000000008,
+    "type": "hit",
+    "skill": "aux_frost_sink",
+    "target": "vault-1/reserve0-0",
+    "amount": 11,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": -1
+   },
+   {
+    "id": 19,
+    "t": 0.8000000000000008,
+    "type": "hit",
+    "skill": "aux_frost_sink",
+    "target": "vault-1/reserve0-3",
+    "amount": 11,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 21,
+    "t": 0.8000000000000008,
+    "type": "hit",
+    "skill": "aux_frost_sink",
+    "target": "vault-1/reserve0-1",
+    "amount": 11,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-hound",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 23,
+    "t": 0.8000000000000008,
+    "type": "hit",
+    "skill": "aux_frost_sink",
+    "target": "vault-1/reserve0-4",
+    "amount": 11,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-hound",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 25,
+    "t": 0.8000000000000008,
+    "type": "hit",
+    "skill": "aux_frost_sink",
+    "target": "vault-1/reserve0-6",
+    "amount": 11,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-hound",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   }
+  ],
+  "timeline": [
+   {
+    "f": 0,
+    "t": 0,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 5,
+    "t": 0.08333333333333333,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 10,
+    "t": 0.16666666666666666,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 15,
+    "t": 0.24999999999999997,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 20,
+    "t": 0.3333333333333333,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 25,
+    "t": 0.41666666666666663,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 30,
+    "t": 0.49999999999999994,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 31,
+    "t": 0.5166666666666666,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 32,
+    "t": 0.5333333333333333,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 33,
+    "t": 0.5333333333333333,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 34,
+    "t": 0.5333333333333333,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 35,
+    "t": 0.55,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 36,
+    "t": 0.5666666666666668,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 37,
+    "t": 0.5833333333333335,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 38,
+    "t": 0.6000000000000002,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 39,
+    "t": 0.6166666666666669,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 40,
+    "t": 0.6333333333333336,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 41,
+    "t": 0.6500000000000004,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 42,
+    "t": 0.6666666666666671,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 43,
+    "t": 0.6833333333333338,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 44,
+    "t": 0.7000000000000005,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 45,
+    "t": 0.7166666666666672,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 46,
+    "t": 0.733333333333334,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 47,
+    "t": 0.7500000000000007,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 48,
+    "t": 0.7666666666666674,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 49,
+    "t": 0.7833333333333341,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 50,
+    "t": 0.8000000000000008,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 51,
+    "t": 0.8000000000000008,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 52,
+    "t": 0.8000000000000008,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 53,
+    "t": 0.8166666666666675,
+    "ids": [],
+    "dom": [],
+    "line": []
+   }
+  ],
+  "ready": {
+   "f": 38,
+   "t": 0.6000000000000002,
+   "p": {
+    "x": 176,
+    "y": 445,
+    "z": 0,
+    "dir": 1,
+    "act": {
+     "id": "mage_spark",
+     "t": 0.18333333333333332,
+     "phase": "recovery"
+    },
+    "hp": 220,
+    "mp": 100,
+    "st": 110,
+    "cd": {
+     "focus-mage_spark": 0.20333333333333337
+    },
+    "pose": "cast"
+   },
+   "active": [],
+   "remain": null,
+   "dir": null,
+   "receipt": null,
+   "dom": {
+    "btn": [],
+    "hull": []
+   },
+   "view": [
+    1280,
+    720,
+    1280
+   ],
+   "canvas": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "stage": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "touchHandle": null,
+   "allSkillBounds": [
+    [
+     "mage_free",
+     [
+      379.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "cinder_bolt",
+     [
+      447.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "rime_bolt",
+     [
+      515.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "spark_chain",
+     [
+      583.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "rime_step",
+     [
+      651.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "aux_dawn_well",
+     [
+      723.34,
+      630.5,
+      58,
+      58
+     ]
+    ],
+    [
+     "aux_brazier_fan",
+     [
+      798.34,
+      633,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "aux_frost_shell",
+     [
+      846.45,
+      633,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "aux_frost_sink",
+     [
+      894.55,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "mage_signature",
+     [
+      954.55,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ]
+   ],
+   "cluster": [],
+   "foot": null,
+   "enemies": 10
+  },
+  "receipt": {
+   "f": 46,
+   "t": 0.733333333333334,
+   "p": {
+    "x": 178.80533333333332,
+    "y": 445,
+    "z": 0,
+    "dir": 1,
+    "act": {
+     "id": "aux_frost_sink",
+     "t": 0.06666666666666667,
+     "phase": "startup"
+    },
+    "hp": 220,
+    "mp": 84,
+    "st": 110,
+    "cd": {
+     "focus-mage_spark": 0.07000000000000006,
+     "breath": 0.5833333333333331,
+     "aux_frost_sink": 6.433333333333334
+    },
+    "pose": "cast"
+   },
+   "active": [],
+   "remain": null,
+   "dir": null,
+   "receipt": null,
+   "dom": {
+    "btn": [],
+    "hull": []
+   },
+   "view": [
+    1280,
+    720,
+    1280
+   ],
+   "canvas": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "stage": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "touchHandle": null,
+   "allSkillBounds": [
+    [
+     "mage_free",
+     [
+      379.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "cinder_bolt",
+     [
+      447.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "rime_bolt",
+     [
+      515.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "spark_chain",
+     [
+      583.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "rime_step",
+     [
+      651.34,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "aux_dawn_well",
+     [
+      723.34,
+      630.5,
+      58,
+      58
+     ]
+    ],
+    [
+     "aux_brazier_fan",
+     [
+      798.34,
+      633,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "aux_frost_shell",
+     [
+      846.45,
+      633,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "aux_frost_sink",
+     [
+      894.55,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "mage_signature",
+     [
+      954.55,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ]
+   ],
+   "cluster": [],
+   "foot": null,
+   "enemies": 10
+  },
+  "first": null,
+  "expired": null,
+  "payableFirst": null,
+  "unexpectedFrameJumps": []
+ },
+ "workshop": {
+  "entry": {
+   "opened": true,
+   "role": "mage",
+   "panels": [
+    {
+     "id": 1,
+     "kind": "skills"
+    }
+   ],
+   "dimensions": [
+    1280,
+    720,
+    1280
+   ],
+   "bounds": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "documentHeight": 720,
+   "actorRole": "mage",
+   "headings": [
+    [
+     "技能传承",
+     [
+      40,
+      18.5,
+      172,
+      39
+     ]
+    ],
+    [
+     "星契法师",
+     [
+      42,
+      431.75,
+      398.8,
+      55.45
+     ]
+    ],
+    [
+     "快捷招式　·　习得 4 / 50",
+     [
+      42,
+      544,
+      398.8,
+      23
+     ]
+    ],
+    [
+     "星轨三重奏",
+     [
+      888.59,
+      264,
+      353.39,
+      37.75
+     ]
+    ]
+   ],
+   "controls": [
+    {
+     "t": "×",
+     "id": null,
+     "class": "icon-button",
+     "data": {},
+     "aria": "关闭面板",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1194,
+      15,
+      46,
+      46
+     ]
+    },
+    {
+     "t": "研习",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      486.39,
+      17,
+      36,
+      42
+     ]
+    },
+    {
+     "t": "连契与配装",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      548.39,
+      17.5,
+      90,
+      41
+     ]
+    },
+    {
+     "t": "U",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": "U 槽 · 灯芯火",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      42,
+      581,
+      48,
+      48
+     ]
+    },
+    {
+     "t": "I",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": "I 槽 · 凝霜针",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      106,
+      581,
+      48,
+      48
+     ]
+    },
+    {
+     "t": "O",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": "O 槽 · 叩星电",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      170,
+      581,
+      48,
+      48
+     ]
+    },
+    {
+     "t": "P",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": "P 槽 · 折镜步",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      234,
+      581,
+      48,
+      48
+     ]
+    },
+    {
+     "t": "G",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": "G 槽 · 晨星涌泉",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      298,
+      581,
+      48,
+      48
+     ]
+    },
+    {
+     "t": "全部",
+     "id": null,
+     "class": "selected",
+     "data": {},
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      476.8,
+      80,
+      28,
+      34
+     ]
+    },
+    {
+     "t": "常驻",
+     "id": null,
+     "class": "",
+     "data": {
+      "quickPage": "true"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      517.8,
+      80,
+      28,
+      34
+     ]
+    },
+    {
+     "t": "小招 15",
+     "id": null,
+     "class": "",
+     "data": {
+      "lessons": "true"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      558.8,
+      80,
+      46,
+      34
+     ]
+    },
+    {
+     "t": "本体进阶",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      617.8,
+      80,
+      56,
+      34
+     ]
+    },
+    {
+     "t": "觉醒",
+     "id": null,
+     "class": "",
+     "data": {
+      "awakenings": "true"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      686.8,
+      80,
+      40.02,
+      34
+     ]
+    },
+    {
+     "t": "炎术",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      739.81,
+      80,
+      28,
+      34
+     ]
+    },
+    {
+     "t": "霜术",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      780.81,
+      80,
+      28,
+      34
+     ]
+    },
+    {
+     "t": "雷术",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      114,
+      28,
+      34
+     ]
+    },
+    {
+     "t": "被动",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      517.8,
+      114,
+      28,
+      34
+     ]
+    },
+    {
+     "t": "已习得",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      558.8,
+      114,
+      42,
+      34
+     ]
+    },
+    {
+     "t": "可领悟",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      613.8,
+      114,
+      42,
+      34
+     ]
+    },
+    {
+     "t": "炎术 · 点燃灯芯火◆",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "cinder_bolt"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      163,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "霜术 · 减速贯穿凝霜针◆",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "rime_bolt"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      228,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "雷术 · 邻敌传导叩星电◆",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "spark_chain"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      293,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "霜术 · 脱身换位折镜步◆",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "rime_step"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      358,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "炎术 · 近身扇面开炉扇Lv.2",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "kiln_fan"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      423,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "霜术 · 护盾霜镜衣Lv.2",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "ice_mirror"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      488,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "雷术 · 高速破线鸣雷梭Lv.3",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "storm_lance"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      553,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "炎术 · 慢弹爆裂走火珠Lv.3",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "ember_orb"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      618,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "霜术 · 扇面迟滞碎镜扇Lv.4",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "glacier_fan"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      683,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "雷术 · 电球溅射双极星Lv.4",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "arc_gate"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      748,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "炎术 · 定点浮空引炉柱Lv.5",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "hearth_pillar"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      813,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "雷术 · 近身解围惊雷环Lv.5",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "thunder_ring"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      878,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "霜术 · 聚敌控场寒井Lv.6",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "winter_well"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      943,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "炎术 · 持续封路燎原印Lv.7",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "ash_carpet"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1008,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "雷术 · 长距换位追电步Lv.7",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "storm_step"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1073,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "霜术 · 迟发冰棱冻潮棱Lv.8",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "ice_spire"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1138,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "炎术 · 近身焚烧赤莲开Lv.9",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "furnace_bloom"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1203,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "雷术 · 落雷破势引霆桩Lv.9",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "sky_pin"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1268,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "霜术 · 冰爆减速浮冰灯Lv.10",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "glass_orbit"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1333,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "炎术 · 长距灼射日隙Lv.11",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "sun_needle"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1398,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "雷术 · 雷束贯列星轨贯Lv.12",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "meridian"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1463,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "霜术 · 大范围留场长夜雪庭Lv.13",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "stillwinter"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1528,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "雷术 · 群体连锁九霄惊蛰Lv.15",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "ninefold_sky"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1593,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "炎术 · 迟发爆破焚星落Lv.16",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "falling_sun"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1658,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "霜术 · 被动藏泉Lv.2",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "deep_well"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1723,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "雷术 · 被动叩脉Lv.3",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "lucid_rune"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1788,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "炎术 · 被动余烬心法Lv.5",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "ember_memory"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1853,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "霜术 · 被动镜胎Lv.7",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "hoarfrost_ward"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1918,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "雷术 · 被动隙行Lv.10",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "slipstream"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1983,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "炎术 · 被动急咏Lv.12",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "storm_cadence"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2048,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "本体进阶 · 本体星轨三重奏可领悟",
+     "id": null,
+     "class": "skill-card selected ",
+     "data": {
+      "skill": "mage_adv_1"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2113,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "本体进阶 · 本体雷翼滑翔冲Lv.4",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "mage_adv_2"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2178,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "本体进阶 · 本体极星凝束炮Lv.8",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "mage_adv_3"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2243,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "本体进阶 · 本体重力星枷Lv.14",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "mage_adv_4"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2308,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "真誓二觉 · 本体坍缩·星轨终演Lv.20",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "mage_ult2"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2373,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "镜渡 · 位移潮痕可领悟",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "mage_lesson_1"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2438,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "镜渡 · 范围翻浪Lv.3",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "mage_lesson_2"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2503,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "镜渡 · 散射月沟Lv.7",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "mage_lesson_3"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2568,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "镜渡 · 连突渡星回廊Lv.14",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "mage_lesson_4"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2633,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "镜渡 · 蓄力照夜Lv.25",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "mage_lesson_5"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2698,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "牵辰 · 聚怪引星丝可领悟",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "mage_lesson_6"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2763,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "牵辰 · 落击落子Lv.4",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "mage_lesson_7"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2828,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "牵辰 · 远袭回弦星Lv.8",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "mage_lesson_8"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2893,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "牵辰 · 擒拿失轨Lv.16",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "mage_lesson_9"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2958,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "牵辰 · 远袭双曜巡游Lv.25",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "mage_lesson_10"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      3023,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "测夜 · 远袭落针可领悟",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "mage_lesson_11"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      3088,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "测夜 · 贯穿截星带Lv.4",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "mage_lesson_12"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      3153,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "测夜 · 远袭悬日Lv.9",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "mage_lesson_13"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      3218,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "测夜 · 范围封航Lv.17",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "mage_lesson_14"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      3283,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "测夜 · 贯穿昼线三刻Lv.25",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "mage_lesson_15"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      3348,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "领悟（暂不装槽） · 1 悟点",
+     "id": null,
+     "class": "primary learn-button",
+     "data": {
+      "learn": "mage_adv_1"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      888.59,
+      489.75,
+      353.39,
+      44
+     ]
+    },
+    {
+     "t": "↑ 回到研习",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1107.84,
+      746,
+      95.36,
+      42
+     ]
+    },
+    {
+     "t": "寒井脱手寒渊扩大井口并增强牵引。冷却 -7%、暴击 +4%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      76.8,
+      943.59,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "叩星电过载雷链可跨远敌跳七道。技战术伤害 +14%、暴伤 +12%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      460.92,
+      943.59,
+      358.14,
+      66.5
+     ]
+    },
+    {
+     "t": "星轨三重奏三色辉光三弹均可穿三敌。破势 +16%、移速 +5%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      845.06,
+      943.59,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "极星凝束炮凝核星炮蓄力可移步。暴伤 +24%、冷却 -5%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      76.8,
+      1014.09,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "重力星枷深井重力远距牵锁并扩大震波。破势 +22%、伤害 +10%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      460.92,
+      1014.09,
+      358.14,
+      66.5
+     ]
+    },
+    {
+     "t": "雷翼滑翔冲迅雷双翼可转向连冲三次。移速 +8%、冷却 -6%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      845.06,
+      1014.09,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "保存",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildSave": "0"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      131.17,
+      1123.59,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "套用",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildLoad": "0"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      183.17,
+      1123.59,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "保存",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildSave": "1"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      307.03,
+      1123.59,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "套用",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildLoad": "1"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      359.03,
+      1123.59,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "保存",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildSave": "2"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      482.88,
+      1123.59,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "套用",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildLoad": "2"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      534.88,
+      1123.59,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "重修传承",
+     "id": null,
+     "class": "",
+     "data": {
+      "bookReset": "review"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1135.2,
+      1255.59,
+      68,
+      31
+     ]
+    }
+   ],
+   "slots": [
+    "cinder_bolt",
+    "rime_bolt",
+    "spark_chain",
+    "rime_step",
+    null
+   ],
+   "workbench": 0,
+   "structure": {
+    "primary": [],
+    "secondary": [],
+    "awaken": [],
+    "trait": [],
+    "loop": [],
+    "schools": [],
+    "tier": []
+   },
+   "rows": [],
+   "text": "技能传承\n×\n研习\n连契与配装\n悟点 2\n誓阶 1　 /　泠砂\n星契法师\n\n「师父教我算潮汐，没教我替人改星图。」\n\n快捷招式　·　习得 4 / 50\nU\nI\nO\nP\nG\n副栏\n1\n烛火扇\n2\n薄霜护幕\n3\n凝霜涡\n全部\n常驻\n小招 15\n本体进阶\n觉醒\n炎术\n霜术\n雷术\n被动\n已习得\n可领悟\n炎术 · 点燃\n灯芯火\n◆\n霜术 · 减速贯穿\n凝霜针\n◆\n雷术 · 邻敌传导\n叩星电\n◆\n霜术 · 脱身换位\n折镜步\n◆\n炎术 · 近身扇面\n开炉扇\nLv.2\n霜术 · 护盾\n霜镜衣\nLv.2\n雷术 · 高速破线\n鸣雷梭\nLv.3\n炎术 · 慢弹爆裂\n走火珠\nLv.3\n霜术 · 扇面迟滞\n碎镜扇\nLv.4\n雷术 · 电球溅射\n双极星\nLv.4\n炎术 · 定点浮空\n引炉柱\nLv.5\n雷术 · 近身解围\n惊雷环\nLv.5\n霜术 · 聚敌控场\n寒井\nLv.6\n炎术 · 持续封路\n燎原印\nLv.7\n雷术 · 长距换位\n追电步\nLv.7\n霜术 · 迟发冰棱\n冻潮棱\nLv.8\n炎术 · 近身焚烧\n赤莲开\nLv.9\n雷术 · 落雷破势\n引霆桩\nLv.9\n霜术 · 冰爆减速\n浮冰灯\nLv.10\n炎术 · 长距灼射\n日隙\nLv.11\n雷术 · 雷束贯列\n星轨贯\nLv.12\n霜术 · 大范围留场\n长夜雪庭\nLv.13\n雷术 · 群体连锁\n九霄惊蛰\nLv.15\n炎术 · 迟发爆破\n焚星落\nLv.16\n霜术 · 被动\n藏泉\nLv.2\n雷术 · 被动\n叩脉\nLv.3\n炎术 · 被动\n余烬心法\nLv.5\n霜术 · 被动\n镜胎\nLv.7\n雷术 · 被动\n隙行\nLv.10\n炎术 · 被动\n急咏\nLv.12\n本体进阶 · 本体\n星轨三重奏\n可领悟\n本体进阶 · 本体\n雷翼滑翔冲\nLv.4\n本体进阶 · 本体\n极星凝束炮\nLv.8\n本体进阶 · 本体\n重力星枷\nLv.14\n真誓二觉 · 本体\n坍缩·星轨终演\nLv.20\n镜渡 · 位移\n潮痕\n可领悟\n镜渡 · 范围\n翻浪\nLv.3\n镜渡 · 散射\n月沟\nLv.7\n镜渡 · 连突\n渡星回廊\nLv.14\n镜渡 · 蓄力\n照夜\nLv.25\n牵辰 · 聚怪\n引星丝\n可领悟\n牵辰 · 落击\n落子\nLv.4\n牵辰 · 远袭\n回弦星\nLv.8\n牵辰 · 擒拿\n失轨\nLv.16\n牵辰 · 远袭\n双曜巡游\nLv.25\n测夜 · 远袭\n落针\n可领悟\n测夜 · 贯穿\n截星带\nLv.4\n测夜 · 远袭\n悬日\nLv.9\n测夜 · 范围\n封航\nLv.17\n测夜 · 贯穿\n昼线三刻\nLv.25\n本体进阶 · 主动招式\n星轨三重奏\n0 / 5 阶\n\n火星锁敌，霜星织环，雷星贯穿前排。三枚追星命中同一目标时，星环坍缩，将周围杂兵拢到他身边。\n\n基础星辉\n14\n初阶冷却\n6.0 秒\n倍率 / 破势\n205% / 54\n解锁誓阶\n1\n领悟（暂不装槽） · 1 悟点\n星契法师　 /　泠砂\n↑ 回到研习\n\n誓阶 1 · 到 3 级可为两招编排连契，不消耗悟点。\n\n炉心印记\n已装配 0 / 0 · 誓阶 12 / 20 / 30 解锁\n寒井\n脱手寒渊\n扩大井口并增强牵引。冷却 -7%、暴击 +4%。\n叩星电\n过载雷链\n可跨远敌跳七道。技战术伤害 +14%、暴伤 +12%。\n星轨三重奏\n三色辉光\n三弹均可穿三敌。破势 +16%、移速 +5%。\n极星凝束炮\n凝核星炮\n蓄力可移步。暴伤 +24%、冷却 -5%。\n重力星枷\n深井重力\n远距牵锁并扩大震波。破势 +22%、伤害 +10%。\n雷翼滑翔冲\n迅雷双翼\n可转向连冲三次。移速 +8%、冷却 -6%。\n配装 1\n保存\n套用\n配装 2\n保存\n套用\n配装 3\n保存\n套用\n霜雷连携：I凝霜针 → O叩星电。先用冰针命中，再趁霜标还在接雷，下一跳更远。\n被动传承常驻；四个普通槽和觉醒槽随时更换。已装备技能移入另一槽时会交换位置。\n重修传承"
+  }
+ }
+}

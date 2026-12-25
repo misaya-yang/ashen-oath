@@ -1,0 +1,24 @@
+
+ RUN  v5.1.2 /Users/yang/misaya_project/Ashen_Oath_2.1_Play
+
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > rootwarden: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 26ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > bellsaint: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 10ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > frontier_night07: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 17ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > tidalwidow: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 7ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > frostking: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 7ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > sunbeast: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 9ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > ringless: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 7ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > frontier_night17: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 10ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > frontier_night27: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 9ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > frontier_night37: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 8ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > frontier_night47: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 7ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > frontier_night57: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 10ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > twelve distinct silhouettes and voices at the actual midpoint; shared officer art does not opt in 29ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > one real tap held across a long shift; same crowd with no tap never jumps 9ms
+ ✓ tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > real damage entry point: an actual living rank-and-file ally cannot deal damage during the shift, then can after it 5ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  09:20:13
+   Duration  370ms (tests 53%, transform 25%, import 21%)
+

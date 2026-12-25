@@ -1,0 +1,205 @@
+{
+  "evidence": "Real unaltered Chromium rendered production frames & diagnostic live sprite readbacks, same artwork/cel. Compare entry of the physical move, not all absolute game times. The 0.88×1.14 launch also registered absolute game time, aperture and player coordinates exactly. Landing is measured at first observed ground contact in each version, which differed by one sim tick. This is not a physical GPU frame-rate test.",
+  "rows": [
+    {
+      "marker": "jump-first",
+      "baseline": "baseline-frames-dive-jump-first.png",
+      "candidate": "candidate-frames-dive-jump-first.png",
+      "baselineTime": 1.7666666666666653,
+      "candidateTime": 1.7666666666666653,
+      "playerFeetBefore": [
+        176,
+        445,
+        1
+      ],
+      "playerFeetAfter": [
+        176,
+        445,
+        1
+      ],
+      "originalCel": "actor:hero_sword_atlas:trim-v1-2/actor:hero_sword:jump/0",
+      "before": [
+        0.4567901234567901,
+        0.4567901234567901
+      ],
+      "after": [
+        0.4019753086419753,
+        0.5207407407407407
+      ],
+      "observedMultipliers": [
+        0.88,
+        1.1400000000000001
+      ],
+      "cameraBefore": [
+        0,
+        101,
+        1.25
+      ],
+      "cameraAfter": [
+        0,
+        101,
+        1.25
+      ]
+    },
+    {
+      "marker": "jump-plus-2",
+      "baseline": "baseline-frames-dive-jump-plus-2.png",
+      "candidate": "candidate-frames-dive-jump-plus-2.png",
+      "baselineTime": 1.7999999999999985,
+      "candidateTime": 1.7999999999999985,
+      "playerFeetBefore": [
+        176,
+        445,
+        17.741666666666667
+      ],
+      "playerFeetAfter": [
+        176,
+        445,
+        17.741666666666667
+      ],
+      "originalCel": "actor:hero_sword_atlas:trim-v1-2/actor:hero_sword:jump/1",
+      "before": [
+        0.4567901234567901,
+        0.4567901234567901
+      ],
+      "after": [
+        0.4616976038968433,
+        0.45106472961006144
+      ],
+      "observedMultipliers": [
+        1.0107434031255218,
+        0.9874660296868913
+      ],
+      "cameraBefore": [
+        0,
+        101,
+        1.25
+      ],
+      "cameraAfter": [
+        0,
+        101,
+        1.25
+      ]
+    },
+    {
+      "marker": "heavy-landing",
+      "baseline": "baseline-frames-dive-heavy-landing.png",
+      "candidate": "candidate-frames-dive-heavy-landing.png",
+      "baselineTime": 2.416666666666663,
+      "candidateTime": 2.3999999999999964,
+      "playerFeetBefore": [
+        176,
+        445,
+        0
+      ],
+      "playerFeetAfter": [
+        176,
+        445,
+        0
+      ],
+      "originalCel": "actor:hero_sword_atlas:trim-v1-1/actor:hero_sword:plunge/3",
+      "before": [
+        0.4567901234567901,
+        0.4567901234567901
+      ],
+      "after": [
+        0.5298765432098764,
+        0.39283950617283947
+      ],
+      "observedMultipliers": [
+        1.16,
+        0.86
+      ],
+      "cameraBefore": [
+        0,
+        101,
+        1.25
+      ],
+      "cameraAfter": [
+        0,
+        101,
+        1.25
+      ]
+    },
+    {
+      "marker": "heavy-landing-plus-2",
+      "baseline": "baseline-frames-dive-heavy-landing-plus-2.png",
+      "candidate": "candidate-frames-dive-heavy-landing-plus-2.png",
+      "baselineTime": 2.4333333333333296,
+      "candidateTime": 2.416666666666663,
+      "playerFeetBefore": [
+        176,
+        445,
+        0
+      ],
+      "playerFeetAfter": [
+        176,
+        445,
+        0
+      ],
+      "originalCel": "actor:hero_sword_atlas:trim-v1-1/actor:hero_sword:plunge/3",
+      "before": [
+        0.4567901234567901,
+        0.4567901234567901
+      ],
+      "after": [
+        0.4502468162033859,
+        0.46251551730351875
+      ],
+      "observedMultipliers": [
+        0.9856754624993044,
+        1.0125339703131087
+      ],
+      "cameraBefore": [
+        0,
+        101,
+        1.25
+      ],
+      "cameraAfter": [
+        0,
+        101,
+        1.25
+      ]
+    },
+    {
+      "marker": "heavy-landing-plus-5",
+      "baseline": "baseline-frames-dive-heavy-landing-plus-5.png",
+      "candidate": "candidate-frames-dive-heavy-landing-plus-5.png",
+      "baselineTime": 2.4833333333333294,
+      "candidateTime": 2.466666666666663,
+      "playerFeetBefore": [
+        176,
+        445,
+        0
+      ],
+      "playerFeetAfter": [
+        176,
+        445,
+        0
+      ],
+      "originalCel": "actor:hero_sword_atlas:trim-v1-1/actor:hero_sword:plunge/3",
+      "before": [
+        0.4567901234567901,
+        0.4567901234567901
+      ],
+      "after": [
+        0.4567901234567901,
+        0.4567901234567901
+      ],
+      "observedMultipliers": [
+        1,
+        1
+      ],
+      "cameraBefore": [
+        0,
+        101,
+        1.25
+      ],
+      "cameraAfter": [
+        0,
+        101,
+        1.25
+      ]
+    }
+  ]
+}

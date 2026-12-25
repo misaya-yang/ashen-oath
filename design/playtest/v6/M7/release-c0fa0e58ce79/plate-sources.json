@@ -1,0 +1,333 @@
+{
+ "sources": [
+  [
+   "before-combat-hearth-desktop--matched-old-opportunity.jpg",
+   "ab4f670e00efbe883345f242887dea5dc364dc69675137951d66c9097f008d1c"
+  ],
+  [
+   "after-combat-hearth-desktop--active-field.jpg",
+   "6a1cfb82043745dcef0c28e99877fcd49853f52f1ec672cd98b818d9e3137060"
+  ],
+  [
+   "before-combat-vigil-desktop--matched-old-opportunity.jpg",
+   "6454d2cd3d38a7139928d63fb60d1ea96977936a7e293005726890dc4f70a1e1"
+  ],
+  [
+   "after-combat-vigil-desktop--active-field.jpg",
+   "3d43a32a33249a192cf430b2d3211a8c974b77592f0aef0f0e5b12cbf9796d5d"
+  ],
+  [
+   "before-combat-gale-desktop--matched-old-opportunity.jpg",
+   "a71a2f95e807a47ccc3088839acdc5c6bafd181a0d612db45da09a5ad8c79359"
+  ],
+  [
+   "after-combat-gale-desktop--active-field.jpg",
+   "023287760a374347c0251a4b781b5f2a3324b75e5df86c6effa8353d80ae3a90"
+  ],
+  [
+   "before-combat-reliquary-desktop--matched-old-opportunity.jpg",
+   "8dfb5eb72de1bc9eb1435f801f3127ce4ed0fc36c830580bfe61ba983c7a94fd"
+  ],
+  [
+   "after-combat-reliquary-desktop--active-field.jpg",
+   "e32a861e147c8b3c7802e080de701e4ea50f6a46e093162feb09c29310d6976f"
+  ],
+  [
+   "before-combat-astral-desktop--matched-old-opportunity.jpg",
+   "b70e436fb46ccfb2b51549dbce8a514b9396c6736f2ab2c387dd3e445d3fd02e"
+  ],
+  [
+   "after-combat-astral-desktop--active-field.jpg",
+   "c8c225cab6dde73faf592a1feca98877bd289b1cacf94176b82141f0c33f1d71"
+  ],
+  [
+   "before-combat-breaker-desktop--matched-old-opportunity.jpg",
+   "e470551f8a96554a75ed9c785133ed42fa1690c6aa23df3eae71ef17ce4d6235"
+  ],
+  [
+   "after-combat-breaker-desktop--active-field.jpg",
+   "ebd2d68346645c158df0667447ac3d54caad0d04a56ac0753ae0535668e4677a"
+  ],
+  [
+   "after-combat-hearth-desktop--active-field.jpg",
+   "6a1cfb82043745dcef0c28e99877fcd49853f52f1ec672cd98b818d9e3137060"
+  ],
+  [
+   "after-combat-vigil-desktop--active-field.jpg",
+   "3d43a32a33249a192cf430b2d3211a8c974b77592f0aef0f0e5b12cbf9796d5d"
+  ],
+  [
+   "after-combat-gale-desktop--active-field.jpg",
+   "023287760a374347c0251a4b781b5f2a3324b75e5df86c6effa8353d80ae3a90"
+  ],
+  [
+   "after-combat-reliquary-desktop--active-field.jpg",
+   "e32a861e147c8b3c7802e080de701e4ea50f6a46e093162feb09c29310d6976f"
+  ],
+  [
+   "after-combat-astral-desktop--active-field.jpg",
+   "c8c225cab6dde73faf592a1feca98877bd289b1cacf94176b82141f0c33f1d71"
+  ],
+  [
+   "after-combat-breaker-desktop--active-field.jpg",
+   "ebd2d68346645c158df0667447ac3d54caad0d04a56ac0753ae0535668e4677a"
+  ],
+  [
+   "before-paid-bell_blade-desktop--inventory-entry.jpg",
+   "7703415925d496e977fa164b3514f584ee0fce2426cb987c1b754e23df6d8b7a"
+  ],
+  [
+   "after-paid-bell_blade-desktop--inventory-entry.jpg",
+   "c023aa99a65116cc5d7fff9b30907b438a624f833d9935e8f7c70b6ecb083571"
+  ],
+  [
+   "after-paid-bell_blade-desktop--signed-details.jpg",
+   "e47873b6d53cd074308fcd8429bca5039493b344bdf914b00cb62b413f4d7c6e"
+  ],
+  [
+   "after-signet-blank_signet-desktop--signed-details.jpg",
+   "f6c7e2ece7b9e2701fb7417cd3fdf991ef57e164ed4765d6f7c7913d11175e65"
+  ],
+  [
+   "after-crafted-hinge_mail-phone--signed-details.jpg",
+   "7eef51ea66df5b12dddad643883681b4dce5328e8bb20cc83d81c5f0b7605f87"
+  ]
+ ],
+ "crops": [
+  {
+   "set": "hearth",
+   "source": "after-combat-hearth-desktop--active-field.jpg",
+   "raw": "6a1cfb82043745dcef0c28e99877fcd49853f52f1ec672cd98b818d9e3137060",
+   "crop": [
+    256,
+    312,
+    487,
+    510
+   ],
+   "at": {
+    "world": [
+     297.32531558969015,
+     445.41527990063275,
+     0
+    ],
+    "source": "set-hearth-trail",
+    "screen": [
+     371.1729262402998,
+     430.6462182659353
+    ],
+    "scale": [
+     1.2522532617115132,
+     1.2522532617115132
+    ],
+    "camera": [
+     0.9212752975528247,
+     101.51821735487346,
+     1022.1574494048944,
+     574.9635652902531
+    ],
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ]
+   }
+  },
+  {
+   "set": "vigil",
+   "source": "after-combat-vigil-desktop--active-field.jpg",
+   "raw": "3d43a32a33249a192cf430b2d3211a8c974b77592f0aef0f0e5b12cbf9796d5d",
+   "crop": [
+    31,
+    311,
+    262,
+    509
+   ],
+   "at": {
+    "world": [
+     116.97480682887704,
+     445,
+     0
+    ],
+    "source": "set-vigil-wave",
+    "screen": [
+     146.2185085360963,
+     430
+    ],
+    "scale": [
+     1.25,
+     1.25
+    ],
+    "camera": [
+     0,
+     101,
+     1024,
+     576
+    ],
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ]
+   }
+  },
+  {
+   "set": "gale",
+   "source": "after-combat-gale-desktop--active-field.jpg",
+   "raw": "023287760a374347c0251a4b781b5f2a3324b75e5df86c6effa8353d80ae3a90",
+   "crop": [
+    67,
+    311,
+    298,
+    509
+   ],
+   "at": {
+    "world": [
+     146.16549693262277,
+     445,
+     0
+    ],
+    "source": "set-gale-echo",
+    "screen": [
+     182.70687116577847,
+     430
+    ],
+    "scale": [
+     1.25,
+     1.25
+    ],
+    "camera": [
+     0,
+     101,
+     1024,
+     576
+    ],
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ]
+   }
+  },
+  {
+   "set": "reliquary",
+   "source": "after-combat-reliquary-desktop--active-field.jpg",
+   "raw": "e32a861e147c8b3c7802e080de701e4ea50f6a46e093162feb09c29310d6976f",
+   "crop": [
+    1024,
+    272,
+    1255,
+    470
+   ],
+   "at": {
+    "world": [
+     1119.0964679126866,
+     413.32893672256375,
+     0
+    ],
+    "source": "set-reliquary-seal",
+    "screen": [
+     1139.030842006454,
+     390.45238126809056
+    ],
+    "scale": [
+     1.2516938826943325,
+     1.2516938826943325
+    ],
+    "camera": [
+     209.10492944272625,
+     101.3897424304077,
+     1022.6142491363281,
+     575.2205151391846
+    ],
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ]
+   }
+  },
+  {
+   "set": "astral",
+   "source": "after-combat-astral-desktop--active-field.jpg",
+   "raw": "c8c225cab6dde73faf592a1feca98877bd289b1cacf94176b82141f0c33f1d71",
+   "crop": [
+    595,
+    100,
+    826,
+    298
+   ],
+   "at": {
+    "world": [
+     569.0784183360364,
+     409.62464593837785,
+     133.85637142575726
+    ],
+    "source": "set-astral-bolt",
+    "screen": [
+     710.1310920579755,
+     218.32251615709416
+    ],
+    "scale": [
+     1.25,
+     1.25
+    ],
+    "camera": [
+     0.9735446896560234,
+     101.11026158694523,
+     1024,
+     576
+    ],
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ]
+   }
+  },
+  {
+   "set": "breaker",
+   "source": "after-combat-breaker-desktop--active-field.jpg",
+   "raw": "ebd2d68346645c158df0667447ac3d54caad0d04a56ac0753ae0535668e4677a",
+   "crop": [
+    543,
+    303,
+    774,
+    501
+   ],
+   "at": {
+    "world": [
+     590.074977148082,
+     443.1597352501373,
+     0
+    ],
+    "source": "set-breaker-echo",
+    "screen": [
+     658.412995004444,
+     421.37467459231556
+    ],
+    "scale": [
+     1.1332385745126186,
+     1.1332385745126186
+    ],
+    "camera": [
+     9.073756564310997,
+     71.32746262074886,
+     1129.5062035375036,
+     635.3472394898457
+    ],
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ]
+   }
+  }
+ ],
+ "notes": "Original PNG/JPEG was not redrawn. Pairs use registered same physical control and world tick; any actual offset, changed pose or gameplay deviation is in each case receipt."
+}

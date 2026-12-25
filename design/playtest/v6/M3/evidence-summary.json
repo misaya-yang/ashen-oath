@@ -1,0 +1,381 @@
+{
+  "notes": "Real domain and Air CPU time only; no GPU draw, voice listening, or physical display evidence. The ∼1.5s interval is bounded by one observed wake-up at either edge. Display budget and cold saves are production code. On 60Hz renderer real screenshot and rAF results must be reported separately.",
+  "twelvePass": true,
+  "nonphaseMotionSame": true,
+  "bossCheck": [
+    {
+      "id": "rootwarden",
+      "fixtureMatches": true,
+      "priorFirst": 98,
+      "currentFirst": 98,
+      "firstPhaseTimelineMatches": true,
+      "phaseStages": [
+        "draw",
+        "break",
+        "return"
+      ],
+      "scaleAtOnset": 0.25,
+      "peakZoom": 1.12,
+      "impactTickFromPhase": 21,
+      "impacts": 1,
+      "unmodifiedHpInShift": true,
+      "actualCpuClockMs": 1500.262,
+      "actualCpuClockBoundsMs": [
+        1483.348,
+        1517.043
+      ],
+      "inGameTimeDelta": 0.765,
+      "baselineHadDirector": false
+    },
+    {
+      "id": "bellsaint",
+      "fixtureMatches": true,
+      "priorFirst": 83,
+      "currentFirst": 83,
+      "firstPhaseTimelineMatches": true,
+      "phaseStages": [
+        "draw",
+        "break",
+        "return"
+      ],
+      "scaleAtOnset": 0.25,
+      "peakZoom": 1.12,
+      "impactTickFromPhase": 21,
+      "impacts": 1,
+      "unmodifiedHpInShift": true,
+      "actualCpuClockMs": 1500.183,
+      "actualCpuClockBoundsMs": [
+        1483.272,
+        1516.927
+      ],
+      "inGameTimeDelta": 0.765,
+      "baselineHadDirector": false
+    },
+    {
+      "id": "frontier_night07",
+      "fixtureMatches": true,
+      "priorFirst": 127,
+      "currentFirst": 127,
+      "firstPhaseTimelineMatches": true,
+      "phaseStages": [
+        "draw",
+        "break",
+        "return"
+      ],
+      "scaleAtOnset": 0.25,
+      "peakZoom": 1.12,
+      "impactTickFromPhase": 21,
+      "impacts": 1,
+      "unmodifiedHpInShift": true,
+      "actualCpuClockMs": 1500.102,
+      "actualCpuClockBoundsMs": [
+        1483.306,
+        1516.537
+      ],
+      "inGameTimeDelta": 0.765,
+      "baselineHadDirector": false
+    },
+    {
+      "id": "tidalwidow",
+      "fixtureMatches": true,
+      "priorFirst": 71,
+      "currentFirst": 71,
+      "firstPhaseTimelineMatches": true,
+      "phaseStages": [
+        "draw",
+        "break",
+        "return"
+      ],
+      "scaleAtOnset": 0.25,
+      "peakZoom": 1.12,
+      "impactTickFromPhase": 21,
+      "impacts": 1,
+      "unmodifiedHpInShift": true,
+      "actualCpuClockMs": 1500.54,
+      "actualCpuClockBoundsMs": [
+        1483.002,
+        1517.38
+      ],
+      "inGameTimeDelta": 0.765,
+      "baselineHadDirector": false
+    },
+    {
+      "id": "frostking",
+      "fixtureMatches": true,
+      "priorFirst": 82,
+      "currentFirst": 82,
+      "firstPhaseTimelineMatches": true,
+      "phaseStages": [
+        "draw",
+        "break",
+        "return"
+      ],
+      "scaleAtOnset": 0.25,
+      "peakZoom": 1.12,
+      "impactTickFromPhase": 21,
+      "impacts": 1,
+      "unmodifiedHpInShift": true,
+      "actualCpuClockMs": 1500.016,
+      "actualCpuClockBoundsMs": [
+        1483.239,
+        1516.274
+      ],
+      "inGameTimeDelta": 0.765,
+      "baselineHadDirector": false
+    },
+    {
+      "id": "sunbeast",
+      "fixtureMatches": true,
+      "priorFirst": 76,
+      "currentFirst": 76,
+      "firstPhaseTimelineMatches": true,
+      "phaseStages": [
+        "draw",
+        "break",
+        "return"
+      ],
+      "scaleAtOnset": 0.25,
+      "peakZoom": 1.12,
+      "impactTickFromPhase": 21,
+      "impacts": 1,
+      "unmodifiedHpInShift": true,
+      "actualCpuClockMs": 1499.853,
+      "actualCpuClockBoundsMs": [
+        1483.873,
+        1516.527
+      ],
+      "inGameTimeDelta": 0.765,
+      "baselineHadDirector": false
+    },
+    {
+      "id": "ringless",
+      "fixtureMatches": true,
+      "priorFirst": 109,
+      "currentFirst": 109,
+      "firstPhaseTimelineMatches": true,
+      "phaseStages": [
+        "draw",
+        "break",
+        "return"
+      ],
+      "scaleAtOnset": 0.25,
+      "peakZoom": 1.12,
+      "impactTickFromPhase": 21,
+      "impacts": 1,
+      "unmodifiedHpInShift": true,
+      "actualCpuClockMs": 1499.9,
+      "actualCpuClockBoundsMs": [
+        1483.215,
+        1516.65
+      ],
+      "inGameTimeDelta": 0.765,
+      "baselineHadDirector": false
+    },
+    {
+      "id": "frontier_night17",
+      "fixtureMatches": true,
+      "priorFirst": 110,
+      "currentFirst": 110,
+      "firstPhaseTimelineMatches": true,
+      "phaseStages": [
+        "draw",
+        "break",
+        "return"
+      ],
+      "scaleAtOnset": 0.25,
+      "peakZoom": 1.12,
+      "impactTickFromPhase": 21,
+      "impacts": 1,
+      "unmodifiedHpInShift": true,
+      "actualCpuClockMs": 1499.929,
+      "actualCpuClockBoundsMs": [
+        1483.258,
+        1516.571
+      ],
+      "inGameTimeDelta": 0.765,
+      "baselineHadDirector": false
+    },
+    {
+      "id": "frontier_night27",
+      "fixtureMatches": true,
+      "priorFirst": 117,
+      "currentFirst": 117,
+      "firstPhaseTimelineMatches": true,
+      "phaseStages": [
+        "draw",
+        "break",
+        "return"
+      ],
+      "scaleAtOnset": 0.25,
+      "peakZoom": 1.12,
+      "impactTickFromPhase": 21,
+      "impacts": 1,
+      "unmodifiedHpInShift": true,
+      "actualCpuClockMs": 1499.582,
+      "actualCpuClockBoundsMs": [
+        1482.764,
+        1516.278
+      ],
+      "inGameTimeDelta": 0.765,
+      "baselineHadDirector": false
+    },
+    {
+      "id": "frontier_night37",
+      "fixtureMatches": true,
+      "priorFirst": 100,
+      "currentFirst": 100,
+      "firstPhaseTimelineMatches": true,
+      "phaseStages": [
+        "draw",
+        "break",
+        "return"
+      ],
+      "scaleAtOnset": 0.25,
+      "peakZoom": 1.12,
+      "impactTickFromPhase": 21,
+      "impacts": 1,
+      "unmodifiedHpInShift": true,
+      "actualCpuClockMs": 1499.636,
+      "actualCpuClockBoundsMs": [
+        1482.833,
+        1516.322
+      ],
+      "inGameTimeDelta": 0.765,
+      "baselineHadDirector": false
+    },
+    {
+      "id": "frontier_night47",
+      "fixtureMatches": true,
+      "priorFirst": 77,
+      "currentFirst": 77,
+      "firstPhaseTimelineMatches": true,
+      "phaseStages": [
+        "draw",
+        "break",
+        "return"
+      ],
+      "scaleAtOnset": 0.25,
+      "peakZoom": 1.12,
+      "impactTickFromPhase": 21,
+      "impacts": 1,
+      "unmodifiedHpInShift": true,
+      "actualCpuClockMs": 1499.642,
+      "actualCpuClockBoundsMs": [
+        1482.798,
+        1516.697
+      ],
+      "inGameTimeDelta": 0.765,
+      "baselineHadDirector": false
+    },
+    {
+      "id": "frontier_night57",
+      "fixtureMatches": true,
+      "priorFirst": 193,
+      "currentFirst": 193,
+      "firstPhaseTimelineMatches": true,
+      "phaseStages": [
+        "draw",
+        "break",
+        "return"
+      ],
+      "scaleAtOnset": 0.25,
+      "peakZoom": 1.12,
+      "impactTickFromPhase": 21,
+      "impacts": 1,
+      "unmodifiedHpInShift": true,
+      "actualCpuClockMs": 1499.977,
+      "actualCpuClockBoundsMs": [
+        1483.242,
+        1516.617
+      ],
+      "inGameTimeDelta": 0.765,
+      "baselineHadDirector": false
+    }
+  ],
+  "motion": [
+    {
+      "name": "motion",
+      "frames": 250,
+      "fixture": "0011ee86c4ee81056f4b55f27d5601bfaa279bc29b3fdd0bf0b308f5c26eb71d",
+      "sameHash": true,
+      "identicalActionFrames": true,
+      "identicalActionsAndCollisions": true,
+      "physicalKeysIdentical": true,
+      "actualContacts": [
+        [
+          65,
+          "guardian_crush",
+          "vault-1/mob1",
+          6
+        ],
+        [
+          71,
+          "guardian_crush",
+          "vault-1/mob1",
+          1
+        ]
+      ],
+      "firstActualJump": 40,
+      "actualLanding": [
+        [
+          57,
+          null
+        ]
+      ]
+    },
+    {
+      "name": "blade",
+      "frames": 250,
+      "fixture": "c0809b826d9757da69ec00bc551e00dd2c3d1a855f1368a44c33b027aa9f5e26",
+      "sameHash": true,
+      "identicalActionFrames": true,
+      "identicalActionsAndCollisions": true,
+      "physicalKeysIdentical": true,
+      "actualContacts": [
+        [
+          69,
+          "ground_3",
+          "path/mob0",
+          30
+        ],
+        [
+          112,
+          "ground_5",
+          "path/mob0",
+          41
+        ],
+        [
+          140,
+          "ground_6",
+          "path/mob0",
+          29
+        ]
+      ],
+      "actualLanding": []
+    },
+    {
+      "name": "dive",
+      "frames": 250,
+      "fixture": "26dc222c8e4d76a9d82b4a4a28ee5301ea025a3ff2f65ad3e32e60ee403eb6bf",
+      "sameHash": true,
+      "identicalActionFrames": true,
+      "identicalActionsAndCollisions": true,
+      "physicalKeysIdentical": true,
+      "actualContacts": [
+        [
+          152,
+          "grave_dive",
+          "kiln/mob0",
+          68
+        ]
+      ],
+      "firstActualJump": 104,
+      "actualLanding": [
+        [
+          142,
+          null
+        ]
+      ]
+    }
+  ]
+}

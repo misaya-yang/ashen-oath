@@ -1,0 +1,1414 @@
+{
+ "commit": "04aff415159f268f750bf1aa7319176dcaf9958f",
+ "sources": {
+  "design/playtest/v6/M5/origins/candidate/marshal5-standard.json": "36b7cb1b0ed28ecc560301ac91e74b04726ec6b2667e6df226cad9d22f4b2bb7",
+  "design/playtest/v6/M5/origins/candidate/frostking-standard.json": "74ff4ff7ca06e6dddc58905c53d159dcb86c8877fb155d3cf999c73de2146ead"
+ },
+ "nativeCommands": [
+  [
+   "returnTown"
+  ],
+  [
+   "buy",
+   "bell_blade",
+   "smith"
+  ],
+  [
+   "buy",
+   "dawn_greatsword",
+   "smith"
+  ],
+  [
+   "buy",
+   "bell_rod",
+   "smith"
+  ],
+  [
+   "buy",
+   "tide_astrolabe",
+   "smith"
+  ],
+  [
+   "buy",
+   "sunlight_coat",
+   "smith"
+  ],
+  [
+   "buy",
+   "moon_pendant",
+   "merchant"
+  ],
+  [
+   "switchClass",
+   "swordsman"
+  ],
+  [
+   "equipItem",
+   "dawn_greatsword"
+  ],
+  [
+   "switchClass",
+   "mage"
+  ],
+  [
+   "equipItem",
+   "tide_astrolabe"
+  ],
+  [
+   "equipItem",
+   "sunlight_coat"
+  ],
+  [
+   "equipItem",
+   "moon_pendant"
+  ],
+  [
+   "upgrade",
+   "weapon"
+  ],
+  [
+   "upgrade",
+   "armor"
+  ],
+  [
+   "upgrade",
+   "weapon"
+  ],
+  [
+   "upgrade",
+   "armor"
+  ],
+  [
+   "upgrade",
+   "weapon"
+  ],
+  [
+   "upgrade",
+   "armor"
+  ],
+  [
+   "upgrade",
+   "weapon"
+  ],
+  [
+   "upgrade",
+   "armor"
+  ],
+  [
+   "upgrade",
+   "weapon"
+  ],
+  [
+   "upgrade",
+   "armor"
+  ],
+  [
+   "equipRelic",
+   "[\"run-7\",\"chief/chief\"]"
+  ],
+  [
+   "equipRelic",
+   "[\"run-10\",\"chief/chief\"]"
+  ],
+  [
+   "equipRelic",
+   "[\"run-9\",\"chief/chief\"]"
+  ],
+  [
+   "equipRelic",
+   "[\"run-11\",\"chief/chief\"]"
+  ],
+  [
+   "equipRelic",
+   "[\"run-12\",\"chief/chief\"]"
+  ],
+  [
+   "enhanceRelic",
+   "[\"run-7\",\"chief/chief\"]"
+  ],
+  [
+   "enhanceRelic",
+   "[\"run-9\",\"chief/chief\"]"
+  ],
+  [
+   "rerollRelic",
+   "[\"run-9\",\"chief/chief\"]"
+  ],
+  [
+   "inscribeRelic",
+   "[\"run-9\",\"chief/chief\"]",
+   "siphon"
+  ],
+  [
+   "toggleLockRelic",
+   "[\"run-10\",\"chief/chief\"]"
+  ],
+  [
+   "saveOutfit",
+   "I"
+  ],
+  [
+   "removeRelic",
+   "greaves"
+  ],
+  [
+   "saveOutfit",
+   "II"
+  ],
+  [
+   "changeOutfit",
+   "I"
+  ]
+ ],
+ "entropy": "fixed LCG for old reroll/enhance, not battle rolls",
+ "profiles": {
+  "paid-swordsman": {
+   "sha256": "d1ef75409f02414b7d1d113f68b4d0a8e4613fd1126162d3246ab27be58482b9",
+   "profile": "M6 level-26 earned main + six native night-captain drops, two real smith classes and real upgrades",
+   "origin": "design/playtest/v6/M5/origins/candidate/marshal5-standard.json",
+   "classId": "swordsman",
+   "job": null,
+   "level": 26,
+   "stats": {
+    "maxHp": 955,
+    "maxStamina": 166,
+    "maxMana": 0,
+    "attack": 193.952,
+    "defense": 0.331,
+    "speed": 295.08599999999996,
+    "staminaRegen": 50.112,
+    "manaRegen": 0,
+    "poise": 1.5828,
+    "critChance": 0.07,
+    "critDamage": 0.253,
+    "cdr": 0.226,
+    "elemDamage": 0.26
+   },
+   "weapon": "拂晓",
+   "sets": {
+    "hearth": 0,
+    "vigil": 0,
+    "gale": 0,
+    "reliquary": 0,
+    "astral": 5,
+    "breaker": 0
+   },
+   "unique": [
+    "oath_eternal"
+   ],
+   "passives": {
+    "flaskBonus": 0,
+    "relicOathSiphon": 0.05,
+    "weaponGlow": 5
+   },
+   "forge": {
+    "weapon": 5,
+    "armor": 5,
+    "flask": 0
+   },
+   "inventory": {
+    "pilgrim_sword": 1,
+    "pilgrim_staff": 1,
+    "pilgrim_coat": 1,
+    "soot_token": 3,
+    "camp_clasp": 1,
+    "rootseal": 1,
+    "bell_chip": 4,
+    "tongue_wrap": 1,
+    "bellseal": 1,
+    "salt_bead": 4,
+    "ebb_mesh": 1,
+    "tideseal": 1,
+    "bone_pin": 4,
+    "southbound_ribbon": 1,
+    "boneseal": 1,
+    "sun_rivet": 4,
+    "foundry_coat": 1,
+    "sunseal": 1,
+    "black_foil": 10,
+    "empty_crown": 1,
+    "brokenring": 1,
+    "bell_blade": 1,
+    "dawn_greatsword": 1,
+    "bell_rod": 1,
+    "tide_astrolabe": 1,
+    "sunlight_coat": 1,
+    "moon_pendant": 1
+   },
+   "oldStory": [
+    "dawn_greatsword",
+    "tide_astrolabe",
+    "sunlight_coat",
+    "moon_pendant"
+   ],
+   "equipped": {
+    "weapon": "[\"run-7\",\"chief/chief\"]",
+    "charm": "[\"run-9\",\"chief/chief\"]",
+    "coat": "[\"run-10\",\"chief/chief\"]",
+    "boots": "[\"run-11\",\"chief/chief\"]",
+    "greaves": "[\"run-12\",\"chief/chief\"]"
+   },
+   "gearItems": 6,
+   "overflow": 0,
+   "materials": {
+    "iron": 32,
+    "dust": 14,
+    "cores": 6
+   },
+   "actionCheckpoints": {
+    "runes": 26812,
+    "huntSeals": 6,
+    "clears": {
+     "rootcourt": 1,
+     "belltower": 1,
+     "tidalwell": 1,
+     "bonepass": 1,
+     "sunworks": 1,
+     "hollowthrone": 1,
+     "frontier_night50": 1,
+     "frontier_night51": 1,
+     "frontier_night52": 1,
+     "frontier_night53": 1,
+     "frontier_night54": 1,
+     "frontier_night55": 1
+    },
+    "claims": {
+     "settled:run-1": true,
+     "first:rootcourt": true,
+     "quest:q1": true,
+     "settled:run-2": true,
+     "first:belltower": true,
+     "quest:q2": true,
+     "settled:run-3": true,
+     "first:tidalwell": true,
+     "quest:q3": true,
+     "settled:run-4": true,
+     "first:bonepass": true,
+     "quest:q4": true,
+     "settled:run-5": true,
+     "first:sunworks": true,
+     "quest:q5": true,
+     "settled:run-6": true,
+     "first:hollowthrone": true,
+     "quest:q6": true,
+     "settled:run-7": true,
+     "first:frontier_night50": true,
+     "settled:run-8": true,
+     "first:frontier_night51": true,
+     "settled:run-9": true,
+     "first:frontier_night52": true,
+     "settled:run-10": true,
+     "first:frontier_night53": true,
+     "settled:run-11": true,
+     "first:frontier_night54": true,
+     "settled:run-12": true,
+     "first:frontier_night55": true
+    }
+   }
+  },
+  "paid-mage": {
+   "sha256": "b5387cbe0ea5902f77837ba00141f2d4a71ae5b93543691776a74ebb2359a8ba",
+   "profile": "M6 level-26 earned main + six native night-captain drops, two real smith classes and real upgrades",
+   "origin": "design/playtest/v6/M5/origins/candidate/marshal5-standard.json",
+   "classId": "mage",
+   "job": null,
+   "level": 26,
+   "stats": {
+    "maxHp": 955,
+    "maxStamina": 166,
+    "maxMana": 189,
+    "attack": 193.952,
+    "defense": 0.331,
+    "speed": 295.08599999999996,
+    "staminaRegen": 50.112,
+    "manaRegen": 17.526,
+    "poise": 1.5828,
+    "critChance": 0.07,
+    "critDamage": 0.253,
+    "cdr": 0.226,
+    "elemDamage": 0.26
+   },
+   "weapon": "测潮星盘",
+   "sets": {
+    "hearth": 0,
+    "vigil": 0,
+    "gale": 0,
+    "reliquary": 0,
+    "astral": 5,
+    "breaker": 0
+   },
+   "unique": [
+    "oath_eternal"
+   ],
+   "passives": {
+    "flaskBonus": 0,
+    "relicOathSiphon": 0.05,
+    "weaponGlow": 5
+   },
+   "forge": {
+    "weapon": 5,
+    "armor": 5,
+    "flask": 0
+   },
+   "inventory": {
+    "pilgrim_sword": 1,
+    "pilgrim_staff": 1,
+    "pilgrim_coat": 1,
+    "soot_token": 3,
+    "camp_clasp": 1,
+    "rootseal": 1,
+    "bell_chip": 4,
+    "tongue_wrap": 1,
+    "bellseal": 1,
+    "salt_bead": 4,
+    "ebb_mesh": 1,
+    "tideseal": 1,
+    "bone_pin": 4,
+    "southbound_ribbon": 1,
+    "boneseal": 1,
+    "sun_rivet": 4,
+    "foundry_coat": 1,
+    "sunseal": 1,
+    "black_foil": 10,
+    "empty_crown": 1,
+    "brokenring": 1,
+    "bell_blade": 1,
+    "dawn_greatsword": 1,
+    "bell_rod": 1,
+    "tide_astrolabe": 1,
+    "sunlight_coat": 1,
+    "moon_pendant": 1
+   },
+   "oldStory": [
+    "dawn_greatsword",
+    "tide_astrolabe",
+    "sunlight_coat",
+    "moon_pendant"
+   ],
+   "equipped": {
+    "weapon": "[\"run-7\",\"chief/chief\"]",
+    "charm": "[\"run-9\",\"chief/chief\"]",
+    "coat": "[\"run-10\",\"chief/chief\"]",
+    "boots": "[\"run-11\",\"chief/chief\"]",
+    "greaves": "[\"run-12\",\"chief/chief\"]"
+   },
+   "gearItems": 6,
+   "overflow": 0,
+   "materials": {
+    "iron": 32,
+    "dust": 14,
+    "cores": 6
+   },
+   "actionCheckpoints": {
+    "runes": 26812,
+    "huntSeals": 6,
+    "clears": {
+     "rootcourt": 1,
+     "belltower": 1,
+     "tidalwell": 1,
+     "bonepass": 1,
+     "sunworks": 1,
+     "hollowthrone": 1,
+     "frontier_night50": 1,
+     "frontier_night51": 1,
+     "frontier_night52": 1,
+     "frontier_night53": 1,
+     "frontier_night54": 1,
+     "frontier_night55": 1
+    },
+    "claims": {
+     "settled:run-1": true,
+     "first:rootcourt": true,
+     "quest:q1": true,
+     "settled:run-2": true,
+     "first:belltower": true,
+     "quest:q2": true,
+     "settled:run-3": true,
+     "first:tidalwell": true,
+     "quest:q3": true,
+     "settled:run-4": true,
+     "first:bonepass": true,
+     "quest:q4": true,
+     "settled:run-5": true,
+     "first:sunworks": true,
+     "quest:q5": true,
+     "settled:run-6": true,
+     "first:hollowthrone": true,
+     "quest:q6": true,
+     "settled:run-7": true,
+     "first:frontier_night50": true,
+     "settled:run-8": true,
+     "first:frontier_night51": true,
+     "settled:run-9": true,
+     "first:frontier_night52": true,
+     "settled:run-10": true,
+     "first:frontier_night53": true,
+     "settled:run-11": true,
+     "first:frontier_night54": true,
+     "settled:run-12": true,
+     "first:frontier_night55": true
+    }
+   }
+  },
+  "paid-paladin": {
+   "sha256": "4ab9547c4a001bb5827c270a1d058bd5be3fc6e5766fb918bc591660daf3b26b",
+   "profile": "M6 level-26 earned main + six native night-captain drops, two real smith classes and real upgrades",
+   "origin": "design/playtest/v6/M5/origins/candidate/marshal5-standard.json",
+   "classId": "swordsman",
+   "job": "paladin",
+   "level": 26,
+   "stats": {
+    "maxHp": 1026,
+    "maxStamina": 166,
+    "maxMana": 0,
+    "attack": 195.89151999999999,
+    "defense": 0.37,
+    "speed": 295.08599999999996,
+    "staminaRegen": 50.112,
+    "manaRegen": 0,
+    "poise": 1.5828,
+    "critChance": 0.07,
+    "critDamage": 0.253,
+    "cdr": 0.226,
+    "elemDamage": 0.26
+   },
+   "weapon": "拂晓",
+   "sets": {
+    "hearth": 0,
+    "vigil": 0,
+    "gale": 0,
+    "reliquary": 0,
+    "astral": 5,
+    "breaker": 0
+   },
+   "unique": [
+    "oath_eternal"
+   ],
+   "passives": {
+    "flaskBonus": 0,
+    "relicOathSiphon": 0.05,
+    "weaponGlow": 5
+   },
+   "forge": {
+    "weapon": 5,
+    "armor": 5,
+    "flask": 0
+   },
+   "inventory": {
+    "pilgrim_sword": 1,
+    "pilgrim_staff": 1,
+    "pilgrim_coat": 1,
+    "soot_token": 3,
+    "camp_clasp": 1,
+    "rootseal": 1,
+    "bell_chip": 4,
+    "tongue_wrap": 1,
+    "bellseal": 1,
+    "salt_bead": 4,
+    "ebb_mesh": 1,
+    "tideseal": 1,
+    "bone_pin": 4,
+    "southbound_ribbon": 1,
+    "boneseal": 1,
+    "sun_rivet": 4,
+    "foundry_coat": 1,
+    "sunseal": 1,
+    "black_foil": 10,
+    "empty_crown": 1,
+    "brokenring": 1,
+    "bell_blade": 1,
+    "dawn_greatsword": 1,
+    "bell_rod": 1,
+    "tide_astrolabe": 1,
+    "sunlight_coat": 1,
+    "moon_pendant": 1
+   },
+   "oldStory": [
+    "dawn_greatsword",
+    "tide_astrolabe",
+    "sunlight_coat",
+    "moon_pendant"
+   ],
+   "equipped": {
+    "weapon": "[\"run-7\",\"chief/chief\"]",
+    "charm": "[\"run-9\",\"chief/chief\"]",
+    "coat": "[\"run-10\",\"chief/chief\"]",
+    "boots": "[\"run-11\",\"chief/chief\"]",
+    "greaves": "[\"run-12\",\"chief/chief\"]"
+   },
+   "gearItems": 6,
+   "overflow": 0,
+   "materials": {
+    "iron": 32,
+    "dust": 14,
+    "cores": 6
+   },
+   "actionCheckpoints": {
+    "runes": 26812,
+    "huntSeals": 6,
+    "clears": {
+     "rootcourt": 1,
+     "belltower": 1,
+     "tidalwell": 1,
+     "bonepass": 1,
+     "sunworks": 1,
+     "hollowthrone": 1,
+     "frontier_night50": 1,
+     "frontier_night51": 1,
+     "frontier_night52": 1,
+     "frontier_night53": 1,
+     "frontier_night54": 1,
+     "frontier_night55": 1
+    },
+    "claims": {
+     "settled:run-1": true,
+     "first:rootcourt": true,
+     "quest:q1": true,
+     "settled:run-2": true,
+     "first:belltower": true,
+     "quest:q2": true,
+     "settled:run-3": true,
+     "first:tidalwell": true,
+     "quest:q3": true,
+     "settled:run-4": true,
+     "first:bonepass": true,
+     "quest:q4": true,
+     "settled:run-5": true,
+     "first:sunworks": true,
+     "quest:q5": true,
+     "settled:run-6": true,
+     "first:hollowthrone": true,
+     "quest:q6": true,
+     "settled:run-7": true,
+     "first:frontier_night50": true,
+     "settled:run-8": true,
+     "first:frontier_night51": true,
+     "settled:run-9": true,
+     "first:frontier_night52": true,
+     "settled:run-10": true,
+     "first:frontier_night53": true,
+     "settled:run-11": true,
+     "first:frontier_night54": true,
+     "settled:run-12": true,
+     "first:frontier_night55": true
+    }
+   }
+  },
+  "paid-assassin": {
+   "sha256": "077dcdf1048ad671e4ee5a1d292ba522fe37524e1edc6a9e490d41661e413dd1",
+   "profile": "M6 level-26 earned main + six native night-captain drops, two real smith classes and real upgrades",
+   "origin": "design/playtest/v6/M5/origins/candidate/marshal5-standard.json",
+   "classId": "swordsman",
+   "job": "assassin",
+   "level": 26,
+   "stats": {
+    "maxHp": 833,
+    "maxStamina": 166,
+    "maxMana": 0,
+    "attack": 190.07296,
+    "defense": 0.33099999999999996,
+    "speed": 342.29975999999994,
+    "staminaRegen": 50.112,
+    "manaRegen": 0,
+    "poise": 1.5828,
+    "critChance": 0.07,
+    "critDamage": 0.253,
+    "cdr": 0.226,
+    "elemDamage": 0.26
+   },
+   "weapon": "拂晓",
+   "sets": {
+    "hearth": 0,
+    "vigil": 0,
+    "gale": 0,
+    "reliquary": 0,
+    "astral": 5,
+    "breaker": 0
+   },
+   "unique": [
+    "oath_eternal"
+   ],
+   "passives": {
+    "flaskBonus": 0,
+    "relicOathSiphon": 0.05,
+    "weaponGlow": 5
+   },
+   "forge": {
+    "weapon": 5,
+    "armor": 5,
+    "flask": 0
+   },
+   "inventory": {
+    "pilgrim_sword": 1,
+    "pilgrim_staff": 1,
+    "pilgrim_coat": 1,
+    "soot_token": 3,
+    "camp_clasp": 1,
+    "rootseal": 1,
+    "bell_chip": 4,
+    "tongue_wrap": 1,
+    "bellseal": 1,
+    "salt_bead": 4,
+    "ebb_mesh": 1,
+    "tideseal": 1,
+    "bone_pin": 4,
+    "southbound_ribbon": 1,
+    "boneseal": 1,
+    "sun_rivet": 4,
+    "foundry_coat": 1,
+    "sunseal": 1,
+    "black_foil": 10,
+    "empty_crown": 1,
+    "brokenring": 1,
+    "bell_blade": 1,
+    "dawn_greatsword": 1,
+    "bell_rod": 1,
+    "tide_astrolabe": 1,
+    "sunlight_coat": 1,
+    "moon_pendant": 1
+   },
+   "oldStory": [
+    "dawn_greatsword",
+    "tide_astrolabe",
+    "sunlight_coat",
+    "moon_pendant"
+   ],
+   "equipped": {
+    "weapon": "[\"run-7\",\"chief/chief\"]",
+    "charm": "[\"run-9\",\"chief/chief\"]",
+    "coat": "[\"run-10\",\"chief/chief\"]",
+    "boots": "[\"run-11\",\"chief/chief\"]",
+    "greaves": "[\"run-12\",\"chief/chief\"]"
+   },
+   "gearItems": 6,
+   "overflow": 0,
+   "materials": {
+    "iron": 32,
+    "dust": 14,
+    "cores": 6
+   },
+   "actionCheckpoints": {
+    "runes": 26812,
+    "huntSeals": 6,
+    "clears": {
+     "rootcourt": 1,
+     "belltower": 1,
+     "tidalwell": 1,
+     "bonepass": 1,
+     "sunworks": 1,
+     "hollowthrone": 1,
+     "frontier_night50": 1,
+     "frontier_night51": 1,
+     "frontier_night52": 1,
+     "frontier_night53": 1,
+     "frontier_night54": 1,
+     "frontier_night55": 1
+    },
+    "claims": {
+     "settled:run-1": true,
+     "first:rootcourt": true,
+     "quest:q1": true,
+     "settled:run-2": true,
+     "first:belltower": true,
+     "quest:q2": true,
+     "settled:run-3": true,
+     "first:tidalwell": true,
+     "quest:q3": true,
+     "settled:run-4": true,
+     "first:bonepass": true,
+     "quest:q4": true,
+     "settled:run-5": true,
+     "first:sunworks": true,
+     "quest:q5": true,
+     "settled:run-6": true,
+     "first:hollowthrone": true,
+     "quest:q6": true,
+     "settled:run-7": true,
+     "first:frontier_night50": true,
+     "settled:run-8": true,
+     "first:frontier_night51": true,
+     "settled:run-9": true,
+     "first:frontier_night52": true,
+     "settled:run-10": true,
+     "first:frontier_night53": true,
+     "settled:run-11": true,
+     "first:frontier_night54": true,
+     "settled:run-12": true,
+     "first:frontier_night55": true
+    }
+   }
+  },
+  "paid-guardian": {
+   "sha256": "3803ea338494d3a8899d1e45b501310db4697b2419891724d74583b7ef55596f",
+   "profile": "M6 level-26 earned main + six native night-captain drops, two real smith classes and real upgrades",
+   "origin": "design/playtest/v6/M5/origins/candidate/marshal5-standard.json",
+   "classId": "swordsman",
+   "job": "guardian",
+   "level": 26,
+   "stats": {
+    "maxHp": 1192,
+    "maxStamina": 166,
+    "maxMana": 0,
+    "attack": 192.01248,
+    "defense": 0.5104,
+    "speed": 256.72481999999997,
+    "staminaRegen": 50.112,
+    "manaRegen": 0,
+    "poise": 1.5828,
+    "critChance": 0.07,
+    "critDamage": 0.253,
+    "cdr": 0.226,
+    "elemDamage": 0.26
+   },
+   "weapon": "拂晓",
+   "sets": {
+    "hearth": 0,
+    "vigil": 0,
+    "gale": 0,
+    "reliquary": 0,
+    "astral": 5,
+    "breaker": 0
+   },
+   "unique": [
+    "oath_eternal"
+   ],
+   "passives": {
+    "flaskBonus": 0,
+    "relicOathSiphon": 0.05,
+    "weaponGlow": 5
+   },
+   "forge": {
+    "weapon": 5,
+    "armor": 5,
+    "flask": 0
+   },
+   "inventory": {
+    "pilgrim_sword": 1,
+    "pilgrim_staff": 1,
+    "pilgrim_coat": 1,
+    "soot_token": 3,
+    "camp_clasp": 1,
+    "rootseal": 1,
+    "bell_chip": 4,
+    "tongue_wrap": 1,
+    "bellseal": 1,
+    "salt_bead": 4,
+    "ebb_mesh": 1,
+    "tideseal": 1,
+    "bone_pin": 4,
+    "southbound_ribbon": 1,
+    "boneseal": 1,
+    "sun_rivet": 4,
+    "foundry_coat": 1,
+    "sunseal": 1,
+    "black_foil": 10,
+    "empty_crown": 1,
+    "brokenring": 1,
+    "bell_blade": 1,
+    "dawn_greatsword": 1,
+    "bell_rod": 1,
+    "tide_astrolabe": 1,
+    "sunlight_coat": 1,
+    "moon_pendant": 1
+   },
+   "oldStory": [
+    "dawn_greatsword",
+    "tide_astrolabe",
+    "sunlight_coat",
+    "moon_pendant"
+   ],
+   "equipped": {
+    "weapon": "[\"run-7\",\"chief/chief\"]",
+    "charm": "[\"run-9\",\"chief/chief\"]",
+    "coat": "[\"run-10\",\"chief/chief\"]",
+    "boots": "[\"run-11\",\"chief/chief\"]",
+    "greaves": "[\"run-12\",\"chief/chief\"]"
+   },
+   "gearItems": 6,
+   "overflow": 0,
+   "materials": {
+    "iron": 32,
+    "dust": 14,
+    "cores": 6
+   },
+   "actionCheckpoints": {
+    "runes": 26812,
+    "huntSeals": 6,
+    "clears": {
+     "rootcourt": 1,
+     "belltower": 1,
+     "tidalwell": 1,
+     "bonepass": 1,
+     "sunworks": 1,
+     "hollowthrone": 1,
+     "frontier_night50": 1,
+     "frontier_night51": 1,
+     "frontier_night52": 1,
+     "frontier_night53": 1,
+     "frontier_night54": 1,
+     "frontier_night55": 1
+    },
+    "claims": {
+     "settled:run-1": true,
+     "first:rootcourt": true,
+     "quest:q1": true,
+     "settled:run-2": true,
+     "first:belltower": true,
+     "quest:q2": true,
+     "settled:run-3": true,
+     "first:tidalwell": true,
+     "quest:q3": true,
+     "settled:run-4": true,
+     "first:bonepass": true,
+     "quest:q4": true,
+     "settled:run-5": true,
+     "first:sunworks": true,
+     "quest:q5": true,
+     "settled:run-6": true,
+     "first:hollowthrone": true,
+     "quest:q6": true,
+     "settled:run-7": true,
+     "first:frontier_night50": true,
+     "settled:run-8": true,
+     "first:frontier_night51": true,
+     "settled:run-9": true,
+     "first:frontier_night52": true,
+     "settled:run-10": true,
+     "first:frontier_night53": true,
+     "settled:run-11": true,
+     "first:frontier_night54": true,
+     "settled:run-12": true,
+     "first:frontier_night55": true
+    }
+   }
+  },
+  "paid-priest": {
+   "sha256": "508f47ece57c3399583358aab11a05d40fa4e5d1ba9a720f5fb793e980fb4842",
+   "profile": "M6 level-26 earned main + six native night-captain drops, two real smith classes and real upgrades",
+   "origin": "design/playtest/v6/M5/origins/candidate/marshal5-standard.json",
+   "classId": "swordsman",
+   "job": "priest",
+   "level": 26,
+   "stats": {
+    "maxHp": 1122,
+    "maxStamina": 166,
+    "maxMana": 0,
+    "attack": 182.31487999999996,
+    "defense": 0.39339999999999997,
+    "speed": 268.52826,
+    "staminaRegen": 50.112,
+    "manaRegen": 0,
+    "poise": 1.5828,
+    "critChance": 0.07,
+    "critDamage": 0.253,
+    "cdr": 0.226,
+    "elemDamage": 0.26
+   },
+   "weapon": "拂晓",
+   "sets": {
+    "hearth": 0,
+    "vigil": 0,
+    "gale": 0,
+    "reliquary": 0,
+    "astral": 5,
+    "breaker": 0
+   },
+   "unique": [
+    "oath_eternal"
+   ],
+   "passives": {
+    "flaskBonus": 0,
+    "relicOathSiphon": 0.05,
+    "weaponGlow": 5
+   },
+   "forge": {
+    "weapon": 5,
+    "armor": 5,
+    "flask": 0
+   },
+   "inventory": {
+    "pilgrim_sword": 1,
+    "pilgrim_staff": 1,
+    "pilgrim_coat": 1,
+    "soot_token": 3,
+    "camp_clasp": 1,
+    "rootseal": 1,
+    "bell_chip": 4,
+    "tongue_wrap": 1,
+    "bellseal": 1,
+    "salt_bead": 4,
+    "ebb_mesh": 1,
+    "tideseal": 1,
+    "bone_pin": 4,
+    "southbound_ribbon": 1,
+    "boneseal": 1,
+    "sun_rivet": 4,
+    "foundry_coat": 1,
+    "sunseal": 1,
+    "black_foil": 10,
+    "empty_crown": 1,
+    "brokenring": 1,
+    "bell_blade": 1,
+    "dawn_greatsword": 1,
+    "bell_rod": 1,
+    "tide_astrolabe": 1,
+    "sunlight_coat": 1,
+    "moon_pendant": 1
+   },
+   "oldStory": [
+    "dawn_greatsword",
+    "tide_astrolabe",
+    "sunlight_coat",
+    "moon_pendant"
+   ],
+   "equipped": {
+    "weapon": "[\"run-7\",\"chief/chief\"]",
+    "charm": "[\"run-9\",\"chief/chief\"]",
+    "coat": "[\"run-10\",\"chief/chief\"]",
+    "boots": "[\"run-11\",\"chief/chief\"]",
+    "greaves": "[\"run-12\",\"chief/chief\"]"
+   },
+   "gearItems": 6,
+   "overflow": 0,
+   "materials": {
+    "iron": 32,
+    "dust": 14,
+    "cores": 6
+   },
+   "actionCheckpoints": {
+    "runes": 26812,
+    "huntSeals": 6,
+    "clears": {
+     "rootcourt": 1,
+     "belltower": 1,
+     "tidalwell": 1,
+     "bonepass": 1,
+     "sunworks": 1,
+     "hollowthrone": 1,
+     "frontier_night50": 1,
+     "frontier_night51": 1,
+     "frontier_night52": 1,
+     "frontier_night53": 1,
+     "frontier_night54": 1,
+     "frontier_night55": 1
+    },
+    "claims": {
+     "settled:run-1": true,
+     "first:rootcourt": true,
+     "quest:q1": true,
+     "settled:run-2": true,
+     "first:belltower": true,
+     "quest:q2": true,
+     "settled:run-3": true,
+     "first:tidalwell": true,
+     "quest:q3": true,
+     "settled:run-4": true,
+     "first:bonepass": true,
+     "quest:q4": true,
+     "settled:run-5": true,
+     "first:sunworks": true,
+     "quest:q5": true,
+     "settled:run-6": true,
+     "first:hollowthrone": true,
+     "quest:q6": true,
+     "settled:run-7": true,
+     "first:frontier_night50": true,
+     "settled:run-8": true,
+     "first:frontier_night51": true,
+     "settled:run-9": true,
+     "first:frontier_night52": true,
+     "settled:run-10": true,
+     "first:frontier_night53": true,
+     "settled:run-11": true,
+     "first:frontier_night54": true,
+     "settled:run-12": true,
+     "first:frontier_night55": true
+    }
+   }
+  },
+  "paid-elementalist": {
+   "sha256": "eddc05877c4467ba04d35e85fbfd4c07e40d6ebfd88d76f27edae04584cc82f9",
+   "profile": "M6 level-26 earned main + six native night-captain drops, two real smith classes and real upgrades",
+   "origin": "design/playtest/v6/M5/origins/candidate/marshal5-standard.json",
+   "classId": "mage",
+   "job": "elementalist",
+   "level": 26,
+   "stats": {
+    "maxHp": 885,
+    "maxStamina": 166,
+    "maxMana": 189,
+    "attack": 193.952,
+    "defense": 0.36219999999999997,
+    "speed": 303.93857999999994,
+    "staminaRegen": 50.112,
+    "manaRegen": 17.526,
+    "poise": 1.5828,
+    "critChance": 0.07,
+    "critDamage": 0.253,
+    "cdr": 0.226,
+    "elemDamage": 0.26
+   },
+   "weapon": "测潮星盘",
+   "sets": {
+    "hearth": 0,
+    "vigil": 0,
+    "gale": 0,
+    "reliquary": 0,
+    "astral": 5,
+    "breaker": 0
+   },
+   "unique": [
+    "oath_eternal"
+   ],
+   "passives": {
+    "flaskBonus": 0,
+    "relicOathSiphon": 0.05,
+    "weaponGlow": 5
+   },
+   "forge": {
+    "weapon": 5,
+    "armor": 5,
+    "flask": 0
+   },
+   "inventory": {
+    "pilgrim_sword": 1,
+    "pilgrim_staff": 1,
+    "pilgrim_coat": 1,
+    "soot_token": 3,
+    "camp_clasp": 1,
+    "rootseal": 1,
+    "bell_chip": 4,
+    "tongue_wrap": 1,
+    "bellseal": 1,
+    "salt_bead": 4,
+    "ebb_mesh": 1,
+    "tideseal": 1,
+    "bone_pin": 4,
+    "southbound_ribbon": 1,
+    "boneseal": 1,
+    "sun_rivet": 4,
+    "foundry_coat": 1,
+    "sunseal": 1,
+    "black_foil": 10,
+    "empty_crown": 1,
+    "brokenring": 1,
+    "bell_blade": 1,
+    "dawn_greatsword": 1,
+    "bell_rod": 1,
+    "tide_astrolabe": 1,
+    "sunlight_coat": 1,
+    "moon_pendant": 1
+   },
+   "oldStory": [
+    "dawn_greatsword",
+    "tide_astrolabe",
+    "sunlight_coat",
+    "moon_pendant"
+   ],
+   "equipped": {
+    "weapon": "[\"run-7\",\"chief/chief\"]",
+    "charm": "[\"run-9\",\"chief/chief\"]",
+    "coat": "[\"run-10\",\"chief/chief\"]",
+    "boots": "[\"run-11\",\"chief/chief\"]",
+    "greaves": "[\"run-12\",\"chief/chief\"]"
+   },
+   "gearItems": 6,
+   "overflow": 0,
+   "materials": {
+    "iron": 32,
+    "dust": 14,
+    "cores": 6
+   },
+   "actionCheckpoints": {
+    "runes": 26812,
+    "huntSeals": 6,
+    "clears": {
+     "rootcourt": 1,
+     "belltower": 1,
+     "tidalwell": 1,
+     "bonepass": 1,
+     "sunworks": 1,
+     "hollowthrone": 1,
+     "frontier_night50": 1,
+     "frontier_night51": 1,
+     "frontier_night52": 1,
+     "frontier_night53": 1,
+     "frontier_night54": 1,
+     "frontier_night55": 1
+    },
+    "claims": {
+     "settled:run-1": true,
+     "first:rootcourt": true,
+     "quest:q1": true,
+     "settled:run-2": true,
+     "first:belltower": true,
+     "quest:q2": true,
+     "settled:run-3": true,
+     "first:tidalwell": true,
+     "quest:q3": true,
+     "settled:run-4": true,
+     "first:bonepass": true,
+     "quest:q4": true,
+     "settled:run-5": true,
+     "first:sunworks": true,
+     "quest:q5": true,
+     "settled:run-6": true,
+     "first:hollowthrone": true,
+     "quest:q6": true,
+     "settled:run-7": true,
+     "first:frontier_night50": true,
+     "settled:run-8": true,
+     "first:frontier_night51": true,
+     "settled:run-9": true,
+     "first:frontier_night52": true,
+     "settled:run-10": true,
+     "first:frontier_night53": true,
+     "settled:run-11": true,
+     "first:frontier_night54": true,
+     "settled:run-12": true,
+     "first:frontier_night55": true
+    }
+   }
+  },
+  "crafted-mail": {
+   "sha256": "2b4d20b6a2d11b7d9d5818c3883a83c4c61f6d692a268c5cd54faed230a0d622",
+   "profile": "M6 earned Chapter 4 materials > real recipe road_mail, re-craft refused",
+   "origin": "design/playtest/v6/M5/origins/candidate/frostking-standard.json",
+   "classId": "mage",
+   "job": null,
+   "level": 14,
+   "stats": {
+    "maxHp": 626,
+    "maxStamina": 136,
+    "maxMana": 126,
+    "attack": 85.5,
+    "defense": 0.14,
+    "speed": 263,
+    "staminaRegen": 48,
+    "manaRegen": 11.5,
+    "poise": 1,
+    "critChance": 0,
+    "critDamage": 0,
+    "cdr": 0,
+    "elemDamage": 0
+   },
+   "weapon": "守火短杖",
+   "passives": {
+    "flaskBonus": 0,
+    "weaponGlow": 3
+   },
+   "forge": {
+    "weapon": 3,
+    "armor": 2,
+    "flask": 0
+   },
+   "inventory": {
+    "pilgrim_sword": 1,
+    "pilgrim_staff": 1,
+    "pilgrim_coat": 1,
+    "soot_token": 7,
+    "camp_clasp": 1,
+    "rootseal": 1,
+    "ember_vial": 3,
+    "lamp_wick": 1,
+    "forge_shard": 1,
+    "bell_chip": 6,
+    "tongue_wrap": 1,
+    "bellseal": 1,
+    "witness_clasp": 1,
+    "salt_bead": 7,
+    "ebb_mesh": 1,
+    "tideseal": 1,
+    "salt_scarf": 1,
+    "bone_pin": 6,
+    "hinge_mail": 1
+   },
+   "oldStory": [
+    "pilgrim_sword",
+    "pilgrim_staff",
+    "hinge_mail",
+    null
+   ],
+   "equipped": {},
+   "gearItems": 0,
+   "overflow": 0,
+   "actionCheckpoints": {
+    "runes": 11741,
+    "huntSeals": 0,
+    "clears": {
+     "rootcourt": 1,
+     "sevenbridge": 1,
+     "belltower": 1,
+     "waxarchive": 1,
+     "tidalwell": 1,
+     "lastferry": 1
+    },
+    "claims": {
+     "settled:run-1": true,
+     "first:rootcourt": true,
+     "quest:q1": true,
+     "settled:run-2": true,
+     "first:sevenbridge": true,
+     "quest:bridge_keys": true,
+     "settled:run-3": true,
+     "first:belltower": true,
+     "quest:q2": true,
+     "settled:run-4": true,
+     "first:waxarchive": true,
+     "quest:bell_wax": true,
+     "settled:run-5": true,
+     "first:tidalwell": true,
+     "quest:q3": true,
+     "settled:run-6": true,
+     "first:lastferry": true,
+     "quest:lantern_book": true,
+     "craft:road_mail": true
+    }
+   }
+  },
+  "capacity-80-plus-20": {
+   "sha256": "325536b5b4967a52df8dfefce0b942c1409f5be64b9d7fda7d3610d271972634",
+   "profile": "synthetic M6 valid capacity stress only; ordinary generated award objects and normal serialized v2 data",
+   "origin": "design/playtest/v6/M5/origins/candidate/marshal5-standard.json",
+   "classId": "mage",
+   "job": null,
+   "level": 26,
+   "stats": {
+    "maxHp": 955,
+    "maxStamina": 166,
+    "maxMana": 189,
+    "attack": 193.952,
+    "defense": 0.331,
+    "speed": 295.08599999999996,
+    "staminaRegen": 50.112,
+    "manaRegen": 17.526,
+    "poise": 1.5828,
+    "critChance": 0.07,
+    "critDamage": 0.253,
+    "cdr": 0.226,
+    "elemDamage": 0.26
+   },
+   "weapon": "测潮星盘",
+   "sets": {
+    "hearth": 0,
+    "vigil": 0,
+    "gale": 0,
+    "reliquary": 0,
+    "astral": 5,
+    "breaker": 0
+   },
+   "unique": [
+    "oath_eternal"
+   ],
+   "passives": {
+    "flaskBonus": 0,
+    "relicOathSiphon": 0.05,
+    "weaponGlow": 5
+   },
+   "forge": {
+    "weapon": 5,
+    "armor": 5,
+    "flask": 0
+   },
+   "inventory": {
+    "pilgrim_sword": 1,
+    "pilgrim_staff": 1,
+    "pilgrim_coat": 1,
+    "soot_token": 3,
+    "camp_clasp": 1,
+    "rootseal": 1,
+    "bell_chip": 4,
+    "tongue_wrap": 1,
+    "bellseal": 1,
+    "salt_bead": 4,
+    "ebb_mesh": 1,
+    "tideseal": 1,
+    "bone_pin": 4,
+    "southbound_ribbon": 1,
+    "boneseal": 1,
+    "sun_rivet": 4,
+    "foundry_coat": 1,
+    "sunseal": 1,
+    "black_foil": 10,
+    "empty_crown": 1,
+    "brokenring": 1,
+    "bell_blade": 1,
+    "dawn_greatsword": 1,
+    "bell_rod": 1,
+    "tide_astrolabe": 1,
+    "sunlight_coat": 1,
+    "moon_pendant": 1
+   },
+   "oldStory": [
+    "dawn_greatsword",
+    "tide_astrolabe",
+    "sunlight_coat",
+    "moon_pendant"
+   ],
+   "equipped": {
+    "weapon": "[\"run-7\",\"chief/chief\"]",
+    "charm": "[\"run-9\",\"chief/chief\"]",
+    "coat": "[\"run-10\",\"chief/chief\"]",
+    "boots": "[\"run-11\",\"chief/chief\"]",
+    "greaves": "[\"run-12\",\"chief/chief\"]"
+   },
+   "gearItems": 80,
+   "overflow": 20,
+   "materials": {
+    "iron": 596,
+    "dust": 296,
+    "cores": 100
+   },
+   "actionCheckpoints": {
+    "runes": 26812,
+    "huntSeals": 6,
+    "clears": {
+     "rootcourt": 1,
+     "belltower": 1,
+     "tidalwell": 1,
+     "bonepass": 1,
+     "sunworks": 1,
+     "hollowthrone": 1,
+     "frontier_night50": 1,
+     "frontier_night51": 1,
+     "frontier_night52": 1,
+     "frontier_night53": 1,
+     "frontier_night54": 1,
+     "frontier_night55": 1
+    },
+    "claims": {
+     "settled:run-1": true,
+     "first:rootcourt": true,
+     "quest:q1": true,
+     "settled:run-2": true,
+     "first:belltower": true,
+     "quest:q2": true,
+     "settled:run-3": true,
+     "first:tidalwell": true,
+     "quest:q3": true,
+     "settled:run-4": true,
+     "first:bonepass": true,
+     "quest:q4": true,
+     "settled:run-5": true,
+     "first:sunworks": true,
+     "quest:q5": true,
+     "settled:run-6": true,
+     "first:hollowthrone": true,
+     "quest:q6": true,
+     "settled:run-7": true,
+     "first:frontier_night50": true,
+     "settled:run-8": true,
+     "first:frontier_night51": true,
+     "settled:run-9": true,
+     "first:frontier_night52": true,
+     "settled:run-10": true,
+     "first:frontier_night53": true,
+     "settled:run-11": true,
+     "first:frontier_night54": true,
+     "settled:run-12": true,
+     "first:frontier_night55": true
+    }
+   }
+  }
+ }
+}

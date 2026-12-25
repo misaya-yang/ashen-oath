@@ -1,0 +1,47 @@
+{
+  "scope": "npm test default; all v2–v6, identical configured discovery, original case name + file + duplicate ordinal. No skips added. Nonzero full-suite status remains visible.",
+  "baselineCommit": "f85c8430b04945247bd602355f30317684e6b456",
+  "command": "npm test -- --maxWorkers=1 --reporter=json",
+  "baselineExit": 1,
+  "candidateExit": 1,
+  "baseline": {
+    "total": 2452,
+    "passed": 1869,
+    "failed": 578,
+    "skipped": 5,
+    "files": 413,
+    "failedFiles": 178
+  },
+  "workingTree": {
+    "total": 2487,
+    "passed": 1907,
+    "failed": 575,
+    "skipped": 5,
+    "files": 418,
+    "failedFiles": 176
+  },
+  "previousPassingRegressions": [],
+  "newlyIntroducedFailingCases": [],
+  "removedCases": [],
+  "newlySkipped": [],
+  "fixedTests": [
+    {
+      "file": "tests/v2/ashen-herl-ritual-ground.test.ts",
+      "title": "赫尔真门：旧假绿圈内侧仍中22，真椭圆界外9u不伤；绿圈消而真金结始终存在到实际消耗",
+      "instance": 1
+    },
+    {
+      "file": "tests/v2/ashen-herl-ritual-ground.test.ts",
+      "title": "按键真破坏：中断同拍撤圈，无假破土、假回血或锁地",
+      "instance": 1
+    },
+    {
+      "file": "tests/v2/ashen-ice-charge-readable-ground.test.ts",
+      "title": "真雪沟低/全效：窄冰轨的原端盖外无碰撞，轨中实伤与移动接触描边逐拍一致",
+      "instance": 1
+    }
+  ],
+  "remainingFailedCasesByVersion": {
+    "v2": 575
+  }
+}

@@ -1,0 +1,486 @@
+{
+ "variant": "before",
+ "mode": "combat",
+ "id": "hearth",
+ "viewport": "desktop",
+ "fixture": "earned/hearth.json",
+ "set": "hearth",
+ "count": 4,
+ "slug": "before-combat-hearth-desktop",
+ "raw": "1776862b451a41138f1d55300e597f68f4c3c356e53b76d302fa615f342a5cb6",
+ "origin": "http://127.0.0.1:8100",
+ "expected": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+ "served": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+ "checks": [],
+ "errors": [],
+ "external": [],
+ "net": [],
+ "images": [
+  {
+   "label": "matched-old-opportunity",
+   "file": "before-combat-hearth-desktop--matched-old-opportunity.jpg",
+   "sha": "ab4f670e00efbe883345f242887dea5dc364dc69675137951d66c9097f008d1c",
+   "frameOrElement": {
+    "f": 85,
+    "t": 1.2833333333333337,
+    "p": {
+     "x": 194.57467997069932,
+     "y": 433.86755194226856,
+     "z": 0,
+     "hp": 868,
+     "maxHp": 868,
+     "st": 157,
+     "maxSt": 157,
+     "mp": 0,
+     "cd": {},
+     "pose": "run"
+    },
+    "fields": [],
+    "shots": [],
+    "combo": 1,
+    "sets": {
+     "hearth": 4
+    },
+    "settings": {
+     "effects": true,
+     "reducedFlash": true
+    },
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "canvas": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "alive": [
+     [
+      "vault-1/reserve0-0",
+      161,
+      240.48744915003797,
+      376.07798866973314
+     ],
+     [
+      "vault-1/reserve0-3",
+      161,
+      340.15901016247335,
+      466.6535951150461
+     ],
+     [
+      "vault-1/reserve0-1",
+      185,
+      360.6493192000179,
+      512.0686782456455
+     ],
+     [
+      "vault-1/reserve0-4",
+      185,
+      315.50845670549995,
+      375.522783669597
+     ],
+     [
+      "vault-1/reserve0-6",
+      185,
+      409.0109009723092,
+      519.1035585251345
+     ],
+     [
+      "vault-1/mob1",
+      301,
+      522.3053703393216,
+      478.54485239005174
+     ],
+     [
+      "vault-1/mob2",
+      216,
+      563.0967443216749,
+      401.29986148533493
+     ],
+     [
+      "vault-1/reserve0-5",
+      147,
+      645.8630791744058,
+      494.92361452221274
+     ],
+     [
+      "vault-1/reserve0-2",
+      152,
+      676.2940222945779,
+      404.4372726578328
+     ]
+    ],
+    "hud": []
+   },
+   "projection": null
+  }
+ ],
+ "entry": {
+  "f": 0,
+  "t": 0,
+  "p": {
+   "x": 176,
+   "y": 445,
+   "z": 0,
+   "hp": 868,
+   "maxHp": 868,
+   "st": 157,
+   "maxSt": 157,
+   "mp": 0,
+   "cd": {},
+   "pose": "idle"
+  },
+  "fields": [],
+  "shots": [],
+  "combo": 0,
+  "sets": {
+   "hearth": 4
+  },
+  "settings": {
+   "effects": true,
+   "reducedFlash": true
+  },
+  "stage": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "canvas": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "alive": [
+   [
+    "vault-1/mob0",
+    237,
+    373,
+    450
+   ],
+   [
+    "vault-1/reserve0-0",
+    161,
+    404,
+    393
+   ],
+   [
+    "vault-1/reserve0-3",
+    161,
+    467,
+    509
+   ],
+   [
+    "vault-1/reserve0-1",
+    185,
+    495,
+    456
+   ],
+   [
+    "vault-1/reserve0-4",
+    185,
+    531,
+    400
+   ],
+   [
+    "vault-1/reserve0-6",
+    185,
+    562,
+    500
+   ],
+   [
+    "vault-1/mob1",
+    301,
+    635,
+    456
+   ],
+   [
+    "vault-1/mob2",
+    216,
+    673,
+    381
+   ],
+   [
+    "vault-1/reserve0-5",
+    147,
+    734,
+    511
+   ],
+   [
+    "vault-1/reserve0-2",
+    152,
+    796,
+    444
+   ]
+  ],
+  "hud": []
+ },
+ "renderer": {
+  "phaser": "4.2.1",
+  "type": 2,
+  "webgl": true,
+  "maxTextureSize": 8192,
+  "maxTextures": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "plan": {
+  "off": 0,
+  "expectedReceipt": 58,
+  "frames": 294,
+  "set": "hearth",
+  "cardinality": 4,
+  "keysSHA": "356660d66f9a31532170390b28e6d8917c835ea47218fc2bb9759504b09e4cb5"
+ },
+ "battle": {
+  "receipt": null,
+  "fieldFirst": null,
+  "paid": null,
+  "paymentCount": 0,
+  "result": null,
+  "trace": [
+   {
+    "f": 0,
+    "t": 0,
+    "hp": 868,
+    "st": 157,
+    "mp": 0,
+    "xy": [
+     176,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 12,
+    "t": 0.19999999999999998,
+    "hp": 868,
+    "st": 157,
+    "mp": 0,
+    "xy": [
+     176,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 24,
+    "t": 0.39999999999999997,
+    "hp": 868,
+    "st": 157,
+    "mp": 0,
+    "xy": [
+     176,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 36,
+    "t": 0.6000000000000002,
+    "hp": 868,
+    "st": 157,
+    "mp": 0,
+    "xy": [
+     176,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 48,
+    "t": 0.8000000000000008,
+    "hp": 868,
+    "st": 157,
+    "mp": 0,
+    "xy": [
+     176,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 60,
+    "t": 0.9833333333333347,
+    "hp": 868,
+    "st": 157,
+    "mp": 0,
+    "xy": [
+     186.90930041152262,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 72,
+    "t": 1.0666666666666678,
+    "hp": 868,
+    "st": 157,
+    "mp": 0,
+    "xy": [
+     192,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 84,
+    "t": 1.266666666666667,
+    "hp": 868,
+    "st": 157,
+    "mp": 0,
+    "xy": [
+     194.57467997069932,
+     437.5086992756019,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   }
+  ],
+  "rawEvents": [
+   {
+    "id": 8,
+    "type": "hit",
+    "t": 0.9833333333333347,
+    "to": "vault-1/mob0",
+    "from": "player",
+    "move": "sword_crescent",
+    "element": "sword",
+    "amount": 237,
+    "data": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "bone",
+     "counterHit": true,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 280.41423868312756,
+    "y": 445,
+    "z": 98.8448148148148
+   }
+  ],
+  "unexpectedFrameAdvances": [],
+  "final": {
+   "f": 84,
+   "t": 1.266666666666667,
+   "p": {
+    "x": 194.57467997069932,
+    "y": 437.5086992756019,
+    "z": 0,
+    "hp": 868,
+    "maxHp": 868,
+    "st": 157,
+    "maxSt": 157,
+    "mp": 0,
+    "cd": {},
+    "pose": "heavy"
+   },
+   "fields": [],
+   "shots": [],
+   "combo": 1,
+   "sets": {
+    "hearth": 4
+   },
+   "settings": {
+    "effects": true,
+    "reducedFlash": true
+   },
+   "stage": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "canvas": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "alive": [
+    [
+     "vault-1/reserve0-0",
+     161,
+     242.64673518575654,
+     376.25592430309575
+    ],
+    [
+     "vault-1/reserve0-3",
+     161,
+     339.0671533332507,
+     468.02509739991524
+    ],
+    [
+     "vault-1/reserve0-1",
+     185,
+     360.6493192000179,
+     512.0686782456455
+    ],
+    [
+     "vault-1/reserve0-4",
+     185,
+     318.3374168144015,
+     375.9795590527672
+    ],
+    [
+     "vault-1/reserve0-6",
+     185,
+     409.3141995598923,
+     519.2695553309529
+    ],
+    [
+     "vault-1/mob1",
+     301,
+     523.9383910851794,
+     478.210595885383
+    ],
+    [
+     "vault-1/mob2",
+     216,
+     564.9331184951561,
+     401.25652829703733
+    ],
+    [
+     "vault-1/reserve0-5",
+     147,
+     645.8630791744058,
+     494.83152324718156
+    ],
+    [
+     "vault-1/reserve0-2",
+     152,
+     677.8861890478781,
+     404.965706961431
+    ]
+   ],
+   "hud": []
+  }
+ }
+}

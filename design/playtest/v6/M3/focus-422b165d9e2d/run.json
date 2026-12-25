@@ -1,0 +1,93 @@
+{
+  "release": "422b165d9e2d1023ffc4d56dbdc9ec5396b6df1de6ed7278e12f912ff1daddb5",
+  "entry": "game-DMON2zuq.js",
+  "browser": "Air local Chromium/SwiftShader: no physical GPU FPS claim",
+  "results": [
+    {
+      "type": "portrait",
+      "name": "marshal",
+      "pass": true,
+      "fail": [],
+      "errors": []
+    },
+    {
+      "type": "portrait",
+      "name": "guard",
+      "pass": true,
+      "fail": [],
+      "errors": []
+    },
+    {
+      "type": "natural",
+      "name": "frostking",
+      "pass": false,
+      "fail": [
+        "Not all 3 stages / one authentic sound event observed on native rAF"
+      ],
+      "errors": []
+    },
+    {
+      "type": "natural",
+      "name": "marshal4",
+      "pass": true,
+      "fail": [],
+      "errors": []
+    },
+    {
+      "type": "quote",
+      "name": "frostking",
+      "pass": true,
+      "fail": [],
+      "errors": []
+    },
+    {
+      "type": "quote",
+      "name": "marshal4",
+      "pass": true,
+      "fail": [],
+      "errors": []
+    },
+    {
+      "type": "effects",
+      "name": "blade-off",
+      "pass": true,
+      "fail": [],
+      "errors": []
+    },
+    {
+      "type": "effects",
+      "name": "blade-default",
+      "pass": true,
+      "fail": [],
+      "errors": []
+    },
+    {
+      "type": "effects",
+      "name": "blade-full",
+      "pass": true,
+      "fail": [],
+      "errors": []
+    },
+    {
+      "type": "effects",
+      "name": "dash-off",
+      "pass": true,
+      "fail": [],
+      "errors": []
+    },
+    {
+      "type": "effects",
+      "name": "dash-default",
+      "pass": true,
+      "fail": [],
+      "errors": []
+    },
+    {
+      "type": "effects",
+      "name": "dash-full",
+      "pass": true,
+      "fail": [],
+      "errors": []
+    }
+  ]
+}

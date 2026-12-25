@@ -1,0 +1,704 @@
+{
+ "rasterMethod": "Using lossless real runtime PNGs: 5px inner perimeter of actual skill-button DOM bounds, warm “gold” threshold R≥165 G≥106 B<.9G and R−B>42. Fraction is descriptive only, not perceptual or accessibility proof. The 3 frozen-clock comparisons record exact tick+actor position; CSS animation assessed separately by computed styles.",
+ "matched": [
+  {
+   "role": "priest",
+   "target": "priest_quake",
+   "before": {
+    "image": "before-priest-follow-desktop--matched-pre-input.png",
+    "world": 0.6500000000000004,
+    "inputStep": 41,
+    "actorXY": [
+     176,
+     445
+    ],
+    "framePixels": {
+     "size": [
+      60,
+      60
+     ],
+     "rimPixels": 1100,
+     "warmGoldFraction": 0.2355,
+     "brightWarmFraction": 0.0718
+    },
+    "rect": [
+     453.28,
+     630,
+     60,
+     60
+    ]
+   },
+   "after": {
+    "image": "after-priest-follow-desktop--matched-pre-input.png",
+    "world": 0.6500000000000004,
+    "inputStep": 41,
+    "actorXY": [
+     176,
+     445
+    ],
+    "framePixels": {
+     "size": [
+      60,
+      60
+     ],
+     "rimPixels": 1100,
+     "warmGoldFraction": 0.5445,
+     "brightWarmFraction": 0.3109
+    },
+    "rect": [
+     453.28,
+     630,
+     60,
+     60
+    ]
+   },
+   "registered": true
+  },
+  {
+   "role": "guardian",
+   "target": "guardian_boomerang",
+   "before": {
+    "image": "before-guardian-follow-desktop--matched-pre-input.png",
+    "world": 1.4333333333333331,
+    "inputStep": 110,
+    "actorXY": [
+     176,
+     445
+    ],
+    "framePixels": {
+     "size": [
+      54,
+      54
+     ],
+     "rimPixels": 980,
+     "warmGoldFraction": 0.0898,
+     "brightWarmFraction": 0.0051
+    },
+    "rect": [
+     852.39,
+     633,
+     54,
+     54
+    ]
+   },
+   "after": {
+    "image": "after-guardian-follow-desktop--matched-pre-input.png",
+    "world": 1.4333333333333331,
+    "inputStep": 110,
+    "actorXY": [
+     176,
+     445
+    ],
+    "framePixels": {
+     "size": [
+      54,
+      54
+     ],
+     "rimPixels": 980,
+     "warmGoldFraction": 0.4286,
+     "brightWarmFraction": 0.3673
+    },
+    "rect": [
+     852.39,
+     633,
+     54,
+     54
+    ]
+   },
+   "registered": true
+  },
+  {
+   "role": "elementalist",
+   "target": "elementalist_blink",
+   "before": {
+    "image": "before-elementalist-follow-desktop--matched-pre-input.png",
+    "world": 0.6666666666666671,
+    "inputStep": 42,
+    "actorXY": [
+     176,
+     445
+    ],
+    "framePixels": {
+     "size": [
+      54,
+      54
+     ],
+     "rimPixels": 980,
+     "warmGoldFraction": 0.0888,
+     "brightWarmFraction": 0.0061
+    },
+    "rect": [
+     900.5,
+     633,
+     54,
+     54
+    ]
+   },
+   "after": {
+    "image": "after-elementalist-follow-desktop--matched-pre-input.png",
+    "world": 0.6666666666666671,
+    "inputStep": 42,
+    "actorXY": [
+     176,
+     445
+    ],
+    "framePixels": {
+     "size": [
+      54,
+      54
+     ],
+     "rimPixels": 980,
+     "warmGoldFraction": 0.4276,
+     "brightWarmFraction": 0.3684
+    },
+    "rect": [
+     900.5,
+     633,
+     54,
+     54
+    ]
+   },
+   "registered": true
+  }
+ ],
+ "phone": [
+  {
+   "role": "guardian",
+   "view": "phone",
+   "mode": "follow",
+   "ready": "after-guardian-follow-phone--opportunity.png",
+   "world": 1.100000000000001,
+   "visibleTargets": [
+    {
+     "id": "guardian_boomerang",
+     "slot": null,
+     "drawer": "guardian_boomerang",
+     "reserve": null,
+     "visible": true,
+     "box": [
+      159,
+      725,
+      72,
+      44
+     ],
+     "name": "展开副栏",
+     "rim": false,
+     "rimAnimation": null,
+     "iconAnimation": null,
+     "soft": false,
+     "border": "rgb(255, 218, 131)"
+    }
+   ],
+   "footApprox": {
+    "x": 108.25582910032975,
+    "y": 456.8571729919639
+   },
+   "confirmation": "after-guardian-follow-phone--after-follow.png",
+   "label": {
+    "name": "◆ 连携 · 逆击追盾",
+    "id": "16",
+    "place": "portrait-companion",
+    "visible": true,
+    "box": [
+     263.55,
+     115.09,
+     110.45,
+     18.39
+    ],
+    "parent": [
+     263.55,
+     90.5,
+     110.45,
+     42.98
+    ]
+   },
+   "expiredAt": 2.833333333333328,
+   "overlapWithOtherBoxesPx2ExceptSelf": [],
+   "overlapIncludingSelfForAudit": [
+    [
+     "class-follow-confirm",
+     2031.18
+    ]
+   ],
+   "insidePhone": true
+  },
+  {
+   "role": "priest",
+   "view": "phone",
+   "mode": "follow",
+   "ready": "after-priest-follow-phone--opportunity.png",
+   "world": 0.5833333333333335,
+   "visibleTargets": [
+    {
+     "id": "priest_quake",
+     "slot": "0",
+     "drawer": null,
+     "reserve": null,
+     "visible": true,
+     "box": [
+      36.03,
+      792,
+      49.42,
+      49.42
+     ],
+     "name": "裂殿之锤",
+     "rim": true,
+     "rimAnimation": "none",
+     "iconAnimation": "none",
+     "soft": true,
+     "border": "rgb(179, 151, 98)"
+    }
+   ],
+   "footApprox": {
+    "x": 108.25582910032975,
+    "y": 456.8571729919639
+   },
+   "confirmation": "after-priest-follow-phone--after-follow.png",
+   "label": {
+    "name": "◆ 连携 · 落链钉砧",
+    "id": "12",
+    "place": "portrait-companion",
+    "visible": true,
+    "box": [
+     263.55,
+     115.09,
+     110.45,
+     18.39
+    ],
+    "parent": [
+     263.55,
+     90.5,
+     110.45,
+     42.98
+    ]
+   },
+   "expiredAt": 2.0499999999999976,
+   "overlapWithOtherBoxesPx2ExceptSelf": [],
+   "overlapIncludingSelfForAudit": [
+    [
+     "class-follow-confirm",
+     2031.18
+    ]
+   ],
+   "insidePhone": true
+  }
+ ],
+ "desktop": [
+  {
+   "role": "swordsman",
+   "view": "desktop",
+   "mode": "follow",
+   "ready": "after-swordsman-follow-desktop--opportunity.png",
+   "world": 0.5666666666666668,
+   "visibleTargets": [
+    {
+     "id": "aux_heel_quake",
+     "slot": "6",
+     "drawer": null,
+     "reserve": null,
+     "visible": true,
+     "box": [
+      852.39,
+      633,
+      54,
+      54
+     ],
+     "name": "2 踏烬震",
+     "rim": true,
+     "rimAnimation": "none",
+     "iconAnimation": "none",
+     "soft": true,
+     "border": "rgb(186, 155, 104)"
+    }
+   ],
+   "footApprox": {
+    "x": 195.22702801791465,
+    "y": 435.22704002363923
+   },
+   "confirmation": "after-swordsman-follow-desktop--after-follow.png",
+   "label": {
+    "name": "◆ 连携 · 收索挑空",
+    "id": "12",
+    "place": "combo-counter",
+    "visible": true,
+    "box": [
+     1116.42,
+     203,
+     123.58,
+     21.59
+    ],
+    "parent": [
+     1116.42,
+     198,
+     123.58,
+     26.59
+    ]
+   },
+   "expiredAt": 2.066666666666664
+  },
+  {
+   "role": "mage",
+   "view": "desktop",
+   "mode": "follow",
+   "ready": "after-mage-follow-desktop--opportunity.png",
+   "world": 0.5333333333333333,
+   "visibleTargets": [
+    {
+     "id": "aux_frost_sink",
+     "slot": "7",
+     "drawer": null,
+     "reserve": null,
+     "visible": true,
+     "box": [
+      894.55,
+      633,
+      54,
+      54
+     ],
+     "name": "3 凝霜涡",
+     "rim": true,
+     "rimAnimation": "none",
+     "iconAnimation": "none",
+     "soft": true,
+     "border": "rgb(186, 155, 104)"
+    }
+   ],
+   "footApprox": {
+    "x": 212.94975195671526,
+    "y": 431.8940277059977
+   },
+   "confirmation": "after-mage-follow-desktop--after-follow.png",
+   "label": {
+    "name": "◆ 连携 · 移井",
+    "id": "9",
+    "place": "combo-counter",
+    "visible": true,
+    "box": [
+     1143.2,
+     203,
+     96.8,
+     21.59
+    ],
+    "parent": [
+     1143.2,
+     198,
+     96.8,
+     26.59
+    ]
+   },
+   "expiredAt": 1.9999999999999978
+  },
+  {
+   "role": "paladin",
+   "view": "desktop",
+   "mode": "follow",
+   "ready": "after-paladin-follow-desktop--opportunity.png",
+   "world": 1.2833333333333337,
+   "visibleTargets": [
+    {
+     "id": "paladin_cross",
+     "slot": "6",
+     "drawer": null,
+     "reserve": null,
+     "visible": true,
+     "box": [
+      846.45,
+      633,
+      54,
+      54
+     ],
+     "name": "2 交焰裁线",
+     "rim": true,
+     "rimAnimation": "none",
+     "iconAnimation": "none",
+     "soft": true,
+     "border": "rgb(186, 155, 104)"
+    }
+   ],
+   "footApprox": {
+    "x": 303.1391693158842,
+    "y": 427.4881884058556
+   },
+   "confirmation": "after-paladin-follow-desktop--after-follow.png",
+   "label": {
+    "name": "◆ 连携 · 旗印裁线",
+    "id": "41",
+    "place": "",
+    "visible": true,
+    "box": [
+     1116.42,
+     270.7,
+     123.58,
+     21.59
+    ],
+    "parent": [
+     1116.42,
+     198.7,
+     123.58,
+     93.59
+    ]
+   },
+   "expiredAt": 2.749999999999995
+  },
+  {
+   "role": "assassin",
+   "view": "desktop",
+   "mode": "follow",
+   "ready": "after-assassin-follow-desktop--opportunity.png",
+   "world": 0.5166666666666666,
+   "visibleTargets": [
+    {
+     "id": "assassin_fan",
+     "slot": "6",
+     "drawer": null,
+     "reserve": null,
+     "visible": true,
+     "box": [
+      852.39,
+      633,
+      54,
+      54
+     ],
+     "name": "2 冷影飞锋",
+     "rim": true,
+     "rimAnimation": "none",
+     "iconAnimation": "none",
+     "soft": true,
+     "border": "rgb(186, 155, 104)"
+    }
+   ],
+   "footApprox": {
+    "x": 476.9573501498094,
+    "y": 434.1504398443399
+   },
+   "confirmation": "after-assassin-follow-desktop--after-follow.png",
+   "label": {
+    "name": "◆ 连携 · 回身飞锋",
+    "id": "23",
+    "place": "",
+    "visible": true,
+    "box": [
+     1116.42,
+     270.7,
+     123.58,
+     21.59
+    ],
+    "parent": [
+     1116.42,
+     198.7,
+     123.58,
+     93.59
+    ]
+   },
+   "expiredAt": 2.799999999999995
+  },
+  {
+   "role": "guardian",
+   "view": "desktop",
+   "mode": "follow",
+   "ready": "after-guardian-follow-desktop--opportunity.png",
+   "world": 1.100000000000001,
+   "visibleTargets": [
+    {
+     "id": "guardian_boomerang",
+     "slot": "6",
+     "drawer": null,
+     "reserve": null,
+     "visible": true,
+     "box": [
+      852.39,
+      633,
+      54,
+      54
+     ],
+     "name": "2 轮壁飞盾",
+     "rim": true,
+     "rimAnimation": "none",
+     "iconAnimation": "none",
+     "soft": true,
+     "border": "rgb(186, 155, 104)"
+    }
+   ],
+   "footApprox": {
+    "x": 192.40403400272436,
+    "y": 436.96073795812003
+   },
+   "confirmation": "after-guardian-follow-desktop--after-follow.png",
+   "label": {
+    "name": "◆ 连携 · 逆击追盾",
+    "id": "16",
+    "place": "combo-counter",
+    "visible": true,
+    "box": [
+     1116.42,
+     203,
+     123.58,
+     21.59
+    ],
+    "parent": [
+     1116.42,
+     198,
+     123.58,
+     26.59
+    ]
+   },
+   "expiredAt": 2.833333333333328
+  },
+  {
+   "role": "priest",
+   "view": "desktop",
+   "mode": "follow",
+   "ready": "after-priest-follow-desktop--opportunity.png",
+   "world": 0.5833333333333335,
+   "visibleTargets": [
+    {
+     "id": "priest_quake",
+     "slot": "0",
+     "drawer": null,
+     "reserve": null,
+     "visible": true,
+     "box": [
+      453.28,
+      630,
+      60,
+      60
+     ],
+     "name": "U 裂殿之锤",
+     "rim": true,
+     "rimAnimation": "none",
+     "iconAnimation": "none",
+     "soft": true,
+     "border": "rgb(223, 194, 138)"
+    }
+   ],
+   "footApprox": {
+    "x": 192.40403400272436,
+    "y": 436.96073795812003
+   },
+   "confirmation": "after-priest-follow-desktop--after-follow.png",
+   "label": {
+    "name": "◆ 连携 · 落链钉砧",
+    "id": "12",
+    "place": "combo-counter",
+    "visible": true,
+    "box": [
+     1116.42,
+     203,
+     123.58,
+     21.59
+    ],
+    "parent": [
+     1116.42,
+     198,
+     123.58,
+     26.59
+    ]
+   },
+   "expiredAt": 2.0499999999999976
+  },
+  {
+   "role": "elementalist",
+   "view": "desktop",
+   "mode": "follow",
+   "ready": "after-elementalist-follow-desktop--opportunity.png",
+   "world": 0.6000000000000002,
+   "visibleTargets": [
+    {
+     "id": "elementalist_blink",
+     "slot": "7",
+     "drawer": null,
+     "reserve": null,
+     "visible": true,
+     "box": [
+      900.5,
+      633,
+      54,
+      54
+     ],
+     "name": "3 闪雷迁步",
+     "rim": true,
+     "rimAnimation": "none",
+     "iconAnimation": "none",
+     "soft": true,
+     "border": "rgb(186, 155, 104)"
+    }
+   ],
+   "footApprox": {
+    "x": 192.40403400272436,
+    "y": 436.96073795812003
+   },
+   "confirmation": "after-elementalist-follow-desktop--after-follow.png",
+   "label": {
+    "name": "◆ 连携 · 沿霜迁步",
+    "id": "12",
+    "place": "combo-counter",
+    "visible": true,
+    "box": [
+     1116.42,
+     203,
+     123.58,
+     21.59
+    ],
+    "parent": [
+     1116.42,
+     198,
+     123.58,
+     26.59
+    ]
+   },
+   "expiredAt": 2.066666666666664
+  },
+  {
+   "role": "priest",
+   "view": "desktop",
+   "mode": "fullMotion",
+   "ready": "after-priest-fullMotion-desktop--opportunity.png",
+   "world": 0.5833333333333335,
+   "visibleTargets": [
+    {
+     "id": "priest_quake",
+     "slot": "0",
+     "drawer": null,
+     "reserve": null,
+     "visible": true,
+     "box": [
+      453.28,
+      630,
+      60,
+      60
+     ],
+     "name": "U 裂殿之锤",
+     "rim": true,
+     "rimAnimation": "follow-trace",
+     "iconAnimation": "follow-icon",
+     "soft": false,
+     "border": "rgb(223, 194, 138)"
+    }
+   ],
+   "footApprox": {
+    "x": 192.40403400272436,
+    "y": 436.96073795812003
+   },
+   "confirmation": "after-priest-fullMotion-desktop--after-follow.png",
+   "label": {
+    "name": "◆ 连携 · 落链钉砧",
+    "id": "12",
+    "place": "combo-counter",
+    "visible": true,
+    "box": [
+     1116.42,
+     206,
+     123.58,
+     21.59
+    ],
+    "parent": [
+     1116.42,
+     198,
+     123.58,
+     26.59
+    ]
+   },
+   "expiredAt": 2.0499999999999976
+  }
+ ]
+}

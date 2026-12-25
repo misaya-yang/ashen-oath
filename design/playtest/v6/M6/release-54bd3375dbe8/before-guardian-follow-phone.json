@@ -1,0 +1,3466 @@
+{
+ "slug": "before-guardian-follow-phone",
+ "variant": "before",
+ "role": "guardian",
+ "mode": "follow",
+ "viewport": "phone",
+ "expected": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+ "origin": "http://127.0.0.1:8100",
+ "fixture": "from-town/guardian.json",
+ "fixtureSHA": "5a3416338f038e53ce1ae8e8127c80a7531110775395f3d354d075ee56484967",
+ "initialSave": {
+  "level": 1,
+  "route": "dungeon",
+  "job": "guardian",
+  "rawSHA": "5a3416338f038e53ce1ae8e8127c80a7531110775395f3d354d075ee56484967"
+ },
+ "scene": "Dungeon",
+ "images": [
+  {
+   "name": "opportunity",
+   "file": "before-guardian-follow-phone--opportunity.png",
+   "sha256": "5af9bd3709d8ebe2823b44fa8752a1e7b7df193e5bcce54a3301a3f4e8ddf499",
+   "sample": {
+    "f": 110,
+    "t": 1.4333333333333331,
+    "p": {
+     "x": 176,
+     "y": 445,
+     "z": 0,
+     "dir": 1,
+     "act": null,
+     "hp": 279,
+     "mp": 0,
+     "st": 110,
+     "cd": {
+      "guardian_reflect": 5.583333333333338
+     },
+     "pose": "idle"
+    },
+    "active": [],
+    "remain": null,
+    "dir": null,
+    "receipt": null,
+    "dom": {
+     "btn": [],
+     "hull": []
+    },
+    "view": [
+     390,
+     844,
+     390
+    ],
+    "canvas": [
+     0,
+     211,
+     720.19,
+     405.11
+    ],
+    "stage": [
+     0,
+     211,
+     390,
+     405.11
+    ],
+    "touchHandle": [
+     159,
+     725,
+     72,
+     44
+    ],
+    "allSkillBounds": [
+     [
+      "guardian_crush",
+      [
+       36.03,
+       792,
+       49.42,
+       49.42
+      ]
+     ],
+     [
+      "guardian_wall",
+      [
+       89.73,
+       792,
+       49.42,
+       49.42
+      ]
+     ],
+     [
+      "guardian_ram",
+      [
+       143.44,
+       792,
+       49.42,
+       49.42
+      ]
+     ],
+     [
+      "guardian_fault",
+      [
+       197.14,
+       792,
+       49.42,
+       49.42
+      ]
+     ],
+     [
+      "guardian_awakening",
+      [
+       250.84,
+       792,
+       49.42,
+       49.42
+      ]
+     ]
+    ],
+    "cluster": [
+     [
+      "move",
+      [
+       12,
+       685.41,
+       93.59,
+       93.59
+      ]
+     ],
+     [
+      "jump",
+      [
+       285.72,
+       686.72,
+       44,
+       44
+      ]
+     ],
+     [
+      "dodge",
+      [
+       334,
+       686.72,
+       44,
+       44
+      ]
+     ],
+     [
+      "parry",
+      [
+       285.72,
+       735,
+       44,
+       44
+      ]
+     ],
+     [
+      "light",
+      [
+       334,
+       735,
+       44,
+       44
+      ]
+     ],
+     [
+      "slot0",
+      [
+       36.03,
+       792,
+       49.42,
+       49.42
+      ]
+     ],
+     [
+      "slot1",
+      [
+       89.73,
+       792,
+       49.42,
+       49.42
+      ]
+     ],
+     [
+      "slot2",
+      [
+       143.44,
+       792,
+       49.42,
+       49.42
+      ]
+     ],
+     [
+      "slot3",
+      [
+       197.14,
+       792,
+       49.42,
+       49.42
+      ]
+     ],
+     [
+      "slot4",
+      [
+       250.84,
+       792,
+       49.42,
+       49.42
+      ]
+     ],
+     [
+      "heal",
+      [
+       304.55,
+       792,
+       49.42,
+       49.42
+      ]
+     ],
+     [
+      "",
+      [
+       327.64,
+       88.3,
+       46.36,
+       25
+      ]
+     ],
+     [
+      "",
+      [
+       316.16,
+       115.89,
+       57.84,
+       16.8
+      ]
+     ]
+    ],
+    "foot": null,
+    "enemies": 10
+   }
+  },
+  {
+   "name": "after-follow",
+   "file": "before-guardian-follow-phone--after-follow.png",
+   "sha256": "3994f14bad5d9eabca8fea473bf5bcce70780572d3dea2f5848f27097b974314",
+   "sample": {
+    "f": 118,
+    "t": 1.566666666666666,
+    "p": {
+     "x": 177.44913,
+     "y": 445,
+     "z": 0,
+     "dir": 1,
+     "act": {
+      "id": "guardian_boomerang",
+      "t": 0.06666666666666667,
+      "phase": "startup"
+     },
+     "hp": 279,
+     "mp": 0,
+     "st": 99,
+     "cd": {
+      "guardian_reflect": 5.4500000000000055,
+      "guardian_boomerang": 6.933333333333334
+     },
+     "pose": "cast"
+    },
+    "active": [],
+    "remain": null,
+    "dir": null,
+    "receipt": null,
+    "dom": {
+     "btn": [],
+     "hull": []
+    },
+    "view": [
+     390,
+     844,
+     390
+    ],
+    "canvas": [
+     0,
+     211,
+     720.19,
+     405.11
+    ],
+    "stage": [
+     0,
+     211,
+     390,
+     405.11
+    ],
+    "touchHandle": [
+     159,
+     725,
+     72,
+     44
+    ],
+    "allSkillBounds": [
+     [
+      "guardian_crush",
+      [
+       36.03,
+       792,
+       49.42,
+       49.42
+      ]
+     ],
+     [
+      "guardian_wall",
+      [
+       89.73,
+       792,
+       49.42,
+       49.42
+      ]
+     ],
+     [
+      "guardian_ram",
+      [
+       143.44,
+       792,
+       49.42,
+       49.42
+      ]
+     ],
+     [
+      "guardian_fault",
+      [
+       197.14,
+       792,
+       49.42,
+       49.42
+      ]
+     ],
+     [
+      "guardian_awakening",
+      [
+       250.84,
+       792,
+       49.42,
+       49.42
+      ]
+     ]
+    ],
+    "cluster": [
+     [
+      "move",
+      [
+       12,
+       685.41,
+       93.59,
+       93.59
+      ]
+     ],
+     [
+      "jump",
+      [
+       285.72,
+       686.72,
+       44,
+       44
+      ]
+     ],
+     [
+      "dodge",
+      [
+       334,
+       686.72,
+       44,
+       44
+      ]
+     ],
+     [
+      "parry",
+      [
+       285.72,
+       735,
+       44,
+       44
+      ]
+     ],
+     [
+      "light",
+      [
+       334,
+       735,
+       44,
+       44
+      ]
+     ],
+     [
+      "slot0",
+      [
+       36.03,
+       792,
+       49.42,
+       49.42
+      ]
+     ],
+     [
+      "slot1",
+      [
+       89.73,
+       792,
+       49.42,
+       49.42
+      ]
+     ],
+     [
+      "slot2",
+      [
+       143.44,
+       792,
+       49.42,
+       49.42
+      ]
+     ],
+     [
+      "slot3",
+      [
+       197.14,
+       792,
+       49.42,
+       49.42
+      ]
+     ],
+     [
+      "slot4",
+      [
+       250.84,
+       792,
+       49.42,
+       49.42
+      ]
+     ],
+     [
+      "heal",
+      [
+       304.55,
+       792,
+       49.42,
+       49.42
+      ]
+     ],
+     [
+      "",
+      [
+       327.64,
+       88.3,
+       46.36,
+       25
+      ]
+     ],
+     [
+      "",
+      [
+       316.16,
+       115.89,
+       57.84,
+       16.8
+      ]
+     ]
+    ],
+    "foot": null,
+    "enemies": 10
+   }
+  },
+  {
+   "name": "skill-book",
+   "file": "before-guardian-follow-phone--skill-book.png",
+   "sha256": "e80b36adad4c608ad5efb68e28b7622b110eeafb30889d46035f3221976ee58d",
+   "sample": {
+    "opened": true,
+    "role": "guardian",
+    "panels": [
+     {
+      "id": 1,
+      "kind": "skills"
+     }
+    ],
+    "dimensions": [
+     390,
+     844,
+     390
+    ],
+    "bounds": [
+     0,
+     0,
+     390,
+     844
+    ],
+    "documentHeight": 844,
+    "actorRole": "guardian",
+    "headings": [
+     [
+      "职业招式",
+      [
+       14,
+       15,
+       100,
+       25
+      ]
+     ],
+     [
+      "铁壁守卫",
+      [
+       195,
+       103,
+       187,
+       33.03
+      ]
+     ],
+     [
+      "壁门震击",
+      [
+       16,
+       482.81,
+       358,
+       28.31
+      ]
+     ]
+    ],
+    "controls": [
+     {
+      "t": "×",
+      "id": null,
+      "class": "icon-button",
+      "data": {},
+      "aria": "关闭面板",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       336,
+       4.5,
+       46,
+       46
+      ]
+     },
+     {
+      "t": "研习",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       116,
+       5.5,
+       28,
+       44
+      ]
+     },
+     {
+      "t": "连契与配装",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       156,
+       5.5,
+       70,
+       44
+      ]
+     },
+     {
+      "t": "基础",
+      "id": null,
+      "class": "selected",
+      "data": {},
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       12,
+       191.03,
+       26,
+       44
+      ]
+     },
+     {
+      "t": "常驻",
+      "id": null,
+      "class": "",
+      "data": {
+       "quickPage": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       71.23,
+       191.03,
+       26,
+       44
+      ]
+     },
+     {
+      "t": "小招 33",
+      "id": null,
+      "class": "",
+      "data": {
+       "lessons": "true"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       130.47,
+       191.03,
+       43.81,
+       44
+      ]
+     },
+     {
+      "t": "本体进阶",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       207.53,
+       191.03,
+       52,
+       44
+      ]
+     },
+     {
+      "t": "觉醒",
+      "id": null,
+      "class": "",
+      "data": {
+       "awakenings": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       292.77,
+       191.03,
+       26,
+       44
+      ]
+     },
+     {
+      "t": "被动",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       352,
+       191.03,
+       26,
+       44
+      ]
+     },
+     {
+      "t": "壁门震击第 1 阶 ↑ ↑U",
+      "id": null,
+      "class": "selected",
+      "data": {
+       "art": "guardian_crush"
+      },
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       12,
+       244.03,
+       91.5,
+       89.89
+      ]
+     },
+     {
+      "t": "刻光壁垒第 1 阶 → →I",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "guardian_wall"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       103.5,
+       244.03,
+       91.5,
+       89.89
+      ]
+     },
+     {
+      "t": "铁壁攻城第 1 阶 ↓ →O",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "guardian_ram"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       195,
+       244.03,
+       91.5,
+       89.89
+      ]
+     },
+     {
+      "t": "盾根脉冲第 1 阶 ↓ ↓P",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "guardian_fault"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       286.5,
+       244.03,
+       91.5,
+       89.89
+      ]
+     },
+     {
+      "t": "逆击圣壁第 1 阶 ← ←1",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "guardian_reflect"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       12,
+       337.92,
+       91.5,
+       89.89
+      ]
+     },
+     {
+      "t": "轮壁飞盾第 1 阶 → ↓2",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "guardian_boomerang"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       103.5,
+       337.92,
+       91.5,
+       89.89
+      ]
+     },
+     {
+      "t": "天垒落印第 1 阶 ← ↑3",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "guardian_drop"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       195,
+       337.92,
+       91.5,
+       89.89
+      ]
+     },
+     {
+      "t": "升至第 2 阶 · 1 悟点",
+      "id": null,
+      "class": "primary small",
+      "data": {
+       "study": "guardian_crush"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       16,
+       653.5,
+       358,
+       44
+      ]
+     },
+     {
+      "t": "一",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "0"
+      },
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       16,
+       741.19,
+       44,
+       44
+      ]
+     },
+     {
+      "t": "二",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "1"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       70,
+       741.19,
+       44,
+       44
+      ]
+     },
+     {
+      "t": "三",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "2"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       124,
+       741.19,
+       44,
+       44
+      ]
+     },
+     {
+      "t": "四",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "3"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       178,
+       741.19,
+       44,
+       44
+      ]
+     },
+     {
+      "t": "U 壁门震击",
+      "id": null,
+      "class": "",
+      "data": {
+       "bindSlot": "0"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       16,
+       817.19,
+       85,
+       52
+      ]
+     },
+     {
+      "t": "I 刻光壁垒",
+      "id": null,
+      "class": "",
+      "data": {
+       "bindSlot": "1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       107,
+       817.19,
+       85,
+       52
+      ]
+     },
+     {
+      "t": "O 铁壁攻城",
+      "id": null,
+      "class": "",
+      "data": {
+       "bindSlot": "2"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       198,
+       817.19,
+       85,
+       52
+      ]
+     },
+     {
+      "t": "P 盾根脉冲",
+      "id": null,
+      "class": "",
+      "data": {
+       "bindSlot": "3"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       289,
+       817.19,
+       85,
+       52
+      ]
+     },
+     {
+      "t": "↑ 回到研习",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       278.64,
+       909.19,
+       95.36,
+       44
+      ]
+     },
+     {
+      "t": "铁山崩撞破城列车蓄力可移步。破势 +24%、伤害 +12%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       16,
+       1108.78,
+       358,
+       66.5
+      ]
+     },
+     {
+      "t": "擒敌砸盾震狱压杀扩大震波范围。破势 +20%、暴击 +5%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       16,
+       1179.28,
+       358,
+       66.5
+      ]
+     },
+     {
+      "t": "城门连壁推山门连推连推五次。伤害 +16%、冷却 -5%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       16,
+       1249.78,
+       358,
+       65.5
+      ]
+     },
+     {
+      "t": "不动反震架势反震绝壁延长防反窗口。暴伤 +24%、冷却 -7%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       16,
+       1319.28,
+       358,
+       65.5
+      ]
+     },
+     {
+      "t": "轮壁飞盾双轮飞盾飞盾更快更远。冷却 -8%、移速 +5%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       16,
+       1388.78,
+       358,
+       65.5
+      ]
+     },
+     {
+      "t": "刻光壁垒永固铁壁护盾延至六秒。伤害 +12%、破势 +12%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       16,
+       1458.28,
+       358,
+       65.5
+      ]
+     }
+    ],
+    "slots": [
+     "cinder_slash",
+     "sky_break",
+     "ashen_step",
+     "reed_wave",
+     null
+    ],
+    "workbench": 0,
+    "structure": {
+     "primary": [],
+     "secondary": [],
+     "awaken": [],
+     "trait": [],
+     "loop": [],
+     "schools": [],
+     "tier": []
+    },
+    "rows": [],
+    "text": "职业招式\n×\n研习\n连契与配装\n悟点 2\n誓阶 1　 /　磐岳\n铁壁守卫\n\n「那封撤退令，我迟了整整一个冬天。」\n\n基础\n常驻\n小招 33\n本体进阶\n觉醒\n被动\n壁门震击\n第 1 阶　↑ ↑\nU\n刻光壁垒\n第 1 阶　→ →\nI\n铁壁攻城\n第 1 阶　↓ →\nO\n盾根脉冲\n第 1 阶　↓ ↓\nP\n逆击圣壁\n第 1 阶　← ←\n1\n轮壁飞盾\n第 1 阶　→ ↓\n2\n天垒落印\n第 1 阶　← ↑\n3\n主动招式　/　第 1 阶\n壁门震击\n↑ ↑ + J　·　气力 11\n\n以盾沿撞起近敌，同时在低位推出贴地盾波。\n\n倍率\n150%\n破势\n55\n段数\n1\n冷却\n4.0 秒\n升至第 2 阶　·　1 悟点\n\n需持盾 · 收回飞盾前只能用徒手攻击和非盾技。\n\n一\n二\n三\n四\nV 换页\n装配至\nU\n壁门震击\nI\n刻光壁垒\nO\n铁壁攻城\nP\n盾根脉冲\n铁壁守卫　 /　磐岳\n↑ 回到研习\n\n誓阶 1 · 到 3 级可为两招编排连契，不消耗悟点。\n\n炉心印记\n已装配 0 / 0 · 誓阶 12 / 20 / 30 解锁\n铁山崩撞\n破城列车\n蓄力可移步。破势 +24%、伤害 +12%。\n擒敌砸盾\n震狱压杀\n扩大震波范围。破势 +20%、暴击 +5%。\n城门连壁推\n山门连推\n连推五次。伤害 +16%、冷却 -5%。\n不动反震架势\n反震绝壁\n延长防反窗口。暴伤 +24%、冷却 -7%。\n轮壁飞盾\n双轮飞盾\n飞盾更快更远。冷却 -8%、移速 +5%。\n刻光壁垒\n永固铁壁\n护盾延至六秒。伤害 +12%、破势 +12%。\n四段重盾；连续硬接重击耗气，气空破防 0.6 秒。看准招架可反击。\n\n普攻 4 段　抵垒 → 门盾 → 撞钟 → 撞城\n\n架盾撞阵 · 普攻命中两次，2.6 秒内接普通技能。技能再撞一次架势，架起短时护盾。\n\n生命 ×1.27 · 攻击 ×0.99 · 移速 ×0.87 · 减伤 +23%\n\n轻点两次方向再按 J 手搓释放，伤害 +10%、消耗 -10%。"
+   }
+  },
+  {
+   "name": "legacy-secondary",
+   "file": "before-guardian-follow-phone--legacy-secondary.png",
+   "sha256": "278a6f45c4d9895ce67c58ffe905a41cfd95ad652093ab909a0d855e5cec1086",
+   "sample": {
+    "opened": true,
+    "role": "guardian",
+    "panels": [
+     {
+      "id": 1,
+      "kind": "skills"
+     }
+    ],
+    "dimensions": [
+     390,
+     844,
+     390
+    ],
+    "bounds": [
+     0,
+     0,
+     390,
+     844
+    ],
+    "documentHeight": 844,
+    "actorRole": "guardian",
+    "headings": [
+     [
+      "职业招式",
+      [
+       14,
+       15,
+       100,
+       25
+      ]
+     ],
+     [
+      "铁壁守卫",
+      [
+       195,
+       -737,
+       187,
+       33.03
+      ]
+     ],
+     [
+      "壁门震击",
+      [
+       16,
+       -357.19,
+       358,
+       28.31
+      ]
+     ]
+    ],
+    "controls": [
+     {
+      "t": "×",
+      "id": null,
+      "class": "icon-button",
+      "data": {},
+      "aria": "关闭面板",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       336,
+       4.5,
+       46,
+       46
+      ]
+     },
+     {
+      "t": "研习",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       116,
+       5.5,
+       28,
+       44
+      ]
+     },
+     {
+      "t": "连契与配装",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       156,
+       5.5,
+       70,
+       44
+      ]
+     },
+     {
+      "t": "基础",
+      "id": null,
+      "class": "selected",
+      "data": {},
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       12,
+       -648.97,
+       26,
+       44
+      ]
+     },
+     {
+      "t": "常驻",
+      "id": null,
+      "class": "",
+      "data": {
+       "quickPage": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       71.23,
+       -648.97,
+       26,
+       44
+      ]
+     },
+     {
+      "t": "小招 33",
+      "id": null,
+      "class": "",
+      "data": {
+       "lessons": "true"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       130.47,
+       -648.97,
+       43.81,
+       44
+      ]
+     },
+     {
+      "t": "本体进阶",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       207.53,
+       -648.97,
+       52,
+       44
+      ]
+     },
+     {
+      "t": "觉醒",
+      "id": null,
+      "class": "",
+      "data": {
+       "awakenings": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       292.77,
+       -648.97,
+       26,
+       44
+      ]
+     },
+     {
+      "t": "被动",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       352,
+       -648.97,
+       26,
+       44
+      ]
+     },
+     {
+      "t": "壁门震击第 1 阶 ↑ ↑U",
+      "id": null,
+      "class": "selected",
+      "data": {
+       "art": "guardian_crush"
+      },
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       12,
+       -595.97,
+       91.5,
+       89.89
+      ]
+     },
+     {
+      "t": "刻光壁垒第 1 阶 → →I",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "guardian_wall"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       103.5,
+       -595.97,
+       91.5,
+       89.89
+      ]
+     },
+     {
+      "t": "铁壁攻城第 1 阶 ↓ →O",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "guardian_ram"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       195,
+       -595.97,
+       91.5,
+       89.89
+      ]
+     },
+     {
+      "t": "盾根脉冲第 1 阶 ↓ ↓P",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "guardian_fault"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       286.5,
+       -595.97,
+       91.5,
+       89.89
+      ]
+     },
+     {
+      "t": "逆击圣壁第 1 阶 ← ←1",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "guardian_reflect"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       12,
+       -502.08,
+       91.5,
+       89.89
+      ]
+     },
+     {
+      "t": "轮壁飞盾第 1 阶 → ↓2",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "guardian_boomerang"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       103.5,
+       -502.08,
+       91.5,
+       89.89
+      ]
+     },
+     {
+      "t": "天垒落印第 1 阶 ← ↑3",
+      "id": null,
+      "class": "",
+      "data": {
+       "art": "guardian_drop"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       195,
+       -502.08,
+       91.5,
+       89.89
+      ]
+     },
+     {
+      "t": "升至第 2 阶 · 1 悟点",
+      "id": null,
+      "class": "primary small",
+      "data": {
+       "study": "guardian_crush"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       16,
+       -186.5,
+       358,
+       44
+      ]
+     },
+     {
+      "t": "一",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "0"
+      },
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       16,
+       -98.81,
+       44,
+       44
+      ]
+     },
+     {
+      "t": "二",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "1"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       70,
+       -98.81,
+       44,
+       44
+      ]
+     },
+     {
+      "t": "三",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "2"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       124,
+       -98.81,
+       44,
+       44
+      ]
+     },
+     {
+      "t": "四",
+      "id": null,
+      "class": "",
+      "data": {
+       "equipPage": "3"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       178,
+       -98.81,
+       44,
+       44
+      ]
+     },
+     {
+      "t": "U 壁门震击",
+      "id": null,
+      "class": "",
+      "data": {
+       "bindSlot": "0"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       16,
+       -22.81,
+       85,
+       52
+      ]
+     },
+     {
+      "t": "I 刻光壁垒",
+      "id": null,
+      "class": "",
+      "data": {
+       "bindSlot": "1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       107,
+       -22.81,
+       85,
+       52
+      ]
+     },
+     {
+      "t": "O 铁壁攻城",
+      "id": null,
+      "class": "",
+      "data": {
+       "bindSlot": "2"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       198,
+       -22.81,
+       85,
+       52
+      ]
+     },
+     {
+      "t": "P 盾根脉冲",
+      "id": null,
+      "class": "",
+      "data": {
+       "bindSlot": "3"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       289,
+       -22.81,
+       85,
+       52
+      ]
+     },
+     {
+      "t": "↑ 回到研习",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       278.64,
+       69.19,
+       95.36,
+       44
+      ]
+     },
+     {
+      "t": "铁山崩撞破城列车蓄力可移步。破势 +24%、伤害 +12%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       16,
+       268.78,
+       358,
+       66.5
+      ]
+     },
+     {
+      "t": "擒敌砸盾震狱压杀扩大震波范围。破势 +20%、暴击 +5%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       16,
+       339.28,
+       358,
+       66.5
+      ]
+     },
+     {
+      "t": "城门连壁推山门连推连推五次。伤害 +16%、冷却 -5%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       16,
+       409.78,
+       358,
+       65.5
+      ]
+     },
+     {
+      "t": "不动反震架势反震绝壁延长防反窗口。暴伤 +24%、冷却 -7%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       16,
+       479.28,
+       358,
+       65.5
+      ]
+     },
+     {
+      "t": "轮壁飞盾双轮飞盾飞盾更快更远。冷却 -8%、移速 +5%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       16,
+       548.78,
+       358,
+       65.5
+      ]
+     },
+     {
+      "t": "刻光壁垒永固铁壁护盾延至六秒。伤害 +12%、破势 +12%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       16,
+       618.28,
+       358,
+       65.5
+      ]
+     }
+    ],
+    "slots": [
+     "cinder_slash",
+     "sky_break",
+     "ashen_step",
+     "reed_wave",
+     null
+    ],
+    "workbench": 0,
+    "structure": {
+     "primary": [],
+     "secondary": [],
+     "awaken": [],
+     "trait": [],
+     "loop": [],
+     "schools": [],
+     "tier": []
+    },
+    "rows": [],
+    "text": "职业招式\n×\n研习\n连契与配装\n悟点 2\n誓阶 1　 /　磐岳\n铁壁守卫\n\n「那封撤退令，我迟了整整一个冬天。」\n\n基础\n常驻\n小招 33\n本体进阶\n觉醒\n被动\n壁门震击\n第 1 阶　↑ ↑\nU\n刻光壁垒\n第 1 阶　→ →\nI\n铁壁攻城\n第 1 阶　↓ →\nO\n盾根脉冲\n第 1 阶　↓ ↓\nP\n逆击圣壁\n第 1 阶　← ←\n1\n轮壁飞盾\n第 1 阶　→ ↓\n2\n天垒落印\n第 1 阶　← ↑\n3\n主动招式　/　第 1 阶\n壁门震击\n↑ ↑ + J　·　气力 11\n\n以盾沿撞起近敌，同时在低位推出贴地盾波。\n\n倍率\n150%\n破势\n55\n段数\n1\n冷却\n4.0 秒\n升至第 2 阶　·　1 悟点\n\n需持盾 · 收回飞盾前只能用徒手攻击和非盾技。\n\n一\n二\n三\n四\nV 换页\n装配至\nU\n壁门震击\nI\n刻光壁垒\nO\n铁壁攻城\nP\n盾根脉冲\n铁壁守卫　 /　磐岳\n↑ 回到研习\n\n誓阶 1 · 到 3 级可为两招编排连契，不消耗悟点。\n\n炉心印记\n已装配 0 / 0 · 誓阶 12 / 20 / 30 解锁\n铁山崩撞\n破城列车\n蓄力可移步。破势 +24%、伤害 +12%。\n擒敌砸盾\n震狱压杀\n扩大震波范围。破势 +20%、暴击 +5%。\n城门连壁推\n山门连推\n连推五次。伤害 +16%、冷却 -5%。\n不动反震架势\n反震绝壁\n延长防反窗口。暴伤 +24%、冷却 -7%。\n轮壁飞盾\n双轮飞盾\n飞盾更快更远。冷却 -8%、移速 +5%。\n刻光壁垒\n永固铁壁\n护盾延至六秒。伤害 +12%、破势 +12%。\n四段重盾；连续硬接重击耗气，气空破防 0.6 秒。看准招架可反击。\n\n普攻 4 段　抵垒 → 门盾 → 撞钟 → 撞城\n\n架盾撞阵 · 普攻命中两次，2.6 秒内接普通技能。技能再撞一次架势，架起短时护盾。\n\n生命 ×1.27 · 攻击 ×0.99 · 移速 ×0.87 · 减伤 +23%\n\n轻点两次方向再按 J 手搓释放，伤害 +10%、消耗 -10%。"
+   }
+  }
+ ],
+ "checks": [],
+ "errors": [],
+ "net": [],
+ "external": [],
+ "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+ "originalSeconds": 0,
+ "initial": {
+  "f": 0,
+  "t": 0,
+  "p": {
+   "x": 176,
+   "y": 445,
+   "z": 0,
+   "dir": 1,
+   "act": null,
+   "hp": 279,
+   "mp": 0,
+   "st": 110,
+   "cd": {},
+   "pose": "idle"
+  },
+  "active": [],
+  "remain": null,
+  "dir": null,
+  "receipt": null,
+  "dom": {
+   "btn": [],
+   "hull": []
+  },
+  "view": [
+   390,
+   844,
+   390
+  ],
+  "canvas": [
+   -165.09,
+   211,
+   720.19,
+   405.11
+  ],
+  "stage": [
+   0,
+   211,
+   390,
+   405.11
+  ],
+  "touchHandle": [
+   159,
+   725,
+   72,
+   44
+  ],
+  "allSkillBounds": [
+   [
+    "guardian_crush",
+    [
+     36.03,
+     792,
+     49.42,
+     49.42
+    ]
+   ],
+   [
+    "guardian_wall",
+    [
+     89.73,
+     792,
+     49.42,
+     49.42
+    ]
+   ],
+   [
+    "guardian_ram",
+    [
+     143.44,
+     792,
+     49.42,
+     49.42
+    ]
+   ],
+   [
+    "guardian_fault",
+    [
+     197.14,
+     792,
+     49.42,
+     49.42
+    ]
+   ],
+   [
+    "guardian_awakening",
+    [
+     250.84,
+     792,
+     49.42,
+     49.42
+    ]
+   ]
+  ],
+  "cluster": [
+   [
+    "move",
+    [
+     12,
+     685.41,
+     93.59,
+     93.59
+    ]
+   ],
+   [
+    "jump",
+    [
+     285.72,
+     686.72,
+     44,
+     44
+    ]
+   ],
+   [
+    "dodge",
+    [
+     334,
+     686.72,
+     44,
+     44
+    ]
+   ],
+   [
+    "parry",
+    [
+     285.72,
+     735,
+     44,
+     44
+    ]
+   ],
+   [
+    "light",
+    [
+     334,
+     735,
+     44,
+     44
+    ]
+   ],
+   [
+    "slot0",
+    [
+     36.03,
+     792,
+     49.42,
+     49.42
+    ]
+   ],
+   [
+    "slot1",
+    [
+     89.73,
+     792,
+     49.42,
+     49.42
+    ]
+   ],
+   [
+    "slot2",
+    [
+     143.44,
+     792,
+     49.42,
+     49.42
+    ]
+   ],
+   [
+    "slot3",
+    [
+     197.14,
+     792,
+     49.42,
+     49.42
+    ]
+   ],
+   [
+    "slot4",
+    [
+     250.84,
+     792,
+     49.42,
+     49.42
+    ]
+   ],
+   [
+    "heal",
+    [
+     304.55,
+     792,
+     49.42,
+     49.42
+    ]
+   ],
+   [
+    "",
+    [
+     327.64,
+     88.3,
+     46.36,
+     25
+    ]
+   ],
+   [
+    "",
+    [
+     316.16,
+     115.89,
+     57.84,
+     16.8
+    ]
+   ]
+  ],
+  "foot": null,
+  "enemies": 10
+ },
+ "renderer": {
+  "phaser": "4.2.1",
+  "type": 2,
+  "webgl": true,
+  "maxTextureSize": 8192,
+  "maxTextures": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "entrySettings": {
+  "reducedShake": false,
+  "reducedFlash": true,
+  "effects": true,
+  "muted": false
+ },
+ "plan": {
+  "file": "combat-tapes.json",
+  "offset": 0,
+  "readyAt": 104,
+  "fire": 113,
+  "predicted": [
+   113,
+   1.4999999999999996,
+   "counter-disc",
+   "guardian_boomerang",
+   "vault-1/mob0",
+   "逆击追盾"
+  ],
+  "physicalEdges": [
+   [
+    60,
+    [
+     "Digit1"
+    ]
+   ],
+   [
+    61,
+    []
+   ],
+   [
+    113,
+    [
+     "KeyD",
+     "Digit2"
+    ]
+   ],
+   [
+    114,
+    []
+   ]
+  ]
+ },
+ "modeSettings": {
+  "reducedShake": false,
+  "reducedFlash": true,
+  "effects": true,
+  "muted": false
+ },
+ "cues": {
+  "native": [
+   {
+    "id": 3,
+    "t": 1.016666666666668,
+    "type": "action",
+    "phase": "start",
+    "kind": "cast",
+    "skill": "guardian_reflect",
+    "name": "逆击圣壁",
+    "detail": {
+     "startup": 0.056,
+     "active": 0.67,
+     "recovery": 0.16
+    },
+    "dir": 1
+   },
+   {
+    "id": 11,
+    "t": 1.100000000000001,
+    "type": "hit",
+    "skill": "guardian_reflect",
+    "target": "vault-1/mob0",
+    "amount": 57,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": true,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "riposte": true
+    },
+    "dir": 1
+   },
+   {
+    "id": 14,
+    "t": 1.4999999999999996,
+    "type": "action",
+    "phase": "start",
+    "kind": "cast",
+    "skill": "guardian_boomerang",
+    "name": "轮壁飞盾",
+    "detail": {
+     "startup": 0.16,
+     "active": 0.092,
+     "recovery": 0.17
+    },
+    "dir": 1
+   },
+   {
+    "id": 15,
+    "t": 1.4999999999999996,
+    "type": "action",
+    "phase": "class-link",
+    "kind": "counter-disc",
+    "skill": "guardian_boomerang",
+    "target": "vault-1/mob0",
+    "name": "逆击追盾",
+    "detail": {
+     "targetZ": 0
+    },
+    "dir": 1
+   }
+  ],
+  "timeline": [
+   {
+    "f": 0,
+    "t": 0,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 5,
+    "t": 0.08333333333333333,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 10,
+    "t": 0.16666666666666666,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 15,
+    "t": 0.24999999999999997,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 20,
+    "t": 0.3333333333333333,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 25,
+    "t": 0.41666666666666663,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 30,
+    "t": 0.49999999999999994,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 35,
+    "t": 0.5833333333333335,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 40,
+    "t": 0.6666666666666671,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 45,
+    "t": 0.7500000000000007,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 50,
+    "t": 0.8333333333333343,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 55,
+    "t": 0.9166666666666679,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 60,
+    "t": 1.0000000000000013,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 65,
+    "t": 1.0833333333333344,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 70,
+    "t": 1.100000000000001,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 75,
+    "t": 1.100000000000001,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 80,
+    "t": 1.1083333333333343,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 85,
+    "t": 1.1291666666666675,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 90,
+    "t": 1.1500000000000008,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 95,
+    "t": 1.183333333333334,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 100,
+    "t": 1.266666666666667,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 103,
+    "t": 1.3166666666666669,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 104,
+    "t": 1.3333333333333335,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 105,
+    "t": 1.35,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 106,
+    "t": 1.3666666666666667,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 107,
+    "t": 1.3833333333333333,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 108,
+    "t": 1.4,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 109,
+    "t": 1.4166666666666665,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 110,
+    "t": 1.4333333333333331,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 111,
+    "t": 1.4499999999999997,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 112,
+    "t": 1.4666666666666663,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 113,
+    "t": 1.483333333333333,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 114,
+    "t": 1.4999999999999996,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 115,
+    "t": 1.5166666666666662,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 116,
+    "t": 1.5333333333333328,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 117,
+    "t": 1.5499999999999994,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 118,
+    "t": 1.566666666666666,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 119,
+    "t": 1.5833333333333326,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 120,
+    "t": 1.5999999999999992,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 121,
+    "t": 1.6166666666666658,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 122,
+    "t": 1.6333333333333324,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 123,
+    "t": 1.649999999999999,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 124,
+    "t": 1.6666666666666656,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 125,
+    "t": 1.6833333333333322,
+    "ids": [],
+    "dom": [],
+    "line": []
+   }
+  ],
+  "ready": {
+   "f": 110,
+   "t": 1.4333333333333331,
+   "p": {
+    "x": 176,
+    "y": 445,
+    "z": 0,
+    "dir": 1,
+    "act": null,
+    "hp": 279,
+    "mp": 0,
+    "st": 110,
+    "cd": {
+     "guardian_reflect": 5.583333333333338
+    },
+    "pose": "idle"
+   },
+   "active": [],
+   "remain": null,
+   "dir": null,
+   "receipt": null,
+   "dom": {
+    "btn": [],
+    "hull": []
+   },
+   "view": [
+    390,
+    844,
+    390
+   ],
+   "canvas": [
+    0,
+    211,
+    720.19,
+    405.11
+   ],
+   "stage": [
+    0,
+    211,
+    390,
+    405.11
+   ],
+   "touchHandle": [
+    159,
+    725,
+    72,
+    44
+   ],
+   "allSkillBounds": [
+    [
+     "guardian_crush",
+     [
+      36.03,
+      792,
+      49.42,
+      49.42
+     ]
+    ],
+    [
+     "guardian_wall",
+     [
+      89.73,
+      792,
+      49.42,
+      49.42
+     ]
+    ],
+    [
+     "guardian_ram",
+     [
+      143.44,
+      792,
+      49.42,
+      49.42
+     ]
+    ],
+    [
+     "guardian_fault",
+     [
+      197.14,
+      792,
+      49.42,
+      49.42
+     ]
+    ],
+    [
+     "guardian_awakening",
+     [
+      250.84,
+      792,
+      49.42,
+      49.42
+     ]
+    ]
+   ],
+   "cluster": [
+    [
+     "move",
+     [
+      12,
+      685.41,
+      93.59,
+      93.59
+     ]
+    ],
+    [
+     "jump",
+     [
+      285.72,
+      686.72,
+      44,
+      44
+     ]
+    ],
+    [
+     "dodge",
+     [
+      334,
+      686.72,
+      44,
+      44
+     ]
+    ],
+    [
+     "parry",
+     [
+      285.72,
+      735,
+      44,
+      44
+     ]
+    ],
+    [
+     "light",
+     [
+      334,
+      735,
+      44,
+      44
+     ]
+    ],
+    [
+     "slot0",
+     [
+      36.03,
+      792,
+      49.42,
+      49.42
+     ]
+    ],
+    [
+     "slot1",
+     [
+      89.73,
+      792,
+      49.42,
+      49.42
+     ]
+    ],
+    [
+     "slot2",
+     [
+      143.44,
+      792,
+      49.42,
+      49.42
+     ]
+    ],
+    [
+     "slot3",
+     [
+      197.14,
+      792,
+      49.42,
+      49.42
+     ]
+    ],
+    [
+     "slot4",
+     [
+      250.84,
+      792,
+      49.42,
+      49.42
+     ]
+    ],
+    [
+     "heal",
+     [
+      304.55,
+      792,
+      49.42,
+      49.42
+     ]
+    ],
+    [
+     "",
+     [
+      327.64,
+      88.3,
+      46.36,
+      25
+     ]
+    ],
+    [
+     "",
+     [
+      316.16,
+      115.89,
+      57.84,
+      16.8
+     ]
+    ]
+   ],
+   "foot": null,
+   "enemies": 10
+  },
+  "receipt": {
+   "f": 118,
+   "t": 1.566666666666666,
+   "p": {
+    "x": 177.44913,
+    "y": 445,
+    "z": 0,
+    "dir": 1,
+    "act": {
+     "id": "guardian_boomerang",
+     "t": 0.06666666666666667,
+     "phase": "startup"
+    },
+    "hp": 279,
+    "mp": 0,
+    "st": 99,
+    "cd": {
+     "guardian_reflect": 5.4500000000000055,
+     "guardian_boomerang": 6.933333333333334
+    },
+    "pose": "cast"
+   },
+   "active": [],
+   "remain": null,
+   "dir": null,
+   "receipt": null,
+   "dom": {
+    "btn": [],
+    "hull": []
+   },
+   "view": [
+    390,
+    844,
+    390
+   ],
+   "canvas": [
+    0,
+    211,
+    720.19,
+    405.11
+   ],
+   "stage": [
+    0,
+    211,
+    390,
+    405.11
+   ],
+   "touchHandle": [
+    159,
+    725,
+    72,
+    44
+   ],
+   "allSkillBounds": [
+    [
+     "guardian_crush",
+     [
+      36.03,
+      792,
+      49.42,
+      49.42
+     ]
+    ],
+    [
+     "guardian_wall",
+     [
+      89.73,
+      792,
+      49.42,
+      49.42
+     ]
+    ],
+    [
+     "guardian_ram",
+     [
+      143.44,
+      792,
+      49.42,
+      49.42
+     ]
+    ],
+    [
+     "guardian_fault",
+     [
+      197.14,
+      792,
+      49.42,
+      49.42
+     ]
+    ],
+    [
+     "guardian_awakening",
+     [
+      250.84,
+      792,
+      49.42,
+      49.42
+     ]
+    ]
+   ],
+   "cluster": [
+    [
+     "move",
+     [
+      12,
+      685.41,
+      93.59,
+      93.59
+     ]
+    ],
+    [
+     "jump",
+     [
+      285.72,
+      686.72,
+      44,
+      44
+     ]
+    ],
+    [
+     "dodge",
+     [
+      334,
+      686.72,
+      44,
+      44
+     ]
+    ],
+    [
+     "parry",
+     [
+      285.72,
+      735,
+      44,
+      44
+     ]
+    ],
+    [
+     "light",
+     [
+      334,
+      735,
+      44,
+      44
+     ]
+    ],
+    [
+     "slot0",
+     [
+      36.03,
+      792,
+      49.42,
+      49.42
+     ]
+    ],
+    [
+     "slot1",
+     [
+      89.73,
+      792,
+      49.42,
+      49.42
+     ]
+    ],
+    [
+     "slot2",
+     [
+      143.44,
+      792,
+      49.42,
+      49.42
+     ]
+    ],
+    [
+     "slot3",
+     [
+      197.14,
+      792,
+      49.42,
+      49.42
+     ]
+    ],
+    [
+     "slot4",
+     [
+      250.84,
+      792,
+      49.42,
+      49.42
+     ]
+    ],
+    [
+     "heal",
+     [
+      304.55,
+      792,
+      49.42,
+      49.42
+     ]
+    ],
+    [
+     "",
+     [
+      327.64,
+      88.3,
+      46.36,
+      25
+     ]
+    ],
+    [
+     "",
+     [
+      316.16,
+      115.89,
+      57.84,
+      16.8
+     ]
+    ]
+   ],
+   "foot": null,
+   "enemies": 10
+  },
+  "first": null,
+  "expired": null,
+  "payableFirst": null,
+  "unexpectedFrameJumps": []
+ },
+ "workshop": {
+  "entry": {
+   "opened": true,
+   "role": "guardian",
+   "panels": [
+    {
+     "id": 1,
+     "kind": "skills"
+    }
+   ],
+   "dimensions": [
+    390,
+    844,
+    390
+   ],
+   "bounds": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "documentHeight": 844,
+   "actorRole": "guardian",
+   "headings": [
+    [
+     "职业招式",
+     [
+      14,
+      15,
+      100,
+      25
+     ]
+    ],
+    [
+     "铁壁守卫",
+     [
+      195,
+      103,
+      187,
+      33.03
+     ]
+    ],
+    [
+     "壁门震击",
+     [
+      16,
+      482.81,
+      358,
+      28.31
+     ]
+    ]
+   ],
+   "controls": [
+    {
+     "t": "×",
+     "id": null,
+     "class": "icon-button",
+     "data": {},
+     "aria": "关闭面板",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      336,
+      4.5,
+      46,
+      46
+     ]
+    },
+    {
+     "t": "研习",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      116,
+      5.5,
+      28,
+      44
+     ]
+    },
+    {
+     "t": "连契与配装",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      156,
+      5.5,
+      70,
+      44
+     ]
+    },
+    {
+     "t": "基础",
+     "id": null,
+     "class": "selected",
+     "data": {},
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      12,
+      191.03,
+      26,
+      44
+     ]
+    },
+    {
+     "t": "常驻",
+     "id": null,
+     "class": "",
+     "data": {
+      "quickPage": "true"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      71.23,
+      191.03,
+      26,
+      44
+     ]
+    },
+    {
+     "t": "小招 33",
+     "id": null,
+     "class": "",
+     "data": {
+      "lessons": "true"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      130.47,
+      191.03,
+      43.81,
+      44
+     ]
+    },
+    {
+     "t": "本体进阶",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      207.53,
+      191.03,
+      52,
+      44
+     ]
+    },
+    {
+     "t": "觉醒",
+     "id": null,
+     "class": "",
+     "data": {
+      "awakenings": "true"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      292.77,
+      191.03,
+      26,
+      44
+     ]
+    },
+    {
+     "t": "被动",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      352,
+      191.03,
+      26,
+      44
+     ]
+    },
+    {
+     "t": "壁门震击第 1 阶 ↑ ↑U",
+     "id": null,
+     "class": "selected",
+     "data": {
+      "art": "guardian_crush"
+     },
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      12,
+      244.03,
+      91.5,
+      89.89
+     ]
+    },
+    {
+     "t": "刻光壁垒第 1 阶 → →I",
+     "id": null,
+     "class": "",
+     "data": {
+      "art": "guardian_wall"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      103.5,
+      244.03,
+      91.5,
+      89.89
+     ]
+    },
+    {
+     "t": "铁壁攻城第 1 阶 ↓ →O",
+     "id": null,
+     "class": "",
+     "data": {
+      "art": "guardian_ram"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      195,
+      244.03,
+      91.5,
+      89.89
+     ]
+    },
+    {
+     "t": "盾根脉冲第 1 阶 ↓ ↓P",
+     "id": null,
+     "class": "",
+     "data": {
+      "art": "guardian_fault"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      286.5,
+      244.03,
+      91.5,
+      89.89
+     ]
+    },
+    {
+     "t": "逆击圣壁第 1 阶 ← ←1",
+     "id": null,
+     "class": "",
+     "data": {
+      "art": "guardian_reflect"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      12,
+      337.92,
+      91.5,
+      89.89
+     ]
+    },
+    {
+     "t": "轮壁飞盾第 1 阶 → ↓2",
+     "id": null,
+     "class": "",
+     "data": {
+      "art": "guardian_boomerang"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      103.5,
+      337.92,
+      91.5,
+      89.89
+     ]
+    },
+    {
+     "t": "天垒落印第 1 阶 ← ↑3",
+     "id": null,
+     "class": "",
+     "data": {
+      "art": "guardian_drop"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      195,
+      337.92,
+      91.5,
+      89.89
+     ]
+    },
+    {
+     "t": "升至第 2 阶 · 1 悟点",
+     "id": null,
+     "class": "primary small",
+     "data": {
+      "study": "guardian_crush"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      16,
+      653.5,
+      358,
+      44
+     ]
+    },
+    {
+     "t": "一",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipPage": "0"
+     },
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      16,
+      741.19,
+      44,
+      44
+     ]
+    },
+    {
+     "t": "二",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipPage": "1"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      70,
+      741.19,
+      44,
+      44
+     ]
+    },
+    {
+     "t": "三",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipPage": "2"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      124,
+      741.19,
+      44,
+      44
+     ]
+    },
+    {
+     "t": "四",
+     "id": null,
+     "class": "",
+     "data": {
+      "equipPage": "3"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      178,
+      741.19,
+      44,
+      44
+     ]
+    },
+    {
+     "t": "U 壁门震击",
+     "id": null,
+     "class": "",
+     "data": {
+      "bindSlot": "0"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      16,
+      817.19,
+      85,
+      52
+     ]
+    },
+    {
+     "t": "I 刻光壁垒",
+     "id": null,
+     "class": "",
+     "data": {
+      "bindSlot": "1"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      107,
+      817.19,
+      85,
+      52
+     ]
+    },
+    {
+     "t": "O 铁壁攻城",
+     "id": null,
+     "class": "",
+     "data": {
+      "bindSlot": "2"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      198,
+      817.19,
+      85,
+      52
+     ]
+    },
+    {
+     "t": "P 盾根脉冲",
+     "id": null,
+     "class": "",
+     "data": {
+      "bindSlot": "3"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      289,
+      817.19,
+      85,
+      52
+     ]
+    },
+    {
+     "t": "↑ 回到研习",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      278.64,
+      909.19,
+      95.36,
+      44
+     ]
+    },
+    {
+     "t": "铁山崩撞破城列车蓄力可移步。破势 +24%、伤害 +12%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      16,
+      1108.78,
+      358,
+      66.5
+     ]
+    },
+    {
+     "t": "擒敌砸盾震狱压杀扩大震波范围。破势 +20%、暴击 +5%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      16,
+      1179.28,
+      358,
+      66.5
+     ]
+    },
+    {
+     "t": "城门连壁推山门连推连推五次。伤害 +16%、冷却 -5%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      16,
+      1249.78,
+      358,
+      65.5
+     ]
+    },
+    {
+     "t": "不动反震架势反震绝壁延长防反窗口。暴伤 +24%、冷却 -7%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      16,
+      1319.28,
+      358,
+      65.5
+     ]
+    },
+    {
+     "t": "轮壁飞盾双轮飞盾飞盾更快更远。冷却 -8%、移速 +5%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      16,
+      1388.78,
+      358,
+      65.5
+     ]
+    },
+    {
+     "t": "刻光壁垒永固铁壁护盾延至六秒。伤害 +12%、破势 +12%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      16,
+      1458.28,
+      358,
+      65.5
+     ]
+    }
+   ],
+   "slots": [
+    "cinder_slash",
+    "sky_break",
+    "ashen_step",
+    "reed_wave",
+    null
+   ],
+   "workbench": 0,
+   "structure": {
+    "primary": [],
+    "secondary": [],
+    "awaken": [],
+    "trait": [],
+    "loop": [],
+    "schools": [],
+    "tier": []
+   },
+   "rows": [],
+   "text": "职业招式\n×\n研习\n连契与配装\n悟点 2\n誓阶 1　 /　磐岳\n铁壁守卫\n\n「那封撤退令，我迟了整整一个冬天。」\n\n基础\n常驻\n小招 33\n本体进阶\n觉醒\n被动\n壁门震击\n第 1 阶　↑ ↑\nU\n刻光壁垒\n第 1 阶　→ →\nI\n铁壁攻城\n第 1 阶　↓ →\nO\n盾根脉冲\n第 1 阶　↓ ↓\nP\n逆击圣壁\n第 1 阶　← ←\n1\n轮壁飞盾\n第 1 阶　→ ↓\n2\n天垒落印\n第 1 阶　← ↑\n3\n主动招式　/　第 1 阶\n壁门震击\n↑ ↑ + J　·　气力 11\n\n以盾沿撞起近敌，同时在低位推出贴地盾波。\n\n倍率\n150%\n破势\n55\n段数\n1\n冷却\n4.0 秒\n升至第 2 阶　·　1 悟点\n\n需持盾 · 收回飞盾前只能用徒手攻击和非盾技。\n\n一\n二\n三\n四\nV 换页\n装配至\nU\n壁门震击\nI\n刻光壁垒\nO\n铁壁攻城\nP\n盾根脉冲\n铁壁守卫　 /　磐岳\n↑ 回到研习\n\n誓阶 1 · 到 3 级可为两招编排连契，不消耗悟点。\n\n炉心印记\n已装配 0 / 0 · 誓阶 12 / 20 / 30 解锁\n铁山崩撞\n破城列车\n蓄力可移步。破势 +24%、伤害 +12%。\n擒敌砸盾\n震狱压杀\n扩大震波范围。破势 +20%、暴击 +5%。\n城门连壁推\n山门连推\n连推五次。伤害 +16%、冷却 -5%。\n不动反震架势\n反震绝壁\n延长防反窗口。暴伤 +24%、冷却 -7%。\n轮壁飞盾\n双轮飞盾\n飞盾更快更远。冷却 -8%、移速 +5%。\n刻光壁垒\n永固铁壁\n护盾延至六秒。伤害 +12%、破势 +12%。\n四段重盾；连续硬接重击耗气，气空破防 0.6 秒。看准招架可反击。\n\n普攻 4 段　抵垒 → 门盾 → 撞钟 → 撞城\n\n架盾撞阵 · 普攻命中两次，2.6 秒内接普通技能。技能再撞一次架势，架起短时护盾。\n\n生命 ×1.27 · 攻击 ×0.99 · 移速 ×0.87 · 减伤 +23%\n\n轻点两次方向再按 J 手搓释放，伤害 +10%、消耗 -10%。"
+  },
+  "actions": {
+   "actions": [
+    {
+     "step": "legacy-secondary",
+     "before": "连契与配装",
+     "headings": [
+      [
+       "职业招式",
+       [
+        14,
+        15,
+        100,
+        25
+       ]
+      ],
+      [
+       "铁壁守卫",
+       [
+        195,
+        -737,
+        187,
+        33.03
+       ]
+      ],
+      [
+       "壁门震击",
+       [
+        16,
+        -357.19,
+        358,
+        28.31
+       ]
+      ]
+     ],
+     "page": [
+      390,
+      844,
+      390
+     ],
+     "structure": {
+      "primary": [],
+      "secondary": [],
+      "awaken": [],
+      "trait": [],
+      "loop": [],
+      "schools": [],
+      "tier": []
+     },
+     "controls": [
+      {
+       "t": "连契与配装",
+       "id": null,
+       "class": "",
+       "data": {},
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        156,
+        5.5,
+        70,
+        44
+       ]
+      },
+      {
+       "t": "壁门震击第 1 阶 ↑ ↑U",
+       "id": null,
+       "class": "selected",
+       "data": {
+        "art": "guardian_crush"
+       },
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        12,
+        -595.97,
+        91.5,
+        89.89
+       ]
+      },
+      {
+       "t": "一",
+       "id": null,
+       "class": "",
+       "data": {
+        "equipPage": "0"
+       },
+       "aria": null,
+       "pressed": "true",
+       "selected": null,
+       "box": [
+        16,
+        -98.81,
+        44,
+        44
+       ]
+      }
+     ]
+    }
+   ],
+   "firstViewport": [
+    390,
+    844,
+    390
+   ]
+  }
+ }
+}

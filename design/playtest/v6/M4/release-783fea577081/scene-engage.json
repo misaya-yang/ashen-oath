@@ -1,0 +1,104 @@
+{
+  "name": "engage",
+  "fixture": "shot-engage-earned.json",
+  "sha": "4d75d567fe09503c5e52b2362816118ede7cfa80b303c5bc0a7ce0b088b865b8",
+  "sourceCheck": {
+    "world": 8.059999999999976,
+    "chain": 26,
+    "boss": 5275,
+    "phase": 1
+  },
+  "served": "783fea577081b9e6c65f47b3c73adcca73190ced37efe73d01f83d84f9e9a5bd",
+  "errors": [],
+  "network": [],
+  "shots": [
+    {
+      "file": "engage-battle.png",
+      "sha256": "02d71c8b4d8a894f05a0132e3fdbf6655d2606c70eb2ff9dd7587946ebde8a1b",
+      "observed": {
+        "ready": true,
+        "world": 8.15999999999998,
+        "combo": 27,
+        "hp": 691,
+        "heroFoot": [
+          742.0762918480093,
+          454.7785689381637,
+          0
+        ],
+        "boss": "frontier_night57",
+        "bossHp": 5249,
+        "bossPhase": 1,
+        "bossAlive": true,
+        "voice": [],
+        "latest": [
+          [
+            "action",
+            "light",
+            8.076666666666643
+          ],
+          [
+            "action",
+            "charge",
+            8.076666666666643
+          ],
+          [
+            "zone",
+            "tell-charge",
+            8.076666666666643
+          ],
+          [
+            "action",
+            "bolt",
+            8.15999999999998
+          ],
+          [
+            "projectile",
+            "bolt",
+            8.15999999999998
+          ],
+          [
+            "hit",
+            null,
+            8.15999999999998
+          ],
+          [
+            "shake",
+            null,
+            8.15999999999998
+          ]
+        ],
+        "rect": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "camera": [
+          306.80856424971944,
+          67.57142857142861,
+          1.12
+        ],
+        "settings": {
+          "reducedShake": false,
+          "reducedFlash": true,
+          "effects": true,
+          "muted": false
+        },
+        "renderer": {
+          "phaser": "4.2.1",
+          "type": 2,
+          "webgl": true,
+          "maxTextureSize": 8192,
+          "maxTextures": 4,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+        },
+        "audio": {
+          "state": "running",
+          "sampleRate": 48000,
+          "currentTime": 6.432
+        }
+      }
+    }
+  ],
+  "note": "This is the actual game restarting a legitimate sample-time checkpoint in a fresh private context. Camera, ongoing input, time and life are re-observed. Representative scene, not a guaranteed same audio/render timestamp."
+}

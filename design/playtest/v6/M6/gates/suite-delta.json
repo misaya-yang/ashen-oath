@@ -1,0 +1,423 @@
+{
+  "scope": "npm test default; all v2–v6, identical configured discovery, original case name + file + duplicate ordinal. No skips added. Nonzero full-suite status remains visible.",
+  "rawRemovedByExactName": [
+    {
+      "file": "tests/v3/blood-moon.test.ts",
+      "title": "W → S → J spends the same blood moon charge with 10% additional damage even on a legacy sword build",
+      "instance": 1
+    },
+    {
+      "file": "tests/v3/professions.test.ts",
+      "title": "profession combat deals 10% extra damage on a valid keyboard command and ignores held movement as a command",
+      "instance": 1
+    }
+  ],
+  "rawAddedByExactName": [
+    {
+      "file": "tests/v3/blood-moon.test.ts",
+      "title": "W → S → J spends the same blood moon charge with 8% additional damage even on a legacy sword build",
+      "instance": 1
+    },
+    {
+      "file": "tests/v3/professions.test.ts",
+      "title": "profession combat deals 8% extra damage on a valid keyboard command and ignores held movement as a command",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-class-follow-hud.test.ts",
+      "title": "swordsman cold v2/real 10-enemy field: right skill before contact/after the paid follow, receipt expires",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-class-follow-hud.test.ts",
+      "title": "mage cold v2/real 10-enemy field: right skill before contact/after the paid follow, receipt expires",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-class-follow-hud.test.ts",
+      "title": "paladin cold v2/real 10-enemy field: right skill before contact/after the paid follow, receipt expires",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-class-follow-hud.test.ts",
+      "title": "assassin cold v2/real 10-enemy field: right skill before contact/after the paid follow, receipt expires",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-class-follow-hud.test.ts",
+      "title": "guardian cold v2/real 10-enemy field: right skill before contact/after the paid follow, receipt expires",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-class-follow-hud.test.ts",
+      "title": "priest cold v2/real 10-enemy field: right skill before contact/after the paid follow, receipt expires",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-class-follow-hud.test.ts",
+      "title": "elementalist cold v2/real 10-enemy field: right skill before contact/after the paid follow, receipt expires",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-class-follow-hud.test.ts",
+      "title": "touch drawer and the true pin share one payable opportunity; no figure is announced just from a glowing icon",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-class-follow-hud.test.ts",
+      "title": "a rebound career art lights its actual remapped main key, not the former number row",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-class-follow-hud.test.ts",
+      "title": "the same setup but a deliberate forward throw stays ordinary and never shows a success name",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-class-link-signals.test.ts",
+      "title": "swordsman: the actual bound action lights before a physical cast, and only the right transfer earns its named receipt",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-class-link-signals.test.ts",
+      "title": "mage: the actual bound action lights before a physical cast, and only the right transfer earns its named receipt",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-class-link-signals.test.ts",
+      "title": "paladin: the actual bound action lights before a physical cast, and only the right transfer earns its named receipt",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-class-link-signals.test.ts",
+      "title": "assassin: the actual bound action lights before a physical cast, and only the right transfer earns its named receipt",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-class-link-signals.test.ts",
+      "title": "guardian: the actual bound action lights before a physical cast, and only the right transfer earns its named receipt",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-class-link-signals.test.ts",
+      "title": "priest: the actual bound action lights before a physical cast, and only the right transfer earns its named receipt",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-class-link-signals.test.ts",
+      "title": "elementalist: the actual bound action lights before a physical cast, and only the right transfer earns its named receipt",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-class-link-signals.test.ts",
+      "title": "late or intercepted invitations go dark; the old checkpoint never carries a consumed name or transient contact",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-class-link-signals.test.ts",
+      "title": "a fresh held heavy locks an already earned hook: tapping the follow does not release the held heavy or create a link",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-class-link-signals.test.ts",
+      "title": "the last payable release accounts for the exact first active fixed step, not raw fractional startup or an unearned future buff",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-class-link-signals.test.ts",
+      "title": "a real arming edge draws a brief hollow ring at the current floor on both graphics presets; the reward emits a distinct 125ms chime only on actual transfer",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-directional-commands.test.ts",
+      "title": "M6 released-direction input and actual cast accounting paladin discounts a single paid cast, measured on the same committed tick as U, not from the UI text",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-directional-commands.test.ts",
+      "title": "M6 released-direction input and actual cast accounting elementalist discounts a single paid cast, measured on the same committed tick as U, not from the UI text",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-directional-commands.test.ts",
+      "title": "M6 released-direction input and actual cast accounting accepts the exact discounted mana budget; one cent less falls back to J without shortfall, cooldown or a second payment",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-directional-commands.test.ts",
+      "title": "M6 released-direction input and actual cast accounting accepts a decimal amount restored from a checkpoint, including the 12-mana spell at exactly 7.80",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-directional-commands.test.ts",
+      "title": "M6 released-direction input and actual cast accounting cancelled/overlapping directions and a held depth key do not replace a J with a spell; W/S still move with commands off",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-directional-commands.test.ts",
+      "title": "M6 released-direction input and actual cast accounting does not combine a tap entered before an option change with a later tap, or award an already captured but unpaid chord",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-directional-commands.test.ts",
+      "title": "M6 released-direction input and actual cast accounting keeps 440 ms for legacy players, supports shorter/longer windows at their exact boundaries, and discards long-held lane inputs",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-directional-commands.test.ts",
+      "title": "M6 released-direction input and actual cast accounting two sources for the same skill in one sample commit only one cost and preserve the actual accepted input (manual first false)",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-directional-commands.test.ts",
+      "title": "M6 released-direction input and actual cast accounting two sources for the same skill in one sample commit only one cost and preserve the actual accepted input (manual first true)",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-directional-commands.test.ts",
+      "title": "M6 released-direction input and actual cast accounting an in-flight shield and a just-spent skill refuse the command without charging again, starting a wrong cast or preventing an ordinary attack",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-directional-commands.test.ts",
+      "title": "M6 released-direction input and actual cast accounting J owns the charged cast through release without double-billing on hit; changing settings cannot revoke a committed strike",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-directional-commands.test.ts",
+      "title": "M6 released-direction input and actual cast accounting a rhythm pair refunds half the real discounted finisher cost, not half the advertised full price or a second cast",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-directional-commands.test.ts",
+      "title": "M6 released-direction input and actual cast accounting does not give the next unrelated normal attack the manual damage bonus",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-directional-commands.test.ts",
+      "title": "M6 released-direction input and actual cast accounting controls remain usable after a cold legacy read; toggling the saved preference reaches a real newly bound combat and preserves the other settings",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-independent-legacy-field.test.ts",
+      "title": "M5 cold swordsman: learned, numbered, reserved, free, signature, earned story state and four actual old bindings survive reloading its saved preset",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-independent-legacy-field.test.ts",
+      "title": "M5 cold mage: learned, numbered, reserved, free, signature, earned story state and four actual old bindings survive reloading its saved preset",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-independent-legacy-field.test.ts",
+      "title": "M5 cold paladin: learned, numbered, reserved, free, signature, earned story state and four actual old bindings survive reloading its saved preset",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-independent-legacy-field.test.ts",
+      "title": "M5 cold assassin: learned, numbered, reserved, free, signature, earned story state and four actual old bindings survive reloading its saved preset",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-independent-legacy-field.test.ts",
+      "title": "M5 cold guardian: learned, numbered, reserved, free, signature, earned story state and four actual old bindings survive reloading its saved preset",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-independent-legacy-field.test.ts",
+      "title": "M5 cold priest: learned, numbered, reserved, free, signature, earned story state and four actual old bindings survive reloading its saved preset",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-independent-legacy-field.test.ts",
+      "title": "M5 cold elementalist: learned, numbered, reserved, free, signature, earned story state and four actual old bindings survive reloading its saved preset",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-independent-legacy-field.test.ts",
+      "title": "M5 earned 收索挑空 on swordsman: first and last bought intent are illuminated, false/wrong/expired intents have no successful cue",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-independent-legacy-field.test.ts",
+      "title": "M5 earned 移井 on mage: first and last bought intent are illuminated, false/wrong/expired intents have no successful cue",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-independent-legacy-field.test.ts",
+      "title": "M5 earned 旗印裁线 on paladin: first and last bought intent are illuminated, false/wrong/expired intents have no successful cue",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-independent-legacy-field.test.ts",
+      "title": "M5 earned 回身飞锋 on assassin: first and last bought intent are illuminated, false/wrong/expired intents have no successful cue",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-independent-legacy-field.test.ts",
+      "title": "M5 earned 追盾落印 on guardian: first and last bought intent are illuminated, false/wrong/expired intents have no successful cue",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-independent-legacy-field.test.ts",
+      "title": "M5 earned 落链钉砧 on priest: first and last bought intent are illuminated, false/wrong/expired intents have no successful cue",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-independent-legacy-field.test.ts",
+      "title": "M5 earned 沿霜迁步 on elementalist: first and last bought intent are illuminated, false/wrong/expired intents have no successful cue",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-independent-legacy-field.test.ts",
+      "title": "learning the real well retires the unearned practice shortcut; a physical remap, not an obsolete shortcut, owns its paid forward follow",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-independent-legacy-field.test.ts",
+      "title": "a paid ice-well in an old third-page build is labelled by its actual page and remapped physical key, and this exact button fires the follow",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-unified-skill-workbench.test.ts",
+      "title": "swordsman shares one identity → 4+1 → 2 rail; reading, paging and collapsing do not write any save bytes",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-unified-skill-workbench.test.ts",
+      "title": "mage shares one identity → 4+1 → 2 rail; reading, paging and collapsing do not write any save bytes",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-unified-skill-workbench.test.ts",
+      "title": "paladin shares one identity → 4+1 → 2 rail; reading, paging and collapsing do not write any save bytes",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-unified-skill-workbench.test.ts",
+      "title": "assassin shares one identity → 4+1 → 2 rail; reading, paging and collapsing do not write any save bytes",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-unified-skill-workbench.test.ts",
+      "title": "guardian shares one identity → 4+1 → 2 rail; reading, paging and collapsing do not write any save bytes",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-unified-skill-workbench.test.ts",
+      "title": "priest shares one identity → 4+1 → 2 rail; reading, paging and collapsing do not write any save bytes",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-unified-skill-workbench.test.ts",
+      "title": "elementalist shares one identity → 4+1 → 2 rail; reading, paging and collapsing do not write any save bytes",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-unified-skill-workbench.test.ts",
+      "title": "swordsman preserves each of the 24 native actives in exactly one authored shelf; keyboard and tab access keep their IDs",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-unified-skill-workbench.test.ts",
+      "title": "mage preserves each of the 24 native actives in exactly one authored shelf; keyboard and tab access keep their IDs",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-unified-skill-workbench.test.ts",
+      "title": "swordsman buttons swap two actual main slots, preserve awakening and persist a three-folio roundtrip",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-unified-skill-workbench.test.ts",
+      "title": "mage buttons swap two actual main slots, preserve awakening and persist a three-folio roundtrip",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-unified-skill-workbench.test.ts",
+      "title": "paladin buttons swap two actual main slots, preserve awakening and persist a three-folio roundtrip",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-unified-skill-workbench.test.ts",
+      "title": "assassin buttons swap two actual main slots, preserve awakening and persist a three-folio roundtrip",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-unified-skill-workbench.test.ts",
+      "title": "guardian buttons swap two actual main slots, preserve awakening and persist a three-folio roundtrip",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-unified-skill-workbench.test.ts",
+      "title": "priest buttons swap two actual main slots, preserve awakening and persist a three-folio roundtrip",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-unified-skill-workbench.test.ts",
+      "title": "elementalist buttons swap two actual main slots, preserve awakening and persist a three-folio roundtrip",
+      "instance": 1
+    },
+    {
+      "file": "tests/v6/m6-unified-skill-workbench.test.ts",
+      "title": "respects the direction switch on both shared curriculum and the Blood Moon HUD; a free finisher promises no refund",
+      "instance": 1
+    }
+  ],
+  "explicitSpecTitleMigrations": [
+    {
+      "baseline": {
+        "file": "tests/v3/professions.test.ts",
+        "title": "profession combat deals 10% extra damage on a valid keyboard command and ignores held movement as a command",
+        "instance": 1
+      },
+      "candidate": {
+        "file": "tests/v3/professions.test.ts",
+        "title": "profession combat deals 8% extra damage on a valid keyboard command and ignores held movement as a command",
+        "instance": 1
+      },
+      "reason": "Explicit FR-M6.3:+8% replaces +10%; measured damage comparison remains with the same rounding tolerance. All original surrounding assertions retained."
+    },
+    {
+      "baseline": {
+        "file": "tests/v3/blood-moon.test.ts",
+        "title": "W → S → J spends the same blood moon charge with 10% additional damage even on a legacy sword build",
+        "instance": 1
+      },
+      "candidate": {
+        "file": "tests/v3/blood-moon.test.ts",
+        "title": "W → S → J spends the same blood moon charge with 8% additional damage even on a legacy sword build",
+        "instance": 1
+      },
+      "reason": "Explicit FR-M6.3:+8% replaces +10%; measured damage comparison remains with the same rounding tolerance. All original surrounding assertions retained."
+    }
+  ],
+  "baselineCommit": "bd32e1dffc34bafc4b4df3f1fe94d5711cc908f5",
+  "command": "npm test -- --maxWorkers=1 --reporter=json",
+  "baselineExit": 1,
+  "candidateExit": 1,
+  "baseline": {
+    "total": 2610,
+    "passed": 2030,
+    "failed": 575,
+    "skipped": 5,
+    "files": 440,
+    "failedFiles": 176
+  },
+  "workingTree": {
+    "total": 2678,
+    "passed": 2098,
+    "failed": 575,
+    "skipped": 5,
+    "files": 445,
+    "failedFiles": 176
+  },
+  "previousPassingRegressions": [],
+  "newlyIntroducedFailingCases": [],
+  "removedCases": [],
+  "newlySkipped": [],
+  "fixedTests": [],
+  "remainingFailedCasesByVersion": {
+    "v2": 575
+  }
+}

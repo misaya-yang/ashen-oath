@@ -1,0 +1,26 @@
+{
+  "sourceCommit": "9c0f1c4",
+  "method": "Frozen git archive, unchanged src and fixture contents. Replayed the same current-key InputController and fixed-step CombatSystem test files against v5 and the M1 working tree. This is not browser footage.",
+  "frozenAndCandidate": {
+    "ashen-paid-step-tutorial.test.ts": 5,
+    "ashen-paid-ward-checkpoint.test.ts": 3,
+    "ashen-prepared-ward-crossing.test.ts": 10,
+    "ashen-q3-lastferry-receipt.test.ts": 2,
+    "ashen-tide-ferry-route.test.ts": 6,
+    "ashen-folded-branch-identity.test.ts (已失效: expiry and checkpoint restore)": 1
+  },
+  "frozenResult": "27/27",
+  "candidateAdditionally": {
+    "ashen-repeat-quest-track.test.ts": 3
+  },
+  "candidateResult": "30/30",
+  "verified": {
+    "step": "First visit mage: 14 mana paid both times; a late cast is interrupted and never writes evade. Early landing moves 245 units at authored range. Duplicate receipt does not write twice. Dodge, successful parry, enemy action and storm step are separate controls.",
+    "ward": "Native Lv7 source: 16 mana; paid but unreleased 8s cooldown, no shield on restore. True full absorption 26.4 leaves 46.4 and 2.916667s; cold restoration has no cast event. Next full 26.4 leaves 20.0; subsequent partial contact spills 6 HP. Bad or stale checkpoints cannot revive the shield.",
+    "door": "Real market→vestry traversal, sword and mage: paid remaining shield follows to the new room unchanged, shrinks on return; no failed/empty/expired/death refund; no carried parry/mirror counter. Full sword visuals: 4 moving ink blades; reduced effects: 2 glints.",
+    "ferry": "Both immutable levelled profiles killed each of the six native foe IDs once and cleared modern rosters [18,5,2]. Escort 954, report once, one scarf/+1 shard, 48HP and 10 stamina, 140→126 sanctuary purchase at actual Nine Coins shop, no cross-region discount.",
+    "repeat": "Old six-slot native profile preserved the spell and old individual build binding in the V reserve. After boss guard recovery the real primary cinder_bolt dealt exactly 13 to finish the stored run. Duplicate rewards remained blocked and map after cold reload selected the pinned sevenbridge mission.",
+    "tide": "Immutable native salt gate, sluice→mirror vs one-elite jetty, walk/boat back vs unlit exit, defeat→new run and repeat after first reward. Whole fresh-room reinforcement roster advances through each real wave; receipt requires lamp AND actual boat crossing; 12 XP/rune branch delta and first/repeat bonuses stay exact.",
+    "foldedCold": "A true parry imprint expires or clears after battle checkpoint restoration. Each time an unrelated elite B undergoes an actual collapse and player-triggered E execution (boss_execute hit on B); neither produces a stale branch from A. This scoped case does not claim the historical full combat suite is green."
+  }
+}

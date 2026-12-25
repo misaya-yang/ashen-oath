@@ -1,0 +1,97 @@
+{
+  "kind": "measurement before calibration",
+  "methods": "All variants use actual native OfflineAudioContext, no system output. No modifications to runtime assets. The test-only export appends an export to the unchanged original bundle bytes to get its real Soundscape class; actual screenshot routes serve unmodified entry.",
+  "cases": [
+    {
+      "variant": "baseline",
+      "mode": "mix",
+      "seconds": 60,
+      "samplePeak": 0.5294086337089539,
+      "hash": "29316c715abb37122c567b306fb419a5784a75f88ed2bd90c4c02fce15be6851",
+      "decoded": {
+        "native": "suspended",
+        "virtual": "running",
+        "assetCount": 24,
+        "expectedSfx": 24,
+        "loadedSfx": 24,
+        "score": null
+      },
+      "phase": [
+        [
+          1183,
+          19.716667,
+          true,
+          "return"
+        ],
+        [
+          3591,
+          59.85,
+          false,
+          null
+        ]
+      ],
+      "buffers": 22,
+      "oscillators": 978,
+      "cacheFallbacks": 0,
+      "bad": [],
+      "logs": []
+    },
+    {
+      "variant": "candidate",
+      "mode": "mix",
+      "seconds": 60,
+      "samplePeak": 0.6783873438835144,
+      "hash": "eedd53b71fcecc45b2e69495de18ac983902a9abd75d0dc39a4fc880fe7be34f",
+      "decoded": {
+        "native": "suspended",
+        "virtual": "running",
+        "assetCount": 71,
+        "expectedSfx": 69,
+        "loadedSfx": 69,
+        "score": "playing"
+      },
+      "phase": [
+        [
+          1183,
+          19.716667,
+          true,
+          "return"
+        ],
+        [
+          3591,
+          59.85,
+          false,
+          null
+        ]
+      ],
+      "buffers": 267,
+      "oscillators": 367,
+      "cacheFallbacks": 0,
+      "bad": [],
+      "logs": []
+    }
+  ],
+  "baseline": "422b165d9e2d1023ffc4d56dbdc9ec5396b6df1de6ed7278e12f912ff1daddb5",
+  "candidate": "48bb6618eadcb949f37aa44f016a80fb6a17e3714b776e0c1935216fdbf83e00",
+  "sourceSHA": "72d9d2a38ec7ba9026c3cd3a532e6519981189a732fa6876a91d53f9bf6dd4ec",
+  "registered": {},
+  "external": [],
+  "sourceCopies": {
+    "baseline": {
+      "entry": "game-DMON2zuq.js",
+      "sha256": "422b165d9e2d1023ffc4d56dbdc9ec5396b6df1de6ed7278e12f912ff1daddb5",
+      "appendOnly": "export { V7 as EvidenceSoundscape };",
+      "probeHash": "3e8a38383126b5b3485a3c726f7e2d4d5e778cd0a0f811979fda98641ea2f229",
+      "bytesUnchanged": 1955154,
+      "registeredFootageAssets": 24
+    },
+    "candidate": {
+      "entry": "game-jkU4LCM9.js",
+      "sha256": "48bb6618eadcb949f37aa44f016a80fb6a17e3714b776e0c1935216fdbf83e00",
+      "appendOnly": "export { u9 as EvidenceSoundscape };",
+      "probeHash": "e0b0aa14ef77f439e798ad13e18dbf360892c931d26f1a2a8045c4bfeced16a3",
+      "bytesUnchanged": 1968211,
+      "registeredFootageAssets": 75
+    }
+  }
+}

@@ -1,0 +1,368 @@
+{
+  "fixtureVersion": "M5 bd32e1d",
+  "sourceBundle": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+  "rows": [
+    {
+      "role": "swordsman",
+      "origin": "from-town/swordsman.json",
+      "sha": "160a1364288f5b1be64dda41d4d396061518a57704c41d7de92ad550fdb621a8",
+      "sourceAction": "Unmodified M5 Campaign.newGame, default old path or native switchProfession in town, then real enterDelve and save. No rank, loadout, enemy or position edit.",
+      "seed": 3111278296,
+      "entry": "vault-1",
+      "site": "gloam-vault",
+      "setup": {
+        "def": "swordsman",
+        "stats": {
+          "maxHp": 220,
+          "maxStamina": 110,
+          "maxMana": 0,
+          "attack": 25,
+          "defense": 0,
+          "speed": 263,
+          "staminaRegen": 48,
+          "manaRegen": 0,
+          "poise": 1,
+          "critChance": 0,
+          "critDamage": 0,
+          "cdr": 0,
+          "elemDamage": 0
+        },
+        "skills": [
+          "cinder_slash",
+          "sky_break",
+          "ashen_step",
+          "reed_wave",
+          null,
+          "aux_coal_hook",
+          "aux_heel_quake",
+          "aux_wandering_edges",
+          "swordsman_signature",
+          "swordsman_free"
+        ],
+        "learned": {
+          "cinder_slash": 1,
+          "sky_break": 1,
+          "ashen_step": 1,
+          "reed_wave": 1
+        },
+        "bank": null
+      }
+    },
+    {
+      "role": "mage",
+      "origin": "from-town/mage.json",
+      "sha": "5b90e776ffd870ca21dd3fdeca0873b63f86f6a199d074552d3b15578aa7e844",
+      "sourceAction": "Unmodified M5 Campaign.newGame, default old path or native switchProfession in town, then real enterDelve and save. No rank, loadout, enemy or position edit.",
+      "seed": 3111278296,
+      "entry": "vault-1",
+      "site": "gloam-vault",
+      "setup": {
+        "def": "mage",
+        "stats": {
+          "maxHp": 220,
+          "maxStamina": 110,
+          "maxMana": 100,
+          "attack": 25,
+          "defense": 0,
+          "speed": 263,
+          "staminaRegen": 48,
+          "manaRegen": 11.5,
+          "poise": 1,
+          "critChance": 0,
+          "critDamage": 0,
+          "cdr": 0,
+          "elemDamage": 0
+        },
+        "skills": [
+          "cinder_bolt",
+          "rime_bolt",
+          "spark_chain",
+          "rime_step",
+          null,
+          "aux_brazier_fan",
+          "aux_frost_shell",
+          "aux_frost_sink",
+          "mage_signature",
+          "mage_free"
+        ],
+        "learned": {
+          "cinder_bolt": 1,
+          "rime_bolt": 1,
+          "spark_chain": 1,
+          "rime_step": 1
+        },
+        "bank": null
+      }
+    },
+    {
+      "role": "paladin",
+      "origin": "from-town/paladin.json",
+      "sha": "3a8b7f3e0c3d749d360c55c0dbea555868076eb052c0173923812b634eba9392",
+      "sourceAction": "Unmodified M5 Campaign.newGame, default old path or native switchProfession in town, then real enterDelve and save. No rank, loadout, enemy or position edit.",
+      "seed": 3111278296,
+      "entry": "vault-1",
+      "site": "gloam-vault",
+      "setup": {
+        "def": "paladin",
+        "stats": {
+          "maxHp": 238,
+          "maxStamina": 110,
+          "maxMana": 0,
+          "attack": 25.25,
+          "defense": 0.050000000000000044,
+          "speed": 263,
+          "staminaRegen": 48,
+          "manaRegen": 0,
+          "poise": 1,
+          "critChance": 0,
+          "critDamage": 0,
+          "cdr": 0,
+          "elemDamage": 0
+        },
+        "skills": [
+          "paladin_rise",
+          "paladin_flame",
+          "paladin_vortex",
+          "paladin_charge",
+          "paladin_awakening",
+          "paladin_fall",
+          "paladin_cross",
+          "paladin_blessing",
+          "paladin_signature",
+          "paladin_free"
+        ],
+        "learned": {
+          "cinder_slash": 1,
+          "sky_break": 1,
+          "ashen_step": 1,
+          "reed_wave": 1,
+          "paladin_rise": 1,
+          "paladin_flame": 1,
+          "paladin_vortex": 1,
+          "paladin_charge": 1,
+          "paladin_fall": 1,
+          "paladin_cross": 1,
+          "paladin_blessing": 1,
+          "paladin_awakening": 1
+        },
+        "bank": null
+      }
+    },
+    {
+      "role": "assassin",
+      "origin": "from-town/assassin.json",
+      "sha": "2c550c3180303f1808f262ba961dc96203c4ab5e7f32c36938aee6d0302604ab",
+      "sourceAction": "Unmodified M5 Campaign.newGame, default old path or native switchProfession in town, then real enterDelve and save. No rank, loadout, enemy or position edit.",
+      "seed": 3111278296,
+      "entry": "vault-1",
+      "site": "gloam-vault",
+      "setup": {
+        "def": "assassin",
+        "stats": {
+          "maxHp": 189,
+          "maxStamina": 110,
+          "maxMana": 0,
+          "attack": 24.5,
+          "defense": 0,
+          "speed": 305.08,
+          "staminaRegen": 48,
+          "manaRegen": 0,
+          "poise": 1,
+          "critChance": 0,
+          "critDamage": 0,
+          "cdr": 0,
+          "elemDamage": 0
+        },
+        "skills": [
+          "assassin_rise",
+          "assassin_backstab",
+          "assassin_lotus",
+          "assassin_decoy",
+          "assassin_awakening",
+          "assassin_flurry",
+          "assassin_fan",
+          "assassin_cross",
+          "assassin_signature",
+          "assassin_free"
+        ],
+        "learned": {
+          "cinder_slash": 1,
+          "sky_break": 1,
+          "ashen_step": 1,
+          "reed_wave": 1,
+          "assassin_rise": 1,
+          "assassin_backstab": 1,
+          "assassin_lotus": 1,
+          "assassin_decoy": 1,
+          "assassin_flurry": 1,
+          "assassin_fan": 1,
+          "assassin_cross": 1,
+          "assassin_awakening": 1
+        },
+        "bank": null
+      }
+    },
+    {
+      "role": "guardian",
+      "origin": "from-town/guardian.json",
+      "sha": "5a3416338f038e53ce1ae8e8127c80a7531110775395f3d354d075ee56484967",
+      "sourceAction": "Unmodified M5 Campaign.newGame, default old path or native switchProfession in town, then real enterDelve and save. No rank, loadout, enemy or position edit.",
+      "seed": 3111278296,
+      "entry": "vault-1",
+      "site": "gloam-vault",
+      "setup": {
+        "def": "guardian",
+        "stats": {
+          "maxHp": 279,
+          "maxStamina": 110,
+          "maxMana": 0,
+          "attack": 24.75,
+          "defense": 0.22999999999999998,
+          "speed": 228.81,
+          "staminaRegen": 48,
+          "manaRegen": 0,
+          "poise": 1,
+          "critChance": 0,
+          "critDamage": 0,
+          "cdr": 0,
+          "elemDamage": 0
+        },
+        "skills": [
+          "guardian_crush",
+          "guardian_wall",
+          "guardian_ram",
+          "guardian_fault",
+          "guardian_awakening",
+          "guardian_reflect",
+          "guardian_boomerang",
+          "guardian_drop",
+          "guardian_signature",
+          "guardian_free"
+        ],
+        "learned": {
+          "cinder_slash": 1,
+          "sky_break": 1,
+          "ashen_step": 1,
+          "reed_wave": 1,
+          "guardian_crush": 1,
+          "guardian_wall": 1,
+          "guardian_ram": 1,
+          "guardian_fault": 1,
+          "guardian_reflect": 1,
+          "guardian_boomerang": 1,
+          "guardian_drop": 1,
+          "guardian_awakening": 1
+        },
+        "bank": null
+      }
+    },
+    {
+      "role": "priest",
+      "origin": "from-town/priest.json",
+      "sha": "42273fe77d61346d8405ed8cca83280a45804c10a59268c9491099b88ac2c55a",
+      "sourceAction": "Unmodified M5 Campaign.newGame, default old path or native switchProfession in town, then real enterDelve and save. No rank, loadout, enemy or position edit.",
+      "seed": 3111278296,
+      "entry": "vault-1",
+      "site": "gloam-vault",
+      "setup": {
+        "def": "priest",
+        "stats": {
+          "maxHp": 262,
+          "maxStamina": 110,
+          "maxMana": 0,
+          "attack": 23.5,
+          "defense": 0.07999999999999996,
+          "speed": 239.33,
+          "staminaRegen": 48,
+          "manaRegen": 0,
+          "poise": 1,
+          "critChance": 0,
+          "critDamage": 0,
+          "cdr": 0,
+          "elemDamage": 0
+        },
+        "skills": [
+          "priest_quake",
+          "priest_hook",
+          "priest_shoulder",
+          "priest_banner",
+          "priest_awakening",
+          "priest_meteor",
+          "priest_rage",
+          "priest_spin",
+          "priest_signature",
+          "priest_free"
+        ],
+        "learned": {
+          "cinder_slash": 1,
+          "sky_break": 1,
+          "ashen_step": 1,
+          "reed_wave": 1,
+          "priest_quake": 1,
+          "priest_hook": 1,
+          "priest_shoulder": 1,
+          "priest_banner": 1,
+          "priest_meteor": 1,
+          "priest_rage": 1,
+          "priest_spin": 1,
+          "priest_awakening": 1
+        },
+        "bank": null
+      }
+    },
+    {
+      "role": "elementalist",
+      "origin": "from-town/elementalist.json",
+      "sha": "0a6a4e5e8bd6d6f57d75c9c1092ad45bac36700622837597160920aacf560a81",
+      "sourceAction": "Unmodified M5 Campaign.newGame, default old path or native switchProfession in town, then real enterDelve and save. No rank, loadout, enemy or position edit.",
+      "seed": 3111278296,
+      "entry": "vault-1",
+      "site": "gloam-vault",
+      "setup": {
+        "def": "elementalist",
+        "stats": {
+          "maxHp": 202,
+          "maxStamina": 110,
+          "maxMana": 100,
+          "attack": 25,
+          "defense": 0.040000000000000036,
+          "speed": 270.89,
+          "staminaRegen": 48,
+          "manaRegen": 11.5,
+          "poise": 1,
+          "critChance": 0,
+          "critDamage": 0,
+          "cdr": 0,
+          "elemDamage": 0
+        },
+        "skills": [
+          "elementalist_orb",
+          "elementalist_spike",
+          "elementalist_thunder",
+          "elementalist_well",
+          "elementalist_awakening",
+          "elementalist_meteor",
+          "elementalist_lance",
+          "elementalist_blink",
+          "elementalist_signature",
+          "elementalist_free"
+        ],
+        "learned": {
+          "cinder_bolt": 1,
+          "rime_bolt": 1,
+          "spark_chain": 1,
+          "rime_step": 1,
+          "elementalist_orb": 1,
+          "elementalist_spike": 1,
+          "elementalist_thunder": 1,
+          "elementalist_well": 1,
+          "elementalist_meteor": 1,
+          "elementalist_lance": 1,
+          "elementalist_blink": 1,
+          "elementalist_awakening": 1
+        },
+        "bank": null
+      }
+    }
+  ]
+}

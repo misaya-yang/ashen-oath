@@ -1,0 +1,11 @@
+{
+  "baselineCommit": "d0520e75a5b2788ebe6ef6261002d06cfcf1097b",
+  "baselineSource": "design/playtest/v6/M3/gates/working-full-vitest.json.gz",
+  "archivedSHA256": "4af8bbb687fa9a98cb7085283b02d259eba565ffa4501b953da98f4beed185a1",
+  "notRerun": true,
+  "reason": "Exact previous frozen milestone, npm test with original default discovery and maxWorkers=1. Compare original full name, case duplicate ordinal, and relative filename.",
+  "total": 2548,
+  "passed": 1968,
+  "failed": 575,
+  "skipped": 5
+}

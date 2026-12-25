@@ -1,0 +1,33 @@
+Lv.25 | Rank 1 U/I/O/P + J | 20s wall clock | 4.5s opening | 无王者·埃瑟 Lv.16 HP 5650
+swordsman      690.9 DPS -8.1% | 3057 (54.1%)
+mage           828.8 DPS 10.2% | 2921 (51.7%)
+paladin        772.1 DPS 2.6% | 3010 (53.3%)
+assassin       746.8 DPS -0.7% | 3176 (56.2%)
+guardian       652.8 DPS -13.2% | 3031 (53.6%)
+priest         737.3 DPS -2.0% | 2618 (46.3%)
+elementalist   836.4 DPS 11.2% | 2969 (52.5%)
+Live campaign boss AI | standard HP 59924 | seed 19 | same rotation with lane tracking | 120s cap
+swordsman      80.28s | dealt 59924 | received 674 | 335 hits | win
+mage           79.28s | dealt 59924 | received 862 | 421 hits | win
+paladin        85.92s | dealt 59924 | received 1012 | 342 hits | win
+assassin       82.50s | dealt 59924 | received 926 | 340 hits | win
+guardian       73.07s | dealt 59924 | received 262 | 195 hits | win
+priest         71.62s | dealt 59924 | received 703 | 307 hits | win
+elementalist   80.78s | dealt 59924 | received 660 | 559 hits | win
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: DPS spread > 12%
+    at file:///Users/yang/misaya_project/Ashen_Oath_2.1_Play/tools/sim-balance.mjs:99:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.14.0
+
+original exit=1

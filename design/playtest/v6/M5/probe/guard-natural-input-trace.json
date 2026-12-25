@@ -1,0 +1,108 @@
+{
+  "fixture": "design/playtest/v6/M2/ten-mob-vault-save.json",
+  "generation": "Cold reload, game InputController edge only, ordinary 10 enemy room AI and collision systems running. Native engine observations; not browser imagery.",
+  "parameters": {
+    "walk": 120,
+    "wall": 65,
+    "exhaust": 21,
+    "spend": 3,
+    "keys": [
+      "MouseHeavy",
+      "KeyO",
+      "KeyP",
+      "KeyU"
+    ]
+  },
+  "hits": [
+    [
+      146,
+      "action",
+      "shield-fatigue",
+      "strain",
+      "vault-acolyte-strike",
+      "player",
+      "vault-1/reserve0-2",
+      null,
+      17,
+      1,
+      39.8,
+      69.3,
+      279
+    ],
+    [
+      146,
+      "action",
+      "ward",
+      "ward-absorb",
+      "ward",
+      "player",
+      "vault-1/reserve0-2",
+      null,
+      8.8088,
+      null,
+      39.8,
+      69.3,
+      279
+    ],
+    [
+      219,
+      "action",
+      "shield-fatigue",
+      "break",
+      "cold-censer",
+      "player",
+      "vault-1/reserve0-5",
+      null,
+      23.9999999999999,
+      2,
+      0,
+      0,
+      279
+    ],
+    [
+      219,
+      "action",
+      "ward",
+      "ward-absorb",
+      "ward",
+      "player",
+      "vault-1/reserve0-5",
+      null,
+      8.8088,
+      null,
+      0,
+      0,
+      279
+    ],
+    [
+      250,
+      "hit",
+      null,
+      null,
+      "vault-hound-strike",
+      "vault-1/reserve0-6",
+      "player",
+      false,
+      7,
+      null,
+      0,
+      0,
+      272
+    ],
+    [
+      288,
+      "hit",
+      null,
+      null,
+      "vault-hound-strike",
+      "vault-1/reserve0-1",
+      "player",
+      false,
+      7,
+      null,
+      4,
+      0,
+      265
+    ]
+  ]
+}

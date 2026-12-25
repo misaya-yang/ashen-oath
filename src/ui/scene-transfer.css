@@ -1,0 +1,92 @@
+/* Native viewport, also paints before the engine bundle has arrived. */
+.passage{
+ --gutter:max(6vw,env(safe-area-inset-left),env(safe-area-inset-right));
+ --gold:#edc17d;--base:max(6.7vh,env(safe-area-inset-bottom));
+ position:fixed;inset:0;z-index:250;overflow:hidden;outline:0;
+ color:#fff1d2;background:#090c12;isolation:isolate;pointer-events:auto;
+ font-family:Ashen,'Songti SC',STSong,serif;text-shadow:0 2px 8px #080908,0 0 24px #0b0a08;
+}
+.passage::before,.passage::after{content:"";position:absolute;inset:0;z-index:-2}
+.passage::before{background:url('/assets/title-hd.webp') 70% 43%/cover no-repeat}
+.passage::after{
+ z-index:-1;background:linear-gradient(0deg,#06080cef,rgba(5,8,13,.58) 17%,transparent 48%),
+ linear-gradient(90deg,#06091182,transparent 66%),linear-gradient(180deg,#0b0b0f70,transparent 18%);
+}
+.passage-brand,.passage-exit{position:absolute;top:max(4.6vh,env(safe-area-inset-top));display:flex;align-items:center}
+.passage-brand{left:var(--gutter);gap:12px;color:#f6d49b;font-size:clamp(18px,1.65vw,30px);letter-spacing:.23em;line-height:48px}
+.passage-brand svg{height:44px;width:38px}
+.passage button.passage-exit{
+ right:calc(var(--gutter) - 10px);gap:10px;min-height:46px;padding:0 10px;
+ background:transparent;border:0;box-shadow:none;border-radius:0;text-shadow:0 1px 5px #000,0 0 10px #000;
+ color:#f6e5c7;font:500 clamp(14px,1.2vw,20px) Ashen,serif;letter-spacing:2px;
+}
+.passage .passage-exit svg{color:var(--gold)}
+.passage .passage-exit:hover,.passage .passage-exit:focus-visible{color:white;background:#120f107d;outline:1px solid #e2bd77}
+.passage-copy{position:absolute;left:var(--gutter);bottom:calc(var(--base) + clamp(88px,16vh,184px));width:70%}
+.passage-region{display:flex;align-items:center;gap:18px;color:var(--gold);letter-spacing:.28em;font-size:clamp(15px,1.5vw,25px)}
+.passage-region::before{content:"";width:44px;height:1px;background:linear-gradient(90deg,#ecb361,#eeb96d5c);box-shadow:0 0 6px #f89a3650}
+.passage-region span{font:normal 1em Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:.12em;white-space:nowrap}
+.passage-region span::before{content:"";display:inline-block;width:5px;height:5px;background:var(--gold);transform:translateY(-.22em) rotate(45deg);margin-right:17px}
+.passage h2{margin:.23em 0 0;color:#fff2d4;line-height:1.25;letter-spacing:.13em;font-weight:500;font-size:clamp(44px,min(5vw,9vh),108px);text-wrap:balance}
+.passage h2.long{font-size:clamp(32px,min(4.1vw,8vh),80px);letter-spacing:.065em}
+.passage-prefix{display:inline-block;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.passage-copy p{color:#f7d7b1;max-width:32em;line-height:1.65;font-size:clamp(15px,1.4vw,23px)}
+.passage-foot{position:absolute;bottom:var(--base);left:var(--gutter);right:var(--gutter);display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(16px,3vh,36px) 12px}
+.passage-foot p{margin:0;color:#ded3bf;font-size:clamp(14px,1.2vw,20px);letter-spacing:.11em;line-height:1.6}
+.passage-foot b{font:normal clamp(20px,2.2vw,40px)/1 Georgia,serif;letter-spacing:.07em;font-variant-numeric:lining-nums tabular-nums;color:#f7d8a1}
+.passage-foot small{font-size:.65em;margin-left:.3em}
+.passage-line{position:relative;grid-column:1/-1;height:2px;background:#c1ac8752}
+.passage-line::before,.passage-line::after,.passage-line i::before{content:"";position:absolute;top:50%;width:6px;height:6px;background:#2a2018;border:1px solid #f0c986;transform:translate(-50%,-50%) rotate(45deg)}
+.passage-line::after{left:100%}
+.passage-line i{display:block;position:relative;height:100%;background:linear-gradient(90deg,#eeb765,#ffa33b 92%,#fff3ae);box-shadow:0 0 9px #ff820c}
+.passage-line i::before{z-index:1;left:100%;width:8px;height:8px;background:#ffedba;box-shadow:0 0 6px #fff5a2,0 0 20px 3px #ff8b1c}
+.passage-line i::after{content:"";position:absolute;top:-8px;right:-42px;width:84px;height:18px;background:radial-gradient(ellipse,#ffcc61a6,transparent 70%)}
+.passage-line.pending::before{animation:passage-spark 1s ease-in-out alternate infinite}
+.passage-embers{position:absolute;inset:0;pointer-events:none}
+.passage-embers i{position:absolute;bottom:12%;left:54%;width:3px;height:3px;opacity:0;border-radius:50%;background:#ffda8c;box-shadow:0 0 5px 1px #ff7415;animation:ember-drift 7s linear infinite}
+.passage-embers i:nth-child(2){left:42%;animation-delay:-5s}
+.passage-embers i:nth-child(3){left:81%;animation-delay:-6.5s}
+.passage-embers i:nth-child(4){left:72%;animation-delay:-3s}
+.passage-embers i:nth-child(5){left:8%;animation-delay:-4s}
+.passage-embers i:nth-child(6){left:95%;animation-delay:-2s}
+.passage-embers i:nth-child(7){left:36%;animation-delay:-.7s}
+.passage-embers i:nth-child(8){left:18%;animation-delay:-5.7s}
+.passage-embers i:nth-child(9){left:68%;animation-delay:-1.4s}
+@keyframes ember-drift{0%{transform:translate(0,0)}20%{opacity:.83}65%{opacity:.4}100%{opacity:0;transform:translate(-6vw,-48vh)}}
+@keyframes passage-spark{to{box-shadow:0 0 20px 5px #ffac41}}
+@media (max-aspect-ratio: 6/5){
+ .passage::before{bottom:9%;background-position:75% 40%}
+ .passage::after{background:linear-gradient(0deg,#080b10 10%,#080b10d9 24%,#080b104d 47%,transparent 68%,#07090ed4)}
+ .passage-copy{width:88%}
+ .passage h2{font-size:clamp(36px,7vw,62px)}
+ .passage h2.long{font-size:clamp(26px,5.6vw,48px)}
+}
+@media (orientation:portrait){
+ .passage::before{bottom:17%;background-position:78% 40%}
+ .passage::after{background:linear-gradient(0deg,#080b10 17%,#080b10e3 28%,transparent 57%,transparent 77%,#080b10c9)}
+ .passage-copy{bottom:calc(var(--base) + 15vh)}
+ .passage h2{font-size:clamp(36px,10vw,68px)}
+ .passage-foot p{letter-spacing:.04em}
+ .passage-brand svg{width:30px}
+ .passage-region{gap:12px}
+ .passage-region::before{width:26px}
+}
+@media (max-height:480px){
+ .passage{--base:max(18px,env(safe-area-inset-bottom))}
+ .passage-copy{bottom:calc(var(--base) + 62px)}
+ .passage-region{font-size:13px}
+ .passage h2{font-size:clamp(24px,8.4vh,38px)}
+ .passage h2.long{font-size:clamp(19px,6vh,28px)}
+ .passage-copy p{margin:5px 0;font-size:14px}
+ .passage-brand,.passage-exit{top:max(8px,env(safe-area-inset-top))}
+ .passage-brand svg{height:34px}
+ .passage-foot{row-gap:12px}
+}
+@media (prefers-reduced-motion:reduce){
+ .passage-embers,.passage-line.pending::before{display:none}
+}
+.passage-start,.passage-start h2{font-family:'Songti SC',STSong,serif}
+
+/* The title already needs this backdrop. Do not fetch expedition/loading
+   key art for markup that only lives until the character roster mounts. */
+.passage-start::before{background-image:url('/assets/bg-sanctuary-hd.webp')}

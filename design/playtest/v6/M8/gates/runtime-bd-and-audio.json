@@ -1,0 +1,564 @@
+{
+ "command": "vitest run <listed files> --maxWorkers=2 --reporter=json",
+ "note": "Two separate runs logged, not the full project gate.",
+ "suites": [
+  {
+   "file": "tests/v2/ashen-bailiff-beam.test.ts",
+   "passed": 2,
+   "failed": 0,
+   "cases": [
+    "朱封审室 · 真实销名线的近身尾部和亮起一拍 同一个真冷档、两次绕章：旧尾外仍实际挨24，用绘制凸区域区分真可躲边",
+    "朱封审室 · 真实销名线的近身尾部和亮起一拍 真实最后前摇不能画已放起的亮枪，真打所在拍仍绘梁；保持回血、伤害和出招均未新设"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-bell-scythe-triplet.test.ts",
+   "passed": 2,
+   "failed": 0,
+   "cases": [
+    "三镰各有真接触和收镰再举；站满仍吃旧伤，早格能中且不虚画后续挥",
+    "同一真前缀：收镰中窄进出无伤，三拍空完可追刀，跨进真正后刃仍吃伤"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-choir-lane.test.ts",
+   "passed": 2,
+   "failed": 0,
+   "cases": [
+    "告解板只在它实际画出的冲线内命中 地面半宽与斜线端头使用同一度量，端头之后不再有隐藏接触",
+    "告解板只在它实际画出的冲线内命中 同样一记冲锋：正常站在红线内仍中原伤，迈过端头再回身可兑现落空"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-cinderbow-prep.test.ts",
+   "passed": 2,
+   "failed": 0,
+   "cases": [
+    "首炭窑弓的实际木臂和已绷弦接管在屏内的打弓提醒；截掉就没有，箭与伤害仍真",
+    "不存在的画格与遮罩盖住的木臂不抢走落区回退，实际反向仅镜像一次"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-first-hound-guard-reply.test.ts",
+   "passed": 19,
+   "failed": 0,
+   "cases": [
+    "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 鲜按无方向可接同一只 {}",
+    "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 鲜按无方向可接同一只 {\"mirror\":true}",
+    "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 鲜按无方向可接同一只 {\"dx\":-48}",
+    "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 鲜按无方向可接同一只 {\"delay\":18}",
+    "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 本来正脸和主动转回来不变",
+    "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 不替玩家转身、不接受越界或伪架锋 {\"explicit\":1}",
+    "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 不替玩家转身、不接受越界或伪架锋 {\"dx\":-49}",
+    "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 不替玩家转身、不接受越界或伪架锋 {\"dx\":161}",
+    "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 不替玩家转身、不接受越界或伪架锋 {\"dy\":44}",
+    "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 不替玩家转身、不接受越界或伪架锋 {\"z\":185}",
+    "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 不替玩家转身、不接受越界或伪架锋 {\"held\":true}",
+    "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 不替玩家转身、不接受越界或伪架锋 {\"bare\":true}",
+    "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 不替玩家转身、不接受越界或伪架锋 {\"broken\":true}",
+    "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 不替玩家转身、不接受越界或伪架锋 {\"wrongMove\":true}",
+    "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 不替玩家转身、不接受越界或伪架锋 {\"otherActor\":true}",
+    "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 不替玩家转身、不接受越界或伪架锋 {\"immune\":true}",
+    "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 不替玩家转身、不接受越界或伪架锋 {\"dead\":true}",
+    "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 不替玩家转身、不接受越界或伪架锋 {\"delay\":86}",
+    "首章冲扑的有效 L 只补旧架锋与反击之间近身方向缝 不替玩家转身、不接受越界或伪架锋 {\"unparryable\":true}"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-first-pair-readable-handoff.test.ts",
+   "passed": 3,
+   "failed": 0,
+   "cases": [
+    "标准首房：正面真斩与背后的真咬分开起势；不加地红框，不把两种真威胁删掉",
+    "相同落脚读刀后可横闪拔刀真抓收势；跟来的犬咬实际发出，却够不着",
+    "同脚站定格正面、再调刀截背犬也能进攻；光顾正面会被剩下的一只真咬"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-first-planted-cleaver.test.ts",
+   "passed": 4,
+   "failed": 0,
+   "cases": [
+    "拾炭小径第一骨卒：站劈刀朝前，完整过肩再回身才赚反击 真剑士首档：以步走完整过肩，等最后有效拍结束，普通反向J吃真破绽",
+    "拾炭小径第一骨卒：站劈刀朝前，完整过肩再回身才赚反击 同一完整过肩位置，早一拍反返会真实踩回刀中，不是背面无敌",
+    "拾炭小径第一骨卒：站劈刀朝前，完整过肩再回身才赚反击 少走一步半身还没过，和一直站在刃前都仍真吃14",
+    "拾炭小径第一骨卒：站劈刀朝前，完整过肩再回身才赚反击 同一个首房物理边界也适用于原生法师，过一整步不靠闪现，少一步正常吃刀"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-first-rime-fence.test.ts",
+   "passed": 7,
+   "failed": 0,
+   "cases": [
+    "低阶冰针：上下移动不会造墙；未碰犬爪时敌招继续，不算冰冻或拦截",
+    "实进第一战先消耗一次，冰针穿过两个不同敌人；跳起施法不会暗造地面墙",
+    "低特效的出手和箭轨使用同一个世界坐标：窄冰针不是旧纵深栏",
+    "友方冰针的破空声只响在真实出手一拍；错过敌人的冰针不存在结栏或碎冰声",
+    "晚 E 扣费后真被截停不造栏，低 FX、减闪和静音不改变任何事件",
+    "与柴刀同拍真实出杖，仍能分别听见双方实际命中；静默不改变判定",
+    "低效果真 E 也有窄冰针；穿过两敌继续、失活即无，只有真实冰栏占纵深"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-foe-wave.test.ts",
+   "passed": 15,
+   "failed": 0,
+   "cases": [
+    "首章冲线、追击破绽与盾兵 换道躲过赫尔锁定冲线，终点明显越过旧站位；无伤、可追、预警与动作同拍",
+    "首章冲线、追击破绽与盾兵 站在赫尔冲线中仅受一次原有伤害，没有落空追击窗口",
+    "首章冲线、追击破绽与盾兵 探索保留更长的起势与收招，幼犬不能拐弯追着正常换道打",
+    "首章冲线、追击破绽与盾兵 斜冲只覆盖地面已画出的同一条射线，撞界不会转向或在终点外偷偷命中",
+    "首章冲线、追击破绽与盾兵 冲线终点与合法站立边界重合，两侧都没有两像素的站桩免伤夹层",
+    "首章冲线、追击破绽与盾兵 赫尔有可读直线时先示范冲线，近身也不跳过原起势且不会重置冷却连放",
+    "首章冲线、追击破绽与盾兵 混编前锋 11：猎犬承诺冲线时骨兵不另起手，换道再回切可兑现破绽",
+    "首章冲线、追击破绽与盾兵 混编前锋 23：猎犬承诺冲线时骨兵不另起手，换道再回切可兑现破绽",
+    "首章冲线、追击破绽与盾兵 混编前锋 37：猎犬承诺冲线时骨兵不另起手，换道再回切可兑现破绽",
+    "首章冲线、追击破绽与盾兵 缠根骑士被绕背要先原地转盾，不能刚过身就瞬间转向挡刀",
+    "第二本 · 第十三钟室的换位反击 誓相 1：走完内外钟再回切兑现破绽，站在安全间隙不白给",
+    "第二本 · 第十三钟室的换位反击 誓相 2：走完内外钟再回切兑现破绽，站在安全间隙不白给",
+    "第二本 · 地印与告解板 种子 11：诱导地印覆盖盾者，走出危险再回斩，未覆盖不破盾",
+    "第二本 · 地印与告解板 种子 23：诱导地印覆盖盾者，走出危险再回斩，未覆盖不破盾",
+    "第二本 · 地印与告解板 种子 37：诱导地印覆盖盾者，走出危险再回斩，未覆盖不破盾"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-frost-ranks-counter.test.ts",
+   "passed": 2,
+   "failed": 0,
+   "cases": [
+    "only actual grounded footfalls under both successive flags buy one real opening",
+    "draws only the presently active ranks in reduced effects; once spent the new three are visible"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-hel-thorn-aftershock.test.ts",
+   "passed": 2,
+   "failed": 0,
+   "cases": [
+    "首章 · 根刺破土三段追踪取样与命中 三次读脚各自锁定，静止吃两次真实伤害，受伤无敌不会刷第三次",
+    "首章 · 根刺破土三段追踪取样与命中 持续撤出三枚追踪裂隙无伤，短侧步只避开部分，提示位置不会追着脚滑"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-herl-crown-choice.test.ts",
+   "passed": 2,
+   "failed": 0,
+   "cases": [
+    "赫尔二相 · 万棘加冕的真实缺口和环锋 缺口两侧实测：同一半径，偏角0.25无伤，偏角0.45被环锋打中",
+    "赫尔二相 · 万棘加冕的真实缺口和环锋 垂直起跳越过环锋不会凭空制造反击，原地吃伤；从缺口步行也安全"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-herl-ground-thrust-release.test.ts",
+   "passed": 3,
+   "failed": 0,
+   "cases": [
+    "赫尔新图谱：深根突刺从提示到真实位移 提示贯穿四百像素，敌人实际突进后而非启手帧才伤害",
+    "赫尔新图谱：深根突刺从提示到真实位移 错开真实冲锋线后原招仍释放，失手留下零点六秒追击窗",
+    "赫尔新图谱：深根突刺从提示到真实位移 现行深根突刺可以精准格挡，根刺裂缝不能；不混淆两种招式"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-hollow-shield-recovery.test.ts",
+   "passed": 3,
+   "failed": 0,
+   "cases": [
+    "真首次树洞：侧步让盾击落空，普通攻击的真实受击表现不提前重置盾防",
+    "不换道依旧吃原盾击，命中不可领取落空破绽",
+    "同一条躲路等到原破绽结束，真正面晚攻仍架盾"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-hook-shield-opening.test.ts",
+   "passed": 5,
+   "failed": 0,
+   "cases": [
+    "真牵下盾架后短时可看见也来得及接挑，未牵与回架仍按旧盾判 rootguard/1：钩中十二拍后看到退架，可 E→J，过期仍挡",
+    "真牵下盾架后短时可看见也来得及接挑，未牵与回架仍按旧盾判 rootguard/-1：钩中十二拍后看到退架，可 E→J，过期仍挡",
+    "真牵下盾架后短时可看见也来得及接挑，未牵与回架仍按旧盾判 bellpilgrim/1：钩中十二拍后看到退架，可 E→J，过期仍挡",
+    "真牵下盾架后短时可看见也来得及接挑，未牵与回架仍按旧盾判 bellpilgrim/-1：钩中十二拍后看到退架，可 E→J，过期仍挡",
+    "真牵下盾架后短时可看见也来得及接挑，未牵与回架仍按旧盾判 无钩、偏线与未改造的后章盾不凭空开架"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-hound-clearance.test.ts",
+   "passed": 4,
+   "failed": 0,
+   "cases": [
+    "拾炭小径 · 低扑没有115u隐形竖墙 swordsman 首访真原档：同一锁线的小跳、站地仍扣18；身体上方真越过",
+    "拾炭小径 · 低扑没有115u隐形竖墙 mage 首访真原档：同一锁线的小跳、站地仍扣18；身体上方真越过",
+    "拾炭小径 · 低扑没有115u隐形竖墙 swordsman 真格和真K不被起跳偷换，窗口与拔刀规则仍走原路径",
+    "拾炭小径 · 低扑没有115u隐形竖墙 mage 真格和真K不被起跳偷换，窗口与拔刀规则仍走原路径"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-hound-planted-turn.test.ts",
+   "passed": 3,
+   "failed": 0,
+   "cases": [
+    "亡卒举柴刀时棘犬仍按原落脚伏扑；跨过玩家后，犬先真踩住八拍、再转向原地咬",
+    "同脚读爪：不动真吃14，抬脚换线等它咬空才实打反击59",
+    "同一前置脚也可稳挡正面再拿横刃；近爪没滑出，原反击能实际交叉中两只"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-ice-charge-riposte.test.ts",
+   "passed": 3,
+   "failed": 0,
+   "cases": [
+    "same shoulder parry at 49.7 depth: W/S on J cannot teleport into a retired cross-step; the truthful first normal or separately paid launcher still hits",
+    "real footwork before catching the charge gets a real pursuit counter; holding W/S on the attack edge cannot invent a second kind or refund the guard",
+    "premature or backward guard never mints a counter; a real hit-confirmed guard still admits the ordinary near counter"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-kiln-cleaver-cover.test.ts",
+   "passed": 6,
+   "failed": 0,
+   "cases": [
+    "炭窑原弓箭打到正在挥的柴刀才会被截，不把闲站敌人当万能掩体 实进炭窑 sword：同锁线选身位，真刀挡住或正常吃15",
+    "炭窑原弓箭打到正在挥的柴刀才会被截，不把闲站敌人当万能掩体 实进炭窑 mage：同锁线选身位，真刀挡住或正常吃15",
+    "真炭窑 sword：旧线先亮但不先响，箭离弦只一次；刀挡、躲空、挨箭三种结局有各自的真声",
+    "真炭窑 mage：旧线先亮但不先响，箭离弦只一次；刀挡、躲空、挨箭三种结局有各自的真声",
+    "真实炭窑雷术破弓前摇，只有真破架原声，没有离弦",
+    "真同时出箭/柴刀起势/我方灯芯火命中，两个敌方来源都让开原命中，不借静音滑坡"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-kiln-forward-cleaver.test.ts",
+   "passed": 3,
+   "failed": 0,
+   "cases": [
+    "真炭窑正向拖刀扫过后，近处身体和刀仍可读，整个人在背后才不被误击并可追斩",
+    "同脚早返、身体仍叠在刀线上、原地吃刀的三个对照保留原12，远处真箭还会扣15",
+    "不是关掉远程：真刀接箭与错位挨箭，仍是同一口实发的枯弦箭"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-kiln-rime-wire.test.ts",
+   "passed": 5,
+   "failed": 0,
+   "cases": [
+    "实导线在身体之间截实箭（exact），消耗第三跳而不伤放箭者",
+    "实导线在身体之间截实箭（margin），消耗第三跳而不伤放箭者",
+    "旧炭窑实际入场仍放真实火箭；越高、碰端点、无霜、太早或太迟不切也不吞第三跳",
+    "截弧火花只读真截箭收据、钉在正飞弹的实际 x/y−z；高低效果都无鬼影",
+    "炭窑仅实际截箭点响短脆裂，两种真接触保留原导线/伤，不给预报、空线或静音附加音"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-lamp-footwork.test.ts",
+   "passed": 2,
+   "failed": 0,
+   "cases": [
+    "首通回刷的一次真实K/J追犬：落步逐帧经过原有蓄势、到脚才回执，仍在原活跃帧碰到原刀口",
+    "空滚不触发，真正闪过后明确往反面拔剑仍是原普通起势"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-market-board-active-warning.test.ts",
+   "passed": 3,
+   "failed": 0,
+   "cases": [
+    "真墓市告解板仍在起手时，地面轴不提前亮；真正出手和站在线内的原伤不变",
+    "晚回一步能读到真实末拍：收势之前回线实扣18，第一帧收势回线则无伤",
+    "已正规学装的冰镜仍在同一个真实最后冲撞拍扣盾，不变成减伤、闪避或假破绽"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-market-committed-shield-back.test.ts",
+   "passed": 4,
+   "failed": 0,
+   "cases": [
+    "真墓市同种付费掠火，盾相位与实际刀尖越过锁面才决定前后接触",
+    "背侧但对手还没锁到冲锋击发相位，旧挡10不改；反向与错纵深均不造碰撞",
+    "同一个实战盾手冲锋有效期，真正面仍用原盾挡",
+    "真近界姿态已经跨足，但护手和接触还在盾体中；不得假称背刺"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-mirror-choice-readback.test.ts",
+   "passed": 3,
+   "failed": 0,
+   "cases": [
+    "真实反击选择能在动作中被读到，消耗和命中仍沿原规则 真C才提示，满挡精确该拍变为可选，提前换针才显示舍壳",
+    "真实反击选择能在动作中被读到，消耗和命中仍沿原规则 空放未挡、预输入、未装针不显示可反击；换V映射精确只提示V",
+    "真实反击选择能在动作中被读到，消耗和命中仍沿原规则 分散伏兵时保持护壳更值，等到普通取消绝不误显示已卖壳"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-mirror-cold-commitment.test.ts",
+   "passed": 3,
+   "failed": 0,
+   "cases": [
+    "真实墓市：满挡后交出40.8护壳，同一拍出针；保盾分支还能接住下一击",
+    "两次后续威胁：保盾获两次吸收，盲目折盾没有命中并吃原伤",
+    "预输入、迟按、其他法术不能误卖；映射依技能身份，W/S不覆盖已明确的横向指令"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-mirror-fence-trade.test.ts",
+   "passed": 2,
+   "failed": 0,
+   "cases": [
+    "雪沟：纵深加热键不能把冰针换成地面冰栏，剩余霜壳仍挡住冲锋，雷梭仍实际命中",
+    "倒向另一侧也不消耗护壳；护壳不是无限免伤，后续伤害有真实收据"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-moon-thrust-hold-lane.test.ts",
+   "passed": 4,
+   "failed": 0,
+   "cases": [
+    "real out-and-back: a paid thrust crosses the target during 4.5s stagger, light or heavy has its own contact",
+    "far tide read allows travel, an extra step outside reach still misses, rim survival cannot create an opening",
+    "earned first brine knight: direction on the spell edge cannot invent a different thrust; heavy takes a different incoming blow",
+    "the learned thrust crosses three distinct contacts and an incoming harpoon; idle light is genuinely hit"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-moth-landing.test.ts",
+   "passed": 13,
+   "failed": 0,
+   "cases": [
+    "铅封衣室 · 食音蛾亮线、落地、再回斩 标准种子 11：同一条亮线判攻，过早踩回挨打，站桩仍可清",
+    "铅封衣室 · 食音蛾亮线、落地、再回斩 标准种子 18：同一条亮线判攻，过早踩回挨打，站桩仍可清",
+    "铅封衣室 · 食音蛾亮线、落地、再回斩 标准种子 20：同一条亮线判攻，过早踩回挨打，站桩仍可清",
+    "铅封衣室 · 食音蛾亮线、落地、再回斩 标准种子 23：同一条亮线判攻，过早踩回挨打，站桩仍可清",
+    "铅封衣室 · 食音蛾亮线、落地、再回斩 标准种子 37：同一条亮线判攻，过早踩回挨打，站桩仍可清",
+    "铅封衣室 · 食音蛾亮线、落地、再回斩 标准种子 43：同一条亮线判攻，过早踩回挨打，站桩仍可清",
+    "铅封衣室 · 食音蛾亮线、落地、再回斩 标准种子 47：同一条亮线判攻，过早踩回挨打，站桩仍可清",
+    "铅封衣室 · 食音蛾亮线、落地、再回斩 空中起势不是无敌：提前抢中仍然是一条合法打法",
+    "铅封衣室 · 食音蛾亮线、落地、再回斩 标准默认二次出征种子 19：过早回线偶尔先撞上执刑人，等落地避掉蛾伤，执刑人其余攻势另计",
+    "铅封衣室 · 食音蛾亮线、落地、再回斩 探索种子 18：不要求精确走位也能清，保留更长回斩窗口",
+    "铅封衣室 · 食音蛾亮线、落地、再回斩 探索种子 19：不要求精确走位也能清，保留更长回斩窗口",
+    "铅封衣室 · 食音蛾亮线、落地、再回斩 探索种子 23：不要求精确走位也能清，保留更长回斩窗口",
+    "铅封衣室 · 食音蛾亮线、落地、再回斩 探索种子 37：不要求精确走位也能清，保留更长回斩窗口"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-organic-cleaver-anticipation.test.ts",
+   "passed": 2,
+   "failed": 0,
+   "cases": [
+    "真首房原地劈砍与追割从不同身体备刀姿态开始，不依赖地面图形",
+    "真实接触、攻击拍和所有其他身体姿态不换，只替换追割的显示起势"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-phase-continuity.test.ts",
+   "passed": 12,
+   "failed": 0,
+   "cases": [
+    "前两王 M3 换相：旧档位的真实战斗持续性 rootwarden 标准 18：正常攻防跨过半血，90个实际输入帧无伤，解锁后能通关",
+    "前两王 M3 换相：旧档位的真实战斗持续性 rootwarden 标准 23：正常攻防跨过半血，90个实际输入帧无伤，解锁后能通关",
+    "前两王 M3 换相：旧档位的真实战斗持续性 rootwarden 标准 37：正常攻防跨过半血，90个实际输入帧无伤，解锁后能通关",
+    "前两王 M3 换相：旧档位的真实战斗持续性 bellsaint 标准 18：正常攻防跨过半血，90个实际输入帧无伤，解锁后能通关",
+    "前两王 M3 换相：旧档位的真实战斗持续性 bellsaint 标准 23：正常攻防跨过半血，90个实际输入帧无伤，解锁后能通关",
+    "前两王 M3 换相：旧档位的真实战斗持续性 bellsaint 标准 37：正常攻防跨过半血，90个实际输入帧无伤，解锁后能通关",
+    "前两王 M3 换相：旧档位的真实战斗持续性 rootwarden 探索：承伤后照常出刀；无自动药、无二次换相",
+    "前两王 M3 换相：旧档位的真实战斗持续性 bellsaint 探索：承伤后照常出刀；无自动药、无二次换相",
+    "前两王 M3 换相：旧档位的真实战斗持续性 rootwarden 的 break 与门限同拍：第一刀有效，后续输入不造成二次阶段或场内提前出招",
+    "前两王 M3 换相：旧档位的真实战斗持续性 rootwarden 的 opening 与门限同拍：第一刀有效，后续输入不造成二次阶段或场内提前出招",
+    "前两王 M3 换相：旧档位的真实战斗持续性 bellsaint 的 break 与门限同拍：第一刀有效，后续输入不造成二次阶段或场内提前出招",
+    "前两王 M3 换相：旧档位的真实战斗持续性 bellsaint 的 opening 与门限同拍：第一刀有效，后续输入不造成二次阶段或场内提前出招"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-rear-shield-cut.test.ts",
+   "passed": 4,
+   "failed": 0,
+   "cases": [
+    "掠火到底从哪一侧碰到根卫 自然首次树洞，锁定盾击的实体背刃以同一实际接触结算",
+    "掠火到底从哪一侧碰到根卫 真实正面的第一刀照样被挡，既有背后破绽仍兑现",
+    "掠火到底从哪一侧碰到根卫 撞到中心或挥动跨域的模糊证据不移除原盾（contact 合成）",
+    "掠火到底从哪一侧碰到根卫 撞到中心或挥动跨域的模糊证据不移除原盾（hand 合成）"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-rib-bridge-ice-cap.test.ts",
+   "passed": 3,
+   "failed": 0,
+   "cases": [
+    "真肋桥只多一步换纵深就出线，返身一刀兑现收势；早一步停仍扣37",
+    "真实斜线端盖外不再撞；起冲前和末拍显示跟同一承诺对齐",
+    "未读的真实正面撞击、冻星卜者点地与先前的出线安全都照常"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-rime-step-honest-shield.test.ts",
+   "passed": 2,
+   "failed": 0,
+   "cases": [
+    "真二章正撞盾面：扣费、格挡伤触和敌人仍冲锋，不冒充打断，也不退回加炸落点",
+    "真首房同拍未先挨咬：迎过犬爪真截住、收掉落点而保留一次拦截反馈"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-ringless-shoulder-reply.test.ts",
+   "passed": 2,
+   "failed": 0,
+   "cases": [
+    "真终战第二相，肩后重合仍真架；中立鲜J用原反击，不改已经明确回身的物理命中",
+    "未命中的L、预按旧J、窗口晚了和仍在普通正线的反击，各自保持原路径"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-root-transfer-deadline.test.ts",
+   "passed": 6,
+   "failed": 0,
+   "cases": [
+    "赫尔同根借寿：扣住真正的输血拍 最后一刀及时起手 #644：实际命中先于脉冲，打断回血并拿反击",
+    "赫尔同根借寿：扣住真正的输血拍 最后一刀及时起手 #648：实际命中先于脉冲，打断回血并拿反击",
+    "赫尔同根借寿：扣住真正的输血拍 金珠只走一次，下一拍真输血，不跟全局或清理时钟回绕",
+    "赫尔同根借寿：扣住真正的输血拍 晚一拍、已经回血才挥或根本不挥（649）：不能再从枯根索取硬直",
+    "赫尔同根借寿：扣住真正的输血拍 晚一拍、已经回血才挥或根本不挥（652）：不能再从枯根索取硬直",
+    "赫尔同根借寿：扣住真正的输血拍 晚一拍、已经回血才挥或根本不挥（null）：不能再从枯根索取硬直"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-script-moth-descending-clearance.test.ts",
+   "passed": 3,
+   "failed": 0,
+   "cases": [
+    "抄钟回廊的食音蛾只击中仍在真实俯冲体高内的脚 同一俯冲下端，已整拍过顶的正常跳避开，落地真开窗，同手输入变实追斩",
+    "抄钟回廊的食音蛾只击中仍在真实俯冲体高内的脚 跳晚一步，即使这一拍末端已略高，早端身体仍交叠而实伤20",
+    "抄钟回廊的食音蛾只击中仍在真实俯冲体高内的脚 地面和低跳仍吃同一拍原伤，原长走位蓄势与落地完整"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-tidal-summon-dive-band.test.ts",
+   "passed": 2,
+   "failed": 0,
+   "cases": [
+    "summoned dive honours its visible band, including the exact early/late side step",
+    "stationary centre still takes the true dive; feet fully past either end do not"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-tidalwidow-moon-spear-floor.test.ts",
+   "passed": 2,
+   "failed": 0,
+   "cases": [
+    "倒月潮井 · 逆流月枪的危险区是落到站姿高度后的真实扫掠，不是从枪口画到墙的细线 同一正式入场，横压的旧安全假象、枪口附近的旧红区假象，以及外翼侧步都有对照",
+    "倒月潮井 · 逆流月枪的危险区是落到站姿高度后的真实扫掠，不是从枪口画到墙的细线 关友方特效仍画出与本波五条真实 3D 扫掠逐点同判据的三段脚带，外两翼只在空中越界"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-tide-opening.test.ts",
+   "passed": 4,
+   "failed": 0,
+   "cases": [
+    "a true exit and return creates a usable counter; merely surviving does not",
+    "a real phase transition after the first pulse cannot turn a forecast into an opening",
+    "reads only its own visible pending phases and never claims an opening early",
+    "低特效真反击：末浪同拍孀后收镰俯冠，外沿无伤但不借反击姿势，绘制连贯回高位"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-vestry-second-beat-space.test.ts",
+   "passed": 3,
+   "failed": 0,
+   "cases": [
+    "铅封衣室：首扑照旧，后续俯冲才为已锁定的真实第二挥留拍 同一首访 sword：读完两真刀、短回击得果，蛾仍随后俯冲",
+    "铅封衣室：首扑照旧，后续俯冲才为已锁定的真实第二挥留拍 同一首访 mage：读完两真刀、短回击得果，蛾仍随后俯冲",
+    "铅封衣室：首扑照旧，后续俯冲才为已锁定的真实第二挥留拍 同一剑士真档的首次俯冲仍照原排程，贴线依旧吃原20"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-winter-well-ring-origin.test.ts",
+   "passed": 2,
+   "failed": 0,
+   "cases": [
+    "寒井移走浮灵并不移走它已经定下的扩张环 反向牵引正在咏唱的浮灵，环仍由同一风起点击中、不是脚下的新位置",
+    "寒井移走浮灵并不移走它已经定下的扩张环 不施法和同方向施放火印均不凭空改变敌招预警或伤害窗口"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-winter-well-withdrawal.test.ts",
+   "passed": 3,
+   "failed": 0,
+   "cases": [
+    "真实潮井绕过近团向空道侧退，寒井才留在让出的地面；只侧退仍吃两招",
+    "反向走进近团和只轻点一次都不伪造撤步；早已发出的敌环照样造成真实伤害",
+    "正常远处冻场仍生效，两个目标在前方覆盖时也不被侧退夺走"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-bell-audible.test.ts",
+   "passed": 3,
+   "failed": 0,
+   "cases": [
+    "同档钟室：绳起、外低、内高；安全但没踩准的人听到同一个钟，没有可追击的扣舌声",
+    "即使同一条真实路线得到了反击窗口，开着静音也不出声",
+    "同一前摇受控实击打崩架势：未敲的钟绝不预播，敲过的外钟不因稍晚打崩而消失"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-censer-pulse-audio.test.ts",
+   "passed": 2,
+   "failed": 0,
+   "cases": [
+    "墓市提灯祷告：先在司祭手里响链，真落炉才在锁点响，上一拍亮起的地印不先炸",
+    "同档同价雷梭只换出手方向：真拦断保留早链声，无地印脉冲、落炉或受伤；降低效果不漏声"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-choir-board-audio.test.ts",
+   "passed": 2,
+   "failed": 0,
+   "cases": [
+    "二章无字唱席 · 告解板冲锋能从反向蛾扑里听出来 同一次锁线：木带拉紧，真冲时板拖地，走开才有收板；站在原线上挨18就没有收板窗口",
+    "二章无字唱席 · 告解板冲锋能从反向蛾扑里听出来 同一锁线被真倒炉拦在前摇，只有准备声；关闭友效不影响它，静音则两种路线都保持沉默"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-frost-ranks-opening-audio.test.ts",
+   "passed": 4,
+   "failed": 0,
+   "cases": [
+    "两份真王门档：两次落地踩旗才有单声，判定听位在霜王而不是旗的横轴",
+    "无伤缝隙、腾空、迟到都没有开窗声；两次真实行列本身依旧响",
+    "原生同剑档的真撞断第二列无声；不打断实有第二拍、挨刀也没有追击声",
+    "开窗只认同真线拍：不认预告、绿色模拟脉冲、异主/异拍，重复收据只排一次"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-herl-root-rite-audio.test.ts",
+   "passed": 3,
+   "failed": 0,
+   "cases": [
+    "首王真正结根时木土由右侧结点传来，而非站桩挥砍；4.5秒后只在活脉冲裂地",
+    "同一结点及时真打碎没有土裂、迟一固定拍原回血，满血法师绕开无回血仍是真土裂",
+    "生根声必须有同拍真起式和实际生根，友效不影响，静音不生成音源"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-opening-lift-audio.test.ts",
+   "passed": 2,
+   "failed": 0,
+   "cases": [
+    "首个实战房间 · 挑月听见的是自己的离地，不能当作大号普攻 同脚位真挑月带人上去再落下，反向打空只切空气；当前W加重击仍站地",
+    "首个实战房间 · 挑月听见的是自己的离地，不能当作大号普攻 主动Space普通跳用原落地，不借E身份；关友效照响，静音和中途静音都不补播"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-tidal-add-audio.test.ts",
+   "passed": 2,
+   "failed": 0,
+   "cases": [
+    "真到第三誓二相：左右哀潮浮灵各有起势，亮圈先于真实释放；只在各自实际动环起点呼一次，不把受伤提前",
+    "同一真左侧起势可走出外圈或打断：空放仍听见一次，真断没有释放声，友效与静音不改玩法"
+   ]
+  },
+  {
+   "file": "tests/v2/ashen-tide-audio.test.ts",
+   "passed": 2,
+   "failed": 0,
+   "cases": [
+    "倒月潮井 · 首印、潮眼和末浪不共用一记风切 真首访：首印只响短溅，末浪才深落；无害青眼自己不响，不能抢掉同拍真实末浪",
+    "倒月潮井 · 首印、潮眼和末浪不共用一记风切 相同的首印已经响，付费开场后，受控过半血转相取消末浪和潮眼，无预播；静音保持、友效关闭照响"
+   ]
+  }
+ ]
+}

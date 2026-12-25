@@ -1,0 +1,236 @@
+{
+ "frozen": "783fea577081b9e6c65f47b3c73adcca73190ced37efe73d01f83d84f9e9a5bd",
+ "candidate": "dce731a3fb180f040b3397129f08d3521856e2248a8c6864096c8dbef47654e4",
+ "notes": [
+  "One muted Chromium, contexts isolated. Two individually pinned unmodified production bundles.",
+  "Timing below is scheduler wall time at 60Hz / paced Playwright, not physical device frame rate or human reaction. Real process stopwatch logged separately."
+ ],
+ "runs": [
+  {
+   "file": "boss-baseline.json",
+   "variant": "baseline",
+   "case": "boss",
+   "screens": 5,
+   "errors": [],
+   "http": [],
+   "external": [],
+   "fall": [],
+   "outcome": {
+    "victory": true,
+    "defeat": false,
+    "terminalCreditedTo": "observed boss death / actual payout",
+    "entryHealth": 5168,
+    "firstOutgoingAtMs": 2448,
+    "endOrCutoffAtMs": 11808,
+    "terminalObserved": true,
+    "finalPlayerHP": 531,
+    "finalBossHP": 0,
+    "gameResult": {
+     "xp": 2060,
+     "runes": 5261,
+     "sp": 4,
+     "drops": {
+      "bone_pin": 4,
+      "southbound_ribbon": 1,
+      "boneseal": 1
+     },
+     "runId": "run-8",
+     "dungeon": "bonepass",
+     "town": "frostwatch",
+     "reason": "victory",
+     "grade": "SSS",
+     "peakStyle": 1000,
+     "first": true,
+     "bonusXP": 540,
+     "bonusRunes": 351,
+     "entryLevel": 13,
+     "level": 15,
+     "visited": 4,
+     "totalRooms": 7,
+     "maxCombo": 159,
+     "damageTaken": 41,
+     "seconds": 11.716666666666828,
+     "mission": "q4"
+    },
+    "phaseSeen": true,
+    "bracketedCinematicInputMs": {
+     "lastBefore": 5616,
+     "first": 5760,
+     "last": 7056,
+     "firstAfter": 7200
+    },
+    "firstToTerminalMs": 9360,
+    "firstHitToBossKillMs": 9360,
+    "processElapsedSeconds": 18.9654,
+    "limitation": "Input response every 144ms virtual; load network pre-roll excluded, comparison with in-process 60Hz controller not promised to be frame-identical. Terminal known from actor/game record, not inferred from a missing picture."
+   }
+  },
+  {
+   "file": "boss-candidate.json",
+   "variant": "candidate",
+   "case": "boss",
+   "screens": 5,
+   "errors": [],
+   "http": [],
+   "external": [],
+   "fall": [],
+   "outcome": {
+    "victory": true,
+    "defeat": false,
+    "terminalCreditedTo": "observed boss death / actual payout",
+    "entryHealth": 36356,
+    "firstOutgoingAtMs": 2448,
+    "endOrCutoffAtMs": 61488,
+    "terminalObserved": true,
+    "finalPlayerHP": 572,
+    "finalBossHP": 0,
+    "gameResult": {
+     "xp": 2060,
+     "runes": 5261,
+     "sp": 4,
+     "drops": {
+      "bone_pin": 4,
+      "southbound_ribbon": 1,
+      "boneseal": 1
+     },
+     "runId": "run-8",
+     "dungeon": "bonepass",
+     "town": "frostwatch",
+     "reason": "victory",
+     "grade": "SSS",
+     "peakStyle": 1000,
+     "first": true,
+     "bonusXP": 540,
+     "bonusRunes": 351,
+     "entryLevel": 13,
+     "level": 15,
+     "visited": 4,
+     "totalRooms": 7,
+     "maxCombo": 480,
+     "damageTaken": 79,
+     "seconds": 61.44999999999779,
+     "mission": "q4"
+    },
+    "phaseSeen": true,
+    "bracketedCinematicInputMs": {
+     "lastBefore": 25344,
+     "first": 25488,
+     "last": 26784,
+     "firstAfter": 26928
+    },
+    "firstToTerminalMs": 59040,
+    "firstHitToBossKillMs": 59040,
+    "processElapsedSeconds": 80.463,
+    "limitation": "Input response every 144ms virtual; load network pre-roll excluded, comparison with in-process 60Hz controller not promised to be frame-identical. Terminal known from actor/game record, not inferred from a missing picture."
+   }
+  },
+  {
+   "file": "rout-baseline.json",
+   "variant": "baseline",
+   "case": "rout",
+   "screens": 3,
+   "errors": [
+    "TimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#continueGame') to be visible\u001b[22m\n"
+   ],
+   "http": [],
+   "external": [],
+   "fall": []
+  },
+  {
+   "file": "rout-candidate.json",
+   "variant": "candidate",
+   "case": "rout",
+   "screens": 3,
+   "errors": [
+    "TimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#continueGame') to be visible\u001b[22m\n"
+   ],
+   "http": [],
+   "external": [],
+   "fall": []
+  },
+  {
+   "file": "shield-baseline.json",
+   "variant": "baseline",
+   "case": "shield",
+   "screens": 3,
+   "errors": [],
+   "http": [],
+   "external": [],
+   "fall": [],
+   "score": {
+    "maxShellFraction": 0.28,
+    "minimumStamina": 20.39999999999981,
+    "firstNearCapFrame": null,
+    "firstStrain": null,
+    "startBroken": null,
+    "endBroken": null,
+    "renderedTerminal": {
+     "world": 5.13333333333332,
+     "health": 272,
+     "pose": "hurt",
+     "guard": 0
+    },
+    "worldElapsed": null,
+    "firstActionAfter": null,
+    "wallFrames": null,
+    "caveat": "Fraction measured, lower-grade shells need not reach 35%. Display tick/event counters differ during real hit-stop."
+   }
+  },
+  {
+   "file": "shield-candidate.json",
+   "variant": "candidate",
+   "case": "shield",
+   "screens": 3,
+   "errors": [],
+   "http": [],
+   "external": [],
+   "fall": [
+    "No complete natural guard break interval observed; do not claim it visually."
+   ],
+   "score": {
+    "maxShellFraction": 0.28,
+    "minimumStamina": 2.5999999999998096,
+    "firstNearCapFrame": null,
+    "firstStrain": {
+     "f": 305,
+     "seenAfterPhysicsTick": 306,
+     "world": 4.733333333333322,
+     "hp": 279,
+     "max": 279,
+     "ward": 61.85760000000001,
+     "ratio": 0.2217118279569893,
+     "wardTime": 0.2333333333333425,
+     "stamina": 11.59999999999981,
+     "guard": 0,
+     "chain": 1,
+     "pose": "attack",
+     "action": "guardian_crush",
+     "events": [
+      [
+       4.733333333333322,
+       "action",
+       "shield-fatigue",
+       "strain",
+       "player",
+       "vault-1/reserve0-5",
+       17,
+       "cold-censer"
+      ]
+     ]
+    },
+    "startBroken": null,
+    "endBroken": null,
+    "renderedTerminal": {
+     "world": 5.13333333333332,
+     "health": 272,
+     "pose": "hurt",
+     "guard": 0
+    },
+    "worldElapsed": null,
+    "firstActionAfter": null,
+    "wallFrames": null,
+    "caveat": "Fraction measured, lower-grade shells need not reach 35%. Display tick/event counters differ during real hit-stop."
+   }
+  }
+ ]
+}

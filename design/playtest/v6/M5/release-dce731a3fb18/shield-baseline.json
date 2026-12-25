@@ -1,0 +1,3426 @@
+{
+ "case": "shield",
+ "variant": "baseline",
+ "file": "design/playtest/v6/M2/ten-mob-vault-save.json",
+ "origin": "http://127.0.0.1:8096",
+ "expected": "783fea577081b9e6c65f47b3c73adcca73190ced37efe73d01f83d84f9e9a5bd",
+ "fixture": "design/playtest/v6/M2/ten-mob-vault-save.json",
+ "fixtureSHA": "0011ee86c4ee81056f4b55f27d5601bfaa279bc29b3fdd0bf0b308f5c26eb71d",
+ "fixtureProgress": {
+  "lv": 1,
+  "job": "guardian",
+  "site": "gloam-vault",
+  "room": "vault-1",
+  "checkpointTime": null
+ },
+ "errors": [],
+ "fail": [],
+ "http": [],
+ "external": [],
+ "images": [
+  {
+   "file": "shield-baseline-ready.png",
+   "sha256": "fb80cc85ddc5ca16640bab01bf0bba42fa057bec3861f78c92469c4ed852511a",
+   "meta": {
+    "milestones": [],
+    "ready": true,
+    "scene": "Dungeon",
+    "screen": "play",
+    "pause": [],
+    "world": 0,
+    "combo": 0,
+    "phase": null,
+    "p": {
+     "id": "player",
+     "def": "swordsman",
+     "boss": false,
+     "lead": null,
+     "alive": true,
+     "hp": 279,
+     "max": 279,
+     "x": 176,
+     "y": 445,
+     "z": 0,
+     "dir": 1,
+     "stamina": 110,
+     "maxStamina": 110,
+     "phase": 1,
+     "st": {
+      "weaponGlow": 0
+     },
+     "pose": "idle",
+     "act": null,
+     "cd": {}
+    },
+    "a": [
+     {
+      "id": "vault-1/mob0",
+      "def": "vault-marauder",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 73,
+      "max": 73,
+      "x": 373,
+      "y": 452,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0
+      },
+      "pose": "idle",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "vault-1/reserve0-0",
+      "def": "vault-marauder",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 50,
+      "max": 50,
+      "x": 399,
+      "y": 505,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0
+      },
+      "pose": "idle",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "vault-1/reserve0-3",
+      "def": "vault-marauder",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 50,
+      "max": 50,
+      "x": 456,
+      "y": 381,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0
+      },
+      "pose": "idle",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "vault-1/reserve0-1",
+      "def": "vault-hound",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 57,
+      "max": 57,
+      "x": 507,
+      "y": 444,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0
+      },
+      "pose": "idle",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "vault-1/reserve0-4",
+      "def": "vault-hound",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 57,
+      "max": 57,
+      "x": 551,
+      "y": 498,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0
+      },
+      "pose": "idle",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "vault-1/reserve0-6",
+      "def": "vault-hound",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 57,
+      "max": 57,
+      "x": 564,
+      "y": 397,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0
+      },
+      "pose": "idle",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "vault-1/mob1",
+      "def": "vault-sentinel",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 93,
+      "max": 93,
+      "x": 623,
+      "y": 449,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0
+      },
+      "pose": "idle",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "vault-1/mob2",
+      "def": "vault-marksman",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 66,
+      "max": 66,
+      "x": 685,
+      "y": 515,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0
+      },
+      "pose": "idle",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "vault-1/reserve0-2",
+      "def": "vault-acolyte",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 47,
+      "max": 47,
+      "x": 736,
+      "y": 388,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0
+      },
+      "pose": "idle",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "vault-1/reserve0-5",
+      "def": "vault-dirge",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 47,
+      "max": 47,
+      "x": 796,
+      "y": 453,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0
+      },
+      "pose": "idle",
+      "act": null,
+      "cd": {}
+     }
+    ],
+    "zones": [],
+    "contains": {
+     "site": "gloam-vault",
+     "room": "vault-1",
+     "slain": [],
+     "earned": {
+      "xp": 0,
+      "runes": 0,
+      "sp": 0,
+      "drops": {}
+     },
+     "kills": 0,
+     "difficulty": "standard",
+     "seconds": 0,
+     "flags": {
+      "rankedCompanies": true
+     },
+     "progress": null
+    },
+    "result": null,
+    "text": [],
+    "rect": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "camera": [
+     0,
+     0,
+     1.25
+    ],
+    "audio": {
+     "state": "running",
+     "sampleRate": 48000,
+     "currentTime": 0.864
+    },
+    "voice": null,
+    "log": []
+   }
+  },
+  {
+   "file": "shield-baseline-live-shell.png",
+   "sha256": "769d32dae6e10b15598fad6e13305adfca5fc80de948c3f97bb405777b775273",
+   "meta": {
+    "milestones": [
+     [
+      19,
+      0.7666666666666674,
+      "kill",
+      "grunt",
+      null,
+      "vault-1/mob0"
+     ]
+    ],
+    "ready": true,
+    "scene": "Dungeon",
+    "screen": "play",
+    "pause": [],
+    "world": 0.966666666666668,
+    "combo": 6,
+    "phase": null,
+    "p": {
+     "id": "player",
+     "def": "swordsman",
+     "boss": false,
+     "lead": null,
+     "alive": true,
+     "hp": 279,
+     "max": 279,
+     "x": 272.3542783333335,
+     "y": 456.12600450804354,
+     "z": 0,
+     "dir": 1,
+     "stamina": 97.59999999999995,
+     "maxStamina": 110,
+     "phase": 1,
+     "st": {
+      "weaponGlow": 0,
+      "ward": 78.12,
+      "counter": 0,
+      "staminaDelay": 0.19,
+      "chase": 0,
+      "land": 0,
+      "swingIndex": 0,
+      "armor": 0,
+      "bodySlam": 0,
+      "wardTime": 4
+     },
+     "pose": "guard",
+     "act": {
+      "id": "guardian_wall",
+      "t": 0.09999999999999999,
+      "startup": 0.095,
+      "phase": "active"
+     },
+     "cd": {
+      "guardian_crush": 2.488000000000005,
+      "breath": 0,
+      "guardian_adv_2": 5.771333333333332,
+      "guardian_wall": 6.893999999999998
+     }
+    },
+    "a": [
+     {
+      "id": "vault-1/mob0",
+      "def": "vault-marauder",
+      "boss": false,
+      "lead": null,
+      "alive": false,
+      "hp": 0,
+      "max": 73,
+      "x": 418.395627458522,
+      "y": 448.03116432804336,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "foregroundRead": 0.4,
+       "heavyRecoil": 0.22,
+       "breakGuard": 0.7400000000000002,
+       "rootBound": 0,
+       "juggles": 1,
+       "deathDrift": 0.16000000000000003
+      },
+      "pose": "dead",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "vault-1/reserve0-0",
+      "def": "vault-marauder",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 14,
+      "max": 50,
+      "x": 270.6547206146172,
+      "y": 515.3333849134027,
+      "z": 31.433333333333337,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "foregroundRead": 0.20000000000000007,
+       "heavyRecoil": 0.020000000000000042,
+       "breakGuard": 1.0900000000000007,
+       "rootBound": 0,
+       "juggles": 1
+      },
+      "pose": "hurt",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "vault-1/reserve0-3",
+      "def": "vault-marauder",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 14,
+      "max": 50,
+      "x": 400.98300716098635,
+      "y": 383.6780382958033,
+      "z": 31.433333333333337,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "foregroundRead": 0.20000000000000007,
+       "heavyRecoil": 0.020000000000000042,
+       "breakGuard": 1.0900000000000007,
+       "rootBound": 0,
+       "juggles": 1
+      },
+      "pose": "hurt",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "vault-1/reserve0-1",
+      "def": "vault-hound",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 12,
+      "max": 57,
+      "x": 477.321050363208,
+      "y": 401.2783477503647,
+      "z": 31.433333333333337,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "armorShown": 0,
+       "opening": 0,
+       "foregroundRead": 0.20000000000000007,
+       "heavyRecoil": 0.020000000000000042,
+       "breakGuard": 1.0900000000000007,
+       "rootBound": 0,
+       "juggles": 1
+      },
+      "pose": "hurt",
+      "act": null,
+      "cd": {
+       "vault-hound-strike": 1.6066666666666682
+      }
+     },
+     {
+      "id": "vault-1/reserve0-4",
+      "def": "vault-hound",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 20,
+      "max": 57,
+      "x": 456.2306415447748,
+      "y": 515.532866268699,
+      "z": 31.433333333333337,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "foregroundRead": 0.20000000000000007,
+       "heavyRecoil": 0.020000000000000042,
+       "breakGuard": 1.0900000000000007,
+       "rootBound": 0,
+       "juggles": 1
+      },
+      "pose": "hurt",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "vault-1/reserve0-6",
+      "def": "vault-hound",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 57,
+      "max": 57,
+      "x": 444.56376444179335,
+      "y": 367.4771176054795,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0
+      },
+      "pose": "run",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "vault-1/mob1",
+      "def": "vault-sentinel",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 93,
+      "max": 93,
+      "x": 538.2956982699269,
+      "y": 470.64927409470863,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0
+      },
+      "pose": "run",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "vault-1/mob2",
+      "def": "vault-marksman",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 66,
+      "max": 66,
+      "x": 625.2699296298637,
+      "y": 500.7382843115381,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0
+      },
+      "pose": "run",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "vault-1/reserve0-2",
+      "def": "vault-acolyte",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 47,
+      "max": 47,
+      "x": 650.1887677948617,
+      "y": 407.9117627333179,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0
+      },
+      "pose": "run",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "vault-1/reserve0-5",
+      "def": "vault-dirge",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 47,
+      "max": 47,
+      "x": 706.0443274861112,
+      "y": 483.61279823147447,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0
+      },
+      "pose": "run",
+      "act": null,
+      "cd": {}
+     }
+    ],
+    "zones": [],
+    "contains": {
+     "site": "gloam-vault",
+     "room": "vault-1",
+     "slain": [
+      "vault-1/mob0"
+     ],
+     "earned": {
+      "xp": 12,
+      "runes": 12,
+      "sp": 0,
+      "drops": {}
+     },
+     "kills": 1,
+     "difficulty": "standard",
+     "seconds": 1.2000000000000006,
+     "flags": {
+      "rankedCompanies": true
+     },
+     "progress": null
+    },
+    "result": null,
+    "text": [],
+    "rect": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "camera": [
+     6.893494881001175,
+     104.84585839914592,
+     1.2669180113717475
+    ],
+    "audio": {
+     "state": "running",
+     "sampleRate": 48000,
+     "currentTime": 2.3946666666666667
+    },
+    "voice": null,
+    "log": [
+     [
+      0.21666666666666665,
+      "action",
+      null,
+      "chase",
+      "player",
+      "vault-1/mob0",
+      null,
+      "guardian_crush"
+     ],
+     [
+      0.3,
+      "land",
+      null,
+      null,
+      "player",
+      null,
+      null,
+      null
+     ],
+     [
+      0.3,
+      "action",
+      "guardian_adv_2",
+      "cancel",
+      "player",
+      null,
+      null,
+      "guardian_crush"
+     ],
+     [
+      0.3,
+      "action",
+      "cast",
+      "start",
+      "player",
+      null,
+      null,
+      "guardian_adv_2"
+     ],
+     [
+      0.5333333333333333,
+      "action",
+      "charge",
+      "windup",
+      "vault-1/reserve0-1",
+      null,
+      null,
+      "vault-hound-strike"
+     ],
+     [
+      0.5333333333333333,
+      "zone",
+      "tell-charge",
+      "mark",
+      "vault-1/reserve0-1",
+      null,
+      null,
+      "vault-hound-strike"
+     ],
+     [
+      0.6166666666666669,
+      "action",
+      "guardian_crush_recast",
+      "cancel",
+      "player",
+      null,
+      null,
+      "guardian_adv_2"
+     ],
+     [
+      0.6166666666666669,
+      "action",
+      "heavy",
+      "start",
+      "player",
+      null,
+      null,
+      "guardian_crush_recast"
+     ],
+     [
+      0.6166666666666669,
+      "action",
+      "slam",
+      "recast",
+      "player",
+      null,
+      null,
+      "guardian_crush_recast"
+     ],
+     [
+      0.7666666666666674,
+      "land",
+      null,
+      null,
+      "player",
+      null,
+      null,
+      "guardian_crush_recast"
+     ],
+     [
+      0.7666666666666674,
+      "action",
+      "air-plunge-combo",
+      "strike",
+      "player",
+      null,
+      null,
+      "guardian_crush_recast"
+     ],
+     [
+      0.7666666666666674,
+      "hit",
+      null,
+      null,
+      "player",
+      "vault-1/mob0",
+      36,
+      "guardian_crush_recast"
+     ],
+     [
+      0.7666666666666674,
+      "kill",
+      "grunt",
+      null,
+      "player",
+      "vault-1/mob0",
+      null,
+      "guardian_crush_recast"
+     ],
+     [
+      0.7666666666666674,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      11,
+      null
+     ],
+     [
+      0.7666666666666674,
+      "hit",
+      null,
+      null,
+      "player",
+      "vault-1/reserve0-0",
+      36,
+      "guardian_crush_recast"
+     ],
+     [
+      0.7666666666666674,
+      "message",
+      "stagger",
+      null,
+      null,
+      "vault-1/reserve0-0",
+      null,
+      null
+     ],
+     [
+      0.7666666666666674,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      13,
+      null
+     ],
+     [
+      0.7666666666666674,
+      "hit",
+      null,
+      null,
+      "player",
+      "vault-1/reserve0-3",
+      36,
+      "guardian_crush_recast"
+     ],
+     [
+      0.7666666666666674,
+      "message",
+      "stagger",
+      null,
+      null,
+      "vault-1/reserve0-3",
+      null,
+      null
+     ],
+     [
+      0.7666666666666674,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      13,
+      null
+     ],
+     [
+      0.7666666666666674,
+      "hit",
+      null,
+      null,
+      "player",
+      "vault-1/reserve0-1",
+      45,
+      "guardian_crush_recast"
+     ],
+     [
+      0.7666666666666674,
+      "message",
+      "stagger",
+      null,
+      null,
+      "vault-1/reserve0-1",
+      null,
+      null
+     ],
+     [
+      0.7666666666666674,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      13,
+      null
+     ],
+     [
+      0.7666666666666674,
+      "hit",
+      null,
+      null,
+      "player",
+      "vault-1/reserve0-4",
+      37,
+      "guardian_crush_recast"
+     ],
+     [
+      0.7666666666666674,
+      "message",
+      "stagger",
+      null,
+      null,
+      "vault-1/reserve0-4",
+      null,
+      null
+     ],
+     [
+      0.7666666666666674,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      13,
+      null
+     ],
+     [
+      0.8666666666666677,
+      "action",
+      "guardian_wall",
+      "cancel",
+      "player",
+      null,
+      null,
+      "guardian_crush_recast"
+     ],
+     [
+      0.8666666666666677,
+      "action",
+      "cast",
+      "start",
+      "player",
+      null,
+      null,
+      "guardian_wall"
+     ],
+     [
+      0.966666666666668,
+      "action",
+      "ward",
+      "strike",
+      "player",
+      null,
+      null,
+      "guardian_wall"
+     ],
+     [
+      0.966666666666668,
+      "zone",
+      "ward-receipt",
+      "mark",
+      "player",
+      null,
+      null,
+      "guardian_wall"
+     ],
+     [
+      0.966666666666668,
+      "zone",
+      "ward",
+      "mark",
+      "player",
+      null,
+      null,
+      "guardian_wall"
+     ],
+     [
+      0.966666666666668,
+      "zone",
+      "ward",
+      "pulse",
+      "player",
+      null,
+      null,
+      "guardian_wall"
+     ]
+    ]
+   }
+  },
+  {
+   "file": "shield-baseline-same-tape-end.png",
+   "sha256": "feedc6f5cddec75385ed5cb79534710dc4518f140a9518bc536fc268cfcd567f",
+   "meta": {
+    "milestones": [
+     [
+      19,
+      0.7666666666666674,
+      "kill",
+      "grunt",
+      null,
+      "vault-1/mob0"
+     ],
+     [
+      120,
+      4.2833333333333234,
+      "kill",
+      "grunt",
+      null,
+      "vault-1/reserve0-1"
+     ]
+    ],
+    "ready": true,
+    "scene": "Dungeon",
+    "screen": "play",
+    "pause": [],
+    "world": 5.13333333333332,
+    "combo": 2,
+    "phase": null,
+    "p": {
+     "id": "player",
+     "def": "swordsman",
+     "boss": false,
+     "lead": null,
+     "alive": true,
+     "hp": 272,
+     "max": 279,
+     "x": 38,
+     "y": 483.7633452894359,
+     "z": 0,
+     "dir": -1,
+     "stamina": 25.199999999999815,
+     "maxStamina": 110,
+     "phase": 1,
+     "st": {
+      "weaponGlow": 0,
+      "ward": 0,
+      "counter": 0,
+      "staminaDelay": 0,
+      "chase": 0,
+      "land": 0,
+      "swingIndex": 0,
+      "armor": 0,
+      "bodySlam": 0,
+      "wardTime": 0,
+      "veilSpent": 0,
+      "shadowVeil": 0,
+      "stealth": 0
+     },
+     "pose": "hurt",
+     "act": null,
+     "cd": {
+      "guardian_crush": 3.2756666666666736,
+      "breath": 0,
+      "guardian_adv_2": 0.8046666666666518,
+      "guardian_wall": 1.9273333333333007,
+      "guardian_adv_1": 2.156999999999966
+     }
+    },
+    "a": [
+     {
+      "id": "vault-1/mob0",
+      "def": "vault-marauder",
+      "boss": false,
+      "lead": null,
+      "alive": false,
+      "hp": 0,
+      "max": 73,
+      "x": 425.46327585011977,
+      "y": 448.03116432804336,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "foregroundRead": 0.4,
+       "heavyRecoil": 0.22,
+       "breakGuard": 0.7400000000000002,
+       "rootBound": 0,
+       "juggles": 1,
+       "deathDrift": 0
+      },
+      "pose": "dead",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "vault-1/reserve0-0",
+      "def": "vault-marauder",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 14,
+      "max": 50,
+      "x": 163.5733519923035,
+      "y": 526.2319077355754,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "foregroundRead": 0,
+       "heavyRecoil": 0,
+       "breakGuard": 0,
+       "rootBound": 0,
+       "juggles": 0,
+       "land": 0,
+       "slam": 0,
+       "armorShown": 0,
+       "opening": 0
+      },
+      "pose": "run",
+      "act": null,
+      "cd": {
+       "vault-marauder-strike": 0
+      }
+     },
+     {
+      "id": "vault-1/reserve0-3",
+      "def": "vault-marauder",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 14,
+      "max": 50,
+      "x": 126.83418943792144,
+      "y": 441.8456218608055,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "foregroundRead": 0,
+       "heavyRecoil": 0,
+       "breakGuard": 0,
+       "rootBound": 0,
+       "juggles": 0,
+       "land": 0,
+       "slam": 0,
+       "armorShown": 0,
+       "opening": 0
+      },
+      "pose": "windup",
+      "act": {
+       "id": "vault-marauder-strike",
+       "t": 0.26666666666666666,
+       "startup": 0.4471200000000001,
+       "parry": true,
+       "phase": "startup"
+      },
+      "cd": {
+       "vault-marauder-strike": 1.6233333333333342
+      }
+     },
+     {
+      "id": "vault-1/reserve0-1",
+      "def": "vault-hound",
+      "boss": false,
+      "lead": null,
+      "alive": false,
+      "hp": 0,
+      "max": 57,
+      "x": 38,
+      "y": 492.50727977832577,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "armorShown": 0,
+       "opening": 0,
+       "foregroundRead": 0.4,
+       "heavyRecoil": 0.22,
+       "breakGuard": 0,
+       "rootBound": 0,
+       "juggles": 0,
+       "land": 0,
+       "slam": 0,
+       "deathDrift": 0
+      },
+      "pose": "dead",
+      "act": null,
+      "cd": {
+       "vault-hound-strike": 0.7733333333333363
+      }
+     },
+     {
+      "id": "vault-1/reserve0-4",
+      "def": "vault-hound",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 11,
+      "max": 57,
+      "x": 74.49963534556896,
+      "y": 450.16292423190384,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "foregroundRead": 0,
+       "heavyRecoil": 0,
+       "breakGuard": 0,
+       "rootBound": 0,
+       "juggles": 0,
+       "land": 0,
+       "slam": 0,
+       "armorShown": 0,
+       "opening": 0
+      },
+      "pose": "run",
+      "act": null,
+      "cd": {
+       "vault-hound-strike": 0
+      }
+     },
+     {
+      "id": "vault-1/reserve0-6",
+      "def": "vault-hound",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 57,
+      "max": 57,
+      "x": 38,
+      "y": 483.7633452894359,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "armorShown": 0,
+       "opening": 0,
+       "rootBound": 0
+      },
+      "pose": "recover",
+      "act": {
+       "id": "vault-hound-strike",
+       "t": 0.8000000000000008,
+       "startup": 0.5054400000000001,
+       "parry": true,
+       "phase": "recovery"
+      },
+      "cd": {
+       "vault-hound-strike": 1.2400000000000029
+      }
+     },
+     {
+      "id": "vault-1/mob1",
+      "def": "vault-sentinel",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 93,
+      "max": 93,
+      "x": 230.14367553163765,
+      "y": 524.417034824341,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0
+      },
+      "pose": "run",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "vault-1/mob2",
+      "def": "vault-marksman",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 66,
+      "max": 66,
+      "x": 392.54682936376173,
+      "y": 519.1868555512956,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0
+      },
+      "pose": "run",
+      "act": null,
+      "cd": {}
+     },
+     {
+      "id": "vault-1/reserve0-2",
+      "def": "vault-acolyte",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 47,
+      "max": 47,
+      "x": 474.86614799300196,
+      "y": 442.99844403665077,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "armorShown": 0,
+       "opening": 0,
+       "rootBound": 0
+      },
+      "pose": "run",
+      "act": null,
+      "cd": {
+       "vault-acolyte-strike": 0
+      }
+     },
+     {
+      "id": "vault-1/reserve0-5",
+      "def": "vault-dirge",
+      "boss": false,
+      "lead": null,
+      "alive": true,
+      "hp": 47,
+      "max": 47,
+      "x": 479.3370149545077,
+      "y": 534.2753858677636,
+      "z": 0,
+      "dir": -1,
+      "stamina": 0,
+      "maxStamina": 0,
+      "phase": 1,
+      "st": {
+       "pack": 0,
+       "ward": 0,
+       "counter": 0,
+       "armorShown": 0,
+       "opening": 0
+      },
+      "pose": "recover",
+      "act": {
+       "id": "cold-censer",
+       "t": 1.3666666666666667,
+       "startup": 0.9612,
+       "parry": false,
+       "phase": "recovery"
+      },
+      "cd": {
+       "cold-censer": 1.8833333333333382
+      }
+     }
+    ],
+    "zones": [
+     [
+      126.83418943792144,
+      441.8456218608055,
+      0.1804533333333334,
+      111,
+      65,
+      "#df8258"
+     ]
+    ],
+    "contains": {
+     "site": "gloam-vault",
+     "room": "vault-1",
+     "slain": [
+      "vault-1/mob0",
+      "vault-1/reserve0-1"
+     ],
+     "earned": {
+      "xp": 12,
+      "runes": 12,
+      "sp": 0,
+      "drops": {}
+     },
+     "kills": 2,
+     "difficulty": "standard",
+     "seconds": 5.583333333333319,
+     "flags": {
+      "rankedCompanies": true
+     },
+     "progress": null
+    },
+    "result": null,
+    "text": [],
+    "rect": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "camera": [
+     0.3011217741479868,
+     101,
+     1.25
+    ],
+    "audio": {
+     "state": "running",
+     "sampleRate": 48000,
+     "currentTime": 9.776
+    },
+    "voice": null,
+    "log": [
+     [
+      4.149999999999991,
+      "action",
+      "charge",
+      "start",
+      "player",
+      null,
+      null,
+      "guardian_gather"
+     ],
+     [
+      4.149999999999991,
+      "sound",
+      "charge-rise",
+      null,
+      "player",
+      null,
+      null,
+      "guardian_gather"
+     ],
+     [
+      4.149999999999991,
+      "action",
+      "guardian_short_charge",
+      "cancel",
+      "player",
+      null,
+      null,
+      "guardian_gather"
+     ],
+     [
+      4.149999999999991,
+      "action",
+      "heavy",
+      "start",
+      "player",
+      null,
+      null,
+      "guardian_short_charge"
+     ],
+     [
+      4.2833333333333234,
+      "action",
+      "shield-drive",
+      "strike",
+      "player",
+      null,
+      null,
+      "guardian_short_charge"
+     ],
+     [
+      4.2833333333333234,
+      "hit",
+      null,
+      null,
+      "player",
+      "vault-1/reserve0-1",
+      12,
+      "guardian_short_charge"
+     ],
+     [
+      4.2833333333333234,
+      "kill",
+      "grunt",
+      null,
+      "player",
+      "vault-1/reserve0-1",
+      null,
+      "guardian_short_charge"
+     ],
+     [
+      4.2833333333333234,
+      "shake",
+      null,
+      null,
+      "player",
+      null,
+      13,
+      null
+     ],
+     [
+      4.333333333333323,
+      "action",
+      "charge",
+      "windup",
+      "vault-1/reserve0-6",
+      null,
+      null,
+      "vault-hound-strike"
+     ],
+     [
+      4.333333333333323,
+      "zone",
+      "tell-charge",
+      "mark",
+      "vault-1/reserve0-6",
+      null,
+      null,
+      "vault-hound-strike"
+     ],
+     [
+      4.4499999999999895,
+      "action",
+      "guardian_crush",
+      "cancel",
+      "player",
+      null,
+      null,
+      "guardian_short_charge"
+     ],
+     [
+      4.4499999999999895,
+      "action",
+      "cast",
+      "start",
+      "player",
+      null,
+      null,
+      "guardian_crush"
+     ],
+     [
+      4.583333333333322,
+      "action",
+      "launch",
+      "strike",
+      "player",
+      null,
+      null,
+      "guardian_crush"
+     ],
+     [
+      4.583333333333322,
+      "zone",
+      "shield-pressure",
+      "mark",
+      "player",
+      null,
+      null,
+      "guardian_crush"
+     ],
+     [
+      4.583333333333322,
+      "sound",
+      "enemy-danger",
+      "prepare",
+      "vault-1/reserve0-5",
+      null,
+      null,
+      "cold-censer"
+     ],
+     [
+      4.699999999999989,
+      "hit",
+      null,
+      null,
+      "player",
+      "vault-1/reserve0-4",
+      9,
+      "guardian_crush"
+     ],
+     [
+      4.716666666666655,
+      "zone",
+      "tell-slam",
+      "pulse",
+      "vault-1/reserve0-5",
+      null,
+      null,
+      "cold-censer"
+     ],
+     [
+      4.733333333333322,
+      "action",
+      "slam",
+      "strike",
+      "vault-1/reserve0-5",
+      null,
+      null,
+      "cold-censer"
+     ],
+     [
+      4.733333333333322,
+      "action",
+      "ward",
+      "ward-absorb",
+      "player",
+      "vault-1/reserve0-5",
+      8.8088,
+      "ward"
+     ],
+     [
+      4.7499999999999885,
+      "action",
+      "guardian_gather",
+      "cancel",
+      "player",
+      null,
+      null,
+      "guardian_crush"
+     ],
+     [
+      4.7499999999999885,
+      "action",
+      "charge",
+      "start",
+      "player",
+      null,
+      null,
+      "guardian_gather"
+     ],
+     [
+      4.7499999999999885,
+      "sound",
+      "charge-rise",
+      null,
+      "player",
+      null,
+      null,
+      "guardian_gather"
+     ],
+     [
+      4.7499999999999885,
+      "action",
+      "guardian_short_charge",
+      "cancel",
+      "player",
+      null,
+      null,
+      "guardian_gather"
+     ],
+     [
+      4.7499999999999885,
+      "action",
+      "heavy",
+      "start",
+      "player",
+      null,
+      null,
+      "guardian_short_charge"
+     ],
+     [
+      4.849999999999988,
+      "action",
+      "charge",
+      "strike",
+      "vault-1/reserve0-6",
+      null,
+      null,
+      "vault-hound-strike"
+     ],
+     [
+      4.849999999999988,
+      "zone",
+      "tell-charge",
+      "pulse",
+      "vault-1/reserve0-6",
+      null,
+      null,
+      "vault-hound-strike"
+     ],
+     [
+      4.866666666666655,
+      "action",
+      "melee",
+      "windup",
+      "vault-1/reserve0-3",
+      null,
+      null,
+      "vault-marauder-strike"
+     ],
+     [
+      4.866666666666655,
+      "zone",
+      "tell-melee",
+      "mark",
+      "vault-1/reserve0-3",
+      null,
+      null,
+      "vault-marauder-strike"
+     ],
+     [
+      4.883333333333321,
+      "action",
+      "shield-drive",
+      "strike",
+      "player",
+      null,
+      null,
+      "guardian_short_charge"
+     ],
+     [
+      5.033333333333321,
+      "hit",
+      null,
+      null,
+      "vault-1/reserve0-6",
+      "player",
+      7,
+      "vault-hound-strike"
+     ],
+     [
+      5.033333333333321,
+      "action",
+      null,
+      "interrupted",
+      "player",
+      null,
+      null,
+      "guardian_short_charge"
+     ],
+     [
+      5.033333333333321,
+      "shake",
+      null,
+      null,
+      "vault-1/reserve0-6",
+      null,
+      6,
+      null
+     ]
+    ]
+   }
+  }
+ ],
+ "served": "783fea577081b9e6c65f47b3c73adcca73190ced37efe73d01f83d84f9e9a5bd",
+ "renderer": {
+  "phaser": "4.2.1",
+  "type": 2,
+  "webgl": true,
+  "maxTextureSize": 8192,
+  "maxTextures": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "entry": {
+  "t": 0,
+  "h": 279,
+  "s": 0,
+  "phase": 0,
+  "role": [],
+  "camera": [
+   0,
+   0,
+   1.25
+  ]
+ },
+ "fixtureMatchesScope": true,
+ "screenPointer": [
+  640,
+  446.4
+ ],
+ "guardFrames": [
+  {
+   "f": 8,
+   "seenAfterPhysicsTick": 9,
+   "world": 0.15,
+   "hp": 279,
+   "max": 279,
+   "ward": 0,
+   "ratio": 0,
+   "wardTime": 0,
+   "stamina": 99,
+   "guard": 0,
+   "chain": 0,
+   "pose": "attack",
+   "action": "guardian_crush",
+   "events": []
+  },
+  {
+   "f": 17,
+   "seenAfterPhysicsTick": 18,
+   "world": 0.21666666666666665,
+   "hp": 279,
+   "max": 279,
+   "ward": 0,
+   "ratio": 0,
+   "wardTime": 0,
+   "stamina": 99,
+   "guard": 0,
+   "chain": 0,
+   "pose": "attack",
+   "action": "guardian_crush",
+   "events": []
+  },
+  {
+   "f": 26,
+   "seenAfterPhysicsTick": 27,
+   "world": 0.35,
+   "hp": 279,
+   "max": 279,
+   "ward": 0,
+   "ratio": 0,
+   "wardTime": 0,
+   "stamina": 85,
+   "guard": 0,
+   "chain": 0,
+   "pose": "cast",
+   "action": "guardian_adv_2",
+   "events": []
+  },
+  {
+   "f": 35,
+   "seenAfterPhysicsTick": 36,
+   "world": 0.49999999999999994,
+   "hp": 279,
+   "max": 279,
+   "ward": 0,
+   "ratio": 0,
+   "wardTime": 0,
+   "stamina": 85,
+   "guard": 0,
+   "chain": 0,
+   "pose": "cast",
+   "action": "guardian_adv_2",
+   "events": []
+  },
+  {
+   "f": 44,
+   "seenAfterPhysicsTick": 45,
+   "world": 0.6500000000000004,
+   "hp": 279,
+   "max": 279,
+   "ward": 0,
+   "ratio": 0,
+   "wardTime": 0,
+   "stamina": 88.19999999999999,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_crush_recast",
+   "events": []
+  },
+  {
+   "f": 53,
+   "seenAfterPhysicsTick": 54,
+   "world": 0.7666666666666674,
+   "hp": 279,
+   "max": 279,
+   "ward": 0,
+   "ratio": 0,
+   "wardTime": 0,
+   "stamina": 103.79999999999997,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_crush_recast",
+   "events": []
+  },
+  {
+   "f": 62,
+   "seenAfterPhysicsTick": 63,
+   "world": 0.8166666666666675,
+   "hp": 279,
+   "max": 279,
+   "ward": 0,
+   "ratio": 0,
+   "wardTime": 0,
+   "stamina": 106.19999999999996,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_crush_recast",
+   "events": []
+  },
+  {
+   "f": 71,
+   "seenAfterPhysicsTick": 72,
+   "world": 0.966666666666668,
+   "hp": 279,
+   "max": 279,
+   "ward": 78.12,
+   "ratio": 0.28,
+   "wardTime": 4,
+   "stamina": 97.59999999999995,
+   "guard": 0,
+   "chain": 0,
+   "pose": "guard",
+   "action": "guardian_wall",
+   "events": []
+  },
+  {
+   "f": 80,
+   "seenAfterPhysicsTick": 81,
+   "world": 1.1166666666666676,
+   "hp": 279,
+   "max": 279,
+   "ward": 78.12,
+   "ratio": 0.28,
+   "wardTime": 3.8500000000000005,
+   "stamina": 72.59999999999995,
+   "guard": 0,
+   "chain": 0,
+   "pose": "charge",
+   "action": "guardian_adv_1",
+   "events": []
+  },
+  {
+   "f": 89,
+   "seenAfterPhysicsTick": 90,
+   "world": 1.266666666666667,
+   "hp": 279,
+   "max": 279,
+   "ward": 78.12,
+   "ratio": 0.28,
+   "wardTime": 3.700000000000001,
+   "stamina": 72.59999999999995,
+   "guard": 0,
+   "chain": 0,
+   "pose": "charge",
+   "action": "guardian_adv_1",
+   "events": []
+  },
+  {
+   "f": 98,
+   "seenAfterPhysicsTick": 99,
+   "world": 1.4166666666666665,
+   "hp": 279,
+   "max": 279,
+   "ward": 78.12,
+   "ratio": 0.28,
+   "wardTime": 3.5500000000000016,
+   "stamina": 63.59999999999995,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_short_charge",
+   "events": []
+  },
+  {
+   "f": 107,
+   "seenAfterPhysicsTick": 108,
+   "world": 1.566666666666666,
+   "hp": 279,
+   "max": 279,
+   "ward": 78.12,
+   "ratio": 0.28,
+   "wardTime": 3.400000000000002,
+   "stamina": 63.59999999999995,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_short_charge",
+   "events": []
+  },
+  {
+   "f": 116,
+   "seenAfterPhysicsTick": 117,
+   "world": 1.7166666666666655,
+   "hp": 279,
+   "max": 279,
+   "ward": 78.12,
+   "ratio": 0.28,
+   "wardTime": 3.2500000000000027,
+   "stamina": 67.59999999999994,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_short_charge",
+   "events": []
+  },
+  {
+   "f": 125,
+   "seenAfterPhysicsTick": 126,
+   "world": 1.866666666666665,
+   "hp": 279,
+   "max": 279,
+   "ward": 78.12,
+   "ratio": 0.28,
+   "wardTime": 3.100000000000003,
+   "stamina": 60.19999999999993,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_short_charge",
+   "events": []
+  },
+  {
+   "f": 134,
+   "seenAfterPhysicsTick": 135,
+   "world": 2.0166666666666644,
+   "hp": 279,
+   "max": 279,
+   "ward": 78.12,
+   "ratio": 0.28,
+   "wardTime": 2.9500000000000037,
+   "stamina": 60.19999999999993,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_short_charge",
+   "events": []
+  },
+  {
+   "f": 143,
+   "seenAfterPhysicsTick": 144,
+   "world": 2.166666666666664,
+   "hp": 279,
+   "max": 279,
+   "ward": 78.12,
+   "ratio": 0.28,
+   "wardTime": 2.8000000000000043,
+   "stamina": 56.79999999999991,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_short_charge",
+   "events": []
+  },
+  {
+   "f": 152,
+   "seenAfterPhysicsTick": 153,
+   "world": 2.3166666666666633,
+   "hp": 279,
+   "max": 279,
+   "ward": 78.12,
+   "ratio": 0.28,
+   "wardTime": 2.650000000000005,
+   "stamina": 56.79999999999991,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_short_charge",
+   "events": []
+  },
+  {
+   "f": 161,
+   "seenAfterPhysicsTick": 162,
+   "world": 2.466666666666663,
+   "hp": 279,
+   "max": 279,
+   "ward": 78.12,
+   "ratio": 0.28,
+   "wardTime": 2.5000000000000053,
+   "stamina": 58.399999999999906,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_short_charge",
+   "events": []
+  },
+  {
+   "f": 170,
+   "seenAfterPhysicsTick": 171,
+   "world": 2.6166666666666623,
+   "hp": 279,
+   "max": 279,
+   "ward": 78.12,
+   "ratio": 0.28,
+   "wardTime": 2.350000000000006,
+   "stamina": 53.39999999999989,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_short_charge",
+   "events": []
+  },
+  {
+   "f": 179,
+   "seenAfterPhysicsTick": 180,
+   "world": 2.7666666666666617,
+   "hp": 279,
+   "max": 279,
+   "ward": 78.12,
+   "ratio": 0.28,
+   "wardTime": 2.2000000000000064,
+   "stamina": 53.39999999999989,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_short_charge",
+   "events": []
+  },
+  {
+   "f": 188,
+   "seenAfterPhysicsTick": 189,
+   "world": 2.916666666666661,
+   "hp": 279,
+   "max": 279,
+   "ward": 78.12,
+   "ratio": 0.28,
+   "wardTime": 2.050000000000007,
+   "stamina": 57.39999999999988,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_short_charge",
+   "events": []
+  },
+  {
+   "f": 197,
+   "seenAfterPhysicsTick": 198,
+   "world": 3.0666666666666607,
+   "hp": 279,
+   "max": 279,
+   "ward": 78.12,
+   "ratio": 0.28,
+   "wardTime": 1.9000000000000075,
+   "stamina": 49.99999999999987,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_short_charge",
+   "events": []
+  },
+  {
+   "f": 206,
+   "seenAfterPhysicsTick": 207,
+   "world": 3.21666666666666,
+   "hp": 279,
+   "max": 279,
+   "ward": 78.12,
+   "ratio": 0.28,
+   "wardTime": 1.750000000000008,
+   "stamina": 49.99999999999987,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_short_charge",
+   "events": []
+  },
+  {
+   "f": 215,
+   "seenAfterPhysicsTick": 216,
+   "world": 3.3666666666666596,
+   "hp": 279,
+   "max": 279,
+   "ward": 78.12,
+   "ratio": 0.28,
+   "wardTime": 1.6000000000000085,
+   "stamina": 46.59999999999985,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_short_charge",
+   "events": []
+  },
+  {
+   "f": 224,
+   "seenAfterPhysicsTick": 225,
+   "world": 3.516666666666659,
+   "hp": 279,
+   "max": 279,
+   "ward": 78.12,
+   "ratio": 0.28,
+   "wardTime": 1.450000000000009,
+   "stamina": 46.59999999999985,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_short_charge",
+   "events": []
+  },
+  {
+   "f": 233,
+   "seenAfterPhysicsTick": 234,
+   "world": 3.6666666666666585,
+   "hp": 279,
+   "max": 279,
+   "ward": 78.12,
+   "ratio": 0.28,
+   "wardTime": 1.3000000000000096,
+   "stamina": 48.19999999999985,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_short_charge",
+   "events": []
+  },
+  {
+   "f": 242,
+   "seenAfterPhysicsTick": 243,
+   "world": 3.816666666666658,
+   "hp": 279,
+   "max": 279,
+   "ward": 78.12,
+   "ratio": 0.28,
+   "wardTime": 1.1500000000000101,
+   "stamina": 43.19999999999983,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_short_charge",
+   "events": []
+  },
+  {
+   "f": 251,
+   "seenAfterPhysicsTick": 252,
+   "world": 3.9666666666666575,
+   "hp": 279,
+   "max": 279,
+   "ward": 78.12,
+   "ratio": 0.28,
+   "wardTime": 1.0000000000000107,
+   "stamina": 43.19999999999983,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_short_charge",
+   "events": []
+  },
+  {
+   "f": 260,
+   "seenAfterPhysicsTick": 261,
+   "world": 4.116666666666657,
+   "hp": 279,
+   "max": 279,
+   "ward": 70.66640000000001,
+   "ratio": 0.2532845878136201,
+   "wardTime": 0.8500000000000102,
+   "stamina": 47.19999999999982,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_short_charge",
+   "events": []
+  },
+  {
+   "f": 269,
+   "seenAfterPhysicsTick": 270,
+   "world": 4.266666666666657,
+   "hp": 279,
+   "max": 279,
+   "ward": 70.66640000000001,
+   "ratio": 0.2532845878136201,
+   "wardTime": 0.7000000000000097,
+   "stamina": 39.79999999999981,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_short_charge",
+   "events": []
+  },
+  {
+   "f": 278,
+   "seenAfterPhysicsTick": 279,
+   "world": 4.2833333333333234,
+   "hp": 279,
+   "max": 279,
+   "ward": 70.66640000000001,
+   "ratio": 0.2532845878136201,
+   "wardTime": 0.683333333333343,
+   "stamina": 49.79999999999981,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_short_charge",
+   "events": []
+  },
+  {
+   "f": 287,
+   "seenAfterPhysicsTick": 288,
+   "world": 4.433333333333323,
+   "hp": 279,
+   "max": 279,
+   "ward": 70.66640000000001,
+   "ratio": 0.2532845878136201,
+   "wardTime": 0.5333333333333425,
+   "stamina": 49.79999999999981,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_short_charge",
+   "events": []
+  },
+  {
+   "f": 296,
+   "seenAfterPhysicsTick": 297,
+   "world": 4.583333333333322,
+   "hp": 279,
+   "max": 279,
+   "ward": 70.66640000000001,
+   "ratio": 0.2532845878136201,
+   "wardTime": 0.38333333333334246,
+   "stamina": 28.59999999999981,
+   "guard": 0,
+   "chain": 0,
+   "pose": "attack",
+   "action": "guardian_crush",
+   "events": []
+  },
+  {
+   "f": 305,
+   "seenAfterPhysicsTick": 306,
+   "world": 4.733333333333322,
+   "hp": 279,
+   "max": 279,
+   "ward": 61.85760000000001,
+   "ratio": 0.2217118279569893,
+   "wardTime": 0.2333333333333425,
+   "stamina": 28.59999999999981,
+   "guard": 0,
+   "chain": 0,
+   "pose": "attack",
+   "action": "guardian_crush",
+   "events": []
+  },
+  {
+   "f": 314,
+   "seenAfterPhysicsTick": 315,
+   "world": 4.883333333333321,
+   "hp": 279,
+   "max": 279,
+   "ward": 61.85760000000001,
+   "ratio": 0.2217118279569893,
+   "wardTime": 0.08333333333334253,
+   "stamina": 20.39999999999981,
+   "guard": 0,
+   "chain": 0,
+   "pose": "heavy",
+   "action": "guardian_short_charge",
+   "events": []
+  },
+  {
+   "f": 323,
+   "seenAfterPhysicsTick": 324,
+   "world": 5.033333333333321,
+   "hp": 272,
+   "max": 279,
+   "ward": 0,
+   "ratio": 0,
+   "wardTime": 0,
+   "stamina": 20.39999999999981,
+   "guard": 0,
+   "chain": 0,
+   "pose": "hurt",
+   "action": null,
+   "events": []
+  },
+  {
+   "f": 332,
+   "seenAfterPhysicsTick": 333,
+   "world": 5.099999999999987,
+   "hp": 272,
+   "max": 279,
+   "ward": 0,
+   "ratio": 0,
+   "wardTime": 0,
+   "stamina": 23.599999999999813,
+   "guard": 0,
+   "chain": 0,
+   "pose": "hurt",
+   "action": null,
+   "events": []
+  }
+ ],
+ "tickJumps": [],
+ "scheduler": {
+  "profile": "shield-browser-plan.json",
+  "startRoomsSeconds": 0,
+  "firstInspectableSeconds": 0,
+  "firstInspectableTick": 0,
+  "physicalEdgesRelativeToFirstInput": true,
+  "note": "Use native Campaign.updateMetrics per physics step, incl. hitstop. First eligible unblocked scene observed before issuing keys is recorded; no HP/timing is written."
+ },
+ "recipe": {
+  "fixture": "design/playtest/v6/M2/ten-mob-vault-save.json",
+  "protocol": "At frame 0 begin keyboard / physical right mouse button edge replay; one tick at 60Hz. Time zero is the first simulator update after cold restore. MouseHeavy = RightMouse button down/up, not a keyboard code. Example uses a paid wall on I and pressure from a ten-mob room, no generated enemy/HP/stamina/DOM edits.",
+  "witness": "probe/guard-natural-input-trace.json",
+  "edges": [
+   [
+    0,
+    [
+     "KeyD",
+     "KeyU"
+    ]
+   ],
+   [
+    1,
+    [
+     "KeyD"
+    ]
+   ],
+   [
+    21,
+    [
+     "KeyD",
+     "KeyO"
+    ]
+   ],
+   [
+    22,
+    [
+     "KeyD"
+    ]
+   ],
+   [
+    26,
+    [
+     "KeyD",
+     "KeyS"
+    ]
+   ],
+   [
+    42,
+    [
+     "KeyD",
+     "KeyS",
+     "KeyU"
+    ]
+   ],
+   [
+    43,
+    [
+     "KeyD",
+     "KeyS"
+    ]
+   ],
+   [
+    51,
+    [
+     "KeyS"
+    ]
+   ],
+   [
+    63,
+    [
+     "KeyS",
+     "KeyO"
+    ]
+   ],
+   [
+    64,
+    [
+     "KeyS"
+    ]
+   ],
+   [
+    65,
+    [
+     "KeyS",
+     "KeyI"
+    ]
+   ],
+   [
+    66,
+    [
+     "KeyS"
+    ]
+   ],
+   [
+    78,
+    [
+     "KeyS",
+     "KeyP"
+    ]
+   ],
+   [
+    79,
+    [
+     "KeyS"
+    ]
+   ],
+   [
+    81,
+    [
+     "KeyS",
+     "KeyU"
+    ]
+   ],
+   [
+    82,
+    [
+     "KeyS"
+    ]
+   ],
+   [
+    84,
+    [
+     "KeyS",
+     "MouseHeavy"
+    ]
+   ],
+   [
+    85,
+    [
+     "KeyS"
+    ]
+   ],
+   [
+    87,
+    [
+     "KeyS",
+     "KeyO"
+    ]
+   ],
+   [
+    88,
+    [
+     "KeyS"
+    ]
+   ],
+   [
+    90,
+    [
+     "KeyS",
+     "KeyP"
+    ]
+   ],
+   [
+    91,
+    [
+     "KeyS"
+    ]
+   ],
+   [
+    93,
+    [
+     "KeyS",
+     "KeyU"
+    ]
+   ],
+   [
+    94,
+    [
+     "KeyA",
+     "KeyS"
+    ]
+   ],
+   [
+    96,
+    [
+     "KeyA",
+     "KeyS",
+     "MouseHeavy"
+    ]
+   ],
+   [
+    97,
+    [
+     "KeyA",
+     "KeyS"
+    ]
+   ],
+   [
+    99,
+    [
+     "KeyA",
+     "KeyS",
+     "KeyO"
+    ]
+   ],
+   [
+    100,
+    [
+     "KeyS"
+    ]
+   ],
+   [
+    102,
+    [
+     "KeyS",
+     "KeyP"
+    ]
+   ],
+   [
+    103,
+    [
+     "KeyS"
+    ]
+   ],
+   [
+    105,
+    [
+     "KeyS",
+     "KeyU"
+    ]
+   ],
+   [
+    106,
+    [
+     "KeyS"
+    ]
+   ],
+   [
+    108,
+    [
+     "KeyS",
+     "MouseHeavy"
+    ]
+   ],
+   [
+    109,
+    [
+     "KeyS"
+    ]
+   ],
+   [
+    111,
+    [
+     "KeyS",
+     "KeyO"
+    ]
+   ],
+   [
+    112,
+    [
+     "KeyS"
+    ]
+   ],
+   [
+    114,
+    [
+     "KeyS",
+     "KeyP"
+    ]
+   ],
+   [
+    115,
+    [
+     "KeyS"
+    ]
+   ],
+   [
+    117,
+    [
+     "KeyS",
+     "KeyU"
+    ]
+   ],
+   [
+    118,
+    [
+     "KeyS"
+    ]
+   ],
+   [
+    120,
+    [
+     "MouseHeavy"
+    ]
+   ],
+   [
+    121,
+    []
+   ],
+   [
+    123,
+    [
+     "KeyO"
+    ]
+   ],
+   [
+    124,
+    []
+   ],
+   [
+    126,
+    [
+     "KeyP"
+    ]
+   ],
+   [
+    127,
+    []
+   ],
+   [
+    129,
+    [
+     "KeyU"
+    ]
+   ],
+   [
+    130,
+    []
+   ],
+   [
+    132,
+    [
+     "MouseHeavy"
+    ]
+   ],
+   [
+    133,
+    []
+   ],
+   [
+    135,
+    [
+     "KeyO"
+    ]
+   ],
+   [
+    136,
+    []
+   ],
+   [
+    138,
+    [
+     "KeyP"
+    ]
+   ],
+   [
+    139,
+    []
+   ],
+   [
+    141,
+    [
+     "KeyU"
+    ]
+   ],
+   [
+    142,
+    []
+   ],
+   [
+    144,
+    [
+     "MouseHeavy"
+    ]
+   ],
+   [
+    145,
+    []
+   ],
+   [
+    147,
+    [
+     "KeyO"
+    ]
+   ],
+   [
+    148,
+    []
+   ],
+   [
+    150,
+    [
+     "KeyP"
+    ]
+   ],
+   [
+    151,
+    []
+   ],
+   [
+    153,
+    [
+     "KeyU"
+    ]
+   ],
+   [
+    154,
+    []
+   ],
+   [
+    156,
+    [
+     "MouseHeavy"
+    ]
+   ],
+   [
+    157,
+    []
+   ],
+   [
+    159,
+    [
+     "KeyO"
+    ]
+   ],
+   [
+    160,
+    []
+   ],
+   [
+    162,
+    [
+     "KeyP"
+    ]
+   ],
+   [
+    163,
+    []
+   ],
+   [
+    165,
+    [
+     "KeyU"
+    ]
+   ],
+   [
+    166,
+    []
+   ],
+   [
+    168,
+    [
+     "MouseHeavy"
+    ]
+   ],
+   [
+    169,
+    []
+   ],
+   [
+    171,
+    [
+     "KeyO"
+    ]
+   ],
+   [
+    172,
+    []
+   ],
+   [
+    174,
+    [
+     "KeyP"
+    ]
+   ],
+   [
+    175,
+    []
+   ],
+   [
+    177,
+    [
+     "KeyU"
+    ]
+   ],
+   [
+    178,
+    []
+   ],
+   [
+    180,
+    [
+     "MouseHeavy"
+    ]
+   ],
+   [
+    181,
+    []
+   ],
+   [
+    183,
+    [
+     "KeyO"
+    ]
+   ],
+   [
+    184,
+    []
+   ],
+   [
+    186,
+    [
+     "KeyP"
+    ]
+   ],
+   [
+    187,
+    []
+   ],
+   [
+    189,
+    [
+     "KeyU"
+    ]
+   ],
+   [
+    190,
+    []
+   ],
+   [
+    192,
+    [
+     "MouseHeavy"
+    ]
+   ],
+   [
+    193,
+    []
+   ],
+   [
+    195,
+    [
+     "KeyO"
+    ]
+   ],
+   [
+    196,
+    []
+   ],
+   [
+    198,
+    [
+     "KeyP"
+    ]
+   ],
+   [
+    199,
+    []
+   ],
+   [
+    201,
+    [
+     "KeyU"
+    ]
+   ],
+   [
+    202,
+    []
+   ],
+   [
+    204,
+    [
+     "MouseHeavy"
+    ]
+   ],
+   [
+    205,
+    []
+   ],
+   [
+    207,
+    [
+     "KeyO"
+    ]
+   ],
+   [
+    208,
+    []
+   ],
+   [
+    210,
+    [
+     "KeyP"
+    ]
+   ],
+   [
+    211,
+    []
+   ],
+   [
+    213,
+    [
+     "KeyU"
+    ]
+   ],
+   [
+    214,
+    []
+   ],
+   [
+    216,
+    [
+     "MouseHeavy"
+    ]
+   ],
+   [
+    217,
+    []
+   ],
+   [
+    219,
+    [
+     "KeyO"
+    ]
+   ],
+   [
+    220,
+    []
+   ],
+   [
+    222,
+    [
+     "KeyP"
+    ]
+   ],
+   [
+    223,
+    []
+   ],
+   [
+    225,
+    [
+     "KeyU"
+    ]
+   ],
+   [
+    226,
+    []
+   ],
+   [
+    228,
+    [
+     "MouseHeavy"
+    ]
+   ],
+   [
+    229,
+    []
+   ],
+   [
+    231,
+    [
+     "KeyO"
+    ]
+   ],
+   [
+    232,
+    []
+   ],
+   [
+    234,
+    [
+     "KeyP"
+    ]
+   ],
+   [
+    235,
+    []
+   ],
+   [
+    237,
+    [
+     "KeyU"
+    ]
+   ],
+   [
+    238,
+    []
+   ],
+   [
+    240,
+    [
+     "MouseHeavy"
+    ]
+   ],
+   [
+    241,
+    []
+   ],
+   [
+    243,
+    [
+     "KeyO"
+    ]
+   ],
+   [
+    244,
+    []
+   ],
+   [
+    246,
+    [
+     "KeyP"
+    ]
+   ],
+   [
+    247,
+    []
+   ],
+   [
+    249,
+    [
+     "KeyU"
+    ]
+   ],
+   [
+    250,
+    []
+   ],
+   [
+    252,
+    [
+     "MouseHeavy"
+    ]
+   ],
+   [
+    253,
+    []
+   ],
+   [
+    255,
+    [
+     "KeyO"
+    ]
+   ],
+   [
+    256,
+    []
+   ],
+   [
+    258,
+    [
+     "KeyP"
+    ]
+   ],
+   [
+    259,
+    []
+   ],
+   [
+    261,
+    [
+     "KeyU"
+    ]
+   ],
+   [
+    262,
+    []
+   ],
+   [
+    264,
+    [
+     "MouseHeavy"
+    ]
+   ],
+   [
+    265,
+    []
+   ],
+   [
+    267,
+    [
+     "KeyO"
+    ]
+   ],
+   [
+    268,
+    []
+   ],
+   [
+    270,
+    [
+     "KeyP"
+    ]
+   ],
+   [
+    271,
+    []
+   ],
+   [
+    273,
+    [
+     "KeyU"
+    ]
+   ],
+   [
+    274,
+    []
+   ],
+   [
+    276,
+    [
+     "MouseHeavy"
+    ]
+   ],
+   [
+    277,
+    []
+   ],
+   [
+    279,
+    [
+     "KeyO"
+    ]
+   ],
+   [
+    280,
+    []
+   ],
+   [
+    282,
+    [
+     "KeyP"
+    ]
+   ],
+   [
+    283,
+    []
+   ],
+   [
+    285,
+    [
+     "KeyU"
+    ]
+   ],
+   [
+    286,
+    []
+   ],
+   [
+    288,
+    [
+     "MouseHeavy"
+    ]
+   ],
+   [
+    289,
+    []
+   ],
+   [
+    291,
+    [
+     "KeyO"
+    ]
+   ],
+   [
+    292,
+    []
+   ],
+   [
+    294,
+    [
+     "KeyP"
+    ]
+   ],
+   [
+    295,
+    []
+   ],
+   [
+    297,
+    [
+     "KeyU"
+    ]
+   ],
+   [
+    298,
+    []
+   ],
+   [
+    300,
+    [
+     "MouseHeavy"
+    ]
+   ],
+   [
+    301,
+    []
+   ],
+   [
+    303,
+    [
+     "KeyO"
+    ]
+   ],
+   [
+    304,
+    []
+   ],
+   [
+    306,
+    [
+     "KeyP"
+    ]
+   ],
+   [
+    307,
+    []
+   ],
+   [
+    309,
+    [
+     "KeyU"
+    ]
+   ],
+   [
+    310,
+    []
+   ],
+   [
+    312,
+    [
+     "MouseHeavy"
+    ]
+   ],
+   [
+    313,
+    []
+   ],
+   [
+    315,
+    [
+     "KeyO"
+    ]
+   ],
+   [
+    316,
+    []
+   ],
+   [
+    318,
+    [
+     "KeyP"
+    ]
+   ],
+   [
+    319,
+    []
+   ],
+   [
+    321,
+    [
+     "KeyU"
+    ]
+   ],
+   [
+    322,
+    []
+   ],
+   [
+    324,
+    [
+     "MouseHeavy"
+    ]
+   ],
+   [
+    325,
+    []
+   ],
+   [
+    327,
+    [
+     "KeyO"
+    ]
+   ],
+   [
+    328,
+    []
+   ],
+   [
+    330,
+    [
+     "KeyP"
+    ]
+   ],
+   [
+    331,
+    []
+   ],
+   [
+    333,
+    [
+     "KeyU"
+    ]
+   ],
+   [
+    334,
+    []
+   ]
+  ],
+  "notes": "CPU physical input: frame 146 native acolyte 8.8088 fully absorbed, stamina –17; frame 219 native censer 8.8088 exhausts remaining 24.0 / 110 (stamina becomes 0); early breaking hit is protected, subsequent real hound deals 7 at f250 (while broken). Expect slight timing differences in Phaser."
+ },
+ "guardResult": {
+  "maxShellFraction": 0.28,
+  "minimumStamina": 20.39999999999981,
+  "firstNearCapFrame": null,
+  "firstStrain": null,
+  "startBroken": null,
+  "endBroken": null,
+  "renderedTerminal": {
+   "world": 5.13333333333332,
+   "health": 272,
+   "pose": "hurt",
+   "guard": 0
+  },
+  "worldElapsed": null,
+  "firstActionAfter": null,
+  "wallFrames": null,
+  "caveat": "Fraction measured, lower-grade shells need not reach 35%. Display tick/event counters differ during real hit-stop."
+ }
+}

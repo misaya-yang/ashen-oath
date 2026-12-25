@@ -1,0 +1,4105 @@
+{
+ "slug": "before-swordsman-follow-desktop",
+ "variant": "before",
+ "role": "swordsman",
+ "mode": "follow",
+ "viewport": "desktop",
+ "expected": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+ "origin": "http://127.0.0.1:8100",
+ "fixture": "from-town/swordsman.json",
+ "fixtureSHA": "160a1364288f5b1be64dda41d4d396061518a57704c41d7de92ad550fdb621a8",
+ "initialSave": {
+  "level": 1,
+  "route": "dungeon",
+  "job": "swordsman",
+  "rawSHA": "160a1364288f5b1be64dda41d4d396061518a57704c41d7de92ad550fdb621a8"
+ },
+ "scene": "Dungeon",
+ "images": [
+  {
+   "name": "opportunity",
+   "file": "before-swordsman-follow-desktop--opportunity.png",
+   "sha256": "7ea72d78e252568704ce2736a1b31e31651a668261a20d8d070284d6cff88663",
+   "sample": {
+    "f": 42,
+    "t": 0.6666666666666671,
+    "p": {
+     "x": 176,
+     "y": 445,
+     "z": 0,
+     "dir": 1,
+     "act": {
+      "id": "aux_coal_hook",
+      "t": 0.24999999999999997,
+      "phase": "recovery"
+     },
+     "hp": 220,
+     "mp": 0,
+     "st": 98,
+     "cd": {
+      "aux_coal_hook": 4.250000000000001
+     },
+     "pose": "cast"
+    },
+    "active": [],
+    "remain": null,
+    "dir": null,
+    "receipt": null,
+    "dom": {
+     "btn": [],
+     "hull": []
+    },
+    "view": [
+     1280,
+     720,
+     1280
+    ],
+    "canvas": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "touchHandle": null,
+    "allSkillBounds": [
+     [
+      "swordsman_free",
+      [
+       373.39,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "cinder_slash",
+      [
+       441.39,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "sky_break",
+      [
+       509.39,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "ashen_step",
+      [
+       577.39,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "reed_wave",
+      [
+       645.39,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "aux_ash_fall",
+      [
+       717.39,
+       630.5,
+       58,
+       58
+      ]
+     ],
+     [
+      "aux_coal_hook",
+      [
+       792.39,
+       633,
+       54,
+       54
+      ]
+     ],
+     [
+      "aux_heel_quake",
+      [
+       852.39,
+       633,
+       54,
+       54
+      ]
+     ],
+     [
+      "aux_wandering_edges",
+      [
+       912.39,
+       633,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "swordsman_signature",
+      [
+       960.5,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ]
+    ],
+    "cluster": [],
+    "foot": null,
+    "enemies": 10
+   }
+  },
+  {
+   "name": "after-follow",
+   "file": "before-swordsman-follow-desktop--after-follow.png",
+   "sha256": "5838b9220fb8ac706050b16cd89f78df14fb7b3d8022b835a8bac5f1f9e8ae10",
+   "sample": {
+    "f": 50,
+    "t": 0.8000000000000008,
+    "p": {
+     "x": 177.66566666666665,
+     "y": 445,
+     "z": 0,
+     "dir": 1,
+     "act": {
+      "id": "aux_heel_quake",
+      "t": 0.06666666666666667,
+      "phase": "startup"
+     },
+     "hp": 220,
+     "mp": 0,
+     "st": 70.6,
+     "cd": {
+      "aux_coal_hook": 4.116666666666668,
+      "breath": 0.5833333333333331,
+      "aux_heel_quake": 5.933333333333334
+     },
+     "pose": "cast"
+    },
+    "active": [],
+    "remain": null,
+    "dir": null,
+    "receipt": null,
+    "dom": {
+     "btn": [],
+     "hull": []
+    },
+    "view": [
+     1280,
+     720,
+     1280
+    ],
+    "canvas": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "touchHandle": null,
+    "allSkillBounds": [
+     [
+      "swordsman_free",
+      [
+       373.39,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "cinder_slash",
+      [
+       441.39,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "sky_break",
+      [
+       509.39,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "ashen_step",
+      [
+       577.39,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "reed_wave",
+      [
+       645.39,
+       630,
+       60,
+       60
+      ]
+     ],
+     [
+      "aux_ash_fall",
+      [
+       717.39,
+       630.5,
+       58,
+       58
+      ]
+     ],
+     [
+      "aux_coal_hook",
+      [
+       792.39,
+       633,
+       54,
+       54
+      ]
+     ],
+     [
+      "aux_heel_quake",
+      [
+       852.39,
+       633,
+       54,
+       54
+      ]
+     ],
+     [
+      "aux_wandering_edges",
+      [
+       912.39,
+       633,
+       42.11,
+       42.11
+      ]
+     ],
+     [
+      "swordsman_signature",
+      [
+       960.5,
+       638.94,
+       42.11,
+       42.11
+      ]
+     ]
+    ],
+    "cluster": [],
+    "foot": null,
+    "enemies": 10
+   }
+  },
+  {
+   "name": "skill-book",
+   "file": "before-swordsman-follow-desktop--skill-book.png",
+   "sha256": "0fda5f49e01701b382af2de84f8a72116c3641a2b58624a963a4815db98048f3",
+   "sample": {
+    "opened": true,
+    "role": "swordsman",
+    "panels": [
+     {
+      "id": 1,
+      "kind": "skills"
+     }
+    ],
+    "dimensions": [
+     1280,
+     720,
+     1280
+    ],
+    "bounds": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "documentHeight": 720,
+    "actorRole": "swordsman",
+    "headings": [
+     [
+      "技能传承",
+      [
+       40,
+       18.5,
+       172,
+       39
+      ]
+     ],
+     [
+      "巡烬剑士",
+      [
+       42,
+       431.75,
+       398.8,
+       55.45
+      ]
+     ],
+     [
+      "快捷招式　·　习得 4 / 50",
+      [
+       42,
+       544,
+       398.8,
+       23
+      ]
+     ],
+     [
+      "焚影拔刀斩",
+      [
+       888.59,
+       264,
+       353.39,
+       37.75
+      ]
+     ]
+    ],
+    "controls": [
+     {
+      "t": "×",
+      "id": null,
+      "class": "icon-button",
+      "data": {},
+      "aria": "关闭面板",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1194,
+       15,
+       46,
+       46
+      ]
+     },
+     {
+      "t": "研习",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       486.39,
+       17,
+       36,
+       42
+      ]
+     },
+     {
+      "t": "连契与配装",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       548.39,
+       17.5,
+       90,
+       41
+      ]
+     },
+     {
+      "t": "U",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": "U 槽 · 余烬斩",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       42,
+       581,
+       48,
+       48
+      ]
+     },
+     {
+      "t": "I",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": "I 槽 · 挑月式",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       106,
+       581,
+       48,
+       48
+      ]
+     },
+     {
+      "t": "O",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": "O 槽 · 掠火步",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       170,
+       581,
+       48,
+       48
+      ]
+     },
+     {
+      "t": "P",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": "P 槽 · 一线潮",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       234,
+       581,
+       48,
+       48
+      ]
+     },
+     {
+      "t": "G",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": "G 槽 · 踏炭断流",
+      "pressed": null,
+      "selected": null,
+      "box": [
+       298,
+       581,
+       48,
+       48
+      ]
+     },
+     {
+      "t": "全部",
+      "id": null,
+      "class": "selected",
+      "data": {},
+      "aria": null,
+      "pressed": "true",
+      "selected": null,
+      "box": [
+       476.8,
+       80,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "常驻",
+      "id": null,
+      "class": "",
+      "data": {
+       "quickPage": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       517.8,
+       80,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "小招 15",
+      "id": null,
+      "class": "",
+      "data": {
+       "lessons": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       558.8,
+       80,
+       46,
+       34
+      ]
+     },
+     {
+      "t": "本体进阶",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       617.8,
+       80,
+       56,
+       34
+      ]
+     },
+     {
+      "t": "觉醒",
+      "id": null,
+      "class": "",
+      "data": {
+       "awakenings": "true"
+      },
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       686.8,
+       80,
+       40.02,
+       34
+      ]
+     },
+     {
+      "t": "剑气",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       739.81,
+       80,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "御剑",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       780.81,
+       80,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "剑阵",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       476.8,
+       114,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "被动",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       517.8,
+       114,
+       28,
+       34
+      ]
+     },
+     {
+      "t": "已习得",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       558.8,
+       114,
+       42,
+       34
+      ]
+     },
+     {
+      "t": "可领悟",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       613.8,
+       114,
+       42,
+       34
+      ]
+     },
+     {
+      "t": "剑气 · 接斩余烬斩◆",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "cinder_slash"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       163,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "剑气 · 浮空起手挑月式◆",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "sky_break"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       228,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "御剑 · 接近掠火步◆",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "ashen_step"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       293,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "御剑 · 拉近牵烬索Lv.2",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "ember_hook"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       358,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "剑气 · 空中收招落碑式Lv.3",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "grave_dive"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       423,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "剑气 · 贯穿烬星投枪Lv.3",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "ember_lance"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       488,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "剑阵 · 解围破盾断根震Lv.4",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "root_shatter"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       553,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "剑阵 · 防守反击回响守势Lv.5",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "bell_counter"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       618,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "剑阵 · 贴身连击静钟轮舞Lv.6",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "silent_wheel"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       683,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "剑阵 · 自疗返潮祷言Lv.8",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "moon_tide"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       748,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "剑阵 · 聚敌控场霜骸风暴Lv.10",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "frost_storm"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       813,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "剑气 · 落点爆发坠日裁决Lv.12",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "sun_fall"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       878,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "御剑 · 觉醒终结觉醒·五誓俱明Lv.14",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "oath_wake"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       943,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "剑气 · 被动长息Lv.2",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "long_breath"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1008,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "剑阵 · 被动生烬Lv.3",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "living_ember"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1073,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "剑阵 · 被动铁誓Lv.5",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "iron_vow"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1138,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "剑阵 · 被动余温Lv.9",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "last_warmth"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1203,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "剑气 · 穿线一线潮◆",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "reed_wave"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1268,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "御剑 · 飞剑追敌燕归匣Lv.2",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "swallow_blades"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1333,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "剑阵 · 护身抱剑守一Lv.3",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "orbit_ward"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1398,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "剑气 · 往返贯穿雁回川Lv.4",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "returning_wave"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1463,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "御剑 · 移位突刺踏星穿月Lv.5",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "moon_thrust"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1528,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "御剑 · 密集追剑听雨十三楼Lv.7",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "needle_rain"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1593,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "剑阵 · 牵引阵北斗锁星Lv.8",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "star_cage"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1658,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "剑气 · 三路剑波三叠沧浪Lv.9",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "shore_break"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1723,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "御剑 · 牵回追斩牵星回鞘Lv.11",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "sword_recall"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1788,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "御剑 · 坠剑破势照夜坠星Lv.13",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "sword_comet"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1853,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "剑阵 · 留阵压制万剑朝阙Lv.16",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "sword_altar"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1918,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "剑气 · 被动剑气澄明Lv.6",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "clear_edge"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       1983,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "御剑 · 被动环息Lv.10",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "winding_breath"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2048,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "本体进阶 · 拔刀焚影拔刀斩可领悟",
+      "id": null,
+      "class": "skill-card selected ",
+      "data": {
+       "skill": "swordsman_adv_1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2113,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "本体进阶 · 剑舞烬风七连舞Lv.4",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "swordsman_adv_2"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2178,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "本体进阶 · 折步逐灰三折步Lv.8",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "swordsman_adv_3"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2243,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "本体进阶 · 撞墙断腕折锋Lv.14",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "swordsman_adv_4"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2308,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "真誓二觉 · 本体无烬·刹那万斩Lv.20",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "swordsman_ult2"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2373,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "西桥断流 · 突刺试桥钉可领悟",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "swordsman_lesson_1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2438,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "西桥断流 · 连突折渡Lv.4",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "swordsman_lesson_2"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2503,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "西桥断流 · 范围落闸Lv.8",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "swordsman_lesson_3"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2568,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "西桥断流 · 擒拿送客过桥Lv.15",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "swordsman_lesson_4"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2633,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "西桥断流 · 蓄力西桥一线Lv.25",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "swordsman_lesson_5"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2698,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "挑灯追影 · 挑空剔灯芯可领悟",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "swordsman_lesson_6"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2763,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "挑灯追影 · 连击攀枝Lv.4",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "swordsman_lesson_7"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2828,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "挑灯追影 · 范围剪灯落Lv.8",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "swordsman_lesson_8"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2893,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "挑灯追影 · 远袭双燕回巷Lv.15",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "swordsman_lesson_9"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       2958,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "挑灯追影 · 下砸踏檐惊雀Lv.25",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "swordsman_lesson_10"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       3023,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "巡河剑阵 · 推线分汊可领悟",
+      "id": null,
+      "class": "skill-card ",
+      "data": {
+       "skill": "swordsman_lesson_11"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       3088,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "巡河剑阵 · 远袭系舟Lv.4",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "swordsman_lesson_12"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       3153,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "巡河剑阵 · 聚怪沉网Lv.8",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "swordsman_lesson_13"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       3218,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "巡河剑阵 · 范围回橹三拍Lv.15",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "swordsman_lesson_14"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       3283,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "巡河剑阵 · 范围河灯照夜Lv.25",
+      "id": null,
+      "class": "skill-card locked",
+      "data": {
+       "skill": "swordsman_lesson_15"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       476.8,
+       3348,
+       354.8,
+       65
+      ]
+     },
+     {
+      "t": "领悟（暂不装槽） · 1 悟点",
+      "id": null,
+      "class": "primary learn-button",
+      "data": {
+       "learn": "swordsman_adv_1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       888.59,
+       489.75,
+       353.39,
+       44
+      ]
+     },
+     {
+      "t": "↑ 回到研习",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1107.84,
+       746,
+       95.36,
+       42
+      ]
+     },
+     {
+      "t": "一线潮双潮折返剑波折返再击。冷却 -6%、破势 +10%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       76.8,
+       943.59,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "掠火步影步残锋突进更远。伤害 +12%、移速 +6%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       460.92,
+       943.59,
+       358.14,
+       66.5
+      ]
+     },
+     {
+      "t": "挑月式霸体升龙起手霸体。破势 +18%、暴击率 +5%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       845.06,
+       943.59,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "焚影拔刀斩流影居合蓄力可移步。暴伤 +20%、移速 +4%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       76.8,
+       1014.09,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "烬风七连舞疾风九连七连变九连。技战术伤害 +15%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       460.92,
+       1014.09,
+       358.14,
+       66.5
+      ]
+     },
+     {
+      "t": "断腕折锋折锋回气砸中刷新翻滚。冷却 -8%、破势 +14%。",
+      "id": null,
+      "class": "",
+      "data": {},
+      "aria": null,
+      "pressed": "false",
+      "selected": null,
+      "box": [
+       845.06,
+       1014.09,
+       358.13,
+       66.5
+      ]
+     },
+     {
+      "t": "保存",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildSave": "0"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       131.17,
+       1123.59,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "套用",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildLoad": "0"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       183.17,
+       1123.59,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "保存",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildSave": "1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       307.03,
+       1123.59,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "套用",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildLoad": "1"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       359.03,
+       1123.59,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "保存",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildSave": "2"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       482.88,
+       1123.59,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "套用",
+      "id": null,
+      "class": "",
+      "data": {
+       "buildLoad": "2"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       534.88,
+       1123.59,
+       44,
+       29
+      ]
+     },
+     {
+      "t": "重修传承",
+      "id": null,
+      "class": "",
+      "data": {
+       "bookReset": "review"
+      },
+      "aria": null,
+      "pressed": null,
+      "selected": null,
+      "box": [
+       1135.2,
+       1195.59,
+       68,
+       31
+      ]
+     }
+    ],
+    "slots": [
+     "cinder_slash",
+     "sky_break",
+     "ashen_step",
+     "reed_wave",
+     null
+    ],
+    "workbench": 0,
+    "structure": {
+     "primary": [],
+     "secondary": [],
+     "awaken": [],
+     "trait": [],
+     "loop": [],
+     "schools": [],
+     "tier": []
+    },
+    "rows": [],
+    "text": "技能传承\n×\n研习\n连契与配装\n悟点 2\n誓阶 1　 /　燕迟\n巡烬剑士\n\n「断刃的另一半，还在西桥那头。」\n\n快捷招式　·　习得 4 / 50\nU\nI\nO\nP\nG\n副栏\n1\n拾烬索\n2\n踏烬震\n3\n贴锋斩\n全部\n常驻\n小招 15\n本体进阶\n觉醒\n剑气\n御剑\n剑阵\n被动\n已习得\n可领悟\n剑气 · 接斩\n余烬斩\n◆\n剑气 · 浮空起手\n挑月式\n◆\n御剑 · 接近\n掠火步\n◆\n御剑 · 拉近\n牵烬索\nLv.2\n剑气 · 空中收招\n落碑式\nLv.3\n剑气 · 贯穿\n烬星投枪\nLv.3\n剑阵 · 解围破盾\n断根震\nLv.4\n剑阵 · 防守反击\n回响守势\nLv.5\n剑阵 · 贴身连击\n静钟轮舞\nLv.6\n剑阵 · 自疗\n返潮祷言\nLv.8\n剑阵 · 聚敌控场\n霜骸风暴\nLv.10\n剑气 · 落点爆发\n坠日裁决\nLv.12\n御剑 · 觉醒终结\n觉醒·五誓俱明\nLv.14\n剑气 · 被动\n长息\nLv.2\n剑阵 · 被动\n生烬\nLv.3\n剑阵 · 被动\n铁誓\nLv.5\n剑阵 · 被动\n余温\nLv.9\n剑气 · 穿线\n一线潮\n◆\n御剑 · 飞剑追敌\n燕归匣\nLv.2\n剑阵 · 护身\n抱剑守一\nLv.3\n剑气 · 往返贯穿\n雁回川\nLv.4\n御剑 · 移位突刺\n踏星穿月\nLv.5\n御剑 · 密集追剑\n听雨十三楼\nLv.7\n剑阵 · 牵引阵\n北斗锁星\nLv.8\n剑气 · 三路剑波\n三叠沧浪\nLv.9\n御剑 · 牵回追斩\n牵星回鞘\nLv.11\n御剑 · 坠剑破势\n照夜坠星\nLv.13\n剑阵 · 留阵压制\n万剑朝阙\nLv.16\n剑气 · 被动\n剑气澄明\nLv.6\n御剑 · 被动\n环息\nLv.10\n本体进阶 · 拔刀\n焚影拔刀斩\n可领悟\n本体进阶 · 剑舞\n烬风七连舞\nLv.4\n本体进阶 · 折步\n逐灰三折步\nLv.8\n本体进阶 · 撞墙\n断腕折锋\nLv.14\n真誓二觉 · 本体\n无烬·刹那万斩\nLv.20\n西桥断流 · 突刺\n试桥钉\n可领悟\n西桥断流 · 连突\n折渡\nLv.4\n西桥断流 · 范围\n落闸\nLv.8\n西桥断流 · 擒拿\n送客过桥\nLv.15\n西桥断流 · 蓄力\n西桥一线\nLv.25\n挑灯追影 · 挑空\n剔灯芯\n可领悟\n挑灯追影 · 连击\n攀枝\nLv.4\n挑灯追影 · 范围\n剪灯落\nLv.8\n挑灯追影 · 远袭\n双燕回巷\nLv.15\n挑灯追影 · 下砸\n踏檐惊雀\nLv.25\n巡河剑阵 · 推线\n分汊\n可领悟\n巡河剑阵 · 远袭\n系舟\nLv.4\n巡河剑阵 · 聚怪\n沉网\nLv.8\n巡河剑阵 · 范围\n回橹三拍\nLv.15\n巡河剑阵 · 范围\n河灯照夜\nLv.25\n本体进阶 · 拔刀\n焚影拔刀斩\n0 / 5 阶\n\n收剑蓄力，松手踏前斩出火弧。蓄满后出刀更重，点燃刃线上的敌人。\n\n基础气力\n14\n初阶冷却\n5.5 秒\n倍率 / 破势\n285% / 72\n解锁誓阶\n1\n领悟（暂不装槽） · 1 悟点\n巡烬剑士　 /　燕迟\n↑ 回到研习\n\n誓阶 1 · 到 3 级可为两招编排连契，不消耗悟点。\n\n炉心印记\n已装配 0 / 0 · 誓阶 12 / 20 / 30 解锁\n一线潮\n双潮折返\n剑波折返再击。冷却 -6%、破势 +10%。\n掠火步\n影步残锋\n突进更远。伤害 +12%、移速 +6%。\n挑月式\n霸体升龙\n起手霸体。破势 +18%、暴击率 +5%。\n焚影拔刀斩\n流影居合\n蓄力可移步。暴伤 +20%、移速 +4%。\n烬风七连舞\n疾风九连\n七连变九连。技战术伤害 +15%。\n断腕折锋\n折锋回气\n砸中刷新翻滚。冷却 -8%、破势 +14%。\n配装 1\n保存\n套用\n配装 2\n保存\n套用\n配装 3\n保存\n套用\n被动传承常驻；四个普通槽和觉醒槽随时更换。已装备技能移入另一槽时会交换位置。\n重修传承"
+   }
+  }
+ ],
+ "checks": [],
+ "errors": [],
+ "net": [],
+ "external": [],
+ "served": "c66bb898df9403d0310d29aa1fcaecd1857cfb15565d0bd8f5a1f3118df498c5",
+ "originalSeconds": 0,
+ "initial": {
+  "f": 0,
+  "t": 0,
+  "p": {
+   "x": 176,
+   "y": 445,
+   "z": 0,
+   "dir": 1,
+   "act": null,
+   "hp": 220,
+   "mp": 0,
+   "st": 110,
+   "cd": {},
+   "pose": "idle"
+  },
+  "active": [],
+  "remain": null,
+  "dir": null,
+  "receipt": null,
+  "dom": {
+   "btn": [],
+   "hull": []
+  },
+  "view": [
+   1280,
+   720,
+   1280
+  ],
+  "canvas": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "stage": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "touchHandle": null,
+  "allSkillBounds": [
+   [
+    "swordsman_free",
+    [
+     385.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "cinder_slash",
+    [
+     453.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "sky_break",
+    [
+     521.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "ashen_step",
+    [
+     589.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "reed_wave",
+    [
+     657.28,
+     630,
+     60,
+     60
+    ]
+   ],
+   [
+    "aux_ash_fall",
+    [
+     729.28,
+     630.5,
+     58,
+     58
+    ]
+   ],
+   [
+    "aux_coal_hook",
+    [
+     804.28,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ],
+   [
+    "aux_heel_quake",
+    [
+     852.39,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ],
+   [
+    "aux_wandering_edges",
+    [
+     900.5,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ],
+   [
+    "swordsman_signature",
+    [
+     948.61,
+     638.94,
+     42.11,
+     42.11
+    ]
+   ]
+  ],
+  "cluster": [],
+  "foot": null,
+  "enemies": 10
+ },
+ "renderer": {
+  "phaser": "4.2.1",
+  "type": 2,
+  "webgl": true,
+  "maxTextureSize": 8192,
+  "maxTextures": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "entrySettings": {
+  "reducedShake": false,
+  "reducedFlash": true,
+  "effects": true,
+  "muted": false
+ },
+ "plan": {
+  "file": "combat-tapes.json",
+  "offset": 0,
+  "readyAt": 36,
+  "fire": 45,
+  "predicted": [
+   45,
+   0.733333333333334,
+   "hook-lift",
+   "aux_heel_quake",
+   "vault-1/mob0",
+   "收索挑空"
+  ],
+  "physicalEdges": [
+   [
+    24,
+    [
+     "Digit1"
+    ]
+   ],
+   [
+    25,
+    []
+   ],
+   [
+    45,
+    [
+     "KeyD",
+     "Digit2"
+    ]
+   ],
+   [
+    46,
+    []
+   ]
+  ]
+ },
+ "modeSettings": {
+  "reducedShake": false,
+  "reducedFlash": true,
+  "effects": true,
+  "muted": false
+ },
+ "cues": {
+  "native": [
+   {
+    "id": 1,
+    "t": 0.41666666666666663,
+    "type": "action",
+    "phase": "start",
+    "kind": "cast",
+    "skill": "aux_coal_hook",
+    "name": "拾烬索",
+    "detail": {
+     "startup": 0.102,
+     "active": 0.086,
+     "recovery": 0.17
+    },
+    "dir": 1
+   },
+   {
+    "id": 4,
+    "t": 0.5333333333333333,
+    "type": "hit",
+    "skill": "aux_coal_hook",
+    "target": "vault-1/mob0",
+    "amount": 21,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 10,
+    "t": 0.733333333333334,
+    "type": "action",
+    "phase": "start",
+    "kind": "cast",
+    "skill": "aux_heel_quake",
+    "name": "踏烬震",
+    "detail": {
+     "startup": 0.102,
+     "active": 0.086,
+     "recovery": 0.17
+    },
+    "dir": 1
+   },
+   {
+    "id": 11,
+    "t": 0.733333333333334,
+    "type": "action",
+    "phase": "class-link",
+    "kind": "hook-lift",
+    "skill": "aux_heel_quake",
+    "target": "vault-1/mob0",
+    "name": "收索挑空",
+    "detail": {
+     "targetZ": 0
+    },
+    "dir": 1
+   },
+   {
+    "id": 17,
+    "t": 0.8666666666666677,
+    "type": "hit",
+    "skill": "aux_heel_quake",
+    "target": "vault-1/mob0",
+    "amount": 39,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "launch",
+     "feel": "launch",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 19,
+    "t": 0.8666666666666677,
+    "type": "hit",
+    "skill": "aux_heel_quake",
+    "target": "vault-1/reserve0-0",
+    "amount": 39,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   },
+   {
+    "id": 22,
+    "t": 0.8666666666666677,
+    "type": "hit",
+    "skill": "aux_heel_quake",
+    "target": "vault-1/reserve0-3",
+    "amount": 39,
+    "detail": {
+     "secondary": false,
+     "targetVisual": "vault-marauder",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "bone",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "dir": 1
+   }
+  ],
+  "timeline": [
+   {
+    "f": 0,
+    "t": 0,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 5,
+    "t": 0.08333333333333333,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 10,
+    "t": 0.16666666666666666,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 15,
+    "t": 0.24999999999999997,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 20,
+    "t": 0.3333333333333333,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 25,
+    "t": 0.41666666666666663,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 30,
+    "t": 0.49999999999999994,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 35,
+    "t": 0.55,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 36,
+    "t": 0.5666666666666668,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 37,
+    "t": 0.5833333333333335,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 38,
+    "t": 0.6000000000000002,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 39,
+    "t": 0.6166666666666669,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 40,
+    "t": 0.6333333333333336,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 41,
+    "t": 0.6500000000000004,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 42,
+    "t": 0.6666666666666671,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 43,
+    "t": 0.6833333333333338,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 44,
+    "t": 0.7000000000000005,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 45,
+    "t": 0.7166666666666672,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 46,
+    "t": 0.733333333333334,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 47,
+    "t": 0.7500000000000007,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 48,
+    "t": 0.7666666666666674,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 49,
+    "t": 0.7833333333333341,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 50,
+    "t": 0.8000000000000008,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 51,
+    "t": 0.8166666666666675,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 52,
+    "t": 0.8333333333333343,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 53,
+    "t": 0.850000000000001,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 54,
+    "t": 0.8666666666666677,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 55,
+    "t": 0.8666666666666677,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 56,
+    "t": 0.8666666666666677,
+    "ids": [],
+    "dom": [],
+    "line": []
+   },
+   {
+    "f": 57,
+    "t": 0.8666666666666677,
+    "ids": [],
+    "dom": [],
+    "line": []
+   }
+  ],
+  "ready": {
+   "f": 42,
+   "t": 0.6666666666666671,
+   "p": {
+    "x": 176,
+    "y": 445,
+    "z": 0,
+    "dir": 1,
+    "act": {
+     "id": "aux_coal_hook",
+     "t": 0.24999999999999997,
+     "phase": "recovery"
+    },
+    "hp": 220,
+    "mp": 0,
+    "st": 98,
+    "cd": {
+     "aux_coal_hook": 4.250000000000001
+    },
+    "pose": "cast"
+   },
+   "active": [],
+   "remain": null,
+   "dir": null,
+   "receipt": null,
+   "dom": {
+    "btn": [],
+    "hull": []
+   },
+   "view": [
+    1280,
+    720,
+    1280
+   ],
+   "canvas": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "stage": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "touchHandle": null,
+   "allSkillBounds": [
+    [
+     "swordsman_free",
+     [
+      373.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "cinder_slash",
+     [
+      441.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "sky_break",
+     [
+      509.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "ashen_step",
+     [
+      577.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "reed_wave",
+     [
+      645.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "aux_ash_fall",
+     [
+      717.39,
+      630.5,
+      58,
+      58
+     ]
+    ],
+    [
+     "aux_coal_hook",
+     [
+      792.39,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "aux_heel_quake",
+     [
+      852.39,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "aux_wandering_edges",
+     [
+      912.39,
+      633,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "swordsman_signature",
+     [
+      960.5,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ]
+   ],
+   "cluster": [],
+   "foot": null,
+   "enemies": 10
+  },
+  "receipt": {
+   "f": 50,
+   "t": 0.8000000000000008,
+   "p": {
+    "x": 177.66566666666665,
+    "y": 445,
+    "z": 0,
+    "dir": 1,
+    "act": {
+     "id": "aux_heel_quake",
+     "t": 0.06666666666666667,
+     "phase": "startup"
+    },
+    "hp": 220,
+    "mp": 0,
+    "st": 70.6,
+    "cd": {
+     "aux_coal_hook": 4.116666666666668,
+     "breath": 0.5833333333333331,
+     "aux_heel_quake": 5.933333333333334
+    },
+    "pose": "cast"
+   },
+   "active": [],
+   "remain": null,
+   "dir": null,
+   "receipt": null,
+   "dom": {
+    "btn": [],
+    "hull": []
+   },
+   "view": [
+    1280,
+    720,
+    1280
+   ],
+   "canvas": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "stage": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "touchHandle": null,
+   "allSkillBounds": [
+    [
+     "swordsman_free",
+     [
+      373.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "cinder_slash",
+     [
+      441.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "sky_break",
+     [
+      509.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "ashen_step",
+     [
+      577.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "reed_wave",
+     [
+      645.39,
+      630,
+      60,
+      60
+     ]
+    ],
+    [
+     "aux_ash_fall",
+     [
+      717.39,
+      630.5,
+      58,
+      58
+     ]
+    ],
+    [
+     "aux_coal_hook",
+     [
+      792.39,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "aux_heel_quake",
+     [
+      852.39,
+      633,
+      54,
+      54
+     ]
+    ],
+    [
+     "aux_wandering_edges",
+     [
+      912.39,
+      633,
+      42.11,
+      42.11
+     ]
+    ],
+    [
+     "swordsman_signature",
+     [
+      960.5,
+      638.94,
+      42.11,
+      42.11
+     ]
+    ]
+   ],
+   "cluster": [],
+   "foot": null,
+   "enemies": 10
+  },
+  "first": null,
+  "expired": null,
+  "payableFirst": null,
+  "unexpectedFrameJumps": []
+ },
+ "workshop": {
+  "entry": {
+   "opened": true,
+   "role": "swordsman",
+   "panels": [
+    {
+     "id": 1,
+     "kind": "skills"
+    }
+   ],
+   "dimensions": [
+    1280,
+    720,
+    1280
+   ],
+   "bounds": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "documentHeight": 720,
+   "actorRole": "swordsman",
+   "headings": [
+    [
+     "技能传承",
+     [
+      40,
+      18.5,
+      172,
+      39
+     ]
+    ],
+    [
+     "巡烬剑士",
+     [
+      42,
+      431.75,
+      398.8,
+      55.45
+     ]
+    ],
+    [
+     "快捷招式　·　习得 4 / 50",
+     [
+      42,
+      544,
+      398.8,
+      23
+     ]
+    ],
+    [
+     "焚影拔刀斩",
+     [
+      888.59,
+      264,
+      353.39,
+      37.75
+     ]
+    ]
+   ],
+   "controls": [
+    {
+     "t": "×",
+     "id": null,
+     "class": "icon-button",
+     "data": {},
+     "aria": "关闭面板",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1194,
+      15,
+      46,
+      46
+     ]
+    },
+    {
+     "t": "研习",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      486.39,
+      17,
+      36,
+      42
+     ]
+    },
+    {
+     "t": "连契与配装",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      548.39,
+      17.5,
+      90,
+      41
+     ]
+    },
+    {
+     "t": "U",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": "U 槽 · 余烬斩",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      42,
+      581,
+      48,
+      48
+     ]
+    },
+    {
+     "t": "I",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": "I 槽 · 挑月式",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      106,
+      581,
+      48,
+      48
+     ]
+    },
+    {
+     "t": "O",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": "O 槽 · 掠火步",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      170,
+      581,
+      48,
+      48
+     ]
+    },
+    {
+     "t": "P",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": "P 槽 · 一线潮",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      234,
+      581,
+      48,
+      48
+     ]
+    },
+    {
+     "t": "G",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": "G 槽 · 踏炭断流",
+     "pressed": null,
+     "selected": null,
+     "box": [
+      298,
+      581,
+      48,
+      48
+     ]
+    },
+    {
+     "t": "全部",
+     "id": null,
+     "class": "selected",
+     "data": {},
+     "aria": null,
+     "pressed": "true",
+     "selected": null,
+     "box": [
+      476.8,
+      80,
+      28,
+      34
+     ]
+    },
+    {
+     "t": "常驻",
+     "id": null,
+     "class": "",
+     "data": {
+      "quickPage": "true"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      517.8,
+      80,
+      28,
+      34
+     ]
+    },
+    {
+     "t": "小招 15",
+     "id": null,
+     "class": "",
+     "data": {
+      "lessons": "true"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      558.8,
+      80,
+      46,
+      34
+     ]
+    },
+    {
+     "t": "本体进阶",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      617.8,
+      80,
+      56,
+      34
+     ]
+    },
+    {
+     "t": "觉醒",
+     "id": null,
+     "class": "",
+     "data": {
+      "awakenings": "true"
+     },
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      686.8,
+      80,
+      40.02,
+      34
+     ]
+    },
+    {
+     "t": "剑气",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      739.81,
+      80,
+      28,
+      34
+     ]
+    },
+    {
+     "t": "御剑",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      780.81,
+      80,
+      28,
+      34
+     ]
+    },
+    {
+     "t": "剑阵",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      476.8,
+      114,
+      28,
+      34
+     ]
+    },
+    {
+     "t": "被动",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      517.8,
+      114,
+      28,
+      34
+     ]
+    },
+    {
+     "t": "已习得",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      558.8,
+      114,
+      42,
+      34
+     ]
+    },
+    {
+     "t": "可领悟",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      613.8,
+      114,
+      42,
+      34
+     ]
+    },
+    {
+     "t": "剑气 · 接斩余烬斩◆",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "cinder_slash"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      163,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "剑气 · 浮空起手挑月式◆",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "sky_break"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      228,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "御剑 · 接近掠火步◆",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "ashen_step"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      293,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "御剑 · 拉近牵烬索Lv.2",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "ember_hook"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      358,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "剑气 · 空中收招落碑式Lv.3",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "grave_dive"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      423,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "剑气 · 贯穿烬星投枪Lv.3",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "ember_lance"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      488,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "剑阵 · 解围破盾断根震Lv.4",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "root_shatter"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      553,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "剑阵 · 防守反击回响守势Lv.5",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "bell_counter"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      618,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "剑阵 · 贴身连击静钟轮舞Lv.6",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "silent_wheel"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      683,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "剑阵 · 自疗返潮祷言Lv.8",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "moon_tide"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      748,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "剑阵 · 聚敌控场霜骸风暴Lv.10",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "frost_storm"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      813,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "剑气 · 落点爆发坠日裁决Lv.12",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "sun_fall"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      878,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "御剑 · 觉醒终结觉醒·五誓俱明Lv.14",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "oath_wake"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      943,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "剑气 · 被动长息Lv.2",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "long_breath"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1008,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "剑阵 · 被动生烬Lv.3",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "living_ember"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1073,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "剑阵 · 被动铁誓Lv.5",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "iron_vow"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1138,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "剑阵 · 被动余温Lv.9",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "last_warmth"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1203,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "剑气 · 穿线一线潮◆",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "reed_wave"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1268,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "御剑 · 飞剑追敌燕归匣Lv.2",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "swallow_blades"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1333,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "剑阵 · 护身抱剑守一Lv.3",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "orbit_ward"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1398,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "剑气 · 往返贯穿雁回川Lv.4",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "returning_wave"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1463,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "御剑 · 移位突刺踏星穿月Lv.5",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "moon_thrust"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1528,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "御剑 · 密集追剑听雨十三楼Lv.7",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "needle_rain"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1593,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "剑阵 · 牵引阵北斗锁星Lv.8",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "star_cage"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1658,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "剑气 · 三路剑波三叠沧浪Lv.9",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "shore_break"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1723,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "御剑 · 牵回追斩牵星回鞘Lv.11",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "sword_recall"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1788,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "御剑 · 坠剑破势照夜坠星Lv.13",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "sword_comet"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1853,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "剑阵 · 留阵压制万剑朝阙Lv.16",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "sword_altar"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1918,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "剑气 · 被动剑气澄明Lv.6",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "clear_edge"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      1983,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "御剑 · 被动环息Lv.10",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "winding_breath"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2048,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "本体进阶 · 拔刀焚影拔刀斩可领悟",
+     "id": null,
+     "class": "skill-card selected ",
+     "data": {
+      "skill": "swordsman_adv_1"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2113,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "本体进阶 · 剑舞烬风七连舞Lv.4",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "swordsman_adv_2"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2178,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "本体进阶 · 折步逐灰三折步Lv.8",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "swordsman_adv_3"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2243,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "本体进阶 · 撞墙断腕折锋Lv.14",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "swordsman_adv_4"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2308,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "真誓二觉 · 本体无烬·刹那万斩Lv.20",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "swordsman_ult2"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2373,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "西桥断流 · 突刺试桥钉可领悟",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "swordsman_lesson_1"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2438,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "西桥断流 · 连突折渡Lv.4",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "swordsman_lesson_2"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2503,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "西桥断流 · 范围落闸Lv.8",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "swordsman_lesson_3"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2568,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "西桥断流 · 擒拿送客过桥Lv.15",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "swordsman_lesson_4"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2633,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "西桥断流 · 蓄力西桥一线Lv.25",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "swordsman_lesson_5"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2698,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "挑灯追影 · 挑空剔灯芯可领悟",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "swordsman_lesson_6"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2763,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "挑灯追影 · 连击攀枝Lv.4",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "swordsman_lesson_7"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2828,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "挑灯追影 · 范围剪灯落Lv.8",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "swordsman_lesson_8"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2893,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "挑灯追影 · 远袭双燕回巷Lv.15",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "swordsman_lesson_9"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      2958,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "挑灯追影 · 下砸踏檐惊雀Lv.25",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "swordsman_lesson_10"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      3023,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "巡河剑阵 · 推线分汊可领悟",
+     "id": null,
+     "class": "skill-card ",
+     "data": {
+      "skill": "swordsman_lesson_11"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      3088,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "巡河剑阵 · 远袭系舟Lv.4",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "swordsman_lesson_12"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      3153,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "巡河剑阵 · 聚怪沉网Lv.8",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "swordsman_lesson_13"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      3218,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "巡河剑阵 · 范围回橹三拍Lv.15",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "swordsman_lesson_14"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      3283,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "巡河剑阵 · 范围河灯照夜Lv.25",
+     "id": null,
+     "class": "skill-card locked",
+     "data": {
+      "skill": "swordsman_lesson_15"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      476.8,
+      3348,
+      354.8,
+      65
+     ]
+    },
+    {
+     "t": "领悟（暂不装槽） · 1 悟点",
+     "id": null,
+     "class": "primary learn-button",
+     "data": {
+      "learn": "swordsman_adv_1"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      888.59,
+      489.75,
+      353.39,
+      44
+     ]
+    },
+    {
+     "t": "↑ 回到研习",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1107.84,
+      746,
+      95.36,
+      42
+     ]
+    },
+    {
+     "t": "一线潮双潮折返剑波折返再击。冷却 -6%、破势 +10%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      76.8,
+      943.59,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "掠火步影步残锋突进更远。伤害 +12%、移速 +6%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      460.92,
+      943.59,
+      358.14,
+      66.5
+     ]
+    },
+    {
+     "t": "挑月式霸体升龙起手霸体。破势 +18%、暴击率 +5%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      845.06,
+      943.59,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "焚影拔刀斩流影居合蓄力可移步。暴伤 +20%、移速 +4%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      76.8,
+      1014.09,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "烬风七连舞疾风九连七连变九连。技战术伤害 +15%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      460.92,
+      1014.09,
+      358.14,
+      66.5
+     ]
+    },
+    {
+     "t": "断腕折锋折锋回气砸中刷新翻滚。冷却 -8%、破势 +14%。",
+     "id": null,
+     "class": "",
+     "data": {},
+     "aria": null,
+     "pressed": "false",
+     "selected": null,
+     "box": [
+      845.06,
+      1014.09,
+      358.13,
+      66.5
+     ]
+    },
+    {
+     "t": "保存",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildSave": "0"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      131.17,
+      1123.59,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "套用",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildLoad": "0"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      183.17,
+      1123.59,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "保存",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildSave": "1"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      307.03,
+      1123.59,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "套用",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildLoad": "1"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      359.03,
+      1123.59,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "保存",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildSave": "2"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      482.88,
+      1123.59,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "套用",
+     "id": null,
+     "class": "",
+     "data": {
+      "buildLoad": "2"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      534.88,
+      1123.59,
+      44,
+      29
+     ]
+    },
+    {
+     "t": "重修传承",
+     "id": null,
+     "class": "",
+     "data": {
+      "bookReset": "review"
+     },
+     "aria": null,
+     "pressed": null,
+     "selected": null,
+     "box": [
+      1135.2,
+      1195.59,
+      68,
+      31
+     ]
+    }
+   ],
+   "slots": [
+    "cinder_slash",
+    "sky_break",
+    "ashen_step",
+    "reed_wave",
+    null
+   ],
+   "workbench": 0,
+   "structure": {
+    "primary": [],
+    "secondary": [],
+    "awaken": [],
+    "trait": [],
+    "loop": [],
+    "schools": [],
+    "tier": []
+   },
+   "rows": [],
+   "text": "技能传承\n×\n研习\n连契与配装\n悟点 2\n誓阶 1　 /　燕迟\n巡烬剑士\n\n「断刃的另一半，还在西桥那头。」\n\n快捷招式　·　习得 4 / 50\nU\nI\nO\nP\nG\n副栏\n1\n拾烬索\n2\n踏烬震\n3\n贴锋斩\n全部\n常驻\n小招 15\n本体进阶\n觉醒\n剑气\n御剑\n剑阵\n被动\n已习得\n可领悟\n剑气 · 接斩\n余烬斩\n◆\n剑气 · 浮空起手\n挑月式\n◆\n御剑 · 接近\n掠火步\n◆\n御剑 · 拉近\n牵烬索\nLv.2\n剑气 · 空中收招\n落碑式\nLv.3\n剑气 · 贯穿\n烬星投枪\nLv.3\n剑阵 · 解围破盾\n断根震\nLv.4\n剑阵 · 防守反击\n回响守势\nLv.5\n剑阵 · 贴身连击\n静钟轮舞\nLv.6\n剑阵 · 自疗\n返潮祷言\nLv.8\n剑阵 · 聚敌控场\n霜骸风暴\nLv.10\n剑气 · 落点爆发\n坠日裁决\nLv.12\n御剑 · 觉醒终结\n觉醒·五誓俱明\nLv.14\n剑气 · 被动\n长息\nLv.2\n剑阵 · 被动\n生烬\nLv.3\n剑阵 · 被动\n铁誓\nLv.5\n剑阵 · 被动\n余温\nLv.9\n剑气 · 穿线\n一线潮\n◆\n御剑 · 飞剑追敌\n燕归匣\nLv.2\n剑阵 · 护身\n抱剑守一\nLv.3\n剑气 · 往返贯穿\n雁回川\nLv.4\n御剑 · 移位突刺\n踏星穿月\nLv.5\n御剑 · 密集追剑\n听雨十三楼\nLv.7\n剑阵 · 牵引阵\n北斗锁星\nLv.8\n剑气 · 三路剑波\n三叠沧浪\nLv.9\n御剑 · 牵回追斩\n牵星回鞘\nLv.11\n御剑 · 坠剑破势\n照夜坠星\nLv.13\n剑阵 · 留阵压制\n万剑朝阙\nLv.16\n剑气 · 被动\n剑气澄明\nLv.6\n御剑 · 被动\n环息\nLv.10\n本体进阶 · 拔刀\n焚影拔刀斩\n可领悟\n本体进阶 · 剑舞\n烬风七连舞\nLv.4\n本体进阶 · 折步\n逐灰三折步\nLv.8\n本体进阶 · 撞墙\n断腕折锋\nLv.14\n真誓二觉 · 本体\n无烬·刹那万斩\nLv.20\n西桥断流 · 突刺\n试桥钉\n可领悟\n西桥断流 · 连突\n折渡\nLv.4\n西桥断流 · 范围\n落闸\nLv.8\n西桥断流 · 擒拿\n送客过桥\nLv.15\n西桥断流 · 蓄力\n西桥一线\nLv.25\n挑灯追影 · 挑空\n剔灯芯\n可领悟\n挑灯追影 · 连击\n攀枝\nLv.4\n挑灯追影 · 范围\n剪灯落\nLv.8\n挑灯追影 · 远袭\n双燕回巷\nLv.15\n挑灯追影 · 下砸\n踏檐惊雀\nLv.25\n巡河剑阵 · 推线\n分汊\n可领悟\n巡河剑阵 · 远袭\n系舟\nLv.4\n巡河剑阵 · 聚怪\n沉网\nLv.8\n巡河剑阵 · 范围\n回橹三拍\nLv.15\n巡河剑阵 · 范围\n河灯照夜\nLv.25\n本体进阶 · 拔刀\n焚影拔刀斩\n0 / 5 阶\n\n收剑蓄力，松手踏前斩出火弧。蓄满后出刀更重，点燃刃线上的敌人。\n\n基础气力\n14\n初阶冷却\n5.5 秒\n倍率 / 破势\n285% / 72\n解锁誓阶\n1\n领悟（暂不装槽） · 1 悟点\n巡烬剑士　 /　燕迟\n↑ 回到研习\n\n誓阶 1 · 到 3 级可为两招编排连契，不消耗悟点。\n\n炉心印记\n已装配 0 / 0 · 誓阶 12 / 20 / 30 解锁\n一线潮\n双潮折返\n剑波折返再击。冷却 -6%、破势 +10%。\n掠火步\n影步残锋\n突进更远。伤害 +12%、移速 +6%。\n挑月式\n霸体升龙\n起手霸体。破势 +18%、暴击率 +5%。\n焚影拔刀斩\n流影居合\n蓄力可移步。暴伤 +20%、移速 +4%。\n烬风七连舞\n疾风九连\n七连变九连。技战术伤害 +15%。\n断腕折锋\n折锋回气\n砸中刷新翻滚。冷却 -8%、破势 +14%。\n配装 1\n保存\n套用\n配装 2\n保存\n套用\n配装 3\n保存\n套用\n被动传承常驻；四个普通槽和觉醒槽随时更换。已装备技能移入另一槽时会交换位置。\n重修传承"
+  }
+ }
+}

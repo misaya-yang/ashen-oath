@@ -1,0 +1,20 @@
+
+ RUN  v5.1.2 /Users/yang/misaya_project/Ashen_Oath_2.1_Play
+
+ ✓ tests/v3/midroom-tactics.test.ts > swordsman clears both chambers on an earned standard campaign loadout 94ms
+ ✓ tests/v3/midroom-tactics.test.ts > mage clears both chambers on an earned standard campaign loadout 61ms
+ ✓ tests/v3/midroom-tactics.test.ts > guardian clears both chambers on an earned standard campaign loadout 74ms
+ ✓ tests/v3/midroom-tactics.test.ts > straight-line entry without responding to the marked gate loses ground and stamina instead of taking the safe line 24ms
+ ✓ tests/v3/midroom-tactics.test.ts > old in-flight expeditions are unmodified even on one of these exact rooms 0ms
+ ✓ tests/v3/midroom-tactics.test.ts > same paid bolt on the same blind straight approach: while the cord is intact the runner really takes less damage than the old encounter 5ms
+ ✓ tests/v3/midroom-tactics.test.ts > a saved ongoing chart never drops the player into a wave on its first restored frame 22ms
+ ✓ tests/v6/m5-paid-rally-ward.test.ts > continue keeps a paid ally rally shell, rather than forfeiting it, refreshing it, or needing to signal again 36ms
+ ✓ tests/v6/m5-paid-rally-ward.test.ts > a spent one-use ally ward cannot reappear on a second cold read 24ms
+ ✓ tests/v6/m5-paid-rally-ward.test.ts > a elapsed one-use ally ward cannot reappear on a second cold read 27ms
+ ✓ tests/v6/m5-scene-rout-reload.test.ts > Dungeon.create cold-loads the native spent officer and carries the remaining rout to the real reserves, not six seconds or zero 31ms
+
+ Test Files  3 passed (3)
+      Tests  11 passed (11)
+   Start at  10:47:35
+   Duration  972ms (tests 49%, import 27%, transform 24%, worker 1%)
+

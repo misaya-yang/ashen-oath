@@ -1,0 +1,75 @@
+{
+  "scope": "These hashes allow matching pre-correction action captures to their actual build, and the final native portrait test to its rebuilt bundle. A previous screenshot is not a measurement of the final binary.",
+  "baseCommit": "dc3b4f65a6da9ece4a3ef65d3d5b26f71686447f",
+  "priorSourceSHA256": "fd7ce1e3d3e5e133c194f0ed88f425049c085c2460c45a501a0b8fc2be915ded",
+  "priorApp": "build/app/game-Dy7RMmLv.js",
+  "priorAppSHA256": "7bf3cfedf8c1d4dadc1b37c7ac50aa510d6585a43ee68731b3a32ca220a52cc3",
+  "finalSourceSHA256": "da3848c0b8ee46e712872c64152f108f228f30f3f6e320152a3e0c068526fc5b",
+  "finalApp": "build/app/game-DMON2zuq.js",
+  "finalAppSHA256": "422b165d9e2d1023ffc4d56dbdc9ec5396b6df1de6ed7278e12f912ff1daddb5",
+  "changedInputs": [
+    {
+      "path": "design/playtest/v6/M3/candidate-frames-frostking.json",
+      "oldSHA256": null,
+      "finalSHA256": "fa2c06d570a8c8290d8bdaf32eedc0cf9f2c7f8b00e8fe0473abd1c83261188a"
+    },
+    {
+      "path": "design/playtest/v6/M3/candidate-frames-marshal4.json",
+      "oldSHA256": null,
+      "finalSHA256": "732a1f769b79771d5f57cb4543741ff1c45cd3eb5c170f21ca670fe05cd88da9"
+    },
+    {
+      "path": "design/playtest/v6/M3/frostking-contact-earned.json",
+      "oldSHA256": null,
+      "finalSHA256": "abb1f71be5cbe6c71ecc25940e60d770cdc45bdfa062396210ed442aecc16376"
+    },
+    {
+      "path": "design/playtest/v6/M3/marshal4-contact-earned.json",
+      "oldSHA256": null,
+      "finalSHA256": "b8c13b4c2e84b00a5fff6fa071556d55f146e8d31e3566f1b1f0e8528cc1367b"
+    },
+    {
+      "path": "src/game/PhaserHost.tsx",
+      "oldSHA256": "b61ad4e074bf53f696df2e823452e553e21382b317087fd6918349091505995f",
+      "finalSHA256": "4f9508de7a3b406aa91fe52724a36efcf7b0845d465e8fbe00df120b2afdda52"
+    },
+    {
+      "path": "src/game/vfx/BossPhaseArt.ts",
+      "oldSHA256": "ec6193e75a8e53efd8e98dfbf642d6f76202416e46fe21dca929f353853bb86e",
+      "finalSHA256": "95ac9d16989d015ea430f884cda7f59a4e26ff1a1c4f527e567c264e12a9d5cf"
+    },
+    {
+      "path": "src/game/vfx/phaseCaptionLayout.ts",
+      "oldSHA256": null,
+      "finalSHA256": "bde37015fb269dc8e4683d939b8f0e04de518895b66a0402b2914b6cb725e39b"
+    },
+    {
+      "path": "src/ui/App.tsx",
+      "oldSHA256": "d7b7b9f865a46e961e24106b8d792f072d3fd6f343d1f10fc5c14550290b8d27",
+      "finalSHA256": "9b36ac99d6e12a968719efdc665826dc201b108067657780eb41a78e0daa5631"
+    },
+    {
+      "path": "tests/v6/m3-phase-caption-layout.test.ts",
+      "oldSHA256": null,
+      "finalSHA256": "a8c720972918d669d4f93b1ead118db8a4b9c6f38fe0a2b165bea1b1a55c40ad"
+    },
+    {
+      "path": "tests/v6/m3-phase-wing-span.test.ts",
+      "oldSHA256": null,
+      "finalSHA256": "72e7da1b125b6022db673e3027a61a5e771365f05b4acfa4dd4c8bee2de9aaf9"
+    }
+  ],
+  "outputBundleTree": {
+    "algorithm": "SHA256(sorted relative file names, NUL, binary 32-byte hash per file)",
+    "oldSHA256": "a559d57b651da67c479f2186041cb620129fd8bffbcc63f1e5d0fe6888ad66c4",
+    "finalSHA256": "8738a4051b28619676deb8f276c8b1eefc5f5485f17115c84852c2407d3c0015",
+    "outputFileCount": 110,
+    "newOrChangedFiles": [
+      "build/app/game-DMON2zuq.js",
+      "build/index.html"
+    ],
+    "supersededFiles": [
+      "build/app/game-Dy7RMmLv.js"
+    ]
+  }
+}

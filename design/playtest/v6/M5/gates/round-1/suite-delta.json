@@ -1,0 +1,93 @@
+{
+  "scope": "npm test default; all v2–v6, identical configured discovery, original case name + file + duplicate ordinal. No skips added. Nonzero full-suite status remains visible.",
+  "baselineCommit": "c08c3642f9c70ffae8b731290b7f9570cd2603e3",
+  "command": "npm test -- --maxWorkers=1 --reporter=json",
+  "baselineExit": 1,
+  "candidateExit": 1,
+  "baseline": {
+    "total": 2573,
+    "passed": 1993,
+    "failed": 575,
+    "skipped": 5,
+    "files": 433,
+    "failedFiles": 176
+  },
+  "workingTree": {
+    "total": 2609,
+    "passed": 2021,
+    "failed": 583,
+    "skipped": 5,
+    "files": 440,
+    "failedFiles": 181
+  },
+  "previousPassingRegressions": [
+    {
+      "file": "tests/v2/ashen-q3-lastferry-receipt.test.ts",
+      "title": "mage：真实末班灯船的未交付、已交和护符战备首尾一致",
+      "instance": 1,
+      "newStatus": "failed"
+    },
+    {
+      "file": "tests/v2/ashen-tide-ferry-route.test.ts",
+      "title": "实际败给潮后后重跑：旧灯标不带入，不送首通，不改任务；新的房内难度与战利品照旧",
+      "instance": 1,
+      "newStatus": "failed"
+    },
+    {
+      "file": "tests/v2/ashen-tide-ferry-route.test.ts",
+      "title": "已交委托可正常重跑灯舟，永久故事不代替该轮灯，首通、印和交付都不重复",
+      "instance": 1,
+      "newStatus": "failed"
+    },
+    {
+      "file": "tests/v2/journey-input.test.ts",
+      "title": "标准新档的真实输入、结算与二次出征 swordsman 走四房首通、交任务、学两项新技能，并在第二本造成命中",
+      "instance": 1,
+      "newStatus": "failed"
+    },
+    {
+      "file": "tests/v2/journey-input.test.ts",
+      "title": "标准新档的真实输入、结算与二次出征 mage 走四房首通、交任务、学两项新技能，并在第二本造成命中",
+      "instance": 1,
+      "newStatus": "failed"
+    },
+    {
+      "file": "tests/v2/journey-input.test.ts",
+      "title": "标准新档的真实输入、结算与二次出征 同一法师新档经任务、后勤和真实动作走到全部十二本、六位首领及末章选择",
+      "instance": 1,
+      "newStatus": "failed"
+    },
+    {
+      "file": "tests/v3/midroom-tactics.test.ts",
+      "title": "mage clears both chambers on an earned standard campaign loadout",
+      "instance": 1,
+      "newStatus": "failed"
+    },
+    {
+      "file": "tests/v3/midroom-tactics.test.ts",
+      "title": "a saved ongoing chart never drops the player into a wave on its first restored frame",
+      "instance": 1,
+      "newStatus": "failed"
+    },
+    {
+      "file": "tests/v5/frost-clasp.test.ts",
+      "title": "the prologue skate wraps the struck soldier, stays readable on low effects and releases the shell on the return hit",
+      "instance": 1,
+      "newStatus": "missing"
+    }
+  ],
+  "newlyIntroducedFailingCases": [],
+  "removedCases": [
+    {
+      "file": "tests/v5/frost-clasp.test.ts",
+      "title": "the prologue skate wraps the struck soldier, stays readable on low effects and releases the shell on the return hit",
+      "instance": 1
+    }
+  ],
+  "newlySkipped": [],
+  "fixedTests": [],
+  "remainingFailedCasesByVersion": {
+    "v2": 581,
+    "v3": 2
+  }
+}

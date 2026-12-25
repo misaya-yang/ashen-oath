@@ -1,0 +1,42 @@
+.manual .manual-list .filter-tabs{gap:0 13px}
+.manual .manual-list nav [data-awakenings]{color:#f1c67d}
+.manual .manual-list nav [data-awakenings]::before{content:"✦";font-size:.8em;margin-right:.28em}
+.awakening-binding{display:flex;gap:9px;align-items:center;padding:8px 5px 18px;font:14px/1.25 system-ui;color:#d4bc90}
+.awakening-binding b{margin-left:auto;color:#ffebbe;font:16px/1.35 Ashen,serif}
+.manual .manual-list .awakening-page button{
+ width:100%;display:grid;grid-template-columns:84px 1fr;gap:13px;align-items:center;position:relative;
+ padding:24px 12px 25px 5px;text-align:left;color:#dfceb2;border:0;background:transparent;
+ border-top:1px solid #d2aa6247;border-radius:0;box-shadow:none
+}
+.manual .manual-list .awakening-page button:is(:hover,:focus-visible,[aria-pressed=true]){
+ color:#fff2c8;background:linear-gradient(102deg,#af732441,transparent 95%)
+}
+.manual .manual-list .awakening-page button[aria-pressed=true]{border-image:linear-gradient(90deg,#b27c30,#fcdf9b,#926f3b1c) 1}
+.manual .manual-list .awakening-page small{color:#e3b575;font:14px/1.2 system-ui}
+.manual .manual-list .awakening-page button b{display:block;margin:7px 0;font-size:22px}
+.oath-spell,.awakening-page p{color:#d3c8b5;font:14px/1.65 system-ui}
+.awakening-page p{font-size:13px;color:#b5a793;border-top:1px solid #d2aa6247;padding-top:15px;margin:0}
+.oath-emblem{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1}
+.manual .manual-list .oath-emblem .skill-icon{width:80%;height:auto;box-shadow:0 0 20px #efaa414a}
+.oath-emblem::before,.oath-emblem::after{content:"";position:absolute;inset:3%;border-radius:50%;border:1px solid #c09b58;border-top-color:#ffe6a6;border-right-color:#906f3d4d;transform:rotate(-33deg)}
+[data-tier="2"] .oath-emblem::after{inset:15%;border-radius:0;border:1px solid #ffd783;transform:rotate(45deg);z-index:-1}
+[data-tier="2"] .oath-emblem{isolation:isolate}
+.native-skillbook .manual .manual-list .awakening-page button{grid-template-columns:51px 1fr;padding:10px 5px;gap:9px}
+.native-skillbook .manual .manual-list .awakening-page button b{font-size:17px;margin:4px 0}
+.native-skillbook .manual .awakening-binding{padding-block:3px 9px;gap:6px}
+.native-skillbook .manual .awakening-binding b{font-size:14px}
+.native-skillbook .manual .awakening-page :is(p,small),.native-skillbook .manual .oath-spell{font-size:12px;line-height:1.42}
+.native-skillbook .manual .awakening-page p{padding-top:8px}
+@media(max-width:600px){
+ .native-skillbook .manual .manual-list .filter-tabs{justify-content:space-between;gap:0 4px}
+ .native-skillbook .manual .manual-list .filter-tabs button{font-size:13px;min-width:auto}
+ .native-skillbook .manual .manual-list .filter-tabs [data-awakenings]::before{content:none}
+ .native-skillbook .manual .oath-spell{display:none}
+}
+.manual .manual-focus [data-awake] .equip-keys>div{display:flex}
+.manual .manual-focus [data-awake] :is(.discipline-slots,.equip-keys) button{
+ width:100%;min-height:44px;display:flex;gap:14px;font:17px Ashen,serif;
+ justify-content:center;align-items:center;background:linear-gradient(95deg,#8e581a2a,#a9681c49,#8e581a2a);border-block:1px solid #ac7c38
+}
+.manual .manual-focus [data-awake] .equip-keys button small{font:inherit}
+.manual .manual-focus [data-awake] :is(.discipline-slots,.equip-keys) button:not(:disabled):hover{background:#915c285c}

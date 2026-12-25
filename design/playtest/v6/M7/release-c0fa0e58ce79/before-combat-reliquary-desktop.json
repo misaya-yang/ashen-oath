@@ -1,0 +1,1258 @@
+{
+ "variant": "before",
+ "mode": "combat",
+ "id": "reliquary",
+ "viewport": "desktop",
+ "fixture": "earned/reliquary.json",
+ "set": "reliquary",
+ "count": 4,
+ "slug": "before-combat-reliquary-desktop",
+ "raw": "77c6b7af6b7253ad9920ad39884eb1ec0ba9629b4cb5f783af5a5cc57bf9ed0e",
+ "origin": "http://127.0.0.1:8100",
+ "expected": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+ "served": "54bd3375dbe87a1743a6495ae658f6dbd5a78efa68c01f5b082898f663632b53",
+ "checks": [],
+ "errors": [],
+ "external": [],
+ "net": [],
+ "images": [
+  {
+   "label": "matched-old-opportunity",
+   "file": "before-combat-reliquary-desktop--matched-old-opportunity.jpg",
+   "sha": "8dfb5eb72de1bc9eb1435f801f3127ce4ed0fc36c830580bfe61ba983c7a94fd",
+   "frameOrElement": {
+    "f": 318,
+    "t": 4.316666666666657,
+    "p": {
+     "x": 1012.1528152485855,
+     "y": 385.9690808177465,
+     "z": 0,
+     "hp": 738,
+     "maxHp": 823,
+     "st": 156.85000000000065,
+     "maxSt": 175,
+     "mp": 0,
+     "cd": {
+      "aux_heel_quake": 0.7060000000000162,
+      "breath": 0,
+      "sky_break": 0,
+      "cinder_slash": 0,
+      "ashen_step": 1.7349999999999965,
+      "reed_wave": 1.440933333333329,
+      "swordsman_free": 2.1927333333333294
+     },
+     "pose": "attack",
+     "act": "ground_5"
+    },
+    "fields": [],
+    "shots": [],
+    "combo": 19,
+    "sets": {
+     "reliquary": 4
+    },
+    "settings": {
+     "effects": true,
+     "reducedFlash": true
+    },
+    "stage": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "canvas": [
+     0,
+     0,
+     1280,
+     720
+    ],
+    "alive": [
+     [
+      "lift/mob3",
+      303,
+      650.6725853606964,
+      492.02586059487345
+     ],
+     [
+      "lift/mob4",
+      303,
+      711.5794464480941,
+      451.0360631865688
+     ],
+     [
+      "lift/reserve1-1",
+      165,
+      1110.2268093247665,
+      405.5251252555073
+     ],
+     [
+      "lift/reserve1-100",
+      128,
+      390.73333333333403,
+      452
+     ],
+     [
+      "lift/reserve1-101",
+      128,
+      480.73333333333403,
+      390
+     ]
+    ],
+    "hud": [
+     "SSS\n19 连击\n总伤 2,482"
+    ]
+   },
+   "projection": null
+  }
+ ],
+ "entry": {
+  "f": 0,
+  "t": 0,
+  "p": {
+   "x": 176,
+   "y": 445,
+   "z": 0,
+   "hp": 823,
+   "maxHp": 823,
+   "st": 175,
+   "maxSt": 175,
+   "mp": 0,
+   "cd": {},
+   "pose": "idle"
+  },
+  "fields": [],
+  "shots": [],
+  "combo": 0,
+  "sets": {
+   "reliquary": 4
+  },
+  "settings": {
+   "effects": true,
+   "reducedFlash": true
+  },
+  "stage": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "canvas": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "alive": [
+   [
+    "lift/mob0",
+    435,
+    525,
+    468
+   ],
+   [
+    "lift/mob1",
+    358,
+    805,
+    383
+   ],
+   [
+    "lift/mob2",
+    303,
+    958,
+    443
+   ],
+   [
+    "lift/reserve0-100",
+    128,
+    431,
+    501
+   ],
+   [
+    "lift/reserve0-101",
+    128,
+    466,
+    412
+   ],
+   [
+    "lift/reserve0-102",
+    128,
+    599,
+    383
+   ],
+   [
+    "lift/reserve0-103",
+    128,
+    646,
+    451
+   ],
+   [
+    "lift/reserve0-104",
+    128,
+    735,
+    513
+   ]
+  ],
+  "hud": []
+ },
+ "renderer": {
+  "phaser": "4.2.1",
+  "type": 2,
+  "webgl": true,
+  "maxTextureSize": 8192,
+  "maxTextures": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "plan": {
+  "off": 0,
+  "expectedReceipt": 286,
+  "frames": 347,
+  "set": "reliquary",
+  "cardinality": 4,
+  "keysSHA": "efba4c0d815a3de2bbec74175f2230668106eb4834837aa34b10d33e8f2ed673"
+ },
+ "battle": {
+  "receipt": null,
+  "fieldFirst": null,
+  "paid": null,
+  "paymentCount": 0,
+  "result": null,
+  "trace": [
+   {
+    "f": 0,
+    "t": 0,
+    "hp": 823,
+    "st": 175,
+    "mp": 0,
+    "xy": [
+     176,
+     445,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 12,
+    "t": 0.19999999999999998,
+    "hp": 823,
+    "st": 139.5,
+    "mp": 0,
+    "xy": [
+     201.20241973957764,
+     452.375880991998,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 24,
+    "t": 0.3,
+    "hp": 823,
+    "st": 133.5,
+    "mp": 0,
+    "xy": [
+     207.87468050536526,
+     456.5248140499967,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 36,
+    "t": 0.4666666666666666,
+    "hp": 823,
+    "st": 143.5,
+    "mp": 0,
+    "xy": [
+     243.16503409007495,
+     451.9148884299978,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 48,
+    "t": 0.5833333333333335,
+    "hp": 823,
+    "st": 143.5,
+    "mp": 0,
+    "xy": [
+     279.7215384126552,
+     463.6492086997865,
+     33.04166666666666
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 60,
+    "t": 0.7833333333333341,
+    "hp": 823,
+    "st": 116.50000000000003,
+    "mp": 0,
+    "xy": [
+     324.97470090008596,
+     463.6492086997865,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 72,
+    "t": 0.9500000000000013,
+    "hp": 823,
+    "st": 88.00000000000003,
+    "mp": 0,
+    "xy": [
+     433.4555516037762,
+     467.84537510594237,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 84,
+    "t": 1.0333333333333345,
+    "hp": 823,
+    "st": 98.00000000000003,
+    "mp": 0,
+    "xy": [
+     445.5567596910304,
+     467.84537510594237,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 96,
+    "t": 1.0583333333333345,
+    "hp": 823,
+    "st": 108.00000000000003,
+    "mp": 0,
+    "xy": [
+     450.0492632786122,
+     467.84537510594237,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 108,
+    "t": 1.1333333333333342,
+    "hp": 823,
+    "st": 108.00000000000003,
+    "mp": 0,
+    "xy": [
+     456.8523772262432,
+     464.1574346099433,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 120,
+    "t": 1.3166666666666669,
+    "hp": 823,
+    "st": 75.40000000000003,
+    "mp": 0,
+    "xy": [
+     490.62860222366066,
+     459.08651642794456,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 132,
+    "t": 1.4999999999999996,
+    "hp": 823,
+    "st": 83.65000000000003,
+    "mp": 0,
+    "xy": [
+     509.62159200610677,
+     459.08651642794456,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 144,
+    "t": 1.6999999999999988,
+    "hp": 823,
+    "st": 86.35000000000005,
+    "mp": 0,
+    "xy": [
+     509.62159200610677,
+     459.08651642794456,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 156,
+    "t": 1.8999999999999981,
+    "hp": 823,
+    "st": 97.15000000000012,
+    "mp": 0,
+    "xy": [
+     509.62159200610677,
+     459.08651642794456,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 168,
+    "t": 2.033333333333331,
+    "hp": 738,
+    "st": 104.35000000000016,
+    "mp": 0,
+    "xy": [
+     509.62159200610677,
+     459.08651642794456,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 180,
+    "t": 2.2166666666666637,
+    "hp": 738,
+    "st": 114.25000000000023,
+    "mp": 0,
+    "xy": [
+     532.7007965384578,
+     459.08651642794456,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 192,
+    "t": 2.416666666666663,
+    "hp": 738,
+    "st": 125.0500000000003,
+    "mp": 0,
+    "xy": [
+     538.2243074994352,
+     459.08651642794456,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 204,
+    "t": 2.6166666666666623,
+    "hp": 738,
+    "st": 119.15000000000035,
+    "mp": 0,
+    "xy": [
+     554.9791255357868,
+     481.7707535483633,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 216,
+    "t": 2.7833333333333283,
+    "hp": 738,
+    "st": 93.65000000000035,
+    "mp": 0,
+    "xy": [
+     626.8567734348372,
+     482.4748508363633,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 228,
+    "t": 2.9499999999999944,
+    "hp": 738,
+    "st": 156.15000000000035,
+    "mp": 0,
+    "xy": [
+     824.7825010004276,
+     474.36138174516566,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 240,
+    "t": 3.1499999999999937,
+    "hp": 738,
+    "st": 99.15000000000035,
+    "mp": 0,
+    "xy": [
+     845.0390142871128,
+     463.2053617447689,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 252,
+    "t": 3.349999999999993,
+    "hp": 738,
+    "st": 99.15000000000035,
+    "mp": 0,
+    "xy": [
+     862.713843181584,
+     456.10607628997093,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 264,
+    "t": 3.5499999999999923,
+    "hp": 738,
+    "st": 105.45000000000039,
+    "mp": 0,
+    "xy": [
+     889.4401594515728,
+     457.12025992637064,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 276,
+    "t": 3.6999999999999917,
+    "hp": 738,
+    "st": 113.55000000000044,
+    "mp": 0,
+    "xy": [
+     909.8250933650953,
+     451.80914035680377,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 288,
+    "t": 3.866666666666658,
+    "hp": 738,
+    "st": 122.5500000000005,
+    "mp": 0,
+    "xy": [
+     954.491559325786,
+     429.99092896903704,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 300,
+    "t": 4.016666666666658,
+    "hp": 738,
+    "st": 130.65000000000055,
+    "mp": 0,
+    "xy": [
+     969.5901533917347,
+     409.42710260523836,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   },
+   {
+    "f": 312,
+    "t": 4.216666666666657,
+    "hp": 738,
+    "st": 141.4500000000006,
+    "mp": 0,
+    "xy": [
+     995.5095209085038,
+     401.10012116953556,
+     0
+    ],
+    "live": null,
+    "bolt": null
+   }
+  ],
+  "rawEvents": [
+   {
+    "id": 10,
+    "type": "hit",
+    "t": 0.2833333333333333,
+    "to": "lift/reserve0-100",
+    "from": "player",
+    "move": "aux_heel_quake",
+    "element": "sword",
+    "amount": 128,
+    "data": {
+     "secondary": false,
+     "targetVisual": "melee",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": true,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 399.3451864288819,
+    "y": 477.8919860930844,
+    "z": 44
+   },
+   {
+    "id": 18,
+    "type": "hit",
+    "t": 0.4666666666666666,
+    "to": "lift/reserve0-101",
+    "from": "player",
+    "move": "sky_break",
+    "element": "sword",
+    "amount": 128,
+    "data": {
+     "secondary": false,
+     "targetVisual": "melee",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "launched": true
+    },
+    "x": 395.0545979915954,
+    "y": 428.456926494498,
+    "z": 51.480000000000004
+   },
+   {
+    "id": 22,
+    "type": "hit",
+    "t": 0.49999999999999994,
+    "to": "lift/mob0",
+    "from": "player",
+    "move": "sky_break",
+    "element": "sword",
+    "amount": 251,
+    "data": {
+     "secondary": false,
+     "targetVisual": "melee",
+     "opening": false,
+     "blocked": false,
+     "impact": "launch",
+     "feel": "launch",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "launched": true
+    },
+    "x": 468.1481675675637,
+    "y": 467.84537510594237,
+    "z": 51.480000000000004
+   },
+   {
+    "id": 37,
+    "type": "hit",
+    "t": 0.8833333333333344,
+    "to": "lift/reserve0-102",
+    "from": "player",
+    "move": "ashen_step",
+    "element": "sword",
+    "amount": 97,
+    "data": {
+     "secondary": false,
+     "targetVisual": "melee",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 471.6066700350034,
+    "y": 467.84537510594237,
+    "z": 58.4317844487334
+   },
+   {
+    "id": 43,
+    "type": "hit",
+    "t": 0.8833333333333344,
+    "to": "lift/reserve0-102",
+    "from": "player",
+    "move": "cinder_slash",
+    "element": "sword",
+    "amount": 31,
+    "data": {
+     "secondary": false,
+     "targetVisual": "melee",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 493.6066700350034,
+    "y": 423.45217442172856,
+    "z": 42
+   },
+   {
+    "id": 46,
+    "type": "hit",
+    "t": 0.8833333333333344,
+    "to": "lift/reserve0-103",
+    "from": "player",
+    "move": "cinder_slash",
+    "element": "sword",
+    "amount": 128,
+    "data": {
+     "secondary": false,
+     "targetVisual": "melee",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "flesh",
+     "counterHit": true,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 535.4450506589247,
+    "y": 490.93071915051496,
+    "z": 42
+   },
+   {
+    "id": 55,
+    "type": "hit",
+    "t": 1.0333333333333345,
+    "to": "lift/mob0",
+    "from": "player",
+    "move": "reed_wave",
+    "element": "sword",
+    "amount": 184,
+    "data": {
+     "secondary": false,
+     "targetVisual": "melee",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 539.0616979626353,
+    "y": 467.84537510594237,
+    "z": 98.8448148148148
+   },
+   {
+    "id": 60,
+    "type": "hit",
+    "t": 1.0458333333333345,
+    "to": "lift/reserve0-104",
+    "from": "player",
+    "move": "reed_wave",
+    "element": "sword",
+    "amount": 128,
+    "data": {
+     "secondary": false,
+     "targetVisual": "melee",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": true,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 558.9527283278095,
+    "y": 467.84537510594237,
+    "z": 88.93079752233734
+   },
+   {
+    "id": 71,
+    "type": "hit",
+    "t": 1.3166666666666669,
+    "to": "lift/mob1",
+    "from": "player",
+    "move": "reed_wave",
+    "element": "sword",
+    "amount": 320,
+    "data": {
+     "secondary": false,
+     "targetVisual": "ranged",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "flesh",
+     "counterHit": true,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 738.8414978591295,
+    "y": 467.84537510594237,
+    "z": 50
+   },
+   {
+    "id": 78,
+    "type": "hit",
+    "t": 1.4333333333333331,
+    "to": "lift/mob2",
+    "from": "player",
+    "move": "reed_wave",
+    "element": "sword",
+    "amount": 268,
+    "data": {
+     "secondary": false,
+     "targetVisual": "actor:ram-march",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 820.0224661751628,
+    "y": 467.84537510594237,
+    "z": 50
+   },
+   {
+    "id": 100,
+    "type": "hit",
+    "t": 2.7833333333333283,
+    "to": "lift/mob1",
+    "from": "player",
+    "move": "cinder_slash",
+    "element": "sword",
+    "amount": 38,
+    "data": {
+     "secondary": false,
+     "targetVisual": "ranged",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "flesh",
+     "counterHit": true,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 826.8325031661624,
+    "y": 467.00722758863316,
+    "z": 42
+   },
+   {
+    "id": 104,
+    "type": "hit",
+    "t": 2.883333333333328,
+    "to": "lift/mob2",
+    "from": "player",
+    "move": "ashen_step",
+    "element": "sword",
+    "amount": 35,
+    "data": {
+     "secondary": false,
+     "targetVisual": "actor:ram-march",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 850.8087095007529,
+    "y": 477.09982664843943,
+    "z": 57.67888888888888
+   },
+   {
+    "id": 136,
+    "type": "hit",
+    "t": 3.566666666666659,
+    "to": "lift/mob5",
+    "from": "player",
+    "move": "swordsman_free",
+    "element": "sword",
+    "amount": 88,
+    "data": {
+     "secondary": false,
+     "targetVisual": "ranged",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 1021.9197910467936,
+    "y": 381.33428875062526,
+    "z": 48.84255160548618
+   },
+   {
+    "id": 141,
+    "type": "hit",
+    "t": 3.649999999999992,
+    "to": "lift/mob5",
+    "from": "player",
+    "move": "swordsman_free",
+    "element": "sword",
+    "amount": 69,
+    "data": {
+     "secondary": false,
+     "targetVisual": "ranged",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 1005.5432648022509,
+    "y": 381.9933657809729,
+    "z": 49.28857185837069
+   },
+   {
+    "id": 148,
+    "type": "hit",
+    "t": 3.766666666666658,
+    "to": "lift/reserve1-1",
+    "from": "player",
+    "move": "swordsman_free",
+    "element": "sword",
+    "amount": 53,
+    "data": {
+     "secondary": false,
+     "targetVisual": "enemy:caster",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "spirit",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 1082,
+    "y": 410.54205720348165,
+    "z": 58.8801101697573
+   },
+   {
+    "id": 151,
+    "type": "hit",
+    "t": 3.866666666666658,
+    "to": "lift/mob5",
+    "from": "player",
+    "move": "ground_3",
+    "element": "sword",
+    "amount": 195,
+    "data": {
+     "secondary": false,
+     "targetVisual": "ranged",
+     "opening": false,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "normalStage": 3
+    },
+    "x": 1009.1896515732259,
+    "y": 430.11263100540504,
+    "z": 68.9753086419753
+   },
+   {
+    "id": 155,
+    "type": "hit",
+    "t": 3.8833333333333244,
+    "to": "lift/reserve1-1",
+    "from": "player",
+    "move": "swordsman_free",
+    "element": "sword",
+    "amount": 41,
+    "data": {
+     "secondary": false,
+     "targetVisual": "enemy:caster",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light",
+     "material": "spirit",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false
+    },
+    "x": 1118.85063119341,
+    "y": 404.451271060241,
+    "z": 51.28859566785486
+   },
+   {
+    "id": 167,
+    "type": "hit",
+    "t": 4.316666666666657,
+    "to": "lift/mob5",
+    "from": "player",
+    "move": "ground_5",
+    "element": "sword",
+    "amount": 6,
+    "data": {
+     "secondary": false,
+     "targetVisual": "ranged",
+     "opening": false,
+     "blocked": false,
+     "impact": "tap",
+     "feel": "light_mid",
+     "material": "flesh",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "normalStage": 5
+    },
+    "x": 1054.6178931539603,
+    "y": 386.37475427230635,
+    "z": 69.4320987654321
+   },
+   {
+    "id": 170,
+    "type": "hit",
+    "t": 4.316666666666657,
+    "to": "lift/reserve1-1",
+    "from": "player",
+    "move": "ground_5",
+    "element": "sword",
+    "amount": 294,
+    "data": {
+     "secondary": false,
+     "targetVisual": "enemy:caster",
+     "opening": true,
+     "blocked": false,
+     "impact": "break",
+     "feel": "break",
+     "material": "spirit",
+     "counterHit": false,
+     "backAttack": false,
+     "crit": false,
+     "otg": false,
+     "shatter": false,
+     "shock": false,
+     "executionFinale": false,
+     "normalStage": 5
+    },
+    "x": 1088.2268093247665,
+    "y": 386.37475427230635,
+    "z": 35.07631779083019
+   },
+   {
+    "id": 172,
+    "type": "message",
+    "t": 4.316666666666657,
+    "to": "lift/reserve1-1",
+    "kind": "poise-break",
+    "x": 1088.2268093247665,
+    "y": 386.37475427230635,
+    "z": 35.07631779083019,
+    "name": "架势崩解"
+   }
+  ],
+  "unexpectedFrameAdvances": [],
+  "final": {
+   "f": 317,
+   "t": 4.29999999999999,
+   "p": {
+    "x": 1010.4193478154891,
+    "y": 386.47617263594634,
+    "z": 0,
+    "hp": 738,
+    "maxHp": 823,
+    "st": 145.95000000000064,
+    "maxSt": 175,
+    "mp": 0,
+    "cd": {
+     "aux_heel_quake": 1.275666666666683,
+     "breath": 0,
+     "sky_break": 0,
+     "cinder_slash": 0.5080666666666591,
+     "ashen_step": 2.3046666666666633,
+     "reed_wave": 2.0105999999999957,
+     "swordsman_free": 2.762399999999996
+    },
+    "pose": "attack",
+    "act": "ground_5"
+   },
+   "fields": [],
+   "shots": [],
+   "combo": 17,
+   "sets": {
+    "reliquary": 4
+   },
+   "settings": {
+    "effects": true,
+    "reducedFlash": true
+   },
+   "stage": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "canvas": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "alive": [
+    [
+     "lift/mob3",
+     303,
+     648.1735272622172,
+     493.15983397394797
+    ],
+    [
+     "lift/mob4",
+     303,
+     711.579446448094,
+     451.0360631865688
+    ],
+    [
+     "lift/mob5",
+     6,
+     1040.3297009834491,
+     389.0116317269456
+    ],
+    [
+     "lift/reserve1-1",
+     459,
+     1110.2268093247665,
+     405.5251252555073
+    ],
+    [
+     "lift/reserve1-100",
+     128,
+     391.5000000000007,
+     452
+    ],
+    [
+     "lift/reserve1-101",
+     128,
+     481.5000000000007,
+     390
+    ]
+   ],
+   "hud": [
+    "SSS\n17 连击\n总伤 2,182"
+   ]
+  }
+ }
+}

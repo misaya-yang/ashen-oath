@@ -1,0 +1,321 @@
+{
+  "notes": "Timestamps and raw hash identify original screenshots; sheets scale the entire original, no inpainting, no replacement, no gamma changes except explicitly labeled gray checks. A missing pair is never rendered.",
+  "contactSheets": {
+    "01-crowd-and-actors.jpg": [
+      {
+        "original": "before-vault-crowd.png",
+        "sha256": "d0976d3afe9d0f16a5c32c70b89cc607bc73409ec3307a6feb79ed3de0f9bfa8",
+        "time": 0.44999999999999996,
+        "alive": 10,
+        "captureRationale": "Ten simultaneous living enemies in the live camera"
+      },
+      {
+        "original": "after-vault-crowd.png",
+        "sha256": "b55e6d34b17e48860752c9c8723df642dfda6a86bd16a2e4ec62774e591afb47",
+        "time": 0.4333333333333333,
+        "alive": 10,
+        "captureRationale": "Ten simultaneous living enemies in the live camera"
+      },
+      {
+        "original": "before-vault-before-impact.png",
+        "sha256": "66c505c18dd644a895fea854ef0d4b99f59cd5a29e116a6e5a3a42030510879a",
+        "time": 0.5833333333333335,
+        "alive": 10,
+        "captureRationale": "Hero normal windup before first contact"
+      },
+      {
+        "original": "after-vault-before-impact.png",
+        "sha256": "2fb40781cc950aa22ad63679e61e17cb9ee174b9ed990e96f24f4d8b1ff1571d",
+        "time": 0.5666666666666668,
+        "alive": 10,
+        "captureRationale": "Hero normal windup before first contact"
+      },
+      {
+        "original": "before-vault-impact.png",
+        "sha256": "b527661b5c7040718cbdacadaa173f3321b0a8e56552f18ba5f8a916bb3eda2d",
+        "time": 0.6166666666666669,
+        "alive": 10,
+        "captureRationale": "First frame sampled within 250ms of hero hit"
+      },
+      {
+        "original": "after-vault-impact.png",
+        "sha256": "a2da307195c294099be7b9475c5f43a0cca86ed546d78fa22205238d1a5338a5",
+        "time": 0.6000000000000002,
+        "alive": 10,
+        "captureRationale": "First frame sampled within 250ms of hero hit"
+      },
+      {
+        "original": "before-vault-multiple.png",
+        "sha256": "ab2ec1426226ed7e3192624384f37cebb88c8059e29488fa17a79405c516e138",
+        "time": 1.866666666666665,
+        "alive": 9,
+        "captureRationale": "Multiple hero contacts in a 250ms window"
+      },
+      {
+        "original": "after-vault-multiple.png",
+        "sha256": "12ca124e9a620051fcd01a93a54abd1281eb2ca6f3bbffe8d9b86c7ab93675c5",
+        "time": 1.866666666666665,
+        "alive": 9,
+        "captureRationale": "Multiple hero contacts in a 250ms window"
+      },
+      {
+        "original": "before-vault-airborne.png",
+        "sha256": "b4fe155482f4ba7f405bb0db5d93bca77ac67166a70bc906e863626f5e7b1e32",
+        "time": 0.8666666666666677,
+        "alive": 10,
+        "captureRationale": "Left-facing hero with positive height"
+      },
+      {
+        "original": "after-vault-airborne.png",
+        "sha256": "e8a8fa9175b92e4eddae2c5600453252b0a98e1fe7b53ad075a9dc091391c9aa",
+        "time": 0.850000000000001,
+        "alive": 10,
+        "captureRationale": "Left-facing hero with positive height"
+      }
+    ],
+    "02-marshal-read.jpg": [
+      {
+        "original": "before-marshal-tell-early.png",
+        "sha256": "4031456496ce2ffe0a8ef833a52e42fd5be490d2fcbc0617c48134192bb5dfa8",
+        "time": 0.3333333333333333,
+        "alive": 3,
+        "captureRationale": "Same pre-hit hostile geometry: frontier_night07-edict ID 2"
+      },
+      {
+        "original": "after-marshal-tell-early.png",
+        "sha256": "0160a91672e3a8ec4343ade6af1bb049e82313d1d2ba0d2497b3d6cb6ee85cc6",
+        "time": 0.3333333333333333,
+        "alive": 3,
+        "captureRationale": "Same pre-hit hostile geometry: frontier_night07-edict ID 2"
+      },
+      {
+        "original": "before-marshal-tell-mid.png",
+        "sha256": "43828c4463510ba12a825a5062a1343559f5da17c99b464c28e53f2b953dfc8c",
+        "time": 0.6500000000000004,
+        "alive": 3,
+        "captureRationale": "Same pre-hit hostile geometry ID 2"
+      },
+      {
+        "original": "after-marshal-tell-mid.png",
+        "sha256": "f83209d7d1a3d5b4430677d1a0cfd6ed090786b093a01a4a730299d39133d24f",
+        "time": 0.6500000000000004,
+        "alive": 3,
+        "captureRationale": "Same pre-hit hostile geometry ID 2"
+      },
+      {
+        "original": "before-marshal-tell-late.png",
+        "sha256": "21aa33f53aaef2ead381ebc38244744df3193e8a21853f572e9087f43c3d27f2",
+        "time": 0.9500000000000013,
+        "alive": 3,
+        "captureRationale": "Same pre-hit hostile geometry ID 2"
+      },
+      {
+        "original": "after-marshal-tell-late.png",
+        "sha256": "098bbe8ecd2599d5ffe021b875cfae3736bf56161fe0740b33f8027b2ebcacc5",
+        "time": 0.9500000000000013,
+        "alive": 3,
+        "captureRationale": "Same pre-hit hostile geometry ID 2"
+      },
+      {
+        "original": "before-marshal-overlap.png",
+        "sha256": "22bcfffcd4f34c3906b604228f0c84db53c0b84def659887814d3183a3b84d62",
+        "time": 1.6833333333333322,
+        "alive": 3,
+        "captureRationale": "Enemy tell with recent actual player hit"
+      },
+      {
+        "original": "after-marshal-overlap.png",
+        "sha256": "f545d1c706c15fccc8dfde772d78b90c879919f18713f7663edff70b19d934c5",
+        "time": 1.6833333333333322,
+        "alive": 3,
+        "captureRationale": "Enemy tell with recent actual player hit"
+      },
+      {
+        "original": "before-marshal-other-shape.png",
+        "sha256": "17db0428e3772c599d08ae1e9162a6e4354ee6f26f16e8138bc192971c9b3126",
+        "time": 0.44999999999999996,
+        "alive": 3,
+        "captureRationale": "Contrasting spatial telegraph of different action and shape"
+      },
+      {
+        "original": "after-marshal-other-shape.png",
+        "sha256": "61f4d999f643f0840aae1aa875eba0f5377724d99e98a7a4c27ebfd2673c95bd",
+        "time": 0.44999999999999996,
+        "alive": 3,
+        "captureRationale": "Contrasting spatial telegraph of different action and shape"
+      }
+    ],
+    "03-parryable-duo.jpg": [
+      {
+        "original": "before-guard-tell-early.png",
+        "sha256": "7feb8a8483c0e5db698f5793d978de21dde821c29eb3de28820a30daa2daf5bb",
+        "time": 1.8499999999999983,
+        "alive": 2,
+        "captureRationale": "Same pre-hit hostile geometry: bellsentinel-1 ID 1"
+      },
+      {
+        "original": "after-guard-tell-early.png",
+        "sha256": "d20a043093e58ec663abcc2d192dc04ee20295c39f4d2f17c694681ae491b02c",
+        "time": 1.8499999999999983,
+        "alive": 2,
+        "captureRationale": "Same pre-hit hostile geometry: bellsentinel-1 ID 1"
+      },
+      {
+        "original": "before-guard-tell-mid.png",
+        "sha256": "e47ff1f17b2141710ee5342ec9966cec2fc403c5d9a38f6e810b2184c8991df1",
+        "time": 2.249999999999997,
+        "alive": 2,
+        "captureRationale": "Same pre-hit hostile geometry ID 1"
+      },
+      {
+        "original": "after-guard-tell-mid.png",
+        "sha256": "b520f01548a89b54d072edc9008db6192e4fdf27c45d35d509ee711867eb876d",
+        "time": 2.249999999999997,
+        "alive": 2,
+        "captureRationale": "Same pre-hit hostile geometry ID 1"
+      },
+      {
+        "original": "before-guard-tell-late.png",
+        "sha256": "ce248e5f1e9b4b7c21e07dafd1a24faf5b36e6a385f25f1e57e2662e25035062",
+        "time": 2.5666666666666624,
+        "alive": 2,
+        "captureRationale": "Same pre-hit hostile geometry ID 1"
+      },
+      {
+        "original": "after-guard-tell-late.png",
+        "sha256": "cd0f33f11d1e253bb47c8e75acc2615158dbad09ca249e309ca119b547885f36",
+        "time": 2.5666666666666624,
+        "alive": 2,
+        "captureRationale": "Same pre-hit hostile geometry ID 1"
+      },
+      {
+        "original": "before-guard-second-guard.png",
+        "sha256": "ced2c9c0e6127fa9196b307a393cd98f065636da03525ada47b7b9068ce92d22",
+        "time": 2.9499999999999944,
+        "alive": 2,
+        "captureRationale": "Second sentinel swing 18–90ms before contact; compare footprint against real player feet and actual parry"
+      },
+      {
+        "original": "after-guard-second-guard.png",
+        "sha256": "474ac94cdcf1a80d2c368dae9d90ebbfa70888cf9977244c962d4445a5586ba9",
+        "time": 2.9499999999999944,
+        "alive": 2,
+        "captureRationale": "Second sentinel swing 18–90ms before contact; compare footprint against real player feet and actual parry"
+      },
+      {
+        "original": "before-guard-actual-parry.png",
+        "sha256": "8e244bd1c5a3eee37cbaf4eea604dcced3cef5d1cdeceb13b3cb90635a35c201",
+        "time": 3.049999999999994,
+        "alive": 2,
+        "captureRationale": "Authoritative encounter event; does not guarantee the response in other captures"
+      },
+      {
+        "original": "after-guard-actual-parry.png",
+        "sha256": "42ad376db88ed275c0ee0ba614b501efe9357af4e32d7b089979f69a42dffce5",
+        "time": 3.049999999999994,
+        "alive": 2,
+        "captureRationale": "Authoritative encounter event; does not guarantee the response in other captures"
+      },
+      {
+        "original": "before-guard-riposte.png",
+        "sha256": "e8c3f456a48eb75dc4a02f1324c272e255c1c496b07daecafd564f081628ec81",
+        "time": 3.1316666666666593,
+        "alive": 2,
+        "captureRationale": "Actual mage riposte hit and victim pose"
+      },
+      {
+        "original": "after-guard-riposte.png",
+        "sha256": "07f8b4609ab0c590b78aa6d2e29027780f43c0195236f2c9f9055d6371f970d5",
+        "time": 3.1316666666666593,
+        "alive": 2,
+        "captureRationale": "Actual mage riposte hit and victim pose"
+      }
+    ],
+    "04-portrait-dark.jpg": [
+      {
+        "original": "before-portrait-tell-early.png",
+        "sha256": "fcf43113dfe0b06ccd79e94c26219ff0f5f445d99ca921db35d513e88365e969",
+        "time": 0.3333333333333333,
+        "alive": 3,
+        "captureRationale": "Same pre-hit hostile geometry: frontier_night07-edict ID 2"
+      },
+      {
+        "original": "after-portrait-tell-early.png",
+        "sha256": "003990baa3a642900823293a22634d94eb680b6be379f4c03efbd6bd2c8c35ce",
+        "time": 0.31666666666666665,
+        "alive": 3,
+        "captureRationale": "Same pre-hit hostile geometry: frontier_night07-edict ID 2"
+      },
+      {
+        "original": "before-portrait-tell-late.png",
+        "sha256": "44d7d1ac64ff12b078764403d7cc2d28081b098ae5ef4dd159f40494afbe5954",
+        "time": 0.9500000000000013,
+        "alive": 3,
+        "captureRationale": "Same pre-hit hostile geometry ID 2"
+      },
+      {
+        "original": "after-portrait-tell-late.png",
+        "sha256": "908ba3caeb220ead826f3037c2ab6b6dee38ba25dd3927b2bdc72b58c03ef500",
+        "time": 0.9500000000000013,
+        "alive": 3,
+        "captureRationale": "Same pre-hit hostile geometry ID 2"
+      },
+      {
+        "original": "before-portrait-overlap.png",
+        "sha256": "168ba5de7e6cb6b75fa771c764f22177e4ad989a68f173c8b980e67921fab564",
+        "time": 1.6833333333333322,
+        "alive": 3,
+        "captureRationale": "Enemy tell with recent actual player hit"
+      },
+      {
+        "original": "after-portrait-overlap.png",
+        "sha256": "b680f1492b3fb308815369530991b1abab77502ed4a909e00242fb27410d06fe",
+        "time": 1.6666666666666656,
+        "alive": 3,
+        "captureRationale": "Enemy tell with recent actual player hit"
+      },
+      {
+        "original": "before-guard-portrait-tell-early.png",
+        "sha256": "ec34920f769ad9460c1d375325b842a85a2c12f7683b0536a3db2c7a0c84ea14",
+        "time": 1.8499999999999983,
+        "alive": 2,
+        "captureRationale": "Same pre-hit hostile geometry: bellsentinel-1 ID 1"
+      },
+      {
+        "original": "after-guard-portrait-tell-early.png",
+        "sha256": "3057ffc25520ca0187c8d56a0519ba585a31141a48b41bb7ee6b5b7d101a2d0b",
+        "time": 1.8499999999999983,
+        "alive": 2,
+        "captureRationale": "Same pre-hit hostile geometry: bellsentinel-1 ID 1"
+      },
+      {
+        "original": "before-guard-portrait-tell-late.png",
+        "sha256": "5a5be2fc974c3172ebf8293c753310012ad1fd27931ad77b94f09054bd6eeeef",
+        "time": 2.5666666666666624,
+        "alive": 2,
+        "captureRationale": "Same pre-hit hostile geometry ID 1"
+      },
+      {
+        "original": "after-guard-portrait-tell-late.png",
+        "sha256": "a47950bf09d2774ec856f3b1d7ddeaecf712be59fae9524df593f3de73c883d4",
+        "time": 2.5666666666666624,
+        "alive": 2,
+        "captureRationale": "Same pre-hit hostile geometry ID 1"
+      },
+      {
+        "original": "before-guard-portrait-second-guard.png",
+        "sha256": "dbff7c287efeaa639de87f82f3fb42dd8fcba636874151854c149ef2098f4d69",
+        "time": 2.9499999999999944,
+        "alive": 2,
+        "captureRationale": "Second sentinel swing 18–90ms before contact; compare footprint against real player feet and actual parry"
+      },
+      {
+        "original": "after-guard-portrait-second-guard.png",
+        "sha256": "0011b075c46c72fd293fb0182d10ac1199ec7d26a4b83338aa1a4dc09946f665",
+        "time": 2.9499999999999944,
+        "alive": 2,
+        "captureRationale": "Second sentinel swing 18–90ms before contact; compare footprint against real player feet and actual parry"
+      }
+    ]
+  }
+}

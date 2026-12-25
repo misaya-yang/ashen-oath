@@ -1,0 +1,277 @@
+{
+ "source": {
+  "src/game/combat/ClassFollows.ts": "4f8e89fd31411cc596c3e6df75728ac07dfed3a0981b3357f27bc664ee6f750b",
+  "src/game/combat/CombatSystem.ts": "44504f527611294cceeede784df2720fea01a613cf728bf755a6c599793f7d67",
+  "src/game/combat/bindings.ts": "82669a6b3f655970eb069507c8e2837eb3b144ce0d97473ab3e851e48d7f51cc",
+  "src/data/professions.ts": "13298dbc5a81761230a6feba963a661ab1d3ab486a30eb0a65c421b3b41ae122"
+ },
+ "script": "8aa614450934ec9dee7f061592be286fc8f3ab64e2b13eba8d26a2a3a6795572",
+ "release": [
+  {
+   "recipe": {
+    "j": "mage",
+    "dx": 284,
+    "prep": [
+     [
+      0,
+      "Digit2"
+     ]
+    ],
+    "target": "aux_brazier_fan",
+    "btn": "Digit1",
+    "d": "KeyD",
+    "kind": "frost-fan",
+    "last": 215,
+    "use": 37
+   },
+   "n": 215,
+   "actual": [
+    [
+     1,
+     177
+    ]
+   ],
+   "advert": [
+    [
+     6,
+     177
+    ]
+   ],
+   "false": [],
+   "miss": [
+    [
+     1,
+     5
+    ]
+   ],
+   "examples": [
+    {
+     "frame": 1,
+     "p": {
+      "f": 0,
+      "x": 500,
+      "y": 445,
+      "hp": 220,
+      "stamina": 110,
+      "mana": 86,
+      "cool": {
+       "aux_frost_shell": 7
+      },
+      "a": "aux_frost_shell",
+      "follow": null,
+      "ids": null,
+      "ms": null,
+      "directions": null,
+      "windows": null,
+      "confirmation": null,
+      "world": 0.01667
+     },
+     "h": [
+      14,
+      "action",
+      "class-link",
+      "frost-fan",
+      "aux_brazier_fan",
+      "player",
+      null,
+      null,
+      "霜幕束焰",
+      8,
+      0.25
+     ]
+    },
+    {
+     "frame": 2,
+     "p": {
+      "f": 1,
+      "x": 500,
+      "y": 445,
+      "hp": 220,
+      "stamina": 110,
+      "mana": 86,
+      "cool": {
+       "aux_frost_shell": 6.983333333333333
+      },
+      "a": "aux_frost_shell",
+      "follow": null,
+      "ids": null,
+      "ms": null,
+      "directions": null,
+      "windows": null,
+      "confirmation": null,
+      "world": 0.03333
+     },
+     "h": [
+      14,
+      "action",
+      "class-link",
+      "frost-fan",
+      "aux_brazier_fan",
+      "player",
+      null,
+      null,
+      "霜幕束焰",
+      8,
+      0.25
+     ]
+    }
+   ],
+   "probes": [
+    {
+     "f": 37,
+     "h": [
+      44,
+      "action",
+      "class-link",
+      "frost-fan",
+      "aux_brazier_fan",
+      "player",
+      null,
+      null,
+      "霜幕束焰",
+      9,
+      0.75
+     ],
+     "confirm": {
+      "id": 9,
+      "name": "霜幕束焰",
+      "until": 1.9500000000000006
+     }
+    }
+   ]
+  },
+  {
+   "recipe": {
+    "j": "priest",
+    "dx": 102,
+    "dy": -74,
+    "prep": [
+     [
+      0,
+      "Digit2"
+     ]
+    ],
+    "target": "priest_spin",
+    "btn": "Digit3",
+    "kind": "fury-wheel",
+    "last": 390,
+    "use": 37
+   },
+   "n": 390,
+   "actual": [
+    [
+     2,
+     320
+    ]
+   ],
+   "advert": [
+    [
+     13,
+     320
+    ]
+   ],
+   "false": [],
+   "miss": [
+    [
+     2,
+     12
+    ]
+   ],
+   "examples": [
+    {
+     "frame": 2,
+     "p": {
+      "f": 1,
+      "x": 500,
+      "y": 445,
+      "hp": 262,
+      "stamina": 99,
+      "mana": 0,
+      "cool": {
+       "priest_rage": 7.983333333333333
+      },
+      "a": "priest_rage",
+      "follow": null,
+      "ids": null,
+      "ms": null,
+      "directions": null,
+      "windows": null,
+      "confirmation": null,
+      "world": 0.03333
+     },
+     "h": [
+      20,
+      "action",
+      "class-link",
+      "fury-wheel",
+      "priest_spin",
+      "player",
+      null,
+      null,
+      "血誓卷锤",
+      8,
+      0.35
+     ]
+    },
+    {
+     "frame": 3,
+     "p": {
+      "f": 2,
+      "x": 500,
+      "y": 445,
+      "hp": 262,
+      "stamina": 99,
+      "mana": 0,
+      "cool": {
+       "priest_rage": 7.966666666666667
+      },
+      "a": "priest_rage",
+      "follow": null,
+      "ids": null,
+      "ms": null,
+      "directions": null,
+      "windows": null,
+      "confirmation": null,
+      "world": 0.05
+     },
+     "h": [
+      20,
+      "action",
+      "class-link",
+      "fury-wheel",
+      "priest_spin",
+      "player",
+      null,
+      null,
+      "血誓卷锤",
+      8,
+      0.35
+     ]
+    }
+   ],
+   "probes": [
+    {
+     "f": 37,
+     "h": [
+      43,
+      "action",
+      "class-link",
+      "fury-wheel",
+      "priest_spin",
+      "player",
+      null,
+      null,
+      "血誓卷锤",
+      9,
+      0.73333
+     ],
+     "confirm": {
+      "id": 9,
+      "name": "血誓卷锤",
+      "until": 1.933333333333334
+     }
+    }
+   ]
+  }
+ ]
+}

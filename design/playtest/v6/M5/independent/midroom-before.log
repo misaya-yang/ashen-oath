@@ -1,0 +1,54 @@
+
+ RUN  v5.1.2 /Users/yang/misaya_project/Ashen_Oath_2.1_Play
+
+ ✓ tests/v3/midroom-tactics.test.ts > swordsman clears both chambers on an earned standard campaign loadout 93ms
+ × tests/v3/midroom-tactics.test.ts > mage clears both chambers on an earned standard campaign loadout 32ms
+   → expected false to be true // Object.is equality
+ ✓ tests/v3/midroom-tactics.test.ts > guardian clears both chambers on an earned standard campaign loadout 73ms
+ ✓ tests/v3/midroom-tactics.test.ts > straight-line entry without responding to the marked gate loses ground and stamina instead of taking the safe line 24ms
+ ✓ tests/v3/midroom-tactics.test.ts > old in-flight expeditions are unmodified even on one of these exact rooms 0ms
+ ✓ tests/v3/midroom-tactics.test.ts > same paid bolt on the same blind straight approach: while the cord is intact the runner really takes less damage than the old encounter 5ms
+ × tests/v3/midroom-tactics.test.ts > a saved ongoing chart never drops the player into a wave on its first restored frame 18ms
+   → expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v3/midroom-tactics.test.ts > mage clears both chambers on an earned standard campaign loadout
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/v3/midroom-tactics.test.ts:78:56
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/v3/midroom-tactics.test.ts > a saved ongoing chart never drops the player into a wave on its first restored frame
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/v3/midroom-tactics.test.ts:123:105
+    121| });
+    122| it('a saved ongoing chart never drops the player into a wave on its fi…
+    123|  const c=load('tidalwell','mage'),lead=play(c,'mage');expect(c.enterRo…
+       |                                                                                                         ^
+    124|  const active=live(c);
+    125|  for(let i=0;i<330;i++){
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  10:46:13
+   Duration  443ms (tests 63%, transform 20%, import 16%)
+

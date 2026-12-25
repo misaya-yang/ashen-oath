@@ -1,0 +1,19 @@
+{
+  "baseCommit": "3ed1386be3653e31a51bd2303f7b440643325c01",
+  "roots": [
+    "src",
+    "assets",
+    "tools",
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "index.html",
+    "animation-preview.html",
+    "start.py"
+  ],
+  "files": 1285,
+  "productionSHA256": "4ae01d7624d4b6d7bf0ff98c6c59f0c27f7da8c53d570642a41b24d6a5147412",
+  "algorithm": "SHA256 of concatenated (sorted path UTF-8, NUL, raw SHA256 per file)"
+}

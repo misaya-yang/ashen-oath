@@ -1,0 +1,498 @@
+.modal.wide:has(> .modal-body > .workshop-panel) {
+  --forge-line: #9b775850;
+  --forge-dim: #c7b7a5;
+  --forge-ivory: #f4e7d1;
+  --forge-gold: #e6b479;
+  width: 1036px;
+  background: linear-gradient(145deg, #211914, #120f0e 64%);
+  border: 1px solid #987052;
+  border-radius: 2px;
+  box-shadow: 0 0 0 3px #120e0c, 0 0 0 4px #98705267, 0 24px 62px #000c;
+  color: var(--forge-ivory);
+}
+
+.modal:has(> .modal-body > .workshop-panel) > .modal-heading {
+  padding: 12px 22px;
+  border-color: var(--forge-line);
+}
+
+.modal:has(> .modal-body > .workshop-panel) > .modal-heading h2 {
+  font: 700 22px Ashen, Georgia, serif;
+  letter-spacing: .1em;
+}
+
+.modal:has(> .modal-body > .workshop-panel) > .modal-body {
+  padding: 14px 22px 20px;
+  scrollbar-color: #8e6545 #19130f;
+}
+
+.workshop-panel {
+  display: grid;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+.workshop-panel :is(dt, small) { color: var(--forge-dim); }
+.workshop-panel img { object-fit: contain; flex: none; }
+.workshop-panel button { border-radius: 2px; }
+.workshop-panel button:focus-visible { outline-color: #ffdda0; outline-offset: 2px; }
+
+.workshop-panel button:not(:disabled) {
+  background: linear-gradient(180deg, #30241e, #1e1714);
+  border-color: var(--forge-line);
+  color: var(--forge-ivory);
+}
+.workshop-panel button:hover:not(:disabled),
+.workshop-panel button.selected {
+  background: linear-gradient(180deg, #493023, #2e2019);
+  border-color: #b48661;
+}
+.workshop-panel button.primary:not(:disabled) {
+  background: linear-gradient(180deg, #ca9869, #9f6a47);
+  color: #120d0b;
+  border-color: #edbb7f;
+  font-weight: 700;
+}
+
+.workshop-banner {
+  display: flex;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  min-height: 134px;
+  padding: 12px 20px;
+  overflow: hidden;
+  border: 1px solid #a376526c;
+  background-color: #19130f;
+}
+
+.workshop-banner .workshop-painting,
+.workshop-banner::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.workshop-banner .workshop-painting {
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+.workshop-banner::before {
+  z-index: 0;
+  content: "";
+  background: linear-gradient(90deg, #160f0bd8, #150f0b99 35%, #150f0b00 68%), linear-gradient(0deg, #140d09b5, transparent 45%);
+  pointer-events: none;
+}
+
+.workshop-banner-content {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  position: relative;
+  text-shadow: 0 2px 7px #070403;
+}
+
+.workshop-banner h3 {
+  margin: 0;
+  color: var(--forge-ivory);
+  font: 700 28px Ashen, Georgia, serif;
+  letter-spacing: .08em;
+}
+
+.inventory-banner-meta {
+  display: flex;
+  gap: 22px;
+  color: var(--forge-dim);
+}
+.inventory-banner-meta b { color: var(--forge-gold); margin-inline-start: 2px; }
+.workshop-panel .relic-open {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 6px 10px;
+}
+.workshop-panel .relic-open span + span { color: var(--forge-gold); }
+
+.inventory-workshop .inventory-layout {
+  grid-template-columns: minmax(250px, .43fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.inventory-workshop :is(.equipment-card,.inventory-contents),
+.reliquary :is(.reliquary-list,.reliquary-detail,.reliquary-empty) {
+  padding: 13px;
+  border: 1px solid var(--forge-line);
+  background: linear-gradient(150deg,#251d18, #171211 85%);
+  min-width: 0;
+}
+
+.inventory-workshop .equipment-card h3,
+.reliquary-list h3 {
+  color: var(--forge-gold);
+  font: 700 17px Ashen, Georgia, serif;
+  margin: 0 0 8px;
+  letter-spacing: .05em;
+}
+
+.inventory-equipped { margin: 0; }
+.inventory-equipped > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 30px 45px minmax(0, 1fr);
+  gap: 7px;
+  min-height: 37px;
+  border-bottom: 1px solid var(--forge-line);
+}
+.inventory-workshop .inventory-equipped dt { font-size: 12px; }
+.inventory-workshop .inventory-equipped dd { margin: 0; font-size: 13px; text-align: end; }
+
+.inventory-workshop .equipment-card .attributes {
+  gap: 0 10px;
+  margin-top: 8px;
+}
+.inventory-workshop .attributes span {
+  align-items: center;
+  background: #160f0b60;
+  border-bottom: 1px solid #98705236;
+  color: var(--forge-dim);
+  padding: 6px 3px;
+}
+.inventory-workshop .equipment-card .inventory-rule {
+  color: var(--forge-dim);
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 10px 0 0;
+}
+
+.inventory-workshop .filter-tabs { margin-bottom: 8px; }
+.inventory-workshop .filter-tabs button { padding: 6px 10px; }
+.inventory-workshop .item-list { max-height: 322px; scrollbar-color: #8e6545 #19130f; }
+.inventory-workshop .item-list article { gap: 10px; padding: 8px 4px; border-color: var(--forge-line); }
+.inventory-workshop .item-list article.equipped { background: linear-gradient(90deg, #8e654529, transparent 86%); }
+.inventory-workshop .item-list p { margin: 4px 0 0; font-size: 12px; color: var(--forge-dim); }
+.inventory-workshop .item-list h3 { font-size: 16px; }
+.inventory-workshop .item-list article small { font-size: 11px; color: var(--forge-gold); }
+.inventory-workshop .item-list article h3 small { color: var(--forge-dim); margin-inline-start: 3px; }
+.inventory-workshop .item-list .inventory-art { height: 46px; width: 46px; background: #19100a3d; border: 1px solid #98705239; }
+.inventory-workshop .item-actions button { min-width: 62px; min-height: 31px; }
+.inventory-workshop .empty-note { padding: 14px 7px; }
+
+.reliquary-materials,
+.reliquary-materials dl,
+.reliquary-detail header,
+.reliquary-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.reliquary-materials dl { margin: 0; }
+.reliquary-materials dl div {
+  display: grid;
+  gap: 1px;
+  padding: 0 10px 0 0;
+  border: 0;
+}
+.reliquary-materials dd,
+.reliquary-set dd { margin: 0; }
+.reliquary-materials dd {
+  font: 700 19px Ashen, Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--forge-gold);
+}
+.reliquary-materials dt { font-size: 12px; }
+
+.reliquary-equipped {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.workshop-panel .reliquary-equipped button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4px 3px;
+  min-height: 52px;
+  gap: 7px;
+  font-size: 13px;
+  min-width: 0;
+}
+.workshop-panel .reliquary-equipped button:disabled {
+  background: #140f0e;
+  border-color: #8c654f44;
+  color: #bcab9b;
+  opacity: .8;
+}
+
+.reliquary-sets,
+.reliquary-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.reliquary-sets { display: flex; flex-wrap: wrap; gap: 6px; }
+.reliquary-sets:empty { display: none; }
+.reliquary-sets li {
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--forge-dim);
+  border: 1px solid var(--forge-line);
+}
+.reliquary-sets [data-active=true],
+.reliquary-set [data-active=true] {
+  color: var(--forge-gold);
+  border-color: #af8850;
+}
+
+.reliquary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: 12px;
+}
+
+.reliquary-list header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7px;
+  gap: 5px;
+}
+.reliquary-list h3 { margin: 0; }
+.reliquary-list header b { font-size: 12px; color: var(--forge-dim); }
+.reliquary-list ul {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  max-height: 232px;
+  overflow: auto;
+  padding: 2px;
+  scrollbar-color: #8e6545 #19130f;
+}
+.workshop-panel .reliquary-list button {
+  display: flex;
+  align-items: center;
+  text-align: start;
+  width: 100%;
+  gap: 7px;
+  padding: 4px;
+  color: var(--reliquary-rarity);
+}
+.workshop-panel .reliquary-list button[aria-pressed=true] {
+  border-color: var(--reliquary-rarity);
+  background: linear-gradient(90deg, #4a3225, #30211b);
+}
+.reliquary-list button small {
+  white-space: nowrap;
+  margin-inline-start: auto;
+}
+
+.reliquary-item-art {
+  background: radial-gradient(ellipse at center, #ac6a3b50 0%, #281b15 66%, #1b1310);
+  border: 1px solid #a376527d;
+}
+.reliquary-detail h3 {
+  margin: 3px 0;
+  font: 700 21px Ashen, Georgia, serif;
+}
+.reliquary-detail p { margin: 7px 0; }
+.reliquary-contrast,
+.reliquary-detail .reliquary-forge {
+  color: var(--forge-dim);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.reliquary-set { margin: 8px 0 0; }
+.reliquary-set div {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 5px;
+  padding: 5px 0;
+  border-top: 1px solid var(--forge-line);
+  color: var(--forge-dim);
+  font-size: 13px;
+}
+.reliquary-actions {
+  gap: 5px;
+  margin-block: 8px 4px;
+}
+.reliquary-actions button {
+  min-height: 34px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+@media (pointer: coarse) {
+  .workshop-panel .workshop-banner small,
+  .inventory-workshop .filter-tabs button,
+  .inventory-workshop .attributes span,
+  .inventory-workshop .item-list p,
+  .inventory-workshop .item-list article small,
+  .inventory-workshop .equipment-card .inventory-rule,
+  .inventory-workshop .inventory-equipped :is(dt, dd),
+  .reliquary .reliquary-materials dt,
+  .reliquary .reliquary-set div,
+  .reliquary .reliquary-forge,
+  .reliquary .reliquary-contrast,
+  .reliquary .reliquary-equipped button,
+  .reliquary .reliquary-list button small,
+  .reliquary .reliquary-detail > small { font-size: 15px; }
+
+  .inventory-workshop .item-list h3,
+  .inventory-workshop .item-actions button,
+  .reliquary .reliquary-list button,
+  .reliquary .reliquary-actions button { font-size: 17px; }
+
+  .inventory-workshop .filter-tabs button,
+  .inventory-workshop .item-actions button,
+  .workshop-panel .reliquary-actions button { min-height: 39px; }
+}
+
+.reliquary-oaths { border-top: 1px solid var(--forge-line); margin-top: 10px; padding-top: 8px; }
+.reliquary-oaths header, .reliquary-oaths footer { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; }
+.reliquary-oaths h4 { margin: 0; font: 700 16px Ashen, Georgia, serif; color: var(--forge-gold); }
+.reliquary-oaths p, .reliquary-oaths footer { color: var(--forge-dim); font-size: 12px; line-height: 1.55; }
+.reliquary-oaths footer { margin-top: 5px; }
+.oath-choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+.oath-choices button { padding: 7px 9px; display: grid; gap: 2px; text-align: left; line-height: 1.55; align-content: start; }
+.oath-choices strong { font-size: 15px; }
+.oath-choices span { font-size: 12px; }
+.oath-choices [aria-pressed=true]:disabled { border-color: #c29363; color: #f6ddb9; opacity: 1; }
+.reliquary-oaths button:disabled:not([aria-pressed=true]) { opacity: .73; }
+.reliquary-oaths footer button { padding: 3px 7px; font-size: 12px; }
+.workshop-panel .oath-status { color: #f3d49c; }
+@media (max-width: 560px) { .oath-choices { grid-template-columns: 1fr; } }
+
+/* Full viewport in touch menus. Keep the list and detail on the same scroll. */
+.native-dialogue .modal.wide:has(> .modal-body > .workshop-panel) {
+ width: 100%; height: 100%; max-height: 100%; border: 0;
+}
+.native-dialogue .modal:has(> .modal-body > .workshop-panel) > .modal-heading {
+ padding: max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));
+}
+.native-dialogue .modal:has(> .modal-body > .workshop-panel) > .modal-body {
+ padding: 12px max(12px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+}
+.native-dialogue .workshop-panel { grid-template-columns: minmax(0,1fr); }
+.native-dialogue .workshop-panel :is(button,select) { min-height: 44px; max-width: 100%; }
+.native-dialogue .workshop-panel select { font-size: 16px; }
+@media (max-width: 730px) {
+ .native-dialogue :is(.inventory-workshop .inventory-layout,.reliquary-grid,.journal-list) { grid-template-columns: minmax(0,1fr); }
+ .native-dialogue .workshop-banner { padding: 12px; }
+ .native-dialogue .workshop-banner h3 { font-size: 23px; }
+ .native-dialogue .reliquary-equipped { gap: 5px; }
+ .native-dialogue .reliquary-equipped button { flex-direction: column; gap: 1px; min-width: 0; font-size: 14px; }
+ .native-dialogue .reliquary-equipped img { width: 37px; height: 37px; }
+ .native-dialogue .workshop-tabs > :is(button,div),.native-dialogue .workshop-tabs > div > button { flex: 1 1 auto; }
+ .native-dialogue .workshop-tabs > div { width: 100%; }
+ .native-dialogue .reliquary-list ul { max-height: 22dvh; }
+ .native-dialogue .inventory-contents .filter-tabs,.native-dialogue .item-list article { flex-wrap: wrap; }
+ .native-dialogue .inventory-contents .item-list { max-height: none; }
+ .native-dialogue .inventory-workshop .item-actions { flex-wrap: wrap; }
+}
+.salvage-preview{display:flex;align-items:baseline;justify-content:space-between;gap:5px 12px;flex-wrap:wrap;color:var(--forge-dim);font-size:13px;line-height:1.55}
+.salvage-preview b{color:var(--forge-gold);font-weight:500}
+.salvage-warning{margin:8px 0;color:#ffc398;font-size:15px}
+.native-dialogue .salvage-preview{font-size:14px}
+
+/* Keep the equipped state distinct from the active inventory filter. */
+.panel-layer .workshop-panel .reliquary-equipped button[data-gear-slot]{
+  position:relative;cursor:pointer;color:#d1c2ab;min-height:52px;background:transparent;
+  border-bottom:1px solid #c0a17457
+}
+.reliquary-equipped [data-gear-slot]:not([data-worn]) img {opacity:.59;filter:grayscale(.5)}
+.reliquary-equipped [data-gear-slot] small {font:12px/1 system-ui,sans-serif;color:#baa888}
+.panel-layer .workshop-panel .reliquary-equipped button[data-gear-slot]:is(:hover,:focus-visible){color:#ffe6b7;background:linear-gradient(transparent,#f1a2351a)}
+.panel-layer .workshop-panel .reliquary-equipped button[data-gear-slot][aria-pressed=true]{
+  color:#ffe0a0;border-color:#ffc671;background:linear-gradient(transparent,#a16a254d);
+  box-shadow:inset 0 -2px #daa755
+}
+.reliquary-equipped [aria-pressed=true]:after{
+  content:'';position:absolute;bottom:-4px;left:50%;width:8px;height:8px;
+  background:#f6ce86;transform:translateX(-50%) rotate(45deg);box-shadow:0 0 10px #ff963b77
+}
+.reliquary.workshop-panel .reliquary-list header.relic-filters{
+ display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:center
+}
+.relic-filters h3{grid-column:1/3}
+.relic-filters b{text-align:center}
+.reliquary.workshop-panel .relic-filters :is(button,select){
+ font:13px/1.4 system-ui,sans-serif;min-height:36px;min-width:0;width:100%;padding:4px 6px;color:#eed8b1
+}
+.reliquary .relic-no-match{display:grid;justify-items:center;align-content:center;min-height:137px}
+@media(max-width:650px),(pointer:coarse){
+ .reliquary.workshop-panel .relic-filters :is(button,select){min-height:44px;font-size:14px}
+ .reliquary-equipped [data-gear-slot] small{position:absolute;top:5px;right:3px;text-shadow:1px 1px 2px #000}
+}
+.set-journey{margin:12px 0;padding-block:10px;color:#e7d2ab;border-block:1px solid #dba44e45;background:radial-gradient(ellipse at 0 0,#a16c2420,transparent 76%)}
+.set-journey h4{display:flex;justify-content:space-between;align-items:center;color:#f7ce85;font:21px Ashen,serif;letter-spacing:2px;margin:0 0 6px}
+.set-journey small{font:13px/1.45 system-ui;letter-spacing:0;color:#dbc4a0}
+.set-slots{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center;margin:0}
+.set-slots span{font:15px Ashen,serif;padding:4px 0;border-bottom:1px solid #826c4b80;color:#bcad99}
+.set-slots small{display:block;color:inherit;font-size:12px}
+.set-slots [data-held=worn]{color:#ffd18a;background:linear-gradient(transparent,#f9b95832);border-color:#f2bd70}
+.set-slots [data-held=stored]{color:#a0d7cd;border-color:#6daea2}
+.reliquary.workshop-panel .reliquary-sets li{border:0;padding:0}
+.reliquary.workshop-panel .reliquary-sets button{font-size:14px;border:0;background:linear-gradient(105deg,#ad733226,transparent);color:inherit;padding:5px 9px}
+.reliquary.workshop-panel .reliquary-sets button[aria-pressed=true]{color:#ffdc8a;box-shadow:inset 0 -2px #dda747}
+.reliquary.workshop-panel .reliquary-list header.relic-filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.reliquary.workshop-panel .relic-filters h3{grid-column:1}
+.reliquary.workshop-panel .relic-filters b{text-align:right}
+
+/* One inventory for the whole journey. The five slots stay on one row even
+   on a 390px screen; the complete names remain on the selected detail card. */
+.reliquary .gear-kicker{margin:0;color:#e3ceb1;font:13px/1.45 system-ui,sans-serif}
+.reliquary .workshop-tabs .relic-open{width:auto}
+.panel-layer .workshop-panel .reliquary-equipped button[data-gear-slot]{gap:5px;padding:5px;justify-content:flex-start}
+.reliquary-equipped .slot-tag{min-width:0;display:grid;gap:2px;text-align:left}
+.reliquary-equipped .slot-tag :is(b,em){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reliquary-equipped .slot-tag em{font:11px/1.4 system-ui,sans-serif;color:#d6c4aa}
+.reliquary-equipped [data-gear-slot]>small{align-self:flex-start;margin-inline-start:auto}
+.gear-legendary,.legacy-armour-mark{margin:8px 0;padding:7px 10px;border-inline-start:3px solid #d3a456;background:linear-gradient(100deg,#59402175,transparent);color:#f4e2c6}
+.gear-legendary strong,.signed-tag{color:#ffe09b}
+.gear-legendary p{margin:3px 0;font-size:14px;line-height:1.45}
+.gear-legendary small,.gear-set-stat{display:block;font:12px/1.45 system-ui,sans-serif;color:#d1c1ad}
+.legacy-armour-mark{border-color:#88a5b9;color:#d3e1eb}
+.reliquary .story-flavour{color:#e1d2bc;font-family:Ashen,Georgia,serif;line-height:1.55}
+.reliquary .gear-restriction{color:#ffaaa0}
+.reliquary .gear-sources,.reliquary .gear-search,.reliquary .gear-advanced{min-width:0;grid-column:1/-1}
+.reliquary .gear-sources{display:flex;gap:4px}
+.panel-layer .reliquary .gear-sources button{justify-content:center;font-size:13px;border:1px solid #a68a5a50;flex:1}
+.panel-layer .reliquary .gear-sources button[aria-pressed=true]{color:#ffdfa3;border-color:#c09c58}
+.gear-search{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 8px;border:1px solid #a68a5a55;background:#121010}
+.gear-search:focus-within{outline:1px solid #ffdc99}
+.gear-search>span,.gear-advanced>summary{font:13px/1.4 system-ui,sans-serif;color:#ddc8a6}
+.gear-search input{min-width:0;width:100%;border:0;background:transparent;color:#fff0d5;font:inherit}
+.gear-advanced>summary{cursor:pointer;min-height:28px;align-content:center}
+.gear-advanced>div{display:grid;gap:4px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.reliquary-list .signed-tag{font:11px/1 system-ui,sans-serif;background:#5b4126;padding:3px 4px;margin-right:5px}
+.pack-supplies .inventory-contents>header{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.pack-supplies .inventory-contents>header h3{margin:0}
+.reliquary-detail:focus-visible,.gear-advanced>summary:focus-visible{outline:2px solid #e0b867;outline-offset:2px}
+@media(max-width:730px),(pointer:coarse){
+ .gear-search,.gear-advanced>summary{min-height:44px}
+ .gear-search input{font-size:16px}
+ .panel-layer .workshop-panel .reliquary-equipped button[data-gear-slot]{justify-content:center}
+ .reliquary .gear-sources button{white-space:normal}
+ .native-dialogue .reliquary .reliquary-list{position:static}
+ .reliquary .reliquary-detail{scroll-margin-block-start:6px}
+ .reliquary .workshop-tabs>div{justify-content:flex-start}
+}
+@media(max-width:540px){
+ .reliquary-equipped .slot-tag{width:100%;text-align:center}
+ .reliquary-equipped .slot-tag em{font-size:10px}
+ .native-dialogue .reliquary-equipped img{width:25px;height:25px}
+ .native-dialogue .reliquary-equipped button{position:relative}
+ .native-dialogue .reliquary .workshop-banner{min-height:96px}
+ .native-dialogue .reliquary .workshop-painting{object-position:80% 50%}
+ .build-set small{white-space:normal}
+}
+
+.pack-maintenance{margin:10px 0;border-top:1px solid #a68a5a50}
+.pack-maintenance summary{cursor:pointer;min-height:44px;align-content:center;font-size:14px;color:#ddc8a6}
+.build-set small[data-active=true]{color:#ffe0a1}

@@ -1,0 +1,420 @@
+{
+ "source": "earned/vigil-town.json",
+ "sourceSHA": "fe6f27c6118d472fe88b85ced5361eb26de54957ff9d3aa44377ac99be719464",
+ "oldWeapon": "[\"run-56\",\"vault-1/mob2\"]",
+ "preexistingLootNotLost": true,
+ "paidViaM6": true,
+ "candidateSteps": [
+  "native cold-migrate original M6",
+  "equipItem(bell_blade)",
+  "enterDelve(dungeon,standard)"
+ ],
+ "townSHA": "f4b2279330b1b8719ecd355361a908e27a529bedd2108d6f4a4b3c703b0ebe55",
+ "rawSHA": "323a7cf69f3a4780496feb843128864528d398bf15cbed238dde5ccea2c51106",
+ "equipped": {
+  "charm": "[\"run-16\",\"vault-1/mob1\"]",
+  "greaves": "[\"run-19\",\"vault-1/mob5\"]",
+  "coat": "[\"run-21\",\"vault-1/mob2\"]",
+  "weapon": "story:bell_blade"
+ },
+ "sets": {
+  "hearth": 0,
+  "vigil": 4,
+  "gale": 0,
+  "reliquary": 0,
+  "astral": 0,
+  "breaker": 0
+ },
+ "offsets": [
+  {
+   "off": 0,
+   "first": 148,
+   "visualFrame": 174,
+   "frames": 209,
+   "edges": [
+    [
+     0,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     1,
+     []
+    ],
+    [
+     33,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     34,
+     []
+    ],
+    [
+     66,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     67,
+     []
+    ],
+    [
+     99,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     100,
+     []
+    ],
+    [
+     132,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     133,
+     []
+    ],
+    [
+     165,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     166,
+     []
+    ],
+    [
+     198,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     199,
+     []
+    ]
+   ],
+   "edgeSHA": "a7c3b803fea4ecb4cdea367617a7e5a0ee7f6719b085f4dac6ba667c4eeaecec",
+   "rawSHA": "323a7cf69f3a4780496feb843128864528d398bf15cbed238dde5ccea2c51106",
+   "room": "vault-1",
+   "seed": 3154538827
+  },
+  {
+   "off": 1,
+   "first": 148,
+   "visualFrame": 174,
+   "frames": 209,
+   "edges": [
+    [
+     1,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     2,
+     []
+    ],
+    [
+     34,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     35,
+     []
+    ],
+    [
+     67,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     68,
+     []
+    ],
+    [
+     100,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     101,
+     []
+    ],
+    [
+     133,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     134,
+     []
+    ],
+    [
+     166,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     167,
+     []
+    ],
+    [
+     199,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     200,
+     []
+    ]
+   ],
+   "edgeSHA": "43f3826075934d593fbba54f72a2fae1b126246f00e7fa5a07a712fa9431dacd",
+   "rawSHA": "323a7cf69f3a4780496feb843128864528d398bf15cbed238dde5ccea2c51106",
+   "room": "vault-1",
+   "seed": 3154538827
+  },
+  {
+   "off": 2,
+   "first": 148,
+   "visualFrame": 174,
+   "frames": 209,
+   "edges": [
+    [
+     2,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     3,
+     []
+    ],
+    [
+     35,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     36,
+     []
+    ],
+    [
+     68,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     69,
+     []
+    ],
+    [
+     101,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     102,
+     []
+    ],
+    [
+     134,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     135,
+     []
+    ],
+    [
+     167,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     168,
+     []
+    ],
+    [
+     200,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     201,
+     []
+    ]
+   ],
+   "edgeSHA": "43eadab9ca2892be3d943f05dac0e162aad61432ec46f8ba961df953fd2c0e77",
+   "rawSHA": "323a7cf69f3a4780496feb843128864528d398bf15cbed238dde5ccea2c51106",
+   "room": "vault-1",
+   "seed": 3154538827
+  },
+  {
+   "off": 3,
+   "first": 117,
+   "visualFrame": 143,
+   "frames": 178,
+   "edges": [
+    [
+     3,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     4,
+     []
+    ],
+    [
+     36,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     37,
+     []
+    ],
+    [
+     69,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     70,
+     []
+    ],
+    [
+     102,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     103,
+     []
+    ],
+    [
+     135,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     136,
+     []
+    ],
+    [
+     168,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     169,
+     []
+    ]
+   ],
+   "edgeSHA": "e3bbf95f5fe87b4b113c9e19c673e2858ccd3be31d082ebfffb78d945f7d7e49",
+   "rawSHA": "323a7cf69f3a4780496feb843128864528d398bf15cbed238dde5ccea2c51106",
+   "room": "vault-1",
+   "seed": 3154538827
+  },
+  {
+   "off": 4,
+   "first": 117,
+   "visualFrame": 143,
+   "frames": 178,
+   "edges": [
+    [
+     4,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     5,
+     []
+    ],
+    [
+     37,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     38,
+     []
+    ],
+    [
+     70,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     71,
+     []
+    ],
+    [
+     103,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     104,
+     []
+    ],
+    [
+     136,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     137,
+     []
+    ],
+    [
+     169,
+     [
+      "KeyK"
+     ]
+    ],
+    [
+     170,
+     []
+    ]
+   ],
+   "edgeSHA": "d9636440d8263a3403f473db1b598a1121b475c1e99b556246f77d8b041bd305",
+   "rawSHA": "323a7cf69f3a4780496feb843128864528d398bf15cbed238dde5ccea2c51106",
+   "room": "vault-1",
+   "seed": 3154538827
+  }
+ ]
+}

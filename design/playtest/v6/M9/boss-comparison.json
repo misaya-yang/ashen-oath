@@ -1,0 +1,222 @@
+{
+ "matchedMoveIds": 21,
+ "total": 24,
+ "data": [
+  {
+   "boss": "rootwarden",
+   "phase": 1,
+   "beforeMove": "spike_eruption",
+   "afterMove": "spike_eruption",
+   "matchedId": true,
+   "beforeTime": 4.23,
+   "afterTime": 4.25
+  },
+  {
+   "boss": "rootwarden",
+   "phase": 2,
+   "beforeMove": "thorn_crown",
+   "afterMove": "root_lunge",
+   "matchedId": false,
+   "beforeTime": 10.12,
+   "afterTime": 8.46
+  },
+  {
+   "boss": "bellsaint",
+   "phase": 1,
+   "beforeMove": "bellsaint-2",
+   "afterMove": "bellsaint-2",
+   "matchedId": true,
+   "beforeTime": 4.63,
+   "afterTime": 4.63
+  },
+  {
+   "boss": "bellsaint",
+   "phase": 2,
+   "beforeMove": "bellsaint-rite",
+   "afterMove": "bellsaint-rite",
+   "matchedId": true,
+   "beforeTime": 8.18,
+   "afterTime": 8.2
+  },
+  {
+   "boss": "tidalwidow",
+   "phase": 1,
+   "beforeMove": "tidalwidow-0",
+   "afterMove": "tidalwidow-0",
+   "matchedId": true,
+   "beforeTime": 4,
+   "afterTime": 4
+  },
+  {
+   "boss": "tidalwidow",
+   "phase": 2,
+   "beforeMove": "tidalwidow-0",
+   "afterMove": "tidalwidow-rite",
+   "matchedId": false,
+   "beforeTime": 8.36,
+   "afterTime": 7.55
+  },
+  {
+   "boss": "frostking",
+   "phase": 1,
+   "beforeMove": "frostking-0",
+   "afterMove": "frostking-0",
+   "matchedId": true,
+   "beforeTime": 4.65,
+   "afterTime": 4.65
+  },
+  {
+   "boss": "frostking",
+   "phase": 2,
+   "beforeMove": "frostking-rite",
+   "afterMove": "frostking-rite",
+   "matchedId": true,
+   "beforeTime": 8.18,
+   "afterTime": 8.18
+  },
+  {
+   "boss": "sunbeast",
+   "phase": 1,
+   "beforeMove": "sunbeast-cadence",
+   "afterMove": "sunbeast-cadence",
+   "matchedId": true,
+   "beforeTime": 5.25,
+   "afterTime": 5.25
+  },
+  {
+   "boss": "sunbeast",
+   "phase": 2,
+   "beforeMove": "sunbeast-reprise",
+   "afterMove": "sunbeast-rite",
+   "matchedId": false,
+   "beforeTime": 9.52,
+   "afterTime": 9.63
+  },
+  {
+   "boss": "ringless",
+   "phase": 1,
+   "beforeMove": "ringless-0",
+   "afterMove": "ringless-0",
+   "matchedId": true,
+   "beforeTime": 7.96,
+   "afterTime": 7.96
+  },
+  {
+   "boss": "ringless",
+   "phase": 2,
+   "beforeMove": "ringless-rite",
+   "afterMove": "ringless-rite",
+   "matchedId": true,
+   "beforeTime": 11.28,
+   "afterTime": 11.28
+  },
+  {
+   "boss": "marshal",
+   "phase": 1,
+   "beforeMove": "frontier_night07-march",
+   "afterMove": "frontier_night07-march",
+   "matchedId": true,
+   "beforeTime": 6.43,
+   "afterTime": 6.43
+  },
+  {
+   "boss": "marshal",
+   "phase": 2,
+   "beforeMove": "frontier_night07-rite",
+   "afterMove": "frontier_night07-rite",
+   "matchedId": true,
+   "beforeTime": 10.95,
+   "afterTime": 10.95
+  },
+  {
+   "boss": "marshal1",
+   "phase": 1,
+   "beforeMove": "frontier_night17-march",
+   "afterMove": "frontier_night17-march",
+   "matchedId": true,
+   "beforeTime": 6.1,
+   "afterTime": 6.08
+  },
+  {
+   "boss": "marshal1",
+   "phase": 2,
+   "beforeMove": "frontier_night17-close",
+   "afterMove": "frontier_night17-close",
+   "matchedId": true,
+   "beforeTime": 9.95,
+   "afterTime": 9.93
+  },
+  {
+   "boss": "marshal2",
+   "phase": 1,
+   "beforeMove": "frontier_night27-close",
+   "afterMove": "frontier_night27-close",
+   "matchedId": true,
+   "beforeTime": 5.87,
+   "afterTime": 5.87
+  },
+  {
+   "boss": "marshal2",
+   "phase": 2,
+   "beforeMove": "frontier_night27-rite",
+   "afterMove": "frontier_night27-rite",
+   "matchedId": true,
+   "beforeTime": 8.61,
+   "afterTime": 8.63
+  },
+  {
+   "boss": "marshal3",
+   "phase": 1,
+   "beforeMove": "frontier_night37-hunt",
+   "afterMove": "frontier_night37-hunt",
+   "matchedId": true,
+   "beforeTime": 5.65,
+   "afterTime": 5.65
+  },
+  {
+   "boss": "marshal3",
+   "phase": 2,
+   "beforeMove": "frontier_night37-rite",
+   "afterMove": "frontier_night37-rite",
+   "matchedId": true,
+   "beforeTime": 8.88,
+   "afterTime": 8.88
+  },
+  {
+   "boss": "marshal4",
+   "phase": 1,
+   "beforeMove": "frontier_night47-march",
+   "afterMove": "frontier_night47-march",
+   "matchedId": true,
+   "beforeTime": 6.38,
+   "afterTime": 6.38
+  },
+  {
+   "boss": "marshal4",
+   "phase": 2,
+   "beforeMove": "frontier_night47-rite",
+   "afterMove": "frontier_night47-rite",
+   "matchedId": true,
+   "beforeTime": 10.3,
+   "afterTime": 9.88
+  },
+  {
+   "boss": "marshal5",
+   "phase": 1,
+   "beforeMove": "frontier_night57-march",
+   "afterMove": "frontier_night57-march",
+   "matchedId": true,
+   "beforeTime": 7.73,
+   "afterTime": 7.73
+  },
+  {
+   "boss": "marshal5",
+   "phase": 2,
+   "beforeMove": "frontier_night57-rite",
+   "afterMove": "frontier_night57-rite",
+   "matchedId": true,
+   "beforeTime": 11.77,
+   "afterTime": 11.82
+  }
+ ]
+}

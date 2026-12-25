@@ -1,0 +1,62 @@
+
+ RUN  v5.1.2 /Users/yang/misaya_project/Ashen_Oath_2.1_Play
+
+ ❯ tests/v6/m3-earned-phase-replay.test.ts (13 tests | 5 failed) 138ms
+   ❯ M3 · earned old campaign under the actual twelve threshold hits (13)
+     × bellsaint: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 7ms
+     × tidalwidow: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 3ms
+     × frostking: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 2ms
+     × ringless: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save 3ms
+     × twelve distinct silhouettes and voices at the actual midpoint; shared officer art does not opt in 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > bellsaint: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save
+ FAIL  tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > tidalwidow: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save
+ FAIL  tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > frostking: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save
+ FAIL  tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > ringless: real 90-tick wall clock, one live accent, midpoint speech, no ghost replay from save
+AssertionError: expected undefined to be +0 // Object.is equality
+
+- Expected:
+0
+
++ Received:
+undefined
+
+ ❯ earned tests/v6/m3-earned-phase-replay.test.ts:57:49
+     55|  expect(phaseEvents).toHaveLength(1);expect(hits.length).toBeGreaterTh…
+     56|  expect(boss.hp).toBeLessThan(boss.maxHp*s.threshold);expect(boss.phas…
+     57|  expect(q.sim.snapshot.bossTransition?.elapsed).toBe(0);
+       |                                                 ^
+     58|  expect(q.mem.get(SAVE_KEY)).toBe(raw);
+     59|  k.keys([]);
+ ❯ tests/v6/m3-earned-phase-replay.test.ts:93:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/v6/m3-earned-phase-replay.test.ts > M3 · earned old campaign under the actual twelve threshold hits > twelve distinct silhouettes and voices at the actual midpoint; shared officer art does not opt in
+AssertionError: expected undefined to be +0 // Object.is equality
+
+- Expected:
+0
+
++ Received:
+undefined
+
+ ❯ earned tests/v6/m3-earned-phase-replay.test.ts:57:49
+     55|  expect(phaseEvents).toHaveLength(1);expect(hits.length).toBeGreaterTh…
+     56|  expect(boss.hp).toBeLessThan(boss.maxHp*s.threshold);expect(boss.phas…
+     57|  expect(q.sim.snapshot.bossTransition?.elapsed).toBe(0);
+       |                                                 ^
+     58|  expect(q.mem.get(SAVE_KEY)).toBe(raw);
+     59|  k.keys([]);
+ ❯ tests/v6/m3-earned-phase-replay.test.ts:136:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 8 passed (13)
+   Start at  09:17:26
+   Duration  431ms (tests 37%, transform 37%, import 25%)
+

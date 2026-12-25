@@ -1,0 +1,36 @@
+{
+  "initialX": 176,
+  "afterTouchCancel": 269.86749500000013,
+  "settledX": 269.86749500000013,
+  "attackUnderSecondFinger": [
+    "guardian_normal_1"
+  ],
+  "swipeAndTapDrawer": true,
+  "sizes": [
+    {
+      "w": 390,
+      "h": 844,
+      "stage": 405,
+      "canvas": 405,
+      "hint": true,
+      "keys": 11
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "stage": 390,
+      "canvas": 390,
+      "hint": false,
+      "keys": 11
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "stage": 405,
+      "canvas": 405,
+      "hint": true,
+      "keys": 11
+    }
+  ],
+  "errors": []
+}

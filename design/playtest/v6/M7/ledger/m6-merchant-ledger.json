@@ -1,0 +1,972 @@
+{
+ "commit": "04aff415159f268f750bf1aa7319176dcaf9958f",
+ "inputs": {
+  "tests/v6/fixtures/v5-m12-vault-guardian.raw.json": "f3e76fb6daf63d728d56aefccd5fd289e75bb0e55ae9a71761a29f5060f47700",
+  "tests/v2/fixtures/cxrp-swordsman-native-ending.raw.json": "e435c3b167621846680f18434254882dc70e17e300cff8584c9d68825ee2fccc",
+  "tests/v2/fixtures/cxrp-mage-native-ending.raw.json": "dc3abeafa1df6342fbab294748c3e3ecf9c35b7a73af8b50906030510ac19037"
+ },
+ "profiles": {
+  "swordsman": {
+   "filename": "mixed-swordsman.raw.json",
+   "sha256": "0175ba53b2ba5befd90cc8787781e6d574cb793aae1855e31bbe7db96153c477",
+   "origin": "tests/v2/fixtures/cxrp-swordsman-native-ending.raw.json",
+   "tape": [
+    [
+     "buy",
+     "bell_blade",
+     "smith"
+    ],
+    [
+     "buy",
+     "dawn_greatsword",
+     "smith"
+    ],
+    [
+     "buy",
+     "bell_rod",
+     "smith"
+    ],
+    [
+     "buy",
+     "tide_astrolabe",
+     "smith"
+    ],
+    [
+     "buy",
+     "sunlight_coat",
+     "smith"
+    ],
+    [
+     "buy",
+     "moon_pendant",
+     "merchant"
+    ],
+    [
+     "switchClass",
+     "swordsman"
+    ],
+    [
+     "equipItem",
+     "dawn_greatsword"
+    ],
+    [
+     "switchClass",
+     "mage"
+    ],
+    [
+     "equipItem",
+     "tide_astrolabe"
+    ],
+    [
+     "switchClass",
+     "swordsman"
+    ],
+    [
+     "equipItem",
+     "sunlight_coat"
+    ],
+    [
+     "equipItem",
+     "empty_crown"
+    ],
+    [
+     "upgrade",
+     "weapon"
+    ],
+    [
+     "upgrade",
+     "weapon"
+    ],
+    [
+     "upgrade",
+     "weapon"
+    ],
+    [
+     "upgrade",
+     "armor"
+    ],
+    [
+     "upgrade",
+     "armor"
+    ],
+    [
+     "equipRelic",
+     "v:[\"run-1\",\"vault-4/mob0\"]"
+    ],
+    [
+     "equipRelic",
+     "v:[\"run-1\",\"vault-1/mob5\"]"
+    ],
+    [
+     "equipRelic",
+     "v:[\"run-1\",\"vault-4/mob3\"]"
+    ],
+    [
+     "equipRelic",
+     "v:[\"run-1\",\"vault-7/chief\"]"
+    ],
+    [
+     "enhanceRelic",
+     "v:[\"run-1\",\"vault-4/mob0\"]"
+    ],
+    [
+     "rerollRelic",
+     "v:[\"run-1\",\"vault-4/mob3\"]"
+    ],
+    [
+     "toggleLockRelic",
+     "v:[\"run-1\",\"vault-4/mob3\"]"
+    ],
+    [
+     "saveOutfit",
+     "I"
+    ],
+    [
+     "removeRelic",
+     "weapon"
+    ],
+    [
+     "saveOutfit",
+     "II"
+    ],
+    [
+     "changeOutfit",
+     "I"
+    ]
+   ],
+   "rosters": {
+    "swordsman": {
+     "stats": {
+      "maxHp": 877,
+      "maxStamina": 179,
+      "maxMana": 0,
+      "attack": 143.375,
+      "defense": 0.183,
+      "speed": 292.193,
+      "staminaRegen": 55.44,
+      "manaRegen": 0,
+      "poise": 1.4244,
+      "critChance": 0.123,
+      "critDamage": 0.132,
+      "cdr": 0.08,
+      "elemDamage": 0
+     },
+     "weapon": "拂晓",
+     "skills": {
+      "cinder_slash": 1,
+      "sky_break": 1,
+      "ashen_step": 1,
+      "reed_wave": 1,
+      "ember_hook": 1,
+      "swallow_blades": 1
+     },
+     "main": [
+      "cinder_slash",
+      "sky_break",
+      "ashen_step",
+      "reed_wave",
+      null
+     ],
+     "sets": {
+      "hearth": 0,
+      "vigil": 0,
+      "gale": 2,
+      "reliquary": 0,
+      "astral": 0,
+      "breaker": 1
+     },
+     "effects": [
+      "storm_arc"
+     ]
+    },
+    "mage": {
+     "stats": {
+      "maxHp": 877,
+      "maxStamina": 179,
+      "maxMana": 136,
+      "attack": 143.375,
+      "defense": 0.183,
+      "speed": 292.193,
+      "staminaRegen": 55.44,
+      "manaRegen": 11.5,
+      "poise": 1.4244,
+      "critChance": 0.123,
+      "critDamage": 0.132,
+      "cdr": 0.08,
+      "elemDamage": 0
+     },
+     "weapon": "测潮星盘",
+     "skills": {
+      "cinder_bolt": 1,
+      "rime_bolt": 1,
+      "spark_chain": 1,
+      "rime_step": 1
+     },
+     "main": [
+      "cinder_bolt",
+      "rime_bolt",
+      "spark_chain",
+      "rime_step",
+      null
+     ],
+     "sets": {
+      "hearth": 0,
+      "vigil": 0,
+      "gale": 2,
+      "reliquary": 0,
+      "astral": 0,
+      "breaker": 1
+     },
+     "effects": [
+      "storm_arc"
+     ]
+    },
+    "paladin": {
+     "stats": {
+      "maxHp": 942,
+      "maxStamina": 179,
+      "maxMana": 0,
+      "attack": 144.80875,
+      "defense": 0.22500000000000006,
+      "speed": 292.193,
+      "staminaRegen": 55.44,
+      "manaRegen": 0,
+      "poise": 1.4244,
+      "critChance": 0.123,
+      "critDamage": 0.132,
+      "cdr": 0.08,
+      "elemDamage": 0
+     },
+     "weapon": "拂晓",
+     "skills": {
+      "cinder_slash": 1,
+      "sky_break": 1,
+      "ashen_step": 1,
+      "reed_wave": 1,
+      "ember_hook": 1,
+      "swallow_blades": 1,
+      "paladin_rise": 1,
+      "paladin_flame": 1,
+      "paladin_vortex": 1,
+      "paladin_charge": 1,
+      "paladin_fall": 1,
+      "paladin_cross": 1,
+      "paladin_blessing": 1,
+      "paladin_awakening": 1
+     },
+     "main": [
+      "paladin_rise",
+      "paladin_flame",
+      "paladin_vortex",
+      "paladin_charge",
+      "paladin_awakening"
+     ],
+     "sets": {
+      "hearth": 0,
+      "vigil": 0,
+      "gale": 2,
+      "reliquary": 0,
+      "astral": 0,
+      "breaker": 1
+     },
+     "effects": [
+      "storm_arc"
+     ]
+    },
+    "assassin": {
+     "stats": {
+      "maxHp": 763,
+      "maxStamina": 179,
+      "maxMana": 0,
+      "attack": 140.5075,
+      "defense": 0.18300000000000002,
+      "speed": 338.94388,
+      "staminaRegen": 55.44,
+      "manaRegen": 0,
+      "poise": 1.4244,
+      "critChance": 0.123,
+      "critDamage": 0.132,
+      "cdr": 0.08,
+      "elemDamage": 0
+     },
+     "weapon": "拂晓",
+     "skills": {
+      "cinder_slash": 1,
+      "sky_break": 1,
+      "ashen_step": 1,
+      "reed_wave": 1,
+      "ember_hook": 1,
+      "swallow_blades": 1,
+      "assassin_rise": 1,
+      "assassin_backstab": 1,
+      "assassin_lotus": 1,
+      "assassin_decoy": 1,
+      "assassin_flurry": 1,
+      "assassin_fan": 1,
+      "assassin_cross": 1,
+      "assassin_awakening": 1
+     },
+     "main": [
+      "assassin_rise",
+      "assassin_backstab",
+      "assassin_lotus",
+      "assassin_decoy",
+      "assassin_awakening"
+     ],
+     "sets": {
+      "hearth": 0,
+      "vigil": 0,
+      "gale": 2,
+      "reliquary": 0,
+      "astral": 0,
+      "breaker": 1
+     },
+     "effects": [
+      "storm_arc"
+     ]
+    },
+    "guardian": {
+     "stats": {
+      "maxHp": 1097,
+      "maxStamina": 179,
+      "maxMana": 0,
+      "attack": 141.94125,
+      "defense": 0.3762,
+      "speed": 254.20791,
+      "staminaRegen": 55.44,
+      "manaRegen": 0,
+      "poise": 1.4244,
+      "critChance": 0.123,
+      "critDamage": 0.132,
+      "cdr": 0.08,
+      "elemDamage": 0
+     },
+     "weapon": "拂晓",
+     "skills": {
+      "cinder_slash": 1,
+      "sky_break": 1,
+      "ashen_step": 1,
+      "reed_wave": 1,
+      "ember_hook": 1,
+      "swallow_blades": 1,
+      "guardian_crush": 1,
+      "guardian_wall": 1,
+      "guardian_ram": 1,
+      "guardian_fault": 1,
+      "guardian_reflect": 1,
+      "guardian_boomerang": 1,
+      "guardian_drop": 1,
+      "guardian_awakening": 1
+     },
+     "main": [
+      "guardian_crush",
+      "guardian_wall",
+      "guardian_ram",
+      "guardian_fault",
+      "guardian_awakening"
+     ],
+     "sets": {
+      "hearth": 0,
+      "vigil": 0,
+      "gale": 2,
+      "reliquary": 0,
+      "astral": 0,
+      "breaker": 1
+     },
+     "effects": [
+      "storm_arc"
+     ]
+    },
+    "priest": {
+     "stats": {
+      "maxHp": 1032,
+      "maxStamina": 179,
+      "maxMana": 0,
+      "attack": 134.7725,
+      "defense": 0.2502,
+      "speed": 265.89563,
+      "staminaRegen": 55.44,
+      "manaRegen": 0,
+      "poise": 1.4244,
+      "critChance": 0.123,
+      "critDamage": 0.132,
+      "cdr": 0.08,
+      "elemDamage": 0
+     },
+     "weapon": "拂晓",
+     "skills": {
+      "cinder_slash": 1,
+      "sky_break": 1,
+      "ashen_step": 1,
+      "reed_wave": 1,
+      "ember_hook": 1,
+      "swallow_blades": 1,
+      "priest_quake": 1,
+      "priest_hook": 1,
+      "priest_shoulder": 1,
+      "priest_banner": 1,
+      "priest_meteor": 1,
+      "priest_rage": 1,
+      "priest_spin": 1,
+      "priest_awakening": 1
+     },
+     "main": [
+      "priest_quake",
+      "priest_hook",
+      "priest_shoulder",
+      "priest_banner",
+      "priest_awakening"
+     ],
+     "sets": {
+      "hearth": 0,
+      "vigil": 0,
+      "gale": 2,
+      "reliquary": 0,
+      "astral": 0,
+      "breaker": 1
+     },
+     "effects": [
+      "storm_arc"
+     ]
+    },
+    "elementalist": {
+     "stats": {
+      "maxHp": 812,
+      "maxStamina": 179,
+      "maxMana": 136,
+      "attack": 143.375,
+      "defense": 0.2166000000000001,
+      "speed": 300.95878999999996,
+      "staminaRegen": 55.44,
+      "manaRegen": 11.5,
+      "poise": 1.4244,
+      "critChance": 0.123,
+      "critDamage": 0.132,
+      "cdr": 0.08,
+      "elemDamage": 0
+     },
+     "weapon": "测潮星盘",
+     "skills": {
+      "cinder_bolt": 1,
+      "rime_bolt": 1,
+      "spark_chain": 1,
+      "rime_step": 1,
+      "elementalist_orb": 1,
+      "elementalist_spike": 1,
+      "elementalist_thunder": 1,
+      "elementalist_well": 1,
+      "elementalist_meteor": 1,
+      "elementalist_lance": 1,
+      "elementalist_blink": 1,
+      "elementalist_awakening": 1
+     },
+     "main": [
+      "elementalist_orb",
+      "elementalist_spike",
+      "elementalist_thunder",
+      "elementalist_well",
+      "elementalist_awakening"
+     ],
+     "sets": {
+      "hearth": 0,
+      "vigil": 0,
+      "gale": 2,
+      "reliquary": 0,
+      "astral": 0,
+      "breaker": 1
+     },
+     "effects": [
+      "storm_arc"
+     ]
+    }
+   },
+   "importReceipt": {
+    "mergedItems": 7,
+    "mergedRunes": 558,
+    "mergedSeals": 0,
+    "mergedMaterials": 45,
+    "mergedBest": false,
+    "pending": false
+   },
+   "rerollSeed": 39127
+  },
+  "mage": {
+   "filename": "mixed-mage.raw.json",
+   "sha256": "5d016bac07e1f6bb627013d0725fe859c40019292e1a59b128d66a5ecee81f66",
+   "origin": "tests/v2/fixtures/cxrp-mage-native-ending.raw.json",
+   "tape": [
+    [
+     "buy",
+     "bell_blade",
+     "smith"
+    ],
+    [
+     "buy",
+     "dawn_greatsword",
+     "smith"
+    ],
+    [
+     "buy",
+     "bell_rod",
+     "smith"
+    ],
+    [
+     "buy",
+     "tide_astrolabe",
+     "smith"
+    ],
+    [
+     "buy",
+     "sunlight_coat",
+     "smith"
+    ],
+    [
+     "buy",
+     "moon_pendant",
+     "merchant"
+    ],
+    [
+     "switchClass",
+     "swordsman"
+    ],
+    [
+     "equipItem",
+     "dawn_greatsword"
+    ],
+    [
+     "switchClass",
+     "mage"
+    ],
+    [
+     "equipItem",
+     "tide_astrolabe"
+    ],
+    [
+     "switchClass",
+     "mage"
+    ],
+    [
+     "equipItem",
+     "sunlight_coat"
+    ],
+    [
+     "equipItem",
+     "empty_crown"
+    ],
+    [
+     "upgrade",
+     "weapon"
+    ],
+    [
+     "upgrade",
+     "weapon"
+    ],
+    [
+     "upgrade",
+     "weapon"
+    ],
+    [
+     "upgrade",
+     "armor"
+    ],
+    [
+     "upgrade",
+     "armor"
+    ],
+    [
+     "equipRelic",
+     "v:[\"run-1\",\"vault-4/mob0\"]"
+    ],
+    [
+     "equipRelic",
+     "v:[\"run-1\",\"vault-1/mob5\"]"
+    ],
+    [
+     "equipRelic",
+     "v:[\"run-1\",\"vault-4/mob3\"]"
+    ],
+    [
+     "equipRelic",
+     "v:[\"run-1\",\"vault-7/chief\"]"
+    ],
+    [
+     "enhanceRelic",
+     "v:[\"run-1\",\"vault-4/mob0\"]"
+    ],
+    [
+     "rerollRelic",
+     "v:[\"run-1\",\"vault-4/mob3\"]"
+    ],
+    [
+     "toggleLockRelic",
+     "v:[\"run-1\",\"vault-4/mob3\"]"
+    ],
+    [
+     "saveOutfit",
+     "I"
+    ],
+    [
+     "removeRelic",
+     "weapon"
+    ],
+    [
+     "saveOutfit",
+     "II"
+    ],
+    [
+     "changeOutfit",
+     "I"
+    ]
+   ],
+   "rosters": {
+    "swordsman": {
+     "stats": {
+      "maxHp": 877,
+      "maxStamina": 170,
+      "maxMana": 0,
+      "attack": 143.375,
+      "defense": 0.183,
+      "speed": 292.193,
+      "staminaRegen": 53.135999999999996,
+      "manaRegen": 0,
+      "poise": 1.4244,
+      "critChance": 0.123,
+      "critDamage": 0.132,
+      "cdr": 0.08,
+      "elemDamage": 0
+     },
+     "weapon": "拂晓",
+     "skills": {
+      "cinder_slash": 1,
+      "sky_break": 1,
+      "ashen_step": 1,
+      "reed_wave": 1
+     },
+     "main": [
+      "cinder_slash",
+      "sky_break",
+      "ashen_step",
+      "reed_wave",
+      null
+     ],
+     "sets": {
+      "hearth": 0,
+      "vigil": 0,
+      "gale": 2,
+      "reliquary": 0,
+      "astral": 0,
+      "breaker": 1
+     },
+     "effects": [
+      "storm_arc"
+     ]
+    },
+    "mage": {
+     "stats": {
+      "maxHp": 877,
+      "maxStamina": 170,
+      "maxMana": 150,
+      "attack": 143.375,
+      "defense": 0.183,
+      "speed": 292.193,
+      "staminaRegen": 53.135999999999996,
+      "manaRegen": 12.190000000000001,
+      "poise": 1.4244,
+      "critChance": 0.123,
+      "critDamage": 0.132,
+      "cdr": 0.08,
+      "elemDamage": 0
+     },
+     "weapon": "测潮星盘",
+     "skills": {
+      "cinder_bolt": 1,
+      "rime_bolt": 1,
+      "spark_chain": 1,
+      "rime_step": 1,
+      "ice_mirror": 1,
+      "storm_lance": 1
+     },
+     "main": [
+      "cinder_bolt",
+      "rime_bolt",
+      "spark_chain",
+      "rime_step",
+      null
+     ],
+     "sets": {
+      "hearth": 0,
+      "vigil": 0,
+      "gale": 2,
+      "reliquary": 0,
+      "astral": 0,
+      "breaker": 1
+     },
+     "effects": [
+      "storm_arc"
+     ]
+    },
+    "paladin": {
+     "stats": {
+      "maxHp": 942,
+      "maxStamina": 170,
+      "maxMana": 0,
+      "attack": 144.80875,
+      "defense": 0.22500000000000006,
+      "speed": 292.193,
+      "staminaRegen": 53.135999999999996,
+      "manaRegen": 0,
+      "poise": 1.4244,
+      "critChance": 0.123,
+      "critDamage": 0.132,
+      "cdr": 0.08,
+      "elemDamage": 0
+     },
+     "weapon": "拂晓",
+     "skills": {
+      "cinder_slash": 1,
+      "sky_break": 1,
+      "ashen_step": 1,
+      "reed_wave": 1,
+      "paladin_rise": 1,
+      "paladin_flame": 1,
+      "paladin_vortex": 1,
+      "paladin_charge": 1,
+      "paladin_fall": 1,
+      "paladin_cross": 1,
+      "paladin_blessing": 1,
+      "paladin_awakening": 1
+     },
+     "main": [
+      "paladin_rise",
+      "paladin_flame",
+      "paladin_vortex",
+      "paladin_charge",
+      "paladin_awakening"
+     ],
+     "sets": {
+      "hearth": 0,
+      "vigil": 0,
+      "gale": 2,
+      "reliquary": 0,
+      "astral": 0,
+      "breaker": 1
+     },
+     "effects": [
+      "storm_arc"
+     ]
+    },
+    "assassin": {
+     "stats": {
+      "maxHp": 763,
+      "maxStamina": 170,
+      "maxMana": 0,
+      "attack": 140.5075,
+      "defense": 0.18300000000000002,
+      "speed": 338.94388,
+      "staminaRegen": 53.135999999999996,
+      "manaRegen": 0,
+      "poise": 1.4244,
+      "critChance": 0.123,
+      "critDamage": 0.132,
+      "cdr": 0.08,
+      "elemDamage": 0
+     },
+     "weapon": "拂晓",
+     "skills": {
+      "cinder_slash": 1,
+      "sky_break": 1,
+      "ashen_step": 1,
+      "reed_wave": 1,
+      "assassin_rise": 1,
+      "assassin_backstab": 1,
+      "assassin_lotus": 1,
+      "assassin_decoy": 1,
+      "assassin_flurry": 1,
+      "assassin_fan": 1,
+      "assassin_cross": 1,
+      "assassin_awakening": 1
+     },
+     "main": [
+      "assassin_rise",
+      "assassin_backstab",
+      "assassin_lotus",
+      "assassin_decoy",
+      "assassin_awakening"
+     ],
+     "sets": {
+      "hearth": 0,
+      "vigil": 0,
+      "gale": 2,
+      "reliquary": 0,
+      "astral": 0,
+      "breaker": 1
+     },
+     "effects": [
+      "storm_arc"
+     ]
+    },
+    "guardian": {
+     "stats": {
+      "maxHp": 1097,
+      "maxStamina": 170,
+      "maxMana": 0,
+      "attack": 141.94125,
+      "defense": 0.3762,
+      "speed": 254.20791,
+      "staminaRegen": 53.135999999999996,
+      "manaRegen": 0,
+      "poise": 1.4244,
+      "critChance": 0.123,
+      "critDamage": 0.132,
+      "cdr": 0.08,
+      "elemDamage": 0
+     },
+     "weapon": "拂晓",
+     "skills": {
+      "cinder_slash": 1,
+      "sky_break": 1,
+      "ashen_step": 1,
+      "reed_wave": 1,
+      "guardian_crush": 1,
+      "guardian_wall": 1,
+      "guardian_ram": 1,
+      "guardian_fault": 1,
+      "guardian_reflect": 1,
+      "guardian_boomerang": 1,
+      "guardian_drop": 1,
+      "guardian_awakening": 1
+     },
+     "main": [
+      "guardian_crush",
+      "guardian_wall",
+      "guardian_ram",
+      "guardian_fault",
+      "guardian_awakening"
+     ],
+     "sets": {
+      "hearth": 0,
+      "vigil": 0,
+      "gale": 2,
+      "reliquary": 0,
+      "astral": 0,
+      "breaker": 1
+     },
+     "effects": [
+      "storm_arc"
+     ]
+    },
+    "priest": {
+     "stats": {
+      "maxHp": 1032,
+      "maxStamina": 170,
+      "maxMana": 0,
+      "attack": 134.7725,
+      "defense": 0.2502,
+      "speed": 265.89563,
+      "staminaRegen": 53.135999999999996,
+      "manaRegen": 0,
+      "poise": 1.4244,
+      "critChance": 0.123,
+      "critDamage": 0.132,
+      "cdr": 0.08,
+      "elemDamage": 0
+     },
+     "weapon": "拂晓",
+     "skills": {
+      "cinder_slash": 1,
+      "sky_break": 1,
+      "ashen_step": 1,
+      "reed_wave": 1,
+      "priest_quake": 1,
+      "priest_hook": 1,
+      "priest_shoulder": 1,
+      "priest_banner": 1,
+      "priest_meteor": 1,
+      "priest_rage": 1,
+      "priest_spin": 1,
+      "priest_awakening": 1
+     },
+     "main": [
+      "priest_quake",
+      "priest_hook",
+      "priest_shoulder",
+      "priest_banner",
+      "priest_awakening"
+     ],
+     "sets": {
+      "hearth": 0,
+      "vigil": 0,
+      "gale": 2,
+      "reliquary": 0,
+      "astral": 0,
+      "breaker": 1
+     },
+     "effects": [
+      "storm_arc"
+     ]
+    },
+    "elementalist": {
+     "stats": {
+      "maxHp": 812,
+      "maxStamina": 170,
+      "maxMana": 150,
+      "attack": 143.375,
+      "defense": 0.2166000000000001,
+      "speed": 300.95878999999996,
+      "staminaRegen": 53.135999999999996,
+      "manaRegen": 12.190000000000001,
+      "poise": 1.4244,
+      "critChance": 0.123,
+      "critDamage": 0.132,
+      "cdr": 0.08,
+      "elemDamage": 0
+     },
+     "weapon": "测潮星盘",
+     "skills": {
+      "cinder_bolt": 1,
+      "rime_bolt": 1,
+      "spark_chain": 1,
+      "rime_step": 1,
+      "ice_mirror": 1,
+      "storm_lance": 1,
+      "elementalist_orb": 1,
+      "elementalist_spike": 1,
+      "elementalist_thunder": 1,
+      "elementalist_well": 1,
+      "elementalist_meteor": 1,
+      "elementalist_lance": 1,
+      "elementalist_blink": 1,
+      "elementalist_awakening": 1
+     },
+     "main": [
+      "elementalist_orb",
+      "elementalist_spike",
+      "elementalist_thunder",
+      "elementalist_well",
+      "elementalist_awakening"
+     ],
+     "sets": {
+      "hearth": 0,
+      "vigil": 0,
+      "gale": 2,
+      "reliquary": 0,
+      "astral": 0,
+      "breaker": 1
+     },
+     "effects": [
+      "storm_arc"
+     ]
+    }
+   },
+   "importReceipt": {
+    "mergedItems": 7,
+    "mergedRunes": 558,
+    "mergedSeals": 0,
+    "mergedMaterials": 45,
+    "mergedBest": false,
+    "pending": false
+   },
+   "rerollSeed": 39127
+  }
+ }
+}

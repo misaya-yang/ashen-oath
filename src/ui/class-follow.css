@@ -1,0 +1,23 @@
+/* Two little sparks around the edge, never an overlaid flash across the artwork. */
+.class-follow-rim{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.hot-slot[data-class-follow] .skill-icon{transform-origin:center}
+.v6-actions button[data-class-follow]{position:relative}
+.field-actions .evasion[data-class-follow] kbd{border-color:#ffe6a0;color:#fff0c3;box-shadow:0 0 0 1px #91622d}
+.turn-skill-page[data-follow-page],.v6-touch .v6-drawer-toggle[data-follow-drawer],.v6-touch[data-drawer=closed]:has(.v6-arts-drawer [data-follow-page]) .v6-drawer-toggle{
+ border-color:#ffda83;box-shadow:inset 0 0 0 1px #ffe6a3;color:#fff0bc
+}
+.hud .combo-counter .class-follow-confirm,.portrait-companion .class-follow-confirm{
+ display:block;position:relative;width:max-content;max-width:100%;margin-top:5px;padding:3px 8px;
+ color:#ffe09a;background:linear-gradient(90deg,#342413ed,#201a15db);border-inline-start:2px solid #e9ad4c;
+ font:700 13px/1.2 system-ui,sans-serif;white-space:nowrap;text-align:left;letter-spacing:.03em;text-shadow:0 1px 2px #171008;pointer-events:none
+}
+.class-follow-confirm i{font:normal 9px/1 system-ui;color:#fff4bc;vertical-align:1px}
+.portrait-companion .class-follow-confirm{margin:3px 0 0 auto;font-size:12px;padding:2px 5px}
+@media(prefers-reduced-motion:no-preference){
+ [data-class-follow]:not([data-soft]) .follow-edge-light{animation:follow-trace .88s linear infinite}
+ .hot-slot[data-class-follow]:not([data-soft]) .skill-icon{animation:follow-icon .78s ease-in-out infinite}
+ .class-follow-confirm:not([data-soft]){animation:follow-arrive .16s ease-out both}
+}
+@keyframes follow-trace{to{stroke-dashoffset:-50}}
+@keyframes follow-icon{0%,100%{scale:.95}50%{scale:1.035}}
+@keyframes follow-arrive{from{opacity:.8;translate:0 3px}to{opacity:1;translate:0 0}}

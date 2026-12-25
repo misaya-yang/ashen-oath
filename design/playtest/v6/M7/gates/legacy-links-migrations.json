@@ -1,0 +1,32 @@
+[
+  {
+    "file": "tests/v4/links.test.ts",
+    "oldName": "two pieces are passive, four-piece fire burns once and reliquary breaks more poise on the marked victim",
+    "newName": "two pieces are passive; a real charged release creates a three-second fire trail and a broken elite pays reliquary exactly once",
+    "reason": "FR-M7.2(1,4): the one-time torch and marked-victim relic now pay six damaging fire ticks with real break efficiency, and an elite/boss break immediately resets the shortest non-ultimate spell and heals 10%."
+  },
+  {
+    "file": "tests/v4/links.test.ts",
+    "oldName": "alternating star shots refund a running skill, never the awakening cooldown",
+    "newName": "an actual paired star reaction sends one matching arrow and removes 0.6 seconds from each skill including awakening, not dodge",
+    "reason": "FR-M7.2(5): a real elemental reaction fires a matching bolt and removes 0.6 s from every active-skill timer; awakening is a skill and the dodge timer is not."
+  },
+  {
+    "file": "tests/v4/links.test.ts",
+    "oldName": "a counter after a real parry raises a short vigil ward that expires",
+    "newName": "actual parries at 0, 1 and over 3 seconds release two vigil waves, covering each nearby foe once without creating a ward",
+    "reason": "FR-M7.2(2): a successful parry or shield overflow pays a real bell shockwave once per 3 s; the obsolete self-refreshing guard no longer exists."
+  },
+  {
+    "file": "tests/v4/links.test.ts",
+    "oldName": "an advancing normal after a dodge refunds stamina on the first enemy only",
+    "newName": "a perfect dodge leaves a stationary wind echo that pays twelve stamina only once at its 1.2-second explosion",
+    "reason": "FR-M7.2(3): shift alone never pays; a verified incoming strike dodged at the real window schedules one stationary 1.2 s echo with 12 stamina."
+  },
+  {
+    "file": "tests/v4/links.test.ts",
+    "oldName": "a back hit primes a separate heavy strike rather than multiplying its own damage",
+    "newName": "a naturally earned blood moon echoes a later paid skill at 25% after the hit, never by priming an ordinary back attack",
+    "reason": "FR-M7.2(6): an ordinary back hit does not prime the player. Blood Moon or a 15-critical chain creates a counted delayed 25% copy of the qualifying direct action, never recursive."
+  }
+]

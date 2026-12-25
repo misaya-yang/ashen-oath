@@ -1,0 +1,17 @@
+{
+  "platform": "darwin",
+  "architecture": "arm64",
+  "node": "v24.14.0",
+  "vitest": "5.1.2",
+  "vite": "8.4.0",
+  "phaser": "4.2.1",
+  "configuredTestWorkers": 1,
+  "note": "Air CLI. Captures/replays are documented separately; no claim of GPU FPS from CLI gates.",
+  "baselineFrom": "04aff415159f268f750bf1aa7319176dcaf9958f:design/playtest/v6/M6/gates/working-full-vitest.json.gz",
+  "candidateParent": "f2e84c97be4245bcabd5f5e406f91142fa7cee7b",
+  "parentDeltaAgainstM6": [
+    "docs/v6/M9-ENEMY-COMBAT-POLISH.md"
+  ],
+  "productionEntry": "build/app/game-CjYM1z6G.js",
+  "productionEntrySHA256": "c0fa0e58ce798889279314b8f748784b1ff184f4cd2ac369a72b8c924dc52071"
+}

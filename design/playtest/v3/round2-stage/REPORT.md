@@ -1,0 +1,10 @@
+# 人物的镜头份量与场景着地感
+
+对照 `78dfff4`，候选源码 `78ed431`。Apple M4 · 原生 Chrome/ANGLE Metal · 1280×720；两个独立浏览器进程和测试来源，录像/截图时钟受控，非 FPS 测试。
+
+- [主线同地点 A/B](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/round2-stage/expedition-AB.webp)：守火庭西侧、拾炭小径、废弃炭窑。[灰港西/东 A/B](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/round2-stage/harbor-AB.webp)。没有缩小 UI 来制造观感。主线使用空存档正常进城、接 q1、出征、实战打完 6 个敌人、进炭窑、冷刷新继续；奖励两版均为经验 70、烬魂 70、煤灰铜扣 1。灰港另用仓库现成的通关回归档，走路而非传送。连续模拟战斗中的受伤结果不是逐项锁定的；本检查只比较同房相机/动作、结算和续档。
+- **人物近了多少**：拾炭小径进场 0.700 s，两版玩家均在 (176,445,0)，220 HP，三个敌人 100/100/78 HP。两版实际手部/剑尖世界坐标完全一样，原始距离 76.85；在屏幕上投影 **76.85 → 96.06 px**。常态视野 1280×720 → 1024×576，场上所有实体和武器统一放大 25%。战斗双方拉远或首领出手会退镜，不是角色贴图变大而手够不到。场景边缘/前后包夹/高跳着地由三个数值回归保护。
+- **为什么背景不再是整张纸**：灰港摄像机从西走到东，远景建筑只向左移动约 **203 屏幕像素**，铺地 **870 px**，最近岸边植物 **948 px**，不是同一张图片整体横滑。玩家、铺地和落地阴影在同一投影；后缘有柔和过渡。主城与林地增加局部受光和前景残柱/树根，近景留在战斗角色和预警下方。专属穹顶/祭器间仍保留原来专绘的构图；没有假装给每间房重画新地图。
+- **静止也能看出在动**：[同一坐标、间隔约半秒/0.73秒的原生截屏](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/round2-stage/living-paint.webp)；原图上火盆和破旗两个区域前后均是 0 像素变化。候选实拍对应区域，火焰 **9803/16485（59.5%）**、布料 **6161/15210（40.5%）** 像素的绝对 RGB 差转亮度超过 2/255。[像素统计](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/round2-stage/paint-pixels.json) · [镜头/角色记录](https://github.com/misaya-yang/ashen-oath/blob/0334a4cffc0180dcbf9a06b1a6a826470b2a6478/design/playtest/v3/round2-stage/native.json)。不是整屏滤镜；原画杆和盆座钉在各自的投影层，运动仅由局部小图集重采样生成，未引入外部素材。
+- 两个实机场景无控制台 pageerror / HTTP ≥400。支线独立 `typecheck`、`assets:check`、`build` 均通过；v3 **316/316**。全套 1,454 项：717 通过、732 失败、5 跳过；v2 红项数量与基线相同，全套不是全绿。未宣称个人手感验收或 FPS 提升。
+- 复现：`uvx --offline --from playwright --with pillow python tests/v3/round2-stage-browser.py --before /path/to/baseline-build --after /path/to/candidate-build --raw /tmp/ashen-framing --out /tmp/ashen-framing-report`。点击/键盘均通过公开 UI；浏览器录制用的随机本地端口与玩家的 8080 无关。
