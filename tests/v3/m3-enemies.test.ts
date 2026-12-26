@@ -1,6 +1,8 @@
 import {createHash} from 'node:crypto';
 import {expect,it} from 'vitest';
 import baseline from './m3-baseline.json';
+import coreRoster from '../../src/data/combat-content.json';
+import {districtFoes} from '../../src/data/districtRoster';
 import {content,validateContent} from '../../src/data/content';
 import {Campaign} from '../../src/domain/Campaign';
 import {restoreCampaign} from '../../src/save/migrate';
@@ -18,7 +20,9 @@ const specifications={
 
 it('FR5.1 explicitly classifies all 34 ordinary enemies and no boss',()=>{
   expect(validateContent()).toEqual([]);
-  const common=Object.values(content.enemies).filter(e=>!e.boss);
+  // Freeze the roster this v3 contract shipped with, independently of later field expansions.
+  const v3Ids=new Set([...Object.keys(coreRoster.enemies),...Object.keys(districtFoes)]);
+  const common=Object.values(content.enemies).filter(e=>!e.boss&&v3Ids.has(e.id));
   expect(common).toHaveLength(34);
   expect(common.filter(e=>['ember_pot','wick_choirmaster','moon_fork','flag_buckler'].includes(e.id)).map(e=>e.id).sort()).toEqual(['ember_pot','flag_buckler','moon_fork','wick_choirmaster']);
   expect(common.filter(e=>['grunt','ranged','elite'].includes(e.tier??''))).toHaveLength(34);

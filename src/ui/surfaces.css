@@ -207,6 +207,8 @@ body>.location-hud .location-title{display:flex;align-items:baseline;gap:12px;pa
 body>.location-hud .location-title h2{font:24px/1.25 Ashen,serif;color:#ffdc93;margin:0}
 body>.location-hud p{font:14px/1.5 system-ui,sans-serif;margin:12px 0;color:#f1deba}
 body>.location-hud nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+body>.location-hud nav:has([data-town-journal]){grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.hud .location-hud nav:has([data-town-journal]){gap:5px}
 body>.location-hud button{min-height:44px;padding:7px 3px;background:linear-gradient(#4d3726a6,#100f13bd);color:#ffe3ae;border:1px solid #d5a46666;font:16px Ashen,serif}
 body>.location-hud .ivra-hud-button{width:100%;margin-top:6px}
 body:has(>.home-call)>.location-hud p,body:has(>.home-call)>.location-hud .ivra-hud-button{display:none}

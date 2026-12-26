@@ -3,14 +3,12 @@ import {createPortal} from 'react-dom';
 import {memo,useEffect,useState,type CSSProperties} from 'react';
 import type {UiState} from '../game/Runtime';
 import {content} from '../data/content';
+import {sceneryUrl,townScenery} from './components';
 import './game-fullscreen.css';
 
 export const GameFullscreen=memo(function GameFullscreen({blocked=false,scene,town,dungeon}:{blocked?:boolean;scene:UiState['scene'];town?:string;dungeon?:string}){
- const townBackdrop=town==='moonquay'||town==='frostwatch'||town==='greyharbor'?town:null;
  const dungeonRegion=dungeon&&(frontier(dungeon)??content.dungeons[dungeon])?.region||'ashwood';
- const art=scene==='Town'&&townBackdrop?'/assets/world/town-'+townBackdrop+'-stage.webp':
-  scene==='Title'?'/assets/vault/ui/eclipse.webp':scene==='Dungeon'?'/assets/bg-'+dungeonRegion+'-hd.webp':
-  '/assets/bg-sanctuary-hd.webp';
+ const art=scene==='Dungeon'?sceneryUrl('bg-'+dungeonRegion+'-hd.webp'):townScenery(scene==='Town'?town:undefined);
  const [supported]=useState(()=>document.fullscreenEnabled===true&&typeof document.documentElement.requestFullscreen==='function');
  const [active,setActive]=useState(()=>!!document.fullscreenElement);
  const [error,setError]=useState('');
@@ -30,7 +28,7 @@ export const GameFullscreen=memo(function GameFullscreen({blocked=false,scene,to
  };
  return createPortal(<>
   {scene!=='Title'&&<div className="game-fullscreen-overscan" aria-hidden="true"
-   style={{'--fullscreen-art':'url("'+art+'")'} as CSSProperties}/>}
+   style={{'--fullscreen-art':art} as CSSProperties}/>}
   {supported&&<div className="game-fullscreen-control">
   <button type="button" onClick={toggle} aria-label={active?'退出全屏':'进入全屏'} aria-pressed={active}
    title={active?'退出全屏':'进入全屏'}>{active?'退出全屏':'全屏'} <span aria-hidden="true">{active?'⤢':'⛶'}</span></button>

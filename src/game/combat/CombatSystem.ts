@@ -268,6 +268,9 @@ export class CombatSystem implements CombatPort,Arena {
   setBarricades(barricades:CombatBarricade[]){
     this.arenaMechanics.setBarricades(barricades);
   }
+  releaseRig(kind:'cable'|'vent',x:number,y:number){
+    return this.arenaMechanics.releaseRig(kind,x,y);
+  }
   triggerTacticalProp(kind:TacticalPropKind,x:number,y:number,dir:Direction=this.player.dir):boolean{
     return this.arenaMechanics.triggerTacticalProp(kind,x,y,dir);
   }

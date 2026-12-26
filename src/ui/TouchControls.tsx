@@ -52,6 +52,7 @@ export function TouchControls({view}:{view:UiState}){
  const hiddenLink=!drawer&&links?.activeFollowSkillIds?.length
   ?[...runtime.combat?.auxiliaryArts??[],runtime.combat?.freeArt].find(art=>art&&followReady(links,art.id)):undefined;
  const player=view.combat?.player,execute=player&&executionTarget(player,view.combat!.enemies);
+ const interactionFace=view.interaction?.id==='river-bell'?'敲渡铃':view.interaction?.name;
  const unlock=skillUnlockProfile(view.campaign,view.training||view.scene==='Training');
  const menu=unlock.auxiliaryUnlocked?'副栏':'菜单';
  const close=()=>{setDrawer(false);handle.current?.focus({preventScroll:true});};
@@ -65,7 +66,7 @@ export function TouchControls({view}:{view:UiState}){
     {unlock.parryHintShown&&<Key code="TouchParry" core="parry" label="招架" recovering={(player?.cooldowns.parry??0)>0||(player?.stamina??0)<combatBalance.defense.parryCost}/>}
     <Key code="TouchLight" core="light" className="v6-attack" label="轻击 / 按住蓄力" face="轻击"/>
    </div>
-   {(view.interaction||execute)&&<div className="v6-interact"><Key code="TouchInteract" label={execute?'处决':'交互'} face={execute?'处决':view.interaction?.name}/></div>}
+   {(view.interaction||execute)&&<div className="v6-interact"><Key code="TouchInteract" label={execute?'处决':'交互'} face={execute?'处决':interactionFace}/></div>}
    <TouchForks view={view}/>
    <CombatHotbar view={view} touch drawer={drawer} onCloseDrawer={close}/>
    <button className="v6-drawer-toggle" ref={handle} type="button" aria-expanded={drawer} aria-controls="touch-arts-drawer"

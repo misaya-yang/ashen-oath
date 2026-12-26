@@ -4,6 +4,8 @@ import {GEAR_SETS,GEAR_SLOT_CONFIG} from '../data/gearConfig';
 import {nextWatch,towerFloor,watchName} from '../data/tower';
 import {content} from '../data/content';
 import {townResidentName} from '../data/districtDesks';
+import {RIVER_RESCUE_ACTIVE} from '../data/riverRescue';
+import {riverBrief,riverRescueCleared,RIVER_STOPS} from '../domain/riverWatch';
 import type {Campaign} from '../domain/Campaign';
 import {ROOT_IMPRINTS} from '../domain/progression';
 import type {RunResult} from '../domain/types';
@@ -66,6 +68,14 @@ export function resultRoutes(c:Campaign,r:RunResult):ResultRoutes{
    title:won||ready||status==='complete'?'补取第十三响原页':'再闯哑钟圣堂',
    detail:'封蜡墓市下门通铅封衣室。不拿原页也能交主线。'
   };
+ }
+ const ferry=riverBrief(c.state,r.dungeon);
+ if(ferry&&!ferry.prior&&c.riverRescueStatus(ferry.index)==='promised'){
+  retry={title:'重返'+ferry.stop.location,detail:'约定已保留。重新清场后敲铃，从救援第一间再来。'};
+ }
+ const act=RIVER_STOPS.findIndex(stop=>stop.dungeon===r.dungeon);
+ if(!won&&riverRescueCleared(c.state,act)&&run?.events[RIVER_RESCUE_ACTIVE]){
+  retry={title:'继续追击'+content.enemies[RIVER_STOPS[act].boss].name.split('·').at(-1),detail:'救援已记下，信物仍在。重开远征可以直接走主线。'};
  }
  if(!retryAllowed)retry={title:'当前不能重开',detail:'先回城找'+host+'确认「'+q.title+'」。'};
  return {town,retry,retryAllowed,difficulty:content.difficulties[run?.difficulty??c.state.difficulty].name,firstTaken};

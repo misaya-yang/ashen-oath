@@ -7,10 +7,12 @@ import {activeV7NpcBlessing} from '../../domain/letters';
 import {residentCall} from '../../domain/residentVoice';
 import type {Campaign} from '../../domain/Campaign';
 import type {CampaignState} from '../../domain/types';
+import {riverAsides} from './riverMemory';
 
 export type NpcMoodBadgeKind = 'reaction' | 'bond' | 'blessing' | null;
 
-type Speaker = {interaction: {id: string}; label: {x: number; y: number}; line?: string};
+type Speaker = {interaction: {id: string}; label: {x: number; y: number; width?:number; height?:number}; line?: string;
+  questBadge?: {visible:boolean}; moodBadge?: {visible:boolean}};
 
 /**
  * Computes the overhead mood badge kind for a town NPC:
@@ -107,6 +109,20 @@ export class TownSpeech {
   private halfWidth = 80;
   private banterQueue: DualBanterTurn[] = [];
   private nextTurnAt = 0;
+  private heardRiver = new Set<string>();
+  private checkedAside = false;
+  private riverPlate = false;
+
+  private riverLine(state:CampaignState,pool:readonly Speaker[]){
+    if(this.vault)return;
+    for(const aside of riverAsides(state)){
+      if(this.heardRiver.has(aside.key))continue;
+      const speaker=pool.find(s=>s.interaction.id===aside.id&&!s.line&&!s.questBadge?.visible&&!s.moodBadge?.visible);
+      if(!speaker)continue;
+      this.heardRiver.add(aside.key);
+      return {speaker,line:aside.line};
+    }
+  }
 
   /** Queue an explicit 2-character (or multi-turn) alternating ambient banter sequence. */
   setDualBanter(turns: readonly DualBanterTurn[] | null) {
@@ -143,6 +159,7 @@ export class TownSpeech {
         this.revision = -1;
         this.line = undefined;
         this.since = now;
+        this.checkedAside=false;
       }
     } else if (!this.ambientMode) {
       if (this.speaker) {
@@ -161,10 +178,13 @@ export class TownSpeech {
         const right = cam ? cam.worldView.x + (cam.worldView.width || 1280) : 1280;
         const visible = candidates.filter(s => s.label.x > left + 70 && s.label.x < right - 70);
         const pool = visible.length ? visible : candidates;
+        // One voice at a time. Player-directed speech or a queued exchange
+        // always gets the floor first; later idle turns keep the usual pairs.
+        const aside=this.ambientIndex%3===0?this.riverLine(c.state,visible):undefined;
 
         // Alternate between 2-character dual town banter and single-speaker ambient lines
         let startedDual = false;
-        if (!this.vault && this.ambientIndex % 2 === 0) {
+        if (!aside && !this.vault && this.ambientIndex % 2 === 0) {
           const dual = pickDualTownBanter(c.state.town, c.state, this.banterIndex++);
           if (dual) {
             const hasFirst = candidates.some(s => s.interaction.id === dual.turns[0].speakerId);
@@ -178,8 +198,9 @@ export class TownSpeech {
         this.ambientIndex++;
 
         if (!startedDual) {
-          const pick = pool[(this.ambientIndex - 1) % pool.length];
+          const pick = aside?.speaker ?? pool[(this.ambientIndex - 1) % pool.length];
           const line =
+            aside?.line ??
             pick.line ??
             (!this.vault ? sanctuaryAside(c.state, pick.interaction.id) : undefined) ??
             residentCall(c, pick.interaction.id, this.vault);
@@ -189,7 +210,7 @@ export class TownSpeech {
             this.ambientMode = true;
             this.line = line;
             this.since = now;
-            this.plate = this.draw(scene, line);
+            this.plate = this.draw(scene, line,!!aside);
           }
         }
       }
@@ -206,6 +227,17 @@ export class TownSpeech {
           this.line = line;
           this.since = now - 0.15;
           if (line) this.plate = this.draw(scene, line);
+        }
+      }
+      // Town returns often place the player within speaking range. Give
+      // that resident the full approach line plus a pause before an aside.
+      if(!this.plate&&!this.checkedAside&&now-this.since>=4.6){
+        const reply=this.riverLine(c.state,[this.speaker]);
+        this.checkedAside=true;
+        if(reply){
+          this.plate=this.draw(scene,reply.line,true);
+          this.since=now-.15;
+          this.lastAmbient=now;
         }
       }
     }
@@ -233,13 +265,23 @@ export class TownSpeech {
       const vw = cam.worldView.width || cam.width / (cam.zoom || 1);
       px = Math.max(left + this.halfWidth + 14, Math.min(left + vw - this.halfWidth - 14, px));
     }
-    const py = this.speaker.label.y - 30 + 3 * (1 - reveal);
+    let py = this.speaker.label.y - 30 + 3 * (1 - reveal);
+    // Ivra stands on the near side of the square. Her ordinary baseline
+    // crosses Xiaohe's name and the keeper's commission marker behind her.
+    if(this.riverPlate&&candidates){
+      for(const other of candidates){
+        if(other===this.speaker||Math.abs(other.label.x-px)>this.halfWidth+(other.label.width??70)/2)continue;
+        const top=other.label.y-(other.questBadge?.visible?39:other.moodBadge?.visible?28:9);
+        if(py>=top&&py-34<=other.label.y+(other.label.height??18)+3)py=top;
+      }
+    }
     this.plate
       .setAlpha(Math.min(reveal, (life - t) / 0.25) * maxAlpha)
       .setPosition(Math.round(px), Math.round(py));
   }
 
-  private draw(scene: Phaser.Scene, line: string) {
+  private draw(scene: Phaser.Scene, line: string,river=false) {
+    this.riverPlate=river;
     const text = scene.add
       .text(0, 0, line, {
         fontFamily: '"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif',

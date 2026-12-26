@@ -112,6 +112,29 @@ export class ArenaMechanicsRuntime {
     }else this.obeliskHp-=damage;
   }
 
+  /** Released cables sweep the work lane. A furnace vents on both sides of
+   * its mouth. Resolve through ordinary hits so parries, deaths and loot agree. */
+  releaseRig(kind:'cable'|'vent',x:number,y:number):boolean{
+    const h=this.host,p=h.player,fire=kind==='vent';
+    if(h.stopped||p.dead||!Number.isFinite(x+y)||Math.hypot(p.x-x,(p.y-y)*1.5)>115)return false;
+    let contact=false;
+    for(const enemy of h.enemies){
+      if(enemy.dead)continue;
+      const dx=enemy.x-x;
+      if(fire?laneDistance(enemy,{x,y})>186:Math.abs(dx)>278||Math.abs(enemy.y-y)>68)continue;
+      const dir=direction(dx,p.dir);
+      const hit=h.hit(enemy,{attacker:p,dir,move:fire?'prop-furnace-vent':'prop-taut-cable',
+        element:fire?'fire':'physical',amount:h.book.stats.attack*(fire?.62:.38),poise:fire?18:28,
+        knock:fire?38:104,launch:fire?212:undefined,heavy:true,secondary:true,crowdControl:true,
+        point:{x:enemy.x,y:enemy.y,z:enemy.z+(fire?21:38)}});
+      if(hit)contact=true;
+    }
+    if(contact){
+      h.bumpFreezeFrames(3);
+      h.emit('shake',{x,y,z:0,actorId:p.uid,dir:p.dir,amount:6,duration:.13});
+    }
+    return contact;
+  }
   triggerTacticalProp(kind:TacticalPropKind,x:number,y:number,dir:Direction=this.host.player.dir):boolean{
     const host=this.host;
     if(host.stopped||host.player.dead)return false;

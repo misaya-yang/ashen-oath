@@ -5376,6 +5376,19 @@
       "height": 600
     },
     {
+      "key": "npc:sangjiu",
+      "path": "assets/v7/sangjiu-walk.webp",
+      "consumer": "phaser",
+      "kind": "spritesheet",
+      "bytes": 58774,
+      "sha256": "b1234c7f30edfcb6672318c8a67753142ea595a4be1bfb04e6e26106c9103687",
+      "width": 864,
+      "height": 288,
+      "frameWidth": 216,
+      "frameHeight": 288,
+      "frames": 4
+    },
+    {
       "key": "npc:scribe",
       "path": "assets/world/gray-scribe.webp",
       "consumer": "phaser",
@@ -5703,6 +5716,16 @@
       "sha256": "2c55097157bc49456e755806435a009fd6780baf4d10366c6d015eaa7f308747",
       "width": 800,
       "height": 800
+    },
+    {
+      "key": "prop:river-bell",
+      "path": "assets/v7/river-bell.webp",
+      "consumer": "phaser",
+      "kind": "image",
+      "bytes": 57956,
+      "sha256": "b630f42bc57c8c8d0c8e1190ff1fa9a439de3940708656b1ee6c8344a914c8e3",
+      "width": 384,
+      "height": 448
     },
     {
       "key": "prop:root",
@@ -8462,6 +8485,16 @@
       "height": 1024
     },
     {
+      "key": "v7:expr:sangjiu",
+      "path": "assets/v7/expr-sangjiu.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 186508,
+      "sha256": "2f5c0e343c8cc71118685decdea66d0868cf4792f116d7a699a190faadfded1f",
+      "width": 1024,
+      "height": 1024
+    },
+    {
       "key": "v7:expr:smith",
       "path": "assets/v7/expr-smith.webp",
       "consumer": "ui",
@@ -8503,6 +8536,26 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "frames": 10
+    },
+    {
+      "key": "v7:river-gate",
+      "path": "assets/v7/river-gate.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 190344,
+      "sha256": "0dee326be66e55d5b0ed84f4f0c439e4ba45098d22a897710be73d986f7b3f77",
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "key": "v7:river-morning",
+      "path": "assets/v7/river-morning.webp",
+      "consumer": "ui",
+      "kind": "image",
+      "bytes": 178462,
+      "sha256": "836ad1890ace22cab90b02ad1b31e8d8feacfe6e31ab981629a6b21000e67683",
+      "width": 1536,
+      "height": 864
     },
     {
       "key": "vault:actors",

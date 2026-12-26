@@ -50,6 +50,11 @@ import {BossPhaseArt} from '../vfx/BossPhaseArt';
 import {bossPhaseCue} from '../../data/bossPhaseCues';
 import {BOSS_BANTER} from '../../data/bossBanter';
 import {PROLOGUE_CAGE_ID,PROLOGUE_SCENE_ID,XIAOHE_ART} from '../../data/prologue';
+import {warmStory} from '../../ui/storyArt';
+import {RIVER_STOPS,riverCount,riverRescueCleared,riverRecord,nextRiverRescue} from '../../domain/riverWatch';
+import {BELL_TEXTURE,RiverBell,riverBellPoint,riverBellStop} from './riverBell';
+import {riverObjectRole,riverRescueRoom,riverGift,RIVER_BALANCE_WINDOW} from '../../data/riverRescue';
+import {RiverWorksite,riverEscortBody,riverFitting,RIVER_BANK_ART} from './riverWorksite';
 import {bossColdOpen,bossFinalBreath,chapterCardForDungeon,pendingTownStoryScene,prologueOpeningScene,storyBreakFor} from '../../data/v7Narrative';
 import {campfireCompanions} from '../../data/v7LivingWorld';
 import {partnerCombatCallout,V7_COMPANIONS,type StoryBreakId} from '../../data/v7Companions';
@@ -151,6 +156,12 @@ abstract class ExpeditionScene extends Phaser.Scene{
  private lastHitBy?:string;
  private fieldMarks?:FieldMarks;private cues?:CombatCues;private oathArt?:BossPhaseArt;
  private lampRoute?:{stop:string;trail:Phaser.GameObjects.Graphics};
+ private riverField?:RiverWorksite;
+ private weightChime?:number;
+ private river?:{
+  bell:RiverBell; point:Interaction; label:Phaser.GameObjects.Text; stop:number;
+  revision:number; count:number; ready:boolean;
+ };
  private lightTrace?:LightChainPractice;private lightTracePlate?:Phaser.GameObjects.Text;
  private debug!:CollisionDebug;
  private breakables:Array<{def:RoomPropDef;hitsLeft:number;hitCd:number;gfx:Phaser.GameObjects.GameObject;shadow?:Phaser.GameObjects.Ellipse;halo?:Phaser.GameObjects.Ellipse}>=[];
@@ -163,7 +174,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
  private cageBubble?:Phaser.GameObjects.Text;private captorBubble?:Phaser.GameObjects.Text;private cageAura?:Phaser.GameObjects.Image;
  private abductionVignette?:{girl:Phaser.GameObjects.Image;bubble:Phaser.GameObjects.Text;age:number};
  private prologueRescuedLocal=false;
- private finalBreathShown=false;
+ private finalBreath?:ReturnType<typeof bossFinalBreath>;
  constructor(key:string,mode:'town'|'dungeon'|'training'){super(key);this.mode=mode;}
  preload(){
   const campaign=runtime.campaign;if(!campaign)return;
@@ -208,13 +219,26 @@ abstract class ExpeditionScene extends Phaser.Scene{
    }
   }
   const curRoom=this.mode==='dungeon'?campaign.currentRoom():null;
-  const needXiaohe=curRoom?.escort?.name==='小禾'||curRoom?.escort?.body==='xiaohe'||curRoom?.sceneId===PROLOGUE_SCENE_ID||
-    (curRoom?.sceneId==='d_rootcourt_path'&&!campaign.state.clears.rootcourt&&!campaign.state.flags.prologueRescued);
+  const rescueEscort=curRoom?.escort&&riverEscortBody(curRoom.escort.body);
+  const needXiaohe=rescueEscort?.key==='npc:xiaohe'||curRoom?.escort?.name==='小禾'||curRoom?.escort?.body==='xiaohe'||curRoom?.sceneId===PROLOGUE_SCENE_ID||
+    (curRoom?.sceneId==='d_rootcourt_path'&&!riverRescueRoom(curRoom.key)&&!campaign.state.clears.rootcourt&&!campaign.state.flags.prologueRescued);
   if(needXiaohe){
    scopeNpcs.push('npc:xiaohe');
    if(!this.textures.exists('npc:xiaohe'))this.load.image('npc:xiaohe',XIAOHE_ART);
-  }else if(curRoom?.escort&&curRoom.escort.body!=='window-lamp')scopeNpcs.push('npc:wanderer');
-  const scopeProps=(curRoom?.objects??[]).map(o=>'prop:'+o.prop);
+  }else if(curRoom?.escort&&curRoom.escort.body!=='window-lamp')scopeNpcs.push(rescueEscort?.key??'npc:wanderer');
+  const scopeProps=curRoom&&riverRescueRoom(curRoom.key)?[]:(curRoom?.objects??[]).map(o=>'prop:'+o.prop);
+  if(curRoom&&riverRescueRoom(curRoom.key)){
+   const rescue=riverRescueRoom(curRoom.key)!;
+   const route=riverRecord(campaign.state,rescue.index);
+   for(const obj of curRoom.objects??[]){
+    const role=riverObjectRole(curRoom.key,obj.id,route?.reply);
+    const fitting=role&&riverFitting(role);
+    if(fitting&&!scopeProps.includes(fitting))scopeProps.push(fitting);
+   }
+   if(!this.textures.exists(RIVER_BANK_ART))this.load.image(RIVER_BANK_ART,'assets/v7/river-gate.webp');
+  }
+  if(curRoom?.escort?.body==='window-lamp')scopeProps.push('prop:vault-votive');
+  if(curRoom&&!runtime.isVaultSession&&riverBellStop(campaign.state)!==undefined)scopeProps.push(BELL_TEXTURE);
   // The prologue has its own cage/rescue art and no breakables or echoes.
   if(this.mode==='dungeon'&&curRoom?.sceneId!==PROLOGUE_SCENE_ID)scopeProps.push(V7_PROP_ATLAS_KEY);
   const crew=this.mode==='town'?townPassage(campaign.state,runtime.isVaultSession):undefined;
@@ -249,7 +273,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
   registerClips(this);
   const c=this.campaign,run=c.state.run;this.townId=c.state.town;this.runId=run?.id||'';this.roomKey=run?.room||'';this.room=this.mode==='dungeon'?c.currentRoom():null;
   this.appliedSettings=null;this.tickDebt=0;this.sinceSave=0;this.age=0;this.changed=false;this.settlementAge=0;this.framing=new ExpeditionLens();this.marks=[];this.actors=new Map();this.prevPos.clear();
-  this.lightTrace=undefined;this.lightTracePlate=undefined;this.doorAnnounced=false;this.prologueRescuedLocal=false;this.finalBreathShown=false;
+  this.lightTrace=undefined;this.lightTracePlate=undefined;this.doorAnnounced=false;this.prologueRescuedLocal=false;this.finalBreath=undefined;
   const town=this.mode==='town',training=this.mode==='training',d=c.currentDungeon(),width=town?c.currentTown().width:training?1520:this.room?.width||1280;
   const battle=this.mode==='dungeon'?c.roomBattle():undefined;
   const enemies=training?practiceSpawns():battle?.enemies??[];
@@ -266,7 +290,10 @@ abstract class ExpeditionScene extends Phaser.Scene{
   let biomeHazard:BiomeHazardKind|undefined;
   if(this.mode==='dungeon'&&!training&&run?.v7Arena===1&&this.room?.sceneId!==PROLOGUE_SCENE_ID&&!this.room?.chief&&enemies.length>0){
    const isHazardRoom=this.room?.archetype==='hazard'||run.roomArchetypes?.[this.roomKey]==='hazard';
-   const isMidChapterCombat=!delve&&!roomTactic&&roomIdx>=1;
+   // The downriver beaches share a forest painting, not the kiln floor.
+   // Otherwise alternating fire credits all three kills to an idle rescuer.
+   const atBeach=!!this.room&&riverRescueRoom(this.room.key)?.index===0;
+   const isMidChapterCombat=!delve&&!roomTactic&&roomIdx>=1&&!atBeach;
    if(isHazardRoom||isMidChapterCombat||volatileVow){
     const hazardRegion=delve&&this.room?.panorama?(
      this.room.panorama==='belfry'?'bellcrypt':
@@ -314,7 +341,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
     if(chapter&&this.roomKey==='entry')runtime.toast(chapter.objective);
    }
    const echoes=!night&&!chapter?(content.regions[d.region] as {echoes?:Array<{x:number;text:string}>}|undefined)?.echoes:undefined;
-   if(echoes?.length&&run?.v7Arena!==1){
+   if(!this.riverField&&echoes?.length&&run?.v7Arena!==1){
     const idx=d.rooms.findIndex(r=>r.key===this.roomKey)%echoes.length;
     const echo=echoes[Math.max(0,idx)];
     if(echo?.text&&!c.state.lore.includes(echo.text)){
@@ -340,7 +367,9 @@ abstract class ExpeditionScene extends Phaser.Scene{
    }});runtime.setScreen('play');
   if(this.mode==='dungeon'&&!runtime.training&&d&&!delve&&this.room?.sceneId===PROLOGUE_SCENE_ID){
    if((!checkpoint||checkpoint.time<=0)&&!c.hasSeenBeat('prologue_opening')){
-    runtime.openStoryStage(prologueOpeningScene(c.state));
+    const opening=prologueOpeningScene(c.state);
+    warmStory(opening,c.state.profession??c.state.classId);
+    runtime.openStoryStage(opening);
    }
   }
   if(this.mode==='dungeon'&&!runtime.training&&d&&!delve&&this.room?.sceneId!==PROLOGUE_SCENE_ID){
@@ -354,6 +383,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
    if(this.room?.chief&&d.boss&&c.state.route==='dungeon'&&(!checkpoint||checkpoint.time<=0)&&initial.enemies.some(e=>e.boss&&!e.dead)){
     const coldOpen=bossColdOpen(d.boss,c.state);
     if(coldOpen&&!c.hasSeenBeat(coldOpen.id)){
+     warmStory(coldOpen,c.state.profession??c.state.classId);
      runtime.openStoryStage(coldOpen);
     }
    }
@@ -361,6 +391,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
   if(town&&!runtime.training&&!runtime.isVaultSession&&!runtime.getSnapshot().panels.length&&!runtime.getSnapshot().storyStage){
    const townScene=pendingTownStoryScene(c.state);
    if(townScene&&!c.hasSeenBeat(townScene.id)){
+    warmStory(townScene,c.state.profession??c.state.classId);
     runtime.openStoryStage(townScene,()=>runtime.completeTownArrival());
    }else runtime.completeTownArrival();
   }
@@ -511,6 +542,17 @@ abstract class ExpeditionScene extends Phaser.Scene{
  protected roomMarks(){
   const room=this.room!,run=this.campaign.state.run!,d=this.campaign.currentDungeon()!,width=this.sim.width;
   this.returnLights(run);
+  const stop=riverBellStop(this.campaign.state);
+  if(stop!==undefined&&!runtime.isVaultSession){
+   const {x,y}=riverBellPoint(d.id,width);
+   const label=this.add.text(x,y+21,'',{...textStyle,color:'#ffe0a2',fontSize:'14px'})
+    .setOrigin(.5).setDepth(2100).setVisible(false);
+   this.river={point:{kind:'object',id:'river-bell',name:'敲渡铃',x,y},bell:new RiverBell(this,x,y),
+    label,stop,revision:-1,count:0,ready:false};
+  }
+  const field=riverRescueRoom(room.key);
+  const reply=field&&riverRecord(this.campaign.state,field.index)?.reply;
+  if(field&&reply)this.riverField=new RiverWorksite(this,field.index,field.stage,reply,width);
   const crew=fieldTask(this.campaign.state,run);
   if(crew){
    const {x,y}=signalPosition;
@@ -557,7 +599,11 @@ abstract class ExpeditionScene extends Phaser.Scene{
    let image:Phaser.GameObjects.Image|undefined;
    let gfx:Phaser.GameObjects.Graphics|undefined;
    let glow:Phaser.GameObjects.Image|undefined;
-   if(obj.cursedAltar&&hasV7Atlas){
+   let role=field&&reply&&riverObjectRole(room.key,obj.id,reply);
+   if(field?.index===5&&field.stage==='approach'&&obj===room.objects?.[0])role=riverRecord(this.campaign.state,4)?.reply==='answer'?'pin':'weight';
+   if(role&&this.riverField){
+    image=this.riverField.station(obj.id,role,obj.x,obj.y);
+   }else if(obj.cursedAltar&&hasV7Atlas){
     image=this.add.image(obj.x,obj.y,V7_PROP_ATLAS_KEY,V7_PROP_FRAMES.altar).setOrigin(.5,1).setDisplaySize(96,96).setDepth(1000+obj.y).setName('v7-altar:'+obj.id);
     if(this.campaign.state.settings.effects&&this.textures.exists('vfx:soft-dot')){
      glow=this.add.image(obj.x,obj.y-46,'vfx:soft-dot').setDisplaySize(76,76).setTint(0xc084fc).setBlendMode(Phaser.BlendModes.ADD).setAlpha(.36).setDepth(1001+obj.y);
@@ -586,7 +632,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
   }
   // V7-M3: Materialize region.echoes as glowing interactable room relics instead of room-entry toast.
   const hasAuthoredEcho=!!room.objects?.some(o=>o.echoRelic);
-  if(run.v7Arena===1&&!run.delve&&!room.chief&&room.sceneId!==PROLOGUE_SCENE_ID&&!hasAuthoredEcho&&!nightHunt(d.id)&&!chronicle(d.id)&&!crossing(d.id)){
+  if(!field&&run.v7Arena===1&&!run.delve&&!room.chief&&room.sceneId!==PROLOGUE_SCENE_ID&&!hasAuthoredEcho&&!nightHunt(d.id)&&!chronicle(d.id)&&!crossing(d.id)){
    const rIdx=Math.max(0,d.rooms.findIndex(r=>r.key===this.roomKey));
    const relic=roomEchoRelic(d.region,rIdx);
    if(relic&&!run.events['v7:echo:'+relic.id]){
@@ -616,9 +662,12 @@ abstract class ExpeditionScene extends Phaser.Scene{
   if(room.escort){
    const isXiaohe=room.escort.body==='xiaohe'||room.escort.name==='小禾';
    const lamp=room.escort.body==='window-lamp';
-   const key=lamp?'prop:vault-votive':isXiaohe&&this.textures.exists('npc:xiaohe')?'npc:xiaohe':'npc:wanderer';
-   this.escort=this.add.image(run.escortX??room.escort.start,room.escort.y-(isXiaohe?5:0),key).setOrigin(.5,1);
-   this.escort.setScale((lamp?68:isXiaohe?120:119)/this.escort.height).setDepth(1000+room.escort.y-(isXiaohe||lamp?2:0));
+   const riverActor=riverEscortBody(room.escort.body);
+   const key=riverActor?.key??(lamp?'prop:vault-votive':isXiaohe&&this.textures.exists('npc:xiaohe')?'npc:xiaohe':'npc:wanderer');
+   this.escort=this.add.image(this.campaign.currentEscortX()??room.escort.start,room.escort.y-(isXiaohe?5:0),key).setOrigin(.5,1);
+   if(key==='npc:sangjiu')this.escort.setFrame(0).setOrigin(.5,.965);
+   this.riverField?.carried(room.escort.body);
+   this.escort.setScale((riverActor?.h??(lamp?68:isXiaohe?120:119))/this.escort.height).setDepth(1000+room.escort.y-(isXiaohe||lamp?2:0));
    this.escortLabel=this.add.text(this.escort.x,this.escort.y-(isXiaohe?154:137),room.escort.name,{...textStyle,fontSize:'13px',...(isXiaohe?{color:'#fde68a'}:{})}).setName('npc-label:escort').setOrigin(.5).setDepth(2100);
    if(isXiaohe&&(room.sceneId===PROLOGUE_SCENE_ID||room.sceneId==='d_rootcourt_hollow')){
     const bStyle={fontFamily:'"Noto Sans SC", "Microsoft YaHei", sans-serif',fontSize:'13px',color:'#fffbeb',backgroundColor:'#1a1216e8',padding:{x:9,y:5},stroke:'#090b12',strokeThickness:2};
@@ -628,7 +677,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
     }
    }
   }
-  if(room.sceneId==='d_rootcourt_path'&&!this.campaign.state.clears.rootcourt&&!this.campaign.state.flags.prologueRescued&&!run.events.path_abduction_seen&&this.textures.exists('npc:xiaohe')){
+  if(!field&&room.sceneId==='d_rootcourt_path'&&!this.campaign.state.clears.rootcourt&&!this.campaign.state.flags.prologueRescued&&!run.events.path_abduction_seen&&this.textures.exists('npc:xiaohe')){
    run.events.path_abduction_seen=true;
    const girl=this.add.image(820,446,'npc:xiaohe').setOrigin(.5,1).setDepth(1446);
    girl.setScale(106/girl.height);
@@ -636,7 +685,7 @@ abstract class ExpeditionScene extends Phaser.Scene{
    this.abductionVignette={girl,bubble,age:0};
   }
   const propRegion=run.v7Arena===1?(d.region||'ashwood'):undefined;
-  const baseProps=room.sceneId===PROLOGUE_SCENE_ID?[]:roomBreakables(run.id,room.key,width,!!room.chief,propRegion);
+  const baseProps=field||room.sceneId===PROLOGUE_SCENE_ID?[]:roomBreakables(run.id,room.key,width,!!room.chief,propRegion);
   const doubledProps=vowRank(run.ashenVows,'volatile_grounds')>0&&!room.chief
     ?[...baseProps,...baseProps.filter(p=>p.tactical).map((p,idx)=>({...p,id:p.id+':vow'+idx,x:Math.min(width-90,Math.max(110,p.x+(idx%2===0?140:-140))),y:p.y===448?398:488}))]
     :baseProps;
@@ -807,14 +856,20 @@ abstract class ExpeditionScene extends Phaser.Scene{
   if(this.mode==='dungeon'&&this.campaign.state.route==='results'){
    runtime.input?.clear();const dt=Math.min(delta/1000,.05);
    const res=this.campaign.state.result;
-   const bossId=!runtime.training&&res?.reason==='victory'&&!res.delve?content.dungeons[res.dungeon]?.boss:undefined;
-   const finalScene=!this.finalBreathShown&&bossId?bossFinalBreath(bossId,this.campaign.state):null;
-   const showFinal=!!(finalScene&&!this.campaign.hasSeenBeat(finalScene.id));
-   this.audio.setScore(scoreForArea('results',{victory:res?.reason==='victory'}));this.audio.update(dt,false);this.settlementAge+=dt;const visual=this.sim.snapshot;this.syncActors(showFinal?dt*.45:dt,this.settlementAge,visual);this.effects.sync(visual,0);runtime.interaction(null);
-   if(showFinal&&this.settlementAge>=1.05){
-    this.finalBreathShown=true;
-    runtime.openStoryStage(finalScene!,()=>{runtime.setScreen('results');runtime.navigate('Results');});
-   }else if(!showFinal&&this.settlementAge>=.78){
+   // Evaluate the ending once, including repeat wins without an epilogue.
+   // Use the existing settlement animation to decode the first portrait.
+   if(this.finalBreath===undefined){
+    const bossId=!runtime.training&&res?.reason==='victory'&&!res.delve?content.dungeons[res.dungeon]?.boss:undefined;
+    const scene=bossId?bossFinalBreath(bossId,this.campaign.state):null;
+    this.finalBreath=scene&&!this.campaign.hasSeenBeat(scene.id)?scene:null;
+    if(this.finalBreath)warmStory(this.finalBreath,this.campaign.state.profession??this.campaign.state.classId);
+   }
+   const finalScene=this.finalBreath;
+   this.audio.setScore(scoreForArea('results',{victory:res?.reason==='victory'}));this.audio.update(dt,false);this.settlementAge+=dt;const visual=this.sim.snapshot;this.syncActors(finalScene?dt*.45:dt,this.settlementAge,visual);this.effects.sync(visual,0);runtime.interaction(null);
+   if(finalScene&&this.settlementAge>=1.05){
+    this.finalBreath=null;
+    runtime.openStoryStage(finalScene,()=>{runtime.setScreen('results');runtime.navigate('Results');});
+   }else if(!finalScene&&this.settlementAge>=.78){
     runtime.setScreen('results');runtime.navigate('Results');
    }else runtime.publishFrame(performance.now());
    return;
@@ -936,6 +991,10 @@ abstract class ExpeditionScene extends Phaser.Scene{
      if(event.type==='action'&&event.kind==='barricade-block'&&event.x!==undefined&&event.y!==undefined){
       this.spawnRingVfx(event.x,event.y-34,0x94a3b8,76,0xe2e8f0);
      }
+     if(this.riverField&&event.type==='hit'&&event.actorId===visual.player.uid&&event.x!==undefined&&event.y!==undefined
+        &&this.campaign.state.settings.effects&&!this.campaign.state.settings.reducedFlash){
+      this.riverField.impact(event.x,event.y-(event.z??32),this.age,event.dir??visual.player.dir,event.element==='fire');
+     }
      if(event.type==='hit'&&event.targetId===visual.player.uid&&event.actorId){
       const attacker=visual.enemies.find(e=>e.uid===event.actorId);
       if(attacker?.definitionId)this.lastHitBy=attacker.definitionId;
@@ -1047,7 +1106,25 @@ abstract class ExpeditionScene extends Phaser.Scene{
     this.dualCallout.paint(b.line,{head:{x:b.x,y:b.y-136},foot:{x:b.x,y:b.y}},hero,wordAlpha(this.wordTime-b.since),this.oathArt?.phasePlate);
    }else{this.dualCallout.hide();this.dualBeat=undefined;}
   }
-  if(this.escort&&this.room?.escort&&!this.prologueRescuedLocal){this.escort.x=this.campaign.state.run?.escortX??this.room.escort.start;this.escortLabel?.setX(this.escort.x);this.escort.setTint(this.campaign.state.run?.events.escorted?0xc6e5d3:0xffffff);}
+  if(this.escort&&this.room?.escort&&!this.prologueRescuedLocal){const oldX=this.escort.x;this.escort.x=this.campaign.currentEscortX()??this.room.escort.start;
+   if(this.riverField){
+    const moving=this.escort.x>oldX+.01;
+    const floating=this.room.escort.body==='window-lamp';
+    // The passenger approaches along the far side of the plank, leaving the
+    // foreground lever and the player's silhouette clear at the hand-off.
+    const stride=moving?Math.abs(Math.sin(this.escort.x/9))*2.5:0;
+    const lane=this.room.escort.y-18-31*Math.max(0,Math.min(1,(this.escort.x-this.room.escort.end+98)/98));
+    this.escort.y=lane-(floating?12+Math.sin(this.age*3)*3:stride);
+    if(moving)this.escort.setFlipX(false);
+    this.escort.setDepth(997+lane);
+    this.escortLabel?.setY(this.escort.y-this.escort.displayHeight-18);
+    const crossed=this.campaign.state.run?.events[this.roomKey+'-2'];
+    const status=this.room.escort.name+(crossed?' · 已送达':'');
+    if(this.escortLabel&&this.escortLabel.text!==status)this.escortLabel.setText(status);
+    this.riverField.updateEscort(this.escort,oldX);
+   }
+   this.escortLabel?.setX(this.escort.x);this.escort.setTint(this.campaign.currentEscortDone()?0xc6e5d3:0xffffff);
+  }
   this.stepRingVfx(frameDt);
   this.updateMarks(Math.min(delta/1000,.05));
   if(this.sinceSave>4){this.checkpoint();this.sinceSave=0;}
@@ -1093,6 +1170,15 @@ abstract class ExpeditionScene extends Phaser.Scene{
  protected updateMarks(dt=0){
   const p=this.sim.player;let nearest:Interaction|null=null,distance=116,speaker:Mark|undefined;
   const npcSpeakers:Mark[]=[];
+  const field=this.riverField&&this.campaign.riverObjective();
+  if(this.riverField){
+   const run=this.campaign.state.run!;
+   this.riverField.guide(field?.target,run.seconds,this.age,this.campaign.state.settings);
+   const beat=field?.target?.endsWith('-3')&&run.riverBalanceStarted!==undefined
+    ?Math.floor(3*(run.seconds-run.riverBalanceStarted)/RIVER_BALANCE_WINDOW):undefined;
+   if(beat!==undefined&&beat!==this.weightChime)this.audio.ringBell(beat===2?'high':'low');
+   this.weightChime=beat;
+  }
   this.townMemory?.sync(this.campaign.state);this.homecoming?.update(this.campaign.state,this.age,p.x);
   if(this.escort&&revealCaptive(this.room?.sceneId))this.revealBehind(this.escort,1,dt);
   for(const mark of this.marks){
@@ -1113,6 +1199,15 @@ abstract class ExpeditionScene extends Phaser.Scene{
       if(mark.label.visible!==visible)mark.label.setVisible(visible);
       if(mark.label.text!==nextText){mark.label.setText(nextText);mark.label.setColor(nextCol);}
       if(mark.image&&mark.image.visible!==visible)mark.image.setVisible(visible);
+    }
+    if(this.riverField&&mark.image){
+     this.riverField.setDone(i.id,!visible);
+     const current=field?.target===i.id;
+     if(current&&mark.label.style.color!=='#ffdf98')mark.label.setColor('#ffdf98');
+     // Keep the hardware on the ground. Only an action that can succeed owns
+     // a prompt, even while enemies arrive or the passenger is still walking.
+     mark.label.setVisible(current);
+     if(!current)visible=false;
     }
     if(i.id===SIGNAL&&this.homecoming){
       const lit=!!this.campaign.state.run?.events[fieldKey(this.homecoming.passage)];
@@ -1136,11 +1231,11 @@ abstract class ExpeditionScene extends Phaser.Scene{
    const goal=visible||openedDesk?1:.45;
    if(mark.image){
     const openedChest=mark.image.texture.key==='prop:vault-chest-open';
-    const nextAlpha=openedChest?1:goal;
+    const nextAlpha=openedChest||this.riverField?1:goal;
     if(mark.foreground)this.revealBehind(mark.image,goal,dt,isVestryThreatDesk(this.room?.sceneId,i.id));
     else if(mark.image.alpha!==nextAlpha)mark.image.setAlpha(nextAlpha);
    }
-   const nextLabelAlpha=visible?1:.38;
+   const nextLabelAlpha=visible ? 1 : this.riverField ? .78 : .38;
    if(mark.label.alpha!==nextLabelAlpha)mark.label.setAlpha(nextLabelAlpha);
    // Use the same ellipse for an object prompt and its Campaign interaction.
    const dist=Math.hypot(p.x-i.x,(p.y-i.y)*(i.kind==='object'?1.5:1.32));
@@ -1257,6 +1352,37 @@ abstract class ExpeditionScene extends Phaser.Scene{
     }
    }
    if(i.kind==='door'&&i.open&&!i.entryRequiresUse&&this.age>DOOR_SETTLE_SECONDS&&dist<43&&p.z<7&&!p.dead){this.enterDoor(i);return;}
+  }
+  if(this.river){
+   const bell=this.river,state=this.campaign.state;
+   // A pending death blast can keep the room sealed after the last kill.
+   // Only check the authoritative room state when it changes.
+   if(bell.revision!==state.revision){
+    bell.revision=state.revision;
+    const heard=bell.count;
+    bell.count=riverCount(state);
+    if(bell.ready&&bell.count>heard)this.audio.riverReply();
+    const promised=!!riverRecord(state,bell.stop)&&!riverRescueCleared(state,bell.stop);
+    const next=this.campaign.nextRiverStop(),missing=nextRiverRescue(state);
+    const previous=missing>=0&&missing<bell.stop;
+    const listening=next!==undefined&&next<=bell.stop;
+    const cleared=this.campaign.roomClear();
+    bell.ready=cleared&&(promised||listening);
+    if(cleared&&previous&&promised){
+     bell.point.name='查看待援地点';
+     bell.label.setText('先回'+RIVER_STOPS[missing].location+'救援').setVisible(true);
+    }else if(bell.ready){
+     const catchUp=next!==undefined&&next<bell.stop;
+     bell.point.name=promised?'赴约救援 · '+RIVER_STOPS[bell.stop].title:
+      (catchUp?'补听 · ':previous?'听铃 · ':'敲渡铃 · ')+RIVER_STOPS[next??bell.stop].title;
+     bell.label.setText(promised?'赴约 · 前往救援现场':previous?'渡铃 · 听取约定':'渡铃 · 第二百人').setVisible(true);
+    }else bell.label.setVisible(false);
+   }
+   const d=Math.hypot(bell.point.x-p.x,(bell.point.y-p.y)*1.5);
+   const near=bell.ready&&d<distance&&d<=115&&!p.dead;
+   const done=riverRescueCleared(state,bell.stop);
+   bell.bell.update(bell.ready||done,near,this.age,bell.count,done,state.settings.effects);
+   if(near){nearest=bell.point;speaker=undefined;}
   }
   for(let i=this.pickups.length-1;i>=0;i--){
    const pk=this.pickups[i];pk.age+=dt;
@@ -1384,6 +1510,17 @@ abstract class ExpeditionScene extends Phaser.Scene{
   else if(i.kind==='gate')runtime.openMap();
   else if(i.kind==='door'||i.kind==='back'){if(i.open)this.enterDoor(i);else runtime.toast('先清理敌人并完成房间目标，门才会亮起。');}
   else if(i.kind==='object'){
+   if(i.id==='river-bell'&&this.river){
+    const index=this.river.stop;
+    if(this.sim.player.dead)return;
+    if(this.campaign.riverRescueStatus(index)==='promised'){runtime.enterRiverRescue(index);return;}
+    const next=this.campaign.nextRiverStop();
+    if(next===undefined||next>index)return;
+    this.river.bell.strike();
+    this.audio.ringBell('low');
+    void runtime.openRiverStory(next);
+    return;
+   }
    if(i.id===SIGNAL){
     if(this.sim.player.dead||this.sim.player.z>8)return;
     const signal=this.campaign.signalCrew(this.sim.player);
@@ -1413,11 +1550,34 @@ abstract class ExpeditionScene extends Phaser.Scene{
     return;
    }
    if(this.campaign.inspectObject(i.id,this.sim.player)){
+    if(this.riverField&&roomObj){
+     const receipt=this.campaign.riverObjective();
+     const role=receipt&&riverObjectRole(this.roomKey,i.id,receipt.reply);
+     const vent=receipt?.index===4&&receipt.stage==='approach';
+     // Do not let repeatedly rehanging the west counterweight become an attack.
+     const release=roomObj.midCombat&&(!this.room?.objects?.some(o=>o.id===this.roomKey+'-3')||i.id.endsWith('-3'));
+     if(release){
+      if(role==='bell')this.sim.triggerTacticalProp('bell_post',i.x,i.y);
+      else if(vent||role==='winch'||role==='rope'||role==='weight'||role==='pin')
+       this.sim.releaseRig(vent?'vent':'cable',i.x,i.y);
+     }
+     if(this.campaign.state.settings.effects){
+      this.spawnRingVfx(i.x,i.y-15,vent?0xff9e41:0xaad4bf,vent?164:107,0xffdfae);
+      if(!this.campaign.state.settings.reducedFlash)this.riverField.impact(i.x,i.y-39,this.age,this.sim.player.dir,vent||role==='furnace');
+     }
+     const final=receipt?.stage==='landing'&&receipt.done===receipt.total;
+     if(final){this.audio.playWorldCue('go-cue');runtime.resultChime?.('reward');}
+     else if(vent||role==='furnace'||role==='pin'||role==='weight')this.audio.riverTool('forge');
+     else if(role==='rope'||role==='winch'||role==='plank')this.audio.riverTool('rope');
+     else this.audio.ringBell(role==='bell'?'low':'high');
+     const reward=final&&content.items[riverGift(receipt.index)]?.name;
+     runtime.toast(roomObj.message+(reward?'　获得「'+reward+'」':''));this.updateMarks();return;
+    }
     if(i.id.endsWith('-abyss')){this.sim.reinforce(this.campaign.spawns());this.effects.burstAbyssPillar(i.x,i.y);this.audio.playWorldCue('abyss-wake');}
     else if(i.id==='seventh_lamp_rescue'){this.effects.burstCageBreak(i.x,i.y);this.audio.playWorldCue('cage-break');this.sim.player.hp=Math.min(this.sim.player.maxHp,this.sim.player.hp+Math.round(this.sim.player.maxHp*.35));}
     else if(roomObj?.echoRelic){this.spawnRingVfx(i.x,i.y-26,0x2dd4bf,126,0x99f6e4);}
     runtime.toast(roomObj?.message||'已经记下。');this.updateMarks();
-   }else runtime.toast('先确保附近没有敌人。');
+   }else runtime.toast(this.riverField?(this.campaign.riverObjective()?.hint??'先完成前一道工序。'):'先确保附近没有敌人。');
   }
  }
  checkpoint(){
@@ -1431,7 +1591,10 @@ abstract class ExpeditionScene extends Phaser.Scene{
   this.sim.player.statuses.weaponGlow=this.campaign.getLoadout(runtime.openStudy).passives.weaponGlow||0;
   this.sim.setAutoExecute(!!this.campaign.state.settings.autoExecute);this.effects?.configure(this.campaign.state.settings);this.audio?.configure(this.campaign.state.settings);this.updateMarks();
  }
- protected release(){if(this.onBargainResolved&&typeof window!=='undefined'){window.removeEventListener(CURSED_BARGAIN_RESOLVED_EVENT,this.onBargainResolved);this.onBargainResolved=undefined;}this.townMemory?.destroy();this.townMemory=undefined;this.words?.destroy();this.words=undefined;this.dualCallout?.destroy();this.dualCallout=undefined;this.dualBeat=undefined;this.lastHitBy=undefined;this.oathArt?.destroy();this.oathArt=undefined;this.homecoming=undefined;this.speech?.clear();this.speech=undefined;for(const b of this.breakables){b.gfx.destroy();b.shadow?.destroy();b.halo?.destroy();}this.breakables=[];for(const bc of this.beacons){bc.gfx.destroy();bc.halo?.destroy();bc.label?.destroy();}this.beacons=[];for(const r of this.ringVfx)r.gfx.destroy();this.ringVfx=[];for(const pk of this.pickups){pk.gfx.destroy();pk.halo?.destroy();}this.pickups=[];this.cues?.destroy();this.cues=undefined;this.fieldMarks?.destroy();this.fieldMarks=undefined;this.checkpoint();for(const a of this.actors.values())a.destroy();this.actors.clear();this.visibleActors.clear();this.prevPos.clear();this.effects?.destroy();this.debug?.destroy();this.audio?.releaseEffects();this.back?.destroy();releaseRoomPaintings(this);this.sim?.dispose();if(runtime.combat===this.sim)runtime.bindCombat(null);this.lampRoute?.trail.destroy();this.lampRoute=undefined;for(const m of this.marks){m.aura?.destroy();m.crest?.destroy();m.badge?.destroy();m.gfx?.destroy();m.questBadge?.destroy();m.moodBadge?.destroy();m.glow?.destroy();}this.marks=[];this.cageBubble?.destroy();this.cageBubble=undefined;this.captorBubble?.destroy();this.captorBubble=undefined;this.cageAura?.destroy();this.cageAura=undefined;if(this.abductionVignette){this.abductionVignette.girl.destroy();this.abductionVignette.bubble.destroy();this.abductionVignette=undefined;}this.escort=undefined;this.escortLabel=undefined;this.lightTrace=undefined;this.lightTracePlate=undefined;}
+ protected release(){
+  this.river?.bell.destroy();this.river=undefined;
+  this.riverField?.destroy();this.riverField=undefined;this.weightChime=undefined;
+  if(this.onBargainResolved&&typeof window!=='undefined'){window.removeEventListener(CURSED_BARGAIN_RESOLVED_EVENT,this.onBargainResolved);this.onBargainResolved=undefined;}this.townMemory?.destroy();this.townMemory=undefined;this.words?.destroy();this.words=undefined;this.dualCallout?.destroy();this.dualCallout=undefined;this.dualBeat=undefined;this.lastHitBy=undefined;this.oathArt?.destroy();this.oathArt=undefined;this.homecoming=undefined;this.speech?.clear();this.speech=undefined;for(const b of this.breakables){b.gfx.destroy();b.shadow?.destroy();b.halo?.destroy();}this.breakables=[];for(const bc of this.beacons){bc.gfx.destroy();bc.halo?.destroy();bc.label?.destroy();}this.beacons=[];for(const r of this.ringVfx)r.gfx.destroy();this.ringVfx=[];for(const pk of this.pickups){pk.gfx.destroy();pk.halo?.destroy();}this.pickups=[];this.cues?.destroy();this.cues=undefined;this.fieldMarks?.destroy();this.fieldMarks=undefined;this.checkpoint();for(const a of this.actors.values())a.destroy();this.actors.clear();this.visibleActors.clear();this.prevPos.clear();this.effects?.destroy();this.debug?.destroy();this.audio?.releaseEffects();this.back?.destroy();releaseRoomPaintings(this);this.sim?.dispose();if(runtime.combat===this.sim)runtime.bindCombat(null);this.lampRoute?.trail.destroy();this.lampRoute=undefined;for(const m of this.marks){m.aura?.destroy();m.crest?.destroy();m.badge?.destroy();m.gfx?.destroy();m.questBadge?.destroy();m.moodBadge?.destroy();m.glow?.destroy();}this.marks=[];this.cageBubble?.destroy();this.cageBubble=undefined;this.captorBubble?.destroy();this.captorBubble=undefined;this.cageAura?.destroy();this.cageAura=undefined;if(this.abductionVignette){this.abductionVignette.girl.destroy();this.abductionVignette.bubble.destroy();this.abductionVignette=undefined;}this.escort=undefined;this.escortLabel=undefined;this.lightTrace=undefined;this.lightTracePlate=undefined;}
 }
 export class Town extends ExpeditionScene{constructor(){super('Town','town');}}
 export class Dungeon extends ExpeditionScene{constructor(){super('Dungeon','dungeon');}}

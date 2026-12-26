@@ -2,6 +2,7 @@ import {readFileSync} from 'node:fs';
 import {describe,expect,it} from 'vitest';
 import {Campaign} from '../../src/domain/Campaign';
 import {content} from '../../src/data/content';
+import legacyStory from '../../src/data/story-content.json';
 import {findUniqueEffect} from '../../src/data/gearEffects';
 import {GEAR_RULES,GEAR_SET_IDS} from '../../src/data/gearConfig';
 import {bagOccupancy,enhanceGear,freeLootSpace,gearBonuses,gearName,grantGearLoot,inheritGear,itemGearStats,storyEffectText,type GearItem} from '../../src/domain/gear';
@@ -13,7 +14,8 @@ import {InputController} from '../../src/game/combat/bindings';
 import type {PlayerLoadout} from '../../src/shared/types';
 import {LEGACY_KEY,SAVE_KEY,type SaveStorage} from '../../src/save/storage';
 
-const names=Object.values(content.items).filter(d=>d.relic);
+// This is a pre-expansion v1/v2 stock fixture; it cannot contain future earned keepsakes.
+const names=Object.values(content.items).filter(d=>d.relic&&Object.hasOwn(legacyStory.items,d.id));
 const money=()=>({iron:500,dust:300,cores:40});
 function disk(value:unknown,key=SAVE_KEY){
  const records=new Map([[key,JSON.stringify(value)]]);

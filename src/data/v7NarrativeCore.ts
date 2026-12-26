@@ -10,10 +10,11 @@ export type V7EndingId = 'rekindle' | 'break' | 'shared_dawn';
 export interface StoryChoice {
   id: string;
   label: string;
-  tag: '守火' | '断环' | '隐藏';
+  tag: '守火' | '断环' | '隐藏' | '应声' | '改道';
   consequenceHint: string;
   oathAct?: V7OathActId;
   lockedReason?: string;
+  river?: {reply: import('../domain/riverWatch').RiverReply; response: StoryBeat[]};
 }
 
 export interface StoryBeat {
@@ -33,6 +34,8 @@ export interface StoryScene {
   subtitle?: string;
   backdrop?: string;
   beats: StoryBeat[];
+  /** The recorded reply, not curtain fall, advances this optional conversation. */
+  riverStop?: number;
 }
 
 export interface ChapterTitleCardDef {
@@ -242,27 +245,33 @@ export function computeSharedDawnStatus(
   };
 }
 
-/** Map legacy chronicle_* flags to V7 oath choices without mutating flags. */
+// Old saves had only chronicle answers. In a current journal an answer may
+// precede the boss, so reloading must not turn it into an on-site oath.
+export const chronicleAnswerKey = (id: string) => 'journal.answer.' + id;
+
 export function mapLegacyChroniclesToOaths(
   flags: Record<string, boolean | string>,
 ): Partial<Record<V7OathActId, string>> {
   const mapped: Partial<Record<V7OathActId, string>> = {};
-  if (flags.chronicle_third_wick === 'oil') mapped.act1_lamp = 'shelter';
-  else if (flags.chronicle_third_wick === 'cloth') mapped.act1_lamp = 'open_road';
+  const legacy = (id: string) => flags[chronicleAnswerKey(id)] === true ? undefined : flags['chronicle_' + id];
+  const lamp = legacy('third_wick'), bell = legacy('witness_roll'), salt = legacy('salt_receipt');
+  const hinges = legacy('thirty_hinges'), order = legacy('return_order'), chair = legacy('empty_chair');
+  if (lamp === 'oil') mapped.act1_lamp = 'shelter';
+  else if (lamp === 'cloth') mapped.act1_lamp = 'open_road';
 
-  if (flags.chronicle_witness_roll === 'copies') mapped.act2_bell = 'private_copies';
-  else if (flags.chronicle_witness_roll === 'publish') mapped.act2_bell = 'post_names';
+  if (bell === 'copies') mapped.act2_bell = 'private_copies';
+  else if (bell === 'publish') mapped.act2_bell = 'post_names';
 
-  if (flags.chronicle_salt_receipt === 'return') mapped.act3_name = 'keep_well';
-  else if (flags.chronicle_salt_receipt === 'copy') mapped.act3_name = 'burn_deed';
+  if (salt === 'return') mapped.act3_name = 'keep_well';
+  else if (salt === 'copy') mapped.act3_name = 'burn_deed';
 
-  if (flags.chronicle_thirty_hinges === 'share') mapped.act4_anvil = 'forge_axles';
-  else if (flags.chronicle_thirty_hinges === 'watch') mapped.act4_anvil = 'old_ring_edge';
-  else if (flags.chronicle_return_order === 'signal') mapped.act4_anvil = 'forge_axles';
-  else if (flags.chronicle_return_order === 'inspect') mapped.act4_anvil = 'old_ring_edge';
+  if (hinges === 'share') mapped.act4_anvil = 'forge_axles';
+  else if (hinges === 'watch') mapped.act4_anvil = 'old_ring_edge';
+  else if (order === 'signal') mapped.act4_anvil = 'forge_axles';
+  else if (order === 'inspect') mapped.act4_anvil = 'old_ring_edge';
 
-  if (flags.chronicle_empty_chair === 'open') mapped.act5_truth = 'stand_together';
-  else if (flags.chronicle_empty_chair === 'stand') mapped.act5_truth = 'sever_hearth';
+  if (chair === 'open') mapped.act5_truth = 'stand_together';
+  else if (chair === 'stand') mapped.act5_truth = 'sever_hearth';
 
   return mapped;
 }

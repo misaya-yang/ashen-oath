@@ -74,6 +74,9 @@ export interface Expedition {
   roomEnemies: Record<string, CombatCheckpoint['enemies']>;
   events: Record<string, boolean>;
   escortX: number | null;
+  /** Independent of the original main-line escort, including after backtracking. */
+  riverEscortX?:Record<string,number>;
+  riverBalanceStarted?:number;
   checkpoint: CombatCheckpoint | null;
   earned: Earnings;
   maxCombo: number;

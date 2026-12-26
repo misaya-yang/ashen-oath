@@ -54,6 +54,7 @@
  .v6-touch[data-drawer=open] .hotbar-lane-note,.v6-touch[data-drawer=open] .art-window{visibility:hidden}
 }
 @media(pointer:coarse) and (orientation:portrait){
+ .v6-touch .v6-interact + .touch-forks{bottom:calc(var(--deck-y) + 60px + var(--key) + 6px)}
  #root #stage[data-touch-play]{position:absolute;left:0;top:25dvh;width:100%;height:48dvh;aspect-ratio:auto;overflow:hidden}
  /* The full perspective stays undistorted: window a portion of the wider
     frame and follow its hero/threat-weighted point. CSS and camera agree on

@@ -324,3 +324,15 @@ body:has(.game-fullscreen-control) .ui-root .world-screen #closeWorldMap{margin-
  .forge-turn span{font-size:12px}
  .forge-turn b{font-size:14px}
 }
+
+.atlas-scroll .atlas-ferry {
+ margin:12px 0;padding:7px 0 8px 15px;position:relative;
+ background:linear-gradient(95deg,#33636848,transparent);
+ border-image:linear-gradient(#5e9c9900,#d9ad65,#5e9c9900) 1;
+ border-inline-start:2px solid;
+}
+.atlas-ferry::before {content:"";position:absolute;top:24px;left:-5px;width:8px;height:8px;background:#eed39c;transform:rotate(45deg)}
+.atlas-ferry small {display:block;letter-spacing:.1em;color:#a8d5d1}
+.atlas-ferry b {color:#ffe3ab;font:19px Ashen,serif}
+.atlas-scroll .atlas-ferry p {margin:2px 0;color:#eee4d2}
+.atlas-ferry button {background:transparent;color:#fad69b;padding:4px 0;border:0;border-bottom:1px solid #c89d7080}

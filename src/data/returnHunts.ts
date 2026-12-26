@@ -80,7 +80,7 @@ export function storyRoute(base:DungeonDefinition,edition?:typeof HUNT_EDITION):
 // Visiting a new side room cannot quietly raise (or pad) the grade threshold
 // of a normal rerun. A direct hunt completion has its own short itinerary.
 export function gradeRouteCovered(d:DungeonDefinition,path:readonly string[],visited:readonly string[]){
-  const optional=(key:string)=>key===HUNT_ROOM||isSurveyRoom(key);
+  const optional=(key:string)=>key===HUNT_ROOM||isSurveyRoom(key)||/^river-[1-6]-(approach|landing)$/.test(key);
   const baseCount=d.rooms.filter(r=>!optional(r.key)).length;
   return path.at(-2)===HUNT_ROOM&&path.at(-1)==='chief'||
     visited.filter(key=>!optional(key)).length>=baseCount-1;

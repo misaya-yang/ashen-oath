@@ -8,8 +8,8 @@ import {findLesson,lessonsFor} from '../data/learnable';
 import type {Hunt} from '../data/hunts';
 import type {RewardChime} from './audio/MenuChimes';
 import {PROLOGUE_DUNGEON_ID,PROLOGUE_RESCUE_DIALOGUE} from '../data/prologue';
-import {campaignWaybill} from '../domain/lamplighter';
-import {heartVisit,questVisit,residentPoint,resultVisit,type TownVisit} from '../domain/townVisit';
+import {RIVER_STOPS,riverRecord,nextRiverRescue} from '../domain/riverWatch';
+import {heartVisit,lampTravelTown,questVisit,residentPoint,resultVisit,type TownVisit} from '../domain/townVisit';
 import {newWeaveMilestones} from '../data/artWeaveRules';
 import type {BellTone} from '../data/bellScore';
 import {skillUnlockProfile} from '../domain/skillUnlock';
@@ -239,11 +239,56 @@ class Runtime {
   if(rewarded)this.toast('获得「暖灯护符」、200 烬魂与伤药 ×2！前往守火庭找璃灯。');
   this.navigate('Town',true);
  }
+ // Check both sides of the async boundary. Walking to a door or closing
+ // the journal while the script downloads must not start a stray scene.
+ async openRiverStory(index:number){
+  const c=this.campaign,bridge=this.sceneBridge,panel=this.view.panels.at(-1);
+  if(!c||!Number.isInteger(index)||index<0)return;
+  const town=c.state.route==='town';
+  const allowed=()=>{
+   if(this.campaign!==c||bridge!==this.sceneBridge||this.view.screen!=='play'||this.view.storyStage||
+    this.training||this.isVaultSession||this.transitioning||!this.view.focused)return false;
+   if(town)return this.sceneName==='Town'&&c.state.route==='town'&&panel===this.view.panels.at(-1)&&
+    (panel?.kind==='journal'||panel?.kind==='lore')&&(!!riverRecord(c.state,index)||c.nextRiverStop()===index);
+   return this.sceneName==='Dungeon'&&!this.paused&&this.view.interaction?.id==='river-bell'&&c.nextRiverStop()===index;
+  };
+  if(!allowed())return;
+  const script=await import('../data/riverScript').catch(()=>null);
+  if(!allowed())return;
+  if(!script){this.toast('铃声断了。再试一次，或回城翻看手记。');return;}
+  const scene=script.riverScene(c.state,index);
+  if(!scene)return;
+  if(town&&panel){
+   // Keep the exact pause stack. The journal remounts at the listened entry.
+   this.view.panels=[...this.view.panels.slice(0,-1),{...panel,kind:'journal',subject:'river-'+index}];
+  }
+  this.openStoryStage(scene,()=>{
+   bridge?.refresh?.();
+   if(!town&&c.riverRescueStatus(index)==='promised')this.enterRiverRescue(index);
+  });
+ }
+ /** Only the physical bell in the authored run opens a crossing. Town replays cannot move the player. */
+ enterRiverRescue(index:number){
+  const c=this.campaign,player=this.combat?.snapshot.player;
+  if(!c||!player||player.dead||this.training||this.isVaultSession||this.paused||this.sceneName!=='Dungeon'||
+   this.view.screen!=='play'||!this.view.focused||this.view.interaction?.id!=='river-bell')return false;
+  const missing=nextRiverRescue(c.state);
+  if(missing!==index||c.state.run?.dungeon!==RIVER_STOPS[index]?.dungeon){
+   if(missing>=0)this.toast('先赴'+RIVER_STOPS[missing].location+'，完成第'+(missing+1)+'声救援。');
+   return false;
+  }
+  if(!c.enterRiverRescue(index,this.combat?.checkpoint()))return false;
+  this.navigate('Dungeon',true);return true;
+ }
+ deferRiverStory(){
+  const cur=this.view.storyStage;
+  if(cur?.scene.riverStop!==undefined&&cur.scene.beats[cur.step]?.choices?.length)this.finishStoryStage();
+ }
  openStoryStage(scene:StoryScene,onComplete?:()=>void){
   if(this.training||!scene?.beats?.length){onComplete?.();return;}
   if(this.view.storyStage)return;
   this.clearWardCues();
-  this.view.chapterCard=undefined;
+  this.clearChapterCard();
   this.storyOnComplete=onComplete;
   this.pause.add('story');
   this.input?.clear();
@@ -264,7 +309,15 @@ class Runtime {
  }
  chooseStoryOption(choice:StoryChoice){
   const cur=this.view.storyStage;
-  if(!cur||choice.lockedReason)return;
+  if(!cur||choice.lockedReason||!cur.scene.beats[cur.step]?.choices?.includes(choice))return;
+  if(cur.scene.riverStop!==undefined){
+   const river=choice.river;
+   if(!river||this.training||this.isVaultSession||!this.campaign?.answerRiver(cur.scene.riverStop,river.reply))return;
+   const beats=[...cur.scene.beats.slice(0,cur.step+1),...river.response];
+   this.view.storyStage={scene:{...cur.scene,beats},step:cur.step+1};
+   this.publish();
+   return;
+  }
   if(choice.oathAct&&this.campaign&&!this.training){
    if(!this.campaign.resolveV7Oath(choice.oathAct,choice.id))return;
   }
@@ -294,7 +347,7 @@ class Runtime {
   this.storyOnComplete=undefined;
   this.view.storyStage=undefined;
   this.pause.remove('story');
-  if(!this.training)this.campaign?.markBeatSeen(cur.scene.id);
+  if(!this.training&&cur.scene.riverStop===undefined)this.campaign?.markBeatSeen(cur.scene.id);
   this.input?.clear();
   this.publish();
   done?.();
@@ -305,16 +358,24 @@ class Runtime {
    this.storyOnComplete=undefined;
    this.pause.remove('story');
   }
+  this.clearChapterCard();
+ }
+ private clearChapterCard(){
+  if(!this.view.chapterCard)return;
   this.view.chapterCard=undefined;
+  this.pause.remove('chapter-card');
+  this.input?.clear();
  }
  showChapterCard(card:ChapterTitleCardDef){
-  if(this.training)return;
+  if(this.training||this.view.storyStage)return;
+  if(!this.view.chapterCard)this.pause.add('chapter-card');
+  this.input?.clear();
   this.view.chapterCard=card;
   this.publish();
  }
  dismissChapterCard(){
   if(!this.view.chapterCard)return;
-  this.view.chapterCard=undefined;
+  this.clearChapterCard();
   this.publish();
  }
  startVault(classId:ClassId,difficulty:Difficulty,profession?:ProfessionId,slot:HeroSlot=0){
@@ -451,8 +512,8 @@ class Runtime {
   const c=this.campaign,panel=this.view.panels.at(-1);
   if(!c||this.training||this.transitioning||this.sceneName!=='Town'||this.view.screen!=='play'||
      panel?.kind!=='dialogue'||panel.subject!=='ivra')return;
-  const next=campaignWaybill(c,mainOnly).action;
-  if(next.kind==='travel'&&next.town===town&&c.travelTown(town))this.navigate('Town');
+  const next=lampTravelTown(c,mainOnly?c.nextMainQuest():c.trackedMission());
+  if(next===town&&c.travelTown(town))this.navigate('Town');
  }
  // The results overlay can render while Phaser still has its scene start queued. Do
  // not consume a real receipt until we can also queue its destination.

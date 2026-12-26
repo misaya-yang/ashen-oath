@@ -3,6 +3,12 @@ import type {DungeonDefinition,RoomDefinition} from '../data/content';
 import {isRoomArchetype,ROOM_ARCHETYPE_META,type RoomArchetype} from '../data/v7ArenaMechanics';
 import type {Expedition} from '../domain/types';
 
+// The bell is a physical crossing, not a normal automatic exit, but it still
+// connects the two rescue rooms to their original lane on the map.
+function links(room:RoomDefinition|undefined):readonly string[]{
+  if(!room)return [];
+  return room.bellPassage?[...room.exits,room.bellPassage]:room.exits;
+}
 function resolveArchetype(room:RoomDefinition,run:Expedition):RoomArchetype|null{
   const explicit=room.archetype??run.roomArchetypes?.[room.key];
   return explicit&&isRoomArchetype(explicit)?explicit:null;
@@ -70,7 +76,7 @@ const RouteChart=memo(function RouteChart({dungeon,run,roomKey,visited,visitCoun
     const d=depth.get(cur)!;
     const room=byKey.get(cur);
     if(!room)continue;
-    for(const next of room.exits){
+    for(const next of links(room)){
       if(!depth.has(next)&&byKey.has(next)){depth.set(next,d+1);queue.push(next);}
     }
   }
@@ -95,18 +101,18 @@ const RouteChart=memo(function RouteChart({dungeon,run,roomKey,visited,visitCoun
   const curRoom=byKey.get(roomKey);
   const visible=new Set<string>(visited);
   visible.add(roomKey);
-  for(const k of visited){for(const ex of byKey.get(k)?.exits??[])visible.add(ex);}
-  for(const ex of curRoom?.exits??[])visible.add(ex);
+  for(const k of visited){for(const ex of links(byKey.get(k)))visible.add(ex);}
+  for(const ex of links(curRoom))visible.add(ex);
   for(const r of dungeon.rooms)if(r.chief)visible.add(r.key);
 
   return <aside className="dungeon-minimap" aria-label="地牢小地图"
     style={{position:'fixed',top:104,right:14,zIndex:18,padding:'4px 6px',pointerEvents:'none'}}>
     <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true" style={{display:'block'}}>
-      {dungeon.rooms.flatMap(r=>r.exits.map(ex=>{
+      {dungeon.rooms.flatMap(r=>links(r).map(ex=>{
         const a=pos.get(r.key),b=pos.get(ex);
         if(!a||!b)return null;
         const lit=visited.includes(r.key)&&visible.has(ex);
-        return <line key={r.key+'->'+ex} x1={a.x} y1={a.y} x2={b.x} y2={b.y}
+        return <line key={r.key+'->'+ex} data-bell-passage={r.bellPassage===ex||undefined} strokeDasharray={r.bellPassage===ex?'2 2':undefined} x1={a.x} y1={a.y} x2={b.x} y2={b.y}
           stroke={lit?'rgba(246,210,139,.65)':'rgba(148,163,184,.25)'} strokeWidth={lit?1.8:1.2}/>;
       }))}
       {dungeon.rooms.map(r=>{

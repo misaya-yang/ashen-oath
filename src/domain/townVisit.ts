@@ -8,6 +8,13 @@ import type {Campaign} from './Campaign';
 
 export type TownVisit = {town:string; id:string; label:string};
 
+// Route validation also runs in the roster's Runtime. Keep the full spoken
+// directions on the journey side and share just this travel decision.
+export function lampTravelTown(c:Campaign,quest:ReturnType<Campaign['trackedMission']>){
+  const town=quest?.town??'sanctuary';
+  return town!==c.state.town&&c.townUnlocked(town)?town:undefined;
+}
+
 /** Match the actual resident, not a desk with the same service ID in another district. */
 export function residentPoint(town:string,id:string) {
   const city=content.towns[town];

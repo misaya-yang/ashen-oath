@@ -29,6 +29,9 @@ export default defineConfig({ plugins:[react(),projectAssets(),scenePacks()], ba
   // its owning screen, not preloaded just because it exists in the build.
   output:{chunkFileNames:c=>'app/'+(({Title:'title-roster',JourneyPaths:'practice-roster',PhaserHost:'combat-core',WorldMap:'town-map',NightBoard:'night-warbook',Lore:'lore-codex',Panels:'town-panels',Results:'expedition-results',StoryStage:'story-stage',ChapterTitleCard:'chapter-card',ChronicleJournal:'chronicle-journal',EndingStage:'ending-stage',v7Narrative:'v7-narrative',AshenVowsPanel:'v7-vows'} as Record<string,string>)[c.name]??'[name]')+'-[hash].js',
    codeSplitting:{groups:[
+    // These rules are already read together when restoring a character slot.
+    // The episodic script and its art must stay behind the scene boundary.
+    {name:'journey-state',includeDependenciesRecursively:true,test:/src\/(?:game\/Runtime|data\/(?:v7NarrativeCore|districtDesks)|domain\/riverWatch)\.ts$/},
     {name:'phaser',test:/node_modules\/phaser\//},
     {name:'silhouettes',test:/visibility-data\.json$/},
     // These small shared chunks were all fetched at the same time on entry.

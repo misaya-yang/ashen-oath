@@ -1,0 +1,130 @@
+.river-journal {
+  --river-ink: #0e141e;
+  --river-blue: #b6cedb;
+  container-type: inline-size;
+  border-block: 1px solid;
+  border-image: linear-gradient(90deg,#71879844,#bad6e39e 60%,#bd8b4d70) 1;
+  background: linear-gradient(110deg,#17232ecc,#0e121900 78%);
+}
+
+.river-cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  background: var(--river-ink);
+  text-shadow: 0 1px 4px #020711;
+}
+
+.river-cover img, .river-cover::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  pointer-events: none;
+}
+
+.river-cover::after {
+  content: '';
+  background: linear-gradient(90deg,#0b111dfc,#0c131ee6 24%,#15263c16 46%,#0c15240a 57%,#0c111ee0 84%,#0b101aec),
+              linear-gradient(0deg,#071222b3,transparent 40%);
+}
+
+.river-cover button.river-fold {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 6px 12px;
+  min-height: 116px;
+  padding: 15px 24px;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  text-shadow: inherit;
+}
+
+.river-cover button.river-fold:hover:enabled {background: linear-gradient(90deg,#96d3ff0e,transparent 55%,#fac48713)}
+.river-cover button.river-fold:focus-visible {outline-offset: -3px}
+.river-caption {color: var(--river-blue);font-size: 12px;letter-spacing: .16em}
+.river-title {font: 500 26px/1.2 Ashen,serif;letter-spacing: .18em;color: #ffdfaa}
+.river-bearing {font-size: 13px;line-height: 1.5;color: #e3e8eb}
+.river-read {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 10px;
+  align-items: center;
+  color: var(--cj-gold-bright);
+  font: 500 14px/1.3 Ashen,serif;
+  letter-spacing: .06em;
+}
+
+.river-read::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.river-fold[aria-expanded=true] .river-read::after {transform: translateY(2px) rotate(225deg)}
+.river-lamps {grid-column: 1 / -1;display: flex;gap: 9px}
+.river-lamps i {width: 8px;height: 8px;border: 1px solid #b2c0c8;transform: rotate(45deg);background: #111825}
+.river-lamps i[data-lit] {background: #ffe3a7;border-color: #fff2d0;box-shadow: 0 0 8px #f09638c2}
+
+.river-journal button:is([data-river-listen],[data-river-morning]) {
+  min-height: 44px;
+  border: 0;
+  border-block: 1px solid #e5ba794d;
+  border-radius: 0;
+  font: 500 15px/1.4 Ashen,serif;
+  color: var(--cj-gold-bright);
+  background: linear-gradient(90deg,transparent,#edc28212,transparent);
+}
+
+.river-journal button.river-answer {margin-right: 22px;background-color: #714b2480}
+.river-journal button:is([data-river-listen],[data-river-morning]):hover:enabled {background-color: #a07c4457}
+.river-log {padding: 14px 24px}
+.river-log p {margin: 0;color: var(--river-blue);font-size: 13px;line-height: 1.65}
+.river-log ol {list-style: none;padding: 0;margin: 10px 0 0}
+.river-log li {
+  display: grid;
+  grid-template-columns: 158px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 14px 0;
+  border-top: 1px solid #9abcc52e;
+  scroll-margin-block: 12px;
+}
+
+.river-place, .river-receipt {display: grid;gap: 5px}
+.river-place strong {font: 500 17px/1.4 Ashen,serif;color: var(--cj-gold-bright)}
+.river-log small {color: #abb3b8;font-size: 12px;line-height: 1.5}
+.river-receipt b {font-size: 13px;color: var(--cj-gold)}
+.river-receipt p {color: var(--cj-parchment);font: 400 15px/1.65 Ashen,serif}
+
+@container (max-width: 650px) {
+  .river-cover {grid-template-columns: minmax(0,1fr)}
+  .river-cover::after {
+    background: linear-gradient(90deg,#0b131deb,transparent 65%,#0b131eac),
+                linear-gradient(0deg,#0a1221ef,transparent 80%);
+  }
+  .river-cover button.river-fold {padding: 14px;gap: 7px}
+  .river-read {grid-row: 1 / 3;font-size: 13px;gap: 9px}
+  .river-title {font-size: 23px}
+  .river-caption {letter-spacing: .04em}
+  .river-bearing {grid-column: 1 / -1}
+  .river-journal button.river-answer {justify-self: start;margin: 0 14px 12px}
+  .river-log {padding: 12px 14px}
+  .river-log li {grid-template-columns: minmax(0,1fr) auto;gap: 10px}
+  .river-log button {grid-column: 2;grid-row: 1}
+  .river-receipt {grid-column: 1 / -1}
+}
+.river-waypoint{margin:0 0 .8rem;padding:.55rem .85rem;border:1px solid #94774c;background:#191b1f;color:#f3d79a;border-radius:3px;cursor:pointer}.river-waypoint:focus-visible{outline:2px solid #ffe4a8}

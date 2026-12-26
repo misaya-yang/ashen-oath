@@ -1,4 +1,6 @@
 import {districtFoes} from './districtRoster';
+import {riverItems} from './riverRescue';
+import {makeRiverEnemies} from './riverEnemies';
 import {chapterBossGraph} from './chapterBossMoves';
 import worldData from './world-content.json';
 import combatData from './combat-content.json';
@@ -17,6 +19,8 @@ export interface RoomObject extends Spot {id:string; name:string; prop:string; m
 type FoePlacement=Spot & {type:string;pack:number};
 export interface RoomDefinition {
   panorama?:'belfry'|'lagoon'|'apse'|'moonchannel'|'ramfoundry'|'votive';
+  /** An on-site river bell, never a normal or automatic exit. */
+  bellPassage?:string;
   key:string; sceneId:string; name:string; exits:string[]; exitLabels?:Record<string,string>; exitHeights?:Record<string,number>; foes:FoePlacement[];
   waves?:boolean; rewardBasis?:readonly FoePlacement[]; legacyFoes?:FoePlacement[]; reinforcements?:FoePlacement[]; rewardScale?:{xp:number;runes:number};
   feature?:string; forkHint?:string; optional?:boolean; chief?:boolean; width?:number; objects?:RoomObject[];
@@ -99,10 +103,10 @@ const classes=combatData.classes as Record<ClassId,{id:ClassId;name:string;resou
 export const content={
   towns:worldData.towns as Record<string,TownDefinition>, regions:worldData.regions as Record<string,(typeof worldData.regions)['ashwood']>,
   dungeons:worldData.dungeons as Record<string,DungeonDefinition>, quests:worldData.quests as Record<string,QuestDefinition>,
-  skills:combatData.skills as Record<string,SkillDefinition>, enemies:indexById<BossDefinition>([...foes,...chiefs,...Object.values(districtFoes)]),bosses:indexById(chiefs),classes,
+  skills:combatData.skills as Record<string,SkillDefinition>, enemies:indexById<BossDefinition>([...foes,...chiefs,...Object.values(districtFoes),...makeRiverEnemies(foes)]),bosses:indexById(chiefs),classes,
   difficulties:combatData.difficulties as Record<Difficulty,(typeof combatData.difficulties)['standard']>,
   fieldEvidence:storyData.fieldEvidence as Record<string,string>,
-  items:storyData.items as Record<string,ItemDefinition>,npcs:storyData.npcs as unknown as Record<string,NpcDefinition>,
+  items:{...storyData.items,...riverItems} as Record<string,ItemDefinition>,npcs:storyData.npcs as unknown as Record<string,NpcDefinition>,
   chronicleAftermath:storyData.chronicleAftermath as Record<string,Record<string,string>>,contractAftermath:storyData.contractAftermath as Record<string,string>,
   chronicles:storyData.chronicles,recipes:storyData.recipes as Record<string,(typeof storyData.recipes)['river_temper']>,
   endings:storyData.endings as Record<string,EndingDefinition>,opening:storyData.opening,tutorial:storyData.tutorial,

@@ -3,6 +3,8 @@ import type {CampaignState} from '../../domain/types';
 import type {TownDefinition} from '../../data/content';
 import {sanctuaryWeather} from '../../data/townLife';
 import {townMemoryFlags} from '../../data/v7LivingWorld';
+import {riverMemory} from './riverMemory';
+import {riverKeepsakes} from './riverKeepsakes';
 
 /** Mark the inhabitants' actual work across all 4 towns (`TownMemory`).
  * None of this is interactive or touches the save.
@@ -11,6 +13,7 @@ export class SanctuaryMemory {
   private revision = -1;
   private key = '';
   private art: Phaser.GameObjects.GameObject[] = [];
+  private riverSheet?:string;
 
   constructor(private scene: Phaser.Scene, private town: TownDefinition) {}
 
@@ -19,6 +22,7 @@ export class SanctuaryMemory {
     this.revision = s.revision;
     const m = sanctuaryWeather(s);
     const flags = townMemoryFlags(this.town.id, s);
+    const river = riverMemory(s,flags.townId);
     const fx = s.settings.effects !== false;
     const key = [
       flags.townId,
@@ -34,11 +38,20 @@ export class SanctuaryMemory {
       +flags.ferryHome,
       +flags.southBanner,
       +flags.openGate,
+      river?.key,
       +fx,
     ].join('/');
     if (key === this.key) return;
     this.key = key;
     this.clean();
+
+    if(river){
+      const work=riverKeepsakes(this.scene,this.town,river,fx);
+      if(work){
+        this.art.push(work.image);
+        this.riverSheet=work.key;
+      }
+    }
 
     const a = this.scene.add;
     const addGlow = (x: number, y: number, w: number, h: number, tint: number, alpha: number, depth: number, name: string) => {
@@ -254,6 +267,8 @@ export class SanctuaryMemory {
   private clean() {
     for (const obj of this.art) obj.destroy();
     this.art = [];
+    if(this.riverSheet&&this.scene.textures.exists(this.riverSheet))this.scene.textures.remove(this.riverSheet);
+    this.riverSheet=undefined;
   }
 
   destroy() {

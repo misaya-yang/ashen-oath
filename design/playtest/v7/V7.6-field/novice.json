@@ -1,0 +1,517 @@
+{
+  "build": "game-Di1f-RO8.js",
+  "entrySHA256": "b19c07c06701e473991352eeaa16973c05a43f9d03b78d896008c3c272760581",
+  "manifestSHA256": "8813cbb4ccbe39289cb39011d7843279d7888fec9db02d9f3fbfb91e9ab131ea",
+  "source": "Local static production package. One fresh swordsman using real keyboard, Playwright frame clock and visible UI, standard, A/B/A/B/A/B. No initial save, no state edits. Balances include all prior rooms and quest hand-ins.",
+  "plays": [
+    {
+      "dungeon": "rootcourt",
+      "levelIn": 3,
+      "chapterHpBeforeAfter850ms": [
+        277,
+        277
+      ],
+      "combatTime": [
+        0,
+        0
+      ],
+      "roomsInOrder": [
+        "path",
+        "kiln",
+        "river-1-approach",
+        "river-1-landing",
+        "kiln",
+        "chief"
+      ],
+      "onReentryX": 870,
+      "choice": "answer",
+      "outcomes": [
+        "victory"
+      ],
+      "quest": "complete",
+      "levelHandIn": 5,
+      "runes": 2310,
+      "inBag": {
+        "ferry_token": 1
+      }
+    },
+    {
+      "dungeon": "belltower",
+      "levelIn": 5,
+      "chapterHpBeforeAfter850ms": [
+        325,
+        325
+      ],
+      "combatTime": [
+        0,
+        0
+      ],
+      "roomsInOrder": [
+        "market",
+        "river-2-approach",
+        "river-2-landing",
+        "market",
+        "script",
+        "choir",
+        "chief"
+      ],
+      "onReentryX": 870,
+      "choice": "divert",
+      "outcomes": [
+        "victory"
+      ],
+      "quest": "complete",
+      "levelHandIn": 9,
+      "runes": 5839,
+      "inBag": {
+        "ferry_token": 1,
+        "ferry_knot": 1
+      }
+    },
+    {
+      "dungeon": "tidalwell",
+      "levelIn": 9,
+      "chapterHpBeforeAfter850ms": [
+        421,
+        421
+      ],
+      "combatTime": [
+        0,
+        0
+      ],
+      "roomsInOrder": [
+        "steps",
+        "sluice",
+        "river-3-approach",
+        "river-3-landing",
+        "sluice",
+        "mirror",
+        "chief"
+      ],
+      "onReentryX": 870,
+      "choice": "answer",
+      "outcomes": [
+        "victory"
+      ],
+      "quest": "complete",
+      "levelHandIn": 12,
+      "runes": 10747,
+      "inBag": {
+        "ferry_token": 1,
+        "ferry_knot": 1,
+        "ferry_bowl": 1
+      }
+    },
+    {
+      "dungeon": "bonepass",
+      "levelIn": 12,
+      "chapterHpBeforeAfter850ms": [
+        493,
+        493
+      ],
+      "combatTime": [
+        0,
+        0
+      ],
+      "roomsInOrder": [
+        "trench",
+        "ribs",
+        "camp",
+        "river-4-approach",
+        "river-4-landing",
+        "camp",
+        "chief"
+      ],
+      "onReentryX": 870,
+      "choice": "divert",
+      "outcomes": [
+        "victory"
+      ],
+      "quest": "complete",
+      "levelHandIn": 15,
+      "runes": 17617,
+      "inBag": {
+        "ferry_token": 1,
+        "ferry_knot": 1,
+        "ferry_bowl": 1,
+        "ferry_sling": 1
+      }
+    },
+    {
+      "dungeon": "sunworks",
+      "levelIn": 15,
+      "chapterHpBeforeAfter850ms": [
+        565,
+        565
+      ],
+      "combatTime": [
+        0,
+        0
+      ],
+      "roomsInOrder": [
+        "lift",
+        "crucible",
+        "chain",
+        "river-5-approach",
+        "river-5-landing",
+        "chain",
+        "chief",
+        "lift",
+        "crucible",
+        "chain",
+        "chief"
+      ],
+      "onReentryX": 870,
+      "choice": "answer",
+      "outcomes": [
+        "death",
+        "victory"
+      ],
+      "quest": "complete",
+      "levelHandIn": 19,
+      "runes": 27842,
+      "inBag": {
+        "ferry_token": 1,
+        "ferry_knot": 1,
+        "ferry_bowl": 1,
+        "ferry_sling": 1,
+        "ferry_mould": 1,
+        "ferry_live_pin": 1
+      }
+    },
+    {
+      "dungeon": "hollowthrone",
+      "levelIn": 19,
+      "chapterHpBeforeAfter850ms": [
+        714,
+        714
+      ],
+      "combatTime": [
+        0,
+        0
+      ],
+      "roomsInOrder": [
+        "namegate",
+        "court",
+        "axis",
+        "river-6-approach",
+        "river-6-landing",
+        "axis",
+        "chief"
+      ],
+      "onReentryX": 870,
+      "choice": "divert",
+      "outcomes": [
+        "victory"
+      ],
+      "quest": "complete",
+      "levelHandIn": 22,
+      "runes": 41935,
+      "inBag": {
+        "ferry_token": 1,
+        "ferry_knot": 1,
+        "ferry_bowl": 1,
+        "ferry_sling": 1,
+        "ferry_mould": 1,
+        "ferry_live_pin": 1,
+        "ferry_pass": 1
+      }
+    }
+  ],
+  "act5Death": {
+    "room": "chief",
+    "priorAndRetryRunes": [
+      19871,
+      19871
+    ],
+    "kept": {
+      "ferry_token": 1,
+      "ferry_knot": 1,
+      "ferry_bowl": 1,
+      "ferry_sling": 1,
+      "ferry_mould": 1,
+      "ferry_live_pin": 1
+    },
+    "quest": "active"
+  },
+  "ending": "break",
+  "reload": {
+    "sameFields": [
+      "ending",
+      "q",
+      "claims",
+      "items",
+      "lv",
+      "gold",
+      "decisions"
+    ],
+    "errors": []
+  },
+  "chapterBaselineReturnX": 176,
+  "independentNotes": "First 11 routes counted live controls. For divert-5 one use landed between samples. Replayed on the same build and verified all five permanent station flags at re-entry. Endpoint is an optional rescue, not a boss defeat.",
+  "separateFailure": {
+    "source": "Fresh swordsman, challenge, stand still in first rescue, reload, retry standard",
+    "deathRoom": "river-1-approach",
+    "onLoad": {
+      "q": {
+        "q1": "active"
+      },
+      "resolved": "answer/swordsman",
+      "claims": [],
+      "reason": "death"
+    },
+    "retry": {
+      "q": {
+        "q1": "ready"
+      },
+      "claims": [
+        "river:rescued:rootcourt"
+      ],
+      "reason": "victory",
+      "reward": 1
+    }
+  },
+  "independentFieldFixtures": [
+    [
+      "answer-0",
+      "kiln",
+      6,
+      [
+        "river-1-approach-1",
+        "river-1-approach-2",
+        "river-1-landing-1",
+        "river-1-landing-2"
+      ]
+    ],
+    [
+      "divert-0",
+      "kiln",
+      6,
+      [
+        "river-1-approach-1",
+        "river-1-approach-2",
+        "river-1-landing-1",
+        "river-1-landing-2"
+      ]
+    ],
+    [
+      "answer-1",
+      "market",
+      6,
+      [
+        "river-2-approach-1",
+        "river-2-approach-2",
+        "river-2-landing-1",
+        "river-2-landing-2"
+      ]
+    ],
+    [
+      "divert-1",
+      "market",
+      6,
+      [
+        "river-2-approach-1",
+        "river-2-approach-2",
+        "river-2-landing-1",
+        "river-2-landing-2"
+      ]
+    ],
+    [
+      "answer-2",
+      "sluice",
+      6,
+      [
+        "river-3-approach-1",
+        "river-3-approach-2",
+        "river-3-landing-1",
+        "river-3-landing-2"
+      ]
+    ],
+    [
+      "divert-2",
+      "sluice",
+      6,
+      [
+        "river-3-approach-1",
+        "river-3-approach-2",
+        "river-3-landing-1",
+        "river-3-landing-2"
+      ]
+    ],
+    [
+      "answer-3",
+      "camp",
+      6,
+      [
+        "river-4-approach-1",
+        "river-4-approach-2",
+        "river-4-landing-1",
+        "river-4-landing-2"
+      ]
+    ],
+    [
+      "divert-3",
+      "camp",
+      6,
+      [
+        "river-4-approach-1",
+        "river-4-approach-2",
+        "river-4-landing-1",
+        "river-4-landing-2"
+      ]
+    ],
+    [
+      "answer-4",
+      "chain",
+      6,
+      [
+        "river-5-approach-1",
+        "river-5-approach-2",
+        "river-5-landing-1",
+        "river-5-landing-2"
+      ]
+    ],
+    [
+      "divert-4",
+      "chain",
+      6,
+      [
+        "river-5-approach-1",
+        "river-5-approach-2",
+        "river-5-landing-1",
+        "river-5-landing-2"
+      ]
+    ],
+    [
+      "answer-5",
+      "axis",
+      6,
+      [
+        "river-6-approach-1",
+        "river-6-approach-2",
+        "river-6-landing-1",
+        "river-6-landing-2"
+      ]
+    ],
+    [
+      "divert-5",
+      "axis",
+      6,
+      [
+        "river-6-approach-1",
+        "river-6-approach-2",
+        "river-6-approach-3",
+        "river-6-landing-1",
+        "river-6-landing-2"
+      ]
+    ]
+  ],
+  "touchReturn": "kiln",
+  "jobs": {
+    "swordsman": {
+      "runFrames": 8,
+      "moves": [
+        "ground_1",
+        "ground_2",
+        "ground_3",
+        "cinder_slash",
+        "sky_break",
+        "ashen_step"
+      ],
+      "enemyHp": [
+        267,
+        89
+      ]
+    },
+    "mage": {
+      "runFrames": 8,
+      "moves": [
+        "mage_spark",
+        "mage_twin",
+        "mage_orb",
+        "mage_adv_1",
+        "rime_bolt",
+        "mage_adv_2"
+      ],
+      "enemyHp": [
+        267,
+        96
+      ]
+    },
+    "paladin": {
+      "runFrames": 8,
+      "moves": [
+        "paladin_normal_1",
+        "paladin_normal_2",
+        "paladin_normal_3",
+        "paladin_rise",
+        "paladin_flame",
+        "paladin_adv_2"
+      ],
+      "enemyHp": [
+        267,
+        148
+      ]
+    },
+    "assassin": {
+      "runFrames": 8,
+      "moves": [
+        "assassin_normal_1",
+        "assassin_normal_2",
+        "assassin_normal_3",
+        "assassin_rise",
+        "assassin_backstab",
+        "assassin_adv_2"
+      ],
+      "enemyHp": [
+        267,
+        193
+      ]
+    },
+    "guardian": {
+      "runFrames": 8,
+      "moves": [
+        "guardian_normal_1",
+        "guardian_normal_2",
+        "guardian_normal_3",
+        "guardian_crush",
+        "guardian_wall",
+        "guardian_adv_2"
+      ],
+      "enemyHp": [
+        267,
+        205
+      ]
+    },
+    "priest": {
+      "runFrames": 8,
+      "moves": [
+        "priest_normal_1",
+        "priest_normal_2",
+        "priest_normal_3",
+        "priest_quake",
+        "priest_hook",
+        "priest_adv_2"
+      ],
+      "enemyHp": [
+        267,
+        85
+      ]
+    },
+    "elementalist": {
+      "runFrames": 8,
+      "moves": [
+        "elementalist_normal_1",
+        "elementalist_normal_2",
+        "elementalist_normal_3",
+        "elementalist_orb",
+        "elementalist_spike",
+        "elementalist_adv_2"
+      ],
+      "enemyHp": [
+        267,
+        3
+      ]
+    }
+  }
+}

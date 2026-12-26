@@ -1,0 +1,142 @@
+{
+  "swordsman": {
+    "effectsEnabled": true,
+    "lightChain": [
+      "ground_1",
+      "ground_2",
+      "ground_3"
+    ],
+    "facings": [
+      1,
+      -1,
+      1
+    ],
+    "skillsObserved": [
+      "cinder_slash",
+      "sky_break",
+      "ashen_step"
+    ],
+    "firstEnemyHPTotal": 267,
+    "lastEnemyHPTotal": 89
+  },
+  "mage": {
+    "effectsEnabled": true,
+    "lightChain": [
+      "mage_spark",
+      "mage_twin",
+      "mage_orb"
+    ],
+    "facings": [
+      1,
+      -1,
+      1
+    ],
+    "skillsObserved": [
+      "mage_adv_1",
+      "rime_bolt",
+      "mage_adv_2"
+    ],
+    "firstEnemyHPTotal": 267,
+    "lastEnemyHPTotal": 96
+  },
+  "paladin": {
+    "effectsEnabled": true,
+    "lightChain": [
+      "paladin_normal_1",
+      "paladin_normal_2",
+      "paladin_normal_3"
+    ],
+    "facings": [
+      1,
+      -1,
+      1
+    ],
+    "skillsObserved": [
+      "paladin_rise",
+      "paladin_flame",
+      "paladin_adv_2"
+    ],
+    "firstEnemyHPTotal": 267,
+    "lastEnemyHPTotal": 148
+  },
+  "assassin": {
+    "effectsEnabled": true,
+    "lightChain": [
+      "assassin_normal_1",
+      "assassin_normal_2",
+      "assassin_normal_3"
+    ],
+    "facings": [
+      1,
+      -1,
+      1
+    ],
+    "skillsObserved": [
+      "assassin_rise",
+      "assassin_backstab",
+      "assassin_adv_2"
+    ],
+    "firstEnemyHPTotal": 267,
+    "lastEnemyHPTotal": 193
+  },
+  "guardian": {
+    "effectsEnabled": true,
+    "lightChain": [
+      "guardian_normal_1",
+      "guardian_normal_2",
+      "guardian_normal_3"
+    ],
+    "facings": [
+      1,
+      -1,
+      1
+    ],
+    "skillsObserved": [
+      "guardian_crush",
+      "guardian_wall",
+      "guardian_adv_2"
+    ],
+    "firstEnemyHPTotal": 267,
+    "lastEnemyHPTotal": 205
+  },
+  "priest": {
+    "effectsEnabled": true,
+    "lightChain": [
+      "priest_normal_1",
+      "priest_normal_2",
+      "priest_normal_3"
+    ],
+    "facings": [
+      1,
+      -1,
+      1
+    ],
+    "skillsObserved": [
+      "priest_quake",
+      "priest_hook",
+      "priest_adv_2"
+    ],
+    "firstEnemyHPTotal": 267,
+    "lastEnemyHPTotal": 85
+  },
+  "elementalist": {
+    "effectsEnabled": true,
+    "lightChain": [
+      "elementalist_normal_1",
+      "elementalist_normal_2",
+      "elementalist_normal_3"
+    ],
+    "facings": [
+      1,
+      -1,
+      1
+    ],
+    "skillsObserved": [
+      "elementalist_orb",
+      "elementalist_spike",
+      "elementalist_adv_2"
+    ],
+    "firstEnemyHPTotal": 267,
+    "lastEnemyHPTotal": 3
+  }
+}

@@ -10,6 +10,7 @@ import {DelveMap,type DelveChoice} from './DelveMap';
 import {openWatch} from '../data/tower';
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {content} from '../data/content';
+import {riverBrief} from '../domain/riverWatch';
 import {frontierChiefName} from '../domain/Campaign';
 import {townResidentName} from '../data/districtDesks';
 import {huntClaim,unlockedHunt} from '../data/returnHunts';
@@ -58,6 +59,7 @@ export function WorldMap({view,native=false}:{view:UiState;native?:boolean}){
  const f=frontier(selected),d=f??content.dungeons[selected],region=content.regions[d.region];
  const night=nightHunt(selected);
  const sequel=chronicle(selected);
+ const ferry=!f&&riverBrief(state,d.id);
  const forge=crossing(selected);
  const forgeRank=forge&&'炉纹远征 · 炉印 '+crossings.filter(s=>hasForgeMark(state,s.id)).length+' / '+crossings.length;
  const person=returnee(selected),request=person&&requestState(state,person);
@@ -117,6 +119,12 @@ export function WorldMap({view,native=false}:{view:UiState;native?:boolean}){
      {forge&&collection?<CrossingBrief site={forge} state={state} difficulty={difficulty} owned={collection}
        canVisit={id=>c.canEnter(id)} preview={id=>{previewFocus.current=true;chooseStory(id);}}/>:<>
      <p>{f?.objective??d.hook}</p>
+     {ferry&&allowed&&<section className="atlas-ferry" aria-label="渡铃救援">
+      <small>第二百人　/　可选救援</small>
+      <b>{ferry.stop.title}</b>
+      <p>{ferry.text}</p>
+      {ferry.prior&&c.canEnter(ferry.prior.dungeon)&&<button type="button" onClick={()=>chooseStory(ferry.prior!.dungeon)}>查看{ferry.prior.location} →</button>}
+     </section>}
      <dl>
       {chief&&<div><dt>{sequel||person||d.boss?'首领':f?.deep?'镇守':'领队'}</dt><dd>{chief}</dd></div>}
       <div><dt>路线</dt><dd>{d.rooms.length} 间{itinerary==='hunt'?' ＋ 1 间追猎':survey?' ＋ 2 间调查支路':forks.length?' · '+forks.length+' 处分岔':' · 直达'}</dd></div>

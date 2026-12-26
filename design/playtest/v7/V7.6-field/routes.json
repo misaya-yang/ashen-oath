@@ -1,0 +1,422 @@
+[
+  {
+    "chapter": 1,
+    "reply": "answer",
+    "originalRoom": "kiln",
+    "actions": [
+      "敲第一遍集合铃",
+      "放第一拨下跳板",
+      "敲第二遍放行铃",
+      "把末拨渡客送上船"
+    ],
+    "enemies": [
+      "river_reed_hound",
+      "ashbone",
+      "thornhound",
+      "cinderbow",
+      "river_reed_hound",
+      "ashbone"
+    ],
+    "hpAtExit": 652,
+    "issuedAttacks": 30,
+    "issuedDefenceInputs": 4,
+    "expeditionLedger": {
+      "xp": 429,
+      "runes": 408,
+      "sp": 0,
+      "drops": {
+        "soot_token": 4,
+        "ferry_token": 1
+      }
+    },
+    "errors": []
+  },
+  {
+    "chapter": 1,
+    "reply": "divert",
+    "originalRoom": "kiln",
+    "actions": [
+      "抬掉左棚梁",
+      "捆牢对岸桥墩",
+      "收短扶手绳",
+      "接背炭工上岸"
+    ],
+    "enemies": [
+      "ember_pot",
+      "ashbone",
+      "river_reed_hound",
+      "thornhound",
+      "river_reed_hound",
+      "cinderbow"
+    ],
+    "hpAtExit": 652,
+    "issuedAttacks": 34,
+    "issuedDefenceInputs": 7,
+    "expeditionLedger": {
+      "xp": 429,
+      "runes": 408,
+      "sp": 0,
+      "drops": {
+        "soot_token": 4,
+        "ferry_token": 1
+      }
+    },
+    "errors": []
+  },
+  {
+    "chapter": 2,
+    "reply": "answer",
+    "originalRoom": "market",
+    "actions": [
+      "敲点名钟",
+      "核对真人的口供",
+      "翻开领筹册",
+      "把多出的一筹放进空碗"
+    ],
+    "enemies": [
+      "moth",
+      "river_false_caller",
+      "bellpilgrim",
+      "censer",
+      "river_false_caller",
+      "moth"
+    ],
+    "hpAtExit": 635,
+    "issuedAttacks": 59,
+    "issuedDefenceInputs": 12,
+    "expeditionLedger": {
+      "xp": 588,
+      "runes": 557,
+      "sp": 0,
+      "drops": {
+        "bell_chip": 3,
+        "ferry_knot": 1
+      }
+    },
+    "errors": []
+  },
+  {
+    "chapter": 2,
+    "reply": "divert",
+    "originalRoom": "market",
+    "actions": [
+      "割取西侧钟绳",
+      "绷紧东侧绳桩",
+      "握住点绳人的左结",
+      "数到绳尾空结"
+    ],
+    "enemies": [
+      "bellsentinel",
+      "moth",
+      "river_false_caller",
+      "river_false_caller",
+      "bellpilgrim",
+      "censer"
+    ],
+    "hpAtExit": 652,
+    "issuedAttacks": 44,
+    "issuedDefenceInputs": 6,
+    "expeditionLedger": {
+      "xp": 703,
+      "runes": 672,
+      "sp": 0,
+      "drops": {
+        "bell_chip": 4,
+        "ferry_knot": 1
+      }
+    },
+    "errors": []
+  },
+  {
+    "chapter": 3,
+    "reply": "answer",
+    "originalRoom": "sluice",
+    "actions": [
+      "取防潮火绒",
+      "给盐灶续火",
+      "把饭装进九号碗",
+      "把饭交到闸台边"
+    ],
+    "enemies": [
+      "river_wick_thief",
+      "harpooner",
+      "drownedglider",
+      "brineknight",
+      "river_wick_thief",
+      "harpooner"
+    ],
+    "hpAtExit": 642,
+    "issuedAttacks": 52,
+    "issuedDefenceInputs": 11,
+    "expeditionLedger": {
+      "xp": 1030,
+      "runes": 989,
+      "sp": 0,
+      "drops": {
+        "salt_bead": 4,
+        "ferry_bowl": 1
+      }
+    },
+    "errors": []
+  },
+  {
+    "chapter": 3,
+    "reply": "divert",
+    "originalRoom": "sluice",
+    "actions": [
+      "在九号碗里点灯",
+      "在闸影下捞起浮灯",
+      "照亮下游脚印",
+      "拓下鞋印和闸台刻度"
+    ],
+    "enemies": [
+      "drownedglider",
+      "river_wick_thief",
+      "tidepriest",
+      "river_wick_thief",
+      "harpooner",
+      "brineknight"
+    ],
+    "hpAtExit": 656,
+    "issuedAttacks": 42,
+    "issuedDefenceInputs": 8,
+    "expeditionLedger": {
+      "xp": 1162,
+      "runes": 1121,
+      "sp": 1,
+      "drops": {
+        "salt_bead": 5,
+        "ferry_bowl": 1
+      }
+    },
+    "errors": []
+  },
+  {
+    "chapter": 4,
+    "reply": "answer",
+    "originalRoom": "camp",
+    "actions": [
+      "接手西侧绞盘",
+      "落下东侧保险扣",
+      "摇接班铃",
+      "让接班人接住闸轮"
+    ],
+    "enemies": [
+      "river_rope_cutter",
+      "frostdead",
+      "frostseer",
+      "icecharger",
+      "river_rope_cutter",
+      "frostseer"
+    ],
+    "hpAtExit": 664,
+    "issuedAttacks": 48,
+    "issuedDefenceInputs": 10,
+    "expeditionLedger": {
+      "xp": 1717,
+      "runes": 1664,
+      "sp": 1,
+      "drops": {
+        "bone_pin": 5,
+        "ferry_sling": 1
+      }
+    },
+    "errors": []
+  },
+  {
+    "chapter": 4,
+    "reply": "divert",
+    "originalRoom": "camp",
+    "actions": [
+      "卸下两根担架横木",
+      "卡紧备用闸槽",
+      "揽紧伤员背带",
+      "把伤员交给避风棚"
+    ],
+    "enemies": [
+      "river_rope_cutter",
+      "icecharger",
+      "frostdead",
+      "frostseer",
+      "bonewyrm",
+      "river_rope_cutter"
+    ],
+    "hpAtExit": 676,
+    "issuedAttacks": 45,
+    "issuedDefenceInputs": 8,
+    "expeditionLedger": {
+      "xp": 1872,
+      "runes": 1819,
+      "sp": 1,
+      "drops": {
+        "bone_pin": 5,
+        "ferry_sling": 1
+      }
+    },
+    "errors": []
+  },
+  {
+    "chapter": 5,
+    "reply": "answer",
+    "originalRoom": "chain",
+    "actions": [
+      "掀开风箱闸",
+      "锻开活销眼",
+      "压住淬火模",
+      "退水时拔出活销"
+    ],
+    "enemies": [
+      "furnaceimp",
+      "river_bellows_jailer",
+      "forgesmith",
+      "moltenarcher",
+      "river_bellows_jailer",
+      "furnaceimp"
+    ],
+    "hpAtExit": 616,
+    "issuedAttacks": 71,
+    "issuedDefenceInputs": 14,
+    "expeditionLedger": {
+      "xp": 2335,
+      "runes": 2254,
+      "sp": 1,
+      "drops": {
+        "sun_rivet": 5,
+        "ferry_mould": 1,
+        "ferry_live_pin": 1
+      }
+    },
+    "errors": []
+  },
+  {
+    "chapter": 5,
+    "reply": "divert",
+    "originalRoom": "chain",
+    "actions": [
+      "熔下单人旧闸把",
+      "浇出西侧绳眼",
+      "锁紧东侧铸模",
+      "退水时提起双眼配重"
+    ],
+    "enemies": [
+      "river_bellows_jailer",
+      "forgesmith",
+      "moltenarcher",
+      "suncolossus",
+      "river_bellows_jailer",
+      "forgesmith"
+    ],
+    "hpAtExit": 613,
+    "issuedAttacks": 76,
+    "issuedDefenceInputs": 16,
+    "expeditionLedger": {
+      "xp": 2540,
+      "runes": 2459,
+      "sp": 1,
+      "drops": {
+        "sun_rivet": 6,
+        "ferry_mould": 1,
+        "ferry_twin_weight": 1
+      }
+    },
+    "errors": []
+  },
+  {
+    "chapter": 6,
+    "reply": "answer",
+    "originalRoom": "axis",
+    "actions": [
+      "把活销插入闸轴",
+      "牵起两岸交接绳",
+      "给桑九敲换班铃",
+      "扶住船舷，让桑九登岸"
+    ],
+    "enemies": [
+      "starseer",
+      "river_reverse_keeper",
+      "hollowblade",
+      "ringshade",
+      "hollowblade",
+      "river_last_warden"
+    ],
+    "hpAtExit": 676,
+    "issuedAttacks": 83,
+    "issuedDefenceInputs": 17,
+    "expeditionLedger": {
+      "xp": 3115,
+      "runes": 2953,
+      "sp": 1,
+      "drops": {
+        "black_foil": 6,
+        "ferry_pass": 1
+      }
+    },
+    "errors": []
+  },
+  {
+    "chapter": 6,
+    "reply": "divert",
+    "originalRoom": "axis",
+    "actions": [
+      "挂好西岸配重 · 听三响",
+      "在三响内锁紧东岸配重",
+      "割断旧闸，放平浮桥",
+      "把引桥绳递给桑九",
+      "收住末板，把桑九接上岸"
+    ],
+    "enemies": [
+      "river_reverse_keeper",
+      "hollowblade",
+      "starseer",
+      "river_reverse_keeper",
+      "ringshade",
+      "river_last_warden"
+    ],
+    "hpAtExit": 676,
+    "issuedAttacks": 68,
+    "issuedDefenceInputs": 12,
+    "expeditionLedger": {
+      "xp": 3093,
+      "runes": 2923,
+      "sp": 1,
+      "drops": {
+        "black_foil": 6,
+        "ferry_pass": 1
+      }
+    },
+    "errors": []
+  },
+  {
+    "chapter": 1,
+    "reply": "answer",
+    "control": "Chromium CDP touch only; 844x390",
+    "originalRoom": "kiln",
+    "actions": [
+      "敲第一遍集合铃",
+      "放第一拨下跳板",
+      "敲第二遍放行铃",
+      "把末拨渡客送上船"
+    ],
+    "enemies": [
+      "river_reed_hound",
+      "ashbone",
+      "thornhound",
+      "cinderbow",
+      "river_reed_hound",
+      "ashbone"
+    ],
+    "hpAtExit": 652,
+    "issuedAttacks": 24,
+    "issuedDefenceInputs": 4,
+    "expeditionLedger": {
+      "xp": 429,
+      "runes": 408,
+      "sp": 0,
+      "drops": {
+        "soot_token": 4,
+        "ferry_token": 1
+      }
+    },
+    "errors": []
+  }
+]

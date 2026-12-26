@@ -23,7 +23,7 @@ import {content} from '../data/content';
 import type {ForgeKind} from '../domain/types';
 import {earnedRootImprint} from '../domain/progression';
 import {runtime,type Panel,type UiState} from '../game/Runtime';
-import {Modal,num} from './components';
+import {Modal,num,townScenery} from './components';
 import {KeyboardSettings} from './KeyboardSettings';
 import {Skills} from './Skills';
 import {SkillEffectsSettings} from './SkillEffectsSettings';
@@ -41,7 +41,7 @@ import {runningBuild} from './buildBadge';
 import {keyboardLabel,skillControls,type KeyboardControl} from '../game/combat/bindings';
 import {combatRouteGuide,routeGuideKeys} from './combatRouteGuide';
 import {boundSkillKey,equippedImprintTip} from './progressionGuide';
-import {DEAD_LEGACY_BRANCH_FLAGS,bondVisit,isCorePortrait,npcStorySceneFor,v7ExpressionSheet,type CoreTownNpcId} from '../data/v7Narrative';
+import {DEAD_LEGACY_BRANCH_FLAGS,V7_ENDINGS,bondVisit,isCorePortrait,npcStorySceneFor,v7ExpressionSheet,type CoreTownNpcId} from '../data/v7Narrative';
 import {CORE_NPC_BONDS,npcGiftReaction,pickTelemetryReaction,V7_NPC_BLESSINGS,type TelemetryReaction} from '../data/v7LivingWorld';
 
 const ChronicleJournal=lazy(()=>import('./ChronicleJournal').then(m=>({default:m.ChronicleJournal})));
@@ -357,7 +357,7 @@ function Dialogue({id,view}:{id:string;view:UiState}){
  const main=c.nextMainQuest();
  if(main)qs.sort((a,b)=>Number(b.id===main.id)-Number(a.id===main.id));
  const forge=id==='smith'?forgeSpecialties[s.town]:undefined;
- const vista=s.town==='sanctuary'?'bg-sanctuary-hd':'world/town-'+s.town+'-stage';
+ const vista=townScenery(s.town);
  const reports=!view.training&&chronicles.filter(v=>v.town===s.town&&content.quests[v.mission].host===id&&s.clears[v.parent]);
  const trail=reports&&reports.find(v=>c.canEnter(v.id)&&!s.clears[v.id]);
  const last=reports&&reports.filter(v=>s.clears[v.id]).at(-1);
@@ -387,7 +387,7 @@ function Dialogue({id,view}:{id:string;view:UiState}){
    </div>
    <AffinityCard id={id} view={view}/>
  </>;
- return <div className="dialogue-layout" data-visiting={visiting||undefined} style={{'--homeland':'url("/assets/'+vista+'.webp")'} as CSSProperties}>
+ return <div className="dialogue-layout" data-visiting={visiting||undefined} style={{'--homeland':vista} as CSSProperties}>
   <aside>
    <div className="dialogue-head">
     <DialoguePortrait key={id+':'+(local?.portrait??'')} id={id} name={local?.name??n.name} localPortrait={local?.portrait}/>
@@ -399,7 +399,7 @@ function Dialogue({id,view}:{id:string;view:UiState}){
    {!visiting&&conversation}
   </aside>
   <section className="dialogue-quests" data-resident-town={local||forge?s.town:undefined}
-    style={local||forge?{'--vista':'url("/assets/'+vista+'.webp")'} as CSSProperties:undefined}>
+    style={local||forge?{'--vista':vista} as CSSProperties:undefined}>
    {hasPeripheral&&<nav className="filter-tabs" role="tablist" aria-label="对谈与卷宗分页" style={{marginBottom:10}}>
     <button type="button" role="tab" data-dialogue-tab="story" className={activeDeskTab==='story'?'selected':''} aria-selected={activeDeskTab==='story'} onClick={()=>setDeskTab('story')}>主线与心结</button>
     <button type="button" role="tab" data-dialogue-tab="bounties" className={activeDeskTab==='bounties'?'selected':''} aria-selected={activeDeskTab==='bounties'} onClick={()=>setDeskTab('bounties')}>赏金卷宗</button>
@@ -443,8 +443,9 @@ function Shop({id,view}:{id:string;view:UiState}){
 function Ending({view}:{view:UiState}){
  const c=runtime.campaign!,chosen=view.campaign?.ending;
  const [preview,setPreview]=useState<string|null>(null);
- return <div className="ending-content">{chosen?
-  <><span className="eyebrow">{content.endings[chosen].subtitle}</span><h2>{content.endings[chosen].title}</h2>
+ const ending=chosen==='shared_dawn'?V7_ENDINGS.shared_dawn:chosen?content.endings[chosen]:undefined;
+ return <div className="ending-content">{ending?
+  <><span className="eyebrow">{ending.subtitle}</span><h2>{ending.title}</h2>
    {c.epilogue().map((t,i)=><p key={i}>{t}</p>)}</>:
   <EndingChoice preview={preview} onPreview={setPreview}
    onConfirm={id=>runtime.act(()=>c.chooseEnding(id))}/>}

@@ -4,6 +4,15 @@ import {useEffect,useLayoutEffect,useRef,type ReactNode,type KeyboardEvent} from
 import {runtime} from '../game/Runtime';
 import {dialogTabStops} from '../shared/dialogFocus';
 export const asset=(path:string)=>'assets/'+path;
+// A CSS variable can be consumed in the lazy chunk's stylesheet, which has a
+// different base URL from the document when the game runs below a subpath.
+export function sceneryUrl(path:string){
+ const src=asset(path);
+ return 'url("'+(typeof document==='undefined'?src:new URL(src,document.baseURI).href)+'")';
+}
+export const townScenery=(town?:string)=>sceneryUrl(
+ town==='moonquay'||town==='frostwatch'||town==='greyharbor'?'world/town-'+town+'-stage.webp':'bg-sanctuary-hd.webp'
+);
 // Seven 136px portraits ride with the roster and are reused on the HUD.
 // Cut-ins stay demand-loaded. A selection never waits for the full bust.
 const previews:Record<string,string>={

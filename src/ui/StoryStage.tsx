@@ -1,18 +1,8 @@
-import {useEffect,useMemo,useRef,useState,type CSSProperties,type MouseEvent} from 'react';
+import {useEffect,useLayoutEffect,useMemo,useRef,useState,type CSSProperties,type MouseEvent} from 'react';
 import {createPortal} from 'react-dom';
-import {company} from '../data/company';
-import {districtHostArt} from '../data/districtDesks';
-import {XIAOHE_ART} from '../data/prologue';
-import {
- isCorePortrait,
- v7BossPortrait,
- v7ExpressionSheet,
- type StoryBeat,
- type StoryChoice,
- type StoryExpression,
- type StoryScene,
-} from '../data/v7Narrative';
-import {bust,type PathId} from './ProfessionSelect';
+import type {PathId} from '../data/advancedArts';
+import type {StoryBeat,StoryChoice,StoryExpression,StoryScene} from '../data/v7NarrativeCore';
+import {storyBackdrop,storyPortrait,warmNextSpeaker,warmStory} from './storyArt';
 import './story-stage.css';
 
 export interface StoryStageProps {
@@ -22,14 +12,8 @@ export interface StoryStageProps {
  onAdvance:()=>void;
  onChoose:(choice:StoryChoice)=>void;
  onSkip:()=>void;
+ onLater?:()=>void;
 }
-
-const EXPR_POS:Record<StoryExpression,string>={
- neutral:'0% 0%',
- warm:'100% 0%',
- grim:'0% 100%',
- sorrow:'100% 100%',
-};
 
 const EXPR_LABEL:Record<StoryExpression,string>={
  neutral:'常态',
@@ -51,83 +35,62 @@ function prefersReducedMotion():boolean{
  return typeof window==='undefined'||window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-function fallbackNpcSrc(speakerId:string):string{
- if(speakerId==='xiaohe')return XIAOHE_ART;
- if(speakerId==='ivra')return 'assets/world/ivra-lamplighter.webp';
- return districtHostArt(speakerId)?.path??'assets/npcbody-'+speakerId+'.png';
-}
-
-function StoryPortrait({
- beat,
- playerPath,
- speaking,
-}:{
- beat:StoryBeat;
- playerPath:PathId;
- speaking:boolean;
-}){
- const [failedKey,setFailedKey]=useState<string|null>(null);
- const id=beat.speakerId;
- const expr=beat.expression;
- const isPlayer=id==='player';
- const isCompanyMember=!isPlayer&&Object.hasOwn(company,id);
- const core=isCorePortrait(id);
- const bossArt=!isPlayer&&!core?v7BossPortrait(id):null;
- const sheetUrl=core?v7ExpressionSheet(id):null;
- const sheetKey=sheetUrl?`${id}:${sheetUrl}`:null;
- const sheetBroken=!!sheetKey&&failedKey===sheetKey;
-
- let media;
- if(isPlayer||isCompanyMember){
-  const path=(isPlayer?playerPath:id) as PathId;
-  media=<img className="story-portrait-img" src={bust(path)} alt={beat.speakerName} draggable={false}/>;
- }else if(core&&sheetUrl&&!sheetBroken){
-  media=<>
-   <div
-    className="story-portrait-expr"
-    data-expr={expr}
-    role="img"
-    aria-label={beat.speakerName}
-    style={{
-     backgroundImage:`url("${sheetUrl}")`,
-     backgroundSize:'200% 200%',
-     backgroundPosition:EXPR_POS[expr],
-    }}
-   />
-   <img
-    src={sheetUrl}
-    alt=""
-    aria-hidden="true"
-    style={{display:'none'}}
-    onError={()=>setFailedKey(sheetKey)}
-   />
-  </>;
- }else if(bossArt&&failedKey!==bossArt){
-  media=<img
-   className="story-portrait-img is-boss"
-   src={bossArt}
+function StoryPortrait({beat,playerPath,speaking}:{beat:StoryBeat;playerPath:PathId;speaking:boolean}){
+ const [failed,setFailed]=useState<string>();
+ const art=storyPortrait(beat.speakerId,playerPath);
+ const src=failed===art.src?art.fallback:art.src;
+ const kind=failed===art.src?'body':art.kind;
+ return <div className={'story-portrait-frame '+(speaking?'is-speaking':'is-dimmed')} data-portrait-id={beat.speakerId} data-portrait-kind={kind}>
+  {src&&<img
+   className={kind==='expression'?'story-portrait-expr':'story-portrait-img'+(kind==='boss'?' is-boss':kind==='body'?' is-fullbody':'')}
+   data-expr={kind==='expression'?beat.expression:undefined}
+   src={src}
    alt={beat.speakerName}
    draggable={false}
-   onError={()=>setFailedKey(bossArt)}
-  />;
- }else{
-  const fb=id==='aether'?(v7BossPortrait('ringless')??fallbackNpcSrc('keeper')):fallbackNpcSrc(id);
-  media=<img
-   className="story-portrait-img is-fullbody"
-   src={fb}
-   alt={beat.speakerName}
-   draggable={false}
-   onError={e=>{e.currentTarget.style.visibility='hidden';}}
-  />;
- }
-
- return <div className={'story-portrait-frame '+(speaking?'is-speaking':'is-dimmed')} data-portrait-id={id}>
-  {media}
+   decoding="async"
+   fetchPriority={speaking?'high':'auto'}
+   onError={()=>setFailed(art.src)}
+  />}
  </div>;
 }
 
-export function StoryStage({scene,step,playerPath,onAdvance,onChoose,onSkip}:StoryStageProps){
+const sideOf=(beat:StoryBeat)=>beat.speakerId==='sangjiu'?'right':beat.side;
+
+// The suffix reserves its final lines, so a new line never moves the character
+// or controls. React only needs to update once, when the sentence is complete.
+function useLine(beatKey:string,text:string,hasChoices:boolean){
+ const [revealed,setRevealed]=useState('');
+ const ink=useRef<HTMLSpanElement>(null);
+ const tail=useRef<HTMLSpanElement>(null);
+ const typing=!!text&&!hasChoices&&revealed!==beatKey&&!prefersReducedMotion();
+ useLayoutEffect(()=>{
+  const head=ink.current,rest=tail.current;
+  if(!typing||!head||!rest)return;
+  const chars=typeof Intl.Segmenter==='function'
+   ?Array.from(new Intl.Segmenter('zh',{granularity:'grapheme'}).segment(text),part=>part.segment)
+   :Array.from(text);
+  const start=performance.now();
+  let frame=0,last=0,offset=0;
+  rest.textContent=text;
+  const draw=(now:number)=>{
+   const count=Math.min(chars.length,Math.floor(Math.max(0,now-start)/22));
+   if(count===chars.length){setRevealed(beatKey);return;}
+   if(count>last){
+    while(last<count)offset+=chars[last++].length;
+    head.textContent=text.slice(0,offset);
+    rest.textContent=text.slice(offset);
+   }
+   frame=requestAnimationFrame(draw);
+  };
+  frame=requestAnimationFrame(draw);
+  return ()=>cancelAnimationFrame(frame);
+ },[beatKey,typing,text]);
+ return {ink,tail,typing,reveal:()=>setRevealed(beatKey)};
+}
+
+export function StoryStage({scene,step,playerPath,onAdvance,onChoose,onSkip,onLater}:StoryStageProps){
  const total=scene.beats.length;
+ const threadLength=total+(scene.beats.at(-1)?.choices?.[0].river?.response.length??0);
  const safeStep=Math.max(0,Math.min(step,total-1));
  const beat=scene.beats[safeStep];
  const fullText=beat?.text??'';
@@ -138,48 +101,23 @@ export function StoryStage({scene,step,playerPath,onAdvance,onChoose,onSkip}:Sto
  );
 
  const beatKey=`${scene.id}:${safeStep}`;
- const [typing,setTyping]=useState<{key:string;count:number}>(()=>({
-  key:beatKey,
-  count:prefersReducedMotion()?fullText.length:0,
- }));
+ const {ink,tail,typing:isTyping,reveal}=useLine(beatKey,fullText,hasChoices);
  const onAdvanceRef=useRef(onAdvance);
  const dialog=useRef<HTMLDivElement>(null);
+ const lastTap=useRef<{x:number;y:number;at:number}|null>(null);
  onAdvanceRef.current=onAdvance;
 
- const revealed=typing.key===beatKey?typing.count:prefersReducedMotion()?fullText.length:0;
-
  useEffect(()=>{
-  if(!beat)return;
-  if(prefersReducedMotion()){
-   setTyping({key:beatKey,count:fullText.length});
-   return;
-  }
-  setTyping({key:beatKey,count:0});
-  if(fullText.length===0)return;
-  const timer=window.setInterval(()=>{
-   setTyping(prev=>{
-    const cur=prev.key===beatKey?prev.count:0;
-    if(cur+1>=fullText.length){
-     window.clearInterval(timer);
-     return {key:beatKey,count:fullText.length};
-    }
-    return {key:beatKey,count:cur+1};
-   });
-  },22);
-  return ()=>window.clearInterval(timer);
- },[beatKey,fullText,beat]);
-
- const isTyping=revealed<fullText.length;
+  if(safeStep===0)warmStory(scene,playerPath);
+  warmNextSpeaker(scene,safeStep,playerPath);
+ },[scene,safeStep,playerPath]);
 
  const handleStepAction=()=>{
-  if(isTyping){
-   setTyping({key:beatKey,count:fullText.length});
-   return;
-  }
+  if(isTyping){reveal();return;}
   if(!hasChoices)onAdvanceRef.current();
  };
 
- useEffect(()=>{
+ useLayoutEffect(()=>{
   dialog.current?.focus({preventScroll:true});
  },[beatKey]);
 
@@ -194,16 +132,13 @@ export function StoryStage({scene,step,playerPath,onAdvance,onChoose,onSkip}:Sto
     return;
    }
    if(e.code==='Space'||e.code==='Enter'){
-    if(!e.repeat&&document.activeElement?.closest('[data-story-skip]'))return;
-    if(hasChoices&&!isTyping&&document.activeElement?.closest('[data-story-choice]'))return;
+    // Never accept a held key as the first decision after skipping. Only a
+    // deliberately focused button can commit a choice via native activation.
+    const button=document.activeElement?.closest('button:enabled');
+    if(!e.repeat&&button&&dialog.current?.contains(button))return;
     e.preventDefault();
     e.stopPropagation();
-    if(e.repeat)return;
-    if(isTyping){
-     setTyping({key:beatKey,count:fullText.length});
-    }else if(!hasChoices){
-     onAdvanceRef.current();
-    }
+    if(!e.repeat)handleStepAction();
    }else if(e.code==='Escape'){
     e.preventDefault();
     e.stopPropagation();
@@ -216,23 +151,38 @@ export function StoryStage({scene,step,playerPath,onAdvance,onChoose,onSkip}:Sto
  const {leftActor,rightActor}=useMemo(()=>{
   let left:StoryBeat|null=null;
   let right:StoryBeat|null=null;
-  for(let i=0;i<=safeStep;i++){
+  for(let i=safeStep;i>=0&&(!left||!right);i--){
    const b=scene.beats[i];
    if(!b)continue;
-   if(b.side==='left')left=b;
-   else right=b;
+   if(sideOf(b)==='left')left??=b;
+   else right??=b;
   }
   return {leftActor:left,rightActor:right};
  },[scene.beats,safeStep]);
 
  if(!beat)return null;
 
- const visibleText=isTyping?fullText.slice(0,revealed):fullText;
+ const side=sideOf(beat);
  const isLast=safeStep>=total-1;
 
  const onBoxClick=(e:MouseEvent)=>{
   if((e.target as HTMLElement).closest('button'))return;
   handleStepAction();
+ };
+
+ // A rapid second tap on "skip" can land on "later" at the same screen
+ // position. Moving to a choice or using a keyboard remains immediate.
+ const guardDecision=(event:MouseEvent)=>{
+  if(!event.detail)return;
+  if(!hasChoices){
+   lastTap.current={x:event.clientX,y:event.clientY,at:event.timeStamp};
+   return;
+  }
+  const prev=lastTap.current;
+  if(prev&&event.timeStamp-prev.at<300&&Math.hypot(event.clientX-prev.x,event.clientY-prev.y)<24){
+   event.preventDefault();
+   event.stopPropagation();
+  }
  };
 
  const stage=<div
@@ -242,13 +192,15 @@ export function StoryStage({scene,step,playerPath,onAdvance,onChoose,onSkip}:Sto
   role="dialog"
   aria-modal="true"
   aria-label={scene.title}
+  aria-describedby="story-current-line"
+  onClickCapture={guardDecision}
   data-story-stage={scene.id}
   data-story-step={safeStep}
   data-story-expression={beat.expression}
   data-story-cue={beat.cue}
   data-has-choices={hasChoices?'true':undefined}
  >
-  {scene.backdrop&&<div className="story-stage-backdrop" style={{backgroundImage:`url("${scene.backdrop}")`}} aria-hidden="true"/>}
+  {scene.backdrop&&<div className="story-stage-backdrop" style={{backgroundImage:`url("${storyBackdrop(scene.backdrop)}")`}} aria-hidden="true"/>}
   <div className="story-stage-vignette" aria-hidden="true"/>
   {beat.cue==='flash'&&<div key={`flash-${scene.id}-${safeStep}`} className="story-stage-flash" aria-hidden="true"/>}
   {beat.cue==='ember'&&<div key={`ember-${scene.id}-${safeStep}`} className="story-stage-embers" aria-hidden="true">
@@ -264,10 +216,16 @@ export function StoryStage({scene,step,playerPath,onAdvance,onChoose,onSkip}:Sto
     <div className="story-stage-top-actions">
      <span className="story-stage-progress">
       <span className="story-thread" aria-hidden="true">
-       {scene.beats.map((b,i)=><i key={i} data-position={i===safeStep?'now':i<safeStep?'past':'next'} data-fork={!!b.choices?.length||undefined}/>)}
+       {Array.from({length:threadLength},(_,i)=><i key={i} data-position={i===safeStep?'now':i<safeStep?'past':'next'} data-fork={!!scene.beats[i]?.choices?.length||undefined}/>)}
       </span>
-      {safeStep+1} / {total}
+      {safeStep+1} / {threadLength}
      </span>
+     {scene.riverStop!==undefined&&hasChoices&&onLater&&<button
+      type="button"
+      className="story-stage-skip"
+      data-story-later=""
+      onClick={e=>{e.stopPropagation();onLater();}}
+     >稍后再答</button>}
      {!hasChoices&&<button
       type="button"
       className="story-stage-skip"
@@ -278,16 +236,16 @@ export function StoryStage({scene,step,playerPath,onAdvance,onChoose,onSkip}:Sto
    </header>
 
    <section className="story-stage-actors" aria-hidden="true">
-    <div className={'story-actor-slot is-left'+(beat.side==='left'?' is-active-side':'')}>
-     {leftActor&&<StoryPortrait beat={leftActor} playerPath={playerPath} speaking={beat.side==='left'}/>}
+    <div className={'story-actor-slot is-left'+(side==='left'?' is-active-side':'')}>
+     {leftActor&&<StoryPortrait beat={leftActor} playerPath={playerPath} speaking={side==='left'}/>}
     </div>
-    <div className={'story-actor-slot is-right'+(beat.side==='right'?' is-active-side':'')}>
-     {rightActor&&<StoryPortrait beat={rightActor} playerPath={playerPath} speaking={beat.side==='right'}/>}
+    <div className={'story-actor-slot is-right'+(side==='right'?' is-active-side':'')}>
+     {rightActor&&<StoryPortrait beat={rightActor} playerPath={playerPath} speaking={side==='right'}/>}
     </div>
    </section>
 
    <footer key={beatKey} className="story-stage-footer">
-    <div className="story-dialogue-box" onClick={onBoxClick}>
+    <div className="story-dialogue-box" onClick={hasChoices?undefined:onBoxClick}>
      <div className="story-speaker-row">
       <div className="story-speaker-identity">
        <span className="story-speaker-name" aria-label={beat.speakerName+' · '+EXPR_LABEL[beat.expression]}>{beat.speakerName}</span>
@@ -295,12 +253,11 @@ export function StoryStage({scene,step,playerPath,onAdvance,onChoose,onSkip}:Sto
       </div>
      </div>
 
-     <p className="story-beat-text" aria-live="polite" aria-label={fullText}>
-      {visibleText}
-      {isTyping&&<span className="story-caret" aria-hidden="true"/>}
+     <p id="story-current-line" className="story-beat-text" role="status" aria-live="polite" aria-atomic="true" aria-label={beat.speakerName+'：'+fullText}>
+      {isTyping?<span aria-hidden="true" className="story-ink"><span ref={ink}/><span className="story-caret"/><span className="story-tail" ref={tail}/></span>:fullText}
      </p>
 
-     {hasChoices&&beat.choices&&<div className="story-choices-tray" role="group" aria-label="誓约抉择" onClick={e=>e.stopPropagation()}>
+     {hasChoices&&beat.choices&&<div className="story-choices-tray" role="group" aria-label="剧情抉择" onClick={e=>e.stopPropagation()}>
       {beat.choices.map(choice=>{
        const locked=!!choice.lockedReason;
        return <button

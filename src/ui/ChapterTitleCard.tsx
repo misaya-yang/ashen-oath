@@ -33,7 +33,7 @@ export function ChapterTitleCard({
   const onKey=(e:KeyboardEvent)=>{
    if(e.code==='Space'||e.code==='Enter'||e.code==='Escape'){
     e.preventDefault();
-    e.stopPropagation();
+    e.stopImmediatePropagation();
     finish();
    }
   };

@@ -1,0 +1,23 @@
+.river-morning {padding: 0 0 6px; color: #ffeccc; background: #101f27}
+.river-morning nav {display: flex; justify-content: center; flex-wrap: wrap; padding: 4px 0}
+.river-morning nav button, .river-day article button {
+  border: 0; border-radius: 0; background: none; color: #b8ccd6;
+  font: 500 15px/1.4 Ashen,serif; padding: 10px 14px; min-height: 44px;
+}
+.river-morning nav button[data-arrived] {color: #ffe4b2}
+.river-morning nav button[aria-pressed=true] {color: #ffe8bd; box-shadow: inset 0 -2px #f0bd76; background: linear-gradient(#cb9a4c00,#e8a84529)}
+.river-day {position: relative; isolation: isolate; display: grid; grid-template-columns: 54% 1fr; align-items: center; min-height: clamp(300px,31cqw,356px)}
+.river-day img {position: absolute; z-index: -1; width: 73%; height: 100%; object-fit: cover; object-position: center bottom; mask-image: linear-gradient(90deg,#000 52%,#0003 75%,transparent)}
+.river-day article {grid-column: 2; padding: 20px 26px 18px 0; display: grid; gap: 8px; text-shadow: 0 2px 4px #030810}
+.river-day h4 {font: 500 24px/1.35 Ashen,serif; letter-spacing: .14em; margin: 0}
+.river-day p {font: 500 15px/1.65 Ashen,serif; color: #f4ead8; margin: 0; text-wrap: pretty}
+.river-day small {font-size: 13px; line-height: 1.6; color: #bed6dc}
+.river-day b {justify-self: end; font: 500 16px Ashen,serif}
+.river-day article button {justify-self: start; color: #ffdb95; border-bottom: 1px solid #dcb36873; padding-inline: 0}
+@container (max-width: 730px) {
+ .river-morning nav button {font-size: 14px; padding-inline: 9px}
+ .river-day {display: block}
+ .river-day img {position: static; width: 100%; height: auto; mask-image: linear-gradient(#000 91%, transparent)}
+ .river-day article {padding: 8px 16px 12px}
+ .river-day h4 {font-size: 20px}
+}

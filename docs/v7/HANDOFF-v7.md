@@ -1,6 +1,19 @@
 # Ashen Oath V7 交付交接与下一阶段开发基线（HANDOFF-v7）
 
-## V7.5 接手入口
+## V7.6 接手入口
+
+[渡口实机复检](../../design/playtest/v7/V7.6-field/REPORT.md) · 进入原房敲铃后由 `Campaign.enterRiverRescue` 接入同一远征。记住 `riverRecord` 表示约定，`riverRescueCleared` 表示现场完成。地图、手记、结算与旧档补救指向第一处未办完的事。只有 `riverHomecoming` 可以开启结局后的交班簿。保留旧版已见过的结局，不倒推新奖励。
+
+- 路线和目标见 `riverRescue.ts` 与 `Campaign.riverObjective`。有效交互、HUD、场景金标共用目标。接入时一并检查回退路径、清场后的延迟爆炸、渡客受阻和读档、三响计时、失败后再进与回到原首领。
+- `riverWorksite.ts` 负责实景和护送，`riverEnemies.ts` 负责七个敌人定义。沿用已有区域动画资源。末渡守闸者属于精英，别当作第七位主线首领。四帧桑九仅在护送她的房间加载。
+
+[《第二百人》六幕设计](05-river-watch.md) · [关键帧与实玩](../../design/playtest/v7/V7.6/REPORT.md) · [防回退](../qa/experience.md)
+
+- 原主线的当夜危机和人物反应从 `v7Narrative.ts` 进入。读到哪一幕由 `riverWatch.ts` 判断，选择数量按连续有效前缀计算。现场按实际清场与所在房间，回城补答按已击败的主线首领。只有 `Campaign.answerRiver` 写回答。回听用原领队和当时誓约，返回时恢复手记焦点。
+- `riverScript.ts` 仅在手记和敲铃时载入。不要将正文、插画和晨间书信一起加进名册。实体铃挂载由 `riverBellStop` 统一判断，关卡装载和创建设施须同步。四城看 `riverMemory`、`riverKeepsakes` 和 `townSpeech`。
+- 炉纹正路和险路的见闻各在胜利结算记一次。可花的炉印与交班记录无关。旧档只有通关记录时，`riverMorning.ts` 给出中性信件。城内手记的晨景和信件独立按需加载。老存档的 `chronicle_*` 沿用迁移规则，新版手记回答另记来源，避免读档抢走尚未发生的誓约。
+
+## V7.5 历史入口
 
 [冷启动、三地高烬和六地炉魂实测](../../design/playtest/v7/V7.5/REPORT.md) · [复核流程](../qa/experience.md)
 

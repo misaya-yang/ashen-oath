@@ -251,6 +251,19 @@ export class Soundscape{
       chord.forEach((pitch,i)=>this.note(pitch,pitch*1.01,.41,.075,'sine',.053*i));
     }
   }
+  riverTool(tool:'forge'|'rope'):void{
+    if(this.muted||this.sfxLevel<=0||!this.ready())return;
+    if(tool==='forge'){
+      this.rustle(3600,340,.11,.15,.7);
+      this.note(164,53,.16,.11,'triangle');
+      this.note(1540,1450,.23,.05,'sine',.015);
+      this.note(2380,2250,.18,.026,'sine',.026);
+    }else{
+      this.rustle(720,190,.19,.11,.65);
+      this.note(165,320,.096,.047,'triangle');
+      this.note(126,53,.11,.097,'sine',.108);
+    }
+  }
   ringBell(tone:BellTone):void{
     if(this.muted||!this.ready())return;
     if(tone==='low'){
@@ -258,6 +271,17 @@ export class Soundscape{
     }else{
       this.note(421,413,.21,.11,'triangle');this.note(1136,1106,.115,.046,'sine');
     }
+  }
+  /** Two muffled knocks and a ringing third. Leave room for the dialogue
+   * bus to fade back in. Scheduled voices follow the normal pause volume. */
+  riverReply():void{
+    if(this.muted||this.sfxLevel<=0||!this.ready())return;
+    for(const at of [.12,.3,.62]){
+      this.note(610,118,.049,.085,'triangle',at);
+      this.note(243,159,.098,.10,'sine',at);
+    }
+    this.note(408,403,.66,.083,'sine',.63);
+    this.note(1174,1140,.29,.037,'sine',.63);
   }
   private musicNote(freq:number,to:number,seconds:number,gain:number,wave:OscillatorType='triangle',delay=0):void{
     if(!this.musicBus){this.note(freq,to,seconds,gain,wave,delay);return;}

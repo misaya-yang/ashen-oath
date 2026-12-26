@@ -29,13 +29,14 @@
   animation: ss-fade-in 0.14s ease-out both;
 }
 
+.story-stage-overlay:has(.story-stage-backdrop) {background-color: #08101a}
 .story-stage-backdrop {
   position: absolute;
   inset: 0;
   z-index: -2;
   background-size: cover;
   background-position: center 42%;
-  opacity: 0.46;
+  opacity: 0.74;
   pointer-events: none;
 }
 
@@ -198,6 +199,7 @@
 
 .story-portrait-frame {
   position: relative;
+  overflow: hidden;
   width: min(100%, 58dvh, 520px);
   aspect-ratio: 1;
   max-width: 102cqh;
@@ -207,34 +209,32 @@
   margin-bottom: -12px;
 }
 
+/* The painted party busts carry an opaque sky right to the canvas edge.
+   Feather it fully at the outer pixels while retaining the face and shoulder. */
+.story-portrait-frame[data-portrait-kind="bust"] {
+  mask-image: radial-gradient(ellipse 50% 56% at 50% 56%, #000 63%, transparent 100%);
+}
+.story-portrait-frame[data-portrait-kind="expression"]:not([data-portrait-id="sangjiu"]) {
+  mask-image: linear-gradient(to bottom,transparent,#000 11% 84%,transparent),
+              radial-gradient(ellipse 50% 67% at 50% 52%,#000 60%,transparent);
+  mask-composite: intersect;
+}
 .story-portrait-frame.is-speaking {z-index:2}
 .story-portrait-frame.is-dimmed {
   filter: brightness(.65) saturate(.74);
   transform: scale(.92) translateY(8px);
 }
 .story-portrait-expr {
-  width: 100%;
-  height: 100%;
-  background-repeat: no-repeat;
-  background-size: 200% 200%;
-  background-position: 0% 0%;
+  display: block;
+  width: 200%;
+  height: 200%;
+  max-width: none;
+  max-height: none;
 }
 
-.story-portrait-expr[data-expr="neutral"] {
-  background-position: 0% 0%;
-}
-
-.story-portrait-expr[data-expr="warm"] {
-  background-position: 100% 0%;
-}
-
-.story-portrait-expr[data-expr="grim"] {
-  background-position: 0% 100%;
-}
-
-.story-portrait-expr[data-expr="sorrow"] {
-  background-position: 100% 100%;
-}
+.story-portrait-expr[data-expr="warm"] {transform: translateX(-50%)}
+.story-portrait-expr[data-expr="grim"] {transform: translateY(-50%)}
+.story-portrait-expr[data-expr="sorrow"] {transform: translate(-50%,-50%)}
 
 .story-portrait-img {
   display: block;
@@ -319,14 +319,20 @@
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
 }
 
+.story-tail {color: transparent; text-shadow: none}
 .story-caret {
   display: inline-block;
-  width: 2px;
+  width: 0;
   height: 1em;
-  margin-left: 3px;
   vertical-align: -0.14em;
-  background: var(--ss-gold-bright);
   animation: ss-caret 0.75s steps(2) infinite;
+}
+.story-caret::before {
+  content: '';
+  display: block;
+  width: 2px;
+  height: 100%;
+  background: var(--ss-gold-bright);
 }
 
 /* Oath Dilemma choices */
@@ -431,9 +437,9 @@
 }
 
 .story-choice-hint {
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--ss-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  color: #d4cbb8;
 }
 
 .story-choice-lock {
@@ -647,4 +653,110 @@
  .story-choices-tray{padding-top:6px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
  .story-choice-card{padding:8px}
  .story-beat-text{font-size:16px;line-height:1.45;min-height:2.9em}
+}
+
+/* The broken bridge and ferry lights stay visible between the speakers. */
+.story-stage-overlay[data-story-stage^="river_"] {
+  background: #0e1924;
+  --ss-gold-hair: rgba(209,172,117,.48);
+}
+.story-stage-overlay[data-story-stage^="river_"] .story-stage-backdrop {
+  opacity: .94;
+  background-position: center 40%;
+}
+.story-stage-overlay[data-story-stage^="river_"] .story-stage-vignette {
+  background:
+    linear-gradient(180deg, #050d1980, transparent 25%, transparent 41%, #030a14ba 72%, #03070df5),
+    radial-gradient(ellipse 67% 70% at 52% 37%, transparent 31%, #0710199c);
+}
+.story-stage-overlay[data-story-stage^="river_"] .story-portrait-frame[data-portrait-id="sangjiu"] {
+  mask-image: linear-gradient(to top,transparent,#000 16% 100%);
+}
+.story-stage-overlay[data-story-stage^="river_"] .story-dialogue-box {
+  background: linear-gradient(90deg, transparent, #07131cd9 7%, #08131ced 50%, #07131cd9 93%, transparent);
+}
+[data-has-choices="true"] .story-dialogue-box {cursor: default}
+.story-choice-card:is([data-choice-tag="应声"],[data-choice-tag="改道"]) {
+  --branch: #91dfd6;
+  --river: 23,97,101;
+  min-height: 80px;
+  gap: 8px;
+  padding: 14px 23px;
+  border-inline-start: 2px solid var(--branch);
+  background: linear-gradient(100deg,rgba(var(--river),.54),rgba(var(--river),.13) 85%,transparent);
+}
+.story-choice-card[data-choice-tag="改道"] {
+  --branch: #f6c68b;
+  --river: 156,90,40;
+}
+.story-choice-card:is([data-choice-tag="应声"],[data-choice-tag="改道"]):not(:disabled):is(:hover,:focus-visible) {
+  background: linear-gradient(100deg,rgba(var(--river),.82),rgba(var(--river),.3) 85%,transparent);
+  border-color: var(--branch);
+  box-shadow: inset 0 0 0 1px rgba(var(--river),.72);
+}
+.story-choice-card:is([data-choice-tag="应声"],[data-choice-tag="改道"]) .story-choice-badge {
+  font: 600 14px/1.4 Ashen, 'Noto Serif SC', serif;
+  color: var(--branch);
+  background: transparent;
+  padding: 0;
+  border: none;
+  gap: 10px;
+}
+.story-choice-card:is([data-choice-tag="应声"],[data-choice-tag="改道"]) .story-choice-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+  transform: rotate(45deg);
+}
+.story-choice-card:is([data-choice-tag="应声"],[data-choice-tag="改道"]) .story-choice-hint {
+  font-size: 14px;
+  color: #dce0dc;
+}
+@media (min-width:721px) and (orientation:landscape) {
+  .story-stage-overlay[data-story-stage^="river_"][data-has-choices] .story-beat-text {min-height:1.9em}
+  .story-stage-overlay[data-story-stage^="river_"] .story-stage-actors {
+    padding-inline: 2.5%;
+    max-width: 1660px;
+  }
+  .story-stage-overlay[data-story-stage^="river_"] .story-portrait-frame {
+    width: min(89%, 47dvh, 460px);
+  }
+  .story-stage-overlay[data-story-stage^="river_"] .story-stage-actors .story-actor-slot.is-right.is-active-side {
+    grid-column: 2;
+    justify-content: flex-end;
+  }
+  .story-stage-overlay[data-story-stage^="river_"] .story-stage-actors .story-actor-slot.is-left.is-active-side {
+    grid-column: 1;
+    justify-content: flex-start;
+  }
+}
+@media (max-width:720px), (orientation:portrait) {
+  .story-choice-card:is([data-choice-tag="应声"],[data-choice-tag="改道"]) {
+    padding: 10px 15px;
+    gap: 5px;
+  }
+  .story-stage-overlay[data-story-stage^="river_"] .story-stage-backdrop {
+    bottom: 37%;
+    background-position: 58% center;
+    mask-image: linear-gradient(to bottom,#000 69%,transparent);
+  }
+  .story-stage-overlay[data-story-stage^="river_"] .story-stage-actors .story-actor-slot.is-right.is-active-side {
+    justify-content: flex-end;
+  }
+  .story-stage-overlay[data-story-stage^="river_"] .story-stage-actors .story-actor-slot.is-left.is-active-side {
+    justify-content: flex-start;
+  }
+  .story-stage-overlay[data-story-stage^="river_"] .story-portrait-frame {
+    width: min(65vw, 32dvh);
+  }
+}
+@media (orientation:landscape) and (max-height:560px) {
+  .story-choice-card:is([data-choice-tag="应声"],[data-choice-tag="改道"]) {
+    min-height: 48px;
+    gap: 3px;
+    padding: 7px 14px;
+  }
 }

@@ -1,3 +1,5 @@
+import {riverRescueRoom,withRiverRooms} from '../data/riverRescue';
+import {RIVER_FIELD_EDITION,riverLegacyEnding} from '../domain/riverWatch';
 import {nightHunt} from '../data/nightHunts';
 import {crossing} from '../data/crossings';
 import {chronicle} from '../data/chronicles';
@@ -112,7 +114,7 @@ function readRun(st:CampaignState,data:Fields,legacy:boolean):Expedition|null{
   const base=rawDungeon===PROLOGUE_DUNGEON_ID?PROLOGUE_DUNGEON:site??content.dungeons[rawDungeon];
   const hunt=!legacy&&base&&data.returnHuntEdition===HUNT_EDITION&&unlockedHunt(base.id,st)?HUNT_EDITION:undefined;
   const survey=!legacy&&!hunt&&base&&data.surveyEdition===SURVEY_EDITION&&surveyAtDeparture(base.id,obj(data.events))?SURVEY_EDITION:undefined;
-  const d=delve?delveDungeon(delve,Object.hasOwn(content.towns,origin)?origin:st.town):base&&withExpeditionSurvey(storyRoute(base,hunt),survey);
+  const d=delve?delveDungeon(delve,Object.hasOwn(content.towns,origin)?origin:st.town):base&&withRiverRooms(withExpeditionSurvey(storyRoute(base,hunt),survey),st,obj(data.events));
   const room=delve?.mode==='endless'?d?.rooms[0]:d?.rooms.find(r=>r.key===data.room);if(!d||!room||room.key!==data.room)return null;
   const keep=(v:unknown)=>strings(v).filter(key=>d.rooms.some(r=>r.key===key));
   const path=delve?.mode==='endless'?[room.key]:list(data.path).map(v=>str(v)).filter(key=>d.rooms.some(r=>r.key===key));
@@ -141,6 +143,10 @@ function readRun(st:CampaignState,data:Fields,legacy:boolean):Expedition|null{
   for(const [key,values] of Object.entries(obj(data.roomEnemies))){
     if(d.rooms.some(r=>r.key===key))roomEnemies[key]=checkpointEnemies(values).filter(e=>e.uid.startsWith(key+'/'));
   }
+  const riverEscortX:Record<string,number>={};
+  for(const [key,x] of Object.entries(obj(data.riverEscortX))){
+    const e=riverRescueRoom(key)&&d.rooms.find(r=>r.key===key)?.escort;if(e&&typeof x==='number'&&Number.isFinite(x))riverEscortX[key]=Math.min(e.end,Math.max(e.start,x));
+  }
   const oldEarnings=earned(data.earned);if(legacy)oldEarnings.drops=totals(data.drops);
   const v7Arena=!legacy&&data.v7Arena===V7_ARENA_EDITION?V7_ARENA_EDITION:undefined;
   const bargains=!legacy&&Array.isArray(data.bargains)?strings(data.bargains).filter(id=>!!findCursedBargain(id)):[];
@@ -157,12 +163,12 @@ function readRun(st:CampaignState,data:Fields,legacy:boolean):Expedition|null{
   const runTrueAether=!legacy&&data.trueAether===true?true:undefined;
   return {...(!legacy&&data.companySteps===9?{companySteps:9 as const}:{}),...(v7Arena?{v7Arena}:{}),...(bargains.length?{bargains}:{}),...(Object.keys(roomArchetypes).length?{roomArchetypes}:{}),...(runVowHeat>0&&runVows?{ashenVows:runVows,vowHeat:runVowHeat}:{}),...(runBossRemix?{bossRemix:true}:{}),...(runTrueAether?{trueAether:true}:{}),...(hunt?{returnHuntEdition:hunt}:{}),...(survey?{surveyEdition:survey}:{}),...(delve?{delve}:{}),...(data.chapterWaves===true?{chapterWaves:true as const}:{}),...(data.chapterOneWaves===true?{chapterOneWaves:true as const}:{}),id:legacy?'legacy-'+integer(data.serial,1):str(data.id,'run-'+st.runCounter),dungeon:d.id,room:room.key,origin:d.town,difficulty:delve?delveDifficulty(delve.mode,difficulty(data.difficulty)):difficulty(data.difficulty),
     entryLevel:integer(data.entryLevel??data.level,st.level),path,visited:delve?.mode==='endless'?[room.key]:[...new Set([...keep(data.visited),room.key])],slain:kills,roomEnemies,events,
-    escortX:typeof data.escortX==='number'?data.escortX:null,checkpoint:checkpoint(data.checkpoint,room.key,legacy),earned:oldEarnings,
+    ...(Number.isFinite(data.riverBalanceStarted)?{riverBalanceStarted:bounded(data.riverBalanceStarted,0,num(data.seconds),0)}:{}),...(Object.keys(riverEscortX).length?{riverEscortX}:{}),escortX:typeof data.escortX==='number'?data.escortX:null,checkpoint:checkpoint(data.checkpoint,room.key,legacy),earned:oldEarnings,
     maxCombo:integer(data.maxCombo),damageTaken:num(data.damageTaken),seconds:num(data.seconds),
     ...(!legacy&&num(data.peakStyle)>0?{peakStyle:bounded(data.peakStyle,0,combatBalance.style.max,0)}:{})};
 }
 function readResult(st:CampaignState,data:Fields,legacy:boolean,death=false):RunResult{
-  const r=st.run!,rawD=r.dungeon===PROLOGUE_DUNGEON_ID?PROLOGUE_DUNGEON:frontier(r.dungeon)??content.dungeons[r.dungeon],d=r.delve?delveDungeon(r.delve,r.origin):withExpeditionSurvey(storyRoute(rawD,r.returnHuntEdition),r.surveyEdition),
+  const r=st.run!,rawD=r.dungeon===PROLOGUE_DUNGEON_ID?PROLOGUE_DUNGEON:frontier(r.dungeon)??content.dungeons[r.dungeon],d=r.delve?delveDungeon(r.delve,r.origin):withRiverRooms(withExpeditionSurvey(storyRoute(rawD,r.returnHuntEdition),r.surveyEdition),st,r.events),
     reason=death?'death':data.reason==='death'||data.reason==='retreat'?data.reason:r.delve?.mode==='endless'?'retreat':'victory';
   const endless=r.delve?.mode==='endless'?r.delve.wave:undefined;
   const delveScore=r.delve?.mode==='daily'&&reason==='victory'?scoreDelve({...r,kills:Object.values(r.slain).reduce((total,room)=>total+room.filter(uid=>!isDelveReserveId(uid)).length,0)}):undefined;
@@ -374,6 +380,10 @@ export function restoreCampaign(raw2:unknown,raw1:unknown):CampaignState|null{
   if(typeof settings.dangerAssist==='boolean')st.settings.dangerAssist=settings.dangerAssist;
   if(typeof settings.damageNumbers==='boolean')st.settings.damageNumbers=settings.damageNumbers;
   if(typeof settings.autoPot==='boolean')st.settings.autoPot=settings.autoPot;
+  if(!st.flags[RIVER_FIELD_EDITION]&&Object.keys(st.flags).some(key=>key.startsWith('river.'))){
+    if(riverLegacyEnding(st))st.flags['river:legacy-homecoming']=true;
+    st.flags[RIVER_FIELD_EDITION]=true;
+  }
   const rawRun=obj(legacy?j.run:o.run);st.run=readRun(st,rawRun,legacy);
   const delveRecords=!legacy?readDelveRecords(o.delveRecords):undefined;
   if(v2&&integer(o.huntBest)>0)st.huntBest=Math.min(MAX_HUNT,integer(o.huntBest));

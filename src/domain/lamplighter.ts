@@ -1,4 +1,5 @@
 import {content,type TownDefinition} from '../data/content';
+import {lampTravelTown} from './townVisit';
 import {CARE} from '../data/districtRoster';
 import {townResidentName} from '../data/districtDesks';
 import type {Campaign} from './Campaign';
@@ -82,7 +83,7 @@ export function campaignWaybill(c:Campaign,mainOnly=false):GuideCard{
  if(!q){
   const line=s.ending?'后来我见过许多人循着我们留的灯回来。下回你走旧路，也来窗下坐一坐。'
    :'空王冠就在桌上。来，最后这一小段路，我还替你照着。';
-  if(town.id!=='sanctuary')return {line,task:s.ending?'旧路回访':'最后的誓言',
+  if(lampTravelTown(c,q))return {line,task:s.ending?'旧路回访':'最后的誓言',
    directions:'回'+where+'找璃灯'+(s.ending?'回看结局。':'走向环心。'),action:{kind:'travel',town:'sanctuary',label:'回'+where}};
   return {line,task:s.ending?'旧路回访':'最后的誓言',
    directions:s.ending?'找璃灯回看结局，也可以从舆图选择已经开放的旧路。':'去璃灯面前，亲口决定你想留下哪一道誓言。',
@@ -94,7 +95,7 @@ export function campaignWaybill(c:Campaign,mainOnly=false):GuideCard{
  const step=status==='ready'?'交付委托':status==='active'?'前往远征':'接取委托';
  const task=(q.side?'支线':'主线')+' · '+q.title+' · '+step;
  const voice=chapterVoices[q.id];
- if(q.town!==s.town&&c.townUnlocked(q.town)){
+ if(lampTravelTown(c,q)){
   const line=q.requires&&content.quests[q.requires].town===s.town&&status==='available'&&departureVoices[q.id]
    ||'我的灯在这儿也照得亮。不过你如今要找的人在'+destination.name+'。我跟你一起认路。';
   return {line,task,directions:status==='active'?'去'+destination.name+'整备，再从驿门前往「'+dungeon.name+'」。'

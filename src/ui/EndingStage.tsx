@@ -32,8 +32,8 @@ function EpiloguePortrait({card,playerPath}:{card:EpilogueCardDef;playerPath:Pat
    <img src={bust(playerPath)} alt={card.name}/>
   </div>;
  }
- if(isCorePortrait(card.portraitId)){
-  const sheet=v7ExpressionSheet(card.portraitId);
+ if(isCorePortrait(card.portraitId)||card.portraitId==='sangjiu'){
+  const sheet=card.portraitId==='sangjiu'?'assets/v7/expr-sangjiu.webp':v7ExpressionSheet(card.portraitId);
   if(failedSheet!==sheet){
    return <div
     className="ending-epilogue-portrait"
@@ -49,6 +49,7 @@ function EpiloguePortrait({card,playerPath}:{card:EpilogueCardDef;playerPath:Pat
     <img src={sheet} alt="" aria-hidden="true" style={{display:'none'}} onError={()=>setFailedSheet(sheet)}/>
    </div>;
   }
+  if(card.portraitId==='sangjiu')return null;
   const fb=card.portraitId==='xiaohe'?XIAOHE_ART:card.portraitId==='aether'?(v7BossPortrait('ringless')??'assets/npcbody-keeper.png'):'assets/npcbody-'+card.portraitId+'.png';
   return <div className="ending-epilogue-portrait">
    <img src={fb} alt={card.name} style={{objectPosition:'50% 8%'}}/>

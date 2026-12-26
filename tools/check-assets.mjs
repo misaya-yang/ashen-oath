@@ -316,7 +316,16 @@ function inventory(){
   }
   const forge=add('ui','workshop:forge','assets/ui/reliquary-forge.webp');
   assert.deepEqual([forge.width,forge.height],[1320,440],'锻炉横幅尺寸错误');
-  for(const id of ['keeper','smith','mentor','wanderer','xiaohe','aether']){
+  const crossingGate=add('ui','v7:river-gate','assets/v7/river-gate.webp');
+  assert.deepEqual([crossingGate.width,crossingGate.height],[1536,864],'V7 灰港断桥尺寸错误');
+  const morning=add('ui','v7:river-morning','assets/v7/river-morning.webp');
+  assert.deepEqual([morning.width,morning.height],[1536,864],'V7 灰港早市尺寸错误');
+  const sangjiu=add('phaser','npc:sangjiu','assets/v7/sangjiu-walk.webp','spritesheet');
+  assert.deepEqual([sangjiu.width,sangjiu.height],[864,288],'桑九步行图集应为四格一行');
+  Object.assign(sangjiu,{frameWidth:216,frameHeight:288,frames:4});
+  const bell=scalar('prop:river-bell','v7/river-bell.webp');
+  assert.deepEqual([bell.width,bell.height],[384,448],'V7 渡铃支架与钟身锚点尺寸错误');
+  for(const id of ['keeper','smith','mentor','wanderer','xiaohe','aether','sangjiu']){
     const sheet=add('ui','v7:expr:'+id,'assets/v7/expr-'+id+'.webp');
     assert.deepEqual([sheet.width,sheet.height],[1024,1024],'V7 核心人物表情图集尺寸错误 '+id);
   }

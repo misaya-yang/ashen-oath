@@ -376,3 +376,27 @@
 @media(max-width:740px) {
  .hud .v7-reaction-pop {top:70px;font-size:14px;padding:2px 9px}
 }
+
+/* Keep the next real interaction readable even when the goal panel is folded. */
+.ui-root .hud[data-battle] .location-hud[data-ferry-guide] .goal-capsule summary {
+ display:grid;grid-template-columns:1fr auto;gap:1px 9px;padding:4px 12px;
+ background:linear-gradient(90deg,#16343a8c,#0c141b98);
+}
+.hud .location-hud[data-ferry-guide] summary::after {grid-area:1/2/3/3}
+.ui-root .hud .location-hud[data-ferry-guide] summary b {max-width:none;font-size:14px;line-height:17px}
+.hud .location-hud[data-ferry-guide] summary b small {color:#accfc5;font:600 12px Georgia,serif}
+.ui-root .hud .location-hud[data-ferry-guide] .goal-capsule summary span {
+ grid-column:1;text-align:left;color:#f3ecd6;white-space:normal;line-height:17px;font-size:14px;
+}
+@media(max-height:500px) and (orientation:landscape) {
+ .ui-root .hud .location-hud[data-ferry-guide] .goal-capsule summary :is(b,span) {font-size:17px;line-height:21px}
+}
+.ui-root .hud[data-battle] .location-hud[data-ferry-guide] .goal-capsule summary b {text-align:left;justify-self:start}
+.hud .ferry-receipt {
+ position:absolute;top:17px;left:50%;transform:translateX(-50%);z-index:8;
+ display:flex;align-items:center;gap:13px;padding:8px 38px;pointer-events:none;
+ font:20px Ashen,serif;color:#ffe7b9;letter-spacing:.08em;white-space:nowrap;
+ background:linear-gradient(90deg,transparent,#10212beb 22% 78%,transparent);
+ text-shadow:0 2px 4px #100d0c;
+}
+.hud .ferry-receipt i {width:8px;height:8px;transform:rotate(45deg);border:1px solid #eec380;background:#ab794c;box-shadow:0 0 8px #f0bd6666}

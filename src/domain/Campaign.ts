@@ -24,6 +24,8 @@ import {districtStation,townForgeBonus} from '../data/districtDesks';
 import {CLOTH_CHART,CLOTH_WORD,CLOTH_WALKED,whiteClothBrief,whiteClothDelivered,whiteClothEligible,whiteClothEpilogue,withWhiteClothStair} from '../data/whiteClothPassage';
 import {crewPosition,signalPosition,fieldKey,fieldTask,homeKey,rescuedThisRun,sentKey,errandAtPost,workOrders} from './homecoming';
 import {giveKeepsake} from './townKeepsakes';
+import {RIVER_STOPS,nextRiverRescue,riverCount,riverReplyFlags,riverRecord,riverRescueCleared,riverFieldClaim,RIVER_FIELD_EDITION,type RiverReply} from './riverWatch';
+import {riverRoomKey,riverRescueRoom,riverObjectOrdinal,riverLane,riverGift,riverForging,riverTideLow,withRiverRooms,RIVER_RESCUE_ACTIVE,RIVER_BALANCE_WINDOW} from '../data/riverRescue';
 import {acceptsSkill,migrateSkillSlots} from './skillSlots';
 import {setArtWeave} from './artWeave';
 import type {ArtWeave} from '../shared/types';
@@ -67,6 +69,7 @@ import {
   V7_OATH_RULES,
   CORE_TOWN_NPC_IDS,
   bondVisit,
+  chronicleAnswerKey,
   computeSharedDawnStatus,
   sharedDawnPrereqsMet,
   type CoreTownNpcId,
@@ -381,7 +384,7 @@ export class Campaign {
     if(site)return site;
     const base=content.dungeons[run.dungeon];
     const chart=base&&withExpeditionSurvey(storyRoute(base,run.returnHuntEdition),run.surveyEdition);
-    return this.currentVault()?.dungeon??(chart?withDistrictRoster(withWhiteClothStair(chart,run.events[CLOTH_CHART]===true&&whiteClothDelivered(this.state)),run.events):null);
+    return this.currentVault()?.dungeon??(chart?withRiverRooms(withDistrictRoster(withWhiteClothStair(chart,run.events[CLOTH_CHART]===true&&whiteClothDelivered(this.state)),run.events),this.state,run.events):null);
   }
   districtService(action:DistrictService,enabled=true):boolean{
     const st=this.state,desk=districtStation(st.town,action),pos=desk&&this.currentTown().peoplePositions[desk],p=st.townPosition;
@@ -843,6 +846,10 @@ export class Campaign {
   }
   private allSpawns():EnemySpawn[]{
     const d=this.currentDungeon(),r=this.currentRoom();if(!d||!r)return [];
+    // Field parties are hand-staged around interactables. A random marching
+    // cohort or an expedition variant must never overwrite their wave contract.
+    if(riverRescueRoom(r.key))return r.foes.map((foe,i)=>({id:r.key+'/mob'+i,
+      definition:content.enemies[foe.type],x:foe.x,y:foe.y,pack:foe.pack,wave:true,authoredMoves:true}));
     const vault=this.currentVault();
     if(vault){
       const existing=vault.rooms.get(r.key);
@@ -1079,12 +1086,10 @@ export class Campaign {
     if(!reserve)creditRunes(st,scale?cumulative('reward',scale.runes):e.reward,run.earned);
     const paidKills=run.delve?0:slain.filter(id=>!isDelveReserveId(id)).length;
     const eliteDrop=!reserve&&(e.elite||spawn.chief),secondDrop=!reserve&&paidKills===2;
+    const reinforcement=r.waves&&r.reinforcements&&spawn.pack>0;
     if(r.rewardScale&&!r.reinforcements){
       if(!reserve&&paidKills===Math.min(2,spawns.filter(o=>!isDelveReserveId(o.id)).length))creditItem(st,d.salvage,1,run.earned);
-      return true;
-    }
-    const reinforcement=r.waves&&r.reinforcements&&spawn.pack>0;
-    if(!site&&!run.delve&&!reinforcement&&(eliteDrop||secondDrop)){
+    }else if(!site&&!run.delve&&!reinforcement&&(eliteDrop||secondDrop)){
       // The vestment room and rescued Echo have a distinct elite and room
       // drop. Keep both if that elite happens to be the second kill.
       const splitsLoot=(d.id===bellDungeon&&r.key===bellRoom)||(d.id===lampDungeon&&r.key===lampRoom&&this.seventhLampHome());
@@ -1132,7 +1137,7 @@ export class Campaign {
     this.commit();return true;
   }
   roomClear():boolean{
-    const run=this.state.run,r=this.currentRoom();return !!(run&&r&&!run.events[LAST_BLAST]&&!this.spawns().length&&!(r.objects||[]).some(o=>!o.optional&&!run.events[o.id])&&(!r.escort||run.events.escorted));
+    const run=this.state.run,r=this.currentRoom();return !!(run&&r&&!run.events[LAST_BLAST]&&!this.spawns().length&&!(r.objects||[]).some(o=>!o.optional&&!run.events[o.id])&&(!r.escort||this.currentEscortDone()));
   }
   noteWatchRead(event:import('../shared/types').CombatEvent){
     const r=this.state.run;
@@ -1166,6 +1171,11 @@ export class Campaign {
   doorOpen(key:string):boolean{
     const d=this.currentDungeon(),r=this.currentRoom(),run=this.state.run;
     if(run&&(returnee(run.dungeon)||chronicle(run.dungeon)||crossing(run.dungeon))&&(key==='risk'&&run.events.returnRoad||key==='road'&&run.events.frontierRisk))return false;
+    if(run&&r&&run.events[RIVER_RESCUE_ACTIVE]&&this.state.route==='dungeon'&&this.roomClear()){
+      const f=riverRescueRoom(key),stop=f&&RIVER_STOPS[f.index];
+      if(f&&f.stage==='approach'&&stop&&run.dungeon===stop.dungeon&&run.room===stop.room)
+        return this.canEnterRiverRescue(f.index);
+    }
     return !!(d&&r&&run&&this.state.route==='dungeon'&&r.exits.includes(key)&&this.roomClear()&&!waitingAtBrazier(run)&&
       (key!=='chief'||((d.requirements||[]).every(k=>run.events[k])&&
         (d.id!=='waxarchive'||r.key!=='press'||run.events.deposition===true)&&
@@ -1207,8 +1217,17 @@ export class Campaign {
       this.commit();
       return true;
     }
+    const originField=riverRescueRoom(run.room);
+    const returning=originField&&key===RIVER_STOPS[originField.index].room;
     if(back){if(run.path.length<2||run.path.at(-2)!==key)return false;run.path.pop();}
-    else {if(!this.doorOpen(key))return false;run.path.push(key);}
+    else {
+      if(!this.doorOpen(key))return false;
+      if(returning&&originField.stage==='landing'&&run.path.includes(key)){
+        // The ferry returns to the same bell: keep the explored rooms in
+        // visited, not as a phantom backwards door on the original route.
+        run.path.splice(run.path.lastIndexOf(key)+1);
+      }else run.path.push(key);
+    }
     if(returnee(d.id)||chronicle(d.id)||crossing(d.id)){
       // Looking through either doorway is reversible. Commit only after
       // finishing its fight and objectives, even when leaving by the back door.
@@ -1230,7 +1249,7 @@ export class Campaign {
     // Doors change the encounter, not a paid personal shell. Only the exact
     // unspent pool and duration cross; no action, guard timing or room zones.
     const surge=prior?.bloodMoon&&prior.player.hp>0?{bloodMoon:{...prior.bloodMoon}}:{};
-    run.checkpoint=prior?{...ward,...(prior.guardLedger&&prior.player.hp>0?{guardLedger:{...prior.guardLedger}}:{}),...surge,...this.roomRhythm(prior,back),time:0,player:{...prior.player,x:back?width-245:176,y:445,cooldowns:{...prior.player.cooldowns}},enemies:structuredClone(run.roomEnemies[key]||[])}:null;
+    run.checkpoint=prior?{...ward,...(prior.guardLedger&&prior.player.hp>0?{guardLedger:{...prior.guardLedger}}:{}),...surge,...this.roomRhythm(prior,back),time:0,player:{...prior.player,x:returning?width-410:back?width-245:176,y:445,cooldowns:{...prior.player.cooldowns}},enemies:structuredClone(run.roomEnemies[key]||[])}:null;
     if(!back&&run.delve?.mode==='tower'&&key==='vault-3'&&run.events.towerRest&&!run.events.towerHealSpent){
       run.events.towerHealSpent=true;
       const player=run.checkpoint?.player;
@@ -1244,6 +1263,43 @@ export class Campaign {
   inspectObject(id:string,position?:{x:number;y:number}):boolean{
     const run=this.state.run,o=this.currentRoom()?.objects?.find(v=>v.id===id);
     if(!run||this.state.route!=='dungeon'||!o||run.events[LAST_BLAST]||run.events[id]||(!o.midCombat&&this.spawns().length)||position&&Math.hypot(o.x-position.x,(o.y-position.y)*1.5)>115)return false;
+    const field=riverRescueRoom(run.room);
+    if(field){
+      // A handbook reply, a forged object ID, a dead actor, NaN coordinates,
+      // touching the far pulley first and a phoned-in interaction do not count.
+      if(!position||!Number.isFinite(position.x)||!Number.isFinite(position.y)||
+        ('hp' in position&&!(typeof position.hp==='number'&&position.hp>0))||run.checkpoint?.player.hp===0)return false;
+      if(this.riverObjective()?.target!==id)return false;
+      const n=riverObjectOrdinal(run.room,id),previous=run.room+'-1';
+      const twins=run.room===riverRoomKey(5,'approach')&&riverRecord(this.state,4)?.reply==='divert';
+      if(field.index===5&&field.stage==='approach'&&n===0){
+        const casting=riverRecord(this.state,4)?.reply;
+        if(!casting||!(this.state.inventory[riverForging(casting)]>0))return false;
+        if(twins)run.riverBalanceStarted=run.seconds;
+      }
+      if(n===2&&(!twins||!run.events[previous]||run.riverBalanceStarted===undefined||run.seconds-run.riverBalanceStarted>=RIVER_BALANCE_WINDOW))return false;
+      if(n===1&&twins&&!run.events[run.room+'-3'])return false;
+      if(n<0||n===1&&(!run.events[previous]||this.spawns().length||this.currentRoom()?.escort&&!this.currentEscortDone()))return false;
+      if(n===1&&field.index===4&&field.stage==='landing'&&!riverTideLow(run.seconds))return false;
+      if(n===1&&field.stage==='landing'){
+        const approach=riverRoomKey(field.index,'approach');
+        if(!run.visited.includes(approach)||!run.events[approach+'-2']||
+          field.index>0&&!riverRescueCleared(this.state,field.index-1))return false;
+        const claim=riverFieldClaim(field.index);
+        if(!this.state.claims[claim]){
+          this.state.claims[claim]=true;
+          creditXP(this.state,45+field.index*24,run.earned);
+          creditRunes(this.state,28+field.index*16,run.earned);
+          creditItem(this.state,riverGift(field.index),1,run.earned);
+          if(field.index===4)creditItem(this.state,riverForging(riverRecord(this.state,4)!.reply),1,run.earned);
+        }
+      }
+      // Starting a hand-off establishes a real position even if an enemy
+      // pins the passenger in place before they can make their first step.
+      const passenger=n===0&&this.currentRoom()?.escort;
+      if(passenger)(run.riverEscortX??={})[run.room]=passenger.start;
+      run.events[id]=true;this.commit();return true;
+    }
     if(frontier(run.dungeon)&&(!position||!Number.isFinite(position.x+position.y)))return false;
     // The ferry requires the actual on-site interaction after clearing the priest.
     if(id===tideLamp&&(!position||!Number.isFinite(position.x)||!Number.isFinite(position.y)))return false;
@@ -1288,19 +1344,32 @@ export class Campaign {
     else if(vaultRoom?.vaultKind==='event')creditRunes(this.state,DELVE_BALANCE.altarRunes,run.earned);
     run.events[id]=true;this.commit();return true;
   }
+  currentEscortDone():boolean{
+    const r=this.state.run;return !!r?.events?.[r&&riverRescueRoom(r.room)?r.room+'-escorted':'escorted'];
+  }
+  currentEscortX():number|null{
+    const r=this.state.run;return r?(riverRescueRoom(r.room)?r.riverEscortX?.[r.room]??null:r.escortX):null;
+  }
   advanceEscort(dt:number,x:number,y:number,nearbyDanger:boolean):boolean{
-    const run=this.state.run,e=this.currentRoom()?.escort;if(!run||!e||this.state.route!=='dungeon'||run.events.escorted)return false;
+    const run=this.state.run,e=this.currentRoom()?.escort;if(!run||!e||this.state.route!=='dungeon'||this.currentEscortDone()||!Number.isFinite(dt+x+y)||dt<=0)return false;
     if(run.dungeon===PROLOGUE_DUNGEON_ID||run.dungeon===lampDungeon&&run.room===lampRoom&&!run.events[lampObject])return false;
-    const now=run.escortX??e.start;
+    const field=riverRescueRoom(run.room);
+    if(field&&!run.events[run.room+'-1'])return false;
+    const now=this.currentEscortX()??e.start;
     if(nearbyDanger||x<now-65||Math.abs(x-now)>245||Math.abs(y-e.y)>160)return false;
     // Let the lamp catch a running player without bypassing the escort radius.
     const pace=e.body==='window-lamp'?Math.min(370,145+Math.max(0,x-now)*2):107;
-    run.escortX=Math.min(e.end,now+Math.max(0,Math.min(dt,.12))*pace);
-    if(run.escortX===e.end){run.events.escorted=true;this.commit();}return true;
+    const next=Math.min(e.end,now+Math.max(0,Math.min(dt,.12))*pace);
+    if(field)(run.riverEscortX??={})[run.room]=next;else run.escortX=next;
+    if(next===e.end){run.events[field?run.room+'-escorted':'escorted']=true;this.commit();}return true;
   }
   updateMetrics(seconds:number,combo:number,damageTaken=0,styleScore=0){
     const run=this.state.run;if(!run||this.state.route!=='dungeon')return;
-    run.seconds+=Math.max(0,seconds);run.maxCombo=Math.max(run.maxCombo,combo);
+    run.seconds+=Math.max(0,seconds);
+    if(run.room===riverRoomKey(5,'approach')&&run.riverBalanceStarted!==undefined&&!run.events[run.room+'-3']&&run.seconds-run.riverBalanceStarted>=RIVER_BALANCE_WINDOW){
+      delete run.events[run.room+'-1'];delete run.riverBalanceStarted;run.events[run.room+'-slipped']=true;this.commit();
+    }
+    run.maxCombo=Math.max(run.maxCombo,combo);
     if(styleScore>0)run.peakStyle=Math.max(run.peakStyle??0,styleScore);
     run.damageTaken+=Math.max(0,damageTaken);this.state.playtime+=Math.max(0,seconds);
   }
@@ -1444,6 +1513,9 @@ export class Campaign {
           rarityBoost:1+Math.min(.6,(st.paragonLevel??0)*.01)+(st.mealBuff?.includes('loot')?.25:0)});
         this.receiveLoot(trophy);
         if(forge){
+          // A witnessed crossing survives forging away the stamp. Exploration
+          // can bring people back too, without changing its economic rewards.
+          st.flags['river.'+(risk?'risk.':'road.')+forge.slug]=true;
           bankQuarry(st,r,forge,trophy.item);
           awardCrossing(st,r,forge);
           if(!first)awardSoulSand(st,r,forge);
@@ -2044,10 +2116,72 @@ export class Campaign {
     const st=this.state,r=content.recipes[id];if(st.route!=='town'||!r||st.claims['craft:'+id]||st.inventory[r.output]||!st.defeated.includes(r.requiresBoss)||(st.inventory.forge_shard||0)<r.shards||st.runes<r.runes)return false;
     creditRunes(st,-r.runes);st.inventory.forge_shard-=r.shards;creditItem(st,r.output);st.claims['craft:'+id]=true;this.commit();return true;
   }
+  riverRescueStatus(index:number):'unheard'|'promised'|'rescued'{
+    return riverRescueCleared(this.state,index)?'rescued':riverRecord(this.state,index)?'promised':'unheard';
+  }
+  canEnterRiverRescue(index:number):boolean{
+    const s=this.state,r=s.run,stop=RIVER_STOPS[index];
+    return !!(stop&&r&&!r.delve&&s.route==='dungeon'&&stop.dungeon===r.dungeon&&stop.room===r.room&&
+      this.riverRescueStatus(index)==='promised'&&nextRiverRescue(s)===index&&this.roomClear());
+  }
+  enterRiverRescue(index:number,checkpoint?:CombatCheckpoint):boolean{
+    if(!this.canEnterRiverRescue(index)||checkpoint&&!(checkpoint.player.hp>0))return false;
+    const r=this.state.run!;
+    r.events[RIVER_RESCUE_ACTIVE]=true;
+    return this.enterRoom(riverRoomKey(index,'approach'),checkpoint);
+  }
+  riverObjective(){
+    const s=this.state,r=s.run,field=r&&riverRescueRoom(r.room);
+    if(!r||s.route!=='dungeon'||!field)return;
+    const record=riverRecord(s,field.index);if(!record)return;
+    const lane=riverLane(field.index,record.reply,field.stage);
+    const one=r.events[r.room+'-1']===true,two=r.events[r.room+'-2']===true,escort=!!lane.escort;
+    const twins=field.index===5&&field.stage==='approach'&&riverRecord(s,4)?.reply==='divert',balanced=twins&&r.events[r.room+'-3']===true;
+    const escortsDone=escort&&this.currentEscortDone(),total=2+Number(escort)+Number(twins);
+    // Each field station and its on-screen prompt share a single active step.
+    // Slain includes completed waves. A gap between waves is not a clear.
+    const blocked=(r.slain[r.room]?.length??0)<lane.foes.length||!!r.events[LAST_BLAST];
+    let target:string|undefined,hint:string;
+    if(two)hint=field.stage==='approach'?'去'+riverLane(field.index,record.reply,'landing').name+' →':'回'+RIVER_STOPS[field.index].location+' →';
+    else if(!one){
+      target=r.room+'-1';
+      hint=twins&&r.events[r.room+'-slipped']?'配重滑脱 · 重挂西岸':this.currentRoom()?.objects?.[0].name??lane.actions[0][1];
+    }else if(twins&&!balanced){
+      target=r.room+'-3';
+      const seconds=Math.max(0,Math.ceil(RIVER_BALANCE_WINDOW-(r.seconds-(r.riverBalanceStarted??r.seconds))));
+      hint='赶到东岸锁紧配重 · '+seconds+' 秒';
+    }else if(escort&&!escortsDone)hint='贴近'+lane.escort![0]+'前进';
+    else if(blocked)hint=r.events[LAST_BLAST]?'避开余爆':'击退拦路者';
+    else if(field.index===4&&field.stage==='landing'&&!riverTideLow(r.seconds)){
+      hint='涨潮 · '+Math.ceil(8-r.seconds%8)+' 秒后起模';
+    }else{
+      target=r.room+'-2';
+      hint=lane.actions[1][1];
+    }
+    return {...field,reply:record.reply,title:lane.name,hint,target,done:Number(one)+Number(two)+Number(escortsDone)+Number(balanced),total};
+  }
+  nextRiverStop():number|undefined{
+    const s=this.state,run=s.run,next=riverCount(s);
+    if(next===RIVER_STOPS.length)return;
+    if(s.route==='town'){
+      return RIVER_STOPS.slice(0,next+1).every(stop=>s.defeated.includes(stop.boss))?next:undefined;
+    }
+    if(s.route!=='dungeon'||!run||run.delve)return;
+    const current=RIVER_STOPS.findIndex(stop=>stop.dungeon===run.dungeon&&stop.room===run.room);
+    return current>=next&&this.roomClear()?next:undefined;
+  }
+  answerRiver(index:number,reply:RiverReply):boolean{
+    if(index!==this.nextRiverStop())return false;
+    const flags=riverReplyFlags(this.state,index,reply);
+    if(!flags)return false;
+    flags[RIVER_FIELD_EDITION]=true;
+    this.state.flags=flags;
+    this.commit();return true;
+  }
   resolveChronicle(id:string,choice:string):boolean{
     const c=content.chronicles.find(v=>v.id===id),st=this.state,key='chronicle_'+id;
     if(!c||c.requiresBoss&&!st.defeated.includes(c.requiresBoss)||st.flags[key]||!c.choices.some(v=>v.id===choice))return false;
-    st.flags[key]=choice;this.commit();return true;
+    st.flags[key]=choice;st.flags[chronicleAnswerKey(id)]=true;this.commit();return true;
   }
   claimTownKeepsake(npc:string):boolean{
     if(!giveKeepsake(this.state,npc))return false;

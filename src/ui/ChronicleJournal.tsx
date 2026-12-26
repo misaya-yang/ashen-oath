@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react';
+import {lazy,Suspense,useEffect,useState} from 'react';
 import {partners} from '../data/assistSkills';
 import {company} from '../data/company';
 import {content} from '../data/content';
@@ -26,6 +26,7 @@ import {bust,pickerPaths,type PathId} from './ProfessionSelect';
 import './chronicle-journal.css';
 
 export type ChronicleTab='journey'|'bonds'|'codex';
+const RiverJournal=lazy(()=>import('./RiverJournal'));
 
 const STATUS_NAME={
  locked:'尚无消息',
@@ -102,6 +103,49 @@ function BossArtFrame({bossId,name}:{bossId:string;name:string}){
  </div>;
 }
 
+function ChapterRibbon({c}:{c:NonNullable<typeof runtime.campaign>}){
+ const [turn,setTurn]=useState<number>();
+ const state=c.state;
+ const acts=CHAPTER_TITLE_CARDS.map((card,i)=>{
+  const qid=ACT_QUESTS[i],status=c.missionStatus(qid);
+  const boss=content.dungeons[card.dungeonId].boss!;
+  const witnessed=state.defeated.includes(boss);
+  const oath=V7_OATH_LIST[i];
+  const picked=oath?.options.find(opt=>opt.id===state.v7Oaths?.[oath.id]);
+  const note=status==='complete'?'已交付':status==='ready'?'待交付':
+   status==='active'?'行进中':status==='available'?'可启程':'未抵达';
+  return {card,boss,witnessed,status,note,oath,picked};
+ });
+ const active=acts.findIndex(v=>v.status!=='complete');
+ const selected=turn??(active<0?acts.length-1:active);
+ const {card,status,boss,note,witnessed,oath,picked}=acts[selected];
+ const art=witnessed&&v7BossPortrait(boss);
+ return <section className="chronicle-section" aria-label="六幕主线进度">
+  <div className="chronicle-section-head">
+   <h3>六幕行迹</h3>
+   <span>已解誓印 {acts.filter(v=>v.witnessed).length} / 6　已立誓 {acts.filter(v=>v.picked).length} / 5</span>
+  </div>
+  <nav className="chronicle-spine" aria-label="回看各幕誓约">
+   {acts.map(({card:chapter,status:phase,witnessed:met,note:label},i)=>
+    <button key={chapter.id} aria-pressed={i===selected} data-act={i} title={label}
+     data-witness={met||undefined} disabled={phase==='locked'&&!met} onClick={()=>setTurn(i)}>
+     <small>{chapter.actNum}</small><i aria-hidden="true"/><span>{chapter.title}</span>
+    </button>)}
+  </nav>
+  <article className="chronicle-page" aria-live="polite">
+   {art&&<img key={boss} src={art} alt="" decoding="async"/>}
+   <div>
+    <small>{card.title}　·　{note}{picked?'　/　'+picked.tag:''}</small>
+    <h4>{witnessed&&oath?oath.title:card.subtitle}</h4>
+    {picked?<><strong>{picked.label}</strong><p>{picked.summary}</p></>:witnessed&&oath?
+     <p>{oath.subtitle}。{state.ending?'这一誓留白。':'尚未立誓。'}</p>:
+     <p>{state.ending&&selected===5?'那一夜的回声还在。回守火庭找璃灯，能再看一次长桌旁的人。':
+      status==='locked'?'前一幕尚未交付。':c.questText(ACT_QUESTS[selected])}</p>}
+   </div>
+  </article>
+ </section>;
+}
+
 export function ChronicleJournal({
  view,
  initialTab='journey',
@@ -111,6 +155,14 @@ export function ChronicleJournal({
 }){
  const [tab,setTab]=useState<ChronicleTab>(initialTab);
  useEffect(()=>{setTab(initialTab);},[initialTab]);
+ const [returnToRiver,setReturnToRiver]=useState(()=>{
+  const subject=view.panels.at(-1)?.subject;
+  return subject?.startsWith('river-')?Number(subject.slice(6)):undefined;
+ });
+ const changeTab=(next:ChronicleTab)=>{
+  setReturnToRiver(undefined);
+  setTab(next);
+ };
 
  const c=runtime.campaign!;
  const s=view.campaign!;
@@ -124,18 +176,27 @@ export function ChronicleJournal({
  const activeV7BlessingId=activeV7NpcBlessing(s);
  const activeV7Blessing=activeV7BlessingId?V7_NPC_BLESSINGS[activeV7BlessingId]:null;
 
+ // Imported saves can still point at a contract that is already filed.
+ const tracked=c.trackedMission();
+ const trackedId=tracked?.id;
  const quests=Object.values(content.quests)
   .map(q=>({q,st:c.missionStatus(q.id)}))
   .sort((a,b)=>{
-   if(a.q.id===s.trackedQuest&&b.q.id!==s.trackedQuest)return -1;
-   if(b.q.id===s.trackedQuest&&a.q.id!==s.trackedQuest)return 1;
+   if(a.q.id===trackedId&&b.q.id!==trackedId)return -1;
+   if(b.q.id===trackedId&&a.q.id!==trackedId)return 1;
    return STATUS_ORDER[a.st]-STATUS_ORDER[b.st];
   });
 
  const guide=s.route==='town'&&!view.training&&!runtime.isVaultSession;
- const mission=guide?c.trackedMission():null;
- const desk=mission?questVisit(c,mission.id):undefined;
- const embark=mission&&c.missionStatus(mission.id)==='active'&&c.canEnter(mission.dungeon);
+ const mission=guide?tracked:null;
+ const main=mission?.side?c.nextMainQuest():mission;
+ const routes=[main,mission?.side?mission:null].flatMap(q=>{
+  if(!q)return [];
+  const desk=questVisit(c,q.id);
+  const embark=c.missionStatus(q.id)==='active'&&c.canEnter(q.dungeon);
+  if(!desk&&!embark)return [];
+  return [{q,desk}];
+ });
  const pending=guide?nextHeartVisit(c):undefined;
  const worldRecap=[
   c.seventhLampHome()&&'· 小禾已归家，守火庭第七盏窗灯重燃。',
@@ -147,79 +208,34 @@ export function ChronicleJournal({
 
  return <div className="chronicle-journal" data-chronicle-journal="" data-journal-tab={tab}>
   <nav className="chronicle-tabs" role="tablist" aria-label="手记与无王之书分类">
-   <button type="button" role="tab" aria-selected={tab==='journey'} onClick={()=>setTab('journey')}>
+   <button type="button" role="tab" aria-selected={tab==='journey'} onClick={()=>changeTab('journey')}>
     旅途主轴<small>六幕与委托</small>
    </button>
-   <button type="button" role="tab" aria-selected={tab==='bonds'} onClick={()=>setTab('bonds')}>
+   <button type="button" role="tab" aria-selected={tab==='bonds'} onClick={()=>changeTab('bonds')}>
     誓团与羁绊<small>心结与搭档</small>
    </button>
-   <button type="button" role="tab" aria-selected={tab==='codex'} onClick={()=>setTab('codex')}>
+   <button type="button" role="tab" aria-selected={tab==='codex'} onClick={()=>changeTab('codex')}>
     无王之书<small>立场与图鉴</small>
    </button>
   </nav>
 
   {tab==='journey'&&<>
-   {(desk||embark||pending)&&<div className="chronicle-blessing-banner" data-journal-directions="">
+   {(routes.length>0||pending)&&<div className="chronicle-directions" data-journal-directions="">
     <strong>下一站</strong>
-    {desk&&mission&&<button type="button" className="small primary" data-next-desk={mission.id} onClick={()=>runtime.visitFromJournal({quest:mission.id})}>
-     {content.towns[desk.town].name} · {desk.label} →
-    </button>}
-    {embark&&mission&&<button type="button" className="small primary" data-next-map={mission.dungeon} onClick={()=>runtime.openMap(mission.dungeon)}>
-     {mission.title} · 查看{content.dungeons[mission.dungeon].name} →
-    </button>}
-    {pending&&<button type="button" className="small" data-next-bond={pending.id} onClick={()=>runtime.visitFromJournal({bond:pending.id})}>
-     守火庭 · {pending.label} →
+    {routes.map(({q,desk})=><button key={q.id} type="button" data-next-desk={desk?q.id:undefined}
+     data-next-map={desk?undefined:q.dungeon} data-journal-route={q.side?'side':'main'}
+     onClick={()=>desk?runtime.visitFromJournal({quest:q.id}):runtime.openMap(q.dungeon)}>
+     <small>{q.side?'追踪支线':'主线'}</small>
+     {desk?content.towns[desk.town].name+' · '+desk.label:q.title+' · 查看'+content.dungeons[q.dungeon].name} →
+    </button>)}
+    {pending&&<button type="button" data-next-bond={pending.id} onClick={()=>runtime.visitFromJournal({bond:pending.id})}>
+     <small>羁绊</small>{pending.label} →
     </button>}
    </div>}
-   <section className="chronicle-section" aria-label="六幕主线进度">
-    <div className="chronicle-section-head">
-     <h3>六幕主线脊梁</h3>
-     <span>已解誓印 {Math.min(6,s.defeated.filter(id=>['rootwarden','bellsaint','tidalwidow','frostking','sunbeast','ringless'].includes(id)).length)} / 6</span>
-    </div>
-    <div className="chronicle-spine">
-     {CHAPTER_TITLE_CARDS.map((card,idx)=>{
-      const qid=ACT_QUESTS[idx];
-      const qst=c.missionStatus(qid);
-      const bossId=content.dungeons[card.dungeonId]?.boss;
-      const done=qst==='complete'||(qst!=='ready'&&!!bossId&&s.defeated.includes(bossId));
-      const state=done?'complete':qst==='active'||qst==='ready'||qst==='available'?'active':'locked';
-      return <article key={card.id} className="chronicle-act-node" data-state={state}>
-       <span className="chronicle-act-num">{card.actNum}</span>
-       <strong>{card.title}</strong>
-       <small>{qst==='locked'?'前一幕尚未交付':card.subtitle}</small>
-       <span className="chronicle-act-status">{done?'✦ 已见证':qst==='ready'?'◇ 待交付':qst==='active'?'◇ 行进中':qst==='available'?'◇ 可启程':'— 未抵达'}</span>
-      </article>;
-     })}
-    </div>
-   </section>
-
-   <section className="chronicle-section" aria-label="五幕誓约抉择">
-    <div className="chronicle-section-head">
-     <h3>五幕誓约回溯</h3>
-     <span>已立誓 {V7_OATH_LIST.filter(o=>!!s.v7Oaths?.[o.id]).length} / 5</span>
-    </div>
-    <div className="chronicle-oath-grid">
-     {V7_OATH_LIST.map(oath=>{
-      const pickedId=s.v7Oaths?.[oath.id];
-      const picked=pickedId?oath.options.find(o=>o.id===pickedId):undefined;
-      return <article
-       key={oath.id}
-       className="chronicle-oath-card"
-       data-chosen={picked?'true':'false'}
-       data-tag={picked?.tag}
-      >
-       <div className="chronicle-oath-top">
-        <strong>{oath.actNum} · {oath.title}</strong>
-        {picked&&<span className="chronicle-stance-pill" data-tag={picked.tag}>{picked.tag}</span>}
-       </div>
-       {picked?<>
-        <div className="chronicle-oath-choice">{picked.label}</div>
-        <p>{picked.summary}</p>
-       </>:<p>{s.defeated.includes(oath.bossId)?oath.subtitle+'（尚未立誓）':'这页还空着。'}</p>}
-      </article>;
-     })}
-    </div>
-   </section>
+   <Suspense fallback={<div className="chronicle-river-loading" role="status">正翻到断桥那一页…</div>}>
+    <RiverJournal state={s} inTown={guide&&view.scene==='Town'} resume={returnToRiver}/>
+   </Suspense>
+   <ChapterRibbon c={c}/>
 
    <section className="chronicle-section" aria-label="委托与驿路">
     <div className="chronicle-section-head">
@@ -236,7 +252,7 @@ export function ChronicleJournal({
       const canRoute=inTown&&st==='active'&&c.canEnter(q.dungeon);
       const questDesk=inTown&&!runtime.isVaultSession&&!canAccept&&!canReport?questVisit(c,q.id):undefined;
       return <article key={q.id} className={'chronicle-quest-card quest-card '+st}>
-       <span className="eyebrow">{q.side?'支线':'主线'} · {STATUS_NAME[st]}{s.trackedQuest===q.id?' · 正在追踪':''}</span>
+       <span className="eyebrow">{q.side?'支线':'主线'} · {STATUS_NAME[st]}{trackedId===q.id?' · 正在追踪':''}</span>
        <h4>{q.title}</h4>
        <p>{c.questText(q.id)}</p>
        <div className="chronicle-quest-reward">
@@ -250,7 +266,7 @@ export function ChronicleJournal({
           {questDesk.town===s.town?'引路':'前往'+content.towns[questDesk.town].name} · {questDesk.label.split(' · ')[0]}
         </button>}
         {canRoute&&<button type="button" className="small" data-quest-route={q.id} aria-label={'查看「'+q.title+'」的远征'} onClick={()=>runtime.openMap(q.dungeon)}>查看远征</button>}
-        {(st==='active'||st==='ready')&&<button type="button" className="small" disabled={s.trackedQuest===q.id} onClick={()=>c.trackQuest(q.id)}>{s.trackedQuest===q.id?'正在追踪':'追踪委托'}</button>}
+        {(st==='active'||st==='ready')&&<button type="button" className="small" disabled={trackedId===q.id} onClick={()=>c.trackQuest(q.id)}>{trackedId===q.id?'正在追踪':'追踪委托'}</button>}
        </div>
       </article>;
      })}
